@@ -30,7 +30,7 @@ The 14 chapters flagged by the Wave 0 audit now have complete readability observ
 ## Held trials and coverage
 
 - Both duct trials remain held. Within-budget trials exceeded 1.0 px. The best meshes that met 1.0 px across all 24 turning views used 10,438 triangles for the survey and 11,478 for the focused route, exceeding the 8,000 cap. The radial companion continues to support orientation to the modeled papilla.
-- The 197 coarse-voxel pregnancy chapters are the historical audit population. The 12 new pregnancy companions extend the primary normal chapters. Each procedure, biometry exercise, and Doppler exercise retains its original teaching evidence.
+- The 197 coarse-voxel pregnancy chapters are the historical audit population. The 13 new pregnancy companions extend the primary normal chapters. Each procedure, biometry exercise, and Doppler exercise retains its original teaching evidence.
 
 ## Replay and controls
 
@@ -41,3 +41,5 @@ The [governance delivery receipt](delivery.json) records the initial verified pi
 The [updated refinement guide](../../../../docs/ULTRASOUND_REFINEMENT_SPEC.md#modeled-schematic-and-atlas-adapted-assets) ended further tuning of the overlapping duct surfaces. The already-verified fetal r03 recipe uses a vertex correction table that predates the updated guide. Use a surface recipe that follows the current guide for a future fetal geometry revision.
 
 Exploratory geometry, logs, and browser captures are under the ignored `.artifacts/us-wave3a/` directory. Review scratch after 30 days. Package recipes, exact scene ports, and decisive review witnesses are retained by their owners.
+
+Closeout at `747d6e12` rechecked the assembled scene and acquisition identities, the 15 earlier CT chapter bindings, and the protected worked r01 placenta against the [upgrade receipt](anatomy-upgrades.json). Exactly 366 image files changed across its five named modeled sweeps. All pose files matched. The migration commit `47776566` and its original pre-rebase identity `7636ab7a` have the same Git tree. The comparison baseline `7b57e7f9` shares its tree with `f4d65fac`.
