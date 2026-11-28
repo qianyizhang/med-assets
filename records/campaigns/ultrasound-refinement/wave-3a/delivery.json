@@ -853,7 +853,54 @@
       "focusedTriangles": 7182,
       "surveyTriangles": 7440,
       "scopedDisplay": "native papilla for modeled radial orientation",
-      "observation": "Exact point sampling also detects real differences. Some critical gaps lie between distinct overlapping branches."
+      "observation": "Exact point sampling also detects real differences. Some critical gaps lie between distinct overlapping branches.",
+      "triangleCap": 8000,
+      "silhouettePassingTrials": [
+        {
+          "route": "focused",
+          "sha256": "090c4499aaa429c2ffc53798e848def6def6fc61412310a2c879306677ac0375",
+          "triangles": 11478,
+          "turningPx": {
+            "legacy": 1.0,
+            "integer": 1.0,
+            "half": 1.0
+          },
+          "maxSampledFieldDistanceMm": 0.665,
+          "closedOutwardShells": 44,
+          "intersections": 0,
+          "degenerateFaces": 0,
+          "trialEvidence": {
+            "sha256": "a2c7d755b03a1177fc6b2fb0fd022d0c027a6170258f37eb4d52c438e6b210b1",
+            "bytes": 55423
+          },
+          "disposition": "Held above the 8,000-triangle cap",
+          "cutFrame": 48,
+          "maxSampledCutDistanceMm": 0.216
+        },
+        {
+          "route": "survey",
+          "sha256": "4642d30a08e26f95b927db0ed86374a08ed359f7733cada017fec4cedb36c713",
+          "triangles": 10438,
+          "turningPx": {
+            "legacy": 1.0,
+            "integer": 1.0,
+            "half": 1.0
+          },
+          "maxSampledFieldDistanceMm": 0.456,
+          "closedOutwardShells": 44,
+          "intersections": 0,
+          "degenerateFaces": 0,
+          "trialEvidence": {
+            "sha256": "6e5154c2411715b30526a395b83e3383cf801093236e95f06087d66d941523ee",
+            "bytes": 35539
+          },
+          "disposition": "Held above the 8,000-triangle cap",
+          "cutFrame": 12,
+          "maxSampledCutDistanceMm": 0.597
+        }
+      ],
+      "stopGuideRevision": "28b70fc21facf8839dabee43391c6bf63f5f862f",
+      "limits": "Verified packed reimport. The held trials lack two complete deterministic recipe replays."
     }
   ],
   "followup": {
@@ -1031,6 +1078,11 @@
         "nativeConsumers": 4,
         "verifiedReviews": 4
       }
+    },
+    "laterGuide": {
+      "revision": "28b70fc21facf8839dabee43391c6bf63f5f862f",
+      "heldDuctTuning": "The campaign stopped after documenting the final above-cap trials.",
+      "retainedR03Replay": "The delivered r03 recipe uses a vertex correction table authored and verified before the new rule. A future fetal geometry revision needs a surface recipe that complies with the current guide."
     }
   }
 }

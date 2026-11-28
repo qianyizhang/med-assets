@@ -14,7 +14,7 @@ The package derives its source anatomy from [the existing HRA breast owner](../b
 
 The [geometry receipt](evidence/measurements.json) records the two exact clean replays, the candidate topology checks, the bidirectional sampled distances and the full boundary failures. The matching acquisition scans and overlays come from the existing breast builder. The cleaner display uses the same pose and tissue-sampling logic.
 
-The follow-up duct trials preserve closure and branch placement at the 8,000-triangle cap. Their best frozen outline departures are 4.51 px for the survey and 2.25 px for the focused view against the 1.0 px limit. Independent point sampling also finds projected gaps between branches that lie several millimetres apart in depth. Both display ports remain held. [Wave 3A trial results](../../records/campaigns/ultrasound-refinement/wave-3a/delivery.json)
+The follow-up duct trials preserve closure and branch placement within the 8,000-triangle cap. Their best frozen outline departures are 4.51 px for the survey and 2.25 px for the focused view against the 1.0 px limit. The best candidates that meet the outline limit use 10,438 and 11,478 triangles respectively. Both display ports remain held. [Wave 3A trial results](../../records/campaigns/ultrasound-refinement/wave-3a/delivery.json)
 
 ## Replay
 

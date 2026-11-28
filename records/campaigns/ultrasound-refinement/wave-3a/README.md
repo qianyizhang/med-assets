@@ -23,7 +23,7 @@ The 14 chapters flagged by the Wave 0 audit now have complete readability observ
 
 ## Held trials and coverage
 
-- Both duct trials remain held. The radial companion continues to support orientation to the modeled papilla. The trial results and their failing contour measurements are in the delivery receipt.
+- Both duct trials remain held. Within-budget trials exceeded 1.0 px. The best meshes that met 1.0 px across all 24 turning views used 10,438 triangles for the survey and 11,478 for the focused route, exceeding the 8,000 cap. The radial companion continues to support orientation to the modeled papilla.
 - The 197 coarse-voxel pregnancy chapters are the historical audit population. The 12 new pregnancy companions extend the primary normal chapters. Each procedure, biometry exercise, and Doppler exercise retains its original teaching evidence.
 
 ## Replay and controls
@@ -31,5 +31,7 @@ The 14 chapters flagged by the Wave 0 audit now have complete readability observ
 Use the [study replay environment](../../../../experiments/ultrasound-sweep/README.md#replay) and the replay and geometry commands in each package. The five modeled builders use the original acquisition geometry and load the pinned display bytes into separate scene slots. Assembly compares the staged mesh against the same native export. The four CT track manifests, the 15 earlier chapter digests, and the hash-pinned rubric stay byte-identical.
 
 The [delivery receipt](delivery.json) identifies the verification run, the preserved files, exact export and chapter digests, and remaining limitations. The pre-retirement check found zero extra sweep consumers from the unpinned path. AssetKit retains the [Body Systems reviewed-stop adapter](../../assetkit-migration.md#remaining-adapters-and-retirement-conditions).
+
+The [updated refinement guide](../../../../docs/ULTRASOUND_REFINEMENT_SPEC.md#modeled-schematic-and-atlas-adapted-assets) ended further tuning of the overlapping duct surfaces. The already-verified fetal r03 recipe uses a vertex correction table that predates the updated guide. Use a surface recipe that follows the current guide for a future fetal geometry revision.
 
 Exploratory geometry, logs, and browser captures are under the ignored `.artifacts/us-wave3a/` directory. Review scratch after 30 days. Package recipes, exact scene ports, and decisive review witnesses are retained by their owners.
