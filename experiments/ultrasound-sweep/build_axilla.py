@@ -1,6 +1,7 @@
 """Build the right axillary normal-node B-mode teaching sweep."""
 
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 import tempfile
@@ -19,7 +20,7 @@ from delivery import sha256, sweep_files, write_manifest
 from fit_abdomen import outer_contact_offsets
 from geometry import FRAME_COUNT, KEYFRAMES, VOXEL_MM
 from prepare_scenes import mesh_bytes
-from scene_assets import scene_assets
+from scene_assets import acquisition_meshes, scene_assets
 
 HERE = Path(__file__).resolve().parent
 CASE = 'hra-right-axilla-teaching'
@@ -278,6 +279,8 @@ def build(track, output, anatomy):
     media.mkdir()
     scenes.mkdir()
     governed = scene_assets(track)
+    raster_meshes = acquisition_meshes(track, governed)
+    acquisition = replace(anatomy, meshes=anatomy.meshes | raster_meshes)
     for name in ['torso', *parts]:
         raw = governed[name] if name in governed else mesh_bytes(*anatomy.meshes[name])
         (scenes / f'{name}.mesh').write_bytes(raw)
@@ -287,8 +290,8 @@ def build(track, output, anatomy):
         grid, native_grid = acquisition_grid(track, frame['imagingDepthMm'])
         lateral, depth, field = grid
         _, native_depth, _ = native_grid
-        labels, xyz, skin, inside = sampled_section(anatomy, frame, native_grid)
-        gray = brightness(labels, xyz, native_grid, skin, inside, anatomy)
+        labels, xyz, skin, inside = sampled_section(acquisition, frame, native_grid)
+        gray = brightness(labels, xyz, native_grid, skin, inside, acquisition)
         rows = contact_rows(frame['contactRig'], lateral, depth)
         gray = sample_contact_plate(gray, native_depth, rows, order=1, field=field)
         labels = {name: sample_contact_plate(mask, native_depth, rows, order=0, field=field).astype(bool)
@@ -321,6 +324,7 @@ def build(track, output, anatomy):
         'angleOriginFrame': 0, 'framesChecked': len(frames),
         'poseRecipeSha256': pose_recipe_sha256(track['id']), 'sectionPaletteSha256': section_palette_sha256(track),
         'renderRecipeSha256': render_recipe_sha256(track['id']),
+        'rasterSceneAssets': {name: sha256(governed[name]) for name in raster_meshes},
         'frames': evidence,
     }, indent=2) + '\n')
     write_manifest(output, sweep_files(['torso', *parts]))

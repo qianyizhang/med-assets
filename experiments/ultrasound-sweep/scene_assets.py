@@ -55,3 +55,15 @@ def scene_assets(track, scene_directory=None):
         else:
             meshes[part] = read_verified(scene_directory, f'{part}.mesh', export.sha256, export.bytes)
     return meshes
+
+
+def acquisition_meshes(track, governed):
+    """Use an exact display mesh in the modeled scan when the track declares that change."""
+    from delivery import decode_mesh
+
+    meshes = {}
+    for part in track.get('rasterSceneAssets', ()):
+        if part in meshes or part not in governed:
+            raise ValueError(f'{track["id"]}: Expected a unique native raster source for {part}')
+        meshes[part] = decode_mesh(governed[part], f'{track["id"]}/{part}.mesh')
+    return meshes

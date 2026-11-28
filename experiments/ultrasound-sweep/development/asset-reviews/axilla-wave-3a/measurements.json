@@ -1,144 +1,75 @@
 {
+  "sourceOwner": "models/axilla_ultrasound",
+  "frame": 12,
+  "sweep": "axilla",
   "export": {
+    "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
     "bytes": 28832,
-    "triangles": 1600,
-    "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705"
+    "triangles": 1600
   },
   "previousSweep": {
-    "sha256": "ad9833c72196eea388487a49e8bf8b6bf0cf5776c2ad0bb78454324dc4eacf99",
-    "bytes": 71456,
-    "triangles": 3968
+    "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+    "bytes": 28832,
+    "triangles": 1600
   },
-  "sourceOwner": "models/axilla_ultrasound/asset.record.json",
-  "ports": {
-    "axillary-node": {
-      "export": {
-        "bytes": 28832,
-        "triangles": 1600,
-        "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705"
-      },
-      "previousSweep": {
-        "sha256": "ad9833c72196eea388487a49e8bf8b6bf0cf5776c2ad0bb78454324dc4eacf99",
-        "bytes": 71456,
-        "triangles": 3968
-      },
-      "sourceReceipt": {
-        "export": {
-          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
-          "bytes": 28832,
-          "triangles": 1600
-        },
-        "doubleCleanReplay": true,
-        "topology": {
-          "components": 1,
-          "euler": 2,
-          "openEdges": 0,
-          "nonmanifoldEdges": 0,
-          "misorientedSharedEdges": 0,
-          "degenerateTriangles": 0,
-          "signedVolumeMm3": 726.0758478913707,
-          "intersectingNonincidentPairs": 0,
-          "nonmanifoldVertices": 0
-        },
-        "turningSilhouette": {
-          "views": 24,
-          "pixelsPerMm": 3,
-          "supersample": 4,
-          "maximumDeparturePx": 0.5
-        },
-        "globalDistance": {
-          "referenceToCandidate": {
-            "p95Mm": 0.037414774702857236,
-            "maxMm": 0.08154682316319252,
-            "maxLocationRasMm": [
-              154.289726257,
-              -44.260485649,
-              527.386230469
-            ],
-            "samples": 8516
-          },
-          "candidateToReference": {
-            "p95Mm": 0.0314214002348833,
-            "maxMm": 0.08013734623365344,
-            "maxLocationRasMm": [
-              154.322164536,
-              -44.188729763,
-              527.359107971
-            ],
-            "samples": 7296
-          }
-        },
-        "unchangedLongAxisEndpoints": true,
-        "protectedSections": [
-          {
-            "frame": 12,
-            "referenceToCandidate": {
-              "p95Mm": 0.03546322229196495,
-              "maxMm": 0.040702585338147315,
-              "maxLocationRasMm": [
-                161.320845568,
-                -46.300908054,
-                519.358530035
-              ],
-              "samples": 254
-            },
-            "candidateToReference": {
-              "p95Mm": 0.024568536210356977,
-              "maxMm": 0.039011553810445215,
-              "maxLocationRasMm": [
-                161.302097226,
-                -46.269590066,
-                519.384885923
-              ],
-              "samples": 202
-            }
-          },
-          {
-            "frame": 48,
-            "referenceToCandidate": {
-              "p95Mm": 0.028763704198046604,
-              "maxMm": 0.03708647230655224,
-              "maxLocationRasMm": [
-                153.388295957,
-                -43.039018868,
-                522.692633723
-              ],
-              "samples": 162
-            },
-            "candidateToReference": {
-              "p95Mm": 0.024177811108800795,
-              "maxMm": 0.036128669386880585,
-              "maxLocationRasMm": [
-                153.414196293,
-                -43.013275165,
-                522.703061997
-              ],
-              "samples": 109
-            }
-          }
+  "sourceReceipt": {
+    "placement": {
+      "sourceBasisRows": [
+        [
+          0.9258831870348282,
+          -0.11916121961838222,
+          0.35852604885180833
         ],
-        "failures": []
-      },
-      "frame": 12,
-      "sweep": "axilla"
+        [
+          0.36109890800954264,
+          6.938893903907228e-18,
+          -0.9325275216497989
+        ],
+        [
+          0.11112111680749737,
+          0.9928749184761693,
+          0.043028986281283106
+        ]
+      ],
+      "sourceRotatedBoundsCenterMm": [
+        -14.384445571117624,
+        -66.81362596382647,
+        329.0226164029306
+      ],
+      "scaleByLocalAxis": [
+        0.9881753907774715,
+        0.7698971389858555,
+        1.1561487241724107
+      ],
+      "sceneBasisColumnsRas": [
+        [
+          -0.6621742159576717,
+          -0.5224292500679221,
+          -0.5372085129577819
+        ],
+        [
+          0.41289130790485307,
+          0.34388647032190905,
+          -0.8433640159422018
+        ],
+        [
+          0.6253367697308888,
+          -0.7802626315562006,
+          -0.012006257515565347
+        ]
+      ],
+      "sceneAnchorRasMm": [
+        156.40466379267548,
+        -41.40515715176008,
+        524.807899879751
+      ],
+      "sceneAnchorCase": "hra-right-axilla-teaching"
     },
-    "fatty-hilum": {
-      "export": {
+    "ports": {
+      "axillary-node": {
+        "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
         "bytes": 28832,
         "triangles": 1600,
-        "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21"
-      },
-      "previousSweep": {
-        "sha256": "da8696ecd7c318dd4bb4f35e3d5bbeb1d529deb3655e9522ec794a39d05799da",
-        "bytes": 71456,
-        "triangles": 3968
-      },
-      "sourceReceipt": {
-        "export": {
-          "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
-          "bytes": 28832,
-          "triangles": 1600
-        },
         "doubleCleanReplay": true,
         "topology": {
           "components": 1,
@@ -147,91 +78,247 @@
           "nonmanifoldEdges": 0,
           "misorientedSharedEdges": 0,
           "degenerateTriangles": 0,
-          "signedVolumeMm3": 239.90847891808107,
+          "signedVolumeMm3": 744.498605035374,
           "intersectingNonincidentPairs": 0,
-          "nonmanifoldVertices": 0
+          "disconnectedVertexLinks": 0
         },
-        "turningSilhouette": {
-          "views": 24,
-          "pixelsPerMm": 3,
-          "supersample": 4,
-          "maximumDeparturePx": 0.3535533905932738
-        },
-        "globalDistance": {
-          "referenceToCandidate": {
-            "p95Mm": 0.025007643196083208,
-            "maxMm": 0.045613368364133815,
-            "maxLocationRasMm": [
-              154.514591217,
-              -43.277976036,
-              526.832977295
-            ],
-            "samples": 5786
+        "closedTeachingReferenceDistance": {
+          "referenceToExport": {
+            "p95Mm": 0.019431497130435398,
+            "maxMm": 0.05508471019389111,
+            "worstRasMm": [
+              149.8979506943038,
+              -38.29353778029051,
+              530.7409545578424
+            ]
           },
-          "candidateToReference": {
-            "p95Mm": 0.023069139389098436,
-            "maxMm": 0.033604451315622015,
-            "maxLocationRasMm": [
-              157.067510605,
-              -39.431420803,
-              522.514892578
-            ],
-            "samples": 3895
+          "exportToReference": {
+            "p95Mm": 0.023086601907778104,
+            "maxMm": 0.049597969184692614,
+            "worstRasMm": [
+              150.02460479736328,
+              -38.29004430770874,
+              530.7204437255859
+            ]
           }
         },
-        "unchangedLongAxisEndpoints": true,
-        "protectedSections": [
-          {
-            "frame": 12,
-            "referenceToCandidate": {
-              "p95Mm": 0.022084813458705024,
-              "maxMm": 0.028405864060762388,
-              "maxLocationRasMm": [
-                159.866541222,
-                -45.13804311,
-                520.844779155
-              ],
-              "samples": 240
-            },
-            "candidateToReference": {
-              "p95Mm": 0.012273502915646784,
-              "maxMm": 0.026821329563503953,
-              "maxLocationRasMm": [
-                159.851543131,
-                -45.115074167,
-                520.864944353
-              ],
-              "samples": 188
-            }
+        "placedHraSourceDistance": {
+          "referenceToExport": {
+            "p95Mm": 0.0264041527107255,
+            "maxMm": 0.0729649395455635,
+            "worstRasMm": [
+              149.98147408371597,
+              -38.243725688566045,
+              530.7674176132974
+            ]
           },
-          {
-            "frame": 48,
-            "referenceToCandidate": {
-              "p95Mm": 0.01489896219004725,
-              "maxMm": 0.023710901696208993,
-              "maxLocationRasMm": [
-                155.807047699,
-                -43.858791662,
-                525.795141352
-              ],
-              "samples": 128
-            },
-            "candidateToReference": {
-              "p95Mm": 0.01690920076006821,
-              "maxMm": 0.02297302693209974,
-              "maxLocationRasMm": [
-                155.821190506,
-                -43.838192411,
-                525.796516213
-              ],
-              "samples": 64
-            }
+          "exportToReference": {
+            "p95Mm": 0.029488255950993598,
+            "maxMm": 0.3209992801383275,
+            "worstRasMm": [
+              159.06267929077148,
+              -38.06952953338623,
+              525.8945159912109
+            ]
           }
-        ],
-        "failures": []
+        }
       },
-      "frame": 12,
-      "sweep": "axilla"
+      "fatty-hilum": {
+        "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+        "bytes": 13532,
+        "triangles": 750,
+        "doubleCleanReplay": true,
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 238.27819549793398,
+          "intersectingNonincidentPairs": 0,
+          "disconnectedVertexLinks": 0
+        },
+        "closedTeachingReferenceDistance": {
+          "referenceToExport": {
+            "p95Mm": 0.026846198218223052,
+            "maxMm": 0.11233000766656683,
+            "worstRasMm": [
+              151.70005296964806,
+              -40.47486439150175,
+              529.3750975302335
+            ]
+          },
+          "exportToReference": {
+            "p95Mm": 0.032042939099912696,
+            "maxMm": 0.12671504839467818,
+            "worstRasMm": [
+              151.80782318115234,
+              -40.4386510848999,
+              529.2953109741211
+            ]
+          }
+        }
+      }
+    },
+    "enclosure": {
+      "intersectingNonincidentPairs": 0,
+      "hilumInteriorWinding": 1.0
+    },
+    "acquisition": {
+      "framesChecked": 49,
+      "matchedRasterPorts": {
+        "axillary_node": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+        "fatty_hilum": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967"
+      },
+      "unchangedPoseBytes": true,
+      "unchangedRegionalContextMeshes": 4,
+      "changedScanFrames": 49,
+      "changedOverlayFrames": 49,
+      "savedFrames": {
+        "12": {
+          "outerSpanMm": [
+            18.64,
+            7.39
+          ],
+          "nodeAnteriorPosteriorDepthMm": [
+            10.7,
+            18.14
+          ],
+          "vesselPixels": [
+            0,
+            0
+          ],
+          "centralSuperficialCortexMm": 1.71,
+          "centralDeepCortexMm": 0.59,
+          "vesselCentersLateralDepthMm": {
+            "axillary_vein": null,
+            "axillary_artery": null
+          },
+          "medianHilumCortexGrayDifference": 72.0,
+          "imagingDepthMm": 21.5,
+          "samplePitchMm": 0.06584362,
+          "axillary_muscle": {
+            "largestSectionPixels": 0,
+            "imageBounds": null,
+            "meanGray": null
+          },
+          "axillary_artery": {
+            "largestSectionPixels": 0,
+            "imageBounds": null,
+            "meanGray": null
+          },
+          "axillary_vein": {
+            "largestSectionPixels": 0,
+            "imageBounds": null,
+            "meanGray": null
+          },
+          "axillary_node": {
+            "largestSectionPixels": 12663,
+            "imageBounds": [
+              109,
+              169,
+              392,
+              282
+            ],
+            "meanGray": 25.3
+          },
+          "fatty_hilum": {
+            "largestSectionPixels": 12257,
+            "imageBounds": [
+              141,
+              195,
+              356,
+              268
+            ],
+            "meanGray": 97.5
+          }
+        },
+        "48": {
+          "outerSpanMm": [
+            8.65,
+            7.87
+          ],
+          "nodeAnteriorPosteriorDepthMm": [
+            11.45,
+            19.18
+          ],
+          "vesselPixels": [
+            1733,
+            1555
+          ],
+          "centralSuperficialCortexMm": 1.75,
+          "centralDeepCortexMm": 0.58,
+          "vesselCentersLateralDepthMm": {
+            "axillary_vein": [
+              -3.38,
+              25.23
+            ],
+            "axillary_artery": [
+              3.4,
+              30.96
+            ]
+          },
+          "medianHilumCortexGrayDifference": 72.0,
+          "imagingDepthMm": 49.0,
+          "samplePitchMm": 0.14583333,
+          "axillary_muscle": {
+            "largestSectionPixels": 11000,
+            "imageBounds": [
+              216,
+              234,
+              359,
+              329
+            ],
+            "meanGray": 34.4
+          },
+          "axillary_artery": {
+            "largestSectionPixels": 1555,
+            "imageBounds": [
+              248,
+              199,
+              297,
+              238
+            ],
+            "meanGray": 10.3
+          },
+          "axillary_vein": {
+            "largestSectionPixels": 1733,
+            "imageBounds": [
+              196,
+              162,
+              257,
+              197
+            ],
+            "meanGray": 11.0
+          },
+          "axillary_node": {
+            "largestSectionPixels": 1428,
+            "imageBounds": [
+              221,
+              85,
+              278,
+              138
+            ],
+            "meanGray": 31.7
+          },
+          "fatty_hilum": {
+            "largestSectionPixels": 1054,
+            "imageBounds": [
+              231,
+              97,
+              268,
+              131
+            ],
+            "meanGray": 101.8
+          }
+        }
+      }
     }
+  },
+  "fattyHilum": {
+    "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+    "bytes": 13532,
+    "triangles": 750
   }
 }

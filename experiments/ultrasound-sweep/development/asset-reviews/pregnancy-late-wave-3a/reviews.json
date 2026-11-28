@@ -100,7 +100,7 @@
         }
       ],
       "chapter": "biometry-head",
-      "chapterSha256": "c869641e073c1d14d7833b00ec7078036599816446456eeea85e42836affac1b"
+      "chapterSha256": "79b5e266ef1c9eb9d8b62e58f1bc83a3e7b43852a5525273b228d88ad72ea70e"
     },
     {
       "source": "sweep",
@@ -200,7 +200,7 @@
         }
       ],
       "chapter": "ua",
-      "chapterSha256": "1c210819087ec0860d93bc1a383e80b3ebad79681d446f29890ac1c4a4311e88"
+      "chapterSha256": "3fc462072e88c482136494a948f60b80cd962b2e12087cb1b9c3696d1ef094e9"
     },
     {
       "source": "sweep",
@@ -241,55 +241,6 @@
             "label": "Umbilical cord exterior · saved reference scene and overlay",
             "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-cord-cord-48.webp",
             "candidateLabel": "The free loop can be followed in the saved cord view and located against the probe plane with the overlay. The worked Doppler view supplies the flow exercise."
-          }
-        ]
-      },
-      "links": [
-        {
-          "label": "Exact source and geometry checks",
-          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
-        }
-      ]
-    },
-    {
-      "source": "sweep",
-      "case": "pregnancy-late-presentation",
-      "part": "placenta",
-      "occurrence": 1,
-      "revision": "anatomy:authored:pregnancy-late@r01:placenta",
-      "meshSha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
-      "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent campaign lead · agent review",
-      "reviewedOn": "2026-11-28",
-      "task": "Frame 30 seats the field at the placental location. Turning the view and checking the overlay separates the plate from the modeled cavity.",
-      "scores": {
-        "fidelity": 4,
-        "form": 3,
-        "readability": 3,
-        "economy": 4
-      },
-      "scoreEvidence": {
-        "fidelity": "The modeled anterior plate keeps its location and curved margin on the named plane and adjacent cuts.",
-        "form": "The reverse view retains the tapered edge with a smooth broad face and without the coarse rim steps.",
-        "readability": "Frame 30 seats the field at the placental location. Turning the view and checking the overlay separates the plate from the modeled cavity.",
-        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 11,688 triangles and 210,416 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
-      },
-      "disposition": "Adopt for the named 3D orientation task",
-      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
-      "comparison": {
-        "label": "Anterior placental exterior · matched surfaces",
-        "candidate": "asset-reviews/pregnancy-late-wave-3a/placenta-clay.webp",
-        "candidateLabel": "The reverse view retains the tapered edge with a smooth broad face and without the coarse rim steps.",
-        "views": [
-          {
-            "label": "Anterior placental exterior · matched authored field cuts",
-            "candidate": "asset-reviews/pregnancy-late-wave-3a/placenta-cuts.webp",
-            "candidateLabel": "The modeled anterior plate keeps its location and curved margin on the named plane and adjacent cuts."
-          },
-          {
-            "label": "Anterior placental exterior · saved reference scene and overlay",
-            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-placenta-30.webp",
-            "candidateLabel": "Frame 30 seats the field at the placental location. Turning the view and checking the overlay separates the plate from the modeled cavity."
           }
         ]
       },
@@ -457,7 +408,7 @@
         ]
       },
       "chapter": "presentation",
-      "chapterSha256": "878215209a1a0e5676f7dd8a139bb07b0cc7ab5433dc6d59cc5a884c4c8d58d0"
+      "chapterSha256": "764802528eec7f62df75cae1e0a2bb36a4c6ed7e3e256382103891dda26f2d81"
     },
     {
       "source": "sweep",
@@ -569,25 +520,22 @@
     }
   ],
   "evidenceSha256": {
-    "calvarium-clay.webp": "5bf715765229e9470d5237b1d3b10652ad1c1338e7d78739848db5ba015e348a",
-    "calvarium-cuts.webp": "58c96127b70ff4ed2ccb463777e203d51ffa76ae935a203a9750ba5e111dcbf6",
-    "pregnancy-late-presentation-calvarium-12.webp": "0a8ccde1fa7ac068fdf706d46ab8bf9d7a133061e561d8292c677be3f98c7c83",
-    "pregnancy-late-biometry-calvarium-12.webp": "c1a53fdb94504cdbb7e430a06d2d2e135313fec8dc8e5ddc696f37485e33faa8",
-    "cord-clay.webp": "ecc255af2bf741292f6bfef0e87a4efb6249ad96c86d335a6ff80742357631ea",
-    "cord-cuts.webp": "dc29b7f7629ecbcfcaba6632cd69092dad0aed5312e120952acfe07adc35a001",
-    "pregnancy-late-cord-cord-48.webp": "966640bf6a84d37f2df815ff6e9c48010e46e857b4ddc2729ef405d7efd808ce",
-    "placenta-clay.webp": "dabc283378f75aafdcd55096ac4c44c7c0d7633408953659643c0d9579166823",
-    "placenta-cuts.webp": "e03168ea4155720633799030c21a9209bef09f1e904d4b1f87792ccf79cb48c6",
-    "pregnancy-late-presentation-placenta-30.webp": "e24be86390f3f68a2952b81760cc6759044d9590d6a196879b290954be00e14a",
     "amniotic-cavity-clay.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
     "amniotic-cavity-cuts.webp": "8a8202c2c344ac0b7791193569e5c7ffa500395423548e9ada5f50940b1d3e30",
-    "pregnancy-late-presentation-amniotic_cavity-48.webp": "f5fd8e6923a8ed49ea7d084da8378cd94910b0af94ca25809694289ab6d30699",
+    "calvarium-clay.webp": "5bf715765229e9470d5237b1d3b10652ad1c1338e7d78739848db5ba015e348a",
+    "calvarium-cuts.webp": "58c96127b70ff4ed2ccb463777e203d51ffa76ae935a203a9750ba5e111dcbf6",
+    "cord-clay.webp": "ecc255af2bf741292f6bfef0e87a4efb6249ad96c86d335a6ff80742357631ea",
+    "cord-cuts.webp": "dc29b7f7629ecbcfcaba6632cd69092dad0aed5312e120952acfe07adc35a001",
     "fetus-matched.webp": "a8bec8136bd2b3105f280864103875790febe58544c8945dbee4efa13ba0c91c",
     "fetus-reference-cuts.webp": "9174ca8bb0271140178c80518c9aa4727c4c4f8566d3fd2cc29f90074fa5547b",
     "fetus-turning-detail.webp": "f679071dce4c8c63c83537e9d662f08776d9e0c46fca68e8c46d0323ef155b8c",
+    "pregnancy-late-biometry-calvarium-12.webp": "89ec6cfda1a608b01939f5c234f7f2a30ea20b57c90fa546447323d3dd111215",
     "pregnancy-late-biometry-fetus-12.webp": "c1a53fdb94504cdbb7e430a06d2d2e135313fec8dc8e5ddc696f37485e33faa8",
+    "pregnancy-late-cord-cord-48.webp": "426f9ae5d2066a73d5b010476f4672b1770b7ffa4204679daf4c0a0977dd7d69",
     "pregnancy-late-cord-fetus-48.webp": "966640bf6a84d37f2df815ff6e9c48010e46e857b4ddc2729ef405d7efd808ce",
-    "pregnancy-late-presentation-fetus-12.webp": "8c503dc955f43c128d8667ac1eeea855d8223b6dcb01a183af40f9072a8bd4c5"
+    "pregnancy-late-presentation-amniotic_cavity-48.webp": "f5fd8e6923a8ed49ea7d084da8378cd94910b0af94ca25809694289ab6d30699",
+    "pregnancy-late-presentation-calvarium-12.webp": "0a8ccde1fa7ac068fdf706d46ab8bf9d7a133061e561d8292c677be3f98c7c83",
+    "pregnancy-late-presentation-fetus-12.webp": "7469c7fd9cab149917b8fff6c42837ea6b9865d79f6b8da71e6a87b73490e4e1"
   },
   "measurementsSha256": "aad22e34d2af7f85844d1e80b26fec99718a848d2f6225a6ee960ed6a948b93b"
 }

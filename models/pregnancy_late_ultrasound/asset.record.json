@@ -65,6 +65,41 @@
       "path": "models/pregnancy_late_ultrasound/fetus-corrections.json",
       "sha256": "340344381ee4c1ac2b98e3b4e7ad322636b15ed374cb2f0f9cf1feeb4acf7373",
       "bytes": 5668
+    },
+    {
+      "sourceId": "source:gestation:late-atlas-placental-placement",
+      "title": "Modeled anterior placental placement at about 32 weeks",
+      "sourceType": "case-specific placement recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "Illustrative adaptation of an HRA full-term atlas. Placental contour and localization do not establish patient-specific gestational age, thickness, pathology, perfusion or exchange."
+      ],
+      "path": "models/pregnancy_late_ultrasound/placenta-fit.json",
+      "sha256": "07e582680d85672c626096d20a7937d9e9138c748e6b3b790466fcd92f56b87a",
+      "bytes": 2831
+    },
+    {
+      "sourceId": "anatomy:hra:placenta",
+      "title": "HRA original basal and chorionic placental plates",
+      "sourceType": "exact atlas package export",
+      "subject": "HRA female full-term placenta reference atlas",
+      "license": "CC-BY-4.0",
+      "path": "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb",
+      "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+      "bytes": 4917576,
+      "evidence": [
+        {
+          "path": "models/placenta/asset.record.json",
+          "sha256": "d1b44694dd2b61a07cc3b9eb8fd442fd3ac6110604b834d1d2a2a809d05681c3",
+          "bytes": 6277
+        },
+        {
+          "path": "models/placenta/ATTRIBUTION.md",
+          "sha256": "d4f3e7d874bf935a69430f819837ebb6afa8bbe01ea77fee76279abac7a26e8f",
+          "bytes": 626
+        }
+      ]
     }
   ],
   "parts": [
@@ -267,6 +302,53 @@
         }
       ],
       "qualifications": []
+    },
+    {
+      "revisionId": "r04",
+      "status": "provisional",
+      "recipe": "rebuild_placenta.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/rebuild_placenta.py",
+        "sha256": "9dec56f09a94ce7a8640eb02768676b13f078b1206806e708d64bbf41c7f3476",
+        "bytes": 5844
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/placenta-fit.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-atlas-placental-placement",
+        "anatomy:hra:placenta",
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "placenta"
+      ],
+      "exports": [
+        {
+          "id": "placenta",
+          "path": "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh",
+          "format": "mesh",
+          "partIds": [
+            "placenta"
+          ],
+          "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+          "bytes": 136832,
+          "triangles": 7600
+        }
+      ],
+      "qualifications": []
     }
   ],
   "artifacts": [
@@ -319,6 +401,11 @@
       "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
       "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
       "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh",
+      "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "bytes": 136832
     }
   ],
   "uses": [],

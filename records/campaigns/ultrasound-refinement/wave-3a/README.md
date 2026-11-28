@@ -1,6 +1,6 @@
 # Wave 3A · Modeled ultrasound reference anatomy
 
-All 28 standalone sweeps resolve native AssetKit scene ports. This wave adds 15 worked-chapter companions, bringing scoped coverage to 30 of 410 audited chapters. Open **Modeled reference anatomy** from a bound worked chapter to inspect a registered view of the reference model. The worked exercise supplies its original acquisition, pose, observations, and measurements.
+All 28 standalone sweeps resolve native AssetKit scene ports. This wave adds 16 worked-chapter companions, bringing scoped coverage to 31 of 410 audited chapters. Open **Modeled reference anatomy** from a bound worked chapter to inspect a registered view of the reference model. The worked exercise supplies its original acquisition, pose, observations, and measurements.
 
 For example, **Embryonic crown–rump length** keeps its worked transvaginal acquisition. Its companion opens the seven-week transabdominal model at frame 29 to orient the embryo beside the yolk sac. At 32 weeks, the cephalic companion shows the full fetus and the head-plane companion selects the calvarium.
 
@@ -9,13 +9,19 @@ For example, **Embryonic crown–rump length** keeps its worked transvaginal acq
 | Package | Native display ports and uses |
 | --- | --- |
 | [Breast](../../../../models/breast_ultrasound/README.md) | The survey uses the faired fibroglandular mantle. The radial reference uses a closed HRA-derived papilla at the original right nipple placement. Both display revisions declare the existing HRA breast package upstream. |
-| [Axilla](../../../../models/axilla_ultrasound/README.md) | The cortex and enclosed fatty hilum retain the long-axis endpoints and saved longitudinal and transverse sections. The long-axis chapter uses the cortex companion. |
+| [Axilla](../../../../models/axilla_ultrasound/README.md) | An adapted HRA capsule retains an irregular outline and the hilar depression. A separate modeled fatty hilum stays enclosed. The long-axis companion and both saved section orientations use the new geometry. |
 | [Seven weeks](../../../../models/pregnancy_early_ultrasound/README.md) | Uterus, sac, amnion, yolk sac, and embryo. Uterine orientation and embryonic poles have separate worked-chapter binds. |
 | [Twelve weeks](../../../../models/pregnancy_first_ultrasound/README.md) | Fetus, placenta, uterus, and amniotic cavity. Both routes use the same stage geometry. Two chapters use the exact fetal profile for distinct orientation tasks. |
-| [Twenty weeks](../../../../models/pregnancy_mid_ultrasound/README.md) | Fetus, calvarium, heart exterior, spine, placenta, and femoral shafts across five sweeps. The posterior placental rim loses coarse-grid holes while preserving its modeled hook. |
-| [Thirty-two weeks](../../../../models/pregnancy_late_ultrasound/README.md) | Cavity, placenta, and cord on r01. All three sweeps and the cephalic companion use the r03 fetal exterior. The head-plane companion selects the r02 calvarium. |
+| [Twenty weeks](../../../../models/pregnancy_mid_ultrasound/README.md) | The scaled adult cardiac exterior adds a distinct apex and base to the heart sweep and companion. The posterior placental rim retains the modeled hook used to teach edge location. |
+| [Thirty-two weeks](../../../../models/pregnancy_late_ultrasound/README.md) | The adapted HRA placental disc serves all three late sweeps and the anterior-placenta companion. The cephalic companion uses the r03 fetal exterior and the head-plane companion uses the r02 calvarium. |
 
-These are agent reviews of exact exports for exterior orientation and landmark placement. Each adopted package includes matched neutral clay, authored-field or recipe sections, and a served scene at a named frame. The Gallery Development view compiles six package cards and preserves the record, witnesses, scores, and exact downloadable meshes offline.
+These are agent reviews of exact exports for exterior orientation and landmark placement. Each adopted package includes matched neutral clay, source or recipe sections, and a served scene at a named frame. Gallery Development preserves the records, witnesses, scores, and exact downloadable meshes offline.
+
+## Anatomical upgrades
+
+The axilla, mid cardiac sweep and three late sweeps regenerate modeled B-mode and overlays from the exact adapted exports at their original probe poses. The worked chapters keep their separately authored acquisitions. The worked late-pregnancy scene loads the retained r01 placenta so its outline continues to match that exercise. The late r04 fit is documented in the placental package. Sweep volume totals remain controls for the authored stage fields. [Anatomical upgrade receipt](anatomy-upgrades.json)
+
+The mid-trimester placenta already shows the curved posterior edge and its relation to the cervix at the saved view. The full-term donor could add surface relief, but reproducing that posterior edge and cord attachment needs a separate mid-stage fit. The reviewed posterior port continues to support its current task. [Matched mid-placenta surfaces](../../../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-wave-3a/placenta-clay.webp)
 
 ## Worked breast review refresh
 
@@ -28,9 +34,9 @@ The 14 chapters flagged by the Wave 0 audit now have complete readability observ
 
 ## Replay and controls
 
-Use the [study replay environment](../../../../experiments/ultrasound-sweep/README.md#replay) and the replay and geometry commands in each package. The five modeled builders use the original acquisition geometry and load the pinned display bytes into separate scene slots. Assembly compares the staged mesh against the same native export. The four CT track manifests, the 15 earlier chapter digests, and the hash-pinned rubric stay byte-identical.
+Use the [study replay environment](../../../../experiments/ultrasound-sweep/README.md#replay) and the replay and geometry commands in each package. The modeled builders load pinned meshes into named scene slots. For the upgraded acquisitions, assembly also checks that the raster receipt pins those exact meshes. The four CT track manifests, the 15 earlier chapter digests, and the hash-pinned rubric stay byte-identical.
 
-The [delivery receipt](delivery.json) identifies the verification run, the preserved files, exact export and chapter digests, and remaining limitations. The pre-retirement check found zero extra sweep consumers from the unpinned path. AssetKit retains the [Body Systems reviewed-stop adapter](../../assetkit-migration.md#remaining-adapters-and-retirement-conditions).
+The [governance delivery receipt](delivery.json) records the initial verified pins, preserved files, and held duct trials. The pre-retirement check found zero extra sweep consumers from the unpinned path. AssetKit retains the [Body Systems reviewed-stop adapter](../../assetkit-migration.md#remaining-adapters-and-retirement-conditions).
 
 The [updated refinement guide](../../../../docs/ULTRASOUND_REFINEMENT_SPEC.md#modeled-schematic-and-atlas-adapted-assets) ended further tuning of the overlapping duct surfaces. The already-verified fetal r03 recipe uses a vertex correction table that predates the updated guide. Use a surface recipe that follows the current guide for a future fetal geometry revision.
 

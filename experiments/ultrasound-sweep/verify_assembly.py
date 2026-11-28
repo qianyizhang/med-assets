@@ -263,13 +263,14 @@ def verify(source, aaa_acquisitions=None):
                     for record in family:
                         bound = {rid for v in record['views'] for rid in v.get('referenceIds', [])}
                         assert not bound - sources, (record['id'], bound - sources)
-            projected = set()
+            projected = {}
             for tour in tours:
                 for part in ['torso', *(part['id'] for part in tour['parts'])]:
                     raw = f'{tour["assetRoot"]}scenes/{part}.mesh'
                     packed = tour.get('meshPaths', {}).get(part, raw)
-                    projected.add((destination / packed).resolve())
-                    assert (destination / packed).read_bytes() == (staging / raw).read_bytes()
+                    payload = (destination / packed).read_bytes()
+                    assert payload == (staging / raw).read_bytes()
+                    assert projected.setdefault(sha256(payload), packed) == packed, packed
                 for reference in [*(key['referenceId'] for key in tour['keyframes']), *tour['landmarks']]:
                     row = references[reference]
                     data = (destination / row['path']).read_bytes()
@@ -496,6 +497,15 @@ def verify(source, aaa_acquisitions=None):
                     (bundle / 'assets/aaa-positive/sac-maximum/scan-14.webp', b'wrong image',
                      'AAA acquisition identity mismatch', False),
                 ])
+            for tour in tours:
+                if tour['id'] not in ('axilla', 'pregnancy-mid-heart', 'pregnancy-late-presentation'):
+                    continue
+                seal = staging / tour['assetRoot'] / 'verification.json'
+                data = json.loads(seal.read_text())
+                if data.get('rasterSceneAssets'):
+                    stale = {**data, 'rasterSceneAssets': {}}
+                    cases.append((seal, json.dumps(stale).encode(),
+                                  'exact native scene meshes for the modeled acquisition', False))
             for path, bad, expected, reseal in cases:
                 original = path.read_bytes()
                 if bad is None:

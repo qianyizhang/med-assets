@@ -3,17 +3,18 @@
   "sceneAssets": {
     "axillary_node": {
       "asset": "anatomy:authored:axilla-ultrasound",
-      "revision": "r01",
+      "revision": "r02",
       "export": "axillary-node",
       "registration": "native"
     },
     "fatty_hilum": {
       "asset": "anatomy:authored:axilla-ultrasound",
-      "revision": "r01",
+      "revision": "r02",
       "export": "fatty-hilum",
       "registration": "native"
     }
   },
+  "rasterSceneAssets": ["axillary_node", "fatty_hilum"],
   "title": "Right axilla",
   "routeLabel": "Axillary nodes",
   "organ": "axillary_node",
@@ -46,7 +47,7 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "sourceNote": "The HRA skin supplies the chest and shoulder. The right arm is posed outward to expose the axilla. The node, hilum and neighboring vessels and muscle are illustrative anatomy in the right anterior fold.",
+  "sourceNote": "The HRA skin supplies the chest and shoulder. The right arm is posed outward to expose the axilla. The lymph-node capsule is adapted from the HRA and placed illustratively in the right anterior fold. Fatty hilar tissue and neighboring vessels and muscle are modeled.",
   "simulationNote": "The same modeled flattening under the probe drives the 3D scene and B-mode section. The shallow long-axis view centers on the node. As the probe rotates into short axis, the field deepens to show nearby vessels.",
   "requirePoseReceipt": true,
   "requirePaletteReceipt": true,

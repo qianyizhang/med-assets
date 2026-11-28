@@ -7,97 +7,107 @@
       "case": "breast-axillary-node",
       "part": "axillary_node",
       "occurrence": 1,
-      "revision": "anatomy:authored:axilla-ultrasound@r01:axillary-node",
-      "meshSha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "revision": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
+      "meshSha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
       "rubric": "docs/guides/asset-quality.md",
       "reviewer": "Independent campaign lead · agent review",
       "reviewedOn": "2026-11-28",
-      "task": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+      "task": "Trace the long axis of the adapted capsule and identify the separately modeled fatty hilum in the saved axillary view.",
+      "note": "HRA capsule adapted illustratively to the right axilla. Hilar fat and regional tissue brightness are modeled.",
       "scores": {
         "fidelity": 3,
         "form": 3,
-        "readability": 3,
+        "readability": 4,
         "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour.",
-        "form": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
-        "readability": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum.",
-        "economy": "The native port uses 1,600 triangles and 28,832 bytes. The previous scene used 3,968 triangles and 71,456 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+        "fidelity": "The atlas contour and shallow hilar depression remain discernible in the placed capsule. The fat envelope is modeled independently of the donor medulla.",
+        "form": "The shaped capsule has a tapered asymmetric profile and a shallow hilar depression that reads in the matched oblique view.",
+        "readability": "At frame 12 the bright center stays inside both cortex margins. At frame 48 the deeper artery and vein stay distinct from the node.",
+        "economy": "The two closed display shells contain 2,350 triangles and use the same packed geometry for B-mode and overlays."
       },
       "disposition": "Adopt for the named 3D orientation task",
-      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
       "comparison": {
-        "label": "Modeled lymph node cortex exterior · matched surfaces",
-        "candidate": "asset-reviews/axilla-wave-3a/axillary-node-clay.webp",
-        "candidateLabel": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
+        "label": "Axillary node · matched surfaces",
+        "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-matched-clay.webp",
+        "candidateLabel": "The HRA capsule adds an irregular rim and a shallow depression on the hilar side.",
         "views": [
           {
-            "label": "Modeled lymph node cortex exterior · matched authored field cuts",
-            "candidate": "asset-reviews/axilla-wave-3a/axillary-node-cuts.webp",
-            "candidateLabel": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour."
+            "label": "Axillary node · long- and short-axis sections",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-matched-sections.webp",
+            "candidateLabel": "The modeled hilum remains bright within the darker cortex. The short-axis view separates the node and deeper vessels."
           },
           {
-            "label": "Modeled lymph node cortex exterior · saved reference scene and overlay",
+            "label": "Atlas lymph-node compartments",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-hra-source-witness.webp",
+            "candidateLabel": "The HRA capsule, paracortex and medulla inform shape and orientation. The bright fat envelope is modeled separately."
+          },
+          {
+            "label": "Axillary node · saved long-axis player view",
             "candidate": "asset-reviews/axilla-wave-3a/axilla-axillary_node-12.webp",
-            "candidateLabel": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum."
+            "candidateLabel": "The shallow view centers the central hilum and shows both sides of the enclosing cortex."
           }
         ]
       },
       "links": [
         {
-          "label": "Exact source and geometry checks",
+          "label": "Exact source, placement and geometry checks",
           "href": "asset-reviews/axilla-wave-3a/measurements.json"
         }
       ],
       "chapter": "axillary-node-long",
-      "chapterSha256": "39b8714d98b4b01955f0ffd2343375342b5cc191d8ea3d356ab7f367aa4acb59"
+      "chapterSha256": "df655ec36a47a935b34de183e6059e2b08f594517f59f237e0485892a46f5090"
     },
     {
       "source": "sweep",
       "case": "axilla",
       "part": "axillary_node",
       "occurrence": 1,
-      "revision": "anatomy:authored:axilla-ultrasound@r01:axillary-node",
-      "meshSha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "revision": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
+      "meshSha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
       "rubric": "docs/guides/asset-quality.md",
       "reviewer": "Independent campaign lead · agent review",
       "reviewedOn": "2026-11-28",
-      "task": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+      "task": "Trace the long axis of the adapted capsule and identify the separately modeled fatty hilum in the saved axillary view.",
+      "note": "HRA capsule adapted illustratively to the right axilla. Hilar fat and regional tissue brightness are modeled.",
       "scores": {
         "fidelity": 3,
         "form": 3,
-        "readability": 3,
+        "readability": 4,
         "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour.",
-        "form": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
-        "readability": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum.",
-        "economy": "The native port uses 1,600 triangles and 28,832 bytes. The previous scene used 3,968 triangles and 71,456 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+        "fidelity": "The atlas contour and shallow hilar depression remain discernible in the placed capsule. The fat envelope is modeled independently of the donor medulla.",
+        "form": "The shaped capsule has a tapered asymmetric profile and a shallow hilar depression that reads in the matched oblique view.",
+        "readability": "At frame 12 the bright center stays inside both cortex margins. At frame 48 the deeper artery and vein stay distinct from the node.",
+        "economy": "The two closed display shells contain 2,350 triangles and use the same packed geometry for B-mode and overlays."
       },
       "disposition": "Adopt for the named 3D orientation task",
-      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
       "comparison": {
-        "label": "Modeled lymph node cortex exterior · matched surfaces",
-        "candidate": "asset-reviews/axilla-wave-3a/axillary-node-clay.webp",
-        "candidateLabel": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
+        "label": "Axillary node · matched surfaces",
+        "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-matched-clay.webp",
+        "candidateLabel": "The HRA capsule adds an irregular rim and a shallow depression on the hilar side.",
         "views": [
           {
-            "label": "Modeled lymph node cortex exterior · matched authored field cuts",
-            "candidate": "asset-reviews/axilla-wave-3a/axillary-node-cuts.webp",
-            "candidateLabel": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour."
+            "label": "Axillary node · long- and short-axis sections",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-matched-sections.webp",
+            "candidateLabel": "The modeled hilum remains bright within the darker cortex. The short-axis view separates the node and deeper vessels."
           },
           {
-            "label": "Modeled lymph node cortex exterior · saved reference scene and overlay",
+            "label": "Atlas lymph-node compartments",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-hra-source-witness.webp",
+            "candidateLabel": "The HRA capsule, paracortex and medulla inform shape and orientation. The bright fat envelope is modeled separately."
+          },
+          {
+            "label": "Axillary node · saved long-axis player view",
             "candidate": "asset-reviews/axilla-wave-3a/axilla-axillary_node-12.webp",
-            "candidateLabel": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum."
+            "candidateLabel": "The shallow view centers the central hilum and shows both sides of the enclosing cortex."
           }
         ]
       },
       "links": [
         {
-          "label": "Exact source and geometry checks",
+          "label": "Exact source, placement and geometry checks",
           "href": "asset-reviews/axilla-wave-3a/measurements.json"
         }
       ]
@@ -107,58 +117,61 @@
       "case": "axilla",
       "part": "fatty_hilum",
       "occurrence": 1,
-      "revision": "anatomy:authored:axilla-ultrasound@r01:fatty-hilum",
-      "meshSha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+      "revision": "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
+      "meshSha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
       "rubric": "docs/guides/asset-quality.md",
       "reviewer": "Independent campaign lead · agent review",
       "reviewedOn": "2026-11-28",
-      "task": "With the enclosing cortex visible, the saved overlay highlights the fatty center along the node long axis.",
+      "task": "Locate the modeled bright fatty center inside the adapted node.",
+      "note": "HRA capsule adapted illustratively to the right axilla. Hilar fat and regional tissue brightness are modeled.",
       "scores": {
         "fidelity": 3,
         "form": 3,
-        "readability": 3,
+        "readability": 4,
         "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "The modeled fatty center retains its placement wholly within the cortex in both named planes.",
-        "form": "The long rounded interior maintains its two poles and the taper across the matched clay views.",
-        "readability": "With the enclosing cortex visible, the saved overlay highlights the fatty center along the node long axis.",
-        "economy": "The native port uses 1,600 triangles and 28,832 bytes. The previous scene used 3,968 triangles and 71,456 bytes. The 24-view turning test found a maximum departure of 0.35 px at 3 px/mm."
+        "fidelity": "The atlas contour and shallow hilar depression remain discernible in the placed capsule. The fat envelope is modeled independently of the donor medulla.",
+        "form": "The shaped capsule has a tapered asymmetric profile and a shallow hilar depression that reads in the matched oblique view.",
+        "readability": "At frame 12 the bright center stays inside both cortex margins. At frame 48 the deeper artery and vein stay distinct from the node.",
+        "economy": "The two closed display shells contain 2,350 triangles and use the same packed geometry for B-mode and overlays."
       },
       "disposition": "Adopt for the named 3D orientation task",
-      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
       "comparison": {
-        "label": "Modeled fatty hilum · matched surfaces",
-        "candidate": "asset-reviews/axilla-wave-3a/fatty-hilum-clay.webp",
-        "candidateLabel": "The long rounded interior maintains its two poles and the taper across the matched clay views.",
+        "label": "Axillary node · matched surfaces",
+        "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-matched-clay.webp",
+        "candidateLabel": "The HRA capsule adds an irregular rim and a shallow depression on the hilar side.",
         "views": [
           {
-            "label": "Modeled fatty hilum · matched authored field cuts",
-            "candidate": "asset-reviews/axilla-wave-3a/fatty-hilum-cuts.webp",
-            "candidateLabel": "The modeled fatty center retains its placement wholly within the cortex in both named planes."
+            "label": "Axillary node · long- and short-axis sections",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-matched-sections.webp",
+            "candidateLabel": "The modeled hilum remains bright within the darker cortex. The short-axis view separates the node and deeper vessels."
           },
           {
-            "label": "Modeled fatty hilum · saved reference scene and overlay",
-            "candidate": "asset-reviews/axilla-wave-3a/axilla-fatty_hilum-12.webp",
-            "candidateLabel": "With the enclosing cortex visible, the saved overlay highlights the fatty center along the node long axis."
+            "label": "Atlas lymph-node compartments",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-r02-hra-source-witness.webp",
+            "candidateLabel": "The HRA capsule, paracortex and medulla inform shape and orientation. The bright fat envelope is modeled separately."
+          },
+          {
+            "label": "Axillary node · saved long-axis player view",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-axillary_node-12.webp",
+            "candidateLabel": "The shallow view centers the central hilum and shows both sides of the enclosing cortex."
           }
         ]
       },
       "links": [
         {
-          "label": "Exact source and geometry checks",
+          "label": "Exact source, placement and geometry checks",
           "href": "asset-reviews/axilla-wave-3a/measurements.json"
         }
       ]
     }
   ],
   "evidenceSha256": {
-    "axillary-node-clay.webp": "dcd42a92d25593d608bca12b495e1bd0aad1284d16fe04956754b2fe2f187f99",
-    "axillary-node-cuts.webp": "2b0d78f410af6cd9297cbce3ed6e24f180f98aa67775dafb5a4080ec1c54773b",
-    "axilla-axillary_node-12.webp": "743302ec37f67c84a2570e93ad0b9108502e4e749f648b1efe1832f36002d456",
-    "fatty-hilum-clay.webp": "dcd42a92d25593d608bca12b495e1bd0aad1284d16fe04956754b2fe2f187f99",
-    "fatty-hilum-cuts.webp": "2b0d78f410af6cd9297cbce3ed6e24f180f98aa67775dafb5a4080ec1c54773b",
-    "axilla-fatty_hilum-12.webp": "743302ec37f67c84a2570e93ad0b9108502e4e749f648b1efe1832f36002d456"
+    "axilla-axillary_node-12.webp": "da66a4e585c9b3e07828fee9238c5b4f3b8f2ee2a9b8d54bbae1f9b990235ccc",
+    "axilla-r02-hra-source-witness.webp": "adc7132e053ab432c8f927948d8ff8eba7d739a02d3813db246edeea60c4509e",
+    "axilla-r02-matched-clay.webp": "ea7358744164cc8200d6b90c59f9d42b036fbb07722efcd1eef68486ef1bdb2d",
+    "axilla-r02-matched-sections.webp": "401c6fe7190fc4b64e058c922bf370bb78050afb18220f457f7281dcda219281"
   },
-  "measurementsSha256": "8f18a408e0dc9e140ff436bccf87af6da9e76b26bc08d0ed5f2bd048bafe0cd5"
+  "measurementsSha256": "79a9014bf10744da392a65233305c80d58392ee64772b0ce41008f86fa00053a"
 }

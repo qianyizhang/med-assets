@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "case": "hra-right-axilla-teaching",
+  "millimetresPerUnit": 1.5,
+  "lymphNode": {
+    "assetId": "anatomy:hra:lymph-node",
+    "record": "models/lymph_node/asset.record.json",
+    "path": "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb",
+    "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
+    "bytes": 7413900,
+    "license": "CC-BY-4.0",
+    "capsule": "Yao_capsule_of_lymph_node",
+    "paracortex": "Yao_paracortex",
+    "medulla": "Yao_medulla_of_lymph_node",
+    "hilarGuide": "The source-named efferent vessel identifies the +Y side of the capsule. Only the side and the adjacent indentation guide placement."
+  },
+  "skin": {
+    "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+    "doi": "10.48539/HBM466.LKPQ.876",
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78"
+  },
+  "sourceScripts": [
+    {
+      "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
+      "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_compression.py",
+      "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/build_abdomen.py",
+      "sha256": "e6516e3bbc258383e5b28468d54f2e61aae2a3c9c0583d4cd116b0e13aec17fe"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/fit_abdomen.py",
+      "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/display_body.py",
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+    }
+  ],
+  "placement": {
+    "longAxisSource": [
+      0.92588319,
+      -0.11916122,
+      0.35852605
+    ],
+    "hilarDirectionSource": [
+      0,
+      1,
+      0
+    ],
+    "spanMm": [
+      18.8,
+      8.8,
+      9.0
+    ],
+    "anchor": "center of the original study target in the right anterior fold, 16 mm inward from the unseated contact",
+    "orientation": "source principal long axis into the saved long-axis view, source efferent face toward the beam, orthogonal cross-axis"
+  },
+  "acousticEnvelope": {
+    "apertureLoopVertexCounts": [
+      9,
+      16,
+      23
+    ],
+    "samplePitchMm": 0.16,
+    "smoothingGridSigma": 0.7,
+    "derivation": "three local fan closures followed by low-width signed-distance fairing for a closed teaching envelope"
+  },
+  "modeledHilum": {
+    "axisScale": [
+      0.76,
+      0.65,
+      0.65
+    ],
+    "offsetMm": [
+      -0.1,
+      0,
+      0.35
+    ],
+    "derivation": "nested regional echo volume derived by a contracted capsule silhouette and a deepward placement toward the efferent side",
+    "limit": "The HRA model does not segment axillary fatty hilum. Paracortex and medulla are donor witnesses and are distinct from this modeled echo volume."
+  },
+  "ports": {
+    "axillary-node": {
+      "triangles": 1600
+    },
+    "fatty-hilum": {
+      "triangles": 750
+    }
+  },
+  "protectedFrames": [
+    12,
+    48
+  ]
+}

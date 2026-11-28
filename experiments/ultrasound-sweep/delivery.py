@@ -50,15 +50,20 @@ def read_poses(path):
     return frames
 
 
-def validate_mesh(raw, path):
+def decode_mesh(raw, path):
+    """Read the validated vertices and faces in their packed scene coordinates."""
     if len(raw) >= 8:
         vertices, faces = struct.unpack_from('<2I', raw)
         if vertices and faces and len(raw) == 8 + 12 * (vertices + faces):
             positions = np.frombuffer(raw, '<f4', count=3 * vertices, offset=8)
             triangles = np.frombuffer(raw, '<u4', count=3 * faces, offset=8 + 12 * vertices)
             if np.isfinite(positions).all() and triangles.max() < vertices:
-                return
+                return positions.reshape(-1, 3), triangles.reshape(-1, 3)
     raise ValueError(f'Invalid packed mesh: {path}')
+
+
+def validate_mesh(raw, path):
+    decode_mesh(raw, path)
 
 
 def validate_image(path, sweep_frame=False):

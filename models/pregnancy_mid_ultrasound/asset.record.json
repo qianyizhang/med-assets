@@ -37,6 +37,34 @@
         "Modeled teaching anatomy for static exterior orientation and landmark placement.",
         "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
       ]
+    },
+    {
+      "sourceId": "anatomy:s1233:heart-body-shell",
+      "title": "Adult rest shell from anatomy:s1233:heart-body-shell@texture-pack-r02:teaching",
+      "sourceType": "retained atlas teaching export",
+      "subject": "Workshop s1233 frame",
+      "license": "Jakob Wasserthal and TotalSegmentator contributors, University Hospital Basel. TotalSegmentator v2.0.1, CC BY 4.0. Retain the Apache-2.0 label-source notice.",
+      "path": "models/heart/exports/texture-pack-r02/heart.glb",
+      "sha256": "3e98b4c78ecc561d8ba1a80135ece91f23cabdd68837b2db4a8c23f6cd3c33f3",
+      "bytes": 1638296,
+      "evidence": [
+        {
+          "path": "models/heart/asset.record.json",
+          "sha256": "6b6c4a114c2f45be86a9bf15decef7d8c9666ee5136cdf031c447e6f31fcf613"
+        },
+        {
+          "path": "models/heart/exports/texture-pack-r02/README.md",
+          "sha256": "9accb78e3e449a53a9b6affbbb0f07ab74288f31419eaeb46e4938d56763267b"
+        },
+        {
+          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+        }
+      ],
+      "limitations": [
+        "Adult CT segmentation shell with an irregular superior extent. The anatomical adaptation uses the rest surface only.",
+        "The scaled and reshaped shell is an illustrative outer contour in a separate modeled fetal stage."
+      ]
     }
   ],
   "parts": [
@@ -169,6 +197,50 @@
         }
       ],
       "qualifications": []
+    },
+    {
+      "revisionId": "r02",
+      "status": "provisional",
+      "recipe": "rebuild_heart.py",
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/README.md"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "anatomy:s1233:heart-body-shell"
+      ],
+      "partIds": [
+        "heart"
+      ],
+      "exports": [
+        {
+          "id": "heart",
+          "path": "models/pregnancy_mid_ultrasound/exports/r02/heart.mesh",
+          "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+          "bytes": 63032,
+          "format": "mesh",
+          "triangles": 3500,
+          "partIds": [
+            "heart"
+          ]
+        }
+      ],
+      "qualifications": [],
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/heart-fit.json",
+        "sha256": "098eb39a10a4c2b265749a8745b394f6fbeeeff59db67f371a42664ca514c1cf",
+        "bytes": 18254
+      }
     }
   ],
   "artifacts": [],
@@ -202,6 +274,11 @@
       "path": "models/pregnancy_mid_ultrasound/exports/r01/femur.mesh",
       "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
       "bytes": 54056
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r02/heart.mesh",
+      "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+      "bytes": 63032
     }
   ],
   "uses": [],

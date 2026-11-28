@@ -75,12 +75,12 @@
       "part": "heart",
       "frame": 8,
       "workedFrame": 8,
-      "observation": "Locate the outer heart silhouette within the chest at the reference plane. Chamber relationships remain in the worked exercise.",
+      "observation": "Locate the scaled adult cardiac exterior within the modeled fetal chest. The worked exercise teaches the schematic four-chamber relationships.",
       "poseSha256": "70896aa60fe69f2588078a3d054b79f58d0d2e69a61b117e0ede5f296930d35b",
       "requirements": [
         {
           "id": "part:heart",
-          "description": "Locate the outer heart silhouette within the chest at the reference plane. Chamber relationships remain in the worked exercise.",
+          "description": "Locate the scaled adult cardiac exterior within the modeled fetal chest. The worked exercise teaches the schematic four-chamber relationships.",
           "status": "provisional",
           "subject": "authored-pregnancy-20-weeks"
         }
@@ -88,11 +88,11 @@
       "pins": [
         {
           "asset": "anatomy:authored:pregnancy-mid",
-          "revision": "r01",
+          "revision": "r02",
           "export": "heart",
           "registration": "native",
           "requirement": "part:heart",
-          "sha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13"
+          "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29"
         }
       ]
     },
@@ -189,6 +189,38 @@
           "registration": "native",
           "requirement": "part:fetus",
           "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-late-normal:late-placenta",
+      "title": "Anterior placenta · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-late-normal",
+      "chapter": "late-placenta",
+      "sweep": "pregnancy-late-presentation",
+      "presentation": "companion",
+      "part": "placenta",
+      "frame": 30,
+      "workedFrame": 8,
+      "observation": "Identify the anterior uterine attachment and the lobulated maternal surface in this modeled placement of an HRA full-term disc.",
+      "poseSha256": "00535c2c19ff4d50fe7f69581fdfb4ec3a63a15dcb39029053a7818320069bd4",
+      "requirements": [
+        {
+          "id": "part:placenta",
+          "description": "Identify the anterior uterine attachment and the lobulated maternal surface in this modeled placement of an HRA full-term disc.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-32-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r04",
+          "export": "placenta",
+          "registration": "native",
+          "requirement": "part:placenta",
+          "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5"
         }
       ]
     },

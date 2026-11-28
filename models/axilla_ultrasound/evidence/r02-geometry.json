@@ -1,0 +1,304 @@
+{
+  "placement": {
+    "sourceBasisRows": [
+      [
+        0.9258831870348282,
+        -0.11916121961838222,
+        0.35852604885180833
+      ],
+      [
+        0.36109890800954264,
+        6.938893903907228e-18,
+        -0.9325275216497989
+      ],
+      [
+        0.11112111680749737,
+        0.9928749184761693,
+        0.043028986281283106
+      ]
+    ],
+    "sourceRotatedBoundsCenterMm": [
+      -14.384445571117624,
+      -66.81362596382647,
+      329.0226164029306
+    ],
+    "scaleByLocalAxis": [
+      0.9881753907774715,
+      0.7698971389858555,
+      1.1561487241724107
+    ],
+    "sceneBasisColumnsRas": [
+      [
+        -0.6621742159576717,
+        -0.5224292500679221,
+        -0.5372085129577819
+      ],
+      [
+        0.41289130790485307,
+        0.34388647032190905,
+        -0.8433640159422018
+      ],
+      [
+        0.6253367697308888,
+        -0.7802626315562006,
+        -0.012006257515565347
+      ]
+    ],
+    "sceneAnchorRasMm": [
+      156.40466379267548,
+      -41.40515715176008,
+      524.807899879751
+    ],
+    "sceneAnchorCase": "hra-right-axilla-teaching"
+  },
+  "ports": {
+    "axillary-node": {
+      "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+      "bytes": 28832,
+      "triangles": 1600,
+      "doubleCleanReplay": true,
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 744.498605035374,
+        "intersectingNonincidentPairs": 0,
+        "disconnectedVertexLinks": 0
+      },
+      "closedTeachingReferenceDistance": {
+        "referenceToExport": {
+          "p95Mm": 0.019431497130435398,
+          "maxMm": 0.05508471019389111,
+          "worstRasMm": [
+            149.8979506943038,
+            -38.29353778029051,
+            530.7409545578424
+          ]
+        },
+        "exportToReference": {
+          "p95Mm": 0.023086601907778104,
+          "maxMm": 0.049597969184692614,
+          "worstRasMm": [
+            150.02460479736328,
+            -38.29004430770874,
+            530.7204437255859
+          ]
+        }
+      },
+      "placedHraSourceDistance": {
+        "referenceToExport": {
+          "p95Mm": 0.0264041527107255,
+          "maxMm": 0.0729649395455635,
+          "worstRasMm": [
+            149.98147408371597,
+            -38.243725688566045,
+            530.7674176132974
+          ]
+        },
+        "exportToReference": {
+          "p95Mm": 0.029488255950993598,
+          "maxMm": 0.3209992801383275,
+          "worstRasMm": [
+            159.06267929077148,
+            -38.06952953338623,
+            525.8945159912109
+          ]
+        }
+      }
+    },
+    "fatty-hilum": {
+      "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+      "bytes": 13532,
+      "triangles": 750,
+      "doubleCleanReplay": true,
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 238.27819549793398,
+        "intersectingNonincidentPairs": 0,
+        "disconnectedVertexLinks": 0
+      },
+      "closedTeachingReferenceDistance": {
+        "referenceToExport": {
+          "p95Mm": 0.026846198218223052,
+          "maxMm": 0.11233000766656683,
+          "worstRasMm": [
+            151.70005296964806,
+            -40.47486439150175,
+            529.3750975302335
+          ]
+        },
+        "exportToReference": {
+          "p95Mm": 0.032042939099912696,
+          "maxMm": 0.12671504839467818,
+          "worstRasMm": [
+            151.80782318115234,
+            -40.4386510848999,
+            529.2953109741211
+          ]
+        }
+      }
+    }
+  },
+  "enclosure": {
+    "intersectingNonincidentPairs": 0,
+    "hilumInteriorWinding": 1.0
+  },
+  "acquisition": {
+    "framesChecked": 49,
+    "matchedRasterPorts": {
+      "axillary_node": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+      "fatty_hilum": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967"
+    },
+    "unchangedPoseBytes": true,
+    "unchangedRegionalContextMeshes": 4,
+    "changedScanFrames": 49,
+    "changedOverlayFrames": 49,
+    "savedFrames": {
+      "12": {
+        "outerSpanMm": [
+          18.64,
+          7.39
+        ],
+        "nodeAnteriorPosteriorDepthMm": [
+          10.7,
+          18.14
+        ],
+        "vesselPixels": [
+          0,
+          0
+        ],
+        "centralSuperficialCortexMm": 1.71,
+        "centralDeepCortexMm": 0.59,
+        "vesselCentersLateralDepthMm": {
+          "axillary_vein": null,
+          "axillary_artery": null
+        },
+        "medianHilumCortexGrayDifference": 72.0,
+        "imagingDepthMm": 21.5,
+        "samplePitchMm": 0.06584362,
+        "axillary_muscle": {
+          "largestSectionPixels": 0,
+          "imageBounds": null,
+          "meanGray": null
+        },
+        "axillary_artery": {
+          "largestSectionPixels": 0,
+          "imageBounds": null,
+          "meanGray": null
+        },
+        "axillary_vein": {
+          "largestSectionPixels": 0,
+          "imageBounds": null,
+          "meanGray": null
+        },
+        "axillary_node": {
+          "largestSectionPixels": 12663,
+          "imageBounds": [
+            109,
+            169,
+            392,
+            282
+          ],
+          "meanGray": 25.3
+        },
+        "fatty_hilum": {
+          "largestSectionPixels": 12257,
+          "imageBounds": [
+            141,
+            195,
+            356,
+            268
+          ],
+          "meanGray": 97.5
+        }
+      },
+      "48": {
+        "outerSpanMm": [
+          8.65,
+          7.87
+        ],
+        "nodeAnteriorPosteriorDepthMm": [
+          11.45,
+          19.18
+        ],
+        "vesselPixels": [
+          1733,
+          1555
+        ],
+        "centralSuperficialCortexMm": 1.75,
+        "centralDeepCortexMm": 0.58,
+        "vesselCentersLateralDepthMm": {
+          "axillary_vein": [
+            -3.38,
+            25.23
+          ],
+          "axillary_artery": [
+            3.4,
+            30.96
+          ]
+        },
+        "medianHilumCortexGrayDifference": 72.0,
+        "imagingDepthMm": 49.0,
+        "samplePitchMm": 0.14583333,
+        "axillary_muscle": {
+          "largestSectionPixels": 11000,
+          "imageBounds": [
+            216,
+            234,
+            359,
+            329
+          ],
+          "meanGray": 34.4
+        },
+        "axillary_artery": {
+          "largestSectionPixels": 1555,
+          "imageBounds": [
+            248,
+            199,
+            297,
+            238
+          ],
+          "meanGray": 10.3
+        },
+        "axillary_vein": {
+          "largestSectionPixels": 1733,
+          "imageBounds": [
+            196,
+            162,
+            257,
+            197
+          ],
+          "meanGray": 11.0
+        },
+        "axillary_node": {
+          "largestSectionPixels": 1428,
+          "imageBounds": [
+            221,
+            85,
+            278,
+            138
+          ],
+          "meanGray": 31.7
+        },
+        "fatty_hilum": {
+          "largestSectionPixels": 1054,
+          "imageBounds": [
+            231,
+            97,
+            268,
+            131
+          ],
+          "meanGray": 101.8
+        }
+      }
+    }
+  }
+}

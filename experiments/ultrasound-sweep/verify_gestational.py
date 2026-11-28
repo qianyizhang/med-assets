@@ -8,6 +8,7 @@ import numpy as np
 
 from build_gestational import Gestation, delivery_files, read_tracks, sample_section
 from delivery import read_poses, verify_inventory
+from scene_assets import acquisition_meshes, scene_assets
 from verify_pregnancy import verify_rasters
 
 
@@ -17,7 +18,10 @@ def verify(sweeps):
         verify_inventory(root, delivery_files(track))
         poses = read_poses(root / 'sweep.js')
         receipt = json.loads((root / 'verification.json').read_text())
-        sampler = partial(sample_section, Gestation(track['pregnancyStage']), track)
+        raster_meshes = {}
+        if track.get('rasterSceneAssets'):
+            raster_meshes = acquisition_meshes(track, scene_assets(track, root / 'scenes'))
+        sampler = partial(sample_section, Gestation(track['pregnancyStage']), track, raster_meshes=raster_meshes)
         windows = {window['frame']: window for window in track['windows']}
         for stop in track['stops']:
             frame = stop['frame']

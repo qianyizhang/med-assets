@@ -455,12 +455,12 @@
       "part": "axillary_node",
       "frame": 12,
       "workedFrame": 12,
-      "observation": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+      "observation": "Follow the adapted HRA capsule along its long axis and locate the modeled fatty hilum under the axillary probe.",
       "poseSha256": "f8dae986ba0a6f37b6d485c993fa2cc9a08a69b41e040bdea7677fb235f2482f",
       "requirements": [
         {
           "id": "part:axillary_node",
-          "description": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+          "description": "Follow the adapted HRA capsule along its long axis and locate the modeled fatty hilum under the axillary probe.",
           "status": "provisional",
           "subject": "hra-right-axilla-teaching"
         }
@@ -468,11 +468,11 @@
       "pins": [
         {
           "asset": "anatomy:authored:axilla-ultrasound",
-          "revision": "r01",
+          "revision": "r02",
           "export": "axillary-node",
           "registration": "native",
           "requirement": "part:axillary_node",
-          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705"
+          "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b"
         }
       ]
     }
