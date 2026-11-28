@@ -33,7 +33,7 @@ Follow the [asset release policy](../WORKFLOW.md#asset-releases) for versioning 
 
 When the package, recommendation or route changes, [refresh the candidate Library admission](../../sites/anatomy-gallery/README.md#candidate-library-admission). The compiler checks each maintained export against its native owner and the teaching register. AssetKit can then trace an export to each Library route where learners can find it.
 
-Assembly binds each revision’s downloads, attribution, evidence and per-export assessments. A multi-file Library link uses the file digest to open its assessment, with the export path as a second identifier when two filenames share the same bytes.
+Assembly binds each revision’s downloads, attribution, evidence and per-export assessments. The ultrasound candidate adds package-owned packed meshes from the [assembled sweep catalog](../../experiments/ultrasound-sweep/gallery-discovery/README.md). Each exact export links to the standalone sweeps that load it. A multi-file Library link uses the file digest to open its assessment, with the export path as a second identifier when two filenames share the same bytes.
 
 ## Review coverage
 

@@ -27,6 +27,8 @@ class RetentionTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         for text in ('models/liver_s1233/exports/r02/liver.mesh\n'
+                     '  AssetKit 3D dependency · gallery:candidate:library/anatomy-s1233-liver-window/r02 '
+                     '(sites/anatomy-gallery/library-admission.json)\n'
                      '  AssetKit 3D dependency · ultrasound:case:abdomen-survey:abd-liver '
                      '(experiments/ultrasound-sweep/cases/organs/consumer.json)\n'
                      '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:liver '

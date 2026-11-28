@@ -84,7 +84,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   });
   const tracked = baselineGeometry();
   const { records, indexed, counts } = indexedRoutes(tracked, rows);
-  const page = await browser.newPage();
+  let page = await browser.newPage();
   const go = (route) => page.goto(base + '/#/' + route);
   const heading = (name) => page.getByRole('heading', { name, level: 1, exact: true });
   const searchBox = page.getByRole('searchbox', { name: 'Search assets' });
@@ -113,6 +113,11 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       await page.locator('nav[aria-label="Asset revision"] a[aria-current="page"][href="#/' + route + '"]').waitFor();
     } else {
       await page.locator('a[href="' + assetUrl(first) + '"]').first().waitFor();
+    }
+    if (record.sweepAsset) {
+      const link = page.getByRole('link', { name: 'Download exact packed mesh' });
+      assert.equal(await link.getAttribute('href'), first.url);
+      continue; // The ultrasound case exercises every selected port, download and use.
     }
     const exportLinks = await page.locator('a[href^="/assets/"]').evaluateAll((elements) => elements.map((link) => link.getAttribute('href')));
     assert.deepEqual(new Set(exportLinks.filter(isGeometry)),
@@ -222,7 +227,14 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   await showAll();
   assert.equal(await page.getByText('Partially rated', { exact: true }).count(), partialCount);
 
-  for (const assessment of [...review.assessments, ...(review.campaign ?? [])]) {
+  const assessments = [...review.assessments, ...(review.campaign ?? [])];
+  for (const [index, assessment] of assessments.entries()) {
+    // These evidence checks are independent. Release decoded images and WebGL
+    // contexts between batches instead of retaining the entire Library in one tab.
+    if (index % 16 === 0) {
+      await page.context().close();
+      page = await browser.newPage();
+    }
     const { date, evaluator, rubric } = assessment;
     assert.equal(digest(git('cat-file', 'blob', rubric.revision + ':' + rubric.path)), rubric.sha256);
     const expected = indexed.get(assessment.export.path);
@@ -266,6 +278,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
         const response = await page.request.get(base + source.url);
         assert.equal(response.status(), 200, source.path);
         assert.equal(digest(await response.body()), source.sha256, source.path);
+        await response.dispose();
       } else if (source.url.includes('github.com/qianyizhang/med-assets/blob/')) {
         const [, revision, sourcePath] = new URL(source.url).pathname.split('/blob/')[1].match(/^([^/]+)\/(.+)$/);
         git('cat-file', '-e', revision + ':' + decodeURIComponent(sourcePath));
@@ -276,7 +289,9 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       assert.equal(await anchor.isVisible(), true);
       const href = await anchor.getAttribute('href');
       assert.equal(href, view.url, view.path);
-      await exactResponse(await page.request.get(base + href), view);
+      const response = await page.request.get(base + href);
+      await exactResponse(response, view);
+      await response.dispose();
       const dimensions = await page.evaluate(async (url) => {
         const image = new Image();
         image.src = url;

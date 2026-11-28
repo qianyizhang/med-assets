@@ -4,11 +4,12 @@ import localDelivery from '../assets/local-delivery.json';
 import pose from './teaching-inputs/ultrasound-abdomen.json';
 import locator from './teaching-inputs/ultrasound-body-locator.svg';
 import { assetUrl, byPath } from './catalog.js';
+import { SweepCollection } from './UltrasoundDiscovery.jsx';
 import { Evidence } from './Evidence.jsx';
 import { Heading, Link, Missing } from './GalleryUI.jsx';
 import {
   abdomenTour, abdomenPartPath, abdomenParts, abdomenStopPath,
-  otherTopics, ultrasoundAssets, ultrasoundCollection, ultrasoundDevelopment,
+  ultrasoundAssets, ultrasoundCollection, ultrasoundDevelopment,
 } from './ultrasound-data.js';
 
 const local = assetsByPath(localDelivery);
@@ -68,21 +69,18 @@ export function UltrasoundCollection() {
     <>
       <Link to="use-cases">← Use Cases</Link>
       <Heading title="Ultrasound Anatomy">
-        Connect the probe position to the anatomy in a synthetic ultrasound view.
+        Choose a named view to follow the probe, inspect its modeled section and trace the anatomy to an exact export.
       </Heading>
       <section className="ga-collection-link">
-        <h2>Abdomen</h2>
-        <p>Find the gallbladder along the liver edge in the first tour.</p>
+        <h2>Gallbladder exercise</h2>
+        <p>Identify the gallbladder along the liver edge in the original fixed view.</p>
         <div className="ga-related">
           <Link to={abdomenStopPath(defaultStop)}>Open Abdomen tour →</Link>
           <Link to={ultrasoundAssets}>Inspect tour assets →</Link>
           <Link to={ultrasoundDevelopment}>Development →</Link>
         </div>
       </section>
-      <section className="ga-collection-link" aria-label="Planned tours">
-        <h2>Planned tours</h2>
-        <ul>{otherTopics.map(([topic, task]) => <li key={topic}><strong>{topic}</strong> · {task}</li>)}</ul>
-      </section>
+      <SweepCollection />
     </>
   );
 }

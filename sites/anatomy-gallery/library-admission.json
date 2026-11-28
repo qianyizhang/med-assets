@@ -1595,6 +1595,40 @@
         "record": "models/aorta/asset.record.json"
       }
     },
+    "models/aorta/exports/ultrasound-r01/aorta-abdomen.mesh": {
+      "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+      "bytes": 104252,
+      "readers": [
+        {
+          "family": "aorta",
+          "route": "library/aorta/ultrasound-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:aorta",
+        "revision": "ultrasound-r01",
+        "export": "aorta-abdomen",
+        "record": "models/aorta/asset.record.json"
+      }
+    },
+    "models/aorta/exports/ultrasound-r01/aorta-screening.mesh": {
+      "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+      "bytes": 89852,
+      "readers": [
+        {
+          "family": "aorta",
+          "route": "library/aorta/ultrasound-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:aorta",
+        "revision": "ultrasound-r01",
+        "export": "aorta-screening",
+        "record": "models/aorta/asset.record.json"
+      }
+    },
     "models/aortic_tree_z/exports/r02/aortic_tree_z_source_frame.glb": {
       "sha256": "d4b3dbd2d09fd76795f47bb96844acdeba5f1b4f48dd630f2a294f33816deaeb",
       "bytes": 881168,
@@ -1631,6 +1665,40 @@
         "revision": "teaching-economy-r01",
         "export": "teaching",
         "record": "models/aortic_tree_z/asset.record.json"
+      }
+    },
+    "models/axilla_ultrasound/exports/r02/axillary-node.mesh": {
+      "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+      "bytes": 28832,
+      "readers": [
+        {
+          "family": "anatomy-authored-axilla-ultrasound",
+          "route": "library/anatomy-authored-axilla-ultrasound/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:axilla-ultrasound",
+        "revision": "r02",
+        "export": "axillary-node",
+        "record": "models/axilla_ultrasound/asset.record.json"
+      }
+    },
+    "models/axilla_ultrasound/exports/r02/fatty-hilum.mesh": {
+      "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+      "bytes": 13532,
+      "readers": [
+        {
+          "family": "anatomy-authored-axilla-ultrasound",
+          "route": "library/anatomy-authored-axilla-ultrasound/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:axilla-ultrasound",
+        "revision": "r02",
+        "export": "fatty-hilum",
+        "record": "models/axilla_ultrasound/asset.record.json"
       }
     },
     "models/bladder/exports/hra-female-context-r03/bladder_hra_female_context_r03.glb": {
@@ -1850,6 +1918,40 @@
         "record": "models/brain/asset.record.json"
       }
     },
+    "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh": {
+      "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "bytes": 93632,
+      "readers": [
+        {
+          "family": "anatomy-authored-breast-ultrasound",
+          "route": "library/anatomy-authored-breast-ultrasound/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "r01",
+        "export": "fibroglandular-zone",
+        "record": "models/breast_ultrasound/asset.record.json"
+      }
+    },
+    "models/breast_ultrasound/exports/r02/nipple.mesh": {
+      "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "bytes": 144056,
+      "readers": [
+        {
+          "family": "anatomy-authored-breast-ultrasound",
+          "route": "library/anatomy-authored-breast-ultrasound/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "r02",
+        "export": "nipple",
+        "record": "models/breast_ultrasound/asset.record.json"
+      }
+    },
     "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb": {
       "sha256": "905865c4382fb109d14fca74c8ffe809e190f44e9d3086144c3d1d7c3be53964",
       "bytes": 37499672,
@@ -2003,6 +2105,74 @@
         "kind": "historical",
         "evidence": "models/bronchial_tree/recipes/metadata/approved-patch.json",
         "reason": "Earlier Workshop mesh remains an independent historical export."
+      }
+    },
+    "models/carotid_left_s1127/exports/r01/carotid.mesh": {
+      "sha256": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
+      "bytes": 34232,
+      "readers": [
+        {
+          "family": "anatomy-s1127-carotid-left",
+          "route": "library/anatomy-s1127-carotid-left/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:carotid-left",
+        "revision": "r01",
+        "export": "carotid",
+        "record": "models/carotid_left_s1127/asset.record.json"
+      }
+    },
+    "models/carotid_left_s1127/exports/r01/neck.mesh": {
+      "sha256": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
+      "bytes": 29732,
+      "readers": [
+        {
+          "family": "anatomy-s1127-carotid-left",
+          "route": "library/anatomy-s1127-carotid-left/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:carotid-left",
+        "revision": "r01",
+        "export": "neck",
+        "record": "models/carotid_left_s1127/asset.record.json"
+      }
+    },
+    "models/carotid_right_s1127/exports/r01/carotid.mesh": {
+      "sha256": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
+      "bytes": 34232,
+      "readers": [
+        {
+          "family": "anatomy-s1127-carotid-right",
+          "route": "library/anatomy-s1127-carotid-right/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:carotid-right",
+        "revision": "r01",
+        "export": "carotid",
+        "record": "models/carotid_right_s1127/asset.record.json"
+      }
+    },
+    "models/carotid_right_s1127/exports/r01/neck.mesh": {
+      "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+      "bytes": 29732,
+      "readers": [
+        {
+          "family": "anatomy-s1127-carotid-right",
+          "route": "library/anatomy-s1127-carotid-right/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:carotid-right",
+        "revision": "r01",
+        "export": "neck",
+        "record": "models/carotid_right_s1127/asset.record.json"
       }
     },
     "models/dental-root-support/v3/molar-support-v3.glb": {
@@ -2273,6 +2443,23 @@
         "record": "models/gallbladder/asset.record.json"
       }
     },
+    "models/gallbladder_s1233/exports/r01/gallbladder.mesh": {
+      "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "bytes": 34952,
+      "readers": [
+        {
+          "family": "anatomy-s1233-gallbladder",
+          "route": "library/anatomy-s1233-gallbladder/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:gallbladder",
+        "revision": "r01",
+        "export": "gallbladder",
+        "record": "models/gallbladder_s1233/asset.record.json"
+      }
+    },
     "models/heart/exports/metadata-cleanup-r01/heart.glb": {
       "sha256": "50c86dcab55701ca1418e16cd269ded70027663d58d02270ec6df0c8afd488fb",
       "bytes": 2037228,
@@ -2331,6 +2518,23 @@
         "revision": "source-candidate-01",
         "export": "teaching",
         "record": "models/hypothalamus/asset.record.json"
+      }
+    },
+    "models/ivc_s1233/exports/r01/abdominal.mesh": {
+      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "bytes": 108032,
+      "readers": [
+        {
+          "family": "anatomy-s1233-ivc",
+          "route": "library/anatomy-s1233-ivc/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:ivc",
+        "revision": "r01",
+        "export": "abdominal",
+        "record": "models/ivc_s1233/asset.record.json"
       }
     },
     "models/joints/exports/z-elbow-r01/elbow_z_native.glb": {
@@ -2512,6 +2716,23 @@
         "record": "models/kidney_left/asset.record.json"
       }
     },
+    "models/kidney_left_s1233/exports/r01/kidney-left.mesh": {
+      "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+      "bytes": 86432,
+      "readers": [
+        {
+          "family": "anatomy-s1233-kidney-left",
+          "route": "library/anatomy-s1233-kidney-left/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:kidney-left",
+        "revision": "r01",
+        "export": "kidney-left",
+        "record": "models/kidney_left_s1233/asset.record.json"
+      }
+    },
     "models/kidney_right/exports/hra-female-v1.3-r02/kidney_right.glb": {
       "sha256": "977d0a283de7071a2e8aaeb8900c5a6dc8d0ba770eb458e996dc66cc249c0b56",
       "bytes": 1403576,
@@ -2569,6 +2790,23 @@
         "revision": "teaching-economy-r01",
         "export": "reference",
         "record": "models/kidney_right/asset.record.json"
+      }
+    },
+    "models/kidney_right_s1233/exports/r01/kidney-right.mesh": {
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "readers": [
+        {
+          "family": "anatomy-s1233-kidney-right",
+          "route": "library/anatomy-s1233-kidney-right/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:kidney-right",
+        "revision": "r01",
+        "export": "kidney-right",
+        "record": "models/kidney_right_s1233/asset.record.json"
       }
     },
     "models/large-intestine/exports/source-candidate-v4/large-intestine.glb": {
@@ -2666,6 +2904,23 @@
         "revision": "r02",
         "export": "teaching-economy",
         "record": "models/liver/asset.record.json"
+      }
+    },
+    "models/liver_s1233/exports/r02/liver.mesh": {
+      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "bytes": 216032,
+      "readers": [
+        {
+          "family": "anatomy-s1233-liver-window",
+          "route": "library/anatomy-s1233-liver-window/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:liver-window",
+        "revision": "r02",
+        "export": "liver",
+        "record": "models/liver_s1233/asset.record.json"
       }
     },
     "models/lung_left/exports/metadata-cleanup-r01/lung_left.glb": {
@@ -3036,6 +3291,23 @@
         "reason": "Earlier TotalSegmentator metadata-cleanup study. The maintained HRA gross locator and donor context are separate editions."
       }
     },
+    "models/pancreas_s1233/exports/r02/pancreas.mesh": {
+      "sha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+      "bytes": 104432,
+      "readers": [
+        {
+          "family": "anatomy-s1233-pancreas",
+          "route": "library/anatomy-s1233-pancreas/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:pancreas",
+        "revision": "r02",
+        "export": "pancreas",
+        "record": "models/pancreas_s1233/asset.record.json"
+      }
+    },
     "models/parathyroids/exports/z-localization-r01/parathyroids_native.glb": {
       "sha256": "b6fbbabfa7efd12b8c377f5bc56193bd81776daab999a8c1ac8286f693b85b45",
       "bytes": 11544,
@@ -3322,6 +3594,363 @@
         "revision": "teaching-economy-r01",
         "export": "teaching",
         "record": "models/placenta/asset.record.json"
+      }
+    },
+    "models/portal_vein_s1233/exports/r02/portal_vein_and_splenic_vein.mesh": {
+      "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+      "bytes": 108008,
+      "readers": [
+        {
+          "family": "anatomy-s1233-portal-splenic-vein",
+          "route": "library/anatomy-s1233-portal-splenic-vein/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:portal-splenic-vein",
+        "revision": "r02",
+        "export": "portal-splenic-vein",
+        "record": "models/portal_vein_s1233/asset.record.json"
+      }
+    },
+    "models/pregnancy_early_ultrasound/exports/r01/amnion.mesh": {
+      "sha256": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754",
+      "bytes": 75656,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-early",
+          "route": "library/anatomy-authored-pregnancy-early/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "r01",
+        "export": "amnion",
+        "record": "models/pregnancy_early_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_early_ultrasound/exports/r01/embryo.mesh": {
+      "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "bytes": 54032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-early",
+          "route": "library/anatomy-authored-pregnancy-early/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "r01",
+        "export": "embryo",
+        "record": "models/pregnancy_early_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_early_ultrasound/exports/r01/gestational-sac.mesh": {
+      "sha256": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
+      "bytes": 54032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-early",
+          "route": "library/anatomy-authored-pregnancy-early/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "r01",
+        "export": "gestational-sac",
+        "record": "models/pregnancy_early_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_early_ultrasound/exports/r01/uterus.mesh": {
+      "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "bytes": 126056,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-early",
+          "route": "library/anatomy-authored-pregnancy-early/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "r01",
+        "export": "uterus",
+        "record": "models/pregnancy_early_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_early_ultrasound/exports/r01/yolk-sac.mesh": {
+      "sha256": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
+      "bytes": 32456,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-early",
+          "route": "library/anatomy-authored-pregnancy-early/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "r01",
+        "export": "yolk-sac",
+        "record": "models/pregnancy_early_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh": {
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-first",
+          "route": "library/anatomy-authored-pregnancy-first/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "r01",
+        "export": "amniotic-fluid",
+        "record": "models/pregnancy_first_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh": {
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-first",
+          "route": "library/anatomy-authored-pregnancy-first/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "r01",
+        "export": "fetus",
+        "record": "models/pregnancy_first_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/placenta.mesh": {
+      "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "bytes": 135032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-first",
+          "route": "library/anatomy-authored-pregnancy-first/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "r01",
+        "export": "placenta",
+        "record": "models/pregnancy_first_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/uterus.mesh": {
+      "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "bytes": 144056,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-first",
+          "route": "library/anatomy-authored-pregnancy-first/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "r01",
+        "export": "uterus",
+        "record": "models/pregnancy_first_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_late_ultrasound/exports/r01/amniotic-cavity.mesh": {
+      "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "bytes": 143996,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-late",
+          "route": "library/anatomy-authored-pregnancy-late/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "r01",
+        "export": "amniotic-cavity",
+        "record": "models/pregnancy_late_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_late_ultrasound/exports/r01/cord.mesh": {
+      "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "bytes": 90032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-late",
+          "route": "library/anatomy-authored-pregnancy-late/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "r01",
+        "export": "cord",
+        "record": "models/pregnancy_late_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh": {
+      "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "bytes": 143984,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-late",
+          "route": "library/anatomy-authored-pregnancy-late/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "r02",
+        "export": "calvarium",
+        "record": "models/pregnancy_late_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh": {
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-late",
+          "route": "library/anatomy-authored-pregnancy-late/r03",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "r03",
+        "export": "fetus",
+        "record": "models/pregnancy_late_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh": {
+      "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "bytes": 136832,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-late",
+          "route": "library/anatomy-authored-pregnancy-late/r04",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "r04",
+        "export": "placenta",
+        "record": "models/pregnancy_late_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_mid_ultrasound/exports/r01/calvarium.mesh": {
+      "sha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "bytes": 143984,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-mid",
+          "route": "library/anatomy-authored-pregnancy-mid/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r01",
+        "export": "calvarium",
+        "record": "models/pregnancy_mid_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_mid_ultrasound/exports/r01/femur.mesh": {
+      "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "bytes": 54056,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-mid",
+          "route": "library/anatomy-authored-pregnancy-mid/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r01",
+        "export": "femur",
+        "record": "models/pregnancy_mid_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_mid_ultrasound/exports/r01/fetus.mesh": {
+      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "bytes": 144032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-mid",
+          "route": "library/anatomy-authored-pregnancy-mid/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r01",
+        "export": "fetus",
+        "record": "models/pregnancy_mid_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_mid_ultrasound/exports/r01/placenta.mesh": {
+      "sha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "bytes": 144008,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-mid",
+          "route": "library/anatomy-authored-pregnancy-mid/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r01",
+        "export": "placenta",
+        "record": "models/pregnancy_mid_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_mid_ultrasound/exports/r01/spine.mesh": {
+      "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "bytes": 144752,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-mid",
+          "route": "library/anatomy-authored-pregnancy-mid/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r01",
+        "export": "spine",
+        "record": "models/pregnancy_mid_ultrasound/asset.record.json"
+      }
+    },
+    "models/pregnancy_mid_ultrasound/exports/r02/heart.mesh": {
+      "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+      "bytes": 63032,
+      "readers": [
+        {
+          "family": "anatomy-authored-pregnancy-mid",
+          "route": "library/anatomy-authored-pregnancy-mid/r02",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r02",
+        "export": "heart",
+        "record": "models/pregnancy_mid_ultrasound/asset.record.json"
       }
     },
     "models/prostate/exports/hra-v1.1/VH_M_Prostate.glb": {
@@ -3702,6 +4331,23 @@
         "record": "models/spleen_s1233/asset.record.json"
       }
     },
+    "models/spleen_s1233/exports/r01/spleen.mesh": {
+      "sha256": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+      "bytes": 86432,
+      "readers": [
+        {
+          "family": "spleen",
+          "route": "library/spleen/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1233:spleen",
+        "revision": "r01",
+        "export": "spleen",
+        "record": "models/spleen_s1233/asset.record.json"
+      }
+    },
     "models/stomach/exports/metadata-cleanup-r01/stomach.glb": {
       "sha256": "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6",
       "bytes": 3402184,
@@ -3890,6 +4536,23 @@
         "record": "models/thyroid_ct_s0189/asset.record.json"
       }
     },
+    "models/thyroid_s1127/exports/r04/thyroid_gland.mesh": {
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "bytes": 106232,
+      "readers": [
+        {
+          "family": "anatomy-s1127-thyroid",
+          "route": "library/anatomy-s1127-thyroid/r04",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:thyroid",
+        "revision": "r04",
+        "export": "thyroid",
+        "record": "models/thyroid_s1127/asset.record.json"
+      }
+    },
     "models/tongue_authored_study/exports/authored-p11/tongue-authored-hra-hybrid-p11.glb": {
       "sha256": "efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a",
       "bytes": 4983044,
@@ -4032,6 +4695,40 @@
         "revision": "teaching-economy-r02",
         "export": "open",
         "record": "models/trachea/asset.record.json"
+      }
+    },
+    "models/trachea_s1127/exports/r01/carotid.mesh": {
+      "sha256": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+      "bytes": 36032,
+      "readers": [
+        {
+          "family": "anatomy-s1127-trachea",
+          "route": "library/anatomy-s1127-trachea/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:trachea",
+        "revision": "r01",
+        "export": "carotid",
+        "record": "models/trachea_s1127/asset.record.json"
+      }
+    },
+    "models/trachea_s1127/exports/r01/thyroid.mesh": {
+      "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+      "bytes": 52232,
+      "readers": [
+        {
+          "family": "anatomy-s1127-trachea",
+          "route": "library/anatomy-s1127-trachea/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:s1127:trachea",
+        "revision": "r01",
+        "export": "thyroid",
+        "record": "models/trachea_s1127/asset.record.json"
       }
     },
     "models/urethra_male/exports/z-native-context-r01/urethral-context.glb": {

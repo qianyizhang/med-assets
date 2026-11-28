@@ -36,7 +36,7 @@ export function UseCases({ localPreview }) {
       </section>
       {localPreview && <div className="ga-collection-link">
         <Link to={ultrasoundCollection}>Ultrasound Anatomy →</Link>
-        <p>Use the probe location and matching section to identify anatomy in a synthetic scan.</p>
+        <p>Open a sweep at a named probe view and find the exact anatomy behind the modeled scan.</p>
       </div>}
       <div className="ga-related">
         <Link to="use-cases/lessons">Lessons →</Link>

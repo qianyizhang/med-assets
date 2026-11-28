@@ -12,7 +12,7 @@ function checkCandidateAdmission(selected, offline, plan) {
   const usedAssessments = new Set();
   function add(row, route, role, model) {
     const { path, sha256, bytes, unavailable } = model;
-    if (!/\.(glb|blend|stl)$/i.test(path)) return;
+    if (!/\.(glb|blend|stl|mesh)$/i.test(path)) return;
     if (model.url?.startsWith('/assets/') && model.url !== assetRoute(model)) {
       throw Error('Gallery Library export points to a different resource route: ' + path);
     }
@@ -81,6 +81,15 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
       legacyDental: await read('../assets/legacy-dental-assets.json'),
       archive: await readTeaching('image26-media.json') }),
   });
+  let studyCatalog = studies;
+  if (candidate) {
+    const discovery = await readTeaching('ultrasound-discovery.json');
+    const { addSweepRevisions, sweepLesson } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
+    addSweepRevisions(rows, discovery);
+    studyCatalog = { ...studies, lessons: [...studies.lessons, ...discovery.tours.map(tour => ({
+      id: sweepLesson(tour.id), title: tour.title, stops: tour.stops.map(stop => stop.id),
+    }))] };
+  }
   const selected = compileLibrary(rows, candidate ? review : undefined);
   if (candidate) {
     checkMembership(selected, publicIndex, resources);
@@ -92,7 +101,7 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
     .map(({ id, label, path }) => ({ id, label, path }));
   await writeFile(join(gallery, 'selected-library.json'), JSON.stringify({ candidate, ...selected, planning }));
   await writeFile(join(gallery, '../assets/gallery-release.json'),
-    JSON.stringify({ selection, studies, previewSnapshotSha256, resources }));
+    JSON.stringify({ selection, studies: studyCatalog, previewSnapshotSha256, resources }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
