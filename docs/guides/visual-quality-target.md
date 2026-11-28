@@ -12,6 +12,8 @@ Use this guide to inspect a CT-derived, atlas-adapted, or authored teaching surf
 
 **Core rule:** Treat a CT segmentation or atlas mesh as an anatomical reference, not a voxel staircase to preserve verbatim. When a raw extraction carries visible slice terraces, spurious holes or tens of thousands of redundant triangles (for example, a 23k-triangle kidney or 123k-triangle liver), actively smooth, sculpt and reduce it while preserving the anatomy the learner needs. Keep the source accessible and record the interpretation.
 
+**Reuse-first rule for schematic placeholders:** Never treat an existing cartoon primitive or procedural ellipsoid (such as an egg-shaped heart, oval lymph node or pancake placenta) as anatomical ground truth to preserve within `1.5 mm`. Before repackaging a schematic part, inspect established anatomical assets already in `models/` (`uv run assetkit --native-only find <structure>`, e.g., `models/breasts_hra`, `models/lymph_node`, `models/placenta`, `models/heart`, `models/uterus`) or vetted atlas sources. Prefer adapting or sculpting from an established anatomical mesh over re-meshing a placeholder blob; retain a schematic shape only when no stage-appropriate anatomical source exists, and label it explicitly as schematic. Do not chase sub-millimetre per-vertex micro-patches or `1.0 px` turning-mask margins when they produce no meaningful visual gain at teaching zoom.
+
 ## Six universal quality criteria
 
 1. **Recognizable silhouette and proportions.** Inspect at least two angles and in grayscale. Preserve the asymmetry, taper, poles, scale and placement that identify the part. Use its anatomical relationships when the learner needs context to distinguish it.
