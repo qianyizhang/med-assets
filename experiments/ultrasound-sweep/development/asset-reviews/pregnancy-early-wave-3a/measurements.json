@@ -1,0 +1,531 @@
+{
+  "export": {
+    "bytes": 126056,
+    "triangles": 7000,
+    "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7"
+  },
+  "previousSweep": {
+    "sha256": "896f84169878f9bc57fdbabef3164ee4b8bb5cd8a720b2d504a342b400b28d3e",
+    "bytes": 1545464,
+    "triangles": 85856
+  },
+  "sourceOwner": "models/pregnancy_early_ultrasound/asset.record.json",
+  "ports": {
+    "uterus": {
+      "export": {
+        "bytes": 126056,
+        "triangles": 7000,
+        "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7"
+      },
+      "previousSweep": {
+        "sha256": "896f84169878f9bc57fdbabef3164ee4b8bb5cd8a720b2d504a342b400b28d3e",
+        "bytes": 1545464,
+        "triangles": 85856
+      },
+      "sourceReceipt": {
+        "mesh": {
+          "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+          "bytes": 126056,
+          "triangles": 7000
+        },
+        "baseline": {
+          "sha256": "896f84169878f9bc57fdbabef3164ee4b8bb5cd8a720b2d504a342b400b28d3e",
+          "bytes": 1545464,
+          "triangles": 85856
+        },
+        "topology": {
+          "components": 2,
+          "euler": 4,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 149973.34686736253,
+          "intersectingNonincidentPairs": 0
+        },
+        "signedShellsMm3": [
+          163712.8479013743,
+          -13739.501034011759
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5
+        },
+        "distance": {
+          "fieldToMesh": {
+            "sampledP95UpperMm": 0.21497565924467438,
+            "continuousMaxUpperMm": 0.778879611738409
+          },
+          "meshToField": {
+            "sampledP95UpperMm": 0.18610037925943546,
+            "continuousMaxUpperMm": 0.7702724623247572
+          }
+        },
+        "volumeDeltaPercent": -0.06998554596604478,
+        "boundsErrorMm": 0.015263557434082031,
+        "modeledCrownRumpLandmarkErrorMm": null,
+        "planeDiagnostics": [
+          {
+            "frame": 12,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.06286727088246313,
+            "fieldSegments": 2166,
+            "meshSegments": 264
+          },
+          {
+            "frame": 12,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.047632570755584906,
+            "fieldSegments": 2163,
+            "meshSegments": 278
+          },
+          {
+            "frame": 12,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.060390990129912385,
+            "fieldSegments": 2163,
+            "meshSegments": 274
+          }
+        ],
+        "gates": {
+          "closedMaterialWinding": true,
+          "triangles1500To8000": true,
+          "silhouetteAtMost1Px": true,
+          "distanceAtMost1_5Mm": true,
+          "boundsAtMost1_5Mm": true,
+          "volumeDeltaAtMost3Percent": true,
+          "crownRumpAtMost0_2Mm": true
+        }
+      },
+      "frame": 12,
+      "sweep": "pregnancy-early"
+    },
+    "embryo": {
+      "export": {
+        "bytes": 54032,
+        "triangles": 3000,
+        "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b"
+      },
+      "previousSweep": {
+        "sha256": "e9811d81c0ec4c72d3ae38c279a2b3d77b8d481d84e805058c866ba743210cc1",
+        "bytes": 559184,
+        "triangles": 31064
+      },
+      "sourceReceipt": {
+        "mesh": {
+          "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+          "bytes": 54032,
+          "triangles": 3000
+        },
+        "baseline": {
+          "sha256": "e9811d81c0ec4c72d3ae38c279a2b3d77b8d481d84e805058c866ba743210cc1",
+          "bytes": 559184,
+          "triangles": 31064
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 138.1456534269059,
+          "intersectingNonincidentPairs": 0
+        },
+        "signedShellsMm3": [
+          138.14565342690585
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.25
+        },
+        "distance": {
+          "fieldToMesh": {
+            "sampledP95UpperMm": 0.1772871320300911,
+            "continuousMaxUpperMm": 0.760406369932582
+          },
+          "meshToField": {
+            "sampledP95UpperMm": 0.04235424468362853,
+            "continuousMaxUpperMm": 0.5542769764577228
+          }
+        },
+        "volumeDeltaPercent": -0.16749083320698466,
+        "boundsErrorMm": 0.004673361778259277,
+        "modeledCrownRumpLandmarkErrorMm": 0.008059349784455466,
+        "planeDiagnostics": [
+          {
+            "frame": 29,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.019891356407086294,
+            "fieldSegments": 236,
+            "meshSegments": 48
+          },
+          {
+            "frame": 29,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.01253144389334585,
+            "fieldSegments": 1057,
+            "meshSegments": 179
+          },
+          {
+            "frame": 29,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.019429189189391367,
+            "fieldSegments": 936,
+            "meshSegments": 150
+          },
+          {
+            "frame": 48,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.012172786566208632,
+            "fieldSegments": 703,
+            "meshSegments": 148
+          },
+          {
+            "frame": 48,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.012714332067365875,
+            "fieldSegments": 816,
+            "meshSegments": 146
+          },
+          {
+            "frame": 48,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.011754950789377423,
+            "fieldSegments": 699,
+            "meshSegments": 119
+          }
+        ],
+        "gates": {
+          "closedMaterialWinding": true,
+          "triangles1500To8000": true,
+          "silhouetteAtMost1Px": true,
+          "distanceAtMost1_5Mm": true,
+          "boundsAtMost1_5Mm": true,
+          "volumeDeltaAtMost3Percent": true,
+          "crownRumpAtMost0_2Mm": true
+        }
+      },
+      "frame": 29,
+      "sweep": "pregnancy-early"
+    },
+    "gestational-sac": {
+      "export": {
+        "bytes": 54032,
+        "triangles": 3000,
+        "sha256": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658"
+      },
+      "previousSweep": {
+        "sha256": "10881318fdffad627b314c716395eb1d72e4ef54d54accf0b414cf699910e0b4",
+        "bytes": 1321880,
+        "triangles": 73436
+      },
+      "sourceReceipt": {
+        "mesh": {
+          "sha256": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
+          "bytes": 54032,
+          "triangles": 3000
+        },
+        "baseline": {
+          "sha256": "10881318fdffad627b314c716395eb1d72e4ef54d54accf0b414cf699910e0b4",
+          "bytes": 1321880,
+          "triangles": 73436
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 7889.17844648406,
+          "intersectingNonincidentPairs": 0
+        },
+        "signedShellsMm3": [
+          7889.178446484057
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.3535533905932738
+        },
+        "distance": {
+          "fieldToMesh": {
+            "sampledP95UpperMm": 0.2014991394935969,
+            "continuousMaxUpperMm": 0.7788177704175343
+          },
+          "meshToField": {
+            "sampledP95UpperMm": 0.08560298405467638,
+            "continuousMaxUpperMm": 0.607746638330317
+          }
+        },
+        "volumeDeltaPercent": -0.15120640802243068,
+        "boundsErrorMm": 0.01277613639831543,
+        "modeledCrownRumpLandmarkErrorMm": null,
+        "planeDiagnostics": [
+          {
+            "frame": 12,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.02289324484171017,
+            "fieldSegments": 1363,
+            "meshSegments": 132
+          },
+          {
+            "frame": 12,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.02427542296272067,
+            "fieldSegments": 1413,
+            "meshSegments": 143
+          },
+          {
+            "frame": 12,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.01898791165308818,
+            "fieldSegments": 1460,
+            "meshSegments": 139
+          },
+          {
+            "frame": 29,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.028835537352176983,
+            "fieldSegments": 1460,
+            "meshSegments": 147
+          },
+          {
+            "frame": 29,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.023804073919853477,
+            "fieldSegments": 1442,
+            "meshSegments": 147
+          },
+          {
+            "frame": 29,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.023446338552797454,
+            "fieldSegments": 1454,
+            "meshSegments": 145
+          },
+          {
+            "frame": 48,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.02346279803025612,
+            "fieldSegments": 1528,
+            "meshSegments": 146
+          },
+          {
+            "frame": 48,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.026846844125889023,
+            "fieldSegments": 1508,
+            "meshSegments": 147
+          },
+          {
+            "frame": 48,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.021042071282103666,
+            "fieldSegments": 1476,
+            "meshSegments": 150
+          }
+        ],
+        "gates": {
+          "closedMaterialWinding": true,
+          "triangles1500To8000": true,
+          "silhouetteAtMost1Px": true,
+          "distanceAtMost1_5Mm": true,
+          "boundsAtMost1_5Mm": true,
+          "volumeDeltaAtMost3Percent": true,
+          "crownRumpAtMost0_2Mm": true
+        }
+      },
+      "frame": 12,
+      "sweep": "pregnancy-early"
+    },
+    "yolk-sac": {
+      "export": {
+        "bytes": 32456,
+        "triangles": 1800,
+        "sha256": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850"
+      },
+      "previousSweep": {
+        "sha256": "f9ff299fd9a91ada27303c94d1b99afb87214313ef5e7a7721ec209e4e6bc24b",
+        "bytes": 685640,
+        "triangles": 38088
+      },
+      "sourceReceipt": {
+        "mesh": {
+          "sha256": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
+          "bytes": 32456,
+          "triangles": 1800
+        },
+        "baseline": {
+          "sha256": "f9ff299fd9a91ada27303c94d1b99afb87214313ef5e7a7721ec209e4e6bc24b",
+          "bytes": 685640,
+          "triangles": 38088
+        },
+        "topology": {
+          "components": 2,
+          "euler": 4,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 27.85752051429056,
+          "intersectingNonincidentPairs": 0
+        },
+        "signedShellsMm3": [
+          49.36029465174617,
+          -21.5027741374556
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.25
+        },
+        "distance": {
+          "fieldToMesh": {
+            "sampledP95UpperMm": 0.19504669717263812,
+            "continuousMaxUpperMm": 0.7553535916922987
+          },
+          "meshToField": {
+            "sampledP95UpperMm": 0.03422410746018026,
+            "continuousMaxUpperMm": 0.5429477343138502
+          }
+        },
+        "volumeDeltaPercent": -0.29494536924453696,
+        "boundsErrorMm": 0.004034876823425293,
+        "modeledCrownRumpLandmarkErrorMm": null,
+        "planeDiagnostics": [
+          {
+            "frame": 29,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.020760750278035783,
+            "fieldSegments": 787,
+            "meshSegments": 114
+          },
+          {
+            "frame": 29,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.012283385014062875,
+            "fieldSegments": 1184,
+            "meshSegments": 156
+          },
+          {
+            "frame": 29,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.030254913914266244,
+            "fieldSegments": 617,
+            "meshSegments": 89
+          }
+        ],
+        "gates": {
+          "closedMaterialWinding": true,
+          "triangles1500To8000": true,
+          "silhouetteAtMost1Px": true,
+          "distanceAtMost1_5Mm": true,
+          "boundsAtMost1_5Mm": true,
+          "volumeDeltaAtMost3Percent": true,
+          "crownRumpAtMost0_2Mm": true
+        }
+      },
+      "frame": 29,
+      "sweep": "pregnancy-early"
+    },
+    "amnion": {
+      "export": {
+        "bytes": 75656,
+        "triangles": 4200,
+        "sha256": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754"
+      },
+      "previousSweep": {
+        "sha256": "037ae558de5373dfde807b8ce4caf04532b19061f2ed31c37199885d23e07392",
+        "bytes": 4636208,
+        "triangles": 257564
+      },
+      "sourceReceipt": {
+        "mesh": {
+          "sha256": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754",
+          "bytes": 75656,
+          "triangles": 4200
+        },
+        "baseline": {
+          "sha256": "037ae558de5373dfde807b8ce4caf04532b19061f2ed31c37199885d23e07392",
+          "bytes": 4636208,
+          "triangles": 257564
+        },
+        "topology": {
+          "components": 2,
+          "euler": 4,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 339.98124394942886,
+          "intersectingNonincidentPairs": 0
+        },
+        "signedShellsMm3": [
+          2005.073519669706,
+          -1665.0922757202786
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.3535533905932738
+        },
+        "distance": {
+          "fieldToMesh": {
+            "sampledP95UpperMm": 0.18848439857368618,
+            "continuousMaxUpperMm": 0.777363414315552
+          },
+          "meshToField": {
+            "sampledP95UpperMm": 0.04946277359344633,
+            "continuousMaxUpperMm": 0.5621638031592967
+          }
+        },
+        "volumeDeltaPercent": -0.12642909868624264,
+        "boundsErrorMm": 0.007547438144683838,
+        "modeledCrownRumpLandmarkErrorMm": null,
+        "planeDiagnostics": [
+          {
+            "frame": 29,
+            "offsetMm": -1.5,
+            "maximumSampledMm": 0.021819573915084267,
+            "fieldSegments": 3070,
+            "meshSegments": 234
+          },
+          {
+            "frame": 29,
+            "offsetMm": 0.0,
+            "maximumSampledMm": 0.022314857589637457,
+            "fieldSegments": 3072,
+            "meshSegments": 250
+          },
+          {
+            "frame": 29,
+            "offsetMm": 1.5,
+            "maximumSampledMm": 0.018631023368500386,
+            "fieldSegments": 3094,
+            "meshSegments": 254
+          }
+        ],
+        "gates": {
+          "closedMaterialWinding": true,
+          "triangles1500To8000": true,
+          "silhouetteAtMost1Px": true,
+          "distanceAtMost1_5Mm": true,
+          "boundsAtMost1_5Mm": true,
+          "volumeDeltaAtMost3Percent": true,
+          "crownRumpAtMost0_2Mm": true
+        }
+      },
+      "frame": 29,
+      "sweep": "pregnancy-early"
+    }
+  }
+}

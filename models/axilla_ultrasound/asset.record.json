@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:axilla-ultrasound",
+  "title": "Right axilla ultrasound teaching node and hilum",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/axilla_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:med-assets:right-axillary-node-model",
+      "title": "Authored axillary anatomy in the right anterior fold",
+      "sourceType": "Repository procedural anatomy",
+      "subject": "hra-right-axilla-teaching",
+      "path": "models/axilla_ultrasound/reference.json",
+      "bytes": 3499,
+      "sha256": "c07c25df39f85be3e7434aa7bf174d90dfdb9fe17586b104291e60be4750722b",
+      "license": "Repository-authored teaching geometry",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
+          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "e6516e3bbc258383e5b28468d54f2e61aae2a3c9c0583d4cd116b0e13aec17fe"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
+          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+        }
+      ],
+      "limitations": [
+        "Modeled 3D orientation of the right cortex exterior around a fatty hilum.",
+        "The HRA female skin sets placement. Node and hilum shell anatomy is authored and provides no patient, pathology or measurement evidence."
+      ]
+    },
+    {
+      "sourceId": "source:hra:female-skin-v1-3",
+      "title": "HRA female skin v1.3, Kristen Browne and Heidi Schlehlein",
+      "sourceType": "Atlas reference context",
+      "subject": "hra-right-axilla-teaching",
+      "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+      "doi": "10.48539/HBM466.LKPQ.876",
+      "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "The atlas skin supplies spatial context and probe contact. The right arm is posed outward."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "axillary-node",
+      "label": "Modeled lymph node cortex exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "fatty-hilum",
+      "label": "Modeled fatty hilum",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/axilla_ultrasound/rebuild.py",
+        "bytes": 2434,
+        "sha256": "0f13d6f92b5b8b656c8aba9eca3fc121cf4f235399aed916037412764cef0701"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "hra-right-axilla-teaching",
+        "sweep": "axilla",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/axilla_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:med-assets:right-axillary-node-model",
+        "source:hra:female-skin-v1-3"
+      ],
+      "partIds": [
+        "axillary-node",
+        "fatty-hilum"
+      ],
+      "exports": [
+        {
+          "id": "axillary-node",
+          "path": "models/axilla_ultrasound/exports/r01/axillary-node.mesh",
+          "bytes": 28832,
+          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+          "format": "mesh",
+          "triangles": 1600,
+          "partIds": [
+            "axillary-node"
+          ]
+        },
+        {
+          "id": "fatty-hilum",
+          "path": "models/axilla_ultrasound/exports/r01/fatty-hilum.mesh",
+          "bytes": 28832,
+          "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+          "format": "mesh",
+          "triangles": 1600,
+          "partIds": [
+            "fatty-hilum"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "models/axilla_ultrasound/evidence/geometry.json",
+      "bytes": 5430,
+      "sha256": "943feadbf70f53dc6f109fd4d3ff427bda79de2d2dff9ce1842ac2a3a0083a7a"
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/axilla_ultrasound/exports/r01/axillary-node.mesh",
+      "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "bytes": 28832
+    },
+    {
+      "path": "models/axilla_ultrasound/exports/r01/fatty-hilum.mesh",
+      "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+      "bytes": 28832
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Modeled 3D orientation of the right cortex exterior around a fatty hilum.",
+    "The HRA female skin sets placement. Node and hilum shell anatomy is authored and provides no patient, pathology or measurement evidence.",
+    "Neighboring vessels and muscular plane are illustrative study context and keep their existing payloads."
+  ]
+}

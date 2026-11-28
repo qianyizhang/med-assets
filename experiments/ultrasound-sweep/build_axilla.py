@@ -19,6 +19,7 @@ from delivery import sha256, sweep_files, write_manifest
 from fit_abdomen import outer_contact_offsets
 from geometry import FRAME_COUNT, KEYFRAMES, VOXEL_MM
 from prepare_scenes import mesh_bytes
+from scene_assets import scene_assets
 
 HERE = Path(__file__).resolve().parent
 CASE = 'hra-right-axilla-teaching'
@@ -276,8 +277,10 @@ def build(track, output, anatomy):
     media, scenes = output / 'media', output / 'scenes'
     media.mkdir()
     scenes.mkdir()
+    governed = scene_assets(track)
     for name in ['torso', *parts]:
-        (scenes / f'{name}.mesh').write_bytes(mesh_bytes(*anatomy.meshes[name]))
+        raw = governed[name] if name in governed else mesh_bytes(*anatomy.meshes[name])
+        (scenes / f'{name}.mesh').write_bytes(raw)
     evidence = {}
     for index, frame in enumerate(frames):
         frame['imagingDepthMm'] = imaging_depth(index, track['sectorDepthMm'])

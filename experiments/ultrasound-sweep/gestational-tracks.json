@@ -86,6 +86,26 @@
   "tracks": [
     {
       "id": "pregnancy-mid-brain",
+      "sceneAssets": {
+        "calvarium": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "calvarium",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal brain and face",
       "organ": "calvarium",
@@ -119,6 +139,32 @@
     },
     {
       "id": "pregnancy-mid-heart",
+      "sceneAssets": {
+        "heart": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "heart",
+          "registration": "native"
+        },
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "spine",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal heart and great vessels",
       "organ": "heart",
@@ -152,6 +198,26 @@
     },
     {
       "id": "pregnancy-mid-abdomen",
+      "sceneAssets": {
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "spine",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal abdomen and urinary tract",
       "organ": "fetus",
@@ -183,6 +249,32 @@
     },
     {
       "id": "pregnancy-mid-spine-limbs",
+      "sceneAssets": {
+        "femur": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "femur",
+          "registration": "native"
+        },
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "spine",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal spine and limbs",
       "organ": "spine",
@@ -214,6 +306,32 @@
     },
     {
       "id": "pregnancy-late-presentation",
+      "sceneAssets": {
+        "amniotic_cavity": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "amniotic-cavity",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "cord": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "cord",
+          "registration": "native"
+        },
+        "calvarium": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r02",
+          "export": "calvarium",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "late",
       "title": "Fetal presentation, placenta and fluid",
       "organ": "amniotic_cavity",
@@ -244,6 +362,26 @@
     },
     {
       "id": "pregnancy-late-biometry",
+      "sceneAssets": {
+        "amniotic_cavity": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "amniotic-cavity",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "calvarium": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r02",
+          "export": "calvarium",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "late",
       "title": "Fetal growth planes",
       "organ": "fetus",
@@ -273,6 +411,26 @@
     },
     {
       "id": "pregnancy-late-cord",
+      "sceneAssets": {
+        "amniotic_cavity": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "amniotic-cavity",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "cord": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "cord",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "late",
       "title": "Umbilical cord sampling site",
       "organ": "cord",
@@ -300,6 +458,20 @@
     },
     {
       "id": "pregnancy-mid-placenta",
+      "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Placenta, cervix and cord insertion",
       "organ": "placenta",

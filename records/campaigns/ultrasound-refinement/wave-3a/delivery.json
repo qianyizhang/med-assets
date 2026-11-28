@@ -1,0 +1,854 @@
+{
+  "baseRevision": "7b57e7f9ede28659c3956493b3e92fc6af6c09b4",
+  "nativeStandaloneSweeps": 28,
+  "newlyPinnedSweeps": 14,
+  "workedCases": 32,
+  "workedChapters": 410,
+  "newModeledCompanions": 15,
+  "unchangedPriorChapterBindings": 15,
+  "governedChapters": 30,
+  "unchangedFrameAndPoseFiles": {
+    "modeled": 1534,
+    "total": 2930,
+    "bySweep": {
+      "aorta": 99,
+      "aortic-screening": 99,
+      "axilla": 99,
+      "breast": 99,
+      "breast-subareolar": 197,
+      "carotid-left": 103,
+      "carotid-right": 103,
+      "ivc": 99,
+      "kidney-left": 99,
+      "kidney-right": 99,
+      "liver": 99,
+      "pancreas": 99,
+      "portal-vein": 99,
+      "pregnancy-early": 105,
+      "pregnancy-fetus": 105,
+      "pregnancy-late-biometry": 99,
+      "pregnancy-late-cord": 99,
+      "pregnancy-late-presentation": 101,
+      "pregnancy-mid-abdomen": 107,
+      "pregnancy-mid-brain": 109,
+      "pregnancy-mid-heart": 109,
+      "pregnancy-mid-placenta": 99,
+      "pregnancy-mid-spine-limbs": 107,
+      "pregnancy-placenta": 99,
+      "spleen": 99,
+      "thyroid-left": 99,
+      "thyroid-right": 99,
+      "gallbladder": 101
+    }
+  },
+  "unchangedCts": 14,
+  "unchangedControlFiles": {
+    "docs/guides/asset-quality.md": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+    "experiments/ultrasound-sweep/abdomen-tracks.json": "133a0c4bff542da283f75701db6c437f8d5f158aca6b9df13530cb3dcf3961b5",
+    "experiments/ultrasound-sweep/aortic-screening-track.json": "160ebb7963565ae6d379522b327898d1693d1d4a92c2d939200168d471fad910",
+    "experiments/ultrasound-sweep/thyroid-tracks.json": "8f3a2a5ab51df7198508005753e4fdca8ab8c5c80cfbdc9bbb07e21ba2f654e8",
+    "experiments/ultrasound-sweep/carotid-tracks.json": "38cae9ce1038d676b0600ad93c8cabbe67d737901eea861e5b6087df9c4509b2"
+  },
+  "unchangedAaaFiles": 1257,
+  "scenePortsBySweep": {
+    "axilla": [
+      "axillary_node",
+      "fatty_hilum"
+    ],
+    "breast": [
+      "fibroglandular_zone"
+    ],
+    "breast-subareolar": [
+      "nipple"
+    ],
+    "pregnancy-early": [
+      "amnion",
+      "embryo",
+      "gestational_sac",
+      "uterus",
+      "yolk_sac"
+    ],
+    "pregnancy-fetus": [
+      "amniotic_fluid",
+      "fetus",
+      "placenta",
+      "uterus"
+    ],
+    "pregnancy-late-biometry": [
+      "amniotic_cavity",
+      "calvarium",
+      "placenta"
+    ],
+    "pregnancy-late-cord": [
+      "amniotic_cavity",
+      "cord",
+      "placenta"
+    ],
+    "pregnancy-late-presentation": [
+      "amniotic_cavity",
+      "calvarium",
+      "cord",
+      "placenta"
+    ],
+    "pregnancy-mid-abdomen": [
+      "fetus",
+      "placenta",
+      "spine"
+    ],
+    "pregnancy-mid-brain": [
+      "calvarium",
+      "fetus",
+      "placenta"
+    ],
+    "pregnancy-mid-heart": [
+      "fetus",
+      "heart",
+      "placenta",
+      "spine"
+    ],
+    "pregnancy-mid-placenta": [
+      "fetus",
+      "placenta"
+    ],
+    "pregnancy-mid-spine-limbs": [
+      "femur",
+      "fetus",
+      "placenta",
+      "spine"
+    ],
+    "pregnancy-placenta": [
+      "amniotic_fluid",
+      "fetus",
+      "placenta",
+      "uterus"
+    ]
+  },
+  "inventorySha256": "aeec78587d6fb429341918055254d3d1941e33b268ac360b50a5a03a3ac44291",
+  "branch": "asset-governance-v1",
+  "publication": "local",
+  "legacySweepProjection": {
+    "additionalConsumersBeforeRetirement": 0,
+    "reviewedBodySystemsProjectionRetained": true
+  },
+  "exports": [
+    {
+      "key": "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone",
+      "path": "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh",
+      "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "bytes": 93632,
+      "triangles": 5200,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:breast-ultrasound@r02:nipple",
+      "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
+      "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "bytes": 144056,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:axilla-ultrasound@r01:axillary-node",
+      "path": "models/axilla_ultrasound/exports/r01/axillary-node.mesh",
+      "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "bytes": 28832,
+      "triangles": 1600,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:axilla-ultrasound@r01:fatty-hilum",
+      "path": "models/axilla_ultrasound/exports/r01/fatty-hilum.mesh",
+      "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+      "bytes": 28832,
+      "triangles": 1600,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 1,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-early@r01:uterus",
+      "path": "models/pregnancy_early_ultrasound/exports/r01/uterus.mesh",
+      "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "bytes": 126056,
+      "triangles": 7000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:pregnancy-early@r01:gestational-sac",
+      "path": "models/pregnancy_early_ultrasound/exports/r01/gestational-sac.mesh",
+      "sha256": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
+      "bytes": 54032,
+      "triangles": 3000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 1,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-early@r01:yolk-sac",
+      "path": "models/pregnancy_early_ultrasound/exports/r01/yolk-sac.mesh",
+      "sha256": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
+      "bytes": 32456,
+      "triangles": 1800,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 1,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-early@r01:amnion",
+      "path": "models/pregnancy_early_ultrasound/exports/r01/amnion.mesh",
+      "sha256": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754",
+      "bytes": 75656,
+      "triangles": 4200,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 1,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-early@r01:embryo",
+      "path": "models/pregnancy_early_ultrasound/exports/r01/embryo.mesh",
+      "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "bytes": 54032,
+      "triangles": 3000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:pregnancy-first@r01:fetus",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 4,
+      "verifiedReviews": 3
+    },
+    {
+      "key": "anatomy:authored:pregnancy-first@r01:placenta",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "bytes": 135032,
+      "triangles": 7500,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-first@r01:uterus",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/uterus.mesh",
+      "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "bytes": 144056,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032,
+      "triangles": 5500,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "bytes": 144032,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 7,
+      "verifiedReviews": 4
+    },
+    {
+      "key": "anatomy:authored:pregnancy-mid@r01:calvarium",
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/calvarium.mesh",
+      "sha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "bytes": 143984,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:pregnancy-mid@r01:heart",
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/heart.mesh",
+      "sha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13",
+      "bytes": 63032,
+      "triangles": 3500,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:pregnancy-mid@r01:spine",
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/spine.mesh",
+      "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "bytes": 144752,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 3,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "bytes": 144008,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 5,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-mid@r01:femur",
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/femur.mesh",
+      "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "bytes": 54056,
+      "triangles": 3000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 2,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:pregnancy-late@r01:fetus",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+      "bytes": 144032,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": false,
+      "nativeConsumers": 0,
+      "verifiedReviews": 0
+    },
+    {
+      "key": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/amniotic-cavity.mesh",
+      "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "bytes": 143996,
+      "triangles": 7998,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 3,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-late@r01:cord",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/cord.mesh",
+      "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "bytes": 90032,
+      "triangles": 5000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 3,
+      "verifiedReviews": 2
+    },
+    {
+      "key": "anatomy:authored:pregnancy-late@r01:placenta",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
+      "bytes": 144032,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 3,
+      "verifiedReviews": 1
+    },
+    {
+      "key": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "path": "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh",
+      "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "bytes": 143984,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
+      "nativeConsumers": 4,
+      "verifiedReviews": 4
+    }
+  ],
+  "chapterBindings": [
+    {
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-long",
+      "part": "axillary_node",
+      "workedFrame": 12,
+      "sweep": "axilla",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:axilla-ultrasound@r01:axillary-node",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "chapterSha256": "39b8714d98b4b01955f0ffd2343375342b5cc191d8ea3d356ab7f367aa4acb59",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/axilla-wave-3a/reviews.json"
+    },
+    {
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-1",
+      "part": "fibroglandular_zone",
+      "workedFrame": 60,
+      "sweep": "breast",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "chapterSha256": "e361c90b0124e408d0745281f6d837cc179ac7feaa356b55dc539ed3d95894f2",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/breast-wave-3a/reviews.json"
+    },
+    {
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "part": "nipple",
+      "workedFrame": 12,
+      "sweep": "breast-subareolar",
+      "referenceFrame": 48,
+      "export": "anatomy:authored:breast-ultrasound@r02:nipple",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "chapterSha256": "3e7a3393d5088c614ef7ffbdbb4ff200975b274389baafbe50e9875136e21127",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/breast-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-early-normal",
+      "chapter": "ta-orientation",
+      "part": "uterus",
+      "workedFrame": 8,
+      "sweep": "pregnancy-early",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:pregnancy-early@r01:uterus",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "chapterSha256": "f1488cea81240c3e3804e7de709387de29ee462eb281978f387bd9a76f65c73b",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-early-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-early-normal",
+      "chapter": "tv-crl",
+      "part": "embryo",
+      "workedFrame": 8,
+      "sweep": "pregnancy-early",
+      "referenceFrame": 29,
+      "export": "anatomy:authored:pregnancy-early@r01:embryo",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "chapterSha256": "7b95dd5a1d40938669a8c2ec229b1726eb3a03a0571be96ec1390c8822e1d4bc",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-early-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-first-normal",
+      "chapter": "crl",
+      "part": "fetus",
+      "workedFrame": 8,
+      "sweep": "pregnancy-fetus",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:pregnancy-first@r01:fetus",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "chapterSha256": "9328b410a4bea623e97ab871b43bdc48e3b14e3b9ad2ea4a043d5d344a7f8d28",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-first-normal",
+      "chapter": "first-profile",
+      "part": "fetus",
+      "workedFrame": 8,
+      "sweep": "pregnancy-fetus",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:pregnancy-first@r01:fetus",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "chapterSha256": "7134a4ad7059b0ebd4846a29bbbaf7ae20b623dc483de3e12673f5e32a39944e",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-late-normal",
+      "chapter": "presentation",
+      "part": "calvarium",
+      "workedFrame": 8,
+      "sweep": "pregnancy-late-presentation",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "chapterSha256": "03400ae2498fc319cba7fde1e4ccf3d0918f5e898cd8d833f26bf999541be8f9",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-late-normal",
+      "chapter": "biometry-head",
+      "part": "calvarium",
+      "workedFrame": 8,
+      "sweep": "pregnancy-late-biometry",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "chapterSha256": "9d524b802b2327c5f61f6f40b0ce6caf1848c85e178e721aa9a8d8697a083dda",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-late-normal",
+      "chapter": "ua",
+      "part": "cord",
+      "workedFrame": 42,
+      "sweep": "pregnancy-late-cord",
+      "referenceFrame": 48,
+      "export": "anatomy:authored:pregnancy-late@r01:cord",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "chapterSha256": "b28a1adade750afa92ab69c8a4b9e1fc3a480a9488c2d4825a9319e492d877f8",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-mid-normal",
+      "chapter": "mid-overview",
+      "part": "fetus",
+      "workedFrame": 8,
+      "sweep": "pregnancy-mid-placenta",
+      "referenceFrame": 12,
+      "export": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "chapterSha256": "a0a1b6d8821d01463e8d921852c7b5d2a742737455732c55ffb9498e1017969c",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-mid-normal",
+      "chapter": "biometry-head",
+      "part": "calvarium",
+      "workedFrame": 8,
+      "sweep": "pregnancy-mid-brain",
+      "referenceFrame": 20,
+      "export": "anatomy:authored:pregnancy-mid@r01:calvarium",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "chapterSha256": "5e3fa1a35c4c975a49d23feeceae60512a3e2b87df01ea56edfe6dc612ca57e2",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-mid-normal",
+      "chapter": "four-chamber",
+      "part": "heart",
+      "workedFrame": 8,
+      "sweep": "pregnancy-mid-heart",
+      "referenceFrame": 8,
+      "export": "anatomy:authored:pregnancy-mid@r01:heart",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13",
+      "chapterSha256": "17b452b58018a3f1a9da38d007335139e066beee4cb1065b4112549959dde288",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-mid-normal",
+      "chapter": "biometry-abdomen",
+      "part": "fetus",
+      "workedFrame": 8,
+      "sweep": "pregnancy-mid-abdomen",
+      "referenceFrame": 10,
+      "export": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "chapterSha256": "82c558bf8e06beb3bc05248a674da320463bea9c8b82509c0bd30a0d7fc45269",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-wave-3a/reviews.json"
+    },
+    {
+      "case": "pregnancy-mid-normal",
+      "chapter": "biometry-femur",
+      "part": "femur",
+      "workedFrame": 8,
+      "sweep": "pregnancy-mid-spine-limbs",
+      "referenceFrame": 24,
+      "export": "anatomy:authored:pregnancy-mid@r01:femur",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "meshSha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "chapterSha256": "062fb173fca88bae557e6033c53bc49d0fdd8869bb71885ee2722a4d82dcb559",
+      "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-wave-3a/reviews.json"
+    }
+  ],
+  "gallery": {
+    "browser": "158.0.8127.18",
+    "cards": 21,
+    "newCards": 6,
+    "decodedWitnesses": 86,
+    "exactMeshDownloads": 21,
+    "counters": {
+      "Governed chapters": "30 / 410",
+      "Adopted": "19",
+      "Reviewed": "21",
+      "Qualified": "0",
+      "Triangles saved": "577734",
+      "Bytes saved": "10399284"
+    },
+    "studyServersStopped": true,
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "build": "Fresh candidate framework with offline sources and dependencies from a byte-identical lockfile."
+  },
+  "verification": {
+    "lint": {
+      "status": "passed",
+      "logSha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "format": {
+      "status": "passed",
+      "logSha256": "6ed8d1cb172b51dddf192664f6e4b2a6c56db357a990dcce6f028de11201bd61"
+    },
+    "types": {
+      "status": "passed",
+      "logSha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "assetkit-tests": {
+      "status": "passed",
+      "logSha256": "724c4f1e3a26fa0360ff0c60b9c512deddfb887fc61061f3279777859160083c"
+    },
+    "review-check": {
+      "status": "passed",
+      "logSha256": "657a9f268964eb475260ed43e2d3531b3e54ab17e252cef059da70fe310045d8"
+    },
+    "assembly": {
+      "status": "passed",
+      "logSha256": "0dea3401c83ca345ef5979cbe82ce0636eb5169f8454631320e16527f6d13190",
+      "modeledResealRejection": "passed"
+    },
+    "final-assembly": {
+      "status": "passed",
+      "logSha256": "0a0313ed667fbc3ecc43b252cd0aa19ddd26cbc4dc6675c55f12568ee8baf600"
+    },
+    "case-geometry": {
+      "status": "passed",
+      "logSha256": "30905d41da550e45a5072b9f6059e3587782c43dc848049744d724b54a43180d"
+    },
+    "cases": {
+      "status": "passed",
+      "logSha256": "3a50a6287332eb92008cee94f6534af81a5b0ce15694a93ce420f3452ca66bdf"
+    },
+    "breast-contact": {
+      "status": "passed",
+      "logSha256": "67ab5b4b7cd5a2b915f4a3d63b0bccde88fc7ac4669f6f969da9952425151b0d"
+    },
+    "early-raster": {
+      "status": "passed",
+      "logSha256": "f57d5c47829b7a11572a97d8db9eb533424daa01f0ee1661ca5cba5f7505bf7f"
+    },
+    "first-raster": {
+      "status": "passed",
+      "logSha256": "1b92c11b03f2397e2d12a673a011ca933495dfb23d99dedd50d5aa457579b8fe"
+    },
+    "gestational-raster": {
+      "status": "passed",
+      "logSha256": "490c775502e1d5242a1dc31311c347e67a9aebd78b7640a57aeb209c575861e0"
+    },
+    "final-identities": {
+      "status": "passed",
+      "logSha256": "c1eaae2a06ee1db4f2526152a51c4d18fc5cf1bbff2d7a5caf1ed69336721d77"
+    },
+    "ports": {
+      "status": "passed",
+      "logSha256": "40e867395a75f04f64eef73fa7dbb9fd66663434f91675f70f6285a0fab5cc66"
+    },
+    "offline": {
+      "status": "passed",
+      "logSha256": "05d61a057fd56a745efb8c122c58f2574a92610d3df6a667c37e0cb037c766d6"
+    },
+    "payload-integrity": {
+      "status": "passed",
+      "logSha256": "0560356e104a9db93de1a8bf921c9176a904575acac34f1d3786a40e76dd3c9d"
+    },
+    "gallery-build-recovery": {
+      "status": "passed",
+      "logSha256": "8b836299e4b8c0232d2e789dc55d8c83a74b86e1a990066ef6fe0ba6c88c8424"
+    },
+    "capture-chapters": {
+      "status": "passed",
+      "logSha256": "70fbd77de109dead58b27fa6210b56e4c47ae33811a4a5e2d597de2945c5f51b"
+    },
+    "capture-sweeps": {
+      "status": "passed",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "playback": {
+      "status": "passed",
+      "logSha256": "c746b7d550fa3488e141140a5b92c5bd8bede7b5a56fb807f2332514a6ab31b8"
+    },
+    "workbench": {
+      "status": "passed",
+      "logSha256": "ce483cce9393d80318c019efaa6430e77d9728f47dac57988368866fddaca404"
+    },
+    "workbench-earlier": {
+      "status": "passed",
+      "logSha256": "e17bdbd8c54396e0a3de3250364c1489890e1e3673436a7effa2ac6d5deab870"
+    },
+    "cases-browser": {
+      "status": "passed",
+      "logSha256": "a230c164d9dfcf8c2c53cac9fc8dd00acf7c22ba7e5c4b4576aa9a3a32e43fa2"
+    },
+    "echo-retry": {
+      "status": "passed",
+      "logSha256": "331281b3ca45db50f477fa14ac48f48715905adc3768785bc9c69bea4aaf82dd"
+    },
+    "aaa-tours": {
+      "status": "passed",
+      "logSha256": "b9144ec28f7426dcbf816d4696119c0f4c4ce9384a1b382fe17cb81b1bfc8be1"
+    },
+    "case-tours": {
+      "status": "views passed; echo fallback passed on isolated retry",
+      "verifiedNonAaaTours": 29,
+      "verifiedAaaTours": 3,
+      "initialLogSha256": "2a06b667666e9bb53d9ca088f0fe813695f94fad40e686e0cd6b80d33b385e50"
+    },
+    "economy": {
+      "status": "passed",
+      "baselineHardFlags": 75,
+      "newHardFlags": 0
+    }
+  },
+  "holds": [
+    {
+      "structure": "lactiferous ducts",
+      "limitPx": 1.0,
+      "bestSurveyPx": 4.51,
+      "bestFocusedPx": 4.6,
+      "scopedDisplay": "native papilla for modeled radial orientation"
+    },
+    {
+      "structure": "late fetal exterior",
+      "limitPx": 1.0,
+      "measuredRetryPx": 1.12,
+      "limitMm": 1.5,
+      "measuredRetryMm": 1.64,
+      "scopedDisplay": "native calvarium for modeled head orientation"
+    },
+    {
+      "review": "historical worked breast and axilla assessments",
+      "flaggedChapters": 14,
+      "disposition": "Preserved the earlier scoped observations. The prior family recipe binding is stale and the omitted readability scores need their own current evidence."
+    }
+  ]
+}

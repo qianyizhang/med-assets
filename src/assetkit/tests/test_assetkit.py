@@ -45,7 +45,7 @@ from assetkit import (
 )
 from assetkit.blobs import read_verified
 from assetkit.cli import app
-from assetkit.registry import ExportRef, VoxelGrid
+from assetkit.registry import AUTHORED_SWEEP_AXES, ExportRef, VoxelGrid
 
 
 def _make_minimal_glb(node_name: str = "LiverMesh", triangles: int = 2) -> bytes:
@@ -877,6 +877,12 @@ def test_cardiac_editable_exports_preserve_native_scene_scale() -> None:
         ("aortic-screening-track.json", "aortic-screening", "aorta"),
         ("thyroid-tracks.json", "thyroid-right", "trachea"),
         ("carotid-tracks.json", "carotid-left", "common_carotid_artery_left"),
+        ("breast-track.json", "breast", "fibroglandular_zone"),
+        ("axilla-track.json", "axilla", "axillary_node"),
+        ("early-pregnancy-track.json", "pregnancy-early", "embryo"),
+        ("pregnancy-tracks.json", "pregnancy-placenta", "placenta"),
+        ("gestational-tracks.json", "pregnancy-mid-heart", "heart"),
+        ("gestational-tracks.json", "pregnancy-late-cord", "cord"),
     ],
 )
 def test_native_sweep_ports_are_indexed(
@@ -884,7 +890,7 @@ def test_native_sweep_ports_are_indexed(
 ) -> None:
     study = Path("experiments/ultrasound-sweep")
     doc = json.loads((Path(__file__).resolve().parents[3] / study / manifest).read_text())
-    track = next(s for s in doc.get("sweeps", [doc]) if s["id"] == sweep_id)
+    track = next(s for s in doc.get("sweeps", doc.get("tracks", [doc])) if s["id"] == sweep_id)
     track["sceneAssets"] = {
         part: {
             "asset": "anatomy:fixture:part",
@@ -903,3 +909,115 @@ def test_native_sweep_ports_are_indexed(
     assert consumer.owner_path == (study / manifest).as_posix()
     assert consumer.pins[0].requirement_id == f"part:{part}"
     assert consumer.pins[0].registration == "native"
+    defaults = doc.get("common", doc.get("shared", {}))
+    stage = doc.get("stages", {}).get(track.get("pregnancyStage"), {})
+    assert (
+        next(r for r in consumer.requirements if r.id == f"part:{part}").subject
+        == (defaults | stage | track)["case"]
+    )
+
+
+def test_authored_sweep_reads_only_the_pinned_mesh_in_its_native_frame(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    relative = Path("experiments/ultrasound-sweep/scene_assets.py")
+    spec = importlib.util.spec_from_file_location(
+        "scene_assets", Path(__file__).resolve().parents[3] / relative
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "HERE", (tmp_path / relative).parent)
+
+    owner = tmp_path / "models" / "modeled"
+    owner.mkdir(parents=True)
+    payload = owner / "shell.mesh"
+    raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
+    payload.write_bytes(raw)
+    identity = dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+    frame = dict(
+        convention="authored-sweep",
+        units="scene-unit",
+        axes=AUTHORED_SWEEP_AXES,
+        case="modeled",
+        sweep="example",
+        millimetresPerUnit=1.5,
+    )
+    asset_id = "anatomy:authored:example"
+    (owner / "asset.record.json").write_text(
+        json.dumps(
+            dict(
+                schemaVersion=1,
+                assetId=asset_id,
+                title="Example",
+                kind="model",
+                owner="models/modeled",
+                parts=[dict(partId="outer-shell", label="Outer shell")],
+                revisions=[
+                    dict(
+                        revisionId="r01",
+                        frame=frame,
+                        exports=[
+                            dict(
+                                id="outer-shell",
+                                path="models/modeled/shell.mesh",
+                                partIds=["outer-shell"],
+                                **identity,
+                            )
+                        ],
+                    )
+                ],
+            )
+        )
+    )
+    raw_ref = dict(asset=asset_id, revision="r01", export="outer-shell", registration="native")
+    track = dict(
+        id="example",
+        case="modeled",
+        voxelMm=1.5,
+        parts=[dict(id="outer_shell")],
+        sceneAssets={"outer_shell": raw_ref},
+    )
+    assert module.scene_assets(track) == {"outer_shell": raw}
+    for changed in ({"id": "other"}, {"case": "other"}, {"voxelMm": 1.0}):
+        with pytest.raises(ValueError, match="incompatible with the native frame or slot"):
+            module.scene_assets(track | changed)
+    with pytest.raises(ValueError, match="incompatible with the native frame or slot"):
+        module.scene_assets(track | dict(parts=[dict(id="inner")], sceneAssets={"inner": raw_ref}))
+
+    staged = tmp_path / "scenes"
+    staged.mkdir()
+    (staged / "outer_shell.mesh").write_bytes(raw)
+    assert module.scene_assets(track, staged) == {"outer_shell": raw}
+    (staged / "outer_shell.mesh").write_bytes(raw[:-1] + b"x")
+    with pytest.raises(AssetKitError, match="size or SHA-256 mismatch"):
+        module.scene_assets(track, staged)
+    payload.write_bytes(raw[:-1])
+    with pytest.raises(AssetKitError, match="size or SHA-256 mismatch"):
+        module.scene_assets(track)
+
+
+def test_standalone_sweeps_have_the_same_native_pins_in_both_modes() -> None:
+    repo = Path(__file__).resolve().parents[3]
+    graphs = [DeliveryGraph.load(repo, include_legacy_adapters=legacy) for legacy in (False, True)]
+    native, default = (
+        {c.id: c for c in graph.consumers if c.kind == "ultrasound-sweep"} for graph in graphs
+    )
+    assert len(native) == 28
+    assert native == default
+    assert all(c.pins and all(p.registration == "native" for p in c.pins) for c in native.values())
+
+
+def test_unpinned_sweeps_are_not_projected_but_reviewed_stops_are(tmp_path: Path) -> None:
+    path = tmp_path / "experiments/ultrasound-sweep/test-tracks.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"sweeps": [{"id": "old", "parts": ["example"]}]}))
+    stops = tmp_path / "lessons/body-systems/reviewed-stops.json"
+    stops.parent.mkdir(parents=True)
+    stops.write_text(
+        json.dumps({"stops": [{"system": "demo", "detail": "stop", "action": "Inspect"}]})
+    )
+    native = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    default = DeliveryGraph.load(tmp_path)
+    assert not native.consumers
+    assert [c.id for c in default.consumers] == ["body-systems:demo:stop"]

@@ -20,6 +20,7 @@ from geometry import FRAME_COUNT, LENS_RADIUS_MM, SECTOR_HALF_ANGLE_DEG, VOXEL_M
 from pregnancy_anatomy import FIELDS as LATE_FIELDS
 from pregnancy_anatomy import ellipsoid, smooth_union, tapered_segment, torso
 from prepare_scenes import mesh_bytes
+from scene_assets import scene_assets
 
 TRACK_PATH = Path(__file__).with_name('early-pregnancy-track.json')
 SAC_CENTRE = (3.6, -8, 0)
@@ -243,8 +244,10 @@ def build_track(track, output):
     media, scenes = output / 'media', output / 'scenes'
     media.mkdir()
     scenes.mkdir()
+    governed = scene_assets(track)
     for name, mesh in meshes.items():
-        (scenes / f'{name}.mesh').write_bytes(mesh_bytes(*mesh))
+        raw = governed[name] if name in governed else mesh_bytes(*mesh)
+        (scenes / f'{name}.mesh').write_bytes(raw)
     details = {stop['frame']: ImagingGrid(track['sectorDepthMm'], roi=stop['detail']['roi'])
                for stop in track['stops']}
     evidence = {}

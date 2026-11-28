@@ -1,0 +1,46 @@
+{
+  "slug": "breast-wave-3a",
+  "exportRef": {
+    "record": "models/breast_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:breast-ultrasound",
+    "revision": "r01",
+    "export": "fibroglandular-zone"
+  },
+  "review": {
+    "case": "breast-supplemental-screening",
+    "chapter": "breast-screen-right-1",
+    "part": "fibroglandular_zone"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled breast mantle",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled breast mantle · r01",
+  "revisionLinkLabel": "Modeled breast mantle",
+  "coordinateFrame": "hra-breast-right · 1.5 mm per scene unit",
+  "sourceId": "anatomy:hra:breasts",
+  "sourceLabel": "HRA female mammary pair teaching economy edition",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "fibroglandular-zone-clay.webp",
+      "width": 1088,
+      "height": 881,
+      "alt": "Modeled fibroglandular zone · matched surfaces",
+      "caption": "The paired rim is rounder and the biggest steps are reduced. Small scallops remain visible edge-on. The reverse view shows the modeled mantle is shallow."
+    },
+    {
+      "file": "fibroglandular-zone-cuts.webp",
+      "width": 1096,
+      "height": 485,
+      "alt": "Modeled fibroglandular zone · matched authored field cuts",
+      "caption": "The shallow layer stays anterior to the retromammary plane. Matched cuts retain the anterior and posterior limits of the modeled mantle."
+    },
+    {
+      "file": "breast-fibroglandular_zone-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Modeled fibroglandular zone · saved reference scene and overlay",
+      "caption": "The layer is visible under the probe in the side view. The section overlay distinguishes it from the posterior tissue layers."
+    }
+  ]
+}

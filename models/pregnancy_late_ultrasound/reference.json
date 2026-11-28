@@ -1,0 +1,47 @@
+{
+  "case": "authored-pregnancy-32-weeks",
+  "millimetresPerUnit": 1.5,
+  "sourceFiles": [
+    {
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    {
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    }
+  ],
+  "ports": {
+    "fetus": {
+      "samplePitchMm": 0.9,
+      "fairingSigmaMm": 0.7,
+      "triangles": 8000,
+      "components": 1
+    },
+    "amniotic-cavity": {
+      "samplePitchMm": 1.0,
+      "fairingSigmaMm": 0.65,
+      "triangles": 8000,
+      "components": 1
+    },
+    "cord": {
+      "samplePitchMm": 0.48,
+      "fairingSigmaMm": 0.45,
+      "triangles": 5000,
+      "components": 1
+    },
+    "placenta": {
+      "samplePitchMm": 0.65,
+      "fairingSigmaMm": 0.5,
+      "triangles": 8000,
+      "components": 1
+    }
+  }
+}

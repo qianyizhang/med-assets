@@ -1,0 +1,46 @@
+{
+  "slug": "pregnancy-late-wave-3a",
+  "exportRef": {
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:pregnancy-late",
+    "revision": "r02",
+    "export": "calvarium"
+  },
+  "review": {
+    "case": "pregnancy-late-normal",
+    "chapter": "presentation",
+    "part": "calvarium"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled 32-week pregnancy",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled 32-week pregnancy · r02",
+  "revisionLinkLabel": "Modeled 32-week pregnancy",
+  "coordinateFrame": "authored-pregnancy-32-weeks · 1.5 mm per scene unit",
+  "sourceId": "source:gestation:late-field",
+  "sourceLabel": "Late gestation analytic fields and placement",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "calvarium-clay.webp",
+      "width": 720,
+      "height": 645,
+      "alt": "Late fetal calvarium · matched surfaces",
+      "caption": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim."
+    },
+    {
+      "file": "calvarium-cuts.webp",
+      "width": 900,
+      "height": 341,
+      "alt": "Late fetal calvarium · matched authored field cuts",
+      "caption": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes."
+    },
+    {
+      "file": "pregnancy-late-presentation-calvarium-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Late fetal calvarium · saved reference scene and overlay",
+      "caption": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context."
+    }
+  ]
+}

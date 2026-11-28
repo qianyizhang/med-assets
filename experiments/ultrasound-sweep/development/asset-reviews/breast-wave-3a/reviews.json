@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "part": "fibroglandular_zone",
+      "occurrence": 1,
+      "revision": "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone",
+      "meshSha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the shallow modeled fibroglandular mantle anterior to the retromammary layer and chest wall.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shallow layer stays anterior to the retromammary plane. Matched cuts retain the anterior and posterior limits of the modeled mantle.",
+        "form": "The paired rim is rounder and the biggest steps are reduced. Small scallops remain visible edge-on. The reverse view shows the modeled mantle is shallow.",
+        "readability": "The layer is visible under the probe in the side view. The section overlay distinguishes it from the posterior tissue layers.",
+        "economy": "The native port uses 5,200 triangles and 93,632 bytes. The previous scene used 6,448 triangles and 116,096 bytes. The 24-view turning test found a maximum departure of 0.56 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Modeled fibroglandular zone · matched surfaces",
+        "candidate": "asset-reviews/breast-wave-3a/fibroglandular-zone-clay.webp",
+        "candidateLabel": "The paired rim is rounder and the biggest steps are reduced. Small scallops remain visible edge-on. The reverse view shows the modeled mantle is shallow.",
+        "views": [
+          {
+            "label": "Modeled fibroglandular zone · matched authored field cuts",
+            "candidate": "asset-reviews/breast-wave-3a/fibroglandular-zone-cuts.webp",
+            "candidateLabel": "The shallow layer stays anterior to the retromammary plane. Matched cuts retain the anterior and posterior limits of the modeled mantle."
+          },
+          {
+            "label": "Modeled fibroglandular zone · saved reference scene and overlay",
+            "candidate": "asset-reviews/breast-wave-3a/breast-fibroglandular_zone-12.webp",
+            "candidateLabel": "The layer is visible under the probe in the side view. The section overlay distinguishes it from the posterior tissue layers."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/breast-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "breast-screen-right-1",
+      "chapterSha256": "e361c90b0124e408d0745281f6d837cc179ac7feaa356b55dc539ed3d95894f2"
+    },
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "fibroglandular_zone",
+      "occurrence": 1,
+      "revision": "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone",
+      "meshSha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the shallow modeled fibroglandular mantle anterior to the retromammary layer and chest wall.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shallow layer stays anterior to the retromammary plane. Matched cuts retain the anterior and posterior limits of the modeled mantle.",
+        "form": "The paired rim is rounder and the biggest steps are reduced. Small scallops remain visible edge-on. The reverse view shows the modeled mantle is shallow.",
+        "readability": "The layer is visible under the probe in the side view. The section overlay distinguishes it from the posterior tissue layers.",
+        "economy": "The native port uses 5,200 triangles and 93,632 bytes. The previous scene used 6,448 triangles and 116,096 bytes. The 24-view turning test found a maximum departure of 0.56 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Modeled fibroglandular zone · matched surfaces",
+        "candidate": "asset-reviews/breast-wave-3a/fibroglandular-zone-clay.webp",
+        "candidateLabel": "The paired rim is rounder and the biggest steps are reduced. Small scallops remain visible edge-on. The reverse view shows the modeled mantle is shallow.",
+        "views": [
+          {
+            "label": "Modeled fibroglandular zone · matched authored field cuts",
+            "candidate": "asset-reviews/breast-wave-3a/fibroglandular-zone-cuts.webp",
+            "candidateLabel": "The shallow layer stays anterior to the retromammary plane. Matched cuts retain the anterior and posterior limits of the modeled mantle."
+          },
+          {
+            "label": "Modeled fibroglandular zone · saved reference scene and overlay",
+            "candidate": "asset-reviews/breast-wave-3a/breast-fibroglandular_zone-12.webp",
+            "candidateLabel": "The layer is visible under the probe in the side view. The section overlay distinguishes it from the posterior tissue layers."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/breast-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "part": "nipple",
+      "occurrence": 1,
+      "revision": "anatomy:authored:breast-ultrasound@r02:nipple",
+      "meshSha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled right nipple and its base in the saved radial orientation. The separate worked left-breast cyst remains the lesion exercise.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The right papilla and its authored contact base retain their position. The closed bilateral surface passes the verified probe-fit range at both pressure settings.",
+        "form": "The matched neutral views preserve the right papilla, with the left atlas rim joined locally as shelled context.",
+        "readability": "At the radial stop the papilla anchors the field at the anterior surface. The overlay indicates where the probe samples around it.",
+        "economy": "The native port uses 8,000 triangles and 144,056 bytes. The previous scene used 142,016 triangles and 2,738,588 bytes. The 24-view turning test found a maximum departure of 0.35 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Focused HRA-derived papilla pair · matched surfaces",
+        "candidate": "asset-reviews/breast-wave-3a/nipple-clay.webp",
+        "candidateLabel": "The matched neutral views preserve the right papilla, with the left atlas rim joined locally as shelled context.",
+        "views": [
+          {
+            "label": "Focused HRA-derived papilla pair · matched authored field cuts",
+            "candidate": "asset-reviews/breast-wave-3a/nipple-cuts.webp",
+            "candidateLabel": "The right papilla and its authored contact base retain their position. The closed bilateral surface passes the verified probe-fit range at both pressure settings."
+          },
+          {
+            "label": "Focused HRA-derived papilla pair · saved reference scene and overlay",
+            "candidate": "asset-reviews/breast-wave-3a/breast-subareolar-nipple-48.webp",
+            "candidateLabel": "At the radial stop the papilla anchors the field at the anterior surface. The overlay indicates where the probe samples around it."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/breast-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "breast-cyst-radial",
+      "chapterSha256": "3e7a3393d5088c614ef7ffbdbb4ff200975b274389baafbe50e9875136e21127"
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "nipple",
+      "occurrence": 1,
+      "revision": "anatomy:authored:breast-ultrasound@r02:nipple",
+      "meshSha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled right nipple and its base in the saved radial orientation. The separate worked left-breast cyst remains the lesion exercise.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The right papilla and its authored contact base retain their position. The closed bilateral surface passes the verified probe-fit range at both pressure settings.",
+        "form": "The matched neutral views preserve the right papilla, with the left atlas rim joined locally as shelled context.",
+        "readability": "At the radial stop the papilla anchors the field at the anterior surface. The overlay indicates where the probe samples around it.",
+        "economy": "The native port uses 8,000 triangles and 144,056 bytes. The previous scene used 142,016 triangles and 2,738,588 bytes. The 24-view turning test found a maximum departure of 0.35 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Focused HRA-derived papilla pair · matched surfaces",
+        "candidate": "asset-reviews/breast-wave-3a/nipple-clay.webp",
+        "candidateLabel": "The matched neutral views preserve the right papilla, with the left atlas rim joined locally as shelled context.",
+        "views": [
+          {
+            "label": "Focused HRA-derived papilla pair · matched authored field cuts",
+            "candidate": "asset-reviews/breast-wave-3a/nipple-cuts.webp",
+            "candidateLabel": "The right papilla and its authored contact base retain their position. The closed bilateral surface passes the verified probe-fit range at both pressure settings."
+          },
+          {
+            "label": "Focused HRA-derived papilla pair · saved reference scene and overlay",
+            "candidate": "asset-reviews/breast-wave-3a/breast-subareolar-nipple-48.webp",
+            "candidateLabel": "At the radial stop the papilla anchors the field at the anterior surface. The overlay indicates where the probe samples around it."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/breast-wave-3a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "fibroglandular-zone-clay.webp": "341f6d2e55361f8a0a8bf298b09b403fc76a11525a796ba0b898e2d5c099aaf8",
+    "fibroglandular-zone-cuts.webp": "1efe4ca6a4f89f4ed35e85dd93b47ff9552afd656a6ec51466e8a51ec36d4821",
+    "breast-fibroglandular_zone-12.webp": "8f637557250708a9ae2ce3d98944a361cfc73b3b4ee4c865531b421e1e2fda16",
+    "nipple-clay.webp": "c53a4ee7998e8e237b99f65f943a19c6a1da2a03eccef3d1a50f73644d9348ef",
+    "nipple-cuts.webp": "78c3315a55bd9bbfcfffc069d654a22b89971f486e4a4bf1a1fbb98c4d22a7ce",
+    "breast-subareolar-nipple-48.webp": "09266e050b239d7235a6543d743bff3ed0c9c50372088f91c25317ba17e5357d"
+  },
+  "measurementsSha256": "c320a799c38888e571a1315a831301c77e27ef3ba165df585d670662317a4397"
+}

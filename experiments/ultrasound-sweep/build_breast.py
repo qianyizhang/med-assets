@@ -18,6 +18,7 @@ from delivery import sha256, sweep_files, write_manifest
 from fit_abdomen import outer_contact_offsets
 from geometry import FRAME_COUNT, KEYFRAMES, RASTER_SIZE, VOXEL_MM
 from prepare_scenes import mesh_bytes
+from scene_assets import scene_assets
 
 HERE = Path(__file__).resolve().parent
 CASE = 'hra-breast-right'
@@ -595,7 +596,11 @@ def build(track, output, anatomy):
     center = contacts.mean(axis=0)
     radius = float(np.linalg.norm(contacts - center, axis=1).max()) + 29
     refined = {'torso', 'nipple', 'areola'}
+    governed = scene_assets(track)
     for name in ['torso', *parts]:
+        if name in governed:
+            (scenes / f'{name}.mesh').write_bytes(governed[name])
+            continue
         mesh = anatomy.meshes[name]
         if name in refined:
             mesh = refine_contact_skin(*mesh, center, radius=radius)

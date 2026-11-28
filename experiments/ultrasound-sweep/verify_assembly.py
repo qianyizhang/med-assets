@@ -235,6 +235,24 @@ def verify(source, aaa_acquisitions=None):
             assemble_tours.assemble(staging, destination)
             tours = javascript_value(destination / 'abdomen-tours.js', 'abdomenTours')
             verify_companions(destination, tours)
+            modeled = next((tour for tour in tours if tour.get('sceneAssets')
+                            and tour.get('case') not in ('s1233', 's1127')), None)
+            if modeled:
+                root = staging / modeled['assetRoot']
+                part = next(iter(modeled['sceneAssets']))
+                name = f'scenes/{part}.mesh'
+                mesh, manifest = root / name, root / 'delivery.json'
+                original, seal = mesh.read_bytes(), manifest.read_bytes()
+                tampered = bytearray(original)
+                # Change a position while keeping the packed layout and the rebuilt receipt valid.
+                struct.pack_into('<f', tampered, 8, struct.unpack_from('<f', original, 8)[0] + 1)
+                try:
+                    mesh.write_bytes(tampered)
+                    manifest.write_text(json.dumps({**json.loads(seal), name: sha256(tampered)}))
+                    reject(staging, work / 'wrong-modeled-export', f'Export size or SHA-256 mismatch: {part}.mesh')
+                finally:
+                    mesh.write_bytes(original)
+                    manifest.write_bytes(seal)
             references = javascript_value(destination / 'references.js', 'abdomenReferences')
             # All declared per-view comparison IDs resolve in the complete delivered study.
             if len(tours) == 28 and (destination / 'carotid-survey/protocol.json').is_file():

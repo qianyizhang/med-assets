@@ -1,5 +1,19 @@
 {
   "id": "axilla",
+  "sceneAssets": {
+    "axillary_node": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "r01",
+      "export": "axillary-node",
+      "registration": "native"
+    },
+    "fatty_hilum": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "r01",
+      "export": "fatty-hilum",
+      "registration": "native"
+    }
+  },
   "title": "Right axilla",
   "routeLabel": "Axillary nodes",
   "organ": "axillary_node",

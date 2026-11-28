@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-late-normal",
+      "part": "calvarium",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes.",
+        "form": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "readability": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context.",
+        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.79 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Late fetal calvarium · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-clay.webp",
+        "candidateLabel": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "views": [
+          {
+            "label": "Late fetal calvarium · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-cuts.webp",
+            "candidateLabel": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes."
+          },
+          {
+            "label": "Late fetal calvarium · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-calvarium-12.webp",
+            "candidateLabel": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "presentation",
+      "chapterSha256": "03400ae2498fc319cba7fde1e4ccf3d0918f5e898cd8d833f26bf999541be8f9"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "calvarium",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes.",
+        "form": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "readability": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context.",
+        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.79 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Late fetal calvarium · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-clay.webp",
+        "candidateLabel": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "views": [
+          {
+            "label": "Late fetal calvarium · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-cuts.webp",
+            "candidateLabel": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes."
+          },
+          {
+            "label": "Late fetal calvarium · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-calvarium-12.webp",
+            "candidateLabel": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-late-normal",
+      "part": "calvarium",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled skull vault around the head reference plane. The worked chapter retains its own head measurement.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes.",
+        "form": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "readability": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context.",
+        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.79 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Late fetal calvarium · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-clay.webp",
+        "candidateLabel": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "views": [
+          {
+            "label": "Late fetal calvarium · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-cuts.webp",
+            "candidateLabel": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes."
+          },
+          {
+            "label": "Late fetal calvarium · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-biometry-calvarium-12.webp",
+            "candidateLabel": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "biometry-head",
+      "chapterSha256": "9d524b802b2327c5f61f6f40b0ce6caf1848c85e178e721aa9a8d8697a083dda"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "calvarium",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled skull vault around the head reference plane. The worked chapter retains its own head measurement.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes.",
+        "form": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "readability": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context.",
+        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.79 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Late fetal calvarium · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-clay.webp",
+        "candidateLabel": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
+        "views": [
+          {
+            "label": "Late fetal calvarium · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-cuts.webp",
+            "candidateLabel": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes."
+          },
+          {
+            "label": "Late fetal calvarium · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-biometry-calvarium-12.webp",
+            "candidateLabel": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-late-normal",
+      "part": "cord",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r01:cord",
+      "meshSha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Follow the modeled cord exterior and locate the free loop in the reference scene. Use the worked chapter for Doppler.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The outer cord preserves its modeled center course and rounded cross-sections near insertion and the free segment.",
+        "form": "The neutral comparison shows a continuous broad curve with clean ends at both angles.",
+        "readability": "The free loop can be followed in the saved cord view and located against the probe plane with the overlay. The worked Doppler view supplies the flow exercise.",
+        "economy": "The native port uses 5,000 triangles and 90,032 bytes. The previous scene used 11,640 triangles and 209,552 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Umbilical cord exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/cord-clay.webp",
+        "candidateLabel": "The neutral comparison shows a continuous broad curve with clean ends at both angles.",
+        "views": [
+          {
+            "label": "Umbilical cord exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/cord-cuts.webp",
+            "candidateLabel": "The outer cord preserves its modeled center course and rounded cross-sections near insertion and the free segment."
+          },
+          {
+            "label": "Umbilical cord exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-cord-cord-48.webp",
+            "candidateLabel": "The free loop can be followed in the saved cord view and located against the probe plane with the overlay. The worked Doppler view supplies the flow exercise."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "ua",
+      "chapterSha256": "b28a1adade750afa92ab69c8a4b9e1fc3a480a9488c2d4825a9319e492d877f8"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-cord",
+      "part": "cord",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r01:cord",
+      "meshSha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Follow the modeled cord exterior and locate the free loop in the reference scene. Use the worked chapter for Doppler.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The outer cord preserves its modeled center course and rounded cross-sections near insertion and the free segment.",
+        "form": "The neutral comparison shows a continuous broad curve with clean ends at both angles.",
+        "readability": "The free loop can be followed in the saved cord view and located against the probe plane with the overlay. The worked Doppler view supplies the flow exercise.",
+        "economy": "The native port uses 5,000 triangles and 90,032 bytes. The previous scene used 11,640 triangles and 209,552 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Umbilical cord exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/cord-clay.webp",
+        "candidateLabel": "The neutral comparison shows a continuous broad curve with clean ends at both angles.",
+        "views": [
+          {
+            "label": "Umbilical cord exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/cord-cuts.webp",
+            "candidateLabel": "The outer cord preserves its modeled center course and rounded cross-sections near insertion and the free segment."
+          },
+          {
+            "label": "Umbilical cord exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-cord-cord-48.webp",
+            "candidateLabel": "The free loop can be followed in the saved cord view and located against the probe plane with the overlay. The worked Doppler view supplies the flow exercise."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r01:placenta",
+      "meshSha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Frame 30 seats the field at the placental location. Turning the view and checking the overlay separates the plate from the modeled cavity.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The modeled anterior plate keeps its location and curved margin on the named plane and adjacent cuts.",
+        "form": "The reverse view retains the tapered edge with a smooth broad face and without the coarse rim steps.",
+        "readability": "Frame 30 seats the field at the placental location. Turning the view and checking the overlay separates the plate from the modeled cavity.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 11,688 triangles and 210,416 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Anterior placental exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/placenta-clay.webp",
+        "candidateLabel": "The reverse view retains the tapered edge with a smooth broad face and without the coarse rim steps.",
+        "views": [
+          {
+            "label": "Anterior placental exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/placenta-cuts.webp",
+            "candidateLabel": "The modeled anterior plate keeps its location and curved margin on the named plane and adjacent cuts."
+          },
+          {
+            "label": "Anterior placental exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-placenta-30.webp",
+            "candidateLabel": "Frame 30 seats the field at the placental location. Turning the view and checking the overlay separates the plate from the modeled cavity."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "amniotic_cavity",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+      "meshSha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The cavity gives the model its outer context. The saved fluid-pocket scene uses the overlay to locate the section through it.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored cavity contour and narrower lower profile survive the protected field cuts.",
+        "form": "The upper and lower contours remain continuous under both neutral viewing angles.",
+        "readability": "The cavity gives the model its outer context. The saved fluid-pocket scene uses the overlay to locate the section through it.",
+        "economy": "The native port uses 7,998 triangles and 143,996 bytes. The previous scene used 90,052 triangles and 1,620,968 bytes. The 24-view turning test found a maximum departure of 0.56 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Amniotic cavity · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/amniotic-cavity-clay.webp",
+        "candidateLabel": "The upper and lower contours remain continuous under both neutral viewing angles.",
+        "views": [
+          {
+            "label": "Amniotic cavity · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/amniotic-cavity-cuts.webp",
+            "candidateLabel": "The authored cavity contour and narrower lower profile survive the protected field cuts."
+          },
+          {
+            "label": "Amniotic cavity · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-amniotic_cavity-48.webp",
+            "candidateLabel": "The cavity gives the model its outer context. The saved fluid-pocket scene uses the overlay to locate the section through it."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "calvarium-clay.webp": "5bf715765229e9470d5237b1d3b10652ad1c1338e7d78739848db5ba015e348a",
+    "calvarium-cuts.webp": "58c96127b70ff4ed2ccb463777e203d51ffa76ae935a203a9750ba5e111dcbf6",
+    "pregnancy-late-presentation-calvarium-12.webp": "0a8ccde1fa7ac068fdf706d46ab8bf9d7a133061e561d8292c677be3f98c7c83",
+    "pregnancy-late-biometry-calvarium-12.webp": "035770042782c4fa533997202aa68cc9ec3d865cb194af7d487b4089919d37ba",
+    "cord-clay.webp": "ecc255af2bf741292f6bfef0e87a4efb6249ad96c86d335a6ff80742357631ea",
+    "cord-cuts.webp": "dc29b7f7629ecbcfcaba6632cd69092dad0aed5312e120952acfe07adc35a001",
+    "pregnancy-late-cord-cord-48.webp": "c34500df759af01b1668b73c1632716cdee6aaad75ece62e148b51b200c9749d",
+    "placenta-clay.webp": "dabc283378f75aafdcd55096ac4c44c7c0d7633408953659643c0d9579166823",
+    "placenta-cuts.webp": "e03168ea4155720633799030c21a9209bef09f1e904d4b1f87792ccf79cb48c6",
+    "pregnancy-late-presentation-placenta-30.webp": "e24be86390f3f68a2952b81760cc6759044d9590d6a196879b290954be00e14a",
+    "amniotic-cavity-clay.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
+    "amniotic-cavity-cuts.webp": "8a8202c2c344ac0b7791193569e5c7ffa500395423548e9ada5f50940b1d3e30",
+    "pregnancy-late-presentation-amniotic_cavity-48.webp": "f5fd8e6923a8ed49ea7d084da8378cd94910b0af94ca25809694289ab6d30699"
+  },
+  "measurementsSha256": "6c68da691e05d8704b145d609609674ab24e19e8c2058f59f58c8130f1909355"
+}

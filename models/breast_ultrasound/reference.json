@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "7b57e7f9",
+  "case": "hra-breast-right",
+  "millimetresPerUnit": 1.5,
+  "axes": [
+    "right-handed",
+    "+X right",
+    "+Y anterior",
+    "+Z superior"
+  ],
+  "operations": "Atlas-native and survey-supine representations in the source RAS teaching coordinate frame.",
+  "atlas": {
+    "ref": {
+      "record": "models/breasts_hra/asset.record.json",
+      "asset": "anatomy:hra:breasts",
+      "revision": "teaching-economy-r01",
+      "export": "reference"
+    },
+    "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+    "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+    "bytes": 32567624
+  },
+  "skin": {
+    "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78"
+  },
+  "scripts": [
+    {
+      "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_layers.py",
+      "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_nipple.py",
+      "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/display_body.py",
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+      "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+      "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386"
+    }
+  ],
+  "ports": {
+    "fibroglandular-zone": {
+      "route": "breast",
+      "slot": "fibroglandular_zone",
+      "protectedFrame": 12,
+      "previousSha256": "30a739cf04302e906e6bcc09ff693a18410043c65630a43b4490235a109dce17",
+      "previousBytes": 116096,
+      "previousTriangles": 6448
+    },
+    "lactiferous-ducts-survey": {
+      "route": "breast",
+      "slot": "lactiferous_ducts",
+      "protectedFrame": 12,
+      "previousSha256": "292aef0d6c04d385a41405bba03a3232c213c2e76f3a78d38402ace983076816",
+      "previousBytes": 1268072,
+      "previousTriangles": 70368
+    },
+    "lactiferous-ducts-focused": {
+      "route": "breast-subareolar",
+      "slot": "lactiferous_ducts",
+      "protectedFrame": 48,
+      "previousSha256": "6a1f37e9e606db9254645f8e8589701a2d08a3ee734f0e4190fbd11a4630829b",
+      "previousBytes": 1268072,
+      "previousTriangles": 70368
+    }
+  },
+  "acquisitionControlSha256": {
+    "breast": {
+      "sweep.js": "e60576d88752f8f03d38839a75acfdb9cee498c4c54b35b771c61fa37751998e",
+      "scenes/torso.mesh": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
+      "scenes/nipple.mesh": "fed6d3e014f8930ea1eb24c83654f1e9c9215cfc0fcf7ac4b3fd24bf22c5df08",
+      "scenes/areola.mesh": "67e044bed45ce28f98e3da934d301db674439215423f8351a1486dfeae1b6699",
+      "media/scan-12.webp": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+      "media/section-12.webp": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+    },
+    "breast-subareolar": {
+      "sweep.js": "edd0cb58010e2289733672b92d7cda4350a32978e6eea96417419d70a1dc922b",
+      "scenes/torso.mesh": "569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2",
+      "scenes/nipple.mesh": "b25ec1737486a143029536d379b2854bb11695f5671d9a8b813e2d3542dba37d",
+      "scenes/areola.mesh": "fc64779c14776276716c3e85389a8362788cf0abf0d9f3bfa59960b112022614",
+      "media/scan-48.webp": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+      "media/section-48.webp": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b"
+    }
+  },
+  "gates": {
+    "globalBidirectionalMaximumMm": 1.5,
+    "triangleRange": [
+      1500,
+      8000
+    ],
+    "turningSilhouetteMaximumPx": 1.0,
+    "turningSilhouetteViews": 24,
+    "turningPixelsPerMm": 3,
+    "degenerateFaces": 0,
+    "nonmanifoldEdgesAndVertices": 0,
+    "nonadjacentIntersectionFaces": 0
+  }
+}

@@ -91,7 +91,7 @@ function ProgressRevision({ slug, record }) {
         </dl>
         <div className="ga-related">
           <a href={assetUrl(slug, record.mesh)} download={`${slug}.mesh`}>Download the exact packed mesh</a>
-          <a href={record.sourceUrl}>{record.sourceLabel}</a>
+          {record.sourceUrl ? <a href={record.sourceUrl}>{record.sourceLabel}</a> : <span>{record.sourceLabel}</span>}
         </div>
       </section>
     </>

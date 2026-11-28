@@ -1,0 +1,46 @@
+{
+  "slug": "axilla-wave-3a",
+  "exportRef": {
+    "record": "models/axilla_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:axilla-ultrasound",
+    "revision": "r01",
+    "export": "axillary-node"
+  },
+  "review": {
+    "case": "breast-axillary-node",
+    "chapter": "axillary-node-long",
+    "part": "axillary_node"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled axillary node and hilum",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled axillary node and hilum · r01",
+  "revisionLinkLabel": "Modeled axillary node and hilum",
+  "coordinateFrame": "hra-right-axilla-teaching · 1.5 mm per scene unit",
+  "sourceId": "source:med-assets:right-axillary-node-model",
+  "sourceLabel": "Authored axillary anatomy in the right anterior fold",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "axillary-node-clay.webp",
+      "width": 912,
+      "height": 570,
+      "alt": "Modeled lymph node cortex exterior · matched surfaces",
+      "caption": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible."
+    },
+    {
+      "file": "axillary-node-cuts.webp",
+      "width": 1096,
+      "height": 565,
+      "alt": "Modeled lymph node cortex exterior · matched authored field cuts",
+      "caption": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour."
+    },
+    {
+      "file": "axilla-axillary_node-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Modeled lymph node cortex exterior · saved reference scene and overlay",
+      "caption": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum."
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:breast-ultrasound",
+  "title": "Right breast ultrasound teaching surfaces",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/breast_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:hra:breasts",
+      "title": "HRA female mammary pair teaching economy edition",
+      "sourceType": "Atlas package export",
+      "subject": "hra-breast-right",
+      "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+      "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+      "bytes": 32567624,
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "Sculpted atlas model. The native fat and lobule coordinates constrain the authored mantle."
+      ],
+      "evidence": [
+        {
+          "path": "models/breasts_hra/asset.record.json",
+          "sha256": "eb1f64c0592ae0ea2184df9cd2576eaeeff00cbae822d12abe005b5592491abd",
+          "bytes": 6829
+        },
+        {
+          "path": "models/breasts_hra/exports/source-candidate-02/ATTRIBUTION.md",
+          "sha256": "e1304350686ca33a751e8539965e9fca9003b580ee5916d7ba80af3d2045bf26",
+          "bytes": 4114
+        }
+      ]
+    },
+    {
+      "sourceId": "source:hra:female-skin-v1-3",
+      "title": "HRA female skin v1.3",
+      "sourceType": "Atlas reference context",
+      "subject": "hra-breast-right",
+      "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+      "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "The skin and papilla are displayed in the frozen study context with route-specific pose deformation."
+      ]
+    },
+    {
+      "sourceId": "source:med-assets:breast-teaching-mantle",
+      "title": "Authored stroma envelope and supine profile recipe",
+      "sourceType": "Repository procedure",
+      "subject": "hra-breast-right",
+      "path": "models/breast_ultrasound/reference.json",
+      "sha256": "4edbdc3b85e4740c5ace4641a6c92e188436d4f174b77a01fbe11d774d784d9f",
+      "bytes": 4659,
+      "license": "Authored display derivate of HRA assets, CC-BY-4.0 with their attribution retained",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_layers.py",
+          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_nipple.py",
+          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386"
+        }
+      ],
+      "limitations": [
+        "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
+        "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise."
+      ]
+    },
+    {
+      "sourceId": "source:med-assets:focused-native-papilla",
+      "title": "Focused HRA papilla packing and retention recipe",
+      "sourceType": "Repository procedure",
+      "subject": "hra-breast-right",
+      "path": "models/breast_ultrasound/rebuild_papilla.py",
+      "sha256": "7128c84f24e2e544ee46c67df3189e7b1d59fb9c4202d5d43beedceb5d688572",
+      "bytes": 5094,
+      "license": "Authored display derivative of HRA assets, CC-BY-4.0 with their attribution retained",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+          "bytes": 14018
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+          "bytes": 3001
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_nipple.py",
+          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+          "bytes": 4901
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_breast.py",
+          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+          "bytes": 39983
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236",
+          "bytes": 4880
+        }
+      ],
+      "limitations": [
+        "The focused atlas-derived papilla supports locating the separate subject\u2019s outer nipple landmark. The left seam joins existing surface rims for display closure.",
+        "The model does not represent the worked patient, a lesion, ductal lumen continuity or a diagnostic acquisition."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "fibroglandular-zone",
+      "label": "Modeled fibroglandular zone",
+      "registration": "native"
+    },
+    {
+      "partId": "nipple",
+      "label": "Focused HRA-derived papilla pair",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "hra-breast-right",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/breast_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "anatomy:hra:breasts",
+        "source:hra:female-skin-v1-3",
+        "source:med-assets:breast-teaching-mantle"
+      ],
+      "partIds": [
+        "fibroglandular-zone"
+      ],
+      "exports": [
+        {
+          "id": "fibroglandular-zone",
+          "path": "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh",
+          "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+          "bytes": 93632,
+          "format": "mesh",
+          "triangles": 5200,
+          "partIds": [
+            "fibroglandular-zone"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "models/breast_ultrasound/reference.json",
+            "sweep": "breast"
+          }
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r02",
+      "status": "provisional",
+      "recipe": "rebuild_papilla.py",
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "hra-breast-right",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/breast_ultrasound/rebuild_papilla.py",
+        "sweep": "breast-subareolar"
+      },
+      "sourceIds": [
+        "anatomy:hra:breasts",
+        "source:hra:female-skin-v1-3",
+        "source:med-assets:focused-native-papilla"
+      ],
+      "partIds": [
+        "nipple"
+      ],
+      "exports": [
+        {
+          "id": "nipple",
+          "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
+          "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+          "bytes": 144056,
+          "format": "mesh",
+          "triangles": 8000,
+          "partIds": [
+            "nipple"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh",
+      "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "bytes": 93632
+    },
+    {
+      "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
+      "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "bytes": 144056
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
+    "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise.",
+    "The separate focused and survey duct trials remain unqualified after failing the turning-silhouette criterion.",
+    "The focused papilla port supports the radial orientation landmark. A modeled closure joins the left atlas rims. Duct and lesion claims have separate evidence requirements."
+  ]
+}

@@ -379,6 +379,102 @@
           "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41"
         }
       ]
+    },
+    {
+      "id": "ultrasound:case:breast-supplemental-screening:breast-screen-right-1",
+      "title": "Fibroglandular zone · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-1",
+      "sweep": "breast",
+      "presentation": "companion",
+      "part": "fibroglandular_zone",
+      "frame": 12,
+      "workedFrame": 60,
+      "observation": "Locate the shallow modeled fibroglandular mantle anterior to the retromammary layer and chest wall.",
+      "poseSha256": "e60576d88752f8f03d38839a75acfdb9cee498c4c54b35b771c61fa37751998e",
+      "requirements": [
+        {
+          "id": "part:fibroglandular_zone",
+          "description": "Locate the shallow modeled fibroglandular mantle anterior to the retromammary layer and chest wall.",
+          "status": "provisional",
+          "subject": "hra-breast-right"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "r01",
+          "export": "fibroglandular-zone",
+          "registration": "native",
+          "requirement": "part:fibroglandular_zone",
+          "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:breast-retroareolar-cyst:breast-cyst-radial",
+      "title": "Nipple · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "sweep": "breast-subareolar",
+      "presentation": "companion",
+      "part": "nipple",
+      "frame": 48,
+      "workedFrame": 12,
+      "observation": "Locate the modeled right nipple and its base in the saved radial orientation. The separate worked left-breast cyst remains the lesion exercise.",
+      "poseSha256": "edd0cb58010e2289733672b92d7cda4350a32978e6eea96417419d70a1dc922b",
+      "requirements": [
+        {
+          "id": "part:nipple",
+          "description": "Locate the modeled right nipple and its base in the saved radial orientation. The separate worked left-breast cyst remains the lesion exercise.",
+          "status": "provisional",
+          "subject": "hra-breast-right"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "r02",
+          "export": "nipple",
+          "registration": "native",
+          "requirement": "part:nipple",
+          "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:breast-axillary-node:axillary-node-long",
+      "title": "Axillary node · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-long",
+      "sweep": "axilla",
+      "presentation": "companion",
+      "part": "axillary_node",
+      "frame": 12,
+      "workedFrame": 12,
+      "observation": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+      "poseSha256": "f8dae986ba0a6f37b6d485c993fa2cc9a08a69b41e040bdea7677fb235f2482f",
+      "requirements": [
+        {
+          "id": "part:axillary_node",
+          "description": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+          "status": "provisional",
+          "subject": "hra-right-axilla-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:axilla-ultrasound",
+          "revision": "r01",
+          "export": "axillary-node",
+          "registration": "native",
+          "requirement": "part:axillary_node",
+          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705"
+        }
+      ]
     }
   ]
 }

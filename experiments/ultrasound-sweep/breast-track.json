@@ -97,6 +97,14 @@
   "sweeps": [
     {
       "id": "breast",
+      "sceneAssets": {
+        "fibroglandular_zone": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "r01",
+          "export": "fibroglandular-zone",
+          "registration": "native"
+        }
+      },
       "title": "Right breast layers",
       "region": "Medial and lateral right breast",
       "organ": "fibroglandular_zone",
@@ -141,6 +149,14 @@
     },
     {
       "id": "breast-subareolar",
+      "sceneAssets": {
+        "nipple": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "r02",
+          "export": "nipple",
+          "registration": "native"
+        }
+      },
       "title": "Nipple and ducts",
       "region": "Right nipple and adjacent ducts",
       "organ": "lactiferous_ducts",

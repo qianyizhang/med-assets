@@ -18,6 +18,7 @@ from fit_abdomen import outer_contact_offsets
 from geometry import FRAME_COUNT, KEYFRAMES, LENS_RADIUS_MM, SECTOR_HALF_ANGLE_DEG, VOXEL_MM
 import pregnancy_anatomy as anatomy
 from prepare_scenes import mesh_bytes
+from scene_assets import scene_assets
 
 HERE = Path(__file__).resolve().parent
 TRACK_PATH = HERE / 'pregnancy-tracks.json'
@@ -183,8 +184,9 @@ def build_track(track, output, meshes, mesh_data, anatomy_receipt):
     media, scenes = output / 'media', output / 'scenes'
     media.mkdir()
     scenes.mkdir()
+    display = mesh_data | scene_assets(track)
     for name in names:
-        (scenes / f'{name}.mesh').write_bytes(mesh_data[name])
+        (scenes / f'{name}.mesh').write_bytes(display[name])
     minimums_by_frame = dict(zip(comparison_frames(track), track['landmarkMinimums'], strict=True))
     details = {stop['frame']: stop['detail']['roi'] for stop in track.get('stops', []) if 'detail' in stop}
     evidence = {}

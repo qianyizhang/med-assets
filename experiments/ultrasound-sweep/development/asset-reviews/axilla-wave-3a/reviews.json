@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "part": "axillary_node",
+      "occurrence": 1,
+      "revision": "anatomy:authored:axilla-ultrasound@r01:axillary-node",
+      "meshSha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour.",
+        "form": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
+        "readability": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum.",
+        "economy": "The native port uses 1,600 triangles and 28,832 bytes. The previous scene used 3,968 triangles and 71,456 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Modeled lymph node cortex exterior · matched surfaces",
+        "candidate": "asset-reviews/axilla-wave-3a/axillary-node-clay.webp",
+        "candidateLabel": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
+        "views": [
+          {
+            "label": "Modeled lymph node cortex exterior · matched authored field cuts",
+            "candidate": "asset-reviews/axilla-wave-3a/axillary-node-cuts.webp",
+            "candidateLabel": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour."
+          },
+          {
+            "label": "Modeled lymph node cortex exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-axillary_node-12.webp",
+            "candidateLabel": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/axilla-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "axillary-node-long",
+      "chapterSha256": "39b8714d98b4b01955f0ffd2343375342b5cc191d8ea3d356ab7f367aa4acb59"
+    },
+    {
+      "source": "sweep",
+      "case": "axilla",
+      "part": "axillary_node",
+      "occurrence": 1,
+      "revision": "anatomy:authored:axilla-ultrasound@r01:axillary-node",
+      "meshSha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the long axis of the modeled node and locate the fatty hilum under the axillary probe.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour.",
+        "form": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
+        "readability": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum.",
+        "economy": "The native port uses 1,600 triangles and 28,832 bytes. The previous scene used 3,968 triangles and 71,456 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Modeled lymph node cortex exterior · matched surfaces",
+        "candidate": "asset-reviews/axilla-wave-3a/axillary-node-clay.webp",
+        "candidateLabel": "Neutral oblique and end-on views retain the rounded ends and even shading. The shallow indentation is easier to identify with the hilar center visible.",
+        "views": [
+          {
+            "label": "Modeled lymph node cortex exterior · matched authored field cuts",
+            "candidate": "asset-reviews/axilla-wave-3a/axillary-node-cuts.webp",
+            "candidateLabel": "The original long-axis poles and shallow hilar indentation stay in place. The saved longitudinal and transverse cuts corroborate the contour."
+          },
+          {
+            "label": "Modeled lymph node cortex exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-axillary_node-12.webp",
+            "candidateLabel": "At frame 12 the probe field crosses the cortex and fatty center in long axis. The axial view and labeled overlay locate the hilum."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/axilla-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "axilla",
+      "part": "fatty_hilum",
+      "occurrence": 1,
+      "revision": "anatomy:authored:axilla-ultrasound@r01:fatty-hilum",
+      "meshSha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "With the enclosing cortex visible, the saved overlay highlights the fatty center along the node long axis.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The modeled fatty center retains its placement wholly within the cortex in both named planes.",
+        "form": "The long rounded interior maintains its two poles and the taper across the matched clay views.",
+        "readability": "With the enclosing cortex visible, the saved overlay highlights the fatty center along the node long axis.",
+        "economy": "The native port uses 1,600 triangles and 28,832 bytes. The previous scene used 3,968 triangles and 71,456 bytes. The 24-view turning test found a maximum departure of 0.35 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Modeled fatty hilum · matched surfaces",
+        "candidate": "asset-reviews/axilla-wave-3a/fatty-hilum-clay.webp",
+        "candidateLabel": "The long rounded interior maintains its two poles and the taper across the matched clay views.",
+        "views": [
+          {
+            "label": "Modeled fatty hilum · matched authored field cuts",
+            "candidate": "asset-reviews/axilla-wave-3a/fatty-hilum-cuts.webp",
+            "candidateLabel": "The modeled fatty center retains its placement wholly within the cortex in both named planes."
+          },
+          {
+            "label": "Modeled fatty hilum · saved reference scene and overlay",
+            "candidate": "asset-reviews/axilla-wave-3a/axilla-fatty_hilum-12.webp",
+            "candidateLabel": "With the enclosing cortex visible, the saved overlay highlights the fatty center along the node long axis."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/axilla-wave-3a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "axillary-node-clay.webp": "dcd42a92d25593d608bca12b495e1bd0aad1284d16fe04956754b2fe2f187f99",
+    "axillary-node-cuts.webp": "2b0d78f410af6cd9297cbce3ed6e24f180f98aa67775dafb5a4080ec1c54773b",
+    "axilla-axillary_node-12.webp": "743302ec37f67c84a2570e93ad0b9108502e4e749f648b1efe1832f36002d456",
+    "fatty-hilum-clay.webp": "dcd42a92d25593d608bca12b495e1bd0aad1284d16fe04956754b2fe2f187f99",
+    "fatty-hilum-cuts.webp": "2b0d78f410af6cd9297cbce3ed6e24f180f98aa67775dafb5a4080ec1c54773b",
+    "axilla-fatty_hilum-12.webp": "743302ec37f67c84a2570e93ad0b9108502e4e749f648b1efe1832f36002d456"
+  },
+  "measurementsSha256": "8f18a408e0dc9e140ff436bccf87af6da9e76b26bc08d0ed5f2bd048bafe0cd5"
+}

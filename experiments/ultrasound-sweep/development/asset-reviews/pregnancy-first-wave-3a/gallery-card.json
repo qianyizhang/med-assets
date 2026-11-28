@@ -1,0 +1,46 @@
+{
+  "slug": "pregnancy-first-wave-3a",
+  "exportRef": {
+    "record": "models/pregnancy_first_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:pregnancy-first",
+    "revision": "r01",
+    "export": "fetus"
+  },
+  "review": {
+    "case": "pregnancy-first-normal",
+    "chapter": "crl",
+    "part": "fetus"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled 12-week pregnancy",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled 12-week pregnancy · r01",
+  "revisionLinkLabel": "Modeled 12-week pregnancy",
+  "coordinateFrame": "authored-pregnancy-12-weeks · 1.5 mm per scene unit",
+  "sourceId": "source:gestation:first-field",
+  "sourceLabel": "First-trimester analytic fields and native dimensions",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "fetus-clay.webp",
+      "width": 720,
+      "height": 645,
+      "alt": "Fetal exterior · matched surfaces",
+      "caption": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction."
+    },
+    {
+      "file": "fetus-cuts.webp",
+      "width": 1260,
+      "height": 341,
+      "alt": "Fetal exterior · matched authored field cuts",
+      "caption": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement."
+    },
+    {
+      "file": "pregnancy-fetus-fetus-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Fetal exterior · saved reference scene and overlay",
+      "caption": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement."
+    }
+  ]
+}

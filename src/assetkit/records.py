@@ -36,11 +36,11 @@ class RecordExport:
     frame: CoordinateFrame | None = None
 
     @property
-    def is_voxel_mesh(self) -> bool:
+    def is_packed_mesh(self) -> bool:
         return (
             self.path.endswith(".mesh")
             and self.frame is not None
-            and self.frame.convention == "voxel-index"
+            and self.frame.convention in {"voxel-index", "authored-sweep"}
         )
 
 
@@ -139,7 +139,9 @@ def _frame(raw: object, unresolved: tuple[str, ...], context: str) -> Coordinate
                 f"Name the missing frame evidence for {context} in the record's unresolved list"
             )
         return frame
-    expected_units = "BU" if frame.convention == "blender-z-up-bu" else "m"
+    expected_units = {"blender-z-up-bu": "BU", "authored-sweep": "scene-unit"}.get(
+        frame.convention, "m"
+    )
     if frame.convention != "voxel-index" and (
         frame.units != expected_units
         or not frame.axes
@@ -423,19 +425,19 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
     return AssetRecord(path, raw, doc, tuple(exports), tuple(inputs), tuple(verified_recipes))
 
 
-def export_mesh(repo: Path, observed: BlobRef, *, voxel_mesh: bool = False) -> MeshStats | None:
+def export_mesh(repo: Path, observed: BlobRef, *, packed_mesh: bool = False) -> MeshStats | None:
     """Check declared statistics against the same hydrated bytes as the verified identity."""
     if observed.status not in {"hydrated", "verified"} or not (
-        observed.path.lower().endswith(".glb") or voxel_mesh
+        observed.path.lower().endswith(".glb") or packed_mesh
     ):
         return None
     assert observed.sha256 is not None and observed.bytes is not None
     raw = read_verified(repo, observed.path, observed.sha256, observed.bytes)
-    if voxel_mesh and observed.path.endswith(".mesh") and len(raw) >= 8:
+    if packed_mesh and observed.path.endswith(".mesh") and len(raw) >= 8:
         vertices, faces = struct.unpack_from("<2I", raw)
         if vertices and faces and len(raw) == 8 + 12 * (vertices + faces):
             return MeshStats(bytes=len(raw), triangles=faces, node_names=(), node_triangles={})
-        raise AssetKitError(f"Invalid voxel mesh: {observed.path}")
+        raise AssetKitError(f"Invalid packed mesh: {observed.path}")
     try:
         result = inspect_mesh_bytes(raw)
     except (AttributeError, IndexError, KeyError, TypeError, ValueError) as exc:
@@ -502,7 +504,7 @@ def check_port(
         if not allow_lfs_pointer:
             raise AssetKitError(f"Hydrated bytes required for {key}")
     else:
-        mesh = export_mesh(repo, observed, voxel_mesh=selected.is_voxel_mesh)
+        mesh = export_mesh(repo, observed, packed_mesh=selected.is_packed_mesh)
         if (selected.selectors or declared_triangles is not None) and mesh is None:
             raise AssetKitError(f"Cannot verify claimed mesh statistics or selectors for {key}")
         if mesh is not None:

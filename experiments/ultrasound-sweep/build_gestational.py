@@ -20,6 +20,7 @@ from geometry import FRAME_COUNT, LENS_RADIUS_MM, RASTER_SIZE, SECTOR_HALF_ANGLE
 from gestational_anatomy import BONES, Gestation
 import gestational_anatomy
 from prepare_scenes import mesh_bytes
+from scene_assets import scene_assets
 
 HERE = Path(__file__).resolve().parent
 TRACKS = HERE / 'gestational-tracks.json'
@@ -264,8 +265,9 @@ def build_track(track, output, model, meshes, packed, anatomy):
     media, scenes = output/'media', output/'scenes'
     media.mkdir()
     scenes.mkdir()
+    display = packed | scene_assets(track)
     for name in names:
-        (scenes/f'{name}.mesh').write_bytes(packed[name])
+        (scenes/f'{name}.mesh').write_bytes(display[name])
     evidence, rois = {}, {}
     checks = {w['frame']: w['minimums'] for w in track['windows'][1:]}
     widths = {stop['frame']:width for stop,width in

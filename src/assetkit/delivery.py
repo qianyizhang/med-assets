@@ -299,7 +299,7 @@ class DeliveryGraph:
         root = repo.resolve()
         consumers = _load_native_consumers(root)
         existing_ids = {c.id for c in consumers}
-        consumers.extend(_load_ultrasound_sweep_consumers(root, existing_ids, pinned_only=True))
+        consumers.extend(_load_ultrasound_sweep_consumers(root, existing_ids))
         if (root / EXTERIOR_ATLAS_CONFIG).is_file():
             atlas = read_exterior_atlas(root)
             consumers.append(
@@ -1060,6 +1060,7 @@ def _load_native_consumers(repo: Path) -> list[Consumer]:
 
 
 def _project_legacy_consumers(repo: Path, existing_ids: set[str]) -> list[Consumer]:
+    """Project the remaining reviewed Body Systems stops."""
     consumers: list[Consumer] = []
     stops_path = repo / "lessons/body-systems/reviewed-stops.json"
     if stops_path.is_file():
@@ -1086,38 +1087,38 @@ def _project_legacy_consumers(repo: Path, existing_ids: set[str]) -> list[Consum
                 )
             )
 
-    consumers.extend(_load_ultrasound_sweep_consumers(repo, existing_ids, pinned_only=False))
     return consumers
 
 
-def _load_ultrasound_sweep_consumers(
-    repo: Path, existing_ids: set[str], *, pinned_only: bool
-) -> list[Consumer]:
+def _load_ultrasound_sweep_consumers(repo: Path, existing_ids: set[str]) -> list[Consumer]:
     consumers: list[Consumer] = []
     us_dir = repo / "experiments/ultrasound-sweep"
     if not us_dir.is_dir():
         return consumers
     for track_file in sorted(us_dir.glob("*-track*.json")):
         doc = _read_json(track_file)
-        common = doc.get("common", {})
+        common = doc.get("common", doc.get("shared", {}))
+        stages = doc.get("stages", {})
         owner = track_file.resolve().relative_to(repo).as_posix()
-        # Single-track files use the root object as the sweep. Only a declared
-        # native port introduces a new consumer for these singletons.
-        sweeps = doc.get("sweeps", [doc] if doc.get("sceneAssets") else [])
+        sweeps = doc.get("sweeps", doc.get("tracks", [doc]))
         for sweep in sweeps:
             if not isinstance(sweep, dict) or not sweep.get("id"):
                 continue
-            scene_assets = sweep.get("sceneAssets", common.get("sceneAssets", {}))
-            if pinned_only and not scene_assets:
+            defaults = common | stages.get(sweep.get("pregnancyStage"), {})
+            scene_assets = sweep.get("sceneAssets", defaults.get("sceneAssets", {}))
+            if not scene_assets:
                 continue
             cid = f"ultrasound:sweep:{track_file.stem}:{sweep['id']}"
             if cid in existing_ids:
                 continue
             existing_ids.add(cid)
-            case = sweep.get("case", common.get("case"))
+            case = sweep.get("case", defaults.get("case"))
             parts = tuple(
                 p if isinstance(p, str) else p["id"]
-                for p in sweep.get("parts", common.get("parts", []))
+                for p in (
+                    *sweep.get("parts", defaults.get("parts", [])),
+                    *sweep.get("extraParts", []),
+                )
             )
             reqs = tuple(
                 Requirement(

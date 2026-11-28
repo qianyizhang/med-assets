@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-mid",
+  "title": "Modeled 20-week ultrasound anatomy",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_mid_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:authored:gestational-model-mid",
+      "title": "Authored mid-trimester zero surfaces and stage pose",
+      "sourceType": "retained modeled fields",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236",
+          "bytes": 4880
+        }
+      ],
+      "limitations": [
+        "Modeled teaching anatomy for static exterior orientation and landmark placement.",
+        "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "fetus",
+      "label": "Flexed fetal exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "calvarium",
+      "label": "Calvarial band",
+      "registration": "native"
+    },
+    {
+      "partId": "heart",
+      "label": "Left-anterior heart exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "spine",
+      "label": "Segmented ossification centers",
+      "registration": "native"
+    },
+    {
+      "partId": "placenta",
+      "label": "Posterior placental surface",
+      "registration": "native"
+    },
+    {
+      "partId": "femur",
+      "label": "Paired femoral diaphyses",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/README.md"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid"
+      ],
+      "partIds": [
+        "fetus",
+        "calvarium",
+        "heart",
+        "spine",
+        "placenta",
+        "femur"
+      ],
+      "exports": [
+        {
+          "id": "fetus",
+          "path": "models/pregnancy_mid_ultrasound/exports/r01/fetus.mesh",
+          "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+          "bytes": 144032,
+          "format": "mesh",
+          "triangles": 8000,
+          "partIds": [
+            "fetus"
+          ]
+        },
+        {
+          "id": "calvarium",
+          "path": "models/pregnancy_mid_ultrasound/exports/r01/calvarium.mesh",
+          "sha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+          "bytes": 143984,
+          "format": "mesh",
+          "triangles": 8000,
+          "partIds": [
+            "calvarium"
+          ]
+        },
+        {
+          "id": "heart",
+          "path": "models/pregnancy_mid_ultrasound/exports/r01/heart.mesh",
+          "sha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13",
+          "bytes": 63032,
+          "format": "mesh",
+          "triangles": 3500,
+          "partIds": [
+            "heart"
+          ]
+        },
+        {
+          "id": "spine",
+          "path": "models/pregnancy_mid_ultrasound/exports/r01/spine.mesh",
+          "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+          "bytes": 144752,
+          "format": "mesh",
+          "triangles": 8000,
+          "partIds": [
+            "spine"
+          ]
+        },
+        {
+          "id": "placenta",
+          "path": "models/pregnancy_mid_ultrasound/exports/r01/placenta.mesh",
+          "sha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+          "bytes": 144008,
+          "format": "mesh",
+          "triangles": 8000,
+          "partIds": [
+            "placenta"
+          ]
+        },
+        {
+          "id": "femur",
+          "path": "models/pregnancy_mid_ultrasound/exports/r01/femur.mesh",
+          "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+          "bytes": 54056,
+          "format": "mesh",
+          "triangles": 3000,
+          "partIds": [
+            "femur"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/calvarium.mesh",
+      "sha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "bytes": 143984
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/heart.mesh",
+      "sha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13",
+      "bytes": 63032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/spine.mesh",
+      "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "bytes": 144752
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "bytes": 144008
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r01/femur.mesh",
+      "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "bytes": 54056
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
+  ]
+}

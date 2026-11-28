@@ -1,0 +1,237 @@
+{
+  "export": {
+    "bytes": 28832,
+    "triangles": 1600,
+    "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705"
+  },
+  "previousSweep": {
+    "sha256": "ad9833c72196eea388487a49e8bf8b6bf0cf5776c2ad0bb78454324dc4eacf99",
+    "bytes": 71456,
+    "triangles": 3968
+  },
+  "sourceOwner": "models/axilla_ultrasound/asset.record.json",
+  "ports": {
+    "axillary-node": {
+      "export": {
+        "bytes": 28832,
+        "triangles": 1600,
+        "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705"
+      },
+      "previousSweep": {
+        "sha256": "ad9833c72196eea388487a49e8bf8b6bf0cf5776c2ad0bb78454324dc4eacf99",
+        "bytes": 71456,
+        "triangles": 3968
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+          "bytes": 28832,
+          "triangles": 1600
+        },
+        "doubleCleanReplay": true,
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 726.0758478913707,
+          "intersectingNonincidentPairs": 0,
+          "nonmanifoldVertices": 0
+        },
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5
+        },
+        "globalDistance": {
+          "referenceToCandidate": {
+            "p95Mm": 0.037414774702857236,
+            "maxMm": 0.08154682316319252,
+            "maxLocationRasMm": [
+              154.289726257,
+              -44.260485649,
+              527.386230469
+            ],
+            "samples": 8516
+          },
+          "candidateToReference": {
+            "p95Mm": 0.0314214002348833,
+            "maxMm": 0.08013734623365344,
+            "maxLocationRasMm": [
+              154.322164536,
+              -44.188729763,
+              527.359107971
+            ],
+            "samples": 7296
+          }
+        },
+        "unchangedLongAxisEndpoints": true,
+        "protectedSections": [
+          {
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.03546322229196495,
+              "maxMm": 0.040702585338147315,
+              "maxLocationRasMm": [
+                161.320845568,
+                -46.300908054,
+                519.358530035
+              ],
+              "samples": 254
+            },
+            "candidateToReference": {
+              "p95Mm": 0.024568536210356977,
+              "maxMm": 0.039011553810445215,
+              "maxLocationRasMm": [
+                161.302097226,
+                -46.269590066,
+                519.384885923
+              ],
+              "samples": 202
+            }
+          },
+          {
+            "frame": 48,
+            "referenceToCandidate": {
+              "p95Mm": 0.028763704198046604,
+              "maxMm": 0.03708647230655224,
+              "maxLocationRasMm": [
+                153.388295957,
+                -43.039018868,
+                522.692633723
+              ],
+              "samples": 162
+            },
+            "candidateToReference": {
+              "p95Mm": 0.024177811108800795,
+              "maxMm": 0.036128669386880585,
+              "maxLocationRasMm": [
+                153.414196293,
+                -43.013275165,
+                522.703061997
+              ],
+              "samples": 109
+            }
+          }
+        ],
+        "failures": []
+      },
+      "frame": 12,
+      "sweep": "axilla"
+    },
+    "fatty-hilum": {
+      "export": {
+        "bytes": 28832,
+        "triangles": 1600,
+        "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21"
+      },
+      "previousSweep": {
+        "sha256": "da8696ecd7c318dd4bb4f35e3d5bbeb1d529deb3655e9522ec794a39d05799da",
+        "bytes": 71456,
+        "triangles": 3968
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+          "bytes": 28832,
+          "triangles": 1600
+        },
+        "doubleCleanReplay": true,
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 239.90847891808107,
+          "intersectingNonincidentPairs": 0,
+          "nonmanifoldVertices": 0
+        },
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.3535533905932738
+        },
+        "globalDistance": {
+          "referenceToCandidate": {
+            "p95Mm": 0.025007643196083208,
+            "maxMm": 0.045613368364133815,
+            "maxLocationRasMm": [
+              154.514591217,
+              -43.277976036,
+              526.832977295
+            ],
+            "samples": 5786
+          },
+          "candidateToReference": {
+            "p95Mm": 0.023069139389098436,
+            "maxMm": 0.033604451315622015,
+            "maxLocationRasMm": [
+              157.067510605,
+              -39.431420803,
+              522.514892578
+            ],
+            "samples": 3895
+          }
+        },
+        "unchangedLongAxisEndpoints": true,
+        "protectedSections": [
+          {
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.022084813458705024,
+              "maxMm": 0.028405864060762388,
+              "maxLocationRasMm": [
+                159.866541222,
+                -45.13804311,
+                520.844779155
+              ],
+              "samples": 240
+            },
+            "candidateToReference": {
+              "p95Mm": 0.012273502915646784,
+              "maxMm": 0.026821329563503953,
+              "maxLocationRasMm": [
+                159.851543131,
+                -45.115074167,
+                520.864944353
+              ],
+              "samples": 188
+            }
+          },
+          {
+            "frame": 48,
+            "referenceToCandidate": {
+              "p95Mm": 0.01489896219004725,
+              "maxMm": 0.023710901696208993,
+              "maxLocationRasMm": [
+                155.807047699,
+                -43.858791662,
+                525.795141352
+              ],
+              "samples": 128
+            },
+            "candidateToReference": {
+              "p95Mm": 0.01690920076006821,
+              "maxMm": 0.02297302693209974,
+              "maxLocationRasMm": [
+                155.821190506,
+                -43.838192411,
+                525.796516213
+              ],
+              "samples": 64
+            }
+          }
+        ],
+        "failures": []
+      },
+      "frame": 12,
+      "sweep": "axilla"
+    }
+  }
+}

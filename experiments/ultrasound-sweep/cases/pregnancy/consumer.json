@@ -1,0 +1,388 @@
+{
+  "consumers": [
+    {
+      "id": "ultrasound:case:pregnancy-mid-normal:mid-overview",
+      "title": "Fetus · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-mid-normal",
+      "chapter": "mid-overview",
+      "sweep": "pregnancy-mid-placenta",
+      "presentation": "companion",
+      "part": "fetus",
+      "frame": 12,
+      "workedFrame": 8,
+      "observation": "Orient the modeled fetus within the cavity and locate the posterior placental margin.",
+      "poseSha256": "8053dc776b7fc41c583f06c7788d051f8e9a13f8a46a8e3b3559d610b1c19aed",
+      "requirements": [
+        {
+          "id": "part:fetus",
+          "description": "Orient the modeled fetus within the cavity and locate the posterior placental margin.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-20-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native",
+          "requirement": "part:fetus",
+          "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-mid-normal:biometry-head",
+      "title": "Calvarium · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-mid-normal",
+      "chapter": "biometry-head",
+      "sweep": "pregnancy-mid-brain",
+      "presentation": "companion",
+      "part": "calvarium",
+      "frame": 20,
+      "workedFrame": 8,
+      "observation": "Locate the modeled calvarial exterior around the transverse reference plane.",
+      "poseSha256": "43046221e7b6ec38d2b4f9a769e7372141005e6ef399ce898303e48f8098a047",
+      "requirements": [
+        {
+          "id": "part:calvarium",
+          "description": "Locate the modeled calvarial exterior around the transverse reference plane.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-20-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "calvarium",
+          "registration": "native",
+          "requirement": "part:calvarium",
+          "sha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-mid-normal:four-chamber",
+      "title": "Heart · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-mid-normal",
+      "chapter": "four-chamber",
+      "sweep": "pregnancy-mid-heart",
+      "presentation": "companion",
+      "part": "heart",
+      "frame": 8,
+      "workedFrame": 8,
+      "observation": "Locate the outer heart silhouette within the chest at the reference plane. Chamber relationships remain in the worked exercise.",
+      "poseSha256": "70896aa60fe69f2588078a3d054b79f58d0d2e69a61b117e0ede5f296930d35b",
+      "requirements": [
+        {
+          "id": "part:heart",
+          "description": "Locate the outer heart silhouette within the chest at the reference plane. Chamber relationships remain in the worked exercise.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-20-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "heart",
+          "registration": "native",
+          "requirement": "part:heart",
+          "sha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-mid-normal:biometry-abdomen",
+      "title": "Fetus · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-mid-normal",
+      "chapter": "biometry-abdomen",
+      "sweep": "pregnancy-mid-abdomen",
+      "presentation": "companion",
+      "part": "fetus",
+      "frame": 10,
+      "workedFrame": 8,
+      "observation": "Orient the modeled abdominal exterior in the reference plane and relate it to the spine.",
+      "poseSha256": "db7f792dcbe2d151c33de7ce75142a2972ba7a0a0a25126dccd54f72fe3176b3",
+      "requirements": [
+        {
+          "id": "part:fetus",
+          "description": "Orient the modeled abdominal exterior in the reference plane and relate it to the spine.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-20-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native",
+          "requirement": "part:fetus",
+          "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-mid-normal:biometry-femur",
+      "title": "Femur · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-mid-normal",
+      "chapter": "biometry-femur",
+      "sweep": "pregnancy-mid-spine-limbs",
+      "presentation": "companion",
+      "part": "femur",
+      "frame": 24,
+      "workedFrame": 8,
+      "observation": "Locate the modeled femoral shafts and distinguish them from the surrounding limb in the reference scene.",
+      "poseSha256": "44af5331c7728fbeed35e1827fbe2bf9aea4a635458eba6c7d1d8168f3a8e544",
+      "requirements": [
+        {
+          "id": "part:femur",
+          "description": "Locate the modeled femoral shafts and distinguish them from the surrounding limb in the reference scene.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-20-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "femur",
+          "registration": "native",
+          "requirement": "part:femur",
+          "sha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-late-normal:presentation",
+      "title": "Calvarium · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-late-normal",
+      "chapter": "presentation",
+      "sweep": "pregnancy-late-presentation",
+      "presentation": "companion",
+      "part": "calvarium",
+      "frame": 12,
+      "workedFrame": 8,
+      "observation": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
+      "poseSha256": "00535c2c19ff4d50fe7f69581fdfb4ec3a63a15dcb39029053a7818320069bd4",
+      "requirements": [
+        {
+          "id": "part:calvarium",
+          "description": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-32-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r02",
+          "export": "calvarium",
+          "registration": "native",
+          "requirement": "part:calvarium",
+          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-late-normal:biometry-head",
+      "title": "Calvarium · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-late-normal",
+      "chapter": "biometry-head",
+      "sweep": "pregnancy-late-biometry",
+      "presentation": "companion",
+      "part": "calvarium",
+      "frame": 12,
+      "workedFrame": 8,
+      "observation": "Locate the modeled skull vault around the head reference plane. The worked chapter retains its own head measurement.",
+      "poseSha256": "977f7962a47090a14c763949b5b43506cb199c0e0ae8ce56b996cb3d0777cc29",
+      "requirements": [
+        {
+          "id": "part:calvarium",
+          "description": "Locate the modeled skull vault around the head reference plane. The worked chapter retains its own head measurement.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-32-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r02",
+          "export": "calvarium",
+          "registration": "native",
+          "requirement": "part:calvarium",
+          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-late-normal:ua",
+      "title": "Cord · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-late-normal",
+      "chapter": "ua",
+      "sweep": "pregnancy-late-cord",
+      "presentation": "companion",
+      "part": "cord",
+      "frame": 48,
+      "workedFrame": 42,
+      "observation": "Follow the modeled cord exterior and locate the free loop in the reference scene. Use the worked chapter for Doppler.",
+      "poseSha256": "802ad69c421204703b3dc67469025bf772e173aafcfa5a9bb7c03db256d1f157",
+      "requirements": [
+        {
+          "id": "part:cord",
+          "description": "Follow the modeled cord exterior and locate the free loop in the reference scene. Use the worked chapter for Doppler.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-32-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "cord",
+          "registration": "native",
+          "requirement": "part:cord",
+          "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-first-normal:crl",
+      "title": "Fetus · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-first-normal",
+      "chapter": "crl",
+      "sweep": "pregnancy-fetus",
+      "presentation": "companion",
+      "part": "fetus",
+      "frame": 12,
+      "workedFrame": 8,
+      "observation": "Orient the modeled crown and rump on the reference fetus. The measurement remains in the worked chapter.",
+      "poseSha256": "7ab204eeda4289fbf8e22d238fab0c7c43f4fb050be5aa9229e61dcabaa69553",
+      "requirements": [
+        {
+          "id": "part:fetus",
+          "description": "Orient the modeled crown and rump on the reference fetus. The measurement remains in the worked chapter.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-12-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native",
+          "requirement": "part:fetus",
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-first-normal:first-profile",
+      "title": "Fetus · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-first-normal",
+      "chapter": "first-profile",
+      "sweep": "pregnancy-fetus",
+      "presentation": "companion",
+      "part": "fetus",
+      "frame": 12,
+      "workedFrame": 8,
+      "observation": "Follow the outer fetal contour from the profile to the back of the head in the modeled reference.",
+      "poseSha256": "7ab204eeda4289fbf8e22d238fab0c7c43f4fb050be5aa9229e61dcabaa69553",
+      "requirements": [
+        {
+          "id": "part:fetus",
+          "description": "Follow the outer fetal contour from the profile to the back of the head in the modeled reference.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-12-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native",
+          "requirement": "part:fetus",
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-early-normal:ta-orientation",
+      "title": "Uterus · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-early-normal",
+      "chapter": "ta-orientation",
+      "sweep": "pregnancy-early",
+      "presentation": "companion",
+      "part": "uterus",
+      "frame": 12,
+      "workedFrame": 8,
+      "observation": "Orient the modeled uterine exterior and locate the gestational sac in the uterine body.",
+      "poseSha256": "1d8bf12657f30c135270a5f842d69d6f8a7b2c8ae944ad9ef462f7036a024dee",
+      "requirements": [
+        {
+          "id": "part:uterus",
+          "description": "Orient the modeled uterine exterior and locate the gestational sac in the uterine body.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-7-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-early",
+          "revision": "r01",
+          "export": "uterus",
+          "registration": "native",
+          "requirement": "part:uterus",
+          "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-early-normal:tv-crl",
+      "title": "Embryo · modeled reference",
+      "kind": "ultrasound-case",
+      "case": "pregnancy-early-normal",
+      "chapter": "tv-crl",
+      "sweep": "pregnancy-early",
+      "presentation": "companion",
+      "part": "embryo",
+      "frame": 29,
+      "workedFrame": 8,
+      "observation": "Locate the embryonic poles beside the yolk sac in the separate transabdominal reference. The worked transvaginal acquisition keeps its own measurement.",
+      "poseSha256": "1d8bf12657f30c135270a5f842d69d6f8a7b2c8ae944ad9ef462f7036a024dee",
+      "requirements": [
+        {
+          "id": "part:embryo",
+          "description": "Locate the embryonic poles beside the yolk sac in the separate transabdominal reference. The worked transvaginal acquisition keeps its own measurement.",
+          "status": "provisional",
+          "subject": "authored-pregnancy-7-weeks"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:pregnancy-early",
+          "revision": "r01",
+          "export": "embryo",
+          "registration": "native",
+          "requirement": "part:embryo",
+          "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b"
+        }
+      ]
+    }
+  ]
+}

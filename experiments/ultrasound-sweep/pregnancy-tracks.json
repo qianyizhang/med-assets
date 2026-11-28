@@ -45,6 +45,32 @@
   "sweeps": [
     {
       "id": "pregnancy-placenta",
+      "sceneAssets": {
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "uterus": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "uterus",
+          "registration": "native"
+        },
+        "amniotic_fluid": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "amniotic-fluid",
+          "registration": "native"
+        }
+      },
       "title": "Posterior placenta",
       "organ": "placenta",
       "sectorDepthMm": 145,
@@ -63,6 +89,32 @@
     },
     {
       "id": "pregnancy-fetus",
+      "sceneAssets": {
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "uterus": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "uterus",
+          "registration": "native"
+        },
+        "amniotic_fluid": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r01",
+          "export": "amniotic-fluid",
+          "registration": "native"
+        }
+      },
       "title": "Fetal profile and head",
       "organ": "fetus",
       "initialFrame": 12,

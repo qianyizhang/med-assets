@@ -25,12 +25,12 @@ try {
       await evidence.getByText(record.task, {exact: true}).waitFor();
       const scores = await evidence.locator('dl.scores dd').evaluateAll(nodes => nodes.map(n => n.firstChild.textContent));
       assert.deepEqual(scores, ['fidelity','form','readability','economy'].map(axis => record.scores[axis] + '/4'));
-      await evidence.screenshot({path: join(output, record.chapter + '.png')});
+      await evidence.screenshot({path: join(output, record.case + '-' + record.chapter + '.png')});
       checked.push(key);
     }
   }
   assert.deepEqual(checked.sort(), chapters.sort());
-  console.log('Verified current scores on', checked.length, 'CT companion uses.');
+  console.log('Verified current scores on', checked.length, 'reference companion uses.');
 } finally {
   await browser.close();
 }
