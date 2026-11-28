@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 import shutil
 
-from med_assets.ultrasound_review import RUBRIC_PATH, chapter_mesh_bindings, recipe_hashes, validate_reviews
+from med_assets.ultrasound_review import (
+    RUBRIC_PATH, chapter_mesh_bindings, recipe_hashes, validate_reviews, worked_breast_recipe_hashes,
+)
 
 from delivery import validate_mesh
 
@@ -101,4 +103,7 @@ def write_asset_inventory(destination, grouped, families, evidence, tours):
     chapter_meshes = chapter_mesh_bindings(destination, evidence, validate_mesh=validate_mesh)
     if chapter_meshes:
         manifest['chapterMeshBindings'] = chapter_meshes
+    worked_recipes = worked_breast_recipe_hashes(destination, records, tours)
+    if worked_recipes:
+        manifest['workedRecipeHashes'] = worked_recipes
     (target / 'asset-inventory.json').write_text(json.dumps(manifest, separators=(',', ':')) + '\n')

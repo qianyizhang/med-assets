@@ -1,13 +1,13 @@
 {
   "export": {
-    "bytes": 143984,
-    "triangles": 8000,
-    "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+    "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+    "bytes": 144032,
+    "triangles": 8000
   },
   "previousSweep": {
-    "sha256": "b0b1d2ea775566f6de55e623c6ee641c06a1d297f8de10c4af89100306b0ef22",
-    "bytes": 2287640,
-    "triangles": 127092
+    "sha256": "703e469c179534b2ec70013d97a1ae282e46fa0d33891b7c6e4a97da451c0ba2",
+    "bytes": 1585616,
+    "triangles": 88088
   },
   "sourceOwner": "models/pregnancy_late_ultrasound/asset.record.json",
   "ports": {
@@ -397,6 +397,115 @@
         "failures": []
       },
       "frame": 48,
+      "sweep": "pregnancy-late-presentation"
+    },
+    "fetus": {
+      "export": {
+        "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "previousSweep": {
+        "sha256": "703e469c179534b2ec70013d97a1ae282e46fa0d33891b7c6e4a97da451c0ba2",
+        "bytes": 1585616,
+        "triangles": 88088
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 1268987.5155078769,
+          "intersectingNonincidentPairs": 0
+        },
+        "referenceToCandidate": {
+          "p95Mm": 0.13380780892918562,
+          "maxMm": 1.480171875811373,
+          "maxLocationRasMm": [
+            15.692163649,
+            92.769269074,
+            -11.03288416
+          ],
+          "samples": 1378337
+        },
+        "candidateToReference": {
+          "p95Mm": 0.1305318599451683,
+          "maxMm": 0.7986776815387222,
+          "maxLocationRasMm": [
+            43.640822411,
+            63.958555984,
+            32.742566872
+          ],
+          "samples": 1063394
+        },
+        "axisExtremaMaxMm": 0.08573302871754862,
+        "protectedCuts": [
+          {
+            "sweep": "pregnancy-late-presentation",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.11809778092703593,
+              "maxMm": 0.40451898450576035,
+              "maxLocationRasMm": [
+                -0.0,
+                47.952449279,
+                13.046432265
+              ],
+              "samples": 2526
+            },
+            "candidateToReference": {
+              "p95Mm": 0.11483217563271006,
+              "maxMm": 0.4019558497751573,
+              "maxLocationRasMm": [
+                -0.0,
+                48.292498,
+                13.287449211
+              ],
+              "samples": 1487
+            }
+          },
+          {
+            "sweep": "pregnancy-late-biometry",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.1933094724637494,
+              "maxMm": 0.4299672692423397,
+              "maxLocationRasMm": [
+                42.590709298,
+                77.413267146,
+                -22.522213031
+              ],
+              "samples": 1189
+            },
+            "candidateToReference": {
+              "p95Mm": 0.18577924739179907,
+              "maxMm": 0.34388029110904067,
+              "maxLocationRasMm": [
+                42.510295423,
+                76.979573845,
+                -22.520869954
+              ],
+              "samples": 678
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 1.0
+        },
+        "failures": []
+      },
+      "frame": 12,
       "sweep": "pregnancy-late-presentation"
     }
   }

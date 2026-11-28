@@ -162,21 +162,21 @@
     },
     {
       "id": "ultrasound:case:pregnancy-late-normal:presentation",
-      "title": "Calvarium · modeled reference",
+      "title": "Fetal exterior · modeled reference",
       "kind": "ultrasound-case",
       "case": "pregnancy-late-normal",
       "chapter": "presentation",
       "sweep": "pregnancy-late-presentation",
       "presentation": "companion",
-      "part": "calvarium",
+      "part": "fetus",
       "frame": 12,
       "workedFrame": 8,
-      "observation": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
+      "observation": "Follow the modeled fetal lie toward the presenting head near the lower uterine segment. Use the worked acquisition for the original exercise.",
       "poseSha256": "00535c2c19ff4d50fe7f69581fdfb4ec3a63a15dcb39029053a7818320069bd4",
       "requirements": [
         {
-          "id": "part:calvarium",
-          "description": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
+          "id": "part:fetus",
+          "description": "Follow the modeled fetal lie toward the presenting head near the lower uterine segment. Use the worked acquisition for the original exercise.",
           "status": "provisional",
           "subject": "authored-pregnancy-32-weeks"
         }
@@ -184,11 +184,11 @@
       "pins": [
         {
           "asset": "anatomy:authored:pregnancy-late",
-          "revision": "r02",
-          "export": "calvarium",
+          "revision": "r03",
+          "export": "fetus",
           "registration": "native",
-          "requirement": "part:calvarium",
-          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+          "requirement": "part:fetus",
+          "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c"
         }
       ]
     },

@@ -77,17 +77,20 @@
     "pregnancy-late-biometry": [
       "amniotic_cavity",
       "calvarium",
+      "fetus",
       "placenta"
     ],
     "pregnancy-late-cord": [
       "amniotic_cavity",
       "cord",
+      "fetus",
       "placenta"
     ],
     "pregnancy-late-presentation": [
       "amniotic_cavity",
       "calvarium",
       "cord",
+      "fetus",
       "placenta"
     ],
     "pregnancy-mid-abdomen": [
@@ -123,7 +126,7 @@
       "uterus"
     ]
   },
-  "inventorySha256": "aeec78587d6fb429341918055254d3d1941e33b268ac360b50a5a03a3ac44291",
+  "inventorySha256": "d9aef1e4fedffed32f326f1c0c56e59a451c10bac0b6e526fc4b2962e9714a27",
   "branch": "asset-governance-v1",
   "publication": "local",
   "legacySweepProjection": {
@@ -416,6 +419,18 @@
       "lfs": true,
       "hydrated": true,
       "adopted": true,
+      "nativeConsumers": 3,
+      "verifiedReviews": 3
+    },
+    {
+      "key": "anatomy:authored:pregnancy-late@r03:fetus",
+      "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032,
+      "triangles": 8000,
+      "lfs": true,
+      "hydrated": true,
+      "adopted": true,
       "nativeConsumers": 4,
       "verifiedReviews": 4
     }
@@ -550,19 +565,19 @@
     {
       "case": "pregnancy-late-normal",
       "chapter": "presentation",
-      "part": "calvarium",
+      "part": "fetus",
       "workedFrame": 8,
       "sweep": "pregnancy-late-presentation",
       "referenceFrame": 12,
-      "export": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "export": "anatomy:authored:pregnancy-late@r03:fetus",
       "scores": {
         "fidelity": 4,
         "form": 3,
         "readability": 3,
         "economy": 4
       },
-      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
-      "chapterSha256": "03400ae2498fc319cba7fde1e4ccf3d0918f5e898cd8d833f26bf999541be8f9",
+      "meshSha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "chapterSha256": "878215209a1a0e5676f7dd8a139bb07b0cc7ab5433dc6d59cc5a884c4c8d58d0",
       "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-wave-3a/reviews.json"
     },
     {
@@ -580,7 +595,7 @@
         "economy": 4
       },
       "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
-      "chapterSha256": "9d524b802b2327c5f61f6f40b0ce6caf1848c85e178e721aa9a8d8697a083dda",
+      "chapterSha256": "c869641e073c1d14d7833b00ec7078036599816446456eeea85e42836affac1b",
       "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-wave-3a/reviews.json"
     },
     {
@@ -598,7 +613,7 @@
         "economy": 4
       },
       "meshSha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
-      "chapterSha256": "b28a1adade750afa92ab69c8a4b9e1fc3a480a9488c2d4825a9319e492d877f8",
+      "chapterSha256": "1c210819087ec0860d93bc1a383e80b3ebad79681d446f29890ac1c4a4311e88",
       "review": "experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-wave-3a/reviews.json"
     },
     {
@@ -696,15 +711,15 @@
     "browser": "158.0.8127.18",
     "cards": 21,
     "newCards": 6,
-    "decodedWitnesses": 86,
+    "decodedWitnesses": 87,
     "exactMeshDownloads": 21,
     "counters": {
       "Governed chapters": "30 / 410",
       "Adopted": "19",
       "Reviewed": "21",
       "Qualified": "0",
-      "Triangles saved": "577734",
-      "Bytes saved": "10399284"
+      "Triangles saved": "538730",
+      "Bytes saved": "9697212"
     },
     "studyServersStopped": true,
     "externalRequests": 0,
@@ -834,21 +849,188 @@
       "structure": "lactiferous ducts",
       "limitPx": 1.0,
       "bestSurveyPx": 4.51,
-      "bestFocusedPx": 4.6,
-      "scopedDisplay": "native papilla for modeled radial orientation"
-    },
-    {
-      "structure": "late fetal exterior",
-      "limitPx": 1.0,
-      "measuredRetryPx": 1.12,
-      "limitMm": 1.5,
-      "measuredRetryMm": 1.64,
-      "scopedDisplay": "native calvarium for modeled head orientation"
-    },
-    {
-      "review": "historical worked breast and axilla assessments",
-      "flaggedChapters": 14,
-      "disposition": "Preserved the earlier scoped observations. The prior family recipe binding is stale and the omitted readability scores need their own current evidence."
+      "bestFocusedPx": 2.25,
+      "focusedTriangles": 7182,
+      "surveyTriangles": 7440,
+      "scopedDisplay": "native papilla for modeled radial orientation",
+      "observation": "Exact point sampling also detects real differences. Some critical gaps lie between distinct overlapping branches."
     }
-  ]
+  ],
+  "followup": {
+    "fromRevision": "47776566a153395219ab221307668f06cb26dfef",
+    "evidence": "models/pregnancy_late_ultrasound/fetus-r03-geometry.json",
+    "export": {
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032,
+      "triangles": 8000
+    },
+    "readability": {
+      "authoredRows": 11,
+      "workedUses": 56,
+      "chapters": 14,
+      "scoredAtTwo": 13,
+      "scoredAtThree": 43,
+      "exactAuthoredDescriptors": true,
+      "exactPositionsNormalsIndicesAndTransforms": true,
+      "exactWorkedCutsAndMeasurementEndpoints": true,
+      "earlierWorkingRecipeHash": "ede5364aace853336fb39de5d501f7e85ffb64429addaa9b382418926b1e523b",
+      "replayEvidence": {
+        "sha256": "08705e0b9601821cb8a423098fdb6ddd8030414be13d190d17acaeadf9848208",
+        "bytes": 116600
+      },
+      "record": "experiments/ultrasound-sweep/development/asset-reviews/organs/reviews.json"
+    },
+    "ductExploration": {
+      "focused-reimport-receipt.json": {
+        "sha256": "f0d6bfa1fe3b356c88a0996849a5130c56c077b8ccc689f6db5877e658185803",
+        "bytes": 1375
+      },
+      "survey-reimport-receipt.json": {
+        "sha256": "1428dd229809f9d71dfd304baf0a3e520b0c287740b0242c92b8d791dc72a7bd",
+        "bytes": 1387
+      },
+      "paired-anchor-frozen-reimport.json": {
+        "sha256": "9dc88deea8ebea9c47f49239c08f1fb6cf8b81f44fbb45e0e5f7567ac5f346a3",
+        "bytes": 669
+      },
+      "exact-unchanged-surface-control.json": {
+        "sha256": "d98b1003419e1023e51492955b04e128f914f8256ec63960d2f545991100d0f6",
+        "bytes": 420
+      }
+    },
+    "documentation": "The parent commit retains the first delivery and the first late companion binding.",
+    "verification": {
+      "assembly-final": {
+        "status": "passed",
+        "sha256": "0a0313ed667fbc3ecc43b252cd0aa19ddd26cbc4dc6675c55f12568ee8baf600",
+        "bytes": 48
+      },
+      "verify-assembly": {
+        "status": "passed",
+        "sha256": "0dea3401c83ca345ef5979cbe82ce0636eb5169f8454631320e16527f6d13190",
+        "bytes": 400
+      },
+      "verify-cases": {
+        "status": "passed",
+        "sha256": "3a50a6287332eb92008cee94f6534af81a5b0ce15694a93ce420f3452ca66bdf",
+        "bytes": 196
+      },
+      "case-geometry": {
+        "status": "passed",
+        "sha256": "30905d41da550e45a5072b9f6059e3587782c43dc848049744d724b54a43180d",
+        "bytes": 346
+      },
+      "capture-chapters": {
+        "status": "passed",
+        "sha256": "1f5d655a505173652b35635b156aec7bae39195ece5df1c24838ee6e7a1b7967",
+        "bytes": 67
+      },
+      "gestational": {
+        "status": "passed",
+        "sha256": "cf3de780cbe4d6687156c7fd68dc0f7a3470a1578e0301637cc54161ef1d0d55",
+        "bytes": 2358
+      },
+      "identities": {
+        "status": "passed",
+        "sha256": "c1eaae2a06ee1db4f2526152a51c4d18fc5cf1bbff2d7a5caf1ed69336721d77",
+        "bytes": 128
+      },
+      "worked-breast": {
+        "status": "passed",
+        "sha256": "1524a0300457d31da9fbb764475cf03d5ad0b2003ef45dbf1ec3e1fb31057120",
+        "bytes": 141
+      },
+      "playback": {
+        "status": "passed",
+        "sha256": "c746b7d550fa3488e141140a5b92c5bd8bede7b5a56fb807f2332514a6ab31b8",
+        "bytes": 98
+      },
+      "workbench": {
+        "status": "passed",
+        "sha256": "ce483cce9393d80318c019efaa6430e77d9728f47dac57988368866fddaca404",
+        "bytes": 56
+      },
+      "workbench-earlier": {
+        "status": "passed",
+        "sha256": "e17bdbd8c54396e0a3de3250364c1489890e1e3673436a7effa2ac6d5deab870",
+        "bytes": 251
+      },
+      "cases-browser": {
+        "status": "passed",
+        "sha256": "a230c164d9dfcf8c2c53cac9fc8dd00acf7c22ba7e5c4b4576aa9a3a32e43fa2",
+        "bytes": 90
+      },
+      "aaa-tours": {
+        "status": "passed",
+        "sha256": "b9144ec28f7426dcbf816d4696119c0f4c4ce9384a1b382fe17cb81b1bfc8be1",
+        "bytes": 235
+      },
+      "offline": {
+        "status": "passed",
+        "sha256": "416a66fb619abe9b14060319a407640511cdd0128c0a76d47ae1466638afd1ce",
+        "bytes": 8521
+      },
+      "payload-integrity": {
+        "status": "passed",
+        "sha256": "d7856df418dbb3d4e70bd51404d0641d940eed0c4da04403fe7a9c1e6b6af356",
+        "bytes": 11523
+      },
+      "gallery-final-build": {
+        "status": "passed",
+        "sha256": "26fbcdf35a510b38cb5c69c0fede23dac5748720591e06404e557c258e622cdb",
+        "bytes": 696
+      },
+      "format": {
+        "status": "passed",
+        "sha256": "bf2b11187dce250142e71b24a0bf021d744fd9eeb4a62e4078b8e5547a29100b",
+        "bytes": 27
+      },
+      "lint": {
+        "status": "passed",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "ty": {
+        "status": "passed",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "assetkit-tests": {
+        "status": "passed",
+        "sha256": "0bd4ae6cb2969f968aae4203fc684c5631911afa692e1c85460cf2e0577b0271",
+        "bytes": 1142
+      },
+      "capture-sweeps": {
+        "status": "passed",
+        "sha256": "8ff68d2e977afdfcfe4803114a2ad76376033c751bf62dc7c2487503d163502c",
+        "bytes": 842
+      },
+      "resealed-native-mesh": {
+        "status": "rejected as expected",
+        "sha256": "97105b4458b60c03474a4871d74c6c0cdde7cb84777131d1c1a0fc5ed4b82ccc",
+        "bytes": 1179
+      },
+      "case-tours": {
+        "status": "passed",
+        "sha256": "5a18743ddf5964a0030fed929e8cd5050ee83f2f748c2ee34476e2fe6c59ef2f",
+        "bytes": 1489
+      },
+      "gallery-offline": {
+        "status": "passed",
+        "sha256": "1758fe10ced4ab55e83c05650d0bb365ee4100cc03c8478684da9ec9f1cccbef",
+        "bytes": 23512
+      },
+      "economy": {
+        "status": "passed",
+        "preexistingHardFlags": 75,
+        "newHardFlags": 0
+      },
+      "AssetKit": {
+        "status": "passed",
+        "noSyncChanges": true,
+        "nativeConsumers": 4,
+        "verifiedReviews": 4
+      }
+    }
+  }
 }

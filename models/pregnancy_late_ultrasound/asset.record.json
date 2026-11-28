@@ -42,6 +42,29 @@
       "path": "experiments/ultrasound-sweep/geometry.py",
       "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
       "bytes": 1475
+    },
+    {
+      "sourceId": "source:gestation:late-fetus-r01",
+      "title": "Exact r01 packed fetal exterior used as the correction baseline",
+      "sourceType": "project-authored packed replay baseline",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+      "bytes": 144032
+    },
+    {
+      "sourceId": "source:gestation:late-fetus-corrections",
+      "title": "Reviewed flexed-hand vertex corrections",
+      "sourceType": "project-authored mesh edit recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The corrections apply to the exact r01 mesh and preserve its topology."
+      ],
+      "path": "models/pregnancy_late_ultrasound/fetus-corrections.json",
+      "sha256": "340344381ee4c1ac2b98e3b4e7ad322636b15ed374cb2f0f9cf1feeb4acf7373",
+      "bytes": 5668
     }
   ],
   "parts": [
@@ -197,6 +220,53 @@
         }
       ],
       "qualifications": []
+    },
+    {
+      "revisionId": "r03",
+      "status": "provisional",
+      "recipe": "rebuild_fetus.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/rebuild_fetus.py",
+        "sha256": "e2f0974833ad085010471a7a407b5ff9c59cbecf00cb9e02524c143f47ad9cff",
+        "bytes": 2308
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale",
+        "source:gestation:late-fetus-r01",
+        "source:gestation:late-fetus-corrections"
+      ],
+      "partIds": [
+        "fetus"
+      ],
+      "exports": [
+        {
+          "id": "fetus",
+          "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetus"
+          ],
+          "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+          "bytes": 144032,
+          "triangles": 8000
+        }
+      ],
+      "qualifications": []
     }
   ],
   "artifacts": [
@@ -211,6 +281,12 @@
       "path": "models/pregnancy_late_ultrasound/retopology.py",
       "sha256": "b1a646a353b8f2eb32cbaf7d215d081efce3bce03466a16f16fa6226c9c1097f",
       "bytes": 2088
+    },
+    {
+      "role": "frozen-hand-outline-corrections",
+      "path": "models/pregnancy_late_ultrasound/fetus-corrections.json",
+      "sha256": "340344381ee4c1ac2b98e3b4e7ad322636b15ed374cb2f0f9cf1feeb4acf7373",
+      "bytes": 5668
     }
   ],
   "exports": [
@@ -238,13 +314,17 @@
       "path": "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh",
       "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
       "bytes": 143984
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032
     }
   ],
   "uses": [],
   "retirement": null,
   "unresolved": [
     "The ports show gross exterior orientation and authored landmarks. Clinical biometry, Doppler, fluid quantification and pathology remain outside this scope.",
-    "Fetal exterior r01 is a held candidate. Its turning silhouette reached 1.52 pixels at a limit of 1.0 near the flexed hands. The subsequent measured retry reached 1.12 pixels and 1.64 mm in 3D and also remains held.",
-    "The r02 calvarium supports head orientation in the presentation and head-plane scenes. The displayed fetal context remains the prior procedural mesh."
+    "Fetal exterior r01 is a held candidate. Its turning silhouette reached 1.52 pixels at a limit of 1.0 near the flexed hands. The subsequent measured retry reached 1.12 pixels and 1.64 mm in 3D and also remains held."
   ]
 }

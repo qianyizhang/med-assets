@@ -1337,6 +1337,3084 @@
           }
         ]
       }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-long",
+      "part": "Right axillary cortex",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated right axillary cortex geometry in this acquisition.",
+      "geometrySha256": "713b7506564f07c427eda22b32048ebc616f2a14054cafcea056d1138e4b1329",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "f42dad85e10f53b10633cc8947632c8c1fa8aed4991fb8f0fe06593b8e465bda",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "713b7506564f07c427eda22b32048ebc616f2a14054cafcea056d1138e4b1329",
+        "case": "breast-axillary-node",
+        "chapter": "axillary-node-long",
+        "part": "Right axillary cortex"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. All saved endpoint coordinates equal baseline, including the 9.2 mm AP span, 28 mm long axis and the 3.8 and 4.4 mm cortical chords. The off-axis notch starts on the posterior side and leaves the measured anterior wall intact.",
+        "form": "The reverse view shows a small hilar-side indentation. The original axillary model has a stronger and more localized notch, so this candidate retains an intentionally simplified posterior contour.",
+        "economy": "The 720-triangle shell replaces 1,656 baseline triangles. A denser 1,656-triangle profile lowered maximum sampled error from 0.14 to 0.07 mm, without improving the observed calibrated cortex landmark.",
+        "readability": "At the long-axis frame the outlined cortex wraps around the central hilum in the image pair. The saved scene localizes the high axillary window, and the isolated surface separates the cortex from the surrounding tissue."
+      },
+      "note": "Exact authored shape of the reviewed breast-axillary-node / axillary-node-short part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/node-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/node-candidate-oblique.webp",
+        "original": "asset-reviews/organs/node-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/node-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/node-candidate-reverse.webp",
+            "original": "asset-reviews/organs/node-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-node-long.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-tail-diagnostic",
+      "part": "Fibroglandular tissue",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "e6d9cea0b1c54b512bcede3782cbd3787da15a66da3af3b8f2c75f96db3d925a",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-tail-diagnostic.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-tail-diagnostic",
+      "part": "Pectoral fascia",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "af7d31445bd56db2c94d302b32f548245884c7c6d6b6087c4a6910b20f536be0",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-tail-diagnostic.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-tail-diagnostic",
+      "part": "Retromammary fat",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "b035a18180300ef50019aa7f83522f054d2dd935dfdedfb67c2c05b199273464",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-tail-diagnostic.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-tail-diagnostic",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-tail-diagnostic.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-tail-diagnostic",
+      "part": "Fibroglandular tail",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated fibroglandular tail geometry in this acquisition.",
+      "geometrySha256": "64eca2a56a8598e9e013f303a7a98c5ca3072e90fbef56ecf58f58e3bcf1d1d5",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "4b6291af86b90a31e9bf19f57b102b7da251538470d0e88b78b42ee909bb181d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "64eca2a56a8598e9e013f303a7a98c5ca3072e90fbef56ecf58f58e3bcf1d1d5",
+        "case": "breast-axillary-node",
+        "chapter": "axillary-node-short",
+        "part": "Fibroglandular tail"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The tail uses 48 measured radii from the upper outer region of the standalone gland, replayed from the original mesh. The case model overlaps the parent gland’s depth interval in 1,092 sampled columns and stays inside the verified coverage bands.",
+        "form": "Oblique and reverse images preserve the upper outer taper and irregular lateral profile. The rectified medial and inferior edges are editorial, with the medial edge buried inside the parent gland during playback.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.41 mm. The 720-triangle trial shows 1.41 mm maximum deviation.",
+        "readability": "The tissue overlay labels the taper at the high lateral footprint, above retromammary fat. The isolated mesh distinguishes the tail from the tapered main gland seen beside it."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-0 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/tail-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/tail-candidate-oblique.webp",
+        "original": "asset-reviews/organs/tail-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/tail-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/tail-candidate-reverse.webp",
+            "original": "asset-reviews/organs/tail-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-tail-diagnostic.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-short",
+      "part": "Pectoral fascia",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "af7d31445bd56db2c94d302b32f548245884c7c6d6b6087c4a6910b20f536be0",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "Pectoral fascia is identifiable in the isolated scene. The saved nodal slice centers the cortex and hilum, with this adjacent tissue only at the edge of the field."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-node-short.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-short",
+      "part": "Retromammary fat",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "b035a18180300ef50019aa7f83522f054d2dd935dfdedfb67c2c05b199273464",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "Retromammary fat is identifiable in the isolated scene. The saved nodal slice centers the cortex and hilum, with this adjacent tissue only at the edge of the field."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-node-short.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-short",
+      "part": "Fibroglandular tail",
+      "occurrence": 1,
+      "revision": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated fibroglandular tail geometry in this acquisition.",
+      "geometrySha256": "64eca2a56a8598e9e013f303a7a98c5ca3072e90fbef56ecf58f58e3bcf1d1d5",
+      "workedRecipeSha256": "482b9372818d065790af53ffea59421226acc22774e3fb25e132482ec7eb4c18",
+      "workedMeshSha256": "4b6291af86b90a31e9bf19f57b102b7da251538470d0e88b78b42ee909bb181d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "64eca2a56a8598e9e013f303a7a98c5ca3072e90fbef56ecf58f58e3bcf1d1d5",
+        "case": "breast-axillary-node",
+        "chapter": "axillary-node-short",
+        "part": "Fibroglandular tail"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The tail uses 48 measured radii from the upper outer region of the standalone gland, replayed from the original mesh. The case model overlaps the parent gland’s depth interval in 1,092 sampled columns and stays inside the verified coverage bands.",
+        "form": "Oblique and reverse images preserve the upper outer taper and irregular lateral profile. The rectified medial and inferior edges are editorial, with the medial edge buried inside the parent gland during playback.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.41 mm. The 720-triangle trial shows 1.41 mm maximum deviation.",
+        "readability": "Fibroglandular tail is identifiable in the isolated scene. The saved nodal slice centers the cortex and hilum, with this adjacent tissue only at the edge of the field."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-0 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/tail-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/tail-candidate-oblique.webp",
+        "original": "asset-reviews/organs/tail-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/tail-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/tail-candidate-reverse.webp",
+            "original": "asset-reviews/organs/tail-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-axillary-node-short.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-map",
+      "part": "Fibroglandular tissue",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "e6d9cea0b1c54b512bcede3782cbd3787da15a66da3af3b8f2c75f96db3d925a",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-map.webp",
+            "candidateLabel": "Worked acquisition at frame 18"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-map",
+      "part": "Pectoral fascia",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "af7d31445bd56db2c94d302b32f548245884c7c6d6b6087c4a6910b20f536be0",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-map.webp",
+            "candidateLabel": "Worked acquisition at frame 18"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-map",
+      "part": "Retromammary fat",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "b035a18180300ef50019aa7f83522f054d2dd935dfdedfb67c2c05b199273464",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-map.webp",
+            "candidateLabel": "Worked acquisition at frame 18"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-map",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-map.webp",
+            "candidateLabel": "Worked acquisition at frame 18"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-0",
+      "part": "Fibroglandular tissue",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "e6d9cea0b1c54b512bcede3782cbd3787da15a66da3af3b8f2c75f96db3d925a",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-0",
+      "part": "Pectoral fascia",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "af7d31445bd56db2c94d302b32f548245884c7c6d6b6087c4a6910b20f536be0",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-0",
+      "part": "Retromammary fat",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "b035a18180300ef50019aa7f83522f054d2dd935dfdedfb67c2c05b199273464",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-0",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-2",
+      "part": "Fibroglandular tissue",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "e6d9cea0b1c54b512bcede3782cbd3787da15a66da3af3b8f2c75f96db3d925a",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "330f371e57f5a5f8e314098a877b3ddb0f7f4ad7794f263dab9b94ab9c1ba7ee",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-2",
+      "part": "Pectoral fascia",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "af7d31445bd56db2c94d302b32f548245884c7c6d6b6087c4a6910b20f536be0",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "274826eb689a70d49fb81127558f2912a1ff609118ec9516ecc6aa05ccdc17ff",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-2",
+      "part": "Retromammary fat",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "b035a18180300ef50019aa7f83522f054d2dd935dfdedfb67c2c05b199273464",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f7073706b84cdf8997f024f11d92854431d5b16389ceb7aee0ac728a60871190",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-right-2",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-right-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-0",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-0",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-0",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-0",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-0.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-1",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-1.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-1",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-1.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-1",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-1.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-1",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-1.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-2",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-2",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-2",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-supplemental-screening",
+      "chapter": "breast-screen-left-2",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "e1837395a3b00b1a69e2dcc5850ce95063cbfc4e344c4da71b735b04ca70b9c0",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-screen-left-2.webp",
+            "candidateLabel": "Worked acquisition at frame 60"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-radial.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-radial.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-radial.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-radial.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-radial",
+      "part": "Anechoic simple cyst",
+      "occurrence": 1,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated anechoic simple cyst geometry in this acquisition.",
+      "geometrySha256": "4011f331269e0fe70dfc0e0f25b0209f926401718ca09c133b88b07e51e8c265",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "d77e70041114200e87960856e713a70c920a92f6a265bebbb19d9b6ce87b77f2",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "4011f331269e0fe70dfc0e0f25b0209f926401718ca09c133b88b07e51e8c265",
+        "case": "breast-retroareolar-cyst",
+        "chapter": "breast-cyst-radial",
+        "part": "Anechoic simple cyst"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The measurement coordinates are identical to the baseline. The 10 mm antiradial diameter and the 12 × 8 mm radial dimensions remain in their original planes and positions.",
+        "form": "The smooth, circumscribed oval in Ferré Figure 9A supports the case contour. The candidate keeps the rounded boundary in neutral and reverse light and in grayscale. The entire modeled lumen stays dark, with enhancement beginning at the posterior wall.",
+        "economy": "The displayed 1,656-triangle shape has 0.03 mm maximum sampled error. The 720-triangle trial had 0.07 mm maximum and is retained as comparison evidence.",
+        "readability": "The saved radial grayscale image separates the dark worked target from the more superficial duct, and the calipers mark the same target in the overlay. The isolated mesh confirms its depth and outline."
+      },
+      "note": "Exact authored shape of the reviewed breast-retroareolar-cyst / breast-cyst-anti part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/cyst-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/cyst-candidate-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/cyst-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/cyst-candidate-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-radial.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-anti",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-anti.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-anti",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-anti.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-anti",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-anti.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-anti",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-anti.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-retroareolar-cyst",
+      "chapter": "breast-cyst-anti",
+      "part": "Fibroglandular tail",
+      "occurrence": 2,
+      "revision": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tail geometry in this acquisition.",
+      "geometrySha256": "a484e11f129c9704135e551281623a4a3bf6ebf7a5e3b60c4ebdbb0b6b528f1c",
+      "workedRecipeSha256": "4743028d6db762d78ed5cbb6589cf05e267651f75503af57bcab6615bc918229",
+      "workedMeshSha256": "bf346cab521b08eb4b52dd6a2fe7136c70ebe3c6dbf8064719b89f2246a406c3",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a484e11f129c9704135e551281623a4a3bf6ebf7a5e3b60c4ebdbb0b6b528f1c",
+        "case": "breast-retroareolar-cyst",
+        "chapter": "breast-cyst-anti",
+        "part": "Fibroglandular tail"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The tail uses 48 measured radii from the upper outer region of the standalone gland, replayed from the original mesh. The case model overlaps the parent gland’s depth interval in 1,092 sampled columns and stays inside the verified coverage bands.",
+        "form": "Oblique and reverse images preserve the upper outer taper and irregular lateral profile. The rectified medial and inferior edges are editorial, with the medial edge buried inside the parent gland during playback.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.41 mm. The 720-triangle trial shows 1.41 mm maximum deviation.",
+        "readability": "The left tail can be isolated in the scene. The antiradial evidence view centers the retroareolar target; nearby gland echoes and the field edge interrupt the tail boundary."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-0 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/tail-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/tail-candidate-oblique.webp",
+        "original": "asset-reviews/organs/tail-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/tail-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/tail-candidate-reverse.webp",
+            "original": "asset-reviews/organs/tail-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-cyst-anti.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-limited-adjacent",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "The lilac layer in the overlay lies behind superficial fat and anterior to the thin posterior interface. The axial pose and isolated surface distinguish the broad layer from the probe footprint."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-limited-adjacent.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-limited-adjacent",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "The bright, thin band sits between posterior fat and the deeper chest wall. The saved section confirms the order shown by the isolated sheet."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-limited-adjacent.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-limited-adjacent",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "The shallow amber strip behind the gland lies immediately anterior to the bright fascia. The axial scene and isolation distinguish it from the more superficial fat."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-limited-adjacent.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-limited-adjacent",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "The deep blue layer lies behind the thin fascia in the overlay and appears as a broader gray band below it in the saved section. The axial scene shows its depth beneath the probe."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-limited-adjacent.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-limited-adjacent",
+      "part": "Fibroglandular tail",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tail geometry in this acquisition.",
+      "geometrySha256": "a484e11f129c9704135e551281623a4a3bf6ebf7a5e3b60c4ebdbb0b6b528f1c",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "bf346cab521b08eb4b52dd6a2fe7136c70ebe3c6dbf8064719b89f2246a406c3",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a484e11f129c9704135e551281623a4a3bf6ebf7a5e3b60c4ebdbb0b6b528f1c",
+        "case": "breast-retroareolar-cyst",
+        "chapter": "breast-cyst-anti",
+        "part": "Fibroglandular tail"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The tail uses 48 measured radii from the upper outer region of the standalone gland, replayed from the original mesh. The case model overlaps the parent gland’s depth interval in 1,092 sampled columns and stays inside the verified coverage bands.",
+        "form": "Oblique and reverse images preserve the upper outer taper and irregular lateral profile. The rectified medial and inferior edges are editorial, with the medial edge buried inside the parent gland during playback.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.41 mm. The 720-triangle trial shows 1.41 mm maximum deviation.",
+        "readability": "The molded tail can be isolated in 3D. Its tapered edge is peripheral in the saved view and overlaps nearby tissue, so only part of the extension is easy to follow in the scan."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-0 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/tail-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/tail-candidate-oblique.webp",
+        "original": "asset-reviews/organs/tail-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/tail-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/tail-candidate-reverse.webp",
+            "original": "asset-reviews/organs/tail-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-limited-adjacent.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "Fibroglandular tissue can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "Pectoral fascia can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "Retromammary fat can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "Chest wall can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited-repeat",
+      "part": "Fibroglandular tissue",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated fibroglandular tissue geometry in this acquisition.",
+      "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "0fe033827a153706d73250ac2767613d92ebea7ffb98d1e56923cc4b61f0d8f9",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "045345d755ee6b3037c9a890c16616876cebf3c7d2c63f81dbe9dd19ea20be62",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Fibroglandular tissue"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The surface and scan share 48 source-traced angular radii. The coverage check follows every full millimetre of gland width and all sampled depths. The independent cyst calipers remain fixed.",
+        "form": "Matched reverse and grayscale close-ups show the lobular relief over the body and along the major folds. Both anterior and posterior bounds follow the pinned right mantle intersection data, calibrated to the case depth.",
+        "economy": "2,208 display triangles. Maximum sampled deviation from the dense case surface is 0.66 mm. The 720-triangle trial shows 2.42 mm maximum deviation.",
+        "readability": "Fibroglandular tissue can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/gland-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/gland-candidate-oblique.webp",
+        "original": "asset-reviews/organs/gland-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/gland-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/gland-candidate-reverse.webp",
+            "original": "asset-reviews/organs/gland-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited-repeat.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited-repeat",
+      "part": "Pectoral fascia",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated pectoral fascia geometry in this acquisition.",
+      "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "c3eedcb13b7ea5d4f1a1f6acb73a2078b801f539c8ce2fc82ab65c871bab8f3d",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "f120ef58a406a105436ea424df27802606d159d02f62ee4c588ee31cdaea632c",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Pectoral fascia"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The right pectoralis outline controls the modeled fascia footprint. Exact pointwise evaluation shares its anterior surface with the retromammary layer across the scan and mesh.",
+        "form": "The taper shows in the anterior comparison and grayscale. The pectoral source is a muscle-layer approximation to the fascial plane and its surface relief is not reproduced.",
+        "economy": "The displayed 1,656-triangle shape has 0.66 mm maximum sampled error. The 720-triangle trial had 0.53 mm maximum and is retained as comparison evidence.",
+        "readability": "Pectoral fascia can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/fascia-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/fascia-candidate-oblique.webp",
+        "original": "asset-reviews/organs/fascia-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/fascia-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/fascia-candidate-reverse.webp",
+            "original": "asset-reviews/organs/fascia-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited-repeat.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited-repeat",
+      "part": "Retromammary fat",
+      "occurrence": 2,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the mirrored isolated retromammary fat geometry in this acquisition.",
+      "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "ee42b5a6d6e787365c47468e6d0bc56bc122e79b2b559699da0ad273e59ad430",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "a874c457033391a97c878a270fd108d5ff5cca990cf2b0c89a9e27d11ca9852b",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-left-0",
+        "part": "Retromammary fat"
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Modeled reflection linked to the reviewed surface and calipers. The posterior fat boundary equals the anterior fascia boundary at every normalized sampled position by construction. The thin layer is 1.4 mm centrally and tapers at its edges.",
+        "form": "The isolated layer shows a thin plate in oblique and grayscale. Native fat has a more irregular footprint and separate closed edge details.",
+        "economy": "The displayed 1,656-triangle shape has 0.60 mm maximum sampled error. The 720-triangle trial had 0.70 mm maximum and is retained as comparison evidence.",
+        "readability": "Retromammary fat can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Modeled reflection of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/retro-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/retro-candidate-oblique.webp",
+        "original": "asset-reviews/organs/retro-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/retro-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/retro-candidate-reverse.webp",
+            "original": "asset-reviews/organs/retro-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited-repeat.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "breast-limited",
+      "chapter": "breast-retro-limited-repeat",
+      "part": "Chest wall",
+      "occurrence": 1,
+      "revision": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "reviewer": "Independent Wave 3A lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Confirm the isolated chest wall geometry in this acquisition.",
+      "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+      "workedRecipeSha256": "2c35d4aad167145c51c7e1977189498ef1721ae86213d677208c57cd4c1b3106",
+      "workedMeshSha256": "83d73a2f56f1ff62fcc830bb3dd570a1ab2979c5e220ebac0f489990a163c6c1",
+      "priorReview": {
+        "revision": "20d819725801a9cb20d0715337cc81933b94030ee395cadf494ebfb21b5a2aae",
+        "geometrySha256": "c8a44a921d8cee8ceb63739d4356c626db1ec3bc6064058d963e7f35194993d0",
+        "case": "breast-supplemental-screening",
+        "chapter": "breast-screen-map",
+        "part": "Chest wall"
+      },
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "economy": 4,
+        "readability": 2
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact authored shape linked to the reviewed surface and calipers. The continuous x/z outline comes from 48 traced samples of the standalone chest wall. The model independently retains positive layer thickness at the sternum in the scan and mesh.",
+        "form": "The joined silhouette removes the two spherical-disc outlines and follows the broader source plate. Small thoracic landmarks are outside the modeled layer.",
+        "economy": "The displayed 1,656-triangle shape has 0.59 mm maximum sampled error. The 720-triangle trial had 1.18 mm maximum and is retained as comparison evidence.",
+        "readability": "Chest wall can be isolated in the worked scene. The broad dark retroareolar shadow interrupts the saved grayscale and tissue-overlay views, leaving the central segment unevaluable in this acquisition."
+      },
+      "note": "Exact authored shape of the reviewed breast-supplemental-screening / breast-screen-right-1 part. The earlier shape observations are retained after exact replay. The saved worked view supplies this chapter’s readability score.",
+      "disposition": "Keep the modeled worked geometry for its stated use",
+      "comparison": {
+        "label": "Isolated, matched mm scale and neutral oblique light",
+        "baseline": "asset-reviews/organs/wall-baseline-oblique.webp",
+        "candidate": "asset-reviews/organs/wall-candidate-oblique.webp",
+        "original": "asset-reviews/organs/wall-original-oblique.webp",
+        "views": [
+          {
+            "label": "Matched reverse light",
+            "baseline": "asset-reviews/organs/wall-baseline-reverse.webp",
+            "candidate": "asset-reviews/organs/wall-candidate-reverse.webp",
+            "original": "asset-reviews/organs/wall-original-reverse.webp"
+          },
+          {
+            "label": "Exact saved worked frame · oblique, axial, grayscale and overlay",
+            "candidate": "asset-reviews/organs/worked-breast-retro-limited-repeat.webp",
+            "candidateLabel": "Worked acquisition at frame 12"
+          }
+        ]
+      }
     }
   ],
   "recipeHash": "ede5364aace853336fb39de5d501f7e85ffb64429addaa9b382418926b1e523b",
@@ -1430,7 +4508,21 @@
     "wall-light-oblique.webp": "3343beeac01b6e490585a4db625e30fda2a787fd11899e49e35010b4a3fef66e",
     "wall-original-gray.webp": "03c482df587bcbf178d9a74320c084e19e2cebe36b41e3f3e45a5d08d7a05069",
     "wall-original-oblique.webp": "ff9bf1c3f20a0e52539428228950c24002a3581528b435b0900017c964054779",
-    "wall-original-reverse.webp": "22c61f771e732ba3f0512e3182b5ef64a9dfc1a78dc5362a99e46db6a96e9693"
+    "wall-original-reverse.webp": "22c61f771e732ba3f0512e3182b5ef64a9dfc1a78dc5362a99e46db6a96e9693",
+    "worked-axillary-node-long.webp": "6c64ea6480543a7842f96de61667c107b39247c1b6e6eb7e3c37611b766c21ae",
+    "worked-axillary-tail-diagnostic.webp": "a380bf446f8dda3f4713871074da712b823f3b8c954349ee96e590e777d11185",
+    "worked-axillary-node-short.webp": "0a5e7a6829afa502b986973e577a447c4939edd05dfab83336ff439c05ecd050",
+    "worked-breast-screen-map.webp": "2301fc16c4b861570a31c7c5755a7ee6bdbfae03660ff98a15bddb062bac614d",
+    "worked-breast-screen-right-0.webp": "e9135a2e00cf429bc83f2168d46779611abc914c06262feca0e5e0e485621571",
+    "worked-breast-screen-right-2.webp": "0d717a10c27f94e18abf75f4e1afdcbdd4d4c3a7b635e510569394a3c91786e2",
+    "worked-breast-screen-left-0.webp": "da2debd8a23f82cd1bc62cb12423f4f60ab8c0cb913d8d146d9a987a7b5ff678",
+    "worked-breast-screen-left-1.webp": "3892ed10da5da653b6dac87127d300454adc240a048834f746cc737a0d6defc9",
+    "worked-breast-screen-left-2.webp": "ac2eec5c3fb75048a74c6b99552470ec791eed9f473d272d2dffc25a352a98d3",
+    "worked-breast-cyst-radial.webp": "e014b9fb7078ab433c7d6e918439957327edc9ae60f84b5b0d148cd52c6056f2",
+    "worked-breast-cyst-anti.webp": "e3cef1269ba03b3744cc42895c8f39129b0a7f968809a35573d321574919a3ec",
+    "worked-breast-limited-adjacent.webp": "91821a72a12e3bd4bb494a0a64e757210bbc611b339490c48e5bc0b54998b498",
+    "worked-breast-retro-limited.webp": "78c6501651899469d98f0e078f48c008d2725e727bd4a681e11c79390dd25da6",
+    "worked-breast-retro-limited-repeat.webp": "5f58e681aeecec542bad3a114a75500162c7a031acbc65c255bfb228c3379da7"
   },
   "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684"
 }

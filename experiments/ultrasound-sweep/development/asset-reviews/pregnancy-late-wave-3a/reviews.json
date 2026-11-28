@@ -3,57 +3,6 @@
   "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
   "records": [
     {
-      "source": "case",
-      "case": "pregnancy-late-normal",
-      "part": "calvarium",
-      "occurrence": 1,
-      "revision": "anatomy:authored:pregnancy-late@r02:calvarium",
-      "meshSha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
-      "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent campaign lead · agent review",
-      "reviewedOn": "2026-11-28",
-      "task": "Locate the modeled skull near the lower uterine segment. Use the surrounding fetal context to orient the cephalic reference view.",
-      "scores": {
-        "fidelity": 4,
-        "form": 3,
-        "readability": 3,
-        "economy": 4
-      },
-      "scoreEvidence": {
-        "fidelity": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes.",
-        "form": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
-        "readability": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context.",
-        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.79 px at 3 px/mm."
-      },
-      "disposition": "Adopt for the named 3D orientation task",
-      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
-      "comparison": {
-        "label": "Late fetal calvarium · matched surfaces",
-        "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-clay.webp",
-        "candidateLabel": "The rounded vault retains the orbital apertures in neutral oblique and reverse views, with a smoother refined rim.",
-        "views": [
-          {
-            "label": "Late fetal calvarium · matched authored field cuts",
-            "candidate": "asset-reviews/pregnancy-late-wave-3a/calvarium-cuts.webp",
-            "candidateLabel": "The matched field cuts preserve the vault around the orbit and the position of the skull at both saved reference planes."
-          },
-          {
-            "label": "Late fetal calvarium · saved reference scene and overlay",
-            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-calvarium-12.webp",
-            "candidateLabel": "The saved reference view locates the head. The axial view and overlay distinguish the skull vault from surrounding fetal context."
-          }
-        ]
-      },
-      "links": [
-        {
-          "label": "Exact source and geometry checks",
-          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
-        }
-      ],
-      "chapter": "presentation",
-      "chapterSha256": "03400ae2498fc319cba7fde1e4ccf3d0918f5e898cd8d833f26bf999541be8f9"
-    },
-    {
       "source": "sweep",
       "case": "pregnancy-late-presentation",
       "part": "calvarium",
@@ -151,7 +100,7 @@
         }
       ],
       "chapter": "biometry-head",
-      "chapterSha256": "9d524b802b2327c5f61f6f40b0ce6caf1848c85e178e721aa9a8d8697a083dda"
+      "chapterSha256": "c869641e073c1d14d7833b00ec7078036599816446456eeea85e42836affac1b"
     },
     {
       "source": "sweep",
@@ -251,7 +200,7 @@
         }
       ],
       "chapter": "ua",
-      "chapterSha256": "b28a1adade750afa92ab69c8a4b9e1fc3a480a9488c2d4825a9319e492d877f8"
+      "chapterSha256": "1c210819087ec0860d93bc1a383e80b3ebad79681d446f29890ac1c4a4311e88"
     },
     {
       "source": "sweep",
@@ -399,22 +348,246 @@
           "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
         }
       ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "task": "Orient the modeled fetus from the presenting head near the lower uterine segment to the trunk and limbs at frame 12.",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r03:fetus",
+      "meshSha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled gross orientation and landmark placement. The worked acquisitions carry their own evidence for measurements and flow.",
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "scoreEvidence": {
+        "fidelity": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field. The bidirectional field test peaks at 1.48 mm.",
+        "form": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "readability": "The oblique view shows the head below the trunk. The saved cut and overlay locate the head near the probe.",
+        "economy": "The native display uses 8,000 triangles and 144,032 bytes. The 24-view silhouette departure is 1.0 px at 3 px/mm."
+      },
+      "comparison": {
+        "label": "Full late fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-matched.webp",
+        "candidateLabel": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "views": [
+          {
+            "label": "Full late fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-reference-cuts.webp",
+            "candidateLabel": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field."
+          },
+          {
+            "label": "Full late fetal exterior · saved scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-fetus-12.webp",
+            "candidateLabel": "The oblique view shows the head below the trunk. The saved cut and overlay locate the head near the probe."
+          },
+          {
+            "label": "Full late fetal exterior · flexed-hand turning detail",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-turning-detail.webp",
+            "candidateLabel": "The correction closes the projected gap at the flexed fingertips. The packed mesh stays within 1.0 px across the 24 tested turns."
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-late-normal",
+      "task": "Orient the modeled fetus from the presenting head near the lower uterine segment to the trunk and limbs at frame 12.",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r03:fetus",
+      "meshSha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled gross orientation and landmark placement. The worked acquisitions carry their own evidence for measurements and flow.",
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "scoreEvidence": {
+        "fidelity": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field. The bidirectional field test peaks at 1.48 mm.",
+        "form": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "readability": "The oblique view shows the head below the trunk. The saved cut and overlay locate the head near the probe.",
+        "economy": "The native display uses 8,000 triangles and 144,032 bytes. The 24-view silhouette departure is 1.0 px at 3 px/mm."
+      },
+      "comparison": {
+        "label": "Full late fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-matched.webp",
+        "candidateLabel": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "views": [
+          {
+            "label": "Full late fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-reference-cuts.webp",
+            "candidateLabel": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field."
+          },
+          {
+            "label": "Full late fetal exterior · saved scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-presentation-fetus-12.webp",
+            "candidateLabel": "The oblique view shows the head below the trunk. The saved cut and overlay locate the head near the probe."
+          },
+          {
+            "label": "Full late fetal exterior · flexed-hand turning detail",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-turning-detail.webp",
+            "candidateLabel": "The correction closes the projected gap at the flexed fingertips. The packed mesh stays within 1.0 px across the 24 tested turns."
+          }
+        ]
+      },
+      "chapter": "presentation",
+      "chapterSha256": "878215209a1a0e5676f7dd8a139bb07b0cc7ab5433dc6d59cc5a884c4c8d58d0"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "task": "Locate the axial head plane within the modeled fetal exterior at frame 12.",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r03:fetus",
+      "meshSha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled gross orientation and landmark placement. The worked acquisitions carry their own evidence for measurements and flow.",
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "scoreEvidence": {
+        "fidelity": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field. The bidirectional field test peaks at 1.48 mm.",
+        "form": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "readability": "The axial view and saved overlay place the head plane within the intact modeled fetus.",
+        "economy": "The native display uses 8,000 triangles and 144,032 bytes. The 24-view silhouette departure is 1.0 px at 3 px/mm."
+      },
+      "comparison": {
+        "label": "Full late fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-matched.webp",
+        "candidateLabel": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "views": [
+          {
+            "label": "Full late fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-reference-cuts.webp",
+            "candidateLabel": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field."
+          },
+          {
+            "label": "Full late fetal exterior · saved scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-biometry-fetus-12.webp",
+            "candidateLabel": "The axial view and saved overlay place the head plane within the intact modeled fetus."
+          },
+          {
+            "label": "Full late fetal exterior · flexed-hand turning detail",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-turning-detail.webp",
+            "candidateLabel": "The correction closes the projected gap at the flexed fingertips. The packed mesh stays within 1.0 px across the 24 tested turns."
+          }
+        ]
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-cord",
+      "task": "Orient the free cord loop relative to the modeled fetal trunk at frame 48.",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r03:fetus",
+      "meshSha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled gross orientation and landmark placement. The worked acquisitions carry their own evidence for measurements and flow.",
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-late-wave-3a/measurements.json"
+        }
+      ],
+      "scoreEvidence": {
+        "fidelity": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field. The bidirectional field test peaks at 1.48 mm.",
+        "form": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "readability": "The saved view and overlay place the free loop in the surrounding space, with the fetal trunk providing orientation.",
+        "economy": "The native display uses 8,000 triangles and 144,032 bytes. The 24-view silhouette departure is 1.0 px at 3 px/mm."
+      },
+      "comparison": {
+        "label": "Full late fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-matched.webp",
+        "candidateLabel": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified.",
+        "views": [
+          {
+            "label": "Full late fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-reference-cuts.webp",
+            "candidateLabel": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field."
+          },
+          {
+            "label": "Full late fetal exterior · saved scene and overlay",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/pregnancy-late-cord-fetus-48.webp",
+            "candidateLabel": "The saved view and overlay place the free loop in the surrounding space, with the fetal trunk providing orientation."
+          },
+          {
+            "label": "Full late fetal exterior · flexed-hand turning detail",
+            "candidate": "asset-reviews/pregnancy-late-wave-3a/fetus-turning-detail.webp",
+            "candidateLabel": "The correction closes the projected gap at the flexed fingertips. The packed mesh stays within 1.0 px across the 24 tested turns."
+          }
+        ]
+      }
     }
   ],
   "evidenceSha256": {
     "calvarium-clay.webp": "5bf715765229e9470d5237b1d3b10652ad1c1338e7d78739848db5ba015e348a",
     "calvarium-cuts.webp": "58c96127b70ff4ed2ccb463777e203d51ffa76ae935a203a9750ba5e111dcbf6",
     "pregnancy-late-presentation-calvarium-12.webp": "0a8ccde1fa7ac068fdf706d46ab8bf9d7a133061e561d8292c677be3f98c7c83",
-    "pregnancy-late-biometry-calvarium-12.webp": "035770042782c4fa533997202aa68cc9ec3d865cb194af7d487b4089919d37ba",
+    "pregnancy-late-biometry-calvarium-12.webp": "c1a53fdb94504cdbb7e430a06d2d2e135313fec8dc8e5ddc696f37485e33faa8",
     "cord-clay.webp": "ecc255af2bf741292f6bfef0e87a4efb6249ad96c86d335a6ff80742357631ea",
     "cord-cuts.webp": "dc29b7f7629ecbcfcaba6632cd69092dad0aed5312e120952acfe07adc35a001",
-    "pregnancy-late-cord-cord-48.webp": "c34500df759af01b1668b73c1632716cdee6aaad75ece62e148b51b200c9749d",
+    "pregnancy-late-cord-cord-48.webp": "966640bf6a84d37f2df815ff6e9c48010e46e857b4ddc2729ef405d7efd808ce",
     "placenta-clay.webp": "dabc283378f75aafdcd55096ac4c44c7c0d7633408953659643c0d9579166823",
     "placenta-cuts.webp": "e03168ea4155720633799030c21a9209bef09f1e904d4b1f87792ccf79cb48c6",
     "pregnancy-late-presentation-placenta-30.webp": "e24be86390f3f68a2952b81760cc6759044d9590d6a196879b290954be00e14a",
     "amniotic-cavity-clay.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
     "amniotic-cavity-cuts.webp": "8a8202c2c344ac0b7791193569e5c7ffa500395423548e9ada5f50940b1d3e30",
-    "pregnancy-late-presentation-amniotic_cavity-48.webp": "f5fd8e6923a8ed49ea7d084da8378cd94910b0af94ca25809694289ab6d30699"
+    "pregnancy-late-presentation-amniotic_cavity-48.webp": "f5fd8e6923a8ed49ea7d084da8378cd94910b0af94ca25809694289ab6d30699",
+    "fetus-matched.webp": "a8bec8136bd2b3105f280864103875790febe58544c8945dbee4efa13ba0c91c",
+    "fetus-reference-cuts.webp": "9174ca8bb0271140178c80518c9aa4727c4c4f8566d3fd2cc29f90074fa5547b",
+    "fetus-turning-detail.webp": "f679071dce4c8c63c83537e9d662f08776d9e0c46fca68e8c46d0323ef155b8c",
+    "pregnancy-late-biometry-fetus-12.webp": "c1a53fdb94504cdbb7e430a06d2d2e135313fec8dc8e5ddc696f37485e33faa8",
+    "pregnancy-late-cord-fetus-48.webp": "966640bf6a84d37f2df815ff6e9c48010e46e857b4ddc2729ef405d7efd808ce",
+    "pregnancy-late-presentation-fetus-12.webp": "8c503dc955f43c128d8667ac1eeea855d8223b6dcb01a183af40f9072a8bd4c5"
   },
-  "measurementsSha256": "6c68da691e05d8704b145d609609674ab24e19e8c2058f59f58c8130f1909355"
+  "measurementsSha256": "aad22e34d2af7f85844d1e80b26fec99718a848d2f6225a6ee960ed6a948b93b"
 }

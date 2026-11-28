@@ -307,6 +307,12 @@
     {
       "id": "pregnancy-late-presentation",
       "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r03",
+          "export": "fetus",
+          "registration": "native"
+        },
         "amniotic_cavity": {
           "asset": "anatomy:authored:pregnancy-late",
           "revision": "r01",
@@ -363,6 +369,12 @@
     {
       "id": "pregnancy-late-biometry",
       "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r03",
+          "export": "fetus",
+          "registration": "native"
+        },
         "amniotic_cavity": {
           "asset": "anatomy:authored:pregnancy-late",
           "revision": "r01",
@@ -412,6 +424,12 @@
     {
       "id": "pregnancy-late-cord",
       "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r03",
+          "export": "fetus",
+          "registration": "native"
+        },
         "amniotic_cavity": {
           "asset": "anatomy:authored:pregnancy-late",
           "revision": "r01",
