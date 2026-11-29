@@ -40,6 +40,6 @@ The [governance delivery receipt](delivery.json) records the initial verified pi
 
 The [updated refinement guide](../../../../docs/ULTRASOUND_REFINEMENT_SPEC.md#modeled-schematic-and-atlas-adapted-assets) ended further tuning of the overlapping duct surfaces. The already-verified fetal r03 recipe uses a vertex correction table that predates the updated guide. Use a surface recipe that follows the current guide for a future fetal geometry revision.
 
-Exploratory geometry, logs, and browser captures are under the ignored `.artifacts/us-wave3a/` directory. Review scratch after 30 days. Package recipes, exact scene ports, and decisive review witnesses are retained by their owners.
+Package recipes, exact scene ports, and decisive review witnesses are retained by their owners.
 
 Closeout at `747d6e12` rechecked the assembled scene and acquisition identities, the 15 earlier CT chapter bindings, and the protected worked r01 placenta against the [upgrade receipt](anatomy-upgrades.json). Exactly 366 image files changed across its five named modeled sweeps. All pose files matched. The migration commit `47776566` and its original pre-rebase identity `7636ab7a` have the same Git tree. The comparison baseline `7b57e7f9` shares its tree with `f4d65fac`.

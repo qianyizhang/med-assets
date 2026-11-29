@@ -19,7 +19,7 @@ The Gallery also opens the three bilingual pathway diagrams and the interactive 
 
 Open **Use Cases → Ultrasound Anatomy** and choose a named view. The candidate includes all 28 standalone sweeps and the original fixed gallbladder exercise. A sweep links to each native export in its 3D scene. From **Asset Library**, search for an anatomical model, exact export path or SHA-256, then follow its sweep links. The HRA breast family links to its adapted ultrasound exports. The stage-specific pregnancy entries identify their modeled subject and their source revisions.
 
-The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the offline player. Serve the built `dist/ultrasound-player/` alongside the Gallery entry. The [discovery work item](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the owner-review status and holds.
+The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the offline player. Serve the built `dist/ultrasound-player/` alongside the Gallery entry. The [discovery work item](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and holds.
 
 ### Ultrasound Development
 

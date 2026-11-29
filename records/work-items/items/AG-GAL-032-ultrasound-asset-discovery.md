@@ -5,7 +5,7 @@ status: stable
 last_update: 2026-11-29
 document_class: work_record
 work_id: AG-GAL-032
-work_status: wip
+work_status: done
 work_kind: build
 added: 2026-11-25
 tags: gallery, ultrasound, evidence, transport
@@ -26,11 +26,11 @@ A visitor entering through the main Gallery should be able to find a body-region
 4. Preserve the distinction between a modeled scan and an acquired reference. Carry source, credit, reuse terms and export identity into the Gallery. Give restricted or local-only material a visible disposition in the reconciliation. Gallery links must work from the assembled site independently of a developer’s localhost server or ignored build directories. [Acquired reference records](../../../experiments/ultrasound-sweep/research/README.md)
 5. Verify the built Gallery from both entry points. Trace a refined breast export and a stage-specific pregnancy model to their keyframes, test the original gallbladder bookmark, and check all catalog links and downloadable identities. Record the tested revision, any held assets and the applicable Gallery and repository gate results. [Verification gates](../../../docs/WORKFLOW.md#verification)
 
-## Candidate delivery and owner review
+## Accepted local delivery
 
 The [retained catalog](../../../experiments/ultrasound-sweep/gallery-discovery/README.md) brings 28 standalone sweeps and 73 named views into Use Cases. A search in Asset Library finds 41 exact exports across 19 AssetKit owners. The HRA breast family links to its adapted mantle and papilla. The late-pregnancy placenta revision links to presentation, biometry and cord sweeps. The original fixed gallbladder bookmark and its asset-review return remain available.
 
-**Grouping for owner review.** The candidate groups reusable exports by their native owner and revision and links upstream donors to their adaptations. A sweep owns its probe pose, modeled scan, anatomical overlay and acquired comparison at each named frame. The owner decision on this display is pending.
+**Owner approval · 2026-11-29.** The owner approved the grouping delivered in `ea61e0a3`. Asset Library groups reusable models by AssetKit owner and revision and links donors to their adaptations. Each sweep keyframe groups its probe pose, modeled scan, anatomical overlay and acquired comparison.
 
 | Catalog material | Candidate disposition |
 | --- | --- |
@@ -54,3 +54,5 @@ The tested `sites/anatomy-gallery` Git tree is `c3d7bce0190530711658719e9bba2b50
 
 - **Retained teaching and rights.** The Development browser check decoded all 93 witnesses and downloaded all 23 exact card meshes. Its counter remained at 31 of 410 governed chapters. No held acquired-image digest appeared in the emitted player files.
 - **Repository gates.** AssetKit passed 102 tests, native validation, review checks, lint, format and types. The Gallery admission plan reproduced the committed readers. The repository offline gate passed 465 Python tests and four Gallery Node suites. Payload integrity passed for all 1,962 indexed LFS files. The prepared app passed its 18 Node tests and the preview passed all four integration tests.
+
+At owner closeout on 2026-11-29, `uv run assetkit validate` passed with no warnings and `uv run python tools/verify.py offline` passed after [scratch cleanup](../../../docs/ULTRASOUND_REFINEMENT_SPEC.md). All 240 protected audit and source files matched their pre-cleanup hashes.

@@ -29,4 +29,4 @@ python3.12 "$wave/aorta/measure.py" carotid-right "$work/reference/carotid-right
 
 Run the same command with the logical export `carotid-right-full`, its corresponding reference, and `carotid.mesh` and `carotid.npz`. Add `--distort` with a fresh scratch path to exercise the rejection. [Browser capture](../aorta/player.mjs) verified each actual mesh and the frozen scan, overlay and pose responses at both saved frames in a matched Chrome comparison. This replay substitutes one mesh on the previous sweep. The final assembly and chapter binding have their own checks.
 
-The source baseline is `abe213c44df81a1510558b5595b2d14ffed74d78`. Retain the export pair, frozen source receipt and comparison images. Dense surfaces, logs and negative payloads are under ignored Wave 2B staging.
+The source baseline is `abe213c44df81a1510558b5595b2d14ffed74d78`. Retain the export pair, frozen source receipt and comparison images.
