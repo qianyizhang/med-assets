@@ -25,7 +25,7 @@ Distances are in millimetres. The left and right values in each distance cell ar
 
 ## Verification
 
-Tested locally on the Wave 1 diff from `6265fcdf`, with the hydrated repository, sealed Wave 0 stage, Python 3.12, Node 24 and Chrome for Testing 158. Full command output is retained locally under `.artifacts/us-wave1/`.
+Tested locally on the Wave 1 diff from `6265fcdf`, with the hydrated repository, sealed Wave 0 stage, Python 3.12, Node 24 and Chrome for Testing 158.
 
 | Gate | Result |
 | --- | --- |
@@ -52,4 +52,4 @@ For the disposable live preview, assemble the compact study, serve it on loopbac
 
 The CT and kidney label come from TotalSegmentator v2.0.1, case s1233, by Jakob Wasserthal and contributors at University Hospital Basel. Source credit and terms travel with these derived witness images. The fitted exterior uses BodyParts3D. The B-mode is simulated and the medial recess is a contour feature. The trial does not characterize cortex or sinus segmentation, disease, or clinical measurement accuracy. [TotalSegmentator notices](../../../../body/anatomy-workshop-r1/docs/licenses/NOTICE.md) · [BodyParts3D exterior](../../../../models/skin/exports/bp3d-envelope-r01/README.md)
 
-Keep fresh replay trees, the raw reference surface and captures under ignored `.artifacts/us-wave1/`. The tracked WebPs are the decisive witnesses for the held trial. Review scratch retention by 2026-12-28.
+The tracked WebPs are the decisive witnesses for the held trial.

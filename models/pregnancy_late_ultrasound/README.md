@@ -37,7 +37,7 @@ Both clean replays matched all four packed exports. All four ports met the topol
 | Fetus (r01, retained trial) | 8,000 | 1.48 mm | 1.52 px |
 | Fetus (r03, adopted) | 8,000 | 1.48 mm | 1.00 px |
 
-The r01 fetal exterior and the subsequent full-exterior trial both exceeded the turning limit at the flexed hand. The acquisition recipe retains its original fetal model. [Calvarium geometry and earlier full-exterior trial](calvarium-geometry.json)
+The r01 fetal exterior and the subsequent full-exterior trial both exceeded the turning limit at the flexed hand. The r03 display uses the authored fetal field as its acquisition reference. [Calvarium geometry and earlier full-exterior trial](calvarium-geometry.json)
 
 ## Full fetal exterior replay
 

@@ -741,6 +741,7 @@ def test_liver_sweep_indexes_the_governed_export_and_checks_its_grid() -> None:
     assert not native_impact.consumers
     current = native_ws.impact("anatomy:s1233:liver-window@r02:liver")
     assert {use.owner_path for use in current.consumers} == {
+        "sites/anatomy-gallery/library-admission.json",
         "experiments/ultrasound-sweep/abdomen-tracks.json",
         "experiments/ultrasound-sweep/cases/organs/consumer.json",
     }

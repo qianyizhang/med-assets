@@ -15,6 +15,12 @@ Use Cases also opens the bilingual oral-spaces cutaways and four regional locato
 
 The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the left kidney outline trial and both dental film collections. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
 
+### Ultrasound Anatomy
+
+Open **Use Cases → Ultrasound Anatomy** and choose a named view. The candidate includes all 28 standalone sweeps and the original fixed gallbladder exercise. A sweep links to each native export in its 3D scene. From **Asset Library**, search for an anatomical model, exact export path or SHA-256, then follow its sweep links. The HRA breast family links to its adapted ultrasound exports. The stage-specific pregnancy entries identify their modeled subject and their source revisions.
+
+The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the offline player. Serve the built `dist/ultrasound-player/` alongside the Gallery entry. The [discovery work item](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and holds.
+
 ### Ultrasound Development
 
 **Use Cases → Ultrasound Anatomy → Development** shows the independent review for each selected comparison, including held trials. Open a card to inspect the previous sweep, protected source sections, saved acquisition and exact downloadable mesh. The chapter counter counts distinct worked chapters with native runtime pins against the 410 audited chapters. Several chapters can use one asset. Savings count each selected previous/current export pair once. The cards work with the study server stopped. [Wave 2B ports and chapter decisions](../../records/campaigns/ultrasound-refinement/wave-2b/README.md) · [Pancreas 3D orientation and held scan-section claim](../../records/campaigns/ultrasound-refinement/wave-2a/pancreas/orientation-r02/README.md)
@@ -73,7 +79,7 @@ the pinned framework backup ZIP against their checked-in identities.
 
 ## Restore and build locally
 
-Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
+Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. For the candidate, restore the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) from R2 Object Library. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
 python3.12 sites/anatomy-gallery/tools/bootstrap.py --selection candidate \

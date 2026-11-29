@@ -42,4 +42,4 @@ Use the [study environment](../../../../experiments/ultrasound-sweep/README.md#r
 
 The [chapter check](check-chapters.mjs) opens both players, checks the saved frames, hashes the mesh returned to the companion frame and decodes the sector overlay. The [workbench check](check-workbench.mjs) reads the four scores that learners actually see. Run each with the served study URL and an empty capture directory using the study's Chrome environment.
 
-Exploratory meshes, arrays, browser screenshots, logs and build trees are retained under ignored `.artifacts/us-wave2b/`. Review scratch after 30 days. Source recipes, selected exports and decisive evidence stay with the packages and this campaign.
+Source recipes, selected exports and decisive evidence stay with the packages and this campaign.

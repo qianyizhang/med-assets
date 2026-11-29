@@ -27,13 +27,6 @@ export const abdomenTour = {
 
 export const abdomenTourPath = 'use-cases/' + abdomenTour.id;
 
-export const otherTopics = [
-  ['Abdominal aortic aneurysm', 'Distinguish the abdominal aorta from nearby structures and locate its outer walls.'],
-  ['Thyroid', 'Find the thyroid and trachea in a transverse section.'],
-  ['Breast', 'Orient to the tissue layers between the skin and chest wall.'],
-  ['Pregnancy', 'Orient to the fetus, placenta and amniotic cavity.'],
-];
-
 export const abdomenParts = [
   {
     id: 'gallbladder',

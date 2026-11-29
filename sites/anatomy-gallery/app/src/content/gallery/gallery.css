@@ -1040,3 +1040,12 @@
 .ga-progress-hash {
   overflow-wrap: anywhere;
 }
+
+.ga-sweep-groups { display: grid; gap: .65rem; }
+.ga-sweep-groups .ga-collection-link { margin: 0; }
+.ga-sweep-groups summary, .ga-collection-link > summary { cursor: pointer; font-weight: 650; }
+.ga-sweep-stops { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; list-style: none; padding: 0; }
+.ga-sweep-stops [aria-current="page"] { font-weight: 700; }
+.ga-sweep-player { width: 100%; height: clamp(560px, 74vh, 850px); border: 1px solid currentColor; }
+.ga-collection-link .ga-sweep-stops a, .ga-sweep-details a { font: inherit; }
+.ga-sweep-groups summary { padding-block: .4rem; }

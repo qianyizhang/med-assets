@@ -47,4 +47,4 @@ done
 python3.12 "$packet/inspect_cuts.py" "$S1233_CASE" "$TRIAL/anchor/pancreas.mesh" "$TRIAL/inspection"
 ```
 
-The figure uses native axial slices through each marker and oblique cuts at ±0.75 mm around the failing plane. Oblique views interpolate the original CT for display. Gold contours use the filled mask's half-label surface. Perimeters and point distances use physical RAS millimetres. Sub-voxel measurements describe the mesh and interpolation precision on a 1.5 mm source grid. The recipe, compact results and figure are retained. Dense trial surfaces and full numerical reports stay in ignored scratch.
+The figure uses native axial slices through each marker and oblique cuts at ±0.75 mm around the failing plane. Oblique views interpolate the original CT for display. Gold contours use the filled mask's half-label surface. Perimeters and point distances use physical RAS millimetres. Sub-voxel measurements describe the mesh and interpolation precision on a 1.5 mm source grid. The recipe, compact results and figure are retained.

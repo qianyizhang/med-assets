@@ -179,7 +179,13 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
                 from ultrasound_progress import prepare_ultrasound_progress
 
                 prepare_ultrasound_progress(site.parents[1], gallery / 'ultrasound-progress')
-            prepare_gallery(site, viewer_inputs or site / '.local/viewer-inputs', gallery, offline=offline)
+            inputs = viewer_inputs or site / '.local/viewer-inputs'
+            prepare_gallery(site, inputs, gallery, offline=offline)
+            if (gallery / 'UltrasoundDiscovery.jsx').is_file():
+                from ultrasound_discovery import prepare_discovery
+
+                prepare_discovery(site.parents[1], inputs, staged / 'public/ultrasound-player',
+                                  gallery.parent / 'assets/ultrasound-player.json')
             # The protected Worker at the pinned framework revision still imports this filename.
             index = gallery.parent / 'assets/delivery-index.json'
             shutil.copyfile(index, index.with_name('r2-trial.json'))

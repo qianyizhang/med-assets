@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { readFile } from 'node:fs/promises';
 
 const tour = '/#/use-cases/ultrasound-abdomen/gallbladder';
 const assets = '/#/use-cases/ultrasound-assets';
 
-export async function checkUltrasound({ browser, base, capture }) {
+export async function checkUltrasound({ browser, base, capture, builtApp }) {
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
   const waitForRoute = (route) => page.waitForURL((url) => url.hash === route.slice(1), { waitUntil: 'domcontentloaded' });
   await page.goto(base + '/#/use-cases');
   await page.getByRole('link', { name: 'Ultrasound Anatomy →', exact: true }).click();
-  await page.getByRole('heading', { name: 'Planned tours' }).waitFor();
+  await page.getByRole('heading', { name: 'Standalone sweeps' }).waitFor();
   await page.getByRole('link', { name: 'Open Abdomen tour →' }).click();
   await waitForRoute(tour);
   const first = page.getByRole('button', { name: 'Select marker A' });
@@ -56,6 +57,112 @@ export async function checkUltrasound({ browser, base, capture }) {
   const catalogue = await page.request.get(base + '/api/gallery/v1/studies');
   const { lessons } = await catalogue.json();
   assert.deepEqual(lessons.find(({ id }) => id === 'ultrasound-abdomen')?.stops, ['gallbladder']);
+  const discovery = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-discovery.json')));
+  await checkDiscovery(page, base, capture, discovery, lessons);
   await page.goto(base + assets + '/unknown');
   await page.getByRole('heading', { name: 'View unavailable' }).waitFor();
+}
+
+
+async function checkDiscovery(page, base, capture, catalog, lessons) {
+  const go = hash => page.goto(base + '/#/' + hash);
+  const href = (tour, stop) => '#/use-cases/sweep-' + tour.id + '/' + stop.id;
+  await go('use-cases/ultrasound');
+  const collection = await page.locator('.ga-sweep-groups a').evaluateAll(links => links.map(link => link.hash));
+  assert.deepEqual(new Set(collection), new Set(catalog.tours.flatMap(t => t.stops.map(s => href(t, s)))));
+  await page.locator('summary').filter({ hasText: /^Breast$/ }).click();
+  await page.getByRole('link', { name: 'Upper layer view', exact: true }).click();
+  await page.getByRole('heading', { name: 'Right breast layers sweep' }).waitFor();
+  const player = page.frameLocator('iframe');
+  await player.locator('#scan').waitFor();
+  await player.locator('#sceneHelp').waitFor();
+  await player.getByRole('button', { name: 'Play sweep' }).click();
+  await player.getByRole('button', { name: 'Pause' }).click();
+  await page.screenshot({ path: path.join(capture, 'sweep-breast.png') });
+  await page.getByRole('link', { name: 'fibroglandular-zone · r01' }).click();
+  await page.getByRole('link', { name: /HRA female mammary pair/ }).click();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  assert.match(new URL(page.url()).hash, /library\/breasts_hra$/);
+  await page.getByRole('link', { name: /Right breast ultrasound teaching surfaces · r01 · fibroglandular-zone/ }).click();
+  await page.getByRole('link', { name: 'Upper layer view', exact: true }).click();
+  await player.locator('#position[value]').waitFor({ state: 'attached' });
+  await page.getByRole('link', { name: '← Ultrasound Anatomy' }).click();
+
+  await go('library');
+  const placenta = Object.values(catalog.assets).find(m => m.asset.endsWith(':pregnancy-late') && m.port === 'placenta');
+  await page.getByRole('searchbox', { name: 'Search assets' }).fill(placenta.sha256);
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.locator('.ga-asset').first().click();
+  await page.getByText(placenta.sha256, { exact: true }).waitFor();
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download exact packed mesh' }).click();
+  const saved = await downloading;
+  assert.equal(saved.suggestedFilename(), 'placenta.mesh');
+  assert.equal(createHash('sha256').update(await readFile(await saved.path())).digest('hex'), placenta.sha256);
+  await page.screenshot({ path: path.join(capture, 'library-placenta.png') });
+  await page.locator('a[href="#/use-cases/sweep-pregnancy-late-presentation/frame-30"]').click();
+  await player.locator('#scan').waitFor();
+  assert.equal(await player.locator('#position').inputValue(), '30');
+  await page.getByRole('link', { name: '← Ultrasound Anatomy' }).click();
+
+  for (const tour of catalog.tours) {
+    const lesson = lessons.find(lesson => lesson.id === 'sweep-' + tour.id);
+    assert.deepEqual(lesson?.stops, tour.stops.map(stop => stop.id));
+    for (const stop of tour.stops) {
+      // A hash change reuses the Gallery shell while opening a fresh native player.
+      await page.evaluate(hash => { location.hash = hash; }, href(tour, stop));
+      await page.locator('nav[aria-label="Named keyframes"] a[aria-current="page"]')
+        .filter({ hasText: stop.label }).waitFor();
+      const active = page.frameLocator('iframe[src$="sweep=' + tour.id + '&frame=' + stop.frame + '"]');
+      await active.locator('#scan').waitFor();
+      if (stop === tour.stops[0]) await active.locator('#sceneHelp').waitFor();
+      assert.equal(await active.locator('#position').inputValue(), String(stop.frame));
+      assert.ok(await active.locator('#scan').evaluate(img => img.complete && img.naturalWidth > 0));
+    }
+  }
+  for (const model of Object.values(catalog.assets)) {
+    const family = catalog.families[model.asset] ?? model.asset.replaceAll(':', '-');
+    await page.evaluate(hash => { location.hash = hash; },
+      '#/library/' + family + '/' + model.revision + '?file=' + model.sha256);
+    await page.getByText(model.sha256, { exact: true }).waitFor();
+    const link = page.getByRole('link', { name: 'Download exact packed mesh' });
+    const response = await page.request.get(new URL(await link.getAttribute('href'), base).href);
+    const bytes = await response.body();
+    assert.equal(response.status(), 200);
+    assert.equal(bytes.length, model.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), model.sha256);
+    const key = model.asset + '@' + model.revision + ':' + model.port;
+    const back = await page.locator('.ga-sweep-stops a').evaluateAll(links => links.map(link => link.hash));
+    assert.deepEqual(new Set(back), new Set(catalog.tours.filter(t => t.exports.includes(key)).flatMap(t => t.stops.map(s => href(t, s)))));
+  }
+  // A corrupt native mesh must withhold the 3D scene while leaving the saved scan usable.
+  const broken = '**/geometry/' + placenta.sha256 + '.mesh';
+  await page.route(broken, route => route.fulfill({ status: 200, body: 'damaged mesh' }));
+  await go('use-cases/sweep-pregnancy-late-presentation/frame-30');
+  await player.locator('#sceneStatus').filter({ hasText: /unavailable/ }).waitFor();
+  await player.locator('#scan').waitFor();
+  await page.unroute(broken);
+  await page.reload();
+  await player.locator('#sceneHelp').waitFor();
+
+  for (const [id, ref] of Object.entries(catalog.references)) {
+    assert.ok(ref.credit && ref.url && ref.licenseUrl, id);
+    if (ref.disposition) {
+      assert.equal(ref.path, undefined);
+      assert.match(ref.disposition, /Source only/);
+      continue;
+    }
+    const response = await page.request.get(base + '/ultrasound-player/' + ref.path);
+    assert.equal(response.status(), 200, id);
+    const bytes = await response.body();
+    assert.equal(bytes.length, ref.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), ref.sha256, id);
+  }
+  await go('library/' + catalog.families[placenta.asset] + '/r04?file=' + '0'.repeat(64));
+  await page.getByRole('heading', { name: 'View unavailable' }).waitFor();
+  for (const [route, frame] of [['breast', 'invalid'], ['unknown', 'frame-12']]) {
+    await go('use-cases/sweep-' + route + '/' + frame);
+    await page.getByRole('heading', { name: 'View unavailable' }).waitFor();
+  }
+  console.log('Verified', collection.length, 'named keyframes and', Object.keys(catalog.assets).length, 'exact sweep exports');
 }

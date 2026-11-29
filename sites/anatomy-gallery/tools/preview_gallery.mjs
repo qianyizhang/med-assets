@@ -105,8 +105,29 @@ async function publishedLfsBytes(asset) {
   }
 }
 
+// Rehearse candidate object storage from the exact bytes in this build's dist.
+const playerByHash = new Map();
+try {
+  for (const [url, file] of Object.entries(await projectJson('assets/ultrasound-player.json'))) {
+    if (!url.startsWith('/ultrasound-player/')) throw Error('Unexpected player asset route');
+    playerByHash.set(file.sha256, { url, bytes: file.bytes });
+  }
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error; // Earlier releases predate standalone discovery.
+}
+
 async function payload(key, index) {
   const hash = key.split('/').at(-1);
+  const built = index === indexed && playerByHash.get(hash);
+  if (built) {
+    const root = path.join(project, 'dist/ultrasound-player');
+    const file = path.join(project, 'dist', built.url);
+    if (file.startsWith(root + path.sep) && await realpath(file) === file) {
+      const raw = await readFile(file);
+      if (raw.length === built.bytes && sha256(raw) === hash) return raw;
+    }
+    return null;
+  }
   const entries = index.get(hash);
   if (!entries) return null;
   if (previews.has(hash)) return previews.get(hash);

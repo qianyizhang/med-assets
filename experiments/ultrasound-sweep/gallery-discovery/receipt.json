@@ -1,0 +1,148 @@
+{
+  "inputs": {
+    "abdomen-tracks.json": "133a0c4bff542da283f75701db6c437f8d5f158aca6b9df13530cb3dcf3961b5",
+    "aortic-screening-track.json": "160ebb7963565ae6d379522b327898d1693d1d4a92c2d939200168d471fad910",
+    "axilla-track.json": "b2a5129ecf8838044c56bdd4f9afcd5b6aa69b739f8e64cdcfacfc289e70335e",
+    "breast-track.json": "2a0d739f1e633d3ed12f45029560cef0981091c342b996b9b9476392dcb3f422",
+    "carotid-survey/sources.json": "7bb6111e691a65cff5c90d84fd843881b1acd8e9aafa66952c814e1323f1ef46",
+    "carotid-tracks.json": "38cae9ce1038d676b0600ad93c8cabbe67d737901eea861e5b6087df9c4509b2",
+    "early-pregnancy-track.json": "337782ec6899f49397c41351e71b01069c5648895808864c893be7ce37dafa58",
+    "gestational-tracks.json": "19158bd93a2edd44ad10b7bcf14285976bfceada93af66cea4a921ff5c26ecbd",
+    "pregnancy-stages.json": "f7695f5472c9ac29f1876d6642440d24a0a6334ec50145a0f51a65f1eaf81316",
+    "pregnancy-tracks.json": "601b35f92f00433ddf6d8ea6c638ec54c958129a145bcd4c70aff8abc7790f00",
+    "research/aortic-screening.json": "c343efc3f5febcd985c8b1930432862a1f9f05724635f2c2e44049b06283e2d6",
+    "research/axilla.json": "2325c4da50895c82400072c1de7b38b6ceedbdddabba2f7515021364ff6d99a3",
+    "research/breast.json": "8bb1838c8d15d22988fd72c7fc55737ece361a032c04bb0d27eb9b0f93668fec",
+    "research/carotid.json": "4e39309c541cd3703e0f4d520d557a115011c1770676b2322e08aaae246c1427",
+    "research/early-pregnancy.json": "45683dd8f98ef9f791d997ca41123049bab297af67b42d01bd10336395a7f205",
+    "research/gallbladder.json": "e796651ba0445e46590ad141e11285e47b06651f98bac635ef6c8b60f0a90222",
+    "research/gestational.json": "bc21cebf4b86cbf1a7957058e91a7076a7f17d5fb27704978be37d5148c578c8",
+    "research/great-vessels-sources.json": "3234e7f917addeb043323e4b49d7265decc3dd0efd0cd2aa3368f2ceb75c7517",
+    "research/great-vessels.json": "22456fa2de66f51f0d48e6961180cba5421c9731287a7bfb29221887b7ea8b9a",
+    "research/hepatopancreatic.json": "851949da1b6609fad4179a28618a019ceddfdabe9e5ccded98a1f3864d74cae0",
+    "research/normal-landmarks.json": "334908d1788525872d4416afaa287d52a118869e776c9b52167dddaa37bb6d6c",
+    "research/pregnancy.json": "985229aac796ebdff943851525a28b780a20ecdd7ded9dc90f394d78de6d185f",
+    "research/renal-splenic.json": "bea4a35d8ebbce93530cdbfebbe6d10558c5096da7deb94af3e679b88781258e",
+    "research/rib-pins.json": "6a5ec618acf66606769a8a375435f076ee282272a2432d6edfc2ae3955527ad5",
+    "research/thyroid.json": "237b37a6e9d69753fa4e83b9d96ba742dfa95d73e01fc33232b834e789417802",
+    "thyroid-tracks.json": "8f3a2a5ab51df7198508005753e4fdca8ab8c5c80cfbdc9bbb07e21ba2f654e8"
+  },
+  "packs": {
+    "gallbladder": {
+      "sha256": "d08df78e8eb502e9fcdad4452a790ea92b227d9be8002586c0c3a17cafab2ee3",
+      "bytes": 5361765
+    },
+    "liver": {
+      "sha256": "0d827fcf65f042ab341617cadd1c0d540ca29f1d2a681fe67371bf9cd29cfe19",
+      "bytes": 5008753
+    },
+    "portal-vein": {
+      "sha256": "4ee45ac19130a8d86198270993642fe0f79dc2309a9e3e3e563cb020e5d01daf",
+      "bytes": 4957823
+    },
+    "pancreas": {
+      "sha256": "6b3a689eae5cff973c0bb569e763a3840ba90251d4cbe931dea87a0941829fd0",
+      "bytes": 5151645
+    },
+    "spleen": {
+      "sha256": "9a802cb6a336677ab96bf15ca02f0bcb64347164afb898ecd9b02b9336fecd53",
+      "bytes": 4979740
+    },
+    "kidney-right": {
+      "sha256": "6e8c4a9ca9007a6a15672eecb76a74beadc7e39e1ace7d9b6d8425b391ce147d",
+      "bytes": 5262987
+    },
+    "kidney-left": {
+      "sha256": "9663437381b754665c690eaeabb76eacef1329bb5f951ba92935990c7d2e99cf",
+      "bytes": 5374148
+    },
+    "aorta": {
+      "sha256": "e7c0b8fbf8abd5eb80804a118cf893bacd1fecd8743235b5cabb56f2e1beba57",
+      "bytes": 4897316
+    },
+    "ivc": {
+      "sha256": "ba17c34db818ad41fe923d5c195479cdd31d3af1697f10b45ad1e2871c475a26",
+      "bytes": 4871027
+    },
+    "thyroid-right": {
+      "sha256": "7b821c5d9fc33b57dfa9277ddf53ef62d4d3b466cf22527f981705fcb3e96f02",
+      "bytes": 4462711
+    },
+    "thyroid-left": {
+      "sha256": "2b917f04f665f40ce7a7cda1a72cae28857e6ce56cc548a30ea7966b3d313dfb",
+      "bytes": 1533598
+    },
+    "carotid-right": {
+      "sha256": "76b1f4941ce530f6b1739ba19f444e2b7de07eed81adf83e791b18ee9a92f8a3",
+      "bytes": 6073275
+    },
+    "carotid-left": {
+      "sha256": "f21d6b0f70c1ac731923f0f2de12e37c98f743e376ffb75c3d2d86778c644c02",
+      "bytes": 1478535
+    },
+    "breast": {
+      "sha256": "dabaf5cd5c90f3b7e93f02ca4110a8935aaeb26d77d4ff9fa1b5b9a326c5b60a",
+      "bytes": 16189905
+    },
+    "breast-subareolar": {
+      "sha256": "da66b7469104f1941c96f2a6e6b87473c74cecdd115f721a1d532337670440fb",
+      "bytes": 16070661
+    },
+    "axilla": {
+      "sha256": "bf2671a6b2869c7f65271b37212e4e1bf252ea1424abd34c925a08953010dc8d",
+      "bytes": 4164919
+    },
+    "pregnancy-early": {
+      "sha256": "8846a723ffaa3521ad636e0560eba03b11a99c13de15d6d1f8ca450ad8517317",
+      "bytes": 5744718
+    },
+    "pregnancy-placenta": {
+      "sha256": "6a4c5887df1e160b48715ad05abbcb94da7f7eb92be87361913b30a63a12e701",
+      "bytes": 2965896
+    },
+    "pregnancy-fetus": {
+      "sha256": "16b741cae39b27e12444c4a1c5a0a6efbabecb43f9f3b3557e23ca7fe7b2c7ba",
+      "bytes": 2042019
+    },
+    "pregnancy-mid-brain": {
+      "sha256": "5af780003fa7d556d875a39739f5484073054e5e12f4fa9c455186c2d9610481",
+      "bytes": 4915390
+    },
+    "pregnancy-mid-heart": {
+      "sha256": "547acabe5c61044b7258e768925ecc40621f513b716bc73b8c09c6c432660337",
+      "bytes": 2840993
+    },
+    "pregnancy-mid-abdomen": {
+      "sha256": "93f264c158b418d81b9c764255ef79ed48962371021b4b8e80244496030dfca8",
+      "bytes": 2137002
+    },
+    "pregnancy-mid-spine-limbs": {
+      "sha256": "37eb812400ec4d6f8f9699aaca2b5b95b1f2cb38f0403a132676fc188ae855ed",
+      "bytes": 2133355
+    },
+    "pregnancy-late-presentation": {
+      "sha256": "0d7396eb413bb77eeb729e5c574c97157f6517c402761caf18c043a92f0a3b39",
+      "bytes": 3967565
+    },
+    "pregnancy-late-biometry": {
+      "sha256": "e0814ebcb01489fa957a7a37c2f828bb1a6181c0aecc8b69bf5f4381d4cc3d63",
+      "bytes": 2526741
+    },
+    "pregnancy-late-cord": {
+      "sha256": "bce1e65d39018f0efc385b20dc51494452136889c08e9e80aacbc273acc69447",
+      "bytes": 1521402
+    },
+    "pregnancy-mid-placenta": {
+      "sha256": "d15dd3795c3efa669006216ca034805406b06e087289467cb5b178b28bc7e2dd",
+      "bytes": 1739184
+    },
+    "aortic-screening": {
+      "sha256": "7b50dd5e29df38071a53192f5938328f5ae93d1a8f6ffd0ce589f04767145e41",
+      "bytes": 5274654
+    }
+  },
+  "catalog": {
+    "sha256": "9d91556ce1199b728f95938751bd0a7814e71c33f420135ee879ac72348a1407",
+    "bytes": 220480
+  }
+}

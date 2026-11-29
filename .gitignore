@@ -77,6 +77,7 @@ node_modules/
 /reviews/trachea/2026-10-25-host-conforming-cbands-r05/evidence/display/*.webp
 
 # On-demand files from transport/collection-archives.json
+/experiments/ultrasound-sweep/gallery-discovery/*.zip
 /reviews/bronchial_tree/2026-11-21-distal-simplification-trial/evidence/left-lobar-close.webp
 /reviews/bronchial_tree/2026-11-21-distal-simplification-trial/evidence/locator.webp
 /reviews/bronchial_tree/2026-11-21-distal-simplification-trial/evidence/opposite-close.webp

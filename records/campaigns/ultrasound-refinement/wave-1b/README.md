@@ -65,4 +65,4 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
 - **Ultrasound study** · The complete staging tree assembled. The organ playable, case data, case geometry and compact assembly checks passed. Disposable Chrome exercised all four abdomen exam tours and study playback. The focused check confirmed chapter isolation, saved calipers and exact served scan bytes, 3D recovery state with a missing or valid-size corrupt mesh, and sibling-edit review currency.
 - **Gallery and repository** · The pinned candidate built offline. With the study server stopped, Chrome opened the card, decoded and hashed all four witnesses, reloaded the exact revision and downloaded the verified mesh. Repository offline and hydrated payload-integrity gates passed.
 
-The study-stage files, replay work, diagnostic sculpts and large captures are under ignored `.artifacts/us-wave1b/`. Keep the exact mesh, source recipe and four pinned WebPs with their active readers. The Gallery rehearsal is local.
+Keep the exact mesh, source recipe and four pinned WebPs with their active readers. The Gallery rehearsal is local.

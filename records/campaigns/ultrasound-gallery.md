@@ -5,6 +5,7 @@ Build interactive sweeps across the abdomen, abdominal aorta, thyroid, common ca
 | Stage | Outcome |
 | --- | --- |
 | Fixed gallbladder stop | Local Gallery at `9cf0e1f`. The [lesson package](../../lessons/ultrasound-anatomy/README.md) owns the original fixed pose and replay. |
+| Candidate Gallery discovery | All 28 standalone sweeps open at named frames from Use Cases. Asset Library links the exact exports to these sweeps. The [work item](../work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and held routes. |
 | Interaction and torso study | Iterations established one orbitable torso, probe and scan plane, opacity control, an anatomy overlay, a patterned sweep timeline and paired acquired references. The final pivot trial at `d1dfd85` led to organ-centered orbit. |
 | Abdomen tour | The [local prototype](../../experiments/ultrasound-sweep/README.md) implements nine named sweeps and four 3D camera presets. |
 | Normal anatomy review | Each sweep pairs two acquired comparison stops with its modeled anatomy. Four supporting acquired views cover ductal, hepatic venous, pancreatic tail and hepatorenal anatomy. The [reference inventory](../../experiments/ultrasound-sweep/research/README.md) records each view and its use. |

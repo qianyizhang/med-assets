@@ -38,5 +38,45 @@
       "experiments/dental-image26/results/films/04-gum-disease.mp4": 2099288,
       "experiments/dental-image26/results/films/05-implant.mp4": 2848799
     }
+  },
+  "ultrasound-gallery-discovery-01": {
+    "file": "ultrasound-gallery-discovery-01.zip",
+    "bytes": 32261785,
+    "sha256": "1d380f15db1a5c07e98541174d1a2ddf8a0a9a45bdea8805328d0a3c5ead49b6",
+    "payloads": 2,
+    "payloadBytes": 32260566,
+    "key": "library/med-assets/collections/1d380f15db1a5c07e98541174d1a2ddf8a0a9a45bdea8805328d0a3c5ead49b6--ultrasound-gallery-discovery-01.zip"
+  },
+  "ultrasound-gallery-discovery-02": {
+    "file": "ultrasound-gallery-discovery-02.zip",
+    "bytes": 33094981,
+    "sha256": "81c4e25775cd29778d6fdda3edda6fc3d6d7157bebc77dce8ed5822615b3805c",
+    "payloads": 6,
+    "payloadBytes": 33091547,
+    "key": "library/med-assets/collections/81c4e25775cd29778d6fdda3edda6fc3d6d7157bebc77dce8ed5822615b3805c--ultrasound-gallery-discovery-02.zip"
+  },
+  "ultrasound-gallery-discovery-03": {
+    "file": "ultrasound-gallery-discovery-03.zip",
+    "bytes": 32880492,
+    "sha256": "906a2034b269146ebc974296c5f0db9899d173becd5a86ae3675893e651f3776",
+    "payloads": 7,
+    "payloadBytes": 32876563,
+    "key": "library/med-assets/collections/906a2034b269146ebc974296c5f0db9899d173becd5a86ae3675893e651f3776--ultrasound-gallery-discovery-03.zip"
+  },
+  "ultrasound-gallery-discovery-04": {
+    "file": "ultrasound-gallery-discovery-04.zip",
+    "bytes": 32425437,
+    "sha256": "25d043f20d009fec70325da1ee4fe8097b10a76df6c5ab1208df76a13ffb6962",
+    "payloads": 11,
+    "payloadBytes": 32419114,
+    "key": "library/med-assets/collections/25d043f20d009fec70325da1ee4fe8097b10a76df6c5ab1208df76a13ffb6962--ultrasound-gallery-discovery-04.zip"
+  },
+  "ultrasound-gallery-discovery-05": {
+    "file": "ultrasound-gallery-discovery-05.zip",
+    "bytes": 3001178,
+    "sha256": "50d8652753ca22b0b6c53f20954d4e424cf0a2a2a7247f79422bc08f78a0392e",
+    "payloads": 2,
+    "payloadBytes": 2999937,
+    "key": "library/med-assets/collections/50d8652753ca22b0b6c53f20954d4e424cf0a2a2a7247f79422bc08f78a0392e--ultrasound-gallery-discovery-05.zip"
   }
 }

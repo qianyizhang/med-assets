@@ -42,11 +42,11 @@ In the ledger, an instantiated mesh is present in the scene assembly at the save
 
 ## Reproduce and inspect
 
-Run from the repository root with the tested source inputs and the assembled delivery recorded in the receipt. Under [retention](../../../../docs/WORKFLOW.md#retention), the full 3,633,862-byte per-occurrence report (`SHA-256 f85458d3c67fd0f16b40f2c0285fb221df3de95b5038b8882ef43a529e925a8e`) stays in ignored `.artifacts/us-wave0/audit.json`, while the compact [summary ledger](audit-summary.json) and generator stay in Git.
+To regenerate the audit, rebuild the stage and compact study from the source revision and inputs in the [assembly receipt](assembly.json). The four local Wave 0 stage and delivery trees were pruned at Wave 3B closeout. Under [retention](../../../../docs/WORKFLOW.md#retention), the full 3,633,862-byte per-occurrence report (`SHA-256 f85458d3c67fd0f16b40f2c0285fb221df3de95b5038b8882ef43a529e925a8e`) stays in ignored `.artifacts/us-wave0/audit.json`, while the compact [summary ledger](audit-summary.json) and generator stay in Git.
 
 ```sh
 node records/campaigns/ultrasound-refinement/wave-0/audit.mjs \
-  .artifacts/us-wave0/browser-delivery .artifacts/us-wave0/browser-stage \
+  "$REBUILT_DELIVERY" "$REBUILT_STAGE" \
   /tmp/ultrasound-wave-0-audit.json /tmp/ultrasound-wave-0-summary.json
 shasum -a 256 /tmp/ultrasound-wave-0-audit.json
 cmp records/campaigns/ultrasound-refinement/wave-0/audit-summary.json /tmp/ultrasound-wave-0-summary.json
