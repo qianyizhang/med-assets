@@ -52,5 +52,8 @@ Run before rewriting history onto `main`:
 
 ## Explicitly deferred (post-merge follow-ups)
 
-- **Local disk cleanup (deferred to last):** Reclaiming `.artifacts/` (~36 GB), superseded `sites/anatomy-gallery/.local/` builds (~550+ MB), and running `git lfs prune --verify-remote` (~222 MB local cache) happens after `main` merge and remote verification.
-- **Cold LFS compaction & hygiene guardrails:** Moving heavy archival LFS files (`.blend`, loose archival `.png`) into `collection-archives.json`, adding a `verify.py offline` guardrail against new `.zip`/oversized LFS additions, and adding a dry-run local hygiene helper (`tools/cleanup_local.py`) are tracked as a separate post-merge slice.
+Tracked in [AG-GAL-034](AG-GAL-034-compact-lfs-and-repo-hygiene.md) after `main` reconciliation:
+
+- **Cold LFS compaction & hygiene guardrails:** Moving cold heavy LFS files (closed `reviews/*` media, `.blend` masters, legacy ultrasound stills, superseded `> 10 MB` GLBs) into `collection-archives.json`, adding a `verify.py offline` guardrail against new `.zip`/oversized LFS additions, and adding a dry-run local hygiene helper (`tools/cleanup_local.py`).
+- **Bounded layout polish:** Merging `lib/med_assets/` → `src/med_assets/` and grouping active ultrasound docs under `docs/ultrasound/` without moving load-bearing asset roots.
+- **Local disk cleanup (deferred to last):** Reclaiming `.artifacts/` (~36 GB), superseded `sites/anatomy-gallery/.local/` builds (~550+ MB), and running `git lfs prune --verify-remote` (~222 MB local cache) once remote recovery is confirmed.

@@ -24,6 +24,7 @@
 
 - **Discovery** · Use [AssetKit](../src/assetkit/README.md) to find reusable 3D assets, inspect package-owned revisions, and trace declared dependencies. Follow the export README and linked review for recipe and evidence details. Lesson and illustration owners maintain their own records.
 - **Variants** · Keep exports with a named use, replay dependency or unique evidence. Preserve snapshot layout where replay depends on it.
+- **Path stability** · Keep identity-bearing asset roots (`models/<package>/`, `body/`, `heart/`, `reviews/`, `experiments/ultrasound-sweep/`) stable so import checksums, AssetKit pins, delivery indexes and receipts stay valid; shrink cold binary weight through [R2 collection archives](../transport/README.md#storage-policy) rather than re-homing asset trees. Post-merge layout polish is limited to low-risk code and documentation structure tracked in [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md).
 
 ## Maintaining an asset
 

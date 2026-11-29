@@ -12,7 +12,15 @@
 | **Anatomy Gallery Site R2** | [Public on-demand downloads](#public-r2-downloads) at `/assets/<sha256>/<name>` | Immutable hash-addressed browser delivery backed by [delivery-index.json](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) and [fetch_asset.py](tools/fetch_asset.py). |
 | **Independent full-tree backup** | Complete committed snapshot plus hydrated binaries | R2 Object Library carries no retention or deletion recovery guarantee. Maintain one independent private or offline copy verified with [backup_check.py](../docs/BACKUP_CHECK.md). The experimental Drive sync coordinator remains frozen. |
 
-> **Current transition note:** Existing active Gallery `.glb` models still appear in both Git LFS and Gallery Site R2, and the ultrasound playback ZIPs remain in Git LFS on `asset-governance-v1` until the pre-squash eviction in [AG-GAL-033](../records/work-items/items/AG-GAL-033-reconcile-asset-governance-branch.md). Cold LFS compaction (`.blend`, archival `.png`) and local `.artifacts/` hygiene follow after `main` reconciliation.
+> **Current transition note:** Existing active Gallery `.glb` models still appear in both Git LFS and Gallery Site R2, and the ultrasound playback ZIPs remain in Git LFS on `asset-governance-v1` until the pre-squash eviction in [AG-GAL-033](../records/work-items/items/AG-GAL-033-reconcile-asset-governance-branch.md). Cold LFS compaction (`.blend`, archival `.png`, closed review media, legacy ultrasound stills), automated guardrails and local `.artifacts/` hygiene follow after `main` reconciliation in [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md).
+
+### Git LFS lifecycle governance
+
+1. **Admission** · Admit only active canonical working assets (`.mesh`, active `.glb`, small active `.webp` consumed by Gallery or lessons). Never track `*.zip` packs, derived playback bundles or raw staging outputs in Git LFS.
+2. **Size and cold-master cap** · Files `>= 10 MB` (especially `.blend` masters, raw scan volumes and dense source-candidate `.glb` files) require either an active consumer pin in AssetKit/Gallery or archival in [collection-archives.json](collection-archives.json) instead of live LFS.
+3. **Campaign-closeout stills** · Review `.webp` witnesses may live on a working branch during an active wave. At wave closeout, keep only compact `.json`/`.md` receipts and Gallery-displayed stills in live LFS, and bundle bulk per-frame or legacy witness screenshots into a pinned R2 collection archive.
+4. **Supersession** · When a lighter or refined export replaces a heavy one (`> 5 MB`), check readers with `uv run python tools/verify.py retained <path>` and move unconsumed superseded payloads out of live LFS into a cold collection archive in the same closeout slice.
+5. **Automated guardrail** · [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) adds an offline verifier check rejecting new `*.zip` LFS entries and unexempted LFS files `>= 15 MB`.
 
 ## Public R2 downloads
 
