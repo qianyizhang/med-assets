@@ -21,6 +21,26 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
 
 
+def chapter_pin(delivery, review, ref, digest):
+    consumer = delivery.get(f"ultrasound:case:{review['case']}:{review['chapter']}")
+    return consumer is not None and any(
+        (pin.asset_id, pin.revision_id, pin.export_id, pin.sha256, pin.registration)
+        == (ref.asset, ref.revision, ref.export, digest, 'native')
+        for pin in consumer.runtime_pins
+    )
+
+
+def copy_export(repo, destination, export):
+    expected = dict(bytes=export.bytes, sha256=export.sha256, triangles=export.triangles)
+    mesh = Path(export.path).name
+    target = destination / mesh
+    if target.exists():
+        raise ValueError(f'Duplicate mesh download name: {mesh}')
+    payload = verify_bytes(repo_file(repo, export.path).read_bytes(), expected | {'path': export.path})
+    target.write_bytes(payload)
+    return mesh, expected
+
+
 def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination):
     folder = manifest_path.parent
     package = validate_reviews(repo_file(folder, 'reviews.json'))
@@ -44,20 +64,26 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
     adopted = card['adopted']
     if type(adopted) is not bool:
         raise ValueError(f'{manifest_path}: adopted must be a boolean')
-    if adopted:
-        consumer = delivery.get(f"ultrasound:case:{review['case']}:{review['chapter']}")
-        if consumer is None or not any(
-            (pin.asset_id, pin.revision_id, pin.export_id, pin.sha256)
-            == (ref.asset, ref.revision, ref.export, export.sha256)
-            for pin in consumer.runtime_pins
-        ):
-            raise ValueError(f'{manifest_path}: adopted mesh lacks an exact chapter pin')
+    if adopted and not chapter_pin(delivery, review, ref, export.sha256):
+        raise ValueError(f'{manifest_path}: adopted mesh lacks an exact chapter pin')
 
     destination.mkdir()
-    claim = expected | {'path': export.path}
-    mesh = Path(export.path).name
-    payload = verify_bytes(repo_file(repo, export.path).read_bytes(), claim)
-    (destination / mesh).write_bytes(payload)
+    mesh, _ = copy_export(repo, destination, export)
+    companion_meshes = []
+    for item in card.get('companionExports', []):
+        companion_ref = RecordExportRef.model_validate(item)
+        if (companion_ref.asset, companion_ref.record) != (ref.asset, ref.record):
+            raise ValueError(f'{manifest_path}: companion download is outside the reviewed package')
+        _, _, companion = registry.require_record_export(companion_ref)
+        key = f'{companion_ref.asset}@{companion_ref.revision}:{companion_ref.export}'
+        if companion.format != 'mesh' or not any(
+            row.get('revision') == key and row.get('meshSha256') == companion.sha256
+            and chapter_pin(delivery, row, companion_ref, companion.sha256)
+            for row in package['records']
+        ):
+            raise ValueError(f'{manifest_path}: companion mesh lacks an exact reviewed chapter pin')
+        name, identity = copy_export(repo, destination, companion)
+        companion_meshes.append(dict(ref=key, mesh=name, export=identity))
     witnesses = {Path(name).name for name in review_images(review)}
     figures = card['figures']
     if not figures:
@@ -78,6 +104,8 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
                 scores=scores, disposition=review['disposition'], scope=review['note'],
                 observations=review['scoreEvidence'], sourceUrl=source.get('url'), adopted=adopted,
                 qualified=all(scores.get(axis) == MAX_AXIS_SCORE for axis in AXES))
+    if companion_meshes:
+        data['companionMeshes'] = companion_meshes
     for field in ('cardTitle', 'subtitle', 'revisionTitle', 'revisionLinkLabel',
                   'coordinateFrame', 'sourceLabel', 'detailsLabel', 'figures'):
         data[field] = card[field]
@@ -120,11 +148,12 @@ def prepare_ultrasound_progress(repo, destination):
         adopted += card['adopted']
         qualified += card['qualified']
         previous, current = card['previous'], card['export']
-        replacement = (previous['sha256'], current['sha256'])
-        if card['adopted'] and replacement not in counted:
-            counted.add(replacement)
-            triangles_saved += previous['triangles'] - current['triangles']
-            bytes_saved += previous['bytes'] - current['bytes']
+        if card['adopted'] and previous is not None:
+            replacement = (previous['sha256'], current['sha256'])
+            if replacement not in counted:
+                counted.add(replacement)
+                triangles_saved += previous['triangles'] - current['triangles']
+                bytes_saved += previous['bytes'] - current['bytes']
     write_json(destination / 'index.json', dict(cards=sorted(cards), campaign=dict(
         chapters=population['chapters'], governedChapters=len(governed),
         reviewed=len(cards), adopted=adopted, qualified=qualified,

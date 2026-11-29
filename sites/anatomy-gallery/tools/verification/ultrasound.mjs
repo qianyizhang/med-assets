@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 
 const tour = '/#/use-cases/ultrasound-abdomen/gallbladder';
 const assets = '/#/use-cases/ultrasound-assets';
+const development = '/#/use-cases/ultrasound-development';
 
 export async function checkUltrasound({ browser, base, capture, builtApp }) {
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
@@ -59,8 +60,67 @@ export async function checkUltrasound({ browser, base, capture, builtApp }) {
   assert.deepEqual(lessons.find(({ id }) => id === 'ultrasound-abdomen')?.stops, ['gallbladder']);
   const discovery = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-discovery.json')));
   await checkDiscovery(page, base, capture, discovery, lessons);
+  await checkUltrasoundDevelopment({ browser, base, capture, builtApp });
   await page.goto(base + assets + '/unknown');
   await page.getByRole('heading', { name: 'View unavailable' }).waitFor();
+}
+
+export async function checkUltrasoundDevelopment({ browser, base, capture, builtApp }) {
+  const progress = path.join(builtApp, 'src/content/gallery/ultrasound-progress');
+  const { cards, campaign } = JSON.parse(await readFile(path.join(progress, 'index.json')));
+  const page = await browser.newPage({ viewport: { width: 1360, height: 960 } });
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    return url.origin === new URL(base).origin ? route.continue() : route.abort();
+  });
+  try {
+    await page.goto(base + development);
+    await page.getByRole('heading', { name: 'Ultrasound Development', exact: true }).waitFor();
+    const metrics = page.getByRole('definition').filter({ hasText: `${campaign.governedChapters} / ${campaign.chapters}` });
+    assert.equal(await metrics.count(), 1);
+    assert.equal(await page.locator('.ga-ultrasound-progress').count(), cards.length);
+    for (const slug of cards) {
+      const folder = path.join(progress, slug);
+      const record = JSON.parse(await readFile(path.join(folder, 'record.json')));
+      const card = page.locator('.ga-ultrasound-progress').filter({
+        has: page.getByRole('heading', { name: record.cardTitle, exact: true }),
+      });
+      await card.locator('summary').click();
+      const images = card.getByRole('img');
+      assert.equal(await images.count(), record.figures.length);
+      for (const [index, figure] of record.figures.entries()) {
+        const img = images.nth(index);
+        assert.equal(await img.getAttribute('alt'), figure.alt);
+        await img.scrollIntoViewIfNeeded();
+        const received = await img.evaluate(async element => {
+          await element.decode();
+          const bytes = await fetch(element.currentSrc).then(response => response.arrayBuffer());
+          return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+        });
+        assert.equal(Buffer.from(received).toString('hex'), createHash('sha256').update(await readFile(path.join(folder, figure.file))).digest('hex'));
+      }
+      if (capture && record.previous === null) {
+        await card.screenshot({ path: path.join(capture, `development-${slug}.png`) });
+      }
+      await card.getByRole('link', { name: /Open exact AssetKit revision/ }).click();
+      await page.getByRole('heading', { name: record.revisionTitle, exact: true }).waitFor();
+      const exports = [record, ...(record.companionMeshes ?? [])];
+      const links = page.locator('a[download]');
+      assert.equal(await links.count(), exports.length);
+      for (const [index, item] of exports.entries()) {
+        const [download] = await Promise.all([
+          page.waitForEvent('download'), links.nth(index).click(),
+        ]);
+        const bytes = await readFile(await download.path());
+        assert.equal(bytes.byteLength, item.export.bytes);
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), item.export.sha256);
+      }
+      await page.getByRole('link', { name: '← Ultrasound Development' }).click();
+    }
+    console.log(`PASS offline Ultrasound Development: ${cards.length} cards, decoded exact witnesses and verified mesh downloads.`);
+  } finally {
+    await page.close();
+  }
 }
 
 

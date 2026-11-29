@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:s1233-hepatic-veins",
+  "title": "s1233 authored hepatic-vein confluence",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/hepatic_veins_s1233",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:s1233:liver-window@r02:liver",
+      "title": "s1233 liver exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/liver_s1233/asset.record.json",
+      "path": "models/liver_s1233/exports/r02/liver.mesh",
+      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "bytes": 216032,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263"
+    },
+    {
+      "sourceId": "anatomy:s1233:ivc@r01:abdominal",
+      "title": "s1233 abdominal inferior vena cava exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/ivc_s1233/asset.record.json",
+      "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
+      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "bytes": 108032,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  ],
+  "parts": [
+    {
+      "partId": "hepatic-veins-caval-junction",
+      "label": "Hepatic veins and caval junction",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/hepatic_veins_s1233/rebuild.py",
+        "sha256": "c96f49ac00ef3486e0c0d78cd3810e47a959836b5b3086bb6cfaf6be04936937",
+        "bytes": 10616
+      },
+      "frame": {
+        "convention": "voxel-index",
+        "units": "voxel",
+        "evidence": "assemblies/workshop-s1233/inputs.json"
+      },
+      "sourceIds": [
+        "anatomy:s1233:liver-window@r02:liver",
+        "anatomy:s1233:ivc@r01:abdominal"
+      ],
+      "partIds": [
+        "hepatic-veins-caval-junction"
+      ],
+      "exports": [
+        {
+          "id": "hepatic-veins-caval-junction",
+          "path": "models/hepatic_veins_s1233/exports/r01/hepatic-veins-caval-junction.mesh",
+          "format": "mesh",
+          "partIds": [
+            "hepatic-veins-caval-junction"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+          "bytes": 133232,
+          "triangles": 7400
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "models/hepatic_veins_s1233/blender_recipe.py",
+      "sha256": "b7365761b44b48f164d35339e5ef375db47392b49b1d215e64f57e0d183b264d",
+      "bytes": 12816
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/hepatic_veins_s1233/exports/r01/hepatic-veins-caval-junction.mesh",
+      "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "bytes": 133232
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Authored teaching internal anatomy. The right, middle and left hepatic venous courses, segmental branches and caval ostia represent a common anatomical variant and were not segmented from the s1233 CT.",
+    "The IVC surface has local cut boundaries. The mesh represents external form for 3D orientation. Venous calibres, luminal patency, case-specific variants and Doppler flow are outside the model scope."
+  ]
+}

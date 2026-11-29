@@ -1,0 +1,76 @@
+{
+  "export": {
+    "bytes": 133232,
+    "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+    "triangles": 7400
+  },
+  "previousSweep": null,
+  "sources": {
+    "anatomy:s1233:liver-window@r02:liver": {
+      "path": "models/liver_s1233/exports/r02/liver.mesh",
+      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "bytes": 216032
+    },
+    "anatomy:s1233:ivc@r01:abdominal": {
+      "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
+      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "bytes": 108032
+    }
+  },
+  "exports": {
+    "hepatic-veins-caval-junction": {
+      "bytes": 133232,
+      "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "triangles": 7400
+    }
+  },
+  "geometry": {
+    "exportSha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+    "vertices": 3702,
+    "triangles": 7400,
+    "components": 1,
+    "euler": 2,
+    "nonManifoldVertices": 0,
+    "nonManifoldOrInconsistentEdges": 0,
+    "degenerateFaces": 0,
+    "minimumAreaMm2": 0.06731278030201793,
+    "signedVolumeMm3": 34418.0900973265,
+    "intersectingNonAdjacentFacePairs": [],
+    "containmentSampleCount": 11102,
+    "samplesInLiver": 8812,
+    "samplesInCava": 1486,
+    "samplesOutsideLiverAndCavaAtOstia": 142,
+    "samplesOutsideLiverAndCavaElsewhere": 0,
+    "firstUnexpectedSamples": [],
+    "maximumContextSeamGapMm": 2.5757505297660828
+  },
+  "matchingCleanReplays": {
+    "hepatic-veins-caval-junction": {
+      "replay-a": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "replay-b": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f"
+    }
+  },
+  "witnesses": {
+    "live-abd-hepatic-vein-doppler--ct-context.webp": {
+      "capture": "abdomen-survey--abd-hepatic-vein-doppler--ct-context.png",
+      "captureSha256": "e32ab9fdc62ecd17a4386766543d006fd432c17af14a75219f26cae83921672a"
+    },
+    "live-abd-hepatic-vein-doppler.webp": {
+      "capture": "abdomen-survey--abd-hepatic-vein-doppler.png",
+      "captureSha256": "b8bfcd319cbcccd43eee54e5af03e2290b7cb3dbb1b3fad00bda5814be41d5b2"
+    },
+    "clay-oblique.webp": {
+      "capture": "clay-oblique.png",
+      "captureSha256": "96decbc2d697deb4b518915622db760b973538f7cf29586f82963cca5cc9ca35"
+    },
+    "clay-superior.webp": {
+      "capture": "clay-superior.png",
+      "captureSha256": "9f5c11ae2e5b8489d1c0ed7019e98c6a9758a48370f75b1245daaa0a91efbfd8"
+    },
+    "cutaway-oblique.webp": {
+      "capture": "cutaway-oblique.png",
+      "captureSha256": "56c4a2ca7eb57eed946ac49bf3f84d9fe3ac73ccf0e9718df58cc451fc296113"
+    }
+  },
+  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment."
+}

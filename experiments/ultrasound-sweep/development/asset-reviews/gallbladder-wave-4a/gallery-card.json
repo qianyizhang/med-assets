@@ -1,0 +1,87 @@
+{
+  "slug": "gallbladder-wave-4a",
+  "exportRef": {
+    "record": "models/gallbladder_calculus_s1233/asset.record.json",
+    "asset": "anatomy:authored:s1233-gallbladder-calculus",
+    "revision": "r01",
+    "export": "calculus-supine"
+  },
+  "review": {
+    "case": "abdomen-biliary-stone",
+    "chapter": "biliary-stone-supine",
+    "part": "calculus-supine"
+  },
+  "adopted": true,
+  "cardTitle": "Gallbladder calculus in two positions",
+  "subtitle": "Worked biliary comparison · supine and left lateral decubitus",
+  "revisionTitle": "Gallbladder calculus in two positions · r01",
+  "revisionLinkLabel": "calculus-supine",
+  "coordinateFrame": "s1233 voxel indices · RAS axes · 1.5 mm spacing",
+  "sourceId": "anatomy:s1233:gallbladder@r01:gallbladder",
+  "sourceLabel": "TotalSegmentator s1233 gallbladder exterior · Jakob Wasserthal and contributors · CC BY 4.0",
+  "detailsLabel": "Clay, section and worked companion views",
+  "figures": [
+    {
+      "file": "supine-cutaway.webp",
+      "width": 850,
+      "height": 535,
+      "alt": "Supine calculus in the opened gallbladder",
+      "caption": "The broad face of the calculus lies toward the neck end of the lumen."
+    },
+    {
+      "file": "decubitus-cutaway.webp",
+      "width": 850,
+      "height": 535,
+      "alt": "Same calculus in the left lateral decubitus state",
+      "caption": "The calculus sits farther into the body. Its narrower corner faces the observer."
+    },
+    {
+      "file": "wall-clay-section.webp",
+      "width": 850,
+      "height": 535,
+      "alt": "Gallbladder wall facing the viewing window",
+      "caption": "A continuous raised rim surrounds the opening in the authored inner wall."
+    },
+    {
+      "file": "wall-clay-reverse.webp",
+      "width": 850,
+      "height": 535,
+      "alt": "Cutaway wall from behind",
+      "caption": "The back of the opened wall retains the long curved donor silhouette."
+    },
+    {
+      "file": "live-biliary-stone-supine.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Supine state in the worked companion",
+      "caption": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+    },
+    {
+      "file": "live-biliary-stone-supine--left-lateral.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Left lateral decubitus state in the worked companion",
+      "caption": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+    }
+  ],
+  "companionExports": [
+    {
+      "record": "models/gallbladder_calculus_s1233/asset.record.json",
+      "asset": "anatomy:authored:s1233-gallbladder-calculus",
+      "revision": "r01",
+      "export": "gallbladder-wall"
+    },
+    {
+      "record": "models/gallbladder_calculus_s1233/asset.record.json",
+      "asset": "anatomy:authored:s1233-gallbladder-calculus",
+      "revision": "r01",
+      "export": "gallbladder-lumen"
+    },
+    {
+      "record": "models/gallbladder_calculus_s1233/asset.record.json",
+      "asset": "anatomy:authored:s1233-gallbladder-calculus",
+      "revision": "r01",
+      "export": "calculus-decubitus"
+    }
+  ]
+}

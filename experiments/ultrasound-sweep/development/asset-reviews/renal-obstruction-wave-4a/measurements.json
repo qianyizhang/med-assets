@@ -1,0 +1,225 @@
+{
+  "export": {
+    "bytes": 104432,
+    "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+    "triangles": 5800
+  },
+  "previousSweep": null,
+  "sources": {
+    "anatomy:s1233:kidney-right@r01:kidney-right": {
+      "path": "models/kidney_right_s1233/exports/r01/kidney-right.mesh",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432
+    },
+    "anatomy:hra:bladder@pelvic-base-r01:reference": {
+      "path": "models/bladder/exports/pelvic-base-r01/bladder-pelvic-base.glb",
+      "sha256": "07de72fc8f3b152291be30f24e24369a08af1232bb1a18f1cb90cdd2440aa15a",
+      "bytes": 1271856
+    }
+  },
+  "exports": {
+    "kidney-cortex-shell": {
+      "bytes": 86432,
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "triangles": 4800
+    },
+    "dilated-collecting-system": {
+      "bytes": 104432,
+      "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+      "triangles": 5800
+    },
+    "bladder-prevoid": {
+      "bytes": 93632,
+      "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+      "triangles": 5200
+    },
+    "bladder-postvoid": {
+      "bytes": 93632,
+      "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+      "triangles": 5200
+    }
+  },
+  "geometry": {
+    "exports": {
+      "kidney-cortex-shell": {
+        "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+        "bytes": 86432,
+        "vertices": 2402,
+        "triangles": 4800,
+        "components": 1,
+        "boundaryEdges": 0,
+        "eulerCharacteristic": 2,
+        "nonAdjacentCrossings": 0,
+        "insetTriangleCrossings": 0,
+        "minimumTriangleAreaMm2": 0.1486153140903506,
+        "volumeMm3": 110860.56289638665,
+        "rasBoundsMm": [
+          [
+            44.48724365234375,
+            118.4653434753418,
+            247.39424514770508
+          ],
+          [
+            98.5562973022461,
+            203.0589370727539,
+            331.41010665893555
+          ]
+        ]
+      },
+      "dilated-collecting-system": {
+        "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+        "bytes": 104432,
+        "vertices": 2902,
+        "triangles": 5800,
+        "components": 1,
+        "boundaryEdges": 0,
+        "eulerCharacteristic": 2,
+        "nonAdjacentCrossings": 0,
+        "insetTriangleCrossings": 0,
+        "minimumTriangleAreaMm2": 0.08292663406354224,
+        "volumeMm3": 6843.467963906118,
+        "rasBoundsMm": [
+          [
+            57.515586853027344,
+            127.66385269165039,
+            255.1193504333496
+          ],
+          [
+            94.84687805175781,
+            193.3734130859375,
+            323.4983711242676
+          ]
+        ]
+      },
+      "bladder-prevoid": {
+        "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+        "bytes": 93632,
+        "vertices": 2602,
+        "triangles": 5200,
+        "components": 1,
+        "boundaryEdges": 0,
+        "eulerCharacteristic": 2,
+        "nonAdjacentCrossings": 0,
+        "insetTriangleCrossings": 0,
+        "minimumTriangleAreaMm2": 0.14667021741975514,
+        "volumeMm3": 171342.37265264778,
+        "rasBoundsMm": [
+          [
+            -34.63614273071289,
+            -13.844564437866211,
+            -1.816254734992981
+          ],
+          [
+            38.465126037597656,
+            66.5932388305664,
+            74.92867279052734
+          ]
+        ]
+      },
+      "bladder-postvoid": {
+        "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+        "bytes": 93632,
+        "vertices": 2602,
+        "triangles": 5200,
+        "components": 1,
+        "boundaryEdges": 0,
+        "eulerCharacteristic": 2,
+        "nonAdjacentCrossings": 0,
+        "insetTriangleCrossings": 0,
+        "minimumTriangleAreaMm2": 0.016110667841596815,
+        "volumeMm3": 13250.769153555111,
+        "rasBoundsMm": [
+          [
+            -18.693708419799805,
+            -6.198262691497803,
+            -1.8162940740585327
+          ],
+          [
+            21.12400245666504,
+            37.38987731933594,
+            23.55005645751953
+          ]
+        ]
+      }
+    },
+    "renalClearance": {
+      "sampleCount": 26102,
+      "minimumSampledClearanceMm": 1.9475840330123901,
+      "surfaceCrossings": 0
+    },
+    "bladderShapeVolumeRatio": 0.07733503947921631
+  },
+  "matchingCleanReplays": {
+    "kidney-cortex-shell": {
+      "final-a": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "final-b": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208"
+    },
+    "dilated-collecting-system": {
+      "final-a": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+      "final-b": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf"
+    },
+    "bladder-prevoid": {
+      "final-a": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+      "final-b": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5"
+    },
+    "bladder-postvoid": {
+      "final-a": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+      "final-b": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e"
+    }
+  },
+  "witnesses": {
+    "live-renal-right-hydro.webp": {
+      "capture": "abdomen-renal-obstruction--renal-right-hydro.png",
+      "captureSha256": "a5a4750aa99f7bbdb28dd4c43ea040b9e0a3728057a3dd65f3a9307804ba1a58"
+    },
+    "live-renal-bladder--postvoid.webp": {
+      "capture": "abdomen-renal-obstruction--renal-bladder--postvoid.png",
+      "captureSha256": "ebae8c5227469948710b72fc0e1148662ec65cd7cecf57d77265a5ead5bab638"
+    },
+    "live-renal-bladder.webp": {
+      "capture": "abdomen-renal-obstruction--renal-bladder.png",
+      "captureSha256": "4b481d3bbe4c37cfead10c94216723f7ff2dbc37b2e5603816959579a788f13d"
+    },
+    "live-bladder-postvoid--prevoid.webp": {
+      "capture": "abdomen-renal-obstruction--bladder-postvoid--prevoid.png",
+      "captureSha256": "029d21829135c149db083bfb2760ee0ac359b42f87348b1c933c5ad5ccfa704b"
+    },
+    "live-bladder-postvoid.webp": {
+      "capture": "abdomen-renal-obstruction--bladder-postvoid.png",
+      "captureSha256": "9ded2865f3997da3713a48469c779ee8cc1163db5da49635cf636113eb52dd19"
+    },
+    "renal-exterior-clay.webp": {
+      "capture": "renal-exterior-clay.png",
+      "captureSha256": "62817568add87f6848371d73ed9d3782dea04f93fb3d53924ce4c2503ecbaf94"
+    },
+    "renal-exterior-oblique-clay.webp": {
+      "capture": "renal-exterior-oblique-clay.png",
+      "captureSha256": "4d6b062ad014c2dc07f2629ca8afb5380cb11a1f971576c915c08532c4de0db0"
+    },
+    "renal-collecting-cutaway.webp": {
+      "capture": "renal-collecting-cutaway.png",
+      "captureSha256": "e3b8981425b8625cc5afdb67461fecf16959f88c6d4da2388641cb1a9ff7cf9d"
+    },
+    "renal-collecting-clay.webp": {
+      "capture": "renal-collecting-clay.png",
+      "captureSha256": "8a3c01934cde4b74d3d3405e1089d03d23c1083ba89f53089d93c52ff216e747"
+    },
+    "bladder-prevoid-clay.webp": {
+      "capture": "bladder-prevoid-clay.png",
+      "captureSha256": "32a4107b40547d9a66b85f4d67150ff47b4eb52b9f19c9aa429692f9dcecb02c"
+    },
+    "bladder-prevoid-section.webp": {
+      "capture": "bladder-prevoid-section.png",
+      "captureSha256": "9e1516cadf8a4546bf94330129af91dac414d318b7c40fc661378ee08f8e2199"
+    },
+    "bladder-postvoid-clay.webp": {
+      "capture": "bladder-postvoid-clay.png",
+      "captureSha256": "28b53217da78e21cfbc1751adba1d1042634b5e4635b8925706839ea8d53ef81"
+    },
+    "bladder-postvoid-section.webp": {
+      "capture": "bladder-postvoid-section.png",
+      "captureSha256": "56c5dbc1f01d5ce86a0a266eee9b6a49d50e2cc7b484ada18ec442f1a60db26c"
+    }
+  },
+  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment."
+}

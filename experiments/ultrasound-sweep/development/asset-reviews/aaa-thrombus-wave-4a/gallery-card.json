@@ -1,0 +1,67 @@
+{
+  "slug": "aaa-thrombus-wave-4a",
+  "exportRef": {
+    "asset": "anatomy:authored:s1233-aaa-thrombus",
+    "record": "models/aaa_thrombus_s1233/asset.record.json",
+    "revision": "r01",
+    "export": "mural-thrombus"
+  },
+  "companionExports": [
+    {
+      "asset": "anatomy:authored:s1233-aaa-thrombus",
+      "record": "models/aaa_thrombus_s1233/asset.record.json",
+      "revision": "r01",
+      "export": "aaa-outer-wall"
+    },
+    {
+      "asset": "anatomy:authored:s1233-aaa-thrombus",
+      "record": "models/aaa_thrombus_s1233/asset.record.json",
+      "revision": "r01",
+      "export": "aaa-lumen"
+    }
+  ],
+  "review": {
+    "case": "aaa-positive",
+    "chapter": "sac-maximum",
+    "part": "mural-thrombus"
+  },
+  "adopted": true,
+  "cardTitle": "Infrarenal aneurysm and mural thrombus",
+  "subtitle": "s1233 · authored infrarenal sac",
+  "revisionTitle": "Infrarenal aneurysm and mural thrombus · r01",
+  "revisionLinkLabel": "Infrarenal aneurysm and mural thrombus",
+  "coordinateFrame": "s1233 CT voxel grid · 1.5 mm isotropic",
+  "sourceId": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
+  "sourceLabel": "s1233 normal aortic screening contour",
+  "detailsLabel": "Sections, worked views and mesh evidence",
+  "figures": [
+    {
+      "file": "section.webp",
+      "alt": "Transverse and longitudinal sections through the sac",
+      "caption": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+      "width": 1200,
+      "height": 680
+    },
+    {
+      "file": "neutral-clay.webp",
+      "alt": "Normal donor and authored sac in two matched clay views",
+      "caption": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk.",
+      "width": 1200,
+      "height": 670
+    },
+    {
+      "file": "aaa-positive--sac-maximum.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Superior companion view of the maximum sac",
+      "caption": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+    },
+    {
+      "file": "aaa-positive--sac-long-axis.webp",
+      "width": 1250,
+      "height": 574,
+      "alt": "Right lateral companion view of the aneurysm",
+      "caption": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+    }
+  ]
+}

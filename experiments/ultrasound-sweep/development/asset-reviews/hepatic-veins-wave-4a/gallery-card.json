@@ -1,0 +1,60 @@
+{
+  "slug": "hepatic-veins-wave-4a",
+  "exportRef": {
+    "record": "models/hepatic_veins_s1233/asset.record.json",
+    "asset": "anatomy:authored:s1233-hepatic-veins",
+    "revision": "r01",
+    "export": "hepatic-veins-caval-junction"
+  },
+  "review": {
+    "case": "abdomen-survey",
+    "chapter": "abd-hepatic-vein-doppler",
+    "part": "hepatic-veins-caval-junction"
+  },
+  "adopted": true,
+  "cardTitle": "Hepatic veins joining the upper IVC",
+  "subtitle": "Worked abdominal survey · venous course and caval entry",
+  "revisionTitle": "Hepatic veins joining the upper IVC · r01",
+  "revisionLinkLabel": "hepatic-veins-caval-junction",
+  "coordinateFrame": "s1233 voxel indices · RAS axes · 1.5 mm spacing",
+  "sourceId": "anatomy:s1233:liver-window@r02:liver",
+  "sourceLabel": "TotalSegmentator s1233 liver and IVC · Jakob Wasserthal and contributors · CC BY 4.0",
+  "detailsLabel": "Clay, section and worked companion views",
+  "figures": [
+    {
+      "file": "clay-oblique.webp",
+      "width": 940,
+      "height": 650,
+      "alt": "Hepatic veins and local caval cuff, oblique clay view",
+      "caption": "Three major tapering routes approach the cuff. The short superior flat face is a teaching cut."
+    },
+    {
+      "file": "clay-superior.webp",
+      "width": 940,
+      "height": 650,
+      "alt": "Hepatic venous confluence from above",
+      "caption": "The superior view separates branch origins that overlap in the oblique view."
+    },
+    {
+      "file": "cutaway-oblique.webp",
+      "width": 940,
+      "height": 650,
+      "alt": "Authored hepatic veins over the liver cutaway",
+      "caption": "The foreground liver is opened and the tree drawn over the remaining context. The whole-liver Chrome view supplies the intact outer contour."
+    },
+    {
+      "file": "live-abd-hepatic-vein-doppler.webp",
+      "width": 1250,
+      "height": 574,
+      "alt": "Venous confluence in the intact liver outline",
+      "caption": "Three blue venous trunks meet the local caval cuff inside the upper liver region."
+    },
+    {
+      "file": "live-abd-hepatic-vein-doppler--ct-context.webp",
+      "width": 1250,
+      "height": 574,
+      "alt": "CT liver and complete IVC",
+      "caption": "The separately selectable CT context locates the long caval axis."
+    }
+  ]
+}

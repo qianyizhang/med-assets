@@ -1,0 +1,74 @@
+{
+  "slug": "thyroid-nodule-wave-4a",
+  "exportRef": {
+    "asset": "anatomy:authored:s1127-thyroid-nodule",
+    "record": "models/thyroid_nodule_s1127/asset.record.json",
+    "revision": "r01",
+    "export": "tr5-nodule"
+  },
+  "companionExports": [
+    {
+      "asset": "anatomy:authored:s1127-thyroid-nodule",
+      "record": "models/thyroid_nodule_s1127/asset.record.json",
+      "revision": "r01",
+      "export": "thyroid-lobe-shell"
+    },
+    {
+      "asset": "anatomy:authored:s1127-thyroid-nodule",
+      "record": "models/thyroid_nodule_s1127/asset.record.json",
+      "revision": "r01",
+      "export": "echogenic-foci"
+    }
+  ],
+  "review": {
+    "case": "thyroid-nodule",
+    "chapter": "thyroid-nodule-trans",
+    "part": "tr5-nodule"
+  },
+  "adopted": true,
+  "cardTitle": "Right thyroid nodule and punctate foci",
+  "subtitle": "s1127 · authored right-lobe feature variant",
+  "revisionTitle": "Right thyroid nodule and punctate foci · r01",
+  "revisionLinkLabel": "Right thyroid nodule and punctate foci",
+  "coordinateFrame": "s1127 CT voxel grid · 1.5 mm isotropic",
+  "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
+  "sourceLabel": "s1127 r04 bilateral thyroid exterior",
+  "detailsLabel": "Sections, worked views and mesh evidence",
+  "figures": [
+    {
+      "file": "sections.webp",
+      "alt": "Axial and sagittal sections of the authored right thyroid nodule",
+      "caption": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales.",
+      "width": 840,
+      "height": 363
+    },
+    {
+      "file": "matched-clay.webp",
+      "alt": "Opposing neutral-clay views of the nodule",
+      "caption": "The lesion has broad smooth faces interrupted by shallow recesses and short marginal projections. Both clay views use the same scale.",
+      "width": 840,
+      "height": 363
+    },
+    {
+      "file": "gland-context.webp",
+      "alt": "Matched whole-gland context with the right lobe lesion",
+      "caption": "The r04 isthmus and opposite lobe provide orientation. In the companion variant, the lesion and punctate foci are visible within the right lobe.",
+      "width": 840,
+      "height": 363
+    },
+    {
+      "file": "thyroid-nodule--thyroid-nodule-trans.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Superior view of the right thyroid nodule variant",
+      "caption": "A pale cluster lies inside the blue irregular nodule. The bilateral shell and central isthmus identify the right lobe."
+    },
+    {
+      "file": "thyroid-nodule--thyroid-nodule-long.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Right lateral view of the thyroid nodule variant",
+      "caption": "The magnified lesion profile and punctate foci are distinguishable inside the translucent lobe. The camera crops the gland to show the lesion."
+    }
+  ]
+}

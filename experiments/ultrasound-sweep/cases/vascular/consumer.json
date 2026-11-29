@@ -95,6 +95,419 @@
           "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862"
         }
       ]
+    },
+    {
+      "id": "ultrasound:case:carotid-plaque:right-bifurcation-gray",
+      "kind": "ultrasound-case",
+      "title": "Right carotid bulb and plaque",
+      "case": "carotid-plaque",
+      "chapter": "right-bifurcation-gray",
+      "presentation": "pathology-companion",
+      "workedFrame": 14,
+      "observation": "Follow the authored right bifurcation and see how eccentric plaque encroaches on the proximal internal carotid lumen. The worked acquisition supplies velocity and stenosis assessment.",
+      "scene": {
+        "initialState": "plaque",
+        "initialView": "oblique",
+        "states": [
+          {
+            "id": "plaque",
+            "label": "Plaque",
+            "parts": [
+              "carotid-bifurcation",
+              "vessel-lumen",
+              "carotid-plaque"
+            ]
+          }
+        ],
+        "parts": {
+          "carotid-bifurcation": {
+            "label": "Common carotid, bulb and branches",
+            "color": "#c6877a",
+            "opacity": 0.3
+          },
+          "vessel-lumen": {
+            "label": "Residual lumen",
+            "color": "#87b9ce",
+            "opacity": 0.8
+          },
+          "carotid-plaque": {
+            "label": "Focal plaque",
+            "color": "#e5bf76",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:carotid-bifurcation",
+          "description": "Common carotid, bulb and branches",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:vessel-lumen",
+          "description": "Residual lumen",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:carotid-plaque",
+          "description": "Focal plaque",
+          "status": "provisional",
+          "subject": "s1127"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "carotid-bifurcation",
+          "registration": "native",
+          "requirement": "part:carotid-bifurcation",
+          "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "vessel-lumen",
+          "registration": "native",
+          "requirement": "part:vessel-lumen",
+          "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "carotid-plaque",
+          "registration": "native",
+          "requirement": "part:carotid-plaque",
+          "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:carotid-plaque:right-ica-gray",
+      "kind": "ultrasound-case",
+      "title": "Right carotid bulb and plaque",
+      "case": "carotid-plaque",
+      "chapter": "right-ica-gray",
+      "presentation": "pathology-companion",
+      "workedFrame": 14,
+      "observation": "Follow the authored right bifurcation and see how eccentric plaque encroaches on the proximal internal carotid lumen. The worked acquisition supplies velocity and stenosis assessment.",
+      "scene": {
+        "initialState": "plaque",
+        "initialView": "oblique",
+        "states": [
+          {
+            "id": "plaque",
+            "label": "Plaque",
+            "parts": [
+              "carotid-bifurcation",
+              "vessel-lumen",
+              "carotid-plaque"
+            ]
+          }
+        ],
+        "parts": {
+          "carotid-bifurcation": {
+            "label": "Common carotid, bulb and branches",
+            "color": "#c6877a",
+            "opacity": 0.3
+          },
+          "vessel-lumen": {
+            "label": "Residual lumen",
+            "color": "#87b9ce",
+            "opacity": 0.8
+          },
+          "carotid-plaque": {
+            "label": "Focal plaque",
+            "color": "#e5bf76",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:carotid-bifurcation",
+          "description": "Common carotid, bulb and branches",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:vessel-lumen",
+          "description": "Residual lumen",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:carotid-plaque",
+          "description": "Focal plaque",
+          "status": "provisional",
+          "subject": "s1127"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "carotid-bifurcation",
+          "registration": "native",
+          "requirement": "part:carotid-bifurcation",
+          "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "vessel-lumen",
+          "registration": "native",
+          "requirement": "part:vessel-lumen",
+          "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "carotid-plaque",
+          "registration": "native",
+          "requirement": "part:carotid-plaque",
+          "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:carotid-normal:right-bifurcation-gray",
+      "kind": "ultrasound-case",
+      "title": "Right carotid bifurcation",
+      "case": "carotid-normal",
+      "chapter": "right-bifurcation-gray",
+      "presentation": "pathology-companion",
+      "workedFrame": 14,
+      "observation": "Follow the s1127 common carotid into the authored internal and external branches and locate the bulb. The worked acquisition supplies duplex and flow interpretation.",
+      "scene": {
+        "initialState": "bifurcation",
+        "initialView": "oblique",
+        "states": [
+          {
+            "id": "bifurcation",
+            "label": "Bifurcation",
+            "parts": [
+              "carotid-bifurcation"
+            ]
+          }
+        ],
+        "parts": {
+          "carotid-bifurcation": {
+            "label": "Common carotid, bulb and branches",
+            "color": "#bd8274",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:carotid-bifurcation",
+          "description": "Common carotid, bulb and branches",
+          "status": "provisional",
+          "subject": "s1127"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1127-carotid-plaque",
+          "revision": "r01",
+          "export": "carotid-bifurcation",
+          "registration": "native",
+          "requirement": "part:carotid-bifurcation",
+          "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+          "record": "models/carotid_bifurcation_s1127/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:aaa-positive:sac-maximum",
+      "kind": "ultrasound-case",
+      "title": "Aneurysm sac, lumen and mural thrombus",
+      "case": "aaa-positive",
+      "chapter": "sac-maximum",
+      "presentation": "pathology-companion",
+      "workedFrame": 14,
+      "observation": "Inspect the authored fusiform sac and eccentric mural thrombus on the s1233 aortic base. The worked acquisition supplies outer-wall calipers and flow information.",
+      "scene": {
+        "initialState": "sac",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "sac",
+            "label": "Aneurysm sac",
+            "parts": [
+              "aaa-outer-wall",
+              "aaa-lumen",
+              "mural-thrombus"
+            ]
+          }
+        ],
+        "parts": {
+          "aaa-outer-wall": {
+            "label": "Aneurysm outer wall",
+            "color": "#bc8a80",
+            "opacity": 0.16
+          },
+          "aaa-lumen": {
+            "label": "Patent lumen",
+            "color": "#89cbe5",
+            "opacity": 1
+          },
+          "mural-thrombus": {
+            "label": "Mural thrombus",
+            "color": "#e6bd73",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:aaa-outer-wall",
+          "description": "Aneurysm outer wall",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:aaa-lumen",
+          "description": "Patent lumen",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:mural-thrombus",
+          "description": "Mural thrombus",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-aaa-thrombus",
+          "revision": "r01",
+          "export": "aaa-outer-wall",
+          "registration": "native",
+          "requirement": "part:aaa-outer-wall",
+          "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+          "record": "models/aaa_thrombus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-aaa-thrombus",
+          "revision": "r01",
+          "export": "aaa-lumen",
+          "registration": "native",
+          "requirement": "part:aaa-lumen",
+          "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+          "record": "models/aaa_thrombus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-aaa-thrombus",
+          "revision": "r01",
+          "export": "mural-thrombus",
+          "registration": "native",
+          "requirement": "part:mural-thrombus",
+          "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+          "record": "models/aaa_thrombus_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:aaa-positive:sac-long-axis",
+      "kind": "ultrasound-case",
+      "title": "Aneurysm sac, lumen and mural thrombus",
+      "case": "aaa-positive",
+      "chapter": "sac-long-axis",
+      "presentation": "pathology-companion",
+      "workedFrame": 14,
+      "observation": "Inspect the authored fusiform sac and eccentric mural thrombus on the s1233 aortic base. The worked acquisition supplies outer-wall calipers and flow information.",
+      "scene": {
+        "initialState": "sac",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "sac",
+            "label": "Aneurysm sac",
+            "parts": [
+              "aaa-outer-wall",
+              "aaa-lumen",
+              "mural-thrombus"
+            ]
+          }
+        ],
+        "parts": {
+          "aaa-outer-wall": {
+            "label": "Aneurysm outer wall",
+            "color": "#bc8a80",
+            "opacity": 0.16
+          },
+          "aaa-lumen": {
+            "label": "Patent lumen",
+            "color": "#89cbe5",
+            "opacity": 1
+          },
+          "mural-thrombus": {
+            "label": "Mural thrombus",
+            "color": "#e6bd73",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:aaa-outer-wall",
+          "description": "Aneurysm outer wall",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:aaa-lumen",
+          "description": "Patent lumen",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:mural-thrombus",
+          "description": "Mural thrombus",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-aaa-thrombus",
+          "revision": "r01",
+          "export": "aaa-outer-wall",
+          "registration": "native",
+          "requirement": "part:aaa-outer-wall",
+          "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+          "record": "models/aaa_thrombus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-aaa-thrombus",
+          "revision": "r01",
+          "export": "aaa-lumen",
+          "registration": "native",
+          "requirement": "part:aaa-lumen",
+          "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+          "record": "models/aaa_thrombus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-aaa-thrombus",
+          "revision": "r01",
+          "export": "mural-thrombus",
+          "registration": "native",
+          "requirement": "part:mural-thrombus",
+          "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+          "record": "models/aaa_thrombus_s1233/asset.record.json"
+        }
+      ]
     }
   ]
 }

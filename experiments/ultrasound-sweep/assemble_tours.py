@@ -348,6 +348,7 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
                          'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
                          'assets-abdomen.js', 'assets-exams.js', 'assets-provenance.js', 'assets-illustrations.js')),
         ('composed-tour', ('index.html', 'tour.css', 'tour.js', 'liver-window.css', 'liver-window.js')),
+        ('pathology', ('index.html', 'companion.js', 'companion.css')),
     ):
         (destination / folder).mkdir(exist_ok=True)
         for name in names:

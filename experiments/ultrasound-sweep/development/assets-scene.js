@@ -11,7 +11,8 @@ async function packagedScene(rows) {
   const parts = [];
   const issues = [];
   const result = await Promise.allSettled(rows.map(async (row) => {
-    const geometry = await loadMesh(row.part, row.mesh);
+    const geometry = await loadMesh(row.part, row.mesh, row.meshSha256);
+    if (row.rasMmFromMesh) geometry.applyMatrix4(new THREE.Matrix4().set(...row.rasMmFromMesh.flat()));
     const opacity = row.opacity ?? 1;
     const material = new THREE.MeshStandardMaterial({
       color: row.color ?? '#bba58e',
@@ -25,7 +26,7 @@ async function packagedScene(rows) {
     });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.name = row.label;
-    mesh.scale.setScalar(row.scale);
+    if (!row.rasMmFromMesh) mesh.scale.setScalar(row.scale);
     mesh.renderOrder = row.renderOrder ?? 0;
     return { row, object: mesh };
   }));

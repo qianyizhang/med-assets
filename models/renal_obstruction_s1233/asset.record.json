@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:s1233-renal-obstruction",
+  "title": "Right renal collecting-system dilatation and bladder filling",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/renal_obstruction_s1233",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "title": "Governed s1233 right kidney r01 exterior",
+      "sourceType": "governed upstream export",
+      "subject": "s1233",
+      "path": "models/kidney_right_s1233/exports/r01/kidney-right.mesh",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "evidence": [
+        {
+          "path": "models/kidney_right_s1233/asset.record.json"
+        }
+      ],
+      "limitations": [
+        "Normal case exterior, including the medial hilar recess. The CT label resolves the exterior."
+      ]
+    },
+    {
+      "sourceId": "anatomy:hra:bladder@pelvic-base-r01:reference",
+      "title": "Governed HRA female bladder base r01",
+      "sourceType": "governed upstream export",
+      "subject": "HRA United Female v1.10 atlas",
+      "path": "models/bladder/exports/pelvic-base-r01/bladder-pelvic-base.glb",
+      "sha256": "07de72fc8f3b152291be30f24e24369a08af1232bb1a18f1cb90cdd2440aa15a",
+      "bytes": 1271856,
+      "license": "Kristen Browne and Heidi Schlehlein, HRA, CC BY 4.0.",
+      "evidence": [
+        {
+          "path": "models/bladder/asset.record.json"
+        }
+      ],
+      "limitations": [
+        "Original fill state is unknown. Rim and seam surfaces provide exterior landmarks."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "kidney-cortex-shell",
+      "label": "Right kidney exterior (cortex shell)",
+      "registration": "native"
+    },
+    {
+      "partId": "dilated-collecting-system",
+      "label": "Dilated renal pelvis and calyces",
+      "registration": "native"
+    },
+    {
+      "partId": "bladder-prevoid",
+      "label": "Distended bladder · prevoid",
+      "registration": "native"
+    },
+    {
+      "partId": "bladder-postvoid",
+      "label": "Emptied bladder · postvoid",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "renal-r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/renal_obstruction_s1233/sculpt_blender.py",
+        "sha256": "950d961fa0885f4ab38cc9d166c47855be40e196b856496cc2416e1cac4bfe7e"
+      },
+      "sourceIds": [
+        "anatomy:s1233:kidney-right@r01:kidney-right"
+      ],
+      "frame": {
+        "convention": "voxel-index",
+        "units": "voxel",
+        "evidence": "assemblies/workshop-s1233/inputs.json"
+      },
+      "partIds": [
+        "kidney-cortex-shell",
+        "dilated-collecting-system"
+      ],
+      "exports": [
+        {
+          "id": "kidney-cortex-shell",
+          "path": "models/renal_obstruction_s1233/exports/renal-r01/kidney-cortex-shell.mesh",
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "bytes": 86432,
+          "triangles": 4800,
+          "format": "mesh",
+          "partIds": [
+            "kidney-cortex-shell"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "dilated-collecting-system",
+          "path": "models/renal_obstruction_s1233/exports/renal-r01/dilated-collecting-system.mesh",
+          "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+          "bytes": 104432,
+          "triangles": 5800,
+          "format": "mesh",
+          "partIds": [
+            "dilated-collecting-system"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "bladder-r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/renal_obstruction_s1233/sculpt_blender.py",
+        "sha256": "950d961fa0885f4ab38cc9d166c47855be40e196b856496cc2416e1cac4bfe7e"
+      },
+      "sourceIds": [
+        "anatomy:hra:bladder@pelvic-base-r01:reference"
+      ],
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/renal_obstruction_s1233/README.md",
+        "case": "hra-bladder-teaching",
+        "millimetresPerUnit": 1.0
+      },
+      "partIds": [
+        "bladder-prevoid",
+        "bladder-postvoid"
+      ],
+      "exports": [
+        {
+          "id": "bladder-prevoid",
+          "path": "models/renal_obstruction_s1233/exports/bladder-r01/bladder-prevoid.mesh",
+          "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+          "bytes": 93632,
+          "triangles": 5200,
+          "format": "mesh",
+          "partIds": [
+            "bladder-prevoid"
+          ]
+        },
+        {
+          "id": "bladder-postvoid",
+          "path": "models/renal_obstruction_s1233/exports/bladder-r01/bladder-postvoid.mesh",
+          "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+          "bytes": 93632,
+          "triangles": 5200,
+          "format": "mesh",
+          "partIds": [
+            "bladder-postvoid"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/renal_obstruction_s1233/exports/renal-r01/kidney-cortex-shell.mesh",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "triangles": 4800
+    },
+    {
+      "path": "models/renal_obstruction_s1233/exports/renal-r01/dilated-collecting-system.mesh",
+      "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+      "bytes": 104432,
+      "triangles": 5800
+    },
+    {
+      "path": "models/renal_obstruction_s1233/exports/bladder-r01/bladder-prevoid.mesh",
+      "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+      "bytes": 93632,
+      "triangles": 5200
+    },
+    {
+      "path": "models/renal_obstruction_s1233/exports/bladder-r01/bladder-postvoid.mesh",
+      "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+      "bytes": 93632,
+      "triangles": 5200
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "The collecting-system silhouette is authored teaching pathology in the governed normal s1233 right kidney exterior. It depicts a dilated pelvis and calyceal branches for orientation. The model cannot identify a cause or level of obstruction, measure cortical thickness or trace a patent ureter.",
+    "The atlas-adapted bladder shapes are authored teaching fill states in a separate subject frame. The original HRA fill state is unknown. The pair supports a qualitative change in distension. Residual volume, wall layers, patient registration and ureteral patency remain outside scope.",
+    "Bladder and renal geometry depict different source subjects. The package provides no cross-subject registration or ultrasound acquisition, diagnosis and caliper validation."
+  ]
+}

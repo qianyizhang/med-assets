@@ -73,6 +73,11 @@ export function bindingProvenance(row) {
       'The teaching binding points to the original sweep mesh at the same scale.', donor.url), origin };
   }
   if (row.source === 'sweep') return sweepOrigin(row);
+  if (row.referenceKind === 'pathology') {
+    return fact('authored', 'Governed base · ' + row.sourceIds.join(', '),
+      row.assetId + '@' + row.assetRevision + ':' + row.part + ' · SHA-256 ' + row.meshSha256,
+      row.sourceNotice, row.url);
+  }
   const owner = caseOwners.get(row.case);
   const recipe = recipeHashes[owner];
   const revision = recipe && 'Case recipe SHA-256 · ' + recipe;

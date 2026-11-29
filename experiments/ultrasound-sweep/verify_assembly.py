@@ -1,6 +1,7 @@
 """Exercise compact assembly and reject corrupt staged study inputs."""
 
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 import shutil
@@ -15,6 +16,7 @@ import assemble_tours
 from gallery_reference_sources import write_gallery_donors
 from delivery import read_poses, sha256, validate_mesh
 from asset_qualification import validate_reviews
+from pathology_companions import bind_pathology
 
 
 def javascript_value(path, variable):
@@ -117,7 +119,6 @@ def verify_chapter_mesh_bindings(work):
 
 
 def verify_companions(destination, tours):
-    from copy import deepcopy
     from survey_exemplars import CASES, bind_consumer
 
     by_id = {tour['id']: tour for tour in tours}
@@ -148,6 +149,80 @@ def verify_companions(destination, tours):
                 except ValueError:
                     continue
                 raise AssertionError(f'{case}/{chapter}: accepted a changed {field}')
+
+
+def verify_pathology_companions(destination):
+    from survey_exemplars import CASES
+
+    chapter_ids = set()
+    for path in sorted(CASES.glob('*/consumer.json')):
+        for consumer in json.loads(path.read_text())['consumers']:
+            if consumer.get('presentation') != 'pathology-companion':
+                continue
+            case, chapter_id = consumer['case'], consumer['chapter']
+            chapter_ids.add((case, chapter_id))
+
+            def bind(row):
+                worked = dict(id=chapter_id, evidenceFrame=consumer['workedFrame'],
+                              observation='Original worked task', measurement='Original measurement')
+                bind_pathology(destination, {case: [worked]}, row)
+                assert worked['observation'] == 'Original worked task' and worked['measurement'] == 'Original measurement'
+                assert 'sourceSweep' not in worked
+                return chapter_mesh_bindings(destination, {case: [worked]}, validate_mesh=validate_mesh)[case][chapter_id]
+
+            original = bind(consumer)
+            for pin in consumer['pins']:
+                assert original[pin['requirement'].removeprefix('part:')]['meshSha256'] == pin['sha256']
+            tampering = [
+                ('wrong digest', lambda row: row['pins'][0].update(sha256='0' * 64)),
+                ('wrong registration', lambda row: row['pins'][0].update(registration='illustrative')),
+                ('wrong subject', lambda row: row['requirements'][0].update(subject='wrong-subject')),
+                ('wrong frame', lambda row: row.update(workedFrame=-1)),
+                ('missing pin', lambda row: row['pins'].pop()),
+                ('undeclared state part', lambda row: row['scene']['states'][0]['parts'].append('undeclared')),
+            ]
+            for label, edit in tampering:
+                changed = deepcopy(consumer)
+                edit(changed)
+                try:
+                    bind(changed)
+                except ValueError:
+                    continue
+                raise AssertionError(f'{case}/{chapter_id}: accepted {label}')
+            changed = deepcopy(consumer)
+            changed['scene']['states'][0]['label'] += ' changed'
+            rebound = bind(changed)
+            for part in original:
+                assert rebound[part]['meshSha256'] == original[part]['meshSha256']
+                assert rebound[part]['chapterSha256'] != original[part]['chapterSha256']
+    assert chapter_ids, 'Expected worked pathology companions'
+    print(f'Pathology companions: {len(chapter_ids)} chapters, exact native parts, tampering rejected, scene edits invalidate the chapter review.')
+
+
+def verify_worked_delivery(source):
+    with tempfile.TemporaryDirectory() as work:
+        destination = Path(work)
+        verify_review_failures(destination)
+        verify_chapter_mesh_bindings(destination)
+        from pathology_companions import RUNTIME
+        for relative in RUNTIME:
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / relative, target)
+        verify_pathology_companions(destination)
+    inventory = json.loads((source / 'development/asset-inventory.json').read_text())
+    for case in inventory['cases']:
+        for chapter in case['chapters']:
+            if 'pathology' not in chapter:
+                continue
+            scene = chapter['pathology']
+            raw = (source / f"pathology/scenes/{scene['sceneSha256']}.json").read_bytes()
+            assert sha256(raw) == scene['sceneSha256']
+            assert json.loads(raw)['parts'] == scene['parts']
+            bindings = inventory['chapterMeshBindings'][case['id']][chapter['id']]
+            for part, mesh in scene['parts'].items():
+                assert bindings[part]['meshSha256'] == mesh['meshSha256']
+                assert sha256((source / mesh['path']).read_bytes()) == mesh['meshSha256']
 
 
 def verify_subset(staging, destination, expected):
@@ -235,6 +310,7 @@ def verify(source, aaa_acquisitions=None):
             assemble_tours.assemble(staging, destination)
             tours = javascript_value(destination / 'abdomen-tours.js', 'abdomenTours')
             verify_companions(destination, tours)
+            verify_pathology_companions(destination)
             modeled = next((tour for tour in tours if tour.get('sceneAssets')
                             and tour.get('case') not in ('s1233', 's1127')), None)
             if modeled:
@@ -525,7 +601,11 @@ def verify(source, aaa_acquisitions=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path, help='Fully generated staging tree using current builders')
+    parser.add_argument('source', type=Path, help='Staging tree using current builders, or a compact worked delivery')
     parser.add_argument('--aaa-acquisitions', type=Path, help='Verify with a separately prepared registered AAA bundle')
+    parser.add_argument('--worked-delivery', action='store_true', help='Verify the pathology bindings in an existing compact delivery')
     args = parser.parse_args()
-    verify(args.source, args.aaa_acquisitions)
+    if args.worked_delivery:
+        verify_worked_delivery(args.source)
+    else:
+        verify(args.source, args.aaa_acquisitions)

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from delivery import read_poses, sha256
 from geometry import RASTER_SIZE
+from pathology_companions import bind_pathology
 
 CASES = Path(__file__).with_name('cases')
 
@@ -30,7 +31,9 @@ def configure(destination, tours, evidence):
     by_id = {tour['id']: tour for tour in tours}
     for path in sorted(CASES.glob('*/consumer.json')):
         for consumer in json.loads(path.read_text())['consumers']:
-            if 'sweep' in consumer:
+            if consumer.get('presentation') == 'pathology-companion':
+                bind_pathology(destination, evidence, consumer)
+            elif 'sweep' in consumer:
                 bind_consumer(destination, by_id, evidence, consumer)
 
 
@@ -98,6 +101,20 @@ def bind_consumer(destination, by_id, evidence, consumer):
 
 
 def companion_html(chapter):
+    return sweep_companion_html(chapter) + pathology_html(chapter)
+
+
+def pathology_html(chapter):
+    if (scene := chapter.get('pathology')) is None:
+        return ''
+    label = 'Authored teaching anatomy · interactive 3D'
+    url = escape('../../pathology/index.html?' + urlencode({'scene': scene['sceneSha256']}), quote=True)
+    return (f'<details class="ct-exemplar pathology-exemplar"><summary>{label}</summary>'
+            f'<p>{escape(scene["observation"])}</p>'
+            f'<iframe loading="lazy" title="{label}" data-src="{url}"></iframe></details>')
+
+
+def sweep_companion_html(chapter):
     exemplar = chapter.get('exemplar')
     if exemplar is None:
         return ''
