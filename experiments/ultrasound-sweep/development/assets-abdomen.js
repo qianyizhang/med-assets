@@ -130,12 +130,23 @@ const lookup = {
 export const abdomenReferenceNotice =
   'Reference anatomy from a separate source. These meshes remain in their original source coordinates and are not registered to the worked case or its scan.';
 
-export function abdomenRequirements(chapter) {
+export function abdomenRequirements(chapter, pathology) {
   const requirements = lookup[chapter];
   if (!requirements) return [rebuild(['required:unmapped-abdomen', 'Unmapped anatomy'],
     'unmapped', 'Anatomy requirements unavailable', 'This chapter has no mapped source anatomy yet.')];
-  const context = requirements.find(({ source }) => source === 'sweep');
-  return context ? [...requirements, sweep(context.key, 'torso', ['Patient exterior'])] : requirements;
+  const parts = pathology?.parts ?? {};
+  const replacements = new Map([
+    ['mobile-calculus', ['calculus-supine', 'calculus-decubitus']],
+    ['hepatic-vein', ['hepatic-veins-caval-junction']],
+    ['dilated-renal-pelvis', ['dilated-collecting-system']],
+    ['upper-calyx', ['dilated-collecting-system']],
+    ['lower-calyx', ['dilated-collecting-system']],
+    ['distended-bladder', ['bladder-prevoid']],
+    ['postvoid-bladder', ['bladder-postvoid']],
+  ]);
+  const scoped = requirements.filter(({ part }) => !(replacements.get(part) ?? [part]).some(id => id in parts));
+  const context = scoped.find(({ source }) => source === 'sweep');
+  return context ? [...scoped, sweep(context.key, 'torso', ['Patient exterior'])] : scoped;
 }
 
 export function missingDonor(reference, reason, identity) {

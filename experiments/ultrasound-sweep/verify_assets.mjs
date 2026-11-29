@@ -253,21 +253,23 @@ async function verifyAbdominalWorkspace(context, entries) {
   const available = sources.cases.filter((row) => row.source !== 'requirement');
   const requirements = sources.cases.filter((row) => row.source === 'requirement');
   assert.ok(available.length && requirements.length);
-  assert.ok(available.every((row) => row.donor && row.mesh && row.meshDigest), 'An abdominal geometry row lacks an exact donor.');
+  assert.ok(available.every((row) => (row.donor || row.referenceKind === 'pathology') && row.mesh && row.meshDigest),
+    'An abdominal geometry row lacks an exact source.');
   assert.ok(requirements.every((row) => !row.mesh && !row.meshDigest), 'Requirement was assigned surrogate geometry.');
 
-  assert.ok(available.some((row) => row.donor.source === 'gallery' && row.chapter === 'bladder-uvj'));
+  assert.ok(available.some((row) => row.donor?.source === 'gallery' && row.chapter === 'bladder-uvj'));
 
   const standalone = sources.sweeps.find((row) => row.case === 'gallbladder' && row.part === 'gallbladder');
   assert.ok(standalone, 'Standalone gallbladder donor is unavailable.');
   const biliary = available.find((row) => row.case === 'abdomen-biliary-stone' &&
-    row.chapter === 'biliary-stone-supine' && row.mesh === standalone.mesh);
-  assert.ok(biliary, 'Supine biliary tour did not reuse the standalone gallbladder.');
+    row.chapter === 'biliary-stone-transverse' && row.mesh === standalone.mesh);
+  assert.ok(biliary, 'Transverse biliary view did not reuse the standalone gallbladder.');
   assert.equal(biliary.meshDigest, standalone.meshDigest);
   assert.equal(biliary.variantId, standalone.variantId);
   assert.equal(biliary.assetId, standalone.assetId);
-  assert.equal(sha(await meshBytes(page.request, biliary.mesh)),
-    '6509c00826a818036d690192e98cb2f8e14aeb8786f9c699b2c8d5fb95ea1de9');
+  const manifest = await page.request.get(new URL('development/asset-inventory.json', study).href)
+    .then(response => response.json());
+  assert.equal(sha(await meshBytes(page.request, biliary.mesh)), manifest.sweepHashes.gallbladder.gallbladder);
 
   const calculus = requirements.find((row) => row.case === biliary.case && row.chapter === biliary.chapter &&
     /calculus/i.test(row.partLabel ?? row.label));
@@ -383,8 +385,11 @@ async function verifyAbdominalWorkspace(context, entries) {
 
   await page.goto(useURL('case/abdomen-biliary-stone/biliary-stone-supine/Mobile%20calculus/1'));
   await indexed(page);
-  await assertNoProxy(page);
-  assert.match(await page.locator('#selection-context').innerText(), /Rebuild required/i);
+  const authored = available.find(row => row.chapter === 'biliary-stone-supine' && row.part === 'calculus-supine');
+  assert.ok(authored, 'The superseded calculus bookmark has no exact authored replacement.');
+  await ready(page, authored.key);
+  await page.locator('#binding-provenance > summary').click();
+  assert.match(await page.locator('#binding-provenance').innerText(), /Governed base.*s1233:gallbladder/);
   await capture(page, 'biliary-old-bookmark-1239');
 
   await page.locator('#region').selectOption('abdomen');
@@ -425,7 +430,8 @@ async function verifyAbdominalWorkspace(context, entries) {
       assert.equal(row.meshDigest, shapeDigest(await meshBytes(page.request, row.mesh), 1));
     }
     await mode('scene').click();
-    const key = [row.source, row.case, row.chapter].join('/') + '@' + space;
+    const key = [row.source, row.case, row.chapter].join('/') +
+      (row.donor.registration === 'registered-exact' ? '' : '@' + space);
     await ready(page, key);
     assert.doesNotMatch(await page.locator('#visibility-list').innerText(), excluded,
       'The source inspector combined incompatible coordinate spaces.');
@@ -469,7 +475,7 @@ async function verifyCoverage(page, manifest) {
     setTeachingTours(manifest.teachingTours);
     setProvenanceInventory(manifest);
     const parts = (await Promise.all(entries.filter(({ family }) => family !== 'aaa').map(caseRows))).flat();
-    if (entries.some(({ family }) => family === 'aaa')) parts.push(...(await aaaRows()).rows);
+    if (entries.some(({ family }) => family === 'aaa')) parts.push(...(await aaaRows(entries)).rows);
     const sweeps = await sweepRows();
     const illustration = (row) => illustrationFor(row);
     const images = await Promise.all([...new Set(parts.filter(({ source }) => source === 'requirement')
@@ -564,7 +570,11 @@ async function verifyCoverage(page, manifest) {
     } else {
       assert.notEqual(row.provenance.kind, 'unresolved', 'Delivered geometry lacks provenance at ' + chapter);
       assert.match(row.digest ?? '', /^[a-f0-9]{64}$/, 'Reference geometry lacks an exact digest at ' + chapter);
-      if (row.referenceKind === 'retained') {
+      if (row.referenceKind === 'pathology') {
+        const digest = manifest.chapterMeshBindings[row.case][row.chapter][row.part].meshSha256;
+        assert.equal(row.provenance.kind, 'authored');
+        assert.ok(row.mesh && row.provenance.revision.endsWith(digest), 'Authored part lacks its exact mesh identity.');
+      } else if (row.referenceKind === 'retained') {
         assert.ok(row.referenceScope && (row.path || row.mesh) && row.sourceSpace === 'worked:' + row.case,
           'Reported adaptation does not identify the actual worked source at ' + chapter);
       } else {
@@ -650,13 +660,13 @@ async function main() {
   }
   await verifyWorkspace(browser);
   await verifyAbdominalWorkspace(browser, manifest.cases);
-  const sharedSpine = await page.evaluate(async () => {
+  const sharedSpine = await page.evaluate(async (cases) => {
     const { sweepRows, aaaRows } = await import('./assets-data.js');
     const normal = (await sweepRows()).find((row) => row.case === 'aortic-screening' && row.part === 'vertebrae');
-    const curve = (await aaaRows()).rows.filter((row) => row.part === 'vertebrae');
+    const curve = (await aaaRows(cases)).rows.filter((row) => row.part === 'vertebrae');
     return { variant: normal.variantId, cases: [...new Set(curve.map((row) => row.case))],
       fits: [...new Set(curve.map((row) => row.variantId))] };
-  });
+  }, manifest.cases);
   assert.equal(sharedSpine.cases.length, 3);
   assert.deepEqual(sharedSpine.fits, [sharedSpine.variant]);
 
@@ -770,6 +780,8 @@ async function main() {
     comparison: { candidate: brokenImage },
   };
   const workedReview = { ...review, source: 'aaa', case: 'aaa-negative', chapter: 'proximal-aorta', part: 'wall' };
+  // This fixture exercises the recipe review path, independently of the mesh-bound review above.
+  delete workedReview.meshSha256;
   let currentRecipe = 'fixture-recipe';
   const qualified = { ...review, case: 'gallbladder', part: 'gallbladder', meshSha256: hashes.gallbladder,
     scores: { ...review.scores, fidelity: 4 } };

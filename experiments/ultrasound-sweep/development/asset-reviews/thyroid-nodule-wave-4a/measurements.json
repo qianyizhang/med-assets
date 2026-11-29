@@ -1,0 +1,165 @@
+{
+  "export": {
+    "bytes": 92192,
+    "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+    "triangles": 5120
+  },
+  "previousSweep": null,
+  "source": {
+    "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
+    "path": "models/thyroid_s1127/exports/r04/thyroid_gland.mesh",
+    "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+    "bytes": 106232
+  },
+  "parts": {
+    "thyroid-lobe-shell": {
+      "bytes": 106232,
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "triangles": 5900
+    },
+    "tr5-nodule": {
+      "bytes": 92192,
+      "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+      "triangles": 5120
+    },
+    "echogenic-foci": {
+      "bytes": 40496,
+      "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+      "triangles": 2240
+    }
+  },
+  "replay": "Both fresh recipe outputs matched the registered bytes for all three ports.",
+  "geometry": {
+    "blenderBuild": "fab76e95306d",
+    "donorSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+    "voxelGrid": {
+      "case": "s1127",
+      "shape": [
+        275,
+        275,
+        409
+      ],
+      "rasMmFromVoxel": [
+        [
+          1.5,
+          0.0,
+          0.0,
+          -191.59765625
+        ],
+        [
+          0.0,
+          1.5,
+          0.0,
+          -35.09765625
+        ],
+        [
+          0.0,
+          0.0,
+          1.5,
+          -311.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "noduleReferenceCenterRasMm": [
+      20.2,
+      162.5,
+      267.3
+    ],
+    "exports": {
+      "thyroid-lobe-shell": {
+        "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+        "bytes": 106232,
+        "triangles": 5900,
+        "vertices": 2952,
+        "components": 1,
+        "eulerPerComponent": [
+          2
+        ],
+        "signedVolumeMm3PerComponent": [
+          15417.829476528765
+        ],
+        "minimumTriangleAreaMm2": 0.00919565390094113,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0
+      },
+      "tr5-nodule": {
+        "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+        "bytes": 92192,
+        "triangles": 5120,
+        "vertices": 2562,
+        "components": 1,
+        "eulerPerComponent": [
+          2
+        ],
+        "signedVolumeMm3PerComponent": [
+          535.0502975824136
+        ],
+        "minimumTriangleAreaMm2": 0.029563660958098217,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0
+      },
+      "echogenic-foci": {
+        "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+        "bytes": 40496,
+        "triangles": 2240,
+        "vertices": 1134,
+        "components": 7,
+        "eulerPerComponent": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "signedVolumeMm3PerComponent": [
+          0.2462956122039452,
+          0.3819885024395367,
+          0.17225168860946188,
+          0.2977231805000878,
+          0.2002023601984293,
+          0.11789922496633193,
+          0.31725310190276157
+        ],
+        "minimumTriangleAreaMm2": 0.0022742302892758666,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0
+      }
+    },
+    "minimumVertexClearanceMm": {
+      "noduleWithinRightLobe": 1.6246577501296997,
+      "fociWithinNodule": 1.1485625505447388
+    },
+    "noduleTransverseSectionRasSpansMm": [
+      7.405385308016811,
+      10.697573896215573,
+      0.0
+    ],
+    "noduleLongitudinalSectionRasSpansMm": [
+      0.0,
+      10.980783731720493,
+      13.15972744368861
+    ],
+    "noduleTransverseApWidthRatio": 1.444566818776432
+  },
+  "independentCheck": {
+    "plane": "Packed lesion through center",
+    "zVoxel": 385.5333333333333,
+    "widthMm": 7.406,
+    "anteroposteriorDepthMm": 10.698,
+    "depthToWidthRatio": 1.445
+  }
+}

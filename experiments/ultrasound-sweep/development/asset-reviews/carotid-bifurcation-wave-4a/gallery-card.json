@@ -1,0 +1,74 @@
+{
+  "slug": "carotid-bifurcation-wave-4a",
+  "exportRef": {
+    "asset": "anatomy:authored:s1127-carotid-plaque",
+    "record": "models/carotid_bifurcation_s1127/asset.record.json",
+    "revision": "r01",
+    "export": "carotid-plaque"
+  },
+  "companionExports": [
+    {
+      "asset": "anatomy:authored:s1127-carotid-plaque",
+      "record": "models/carotid_bifurcation_s1127/asset.record.json",
+      "revision": "r01",
+      "export": "carotid-bifurcation"
+    },
+    {
+      "asset": "anatomy:authored:s1127-carotid-plaque",
+      "record": "models/carotid_bifurcation_s1127/asset.record.json",
+      "revision": "r01",
+      "export": "vessel-lumen"
+    }
+  ],
+  "review": {
+    "case": "carotid-plaque",
+    "chapter": "right-bifurcation-gray",
+    "part": "carotid-plaque"
+  },
+  "adopted": true,
+  "cardTitle": "Right carotid bulb and focal plaque",
+  "subtitle": "s1127 · authored branch anatomy and plaque",
+  "revisionTitle": "Right carotid bulb and focal plaque · r01",
+  "revisionLinkLabel": "Right carotid bulb and focal plaque",
+  "coordinateFrame": "s1127 CT voxel grid · 1.5 mm isotropic",
+  "sourceId": "anatomy:s1127:carotid-right@r01:neck",
+  "sourceLabel": "s1127 right common carotid neck contour",
+  "detailsLabel": "Sections, worked views and mesh evidence",
+  "figures": [
+    {
+      "file": "sections.webp",
+      "alt": "Matched sections below, through and above the bulb lesion",
+      "caption": "The blue channel narrows beside the gold plaque in the larger branch. The smaller external branch and the section distal to the plaque remain open.",
+      "width": 1260,
+      "height": 612
+    },
+    {
+      "file": "matched-clay.webp",
+      "alt": "Donor and authored right carotid fork under neutral clay",
+      "caption": "The governed crop supplies the lower trunk. The authored bulb flares on one side while the external branch tapers. All three views use the same scale.",
+      "width": 1260,
+      "height": 363
+    },
+    {
+      "file": "cutaway.webp",
+      "alt": "Carotid cutaway and enlarged plaque",
+      "caption": "The foreground envelope is cut for inspection. The gold plaque tapers along the side of the pale residual channel.",
+      "width": 840,
+      "height": 363
+    },
+    {
+      "file": "carotid-plaque--right-bifurcation-gray.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Worked plaque case at the right bifurcation",
+      "caption": "The widened branch carries a focal amber plaque beside the smaller residual channel. The second branch remains open."
+    },
+    {
+      "file": "carotid-plaque--right-ica-gray.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Worked plaque case at the proximal internal carotid",
+      "caption": "The focal amber stripe runs along the bulb margin. The cutaway and transverse section expose its depth."
+    }
+  ]
+}

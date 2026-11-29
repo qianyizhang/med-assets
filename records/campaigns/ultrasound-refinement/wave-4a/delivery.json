@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-29",
+  "branch": "asset-governance-v1",
+  "baseRevision": "f958f02b216b2e6e12edac3ffa8e388c6b7fa7d3",
+  "testedTreeBeforeDeliveryReceipt": "f24c44ba0c0783e1a3a57bf4ee36950f46ac6c78",
+  "status": "accepted for local worked-chapter orientation",
+  "packages": [
+    {
+      "asset": "anatomy:authored:s1233-gallbladder-calculus",
+      "package": {
+        "path": "models/gallbladder_calculus_s1233/asset.record.json",
+        "sha256": "4a06affc93f43ee49238d6347d8219da7e3711a370dd4841c62c6b5e641c4dfb"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/gallbladder-wave-4a/reviews.json",
+        "sha256": "a70f8a8bed8c601655731b9360d29edc0ec731dfe5b633ac180a92914a3915ac"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/gallbladder-wave-4a/gallery-card.json",
+        "sha256": "c415b038e3e17012db537148945a1c8949fee8fc7b3de510896e4fd2b05a68c7"
+      },
+      "exports": 4,
+      "reviewedChapterParts": 8,
+      "reviewScope": "Independent agent review for the named 3D task"
+    },
+    {
+      "asset": "anatomy:authored:s1233-renal-obstruction",
+      "package": {
+        "path": "models/renal_obstruction_s1233/asset.record.json",
+        "sha256": "ef688e716e7e055227dd51108e65d17da04d3aa92f03c5d95bf12cc675a097a8"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/renal-obstruction-wave-4a/reviews.json",
+        "sha256": "35b593f0b12aa2a2f9cdef8663e715e187e2a97c8a5bb3a0397155df46a66d3c"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/renal-obstruction-wave-4a/gallery-card.json",
+        "sha256": "0df19fe85325d52c2c8447aa588d75704207e19d4867f25335834c7babce5bc5"
+      },
+      "exports": 4,
+      "reviewedChapterParts": 8,
+      "reviewScope": "Independent agent review for the named 3D task"
+    },
+    {
+      "asset": "anatomy:authored:s1233-hepatic-veins",
+      "package": {
+        "path": "models/hepatic_veins_s1233/asset.record.json",
+        "sha256": "cdb6e3950baf69a12c539355e93fe88c9650cd25e45d78ff0cb08e62171eb072"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/hepatic-veins-wave-4a/reviews.json",
+        "sha256": "8f712cc51269c7d30275a86f57b89de7bd6a604bfdde08ab5c3dfe1a86ee60ba"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/hepatic-veins-wave-4a/gallery-card.json",
+        "sha256": "b957c9130297a4e16f510c73c40d1fe5b9e5bcef0c16efb75bfc10d639c2e076"
+      },
+      "exports": 1,
+      "reviewedChapterParts": 1,
+      "reviewScope": "Independent agent review for the named 3D task"
+    },
+    {
+      "asset": "anatomy:authored:s1233-aaa-thrombus",
+      "package": {
+        "path": "models/aaa_thrombus_s1233/asset.record.json",
+        "sha256": "bbf2dd7b9d67ab6ca2eea895e0ddadbcdb35642aecb2091cc13e205e75ef00c0"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/reviews.json",
+        "sha256": "2c4d05c748b236a73d34ea54adf4349c7277188da948f24c55ac96a3a84f4f76"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/gallery-card.json",
+        "sha256": "0f55b63070087ffb9d558c8450ab351538664d1db1ef74351f8e3c6aa3d27c54"
+      },
+      "exports": 3,
+      "reviewedChapterParts": 6,
+      "reviewScope": "Independent agent review for the named 3D task"
+    },
+    {
+      "asset": "anatomy:authored:s1127-carotid-plaque",
+      "package": {
+        "path": "models/carotid_bifurcation_s1127/asset.record.json",
+        "sha256": "8ec29ee0b96f0c5df906fda748599dfa247c7037202df13de821c967dfad1646"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/reviews.json",
+        "sha256": "b84d36484bebbc8dd1754d10fd875a8f3ef48609ef66311eaaf9a2035252d525"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/gallery-card.json",
+        "sha256": "f65b687e04e3f20b072b3bc537a56635ce67a004adab7543a6d985d174840077"
+      },
+      "exports": 3,
+      "reviewedChapterParts": 7,
+      "reviewScope": "Independent agent review for the named 3D task"
+    },
+    {
+      "asset": "anatomy:authored:s1127-thyroid-nodule",
+      "package": {
+        "path": "models/thyroid_nodule_s1127/asset.record.json",
+        "sha256": "f76dfbb1b24b7baabd1012970fe8258517acf5c5230f5a18d34a7706c8dc89f3"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-nodule-wave-4a/reviews.json",
+        "sha256": "d3dc12e02190adad059f5b262ca4275b3173f6ce56b2b688f05450768f7f559c"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-nodule-wave-4a/gallery-card.json",
+        "sha256": "fce8f122711916c2cf36c065542ac77afa6686ef7f1b1fe95fb06aa03a482670"
+      },
+      "exports": 3,
+      "reviewedChapterParts": 6,
+      "reviewScope": "Independent agent review for the named 3D task"
+    }
+  ],
+  "workedChapters": [
+    {
+      "case": "aaa-positive",
+      "chapter": "sac-maximum",
+      "sceneSha256": "53f437a84a59a00ffb82e0013edd65ce65fafa27b43aa6a92362912b5c106170"
+    },
+    {
+      "case": "aaa-positive",
+      "chapter": "sac-long-axis",
+      "sceneSha256": "63ab480b6da138e5c8fd2c8774ad1b7f7046f7cb41ed112f044803c0224b1384"
+    },
+    {
+      "case": "carotid-normal",
+      "chapter": "right-bifurcation-gray",
+      "sceneSha256": "c39d6ca1d33cff086b20d76ac4371277ea3a9b6887d1041ce531a8aedbf38e72"
+    },
+    {
+      "case": "carotid-plaque",
+      "chapter": "right-bifurcation-gray",
+      "sceneSha256": "116b3fb8437dd46656d24d398394bc5a47fc490201319892361bb5dbf4493315"
+    },
+    {
+      "case": "carotid-plaque",
+      "chapter": "right-ica-gray",
+      "sceneSha256": "4c73885b0d66204166afc598278d40ed34abda06750287dc7bf1d90942f42424"
+    },
+    {
+      "case": "abdomen-survey",
+      "chapter": "abd-hepatic-vein-doppler",
+      "sceneSha256": "da61c48de240288383739f7370a923a2073e2b2426814ced0162108802bd21de"
+    },
+    {
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-supine",
+      "sceneSha256": "a848a4ca15d7b47ca6d0b7a283b9c6f2a101c5fdca1174095d7ffff9699e1260"
+    },
+    {
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-roll",
+      "sceneSha256": "9b680531fcc85dda3c4b6bb1da7e2d5429cc9da5b8ca2746b3b91a0bab710348"
+    },
+    {
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-right-hydro",
+      "sceneSha256": "3239adccb4924edc3397fb8b739e54e05049915cf0b14d51eb8862606fec88ff"
+    },
+    {
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-bladder",
+      "sceneSha256": "e7d9aeba7e1846d7d943a48fdc4a37bdb0166af69242eaaa3eb873363e1a498b"
+    },
+    {
+      "case": "abdomen-renal-obstruction",
+      "chapter": "bladder-postvoid",
+      "sceneSha256": "c0c3b5ccdc6586b0df963db3b8442c5091a51a7bb53bf15ca79fac6ad7c670a6"
+    },
+    {
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-right-postvoid",
+      "sceneSha256": "6ccf3719970c16c3451cd473e5d908686121c12b95814cf30deef9892b050ca5"
+    },
+    {
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-trans",
+      "sceneSha256": "e18e7442068e8ea239398af3a317db29dbe61b76ee8f0f76f210908a35cfde50"
+    },
+    {
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-long",
+      "sceneSha256": "8342a006ad94e9d7159fa069a613677c91dfd7e25893f02807fc656cf7317021"
+    }
+  ],
+  "coverage": {
+    "standaloneSweeps": 28,
+    "earlierNativeChapters": 31,
+    "newNativeChapters": 14,
+    "workedChapters": 410,
+    "independentReviews": 36,
+    "lfsExports": 18,
+    "newGalleryCards": 6
+  },
+  "preserved": {
+    "rubric": {
+      "path": "docs/guides/asset-quality.md",
+      "sha256": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684"
+    },
+    "frozenGalleryCatalog": {
+      "path": "experiments/ultrasound-sweep/gallery-discovery/catalog.json",
+      "sha256": "9d91556ce1199b728f95938751bd0a7814e71c33f420135ee879ac72348a1407"
+    },
+    "priorSweepPoseRasterAndMeshBytes": "match",
+    "priorChapterBindings": "match",
+    "workedAnalyticModules": "unchanged"
+  },
+  "delivery": {
+    "studyInventory": {
+      "path": ".artifacts/us-wave4a/final-study/development/asset-inventory.json",
+      "sha256": "9086dfe81b9d688a822e84b828ae1c2189c6b68643cb9f4660ea3878ace61431"
+    },
+    "galleryProgress": {
+      "path": ".artifacts/us-wave4a/final-gallery/src/content/gallery/ultrasound-progress/index.json",
+      "sha256": "11dd991a6fd798cc085417c2ec6dd47e1b29b1b8733ee72f3a81672cdd2af81c"
+    },
+    "galleryHtml": {
+      "path": ".artifacts/us-wave4a/final-gallery/dist/index.html",
+      "sha256": "8ab4482b987b9d26200aa82da340b5b7a29e0b2630e0af3c151a8ef1c90a405d"
+    }
+  },
+  "verification": {
+    "assetKitSuite": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/assetkit-final.log",
+        "sha256": "e28dcdf9187ad6ba8a2b39949b0e42cb4d4eba90ee12e8975d8392cdfb098d4f"
+      }
+    },
+    "nativePortsAndIndependentReviews": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/ports-final.log",
+        "sha256": "24bfedd70599a0dbe65a303294f227e2e0c2a2f11755b964c7e4464935f77f22"
+      }
+    },
+    "caseReplay": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/case-replay.log",
+        "sha256": "3a50a6287332eb92008cee94f6534af81a5b0ce15694a93ce420f3452ca66bdf"
+      }
+    },
+    "compactAssembly": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/assembly-regression.log",
+        "sha256": "9c01a0f0654069e4f68e245eebdaf21b364035ed9ba7d37ab132dadf994b3503"
+      }
+    },
+    "finalPathologyBindingRejections": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/worked-delivery-final.log",
+        "sha256": "c3df72f028b593716bba85d01ce4cf78d008cd8b5386abc79860dfcb447c32da"
+      }
+    },
+    "caseGeometry": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/case-geometry-final.log",
+        "sha256": "30905d41da550e45a5072b9f6059e3587782c43dc848049744d724b54a43180d"
+      }
+    },
+    "chromePathologyAndWorkBench": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/browser-final-pathology.log",
+        "sha256": "6d3335e8c8ed2db1c348c1d6fac12ddcf70e0fa4f163eeec5fbec5b861261ce2"
+      }
+    },
+    "chromeExistingWorkbenchRegression": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/browser-final-workbench.log",
+        "sha256": "c98cd562c3b8db5090087c76be591bebde68af604e21342dc3ad4b93876c2e11"
+      }
+    },
+    "offlineGalleryDevelopment": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/browser-final-gallery.log",
+        "sha256": "9fb6f7e8959bae11d161889d8d02eec49cc23fc9d11d30145250906d2bcf80b3"
+      }
+    },
+    "offline": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/offline-final.log",
+        "sha256": "d26b2ee9427d5a32e474cdb9ecb76c2d740aff87f48e8487f2b5ffc13a17bbb6"
+      }
+    },
+    "payloadIntegrity": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/payload-final.log",
+        "sha256": "0f8105dc53b351094ce16aaf02ec0bc59457bc2cfa4e8c8ff844aeae7ad2483e"
+      }
+    },
+    "preservationAndDoubleReplay": {
+      "status": "passed",
+      "log": {
+        "path": ".artifacts/us-wave4a/preservation-final.log",
+        "sha256": "995a43ed7c29c2ba547d97a56a28ec40b2c3f416fa620ed9a967b94740a0a6b2"
+      }
+    }
+  },
+  "limits": [
+    "Worked measurements, Doppler, acoustic appearance and diagnostic grading belong to the acquisitions.",
+    "The thyroid companion adds an irregular-margin variant with punctate foci beside the smooth, foci-free worked exercise.",
+    "The independent 3D review scopes adoption to orientation. Specialist clinical qualification and public distribution remain outside the delivery.",
+    "Wave 4B remains deferred."
+  ]
+}

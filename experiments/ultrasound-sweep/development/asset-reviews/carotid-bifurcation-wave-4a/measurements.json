@@ -1,0 +1,264 @@
+{
+  "export": {
+    "bytes": 34232,
+    "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+    "triangles": 1900
+  },
+  "previousSweep": null,
+  "source": {
+    "sourceId": "anatomy:s1127:carotid-right@r01:neck",
+    "path": "models/carotid_right_s1127/exports/r01/neck.mesh",
+    "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+    "bytes": 29732
+  },
+  "parts": {
+    "carotid-bifurcation": {
+      "bytes": 86432,
+      "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+      "triangles": 4800
+    },
+    "vessel-lumen": {
+      "bytes": 78332,
+      "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+      "triangles": 4350
+    },
+    "carotid-plaque": {
+      "bytes": 34232,
+      "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+      "triangles": 1900
+    }
+  },
+  "replay": "Both fresh recipe outputs matched the registered bytes for all three ports.",
+  "geometry": {
+    "exports": {
+      "carotid-bifurcation": {
+        "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+        "bytes": 86432,
+        "triangles": 4800,
+        "vertices": 2402,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldVertices": 0,
+        "nonManifoldOrInconsistentEdges": 0,
+        "degenerateFaces": 0,
+        "minimumAreaMm2": 0.003520544443745166,
+        "signedVolumeMm3": 3044.5099182618574,
+        "intersectingNonAdjacentFacePairs": [],
+        "boundsVoxel": [
+          [
+            136.60987854003906,
+            113.90312194824219,
+            378.6000061035156
+          ],
+          [
+            149.1770477294922,
+            126.23318481445312,
+            408.34991455078125
+          ]
+        ]
+      },
+      "vessel-lumen": {
+        "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+        "bytes": 78332,
+        "triangles": 4350,
+        "vertices": 2177,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldVertices": 0,
+        "nonManifoldOrInconsistentEdges": 0,
+        "degenerateFaces": 0,
+        "minimumAreaMm2": 0.004426846106071025,
+        "signedVolumeMm3": 1710.5026613723685,
+        "intersectingNonAdjacentFacePairs": [],
+        "boundsVoxel": [
+          [
+            137.1506805419922,
+            114.43223571777344,
+            379.1200256347656
+          ],
+          [
+            148.64138793945312,
+            125.67984008789062,
+            407.8295593261719
+          ]
+        ]
+      },
+      "carotid-plaque": {
+        "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+        "bytes": 34232,
+        "triangles": 1900,
+        "vertices": 952,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldVertices": 0,
+        "nonManifoldOrInconsistentEdges": 0,
+        "degenerateFaces": 0,
+        "minimumAreaMm2": 0.006939967512153089,
+        "signedVolumeMm3": 219.5505459893678,
+        "intersectingNonAdjacentFacePairs": [],
+        "boundsVoxel": [
+          [
+            142.56195068359375,
+            114.22457122802734,
+            395.5894775390625
+          ],
+          [
+            148.7330322265625,
+            118.92181396484375,
+            405.6396789550781
+          ]
+        ]
+      }
+    },
+    "containment": {
+      "lumenInBifurcation": {
+        "outsideSamples": 0,
+        "intersectionPairs": [],
+        "checkedVerticesAndFaceCentroids": 6527,
+        "minimumSampledClearanceMm": 0.4681635797023773
+      },
+      "plaqueInBifurcation": {
+        "outsideSamples": 0,
+        "intersectionPairs": [],
+        "checkedVerticesAndFaceCentroids": 2852,
+        "minimumSampledClearanceMm": 0.3095102459192276
+      },
+      "plaqueToLumen": {
+        "intersectionPairs": [],
+        "minimumSampledClearanceMm": 0.1004253588616848
+      }
+    },
+    "donorSha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+    "voxelGrid": {
+      "case": "s1127",
+      "shape": [
+        275,
+        275,
+        409
+      ],
+      "rasMmFromVoxel": [
+        [
+          1.5,
+          0.0,
+          0.0,
+          -191.59765625
+        ],
+        [
+          0.0,
+          1.5,
+          0.0,
+          -35.09765625
+        ],
+        [
+          0.0,
+          0.0,
+          1.5,
+          -311.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "retainedSections": [
+      {
+        "zVoxel": 379.25,
+        "p95Mm": 0.047685809230906706,
+        "maxMm": 0.08519452725058
+      },
+      {
+        "zVoxel": 382.0,
+        "p95Mm": 0.044453005161603235,
+        "maxMm": 0.06496609426360482
+      },
+      {
+        "zVoxel": 386.0,
+        "p95Mm": 0.0456200468834988,
+        "maxMm": 0.07864855999668918
+      },
+      {
+        "zVoxel": 389.5,
+        "p95Mm": 0.04579854356358324,
+        "maxMm": 0.0814580919654567
+      }
+    ],
+    "teachingSections": [
+      {
+        "zVoxel": 382.0,
+        "sectionAreasMm2": {
+          "carotid-bifurcation": [
+            57.062
+          ],
+          "vessel-lumen": [
+            37.8284
+          ],
+          "carotid-plaque": []
+        }
+      },
+      {
+        "zVoxel": 400.9,
+        "sectionAreasMm2": {
+          "carotid-bifurcation": [
+            24.1296,
+            74.3019
+          ],
+          "vessel-lumen": [
+            12.2229,
+            33.5045
+          ],
+          "carotid-plaque": [
+            19.6297
+          ]
+        }
+      },
+      {
+        "zVoxel": 406.4,
+        "sectionAreasMm2": {
+          "carotid-bifurcation": [
+            17.8279,
+            40.2087
+          ],
+          "vessel-lumen": [
+            7.8717,
+            24.4364
+          ],
+          "carotid-plaque": []
+        }
+      }
+    ],
+    "anchorVoxel": [
+      143.20483595875598,
+      119.87515842699484,
+      392.0
+    ],
+    "witnessIcaCenterVoxel": [
+      145.32512159292313,
+      117.47342775624536,
+      400.9
+    ],
+    "witnessEcaCenterVoxel": [
+      139.1894022507074,
+      122.99022087484823,
+      400.9
+    ]
+  },
+  "independentCheck": {
+    "axialVoxelLevels": [
+      382.0,
+      400.9,
+      406.4
+    ],
+    "plaqueSpansPlane": [
+      false,
+      true,
+      false
+    ],
+    "plaqueInferiorSuperiorVoxelBounds": [
+      395.589,
+      405.64
+    ]
+  }
+}

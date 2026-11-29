@@ -45,7 +45,9 @@ function ProgressFigure({ slug, figure }) {
 }
 
 function ProgressCard({ slug, record }) {
-  const delta = Math.round(100 * (1 - record.export.bytes / record.previous.bytes));
+  const previous = record.previous;
+  const delta = previous && Math.round(100 * (1 - record.export.bytes / previous.bytes));
+  const meshCount = 1 + (record.companionMeshes?.length ?? 0);
   const [leadFigure, ...details] = record.figures;
   const titleId = `ultrasound-progress-${slug}`;
   return (
@@ -54,8 +56,13 @@ function ProgressCard({ slug, record }) {
       <p>{record.subtitle} · {record.disposition}</p>
       <ProgressFigure slug={slug} figure={leadFigure} />
       <dl className="ga-progress-metrics">
-        <div><dt>Sweep mesh triangles</dt><dd>{number.format(record.previous.triangles)} → {number.format(record.export.triangles)}</dd></div>
-        <div><dt>Sweep mesh bytes</dt><dd>{number.format(record.previous.bytes)} → {number.format(record.export.bytes)}{delta > 0 && ` · ${delta}% smaller`}</dd></div>
+        {previous ? <>
+          <div><dt>Sweep mesh triangles</dt><dd>{number.format(previous.triangles)} → {number.format(record.export.triangles)}</dd></div>
+          <div><dt>Sweep mesh bytes</dt><dd>{number.format(previous.bytes)} → {number.format(record.export.bytes)}{delta > 0 && ` · ${delta}% smaller`}</dd></div>
+        </> : <>
+          <div><dt>Packed meshes</dt><dd>{number.format(meshCount)}</dd></div>
+          <div><dt>Reviewed export</dt><dd>{number.format(record.export.triangles)} triangles</dd></div>
+        </>}
         {record.savedChord && (
           <div><dt>Saved frame {record.savedChord.frame}</dt><dd>{record.savedChord.millimetres.toFixed(1)} mm {record.savedChord.context}</dd></div>
         )}
@@ -93,6 +100,16 @@ function ProgressRevision({ slug, record }) {
           <a href={assetUrl(slug, record.mesh)} download={`${slug}.mesh`}>Download the exact packed mesh</a>
           {record.sourceUrl ? <a href={record.sourceUrl}>{record.sourceLabel}</a> : <span>{record.sourceLabel}</span>}
         </div>
+        {(record.companionMeshes ?? []).map(part => (
+          <div key={part.ref}>
+            <p><code>{part.ref}</code></p>
+            <dl>
+              <dt>Export</dt><dd>{number.format(part.export.triangles)} triangles · {number.format(part.export.bytes)} bytes</dd>
+              <dt>SHA-256</dt><dd><code className="ga-progress-hash">{part.export.sha256}</code></dd>
+            </dl>
+            <a href={assetUrl(slug, part.mesh)} download={part.mesh}>Download {part.mesh}</a>
+          </div>
+        ))}
       </section>
     </>
   );

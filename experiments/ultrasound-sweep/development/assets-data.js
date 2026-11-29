@@ -114,10 +114,15 @@ function rowBase(source, entry, chapter = {}) {
 
 const packedDigests = new Map();
 
-function fileDigest(url, scale) {
-  const key = url + '\n' + scale;
+function fileDigest(url, scale, expectedSha256) {
+  const key = JSON.stringify([url, scale, expectedSha256]);
   if (!packedDigests.has(key)) {
-    const pending = read(url, 'arrayBuffer').then((bytes) => {
+    const pending = read(url, 'arrayBuffer').then(async (bytes) => {
+      if (expectedSha256) {
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        const actual = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+        if (actual !== expectedSha256) throw Error('Unexpected mesh identity.');
+      }
       const view = new DataView(bytes);
       const count = view.getUint32(0, true), faces = view.getUint32(4, true);
       const start = 8 + count * 12;
@@ -297,6 +302,37 @@ function unavailableRetained(entry, chapter, part, issue) {
     missingReason: issue ?? 'This named surface is unavailable in the delivered case model.' });
 }
 
+async function pathologyRows(entry, chapter) {
+  const scene = chapter.pathology;
+  if (!scene) return [];
+  const states = [...scene.states].sort((a, b) => Number(b.id === scene.initialState) - Number(a.id === scene.initialState));
+  return Promise.all(Object.entries(scene.parts).filter(([, value]) => value.export.asset.startsWith('anatomy:authored:'))
+    .map(async ([part, value]) => {
+      const { label, color, opacity, meshSha256, rasMmFromMesh, export: ref } = value;
+      const mesh = studyURL(value.path);
+      const scale = rasMmFromMesh[0][0];
+      let meshDigest;
+      try {
+        meshDigest = await fileDigest(mesh, scale, meshSha256);
+      } catch (cause) {
+        return gapRow(entry, chapter, { assetId: ref.asset, part, label, status: 'missing', missingReason: cause.message });
+      }
+      const state = states.find(({ parts }) => parts.includes(part)).id;
+      const variantId = [ref.asset, part, meshDigest].join('/');
+      const legacyParts = {
+        'gallbladder-wall': ['Gallbladder wall'],
+        'gallbladder-lumen': ['Gallbladder lumen'],
+        'hepatic-veins-caval-junction': ['Hepatic vein', 'Hepatic vein wall'],
+        'dilated-collecting-system': ['Dilated renal pelvis', 'Upper calyx', 'Lower calyx'],
+      }[part] ?? (part.startsWith('calculus-') && state === scene.initialState ? ['Mobile calculus'] : []);
+      return { ...rowBase('case', entry, chapter), occurrence: 1, part, partId: part, partLabel: label, label,
+        assetId: ref.asset, assetLabel: ref.asset.split(':').at(-1).replaceAll('-', ' '), assetRevision: ref.revision,
+        sourceSpace: 'authored:' + scene.sceneSha256 + '/' + state, sourceNotice: scene.observation,
+        referenceKind: 'pathology', sourceIds: scene.sourceIds[part], legacyParts,
+        mesh, meshSha256, scale, rasMmFromMesh, meshDigest, variantId, binding: variantId, color, opacity };
+    }));
+}
+
 async function reconcileRows(entry, retainedRows, references, retainedIssue) {
   const [sweeps, gallery] = await Promise.all([sweepRows().catch(() => []), galleryRows()]);
   const original = new Map(sweeps.map((row) => [row.case + '/' + row.part, row]));
@@ -325,7 +361,8 @@ async function reconcileRows(entry, retainedRows, references, retainedIssue) {
       return referenceRow(entry, chapter, reference, part);
     }).map((row) => acquisitionNotes.length ? { ...row, acquisitionNotes } : row);
   });
-  return [...new Map(rows.map((row) => [rowID(row), row])).values()];
+  const pathology = await Promise.all(entry.chapters.map(chapter => pathologyRows(entry, chapter)));
+  return [...new Map([...rows, ...pathology.flat()].map((row) => [rowID(row), row])).values()];
 }
 
 let galleryInventory;
@@ -349,7 +386,7 @@ function galleryRows() {
 
 async function abdomenRows(entry) {
   if (!entry.chapters?.length) throw Error('The abdomen case has no delivered chapter list.');
-  const references = new Map(entry.chapters.map((chapter) => [chapter.id, abdomenRequirements(chapter.id)]));
+  const references = new Map(entry.chapters.map((chapter) => [chapter.id, abdomenRequirements(chapter.id, chapter.pathology)]));
   return reconcileRows(entry, [], references);
 }
 
@@ -360,8 +397,9 @@ export function rowID(row) {
 export async function isolatedMesh(row, entries) {
   if (row.source === 'requirement') throw Error(row.missingReason);
   if (row.mesh) {
-    const geometry = await loadMesh(row.part, row.mesh);
-    geometry.scale(row.scale, row.scale, row.scale);
+    const geometry = await loadMesh(row.part, row.mesh, row.meshSha256);
+    if (row.rasMmFromMesh) geometry.applyMatrix4(new THREE.Matrix4().set(...row.rasMmFromMesh.flat()));
+    else geometry.scale(row.scale, row.scale, row.scale);
     return geometry;
   }
   const { model, sections } = await caseModel(entries.get(row.case), row.chapter);

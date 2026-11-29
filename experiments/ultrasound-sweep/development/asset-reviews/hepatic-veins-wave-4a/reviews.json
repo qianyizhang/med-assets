@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "abdomen-survey",
+      "chapter": "abd-hepatic-vein-doppler",
+      "part": "hepatic-veins-caval-junction",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-hepatic-veins@r01:hepatic-veins-caval-junction",
+      "meshSha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "chapterSha256": "7709bcf71faf1c3acfe94ab03260f497bb905ad660c5dbce0069d8174de0e30a",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the right hepatic vein separately and the middle and left veins through their common trunk to the upper IVC.",
+      "note": "The intrahepatic branches and ostia are authored in the s1233 liver and IVC frame. The local cuff has two intentional caps and bridges a source seam of up to 2.58 mm. Doppler flow, calibre and patient-specific branching are outside scope.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The right trunk joins the cuff separately. Middle and left share a short trunk. The containment test found outlying surface samples only at the modeled ostial transitions.",
+        "form": "Continuous taper leads into blended branch junctions. The short cuff has a blunt flat end and a slightly uneven external contour carried from the CT sections.",
+        "readability": "The oblique Chrome view separates the three main courses. The superior clay view resolves the common trunk, and the CT-only state locates the full caval axis.",
+        "economy": "One 7,400-triangle connected mesh carries all three trunks, secondary tips and the local cuff through one selectable part. The thin tips remain visible in both clay views."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Hepatic veins and local caval cuff, oblique clay view",
+        "candidate": "asset-reviews/hepatic-veins-wave-4a/clay-oblique.webp",
+        "candidateLabel": "Three major tapering routes approach the cuff. The short superior flat face is a teaching cut.",
+        "views": [
+          {
+            "label": "Hepatic venous confluence from above",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/clay-superior.webp",
+            "candidateLabel": "The superior view separates branch origins that overlap in the oblique view."
+          },
+          {
+            "label": "Authored hepatic veins over the liver cutaway",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/cutaway-oblique.webp",
+            "candidateLabel": "The foreground liver is opened and the tree drawn over the remaining context. The whole-liver Chrome view supplies the intact outer contour."
+          },
+          {
+            "label": "CT liver and complete IVC",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/live-abd-hepatic-vein-doppler--ct-context.webp",
+            "candidateLabel": "The separately selectable CT context locates the long caval axis."
+          },
+          {
+            "label": "Venous confluence in the intact liver outline",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/live-abd-hepatic-vein-doppler.webp",
+            "candidateLabel": "Three blue venous trunks meet the local caval cuff inside the upper liver region."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/hepatic-veins-wave-4a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "live-abd-hepatic-vein-doppler--ct-context.webp": "51af4792aad7c537b84e0553148075b0b31ae7460a699944825f528e4a77a3f2",
+    "live-abd-hepatic-vein-doppler.webp": "cff584225a7126c101f9cc37b47c1c6c7fa4d07c12888d8ebc20382b95c2f6e8",
+    "clay-oblique.webp": "fe04a614983c288db693ff78776345adea719c6b6d2d4680d4f1d2d13f81cdb9",
+    "clay-superior.webp": "ed0ce5651338299bc936c7b5b6fbf8421d47a7198c621d2505b6c2010993ad41",
+    "cutaway-oblique.webp": "96b1782d33831abd2ad385c4377c3b953e7a4c7af98f548cc12422852103cd8e"
+  },
+  "measurementsSha256": "03f265e53461b9bce27096ff37b1e00fb83c9b3180149331951750a1919b3ace"
+}

@@ -2,7 +2,7 @@
 description: Discover and triage cross-session med-assets work.
 scope: backlog
 status: stable
-last_update: 2026-11-25
+last_update: 2026-11-29
 document_class: coordination
 ---
 
@@ -48,6 +48,7 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 
 ## Deferred follow-up
 
+- [AG-GAL-033 — Squash and reconcile `asset-governance-v1` into `main` (< 10 commits)](items/AG-GAL-033-reconcile-asset-governance-branch.md)
 - [AG-GAL-014 — Review backing for the original Airway downloads when a same-origin replacement is available](items/AG-GAL-014-compact-delivery-and-recovery.md)
 - [AG-GAL-008 — Evaluate full Head & Neck host shutdown](items/AG-GAL-008-retire-head-and-neck-host.md)
 

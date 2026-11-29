@@ -475,6 +475,820 @@
           "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b"
         }
       ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-biliary-stone:biliary-stone-supine",
+      "kind": "ultrasound-case",
+      "title": "Gallbladder calculus and dependent position",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-supine",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Compare two authored stone positions against the fixed s1233 gallbladder exterior. The worked exercise supplies the acoustic shadow and positional acquisition.",
+      "scene": {
+        "initialState": "supine",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "supine",
+            "label": "Supine",
+            "parts": [
+              "gallbladder-wall",
+              "gallbladder-lumen",
+              "calculus-supine"
+            ]
+          },
+          {
+            "id": "left-lateral",
+            "label": "Left lateral decubitus",
+            "parts": [
+              "gallbladder-wall",
+              "gallbladder-lumen",
+              "calculus-decubitus"
+            ]
+          }
+        ],
+        "parts": {
+          "gallbladder-wall": {
+            "label": "Wall with viewing window",
+            "color": "#8faf94",
+            "opacity": 0.75
+          },
+          "gallbladder-lumen": {
+            "label": "Lumen",
+            "color": "#71b9bd",
+            "opacity": 0.19
+          },
+          "calculus-supine": {
+            "label": "Calculus",
+            "color": "#f3cb82",
+            "opacity": 1
+          },
+          "calculus-decubitus": {
+            "label": "Calculus",
+            "color": "#f3cb82",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:gallbladder-wall",
+          "description": "Wall with viewing window",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:gallbladder-lumen",
+          "description": "Lumen",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:calculus-supine",
+          "description": "Calculus",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:calculus-decubitus",
+          "description": "Calculus",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "gallbladder-wall",
+          "registration": "native",
+          "requirement": "part:gallbladder-wall",
+          "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "gallbladder-lumen",
+          "registration": "native",
+          "requirement": "part:gallbladder-lumen",
+          "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "calculus-supine",
+          "registration": "native",
+          "requirement": "part:calculus-supine",
+          "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "calculus-decubitus",
+          "registration": "native",
+          "requirement": "part:calculus-decubitus",
+          "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-biliary-stone:biliary-stone-roll",
+      "kind": "ultrasound-case",
+      "title": "Gallbladder calculus and dependent position",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-roll",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Compare two authored stone positions against the fixed s1233 gallbladder exterior. The worked exercise supplies the acoustic shadow and positional acquisition.",
+      "scene": {
+        "initialState": "left-lateral",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "supine",
+            "label": "Supine",
+            "parts": [
+              "gallbladder-wall",
+              "gallbladder-lumen",
+              "calculus-supine"
+            ]
+          },
+          {
+            "id": "left-lateral",
+            "label": "Left lateral decubitus",
+            "parts": [
+              "gallbladder-wall",
+              "gallbladder-lumen",
+              "calculus-decubitus"
+            ]
+          }
+        ],
+        "parts": {
+          "gallbladder-wall": {
+            "label": "Wall with viewing window",
+            "color": "#8faf94",
+            "opacity": 0.75
+          },
+          "gallbladder-lumen": {
+            "label": "Lumen",
+            "color": "#71b9bd",
+            "opacity": 0.19
+          },
+          "calculus-supine": {
+            "label": "Calculus",
+            "color": "#f3cb82",
+            "opacity": 1
+          },
+          "calculus-decubitus": {
+            "label": "Calculus",
+            "color": "#f3cb82",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:gallbladder-wall",
+          "description": "Wall with viewing window",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:gallbladder-lumen",
+          "description": "Lumen",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:calculus-supine",
+          "description": "Calculus",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:calculus-decubitus",
+          "description": "Calculus",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "gallbladder-wall",
+          "registration": "native",
+          "requirement": "part:gallbladder-wall",
+          "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "gallbladder-lumen",
+          "registration": "native",
+          "requirement": "part:gallbladder-lumen",
+          "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "calculus-supine",
+          "registration": "native",
+          "requirement": "part:calculus-supine",
+          "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-gallbladder-calculus",
+          "revision": "r01",
+          "export": "calculus-decubitus",
+          "registration": "native",
+          "requirement": "part:calculus-decubitus",
+          "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+          "record": "models/gallbladder_calculus_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-renal-obstruction:renal-right-hydro",
+      "kind": "ultrasound-case",
+      "title": "Dilated right renal collecting system",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-right-hydro",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Trace the authored pelvis and calyces inside the s1233 right kidney. Both worked views use the same teaching geometry for persistent dilation. The worked acquisition supplies the comparison after voiding.",
+      "scene": {
+        "initialState": "collecting-system",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "collecting-system",
+            "label": "Collecting system",
+            "parts": [
+              "kidney-cortex-shell",
+              "dilated-collecting-system"
+            ]
+          }
+        ],
+        "parts": {
+          "kidney-cortex-shell": {
+            "label": "Cortical exterior",
+            "color": "#ad7769",
+            "opacity": 0.26
+          },
+          "dilated-collecting-system": {
+            "label": "Dilated collecting system",
+            "color": "#5c9fad",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:kidney-cortex-shell",
+          "description": "Cortical exterior",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:dilated-collecting-system",
+          "description": "Dilated collecting system",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "renal-r01",
+          "export": "kidney-cortex-shell",
+          "registration": "native",
+          "requirement": "part:kidney-cortex-shell",
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "renal-r01",
+          "export": "dilated-collecting-system",
+          "registration": "native",
+          "requirement": "part:dilated-collecting-system",
+          "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-renal-obstruction:renal-right-postvoid",
+      "kind": "ultrasound-case",
+      "title": "Dilated right renal collecting system",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-right-postvoid",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Trace the authored pelvis and calyces inside the s1233 right kidney. Both worked views use the same teaching geometry for persistent dilation. The worked acquisition supplies the comparison after voiding.",
+      "scene": {
+        "initialState": "collecting-system",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "collecting-system",
+            "label": "Collecting system",
+            "parts": [
+              "kidney-cortex-shell",
+              "dilated-collecting-system"
+            ]
+          }
+        ],
+        "parts": {
+          "kidney-cortex-shell": {
+            "label": "Cortical exterior",
+            "color": "#ad7769",
+            "opacity": 0.26
+          },
+          "dilated-collecting-system": {
+            "label": "Dilated collecting system",
+            "color": "#5c9fad",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:kidney-cortex-shell",
+          "description": "Cortical exterior",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:dilated-collecting-system",
+          "description": "Dilated collecting system",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "renal-r01",
+          "export": "kidney-cortex-shell",
+          "registration": "native",
+          "requirement": "part:kidney-cortex-shell",
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "renal-r01",
+          "export": "dilated-collecting-system",
+          "registration": "native",
+          "requirement": "part:dilated-collecting-system",
+          "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-renal-obstruction:renal-bladder",
+      "kind": "ultrasound-case",
+      "title": "Bladder filling and emptying",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-bladder",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Compare the two authored bladder shapes adapted from the HRA pelvic base at a shared view scale. The worked acquisition supplies any volume, residual and distal obstruction observations.",
+      "scene": {
+        "initialState": "prevoid",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "prevoid",
+            "label": "Prevoid",
+            "parts": [
+              "bladder-prevoid"
+            ]
+          },
+          {
+            "id": "postvoid",
+            "label": "Postvoid",
+            "parts": [
+              "bladder-postvoid"
+            ]
+          }
+        ],
+        "parts": {
+          "bladder-prevoid": {
+            "label": "Distended bladder",
+            "color": "#b39b69",
+            "opacity": 1
+          },
+          "bladder-postvoid": {
+            "label": "Emptied bladder",
+            "color": "#b39b69",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:bladder-prevoid",
+          "description": "Distended bladder",
+          "status": "provisional",
+          "subject": "hra-bladder-teaching"
+        },
+        {
+          "id": "part:bladder-postvoid",
+          "description": "Emptied bladder",
+          "status": "provisional",
+          "subject": "hra-bladder-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "bladder-r01",
+          "export": "bladder-prevoid",
+          "registration": "native",
+          "requirement": "part:bladder-prevoid",
+          "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "bladder-r01",
+          "export": "bladder-postvoid",
+          "registration": "native",
+          "requirement": "part:bladder-postvoid",
+          "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-renal-obstruction:bladder-postvoid",
+      "kind": "ultrasound-case",
+      "title": "Bladder filling and emptying",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "bladder-postvoid",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Compare the two authored bladder shapes adapted from the HRA pelvic base at a shared view scale. The worked acquisition supplies any volume, residual and distal obstruction observations.",
+      "scene": {
+        "initialState": "postvoid",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "prevoid",
+            "label": "Prevoid",
+            "parts": [
+              "bladder-prevoid"
+            ]
+          },
+          {
+            "id": "postvoid",
+            "label": "Postvoid",
+            "parts": [
+              "bladder-postvoid"
+            ]
+          }
+        ],
+        "parts": {
+          "bladder-prevoid": {
+            "label": "Distended bladder",
+            "color": "#b39b69",
+            "opacity": 1
+          },
+          "bladder-postvoid": {
+            "label": "Emptied bladder",
+            "color": "#b39b69",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:bladder-prevoid",
+          "description": "Distended bladder",
+          "status": "provisional",
+          "subject": "hra-bladder-teaching"
+        },
+        {
+          "id": "part:bladder-postvoid",
+          "description": "Emptied bladder",
+          "status": "provisional",
+          "subject": "hra-bladder-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "bladder-r01",
+          "export": "bladder-prevoid",
+          "registration": "native",
+          "requirement": "part:bladder-prevoid",
+          "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1233-renal-obstruction",
+          "revision": "bladder-r01",
+          "export": "bladder-postvoid",
+          "registration": "native",
+          "requirement": "part:bladder-postvoid",
+          "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+          "record": "models/renal_obstruction_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:abdomen-survey:abd-hepatic-vein-doppler",
+      "kind": "ultrasound-case",
+      "title": "Hepatic veins and caval junction",
+      "case": "abdomen-survey",
+      "chapter": "abd-hepatic-vein-doppler",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Trace the authored right hepatic vein and the common middle–left trunk to the upper inferior vena cava. The venous routes depict one common variant for orientation. The worked acquisition supplies Doppler information.",
+      "scene": {
+        "initialState": "venous-junction",
+        "initialView": "oblique",
+        "states": [
+          {
+            "id": "venous-junction",
+            "label": "Authored junction",
+            "parts": [
+              "hepatic-veins-caval-junction",
+              "liver"
+            ]
+          },
+          {
+            "id": "ct-context",
+            "label": "CT exteriors",
+            "parts": [
+              "liver",
+              "inferior-vena-cava"
+            ]
+          }
+        ],
+        "parts": {
+          "hepatic-veins-caval-junction": {
+            "label": "Authored hepatic veins and caval junction",
+            "color": "#71b9cd",
+            "opacity": 1
+          },
+          "liver": {
+            "label": "Liver exterior",
+            "color": "#b38c76",
+            "opacity": 0.13
+          },
+          "inferior-vena-cava": {
+            "label": "CT inferior vena cava",
+            "color": "#91a7be",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:hepatic-veins-caval-junction",
+          "description": "Authored hepatic veins and caval junction",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:liver",
+          "description": "Liver exterior",
+          "status": "provisional",
+          "subject": "s1233"
+        },
+        {
+          "id": "part:inferior-vena-cava",
+          "description": "CT inferior vena cava",
+          "status": "provisional",
+          "subject": "s1233"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1233-hepatic-veins",
+          "revision": "r01",
+          "export": "hepatic-veins-caval-junction",
+          "registration": "native",
+          "requirement": "part:hepatic-veins-caval-junction",
+          "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+          "record": "models/hepatic_veins_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:s1233:liver-window",
+          "revision": "r02",
+          "export": "liver",
+          "registration": "native",
+          "requirement": "part:liver",
+          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "record": "models/liver_s1233/asset.record.json"
+        },
+        {
+          "asset": "anatomy:s1233:ivc",
+          "revision": "r01",
+          "export": "abdominal",
+          "registration": "native",
+          "requirement": "part:inferior-vena-cava",
+          "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+          "record": "models/ivc_s1233/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:thyroid-nodule:thyroid-nodule-trans",
+      "kind": "ultrasound-case",
+      "title": "Irregular right thyroid nodule and punctate foci",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-trans",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Compare the irregular margin and punctate foci of this authored variant in two planes. The worked ultrasound depicts a smooth margin without foci and supplies its own measurements.",
+      "scene": {
+        "initialState": "nodule",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "nodule",
+            "label": "Nodule",
+            "parts": [
+              "thyroid-lobe-shell",
+              "tr5-nodule",
+              "echogenic-foci"
+            ]
+          }
+        ],
+        "parts": {
+          "thyroid-lobe-shell": {
+            "label": "Thyroid exterior",
+            "color": "#ac878d",
+            "opacity": 0.2
+          },
+          "tr5-nodule": {
+            "label": "Irregular nodule",
+            "color": "#8ba8ca",
+            "opacity": 0.39
+          },
+          "echogenic-foci": {
+            "label": "Punctate echogenic foci",
+            "color": "#fff0b6",
+            "opacity": 1
+          }
+        },
+        "focusPart": "tr5-nodule"
+      },
+      "requirements": [
+        {
+          "id": "part:thyroid-lobe-shell",
+          "description": "Thyroid exterior",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:tr5-nodule",
+          "description": "Irregular nodule",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:echogenic-foci",
+          "description": "Punctate echogenic foci",
+          "status": "provisional",
+          "subject": "s1127"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1127-thyroid-nodule",
+          "revision": "r01",
+          "export": "thyroid-lobe-shell",
+          "registration": "native",
+          "requirement": "part:thyroid-lobe-shell",
+          "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+          "record": "models/thyroid_nodule_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-thyroid-nodule",
+          "revision": "r01",
+          "export": "tr5-nodule",
+          "registration": "native",
+          "requirement": "part:tr5-nodule",
+          "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+          "record": "models/thyroid_nodule_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-thyroid-nodule",
+          "revision": "r01",
+          "export": "echogenic-foci",
+          "registration": "native",
+          "requirement": "part:echogenic-foci",
+          "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+          "record": "models/thyroid_nodule_s1127/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:thyroid-nodule:thyroid-nodule-long",
+      "kind": "ultrasound-case",
+      "title": "Irregular right thyroid nodule and punctate foci",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-long",
+      "presentation": "pathology-companion",
+      "workedFrame": 12,
+      "observation": "Compare the irregular margin and punctate foci of this authored variant in two planes. The worked ultrasound depicts a smooth margin without foci and supplies its own measurements.",
+      "scene": {
+        "initialState": "nodule",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "nodule",
+            "label": "Nodule",
+            "parts": [
+              "thyroid-lobe-shell",
+              "tr5-nodule",
+              "echogenic-foci"
+            ]
+          }
+        ],
+        "parts": {
+          "thyroid-lobe-shell": {
+            "label": "Thyroid exterior",
+            "color": "#ac878d",
+            "opacity": 0.2
+          },
+          "tr5-nodule": {
+            "label": "Irregular nodule",
+            "color": "#8ba8ca",
+            "opacity": 0.39
+          },
+          "echogenic-foci": {
+            "label": "Punctate echogenic foci",
+            "color": "#fff0b6",
+            "opacity": 1
+          }
+        },
+        "focusPart": "tr5-nodule"
+      },
+      "requirements": [
+        {
+          "id": "part:thyroid-lobe-shell",
+          "description": "Thyroid exterior",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:tr5-nodule",
+          "description": "Irregular nodule",
+          "status": "provisional",
+          "subject": "s1127"
+        },
+        {
+          "id": "part:echogenic-foci",
+          "description": "Punctate echogenic foci",
+          "status": "provisional",
+          "subject": "s1127"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:s1127-thyroid-nodule",
+          "revision": "r01",
+          "export": "thyroid-lobe-shell",
+          "registration": "native",
+          "requirement": "part:thyroid-lobe-shell",
+          "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+          "record": "models/thyroid_nodule_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-thyroid-nodule",
+          "revision": "r01",
+          "export": "tr5-nodule",
+          "registration": "native",
+          "requirement": "part:tr5-nodule",
+          "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+          "record": "models/thyroid_nodule_s1127/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:s1127-thyroid-nodule",
+          "revision": "r01",
+          "export": "echogenic-foci",
+          "registration": "native",
+          "requirement": "part:echogenic-foci",
+          "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+          "record": "models/thyroid_nodule_s1127/asset.record.json"
+        }
+      ]
     }
   ]
 }

@@ -15,7 +15,7 @@ const missingPart = (assetId, assetLabel, part, label, missingReason) => ({
 const lymph = gallery('lymph_node', 'lymph-node-capsule', 'lymph-node-paracortex', 'lymph-node-medulla')
   .map((row) => ({ ...row, referenceScope: 'Generic lymph node tissue layers from an independent source. It supplies neither a regional placement nor the finding.' }));
 
-function neck(entry, id) {
+function neck(entry, id, pathology) {
   if (entry.family === 'thyroid') {
     const side = id.includes('left') ? 'left' : 'right';
     if (/^thyroid-node(?:-left|-central)?$/.test(id)) {
@@ -25,7 +25,7 @@ function neck(entry, id) {
     if (!/^thyroid-(?:axial(?:-superior)?|right-long(?:-nodule)?|left-long|nodule-(?:trans|long)|long-limited|left-lower-retry)$/.test(id)) return;
     const nodule = entry.id === 'thyroid-nodule' && (id.includes('nodule') || id === 'thyroid-axial-superior');
     return [sweep('thyroid-' + side, 'thyroid_gland', 'trachea', 'common_carotid_artery_' + side),
-      nodule ? gap('thyroid-suspicious-nodule', 'suspicious-margin-and-foci', 'Suspicious thyroid nodule',
+      nodule && !pathology?.parts['tr5-nodule'] ? gap('thyroid-suspicious-nodule', 'suspicious-margin-and-foci', 'Suspicious thyroid nodule',
         'The tour uses a modeled lesion. There is no independently inspectable nodule with the taught margin and echogenic foci.', true) : [],
       /limited|retry/.test(id) ? state('thyroid', id, 'Lower-pole coverage and repeat') : []];
   }
@@ -41,7 +41,7 @@ function neck(entry, id) {
     view === 'transverse' && side === 'right' ? sweep('carotid-right', 'internal_jugular_vein_right') : [],
     retained([upper + ' ' + branch, upper + ' ' + branch + ' lumen', ...(plaque ? ['Carotid plaque'] : [])],
       'Named vessel wall/lumen and plaque surfaces from the case model. Flow and stenosis measurements remain tied to the acquisition.'),
-    branch !== 'CCA' ? missingPart('case:cervical-vessels', 'Cervical vessel model', side + '-' + branch.toLowerCase() + '-path',
+    branch !== 'CCA' && !pathology?.parts['carotid-bifurcation'] ? missingPart('case:cervical-vessels', 'Cervical vessel model', side + '-' + branch.toLowerCase() + '-path',
       upper + ' ' + branch + ' reference path', 'The native CCA sweep does not independently segment this branch and its full course.') : [],
     !/transverse|gray|distal-lumen/.test(view) ? state('carotid', id, 'Flow or Doppler sample and angle') : [],
     view.includes('retry') ? state('carotid', 'distal-ica-visibility', 'Distal ICA coverage and repeat') : [],
@@ -183,7 +183,7 @@ function echo(id) {
       : acquisition.startsWith('color') ? 'Acquisition color map' : 'Doppler gate, alignment and spectrum') : []];
 }
 
-function aaa(entry, id) {
+function aaa(entry, id, pathology) {
   if (!/^(?:proximal-aorta|mid-aorta|distal-aorta|iliac-bifurcation|(?:left|right)-iliac-(?:short|long)|(?:anterior-distal-attempt|lateral-distal-repeat)|sac-(?:maximum|long-axis))$/.test(id)) return;
   const iliac = id.includes('iliac');
   return [retained(['wall', 'lumen', 'vein', 'vertebrae'],
@@ -191,13 +191,13 @@ function aaa(entry, id) {
     sweep('aortic-screening', iliac ? 'iliac_artery_left' : 'aorta', ...(iliac ? ['iliac_artery_right'] : ['inferior_vena_cava', 'vertebrae'])),
     state('aaa', id, id.includes('distal-attempt') || id.includes('repeat') ? 'Limited window and repeat acquisition'
       : /long/.test(id) ? 'Long-axis span, flow and caliper endpoints' : 'Outer-wall measurement and caliper endpoints'),
-    entry.id === 'aaa-positive' && /sac|iliac/.test(id) ? missingPart('aaa:aortic-model', 'Aortic and iliac model', 'mural-thrombus', 'Separate mural thrombus boundary',
+    entry.id === 'aaa-positive' && /sac|iliac/.test(id) && !pathology?.parts['mural-thrombus'] ? missingPart('aaa:aortic-model', 'Aortic and iliac model', 'mural-thrombus', 'Separate mural thrombus boundary',
       'The registered model provides selectable wall and lumen, without an inspectable separate thrombus surface.') : []];
 }
 
 export function examRequirements(entry, chapter) {
   const resolver = { thyroid: neck, carotid: neck, breast, pregnancy, echo: (_, id) => echo(id), aaa }[entry.family.split('-')[0]];
-  const result = resolver?.(entry, chapter.id);
+  const result = resolver?.(entry, chapter.id, chapter.pathology);
   if (!result) throw Error('No anatomy requirements authored for ' + entry.id + '/' + chapter.id);
   return flatten(result);
 }

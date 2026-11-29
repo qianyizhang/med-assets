@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  font: 1rem/1.4 system-ui, sans-serif;
+  background: #142224;
+  color: #edf3f1;
+}
+body { margin: 0; }
+main { padding: .75rem; }
+h1 { font-size: 1rem; margin: 0 0 .5rem; }
+canvas { display: block; width: 100%; height: clamp(12rem, 58vh, 27rem); touch-action: none; }
+.controls, fieldset { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+fieldset { margin: .5rem 0 0; border: 1px solid #537273; }
+label, button, select { font: inherit; }
+label, .field { display: inline-flex; align-items: center; gap: .35rem; }
+button, select { min-height: 2rem; }
+:focus-visible { outline: 2px solid #95e5cb; outline-offset: 2px; }
+#orbit { font-size: .85rem; margin: .5rem 0 0; }
+[hidden] { display: none; }

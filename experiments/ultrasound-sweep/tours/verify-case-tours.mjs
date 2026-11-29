@@ -17,7 +17,7 @@ const consumers = (await Promise.all(['organs', 'vascular', 'pregnancy'].map(asy
   return JSON.parse(await readFile(path, 'utf8')).consumers;
 }))).flat();
 const key = entry => entry.case + '/' + entry.chapter;
-const exemplars = new Map(consumers.filter(entry => entry.presentation !== 'companion').map(entry => [key(entry), entry]));
+const exemplars = new Map(consumers.filter(entry => entry.sweep && entry.presentation !== 'companion').map(entry => [key(entry), entry]));
 const companions = new Map(consumers.filter(entry => entry.presentation === 'companion').map(entry => [key(entry), entry]));
 for (const packageName of ['vascular', 'organs', 'pregnancy', 'echo']) {
   const folder = new URL('../cases/' + packageName + '/', import.meta.url);
@@ -389,7 +389,7 @@ try {
         const consumer = exemplars.get(id + '/' + chapter.id);
         assert.equal(exemplar, consumer?.sweep ?? null, id + '/' + chapter.id);
         const companion = companions.get(id + '/' + chapter.id);
-        const extra = page.locator('.chapter:not([hidden]) .ct-exemplar iframe');
+        const extra = page.locator('.chapter:not([hidden]) .ct-exemplar:not(.pathology-exemplar) iframe');
         assert.equal(await extra.count(), companion ? 1 : 0);
         if (companion) {
           const target = new URL(await extra.getAttribute('data-src'), page.url());

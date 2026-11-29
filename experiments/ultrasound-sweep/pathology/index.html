@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authored teaching anatomy</title>
+  <link rel="stylesheet" href="companion.css">
+  <script type="module" src="companion.js"></script>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">Loading anatomy…</p>
+    <div id="companion" hidden>
+      <h1 id="title"></h1>
+      <div class="controls">
+        <div class="field" id="stateLabel" hidden>
+          <label for="state">Model state</label>
+          <select id="state"></select>
+        </div>
+        <div class="field">
+          <label for="view">View</label>
+          <select id="view">
+            <option value="oblique">Oblique</option>
+            <option value="coronal">Anterior</option>
+            <option value="axial">Inferior</option>
+            <option value="superior">Superior</option>
+            <option value="sagittal">Right lateral</option>
+          </select>
+        </div>
+        <button id="reset" type="button">Reset view</button>
+      </div>
+      <canvas tabindex="0" aria-label="Orbitable authored anatomy" aria-describedby="orbit"></canvas>
+      <fieldset id="parts"><legend>Visible parts</legend></fieldset>
+      <p id="orbit">Drag or use arrow keys to orbit. Scroll or use + and − to zoom.</p>
+    </div>
+  </main>
+</body>
+</html>
