@@ -1,11 +1,18 @@
 # Asset storage and delivery
 
-| Need | Owner |
-| --- | --- |
-| Canonical bytes and recovery | Git / Git LFS for maintained exports; pinned collection archives for the cold inputs listed below. Recover the full checkout with `git lfs pull`, then verify [payload integrity](../docs/WORKFLOW.md#verification). |
-| Live gallery 3D exports | [Anatomy Gallery Site R2](#public-r2-downloads) for on-demand viewing and downloads. |
-| Other important retained artifacts | [R2 Object Library](#artifact-backups) for recovery. |
-| Entire committed tree | [Mirror planning and readback](../docs/BACKUP_CHECK.md). |
+## Storage policy
+
+**Model A (Lean Hybrid):** Each binary class has one primary owner so derived packs and cold archives are not uploaded to both Git LFS and R2:
+
+| Layer | Owns | Boundary and recovery |
+| --- | --- | --- |
+| **Git (plain text)** | Code, recipes, `asset.record.json`, reviews, manifests, SHA-256 receipts, docs | Source of truth for paths, hashes, licenses and provenance. No derived ZIPs or multi-MB audit dumps. |
+| **Git LFS** | Active canonical working sources only (e.g. `.mesh`, active `.glb`, small `.webp` review witnesses) | Recover with `git lfs pull` and verify [payload integrity](../docs/WORKFLOW.md#verification). Do **not** add new derived `.zip` playback packs or cold bulk archives to `.gitattributes`. |
+| **R2 Object Library** | [Cold collection archives and derived playback packs](#artifact-backups) pinned in [collection-archives.json](collection-archives.json) | Upload once with verified SHA-256 readback and restore on demand via `restore_collection.py`. Target home for assembled Gallery playback ZIPs (`gallery-discovery/*.zip`, `gallery-worked/*.zip`) and cold heavy sources. |
+| **Anatomy Gallery Site R2** | [Public on-demand downloads](#public-r2-downloads) at `/assets/<sha256>/<name>` | Immutable hash-addressed browser delivery backed by [delivery-index.json](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) and [fetch_asset.py](tools/fetch_asset.py). |
+| **Independent full-tree backup** | Complete committed snapshot plus hydrated binaries | R2 Object Library carries no retention or deletion recovery guarantee. Maintain one independent private or offline copy verified with [backup_check.py](../docs/BACKUP_CHECK.md). The experimental Drive sync coordinator remains frozen. |
+
+> **Current transition note:** Existing active Gallery `.glb` models still appear in both Git LFS and Gallery Site R2, and the ultrasound playback ZIPs remain in Git LFS on `asset-governance-v1` until the pre-squash eviction in [AG-GAL-033](../records/work-items/items/AG-GAL-033-reconcile-asset-governance-branch.md). Cold LFS compaction (`.blend`, archival `.png`) and local `.artifacts/` hygiene follow after `main` reconciliation.
 
 ## Public R2 downloads
 

@@ -48,7 +48,8 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 
 ## Deferred follow-up
 
-- [AG-GAL-033 — Squash and reconcile `asset-governance-v1` into `main` (< 10 commits)](items/AG-GAL-033-reconcile-asset-governance-branch.md)
+- [AG-GAL-033 — Reconcile `asset-governance-v1` into `main` (evict playback ZIPs from LFS to R2 Object Library + squash to < 10 commits)](items/AG-GAL-033-reconcile-asset-governance-branch.md)
+- Post-merge storage compaction & local hygiene (after `AG-GAL-033`): move cold heavy LFS files (`.blend`, archival `.png`) to `transport/collection-archives.json`, add a `verify.py offline` guardrail against new `.zip`/oversized LFS additions, and prune local `.artifacts/` / `.local/` / orphaned LFS cache. See [Model A storage policy](../../transport/README.md#storage-policy).
 - [AG-GAL-014 — Review backing for the original Airway downloads when a same-origin replacement is available](items/AG-GAL-014-compact-delivery-and-recovery.md)
 - [AG-GAL-008 — Evaluate full Head & Neck host shutdown](items/AG-GAL-008-retire-head-and-neck-host.md)
 
