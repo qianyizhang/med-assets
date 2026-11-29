@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AAA modeled sweep · Ultrasound anatomy</title>
+    <link rel="stylesheet" href="../../study.css" />
+    <link rel="stylesheet" href="sweep.css" />
+    <script type="module" src="sweep.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="bar">
+        <h1 id="caseTitle">AAA modeled sweep</h1>
+        <nav id="sweepLinks" aria-label="Case links" hidden>
+          <a class="caseLink" id="tourLink">Case tour</a>
+          <a class="caseLink" id="caseLink">Worked case</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p id="status" role="status">Loading acquisition…</p>
+      <section id="exam" aria-labelledby="chapterTitle" hidden>
+        <h2 id="chapterTitle"></h2>
+        <div class="transport">
+          <div class="transportTop">
+            <div class="sweepActions">
+              <button class="primary" type="button" id="play">Play sweep</button>
+              <button type="button" id="evidence">Show evidence frame</button>
+            </div>
+            <output id="frameNumber" for="position"></output>
+          </div>
+          <div class="timeline">
+            <label class="sr" for="position">Sweep position</label>
+            <input type="range" id="position" min="0" step="1" value="0" />
+          </div>
+        </div>
+        <div class="sweepPanels">
+          <figure class="panel">
+            <figcaption>
+              <span>Probe and scan plane</span>
+              <fieldset class="cameraTools" id="cameraPresets" disabled>
+                <legend class="sr">Camera views</legend>
+              </fieldset>
+            </figcaption>
+            <div class="view sceneView">
+              <canvas id="sceneCanvas" aria-label="Modeled probe, anatomy and scan plane" aria-describedby="sceneHelp" tabindex="0" hidden></canvas>
+              <p class="mediaStatus" id="sceneStatus">Loading 3D view…</p>
+              <span class="orbitHelp" id="sceneHelp" hidden>Drag or use arrow keys to orbit · ± to zoom</span>
+            </div>
+            <div class="panelFoot sceneFoot">
+              <ul id="sceneLegend" class="legend" aria-label="3D anatomy"></ul>
+              <div class="opacityControl">
+                <label for="torsoOpacity">Torso opacity</label>
+                <input id="torsoOpacity" type="range" min="0" max="100" value="32" disabled />
+                <output id="torsoOpacityValue" for="torsoOpacity">32%</output>
+              </div>
+            </div>
+          </figure>
+          <figure class="panel">
+            <figcaption>
+              <span id="scanTitle">Simulated scan</span>
+              <div class="scanTools">
+                <button class="viewButton" type="button" id="colorFlow" aria-pressed="false" disabled hidden>Modeled color flow</button>
+                <button class="viewButton" type="button" id="section" aria-pressed="false">Anatomy overlay</button>
+              </div>
+            </figcaption>
+            <div class="view rasterView">
+              <canvas id="scanCanvas" width="500" height="350" aria-label="Modeled acquisition and available calipers" hidden></canvas>
+              <p class="mediaStatus" id="scanStatus">Loading scan…</p>
+            </div>
+            <div class="panelFoot">
+              <output id="measurement" for="position"></output>
+              <ul id="legend" class="legend" aria-label="Tissue overlay legend" hidden></ul>
+            </div>
+          </figure>
+        </div>
+        <p id="observation" hidden></p>
+        <details id="anatomySources" hidden>
+          <summary>Anatomy sources</summary>
+          <p>The torso is fitted from BodyParts3D, © The Database Center for Life Science (DBCLS).
+            <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D license</a>.</p>
+          <p>Tissue context and vertebrae come from the s1233 CT by Jakob Wasserthal and colleagues.
+            The case vessels and simulated echoes are modeled.
+            <a href="https://zenodo.org/records/10047263">TotalSegmentator dataset</a> ·
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </details>
+      </section>
+      <noscript><p>The modeled sweep requires JavaScript.</p></noscript>
+    </main>
+  </body>
+</html>

@@ -4,17 +4,29 @@ Shared terms for the public gallery and the anatomical relationships it presents
 
 ## Gallery and surfaces
 
-**Anatomy Gallery** is the unified public teaching-asset Site. **Surface** is a destination within it. **Model Survey** is the dated catalogue imported by Anatomy Gallery and retained in its archive.
+**Anatomy Gallery** is the unified public teaching-asset Site. A **Gallery destination**, also called a **surface**, is a place within it. **Model Survey** is the dated catalogue imported by Anatomy Gallery and retained in its archive.
 
 | Canonical term | Meaning |
 | --- | --- |
-| Asset Library | Surface for finding an asset lineage, selecting a revision and inspecting its metadata, rating, uses and exports. |
-| Use Cases | Surface for authored teaching experiences. A **use case** answers a learner’s question. A **collection** groups related use cases. A **lesson stop** is one step within a use case. |
+| Asset | An independently reusable work, such as a model, assembly, diagram or generator. Several use cases can use the same asset. |
+| Asset Library | The Gallery’s curated index of publicly listable, reusable assets. An **asset page** brings together one asset’s revisions, parts, capabilities, uses and available exports. |
+| Use Cases | Gallery destination for authored teaching experiences. A **use case** is a learner question addressed by an authored experience. A **collection** groups related use cases. A **lesson stop** is one step within a use case. |
+| Teaching | The learner’s view of a use case, such as a system assembly, diagram or ultrasound sweep presented for a particular question. |
+| Development | The author’s view of the same use case. It connects a stop or keyframe to the exact assets and parts involved, open questions and evidence for decisions. |
 | Experiments & Archive | Collection within Use Cases for retained public experiments and historical teaching material. An entry identifies its purpose, status and limitations. |
-| Compare | Surface for inspecting differences and reading a **saved review**, a dated finding tied to its inputs and evidence. A **comparison session** is an exploration that can lead to a saved review. |
-| 3D Stage | Surface for composing, inspecting, saving and exporting a 3D scene. |
-| Asset lineage | A reusable model or assembly with a shared source and revision history. A family groups related lineages for discovery. |
-| Asset revision | An identified version within a lineage. An **export** is a particular downloadable representation of that revision. **Recommended** identifies the revision selected by its maintainer. |
+| Compare | Gallery tool for inspecting differences. A **comparison session** explores a question. A **saved review** records a dated finding with its exact inputs, decisive evidence and limits. |
+| 3D Stage | Gallery tool for composing, inspecting, saving and exporting a 3D scene. |
+| Asset lineage | The source and revision history of one asset. |
+| Family | A grouping of related asset lineages for discovery. |
+| Named part | A selectable structure within an asset lineage, identified by its source name or a documented mapping. The same structure in a different subject can require another geometry binding. |
+| Geometry variant | A particular shape of a part at physical scale, including a fit to a subject or pose. One revision can supply several variants. |
+| Delivered mesh file | A payload containing indexed geometry. One file can serve many teaching uses. |
+| Byte hash | A digest that identifies the exact contents of a file. |
+| Loadable package | A file or group of files requested together by the viewer. |
+| Teaching use | A binding of an exact asset revision or named part to a use case or lesson stop. The binding records provenance and the scope of any assessment. |
+| Asset revision | An identified iteration within an asset lineage. Use **asset revision** where an older label says **edition** for the same iteration. **Recommended** identifies the revision selected by its maintainer. |
+| Export | A specific representation of an asset revision. |
+| Asset release | A revision issued for consumers of the asset. Its semantic version describes compatibility with earlier releases of that asset. |
 | Teaching assessment | Four scores for a named learner task on an exact export. An exemption keeps the observed score and records its permitted use and reopening condition. |
 | Collection teaching check | An action reviewed in its delivered lesson view or scene. The collection reports which required actions pass and which remain blocked. |
 | 3D scene | One or more asset revisions composed for interactive display, including their placement, visible parts and appearance. |
@@ -22,6 +34,18 @@ Shared terms for the public gallery and the anatomical relationships it presents
 | Poster | A still image representing a view. A Stage-exported poster identifies the scene preset that produced it. |
 
 ## Anatomy and spatial alignment
+
+**Source subject**
+
+The person, specimen, atlas reference or synthetic anatomy represented by an input.
+
+**Specimen**
+
+A physical anatomical sample represented by an input.
+
+**Anatomical surface**
+
+A represented boundary of an anatomical structure.
 
 **Anatomical frame**
 
@@ -48,6 +72,23 @@ placement.
 
 The configuration of articulated structures at a particular state, such as
 the knee at 20° of flexion.
+
+## Ultrasound acquisition
+
+| Term | Meaning |
+| --- | --- |
+| Probe pose | Position and orientation of the transducer relative to the patient, including its contact point and indicator direction. Orbiting the viewing camera preserves the probe pose. |
+| Scan plane | The two-dimensional slice through the anatomy defined by the beam direction and the lateral axis of the probe. |
+| Imaging field | The part of the scan plane sampled by the probe. In the thyroid tour a linear array samples parallel lines across a rectangle of specified width and depth. |
+| Imaging sector | A fan-shaped imaging field produced by a curved or phased array. Its opening angle and depth determine how much of the slice appears in the image. |
+| Anatomical section | The anatomy intersected by the scan plane. Labels identify structures in that slice. |
+| B-mode rendering | Formation of a grayscale ultrasound image from modeled tissues in the imaging field. Brightness represents modeled echo strength. |
+| Simulated B-mode frame | One grayscale image rendered for a specific case, probe pose and instant. |
+| Labeled tissue overlay | A map of the tissues in the anatomical section, aligned to the corresponding pixels of the simulated B-mode frame. |
+| Scenario | A teaching context such as AAA screening. A **case** is one modeled visit within that context, with its own anatomy, referral, findings and limits. |
+| Tour | A teaching sequence with one timeline. Each named section uses a frame range from a sweep with the case parameters for that visit. Several sections can use the same sweep. An **exam tour** follows one case from referral through acquisitions to an impression. |
+| Sweep | An ordered movement through probe poses. A **keyframe** identifies a named view in the sweep. A phase describes a portion of the movement, such as finding the acoustic window or rotating the probe. |
+| Reference keyframe | A named pose in a sweep with a corresponding acquired ultrasound for comparison. A reference from another case illustrates the view and retains its own scale and anatomy. |
 
 ## Gallery presentation
 

@@ -22,7 +22,7 @@
 | [tools](../tools/) | Repository-wide commands, including the offline verifier. Package-specific parameters and replay stay with their owners. |
 | [transport](../transport/) | Content-addressed delivery, manifests and recovery policy. [Transport tools](../transport/tools/) hold fetch, upload, backup and restore implementations. Keep an old command path where an external consumer requires it. |
 
-- **Discovery** · Start at the asset directory, export README and linked review. Use directory discovery as the inventory.
+- **Discovery** · Use [AssetKit](../src/assetkit/README.md) to find reusable 3D assets, inspect package-owned revisions, and trace declared dependencies. Follow the export README and linked review for recipe and evidence details. Lesson and illustration owners maintain their own records.
 - **Variants** · Keep exports with a named use, replay dependency or unique evidence. Preserve snapshot layout where replay depends on it.
 
 ## Maintaining an asset
@@ -30,11 +30,19 @@
 | Change | Edit | Verify the result |
 | --- | --- | --- |
 | Rebuild an export or lesson plate | Start with the package README and its recipe. Keep the selected inputs, camera, tolerances and export identity there. Use the existing [portable](../tools/rebuild_asset.py) or [Blender](../tools/rebuild_mesh.py) rebuild command when it supports the operation. | Replay into a fresh directory. Compare exact output bytes or the package’s declared geometry, motion or pixel tolerances. The [dependency check](../tools/verify_recipe_dependencies.py) follows the maintained recipe inputs. |
-| Accept a reviewed teaching task | Put the observation and evidence with the exact export. Preview and apply the [promotion](guides/teaching-assessments.md) to select a starting file or retain an alternative. | `python3.12 tools/maintained_teaching.py --check` resolves every accepted export/task and compares the generated register and scorecard. |
+| Accept a reviewed teaching task | Put the observation and evidence with the exact export. Preview and apply the [promotion](guides/teaching-assessments.md) to select a starting file or retain an alternative. | `uv run assetkit review check` resolves every accepted export/task and compares the generated register and scorecard. |
 | Make the revision available in Gallery | Declare the package, revision route, rights and teaching evidence in the [Gallery release inputs](gallery/asset-library.md#making-a-release-selection). The compiler assembles the Library, studies and resources for the selected release. | [Build the local release](../sites/anatomy-gallery/README.md#restore-and-build-locally) and check its model, evidence and behavior. Public download and upload admission have their own [transport acceptance](../transport/README.md#upload-acceptance). |
-| Restore or retire a file | Check its known readers with `python3.12 tools/verify.py retained PATH`. For archived members, use the [collection restore command](../transport/README.md#restore-an-archived-collection). | Verify the restored bytes, or migrate the remaining readers and exercise them. The [retention policy](#retention) covers public URLs, source records and unique evidence. |
+| Restore or retire a file | Check its known readers with `uv run python tools/verify.py retained PATH`. For archived members, use the [collection restore command](../transport/README.md#restore-an-archived-collection). | Verify the restored bytes, or migrate the remaining readers and exercise them. The [retention policy](#retention) covers public URLs, source records and unique evidence. |
 
 The [artifact module](../lib/med_assets/artifacts.py) owns path checks and file identity. Metadata checks can use an LFS pointer. Delivery and restore verify the actual bytes. [Display derivatives](../sources/display-derivatives.json) bind an output to its source, recipe and expected identity.
+
+### Asset releases
+
+Give new releases of a reusable asset a semantic version (`MAJOR.MINOR.PATCH`) within its lineage. Keep development revision IDs such as `r05`. The package identifies which exact revision and exports a release contains. Existing revision links and review bindings continue to identify those inputs.
+
+Choose the increment by what a consumer must change. A coordinate-frame change that forces a scene to reposition the asset is **major**. Adding an optional shape key while existing controls still work is **minor**. Correcting a surface defect while preserving placement, named parts and controls is a **patch**. Lessons and assessments pin the revision and export they used, even across compatible releases.
+
+Prioritize recovery of the current maintained release, including its editable inputs, replay instructions, attribution and exact exports needed by consumers. A major release is a useful point to select a rollback version. Keep older versions for a named use under [retention](#retention), including a lesson pinned to a patch release. A backup counts as recoverable after a verified restore. [Artifact backup procedure](../transport/README.md#artifact-backups)
 
 ## Asset admission
 
@@ -52,6 +60,7 @@ The [artifact module](../lib/med_assets/artifacts.py) owns path checks and file 
 | Diagram or lesson | Required relationship visible in the diagram or learner action demonstrated in the running lesson. |
 
 - **Delivery evidence** · Link the admission decision, evidence, applicable checks and scoped review results in the handoff or PR.
+- **Ultrasound acquisitions** · Use the [sweep and tour modeling standard](gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) when choosing or changing scan anatomy. It defines the acquisition-specific evidence to use with the shared rubric.
 - **Authorization** · Deletion, publication and merge require their own authority.
 
 ## Blender workflow
@@ -82,13 +91,15 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 ## Verification
 
-**Runtime** · Python 3.11+, Git and Node.js 24. Run without Python `-O`.
+**Runtime** · `uv` with Python 3.12 (pinned in `.python-version` and `pyproject.toml`), Git and Node.js 24. Run `uv sync` and `uv run pre-commit install` in a fresh checkout; invoke repository commands through `uv run` (without Python `-O`) instead of adding `sys.path.insert` shims.
 
 | When | Gate | Acceptance |
 | --- | --- | --- |
-| Every change | `python3.12 tools/verify.py offline` | Offline regressions, portable Gallery tests, the maintained recipe graph, all accepted teaching tasks and their generated views, import references, LFS identities, transport manifests and selected foundation records. Runs in a shallow LFS-pointer checkout. |
-| Broad changes with hydrated LFS | `python3.12 tools/verify.py payload-integrity` | Offline gate plus all indexed LFS bytes, foundation evidence bindings and selected package checks. Unresolved pointers fail. |
-| UFF dental changes | `python3.12 tools/verify.py dental` | Separate suite including the actual pinned GLB hash. Use an isolated environment with [UFF requirements](../models/dental_specimens/uff_tomo1b/recipes/requirements-uff.txt). Missing dependencies leave coverage unavailable. |
+| Every change | `uv run python tools/verify.py offline` | Offline regressions, portable Gallery tests, the maintained recipe graph, all accepted teaching tasks and their generated views, import references, LFS identities, transport manifests and selected foundation records. Runs in a shallow LFS-pointer checkout. |
+| Python style, lint & types | `uv run pre-commit run` (`ruff` + `ty` + hygiene hooks) | Enforces formatting, imports, lint, and static type checks defined in `pyproject.toml` and `.pre-commit-config.yaml`. |
+| AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
+| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus all indexed LFS bytes, foundation evidence bindings and selected package checks. Unresolved pointers fail. |
+| UFF dental changes | `uv run python tools/verify.py dental` | Separate suite including the actual pinned GLB hash. Use an isolated environment with [UFF requirements](../models/dental_specimens/uff_tomo1b/recipes/requirements-uff.txt). Missing dependencies leave coverage unavailable. |
 | Dental film production changes | [Film replay checks](../experiments/dental-video-treatments/REPLAY.md) | The ordinary gate pins the retained films, captions and credits. Run the package replay suite explicitly for renderer or production changes. |
 | Changed recipes, consumers or recovery | Owning recipe and stable entry points | Representative source → export → clean reimport, consumer behavior and changed failure paths. Major refactors and releases need full applicable checks. |
 
@@ -149,12 +160,13 @@ The repository is in beta. Prefer a small, verified iteration that migrates curr
 
 - **Keep** · Canonical editable inputs and current exports, licenses, source identities, replay, current decisions and exact evidence for active claims or defects. Keep unique recovery material independently of Git history. [Cold collection archives](../transport/README.md#restore-an-archived-collection) retain infrequently replayed inputs outside the normal checkout. Follow the [artifact backup policy](../transport/README.md#artifact-backups).
 - **Derived files** · Keep the canonical input and a reproducible recipe. Generate display and delivery variants during assembly. Track a derivative when it supplies unique review evidence or a named consumer or recovery need requires the file. When a consumer requires exact bytes, verify them on replay or migrate the consumer to its reviewed replacement. Check live delivery before retiring an address used outside the repository.
-- **Scratch** · Fresh ignored `.artifacts/<outcome>/` directories. Keep one reproducible working bundle per meaningful outcome with revision, result, limits, consumers and retention. Bind unique evidence supporting an active claim to a tracked record or a verified archive identity and restore command. Move accepted decisions and remaining defects to their owners.
+- **Scratch** · Use ignored `.artifacts/<outcome>/` directories for comparison sessions, trial renders and working close-ups. Where an outcome merits a working bundle, keep one with its revision, result, limits, consumers and retention. Routine trials can expire without backup. Move accepted decisions and remaining defects to their owners, and bind the decisive evidence for an active claim or defect to a tracked record or verified archive. Tests exercise maintained behavior and explicitly selected fixtures. A trial’s appearance in a Development index creates no test or backup obligation.
 - **Retire** · Check imports, discovery, packaging, links, public URLs and symlink targets. Repair readers and narrow claims that lose evidence. Retire spent output after recording its outcome. Review temporary bundles after 30 days. Extensions need an active use and next review date.
 
-Run `python3.12 tools/verify.py retained PATH [PATH ...]` from the repository root
-to trace exact repository-relative paths. The report checks accepted teaching and
-comparison evidence, delivery declarations, the known recipe graph, licenses,
+Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
+to trace exact repository-relative paths. The report includes AssetKit's indexed
+3D dependencies and adoptions, accepted teaching and comparison evidence,
+delivery declarations, the known recipe graph, licenses,
 open work items and recovery records. The recorded public index is checked when
 its commit is in local Git history. External consumers, dynamic lookups and
 current archive availability need separate evidence before retirement.

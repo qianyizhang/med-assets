@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Three landmarks in the liver window · Ultrasound Anatomy</title>
+    <link rel="stylesheet" href="../study.css" />
+    <link rel="stylesheet" href="tour.css" />
+    <link rel="stylesheet" href="liver-window.css" />
+    <script defer src="liver-window.js"></script>
+    <script defer src="tour.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="bar">
+        <nav aria-label="Ultrasound studies">
+          <a class="caseLink" href="../index.html">All sweeps</a>
+          <a class="caseLink" href="../tours/index.html">Tours</a>
+          <a class="caseLink" href="../cases/index.html">Worked cases</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="introduction">
+        <h1>Three landmarks in the liver window</h1>
+        <p>Look for three dark spaces in the starting image. As you sweep medially, which one leaves the plane, and which opens into a long vessel?</p>
+        <p id="previousView" hidden><a></a></p>
+      </div>
+      <div class="tourTimeline">
+        <div class="tourTransport">
+          <button type="button" id="playTour" disabled>Play tour</button>
+          <output id="tourFrameNumber" for="tourPosition" aria-live="off"></output>
+        </div>
+        <div class="timelineTrack">
+          <input id="tourPosition" type="range" min="0" max="36" step="1" value="0" aria-label="Tour position" disabled>
+          <nav class="chapters" aria-label="Jump to section" style="--section-count:3">
+            <a href="?chapter=locate" data-chapter="locate" data-sweep="liver" data-start="12" data-end="19" data-label="Find three spaces" style="--marker-position:0.0000%"><span>Find three spaces</span></a>
+            <a href="?chapter=follow" data-chapter="follow" data-sweep="liver" data-start="20" data-end="30" data-label="Follow the vessels" style="--marker-position:22.2222%"><span>Follow the vessels</span></a>
+            <a href="?chapter=confirm" data-chapter="confirm" data-sweep="liver" data-start="31" data-end="48" data-label="Check the final plane" style="--marker-position:52.7778%"><span>Check the final plane</span></a>
+          </nav>
+        </div>
+      </div>
+      <p id="tourProgress" class="sr" role="status"></p>
+      <section class="chapter" id="locate" hidden>
+        <div><h2>Start in the oblique liver window</h2><p>Find A, B and C on the moving scan using the pinned image. Watch the shallow pocket narrow as the probe starts to move.</p></div>
+        <div class="evidence"><a href="?chapter=locate&amp;frame=12">Starting plane</a></div>
+      </section>
+      <section class="chapter" id="follow" hidden>
+        <div><h2>Keep your bearings as the plane moves</h2><p>A has slipped out of the image. Use its original depth to check where you looked. Follow the two deeper dark spaces as their outlines change.</p></div>
+        <div class="evidence"><a href="?chapter=follow&amp;frame=20">View after A leaves the plane</a></div>
+      </section>
+      <section class="chapter" id="confirm" hidden>
+        <div><h2>Identify the deep vessel</h2><p>Compare the final scan with C in the starting plane. Which vessel now runs along the bottom of the field? Select C to check, then compare its dedicated long- and short-axis views.</p></div>
+        <div class="evidence"><a href="?chapter=confirm&amp;frame=48">Final plane</a></div>
+      </section>
+      <div class="windowStudy">
+        <div id="player" data-embed-layout="probe-scan" data-frame-ms="180"></div>
+        <aside class="landmarks" aria-labelledby="pin-title">
+          <h2 id="pin-title">Pinned starting plane</h2>
+          <p id="pin-instruction">Choose a marker to check its identity.</p>
+          <div class="pinImage">
+            <img src="../sweeps/liver/media/scan-12.webp" width="500" height="350" alt="Oblique liver scan at the start of the tour. A is shallow, B is within the liver, and C is deepest." />
+            <button class="pin" type="button" style="left:35.20%;top:27.43%" aria-label="Identify landmark A" aria-pressed="false" aria-controls="answer-A">A</button>
+            <button class="pin" type="button" style="left:54.20%;top:68.57%" aria-label="Identify landmark B" aria-pressed="false" aria-controls="answer-B">B</button>
+            <button class="pin" type="button" style="left:54.00%;top:92.00%" aria-label="Identify landmark C" aria-pressed="false" aria-controls="answer-C">C</button>
+          </div>
+          <div aria-live="polite">
+            <section class="answer" id="answer-A" hidden>
+              <h3>A · Gallbladder</h3><p>The shallow pocket lies against the liver. It narrows and drops out as the plane moves medially.</p>
+              <div class="planes" aria-label="Gallbladder in a separate targeted sweep">
+                <a href="../index.html?sweep=gallbladder&amp;frame=12" aria-label="Gallbladder, long axis, open standalone sweep"><img width="500" height="350" src="../media/scan-12.webp" alt="" />Long axis</a>
+                <a href="../index.html?sweep=gallbladder&amp;frame=48" aria-label="Gallbladder, short axis, open standalone sweep"><img width="500" height="350" src="../media/scan-48.webp" alt="" />Short axis</a>
+              </div>
+            </section>
+            <section class="answer" id="answer-B" hidden>
+              <h3>B · Portal vein</h3><p>This portal branch is surrounded by liver at the start. Compare it with the main portal vein in the dedicated views below.</p>
+              <div class="planes" aria-label="Portal vein in a separate targeted sweep">
+                <a href="../index.html?sweep=portal-vein&amp;frame=12" aria-label="Portal vein, long axis, open standalone sweep"><img width="500" height="350" src="../sweeps/portal-vein/media/scan-12.webp" alt="" />Long axis</a>
+                <a href="../index.html?sweep=portal-vein&amp;frame=48" aria-label="Portal vein, short axis, open standalone sweep"><img width="500" height="350" src="../sweeps/portal-vein/media/scan-48.webp" alt="" />Short axis</a>
+              </div>
+            </section>
+            <section class="answer" id="answer-C" hidden>
+              <h3>C · Inferior vena cava</h3><p>The deepest of the three spaces is the cava. The medial plane cuts along more of its course, giving it the long outline in the final image.</p>
+              <div class="planes" aria-label="Inferior vena cava in a separate targeted sweep">
+                <a href="../index.html?sweep=ivc&amp;frame=12" aria-label="Inferior vena cava, long axis, open standalone sweep"><img width="500" height="350" src="../sweeps/ivc/media/scan-12.webp" alt="" />Long axis</a>
+                <a href="../index.html?sweep=ivc&amp;frame=48" aria-label="Inferior vena cava, short axis, open standalone sweep"><img width="500" height="350" src="../sweeps/ivc/media/scan-48.webp" alt="" />Short axis</a>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+      <noscript><p>Enable JavaScript to follow the probe and identify the landmarks.</p></noscript>
+      <p class="standaloneLink"><a id="openSweep">Open standalone sweep</a></p>
+      <details class="reading"><summary>About these images</summary>
+        <p>All views come from the same s1233 CT anatomy. The pinned image is the opening B-mode frame of the live liver sweep. Each landmark’s long- and short-axis views come from a separate probe placement on the same case. Open either image to inspect its probe pose, anatomy overlay and acquired comparison.</p>
+      </details>
+    </main>
+  </body>
+</html>
