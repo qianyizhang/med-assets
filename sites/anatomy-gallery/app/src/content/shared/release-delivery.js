@@ -18,7 +18,8 @@ export function createGalleryDelivery(publicIndex, ownerCanEdit, release, player
       return new Response(request.method === 'HEAD' ? null : JSON.stringify(release.studies), { headers });
     }
     if (url.pathname.startsWith('/ultrasound-player/')) {
-      const file = playerFiles[url.pathname];
+      const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+      const file = playerFiles[path];
       if (!file) return new Response(null, { status: 404 });
       return readAsset(request, env.BUCKET, file);
     }

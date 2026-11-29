@@ -78,5 +78,13 @@
     "payloads": 2,
     "payloadBytes": 2999937,
     "key": "library/med-assets/collections/50d8652753ca22b0b6c53f20954d4e424cf0a2a2a7247f79422bc08f78a0392e--ultrasound-gallery-discovery-05.zip"
+  },
+  "ultrasound-gallery-worked": {
+    "file": "ultrasound-gallery-worked.zip",
+    "bytes": 27939505,
+    "sha256": "fd59f3649d5e3eb73a3c1bd479321b0ba1ae55c8f3588450b629136ec1d85b03",
+    "payloads": 2,
+    "payloadBytes": 27938317,
+    "key": "library/med-assets/collections/fd59f3649d5e3eb73a3c1bd479321b0ba1ae55c8f3588450b629136ec1d85b03--ultrasound-gallery-worked.zip"
   }
 }

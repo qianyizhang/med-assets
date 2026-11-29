@@ -174,6 +174,7 @@ def verify_pathology_companions(destination):
             for pin in consumer['pins']:
                 assert original[pin['requirement'].removeprefix('part:')]['meshSha256'] == pin['sha256']
             tampering = [
+                ('sibling identity', lambda row: row.update(id=row['id'] + '-sibling')),
                 ('wrong digest', lambda row: row['pins'][0].update(sha256='0' * 64)),
                 ('wrong registration', lambda row: row['pins'][0].update(registration='illustrative')),
                 ('wrong subject', lambda row: row['requirements'][0].update(subject='wrong-subject')),

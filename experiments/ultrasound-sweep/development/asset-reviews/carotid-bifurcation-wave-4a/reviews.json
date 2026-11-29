@@ -12,21 +12,21 @@
       "meshSha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
       "chapterSha256": "b81e486f1960fea229bce854ee03b007a36206641b4930b30d20de2af6bb4a64",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Follow the right common carotid through its fork and distinguish the flared internal bulb from the narrower external branch.",
       "note": "The lower right common carotid follows s1127. The fork, plaque and residual lumen are authored. Velocities and stenosis grading belong to the worked acquisition.",
       "scores": {
         "fidelity": 4,
-        "form": 3,
+        "form": 4,
         "readability": 4,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "At four retained trunk sections the maximum donor-to-export contour difference is below 0.09 mm. The distal fork is authored.",
-        "form": "The curved lower trunk broadens into an asymmetric fork. Reverse clay preserves the wider bulb and narrowing far branch. The three flat ends are editorial.",
+        "form": "Oblique and posterior clay show one flared bulb and a narrower diverging branch. Both agree with the two openings in the separate Alessi left-bifurcation section and the fork in the right atlas comparison. The uneven lower curve follows the donor, and the three flat ends are cuts.",
         "readability": "The default fork silhouette distinguishes the wider bulb from the narrower branch even in grayscale. Reverse clay confirms the divergence at the junction.",
-        "economy": "4,800 triangles and 86,432 packed bytes. One exterior supports the full CCA-to-ICA and ECA route and the three editorial cuts."
+        "economy": "Reducing 4,800 to 2,400 faces saves 43,200 bytes. The largest silhouette change is 1 px at the cleft between the branches in coronal view and 0.5 px at the bulb-side cut rim in oblique view. The trial measures the outer silhouette only."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -73,7 +73,7 @@
       "meshSha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
       "chapterSha256": "1737a14d254276b0714470ab4eaff436a6f174c61866f4b3e3ff51089463d62d",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Trace the residual channel around the eccentric plaque into the internal carotid branch.",
       "note": "The lower right common carotid follows s1127. The fork, plaque and residual lumen are authored. Velocities and stenosis grading belong to the worked acquisition.",
@@ -81,13 +81,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "At the bulb the exported sections show two patent channels and a plaque in just the larger branch. The lumen clears the exterior and the plaque.",
-        "form": "The cutaway traces a continuous fork and shows the local inward turn alongside the plaque. The distal section restores an unobstructed profile.",
+        "form": "The cutaway and cross-section reveal a continuous inner fork deflected by the focal plaque. Li’s Figure 1A shows single-sided encroachment in another case. The distal recovery and 3D inner surface finish have only the authored sections.",
         "readability": "The cutaway shows the channel turning around the lesion. The companion fork supplies orientation, while the matched axial section exposes the remaining space most clearly.",
-        "economy": "4,350 triangles and 78,332 packed bytes. One connected inner fork preserves both outlets and the local change in contour."
+        "economy": "Reducing 4,350 to 2,174 faces saves 39,168 bytes. The worst oblique and coronal contour difference is 0.5 px at the upper ICA outlet. The trial does not measure the internal plaque clearance."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -134,7 +134,7 @@
       "meshSha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
       "chapterSha256": "4000129def8fd5d27766020bc6eac4f614feb196050fbb80131d9407ddc02e9c",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Find the eccentric plaque on the outer side of the internal carotid bulb and identify the remaining channel.",
       "note": "The lower right common carotid follows s1127. The fork, plaque and residual lumen are authored. Velocities and stenosis grading belong to the worked acquisition.",
@@ -142,13 +142,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The plaque lies inside the flared ICA. The matched sections show its absence in the lower trunk and past the focal bulb lesion. Clearance from the exported lumen is approximately 0.10 mm.",
-        "form": "The lesion follows one side of the bulb and tapers longitudinally. Its edge in section deforms the residual channel without clipping the exterior.",
+        "form": "The oblique cutaway and transverse bulb section show a one-sided deposit that tapers longitudinally. Li’s Figure 1A shows eccentric plaque projecting from one wall, with a more irregular surface in that separate higher-grade lesion.",
         "readability": "The amber margin localizes plaque to one branch in the companion. The longitudinal cutaway and transverse bulb section separate plaque from lumen more clearly in grayscale.",
-        "economy": "1,900 triangles and 34,232 packed bytes. One focal plaque preserves the off-centre contour and a tapered transition at both ends."
+        "economy": "Reducing 1,900 to 950 faces saves 17,100 bytes. The distal tip changes by 0.5 px in both oblique and coronal views. The trial measures silhouette at teaching zoom. The narrow lumen clearance belongs to the full export."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -195,21 +195,21 @@
       "meshSha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
       "chapterSha256": "37d92a43257d36f6fd98adb7fb94ddf162392317e1175e1daf25bf8697ae7c3a",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Follow the right common carotid through its fork and distinguish the flared internal bulb from the narrower external branch.",
       "note": "The lower right common carotid follows s1127. The fork, plaque and residual lumen are authored. Velocities and stenosis grading belong to the worked acquisition.",
       "scores": {
         "fidelity": 4,
-        "form": 3,
+        "form": 4,
         "readability": 4,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "At four retained trunk sections the maximum donor-to-export contour difference is below 0.09 mm. The distal fork is authored.",
-        "form": "The curved lower trunk broadens into an asymmetric fork. Reverse clay preserves the wider bulb and narrowing far branch. The three flat ends are editorial.",
+        "form": "Oblique and posterior clay show one flared bulb and a narrower diverging branch. Both agree with the two openings in the separate Alessi left-bifurcation section and the fork in the right atlas comparison. The uneven lower curve follows the donor, and the three flat ends are cuts.",
         "readability": "The default fork silhouette distinguishes the wider bulb from the narrower branch even in grayscale. Reverse clay confirms the divergence at the junction.",
-        "economy": "4,800 triangles and 86,432 packed bytes. One exterior supports the full CCA-to-ICA and ECA route and the three editorial cuts."
+        "economy": "Reducing 4,800 to 2,400 faces saves 43,200 bytes. The largest silhouette change is 1 px at the cleft between the branches in coronal view and 0.5 px at the bulb-side cut rim in oblique view. The trial measures the outer silhouette only."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -256,7 +256,7 @@
       "meshSha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
       "chapterSha256": "cbeb950f09111ae54389651a692f0ebeaae9b1cbcadcb6f100320d1c0c60e290",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Trace the residual channel around the eccentric plaque into the internal carotid branch.",
       "note": "The lower right common carotid follows s1127. The fork, plaque and residual lumen are authored. Velocities and stenosis grading belong to the worked acquisition.",
@@ -264,13 +264,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "At the bulb the exported sections show two patent channels and a plaque in just the larger branch. The lumen clears the exterior and the plaque.",
-        "form": "The cutaway traces a continuous fork and shows the local inward turn alongside the plaque. The distal section restores an unobstructed profile.",
+        "form": "The cutaway and cross-section reveal a continuous inner fork deflected by the focal plaque. Li’s Figure 1A shows single-sided encroachment in another case. The distal recovery and 3D inner surface finish have only the authored sections.",
         "readability": "The cutaway shows the channel turning around the lesion. The companion fork supplies orientation, while the matched axial section exposes the remaining space most clearly.",
-        "economy": "4,350 triangles and 78,332 packed bytes. One connected inner fork preserves both outlets and the local change in contour."
+        "economy": "Reducing 4,350 to 2,174 faces saves 39,168 bytes. The worst oblique and coronal contour difference is 0.5 px at the upper ICA outlet. The trial does not measure the internal plaque clearance."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -317,7 +317,7 @@
       "meshSha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
       "chapterSha256": "64aff959c976b91b32554d3fcaf88f3220bddebda4d179793757737796844c60",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Find the eccentric plaque on the outer side of the internal carotid bulb and identify the remaining channel.",
       "note": "The lower right common carotid follows s1127. The fork, plaque and residual lumen are authored. Velocities and stenosis grading belong to the worked acquisition.",
@@ -325,13 +325,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The plaque lies inside the flared ICA. The matched sections show its absence in the lower trunk and past the focal bulb lesion. Clearance from the exported lumen is approximately 0.10 mm.",
-        "form": "The lesion follows one side of the bulb and tapers longitudinally. Its edge in section deforms the residual channel without clipping the exterior.",
+        "form": "The oblique cutaway and transverse bulb section show a one-sided deposit that tapers longitudinally. Li’s Figure 1A shows eccentric plaque projecting from one wall, with a more irregular surface in that separate higher-grade lesion.",
         "readability": "The amber margin localizes plaque to one branch in the companion. The longitudinal cutaway and transverse bulb section separate plaque from lumen more clearly in grayscale.",
-        "economy": "1,900 triangles and 34,232 packed bytes. One focal plaque preserves the off-centre contour and a tapered transition at both ends."
+        "economy": "Reducing 1,900 to 950 faces saves 17,100 bytes. The distal tip changes by 0.5 px in both oblique and coronal views. The trial measures silhouette at teaching zoom. The narrow lumen clearance belongs to the full export."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -378,21 +378,21 @@
       "meshSha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
       "chapterSha256": "48ea927b8688026a27d9fe6acf6244d9780b628f5f7fa2c2cfdd8dac36804ffd",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A vascular and neck reviewer · Astra agent",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
       "reviewedOn": "2026-11-29",
       "task": "Follow the right common carotid through its fork and distinguish the flared internal bulb from the narrower external branch.",
       "note": "Only the outer fork is bound in the normal chapter. The right common carotid follows s1127, and the bifurcation anatomy is authored.",
       "scores": {
         "fidelity": 4,
-        "form": 3,
+        "form": 4,
         "readability": 4,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "At four retained trunk sections the maximum donor-to-export contour difference is below 0.09 mm. The distal fork is authored.",
-        "form": "The curved lower trunk broadens into an asymmetric fork. Reverse clay preserves the wider bulb and narrowing far branch. The three flat ends are editorial.",
+        "form": "Oblique and posterior clay show one flared bulb and a narrower diverging branch. Both agree with the two openings in the separate Alessi left-bifurcation section and the fork in the right atlas comparison. The uneven lower curve follows the donor, and the three flat ends are cuts.",
         "readability": "The default fork silhouette distinguishes the wider bulb from the narrower branch even in grayscale. Reverse clay confirms the divergence at the junction.",
-        "economy": "4,800 triangles and 86,432 packed bytes. One exterior supports the full CCA-to-ICA and ECA route and the three editorial cuts."
+        "economy": "Reducing 4,800 to 2,400 faces saves 43,200 bytes. The largest silhouette change is 1 px at the cleft between the branches in coronal view and 0.5 px at the bulb-side cut rim in oblique view. The trial measures the outer silhouette only."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -423,5 +423,5 @@
     "carotid-plaque--right-ica-gray.webp": "aa72f279e0fceff3f56c30f7a47fb8fb4fc64faa8795e3c5b664c4a0a7288089",
     "carotid-normal--right-bifurcation-gray.webp": "cb7bb0bbb8d89e312100bc8e5372f17f17c0a9aafb2b3fac0e9daa2a9ad089cb"
   },
-  "measurementsSha256": "9ff8bca3e9f9a4af21129f578339fb0f9fccddbabdf61976e831ce10472fd2fa"
+  "measurementsSha256": "1b0a032c80df967839268956c14ea53e1041fdeaaebe854991803109d399840d"
 }

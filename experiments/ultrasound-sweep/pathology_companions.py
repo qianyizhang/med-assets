@@ -43,8 +43,10 @@ def placement(export, subject):
 
 def bind_pathology(destination, evidence, consumer, *, repo=HERE.parents[1]):
     case, chapter_id = map(identifier, (consumer["case"], consumer["chapter"]))
-    (chapter,) = [row for row in evidence[case] if row["id"] == chapter_id]
     where = f"{case}/{chapter_id}"
+    if consumer["id"].removesuffix(":pathology") != f"ultrasound:case:{case}:{chapter_id}":
+        raise ValueError(f"{where}: consumer identity must name the bound case and chapter")
+    (chapter,) = [row for row in evidence[case] if row["id"] == chapter_id]
     if chapter["evidenceFrame"] != consumer["workedFrame"]:
         raise ValueError(f"{where}: pathology companion must use the reviewed worked frame")
     if "pathology" in chapter:

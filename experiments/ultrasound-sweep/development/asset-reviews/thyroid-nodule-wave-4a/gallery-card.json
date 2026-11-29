@@ -3,10 +3,16 @@
   "exportRef": {
     "asset": "anatomy:authored:s1127-thyroid-nodule",
     "record": "models/thyroid_nodule_s1127/asset.record.json",
-    "revision": "r01",
-    "export": "tr5-nodule"
+    "revision": "worked-r01",
+    "export": "worked-nodule"
   },
   "companionExports": [
+    {
+      "asset": "anatomy:authored:s1127-thyroid-nodule",
+      "record": "models/thyroid_nodule_s1127/asset.record.json",
+      "revision": "r01",
+      "export": "tr5-nodule"
+    },
     {
       "asset": "anatomy:authored:s1127-thyroid-nodule",
       "record": "models/thyroid_nodule_s1127/asset.record.json",
@@ -23,52 +29,59 @@
   "review": {
     "case": "thyroid-nodule",
     "chapter": "thyroid-nodule-trans",
-    "part": "tr5-nodule"
+    "part": "worked-nodule"
   },
   "adopted": true,
-  "cardTitle": "Right thyroid nodule and punctate foci",
-  "subtitle": "s1127 · authored right-lobe feature variant",
-  "revisionTitle": "Right thyroid nodule and punctate foci · r01",
-  "revisionLinkLabel": "Right thyroid nodule and punctate foci",
+  "cardTitle": "Right mid-lobe thyroid nodule",
+  "subtitle": "s1127 · worked case and optional feature comparison",
+  "revisionTitle": "Smooth right thyroid nodule · worked-r01",
+  "revisionLinkLabel": "Worked nodule and feature comparison",
   "coordinateFrame": "s1127 CT voxel grid · 1.5 mm isotropic",
   "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
   "sourceLabel": "s1127 r04 bilateral thyroid exterior",
   "detailsLabel": "Sections, worked views and mesh evidence",
   "figures": [
     {
+      "file": "worked-sections.webp",
+      "alt": "Sections of the smooth worked nodule",
+      "caption": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model.",
+      "width": 960,
+      "height": 405
+    },
+    {
+      "file": "worked-clay.webp",
+      "alt": "Opposite clay views of the smooth nodule",
+      "caption": "The margin curves continuously in both views. Each uses the same scale and lighting.",
+      "width": 960,
+      "height": 405
+    },
+    {
+      "file": "thyroid-nodule--thyroid-nodule-trans.webp",
+      "alt": "Transverse worked nodule",
+      "caption": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width.",
+      "width": 1250,
+      "height": 573
+    },
+    {
+      "file": "thyroid-nodule--thyroid-nodule-trans--feature-variant.webp",
+      "alt": "Optional feature comparison",
+      "caption": "With the comparison selected, a cluster of pale foci lies inside an irregular lesion. The worked state is available from the same selector.",
+      "width": 1250,
+      "height": 573
+    },
+    {
       "file": "sections.webp",
-      "alt": "Axial and sagittal sections of the authored right thyroid nodule",
+      "alt": "Comparison · axial and sagittal sections of the authored right thyroid nodule",
       "caption": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales.",
       "width": 840,
       "height": 363
     },
     {
-      "file": "matched-clay.webp",
-      "alt": "Opposing neutral-clay views of the nodule",
-      "caption": "The lesion has broad smooth faces interrupted by shallow recesses and short marginal projections. Both clay views use the same scale.",
-      "width": 840,
-      "height": 363
-    },
-    {
-      "file": "gland-context.webp",
-      "alt": "Matched whole-gland context with the right lobe lesion",
-      "caption": "The r04 isthmus and opposite lobe provide orientation. In the companion variant, the lesion and punctate foci are visible within the right lobe.",
-      "width": 840,
-      "height": 363
-    },
-    {
-      "file": "thyroid-nodule--thyroid-nodule-trans.webp",
-      "width": 1250,
-      "height": 573,
-      "alt": "Superior view of the right thyroid nodule variant",
-      "caption": "A pale cluster lies inside the blue irregular nodule. The bilateral shell and central isthmus identify the right lobe."
-    },
-    {
       "file": "thyroid-nodule--thyroid-nodule-long.webp",
+      "alt": "Longitudinal worked nodule",
+      "caption": "The lateral view shows the smooth, elongated lesion within the right lobe.",
       "width": 1250,
-      "height": 573,
-      "alt": "Right lateral view of the thyroid nodule variant",
-      "caption": "The magnified lesion profile and punctate foci are distinguishable inside the translucent lobe. The camera crops the gland to show the lesion."
+      "height": 573
     }
   ]
 }

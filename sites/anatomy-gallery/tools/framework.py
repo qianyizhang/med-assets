@@ -186,6 +186,11 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
 
                 prepare_discovery(site.parents[1], inputs, staged / 'public/ultrasound-player',
                                   gallery.parent / 'assets/ultrasound-player.json')
+                from ultrasound_worked import prepare_worked
+
+                prepare_worked(site.parents[1], staged / 'public/ultrasound-player',
+                               gallery.parent / 'assets/ultrasound-player.json',
+                               gallery / 'teaching-inputs/ultrasound-worked.json')
             # The protected Worker at the pinned framework revision still imports this filename.
             index = gallery.parent / 'assets/delivery-index.json'
             shutil.copyfile(index, index.with_name('r2-trial.json'))

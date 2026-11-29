@@ -61,8 +61,119 @@ export async function checkUltrasound({ browser, base, capture, builtApp }) {
   const discovery = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-discovery.json')));
   await checkDiscovery(page, base, capture, discovery, lessons);
   await checkUltrasoundDevelopment({ browser, base, capture, builtApp });
+  await checkWorkedExams({ browser, base, capture, builtApp });
   await page.goto(base + assets + '/unknown');
   await page.getByRole('heading', { name: 'View unavailable' }).waitFor();
+}
+
+export async function checkWorkedExams({ browser, base, capture, builtApp }) {
+  const prefix = '/ultrasound-player/worked/';
+  const visits = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-worked.json')));
+  const routes = JSON.parse(await readFile(path.join(builtApp, 'src/content/assets/ultrasound-player.json')));
+  const page = await browser.newPage({ viewport: { width: 1250, height: 900 } });
+  const external = [];
+  const errors = [];
+  const failures = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (new URL(response.url()).pathname.startsWith(prefix) && response.status() >= 400) failures.push(response.url());
+  });
+  await page.route('**/*', route => {
+    const request = new URL(route.request().url());
+    if (request.origin === new URL(base).origin) return route.continue();
+    external.push(request.href);
+    return route.abort();
+  });
+  const url = relative => base + prefix + relative;
+  try {
+    await page.goto(base + '/#/use-cases/ultrasound');
+    const groups = page.locator('.ga-worked-groups');
+    await groups.locator('summary').first().waitFor();
+    assert.equal(await groups.locator('summary').count(), 10);
+    assert.deepEqual(await groups.locator('a').evaluateAll(links => links.map(link => new URL(link.href).pathname)),
+      visits.map(visit => prefix + visit.route));
+    await groups.locator('summary').first().click();
+    if (capture) await groups.screenshot({ path: path.join(capture, 'worked-exam-index.png') });
+    const discovery = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-discovery.json')));
+    for (const model of Object.values(discovery.workedAssets)) {
+      const family = discovery.families[model.asset] ?? model.asset.replaceAll(':', '-');
+      await page.goto(base + '/#/library/' + family + '/' + model.revision + '?file=' + model.sha256);
+      await page.getByText(model.sha256, { exact: true }).waitFor();
+      const href = await page.getByRole('link', { name: 'Download exact packed mesh' }).getAttribute('href');
+      assert.equal(href, prefix + 'pathology/meshes/' + model.sha256 + '.mesh');
+      const resource = await page.request.get(base + href);
+      assert.equal(resource.status(), 200);
+      const mesh = await resource.body();
+      assert.equal(mesh.length, model.bytes);
+      assert.equal(createHash('sha256').update(mesh).digest('hex'), model.sha256);
+      for (const use of model.workedUses) {
+        const link = page.getByRole('link', { name: use.visit + ' · ' + use.chapter, exact: true });
+        assert.equal(await link.getAttribute('href'), use.url);
+        if (!use.review) continue;
+        const task = link.locator('../..');
+        await task.locator('summary').click();
+        assert.equal(await task.locator('dt').count(), 4);
+        assert.ok(await task.getByText(use.review.task, { exact: true }).isVisible());
+        await task.locator('img').evaluate(image => image.decode());
+      }
+    }
+    const newRoutes = new Map([
+      ['echo-normal', 'a4c-section'],
+      ['echo-aortic-stenosis', 'plax-section'],
+      ['pregnancy-early-abnormal', 'tubal-measure'],
+      ['pregnancy-first-abnormal', 'nt'],
+      ['aaa-positive', 'sac-maximum'],
+    ]);
+    let missing;
+    for (const visit of visits) {
+      const chapter = newRoutes.get(visit.id);
+      const route = url(visit.route) + (chapter ? '?chapter=' + chapter : '');
+      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await page.locator('.chapters a[data-chapter]').first().waitFor({ state: 'attached' });
+      assert.equal(await page.locator('.chapters a[data-chapter]').count(), visit.chapters, visit.id);
+      const player = page.frameLocator('#player iframe');
+      await player.locator('#scan, #scanCanvas').waitFor();
+      const chapterPanel = page.locator('.chapter:not([hidden])');
+      if (chapter) {
+        assert.equal(await chapterPanel.getAttribute('id'), chapter);
+        await chapterPanel.locator('.pathology-exemplar summary').click();
+        const viewer = chapterPanel.frameLocator('.pathology-exemplar iframe');
+        await viewer.locator('canvas').waitFor();
+        const part = viewer.getByRole('checkbox').first();
+        await part.uncheck();
+        await part.check();
+        if (capture) await chapterPanel.screenshot({ path: path.join(capture, `worked-${visit.id}.png`) });
+        missing ??= { route, chapter };
+      }
+      const book = await page.request.get(url('cases/' + visit.id + '.html'));
+      assert.equal(book.status(), 200, visit.id);
+      assert.match(await book.text(), /id="impression"/);
+    }
+    assert.deepEqual(errors, []);
+    assert.deepEqual(external, []);
+    assert.deepEqual(failures, []);
+
+    const citations = await page.request.get(url('cases/echo-normal.html'));
+    const text = await citations.text();
+    assert.match(text, /Source only/);
+    assert.match(text, /CC BY-NC-ND 4\.0/);
+    assert.doesNotMatch(text, /reference\/bse\/ERP-/);
+    assert.equal((await page.request.get(url('cardiac/reference/bse/ERP-20-0026inf1.jpg'))).status(), 404);
+    const directory = await page.request.get(url('composed-tour/'));
+    assert.equal(directory.status(), 200);
+    const bound = routes[prefix + 'composed-tour/index.html'];
+    assert.equal(createHash('sha256').update(await directory.body()).digest('hex'), bound.sha256);
+
+    await page.route('**/worked/pathology/meshes/*.mesh', route => route.fulfill({ status: 404 }));
+    await page.goto(missing.route);
+    const disclosure = page.locator(`#${missing.chapter} .pathology-exemplar`);
+    await disclosure.locator('summary').click();
+    await disclosure.frameLocator('iframe').locator('#status').filter({ hasText: '3D anatomy unavailable' }).waitFor();
+    await page.frameLocator('#player iframe').locator('#scan, #scanCanvas').waitFor();
+    console.log(`PASS offline Gallery worked exams: ${visits.length} visits, ${visits.reduce((count, visit) => count + visit.chapters, 0)} chapter links, source-only media and missing companion recovery.`);
+  } finally {
+    await page.close();
+  }
 }
 
 export async function checkUltrasoundDevelopment({ browser, base, capture, builtApp }) {

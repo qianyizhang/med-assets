@@ -1,6 +1,6 @@
 # s1233 gallbladder with a mobile teaching calculus
 
-Use the cutaway to distinguish the gallbladder wall from its lumen and compare where the same stone sits in the two [worked biliary chapters](../../experiments/ultrasound-sweep/cases/organs/cases.json). The neck is toward the patient's medial and posterior side. The authored supine snapshot places the calculus on the posterior side near the neck. The authored left lateral decubitus snapshot places it farther into the body, against the locally left-dependent side.
+Use the cutaway to distinguish the gallbladder wall from its lumen and compare the two positions of the same stone in the [worked biliary visit](../../experiments/ultrasound-sweep/cases/organs/cases.json). The supine and roll chapters offer both positions. The transverse chapter opens on the supine stone at the neck. The neck is toward the patient's medial and posterior side. The authored supine snapshot places the calculus on the posterior side near the neck. The authored left lateral decubitus snapshot places it farther into the body, against the locally left-dependent side.
 
 | r01 export | Representation | Triangles |
 | --- | --- | ---: |

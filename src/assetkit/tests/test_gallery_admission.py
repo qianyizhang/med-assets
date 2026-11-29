@@ -244,3 +244,40 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
     assert result.returncode != 0
     assert LIVER_SOURCE in result.stderr
     assert compiled.read_bytes() == previous
+
+
+def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(monkeypatch):
+    monkeypatch.syspath_prepend(str(SITE / "tools"))
+    library = importlib.import_module("ultrasound_library")
+
+    selections = _read(SITE / "app/src/content/gallery/library-packages.json")["workedAnatomy"]
+    registry = Workspace.load(REPO, include_legacy_adapters=False).registry
+    study = REPO / "experiments/ultrasound-sweep"
+    models = library.worked_library(REPO, registry, study, selections)
+    admitted = gate.read_library_admission(REPO, registry).paths
+    assert len({m["asset"] for m in models.values()}) == 9
+    assert len({(m["asset"], m["revision"]) for m in models.values()}) == 11
+    assert len(models) == 33
+    for key, model in models.items():
+        assert model["workedUses"]
+        assert any(use.get("review") for use in model["workedUses"])
+        path = admitted[model["path"]]
+        assert path.ref and f"{path.ref.asset}@{path.ref.revision}:{path.ref.export}" == key
+        assert path.sha256 == model["sha256"] and path.bytes == model["bytes"]
+        assert any(reader.route.endswith("/" + model["revision"]) for reader in path.readers)
+        assert all(
+            use["url"].startswith("/ultrasound-player/worked/tours/") for use in model["workedUses"]
+        )
+
+    validate = library.validate_reviews
+
+    def stale(path, **options):
+        doc = validate(path, **options)
+        doc["records"][0]["chapterSha256"] = "0" * 64
+        return doc
+
+    monkeypatch.setattr(library, "validate_reviews", stale)
+    with pytest.raises(ValueError, match="Stale worked Library assessment"):
+        library.worked_library(
+            REPO, registry, study, {"atrioventricular-leaflets-wave-4b": ["r01"]}
+        )

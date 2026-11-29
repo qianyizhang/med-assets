@@ -1,11 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import catalog from './teaching-inputs/ultrasound-discovery.json';
+import visits from './teaching-inputs/ultrasound-worked.json';
 import { Heading, Link, Missing } from './GalleryUI.jsx';
 import { exportPath, familyId, meshUrl, sweepStop } from './sweep-library.js';
-import { ultrasoundCollection } from './ultrasound-data.js';
+import { progressMediaUrl } from './UltrasoundDevelopment.jsx';
+import { ultrasoundCollection, ultrasoundDevelopment } from './ultrasound-data.js';
 
-const { tours, references, assets } = catalog;
+const { tours, references } = catalog;
+const assets = { ...catalog.assets, ...catalog.workedAssets };
 const groups = [...new Set(tours.map(tour => tour.group))];
+const examFamilies = [...new Set(visits.map(visit => visit.family))];
 const byOwner = new Map();
 for (const model of Object.values(assets)) {
   const id = familyId(catalog, model.asset);
@@ -19,6 +23,18 @@ function FrameLinks({ tour, current }) {
   </li>)}</ul>;
 }
 
+export function WorkedCollection() {
+  return <section aria-labelledby="worked-exams">
+    <h2 id="worked-exams">Worked exams</h2>
+    <div className="ga-worked-groups">{examFamilies.map(family => <details key={family} className="ga-collection-link">
+      <summary>{family}</summary>
+      <ul>{visits.filter(visit => visit.family === family).map(visit =>
+        <li key={visit.id}><a href={'/ultrasound-player/worked/' + visit.route}>{visit.title} →</a></li>
+      )}</ul>
+    </details>)}</div>
+  </section>;
+}
+
 export function SweepCollection() {
   return <section aria-label="Standalone sweeps">
     <h2>Standalone sweeps</h2>
@@ -28,10 +44,8 @@ export function SweepCollection() {
         <h3>{tour.title}</h3><FrameLinks tour={tour} />
       </section>)}
     </details>)}</div>
-    <details className="ga-collection-link"><summary>Study-only routes and held material</summary>
-      <p>The 32 worked exams and two composed orientation tours have separate case timelines and evidence packages. Their full visits remain in the local study.</p>
-      <ul>{catalog.heldTours.map(tour => <li key={tour.id}>{tour.title}</li>)}</ul>
-      <p>Adult cardiac echo and the bilateral carotid examination retain their separate interactive measurements and cine packages. The normal aortic screening sweep is available above.</p>
+    <details className="ga-collection-link"><summary>Separate studies and source material</summary>
+      <p>The standalone adult echo and bilateral carotid studies have separate interactive measurements and cine packages.</p>
       <p>The survey and focused breast duct trials exceeded the mesh budget at the required outline accuracy. Their baseline ducts remain sweep context. The private, age-unspecified fetal study stays local.</p>
       <p>Probe placements, fitted body surfaces and unpinned scene parts stay with their acquisition. Noncommercial acquired comparisons retain their source citation and terms here.</p>
     </details>
@@ -113,9 +127,25 @@ export function SweepRevision({ row, record, digest }) {
     <p><code className="ga-progress-hash">{model.asset}@{model.revision}:{model.port}</code></p>
     <p><a href={meshUrl(model)} download={model.path.split('/').at(-1)}>Download exact packed mesh</a> · {model.bytes.toLocaleString()} bytes</p>
     <p>SHA-256 <code className="ga-progress-hash">{model.sha256}</code></p>
-    <section className="ga-collection-link"><h2>Sweeps using this export</h2>
+    {model.workedUses && <section className="ga-collection-link ga-ultrasound-progress"><h2>Worked chapters using this export</h2>
+      {model.workedUses.map(use => <section key={use.case + '/' + use.chapter}>
+        <h3><a href={use.url}>{use.visit} · {use.chapter}</a></h3>
+        {use.review ? <>
+          <p>{use.review.task}</p>
+          <details><summary>Independent review · {use.review.reviewedOn}</summary>
+            <figure><img src={progressMediaUrl(model.reviewSlug, use.review.figure.file)} alt={use.review.figure.label} loading="lazy" />
+              <figcaption>{use.review.figure.caption}</figcaption></figure>
+            <p>{use.review.reviewer} · {use.review.note}</p>
+            <dl>{Object.entries({ fidelity: 'Fidelity', form: 'Form and surface', readability: 'Teaching readability', economy: 'Mesh economy' }).map(([id, label]) =>
+              <React.Fragment key={id}><dt>{label} · {use.review.scores[id]}/4</dt><dd>{use.review.scoreEvidence[id]}</dd></React.Fragment>)}</dl>
+          </details>
+        </> : <p>Awaiting a review for this chapter and export.</p>}
+      </section>)}
+      <p><Link to="rubric">Rating rubric</Link> · <Link to={ultrasoundDevelopment + '/' + model.reviewSlug}>Package downloads</Link></p>
+    </section>}
+    {uses.length > 0 && <section className="ga-collection-link"><h2>Sweeps using this export</h2>
       {uses.map(tour => <section key={tour.id}><h3>{tour.title}</h3><FrameLinks tour={tour} /></section>)}
-    </section>
+    </section>}
     <details className="ga-collection-link ga-sweep-details" open><summary>Sources and reuse terms</summary>
       <p><a href="/ultrasound-player/credits.txt">Source credits and license notices</a></p>
       <ul>{model.sources.map(source => <li key={source.sourceId}>

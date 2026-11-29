@@ -4,7 +4,7 @@ import localDelivery from '../assets/local-delivery.json';
 import pose from './teaching-inputs/ultrasound-abdomen.json';
 import locator from './teaching-inputs/ultrasound-body-locator.svg';
 import { assetUrl, byPath } from './catalog.js';
-import { SweepCollection } from './UltrasoundDiscovery.jsx';
+import { SweepCollection, WorkedCollection } from './UltrasoundDiscovery.jsx';
 import { Evidence } from './Evidence.jsx';
 import { Heading, Link, Missing } from './GalleryUI.jsx';
 import {
@@ -80,6 +80,7 @@ export function UltrasoundCollection() {
           <Link to={ultrasoundDevelopment}>Development →</Link>
         </div>
       </section>
+      <WorkedCollection />
       <SweepCollection />
     </>
   );

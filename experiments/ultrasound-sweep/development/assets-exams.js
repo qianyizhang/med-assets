@@ -23,10 +23,10 @@ function neck(entry, id, pathology) {
         missingPart('library/lymph_node', 'Lymph node · HRA', id, 'Cervical node location', 'The normal gland and generic lymph node references have no registered cervical nodal levels.')];
     }
     if (!/^thyroid-(?:axial(?:-superior)?|right-long(?:-nodule)?|left-long|nodule-(?:trans|long)|long-limited|left-lower-retry)$/.test(id)) return;
-    const nodule = entry.id === 'thyroid-nodule' && (id.includes('nodule') || id === 'thyroid-axial-superior');
+    const nodule = entry.id === 'thyroid-nodule' && id.includes('nodule');
     return [sweep('thyroid-' + side, 'thyroid_gland', 'trachea', 'common_carotid_artery_' + side),
-      nodule && !pathology?.parts['tr5-nodule'] ? gap('thyroid-suspicious-nodule', 'suspicious-margin-and-foci', 'Suspicious thyroid nodule',
-        'The tour uses a modeled lesion. There is no independently inspectable nodule with the taught margin and echogenic foci.', true) : [],
+      nodule && !pathology?.parts['worked-nodule'] ? gap('thyroid-suspicious-nodule', 'worked-nodule', 'Worked right thyroid nodule',
+        'This chapter has no 3D companion for the smooth, taller-than-wide nodule shown in the worked scan.', true) : [],
       /limited|retry/.test(id) ? state('thyroid', id, 'Lower-pole coverage and repeat') : []];
   }
   const match = /^(right|left)-(transverse|cca-gray|bifurcation-gray|ica-gray|color|proximal-cca|distal-cca|proximal-ica|distal-ica|eca|vertebral|distal-ica-retry|distal-lumen|before|jet|beyond)$/.exec(id);
@@ -122,7 +122,7 @@ const pregnancyTargets = {
     gallery('placenta', 'umbilical-artery-1', 'umbilical-artery-2', 'term-umbilical-vein', 'term-cord')],
 };
 
-function pregnancy(entry, id) {
+function pregnancy(entry, id, pathology) {
   const stage = entry.id.split('-')[1];
   const isLate = stage === 'late';
   const key = id.replace(/-(?:retry|repeat|initial)$/, '');
@@ -143,10 +143,10 @@ function pregnancy(entry, id) {
     unlocated ? state('pregnancy', 'uterine-cavity-observation', 'Assessment of the uterine cavity',
       'Use the saved acquisition to review the absence of a demonstrated intrauterine sac. The atlas supplies pelvic landmarks only.') : [],
     ectopic && /right|tubal/.test(id) ? retained(['Yolk sac'], 'The exact modeled yolk-sac rim supports the worked view. The extraovarian relationship is task-specific.') : [],
-    ectopic ? gap('right-tubal-ectopic-complex', 'extraovarian-sac-and-ovary', 'Right tubal ectopic relationship',
+    ectopic && !pathology?.parts['tubal-gestational-sac'] ? gap('right-tubal-ectopic-complex', 'extraovarian-sac-and-ovary', 'Right tubal ectopic relationship',
       'The retained yolk-sac rim and separate normal atlas do not document a reusable extraovarian sac and separate ipsilateral ovary in one source space.', true) : [],
     nt ? [retained(['Fetal surface'], 'Worked first-trimester fetal exterior poses the posterior neck for this view.'),
-      gap('increased-nuchal-translucency', 'posterior-neck-space', 'Increased nuchal translucency',
+      pathology?.parts['posterior-neck-fluid'] ? [] : gap('increased-nuchal-translucency', 'posterior-neck-space', 'Increased nuchal translucency',
         'The normal space and fetal exterior do not depict the widened posterior space and its boundary with the amnion.', true)] : [],
     omphalocele ? retained(['Omphalocele membrane', 'Herniated bowel', 'Umbilical cord'], 'Exact modeled mid-trimester finding and cord relationship used in the worked acquisition.') : [],
     abnormal && isLate && /biometry|growth/.test(id) ? retained(['Fetal surface'], 'Worked late-trimester growth variant. A single mesh cannot represent serial measurements.') : [],
@@ -160,7 +160,7 @@ function pregnancy(entry, id) {
   ];
 }
 
-function echo(id) {
+function echo(_entry, id, pathology) {
   const views = {
     plax: /^(LV|LA|RV|Ao\/|Aortic valve)/, 'rv-inflow': /^(RA|RV|IVC\/)/,
     'rv-outflow': /^(RV|PA\/|Pulmonary valve)/, 'psax-av': /^(Aortic valve|Ao\/|RA|RV)/,
@@ -175,9 +175,9 @@ function echo(id) {
   if (!match || !views[match[1]]) return;
   const [, view, acquisition] = match;
   return [retained(views[view], 'Named chambers, vessels or semilunar leaflets from the registered cardiac model at the saved frame.'),
-    /mitral|psax-mv|a2c|a3c|a4c|plax/.test(id) ? missingPart('case:adult-heart', 'Adult heart model', 'mitral-leaflets', 'Mitral leaflet detail',
+    /mitral|psax-mv|a2c|a3c|a4c|plax/.test(id) && !pathology?.parts['mitral-anterior-leaflet'] ? missingPart('case:adult-heart', 'Adult heart model', 'mitral-leaflets', 'Mitral leaflet detail',
       'The registered torso model supplies adjacent chamber walls; its inspectable leaflet patches are aortic and pulmonary.') : [],
-    /tricuspid|inflow|rv-focused|a4c/.test(id) ? missingPart('case:adult-heart', 'Adult heart model', 'tricuspid-leaflets', 'Tricuspid leaflet detail',
+    /tricuspid|inflow|rv-focused|a4c/.test(id) && !pathology?.parts['tricuspid-septal-leaflet'] ? missingPart('case:adult-heart', 'Adult heart model', 'tricuspid-leaflets', 'Tricuspid leaflet detail',
       'The registered torso model supplies right-heart context rather than individually selectable tricuspid leaflets.') : [],
     acquisition !== 'section' ? state('echo', id, acquisition === 'diameter' ? 'Aortic diameter and caliper endpoints'
       : acquisition.startsWith('color') ? 'Acquisition color map' : 'Doppler gate, alignment and spectrum') : []];
@@ -191,12 +191,12 @@ function aaa(entry, id, pathology) {
     sweep('aortic-screening', iliac ? 'iliac_artery_left' : 'aorta', ...(iliac ? ['iliac_artery_right'] : ['inferior_vena_cava', 'vertebrae'])),
     state('aaa', id, id.includes('distal-attempt') || id.includes('repeat') ? 'Limited window and repeat acquisition'
       : /long/.test(id) ? 'Long-axis span, flow and caliper endpoints' : 'Outer-wall measurement and caliper endpoints'),
-    entry.id === 'aaa-positive' && /sac|iliac/.test(id) && !pathology?.parts['mural-thrombus'] ? missingPart('aaa:aortic-model', 'Aortic and iliac model', 'mural-thrombus', 'Separate mural thrombus boundary',
+    entry.id === 'aaa-positive' && id.startsWith('sac-') && !pathology?.parts['mural-thrombus'] ? missingPart('aaa:aortic-model', 'Aortic and iliac model', 'mural-thrombus', 'Separate mural thrombus boundary',
       'The registered model provides selectable wall and lumen, without an inspectable separate thrombus surface.') : []];
 }
 
 export function examRequirements(entry, chapter) {
-  const resolver = { thyroid: neck, carotid: neck, breast, pregnancy, echo: (_, id) => echo(id), aaa }[entry.family.split('-')[0]];
+  const resolver = { thyroid: neck, carotid: neck, breast, pregnancy, echo, aaa }[entry.family.split('-')[0]];
   const result = resolver?.(entry, chapter.id, chapter.pathology);
   if (!result) throw Error('No anatomy requirements authored for ' + entry.id + '/' + chapter.id);
   return flatten(result);

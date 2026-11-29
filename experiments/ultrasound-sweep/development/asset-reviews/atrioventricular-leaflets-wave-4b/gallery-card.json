@@ -1,0 +1,105 @@
+{
+  "slug": "atrioventricular-leaflets-wave-4b",
+  "exportRef": {
+    "asset": "anatomy:authored:atrioventricular-leaflets",
+    "record": "models/atrioventricular_leaflets/asset.record.json",
+    "revision": "r01",
+    "export": "mitral-anterior-leaflet"
+  },
+  "companionExports": [
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "record": "models/atrioventricular_leaflets/asset.record.json",
+      "revision": "r01",
+      "export": "mitral-annulus"
+    },
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "record": "models/atrioventricular_leaflets/asset.record.json",
+      "revision": "r01",
+      "export": "tricuspid-annulus"
+    },
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "record": "models/atrioventricular_leaflets/asset.record.json",
+      "revision": "r01",
+      "export": "mitral-posterior-leaflet"
+    },
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "record": "models/atrioventricular_leaflets/asset.record.json",
+      "revision": "r01",
+      "export": "tricuspid-anterior-leaflet"
+    },
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "record": "models/atrioventricular_leaflets/asset.record.json",
+      "revision": "r01",
+      "export": "tricuspid-posterior-leaflet"
+    },
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "record": "models/atrioventricular_leaflets/asset.record.json",
+      "revision": "r01",
+      "export": "tricuspid-septal-leaflet"
+    }
+  ],
+  "review": {
+    "case": "echo-normal",
+    "chapter": "a4c-section",
+    "part": "mitral-anterior-leaflet"
+  },
+  "adopted": true,
+  "cardTitle": "Mitral and tricuspid leaflets",
+  "subtitle": "Cardiac Atlas · static open valves",
+  "revisionTitle": "Mitral and tricuspid leaflet orientation · r01",
+  "revisionLinkLabel": "Mitral and tricuspid leaflets",
+  "coordinateFrame": "Cardiac Atlas RAS · model millimetres",
+  "sourceId": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+  "sourceLabel": "Project-authored Cardiac Atlas · static ED full export",
+  "detailsLabel": "Valve views, sections and mesh evidence",
+  "figures": [
+    {
+      "file": "both-valves.webp",
+      "width": 1250,
+      "height": 603,
+      "alt": "Both valves in the four-chamber chapter’s superior companion",
+      "caption": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve."
+    },
+    {
+      "file": "sections.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Coronal cuts through the two valve assemblies",
+      "caption": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+    },
+    {
+      "file": "mitral-matched-clay.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Mitral donor and candidate in matched atrial clay views",
+      "caption": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+    },
+    {
+      "file": "tricuspid-matched-clay.webp",
+      "width": 1200,
+      "height": 630,
+      "alt": "Tricuspid donor and candidate in matched atrial clay views",
+      "caption": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+    },
+    {
+      "file": "mitral-oblique.webp",
+      "width": 820,
+      "height": 630,
+      "alt": "Ventricular reach of the mitral leaflets",
+      "caption": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+    },
+    {
+      "file": "tricuspid-oblique.webp",
+      "width": 820,
+      "height": 630,
+      "alt": "Ventricular reach of the tricuspid leaflets",
+      "caption": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+    }
+  ]
+}

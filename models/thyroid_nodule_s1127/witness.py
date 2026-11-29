@@ -80,6 +80,9 @@ def set_camera(camera, target, direction, up, width):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="Fresh output directory")
+    parser.add_argument(
+        "--worked", action="store_true", help="Render the smooth nodule in the r01 gland exterior"
+    )
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     repo = recipe["REPO"]
@@ -99,7 +102,14 @@ def main():
     center = recipe["CENTER"]
     host, nodule, foci = recipe["PARTS"]
     packed, identities = {}, {}
-    for export in record["revisions"][0]["exports"]:
+    revisions = {revision["revisionId"]: revision["exports"] for revision in record["revisions"]}
+    exports = revisions["r01"]
+    if args.worked:
+        nodule = "worked-nodule"
+        exterior = next(export for export in exports if export["id"] == host)
+        smooth = next(export for export in revisions["worked-r01"] if export["id"] == nodule)
+        exports = [exterior, smooth]
+    for export in exports:
         path = repo / export["path"]
         actual = recipe["digest"](path)
         if actual != export["sha256"]:
@@ -132,8 +142,9 @@ def main():
             *packed[nodule],
             material("Nodule, translucent", (0.19, 0.41, 0.49), opacity=0.38),
         ),
-        foci: make_object(scene, f"{foci}-context", *packed[foci], punctate),
     }
+    if foci in packed:
+        context_group[foci] = make_object(scene, f"{foci}-context", *packed[foci], punctate)
     sections = {}
     directions = {"axial": (0, 0, 1), "sagittal": (1, 0, 0)}
     for name, direction in directions.items():
@@ -144,6 +155,7 @@ def main():
                 (nodule, lesion, lesion_cap),
                 (foci, punctate, punctate),
             )
+            if key in packed
         }
     all_objects = list(clay_group.values()) + list(context_group.values())
     all_objects += [obj for group in sections.values() for obj in group.values()]

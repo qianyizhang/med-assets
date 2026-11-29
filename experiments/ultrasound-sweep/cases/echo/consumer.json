@@ -1,0 +1,583 @@
+{
+  "consumers": [
+    {
+      "id": "ultrasound:case:echo-normal:psax-mv-section",
+      "kind": "ultrasound-case",
+      "title": "Mitral annulus and two leaflets",
+      "case": "echo-normal",
+      "chapter": "psax-mv-section",
+      "presentation": "pathology-companion",
+      "workedFrame": 27,
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
+      "scene": {
+        "initialState": "mitral",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "mitral",
+            "label": "Mitral valve",
+            "parts": [
+              "mitral-annulus",
+              "mitral-anterior-leaflet",
+              "mitral-posterior-leaflet"
+            ]
+          }
+        ],
+        "parts": {
+          "mitral-annulus": {
+            "label": "Mitral annulus",
+            "color": "#815b78",
+            "opacity": 1
+          },
+          "mitral-anterior-leaflet": {
+            "label": "Anterior mitral leaflet",
+            "color": "#83bed7",
+            "opacity": 1
+          },
+          "mitral-posterior-leaflet": {
+            "label": "Posterior mitral leaflet",
+            "color": "#d4ae77",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:mitral-annulus",
+          "description": "Mitral annulus",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-anterior-leaflet",
+          "description": "Anterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-posterior-leaflet",
+          "description": "Posterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-annulus",
+          "registration": "native",
+          "requirement": "part:mitral-annulus",
+          "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-anterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-anterior-leaflet",
+          "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-posterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-posterior-leaflet",
+          "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:echo-normal:plax-section",
+      "kind": "ultrasound-case",
+      "title": "Mitral annulus and two leaflets",
+      "case": "echo-normal",
+      "chapter": "plax-section",
+      "presentation": "pathology-companion",
+      "workedFrame": 27,
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
+      "scene": {
+        "initialState": "mitral",
+        "initialView": "oblique",
+        "states": [
+          {
+            "id": "mitral",
+            "label": "Mitral valve",
+            "parts": [
+              "mitral-annulus",
+              "mitral-anterior-leaflet",
+              "mitral-posterior-leaflet"
+            ]
+          }
+        ],
+        "parts": {
+          "mitral-annulus": {
+            "label": "Mitral annulus",
+            "color": "#815b78",
+            "opacity": 1
+          },
+          "mitral-anterior-leaflet": {
+            "label": "Anterior mitral leaflet",
+            "color": "#83bed7",
+            "opacity": 1
+          },
+          "mitral-posterior-leaflet": {
+            "label": "Posterior mitral leaflet",
+            "color": "#d4ae77",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:mitral-annulus",
+          "description": "Mitral annulus",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-anterior-leaflet",
+          "description": "Anterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-posterior-leaflet",
+          "description": "Posterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-annulus",
+          "registration": "native",
+          "requirement": "part:mitral-annulus",
+          "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-anterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-anterior-leaflet",
+          "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-posterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-posterior-leaflet",
+          "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:echo-aortic-stenosis:plax-section",
+      "kind": "ultrasound-case",
+      "title": "Mitral annulus and two leaflets",
+      "case": "echo-aortic-stenosis",
+      "chapter": "plax-section",
+      "presentation": "pathology-companion",
+      "workedFrame": 27,
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading. The mitral valve orients the inflow side beside the aortic finding.",
+      "scene": {
+        "initialState": "mitral",
+        "initialView": "oblique",
+        "states": [
+          {
+            "id": "mitral",
+            "label": "Mitral valve",
+            "parts": [
+              "mitral-annulus",
+              "mitral-anterior-leaflet",
+              "mitral-posterior-leaflet"
+            ]
+          }
+        ],
+        "parts": {
+          "mitral-annulus": {
+            "label": "Mitral annulus",
+            "color": "#815b78",
+            "opacity": 1
+          },
+          "mitral-anterior-leaflet": {
+            "label": "Anterior mitral leaflet",
+            "color": "#83bed7",
+            "opacity": 1
+          },
+          "mitral-posterior-leaflet": {
+            "label": "Posterior mitral leaflet",
+            "color": "#d4ae77",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:mitral-annulus",
+          "description": "Mitral annulus",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-anterior-leaflet",
+          "description": "Anterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-posterior-leaflet",
+          "description": "Posterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-annulus",
+          "registration": "native",
+          "requirement": "part:mitral-annulus",
+          "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-anterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-anterior-leaflet",
+          "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-posterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-posterior-leaflet",
+          "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:echo-normal:rv-inflow-section",
+      "kind": "ultrasound-case",
+      "title": "Tricuspid annulus and three leaflets",
+      "case": "echo-normal",
+      "chapter": "rv-inflow-section",
+      "presentation": "pathology-companion",
+      "workedFrame": 27,
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
+      "scene": {
+        "initialState": "tricuspid",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "tricuspid",
+            "label": "Tricuspid valve",
+            "parts": [
+              "tricuspid-annulus",
+              "tricuspid-anterior-leaflet",
+              "tricuspid-posterior-leaflet",
+              "tricuspid-septal-leaflet"
+            ]
+          }
+        ],
+        "parts": {
+          "tricuspid-annulus": {
+            "label": "Tricuspid annulus",
+            "color": "#815b78",
+            "opacity": 1
+          },
+          "tricuspid-anterior-leaflet": {
+            "label": "Anterior tricuspid leaflet",
+            "color": "#83bed7",
+            "opacity": 1
+          },
+          "tricuspid-posterior-leaflet": {
+            "label": "Posterior tricuspid leaflet",
+            "color": "#d4ae77",
+            "opacity": 1
+          },
+          "tricuspid-septal-leaflet": {
+            "label": "Septal tricuspid leaflet",
+            "color": "#79b396",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:tricuspid-annulus",
+          "description": "Tricuspid annulus",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-anterior-leaflet",
+          "description": "Anterior tricuspid leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-posterior-leaflet",
+          "description": "Posterior tricuspid leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-septal-leaflet",
+          "description": "Septal tricuspid leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-annulus",
+          "registration": "native",
+          "requirement": "part:tricuspid-annulus",
+          "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-anterior-leaflet",
+          "registration": "native",
+          "requirement": "part:tricuspid-anterior-leaflet",
+          "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-posterior-leaflet",
+          "registration": "native",
+          "requirement": "part:tricuspid-posterior-leaflet",
+          "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-septal-leaflet",
+          "registration": "native",
+          "requirement": "part:tricuspid-septal-leaflet",
+          "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:echo-normal:a4c-section",
+      "kind": "ultrasound-case",
+      "title": "Mitral and tricuspid leaflet orientation",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "presentation": "pathology-companion",
+      "workedFrame": 27,
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
+      "scene": {
+        "initialState": "both-valves",
+        "initialView": "superior",
+        "states": [
+          {
+            "id": "both-valves",
+            "label": "Both valves",
+            "parts": [
+              "mitral-annulus",
+              "mitral-anterior-leaflet",
+              "mitral-posterior-leaflet",
+              "tricuspid-annulus",
+              "tricuspid-anterior-leaflet",
+              "tricuspid-posterior-leaflet",
+              "tricuspid-septal-leaflet"
+            ]
+          },
+          {
+            "id": "mitral",
+            "label": "Mitral valve",
+            "parts": [
+              "mitral-annulus",
+              "mitral-anterior-leaflet",
+              "mitral-posterior-leaflet"
+            ]
+          },
+          {
+            "id": "tricuspid",
+            "label": "Tricuspid valve",
+            "parts": [
+              "tricuspid-annulus",
+              "tricuspid-anterior-leaflet",
+              "tricuspid-posterior-leaflet",
+              "tricuspid-septal-leaflet"
+            ]
+          }
+        ],
+        "parts": {
+          "mitral-annulus": {
+            "label": "Mitral annulus",
+            "color": "#815b78",
+            "opacity": 1
+          },
+          "mitral-anterior-leaflet": {
+            "label": "Anterior mitral leaflet",
+            "color": "#83bed7",
+            "opacity": 1
+          },
+          "mitral-posterior-leaflet": {
+            "label": "Posterior mitral leaflet",
+            "color": "#d4ae77",
+            "opacity": 1
+          },
+          "tricuspid-annulus": {
+            "label": "Tricuspid annulus",
+            "color": "#815b78",
+            "opacity": 1
+          },
+          "tricuspid-anterior-leaflet": {
+            "label": "Anterior tricuspid leaflet",
+            "color": "#83bed7",
+            "opacity": 1
+          },
+          "tricuspid-posterior-leaflet": {
+            "label": "Posterior tricuspid leaflet",
+            "color": "#d4ae77",
+            "opacity": 1
+          },
+          "tricuspid-septal-leaflet": {
+            "label": "Septal tricuspid leaflet",
+            "color": "#79b396",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:mitral-annulus",
+          "description": "Mitral annulus",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-anterior-leaflet",
+          "description": "Anterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:mitral-posterior-leaflet",
+          "description": "Posterior mitral leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-annulus",
+          "description": "Tricuspid annulus",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-anterior-leaflet",
+          "description": "Anterior tricuspid leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-posterior-leaflet",
+          "description": "Posterior tricuspid leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        },
+        {
+          "id": "part:tricuspid-septal-leaflet",
+          "description": "Septal tricuspid leaflet",
+          "status": "provisional",
+          "subject": "cardiac-av-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-annulus",
+          "registration": "native",
+          "requirement": "part:mitral-annulus",
+          "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-anterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-anterior-leaflet",
+          "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "mitral-posterior-leaflet",
+          "registration": "native",
+          "requirement": "part:mitral-posterior-leaflet",
+          "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-annulus",
+          "registration": "native",
+          "requirement": "part:tricuspid-annulus",
+          "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-anterior-leaflet",
+          "registration": "native",
+          "requirement": "part:tricuspid-anterior-leaflet",
+          "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-posterior-leaflet",
+          "registration": "native",
+          "requirement": "part:tricuspid-posterior-leaflet",
+          "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:atrioventricular-leaflets",
+          "revision": "r01",
+          "export": "tricuspid-septal-leaflet",
+          "registration": "native",
+          "requirement": "part:tricuspid-septal-leaflet",
+          "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+          "record": "models/atrioventricular_leaflets/asset.record.json"
+        }
+      ]
+    }
+  ]
+}

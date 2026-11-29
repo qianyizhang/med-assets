@@ -112,6 +112,22 @@ async function checkWorker(project, origin, expected, candidate) {
   assertIdentity(Buffer.from(await loaded.arrayBuffer()), bound);
   assert.equal((await request('/ultrasound-player/unknown')).status, 404);
 
+  const exams = '/ultrasound-player/worked/tours/';
+  const examIndex = player[exams + 'index.html'];
+  const examBytes = await readFile(join(project, 'dist', exams, 'index.html'));
+  assertIdentity(examBytes, examIndex);
+  const requestExams = env => worker.fetch(new Request(origin + exams), env);
+  assert.equal((await requestExams({})).status, 503);
+  const loadedExams = await requestExams({ BUCKET: {
+    head: async key => {
+      assert.equal(key, 'assets/sha256/' + examIndex.sha256);
+      return { size: examIndex.bytes, customMetadata: { sha256: examIndex.sha256 } };
+    },
+    get: async () => ({ body: examBytes }),
+  } });
+  assert.equal(loadedExams.status, 200);
+  assertIdentity(Buffer.from(await loadedExams.arrayBuffer()), examIndex);
+
   const model = release.resources.find(file => file.url === address(candidateFile));
   const evidence = release.resources.find(file =>
     file.sha256 === '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281');

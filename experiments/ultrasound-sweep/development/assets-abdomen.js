@@ -75,8 +75,8 @@ const hydro = [
   ['lower-calyx', 'Lower calyx'],
 ].map(([part, label]) => rebuild(['required:right-hydronephrosis', 'Dilated right collecting system'], part, label,
   'The available right kidney and hilar meshes show static anatomy. There is no source mesh for this case’s collecting-system dilation.', [label]));
-const postvoidRenal = gap(renal, 'postvoid-collecting-system', 'Postvoid collecting-system state',
-  'The normal renal mesh supplies location only. It does not represent persistence of dilation after voiding.');
+const postvoidRenal = gap(renal, 'postvoid-collecting-system', 'Independently acquired postvoid collecting system',
+  'The worked visit reuses the authored pelvis and calyces to show persistent right-sided dilation after voiding. A separate acquired postvoid reference is unavailable.');
 const filling = gap(bladder, 'distended-bladder', 'Distended acquisition state',
   'The HRA pelvic-base asset shows static anatomy. It does not supply this case’s distended bladder or assessment of a distal lesion.',
   ['Bladder wall', 'Bladder lumen']);

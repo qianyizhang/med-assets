@@ -1,6 +1,6 @@
 # s1233 hepatic-vein confluence
 
-Trace the right hepatic vein to its own caval entry and follow the middle and left hepatic veins through their shared trunk into the upper inferior vena cava. The junction and peripheral branches represent one common anatomical variant documented by [Fang and colleagues in 200 three-dimensional CT studies](https://pubmed.ncbi.nlm.nih.gov/21976007/). This authored internal anatomy supports spatial orientation in the `abdomen-survey / abd-hepatic-vein-doppler` 3D companion. The worked scan and Doppler exercise have their own acquisition recipe. The model supplies no patient-specific venous segmentation, flow, lumen patency or calibre measurements.
+Trace the right hepatic vein to its own caval entry and follow the middle and left hepatic veins through their shared trunk into the upper inferior vena cava. The junction and peripheral branches represent one common anatomical variant documented by [Fang and colleagues in 200 three-dimensional CT studies](https://pubmed.ncbi.nlm.nih.gov/21976007/). The hepatic-vein Doppler chapter opens on the authored confluence. The `ivc-long` chapters in the abdominal survey and limited pancreatic visit open on the sagittal CT exterior. Switch to the authored junction to locate the entries at the upper end of the cava. The worked scan and Doppler exercise have their own acquisition recipe. The model supplies no patient-specific venous segmentation, flow, lumen patency or calibre measurements.
 
 ## Design and registration
 

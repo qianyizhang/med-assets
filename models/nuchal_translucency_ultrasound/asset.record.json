@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:nuchal-translucency",
+  "title": "Modeled posterior fetal neck fluid and amnion",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/nuchal_translucency_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
+      "title": "Governed 12-week fetal exterior",
+      "sourceType": "governed project-authored mesh",
+      "subject": "authored-pregnancy-12-weeks",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "title": "Governed 12-week amniotic cavity boundary",
+      "sourceType": "governed project-authored mesh",
+      "subject": "authored-pregnancy-12-weeks",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  ],
+  "parts": [
+    {
+      "partId": "fetal-profile",
+      "label": "Modeled fetal skin and profile",
+      "registration": "native"
+    },
+    {
+      "partId": "posterior-neck-fluid",
+      "label": "Authored posterior subcutaneous fluid",
+      "registration": "native"
+    },
+    {
+      "partId": "amnion-window",
+      "label": "Separate posterior amnion window",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "nuchal-translucency-teaching",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/nuchal_translucency_ultrasound/README.md"
+      },
+      "sourceIds": [
+        "anatomy:authored:pregnancy-first@r01:fetus",
+        "anatomy:authored:pregnancy-first@r01:amniotic-fluid"
+      ],
+      "partIds": [
+        "fetal-profile",
+        "posterior-neck-fluid",
+        "amnion-window"
+      ],
+      "exports": [
+        {
+          "id": "fetal-profile",
+          "path": "models/nuchal_translucency_ultrasound/exports/r01/fetal-profile.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetal-profile"
+          ],
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        {
+          "id": "posterior-neck-fluid",
+          "path": "models/nuchal_translucency_ultrasound/exports/r01/posterior-neck-fluid.mesh",
+          "format": "mesh",
+          "partIds": [
+            "posterior-neck-fluid"
+          ],
+          "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+          "bytes": 62240,
+          "triangles": 3456
+        },
+        {
+          "id": "amnion-window",
+          "path": "models/nuchal_translucency_ultrasound/exports/r01/amnion-window.mesh",
+          "format": "mesh",
+          "partIds": [
+            "amnion-window"
+          ],
+          "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+          "bytes": 62240,
+          "triangles": 3456
+        }
+      ],
+      "qualifications": [],
+      "recipeEvidence": {
+        "path": "models/nuchal_translucency_ultrasound/rebuild.py",
+        "sha256": "6bcf708e587a30baa6306c64e85df312a196486e4615e752d96b2fc1348fe4d2",
+        "bytes": 9512
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "witness-recipe",
+      "path": "models/nuchal_translucency_ultrasound/witness.py",
+      "sha256": "1bc305fd03d5d33e9e14516b670fdd5f7d847779bc6e93b67792a46066e1d6bc",
+      "bytes": 6243
+    },
+    {
+      "role": "lighting-and-rendering",
+      "path": "lib/med_assets/rendering.py",
+      "sha256": "8f40a09bed186c26d28582fec9ebe77d1f070c9faa8f686499a0655f1ca8ad6f",
+      "bytes": 5201
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/nuchal_translucency_ultrasound/exports/r01/fetal-profile.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032
+    },
+    {
+      "path": "models/nuchal_translucency_ultrasound/exports/r01/posterior-neck-fluid.mesh",
+      "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+      "bytes": 62240
+    },
+    {
+      "path": "models/nuchal_translucency_ultrasound/exports/r01/amnion-window.mesh",
+      "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+      "bytes": 62240
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Authored subcutaneous posterior neck fluid and a localized amnion display window on the modeled 12-week fetus.",
+    "The exact fetal exterior supplies the skin boundary. Amnion thickness and fluid shape are illustrative editorial choices.",
+    "The worked acquisition supplies the diagnostic plane and any measurement. No clinical caliper, diagnostic or risk claim attaches to this geometry."
+  ]
+}

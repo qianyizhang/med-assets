@@ -1,0 +1,274 @@
+{
+  "export": {
+    "bytes": 66296,
+    "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+    "triangles": 3680
+  },
+  "exports": {
+    "right-ovary": {
+      "bytes": 7412,
+      "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+      "triangles": 410
+    },
+    "right-uterine-tube": {
+      "bytes": 117008,
+      "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+      "triangles": 6500
+    },
+    "tubal-gestational-sac": {
+      "bytes": 66296,
+      "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+      "triangles": 3680
+    },
+    "yolk-sac": {
+      "bytes": 34328,
+      "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+      "triangles": 1904
+    }
+  },
+  "previousSweep": null,
+  "sources": {
+    "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference": {
+      "path": "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb",
+      "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+      "bytes": 681552
+    }
+  },
+  "geometry": {
+    "blender": "5.2.3 LTS Release Candidate",
+    "source": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+    "sourceSha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+    "sourceRasOriginMm": [
+      60.0,
+      -40.0,
+      64.0
+    ],
+    "movedAmpullaVertices": 2899,
+    "authoredSacCentreRasMm": [
+      9.441570477376274,
+      9.821559756044357,
+      -1.0
+    ],
+    "meshes": {
+      "right-ovary": {
+        "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+        "bytes": 7412,
+        "vertices": 207,
+        "triangles": 410,
+        "connectedComponents": 1,
+        "boundaryEdges": 0,
+        "crossingPairs": 0,
+        "interiorCrossings": 0,
+        "eulerCharacteristic": 2,
+        "minimumTriangleAreaMm2": 0.3018338978290558,
+        "boundsRasMm": [
+          [
+            4.40738582611084,
+            -10.816573143005371,
+            -15.091080665588379
+          ],
+          [
+            16.717071533203125,
+            -0.18905386328697205,
+            8.8958101272583
+          ]
+        ]
+      },
+      "right-uterine-tube": {
+        "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+        "bytes": 117008,
+        "vertices": 3250,
+        "triangles": 6500,
+        "connectedComponents": 1,
+        "boundaryEdges": 0,
+        "crossingPairs": 0,
+        "interiorCrossings": 0,
+        "eulerCharacteristic": 0,
+        "minimumTriangleAreaMm2": 0.018215304240584373,
+        "boundsRasMm": [
+          [
+            -20.678312301635742,
+            -11.969639778137207,
+            -24.107213973999023
+          ],
+          [
+            16.24039649963379,
+            16.703685760498047,
+            20.496267318725586
+          ]
+        ]
+      },
+      "tubal-gestational-sac": {
+        "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+        "bytes": 66296,
+        "vertices": 1844,
+        "triangles": 3680,
+        "connectedComponents": 2,
+        "boundaryEdges": 0,
+        "crossingPairs": 0,
+        "interiorCrossings": 0,
+        "eulerCharacteristic": 4,
+        "minimumTriangleAreaMm2": 0.003874386427924037,
+        "boundsRasMm": [
+          [
+            6.10596227645874,
+            5.953046798706055,
+            -5.550000190734863
+          ],
+          [
+            12.690240859985352,
+            12.258955955505371,
+            3.549999952316284
+          ]
+        ]
+      },
+      "yolk-sac": {
+        "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+        "bytes": 34328,
+        "vertices": 956,
+        "triangles": 1904,
+        "connectedComponents": 2,
+        "boundaryEdges": 0,
+        "crossingPairs": 0,
+        "interiorCrossings": 0,
+        "eulerCharacteristic": 4,
+        "minimumTriangleAreaMm2": 0.002757876180112362,
+        "boundsRasMm": [
+          [
+            8.09035873413086,
+            8.72898006439209,
+            -2.7100000381469727
+          ],
+          [
+            11.106135368347168,
+            11.306110382080078,
+            0.20999999344348907
+          ]
+        ]
+      }
+    },
+    "relationships": {
+      "gestationalSacToOvarySampledClearanceMm": 8.645181655883789,
+      "gestationalSacToTubeWallSampledClearanceMm": 0.22819389402866364,
+      "gestationalSacCentreRadialHitsMm": [
+        3.440885305404663,
+        3.8520922660827637,
+        3.8864076137542725,
+        3.2293927669525146
+      ],
+      "yolkSacToGestationalWallSampledClearanceMm": 0.4336913228034973,
+      "allPartCrossingPairs": 0
+    }
+  },
+  "matchingCleanReplays": {
+    "right-ovary": {
+      "replay-a": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+      "replay-b": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3"
+    },
+    "right-uterine-tube": {
+      "replay-a": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+      "replay-b": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f"
+    },
+    "tubal-gestational-sac": {
+      "replay-a": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+      "replay-b": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b"
+    },
+    "yolk-sac": {
+      "replay-a": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+      "replay-b": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b"
+    }
+  },
+  "witnesses": {
+    "adnexal-cutaway-lateral.webp": {
+      "capture": "adnexal-cutaway-lateral.png",
+      "captureSha256": "ba4e4a8d204a14d2420f56892efbcbf12cce9aa7dcbce7b33dc335af5205a110"
+    },
+    "native-clay-lateral.webp": {
+      "capture": "native-clay-lateral.png",
+      "captureSha256": "237989a7883e02646790845a292f9b512f52a2f8488bd1534513e6bab3fc5153"
+    },
+    "adapted-clay-lateral.webp": {
+      "capture": "adapted-clay-lateral.png",
+      "captureSha256": "2b3f33e247eff22332f0f176b71f801f54aff34c287ab3d9d258ad80e694c1c3"
+    },
+    "adapted-clay-oblique.webp": {
+      "capture": "adapted-clay-oblique.png",
+      "captureSha256": "181b881a691faca17d4a9c0c2e79be6eb29005f13ed3fec489b57bbb17026943"
+    },
+    "sac-section-transverse.webp": {
+      "capture": "sac-section-transverse.png",
+      "captureSha256": "2c3e8137536090540f9766f0fb27d923826bcbd91574e81398fcb9aa25c5af5c"
+    },
+    "live-right-adnexa.webp": {
+      "capture": "pregnancy-early-abnormal--right-adnexa.png",
+      "captureSha256": "2a2ec07f125b68532aece960952ff4e682204c77a56252714f29aff73364b815",
+      "chapterCaptures": {
+        "pregnancy-early-abnormal--right-adnexa.png": "2a2ec07f125b68532aece960952ff4e682204c77a56252714f29aff73364b815",
+        "pregnancy-early-abnormal--tubal-measure.png": "2a2ec07f125b68532aece960952ff4e682204c77a56252714f29aff73364b815"
+      }
+    },
+    "live-isolated-sacs.webp": {
+      "capture": "pregnancy-early-abnormal--right-adnexa--sacs.png",
+      "captureSha256": "3dd7cd0cedb1502793ca8a7a51e56bad94d92e8c1f92b2a22f71777a16977d15",
+      "chapterCaptures": {
+        "pregnancy-early-abnormal--right-adnexa--sacs.png": "3dd7cd0cedb1502793ca8a7a51e56bad94d92e8c1f92b2a22f71777a16977d15",
+        "pregnancy-early-abnormal--tubal-measure--sacs.png": "3dd7cd0cedb1502793ca8a7a51e56bad94d92e8c1f92b2a22f71777a16977d15"
+      }
+    }
+  },
+  "reviewScope": "Independent agent visual review of teaching orientation in the served chapter companion. Distances and topology describe the static model. The worked acquisition supplies the ultrasound measurement and clinical interpretation.",
+  "independentSpatialCheck": {
+    "method": "A ray through each of 48 evenly indexed vertices tests inside/outside parity against each packed target shell. Coincident triangle hits count once.",
+    "yolkSamplesInsideEachGestationalWall": [
+      48,
+      48
+    ],
+    "gestationalSamplesInsideOvary": 0,
+    "samplesPerTest": 48
+  },
+  "halfFaceTrial": {
+    "method": "Blender 5.2.3 collapse trial on each delivered packed mesh. Maximum sampled 3D surface change uses vertices and triangle centers in both directions. The per-chapter contour comparison uses the 1200 × 360 desktop view at the launch camera and a second angle. Values describe the teaching model.",
+    "parts": {
+      "right-ovary": {
+        "trialSha256": "3633463ab1b441914aee2c47881654a0df3ae09aa657ac38a2ea6c719ba3798e",
+        "trialBytes": 3704,
+        "trialTriangles": 204,
+        "sampledSurfaceChangeMm": 0.1287
+      },
+      "right-uterine-tube": {
+        "trialSha256": "9865f38a420f2487107c4d63c2d9e4fc12b0781dbe242329bc028351e72383da",
+        "trialBytes": 58508,
+        "trialTriangles": 3250,
+        "sampledSurfaceChangeMm": 0.0335
+      },
+      "tubal-gestational-sac": {
+        "trialSha256": "5466abbc06c7547e507e0d6276116f2f10141ad8d9efddd46fec408046f84ef6",
+        "trialBytes": 33176,
+        "trialTriangles": 1840,
+        "sampledSurfaceChangeMm": 0.015
+      },
+      "yolk-sac": {
+        "trialSha256": "74223781eb51103891e5e411f00e8b30e7724ce87b3c926cfe9a90d2b633dc44",
+        "trialBytes": 17192,
+        "trialTriangles": 952,
+        "sampledSurfaceChangeMm": 0.0115
+      }
+    },
+    "relationships": {
+      "gestationalSacToOvarySampledClearanceMm": 8.631092071533203,
+      "gestationalSacToTubeWallSampledClearanceMm": 0.21863308548927307,
+      "gestationalSacCentreRadialHitsMm": [
+        3.447781562805176,
+        3.8534457683563232,
+        3.8824398517608643,
+        3.2217726707458496
+      ],
+      "yolkSacToGestationalWallSampledClearanceMm": 0.431257963180542,
+      "allPartCrossingPairs": 0
+    }
+  },
+  "formReferences": [
+    "https://pubs.rsna.org/doi/full/10.1148/radiol.240122",
+    "models/ovaries/exports/hra-ovary-tubal-r01/README.md"
+  ]
+}

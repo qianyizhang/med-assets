@@ -1,0 +1,295 @@
+{
+  "export": {
+    "bytes": 47912,
+    "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+    "triangles": 2660
+  },
+  "previousSweep": null,
+  "source": {
+    "sourceId": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+    "path": "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb",
+    "bytes": 4864488,
+    "sha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f"
+  },
+  "parts": {
+    "mitral-annulus": {
+      "bytes": 46088,
+      "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "triangles": 2560
+    },
+    "tricuspid-annulus": {
+      "bytes": 46088,
+      "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+      "triangles": 2560
+    },
+    "mitral-anterior-leaflet": {
+      "bytes": 47912,
+      "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "triangles": 2660
+    },
+    "mitral-posterior-leaflet": {
+      "bytes": 47912,
+      "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "triangles": 2660
+    },
+    "tricuspid-anterior-leaflet": {
+      "bytes": 47912,
+      "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+      "triangles": 2660
+    },
+    "tricuspid-posterior-leaflet": {
+      "bytes": 47912,
+      "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+      "triangles": 2660
+    },
+    "tricuspid-septal-leaflet": {
+      "bytes": 47912,
+      "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+      "triangles": 2660
+    }
+  },
+  "replay": "Both fresh replays matched the seven registered mesh files and each other’s geometry report byte for byte.",
+  "geometryReportSha256": "9931c42b113349b4e75700b4c11f4b0be2af02b5b22ba992510c779c35c9c3c2",
+  "geometry": {
+    "sourceSha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+    "units": "mm",
+    "parts": {
+      "mitral-annulus": {
+        "vertices": 1280,
+        "triangles": 2560,
+        "connectedComponents": 1,
+        "euler": 0,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.13416261585865108,
+        "signedVolumeMm3": 241.46558770870834,
+        "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+        "bytes": 46088,
+        "maxSampledDonorDeviationMm": 0.06754648685455322,
+        "excludedCoincidentCapVertices": 2
+      },
+      "tricuspid-annulus": {
+        "vertices": 1280,
+        "triangles": 2560,
+        "connectedComponents": 1,
+        "euler": 0,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.143922275326721,
+        "signedVolumeMm3": 243.83510993819075,
+        "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+        "bytes": 46088,
+        "maxSampledDonorDeviationMm": 0.0632316842675209,
+        "excludedCoincidentCapVertices": 2
+      },
+      "mitral-anterior-leaflet": {
+        "vertices": 1332,
+        "triangles": 2660,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.015667623537065366,
+        "signedVolumeMm3": 51.69959550784912,
+        "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+        "bytes": 47912,
+        "maxSampledHingeClearanceMm": 0.1839761883020401
+      },
+      "mitral-posterior-leaflet": {
+        "vertices": 1332,
+        "triangles": 2660,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.009544785775254095,
+        "signedVolumeMm3": 50.43806230062038,
+        "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+        "bytes": 47912,
+        "maxSampledHingeClearanceMm": 0.1826372742652893
+      },
+      "tricuspid-anterior-leaflet": {
+        "vertices": 1332,
+        "triangles": 2660,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.015207094750053272,
+        "signedVolumeMm3": 47.35544767724915,
+        "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+        "bytes": 47912,
+        "maxSampledHingeClearanceMm": 0.18355479836463928
+      },
+      "tricuspid-posterior-leaflet": {
+        "vertices": 1332,
+        "triangles": 2660,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.011078099422996878,
+        "signedVolumeMm3": 29.605588041847188,
+        "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+        "bytes": 47912,
+        "maxSampledHingeClearanceMm": 0.1830887496471405
+      },
+      "tricuspid-septal-leaflet": {
+        "vertices": 1332,
+        "triangles": 2660,
+        "connectedComponents": 1,
+        "euler": 2,
+        "nonManifoldEdges": 0,
+        "nonAdjacentIntersections": 0,
+        "minimumFaceAreaMm2": 0.007922187136655804,
+        "signedVolumeMm3": 22.341052782886816,
+        "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+        "bytes": 47912,
+        "maxSampledHingeClearanceMm": 0.1824537217617035
+      }
+    },
+    "pairs": {
+      "mitral-annulus/tricuspid-annulus": 0,
+      "mitral-annulus/mitral-anterior-leaflet": 0,
+      "mitral-annulus/mitral-posterior-leaflet": 0,
+      "mitral-annulus/tricuspid-anterior-leaflet": 0,
+      "mitral-annulus/tricuspid-posterior-leaflet": 0,
+      "mitral-annulus/tricuspid-septal-leaflet": 0,
+      "tricuspid-annulus/mitral-anterior-leaflet": 0,
+      "tricuspid-annulus/mitral-posterior-leaflet": 0,
+      "tricuspid-annulus/tricuspid-anterior-leaflet": 0,
+      "tricuspid-annulus/tricuspid-posterior-leaflet": 0,
+      "tricuspid-annulus/tricuspid-septal-leaflet": 0,
+      "mitral-anterior-leaflet/mitral-posterior-leaflet": 0,
+      "mitral-anterior-leaflet/tricuspid-anterior-leaflet": 0,
+      "mitral-anterior-leaflet/tricuspid-posterior-leaflet": 0,
+      "mitral-anterior-leaflet/tricuspid-septal-leaflet": 0,
+      "mitral-posterior-leaflet/tricuspid-anterior-leaflet": 0,
+      "mitral-posterior-leaflet/tricuspid-posterior-leaflet": 0,
+      "mitral-posterior-leaflet/tricuspid-septal-leaflet": 0,
+      "tricuspid-anterior-leaflet/tricuspid-posterior-leaflet": 0,
+      "tricuspid-anterior-leaflet/tricuspid-septal-leaflet": 0,
+      "tricuspid-posterior-leaflet/tricuspid-septal-leaflet": 0
+    },
+    "sourceAorticAnnulusCenterMm": [
+      -8.0,
+      -4.25,
+      25.5
+    ]
+  },
+  "independentCheck": {
+    "method": "Read the packed vertices directly. Vertex means check the side of each attachment in the common RAS frame. Minimum Z checks the order of inferior reach in the static pose. These values describe the mesh in model millimetres.",
+    "parts": {
+      "mitral-annulus": {
+        "vertexMeanRASmm": [
+          -13.75,
+          -3.25,
+          16.75
+        ],
+        "minimumZmm": 13.675
+      },
+      "tricuspid-annulus": {
+        "vertexMeanRASmm": [
+          16.25,
+          -1.25,
+          19.75
+        ],
+        "minimumZmm": 16.675
+      },
+      "mitral-anterior-leaflet": {
+        "vertexMeanRASmm": [
+          -7.502,
+          -3.954,
+          11.282
+        ],
+        "minimumZmm": 3.491
+      },
+      "mitral-posterior-leaflet": {
+        "vertexMeanRASmm": [
+          -18.457,
+          -2.723,
+          15.2
+        ],
+        "minimumZmm": 11.659
+      },
+      "tricuspid-anterior-leaflet": {
+        "vertexMeanRASmm": [
+          20.601,
+          3.01,
+          15.011
+        ],
+        "minimumZmm": 7.951
+      },
+      "tricuspid-posterior-leaflet": {
+        "vertexMeanRASmm": [
+          18.311,
+          -7.557,
+          16.472
+        ],
+        "minimumZmm": 11.284
+      },
+      "tricuspid-septal-leaflet": {
+        "vertexMeanRASmm": [
+          8.353,
+          -0.658,
+          19.27
+        ],
+        "minimumZmm": 15.867
+      }
+    }
+  },
+  "halfFaceTrial": {
+    "method": "Blender 5.2.3 collapse trial on each delivered packed mesh. Maximum sampled 3D surface change uses vertices and triangle centers in both directions. The per-chapter contour comparison uses the 1200 × 360 desktop view at the launch camera and a second angle. Values describe the teaching model.",
+    "parts": {
+      "mitral-annulus": {
+        "trialSha256": "51f122b707eaba3fd4c3a3915cd87fc63a6803452b6ee918e3fbad3f235708ec",
+        "trialBytes": 23048,
+        "trialTriangles": 1280,
+        "sampledSurfaceChangeMm": 0.0253
+      },
+      "mitral-anterior-leaflet": {
+        "trialSha256": "618d490fc4e2fd8075268431f98e2fb17e4506806f21c705299e115ee6686fa8",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0032
+      },
+      "mitral-posterior-leaflet": {
+        "trialSha256": "566f6271de8d3cc707c30226239aeb0a50c2eb35702f4630a7444bfaed3e899c",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0029
+      },
+      "tricuspid-annulus": {
+        "trialSha256": "6e68e8f9ae56d797f6abced72663802a9ef7eecae889b9592e842895dc66ba4e",
+        "trialBytes": 23048,
+        "trialTriangles": 1280,
+        "sampledSurfaceChangeMm": 0.0247
+      },
+      "tricuspid-anterior-leaflet": {
+        "trialSha256": "43547a39db6bf8845354e6677f87269fd970c497fd7c9f79c7af8dc7fa9ac0da",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0028
+      },
+      "tricuspid-posterior-leaflet": {
+        "trialSha256": "7f01131ce3719c13083b2b44f889bb646a4aaee904b3cc09b8259db02c4eddde",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0022
+      },
+      "tricuspid-septal-leaflet": {
+        "trialSha256": "0b11b550856779d66e4bef40caf6e56241217663d5e3cf3a31255fbb4118ce36",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0021
+      }
+    },
+    "relationships": {
+      "crossingMeshPairs": 0
+    }
+  },
+  "formReferences": [
+    "https://www.vhlab.umn.edu/atlas/anatomy-tutorial/cardiac-valve-nomenclature.shtml",
+    "heart/Cardiac_Atlas/asset.record.json"
+  ]
+}

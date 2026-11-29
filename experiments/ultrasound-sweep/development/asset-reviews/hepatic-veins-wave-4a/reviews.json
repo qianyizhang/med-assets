@@ -12,7 +12,7 @@
       "meshSha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
       "chapterSha256": "7709bcf71faf1c3acfe94ab03260f497bb905ad660c5dbce0069d8174de0e30a",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Trace the right hepatic vein separately and the middle and left veins through their common trunk to the upper IVC.",
       "note": "The intrahepatic branches and ostia are authored in the s1233 liver and IVC frame. The local cuff has two intentional caps and bridges a source seam of up to 2.58 mm. Doppler flow, calibre and patient-specific branching are outside scope.",
@@ -20,13 +20,13 @@
         "fidelity": 3,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The right trunk joins the cuff separately. Middle and left share a short trunk. The containment test found outlying surface samples only at the modeled ostial transitions.",
-        "form": "Continuous taper leads into blended branch junctions. The short cuff has a blunt flat end and a slightly uneven external contour carried from the CT sections.",
+        "form": "Oblique and superior clay views resolve the taper into the short shared trunk. Okaniwa’s subcostal panel shows branches widening toward their confluence. That plane leaves the full cuff and three-dimensional branch finish unresolved.",
         "readability": "The oblique Chrome view separates the three main courses. The superior clay view resolves the common trunk, and the CT-only state locates the full caval axis.",
-        "economy": "One 7,400-triangle connected mesh carries all three trunks, secondary tips and the local cuff through one selectable part. The thin tips remain visible in both clay views."
+        "economy": "A 3,700-triangle trial saved 66,600 packed bytes from the 7,400-triangle export. The largest silhouette displacement across the saved views was 1.12 px at the edge of a peripheral fork. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -62,6 +62,118 @@
           "href": "asset-reviews/hepatic-veins-wave-4a/measurements.json"
         }
       ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-survey",
+      "chapter": "ivc-long",
+      "part": "hepatic-veins-caval-junction",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-hepatic-veins@r01:hepatic-veins-caval-junction",
+      "meshSha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "chapterSha256": "bed4e2dacc53fec98e6867acf6e56c4b534961b1e097853ec53ad8de14e8e532",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the caval exterior beside the liver, then switch to the authored junction to locate the hepatic venous entries.",
+      "note": "The starting CT mode shows only the registered exteriors. The second state illustrates a venous variant. Lumen appearance and patency belong to the worked examination.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The right trunk joins the cuff separately. Middle and left share a short trunk. The containment test found outlying surface samples only at the modeled ostial transitions.",
+        "form": "Oblique and superior clay views resolve the taper into the short shared trunk. Okaniwa’s subcostal panel shows branches widening toward their confluence. That plane leaves the full cuff and three-dimensional branch finish unresolved.",
+        "readability": "The CT view establishes the caval axis. In the authored state, the short cuff occupies its upper end. The branches overlap laterally; the superior clay view separates the common trunk from the right entry.",
+        "economy": "The 3,700-triangle trial saved 66,600 packed bytes. Across the two views, the largest silhouette shift was 1.8 px in sagittal view at the tip of the outward peripheral branch on the right of the image."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "CT caval exterior and liver in right lateral view",
+        "candidate": "asset-reviews/hepatic-veins-wave-4a/live-abdomen-survey--ivc-long.webp",
+        "candidateLabel": "The CT exterior places the long axis of the cava against the posterior liver. The junction is available in the authored state.",
+        "views": [
+          {
+            "label": "Authored hepatic confluence at the upper end of the cava",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/live-abdomen-survey--ivc-long--venous-junction.webp",
+            "candidateLabel": "Two trunks reach the cuff. The sagittal projection overlaps branch points. The superior clay comparison separates the entries."
+          },
+          {
+            "label": "Hepatic veins and local caval cuff, oblique clay view",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/clay-oblique.webp",
+            "candidateLabel": "Three major tapering routes approach the cuff. The short superior flat face is a teaching cut."
+          },
+          {
+            "label": "Hepatic venous confluence from above",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/clay-superior.webp",
+            "candidateLabel": "The superior view separates branch origins that overlap in the oblique view."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/hepatic-veins-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-limited-pancreas",
+      "chapter": "ivc-long",
+      "part": "hepatic-veins-caval-junction",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-hepatic-veins@r01:hepatic-veins-caval-junction",
+      "meshSha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "chapterSha256": "8cd7e8250931a2f240546c33cf31e5179498fb211b4596dbe794d3129210f642",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the caval exterior beside the liver, then switch to the authored junction to locate the hepatic venous entries.",
+      "note": "The starting CT mode shows only the registered exteriors. The second state illustrates a venous variant. Lumen appearance and patency belong to the worked examination.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The right trunk joins the cuff separately. Middle and left share a short trunk. The containment test found outlying surface samples only at the modeled ostial transitions.",
+        "form": "Oblique and superior clay views resolve the taper into the short shared trunk. Okaniwa’s subcostal panel shows branches widening toward their confluence. That plane leaves the full cuff and three-dimensional branch finish unresolved.",
+        "readability": "The CT view establishes the caval axis. In the authored state, the short cuff occupies its upper end. The branches overlap laterally; the superior clay view separates the common trunk from the right entry.",
+        "economy": "The 3,700-triangle trial saved 66,600 packed bytes. Across the two views, the largest silhouette shift was 1.8 px in sagittal view at the tip of the outward peripheral branch on the right of the image."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "CT caval exterior and liver in right lateral view",
+        "candidate": "asset-reviews/hepatic-veins-wave-4a/live-abdomen-limited-pancreas--ivc-long.webp",
+        "candidateLabel": "The CT exterior places the long axis of the cava against the posterior liver. The junction is available in the authored state.",
+        "views": [
+          {
+            "label": "Authored hepatic confluence at the upper end of the cava",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/live-abdomen-limited-pancreas--ivc-long--venous-junction.webp",
+            "candidateLabel": "Two trunks reach the cuff. The sagittal projection overlaps branch points. The superior clay comparison separates the entries."
+          },
+          {
+            "label": "Hepatic veins and local caval cuff, oblique clay view",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/clay-oblique.webp",
+            "candidateLabel": "Three major tapering routes approach the cuff. The short superior flat face is a teaching cut."
+          },
+          {
+            "label": "Hepatic venous confluence from above",
+            "candidate": "asset-reviews/hepatic-veins-wave-4a/clay-superior.webp",
+            "candidateLabel": "The superior view separates branch origins that overlap in the oblique view."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/hepatic-veins-wave-4a/measurements.json"
+        }
+      ]
     }
   ],
   "evidenceSha256": {
@@ -69,7 +181,11 @@
     "live-abd-hepatic-vein-doppler.webp": "cff584225a7126c101f9cc37b47c1c6c7fa4d07c12888d8ebc20382b95c2f6e8",
     "clay-oblique.webp": "fe04a614983c288db693ff78776345adea719c6b6d2d4680d4f1d2d13f81cdb9",
     "clay-superior.webp": "ed0ce5651338299bc936c7b5b6fbf8421d47a7198c621d2505b6c2010993ad41",
-    "cutaway-oblique.webp": "96b1782d33831abd2ad385c4377c3b953e7a4c7af98f548cc12422852103cd8e"
+    "cutaway-oblique.webp": "96b1782d33831abd2ad385c4377c3b953e7a4c7af98f548cc12422852103cd8e",
+    "live-abdomen-survey--ivc-long.webp": "d8bbc87782d5926fd10e3095edf02190049b1a081e38eb3ab032fa1006872fd0",
+    "live-abdomen-survey--ivc-long--venous-junction.webp": "1ee01bd4da1b303ca3fd2f6c3dab4948b809530414c3368c95bb0b64f326b0ed",
+    "live-abdomen-limited-pancreas--ivc-long.webp": "154728bce51cde97e7c5e297317228cf95663ea06688121a44a665d61d72c24e",
+    "live-abdomen-limited-pancreas--ivc-long--venous-junction.webp": "bc579c7ba18ac817a62cbcb932d46d8eaf833495698a0194ff95d4e0df97ad1e"
   },
-  "measurementsSha256": "03f265e53461b9bce27096ff37b1e00fb83c9b3180149331951750a1919b3ace"
+  "measurementsSha256": "0eae6729c35bbe92aadc757b889e9e52620a71d636b7a1d278becbc9960eccbf"
 }

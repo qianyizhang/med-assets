@@ -8,7 +8,7 @@ const assets = import.meta.glob('./ultrasound-progress/*/*.{mesh,webp}', {
   eager: true, import: 'default', query: '?url',
 });
 const cards = new Map(index.cards.map(slug => [slug, records[`./ultrasound-progress/${slug}/record.json`]]));
-const assetUrl = (slug, name) => assets[`./ultrasound-progress/${slug}/${name}`];
+export const progressMediaUrl = (slug, name) => assets[`./ultrasound-progress/${slug}/${name}`];
 const number = new Intl.NumberFormat('en-US');
 const axes = {
   fidelity: 'Fidelity',
@@ -38,7 +38,7 @@ function CampaignProgress({ campaign }) {
 function ProgressFigure({ slug, figure }) {
   return (
     <figure>
-      <img src={assetUrl(slug, figure.file)} width={figure.width} height={figure.height} loading="lazy" alt={figure.alt} />
+      <img src={progressMediaUrl(slug, figure.file)} width={figure.width} height={figure.height} loading="lazy" alt={figure.alt} />
       <figcaption>{figure.caption}</figcaption>
     </figure>
   );
@@ -97,7 +97,7 @@ function ProgressRevision({ slug, record }) {
           <dt>SHA-256</dt><dd><code className="ga-progress-hash">{record.export.sha256}</code></dd>
         </dl>
         <div className="ga-related">
-          <a href={assetUrl(slug, record.mesh)} download={`${slug}.mesh`}>Download the exact packed mesh</a>
+          <a href={progressMediaUrl(slug, record.mesh)} download={`${slug}.mesh`}>Download the exact packed mesh</a>
           {record.sourceUrl ? <a href={record.sourceUrl}>{record.sourceLabel}</a> : <span>{record.sourceLabel}</span>}
         </div>
         {(record.companionMeshes ?? []).map(part => (
@@ -107,7 +107,7 @@ function ProgressRevision({ slug, record }) {
               <dt>Export</dt><dd>{number.format(part.export.triangles)} triangles · {number.format(part.export.bytes)} bytes</dd>
               <dt>SHA-256</dt><dd><code className="ga-progress-hash">{part.export.sha256}</code></dd>
             </dl>
-            <a href={assetUrl(slug, part.mesh)} download={part.mesh}>Download {part.mesh}</a>
+            <a href={progressMediaUrl(slug, part.mesh)} download={part.mesh}>Download {part.mesh}</a>
           </div>
         ))}
       </section>

@@ -76,7 +76,8 @@ def write_asset_inventory(destination, grouped, families, evidence, tours):
             chapters = [{k: chapter[k] for k in ('id', 'title', 'evidenceFrame', 'sourceSweep', 'exemplar', 'pathology')
                          if k in chapter} for chapter in evidence[key]]
             records.append(dict(id=key, family=family, owner=families[family][1], title=case['title'],
-                                url=f'tours/{family}/{key}.html', chapters=chapters, record=case))
+                                familyTitle=families[family][0], url=f'tours/{family}/{key}.html',
+                                chapters=chapters, record=case))
     reviews = []
     source = HERE / 'development/asset-reviews'
     for path in sorted(source.glob('*/reviews.json')):

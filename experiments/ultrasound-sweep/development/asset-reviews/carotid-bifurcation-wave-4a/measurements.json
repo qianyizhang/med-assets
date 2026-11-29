@@ -260,5 +260,47 @@
       395.589,
       405.64
     ]
+  },
+  "formComparison": {
+    "references": [
+      {
+        "path": "experiments/ultrasound-sweep/cases/acquired/carotid-plaque-and-doppler.png",
+        "sha256": "f27b8feb891bf82e6ee02a30a0244fb44457267453ed920e270cbe0e947fe006"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/carotid-survey/media/carotid-bifurcation.webp",
+        "sha256": "4d9a5c4fa4f01fe1897ecdea1534fcffec84a7f5e8d709ce1d0618f914eae2da"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/carotid-survey/review/source-vs-stitch.webp",
+        "sha256": "b54bd67f5e5452e5ec5f3b40b3424b5629bb0a8a98257e4b2451c921d2fd9fb5"
+      }
+    ],
+    "reviewedViews": [
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/matched-clay.webp",
+        "sha256": "1ad70815633a8b41a93d2d72ebad67a1740ef17dd89b35cc3fc2e24febcdbc60"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/cutaway.webp",
+        "sha256": "912f6497cb6b82676fc76e573e1217665a58ebbf20bd44ef74853fb49fa8e808"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/sections.webp",
+        "sha256": "e9b04b1eadf80e16a5e17c7e0b087095e18ee5c4d3a50d789738b751ea8b1646"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/carotid-normal--right-bifurcation-gray.webp",
+        "sha256": "cb7bb0bbb8d89e312100bc8e5372f17f17c0a9aafb2b3fac0e9daa2a9ad089cb"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/carotid-plaque--right-bifurcation-gray.webp",
+        "sha256": "aa72f279e0fceff3f56c30f7a47fb8fb4fc64faa8795e3c5b664c4a0a7288089"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/carotid-bifurcation-wave-4a/carotid-plaque--right-ica-gray.webp",
+        "sha256": "aa72f279e0fceff3f56c30f7a47fb8fb4fc64faa8795e3c5b664c4a0a7288089"
+      }
+    ]
   }
 }

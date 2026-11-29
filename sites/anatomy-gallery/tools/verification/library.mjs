@@ -85,9 +85,15 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   const tracked = baselineGeometry();
   const { records, indexed, counts } = indexedRoutes(tracked, rows);
   let page = await browser.newPage();
+  let visits = 0;
+  async function startBrowserBatch() {
+    // Release decoded images and WebGL contexts as the route inventory grows.
+    if (++visits % 24 !== 0) return;
+    await page.context().close();
+    page = await browser.newPage();
+  }
   const go = (route) => page.goto(base + '/#/' + route);
   const heading = (name) => page.getByRole('heading', { name, level: 1, exact: true });
-  const searchBox = page.getByRole('searchbox', { name: 'Search assets' });
   const links = page.locator('.ga-asset');
 
   await go('library?layout=tree');
@@ -96,6 +102,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   assert.deepEqual(visibleRoutes.sort(), rows.map((row) => row.path).sort());
 
   for (const row of rows) {
+    await startBrowserBatch();
     await go(row.path);
     const title = row.history.find((record) => record.library === row.path)?.title
       ?? (row.id === 's1233-adrenal' ? 'Adrenal glands' : row.label);
@@ -106,6 +113,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   }
 
   for (const [route, record] of records) {
+    await startBrowserBatch();
     await go(route);
     const first = record.exports[0];
     if (record.title) await heading(record.title).waitFor();
@@ -129,6 +137,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   }
 
   for (const expected of tracked.filter((file) => !file.disposition)) {
+    await startBrowserBatch();
     await go('library?q=' + encodeURIComponent(expected.path));
     await page.waitForFunction((needle) => document.querySelector('input[type=search]')?.value === needle, expected.path);
     const match = page.locator('.ga-asset[href="#/' + indexed.get(expected.path).route + '"]');
@@ -136,6 +145,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   }
   console.log('Checked Library revision history, export ownership and exact-file discovery');
 
+  const searchBox = page.getByRole('searchbox', { name: 'Search assets' });
   async function search(query, expectedRoute) {
     await go('library');
     await searchBox.fill(query);
@@ -215,17 +225,25 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   const ratedRows = rows.filter((row) => row.ratingLabel !== 'Unrated');
   const totals = ratedRows.map(({ score }) => score).filter((score) => score !== null).sort((a, b) => a - b);
   const partialCount = ratedRows.length - totals.length;
+  const ratedLabels = Object.fromEntries(ratedRows.map((row) => [row.path, row.ratingLabel]));
+  const assertRatings = async (scores) => {
+    const ratings = await page.locator('.ga-asset').evaluateAll((cards) =>
+      cards.map((card) => [card.hash.slice(2), card.querySelector('.ga-rating').textContent]));
+    assert.equal(ratings.length, ratedRows.length);
+    assert.deepEqual(Object.fromEntries(ratings), ratedLabels);
+    assert.deepEqual(ratings.map(([, label]) => label.split(' · ')[0]), [
+      ...scores.map((score) => score + '/16'), ...Array(partialCount).fill('Partially rated'),
+    ]);
+  };
   await go('library?rating=rated&sort=rating-low');
   await page.getByText(ratedRows.length + ' entries', { exact: true }).waitFor();
   await showAll();
-  assert.deepEqual(await page.locator('.ga-asset .ga-rating').allTextContents(), [
-    ...totals.map((score) => score + '/16'), ...Array(partialCount).fill('Partially rated'),
-  ]);
+  await assertRatings(totals);
   await page.getByLabel('Sort', { exact: true }).selectOption('rating-high');
-  await page.waitForFunction((value) => document.querySelector('.ga-asset .ga-rating')?.textContent === value,
+  await page.waitForFunction((value) => document.querySelector('.ga-asset .ga-rating')?.textContent.split(' · ')[0] === value,
     totals.at(-1) + '/16');
   await showAll();
-  assert.equal(await page.getByText('Partially rated', { exact: true }).count(), partialCount);
+  await assertRatings(totals.toReversed());
 
   const assessments = [...review.assessments, ...(review.campaign ?? [])];
   for (const [index, assessment] of assessments.entries()) {
@@ -366,6 +384,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     }
   }
   for (const filePath of samples) {
+    await startBrowserBatch();
     const { file, route } = indexed.get(filePath);
     await go(route);
     const href = assetUrl(file);

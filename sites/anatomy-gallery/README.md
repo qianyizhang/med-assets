@@ -21,6 +21,8 @@ Open **Use Cases → Ultrasound Anatomy** and choose a named view. The candidate
 
 The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the offline player. Serve the built `dist/ultrasound-player/` alongside the Gallery entry. The [discovery work item](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and holds.
 
+Open **Worked exams** in the same collection to browse the 32 visits by exam family. Each tour has named chapters and links to the worked findings and report. The [worked-exam package](../../experiments/ultrasound-sweep/gallery-worked/README.md) adds playback under `/ultrasound-player/worked/` to the same digest-bound Worker manifest. The local candidate serves both players with the study server stopped. Restricted acquired comparisons appear as citations.
+
 ### Ultrasound Development
 
 **Use Cases → Ultrasound Anatomy → Development** shows independent reviews of sweep refinements and worked-chapter anatomy companions, including held trials. Open a card for its views, review and exact mesh downloads. The chapter counter counts distinct worked chapters with native runtime pins against the 410 audited chapters. Several chapters can use one asset. Savings count each selected previous/current sweep export pair once. The cards work with the study server stopped. [Wave 2B ports and chapter decisions](../../records/campaigns/ultrasound-refinement/wave-2b/README.md) · [Pancreas 3D orientation and held scan-section claim](../../records/campaigns/ultrasound-refinement/wave-2a/pancreas/orientation-r02/README.md)
@@ -79,7 +81,7 @@ the pinned framework backup ZIP against their checked-in identities.
 
 ## Restore and build locally
 
-Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. For the candidate, restore the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) from R2 Object Library. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
+Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. For the candidate, restore the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs) from R2 Object Library. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
 python3.12 sites/anatomy-gallery/tools/bootstrap.py --selection candidate \
