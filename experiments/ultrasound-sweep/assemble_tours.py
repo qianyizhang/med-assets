@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import zipfile
 
+from med_assets.ultrasound_publication import gallery_reference
 import numpy as np
 from gallery_reference_sources import mammary_reference, write_gallery_donors
 import build_abdomen
@@ -334,7 +335,7 @@ def configured_tours(output, refs, files, landmark_refs, tracks):
     return tours
 
 
-def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None):
+def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None, *, gallery_worked=False):
     if survey is not None:
         study = destination / STUDY
         study.mkdir(exist_ok=True)
@@ -343,6 +344,12 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
         (study / 'protocol.json').write_text(json.dumps(protocol, indent=2) + '\n')
     for name in ('index.html', 'study.css', 'study.js', 'study-picker.js', 'scene.js', 'case-scene.js', 'probe-steering.js'):
         shutil.copyfile(HERE / name, destination / name)
+    if gallery_worked:
+        index = destination / 'index.html'
+        index.write_text(index.read_text().replace(
+            'href="development/index.html">Development reviews',
+            'href="/#/use-cases/ultrasound">Gallery Ultrasound Anatomy',
+        ))
     for folder, names in (
         ('development', ('index.html', 'review.css', 'review.js', 'comparison.js', 'assets.html', 'assets.css',
                          'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
@@ -356,7 +363,7 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
     shutil.copytree(HERE / 'development/illustrations', destination / 'development/illustrations',
                     ignore=shutil.ignore_patterns('*.md'))
     write_gallery_donors(destination)
-    copy_cardiac_study(HERE / 'cardiac', destination)
+    copy_cardiac_study(HERE / 'cardiac', destination, gallery_worked=gallery_worked)
     for tour in tours:
         worked = tour.pop('workedSceneAssets', {})
         if worked:
@@ -369,20 +376,14 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
                 target.write_bytes(raw)
                 entries[part] = {'path': relative.as_posix(), 'sha256': sha256(raw)}
             tour['workedSceneMeshes'] = entries
-    write_case_library(destination, tours, refs, aaa_acquisitions=aaa_acquisitions)
+    write_case_library(destination, tours, refs, aaa_acquisitions=aaa_acquisitions, gallery_worked=gallery_worked)
     for name, variable, content in [('references.js', 'abdomenReferences', refs), ('abdomen-tours.js', 'abdomenTours', tours)]:
         (destination / name).write_text(f'const {variable} = ' + json.dumps(content, ensure_ascii=False, indent=2) + ';\n')
 
 
-def copy_cardiac_study(source, destination):
-    reference = json.loads((source / 'acquisition.json').read_text())
-    if sha256((source / reference['file']).read_bytes()) != reference['sha256']:
-        raise ValueError('Unexpected acquired cardiac cine identity')
-    records = json.loads((source / 'reference/sources.json').read_text())
+def copy_cardiac_study(source, destination, *, gallery_worked=False):
     geometry = json.loads((source / 'torso/geometry.json').read_text())
-    runtime = ['index.html', 'echo.css', 'echo.js', 'reading.js', 'references.js', 'acquisition.json',
-               'CC-BY-SA-3.0.txt', reference['file'], 'reference/sources.json', 'reference/CC-BY-NC-ND-4.0.txt',
-               'torso/registration.js', 'torso/torso-view.js', 'measure/measure.css']
+    runtime = ['torso/registration.js', 'torso/torso-view.js']
     runtime.extend(f'heart-{module}.js' for module in (
         'echo', 'geometry', 'poses', 'scene', 'slice', 'vessels', 'view'))
     runtime.extend(f'measure/{module}.js' for module in (
@@ -392,33 +393,42 @@ def copy_cardiac_study(source, destination):
         if sha256((source / name).read_bytes()) != geometry[key]['sha256']:
             raise ValueError(f'Unexpected cardiac torso geometry: {key}')
         runtime.append(name)
-    for view, cine in records['cine'].items():
-        if not re.fullmatch(r'[a-z0-9-]+\.(?:webp|webm)', cine['file']):
-            raise ValueError(f'Invalid cardiac reference path: {view}')
-        name = 'reference/' + cine['file']
-        if sha256((source / name).read_bytes()) != cine['sha256']:
-            raise ValueError(f'Unexpected acquired cardiac cine identity: {view}')
-        runtime.append(name)
-    archive = source / 'reference/bse-table1.zip'
-    if sha256(archive.read_bytes()) != records['bse']['sha256']:
-        raise ValueError('Unexpected published echo panel archive')
-    numbers = sorted(panel['number'] for items in records['panels'].values() for panel in items)
-    if numbers != list(range(1, 89)):
-        raise ValueError('Incomplete published echo panel inventory')
+    if not gallery_worked:
+        reference = json.loads((source / 'acquisition.json').read_text())
+        if sha256((source / reference['file']).read_bytes()) != reference['sha256']:
+            raise ValueError('Unexpected acquired cardiac cine identity')
+        records = json.loads((source / 'reference/sources.json').read_text())
+        runtime.extend(['index.html', 'echo.css', 'echo.js', 'reading.js', 'references.js', 'acquisition.json',
+                        'CC-BY-SA-3.0.txt', reference['file'], 'reference/sources.json', 'reference/CC-BY-NC-ND-4.0.txt',
+                        'measure/measure.css'])
+        for view, cine in records['cine'].items():
+            if not re.fullmatch(r'[a-z0-9-]+\.(?:webp|webm)', cine['file']):
+                raise ValueError(f'Invalid cardiac reference path: {view}')
+            name = 'reference/' + cine['file']
+            if sha256((source / name).read_bytes()) != cine['sha256']:
+                raise ValueError(f'Unexpected acquired cardiac cine identity: {view}')
+            runtime.append(name)
+        archive = source / 'reference/bse-table1.zip'
+        if sha256(archive.read_bytes()) != records['bse']['sha256']:
+            raise ValueError('Unexpected published echo panel archive')
+        numbers = sorted(panel['number'] for items in records['panels'].values() for panel in items)
+        if numbers != list(range(1, 89)):
+            raise ValueError('Incomplete published echo panel inventory')
     target = destination / 'cardiac'
     for name in runtime:
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, dest)
-    images = target / 'reference/bse'
-    images.mkdir(exist_ok=True)
-    with zipfile.ZipFile(archive) as z:
-        for number in numbers:
-            name = f'ERP-20-0026inf{number}.jpg'
-            (images / name).write_bytes(z.read(name))
+    if not gallery_worked:
+        images = target / 'reference/bse'
+        images.mkdir(exist_ok=True)
+        with zipfile.ZipFile(archive) as z:
+            for number in numbers:
+                name = f'ERP-20-0026inf{number}.jpg'
+                (images / name).write_bytes(z.read(name))
 
 
-def assemble(output, delivery=None, *, aaa_acquisitions=None):
+def assemble(output, delivery=None, *, aaa_acquisitions=None, gallery_worked=False):
     if aaa_acquisitions is None and (output / 'aaa-acquisitions').exists():
         aaa_acquisitions = output / 'aaa-acquisitions'
     if aaa_acquisitions is not None and not (aaa_acquisitions / 'verification.json').is_file():
@@ -449,7 +459,15 @@ def assemble(output, delivery=None, *, aaa_acquisitions=None):
     for path in read_vendor(output / 'vendor'):
         files[path] = output / path
     tours = configured_tours(output, refs, files, landmarks, tracks)
-    survey = survey_files(output, refs, files)
+    if gallery_worked:
+        if delivery is None or aaa_acquisitions is None or len(tours) != 28:
+            raise ValueError('Gallery worked exams require fresh delivery, all 28 sweeps and registered AAA playback.')
+        gallery_refs = {key: gallery_reference(row) for key, row in refs.items()}
+        for key, row in gallery_refs.items():
+            if 'path' not in row:
+                files.pop(refs[key]['path'])
+        refs = gallery_refs
+    survey = None if gallery_worked else survey_files(output, refs, files)
     if survey is not None:
         for tour in tours:
             if tour['id'] in ('carotid-right', 'carotid-left'):
@@ -470,7 +488,7 @@ def assemble(output, delivery=None, *, aaa_acquisitions=None):
                 dest = stage / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, dest)
-            write_catalogue(stage, refs, tours, survey, aaa_acquisitions)
+            write_catalogue(stage, refs, tours, survey, aaa_acquisitions, gallery_worked=gallery_worked)
             stage.rename(delivery)
     print(f'Assembled {len(tours)} sweeps with {len(refs)} reference bindings.')
 
@@ -480,5 +498,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path, help='Staging tree with generated sweeps and prepared gallbladder scene')
     parser.add_argument('--delivery', type=Path, help='Write a fresh serving tree without duplicate mesh files')
     parser.add_argument('--aaa-acquisitions', type=Path, help='Prepared AAA acquisition bundle; defaults to STAGING/aaa-acquisitions when present')
+    parser.add_argument('--gallery-worked', action='store_true', help='Build worked-exam playback for Gallery with source-only restricted media')
     args = parser.parse_args()
-    assemble(args.output, args.delivery, aaa_acquisitions=args.aaa_acquisitions)
+    assemble(args.output, args.delivery, aaa_acquisitions=args.aaa_acquisitions, gallery_worked=args.gallery_worked)

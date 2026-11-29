@@ -7,6 +7,8 @@ import re
 import shutil
 from urllib.parse import urlsplit
 
+from med_assets.ultrasound_publication import gallery_reference
+
 from asset_qualification import write_asset_inventory
 from exam_tours import evidence_index, evidence_url, tour_path, write_exam_tours
 from survey_exemplars import configure as configure_survey_exemplars
@@ -26,8 +28,6 @@ FAMILIES = {
     'echo': ('Adult transthoracic echo', 'echo', None),
 }
 KINDS = {'normal': 'Normal', 'abnormal': 'Finding', 'limited': 'Limited study'}
-
-
 def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
@@ -108,6 +108,12 @@ def finding_comparisons(root, grouped):
 def acquired_comparison(ref, description, anchor=None):
     if not ref:
         return ''
+    if 'path' not in ref:
+        fragment = f' id="{anchor}"' if anchor else ''
+        return (f'<section class="comparison"{fragment}><h3>{escape(ref["title"])}</h3>'
+                f'<p>{escape(description)} Source only.</p>'
+                f'<p>{link(ref["url"], ref["credit"])} · {link(ref["licenseUrl"], ref["license"])}</p>'
+                f'{paragraph(ref["note"])}</section>')
     src = '../' + escape(ref['path'])
     preview = '../' + escape(ref.get('poster') or ref['path'])
     action = link('../' + ref['path'], 'Play the original clip') if ref.get('poster') else ''
@@ -182,7 +188,7 @@ def family_section(family, records, *, tours=False):
     return f'<section class="family" id="{family}"><h2>{escape(FAMILIES[family][0])}</h2><ul>{"".join(rows)}</ul></section>'
 
 
-def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=None):
+def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=None, gallery_worked=False):
     grouped = load_cases(root)
     findings = finding_comparisons(root, grouped)
     evidence = evidence_index(root, grouped, FAMILIES)
@@ -195,6 +201,8 @@ def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=
     target = destination / 'cases'
     target.mkdir(exist_ok=True)
     shutil.copyfile(root / 'cases.css', target / 'cases.css')
+    if gallery_worked:
+        findings = {key: gallery_reference(row) for key, row in findings.items()}
     for row in findings.values():
         for field in ('path', 'poster'):
             if not row.get(field):
@@ -209,9 +217,11 @@ def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=
     for panels in echo_refs['panels'].values():
         for panel in panels:
             number = panel['number']
-            refs[f'bse-{number}'] = {**echo_refs['bse'], 'title': panel['label'],
+            comparison = {**echo_refs['bse'], 'title': panel['label'],
                 'path': f'cardiac/reference/bse/ERP-20-0026inf{number}.jpg',
-                'note': 'Original published panel, reproduced unchanged from Table 1.'}
+                'note': ('Source panel from the published Table 1.' if gallery_worked else
+                         'Original published panel, reproduced unchanged from Table 1.')}
+            refs[f'bse-{number}'] = gallery_reference(comparison) if gallery_worked else comparison
     available = {tour['id'] for tour in tours}
     cards = []
     tour_groups = []
@@ -220,7 +230,7 @@ def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=
         tour_link = ''
         if sweep in available:
             tour_link = link('../index.html?sweep=' + sweep, 'Open the anatomy sweep and acquired comparisons')
-        if family == 'echo':
+        if family == 'echo' and not gallery_worked:
             tour_link = link('../cardiac/?view=plax', 'Explore the 17 echo windows and acquired examples')
         if family == 'carotid' and (destination / 'carotid-survey/protocol.json').is_file():
             tour_link = link('../carotid-survey/', 'Open the bilateral duplex acquisition')

@@ -1,0 +1,74 @@
+{
+  "slug": "nuchal-translucency-wave-4b",
+  "exportRef": {
+    "record": "models/nuchal_translucency_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:nuchal-translucency",
+    "revision": "r01",
+    "export": "posterior-neck-fluid"
+  },
+  "review": {
+    "case": "pregnancy-first-abnormal",
+    "chapter": "nt",
+    "part": "posterior-neck-fluid"
+  },
+  "adopted": true,
+  "cardTitle": "Posterior fetal neck fluid and amnion",
+  "subtitle": "First-trimester abnormal pregnancy · fetal nuchal view",
+  "revisionTitle": "Posterior fetal neck fluid and amnion · r01",
+  "revisionLinkLabel": "posterior-neck-fluid",
+  "coordinateFrame": "Authored 12-week maternal RAS frame · 1.5 mm per model unit",
+  "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
+  "sourceLabel": "Governed project-authored 12-week fetal exterior and amniotic cavity · no separate public reuse license declared",
+  "detailsLabel": "Clay, sections and worked companion",
+  "figures": [
+    {
+      "file": "midsagittal-neck-section.webp",
+      "width": 760,
+      "height": 602,
+      "alt": "Midsagittal teaching section through the posterior neck",
+      "caption": "The pocket tapers beneath the skin behind the head. A clear gap separates the amnion window from the fetal profile."
+    },
+    {
+      "file": "fetal-profile-clay.webp",
+      "width": 760,
+      "height": 602,
+      "alt": "Governed fetal exterior in neutral clay",
+      "caption": "The forehead, nose and flexed limbs establish the anterior direction. The back of the neck lies to the left."
+    },
+    {
+      "file": "posterior-window-oblique.webp",
+      "width": 760,
+      "height": 602,
+      "alt": "Oblique view of pocket and amnion",
+      "caption": "The oblique angle exposes the face of the external amnion patch while the smaller pocket follows the neck."
+    },
+    {
+      "file": "midsagittal-neck-section-gray.webp",
+      "width": 760,
+      "height": 602,
+      "alt": "Grayscale section through the same midline",
+      "caption": "The pocket stays within the skin outline and the separate tapered patch remains visible across the gap."
+    },
+    {
+      "file": "live-nt.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Worked nuchal companion in Chrome",
+      "caption": "The amber pocket follows the back of the neck. The cyan window lies behind the fetal skin. The crop centers the posterior neck."
+    }
+  ],
+  "companionExports": [
+    {
+      "record": "models/nuchal_translucency_ultrasound/asset.record.json",
+      "asset": "anatomy:authored:nuchal-translucency",
+      "revision": "r01",
+      "export": "fetal-profile"
+    },
+    {
+      "record": "models/nuchal_translucency_ultrasound/asset.record.json",
+      "asset": "anatomy:authored:nuchal-translucency",
+      "revision": "r01",
+      "export": "amnion-window"
+    }
+  ]
+}

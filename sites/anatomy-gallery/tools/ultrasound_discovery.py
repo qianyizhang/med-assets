@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes
+from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
 
 STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = 'gallery-discovery'
@@ -27,7 +28,6 @@ NOTICES = (
     'models/placenta/ATTRIBUTION.md',
     'experiments/ultrasound-sweep/cardiac/CC-BY-SA-3.0.txt',
 )
-IMAGE_LICENSES = {'CC BY 2.0', 'CC BY 4.0', 'CC BY-SA 3.0'}
 
 
 def read(path):
@@ -128,7 +128,7 @@ def freeze_into(repo, assembled, destination):
     # distributable comparison plates already have tracked, hydrated source files.
     for key, ref in refs.items():
         path = ref.pop('path')
-        if ref['license'] not in IMAGE_LICENSES:
+        if ref['license'] not in GALLERY_MEDIA_LICENSES:
             ref['disposition'] = 'Source only · ' + ref['license']
             continue
         source = repo_file(assembled, path)

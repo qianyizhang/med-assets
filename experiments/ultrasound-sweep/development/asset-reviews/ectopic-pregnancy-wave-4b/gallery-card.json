@@ -1,0 +1,87 @@
+{
+  "slug": "ectopic-pregnancy-wave-4b",
+  "exportRef": {
+    "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+    "revision": "r01",
+    "export": "tubal-gestational-sac"
+  },
+  "review": {
+    "case": "pregnancy-early-abnormal",
+    "chapter": "right-adnexa",
+    "part": "tubal-gestational-sac"
+  },
+  "adopted": true,
+  "cardTitle": "Tubal gestational sac and separate right ovary",
+  "subtitle": "Early abnormal pregnancy · right adnexa and extraovarian sac",
+  "revisionTitle": "Tubal gestational sac and separate right ovary · r01",
+  "revisionLinkLabel": "tubal-gestational-sac",
+  "coordinateFrame": "Atlas-derived right adnexa · model RAS in millimetres",
+  "sourceId": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+  "sourceLabel": "Native ovary and tube by Kristen Browne and Heidi Schlehlein, HuBMAP / HRA · CC BY 4.0 · authored widening and sacs",
+  "detailsLabel": "Clay, sections and worked companion",
+  "figures": [
+    {
+      "file": "adnexal-cutaway-lateral.webp",
+      "width": 749,
+      "height": 660,
+      "alt": "Lateral teaching cut through the expanded ampulla",
+      "caption": "The open tube exposes the gestational sac around the smaller yolk sac. The ovary keeps its intact exterior."
+    },
+    {
+      "file": "native-clay-lateral.webp",
+      "width": 749,
+      "height": 660,
+      "alt": "Atlas right ovary and native tubal segments in clay",
+      "caption": "The native tube curves beside the ovary. Compare its middle segment with the adapted lateral view at the same scale."
+    },
+    {
+      "file": "adapted-clay-lateral.webp",
+      "width": 749,
+      "height": 660,
+      "alt": "Atlas tube after local ampullary expansion",
+      "caption": "The ampulla expands away from the distinct ovarian silhouette. Its narrow segments continue above and below."
+    },
+    {
+      "file": "adapted-clay-oblique.webp",
+      "width": 749,
+      "height": 660,
+      "alt": "Oblique view of expanded tube and ovary",
+      "caption": "Rotation reveals the projecting ampulla and the turn of the narrower tubal segment."
+    },
+    {
+      "file": "sac-section-transverse.webp",
+      "width": 749,
+      "height": 660,
+      "alt": "Transverse teaching cut through the nested walls",
+      "caption": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
+    },
+    {
+      "file": "live-right-adnexa.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Worked right-adnexal companion in Chrome",
+      "caption": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+    }
+  ],
+  "companionExports": [
+    {
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+      "revision": "r01",
+      "export": "right-ovary"
+    },
+    {
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+      "revision": "r01",
+      "export": "right-uterine-tube"
+    },
+    {
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+      "revision": "r01",
+      "export": "yolk-sac"
+    }
+  ]
+}

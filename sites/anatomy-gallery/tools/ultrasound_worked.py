@@ -1,0 +1,214 @@
+"""Freeze and restore the distributable worked-exam layer over the standalone player."""
+
+import argparse
+import mimetypes
+import os
+import re
+from contextlib import ExitStack
+from hashlib import sha256
+from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from med_assets.artifacts import repo_file, verify_bytes
+from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
+from ultrasound_discovery import encoded, identity, member, read, script_data
+
+from assetkit.registry import AssetRegistry
+
+STUDY = 'experiments/ultrasound-sweep'
+PACKAGE = f'{STUDY}/gallery-worked'
+PREFIX = '/ultrasound-player/'
+ARCHIVES = ('exams.zip', 'aaa-acquisitions.zip')
+EXCLUDED = {'development', 'exams'}
+MEDIA_TYPES = {
+    '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml',
+    '.mesh': 'application/octet-stream', '.raw': 'application/octet-stream',
+    '.txt': 'text/plain; charset=utf-8',
+}
+
+
+def inputs(repo):
+    study = repo / STUDY
+    sources = [
+        repo / 'lib/med_assets/ultrasound_publication.py',
+        *(study / name for name in (
+            'assemble_tours.py', 'case_library.py', 'exam_sweep.py', 'exam_tours.py',
+            'aaa_tours.py', 'aaa_delivery.py', 'survey_exemplars.py', 'pathology_companions.py',
+            'asset_qualification.py', 'thyroid_tour.py', 'tour_timeline.py',
+            'index.html', 'study.js', 'scene.js', 'case-scene.js', 'study.css',
+            'cases/cases.css', 'cardiac/reference/sources.json',
+            'cases/acquired/references.json', 'gallery-discovery/receipt.json',
+        )),
+        *study.glob('cases/*/cases.json'), *study.glob('cases/*/consumer.json'),
+        *study.glob('cases/*/playable*.js'), *study.glob('composed-tour/*.*'),
+        *study.glob('pathology/*.*'), *study.glob('tours/case-sweep.*'),
+        *study.glob('tours/aaa/*.*'), *study.glob('cardiac/heart-*.js'),
+        *study.glob('cardiac/measure/*.js'),
+    ]
+    return {p.relative_to(repo).as_posix(): identity(p)['sha256'] for p in sorted(sources) if p.is_file()
+            and not p.name.startswith('verify-')}
+
+
+def relative_path(value):
+    path = PurePosixPath(value)
+    if (path.as_posix() != value or path.is_absolute() or '..' in path.parts
+            or not re.fullmatch(r'[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*', value)):
+        raise ValueError(f'Invalid worked-exam path: {value!r}')
+    return value
+
+
+def media_type(name):
+    if name.endswith('/LICENSE'):
+        return 'text/plain; charset=utf-8'
+    suffix = PurePosixPath(name).suffix
+    result = MEDIA_TYPES.get(suffix)
+    return result or mimetypes.types_map.get(suffix, 'application/octet-stream')
+
+
+def verify_curated_study(repo, assembled):
+    refs = script_data(assembled / 'references.js', 'abdomenReferences')
+    restricted = [row for row in refs.values() if row['license'] not in GALLERY_MEDIA_LICENSES]
+    if not restricted or any('path' in row or 'poster' in row for row in restricted):
+        raise ValueError('Build the citation-only Gallery worked selection before freezing.')
+    if (assembled / 'cardiac/reference/bse').exists() or (assembled / 'cardiac/index.html').exists():
+        raise ValueError('The separate cardiac acquisition library does not belong in worked exams.')
+    known = read(repo / STUDY / 'cases/acquired/references.json')
+    allowed = {row[key] for row in known.values() if row['license'] in GALLERY_MEDIA_LICENSES
+               for key in ('path', 'poster') if key in row}
+    acquired = assembled / 'cases/acquired'
+    actual = {path.relative_to(acquired).as_posix() for path in acquired.rglob('*') if path.is_file()}
+    if actual != allowed:
+        raise ValueError('Worked case media differs from the licensed local selection.')
+
+
+def visits(assembled):
+    inventory = read(assembled / 'development/asset-inventory.json')
+    rows = []
+    for case in inventory['cases']:
+        info = case['record']
+        route = relative_path(case['url'])
+        if not (assembled / route).is_file():
+            raise ValueError(f'Missing worked exam {route}')
+        rows.append(dict(id=case['id'], title=case['title'], family=case['familyTitle'],
+                         kind=info['kind'], route=route, chapters=len(case['chapters'])))
+    if (len(rows) != 32 or len({row['id'] for row in rows}) != 32
+            or sum(row['chapters'] for row in rows) != 410
+            or len({row['family'] for row in rows}) != 10):
+        raise ValueError('Expected 32 worked exams, 410 chapters and ten families.')
+    return rows
+
+
+def freeze(repo, assembled, standalone, destination):
+    verify_curated_study(repo, assembled)
+    rows = visits(assembled)
+    if destination.exists() or destination.is_symlink():
+        raise ValueError('Choose a fresh worked-exam package directory.')
+    existing = {}
+    for path in sorted(standalone.rglob('*')):
+        if path.is_file():
+            existing[identity(path)['sha256']] = path.relative_to(standalone).as_posix()
+    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as temporary, ExitStack() as stack:
+        staged = Path(temporary) / 'pkg'
+        staged.mkdir()
+        archives = {name: stack.enter_context(ZipFile(staged / name, 'x')) for name in ARCHIVES}
+        objects = {}
+        for path in sorted(assembled.rglob('*')):
+            if not path.is_file():
+                continue
+            relative = relative_path(path.relative_to(assembled).as_posix())
+            if relative.split('/')[0] in EXCLUDED:
+                continue
+            raw = repo_file(assembled, relative).read_bytes()
+            digest = sha256(raw).hexdigest()
+            if digest not in objects:
+                if digest in existing:
+                    backing = {'standalone': existing[digest]}
+                elif digest in native:
+                    backing = {'native': native[digest]}
+                else:
+                    archive = ARCHIVES[1] if relative.startswith('tours/aaa/assets/') else ARCHIVES[0]
+                    member(archives[archive], relative, raw)
+                    backing = {'archive': archive, 'entry': relative}
+                objects[digest] = dict(bytes=len(raw), paths=[], **backing)
+            objects[digest]['paths'].append(relative)
+        stack.close()
+        (staged / 'catalog.json').write_bytes(encoded(dict(visits=rows, objects=objects)))
+        (staged / 'receipt.json').write_bytes(encoded(dict(
+            version=1, inputs=inputs(repo), catalog=identity(staged / 'catalog.json'),
+            archives={name: identity(staged / name) for name in ARCHIVES},
+        )))
+        staged.rename(destination)
+
+
+def prepare_worked(repo, standalone, route_index, visit_catalog):
+    package = repo / PACKAGE
+    receipt = read(package / 'receipt.json')
+    if (receipt['version'] != 1 or receipt['inputs'] != inputs(repo)
+            or receipt['archives'].keys() != set(ARCHIVES)):
+        raise ValueError('Worked-exam inputs changed. Rebuild and freeze the portable exams.')
+    verify_bytes(repo_file(package, 'catalog.json').read_bytes(), dict(path='catalog.json', **receipt['catalog']))
+    catalog = read(package / 'catalog.json')
+    routes = read(route_index)
+    archives = {}
+    try:
+        for name, claim in receipt['archives'].items():
+            path = repo_file(package, name)
+            verify_bytes(path.read_bytes(), dict(path=name, **claim))
+            archives[name] = ZipFile(path)
+        remaining = {name: set(archive.namelist()) for name, archive in archives.items()}
+        if any(len(remaining[name]) != len(archive.namelist()) for name, archive in archives.items()):
+            raise ValueError('Duplicate worked archive member.')
+        for digest, item in catalog['objects'].items():
+            claim = dict(sha256=digest, bytes=item['bytes'], path=digest)
+            if 'standalone' in item:
+                origin = repo_file(standalone, relative_path(item['standalone']))
+                raw = origin.read_bytes()
+            elif 'native' in item:
+                origin = None
+                raw = repo_file(repo, relative_path(item['native'])).read_bytes()
+            else:
+                origin = None
+                archive, entry = item['archive'], relative_path(item['entry'])
+                remaining[archive].remove(entry)
+                if archives[archive].getinfo(entry).file_size != item['bytes']:
+                    raise ValueError(f'Worked archive member size differs: {entry}')
+                raw = archives[archive].read(entry)
+            verify_bytes(raw, claim)
+            for name in item['paths']:
+                relative = 'worked/' + relative_path(name)
+                url = PREFIX + relative
+                if url in routes:
+                    raise ValueError(f'Duplicate worked-exam route: {url}')
+                target = standalone / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if origin is None:
+                    target.write_bytes(raw)
+                    origin = target
+                else:
+                    os.link(origin, target)
+                routes[url] = dict(sha256=digest, bytes=item['bytes'], mediaType=media_type(name),
+                                   name=target.name, immutable=name.startswith('pathology/meshes/'), inline=True)
+        if any(remaining.values()):
+            raise ValueError('Worked archive contains undeclared files.')
+        for visit in catalog['visits']:
+            if PREFIX + 'worked/' + relative_path(visit['route']) not in routes:
+                raise ValueError(f"Worked-exam route missing from delivery: {visit['id']}")
+    finally:
+        for archive in archives.values():
+            archive.close()
+    route_index.write_bytes(encoded(routes))
+    visit_catalog.write_bytes(encoded(catalog['visits']))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('assembled', type=Path, help='Study assembled with --gallery-worked')
+    parser.add_argument('standalone', type=Path, help='Verified Gallery standalone player tree')
+    parser.add_argument('destination', type=Path)
+    args = parser.parse_args()
+    freeze(Path(__file__).resolve().parents[3], args.assembled, args.standalone, args.destination)

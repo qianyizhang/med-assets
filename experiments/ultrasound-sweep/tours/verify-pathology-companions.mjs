@@ -9,7 +9,7 @@ const base = new URL(study);
 const selected = new Set(selectedCases);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const source = path => readFile(new URL('../cases/' + path, import.meta.url), 'utf8').then(JSON.parse);
-const groups = await Promise.all(['organs', 'vascular'].map(async owner => {
+const groups = await Promise.all(['organs', 'vascular', 'pregnancy', 'echo'].map(async owner => {
   const [{ consumers }, cases] = await Promise.all([
     source(owner + '/consumer.json'), source(owner + '/cases.json'),
   ]);

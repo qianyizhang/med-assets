@@ -534,7 +534,6 @@ async function verifyCoverage(page, manifest) {
   const curated = new Set([
     'required:mobile-calculus', 'required:hepatic-vein', 'required:right-hydronephrosis',
     'required:pancreatic-limited-window', 'required:thyroid-suspicious-nodule',
-    'required:right-tubal-ectopic-complex', 'required:increased-nuchal-translucency',
   ]);
   const available = new Set([
     ...coverage.sweeps.map(([, , , , asset]) => asset),
@@ -599,8 +598,6 @@ async function verifyCoverage(page, manifest) {
   const gapCases = new Map([
     ['required:mobile-calculus', 'abdomen-biliary-stone'],
     ['required:thyroid-suspicious-nodule', 'thyroid-nodule'],
-    ['required:right-tubal-ectopic-complex', 'pregnancy-early-abnormal'],
-    ['required:increased-nuchal-translucency', 'pregnancy-first-abnormal'],
   ]);
   for (const [asset, requiredCase] of gapCases) {
     if (!cases.some(({ id }) => id === requiredCase)) continue;
@@ -821,9 +818,10 @@ async function main() {
   assert.equal(await fixture.locator('#rows a[data-asset]').count(), 1);
   await fixture.locator('#assessment').selectOption('exemplar');
   await fixture.locator('#empty').waitFor();
+  await fixture.goto(useURL(left.key));
+  await ready(fixture, left.key);
   await fixture.route('**/scenes/gallbladder.mesh', (route) => route.fulfill({ status: 404 }));
   await fixture.goto(useURL(gallbladder));
-  await fixture.reload();
   await fixture.getByText('Isolated mesh unavailable.', { exact: false }).waitFor();
   assert.ok(await fixture.locator('#route').isVisible());
   await fixture.locator('#workspace-mode [data-mode=scene]').click();

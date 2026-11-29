@@ -415,6 +415,322 @@
           "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b"
         }
       ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-first-abnormal:nt",
+      "kind": "ultrasound-case",
+      "title": "Posterior fetal neck fluid and amnion",
+      "case": "pregnancy-first-abnormal",
+      "chapter": "nt",
+      "presentation": "pathology-companion",
+      "workedFrame": 8,
+      "observation": "Use the fetal profile to distinguish the authored posterior neck fluid pocket from the separate amnion. The worked midsagittal acquisition supplies caliper placement and its measurement.",
+      "scene": {
+        "initialState": "posterior-neck",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "posterior-neck",
+            "label": "Posterior neck and amnion",
+            "parts": [
+              "fetal-profile",
+              "posterior-neck-fluid",
+              "amnion-window"
+            ]
+          }
+        ],
+        "parts": {
+          "fetal-profile": {
+            "label": "Fetal exterior",
+            "color": "#be9689",
+            "opacity": 0.34
+          },
+          "posterior-neck-fluid": {
+            "label": "Posterior neck fluid",
+            "color": "#f1c875",
+            "opacity": 1
+          },
+          "amnion-window": {
+            "label": "Amnion surface patch",
+            "color": "#79baba",
+            "opacity": 0.63
+          }
+        },
+        "focusPart": "amnion-window"
+      },
+      "requirements": [
+        {
+          "id": "part:fetal-profile",
+          "description": "Fetal exterior",
+          "status": "provisional",
+          "subject": "nuchal-translucency-teaching"
+        },
+        {
+          "id": "part:posterior-neck-fluid",
+          "description": "Posterior neck fluid",
+          "status": "provisional",
+          "subject": "nuchal-translucency-teaching"
+        },
+        {
+          "id": "part:amnion-window",
+          "description": "Amnion surface patch",
+          "status": "provisional",
+          "subject": "nuchal-translucency-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:nuchal-translucency",
+          "revision": "r01",
+          "export": "fetal-profile",
+          "registration": "native",
+          "requirement": "part:fetal-profile",
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+          "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:nuchal-translucency",
+          "revision": "r01",
+          "export": "posterior-neck-fluid",
+          "registration": "native",
+          "requirement": "part:posterior-neck-fluid",
+          "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+          "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:nuchal-translucency",
+          "revision": "r01",
+          "export": "amnion-window",
+          "registration": "native",
+          "requirement": "part:amnion-window",
+          "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+          "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-early-abnormal:right-adnexa",
+      "kind": "ultrasound-case",
+      "title": "Extraovarian tubal sac and separate right ovary",
+      "case": "pregnancy-early-abnormal",
+      "chapter": "right-adnexa",
+      "presentation": "pathology-companion",
+      "workedFrame": 8,
+      "observation": "Locate the authored sac within the expanded right ampulla and trace its relationship to the separate HRA-derived ovary. The worked acquisition supplies ultrasound appearance, measurements and diagnosis.",
+      "scene": {
+        "initialState": "right-adnexa",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "right-adnexa",
+            "label": "Right adnexa",
+            "parts": [
+              "right-ovary",
+              "right-uterine-tube",
+              "tubal-gestational-sac",
+              "yolk-sac"
+            ]
+          }
+        ],
+        "parts": {
+          "right-ovary": {
+            "label": "Right ovary",
+            "color": "#b79cda",
+            "opacity": 1
+          },
+          "right-uterine-tube": {
+            "label": "Right tube · widened ampulla",
+            "color": "#d18d87",
+            "opacity": 0.22
+          },
+          "tubal-gestational-sac": {
+            "label": "Tubal gestational sac",
+            "color": "#76bab7",
+            "opacity": 0.39
+          },
+          "yolk-sac": {
+            "label": "Yolk sac",
+            "color": "#f5ce86",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:right-ovary",
+          "description": "Right ovary",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        },
+        {
+          "id": "part:right-uterine-tube",
+          "description": "Right tube · widened ampulla",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        },
+        {
+          "id": "part:tubal-gestational-sac",
+          "description": "Tubal gestational sac",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        },
+        {
+          "id": "part:yolk-sac",
+          "description": "Yolk sac",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "right-ovary",
+          "registration": "native",
+          "requirement": "part:right-ovary",
+          "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "right-uterine-tube",
+          "registration": "native",
+          "requirement": "part:right-uterine-tube",
+          "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "tubal-gestational-sac",
+          "registration": "native",
+          "requirement": "part:tubal-gestational-sac",
+          "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "yolk-sac",
+          "registration": "native",
+          "requirement": "part:yolk-sac",
+          "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        }
+      ]
+    },
+    {
+      "id": "ultrasound:case:pregnancy-early-abnormal:tubal-measure",
+      "kind": "ultrasound-case",
+      "title": "Extraovarian tubal sac and separate right ovary",
+      "case": "pregnancy-early-abnormal",
+      "chapter": "tubal-measure",
+      "presentation": "pathology-companion",
+      "workedFrame": 8,
+      "observation": "Locate the authored sac within the expanded right ampulla and trace its relationship to the separate HRA-derived ovary. The worked acquisition supplies ultrasound appearance, measurements and diagnosis.",
+      "scene": {
+        "initialState": "right-adnexa",
+        "initialView": "sagittal",
+        "states": [
+          {
+            "id": "right-adnexa",
+            "label": "Right adnexa",
+            "parts": [
+              "right-ovary",
+              "right-uterine-tube",
+              "tubal-gestational-sac",
+              "yolk-sac"
+            ]
+          }
+        ],
+        "parts": {
+          "right-ovary": {
+            "label": "Right ovary",
+            "color": "#b79cda",
+            "opacity": 1
+          },
+          "right-uterine-tube": {
+            "label": "Right tube · widened ampulla",
+            "color": "#d18d87",
+            "opacity": 0.22
+          },
+          "tubal-gestational-sac": {
+            "label": "Tubal gestational sac",
+            "color": "#76bab7",
+            "opacity": 0.39
+          },
+          "yolk-sac": {
+            "label": "Yolk sac",
+            "color": "#f5ce86",
+            "opacity": 1
+          }
+        }
+      },
+      "requirements": [
+        {
+          "id": "part:right-ovary",
+          "description": "Right ovary",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        },
+        {
+          "id": "part:right-uterine-tube",
+          "description": "Right tube · widened ampulla",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        },
+        {
+          "id": "part:tubal-gestational-sac",
+          "description": "Tubal gestational sac",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        },
+        {
+          "id": "part:yolk-sac",
+          "description": "Yolk sac",
+          "status": "provisional",
+          "subject": "ectopic-teaching"
+        }
+      ],
+      "pins": [
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "right-ovary",
+          "registration": "native",
+          "requirement": "part:right-ovary",
+          "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "right-uterine-tube",
+          "registration": "native",
+          "requirement": "part:right-uterine-tube",
+          "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "tubal-gestational-sac",
+          "registration": "native",
+          "requirement": "part:tubal-gestational-sac",
+          "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        },
+        {
+          "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+          "revision": "r01",
+          "export": "yolk-sac",
+          "registration": "native",
+          "requirement": "part:yolk-sac",
+          "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+          "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+        }
+      ]
     }
   ]
 }

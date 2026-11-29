@@ -122,7 +122,7 @@ const pregnancyTargets = {
     gallery('placenta', 'umbilical-artery-1', 'umbilical-artery-2', 'term-umbilical-vein', 'term-cord')],
 };
 
-function pregnancy(entry, id) {
+function pregnancy(entry, id, pathology) {
   const stage = entry.id.split('-')[1];
   const isLate = stage === 'late';
   const key = id.replace(/-(?:retry|repeat|initial)$/, '');
@@ -143,10 +143,10 @@ function pregnancy(entry, id) {
     unlocated ? state('pregnancy', 'uterine-cavity-observation', 'Assessment of the uterine cavity',
       'Use the saved acquisition to review the absence of a demonstrated intrauterine sac. The atlas supplies pelvic landmarks only.') : [],
     ectopic && /right|tubal/.test(id) ? retained(['Yolk sac'], 'The exact modeled yolk-sac rim supports the worked view. The extraovarian relationship is task-specific.') : [],
-    ectopic ? gap('right-tubal-ectopic-complex', 'extraovarian-sac-and-ovary', 'Right tubal ectopic relationship',
+    ectopic && !pathology?.parts['tubal-gestational-sac'] ? gap('right-tubal-ectopic-complex', 'extraovarian-sac-and-ovary', 'Right tubal ectopic relationship',
       'The retained yolk-sac rim and separate normal atlas do not document a reusable extraovarian sac and separate ipsilateral ovary in one source space.', true) : [],
     nt ? [retained(['Fetal surface'], 'Worked first-trimester fetal exterior poses the posterior neck for this view.'),
-      gap('increased-nuchal-translucency', 'posterior-neck-space', 'Increased nuchal translucency',
+      pathology?.parts['posterior-neck-fluid'] ? [] : gap('increased-nuchal-translucency', 'posterior-neck-space', 'Increased nuchal translucency',
         'The normal space and fetal exterior do not depict the widened posterior space and its boundary with the amnion.', true)] : [],
     omphalocele ? retained(['Omphalocele membrane', 'Herniated bowel', 'Umbilical cord'], 'Exact modeled mid-trimester finding and cord relationship used in the worked acquisition.') : [],
     abnormal && isLate && /biometry|growth/.test(id) ? retained(['Fetal surface'], 'Worked late-trimester growth variant. A single mesh cannot represent serial measurements.') : [],
@@ -160,7 +160,7 @@ function pregnancy(entry, id) {
   ];
 }
 
-function echo(id) {
+function echo(_entry, id, pathology) {
   const views = {
     plax: /^(LV|LA|RV|Ao\/|Aortic valve)/, 'rv-inflow': /^(RA|RV|IVC\/)/,
     'rv-outflow': /^(RV|PA\/|Pulmonary valve)/, 'psax-av': /^(Aortic valve|Ao\/|RA|RV)/,
@@ -175,9 +175,9 @@ function echo(id) {
   if (!match || !views[match[1]]) return;
   const [, view, acquisition] = match;
   return [retained(views[view], 'Named chambers, vessels or semilunar leaflets from the registered cardiac model at the saved frame.'),
-    /mitral|psax-mv|a2c|a3c|a4c|plax/.test(id) ? missingPart('case:adult-heart', 'Adult heart model', 'mitral-leaflets', 'Mitral leaflet detail',
+    /mitral|psax-mv|a2c|a3c|a4c|plax/.test(id) && !pathology?.parts['mitral-anterior-leaflet'] ? missingPart('case:adult-heart', 'Adult heart model', 'mitral-leaflets', 'Mitral leaflet detail',
       'The registered torso model supplies adjacent chamber walls; its inspectable leaflet patches are aortic and pulmonary.') : [],
-    /tricuspid|inflow|rv-focused|a4c/.test(id) ? missingPart('case:adult-heart', 'Adult heart model', 'tricuspid-leaflets', 'Tricuspid leaflet detail',
+    /tricuspid|inflow|rv-focused|a4c/.test(id) && !pathology?.parts['tricuspid-septal-leaflet'] ? missingPart('case:adult-heart', 'Adult heart model', 'tricuspid-leaflets', 'Tricuspid leaflet detail',
       'The registered torso model supplies right-heart context rather than individually selectable tricuspid leaflets.') : [],
     acquisition !== 'section' ? state('echo', id, acquisition === 'diameter' ? 'Aortic diameter and caliper endpoints'
       : acquisition.startsWith('color') ? 'Acquisition color map' : 'Doppler gate, alignment and spectrum') : []];
@@ -196,7 +196,7 @@ function aaa(entry, id, pathology) {
 }
 
 export function examRequirements(entry, chapter) {
-  const resolver = { thyroid: neck, carotid: neck, breast, pregnancy, echo: (_, id) => echo(id), aaa }[entry.family.split('-')[0]];
+  const resolver = { thyroid: neck, carotid: neck, breast, pregnancy, echo, aaa }[entry.family.split('-')[0]];
   const result = resolver?.(entry, chapter.id, chapter.pathology);
   if (!result) throw Error('No anatomy requirements authored for ' + entry.id + '/' + chapter.id);
   return flatten(result);
