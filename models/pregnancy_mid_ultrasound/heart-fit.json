@@ -1,0 +1,578 @@
+{
+  "r01": {
+    "sha256": "901be166f0e276f9077e7b1b00223523b82eb9611aa69a7e48fd3436a3776d13",
+    "bytes": 63032
+  },
+  "r02": {
+    "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+    "bytes": 63032,
+    "triangles": 3500,
+    "byteIdenticalIndependentReplays": 2
+  },
+  "topology": {
+    "components": 1,
+    "euler": 2,
+    "openEdges": 0,
+    "nonmanifoldEdges": 0,
+    "misorientedSharedEdges": 0,
+    "degenerateTriangles": 0,
+    "signedVolumeMm3": 7379.986736902495,
+    "intersectingNonincidentPairs": 0
+  },
+  "templateBoundsMm": [
+    [
+      -19.37641349931557,
+      -15.868193626403807,
+      33.50315231182041
+    ],
+    [
+      9.025159267251247,
+      16.75083541870117,
+      53.98643577617928
+    ]
+  ],
+  "sourceComparison": {
+    "atlasToAdapted": {
+      "minimumMm": -8.859452703825177,
+      "maximumMm": 2.293713870476654,
+      "absoluteP95Mm": 5.78825586507023,
+      "insideFraction": 0.8028483261810297,
+      "samples": 111153
+    },
+    "adaptedToAtlas": {
+      "minimumMm": -1.6898982155760232,
+      "maximumMm": 4.569926537139206,
+      "absoluteP95Mm": 2.4081887426946595,
+      "insideFraction": 0.22695530726256982,
+      "samples": 15752
+    },
+    "denseFitToPacked": {
+      "minimumMm": -0.058484476651832415,
+      "maximumMm": 0.07334200372185835,
+      "absoluteP95Mm": 0.023267361134299,
+      "insideFraction": 0.32594010708504545,
+      "samples": 64248
+    },
+    "packedToDenseFit": {
+      "minimumMm": -0.06757189116088413,
+      "maximumMm": 0.06446016604275652,
+      "absoluteP95Mm": 0.028053078111785337,
+      "insideFraction": 0.5705942102590147,
+      "samples": 15752
+    }
+  },
+  "neighbors": {
+    "fetus": {
+      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "bytes": 144032,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": -20.311446184417264,
+            "maximumMm": -1.738011702103909,
+            "absoluteP95Mm": 15.929308742428839,
+            "insideFraction": 1.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 1.843673700354768,
+            "maximumMm": 81.85794341918164,
+            "absoluteP95Mm": 71.48064114753275,
+            "insideFraction": 0.0,
+            "samples": 36002
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": -19.841333605085275,
+            "maximumMm": -0.8045807151116897,
+            "absoluteP95Mm": 17.01823308851737,
+            "insideFraction": 1.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 0.8760832902091565,
+            "maximumMm": 85.47745706329638,
+            "absoluteP95Mm": 74.79676386692792,
+            "insideFraction": 0.0,
+            "samples": 36002
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "lungs": {
+      "sha256": "e075d1179e3835829d30f828480b351e77e2bc35179847c21d3614495cc2f701",
+      "bytes": 412544,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": -0.42994414113305834,
+            "maximumMm": 17.376405207570293,
+            "absoluteP95Mm": 14.171827493445946,
+            "insideFraction": 0.28967750126968006,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -0.41823940144460287,
+            "maximumMm": 13.810312569753926,
+            "absoluteP95Mm": 12.581775588035669,
+            "insideFraction": 0.21537730543218975,
+            "samples": 103126
+          },
+          "crossingTrianglePairs": 744
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": 0.005730477057278893,
+            "maximumMm": 19.026312850979767,
+            "absoluteP95Mm": 15.431498768484847,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 0.002484646170186349,
+            "maximumMm": 15.442577891483268,
+            "absoluteP95Mm": 13.735413409277262,
+            "insideFraction": 0.0,
+            "samples": 103126
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "spine": {
+      "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "bytes": 144752,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": 4.005357757667999,
+            "maximumMm": 32.28358322793307,
+            "absoluteP95Mm": 31.069311574554753,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 4.000715828586746,
+            "maximumMm": 53.419969052494835,
+            "absoluteP95Mm": 51.71874394251008,
+            "insideFraction": 0.0,
+            "samples": 36062
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": 0.0014157448288979809,
+            "maximumMm": 33.60177131449005,
+            "absoluteP95Mm": 31.985528069763202,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 0.0018248375798390203,
+            "maximumMm": 58.0739529688439,
+            "absoluteP95Mm": 56.764470267849696,
+            "insideFraction": 0.0,
+            "samples": 36062
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "trachea": {
+      "sha256": "3446b7e03ead4a11f0fcba70c6a1b45bbbbae2f2d127144f429b5b8a686d9422",
+      "bytes": 57272,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": 1.7275363471351999,
+            "maximumMm": 31.04212399182476,
+            "absoluteP95Mm": 30.107955181780202,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 1.7292495755569384,
+            "maximumMm": 22.32545396469988,
+            "absoluteP95Mm": 21.43866278185473,
+            "insideFraction": 0.0,
+            "samples": 14312
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": 1.904548999417418,
+            "maximumMm": 30.689286472622562,
+            "absoluteP95Mm": 29.271666388285038,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": 1.9067509597888266,
+            "maximumMm": 24.47567070392671,
+            "absoluteP95Mm": 23.610309506024112,
+            "insideFraction": 0.0,
+            "samples": 14312
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "diaphragm": {
+      "sha256": "9517047a3fc669fe0cbf919383c43678e56e14d2d18362adad8eb06b3f0a1600",
+      "bytes": 784760,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": -0.6921575690473752,
+            "maximumMm": 20.28453498587775,
+            "absoluteP95Mm": 18.445707272406068,
+            "insideFraction": 0.053580497714575924,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -7.703027444516983,
+            "maximumMm": 14.104860726192637,
+            "absoluteP95Mm": 11.824534722364463,
+            "insideFraction": 0.2681819108591934,
+            "samples": 196184
+          },
+          "crossingTrianglePairs": 1185
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": -0.6501359602276354,
+            "maximumMm": 17.764825378463073,
+            "absoluteP95Mm": 16.53899140269104,
+            "insideFraction": 0.03047232097511427,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -3.828261352473661,
+            "maximumMm": 15.661467240065829,
+            "absoluteP95Mm": 12.2006220375298,
+            "insideFraction": 0.09009909064959426,
+            "samples": 196184
+          },
+          "crossingTrianglePairs": 641
+        }
+      }
+    },
+    "left_atrium": {
+      "sha256": "028aa1ab12a6ec411b74bd514ea5fc4f1403352d74ee1b24c2652a5b17338338",
+      "bytes": 109472,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": 0.37003606047118925,
+            "maximumMm": 16.02922099943359,
+            "absoluteP95Mm": 15.489917339271043,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -8.854311853462118,
+            "maximumMm": -0.3686816879127353,
+            "absoluteP95Mm": 8.204249431908694,
+            "insideFraction": 1.0,
+            "samples": 27362
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": -0.028787590020439773,
+            "maximumMm": 17.83490552176778,
+            "absoluteP95Mm": 16.719604038112827,
+            "insideFraction": 0.0034916201117318434,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -7.061415387525298,
+            "maximumMm": 0.030220447597322106,
+            "absoluteP95Mm": 5.8037765077418735,
+            "insideFraction": 0.949272713982896,
+            "samples": 27362
+          },
+          "crossingTrianglePairs": 219
+        }
+      }
+    },
+    "right_atrium": {
+      "sha256": "c727f33b49f4c22e64eaf9d70d7dd469e2d51a0684ef8a3472b07d23177c8e69",
+      "bytes": 125744,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": 0.7367447705844565,
+            "maximumMm": 21.3125175135934,
+            "absoluteP95Mm": 20.358560359923544,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -10.001355802653318,
+            "maximumMm": -0.7328030800776806,
+            "absoluteP95Mm": 8.507702223127195,
+            "insideFraction": 1.0,
+            "samples": 31430
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": 0.2240591124376523,
+            "maximumMm": 21.939122141095357,
+            "absoluteP95Mm": 20.417931353809855,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -7.504607507716012,
+            "maximumMm": -0.22071872806753948,
+            "absoluteP95Mm": 5.727210451582928,
+            "insideFraction": 1.0,
+            "samples": 31430
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "left_ventricle": {
+      "sha256": "af882cb0efb94e339f23b5ccbade6afbac7f70bd92429849cb0d62562ba0c76b",
+      "bytes": 212000,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": 1.4815236051349365,
+            "maximumMm": 14.66555440512317,
+            "absoluteP95Mm": 13.94456721044086,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -11.605652206573968,
+            "maximumMm": -1.4797995812268914,
+            "absoluteP95Mm": 9.727805223704861,
+            "insideFraction": 1.0,
+            "samples": 52994
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": 0.3770760544561413,
+            "maximumMm": 16.585811140560207,
+            "absoluteP95Mm": 14.644614174066428,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -8.931157643173222,
+            "maximumMm": -0.37090399094151427,
+            "absoluteP95Mm": 6.83274341668936,
+            "insideFraction": 1.0,
+            "samples": 52994
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "right_ventricle": {
+      "sha256": "dc04829a7604bf5bd2755abc419c90d4540eca35333107f667c273fa5fc983f5",
+      "bytes": 173984,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": 0.3731584124687817,
+            "maximumMm": 16.34002294769238,
+            "absoluteP95Mm": 15.550684503593562,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -9.294358676501215,
+            "maximumMm": -0.37012449696538957,
+            "absoluteP95Mm": 8.299112659566411,
+            "insideFraction": 1.0,
+            "samples": 43490
+          },
+          "crossingTrianglePairs": 0
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": 0.26828409775281864,
+            "maximumMm": 17.441119128426912,
+            "absoluteP95Mm": 15.527141122595234,
+            "insideFraction": 0.0,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -8.99864316886063,
+            "maximumMm": -0.2673889254150552,
+            "absoluteP95Mm": 6.9542766810026935,
+            "insideFraction": 1.0,
+            "samples": 43490
+          },
+          "crossingTrianglePairs": 0
+        }
+      }
+    },
+    "superior_vena_cava": {
+      "sha256": "d00d7918363001738da3fa2cbb320115ed94a9070fbde064ff4b18ce5cde2fea",
+      "bytes": 96440,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": -1.7818571961980187,
+            "maximumMm": 25.08447382266563,
+            "absoluteP95Mm": 24.13831258831406,
+            "insideFraction": 0.008633824276282377,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -6.2425146235135145,
+            "maximumMm": 16.098037445669053,
+            "absoluteP95Mm": 14.523910774502697,
+            "insideFraction": 0.34363591105210756,
+            "samples": 24104
+          },
+          "crossingTrianglePairs": 136
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": -1.8817590564624427,
+            "maximumMm": 25.55764457538589,
+            "absoluteP95Mm": 23.986166686275592,
+            "insideFraction": 0.007046724225495175,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -5.369264381806462,
+            "maximumMm": 17.858121094247494,
+            "absoluteP95Mm": 16.316983082353637,
+            "insideFraction": 0.24303020245602389,
+            "samples": 24104
+          },
+          "crossingTrianglePairs": 127
+        }
+      }
+    },
+    "aortic_outflow": {
+      "sha256": "30f89f51c7ddc6f60f1115aa0e5484c3595b8a93ca7a85ab4a3c74ab65ad0a32",
+      "bytes": 219632,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": -2.1005908374767026,
+            "maximumMm": 17.294201944442737,
+            "absoluteP95Mm": 15.61015836697428,
+            "insideFraction": 0.01612493651599797,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -10.457423886674142,
+            "maximumMm": 12.189969106613392,
+            "absoluteP95Mm": 10.165197638286857,
+            "insideFraction": 0.26323266911952203,
+            "samples": 54902
+          },
+          "crossingTrianglePairs": 247
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": -2.2714934219532945,
+            "maximumMm": 16.06545038123265,
+            "absoluteP95Mm": 13.700588372789516,
+            "insideFraction": 0.03789994921279837,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -7.708679060149921,
+            "maximumMm": 15.44108938706834,
+            "absoluteP95Mm": 13.887090564360417,
+            "insideFraction": 0.18248879822228697,
+            "samples": 54902
+          },
+          "crossingTrianglePairs": 337
+        }
+      }
+    },
+    "pulmonary_outflow": {
+      "sha256": "c23431f82e62e65640d538eaac347147269f7486e0a86246bcc1c5330770955c",
+      "bytes": 164984,
+      "revisions": {
+        "r01": {
+          "heartToNeighbor": {
+            "minimumMm": -2.238106832259402,
+            "maximumMm": 19.977979652447733,
+            "absoluteP95Mm": 19.466893597130504,
+            "insideFraction": 0.01149060436769934,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -5.504373952212312,
+            "maximumMm": 10.618393331844853,
+            "absoluteP95Mm": 9.315874449743749,
+            "insideFraction": 0.1642580019398642,
+            "samples": 41240
+          },
+          "crossingTrianglePairs": 181
+        },
+        "r02": {
+          "heartToNeighbor": {
+            "minimumMm": -2.3659307684702333,
+            "maximumMm": 19.598189316849194,
+            "absoluteP95Mm": 17.96528837997332,
+            "insideFraction": 0.009586084306754698,
+            "samples": 15752
+          },
+          "neighborToHeart": {
+            "minimumMm": -5.53660730159919,
+            "maximumMm": 15.681670169984718,
+            "absoluteP95Mm": 14.498059772539213,
+            "insideFraction": 0.13763336566440348,
+            "samples": 41240
+          },
+          "crossingTrianglePairs": 141
+        }
+      }
+    }
+  },
+  "savedCuts": {
+    "poses": {
+      "sha256": "70896aa60fe69f2588078a3d054b79f58d0d2e69a61b117e0ede5f296930d35b",
+      "bytes": 10697
+    },
+    "frames": [
+      {
+        "frame": 8,
+        "oldRasterPixels": 2251,
+        "adaptedRasterPixels": 2163,
+        "changedPixels": 366,
+        "oldToAdaptedDice": 0.9170820117806978,
+        "exactRasterCutAgreement": true
+      },
+      {
+        "frame": 22,
+        "oldRasterPixels": 1924,
+        "adaptedRasterPixels": 1215,
+        "changedPixels": 753,
+        "oldToAdaptedDice": 0.760114686205798,
+        "exactRasterCutAgreement": true
+      },
+      {
+        "frame": 35,
+        "oldRasterPixels": 2341,
+        "adaptedRasterPixels": 1836,
+        "changedPixels": 505,
+        "oldToAdaptedDice": 0.8790998324156093,
+        "exactRasterCutAgreement": true
+      }
+    ]
+  }
+}

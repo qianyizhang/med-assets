@@ -1,0 +1,53 @@
+{
+  "slug": "pregnancy-late-wave-3a",
+  "exportRef": {
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:pregnancy-late",
+    "revision": "r03",
+    "export": "fetus"
+  },
+  "review": {
+    "case": "pregnancy-late-normal",
+    "chapter": "presentation",
+    "part": "fetus"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled 32-week pregnancy",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled 32-week pregnancy · r03",
+  "revisionLinkLabel": "Modeled 32-week pregnancy",
+  "coordinateFrame": "authored-pregnancy-32-weeks · 1.5 mm per scene unit",
+  "sourceId": "source:gestation:late-field",
+  "sourceLabel": "Late gestation analytic fields and placement",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "fetus-matched.webp",
+      "width": 720,
+      "height": 645,
+      "alt": "Full late fetal exterior · matched surfaces",
+      "caption": "The head-to-trunk relationship and bends at the limbs match in neutral and reverse views. The fingers remain simplified."
+    },
+    {
+      "file": "fetus-reference-cuts.webp",
+      "width": 900,
+      "height": 343,
+      "alt": "Full late fetal exterior · matched authored field cuts",
+      "caption": "The saved presenting and axial head sections depart by at most 0.43 mm from the authored field."
+    },
+    {
+      "file": "pregnancy-late-presentation-fetus-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Full late fetal exterior · saved scene and overlay",
+      "caption": "The oblique view shows the head below the trunk. The saved cut and overlay locate the head near the probe."
+    },
+    {
+      "file": "fetus-turning-detail.webp",
+      "width": 960,
+      "height": 475,
+      "alt": "Full late fetal exterior · flexed-hand turning detail",
+      "caption": "The correction closes the projected gap at the flexed fingertips. The packed mesh stays within 1.0 px across the 24 tested turns."
+    }
+  ]
+}

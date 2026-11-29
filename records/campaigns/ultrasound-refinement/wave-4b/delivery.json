@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-29",
+  "branch": "asset-governance-v1",
+  "baseRevision": "1d53e36d58d54c45b79ab26b2b58129cdfb5a88b",
+  "testedTreeBeforeDeliveryReceipt": "fdb79619917001f87a4c870fe19e0aafeb8aa346",
+  "status": "Independent visual acceptance of the named static 3D tasks and locally verified offline Gallery candidate",
+  "packages": [
+    {
+      "asset": "anatomy:authored:atrioventricular-leaflets",
+      "package": {
+        "path": "models/atrioventricular_leaflets/asset.record.json",
+        "bytes": 8181,
+        "sha256": "5dcb432da6cc1273e9357933799bf00c547fd7fc5fafcfa172a8dc87c5bd4265"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/atrioventricular-leaflets-wave-4b/reviews.json",
+        "bytes": 77034,
+        "sha256": "2d48ce685b937b40297ecd93c098403c8eeb74ac06779274611a36e4757de4b1"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/atrioventricular-leaflets-wave-4b/gallery-card.json",
+        "bytes": 4157,
+        "sha256": "c49142bc84cfe84488aefb7e3853e69df70beeb0222e3a85a8febc1679909df3"
+      },
+      "measurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json",
+        "bytes": 8266,
+        "sha256": "ad0306d02d443c2c3f96a17c6b143145b46a9d0dfbafadf8fd0cec06e2b5c16f"
+      },
+      "exports": 7,
+      "scopedReviews": 20
+    },
+    {
+      "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+      "package": {
+        "path": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+        "bytes": 5597,
+        "sha256": "d44898bf7ada0eac8b17f5fbeeb4a5e812c55a081ae70a361f70131270af1c61"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/ectopic-pregnancy-wave-4b/reviews.json",
+        "bytes": 32044,
+        "sha256": "29cd06b33042da338b758ba641bee7a1ec853c68aebefa49d147aaceadabe990"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/ectopic-pregnancy-wave-4b/gallery-card.json",
+        "bytes": 3415,
+        "sha256": "f364bc6b703cdfc358b8c68041ed3be864f9d8861d1affaebfd7b0cd13b0030b"
+      },
+      "measurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/ectopic-pregnancy-wave-4b/measurements.json",
+        "bytes": 7536,
+        "sha256": "49e0e6e562f7ef69f4bde89905e8e10c4072420dc10813247f5de186f9dee41e"
+      },
+      "exports": 4,
+      "scopedReviews": 8
+    },
+    {
+      "asset": "anatomy:authored:nuchal-translucency",
+      "package": {
+        "path": "models/nuchal_translucency_ultrasound/asset.record.json",
+        "bytes": 5443,
+        "sha256": "b1322515b7ebd5270e94fc5915f48307296aac95ddc41c45d461b1e1760cb44f"
+      },
+      "review": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/nuchal-translucency-wave-4b/reviews.json",
+        "bytes": 11494,
+        "sha256": "e883dba6026c446d55ca2849e103774f89188ada212bb97db0a5af7493a47039"
+      },
+      "galleryCard": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/nuchal-translucency-wave-4b/gallery-card.json",
+        "bytes": 2846,
+        "sha256": "acde39c8040f6a4f1b7c1534215a27a2acb9ac8c6f9e90be4aaa51e420a26eaf"
+      },
+      "measurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/nuchal-translucency-wave-4b/measurements.json",
+        "bytes": 5197,
+        "sha256": "e476a7bd9690241bf2ff0b826dda0184c2842c55ac6941ff1b1e4b7108b7d15b"
+      },
+      "exports": 3,
+      "scopedReviews": 3
+    }
+  ],
+  "workedChapters": [
+    {
+      "case": "pregnancy-early-abnormal",
+      "chapter": "right-adnexa",
+      "sceneSha256": "339e4b232ef51c7f06f3763d98c901794362870b1760edb0a52b8a0f9acf6a2e"
+    },
+    {
+      "case": "pregnancy-early-abnormal",
+      "chapter": "tubal-measure",
+      "sceneSha256": "b3256e83f8c711c166a7144961ac1c23cd6d42a1dec941c16d04958a08030d23"
+    },
+    {
+      "case": "pregnancy-first-abnormal",
+      "chapter": "nt",
+      "sceneSha256": "acac6f5a1a20fef407dd2792486ab97d5e633a270b236aab16ed10a774b62ded"
+    },
+    {
+      "case": "echo-normal",
+      "chapter": "plax-section",
+      "sceneSha256": "ec32f0862665e09e275e573ebf1fc48b33ba2c0ebff4daeb28c33e474e315db8"
+    },
+    {
+      "case": "echo-normal",
+      "chapter": "rv-inflow-section",
+      "sceneSha256": "201f12bbd3f6788738fad877cc77fcd2861395470cf630bc011d7a3f9e9764bb"
+    },
+    {
+      "case": "echo-normal",
+      "chapter": "psax-mv-section",
+      "sceneSha256": "4372fbfa6f40ede146b5b5ee84ce4f26e7f47e930824f4f62f6292d034cb7b51"
+    },
+    {
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "sceneSha256": "db96e979c0728d99c518b38c993e9cac4ffa637d1712fdcc1a122cd4c527f148"
+    },
+    {
+      "case": "echo-aortic-stenosis",
+      "chapter": "plax-section",
+      "sceneSha256": "1273a85004d3e1003b8bbf67120942c84a86053b1cc884e06eeef93f5b5a718d"
+    }
+  ],
+  "coverage": {
+    "standaloneSweeps": 28,
+    "priorNativeChapters": 45,
+    "newNativeChapters": 8,
+    "nativeChapters": 53,
+    "workedExams": 32,
+    "examFamilies": 10,
+    "workedChapters": 410,
+    "individualMeshExports": 14,
+    "independentReviews": 31,
+    "newGalleryCards": 3
+  },
+  "preserved": {
+    "rubric": {
+      "path": "docs/guides/asset-quality.md",
+      "bytes": 13065,
+      "sha256": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684"
+    },
+    "standaloneCatalog": {
+      "path": "experiments/ultrasound-sweep/gallery-discovery/catalog.json",
+      "bytes": 220480,
+      "sha256": "9d91556ce1199b728f95938751bd0a7814e71c33f420135ee879ac72348a1407"
+    },
+    "priorSweepInputs": "match",
+    "standaloneResources": "3155 retained resources match",
+    "priorChapterBindings": "match",
+    "workedAnalyticModules": "unchanged"
+  },
+  "delivery": {
+    "studyInventory": {
+      "path": ".artifacts/us-wave4b/final-study/development/asset-inventory.json",
+      "bytes": 246255,
+      "sha256": "0d58fa8b7e0ed23dec60c2d0e87fffafafc7454e3a7224a5a6059da73407efae"
+    },
+    "workedCatalog": {
+      "path": "experiments/ultrasound-sweep/gallery-worked/catalog.json",
+      "bytes": 994215,
+      "sha256": "0362ff89e59a7af8e40ba5e94d012fce352ef448bb838cb8480d1e66c6612185"
+    },
+    "workedReceipt": {
+      "path": "experiments/ultrasound-sweep/gallery-worked/receipt.json",
+      "bytes": 10675,
+      "sha256": "172e404de50e76ee48da3fb9006f2b8e29db94f358bfac4c23a1de7d0c1916c2"
+    },
+    "archives": [
+      {
+        "path": "experiments/ultrasound-sweep/gallery-worked/exams.zip",
+        "bytes": 2717031,
+        "sha256": "c9f5dc212fd12fee766be8dedb6905a295e4b372b3042fba6c12e9592b216b0e"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/gallery-worked/aaa-acquisitions.zip",
+        "bytes": 25213764,
+        "sha256": "a3681c30615d7cbdd419ce2f5dafe877b3305590d693053605b1c82e06e9503b"
+      }
+    ],
+    "galleryWorkerRoutes": {
+      "path": ".artifacts/us-wave4b/commit-gallery/src/content/assets/ultrasound-player.json",
+      "bytes": 1959143,
+      "sha256": "5f23219201dbbeeadd53b43dc1695fe4f9894a679659e3392fb4c5a44905f59c"
+    },
+    "galleryProgress": {
+      "path": ".artifacts/us-wave4b/commit-gallery/src/content/gallery/ultrasound-progress/index.json",
+      "bytes": 895,
+      "sha256": "b3f59e892e048e0638d6244ff59b1d6708cf61bbe1228e51b5097bce4b6374ea"
+    },
+    "galleryHtml": {
+      "path": ".artifacts/us-wave4b/commit-gallery/dist/index.html",
+      "bytes": 22305061,
+      "sha256": "3f48958b191920762f6177e51ddabf3ea6431c3498edf21426e1254ee79d2ad2"
+    }
+  },
+  "verification": {
+    "assetKitSuite": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/assetkit-test.log",
+        "bytes": 1142,
+        "sha256": "0226ec62b8311a5a7f761f14da773e5e1c6f57029e2006c8b221525eb54b2b2e"
+      }
+    },
+    "nativePortsAndReviews": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/ports-final.log",
+        "bytes": 372,
+        "sha256": "09c5cbc0f6e97c3bcecf63d7d8599703f92da3f5a733ab3a0ce76856ecd7f743"
+      }
+    },
+    "workbenchAndMissingMesh": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/browser-study-rerun.log",
+        "bytes": 1312,
+        "sha256": "43fc3d43f6ce2b4de556bf6d5b0a4ad688d5bb00972dc9071143a69c57374c00"
+      }
+    },
+    "workedChapterBrowser": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/browser-study-rerun.log",
+        "bytes": 1312,
+        "sha256": "43fc3d43f6ce2b4de556bf6d5b0a4ad688d5bb00972dc9071143a69c57374c00"
+      }
+    },
+    "caseReplayAndGeometry": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/case-final.log",
+        "bytes": 542,
+        "sha256": "5d7ac97054a464e4a6b30bf97842dfea6300b10a5652161f73485132f4cf8bf5"
+      }
+    },
+    "compactAssemblyAndFailurePaths": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/verify-assembly.log",
+        "bytes": 518,
+        "sha256": "c9af3ca7235b8618fbb64943afaa451d35dd7e7564192ea64d3f0758bfac277e"
+      }
+    },
+    "offline": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/payload-final.log",
+        "bytes": 11591,
+        "sha256": "34b2149ba8a638595b5c6b8d1af8cabce39b81d356774485b327a4e259623d3c"
+      }
+    },
+    "payloadIntegrity": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/payload-final.log",
+        "bytes": 11591,
+        "sha256": "34b2149ba8a638595b5c6b8d1af8cabce39b81d356774485b327a4e259623d3c"
+      }
+    },
+    "portableReplay": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/portable-replay.log",
+        "bytes": 83,
+        "sha256": "58b9dfd7857b6288e1f5fec787a9fa5d6d6c75fa0ee61fa425a2655873b8d9d7"
+      }
+    },
+    "offlineWorkedGallery": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/gallery-browser-final.log",
+        "bytes": 306,
+        "sha256": "5fc210c2d78eccf5267586e18bd92c651882396dfe1b54a7b545e316b277cb4b"
+      }
+    },
+    "offlineDevelopmentGallery": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/gallery-browser-final.log",
+        "bytes": 306,
+        "sha256": "5fc210c2d78eccf5267586e18bd92c651882396dfe1b54a7b545e316b277cb4b"
+      }
+    },
+    "galleryReplay": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/commit-gallery.log",
+        "bytes": 744,
+        "sha256": "025710fef3f193a2d71757ccfc4c96c4f5de72897003df9352a10d268412e405"
+      }
+    },
+    "galleryWorkerUnit": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/gallery-worker-unit.log",
+        "bytes": 326,
+        "sha256": "ae4484ccc16dcdc288520709a112fc1dfa81b49354b2e7add9ecfa0ad91e2a2b"
+      }
+    },
+    "galleryWorkerOnTwoOrigins": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/two-origins.log",
+        "bytes": 448,
+        "sha256": "9d24f89168d3cd46b1fc1e27104fe2a136045611fb206320a7b519142bdfad82"
+      }
+    },
+    "priorPlaybackAndDoubleReplays": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/preservation-final.log",
+        "bytes": 578,
+        "sha256": "37f291aca6b0a2fcc41c9128118982f48879e490bb6d9fbcc5f0b5a34ad87792"
+      }
+    },
+    "archiveAndRightsGuards": {
+      "status": "passed",
+      "evidence": {
+        "path": ".artifacts/us-wave4b/preservation-final.log",
+        "bytes": 578,
+        "sha256": "37f291aca6b0a2fcc41c9128118982f48879e490bb6d9fbcc5f0b5a34ad87792"
+      }
+    }
+  },
+  "limits": [
+    "The independent visual reviews cover the named teaching orientation tasks. Specialist clinical qualification is open.",
+    "Motion, acoustic appearance, grading, calipers and Doppler remain in the worked acquisitions.",
+    "The authored right tubal context ends at the ampulla. The source infundibulum and fimbriae are outside the reviewed export.",
+    "Restricted comparisons are cited in the worked reading pages. The separate acquired cardiac reference library stays outside these archives.",
+    "Chrome checks used local files and loopback/Sites-shaped fixtures. Hosted CI, remote payload availability and publication were outside this local pass.",
+    "Optional Ruff checks outside the repository hook scope reported the same existing findings on the base revision. Both new publication modules passed."
+  ]
+}

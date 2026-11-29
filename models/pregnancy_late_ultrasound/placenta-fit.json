@@ -1,0 +1,123 @@
+{
+  "case": "authored-pregnancy-32-weeks",
+  "millimetresPerUnit": 1.5,
+  "triangles": 7600,
+  "source": {
+    "asset": "anatomy:hra:placenta",
+    "revision": "hra-v1-1-r02",
+    "export": "reference",
+    "path": "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb",
+    "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+    "bytes": 4917576,
+    "nodes": [
+      "VH_F_basal_plate",
+      "VH_F_chorionic_plate"
+    ],
+    "coincidentRimVertices": 233
+  },
+  "placementSources": [
+    {
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    {
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    }
+  ],
+  "transform": {
+    "termRimPlaneOriginRasMm": [
+      13.96958277083118,
+      155.53361794595554,
+      190.71246846678943
+    ],
+    "termPlaneBasisRas": [
+      [
+        0.9999999997022694,
+        2.220555863683596e-05,
+        -1.0118031221498433e-05
+      ],
+      [
+        -2.4402077579033656e-05,
+        0.9099863959658816,
+        -0.4146381055348922
+      ],
+      [
+        0.0,
+        0.41463810565834275,
+        0.9099863962368125
+      ]
+    ],
+    "termUvCenter": [
+      6.129427782115677,
+      -0.10483994014094122,
+      12.06817247975291
+    ],
+    "termUvHalfSpan": [
+      97.74674843039685,
+      0.1193884002979857,
+      107.0499506172986
+    ],
+    "stageHalfSpanMm": [
+      39.0,
+      44.5
+    ],
+    "caseCenterXzMm": [
+      3.5,
+      -46.0
+    ],
+    "polynomialDegree": 4,
+    "basalCurveCoefficients": [
+      -27.12451333769355,
+      -1.1253092285204436,
+      -10.903199273624598,
+      2.094667672268609,
+      28.88745681720391,
+      -1.9941990537108714,
+      -1.7860073557725602,
+      -1.200831415696616,
+      -1.8626632910150145,
+      -17.6658399258918,
+      10.658054781148234,
+      42.20982204990859,
+      0.9314316409689244,
+      5.303011605922018,
+      38.96236487930915
+    ],
+    "depthScale": 0.65,
+    "baselineDepthShiftMm": -1.18,
+    "minimumDepthMm": -2.3,
+    "minimumDepthSoftnessMm": 0.7
+  },
+  "fetalClearance": {
+    "xzBoundsMm": [
+      [
+        -53,
+        56
+      ],
+      [
+        -108,
+        14
+      ]
+    ],
+    "samplePitchMm": 0.7,
+    "depthSamplingMm": [
+      -1,
+      50,
+      0.6
+    ],
+    "fetalFieldBufferMm": 2.1,
+    "depthGuardMm": 0.5,
+    "noContactDepthMm": 50,
+    "minimumFilterCells": 3,
+    "smoothGridSigma": 1.15,
+    "capSoftnessMm": 0.65
+  }
+}

@@ -263,6 +263,9 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
                 if stream.read(12)[8:] != b'WEBP':
                     raise ValueError(f'Expected hydrated lesson plate: {plate.name}')
             shutil.copyfile(plate, target / 'part-images' / plate.name)
+    uv_flags = ['--offline'] if offline else []
+    subprocess.run(['uv', 'run', *uv_flags, 'python', '-m', 'assetkit.body_systems'],
+                   cwd=repo, check=True)
     system_index = repo / 'lessons/body-systems/display/index.json'
     stops = json.loads((repo / 'lessons/body-systems/reviewed-stops.json').read_text())
     systems = json.loads(system_index.read_text())
@@ -277,12 +280,28 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
                 or check['status'] not in ('passed', 'blocked')):
             raise ValueError(f"Unknown reviewed stop in {system['id']}")
         system['check'] = check
+    deliveries = delivery_by_path(index)
+    plate_paths = {frame['path'] for system in systems
+                   for plate in system['plates'] for frame in plate['frames']}
+    for path in sorted(plate_paths):
+        if path not in deliveries:
+            raise ValueError(f'Body Systems display has no Gallery delivery: {path}')
+        verify_bytes((repo / path).read_bytes(), {**deliveries[path], 'path': path})
     (target / 'body-systems.json').write_text(json.dumps(systems, ensure_ascii=False))
-    prepare_display_images(repo, delivery_by_path(index), offline=offline)
+    prepare_display_images(repo, deliveries, offline=offline)
     teaching = target / 'teaching-inputs'
-    teaching.mkdir()
-    prepare_teaching_assessments(repo, index, teaching)
+    prepare_library_inputs(repo, index, teaching)
     prepare_ovary_lesson(repo, teaching)
+    ultrasound_pose = repo / 'lessons/ultrasound-anatomy/abdomen-gallbladder.json'
+    locator = json.loads(ultrasound_pose.read_text())['locator']
+    locator_path = repo / locator['path']
+    if not locator_path.is_relative_to(repo) or locator_path.resolve(strict=True) != locator_path:
+        raise ValueError('Invalid ultrasound locator path.')
+    atlas = locator_path.read_bytes()
+    if hashlib.sha256(atlas).hexdigest() != locator['sha256']:
+        raise ValueError('The ultrasound locator differs from its pinned atlas source.')
+    (teaching / 'ultrasound-body-locator.svg').write_bytes(atlas)
+    shutil.copyfile(ultrasound_pose, teaching / 'ultrasound-abdomen.json')
     shutil.copyfile(repo / 'reviews/teaching-assessments/use-case-checks.json', teaching / 'use-case-checks.json')
     shutil.copyfile(repo / 'models/lymph-collecting-routes/source-context-refined-r01/projection-binding.json',
                     teaching / 'lymph-projection.json')
@@ -305,6 +324,14 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
     }
     for original, name in dental_stills.items():
         shutil.copyfile(repo / original, teaching / name)
+
+
+def prepare_library_inputs(repo, index, teaching):
+    from ultrasound_discovery import discovery_metadata, encoded
+
+    teaching.mkdir()
+    (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery_metadata(repo)))
+    prepare_teaching_assessments(repo, index, teaching)
     prepare_archive_films(repo, teaching)
 
 

@@ -1,0 +1,1185 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "plax-section",
+      "part": "mitral-annulus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-annulus",
+      "meshSha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "chapterSha256": "ecefa871833b12041ee5c9c900a6e7ca6f886f6957e70677a9a895d6f8b35615",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the mitral annulus around its two leaflet attachments.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both mitral leaflets sit within a continuous left-sided ring. The maximum sampled donor surface difference is 0.068 model mm.",
+        "form": "Matched atrial clay views trace the same continuous oval as the declared analytic atlas donor. In oblique view the near rim crosses in front of the leaflets. The coronal cut confirms the round tube section. This score covers the modeled annular path.",
+        "readability": "The oblique launch shows the elliptical rim in depth. The near annulus masks part of one attachment. A superior view is needed to follow the entire hinge.",
+        "economy": "The half-face trial saves 23,040 packed bytes (2,560 to 1,280 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the curved annular rim in the oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Oblique mitral companion in both long-axis chapters",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/plax-companion.webp",
+        "candidateLabel": "The anterior leaflet projects below the near annulus. The shorter posterior leaflet follows the far rim. Both long-axis chapters show this same static inflow reference.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "plax-section",
+      "part": "mitral-anterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-anterior-leaflet",
+      "meshSha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "chapterSha256": "9e2c3a0368b3bdf160f061c74294315079052b484e43f6aa02dfc983716548a2",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the aortic-facing anterior mitral leaflet and follow its free edge below the annulus.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The anterior leaflet occupies the aortic-facing side of the atlas ring and reaches Z = 3.49 model mm. The posterior leaflet ends at Z = 11.66.",
+        "form": "The longer anterior sheet has a broad hinge and tapers toward its inferior margin. The oblique and coronal views show that margin below the annulus. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The blue leaflet extends farthest into the opening and below the ring in the oblique view. The oblique chapter view favors depth. The matched atrial view exposes both commissures.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the commissural tip in the oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Oblique mitral companion in both long-axis chapters",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/plax-companion.webp",
+        "candidateLabel": "The anterior leaflet projects below the near annulus. The shorter posterior leaflet follows the far rim. Both long-axis chapters show this same static inflow reference.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "plax-section",
+      "part": "mitral-posterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-posterior-leaflet",
+      "meshSha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "chapterSha256": "a982599dfc8970f0a95f29a7d60e0dfa0ca30112261c80e8c48aecfe0cd6309f",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the broader posterior mitral attachment between the two commissures.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The posterior attachment covers a longer arc than the anterior attachment and its free edge ends higher. The two shallow margin notches are authored.",
+        "form": "The posterior leaflet wraps around the far rim in the oblique view. The broad arc is legible in clay. Individual scallop edges are subtle at teaching size. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The broad posterior attachment runs between the two visible commissures. The superior view exposes the margin hidden by the near rim in the oblique view. The oblique chapter view favors depth. The matched atrial view exposes both commissures.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the curved attachment near the commissure in the oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Oblique mitral companion in both long-axis chapters",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/plax-companion.webp",
+        "candidateLabel": "The anterior leaflet projects below the near annulus. The shorter posterior leaflet follows the far rim. Both long-axis chapters show this same static inflow reference.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "rv-inflow-section",
+      "part": "tricuspid-annulus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-annulus",
+      "meshSha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+      "chapterSha256": "a1c2e4b74479b109d07debbcd54377febb8f2d065be6e1e48e2db26f6ad95b2f",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the right-sided annulus around the three tricuspid leaflet attachments.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The right-sided ring encloses all three attachments in the common atlas frame. Its sampled donor surface difference reaches 0.063 model mm.",
+        "form": "Matched atrial clay views trace the same continuous oval as the declared analytic atlas donor. In oblique view the near rim crosses in front of the leaflets. The coronal cut confirms the round tube section. This score covers the modeled annular path.",
+        "readability": "At the superior launch, the ring is traceable around the named leaflets even in grayscale. The oblique view and coronal cuts confirm that the rim sits above the free margins.",
+        "economy": "The half-face trial saves 23,040 packed bytes (2,560 to 1,280 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the curved annular rim in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior tricuspid companion in the right ventricular inflow chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/rv-inflow-companion.webp",
+        "candidateLabel": "Starting beside the medial septal leaflet, trace the broad anterior leaflet and the shorter posterior leaflet around the ring.",
+        "views": [
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "rv-inflow-section",
+      "part": "tricuspid-anterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-anterior-leaflet",
+      "meshSha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+      "chapterSha256": "f12b241ed16bca7b0072d1e781fcbabfdaca14173264c699f812d85590b0ec9e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Find the broad anterior tricuspid leaflet and trace its inferior reach.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Packed vertices put the anterior leaflet on the anterior side of the ring. Its lowest point, Z = 7.95 model mm, lies inferior to both other free edges.",
+        "form": "The anterior leaflet has a wide curved body visible from above and a rounded free edge visible below the annulus in the oblique view. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The broad anterior leaflet fills the anterior and lateral arc. The oblique view confirms its longer inferior reach.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the anterior commissural edge in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior tricuspid companion in the right ventricular inflow chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/rv-inflow-companion.webp",
+        "candidateLabel": "Starting beside the medial septal leaflet, trace the broad anterior leaflet and the shorter posterior leaflet around the ring.",
+        "views": [
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "rv-inflow-section",
+      "part": "tricuspid-posterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-posterior-leaflet",
+      "meshSha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+      "chapterSha256": "ef5ace428b6f0f3980f156362846113118badc016e16652f65fc94c4d1b7940c",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the posterior tricuspid leaflet between the anterior and septal leaflets.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The posterior leaflet has the most posterior vertex mean of the three. Its minimum Z of 11.28 model mm falls between the anterior and septal margins.",
+        "form": "A gently indented free edge separates the posterior sheet from the central lumen. The two adjacent commissures frame its shorter arc in clay. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The ochre leaflet occupies the posterior rim between two visible gaps. The axial directions and adjacent leaflets supply orientation.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the posterior attachment tip in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior tricuspid companion in the right ventricular inflow chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/rv-inflow-companion.webp",
+        "candidateLabel": "Starting beside the medial septal leaflet, trace the broad anterior leaflet and the shorter posterior leaflet around the ring.",
+        "views": [
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "rv-inflow-section",
+      "part": "tricuspid-septal-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-septal-leaflet",
+      "meshSha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+      "chapterSha256": "ddf06cd6260ffb3a1905e5b1ecf1f7e2d051b676f3e18e07665ecb58aa401c54",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the shallow medial tricuspid leaflet facing the mitral valve.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The septal leaflet vertex mean lies at X = 8.35 model mm, medial to the tricuspid annular center at X = 16.25. Its lowest vertex is the highest of the three leaflet minima.",
+        "form": "The narrow septal arc follows the medial rim in clay. Its shallow sloping sheet tapers to a free margin visible in oblique and coronal views. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The narrow medial arc faces the opposite valve. Both gaps remain visible after tricuspid isolation.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the septal attachment tip in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior tricuspid companion in the right ventricular inflow chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/rv-inflow-companion.webp",
+        "candidateLabel": "Starting beside the medial septal leaflet, trace the broad anterior leaflet and the shorter posterior leaflet around the ring.",
+        "views": [
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "psax-mv-section",
+      "part": "mitral-annulus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-annulus",
+      "meshSha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "chapterSha256": "b29a57b63a9723eb5bedf90e45d8f713b292d6febc6cca559517fccd5e4104d5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the mitral annulus around its two leaflet attachments.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both mitral leaflets sit within a continuous left-sided ring. The maximum sampled donor surface difference is 0.068 model mm.",
+        "form": "Matched atrial clay views trace the same continuous oval as the declared analytic atlas donor. In oblique view the near rim crosses in front of the leaflets. The coronal cut confirms the round tube section. This score covers the modeled annular path.",
+        "readability": "At the superior launch, the ring is traceable around the named leaflets even in grayscale. The oblique view and coronal cuts confirm that the rim sits above the free margins.",
+        "economy": "The half-face trial saves 23,040 packed bytes (2,560 to 1,280 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the curved annular rim in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior mitral companion in the short-axis chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/psax-companion.webp",
+        "candidateLabel": "Two gaps interrupt the leaflet attachments. The broad posterior arc and deeper anterior reach give the two free margins different outlines.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "psax-mv-section",
+      "part": "mitral-anterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-anterior-leaflet",
+      "meshSha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "chapterSha256": "f60404f14ce561bde1e84c0459ff16a48aebd3c60341e83f4afa63827bc406f3",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the aortic-facing anterior mitral leaflet and follow its free edge below the annulus.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The anterior leaflet occupies the aortic-facing side of the atlas ring and reaches Z = 3.49 model mm. The posterior leaflet ends at Z = 11.66.",
+        "form": "The longer anterior sheet has a broad hinge and tapers toward its inferior margin. The oblique and coronal views show that margin below the annulus. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The blue leaflet extends farthest into the opening and below the ring in the oblique view.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the commissural tip in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior mitral companion in the short-axis chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/psax-companion.webp",
+        "candidateLabel": "Two gaps interrupt the leaflet attachments. The broad posterior arc and deeper anterior reach give the two free margins different outlines.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "psax-mv-section",
+      "part": "mitral-posterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-posterior-leaflet",
+      "meshSha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "chapterSha256": "d5ee29acbdb77b943dfe85635067467266d49289857416a72d9924c89c36d149",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the broader posterior mitral attachment between the two commissures.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The posterior attachment covers a longer arc than the anterior attachment and its free edge ends higher. The two shallow margin notches are authored.",
+        "form": "The posterior leaflet wraps around the far rim in the oblique view. The broad arc is legible in clay. Individual scallop edges are subtle at teaching size. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The broad posterior attachment runs between the two visible commissures. The superior view exposes the margin hidden by the near rim in the oblique view.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the curved attachment near the commissure in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior mitral companion in the short-axis chapter",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/psax-companion.webp",
+        "candidateLabel": "Two gaps interrupt the leaflet attachments. The broad posterior arc and deeper anterior reach give the two free margins different outlines.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "mitral-annulus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-annulus",
+      "meshSha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "chapterSha256": "048a4c21c1fdd1eb6ce9a675f50cfc77b2fa6d1881cfce28e2599258db2eaeab",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the mitral annulus around its two leaflet attachments.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both mitral leaflets sit within a continuous left-sided ring. The maximum sampled donor surface difference is 0.068 model mm.",
+        "form": "Matched atrial clay views trace the same continuous oval as the declared analytic atlas donor. In oblique view the near rim crosses in front of the leaflets. The coronal cut confirms the round tube section. This score covers the modeled annular path.",
+        "readability": "At the superior launch, the ring is traceable around the named leaflets even in grayscale. The oblique view and coronal cuts confirm that the rim sits above the free margins.",
+        "economy": "The half-face trial saves 23,040 packed bytes (2,560 to 1,280 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the curved annular rim in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Mitral selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-selection.webp",
+            "candidateLabel": "Isolating the mitral valve retains its annulus and two named leaflets in their original position."
+          },
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "mitral-anterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-anterior-leaflet",
+      "meshSha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "chapterSha256": "95d3641a9a1df8b21469c4351132c3edff7e82ae327604f12cd8736b59a72c72",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the aortic-facing anterior mitral leaflet and follow its free edge below the annulus.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The anterior leaflet occupies the aortic-facing side of the atlas ring and reaches Z = 3.49 model mm. The posterior leaflet ends at Z = 11.66.",
+        "form": "The longer anterior sheet has a broad hinge and tapers toward its inferior margin. The oblique and coronal views show that margin below the annulus. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The blue leaflet extends farthest into the opening and below the ring in the oblique view. The paired superior view and single-valve selection preserve the same position.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the commissural tip in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          },
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Mitral selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-selection.webp",
+            "candidateLabel": "Isolating the mitral valve retains its annulus and two named leaflets in their original position."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "mitral-posterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-posterior-leaflet",
+      "meshSha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "chapterSha256": "f69e6d9fd59909be95389be191bf5ecdfc704aae078e4388d0c615acc710177f",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the broader posterior mitral attachment between the two commissures.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The posterior attachment covers a longer arc than the anterior attachment and its free edge ends higher. The two shallow margin notches are authored.",
+        "form": "The posterior leaflet wraps around the far rim in the oblique view. The broad arc is legible in clay. Individual scallop edges are subtle at teaching size. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The broad posterior attachment runs between the two visible commissures. The superior view exposes the margin hidden by the near rim in the oblique view. The paired superior view and single-valve selection preserve the same position.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the curved attachment near the commissure in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Mitral selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-selection.webp",
+            "candidateLabel": "Isolating the mitral valve retains its annulus and two named leaflets in their original position."
+          },
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "tricuspid-annulus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-annulus",
+      "meshSha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+      "chapterSha256": "1d96f6107c9d724dabfc1a8cef4db50dc2b88f3603e9260a8db3018b940b0195",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the right-sided annulus around the three tricuspid leaflet attachments.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The right-sided ring encloses all three attachments in the common atlas frame. Its sampled donor surface difference reaches 0.063 model mm.",
+        "form": "Matched atrial clay views trace the same continuous oval as the declared analytic atlas donor. In oblique view the near rim crosses in front of the leaflets. The coronal cut confirms the round tube section. This score covers the modeled annular path.",
+        "readability": "At the superior launch, the ring is traceable around the named leaflets even in grayscale. The oblique view and coronal cuts confirm that the rim sits above the free margins.",
+        "economy": "The half-face trial saves 23,040 packed bytes (2,560 to 1,280 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the curved annular rim in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Tricuspid selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-selection.webp",
+            "candidateLabel": "Isolating the tricuspid valve retains the three commissures and the four individually selectable parts."
+          },
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "tricuspid-anterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-anterior-leaflet",
+      "meshSha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+      "chapterSha256": "3c4d2b1396f5d41c96fb8afbb3b523da30c379d391cc90568c29333d8f7f14ff",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Find the broad anterior tricuspid leaflet and trace its inferior reach.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Packed vertices put the anterior leaflet on the anterior side of the ring. Its lowest point, Z = 7.95 model mm, lies inferior to both other free edges.",
+        "form": "The anterior leaflet has a wide curved body visible from above and a rounded free edge visible below the annulus in the oblique view. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The broad anterior leaflet fills the anterior and lateral arc. The oblique view confirms its longer inferior reach. The paired superior view and single-valve selection preserve the same position.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the anterior commissural edge in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Tricuspid selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-selection.webp",
+            "candidateLabel": "Isolating the tricuspid valve retains the three commissures and the four individually selectable parts."
+          },
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "tricuspid-posterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-posterior-leaflet",
+      "meshSha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+      "chapterSha256": "d25dc7e2b6d1e8f22571e37b6e72bb9e98f356337e3ff1632456d1229b0fb07e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the posterior tricuspid leaflet between the anterior and septal leaflets.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The posterior leaflet has the most posterior vertex mean of the three. Its minimum Z of 11.28 model mm falls between the anterior and septal margins.",
+        "form": "A gently indented free edge separates the posterior sheet from the central lumen. The two adjacent commissures frame its shorter arc in clay. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The ochre leaflet occupies the posterior rim between two visible gaps. The axial directions and adjacent leaflets supply orientation. The paired superior view and single-valve selection preserve the same position.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the posterior attachment tip in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Tricuspid selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-selection.webp",
+            "candidateLabel": "Isolating the tricuspid valve retains the three commissures and the four individually selectable parts."
+          },
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-normal",
+      "chapter": "a4c-section",
+      "part": "tricuspid-septal-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:tricuspid-septal-leaflet",
+      "meshSha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+      "chapterSha256": "63344ec14c845f03309cf5ef6150f6f7146828cd4eec9bb02718bee252d828e6",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the shallow medial tricuspid leaflet facing the mitral valve.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This chapter opens the companion from the atrial side.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The septal leaflet vertex mean lies at X = 8.35 model mm, medial to the tricuspid annular center at X = 16.25. Its lowest vertex is the highest of the three leaflet minima.",
+        "form": "The narrow septal arc follows the medial rim in clay. Its shallow sloping sheet tapers to a free margin visible in oblique and coronal views. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The narrow medial arc faces the opposite valve. Both gaps remain visible after tricuspid isolation. The paired superior view and single-valve selection preserve the same position.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the septal attachment tip in the superior view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Both valves in the four-chamber chapter’s superior companion",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/both-valves.webp",
+        "candidateLabel": "In the shared atlas frame the two-leaflet mitral valve sits on the left and the three-leaflet tricuspid valve on the right. The narrow green septal leaflet faces the mitral valve.",
+        "views": [
+          {
+            "label": "Tricuspid selection in the four-chamber chapter",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-selection.webp",
+            "candidateLabel": "Isolating the tricuspid valve retains the three commissures and the four individually selectable parts."
+          },
+          {
+            "label": "Tricuspid donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-matched-clay.webp",
+            "candidateLabel": "Three distinct gaps divide the candidate rim into unequal anterior, posterior and septal attachments. The analytic donor provides the annular reference."
+          },
+          {
+            "label": "Ventricular reach of the tricuspid leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/tricuspid-oblique.webp",
+            "candidateLabel": "The anterior leaflet projects below the near rim. The shallow septal leaflet occupies the far side in this camera."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-aortic-stenosis",
+      "chapter": "plax-section",
+      "part": "mitral-annulus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-annulus",
+      "meshSha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "chapterSha256": "ed4b56a663f28dfd4f1c66f95579b65a0d2c5efe0cc38024e76d70c9b2ffb87b",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the mitral annulus around its two leaflet attachments.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This companion shows the mitral inflow side. Assess the aortic finding in the worked acquisition.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both mitral leaflets sit within a continuous left-sided ring. The maximum sampled donor surface difference is 0.068 model mm.",
+        "form": "Matched atrial clay views trace the same continuous oval as the declared analytic atlas donor. In oblique view the near rim crosses in front of the leaflets. The coronal cut confirms the round tube section. This score covers the modeled annular path.",
+        "readability": "The oblique launch shows the elliptical rim in depth. The near annulus masks part of one attachment. A superior view is needed to follow the entire hinge.",
+        "economy": "The half-face trial saves 23,040 packed bytes (2,560 to 1,280 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the curved annular rim in the oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Oblique mitral companion in both long-axis chapters",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/plax-companion.webp",
+        "candidateLabel": "The anterior leaflet projects below the near annulus. The shorter posterior leaflet follows the far rim. Both long-axis chapters show this same static inflow reference.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-aortic-stenosis",
+      "chapter": "plax-section",
+      "part": "mitral-anterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-anterior-leaflet",
+      "meshSha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "chapterSha256": "567aa4081c4f8f79a983100d48c552de309d430378825ddba75842ad8da96986",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the aortic-facing anterior mitral leaflet and follow its free edge below the annulus.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This companion shows the mitral inflow side. Assess the aortic finding in the worked acquisition.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The anterior leaflet occupies the aortic-facing side of the atlas ring and reaches Z = 3.49 model mm. The posterior leaflet ends at Z = 11.66.",
+        "form": "The longer anterior sheet has a broad hinge and tapers toward its inferior margin. The oblique and coronal views show that margin below the annulus. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The blue leaflet extends farthest into the opening and below the ring in the oblique view. The oblique chapter view favors depth. The matched atrial view exposes both commissures.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the commissural tip in the oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Oblique mitral companion in both long-axis chapters",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/plax-companion.webp",
+        "candidateLabel": "The anterior leaflet projects below the near annulus. The shorter posterior leaflet follows the far rim. Both long-axis chapters show this same static inflow reference.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "echo-aortic-stenosis",
+      "chapter": "plax-section",
+      "part": "mitral-posterior-leaflet",
+      "occurrence": 1,
+      "revision": "anatomy:authored:atrioventricular-leaflets@r01:mitral-posterior-leaflet",
+      "meshSha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "chapterSha256": "87023f68818c2881f923e7b4bee6e7d681d97e08b8e0dab776bc12712e804e14",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the broader posterior mitral attachment between the two commissures.",
+      "note": "The analytic Cardiac Atlas supplies the annular paths. Leaflet spans and margins are authored in an open static pose. Hinge clearances and commissure gaps separate the selectable shells. The worked echo has its own subject, acquisition and scale. This companion shows the mitral inflow side. Assess the aortic finding in the worked acquisition.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The posterior attachment covers a longer arc than the anterior attachment and its free edge ends higher. The two shallow margin notches are authored.",
+        "form": "The posterior leaflet wraps around the far rim in the oblique view. The broad arc is legible in clay. Individual scallop edges are subtle at teaching size. The atlas and Visible Heart nomenclature support the relative positions. Neither establishes the finish of the authored free margin.",
+        "readability": "The broad posterior attachment runs between the two visible commissures. The superior view exposes the margin hidden by the near rim in the oblique view. The oblique chapter view favors depth. The matched atrial view exposes both commissures.",
+        "economy": "The half-face trial saves 23,940 packed bytes (2,660 to 1,330 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the curved attachment near the commissure in the oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Oblique mitral companion in both long-axis chapters",
+        "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/plax-companion.webp",
+        "candidateLabel": "The anterior leaflet projects below the near annulus. The shorter posterior leaflet follows the far rim. Both long-axis chapters show this same static inflow reference.",
+        "views": [
+          {
+            "label": "Mitral donor and candidate in matched atrial clay views",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-matched-clay.webp",
+            "candidateLabel": "Two commissures separate the candidate leaflets. The posterior attachment extends around the wider arc of the same oval rim."
+          },
+          {
+            "label": "Ventricular reach of the mitral leaflets",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/mitral-oblique.webp",
+            "candidateLabel": "The blue anterior margin extends below the near annulus. A turn toward the atrial face reveals the edge hidden behind the rim."
+          },
+          {
+            "label": "Coronal cuts through the two valve assemblies",
+            "candidate": "asset-reviews/atrioventricular-leaflets-wave-4b/sections.webp",
+            "candidateLabel": "Follow the anterior leaflet below each annulus. The opposed leaflets intersected by these cuts end higher. The small hinge clearances keep the parts separately selectable."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh measurements and replay identities",
+          "href": "asset-reviews/atrioventricular-leaflets-wave-4b/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "mitral-matched-clay.webp": "bba975fc4fc97a8ae9d66c772ca017472c6ec200e3030d5f08939c665d4d8ebb",
+    "tricuspid-matched-clay.webp": "ddb0fff458aba0408792d43749d00fef104f2994fd7af62ed9526706912af3b5",
+    "sections.webp": "fede18bda5b1ab9344f0927ebe0181a00d50a4e389eca0c4b5e6b49e2137042c",
+    "mitral-oblique.webp": "1e1b9b49820675e2da3a18534037f66e6fb5c7d5e52c26505d61cb77fe2f5cc0",
+    "tricuspid-oblique.webp": "b58291b1cb9a16916d4c42c21f87aa704258438ef0b7fd1bf70e68f674f42476",
+    "both-valves.webp": "3c8eb46ae3347a3567abe8f1a9504aa8535652f555e45899c3c397974df9579b",
+    "mitral-selection.webp": "c4dbc107a7c26eeee14676071f44ecf9a28cc2da999b3d17112f2a3a7f1cbb6b",
+    "tricuspid-selection.webp": "14f1f1bbed89aed7d224ec783719f17aa1e968f2460d3000796833cffc09f9a4",
+    "plax-companion.webp": "138a59f57af5aa5875644f7b17118f9e9f6c87f814785a8820343d82a329e54a",
+    "psax-companion.webp": "19a385a1e9b9ef8cb9d3bfef915bd049f0c4106bbe6c2232c9294946c6f839f7",
+    "rv-inflow-companion.webp": "f7af56285494c448d2371fdac4a6b1ae72525c72310829549ee19dda4bd591ac"
+  },
+  "measurementsSha256": "92ab76d04d21f4339a97b8357eed7e8901ea36bd8385adcb2d4fe7a8e40bb55f"
+}

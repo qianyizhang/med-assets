@@ -55,3 +55,21 @@ test('a selected release combines pin-verified reads while leaving public listin
   assert.throws(() => compileResources({ selection: 'candidate', ...inputs,
     localDelivery: { assets: [model], receipts: [{ ...receipt, bytes: undefined }] } }), /verified identity/);
 });
+
+test('a worked-exam directory resolves only an indexed, digest-bound index', async () => {
+  const directory = '/ultrasound-player/worked/tours/';
+  const handle = createGalleryDelivery({ assets: [] }, () => false, { resources: [], studies: {} }, {
+    [directory + 'index.html']: { ...make('index.html', 'text/html'), name: 'index.html', inline: true },
+  });
+  const request = path => new Request('https://fixture.test' + path);
+  const env = { BUCKET: {
+    head: async key => {
+      assert.equal(key, 'assets/sha256/' + sha256);
+      return { size: expected.length, customMetadata: { sha256 } };
+    },
+    get: async () => ({ body: expected }),
+  } };
+  assert.deepEqual(Buffer.from(await (await handle(request(directory), env)).arrayBuffer()), expected);
+  assert.equal((await handle(request(directory), {})).status, 503);
+  assert.equal((await handle(request(directory + 'absent/'), env)).status, 404);
+});

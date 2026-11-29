@@ -77,6 +77,8 @@ export function selectLibraryRow(row, search) {
   return {
     ...row,
     ...ratingProfile(exact.axes),
+    reviewFigure: undefined,
+    ...(selectedFile ?? record.exports[0])?.workedProfile,
     state: revisionStatus(record, row.recommended) ?? (exact.axes?.some((value) => value != null) ? 'Reviewed for teaching task' : 'Indexed revision'),
     path: exactExportPath(record, selectedFile),
     selectedRevision: record.revision,

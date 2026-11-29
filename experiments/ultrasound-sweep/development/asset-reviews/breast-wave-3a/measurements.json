@@ -1,0 +1,155 @@
+{
+  "export": {
+    "bytes": 93632,
+    "triangles": 5200,
+    "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5"
+  },
+  "previousSweep": {
+    "sha256": "30a739cf04302e906e6bcc09ff693a18410043c65630a43b4490235a109dce17",
+    "bytes": 116096,
+    "triangles": 6448
+  },
+  "sourceOwner": "models/breast_ultrasound/asset.record.json",
+  "ports": {
+    "fibroglandular-zone": {
+      "export": {
+        "bytes": 93632,
+        "triangles": 5200,
+        "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5"
+      },
+      "previousSweep": {
+        "sha256": "30a739cf04302e906e6bcc09ff693a18410043c65630a43b4490235a109dce17",
+        "bytes": 116096,
+        "triangles": 6448
+      },
+      "sourceReceipt": {
+        "identity": {
+          "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+          "bytes": 93632,
+          "triangles": 5200
+        },
+        "doubleCleanReplay": true,
+        "passed": true,
+        "topology": {
+          "closedShells": 1,
+          "nonManifoldEdges": 0,
+          "nonManifoldVertices": 0,
+          "isolatedVertices": 0,
+          "inconsistentWindingEdges": 0,
+          "inwardShells": 0,
+          "degenerateFaces": 0,
+          "selfIntersectingFaces": 0,
+          "totalVolumeMm3": 96154.22730172984
+        },
+        "globalDistance": {
+          "caseToExport": {
+            "p95Mm": 0.35029888434620643,
+            "maxMm": 1.0172603322454357
+          },
+          "exportToCase": {
+            "p95Mm": 0.4868639945983887,
+            "maxMm": 1.2622102439705016
+          }
+        },
+        "turningSilhouettes": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5590169943749475
+        },
+        "savedPlaneDiagnostics": {
+          "caseToExport": {
+            "p95Mm": 0.1429619687998147,
+            "maxMm": 0.7899224701953165
+          },
+          "exportToCase": {
+            "p95Mm": 0.3421227620739351,
+            "maxMm": 0.7669146689930044
+          }
+        },
+        "protectedFrame": 12
+      },
+      "frame": 12,
+      "sweep": "breast"
+    },
+    "nipple": {
+      "export": {
+        "bytes": 144056,
+        "triangles": 8000,
+        "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697"
+      },
+      "previousSweep": {
+        "sha256": "b25ec1737486a143029536d379b2854bb11695f5671d9a8b813e2d3542dba37d",
+        "bytes": 2738588,
+        "triangles": 142016
+      },
+      "sourceReceipt": {
+        "mesh": {
+          "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+          "bytes": 144056,
+          "triangles": 8000
+        },
+        "previousMesh": {
+          "sha256": "b25ec1737486a143029536d379b2854bb11695f5671d9a8b813e2d3542dba37d",
+          "bytes": 2738588
+        },
+        "doubleCleanReplayMatches": true,
+        "topology": {
+          "closedShells": 2,
+          "nonManifoldEdges": 0,
+          "nonManifoldVertices": 0,
+          "isolatedVertices": 0,
+          "inconsistentWindingEdges": 0,
+          "inwardShells": 0,
+          "degenerateFaces": 0,
+          "selfIntersectingFaces": 0,
+          "totalVolumeMm3": 603.806586571701
+        },
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.3535533905932738
+        },
+        "globalDistance": {
+          "caseToExport": {
+            "p95Mm": 0.004916034977379636,
+            "maxMm": 0.027126324113387997
+          },
+          "exportToCase": {
+            "p95Mm": 0.009462008566994378,
+            "maxMm": 0.7628644532902406
+          }
+        },
+        "savedFrame": 48,
+        "savedPlaneDiagnostics": {
+          "caseToExport": {
+            "p95Mm": 0.007122629975262141,
+            "maxMm": 0.013062997432440144
+          },
+          "exportToCase": {
+            "p95Mm": 0.004465909663693816,
+            "maxMm": 0.011830957107327915
+          }
+        },
+        "probeContact": {
+          "passed": true,
+          "observations": [
+            "breast-subareolar +0 mm: max 0.379 mm (frame 40, lateral -11.00, elevation -1.67, signed -0.379 mm), p95 0.039 mm, limit 0.65 mm",
+            "breast-subareolar +3 mm: max 0.379 mm (frame 40, lateral -11.00, elevation -1.67, signed -0.379 mm), p95 0.038 mm, limit 0.65 mm"
+          ],
+          "errors": []
+        },
+        "gates": {
+          "triangles1500To8000": true,
+          "twoClosedOutwardShells": true,
+          "turningSilhouetteAtMost1Px": true,
+          "distanceAtMost1_5Mm": true,
+          "deformedProbeContact": true
+        }
+      },
+      "frame": 48,
+      "sweep": "breast-subareolar"
+    }
+  }
+}

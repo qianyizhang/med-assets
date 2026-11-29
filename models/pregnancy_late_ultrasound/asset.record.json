@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-late",
+  "title": "Late-pregnancy ultrasound reference anatomy",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_late_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:gestation:late-field",
+      "title": "Late gestation analytic fields and placement",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The subject is one modeled singleton in a cephalic lie at approximately 32 weeks.",
+        "The ports show gross exterior orientation and authored landmarks. Clinical biometry, Doppler, fluid quantification and pathology remain outside this scope."
+      ],
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    {
+      "sourceId": "source:gestation:field-primitives",
+      "title": "Shared pregnancy field primitives",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    {
+      "sourceId": "source:gestation:scene-scale",
+      "title": "Sweep player scene scale",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    {
+      "sourceId": "source:gestation:late-fetus-r01",
+      "title": "Exact r01 packed fetal exterior used as the correction baseline",
+      "sourceType": "project-authored packed replay baseline",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+      "bytes": 144032
+    },
+    {
+      "sourceId": "source:gestation:late-fetus-corrections",
+      "title": "Reviewed flexed-hand vertex corrections",
+      "sourceType": "project-authored mesh edit recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The corrections apply to the exact r01 mesh and preserve its topology."
+      ],
+      "path": "models/pregnancy_late_ultrasound/fetus-corrections.json",
+      "sha256": "340344381ee4c1ac2b98e3b4e7ad322636b15ed374cb2f0f9cf1feeb4acf7373",
+      "bytes": 5668
+    },
+    {
+      "sourceId": "source:gestation:late-atlas-placental-placement",
+      "title": "Modeled anterior placental placement at about 32 weeks",
+      "sourceType": "case-specific placement recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "Illustrative adaptation of an HRA full-term atlas. Placental contour and localization do not establish patient-specific gestational age, thickness, pathology, perfusion or exchange."
+      ],
+      "path": "models/pregnancy_late_ultrasound/placenta-fit.json",
+      "sha256": "07e582680d85672c626096d20a7937d9e9138c748e6b3b790466fcd92f56b87a",
+      "bytes": 2831
+    },
+    {
+      "sourceId": "anatomy:hra:placenta",
+      "title": "HRA original basal and chorionic placental plates",
+      "sourceType": "exact atlas package export",
+      "subject": "HRA female full-term placenta reference atlas",
+      "license": "CC-BY-4.0",
+      "path": "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb",
+      "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+      "bytes": 4917576,
+      "evidence": [
+        {
+          "path": "models/placenta/asset.record.json",
+          "sha256": "d1b44694dd2b61a07cc3b9eb8fd442fd3ac6110604b834d1d2a2a809d05681c3",
+          "bytes": 6277
+        },
+        {
+          "path": "models/placenta/ATTRIBUTION.md",
+          "sha256": "d4f3e7d874bf935a69430f819837ebb6afa8bbe01ea77fee76279abac7a26e8f",
+          "bytes": 626
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "fetus",
+      "label": "Fetal exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "amniotic-cavity",
+      "label": "Amniotic cavity",
+      "registration": "native"
+    },
+    {
+      "partId": "cord",
+      "label": "Umbilical cord exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "placenta",
+      "label": "Anterior placental exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "calvarium",
+      "label": "Late fetal calvarium",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/rebuild.py",
+        "sha256": "38764fc989e77ac3e0c26fcccdb47d25834d113a8d7ab85fe67707b0c80648b3",
+        "bytes": 3363
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "fetus",
+        "amniotic-cavity",
+        "cord",
+        "placenta"
+      ],
+      "exports": [
+        {
+          "id": "fetus",
+          "path": "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetus"
+          ],
+          "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        {
+          "id": "amniotic-cavity",
+          "path": "models/pregnancy_late_ultrasound/exports/r01/amniotic-cavity.mesh",
+          "format": "mesh",
+          "partIds": [
+            "amniotic-cavity"
+          ],
+          "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+          "bytes": 143996,
+          "triangles": 7998
+        },
+        {
+          "id": "cord",
+          "path": "models/pregnancy_late_ultrasound/exports/r01/cord.mesh",
+          "format": "mesh",
+          "partIds": [
+            "cord"
+          ],
+          "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+          "bytes": 90032,
+          "triangles": 5000
+        },
+        {
+          "id": "placenta",
+          "path": "models/pregnancy_late_ultrasound/exports/r01/placenta.mesh",
+          "format": "mesh",
+          "partIds": [
+            "placenta"
+          ],
+          "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
+          "bytes": 144032,
+          "triangles": 8000
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r02",
+      "status": "provisional",
+      "recipe": "rebuild_calvarium.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/rebuild_calvarium.py",
+        "sha256": "2cf9457e30162420631155421204d997461753b7cd03436609af112d7adbba71",
+        "bytes": 3138
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "calvarium"
+      ],
+      "exports": [
+        {
+          "id": "calvarium",
+          "path": "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh",
+          "format": "mesh",
+          "partIds": [
+            "calvarium"
+          ],
+          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+          "bytes": 143984,
+          "triangles": 8000
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r03",
+      "status": "provisional",
+      "recipe": "rebuild_fetus.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/rebuild_fetus.py",
+        "sha256": "e2f0974833ad085010471a7a407b5ff9c59cbecf00cb9e02524c143f47ad9cff",
+        "bytes": 2308
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale",
+        "source:gestation:late-fetus-r01",
+        "source:gestation:late-fetus-corrections"
+      ],
+      "partIds": [
+        "fetus"
+      ],
+      "exports": [
+        {
+          "id": "fetus",
+          "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetus"
+          ],
+          "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+          "bytes": 144032,
+          "triangles": 8000
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r04",
+      "status": "provisional",
+      "recipe": "rebuild_placenta.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/rebuild_placenta.py",
+        "sha256": "9dec56f09a94ce7a8640eb02768676b13f078b1206806e708d64bbf41c7f3476",
+        "bytes": 5844
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/placenta-fit.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-atlas-placental-placement",
+        "anatomy:hra:placenta",
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "placenta"
+      ],
+      "exports": [
+        {
+          "id": "placenta",
+          "path": "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh",
+          "format": "mesh",
+          "partIds": [
+            "placenta"
+          ],
+          "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+          "bytes": 136832,
+          "triangles": 7600
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "authored-reference",
+      "path": "models/pregnancy_late_ultrasound/reference.json",
+      "sha256": "189953fe462865d30fefb9741f93ffad3a6d8d5647cc21dd5eb48b07c1e48214",
+      "bytes": 1179
+    },
+    {
+      "role": "retopology-recipe",
+      "path": "models/pregnancy_late_ultrasound/retopology.py",
+      "sha256": "b1a646a353b8f2eb32cbaf7d215d081efce3bce03466a16f16fa6226c9c1097f",
+      "bytes": 2088
+    },
+    {
+      "role": "frozen-hand-outline-corrections",
+      "path": "models/pregnancy_late_ultrasound/fetus-corrections.json",
+      "sha256": "340344381ee4c1ac2b98e3b4e7ad322636b15ed374cb2f0f9cf1feeb4acf7373",
+      "bytes": 5668
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r01/amniotic-cavity.mesh",
+      "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "bytes": 143996
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r01/cord.mesh",
+      "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "bytes": 90032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh",
+      "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "bytes": 143984
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh",
+      "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "bytes": 136832
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "The ports show gross exterior orientation and authored landmarks. Clinical biometry, Doppler, fluid quantification and pathology remain outside this scope.",
+    "Fetal exterior r03 is the active adopted export for all three late sweeps and the cephalic presentation companion. Fetal exterior r01 is retained as a held trial. Its turning silhouette reached 1.52 pixels at a limit of 1.0 near the flexed hands. The subsequent measured retry reached 1.12 pixels and 1.64 mm in 3D and also remains held."
+  ]
+}

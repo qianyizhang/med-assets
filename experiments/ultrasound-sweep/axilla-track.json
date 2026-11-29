@@ -1,0 +1,55 @@
+{
+  "id": "axilla",
+  "sceneAssets": {
+    "axillary_node": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "r02",
+      "export": "axillary-node",
+      "registration": "native"
+    },
+    "fatty_hilum": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "r02",
+      "export": "fatty-hilum",
+      "registration": "native"
+    }
+  },
+  "rasterSceneAssets": ["axillary_node", "fatty_hilum"],
+  "title": "Right axilla",
+  "routeLabel": "Axillary nodes",
+  "organ": "axillary_node",
+  "bodyRegion": "Breast",
+  "routeGroup": "Breast",
+  "region": "Right anterior axillary fold",
+  "case": "hra-right-axilla-teaching",
+  "exterior": "hra-female-axilla",
+  "probeType": "linear",
+  "fieldShape": "rectangle",
+  "fieldWidthMm": 32,
+  "sectorDepthMm": 49,
+  "voxelMm": 1.5,
+  "focus": [104.2698, -27.6034, 349.8719],
+  "focusRadius": 34,
+  "keyframeLabels": ["Node long axis", "Node short axis"],
+  "phaseLabels": ["Find the long-axis hilum", "Rotate through the center to the short axis"],
+  "parts": [
+    {"id": "axillary_muscle", "label": "Deep muscular plane", "color": "#b28c82", "opacity": 0.34},
+    {"id": "axillary_artery", "label": "Axillary artery", "color": "#ce7779", "opacity": 0.82},
+    {"id": "axillary_vein", "label": "Axillary vein", "color": "#658dac", "opacity": 0.82},
+    {"id": "axillary_node", "label": "Lymph node cortex", "color": "#ab80ad", "opacity": 0.46},
+    {"id": "fatty_hilum", "label": "Fatty hilum", "color": "#efd59d", "opacity": 0.88}
+  ],
+  "overlayParts": ["axillary_muscle", "axillary_artery", "axillary_vein", "axillary_node", "fatty_hilum"],
+  "anatomySource": {
+    "label": "Kristen Browne and Heidi Schlehlein · HRA female skin v1.3",
+    "shortLabel": "HRA female exterior",
+    "url": "https://doi.org/10.48539/HBM466.LKPQ.876",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sourceNote": "The HRA skin supplies the chest and shoulder. The right arm is posed outward to expose the axilla. The lymph-node capsule is adapted from the HRA and placed illustratively in the right anterior fold. Fatty hilar tissue and neighboring vessels and muscle are modeled.",
+  "simulationNote": "The same modeled flattening under the probe drives the 3D scene and B-mode section. The shallow long-axis view centers on the node. As the probe rotates into short axis, the field deepens to show nearby vessels.",
+  "requirePoseReceipt": true,
+  "requirePaletteReceipt": true,
+  "referenceContext": "The oval-node reference illustrates cortical and hilar morphology. The short-axis regional reference shows the axillary vessels and surrounding muscles."
+}

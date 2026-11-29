@@ -30,6 +30,10 @@ async function checkCompiledCatalog(project, candidate) {
   const rawReview = await read('teaching-inputs/teaching-assessments.json');
   const expected = candidate ? libraryRows(rawReview)
     : libraryRows(await read('../../data.json'), rawReview, { localPreview: false });
+  if (candidate) {
+    const { addSweepRevisions } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
+    addSweepRevisions(expected, await read('teaching-inputs/ultrasound-discovery.json'));
+  }
   const projection = rows => rows.map(({ id, path, history, recommended, lessons }) => ({
     id, path, recommended: recommended?.library, lessons: lessons?.map(record => record.library),
     history: history.map(({ library, exports, assessment, fileAssessments }) => ({
@@ -90,6 +94,40 @@ async function checkWorker(project, origin, expected, candidate) {
     return;
   }
 
+  const player = JSON.parse(await readFile(resolve(project, 'src/content/assets/ultrasound-player.json')));
+  const stop = '/ultrasound-player/sweeps/pregnancy-late-presentation/media/section-30.webp';
+  const bound = player[stop];
+  const bytes = await readFile(join(project, 'dist', stop));
+  assertIdentity(bytes, bound);
+  const requestFrame = env => worker.fetch(new Request(origin + stop), env);
+  assert.equal((await requestFrame({})).status, 503);
+  const loaded = await requestFrame({ BUCKET: {
+    head: async key => {
+      assert.equal(key, 'assets/sha256/' + bound.sha256);
+      return { size: bound.bytes, customMetadata: { sha256: bound.sha256 } };
+    }, get: async () => ({ body: bytes }),
+  } });
+  assert.equal(loaded.status, 200);
+  assert.equal(loaded.headers.get('content-type'), 'image/webp');
+  assertIdentity(Buffer.from(await loaded.arrayBuffer()), bound);
+  assert.equal((await request('/ultrasound-player/unknown')).status, 404);
+
+  const exams = '/ultrasound-player/worked/tours/';
+  const examIndex = player[exams + 'index.html'];
+  const examBytes = await readFile(join(project, 'dist', exams, 'index.html'));
+  assertIdentity(examBytes, examIndex);
+  const requestExams = env => worker.fetch(new Request(origin + exams), env);
+  assert.equal((await requestExams({})).status, 503);
+  const loadedExams = await requestExams({ BUCKET: {
+    head: async key => {
+      assert.equal(key, 'assets/sha256/' + examIndex.sha256);
+      return { size: examIndex.bytes, customMetadata: { sha256: examIndex.sha256 } };
+    },
+    get: async () => ({ body: examBytes }),
+  } });
+  assert.equal(loadedExams.status, 200);
+  assertIdentity(Buffer.from(await loadedExams.arrayBuffer()), examIndex);
+
   const model = release.resources.find(file => file.url === address(candidateFile));
   const evidence = release.resources.find(file =>
     file.sha256 === '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281');
@@ -149,11 +187,17 @@ async function checkWorker(project, origin, expected, candidate) {
 async function checkDownload(browser, origin, path, file, html) {
   const context = await browser.newContext();
   try {
-    await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     const page = await context.newPage();
-    const response = await page.goto(origin + '/#/' + path);
-    assert.equal(response?.status(), 200);
-    assertIdentity(await response.body(), html);
+    // Verify the exact navigated HTML before Chromium can evict a large response body.
+    const entry = await page.request.get(origin + '/');
+    assert.equal(entry.status(), 200);
+    assertIdentity(await entry.body(), html);
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      return url.pathname === '/' ? route.fulfill({ response: entry }) : route.continue();
+    });
+    await page.goto(origin + '/#/' + path);
     const download = page.getByRole('link', { name: file.name + ' ↓', exact: true });
     const [saved] = await Promise.all([page.waitForEvent('download'), download.click()]);
     assert.equal(saved.suggestedFilename(), file.name);

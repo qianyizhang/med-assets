@@ -1,0 +1,39 @@
+{
+  "slug": "pregnancy-mid-heart-atlas",
+  "exportRef": {
+    "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:pregnancy-mid",
+    "revision": "r02",
+    "export": "heart"
+  },
+  "review": {
+    "case": "pregnancy-mid-normal",
+    "chapter": "four-chamber",
+    "part": "heart"
+  },
+  "adopted": true,
+  "cardTitle": "Cardiac exterior in a modeled fetal chest",
+  "subtitle": "Modeled reference · frame 8",
+  "revisionTitle": "Cardiac exterior in a modeled fetal chest · r02",
+  "revisionLinkLabel": "Cardiac exterior in a modeled fetal chest",
+  "coordinateFrame": "Modeled 20-week placement · 1.5 mm per scene unit",
+  "sourceId": "anatomy:s1233:heart-body-shell",
+  "sourceLabel": "Adult s1233 cardiac exterior · TotalSegmentator",
+  "detailsLabel": "Source comparison, saved scene and review",
+  "figures": [
+    {
+      "file": "heart-matched.webp",
+      "width": 1260,
+      "height": 810,
+      "alt": "Cardiac exterior · matched clay and reference cut",
+      "caption": "The tapered ventricular profile and the uneven superior margin replace the formerly rounded outline."
+    },
+    {
+      "file": "pregnancy-mid-heart-heart-8.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Cardiac exterior · saved four-chamber orientation",
+      "caption": "The cardiac outline sits between the lung regions. The four colored cavity targets remain schematic."
+    }
+  ]
+}

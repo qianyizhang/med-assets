@@ -1,0 +1,241 @@
+{
+  "export": {
+    "bytes": 34880,
+    "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+    "triangles": 1936
+  },
+  "previousSweep": null,
+  "sources": {
+    "anatomy:s1233:gallbladder@r01:gallbladder": {
+      "path": "models/gallbladder_s1233/exports/r01/gallbladder.mesh",
+      "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "bytes": 34952
+    }
+  },
+  "exports": {
+    "gallbladder-wall": {
+      "bytes": 47984,
+      "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "triangles": 2664
+    },
+    "gallbladder-lumen": {
+      "bytes": 34880,
+      "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "triangles": 1936
+    },
+    "calculus-supine": {
+      "bytes": 34880,
+      "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "triangles": 1936
+    },
+    "calculus-decubitus": {
+      "bytes": 34880,
+      "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+      "triangles": 1936
+    }
+  },
+  "geometry": {
+    "donorSha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+    "voxelGrid": {
+      "case": "s1233",
+      "shape": [
+        265,
+        265,
+        401
+      ],
+      "rasMmFromVoxel": [
+        [
+          1.5,
+          0.0,
+          0.0,
+          -215.611328125
+        ],
+        [
+          0.0,
+          1.5,
+          0.0,
+          -37.111328125
+        ],
+        [
+          0.0,
+          0.0,
+          1.5,
+          41.20000076293945
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "windowDirectionRas": [
+      0.051837135230145936,
+      0.04775600507533368,
+      0.9975130452231572
+    ],
+    "rimVertices": 149,
+    "donorVerticesWelded": 2,
+    "exports": {
+      "gallbladder-wall": {
+        "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+        "bytes": 47984,
+        "triangles": 2664,
+        "vertices": 1334,
+        "euler": 2,
+        "signedVolumeMm3": 4072.502542296272,
+        "minTriangleAreaMm2": 0.005871506397816009,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "components": 1
+      },
+      "gallbladder-lumen": {
+        "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+        "bytes": 34880,
+        "triangles": 1936,
+        "vertices": 970,
+        "euler": 2,
+        "signedVolumeMm3": 22385.44879702713,
+        "minTriangleAreaMm2": 0.11989257406109528,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "components": 1
+      },
+      "calculus-supine": {
+        "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+        "bytes": 34880,
+        "triangles": 1936,
+        "vertices": 970,
+        "euler": 2,
+        "signedVolumeMm3": 296.19176273617876,
+        "minTriangleAreaMm2": 0.017399936904415682,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "components": 1,
+        "centerRasMm": [
+          64.01859377302787,
+          202.2816029104992,
+          331.65820952707907
+        ],
+        "gravityRas": [
+          0,
+          -1,
+          0
+        ],
+        "stationFractionFromNeck": 0.2561565113792728,
+        "minimumLumenVertexClearanceMm": 0.2729325592517853
+      },
+      "calculus-decubitus": {
+        "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+        "bytes": 34880,
+        "triangles": 1936,
+        "vertices": 970,
+        "euler": 2,
+        "signedVolumeMm3": 296.1918113601401,
+        "minTriangleAreaMm2": 0.01739501924770666,
+        "nonIncidentIntersections": 0,
+        "incidentInteriorIntersections": 0,
+        "degenerateFaces": 0,
+        "boundaryEdges": 0,
+        "components": 1,
+        "centerRasMm": [
+          72.20609377302787,
+          219.4691029104992,
+          333.65820952707907
+        ],
+        "gravityRas": [
+          -1,
+          0,
+          0
+        ],
+        "stationFractionFromNeck": 0.46861613495736115,
+        "minimumLumenVertexClearanceMm": 0.2872122526168823
+      }
+    },
+    "wallToLumenVertexClearanceMm": 0.11615077406167984,
+    "motionDistanceMm": 19.14276136036805
+  },
+  "matchingCleanReplays": {
+    "gallbladder-wall": {
+      "replay-b": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "replay-c": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10"
+    },
+    "gallbladder-lumen": {
+      "replay-b": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "replay-c": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7"
+    },
+    "calculus-supine": {
+      "replay-b": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "replay-c": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019"
+    },
+    "calculus-decubitus": {
+      "replay-b": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+      "replay-c": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e"
+    }
+  },
+  "witnesses": {
+    "live-biliary-stone-supine--left-lateral.webp": {
+      "capture": "abdomen-biliary-stone--biliary-stone-supine--left-lateral.png",
+      "captureSha256": "f7fe370cd3a24634fc0aac609c48da1ae9e9527c85cdffe2bddd17cfc89d9e3e"
+    },
+    "live-biliary-stone-supine.webp": {
+      "capture": "abdomen-biliary-stone--biliary-stone-supine.png",
+      "captureSha256": "e0916907328cb173f43784c5903981a4b4f1c77495286b5eba5af1a2b6c5cf5a"
+    },
+    "live-biliary-stone-roll--supine.webp": {
+      "capture": "abdomen-biliary-stone--biliary-stone-roll--supine.png",
+      "captureSha256": "7d7d273668d834bcc16ae753b02a023eccfd6cd28e4797c3e8939f8ce0b54856"
+    },
+    "live-biliary-stone-roll.webp": {
+      "capture": "abdomen-biliary-stone--biliary-stone-roll.png",
+      "captureSha256": "01aeb6205d53131fe432d8dfd235d2e0ceeccc04c11ac84cfc3294f5adec9b54"
+    },
+    "wall-clay-section.webp": {
+      "capture": "wall-clay-section.png",
+      "captureSha256": "b61b3e6d8bcef0bda4ee4d213bc6fbb578d42ea6cb626a3f708c011807f64b53"
+    },
+    "wall-clay-reverse.webp": {
+      "capture": "wall-clay-reverse.png",
+      "captureSha256": "ab4aa874501a6cebb7286c1bb139f8ed07eae9925aac0c45f70e69fc56cc6875"
+    },
+    "source-clay-reverse.webp": {
+      "capture": "source-clay-reverse.png",
+      "captureSha256": "e8fa76208e5a31c20725c512b75108a637f422272498dd08bdd240134025b41c"
+    },
+    "supine-cutaway.webp": {
+      "capture": "supine-cutaway.png",
+      "captureSha256": "4466f8f97cc0e7b1cd4413605735721130a2b14b29721e306b029c8f2f628216"
+    },
+    "decubitus-side.webp": {
+      "capture": "decubitus-side.png",
+      "captureSha256": "79033d2c3128e1fe7e87ef2aa788496e38bc7c78dfb4ead8f232fafd1936786a"
+    },
+    "decubitus-cutaway.webp": {
+      "capture": "decubitus-cutaway.png",
+      "captureSha256": "f9c1b7ae8ebe5204143edb4bd1141fadebaee122203d419b0983677c4f2764e3"
+    }
+  },
+  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment.",
+  "followupFormReferences": {
+    "reverseExterior": "Matched neutral source and wall in the review. The normal s1233 donor supplies the outer contour. The inner wall and cut window are authored.",
+    "stoneAndLumen": "Bowra et al. (Dr. Darmas), nonimpacted gallstones, The POCUS Atlas. Separate case, reference by citation.",
+    "sourceUrl": "https://www.thepocusatlas.com/hepatobiliary",
+    "referenceManifest": "experiments/ultrasound-sweep/cases/acquired/references.json",
+    "caseKey": "abdomen-biliary-stone"
+  },
+  "independentRimReadback": {
+    "method": "Decode outer triangles from the first vertex half of the packed wall. Count open edges, vertex incidence and graph components. Measure each rim point against all finite donor edges in the 1.5 mm source grid.",
+    "rimEdges": 149,
+    "boundaryComponents": 1,
+    "degreeAtEveryRimVertex": 2,
+    "maxRimVertexToDonorEdgeMm": 2.145e-05,
+    "maxRetainedOuterVertexToDonorEdgeMm": 2.289e-05
+  }
+}

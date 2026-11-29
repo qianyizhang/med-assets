@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-early-normal",
+      "part": "uterus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:uterus",
+      "meshSha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled uterine exterior and locate the gestational sac in the uterine body.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The uterus keeps its curved body and narrow cervical end. The sac stays within the body in the saved transabdominal cut.",
+        "form": "Both neutral views keep the fundal curve and lower taper. The continuous inner surface remains distinct from the outer wall.",
+        "readability": "At frame 12 the surrounding wall places the sac above the cervix. The section overlay helps distinguish modeled fluid from wall.",
+        "economy": "The native port uses 7,000 triangles and 126,056 bytes. The previous scene used 85,856 triangles and 1,545,464 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Anteverted uterus and cervix · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/uterus-clay.webp",
+        "candidateLabel": "Both neutral views keep the fundal curve and lower taper. The continuous inner surface remains distinct from the outer wall.",
+        "views": [
+          {
+            "label": "Anteverted uterus and cervix · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/uterus-cuts.webp",
+            "candidateLabel": "The uterus keeps its curved body and narrow cervical end. The sac stays within the body in the saved transabdominal cut."
+          },
+          {
+            "label": "Anteverted uterus and cervix · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-uterus-12.webp",
+            "candidateLabel": "At frame 12 the surrounding wall places the sac above the cervix. The section overlay helps distinguish modeled fluid from wall."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "ta-orientation",
+      "chapterSha256": "f1488cea81240c3e3804e7de709387de29ee462eb281978f387bd9a76f65c73b"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "uterus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:uterus",
+      "meshSha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled uterine exterior and locate the gestational sac in the uterine body.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The uterus keeps its curved body and narrow cervical end. The sac stays within the body in the saved transabdominal cut.",
+        "form": "Both neutral views keep the fundal curve and lower taper. The continuous inner surface remains distinct from the outer wall.",
+        "readability": "At frame 12 the surrounding wall places the sac above the cervix. The section overlay helps distinguish modeled fluid from wall.",
+        "economy": "The native port uses 7,000 triangles and 126,056 bytes. The previous scene used 85,856 triangles and 1,545,464 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Anteverted uterus and cervix · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/uterus-clay.webp",
+        "candidateLabel": "Both neutral views keep the fundal curve and lower taper. The continuous inner surface remains distinct from the outer wall.",
+        "views": [
+          {
+            "label": "Anteverted uterus and cervix · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/uterus-cuts.webp",
+            "candidateLabel": "The uterus keeps its curved body and narrow cervical end. The sac stays within the body in the saved transabdominal cut."
+          },
+          {
+            "label": "Anteverted uterus and cervix · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-uterus-12.webp",
+            "candidateLabel": "At frame 12 the surrounding wall places the sac above the cervix. The section overlay helps distinguish modeled fluid from wall."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-early-normal",
+      "part": "embryo",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:embryo",
+      "meshSha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the embryonic poles beside the yolk sac in the separate transabdominal reference. The worked transvaginal acquisition keeps its own measurement.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both poles remain distinct at the saved embryo and yolk-sac stop. The embryo stays clear of the yolk-sac wall.",
+        "form": "Clay oblique and reverse views retain the flexed outline and both poles with a smooth broad surface.",
+        "readability": "The saved reference view shows the embryo next to the yolk sac. The overlay separates the two; the worked transvaginal chapter retains its own acquisition.",
+        "economy": "The native port uses 3,000 triangles and 54,032 bytes. The previous scene used 31,064 triangles and 559,184 bytes. The 24-view turning test found a maximum departure of 0.25 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Flexed embryo · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/embryo-clay.webp",
+        "candidateLabel": "Clay oblique and reverse views retain the flexed outline and both poles with a smooth broad surface.",
+        "views": [
+          {
+            "label": "Flexed embryo · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/embryo-cuts.webp",
+            "candidateLabel": "Both poles remain distinct at the saved embryo and yolk-sac stop. The embryo stays clear of the yolk-sac wall."
+          },
+          {
+            "label": "Flexed embryo · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-embryo-29.webp",
+            "candidateLabel": "The saved reference view shows the embryo next to the yolk sac. The overlay separates the two; the worked transvaginal chapter retains its own acquisition."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "tv-crl",
+      "chapterSha256": "7b95dd5a1d40938669a8c2ec229b1726eb3a03a0571be96ec1390c8822e1d4bc"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "embryo",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:embryo",
+      "meshSha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the embryonic poles beside the yolk sac in the separate transabdominal reference. The worked transvaginal acquisition keeps its own measurement.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both poles remain distinct at the saved embryo and yolk-sac stop. The embryo stays clear of the yolk-sac wall.",
+        "form": "Clay oblique and reverse views retain the flexed outline and both poles with a smooth broad surface.",
+        "readability": "The saved reference view shows the embryo next to the yolk sac. The overlay separates the two; the worked transvaginal chapter retains its own acquisition.",
+        "economy": "The native port uses 3,000 triangles and 54,032 bytes. The previous scene used 31,064 triangles and 559,184 bytes. The 24-view turning test found a maximum departure of 0.25 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Flexed embryo · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/embryo-clay.webp",
+        "candidateLabel": "Clay oblique and reverse views retain the flexed outline and both poles with a smooth broad surface.",
+        "views": [
+          {
+            "label": "Flexed embryo · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/embryo-cuts.webp",
+            "candidateLabel": "Both poles remain distinct at the saved embryo and yolk-sac stop. The embryo stays clear of the yolk-sac wall."
+          },
+          {
+            "label": "Flexed embryo · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-embryo-29.webp",
+            "candidateLabel": "The saved reference view shows the embryo next to the yolk sac. The overlay separates the two; the worked transvaginal chapter retains its own acquisition."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "gestational_sac",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:gestational-sac",
+      "meshSha256": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The overlay distinguishes the sac cavity within the uterine body at frame 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The cavity contour and center are retained on the saved plane beside the intrauterine rim.",
+        "form": "Both neutral views retain a smooth closed outline and the broad asymmetric contour.",
+        "readability": "The overlay distinguishes the sac cavity within the uterine body at frame 12.",
+        "economy": "The native port uses 3,000 triangles and 54,032 bytes. The previous scene used 73,436 triangles and 1,321,880 bytes. The 24-view turning test found a maximum departure of 0.35 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Chorionic cavity · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/gestational-sac-clay.webp",
+        "candidateLabel": "Both neutral views retain a smooth closed outline and the broad asymmetric contour.",
+        "views": [
+          {
+            "label": "Chorionic cavity · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/gestational-sac-cuts.webp",
+            "candidateLabel": "The cavity contour and center are retained on the saved plane beside the intrauterine rim."
+          },
+          {
+            "label": "Chorionic cavity · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-gestational_sac-12.webp",
+            "candidateLabel": "The overlay distinguishes the sac cavity within the uterine body at frame 12."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "yolk_sac",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:yolk-sac",
+      "meshSha256": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The ring sits beside the embryo in the saved view. The overlay distinguishes the two at frame 29.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The small modeled ring stays beside the embryo. The two concentric contours can be located in the matched cuts.",
+        "form": "The rounded exterior survives the reverse view and the thin wall remains present.",
+        "readability": "The ring sits beside the embryo in the saved view. The overlay distinguishes the two at frame 29.",
+        "economy": "The native port uses 1,800 triangles and 32,456 bytes. The previous scene used 38,088 triangles and 685,640 bytes. The 24-view turning test found a maximum departure of 0.25 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Yolk sac and lumen · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/yolk-sac-clay.webp",
+        "candidateLabel": "The rounded exterior survives the reverse view and the thin wall remains present.",
+        "views": [
+          {
+            "label": "Yolk sac and lumen · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/yolk-sac-cuts.webp",
+            "candidateLabel": "The small modeled ring stays beside the embryo. The two concentric contours can be located in the matched cuts."
+          },
+          {
+            "label": "Yolk sac and lumen · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-yolk_sac-29.webp",
+            "candidateLabel": "The ring sits beside the embryo in the saved view. The overlay distinguishes the two at frame 29."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "amnion",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-early@r01:amnion",
+      "meshSha256": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The envelope reads around the embryo in the oblique view. The overlay confirms where the section crosses it.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both closely spaced amniotic surfaces survive the field cuts and retain their placement relative to the embryo.",
+        "form": "The thin wall is closed and the rounded outline reads from opposite angles.",
+        "readability": "The envelope reads around the embryo in the oblique view. The overlay confirms where the section crosses it.",
+        "economy": "The native port uses 4,200 triangles and 75,656 bytes. The previous scene used 257,564 triangles and 4,636,208 bytes. The 24-view turning test found a maximum departure of 0.35 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Amniotic membrane · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-early-wave-3a/amnion-clay.webp",
+        "candidateLabel": "The thin wall is closed and the rounded outline reads from opposite angles.",
+        "views": [
+          {
+            "label": "Amniotic membrane · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/amnion-cuts.webp",
+            "candidateLabel": "Both closely spaced amniotic surfaces survive the field cuts and retain their placement relative to the embryo."
+          },
+          {
+            "label": "Amniotic membrane · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-early-wave-3a/pregnancy-early-amnion-29.webp",
+            "candidateLabel": "The envelope reads around the embryo in the oblique view. The overlay confirms where the section crosses it."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-early-wave-3a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "uterus-clay.webp": "b02b8f37528684fca3336a54688dbb7c23a6b005e4355401321105a62782f427",
+    "uterus-cuts.webp": "6e61ac9625daa26b0948c01d3244f5dad1e5b554fba7a6e405f810c9dffce978",
+    "pregnancy-early-uterus-12.webp": "2f137e28407e28cb4bd1d31f94d06c7fd997aa1e70a63d077f5c69785424347d",
+    "embryo-clay.webp": "d07289a8d8930367d143922b3006b334d6e07af7bc3e7fdbf1a1c3c04397320e",
+    "embryo-cuts.webp": "01f2e163466f11e43e0fce89ebca37f73f121f67742c72f2884cc1641fb7a76f",
+    "pregnancy-early-embryo-29.webp": "cd8ec0122a4e75e68b0badc25892f864bbb0cd1fac4abcd57c5d735917bff214",
+    "gestational-sac-clay.webp": "d7df719d7fa623de7bf78c5d6df568bce2c21ecf4462fcac06f32b815644dd37",
+    "gestational-sac-cuts.webp": "dfc09916ddc6701b6da6433b461072a0c7cbf6fafb9333cc2c7d78846a843e5f",
+    "pregnancy-early-gestational_sac-12.webp": "2f137e28407e28cb4bd1d31f94d06c7fd997aa1e70a63d077f5c69785424347d",
+    "yolk-sac-clay.webp": "fb84785122b6c93957b7c3883608f3903e83d1745be9d8303e52ad4025b36274",
+    "yolk-sac-cuts.webp": "ebb397815ccef6e1e726d900b626a3b69e441cef1e59b5026732dbf53b080b72",
+    "pregnancy-early-yolk_sac-29.webp": "cd8ec0122a4e75e68b0badc25892f864bbb0cd1fac4abcd57c5d735917bff214",
+    "amnion-clay.webp": "7d360007137350c29ba014d5480ca63c1b957349996936668ede4db8fe479c17",
+    "amnion-cuts.webp": "e012679817774f14cbfdd7da9863d84418b2b1a4a90addd77976bb14a6a83152",
+    "pregnancy-early-amnion-29.webp": "cd8ec0122a4e75e68b0badc25892f864bbb0cd1fac4abcd57c5d735917bff214"
+  },
+  "measurementsSha256": "8b2450bd864688f9130dcad34a7f97471738f2a75fe61dfa3bbcb5f529e9f468"
+}

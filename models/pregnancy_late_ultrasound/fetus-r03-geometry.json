@@ -1,0 +1,213 @@
+{
+  "sourceRevision": "7b57e7f9",
+  "denseAuthoredArchiveSha256": "caaf0d328b673f463629365e3fbc16d33707ac4f84afadb2539624a3ac8825fd",
+  "originalPacked": {
+    "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+    "bytes": 144032,
+    "triangles": 8000
+  },
+  "originalFailedTurningSilhouette": {
+    "views": 24,
+    "pixelsPerMm": 3,
+    "supersample": 4,
+    "maximumDeparturePx": 1.5206906325745548
+  },
+  "correction": {
+    "unchangedPackedTriangleStream": true,
+    "movedVertices": 21,
+    "maximumDisplacementMm": 0.3101005348573416,
+    "replay": {
+      "twoExactMatches": true,
+      "r01Inputs": [
+        ".artifacts/us-wave3a/late/replay-a/fetus.mesh",
+        ".artifacts/us-wave3a/late/replay-b/fetus.mesh"
+      ],
+      "r01Sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705"
+    }
+  },
+  "limits": {
+    "triangles": [
+      1500,
+      8000
+    ],
+    "max3dMm": 1.5,
+    "silhouetteViews": 24,
+    "teachingPixelsPerMm": 3,
+    "maxSilhouettePx": 1.0
+  },
+  "fetus": {
+    "export": {
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032,
+      "triangles": 8000
+    },
+    "topology": {
+      "components": 1,
+      "euler": 2,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0,
+      "misorientedSharedEdges": 0,
+      "degenerateTriangles": 0,
+      "signedVolumeMm3": 1268987.5155078769,
+      "intersectingNonincidentPairs": 0
+    },
+    "referenceToCandidate": {
+      "p95Mm": 0.13380780892918562,
+      "maxMm": 1.480171875811373,
+      "maxLocationRasMm": [
+        15.692163649,
+        92.769269074,
+        -11.03288416
+      ],
+      "samples": 1378337
+    },
+    "candidateToReference": {
+      "p95Mm": 0.1305318599451683,
+      "maxMm": 0.7986776815387222,
+      "maxLocationRasMm": [
+        43.640822411,
+        63.958555984,
+        32.742566872
+      ],
+      "samples": 1063394
+    },
+    "axisExtremaMaxMm": 0.08573302871754862,
+    "protectedCuts": [
+      {
+        "sweep": "pregnancy-late-presentation",
+        "frame": 12,
+        "referenceToCandidate": {
+          "p95Mm": 0.11809778092703593,
+          "maxMm": 0.40451898450576035,
+          "maxLocationRasMm": [
+            -0.0,
+            47.952449279,
+            13.046432265
+          ],
+          "samples": 2526
+        },
+        "candidateToReference": {
+          "p95Mm": 0.11483217563271006,
+          "maxMm": 0.4019558497751573,
+          "maxLocationRasMm": [
+            -0.0,
+            48.292498,
+            13.287449211
+          ],
+          "samples": 1487
+        }
+      },
+      {
+        "sweep": "pregnancy-late-biometry",
+        "frame": 12,
+        "referenceToCandidate": {
+          "p95Mm": 0.1933094724637494,
+          "maxMm": 0.4299672692423397,
+          "maxLocationRasMm": [
+            42.590709298,
+            77.413267146,
+            -22.522213031
+          ],
+          "samples": 1189
+        },
+        "candidateToReference": {
+          "p95Mm": 0.18577924739179907,
+          "maxMm": 0.34388029110904067,
+          "maxLocationRasMm": [
+            42.510295423,
+            76.979573845,
+            -22.520869954
+          ],
+          "samples": 678
+        }
+      }
+    ],
+    "turningSilhouette": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 1.0
+    },
+    "failures": []
+  },
+  "scratchStudyReplay": {
+    "testedWith": "exact r03 mesh injected into otherwise identical native late stages, original mid controls; candidate delivery manifests refreshed",
+    "unchangedFrameAndPoseFiles": 299,
+    "verifyGestational": "passed",
+    "lowestLateDice": 0.9921
+  },
+  "firstDraftTurningSilhouette": {
+    "sha256": "ee5c939ad7b09558d12b1c2fc3fdd3a6d06bee809e7f6439de20162689133bf4",
+    "legacyRasterMaxPx": 1.0,
+    "integerSamplesMaxPx": 1.346291201783626,
+    "halfPixelSamplesMaxPx": 1.346291201783626,
+    "worstAzimuthElevationDegrees": [
+      30,
+      30
+    ]
+  },
+  "independentSampling": {
+    "integerSamples": {
+      "maxPx": 1.0,
+      "worstAzimuthElevationDegrees": [
+        60,
+        30
+      ],
+      "viewsOverLimit": 0
+    },
+    "halfPixelSamples": {
+      "maxPx": 1.0,
+      "worstAzimuthElevationDegrees": [
+        30,
+        0
+      ],
+      "viewsOverLimit": 0
+    },
+    "legacyRaster": {
+      "maxPx": 1.0,
+      "worstAzimuthElevationDegrees": [
+        60,
+        30
+      ],
+      "viewsOverLimit": 0
+    }
+  },
+  "localized32xDiagnostic": [
+    {
+      "revision": "first-r03-draft",
+      "azimuthElevationDegrees": [
+        30,
+        30
+      ],
+      "gridPhase": "integer",
+      "maxPx": 1.3057864009860112
+    },
+    {
+      "revision": "corrected-r03",
+      "azimuthElevationDegrees": [
+        30,
+        30
+      ],
+      "gridPhase": "integer",
+      "maxPx": 0.8064679937852463
+    },
+    {
+      "revision": "first-r03-draft",
+      "azimuthElevationDegrees": [
+        30,
+        30
+      ],
+      "gridPhase": "half",
+      "maxPx": 1.3350005852058642
+    },
+    {
+      "revision": "corrected-r03",
+      "azimuthElevationDegrees": [
+        30,
+        30
+      ],
+      "gridPhase": "half",
+      "maxPx": 0.7126096406869612
+    }
+  ]
+}

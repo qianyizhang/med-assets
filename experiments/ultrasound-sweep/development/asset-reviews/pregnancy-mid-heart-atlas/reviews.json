@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "part": "heart",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r02:heart",
+      "meshSha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the outer cardiac contour within the modeled fetal chest at the saved four-chamber plane.",
+      "note": "Scaled adult s1233 cardiac exterior adapted to the illustrative 20-week placement. The fetal chamber and outflow paths remain schematic.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The adapted exterior preserves the donor ventricular outline and broad base while fitting between the retained lung surfaces.",
+        "form": "The turn separates the ventricular apex from the asymmetric base. A shallow superior depression remains visible.",
+        "readability": "The saved overlay clarifies the cardiac boundary. The oblique view partly covers the small exterior with neighboring tissues.",
+        "economy": "The closed packed shell uses 3,500 triangles and 63,032 bytes, with the adapted silhouette at the same face count as the previous export."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Cardiac exterior · matched clay and reference cut",
+        "candidate": "asset-reviews/pregnancy-mid-heart-atlas/heart-matched.webp",
+        "candidateLabel": "The tapered ventricular profile and the uneven superior margin replace the formerly rounded outline.",
+        "views": [
+          {
+            "label": "Cardiac exterior · saved four-chamber orientation",
+            "candidate": "asset-reviews/pregnancy-mid-heart-atlas/pregnancy-mid-heart-heart-8.webp",
+            "candidateLabel": "The cardiac outline sits between the lung regions. The four colored cavity targets remain schematic."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, placement and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-heart-atlas/measurements.json"
+        }
+      ],
+      "chapter": "four-chamber",
+      "chapterSha256": "5f893c41a4b79e6a770587c326b41cd2469da8ee9071aa04055c585fabbc4f88"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "heart",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r02:heart",
+      "meshSha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the outer cardiac contour within the modeled fetal chest at the saved four-chamber plane.",
+      "note": "Scaled adult s1233 cardiac exterior adapted to the illustrative 20-week placement. The fetal chamber and outflow paths remain schematic.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The adapted exterior preserves the donor ventricular outline and broad base while fitting between the retained lung surfaces.",
+        "form": "The turn separates the ventricular apex from the asymmetric base. A shallow superior depression remains visible.",
+        "readability": "The saved overlay clarifies the cardiac boundary. The oblique view partly covers the small exterior with neighboring tissues.",
+        "economy": "The closed packed shell uses 3,500 triangles and 63,032 bytes, with the adapted silhouette at the same face count as the previous export."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Cardiac exterior · matched clay and reference cut",
+        "candidate": "asset-reviews/pregnancy-mid-heart-atlas/heart-matched.webp",
+        "candidateLabel": "The tapered ventricular profile and the uneven superior margin replace the formerly rounded outline.",
+        "views": [
+          {
+            "label": "Cardiac exterior · saved four-chamber orientation",
+            "candidate": "asset-reviews/pregnancy-mid-heart-atlas/pregnancy-mid-heart-heart-8.webp",
+            "candidateLabel": "The cardiac outline sits between the lung regions. The four colored cavity targets remain schematic."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, placement and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-heart-atlas/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "heart-matched.webp": "d123cf6c2060cac1efd3f766dc56cfdb060fb6ba1836a022f7a88aced65ad8d4",
+    "pregnancy-mid-heart-heart-8.webp": "f509f00fa42ae29c41bb72a0ed5be89c551723c52e6fbf3b81e474fe6f10d494"
+  },
+  "measurementsSha256": "5f42f9ade626948c3bb3a2ec8816631f0cf690068ebe7813fef4b6281a641824"
+}

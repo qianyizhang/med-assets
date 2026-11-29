@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "aaa-positive",
+      "chapter": "sac-maximum",
+      "part": "aaa-outer-wall",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-aaa-thrombus@r01:aaa-outer-wall",
+      "meshSha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+      "chapterSha256": "17546ff39aafe7f3691752b0d0d849d9fead4ba6c82b28651a98a1f2bc9df48a",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the outer contour from one native neck through the expanded sac to the other neck.",
+      "note": "The s1233 normal trunk supplies placement. The sac, channel and thrombus are authored. Use the separate worked acquisition for calipers and flow.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Across five axial slices through the two necks, the largest radial difference from the normal s1233 outer contour is 0.75 mm at 1.5 mm source spacing. The widened section between the necks is authored.",
+        "form": "The paired anterior and lateral clay views show the sac expanding between the two narrow necks. The normal donor supplies the neck contour. Häggström’s acquired transverse section shows a dilated sac but cannot establish this sac’s longitudinal surface.",
+        "readability": "Both necks bracket the broad sac in the lateral view. In the superior projection the thin outer layer is easiest to separate in the section plate.",
+        "economy": "Halving the faces saves 69,120 bytes. The greatest contour shift is 0.71 px at the sac side in superior view or proximal shoulder in lateral view. Separate reductions open or overlap the mating thrombus surface by up to 0.10 mm at the maximum-sac section. Keep the shared wall grid."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse and longitudinal sections through the sac",
+        "candidate": "asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "candidateLabel": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+        "views": [
+          {
+            "label": "Normal donor and authored sac in two matched clay views",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+            "candidateLabel": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk."
+          },
+          {
+            "label": "Superior companion view of the maximum sac",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+            "candidateLabel": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+          },
+          {
+            "label": "Right lateral companion view of the aneurysm",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+            "candidateLabel": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/aaa-thrombus-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "aaa-positive",
+      "chapter": "sac-maximum",
+      "part": "aaa-lumen",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-aaa-thrombus@r01:aaa-lumen",
+      "meshSha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+      "chapterSha256": "1d27a778ddd804abb302d9d07747ecf7d124c4cd7d3ffce6d4b2b369bf35355e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the remaining channel from neck to neck and locate it anterior to the thrombus.",
+      "note": "The s1233 normal trunk supplies placement. The sac, channel and thrombus are authored. Use the separate worked acquisition for calipers and flow.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The transverse cut leaves a contiguous anterior lumen beside the posterior crescent. Matched packed sections leave the channel open across the sac.",
+        "form": "The lateral and transverse cuts show a smooth patent channel continuous into the necks. The acquired transverse example shows an eccentric open channel with a different outline. Its single plane leaves the authored longitudinal curvature unconfirmed.",
+        "readability": "The corrected lateral view shows the blue residual channel from end to end. Its shared edge with thrombus is clearest in the transverse section.",
+        "economy": "Halving the faces saves 34,560 bytes. The greatest shift is 0.71 px on the superior channel contour and 0.5 px at the upper end in the lateral view. The reduced channel and thrombus surfaces separate by up to 0.08 mm at the maximum-sac section. Keep the joined interface."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse and longitudinal sections through the sac",
+        "candidate": "asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "candidateLabel": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+        "views": [
+          {
+            "label": "Normal donor and authored sac in two matched clay views",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+            "candidateLabel": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk."
+          },
+          {
+            "label": "Superior companion view of the maximum sac",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+            "candidateLabel": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+          },
+          {
+            "label": "Right lateral companion view of the aneurysm",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+            "candidateLabel": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/aaa-thrombus-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "aaa-positive",
+      "chapter": "sac-maximum",
+      "part": "mural-thrombus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-aaa-thrombus@r01:mural-thrombus",
+      "meshSha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+      "chapterSha256": "d56a312ccc821b430aff9774d0d8cba9167098860a5dc14d6211343fc381f384",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the eccentric mural thrombus and follow its taper toward both necks.",
+      "note": "The s1233 normal trunk supplies placement. The sac, channel and thrombus are authored. Use the separate worked acquisition for calipers and flow.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed contours put the crescent along the posterior wall, between the exterior and the anterior patent channel. The paired-interface check found zero unshared intersections.",
+        "form": "The crescent is thickest against the posterior wall and thins toward the two necks. The acquired transverse comparison supports eccentric wall-adherent material. Its distribution differs and its longitudinal taper is unknown.",
+        "readability": "The posterior amber crescent tapers longitudinally and lies beside the channel. In grayscale its border is subtler in the superior projection.",
+        "economy": "Halving the faces saves 26,928 bytes. The thin end recedes by 6.26 px in oblique view. The shared surface also opens or overlaps after separate reductions. Keep the tapered ends and matching interfaces."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse and longitudinal sections through the sac",
+        "candidate": "asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "candidateLabel": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+        "views": [
+          {
+            "label": "Normal donor and authored sac in two matched clay views",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+            "candidateLabel": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk."
+          },
+          {
+            "label": "Superior companion view of the maximum sac",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+            "candidateLabel": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+          },
+          {
+            "label": "Right lateral companion view of the aneurysm",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+            "candidateLabel": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/aaa-thrombus-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "aaa-positive",
+      "chapter": "sac-long-axis",
+      "part": "aaa-outer-wall",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-aaa-thrombus@r01:aaa-outer-wall",
+      "meshSha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+      "chapterSha256": "edb05eacd1d4517e1b0385f40a8044ebec9b2973e1d241fe4a2a2eeb3d241f5f",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the outer contour from one native neck through the expanded sac to the other neck.",
+      "note": "The s1233 normal trunk supplies placement. The sac, channel and thrombus are authored. Use the separate worked acquisition for calipers and flow.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Across five axial slices through the two necks, the largest radial difference from the normal s1233 outer contour is 0.75 mm at 1.5 mm source spacing. The widened section between the necks is authored.",
+        "form": "The paired anterior and lateral clay views show the sac expanding between the two narrow necks. The normal donor supplies the neck contour. Häggström’s acquired transverse section shows a dilated sac but cannot establish this sac’s longitudinal surface.",
+        "readability": "Both necks bracket the broad sac in the lateral view. In the superior projection the thin outer layer is easiest to separate in the section plate.",
+        "economy": "Halving the faces saves 69,120 bytes. The greatest contour shift is 0.71 px at the sac side in superior view or proximal shoulder in lateral view. Separate reductions open or overlap the mating thrombus surface by up to 0.10 mm at the maximum-sac section. Keep the shared wall grid."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse and longitudinal sections through the sac",
+        "candidate": "asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "candidateLabel": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+        "views": [
+          {
+            "label": "Normal donor and authored sac in two matched clay views",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+            "candidateLabel": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk."
+          },
+          {
+            "label": "Right lateral companion view of the aneurysm",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+            "candidateLabel": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+          },
+          {
+            "label": "Superior companion view of the maximum sac",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+            "candidateLabel": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/aaa-thrombus-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "aaa-positive",
+      "chapter": "sac-long-axis",
+      "part": "aaa-lumen",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-aaa-thrombus@r01:aaa-lumen",
+      "meshSha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+      "chapterSha256": "ec07ecdaecdcfde4f789106ba7c9fcf2efe2f392325aaf71dd33e26d7179ae08",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the remaining channel from neck to neck and locate it anterior to the thrombus.",
+      "note": "The s1233 normal trunk supplies placement. The sac, channel and thrombus are authored. Use the separate worked acquisition for calipers and flow.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The transverse cut leaves a contiguous anterior lumen beside the posterior crescent. Matched packed sections leave the channel open across the sac.",
+        "form": "The lateral and transverse cuts show a smooth patent channel continuous into the necks. The acquired transverse example shows an eccentric open channel with a different outline. Its single plane leaves the authored longitudinal curvature unconfirmed.",
+        "readability": "The corrected lateral view shows the blue residual channel from end to end. Its shared edge with thrombus is clearest in the transverse section.",
+        "economy": "Halving the faces saves 34,560 bytes. The greatest shift is 0.71 px on the superior channel contour and 0.5 px at the upper end in the lateral view. The reduced channel and thrombus surfaces separate by up to 0.08 mm at the maximum-sac section. Keep the joined interface."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse and longitudinal sections through the sac",
+        "candidate": "asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "candidateLabel": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+        "views": [
+          {
+            "label": "Normal donor and authored sac in two matched clay views",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+            "candidateLabel": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk."
+          },
+          {
+            "label": "Right lateral companion view of the aneurysm",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+            "candidateLabel": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+          },
+          {
+            "label": "Superior companion view of the maximum sac",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+            "candidateLabel": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/aaa-thrombus-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "aaa-positive",
+      "chapter": "sac-long-axis",
+      "part": "mural-thrombus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-aaa-thrombus@r01:mural-thrombus",
+      "meshSha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+      "chapterSha256": "b1d0da8b8e327d7cfe71207377f85aa4b15b88c4102db3a0b03b7066e9cf1fa1",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the eccentric mural thrombus and follow its taper toward both necks.",
+      "note": "The s1233 normal trunk supplies placement. The sac, channel and thrombus are authored. Use the separate worked acquisition for calipers and flow.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed contours put the crescent along the posterior wall, between the exterior and the anterior patent channel. The paired-interface check found zero unshared intersections.",
+        "form": "The crescent is thickest against the posterior wall and thins toward the two necks. The acquired transverse comparison supports eccentric wall-adherent material. Its distribution differs and its longitudinal taper is unknown.",
+        "readability": "The posterior amber crescent tapers longitudinally and lies beside the channel. In grayscale its border is subtler in the superior projection.",
+        "economy": "Halving the faces saves 26,928 bytes. The thin end recedes by 6.26 px in oblique view. The shared surface also opens or overlaps after separate reductions. Keep the tapered ends and matching interfaces."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse and longitudinal sections through the sac",
+        "candidate": "asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "candidateLabel": "The posterior crescent follows the widened wall. The remaining anterior channel runs between both necks. The white contour marks the normal donor.",
+        "views": [
+          {
+            "label": "Normal donor and authored sac in two matched clay views",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+            "candidateLabel": "The same scale and lighting show the widened fusiform silhouette and its transition into the donor trunk."
+          },
+          {
+            "label": "Right lateral companion view of the aneurysm",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+            "candidateLabel": "The blue channel runs from neck to neck. The amber thrombus extends along the posterior side, then tapers before either end."
+          },
+          {
+            "label": "Superior companion view of the maximum sac",
+            "candidate": "asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+            "candidateLabel": "The wider blue channel and the amber rim can be separated through the wall. The cut plane above shows the crescent at the level of maximum widening."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/aaa-thrombus-wave-4a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "section.webp": "26c720aa182470d9ce4bd55e84c508856fd052af757e9ecc1144dca8925d1237",
+    "neutral-clay.webp": "1b3ada8f35e2c96204833d64438478af8086e806a2c1c7b233cb1f3fefcda97d",
+    "aaa-positive--sac-maximum.webp": "ab09da1cfb8d997bae4e828f05021ba364ae7de488a5f0bb7ce93fa2b0861514",
+    "aaa-positive--sac-long-axis.webp": "58e20f5e10fee0f6cc9c4190f76e3094dd9b7ebe01f5c3b134e9f9cdc9fe26cc"
+  },
+  "measurementsSha256": "1306258fa146a793a6ed2e0e03606b93c1d242d317b8f80fd5acdff5a13f196b"
+}

@@ -1,0 +1,512 @@
+{
+  "export": {
+    "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+    "bytes": 144032,
+    "triangles": 8000
+  },
+  "previousSweep": {
+    "sha256": "703e469c179534b2ec70013d97a1ae282e46fa0d33891b7c6e4a97da451c0ba2",
+    "bytes": 1585616,
+    "triangles": 88088
+  },
+  "sourceOwner": "models/pregnancy_late_ultrasound/asset.record.json",
+  "ports": {
+    "calvarium": {
+      "export": {
+        "bytes": 143984,
+        "triangles": 8000,
+        "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+      },
+      "previousSweep": {
+        "sha256": "b0b1d2ea775566f6de55e623c6ee641c06a1d297f8de10c4af89100306b0ef22",
+        "bytes": 2287640,
+        "triangles": 127092
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+          "bytes": 143984,
+          "triangles": 8000
+        },
+        "topology": {
+          "components": 1,
+          "euler": -2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 55307.0561725785,
+          "intersectingNonincidentPairs": 0
+        },
+        "referenceToCandidate": {
+          "p95Mm": 0.04515027167670432,
+          "maxMm": 0.8968001731512287,
+          "maxLocationRasMm": [
+            16.038594983,
+            24.277471793,
+            5.388751083
+          ],
+          "samples": 967151
+        },
+        "candidateToReference": {
+          "p95Mm": 0.04521892912705186,
+          "maxMm": 0.29176866246972744,
+          "maxLocationRasMm": [
+            11.902292848,
+            78.271528244,
+            -12.662672281
+          ],
+          "samples": 357505
+        },
+        "axisExtremaMaxMm": 0.056417726206802854,
+        "protectedCuts": [
+          {
+            "sweep": "pregnancy-late-presentation",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.05212705264510328,
+              "maxMm": 0.7864479290111855,
+              "maxLocationRasMm": [
+                -0.0,
+                60.258637518,
+                -2.435038071
+              ],
+              "samples": 2472
+            },
+            "candidateToReference": {
+              "p95Mm": 0.050474103511359864,
+              "maxMm": 0.2566051071234691,
+              "maxLocationRasMm": [
+                -0.0,
+                24.121626624,
+                4.765232732
+              ],
+              "samples": 934
+            }
+          },
+          {
+            "sweep": "pregnancy-late-biometry",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.05225970323392912,
+              "maxMm": 0.4115715892422,
+              "maxLocationRasMm": [
+                32.319295978,
+                76.603775256,
+                -23.209318193
+              ],
+              "samples": 2406
+            },
+            "candidateToReference": {
+              "p95Mm": 0.0510915693671237,
+              "maxMm": 0.3050150618866382,
+              "maxLocationRasMm": [
+                -3.29334136,
+                77.202329426,
+                -25.645186041
+              ],
+              "samples": 1151
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.7905694150420949
+        },
+        "failures": []
+      },
+      "frame": 12,
+      "sweep": "pregnancy-late-biometry"
+    },
+    "cord": {
+      "export": {
+        "bytes": 90032,
+        "triangles": 5000,
+        "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9"
+      },
+      "previousSweep": {
+        "sha256": "7036a65b179a6bbdaa3b785115ded80eb7a5d7248dd7fa2353756ae1ec2834ef",
+        "bytes": 209552,
+        "triangles": 11640
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+          "bytes": 90032,
+          "triangles": 5000
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 7425.157186776724,
+          "intersectingNonincidentPairs": 0
+        },
+        "referenceToCandidate": {
+          "p95Mm": 0.053682871097065606,
+          "maxMm": 0.08911112004997294,
+          "maxLocationRasMm": [
+            16.185977331,
+            80.717628659,
+            115.145137998
+          ],
+          "samples": 79162
+        },
+        "candidateToReference": {
+          "p95Mm": 0.04437545591287643,
+          "maxMm": 0.07781129262961148,
+          "maxLocationRasMm": [
+            2.152237564,
+            88.717699051,
+            177.194267273
+          ],
+          "samples": 59352
+        },
+        "axisExtremaMaxMm": 0.05340546496589127,
+        "protectedCuts": [
+          {
+            "sweep": "pregnancy-late-cord",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.05852605233417523,
+              "maxMm": 0.07455046213427464,
+              "maxLocationRasMm": [
+                11.019136157,
+                79.438097613,
+                111.545138093
+              ],
+              "samples": 424
+            },
+            "candidateToReference": {
+              "p95Mm": 0.05732143205025693,
+              "maxMm": 0.06522777521910739,
+              "maxLocationRasMm": [
+                11.056326514,
+                79.566242906,
+                111.439159405
+              ],
+              "samples": 263
+            }
+          },
+          {
+            "sweep": "pregnancy-late-cord",
+            "frame": 48,
+            "referenceToCandidate": {
+              "p95Mm": 0.03432512672275612,
+              "maxMm": 0.04655698657806418,
+              "maxLocationRasMm": [
+                40.300840249,
+                77.2004115,
+                133.006012345
+              ],
+              "samples": 174
+            },
+            "candidateToReference": {
+              "p95Mm": 0.031975257298193095,
+              "maxMm": 0.04388509382376002,
+              "maxLocationRasMm": [
+                40.287445545,
+                76.915787634,
+                132.997473629
+              ],
+              "samples": 109
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5
+        },
+        "failures": []
+      },
+      "frame": 48,
+      "sweep": "pregnancy-late-cord"
+    },
+    "placenta": {
+      "export": {
+        "bytes": 144032,
+        "triangles": 8000,
+        "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645"
+      },
+      "previousSweep": {
+        "sha256": "e63232f2cd95f57af0104e8a64610bd912323a91e6b8a9dbf73003fc1fc25cb4",
+        "bytes": 210416,
+        "triangles": 11688
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 103495.16375256608,
+          "intersectingNonincidentPairs": 0
+        },
+        "referenceToCandidate": {
+          "p95Mm": 0.1225367367397395,
+          "maxMm": 0.42442698119211114,
+          "maxLocationRasMm": [
+            -2.455105274,
+            98.375950216,
+            136.423950424
+          ],
+          "samples": 215661
+        },
+        "candidateToReference": {
+          "p95Mm": 0.09760533902722007,
+          "maxMm": 0.3134600810474079,
+          "maxLocationRasMm": [
+            19.166412354,
+            94.263141632,
+            135.314914703
+          ],
+          "samples": 253720
+        },
+        "axisExtremaMaxMm": 0.17850068344210968,
+        "protectedCuts": [
+          {
+            "sweep": "pregnancy-late-presentation",
+            "frame": 30,
+            "referenceToCandidate": {
+              "p95Mm": 0.06258652127626646,
+              "maxMm": 0.2744248085677385,
+              "maxLocationRasMm": [
+                11.757404673,
+                96.425953267,
+                134.115670249
+              ],
+              "samples": 902
+            },
+            "candidateToReference": {
+              "p95Mm": 0.06824925870168871,
+              "maxMm": 0.22810015212449103,
+              "maxLocationRasMm": [
+                12.28864048,
+                91.113595201,
+                134.662371759
+              ],
+              "samples": 567
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5
+        },
+        "failures": []
+      },
+      "frame": 30,
+      "sweep": "pregnancy-late-presentation"
+    },
+    "amniotic-cavity": {
+      "export": {
+        "bytes": 143996,
+        "triangles": 7998,
+        "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe"
+      },
+      "previousSweep": {
+        "sha256": "f2137c195ab3a055e990c3cc38622cc02a8de210ff7ec087cea785a985ef079a",
+        "bytes": 1620968,
+        "triangles": 90052
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+          "bytes": 143996,
+          "triangles": 7998
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 2587381.6373494416,
+          "intersectingNonincidentPairs": 0
+        },
+        "referenceToCandidate": {
+          "p95Mm": 0.06968028825961459,
+          "maxMm": 0.3277677938570319,
+          "maxLocationRasMm": [
+            -2.405102222,
+            63.325947164,
+            244.722076644
+          ],
+          "samples": 1664461
+        },
+        "candidateToReference": {
+          "p95Mm": 0.06617087611108419,
+          "maxMm": 0.28471315452269613,
+          "maxLocationRasMm": [
+            -2.803291118,
+            63.151755524,
+            244.27408905
+          ],
+          "samples": 1304922
+        },
+        "axisExtremaMaxMm": 0.20243858270842452,
+        "protectedCuts": [
+          {
+            "sweep": "pregnancy-late-presentation",
+            "frame": 48,
+            "referenceToCandidate": {
+              "p95Mm": 0.0887256803153423,
+              "maxMm": 0.16196873754150984,
+              "maxLocationRasMm": [
+                44.0,
+                52.325947164,
+                226.24368308
+              ],
+              "samples": 2322
+            },
+            "candidateToReference": {
+              "p95Mm": 0.08704515186946811,
+              "maxMm": 0.16169091381712827,
+              "maxLocationRasMm": [
+                44.0,
+                52.37598357,
+                226.089468458
+              ],
+              "samples": 1549
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5590169943749475
+        },
+        "failures": []
+      },
+      "frame": 48,
+      "sweep": "pregnancy-late-presentation"
+    },
+    "fetus": {
+      "export": {
+        "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "previousSweep": {
+        "sha256": "703e469c179534b2ec70013d97a1ae282e46fa0d33891b7c6e4a97da451c0ba2",
+        "bytes": 1585616,
+        "triangles": 88088
+      },
+      "sourceReceipt": {
+        "export": {
+          "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 1268987.5155078769,
+          "intersectingNonincidentPairs": 0
+        },
+        "referenceToCandidate": {
+          "p95Mm": 0.13380780892918562,
+          "maxMm": 1.480171875811373,
+          "maxLocationRasMm": [
+            15.692163649,
+            92.769269074,
+            -11.03288416
+          ],
+          "samples": 1378337
+        },
+        "candidateToReference": {
+          "p95Mm": 0.1305318599451683,
+          "maxMm": 0.7986776815387222,
+          "maxLocationRasMm": [
+            43.640822411,
+            63.958555984,
+            32.742566872
+          ],
+          "samples": 1063394
+        },
+        "axisExtremaMaxMm": 0.08573302871754862,
+        "protectedCuts": [
+          {
+            "sweep": "pregnancy-late-presentation",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.11809778092703593,
+              "maxMm": 0.40451898450576035,
+              "maxLocationRasMm": [
+                -0.0,
+                47.952449279,
+                13.046432265
+              ],
+              "samples": 2526
+            },
+            "candidateToReference": {
+              "p95Mm": 0.11483217563271006,
+              "maxMm": 0.4019558497751573,
+              "maxLocationRasMm": [
+                -0.0,
+                48.292498,
+                13.287449211
+              ],
+              "samples": 1487
+            }
+          },
+          {
+            "sweep": "pregnancy-late-biometry",
+            "frame": 12,
+            "referenceToCandidate": {
+              "p95Mm": 0.1933094724637494,
+              "maxMm": 0.4299672692423397,
+              "maxLocationRasMm": [
+                42.590709298,
+                77.413267146,
+                -22.522213031
+              ],
+              "samples": 1189
+            },
+            "candidateToReference": {
+              "p95Mm": 0.18577924739179907,
+              "maxMm": 0.34388029110904067,
+              "maxLocationRasMm": [
+                42.510295423,
+                76.979573845,
+                -22.520869954
+              ],
+              "samples": 678
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 1.0
+        },
+        "failures": []
+      },
+      "frame": 12,
+      "sweep": "pregnancy-late-presentation"
+    }
+  }
+}

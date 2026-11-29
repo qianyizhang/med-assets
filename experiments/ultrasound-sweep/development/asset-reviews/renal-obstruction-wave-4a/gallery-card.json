@@ -1,0 +1,101 @@
+{
+  "slug": "renal-obstruction-wave-4a",
+  "exportRef": {
+    "record": "models/renal_obstruction_s1233/asset.record.json",
+    "asset": "anatomy:authored:s1233-renal-obstruction",
+    "revision": "renal-r01",
+    "export": "dilated-collecting-system"
+  },
+  "review": {
+    "case": "abdomen-renal-obstruction",
+    "chapter": "renal-right-hydro",
+    "part": "dilated-collecting-system"
+  },
+  "adopted": true,
+  "cardTitle": "Right collecting system and bladder filling states",
+  "subtitle": "Worked renal obstruction visit · renal dilation and bladder distension",
+  "revisionTitle": "Right collecting system and bladder filling states · renal-r01 and bladder-r01",
+  "revisionLinkLabel": "dilated-collecting-system",
+  "coordinateFrame": "Kidney in the s1233 RAS grid at 1.5 mm spacing · bladder in a separate atlas frame in millimetres",
+  "sourceId": "anatomy:s1233:kidney-right@r01:kidney-right",
+  "sourceLabel": "s1233 right kidney by Jakob Wasserthal and contributors · HRA female bladder by Kristen Browne and Heidi Schlehlein · CC BY 4.0",
+  "detailsLabel": "Clay, section and worked companion views",
+  "figures": [
+    {
+      "file": "renal-collecting-cutaway.webp",
+      "width": 620,
+      "height": 620,
+      "alt": "Collecting system and teaching cut through the kidney",
+      "caption": "The upper, middle and lower groups lie inside the kidney outline. The cut edge belongs to the view."
+    },
+    {
+      "file": "renal-collecting-clay.webp",
+      "width": 620,
+      "height": 620,
+      "alt": "Isolated collecting system in neutral clay",
+      "caption": "Broad calyceal ends merge through narrower branches into a central pelvis."
+    },
+    {
+      "file": "live-renal-right-hydro.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Dilated collecting system in the right kidney",
+      "caption": "The lateral view shows the clubbed branches within the translucent exterior. The lateral prevoid and postvoid chapters share this shape and camera."
+    },
+    {
+      "file": "bladder-prevoid-section.webp",
+      "width": 620,
+      "height": 620,
+      "alt": "Sagittal section of the prevoid fill state",
+      "caption": "The rounded envelope rises above a narrowing base. The cut represents the outer shape."
+    },
+    {
+      "file": "bladder-postvoid-section.webp",
+      "width": 620,
+      "height": 620,
+      "alt": "Sagittal section of the postvoid fill state",
+      "caption": "The much shallower envelope narrows toward the same inferior landmark."
+    },
+    {
+      "file": "live-renal-bladder.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Prevoid bladder in right lateral view",
+      "caption": "The high rounded dome fills the field. Both states use a fixed scale."
+    },
+    {
+      "file": "live-bladder-postvoid.webp",
+      "width": 1250,
+      "height": 573,
+      "alt": "Postvoid bladder in right lateral view",
+      "caption": "The shallow dome sits near the base. Both states use a fixed scale."
+    },
+    {
+      "file": "bladder-source-and-states.webp",
+      "width": 990,
+      "height": 728,
+      "alt": "Matched oblique and reverse views of atlas bladder patches and two authored filling states",
+      "caption": "The HRA atlas provides the neck and base landmarks. Both rows use the same scale. Its fill level is unknown. The model expands and flattens the dome around the neck."
+    }
+  ],
+  "companionExports": [
+    {
+      "record": "models/renal_obstruction_s1233/asset.record.json",
+      "asset": "anatomy:authored:s1233-renal-obstruction",
+      "revision": "renal-r01",
+      "export": "kidney-cortex-shell"
+    },
+    {
+      "record": "models/renal_obstruction_s1233/asset.record.json",
+      "asset": "anatomy:authored:s1233-renal-obstruction",
+      "revision": "bladder-r01",
+      "export": "bladder-prevoid"
+    },
+    {
+      "record": "models/renal_obstruction_s1233/asset.record.json",
+      "asset": "anatomy:authored:s1233-renal-obstruction",
+      "revision": "bladder-r01",
+      "export": "bladder-postvoid"
+    }
+  ]
+}

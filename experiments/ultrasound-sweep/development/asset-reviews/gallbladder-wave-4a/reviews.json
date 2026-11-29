@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-supine",
+      "part": "gallbladder-wall",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-wall",
+      "meshSha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "chapterSha256": "150a91931b74cf4c0059808aac5d52c481ef13e3764c5de9f2f1b94b15eb95e7",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the supine cut rim from the narrow neck end to the broad fundus.",
+      "note": "The normal s1233 exterior supplies the wall silhouette. Inner thickness and the display window are authored. No wall measurement or cystic duct is represented.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent packed-mesh readback finds a single unbranched loop of 149 outer rim edges. Every outer rim vertex lies within 0.00003 mm of a donor edge. The authored window retains the donor surface up to its cut.",
+        "form": "Matched reverse clay views of the s1233 donor and the opened wall retain the neck taper, fundal shoulder and shallow broad facets. The superior cut exposes a continuous editorial rim.",
+        "readability": "The lighter rim can be followed from the narrow neck at lower left to the broad fundus at upper right in the grayscale superior view. The oblique side witness shows the rim standing in front of the lumen. The outer contour stays fixed across the state switch.",
+        "economy": "A 1,332-triangle trial saved 23,976 packed bytes from the 2,664-triangle export. The largest silhouette displacement across the saved views was 1.12 px at the outer shoulder midway down the broad body. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Gallbladder wall facing the viewing window",
+        "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-section.webp",
+        "candidateLabel": "A continuous raised rim surrounds the opening in the authored inner wall.",
+        "views": [
+          {
+            "label": "Cutaway wall from behind",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-reverse.webp",
+            "candidateLabel": "The back of the opened wall retains the long curved donor silhouette."
+          },
+          {
+            "label": "Normal donor exterior, reverse view",
+            "candidate": "asset-reviews/gallbladder-wave-4a/source-clay-reverse.webp",
+            "candidateLabel": "The s1233 outline tapers toward the neck and rises at the far end."
+          },
+          {
+            "label": "Supine calculus in the opened gallbladder",
+            "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+            "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine--left-lateral.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Worked superior view in grayscale",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-supine-grayscale.webp",
+            "candidateLabel": "The rim surrounds the lumen from neck to fundus. The stone is near the narrow end."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-supine",
+      "part": "gallbladder-lumen",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-lumen",
+      "meshSha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "chapterSha256": "a21b7363eeb1d97b55b33910e80989169b4b3dc2290adec7fefef5a9a8e6fc71",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the lumen between the wall and the supine calculus.",
+      "note": "A selectable inset envelope represents the cavity inside the s1233-derived wall. Fluid appearance and the size of the display inset have no acoustic or measurement calibration.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shaped inset leaves a measured minimum wall-to-lumen vertex clearance of 0.12 mm. The window exposes its relationship to the wall.",
+        "form": "The superior and oblique cutaways show the long tapered cavity within the donor outline. The Bowra acquired gallbladder shows a fluid lumen around stones, but a single section cannot substantiate this inset surface or its local texture.",
+        "readability": "The superior view shows the lumen along the length of the window. The reverse clay view explains which exterior was opened.",
+        "economy": "A 968-triangle trial saved 17,424 packed bytes from the 1,936-triangle export. The largest silhouette displacement across the saved views was 1.41 px at the end of the tapered lumen. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Supine calculus in the opened gallbladder",
+        "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+        "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen.",
+        "views": [
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          },
+          {
+            "label": "Gallbladder wall facing the viewing window",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-section.webp",
+            "candidateLabel": "A continuous raised rim surrounds the opening in the authored inner wall."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine--left-lateral.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-supine",
+      "part": "calculus-supine",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-supine",
+      "meshSha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "chapterSha256": "d506c1d27f69b6b39fe300116b508f88593100ea1ac0fceae960453ef9d0b839",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the supine calculus toward the neck end of the opened gallbladder.",
+      "note": "The posterior seat near the neck is an authored supine snapshot. Mobility between snapshots is qualitative. The mesh supplies no prediction of rolling, acoustic shadow or stone size for clinical measurement.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The recipe seats the same asymmetric stone about 19 mm from its rolled position, with a minimum sampled clearance of 0.27 mm to the lumen.",
+        "form": "The superior and side cutaways distinguish the broad face and rounded corner. In the Bowra acquired image the stone has a bright curved face and a shadow. Its hidden surface provides no close comparison for all the authored facets.",
+        "readability": "The pale face remains visible in the grayscale superior view. Switching moves it between the tapered end and midbody, and the oblique cut confirms that it sits inside the lumen.",
+        "economy": "A 968-triangle trial saved 17,424 packed bytes from the 1,936-triangle export. The largest silhouette displacement across the saved views was 0.5 px at the corner of the broad stone face. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Supine calculus in the opened gallbladder",
+        "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+        "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen.",
+        "views": [
+          {
+            "label": "Same calculus in the left lateral decubitus state",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-cutaway.webp",
+            "candidateLabel": "The calculus sits farther into the body. Its narrower corner faces the observer."
+          },
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine--left-lateral.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Gallbladder wall facing the viewing window",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-section.webp",
+            "candidateLabel": "A continuous raised rim surrounds the opening in the authored inner wall."
+          },
+          {
+            "label": "Cutaway wall from behind",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-reverse.webp",
+            "candidateLabel": "The back of the opened wall retains the long curved donor silhouette."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-supine",
+      "part": "calculus-decubitus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-decubitus",
+      "meshSha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+      "chapterSha256": "c68f1bdf7a8350b1b8561b9db681a5a8141e396e56a964c7f1a653aeba16014a",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Switch to left lateral decubitus and locate the same calculus farther along the body.",
+      "note": "The left-lateral seat is an authored regional position in a fixed s1233 cavity. The displacement illustrates the worked comparison. It does not predict an individual stone trajectory or acoustic return.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The stone occupies a different station along the body, with a minimum sampled 0.29 mm lumen clearance. Both states retain the same model volume.",
+        "form": "The oblique cutaway confirms thickness behind the corner facing the viewer in the superior cut. The Bowra acquired image exposes the near face of a stone. The shape of its far side remains unresolved.",
+        "readability": "The pale face remains visible in the grayscale superior view. Switching moves it between the tapered end and midbody, and the oblique cut confirms that it sits inside the lumen.",
+        "economy": "A 968-triangle trial saved 17,424 packed bytes from the 1,936-triangle export. The largest silhouette displacement across the saved views was 0.71 px at the upper corner of the rotated stone. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Same calculus in the left lateral decubitus state",
+        "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-cutaway.webp",
+        "candidateLabel": "The calculus sits farther into the body. Its narrower corner faces the observer.",
+        "views": [
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          },
+          {
+            "label": "Supine calculus in the opened gallbladder",
+            "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+            "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine--left-lateral.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-roll",
+      "part": "gallbladder-wall",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-wall",
+      "meshSha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "chapterSha256": "0eaf9a81a907a44245f717f648d41a8afddb2e9a518da6422b3a6748f83e50fe",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Use the wall as a fixed landmark while switching between rolled and supine positions.",
+      "note": "The normal s1233 exterior supplies the wall silhouette. Inner thickness and the display window are authored. No wall measurement or cystic duct is represented. The chapter initially displays the left lateral decubitus state.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent packed-mesh readback finds a single unbranched loop of 149 outer rim edges. Every outer rim vertex lies within 0.00003 mm of a donor edge. The authored window retains the donor surface up to its cut.",
+        "form": "Matched reverse clay views of the s1233 donor and the opened wall retain the neck taper, fundal shoulder and shallow broad facets. The superior cut exposes a continuous editorial rim.",
+        "readability": "The lighter rim can be followed from the narrow neck at lower left to the broad fundus at upper right in the grayscale superior view. The oblique side witness shows the rim standing in front of the lumen. The outer contour stays fixed across the state switch.",
+        "economy": "A 1,332-triangle trial saved 23,976 packed bytes from the 2,664-triangle export. The largest silhouette displacement across the saved views was 1.12 px at the outer shoulder midway down the broad body. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Gallbladder wall facing the viewing window",
+        "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-section.webp",
+        "candidateLabel": "A continuous raised rim surrounds the opening in the authored inner wall.",
+        "views": [
+          {
+            "label": "Cutaway wall from behind",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-reverse.webp",
+            "candidateLabel": "The back of the opened wall retains the long curved donor silhouette."
+          },
+          {
+            "label": "Normal donor exterior, reverse view",
+            "candidate": "asset-reviews/gallbladder-wave-4a/source-clay-reverse.webp",
+            "candidateLabel": "The s1233 outline tapers toward the neck and rises at the far end."
+          },
+          {
+            "label": "Supine calculus in the opened gallbladder",
+            "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+            "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll--supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Worked superior view in grayscale",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-supine-grayscale.webp",
+            "candidateLabel": "The rim surrounds the lumen from neck to fundus. The stone is near the narrow end."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-roll",
+      "part": "gallbladder-lumen",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-lumen",
+      "meshSha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "chapterSha256": "68d6869b40b3528c5f9be54d657924108a42956c18f3929e2d06a9ac111f8cf9",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the lumen between the two displayed stone sites in the rolled comparison.",
+      "note": "A selectable inset envelope represents the cavity inside the s1233-derived wall. Fluid appearance and the size of the display inset have no acoustic or measurement calibration. The chapter initially displays the left lateral decubitus state.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shaped inset leaves a measured minimum wall-to-lumen vertex clearance of 0.12 mm. The window exposes its relationship to the wall.",
+        "form": "The superior and oblique cutaways show the long tapered cavity within the donor outline. The Bowra acquired gallbladder shows a fluid lumen around stones, but a single section cannot substantiate this inset surface or its local texture.",
+        "readability": "The superior view shows the lumen along the length of the window. The reverse clay view explains which exterior was opened.",
+        "economy": "A 968-triangle trial saved 17,424 packed bytes from the 1,936-triangle export. The largest silhouette displacement across the saved views was 1.41 px at the end of the tapered lumen. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Supine calculus in the opened gallbladder",
+        "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+        "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen.",
+        "views": [
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          },
+          {
+            "label": "Gallbladder wall facing the viewing window",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-section.webp",
+            "candidateLabel": "A continuous raised rim surrounds the opening in the authored inner wall."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll--supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-roll",
+      "part": "calculus-supine",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-supine",
+      "meshSha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "chapterSha256": "80c0c3fc7c4548725549d154607ae94a6de152999213a17c93d351a45b881ad0",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Return to supine and locate the earlier stone site relative to the neck.",
+      "note": "The posterior seat near the neck is an authored supine snapshot. Mobility between snapshots is qualitative. The mesh supplies no prediction of rolling, acoustic shadow or stone size for clinical measurement. The chapter initially displays the left lateral decubitus state.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The recipe seats the same asymmetric stone about 19 mm from its rolled position, with a minimum sampled clearance of 0.27 mm to the lumen.",
+        "form": "The superior and side cutaways distinguish the broad face and rounded corner. In the Bowra acquired image the stone has a bright curved face and a shadow. Its hidden surface provides no close comparison for all the authored facets.",
+        "readability": "The pale face remains visible in the grayscale superior view. Switching moves it between the tapered end and midbody, and the oblique cut confirms that it sits inside the lumen.",
+        "economy": "A 968-triangle trial saved 17,424 packed bytes from the 1,936-triangle export. The largest silhouette displacement across the saved views was 0.5 px at the corner of the broad stone face. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Supine calculus in the opened gallbladder",
+        "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+        "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen.",
+        "views": [
+          {
+            "label": "Same calculus in the left lateral decubitus state",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-cutaway.webp",
+            "candidateLabel": "The calculus sits farther into the body. Its narrower corner faces the observer."
+          },
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll--supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-roll",
+      "part": "calculus-decubitus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-decubitus",
+      "meshSha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+      "chapterSha256": "670e91e089e0fc47354e2cb872f75822e85d429762aafc7ae348a70be9579e09",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Identify the rolled calculus against the side of the midbody lumen.",
+      "note": "The left-lateral seat is an authored regional position in a fixed s1233 cavity. The displacement illustrates the worked comparison. It does not predict an individual stone trajectory or acoustic return. The chapter initially displays the left lateral decubitus state.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The stone occupies a different station along the body, with a minimum sampled 0.29 mm lumen clearance. Both states retain the same model volume.",
+        "form": "The oblique cutaway confirms thickness behind the corner facing the viewer in the superior cut. The Bowra acquired image exposes the near face of a stone. The shape of its far side remains unresolved.",
+        "readability": "The pale face remains visible in the grayscale superior view. Switching moves it between the tapered end and midbody, and the oblique cut confirms that it sits inside the lumen.",
+        "economy": "A 968-triangle trial saved 17,424 packed bytes from the 1,936-triangle export. The largest silhouette displacement across the saved views was 0.71 px at the upper corner of the rotated stone. The trial measures the production mesh’s cost at teaching zoom."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Same calculus in the left lateral decubitus state",
+        "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-cutaway.webp",
+        "candidateLabel": "The calculus sits farther into the body. Its narrower corner faces the observer.",
+        "views": [
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          },
+          {
+            "label": "Supine calculus in the opened gallbladder",
+            "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+            "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen."
+          },
+          {
+            "label": "Supine state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll--supine.webp",
+            "candidateLabel": "The selected calculus sits near the neck end. The superior camera preserves the wall outline across the switch."
+          },
+          {
+            "label": "Left lateral decubitus state in the worked companion",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-roll.webp",
+            "candidateLabel": "The selected calculus sits farther along the body. The superior camera preserves the wall outline across the switch."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-transverse",
+      "part": "gallbladder-wall",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-wall",
+      "meshSha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "chapterSha256": "6a9aac8d779fca46e787ccdda494266c8cd66f447ae19fd9a604611f6252c1d3",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Orient the teaching window from the tapered neck toward the broad fundus before rotating the short-axis scan.",
+      "note": "The companion displays the fixed s1233 outer contour and an authored viewing window. The worked scan supplies the transverse plane.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent packed-mesh readback finds a single unbranched loop of 149 outer rim edges. Every outer rim vertex lies within 0.00003 mm of a donor edge. The authored window retains the donor surface up to its cut.",
+        "form": "Matched reverse clay views of the s1233 donor and the opened wall retain the neck taper, fundal shoulder and shallow broad facets. The superior cut exposes a continuous editorial rim.",
+        "readability": "The upper-right fundal shoulder and lower-left neck ring remain distinct in the superior view and its grayscale conversion. The side cutaway confirms the near rim projects above the lumen.",
+        "economy": "The 1,332-triangle trial saved 23,976 packed bytes. Across the two views, the largest silhouette shift was 1.12 px in superior view at the outer shoulder along the broader body."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Starting superior view in the transverse biliary chapter",
+        "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-transverse.webp",
+        "candidateLabel": "The stone lies inside the tapered end. The open wall and inset lumen remain visible toward the fundus. The scan supplies the short-axis sections.",
+        "views": [
+          {
+            "label": "Gallbladder wall facing the viewing window",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-section.webp",
+            "candidateLabel": "A continuous raised rim surrounds the opening in the authored inner wall."
+          },
+          {
+            "label": "Cutaway wall from behind",
+            "candidate": "asset-reviews/gallbladder-wave-4a/wall-clay-reverse.webp",
+            "candidateLabel": "The back of the opened wall retains the long curved donor silhouette."
+          },
+          {
+            "label": "Transverse chapter companion in grayscale",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-transverse-gray.webp",
+            "candidateLabel": "The opening can be traced around the stone at its supine site."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-transverse",
+      "part": "gallbladder-lumen",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:gallbladder-lumen",
+      "meshSha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "chapterSha256": "78999abe010013ce9ad21fb336ffc6a6c2bd32a9882ca11e88cff0c4f2ae288a",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the lumen surrounding the calculus at its supine seat in the neck-end view.",
+      "note": "The display lumen is inset inside the teaching wall. The worked scan supplies the acoustic outline.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shaped inset leaves a measured minimum wall-to-lumen vertex clearance of 0.12 mm. The window exposes its relationship to the wall.",
+        "form": "The superior and oblique cutaways show the long tapered cavity within the donor outline. The Bowra acquired gallbladder shows a fluid lumen around stones, but a single section cannot substantiate this inset surface or its local texture.",
+        "readability": "The superior view shows a continuous inset space around the stone. Its far contour blends into the translucent wall near the broad fundus.",
+        "economy": "The 968-triangle trial saved 17,424 packed bytes. Across the two views, the largest silhouette shift was 1.41 px in oblique view at the tapered end of the lumen."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Starting superior view in the transverse biliary chapter",
+        "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-transverse.webp",
+        "candidateLabel": "The stone lies inside the tapered end. The open wall and inset lumen remain visible toward the fundus. The scan supplies the short-axis sections.",
+        "views": [
+          {
+            "label": "Supine calculus in the opened gallbladder",
+            "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+            "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen."
+          },
+          {
+            "label": "Oblique view across the cut rim",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-side.webp",
+            "candidateLabel": "The near rim partly hides the inner cavity. The calculus remains visible inside the lumen envelope."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-biliary-stone",
+      "chapter": "biliary-stone-transverse",
+      "part": "calculus-supine",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-gallbladder-calculus@r01:calculus-supine",
+      "meshSha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "chapterSha256": "f7ea214247a8e8309359275c94d35267cd6adaa9c0e499764e2d077c02d41203",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the supine calculus near the neck in the open 3D gallbladder.",
+      "note": "This companion fixes the supine stone position. Posterior shadowing is shown in the worked scan.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The recipe seats the same asymmetric stone about 19 mm from its rolled position, with a minimum sampled clearance of 0.27 mm to the lumen.",
+        "form": "The superior and side cutaways distinguish the broad face and rounded corner. In the Bowra acquired image the stone has a bright curved face and a shadow. Its hidden surface provides no close comparison for all the authored facets.",
+        "readability": "The pale stone remains visible at the tapered end in grayscale. The side cutaway resolves the depth of its seat within the cavity.",
+        "economy": "The 968-triangle trial saved 17,424 packed bytes. Across the two views, the largest silhouette shift was 0.5 px in superior view at a corner of the broad stone face."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Starting superior view in the transverse biliary chapter",
+        "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-transverse.webp",
+        "candidateLabel": "The stone lies inside the tapered end. The open wall and inset lumen remain visible toward the fundus. The scan supplies the short-axis sections.",
+        "views": [
+          {
+            "label": "Supine calculus in the opened gallbladder",
+            "candidate": "asset-reviews/gallbladder-wave-4a/supine-cutaway.webp",
+            "candidateLabel": "The broad face of the calculus lies toward the neck end of the lumen."
+          },
+          {
+            "label": "Same calculus in the left lateral decubitus state",
+            "candidate": "asset-reviews/gallbladder-wave-4a/decubitus-cutaway.webp",
+            "candidateLabel": "The calculus sits farther into the body. Its narrower corner faces the observer."
+          },
+          {
+            "label": "Transverse chapter companion in grayscale",
+            "candidate": "asset-reviews/gallbladder-wave-4a/live-biliary-stone-transverse-gray.webp",
+            "candidateLabel": "The opening can be traced around the stone at its supine site."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/gallbladder-wave-4a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "live-biliary-stone-supine--left-lateral.webp": "393421bbbab322936f4f2066952e08032ea9ac61649990e770461ba4bdff8fb0",
+    "live-biliary-stone-supine.webp": "d6a8c53172b1cfa9b4b078676fabeddc6ca968f0a9c76dab62240ad624b90c04",
+    "live-biliary-stone-roll--supine.webp": "582459f9cd894ec865c6222c9d61cccef3fd0fc3fa714bea5b6bcd9f678a04b4",
+    "live-biliary-stone-roll.webp": "9405e58e89ef718e00a0d1412afd7d0daccd179ae6fab5953246f5d95d1c102d",
+    "wall-clay-section.webp": "5d1ce834a68edc5971f7e386f281b93d61a743579a88679514b4a75363d33f15",
+    "wall-clay-reverse.webp": "3814131f621f5b8be4c1f18558a7c7a6b9b29317941d7b1124cfc83aa1419981",
+    "source-clay-reverse.webp": "9a2de137d512c45d38ae88a06d6b87c6ceea6088e86983d4ab32a75052edbb38",
+    "supine-cutaway.webp": "3631140aa628eabec74d690452437d0c145d49a17d1ef2f91409db2328c4d0a9",
+    "decubitus-side.webp": "4e8afe3fd729ad6f532d5429eb6eea2cd09fd3df3e72fd2c90905eefd5ae9903",
+    "decubitus-cutaway.webp": "815ef7fbf70663db8a567cc452ecb60f5d263ba7fe001c816ceffba41f7ed453",
+    "live-supine-grayscale.webp": "7bea4f6c96a2a419a1dd2cc8919bf118812fe7c156123fe447e272b1b1348d51",
+    "live-biliary-stone-transverse.webp": "19837ef4b15a46151f4bfc21e2cf5aee6cc672eb322cf45ea2361d165d3e99d8",
+    "live-biliary-stone-transverse-gray.webp": "9ba1e51eede7f9c997cf6d10b631a6ca91dd0d6f180ed61dea6a6a12efeb981f"
+  },
+  "measurementsSha256": "cb0974724b146a8883920a6c175e08de2e48875b8d228dea02e5b450313238b5"
+}

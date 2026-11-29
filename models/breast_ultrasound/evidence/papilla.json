@@ -1,0 +1,65 @@
+{
+  "mesh": {
+    "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+    "bytes": 144056,
+    "triangles": 8000
+  },
+  "previousMesh": {
+    "sha256": "b25ec1737486a143029536d379b2854bb11695f5671d9a8b813e2d3542dba37d",
+    "bytes": 2738588
+  },
+  "doubleCleanReplayMatches": true,
+  "topology": {
+    "closedShells": 2,
+    "nonManifoldEdges": 0,
+    "nonManifoldVertices": 0,
+    "isolatedVertices": 0,
+    "inconsistentWindingEdges": 0,
+    "inwardShells": 0,
+    "degenerateFaces": 0,
+    "selfIntersectingFaces": 0,
+    "totalVolumeMm3": 603.806586571701
+  },
+  "turningSilhouette": {
+    "views": 24,
+    "pixelsPerMm": 3,
+    "supersample": 4,
+    "maximumDeparturePx": 0.3535533905932738
+  },
+  "globalDistance": {
+    "caseToExport": {
+      "p95Mm": 0.004916034977379636,
+      "maxMm": 0.027126324113387997
+    },
+    "exportToCase": {
+      "p95Mm": 0.009462008566994378,
+      "maxMm": 0.7628644532902406
+    }
+  },
+  "savedFrame": 48,
+  "savedPlaneDiagnostics": {
+    "caseToExport": {
+      "p95Mm": 0.007122629975262141,
+      "maxMm": 0.013062997432440144
+    },
+    "exportToCase": {
+      "p95Mm": 0.004465909663693816,
+      "maxMm": 0.011830957107327915
+    }
+  },
+  "probeContact": {
+    "passed": true,
+    "observations": [
+      "breast-subareolar +0 mm: max 0.379 mm (frame 40, lateral -11.00, elevation -1.67, signed -0.379 mm), p95 0.039 mm, limit 0.65 mm",
+      "breast-subareolar +3 mm: max 0.379 mm (frame 40, lateral -11.00, elevation -1.67, signed -0.379 mm), p95 0.038 mm, limit 0.65 mm"
+    ],
+    "errors": []
+  },
+  "gates": {
+    "triangles1500To8000": true,
+    "twoClosedOutwardShells": true,
+    "turningSilhouetteAtMost1Px": true,
+    "distanceAtMost1_5Mm": true,
+    "deformedProbeContact": true
+  }
+}

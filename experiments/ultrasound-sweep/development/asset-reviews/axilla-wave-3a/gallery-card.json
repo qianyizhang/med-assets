@@ -1,0 +1,53 @@
+{
+  "slug": "axilla-wave-3a",
+  "exportRef": {
+    "record": "models/axilla_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:axilla-ultrasound",
+    "revision": "r02",
+    "export": "axillary-node"
+  },
+  "review": {
+    "case": "breast-axillary-node",
+    "chapter": "axillary-node-long",
+    "part": "axillary_node"
+  },
+  "adopted": true,
+  "cardTitle": "Right axillary lymph node",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Right axillary lymph node · r02",
+  "revisionLinkLabel": "Right axillary lymph node",
+  "coordinateFrame": "Registered illustrative right axilla · 1.5 mm per scene unit",
+  "sourceId": "anatomy:hra:lymph-node",
+  "sourceLabel": "HRA lymph-node capsule and internal source compartments",
+  "detailsLabel": "Source comparison, saved scene and review",
+  "figures": [
+    {
+      "file": "axilla-r02-matched-clay.webp",
+      "width": 1134,
+      "height": 595,
+      "alt": "Axillary node · matched surfaces",
+      "caption": "The HRA capsule adds an irregular rim and a shallow depression on the hilar side."
+    },
+    {
+      "file": "axilla-r02-matched-sections.webp",
+      "width": 1200,
+      "height": 810,
+      "alt": "Axillary node · long- and short-axis sections",
+      "caption": "The modeled hilum remains bright within the darker cortex. The short-axis view separates the node and deeper vessels."
+    },
+    {
+      "file": "axilla-r02-hra-source-witness.webp",
+      "width": 865,
+      "height": 590,
+      "alt": "Atlas lymph-node compartments",
+      "caption": "The HRA capsule, paracortex and medulla inform shape and orientation. The bright fat envelope is modeled separately."
+    },
+    {
+      "file": "axilla-axillary_node-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Axillary node · saved long-axis player view",
+      "caption": "The shallow view centers the central hilum and shows both sides of the enclosing cortex."
+    }
+  ]
+}

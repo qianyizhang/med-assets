@@ -1,0 +1,179 @@
+{
+  "export": {
+    "bytes": 62240,
+    "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+    "triangles": 3456
+  },
+  "exports": {
+    "fetal-profile": {
+      "bytes": 144032,
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "triangles": 8000
+    },
+    "posterior-neck-fluid": {
+      "bytes": 62240,
+      "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+      "triangles": 3456
+    },
+    "amnion-window": {
+      "bytes": 62240,
+      "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+      "triangles": 3456
+    }
+  },
+  "previousSweep": null,
+  "sources": {
+    "anatomy:authored:pregnancy-first@r01:fetus": {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032
+    },
+    "anatomy:authored:pregnancy-first@r01:amniotic-fluid": {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032
+    }
+  },
+  "geometry": {
+    "sourceSha256": {
+      "fetus": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "amniotic-fluid": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f"
+    },
+    "exports": {
+      "fetal-profile": {
+        "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+        "bytes": 144032,
+        "vertices": 4002,
+        "triangles": 8000,
+        "euler": 2,
+        "minFaceAreaMm2": 0.01496631526868346,
+        "signedVolumeMm3": 26098.423989684656,
+        "detectedNonadjacentSelfIntersections": 0
+      },
+      "posterior-neck-fluid": {
+        "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+        "bytes": 62240,
+        "vertices": 1730,
+        "triangles": 3456,
+        "euler": 2,
+        "minFaceAreaMm2": 0.025913449978873584,
+        "signedVolumeMm3": 324.3481346985848,
+        "detectedNonadjacentSelfIntersections": 0
+      },
+      "amnion-window": {
+        "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+        "bytes": 62240,
+        "vertices": 1730,
+        "triangles": 3456,
+        "euler": 2,
+        "minFaceAreaMm2": 0.03054835006499015,
+        "signedVolumeMm3": 66.61180711994989,
+        "detectedNonadjacentSelfIntersections": 0
+      }
+    },
+    "placementMm": {
+      "fluidSkinMinSampledClearanceMm": 0.3158544898033142,
+      "amnionFetusMinSampledClearanceMm": 3.911914587020874,
+      "crossingMeshPairCount": 0,
+      "amnionMaxPosteriorDonorDepartureMm": 0.1400003433227539
+    }
+  },
+  "matchingCleanReplays": {
+    "fetal-profile": {
+      "final-a": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "final-b": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d"
+    },
+    "posterior-neck-fluid": {
+      "final-a": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+      "final-b": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2"
+    },
+    "amnion-window": {
+      "final-a": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+      "final-b": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df"
+    }
+  },
+  "witnesses": {
+    "midsagittal-neck-section.webp": {
+      "capture": "midsagittal-neck-section.png",
+      "captureSha256": "b01a9b853765435d205b157b30619939a7f67bc93bd92c119bcd4c60fe43a17c"
+    },
+    "fetal-profile-clay.webp": {
+      "capture": "fetal-profile-clay.png",
+      "captureSha256": "c0f9709846c65e76409cc77f653e34dc3ef5673e1fb7b828f52fca8f1643218b"
+    },
+    "posterior-window-oblique.webp": {
+      "capture": "posterior-window-oblique.png",
+      "captureSha256": "069606956338d0c02e51c1ae739b6af91f13bcc8202bc7804167da2de846c70d"
+    },
+    "midsagittal-neck-section-gray.webp": {
+      "capture": "midsagittal-neck-section-gray.png",
+      "captureSha256": "a7a68c715b06301976963662fcb647beaec656f16a30b0687b38f0bb6c5f353b",
+      "grayscaleOf": "midsagittal-neck-section.png",
+      "sourceSha256": "b01a9b853765435d205b157b30619939a7f67bc93bd92c119bcd4c60fe43a17c"
+    },
+    "live-nt.webp": {
+      "capture": "pregnancy-first-abnormal--nt.png",
+      "captureSha256": "6c2be20b63f990196ae48dc347ecd78a3f7100d523ca492b72e6830f2fa64ed4",
+      "chapterCaptures": {
+        "pregnancy-first-abnormal--nt.png": "6c2be20b63f990196ae48dc347ecd78a3f7100d523ca492b72e6830f2fa64ed4"
+      }
+    }
+  },
+  "reviewScope": "Independent agent visual review of teaching orientation in the served chapter companion. Distances and topology describe the static model. The worked acquisition supplies the ultrasound measurement and clinical interpretation.",
+  "independentSpatialCheck": {
+    "method": "A ray through each of 48 evenly indexed vertices tests inside/outside parity against the packed fetal exterior. Coincident triangle hits count once.",
+    "nuchalFluidSamplesInsideFetalExterior": 48,
+    "amnionSamplesInsideFetalExterior": 0,
+    "samplesPerTest": 48
+  },
+  "halfFaceTrial": {
+    "method": "Blender 5.2.3 collapse trial on each delivered packed mesh. Maximum sampled 3D surface change uses vertices and triangle centers in both directions. The per-chapter contour comparison uses the 1200 × 360 desktop view at the launch camera and a second angle. Values describe the teaching model.",
+    "parts": {
+      "fetal-profile": {
+        "trialSha256": "6cd3068550389da46edcc61d896185f2fde6e1a42f9a07ebbf19df81aa1614be",
+        "trialBytes": 72032,
+        "trialTriangles": 4000,
+        "sampledSurfaceChangeMm": 0.0885
+      },
+      "posterior-neck-fluid": {
+        "trialSha256": "720684d396798e9bd4bdf14cd4f0f73d10c85a1c4ab545afe86d5b040d31ea53",
+        "trialBytes": 31136,
+        "trialTriangles": 1728,
+        "sampledSurfaceChangeMm": 0.0173
+      },
+      "amnion-window": {
+        "trialSha256": "84eae69637b5e3e090706c19621d5f1f3a54d6a68949a47564bd1a684463cb53",
+        "trialBytes": 31136,
+        "trialTriangles": 1728,
+        "sampledSurfaceChangeMm": 0.0071
+      }
+    },
+    "relationships": {
+      "originals": {
+        "fluidSkinMinSampledClearanceMm": 0.3158544898033142,
+        "amnionFetusMinSampledClearanceMm": 3.911914587020874,
+        "crossingMeshPairCount": 0
+      },
+      "fetal-profile": {
+        "rejected": "Placement fails separation: fluid/skin 0.270 mm, amnion/fetus 3.884 mm"
+      },
+      "posterior-neck-fluid": {
+        "fluidSkinMinSampledClearanceMm": 0.302990198135376,
+        "amnionFetusMinSampledClearanceMm": 3.911914587020874,
+        "crossingMeshPairCount": 0
+      },
+      "amnion-window": {
+        "fluidSkinMinSampledClearanceMm": 0.3158544898033142,
+        "amnionFetusMinSampledClearanceMm": 3.9118149280548096,
+        "crossingMeshPairCount": 0
+      },
+      "fetal-profile+posterior-neck-fluid+amnion-window": {
+        "rejected": "Placement fails separation: fluid/skin 0.277 mm, amnion/fetus 3.885 mm"
+      }
+    }
+  },
+  "formReferences": [
+    "https://www.isuog.org/resource/updated-isuog-practice-guidelines-performance-of-11-14-week-ultrasound-scan.html",
+    "models/pregnancy_first_ultrasound/asset.record.json"
+  ]
+}

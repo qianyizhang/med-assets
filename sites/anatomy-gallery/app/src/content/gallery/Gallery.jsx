@@ -1,7 +1,7 @@
 import { teachingReview, candidate, rows } from './selected-library.js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  route, libraryId, studyId, reviewId, bodyPartsAdrenal, comparePath, bodyPartsReviewPath,
+  route, libraryId, studyId, reviewId, bodyPartsAdrenal, comparePath, bodyPartsReviewPath, assetUrl, byPath, portrait,
   adrenalCandidateBookmark, adrenalStudyBookmark, salivary, airway, staticReviews,
 } from './catalog.js';
 import { adrenalLesson, adrenalLibrary } from './adrenal-study.js';
@@ -11,10 +11,14 @@ import { componentPermalinkId, componentPermalinkShortId, readComponentPermalink
 import { Library, Revision, CollectionEntry } from './Library.jsx';
 import { libraryAliases, selectExactExport } from './library-view.js';
 import { firstForkPath } from './local-models.js';
-import { UseCases, Lesson } from './UseCases.jsx';
+import { UseCases, LessonsIndex, Lesson } from './UseCases.jsx';
 import { Planning, surveyCoverageId } from './Planning.jsx';
 import { ArmLessons } from './ArmLessons.jsx';
 import { Systems } from './Systems.jsx';
+import { UltrasoundAssetReview, UltrasoundCollection, UltrasoundTour } from './Ultrasound.jsx';
+import { DiscoverySweep, isSweepFamily, SweepFamilyLinks, SweepRevision } from './UltrasoundDiscovery.jsx';
+import { hasUltrasoundProgressRevision, UltrasoundDevelopment } from './UltrasoundDevelopment.jsx';
+import { abdomenTourPath, ultrasoundAssets, ultrasoundCollection, ultrasoundDevelopment } from './ultrasound-data.js';
 import { Compare } from './Compare.jsx';
 import { Refinements, TeachingTarget } from './Refinements.jsx';
 import { BodyPartsReview } from './BodyPartsReview.jsx';
@@ -36,7 +40,7 @@ import { AirwayLesson, AirwayReview, FirstForkLesson } from './Airway.jsx';
 import { StaticReview } from './StaticReviews.jsx';
 import { Stage } from './Stage.jsx';
 import { Rubric } from './Rubric.jsx';
-import { Link, Missing } from './GalleryUI.jsx';
+import { Heading, Link, Missing } from './GalleryUI.jsx';
 import './gallery.css';
 
 const compareBookmarks = new Map([
@@ -59,7 +63,7 @@ function currentRoute() {
     componentPermalinkShortId(location, surveyCoverageId),
     componentPermalinkId(location, surveyCoverageId),
   ].includes(link.id)) return '/archive/planning/coverage';
-  return '/library';
+  return '/';
 }
 
 function useRoute() {
@@ -72,10 +76,32 @@ function useRoute() {
   return url;
 }
 
-function Header({ surface, id }) {
+function GalleryHome() {
+  return <>
+    <Heading title="Anatomy Gallery" />
+    <nav className="ga-entrances" aria-label="Explore the Gallery">
+      <Link to="library" aria-labelledby="ga-home-library">
+        <img src={portrait('updated-iso')} alt="" />
+        <div>
+          <h2 id="ga-home-library">Asset Library</h2>
+          <p>Find an anatomical asset, inspect its parts and choose a revision to reuse.</p>
+        </div>
+      </Link>
+      <Link to="use-cases" aria-labelledby="ga-home-use-cases">
+        <img src={assetUrl(byPath.get('lessons/body-systems/display/digestive-s1233-assembly-iso.webp'))} alt="" />
+        <div>
+          <h2 id="ga-home-use-cases">Use Cases</h2>
+          <p>Explore Body Systems, follow a lesson or revisit a teaching experiment.</p>
+        </div>
+      </Link>
+    </nav>
+  </>;
+}
+
+function Header({ surface }) {
   return (
     <header className="ga-bar">
-      <Link to="library" className="ga-brand">
+      <Link to="" className="ga-brand" aria-current={surface === 'home' ? 'page' : undefined}>
         Anatomy Gallery
       </Link>
       <nav aria-label="Gallery">
@@ -84,17 +110,9 @@ function Header({ surface, id }) {
         </Link>
         <Link
           to="use-cases"
-          aria-current={
-            ['use-cases', 'archive'].includes(surface) && id !== 'systems' ? 'page' : undefined
-          }
+          aria-current={['use-cases', 'archive'].includes(surface) ? 'page' : undefined}
         >
           Use Cases
-        </Link>
-        <Link
-          to="use-cases/systems"
-          aria-current={surface === 'use-cases' && id === 'systems' ? 'page' : undefined}
-        >
-          Body Systems
         </Link>
         <details className="ga-tools" key={surface}>
           <summary>Tools</summary>
@@ -116,10 +134,11 @@ export function Gallery() {
   const { snapshot } = useDataApp();
   const raw = useRoute();
   const [path, query = ''] = raw.split('?'),
-    [surface, id, revision, ...extra] = (path.replace(/^\//, '') || 'library').split('/');
+    [surface, id, revision, ...extra] = (path.replace(/^\//, '') || 'home').split('/');
   const pickup = surface === 'use-cases' && id === 'systems' && revision === 'reproductive' &&
     new URLSearchParams(query).get('detail') === ovaryPickupDetail;
-  const focusPath = pickup ? path + '?' + ovaryPickupDetail : path;
+  const development = surface === 'use-cases' && id === 'systems' && new URLSearchParams(query).get('view') === 'development';
+  const focusPath = [path, pickup && ovaryPickupDetail, development && 'development'].filter(Boolean).join('?');
   const titleRef = useRef(null),
     lastPath = useRef(focusPath);
   useEffect(() => {
@@ -142,7 +161,9 @@ export function Gallery() {
   if (path.startsWith('/') && !extra.length) {
     const airwayReview = airway.find((record) => record.id === id);
     const staticReview = staticReviews.find((record) => record.id === id);
-    if (surface === 'library') {
+    if (path === '/') page = <GalleryHome />;
+    else if (path === '/use-cases/lessons') page = <LessonsIndex />;
+    else if (surface === 'library') {
       const canonical = Object.hasOwn(libraryAliases, id) ? libraryAliases[id] : id;
       const row = rows.find((entry) => entry.id === canonical || entry.aliases?.includes(canonical));
       const home = row?.lessons?.find((entry) => entry.family === id) ?? row?.recommended;
@@ -154,18 +175,30 @@ export function Gallery() {
       const exact = selectExactExport(record, file, selection.get('export'));
       if (file && !exact) page = <Missing />;
       else if (!id) page = <Library rows={rows} query={query} />;
+      else if (record?.sweepAsset) page = <SweepRevision row={row} record={record} digest={file} />;
+      else if (row && !revision && !record && isSweepFamily(id)) page = <>
+        <Link to="library">← Asset Library</Link><Heading title={row.label} /><SweepFamilyLinks id={id} row={row} />
+      </>;
       else if (id === libraryId) {
         const selected = revision || adrenalLibrary.recommended;
         const study = row.history.find((record) => record.revision === selected);
         page = <Revision revision={selected} assessment={study?.assessment} />;
       } else if (row && (exact || !revision)) {
         const detail = exact?.family === 'cartilage-assembly' ? skeletalDetail(query) : '';
-        page = <CollectionEntry row={row} exact={exact} lessonQuery={detail ? '?from=' + detail : ''} />;
+        page = <><CollectionEntry row={row} exact={exact} lessonQuery={detail ? '?from=' + detail : ''} />
+          {candidate && <SweepFamilyLinks id={row.id} />}</>;
       }
     } else if (surface === 'use-cases' && (!id || id === studyId))
       page = id ? <Lesson stop={revision || adrenalLesson.stops[0].id} /> : <UseCases localPreview={candidate} />;
     else if (surface === 'use-cases' && id === 'right-arm') page = <ArmLessons id={revision || 'elbow'} />;
     else if (surface === 'use-cases' && id === 'systems') page = <Systems id={revision} query={query} localPreview={candidate} />;
+    else if (candidate && surface === 'use-cases' && id?.startsWith('sweep-'))
+      page = <DiscoverySweep id={id.slice(6)} frameId={revision} />;
+    else if (candidate && path === '/' + ultrasoundCollection) page = <UltrasoundCollection />;
+    else if (candidate && surface + '/' + id === ultrasoundDevelopment && (!revision || hasUltrasoundProgressRevision(revision)))
+      page = <UltrasoundDevelopment revision={revision} />;
+    else if (candidate && surface + '/' + id === abdomenTourPath) page = <UltrasoundTour stopId={revision} />;
+    else if (candidate && surface + '/' + id === ultrasoundAssets) page = <UltrasoundAssetReview partId={revision} query={query} />;
     else if (surface === 'use-cases' && id === 'head-and-neck') page = <SalivaryLesson stop={revision} query={query} localPreview={candidate} />;
     else if (surface === 'use-cases' && id === 'airway' && !revision) page = <AirwayLesson localPreview={candidate} />;
     else if (path === '/' + firstForkPath && candidate) page = <FirstForkLesson />;
@@ -203,7 +236,7 @@ export function Gallery() {
   }
   return (
     <article className="report-content ga-gallery">
-      <Header surface={surface} id={id} />
+      <Header surface={surface} />
       <div className="ga-content" ref={titleRef} tabIndex="-1">
         {page}
       </div>

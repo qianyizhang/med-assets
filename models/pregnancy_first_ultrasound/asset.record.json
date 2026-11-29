@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-first",
+  "title": "First-trimester ultrasound reference anatomy",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_first_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:gestation:first-field",
+      "title": "First-trimester analytic fields and native dimensions",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The subject is one modeled singleton at approximately 12 weeks with an anteverted uterus and posterior placenta.",
+        "These ports support exterior orientation and modeled landmark placement. Clinical dating, nuchal translucency, measurements and diagnosis require separate evidence."
+      ],
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    {
+      "sourceId": "source:gestation:scene-scale",
+      "title": "Sweep player scene scale",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    }
+  ],
+  "parts": [
+    {
+      "partId": "fetus",
+      "label": "Fetal exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "amniotic-fluid",
+      "label": "Amniotic cavity",
+      "registration": "native"
+    },
+    {
+      "partId": "uterus",
+      "label": "Uterine wall and cervix",
+      "registration": "native"
+    },
+    {
+      "partId": "placenta",
+      "label": "Posterior placental exterior",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/rebuild.py",
+        "sha256": "4f6d18d9788b369b5a7faa7273e6e58bf2e499d3257ecc9471fe19d3c2f6ea02",
+        "bytes": 3132
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "fetus",
+        "placenta",
+        "uterus",
+        "amniotic-fluid"
+      ],
+      "exports": [
+        {
+          "id": "fetus",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetus"
+          ],
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        {
+          "id": "placenta",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/placenta.mesh",
+          "format": "mesh",
+          "partIds": [
+            "placenta"
+          ],
+          "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+          "bytes": 135032,
+          "triangles": 7500
+        },
+        {
+          "id": "uterus",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/uterus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "uterus"
+          ],
+          "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+          "bytes": 144056,
+          "triangles": 8000
+        },
+        {
+          "id": "amniotic-fluid",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+          "format": "mesh",
+          "partIds": [
+            "amniotic-fluid"
+          ],
+          "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+          "bytes": 99032,
+          "triangles": 5500
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "authored-reference",
+      "path": "models/pregnancy_first_ultrasound/reference.json",
+      "sha256": "16155e6c7f5133206298c4fe735dccd3b534b879e2ca64f20c5a19d4afd80238",
+      "bytes": 994
+    },
+    {
+      "role": "retopology-recipe",
+      "path": "models/pregnancy_first_ultrasound/retopology.py",
+      "sha256": "0278b20fd0f232119214651bde722c3f80b25f97bce695db55943868ca89e0ad",
+      "bytes": 2089
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "bytes": 135032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/uterus.mesh",
+      "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "bytes": 144056
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "These ports support exterior orientation and modeled landmark placement. Clinical dating, nuchal translucency, measurements and diagnosis require separate evidence."
+  ]
+}

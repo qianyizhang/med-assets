@@ -1,0 +1,17 @@
+#caseTitle { font-size: clamp(24px, 3vw, 38px); }
+#chapterTitle { margin-block: 4px 14px; }
+#status { margin-block: 12px; }
+.sweepActions { display: flex; gap: 8px; flex-wrap: wrap; }
+.timeline { --phase-track: #637076; }
+.sweepPanels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sweepPanels figure { display: flex; flex-direction: column; overflow: hidden; }
+.sweepPanels .view { flex: none; inline-size: 100%; block-size: clamp(245px, 30vw, 385px); min-block-size: 0; }
+.sweepPanels .rasterView canvas { cursor: default; touch-action: auto; }
+.sweepPanels figcaption { min-height: 42px; flex-wrap: wrap; }
+.sweepPanels .panelFoot { flex-wrap: wrap; padding-block: 6px; }
+.sweepPanels #measurement { min-height: 1.5em; }
+#observation { margin-top: 12px; max-width: 75ch; color: var(--quiet); }
+.embeddedSweep #chapterTitle, .embeddedSweep #observation { display: none; }
+@media (max-width: 650px) {
+  .sweepPanels { grid-template-columns: minmax(0, 1fr); }
+}

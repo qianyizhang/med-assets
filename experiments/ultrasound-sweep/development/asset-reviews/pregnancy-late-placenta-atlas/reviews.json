@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-late-normal",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r04:placenta",
+      "meshSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled anterior placental attachment and distinguish the two exterior surfaces of the adapted disc.",
+      "note": "Full-term HRA placental disc adapted to one modeled anterior 32-week site. The atlas lobulation supports exterior orientation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The HRA maternal lobulation and rim persist after conformation to the anterior site. The fitted disc retains the modeled cord attachment.",
+        "form": "The maternal lobules and the asymmetric disc margin remain readable in the oblique turn. The opposite face has smoother relief.",
+        "readability": "At frame 30 the updated overlay marks the anterior plate and its fluid-facing boundary. The translucent 3D scene gives the wall relationship.",
+        "economy": "The closed 7,600-triangle shell replaces the 8,000-triangle schematic disc and supplies the matched scan and overlay outlines."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Placental disc · matched maternal and fetal views",
+        "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-matched.webp",
+        "candidateLabel": "The maternal surface retains lobulation and an asymmetric rim. The fetal surface has gentler relief.",
+        "views": [
+          {
+            "label": "Placental disc · matched sweep sections",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-saved-overlays.webp",
+            "candidateLabel": "The anterior section follows the adapted disc. The free-loop frame stays clear of the placenta."
+          },
+          {
+            "label": "Placental disc · saved anterior placement",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/pregnancy-late-presentation-placenta-30.webp",
+            "candidateLabel": "The placenta follows the anterior uterine wall with a separate fluid space on the fetal side."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, placement and geometry checks",
+          "href": "asset-reviews/pregnancy-late-placenta-atlas/measurements.json"
+        }
+      ],
+      "chapter": "late-placenta",
+      "chapterSha256": "abd4cc3335271c9f9a6660fe2725e768a81c0b40f0ee842cf0e95156d7f38016"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r04:placenta",
+      "meshSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled anterior placental attachment and distinguish the two exterior surfaces of the adapted disc.",
+      "note": "Full-term HRA placental disc adapted to one modeled anterior 32-week site. The atlas lobulation supports exterior orientation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The HRA maternal lobulation and rim persist after conformation to the anterior site. The fitted disc retains the modeled cord attachment.",
+        "form": "The maternal lobules and the asymmetric disc margin remain readable in the oblique turn. The opposite face has smoother relief.",
+        "readability": "At frame 30 the updated overlay marks the anterior plate and its fluid-facing boundary. The translucent 3D scene gives the wall relationship.",
+        "economy": "The closed 7,600-triangle shell replaces the 8,000-triangle schematic disc and supplies the matched scan and overlay outlines."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Placental disc · matched maternal and fetal views",
+        "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-matched.webp",
+        "candidateLabel": "The maternal surface retains lobulation and an asymmetric rim. The fetal surface has gentler relief.",
+        "views": [
+          {
+            "label": "Placental disc · matched sweep sections",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-saved-overlays.webp",
+            "candidateLabel": "The anterior section follows the adapted disc. The free-loop frame stays clear of the placenta."
+          },
+          {
+            "label": "Placental disc · saved anterior placement",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/pregnancy-late-presentation-placenta-30.webp",
+            "candidateLabel": "The placenta follows the anterior uterine wall with a separate fluid space on the fetal side."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, placement and geometry checks",
+          "href": "asset-reviews/pregnancy-late-placenta-atlas/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r04:placenta",
+      "meshSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled anterior placental context away from the growth-plane target.",
+      "note": "Full-term HRA placental disc adapted to one modeled anterior 32-week site. The atlas lobulation supports exterior orientation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The HRA maternal lobulation and rim persist after conformation to the anterior site. The fitted disc retains the modeled cord attachment.",
+        "form": "The maternal lobules and the asymmetric disc margin remain readable in the oblique turn. The opposite face has smoother relief.",
+        "readability": "At frame 30 the updated overlay marks the anterior plate and its fluid-facing boundary. The translucent 3D scene gives the wall relationship.",
+        "economy": "The closed 7,600-triangle shell replaces the 8,000-triangle schematic disc and supplies the matched scan and overlay outlines."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Placental disc · matched maternal and fetal views",
+        "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-matched.webp",
+        "candidateLabel": "The maternal surface retains lobulation and an asymmetric rim. The fetal surface has gentler relief.",
+        "views": [
+          {
+            "label": "Placental disc · matched sweep sections",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-saved-overlays.webp",
+            "candidateLabel": "The anterior section follows the adapted disc. The free-loop frame stays clear of the placenta."
+          },
+          {
+            "label": "Placental disc · saved anterior placement",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/pregnancy-late-presentation-placenta-30.webp",
+            "candidateLabel": "The placenta follows the anterior uterine wall with a separate fluid space on the fetal side."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, placement and geometry checks",
+          "href": "asset-reviews/pregnancy-late-placenta-atlas/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-cord",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-late@r04:placenta",
+      "meshSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Relate the wall-attached modeled placenta to the cord while the saved free-loop scan stays clear of the disc.",
+      "note": "Full-term HRA placental disc adapted to one modeled anterior 32-week site. The atlas lobulation supports exterior orientation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The HRA maternal lobulation and rim persist after conformation to the anterior site. The fitted disc retains the modeled cord attachment.",
+        "form": "The maternal lobules and the asymmetric disc margin remain readable in the oblique turn. The opposite face has smoother relief.",
+        "readability": "At frame 30 the updated overlay marks the anterior plate and its fluid-facing boundary. The translucent 3D scene gives the wall relationship.",
+        "economy": "The closed 7,600-triangle shell replaces the 8,000-triangle schematic disc and supplies the matched scan and overlay outlines."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Placental disc · matched maternal and fetal views",
+        "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-matched.webp",
+        "candidateLabel": "The maternal surface retains lobulation and an asymmetric rim. The fetal surface has gentler relief.",
+        "views": [
+          {
+            "label": "Placental disc · matched sweep sections",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/placenta-saved-overlays.webp",
+            "candidateLabel": "The anterior section follows the adapted disc. The free-loop frame stays clear of the placenta."
+          },
+          {
+            "label": "Placental disc · saved anterior placement",
+            "candidate": "asset-reviews/pregnancy-late-placenta-atlas/pregnancy-late-presentation-placenta-30.webp",
+            "candidateLabel": "The placenta follows the anterior uterine wall with a separate fluid space on the fetal side."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, placement and geometry checks",
+          "href": "asset-reviews/pregnancy-late-placenta-atlas/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "placenta-matched.webp": "a5f2dfcdd633e759ae2b49d16a60b22f8140d096ea5a00c9c02853dd3cdaa0ce",
+    "placenta-saved-overlays.webp": "036bbda253b2f3fc0d9ac828ac1d53aca8cd43138f0f44424871b6889ef562a7",
+    "pregnancy-late-presentation-placenta-30.webp": "01dba907595b89f18aaf95a3cffce49cafc3d1db230f75b829a888b8378b5d0e"
+  },
+  "measurementsSha256": "4300457980c6504650e6bebe488a6bda5ea38f27299e54475e0d605d809317c7"
+}

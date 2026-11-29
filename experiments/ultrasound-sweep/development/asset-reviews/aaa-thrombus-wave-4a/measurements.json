@@ -1,0 +1,169 @@
+{
+  "export": {
+    "bytes": 53888,
+    "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+    "triangles": 2992
+  },
+  "previousSweep": null,
+  "source": {
+    "sourceId": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
+    "path": "models/aorta/exports/ultrasound-r01/aorta-screening.mesh",
+    "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+    "bytes": 89852
+  },
+  "parts": {
+    "aaa-outer-wall": {
+      "bytes": 138248,
+      "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+      "triangles": 7680
+    },
+    "aaa-lumen": {
+      "bytes": 69152,
+      "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+      "triangles": 3840
+    },
+    "mural-thrombus": {
+      "bytes": 53888,
+      "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+      "triangles": 2992
+    }
+  },
+  "replay": "Both fresh recipe outputs matched the registered bytes for all three ports.",
+  "geometry": {
+    "sourceSha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+    "blender": "5.2.3 LTS Release Candidate",
+    "exports": {
+      "aaa-outer-wall": {
+        "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+        "bytes": 138248,
+        "vertices": 3840,
+        "triangles": 7680,
+        "euler": 0,
+        "minimumFaceAreaMm2": 0.6456355612463085,
+        "volumeMm3": 16917.665428768592,
+        "components": 1,
+        "nonadjacentIntersections": 0
+      },
+      "aaa-lumen": {
+        "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+        "bytes": 69152,
+        "vertices": 1922,
+        "triangles": 3840,
+        "euler": 2,
+        "minimumFaceAreaMm2": 0.6568186870542893,
+        "volumeMm3": 57824.932984462466,
+        "components": 1,
+        "nonadjacentIntersections": 0
+      },
+      "mural-thrombus": {
+        "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+        "bytes": 53888,
+        "vertices": 1498,
+        "triangles": 2992,
+        "euler": 2,
+        "minimumFaceAreaMm2": 0.6568186870542893,
+        "volumeMm3": 12154.25244740989,
+        "components": 1,
+        "nonadjacentIntersections": 0
+      }
+    },
+    "pairedInterfaces": {
+      "aaa-outer-wall/aaa-lumen": {
+        "contactTrianglePairs": 414,
+        "unsharedIntersections": 0
+      },
+      "aaa-outer-wall/mural-thrombus": {
+        "contactTrianglePairs": 396,
+        "unsharedIntersections": 0
+      },
+      "aaa-lumen/mural-thrombus": {
+        "contactTrianglePairs": 390,
+        "unsharedIntersections": 0
+      }
+    }
+  },
+  "independentCheck": {
+    "plane": "Axial maximum-sac witness plane",
+    "zVoxel": 178.7,
+    "spansMm": {
+      "aaa-outer-wall": [
+        46.825,
+        42.868
+      ],
+      "aaa-lumen": [
+        41.698,
+        29.382
+      ],
+      "mural-thrombus": [
+        42.918,
+        25.44
+      ]
+    },
+    "posteriorOrder": "Thrombus extends posterior to the most posterior patent lumen at this section. The anterior lumen edge is anterior to the whole thrombus.",
+    "neckComparison": {
+      "method": "At each axial voxel level, intersect the source and packed meshes. From the midpoint of the donor contour bounds sample the outermost contour in 360 evenly spaced radial directions in the common frame.",
+      "zVoxel": [
+        149.3,
+        151.3,
+        211.3,
+        218.3,
+        223.3
+      ],
+      "maximumRadialDifferenceMm": [
+        0.516,
+        0.4394,
+        0.6863,
+        0.6743,
+        0.7477
+      ],
+      "voxelSpacingMm": 1.5
+    },
+    "lighterInterfaces": {
+      "method": "Intersect all three parts with the axial plane. Cast 360 uniformly spaced rays from the midpoint of the full lumen section bounds. Keep rays with two wall crossings, one lumen crossing and two thrombus crossings. Positive separation denotes a gap and negative separation an overlap.",
+      "zVoxel": 178.7,
+      "validRays": 172,
+      "originalWallToThrombusRangeMm": [
+        0,
+        0
+      ],
+      "originalThrombusToLumenRangeMm": [
+        0,
+        0
+      ],
+      "halfFaceWallToThrombusRangeMm": [
+        -0.10411,
+        0.03119
+      ],
+      "halfFaceThrombusToLumenRangeMm": [
+        -0.07925,
+        0.08222
+      ]
+    }
+  },
+  "formComparison": {
+    "references": [
+      {
+        "path": "experiments/ultrasound-sweep/cases/acquired/aaa-mural-thrombus.jpg",
+        "sha256": "f383eefbda914dd321cf4f2943f0fd5ad154c0f5cc7b7eb9fdea67a01932e6df"
+      }
+    ],
+    "reviewedViews": [
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+        "sha256": "1b3ada8f35e2c96204833d64438478af8086e806a2c1c7b233cb1f3fefcda97d"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "sha256": "26c720aa182470d9ce4bd55e84c508856fd052af757e9ecc1144dca8925d1237"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+        "sha256": "58e20f5e10fee0f6cc9c4190f76e3094dd9b7ebe01f5c3b134e9f9cdc9fe26cc"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+        "sha256": "ab09da1cfb8d997bae4e828f05021ba364ae7de488a5f0bb7ce93fa2b0861514"
+      }
+    ]
+  }
+}

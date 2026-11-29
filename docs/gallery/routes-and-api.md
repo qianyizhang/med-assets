@@ -8,13 +8,17 @@ Both selections serve the exact tracheal cutaway GLB. In v10 One Breath opens it
 
 ## Page links
 
-Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. The pinned Data Site shell can append `?view=1` before the fragment. This marks a complete dashboard state, including its defaults, for recipients with saved dashboard settings. Gallery links can omit it. The browser owns the fragment, so a deep link, reload or Back navigation can use the same Worker entry. A legacy public file URL must still return its expected media. The [migration plan](migration.md#page-addresses-and-file-addresses) owns cross-host delivery and cutover.
+Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. The pinned Data Site shell can append `?view=1` before the fragment. This marks a complete dashboard state, including its defaults, for recipients with saved dashboard settings. Gallery links can omit it. The browser owns the fragment, so a deep link, reload or Back navigation can use the same Worker entry. [Legacy file delivery](../../transport/README.md#legacy-file-addresses) owns original model and evidence URLs.
 
 | Address on this Site | Visitor action and owner |
 | --- | --- |
+| `/`, `/#/` | The candidate opens the Gallery landing page with Asset Library and Use Cases. The brand link returns here. The recorded public release opens the Library. |
+| `/#/use-cases/lessons` | The candidate indexes shorter lessons and pathway diagrams. Each entry opens its existing teaching address. |
+| `/#/use-cases/ultrasound-development` | Browse the package-owned comparison cards, review dispositions and exact meshes. |
+| `/#/use-cases/ultrasound-development/kidney-right-r01` | Inspect the exact AssetKit revision and download its verified packed mesh. |
 | `/#/library` | Browse the Asset Library. Fragment parameters preserve `q`, `system`, `purpose`, `kind`, `state`, `rating=rated\|unrated`, `layout=list\|tree\|cards` and `sort=name\|name-desc\|rating-high\|rating-low\|most-files\|fewest-files`. Example: `/#/library?rating=rated&sort=rating-high`. |
 | `/#/library/s1233-adrenal/r05` | Open the exact revision. Its package owns the bytes and its dated assessment owns the score. The existing survey IDs still open the family or package. Use the revision history to choose a specific export. |
-| `/#/use-cases/systems`, `/#/use-cases/systems/<system-id>` | Open the Body Systems collection or a system assembly. The optional fragment parameter `detail` selects a teaching detail. Reproductive `reproductive-female-left-pickup` opens the shared ovary lesson in the system sequence. |
+| `/#/use-cases/systems`, `/#/use-cases/systems/<system-id>` | Open the Body Systems collection or a system assembly. The optional fragment parameter `detail` selects a teaching detail. In the candidate, `view=development` opens the selected system’s check, limits and sources. Teaching returns to the same assembly or detail. Reproductive `reproductive-female-left-pickup` opens the shared ovary lesson in the system sequence. |
 | `/#/use-cases/adrenal-localization/region`, `…/right-gland` | Open the authored regional or isolated lesson stop. Each pins s1233 r05. |
 | `/#/use-cases/head-and-neck/location`, `…/duct-course` | Locate the three major gland pairs and trace the supported parotid surface course. The duct stop links the excluded submandibular course to Compare. |
 | `/#/use-cases/right-arm/elbow`, `…/shoulder` | In the candidate build, locate the elbow nerve or shoulder cuff against shared bones. The base route opens the elbow stop. Each question has unlabelled layers and an optional labelled answer. |
@@ -26,6 +30,10 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | `/#/use-cases/biliary-pathway/en`, `/#/use-cases/testis-pathway/en`, `/#/use-cases/urinary-outflow/en`, `/#/use-cases/lymph-collecting-routes/en` | Open the bilingual figures. The base addresses open English and `/zh` opens Chinese. The optional `from` identifies a detail in the associated Body Systems assembly. The lymph figure offers optional directional motion. |
 | `/#/use-cases/dental-arch`, `…/upper`, `…/lower` | Identify a source-labeled crown in either arch. The English and Chinese lesson keeps a selected tooth per arch while open. Missing images leave the FDI selector available. |
 | `/#/use-cases/heart-slice`, `/#/use-cases/one-breath` | Read the original synthetic cardiac slice or follow the bilingual breathing lesson through mechanics, airway and exchange. One Breath retains its original storyboard for comparison. The pages return to Cardiovascular and Respiratory, respectively. |
+| `/#/use-cases/ultrasound`, `/#/use-cases/ultrasound-abdomen/gallbladder` | In the candidate build, open the ultrasound tour collection or identify the gallbladder in the first authored view. The base Abdomen route opens the original gallbladder stop. |
+| `/#/use-cases/sweep-<sweep-id>/frame-<number>` | Open a named keyframe in the standalone sweep player. For example, `/#/use-cases/sweep-pregnancy-late-presentation/frame-30` opens placental location at the modeled 32-week site. Return to Ultrasound Anatomy or follow a mesh to its exact Library revision. |
+| `/#/library/<family>/<revision>?file=<sha256>` for sweep exports | Select a packed mesh, read its source and terms, and follow every standalone sweep that loads that revision and export. |
+| `/#/use-cases/ultrasound-assets`, `…/gallbladder`, `…/liver`, `…/probe`, `…/scan` | In the candidate build, inspect the assets used by the Abdomen stop. The optional `from=gallbladder` restores that stop on return. |
 | `/#/use-cases/dental-layers` | Compare the prepared FDI31 specimen's source pose and isolated layers in the original control review sheet. Open its exact Balanced download through the Library record. |
 | `/#/use-cases/skeletal-relationships`, `…/second-costal`, `…/l3-l4-disc` | Open the two contextual plate studies. The optional `from` preserves a named Skeletal Body Systems detail. The base address opens the costal study. |
 | `/#/library/cartilage-assembly/second-costal-2026-10-23`, `…/l3-l4-disc-2026-10-23` | Open the exact Library export for each skeletal study and return to its relationship plates. The optional `from` carries the originating skeletal detail through the Library round trip. |
@@ -59,6 +67,12 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | `/#family-adrenals`, `/#candidate-adrenals__source-candidate-01`, `/#refinement-surface-adrenal` | Open the BodyParts3D family in the Library, exact BodyParts3D review, and related s1233 comparison, respectively. The two reviews each link back to the selected family. |
 
 The released Head & Neck and Airway handoffs map the [salivary fragments](../../records/work-items/items/AG-GAL-003-migrate-head-and-neck.md#2026-11-22-release-rehearsal) and [Airway bookmarks](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#airway-legacy-entries). The old bronchial bookmark opens the exact r13 review in either Gallery mode. The separate first-fork teaching lesson belongs to the candidate build. [Public readback](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback)
+
+### Legacy page handoffs
+
+The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records each former experience's Gallery destination and retained external viewers. Before replacing a consumed page address, test its path and fragments through the destination, reload, Back and return links. Match handoff rules to the named HTML paths. Retire internal beta aliases when their readers move under the [retention policy](../WORKFLOW.md#retention).
+
+Keep page and file mappings independently restorable. After a failed handoff, restore the previous page mapping and recheck its bookmarks and pinned file responses. A Gallery rollback also restores its snapshot and presentation bindings. The [public release record](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) identifies the independent rollback points. Replacing a retained specialist viewer requires checking its selected interactions and saved state. Full host shutdown has its own [consumer and recovery decision](../../records/work-items/items/AG-GAL-008-retire-head-and-neck-host.md).
 
 ## Data and file endpoints
 

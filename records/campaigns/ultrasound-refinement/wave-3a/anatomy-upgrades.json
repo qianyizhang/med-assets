@@ -1,0 +1,326 @@
+{
+  "fromRevision": "ee1fd127",
+  "branch": "asset-governance-v1",
+  "publication": "local",
+  "inventory": {
+    "sha256": "c206447c257da31e9510c24c7972abc525f7e655cab8ae0f75719ee02aced9a2",
+    "bytes": 172246
+  },
+  "rubricSha256": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "delivery": {
+    "nativeSweeps": 28,
+    "governedChapters": 31,
+    "preservedCTCompanions": 15,
+    "unchangedAllPoseFiles": true,
+    "changedRoutes": {
+      "axilla": {
+        "changedParts": [
+          "axillary_node",
+          "fatty_hilum"
+        ],
+        "changedImageFiles": 98
+      },
+      "pregnancy-mid-heart": {
+        "changedParts": [
+          "heart"
+        ],
+        "changedImageFiles": 90
+      },
+      "pregnancy-late-presentation": {
+        "changedParts": [
+          "placenta"
+        ],
+        "changedImageFiles": 56
+      },
+      "pregnancy-late-biometry": {
+        "changedParts": [
+          "placenta"
+        ],
+        "changedImageFiles": 26
+      },
+      "pregnancy-late-cord": {
+        "changedParts": [
+          "placenta"
+        ],
+        "changedImageFiles": 96
+      }
+    }
+  },
+  "ports": [
+    {
+      "ref": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
+      "export": {
+        "id": "axillary-node",
+        "path": "models/axilla_ultrasound/exports/r02/axillary-node.mesh",
+        "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+        "bytes": 28832,
+        "format": "mesh",
+        "triangles": 1600,
+        "partIds": [
+          "axillary-node"
+        ]
+      },
+      "nativeConsumers": [
+        "ultrasound:case:breast-axillary-node:axillary-node-long",
+        "ultrasound:sweep:axilla-track:axilla"
+      ],
+      "verifiedReviews": [
+        "ultrasound:case:breast-axillary-node:axillary-node-long:axillary_node",
+        "ultrasound:sweep:axilla:axillary_node"
+      ],
+      "lfs": true,
+      "hydrated": true
+    },
+    {
+      "ref": "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
+      "export": {
+        "id": "fatty-hilum",
+        "path": "models/axilla_ultrasound/exports/r02/fatty-hilum.mesh",
+        "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+        "bytes": 13532,
+        "format": "mesh",
+        "triangles": 750,
+        "partIds": [
+          "fatty-hilum"
+        ]
+      },
+      "nativeConsumers": [
+        "ultrasound:sweep:axilla-track:axilla"
+      ],
+      "verifiedReviews": [
+        "ultrasound:sweep:axilla:fatty_hilum"
+      ],
+      "lfs": true,
+      "hydrated": true
+    },
+    {
+      "ref": "anatomy:authored:pregnancy-mid@r02:heart",
+      "export": {
+        "id": "heart",
+        "path": "models/pregnancy_mid_ultrasound/exports/r02/heart.mesh",
+        "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+        "bytes": 63032,
+        "format": "mesh",
+        "triangles": 3500,
+        "partIds": [
+          "heart"
+        ]
+      },
+      "nativeConsumers": [
+        "ultrasound:case:pregnancy-mid-normal:four-chamber",
+        "ultrasound:sweep:gestational-tracks:pregnancy-mid-heart"
+      ],
+      "verifiedReviews": [
+        "ultrasound:case:pregnancy-mid-normal:four-chamber:heart",
+        "ultrasound:sweep:pregnancy-mid-heart:heart"
+      ],
+      "lfs": true,
+      "hydrated": true
+    },
+    {
+      "ref": "anatomy:authored:pregnancy-late@r04:placenta",
+      "export": {
+        "id": "placenta",
+        "path": "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh",
+        "format": "mesh",
+        "partIds": [
+          "placenta"
+        ],
+        "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+        "bytes": 136832,
+        "triangles": 7600
+      },
+      "nativeConsumers": [
+        "ultrasound:case:pregnancy-late-normal:late-placenta",
+        "ultrasound:sweep:gestational-tracks:pregnancy-late-presentation",
+        "ultrasound:sweep:gestational-tracks:pregnancy-late-biometry",
+        "ultrasound:sweep:gestational-tracks:pregnancy-late-cord"
+      ],
+      "verifiedReviews": [
+        "ultrasound:case:pregnancy-late-normal:late-placenta:placenta",
+        "ultrasound:sweep:pregnancy-late-presentation:placenta",
+        "ultrasound:sweep:pregnancy-late-biometry:placenta",
+        "ultrasound:sweep:pregnancy-late-cord:placenta"
+      ],
+      "lfs": true,
+      "hydrated": true
+    }
+  ],
+  "chapterBindings": [
+    {
+      "case": "breast-axillary-node",
+      "chapter": "axillary-node-long",
+      "part": "axillary_node",
+      "path": "sweeps/axilla/scenes/axillary_node.mesh",
+      "meshSha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+      "chapterSha256": "df655ec36a47a935b34de183e6059e2b08f594517f59f237e0485892a46f5090"
+    },
+    {
+      "case": "pregnancy-mid-normal",
+      "chapter": "four-chamber",
+      "part": "heart",
+      "path": "sweeps/pregnancy-mid-heart/scenes/heart.mesh",
+      "meshSha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+      "chapterSha256": "5f893c41a4b79e6a770587c326b41cd2469da8ee9071aa04055c585fabbc4f88"
+    },
+    {
+      "case": "pregnancy-late-normal",
+      "chapter": "late-placenta",
+      "part": "placenta",
+      "path": "sweeps/pregnancy-late-presentation/scenes/placenta.mesh",
+      "meshSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "chapterSha256": "abd4cc3335271c9f9a6660fe2725e768a81c0b40f0ee842cf0e95156d7f38016"
+    }
+  ],
+  "anatomy": [
+    {
+      "subject": "axillary node and modeled hilum",
+      "upstream": "anatomy:hra:lymph-node",
+      "scope": "HRA capsule adapted to the right axilla. The donor does not supply segmented hilar fat.",
+      "geometryReceipt": "models/axilla_ultrasound/evidence/r02-geometry.json",
+      "receipt": {
+        "sha256": "6ba8ef6216b1783ea175aa2934e5d2846c0762febce064edb4e2fe21ae3e4b4c",
+        "bytes": 7437
+      }
+    },
+    {
+      "subject": "cardiac exterior",
+      "upstream": "anatomy:s1233:heart-body-shell@texture-pack-r02:teaching",
+      "scope": "Illustrative scaled adult exterior at about 20 weeks. The schematic chamber and outflow targets retain their own scope.",
+      "geometryReceipt": "models/pregnancy_mid_ultrasound/heart-fit.json",
+      "receipt": {
+        "sha256": "098eb39a10a4c2b265749a8745b394f6fbeeeff59db67f371a42664ca514c1cf",
+        "bytes": 18254
+      }
+    },
+    {
+      "subject": "anterior placental disc",
+      "upstream": "anatomy:hra:placenta@hra-v1-1-r02:reference",
+      "scope": "Full-term HRA surfaces adapted to an illustrative anterior site at about 32 weeks. Sweep model volumes describe the authored stage controls.",
+      "geometryReceipt": "models/pregnancy_late_ultrasound/placenta-geometry.json",
+      "receipt": {
+        "sha256": "b0c5137e3927f8c3a3fbc54a20b4f1b03864121b7338f04103480cc48cb3fbe2",
+        "bytes": 4924
+      }
+    }
+  ],
+  "preservedWorkedLatePlacenta": {
+    "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645",
+    "bytes": 144032
+  },
+  "decisions": {
+    "ducts": "Held under the updated scope. No further duct trials in this delivery.",
+    "midPlacenta": "Retained the posterior edge and cord task. The anterior full-term fit is specific to the late placement.",
+    "earlierCT": "All 14 sweep bindings and pose and media identities plus 15 earlier chapter bindings were preserved."
+  },
+  "verifiedCompanionUses": 25,
+  "activeBreastReviewUses": 56,
+  "economy": {
+    "newHardFlags": 0
+  },
+  "verification": {
+    "assembly-release": {
+      "sha256": "0a0313ed667fbc3ecc43b252cd0aa19ddd26cbc4dc6675c55f12568ee8baf600",
+      "bytes": 48
+    },
+    "release-comparison": {
+      "sha256": "132a1fd4bf34e23e4611c7435e02f0de6845105f460764f82cdc4a486cdcd5ce",
+      "bytes": 250
+    },
+    "verify-assembly-final": {
+      "sha256": "d682c97b15175f1e2091c0abdbd15d6116c57bbff2068c99a73c26bab75519cc",
+      "bytes": 400
+    },
+    "verify-gestational": {
+      "sha256": "c1de227a6e3d25fb994c54e9bf0ef9778f2f33cc0fbd13d2e9c5c34a3e7ffb47",
+      "bytes": 2358
+    },
+    "verify-cases": {
+      "sha256": "3a50a6287332eb92008cee94f6534af81a5b0ce15694a93ce420f3452ca66bdf",
+      "bytes": 196
+    },
+    "case-geometry-final": {
+      "sha256": "30905d41da550e45a5072b9f6059e3587782c43dc848049744d724b54a43180d",
+      "bytes": 346
+    },
+    "retained-placenta": {
+      "sha256": "dbb42be4ba88165ff72f514b55bf9cc27a645c84cfdcc23932f4b06fb1e5bb8e",
+      "bytes": 89
+    },
+    "capture-chapters": {
+      "sha256": "967f3135ac86da257c29fd55aa937a43fd335553c5edd87fce2c96aba27cb061",
+      "bytes": 68
+    },
+    "worked-breast": {
+      "sha256": "1524a0300457d31da9fbb764475cf03d5ad0b2003ef45dbf1ec3e1fb31057120",
+      "bytes": 141
+    },
+    "playback": {
+      "sha256": "c746b7d550fa3488e141140a5b92c5bd8bede7b5a56fb807f2332514a6ab31b8",
+      "bytes": 98
+    },
+    "workbench": {
+      "sha256": "7906e1f268c54a3352d9b3a42cae2d391920291712312b7c7779fa4d30d2813f",
+      "bytes": 56
+    },
+    "workbench-earlier": {
+      "sha256": "e17bdbd8c54396e0a3de3250364c1489890e1e3673436a7effa2ac6d5deab870",
+      "bytes": 251
+    },
+    "cases-browser": {
+      "sha256": "a230c164d9dfcf8c2c53cac9fc8dd00acf7c22ba7e5c4b4576aa9a3a32e43fa2",
+      "bytes": 90
+    },
+    "case-tours": {
+      "sha256": "5a18743ddf5964a0030fed929e8cd5050ee83f2f748c2ee34476e2fe6c59ef2f",
+      "bytes": 1489
+    },
+    "aaa-tours": {
+      "sha256": "b9144ec28f7426dcbf816d4696119c0f4c4ce9384a1b382fe17cb81b1bfc8be1",
+      "bytes": 235
+    },
+    "assetkit-lint": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "assetkit-format": {
+      "sha256": "6ed8d1cb172b51dddf192664f6e4b2a6c56db357a990dcce6f028de11201bd61",
+      "bytes": 27
+    },
+    "assetkit-types": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "assetkit-tests": {
+      "sha256": "3e0ddd0c9bbe5203815cd49e29a909da683d4260c4bfb50b2d0dff7ee1577f46",
+      "bytes": 1142
+    },
+    "review-check": {
+      "sha256": "657a9f268964eb475260ed43e2d3531b3e54ab17e252cef059da70fe310045d8",
+      "bytes": 82
+    },
+    "offline": {
+      "sha256": "53893c5f214a830e9fdcbcc89d99e5cb1e962430876f0b58f0b41e22622430ca",
+      "bytes": 8528
+    },
+    "payload-integrity": {
+      "sha256": "66ed1da5d734ae092fa1151cdc81d13fdfc4c3afc4b6aae97a9141062953d6a1",
+      "bytes": 11518
+    },
+    "gallery-final-build": {
+      "sha256": "a3b50e09f4bf9d0db1a7be119cd7902f6543cc3fd273751619a4a1ed0a2473df",
+      "bytes": 689
+    }
+  },
+  "gallery": {
+    "cards": 23,
+    "decodedWitnesses": 93,
+    "exactMeshDownloads": 23,
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "verification": {
+      "sha256": "db79c2d666109ca1e678952fe9fedfaabaf42f7a5beab1e13434d4a3e8d52c1c",
+      "bytes": 25322
+    }
+  }
+}

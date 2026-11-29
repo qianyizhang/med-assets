@@ -1,0 +1,187 @@
+{
+  "export": {
+    "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+    "bytes": 136832,
+    "triangles": 7600
+  },
+  "source": {
+    "asset": "anatomy:hra:placenta",
+    "revision": "hra-v1-1-r02",
+    "export": "reference",
+    "path": "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb",
+    "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+    "bytes": 4917576,
+    "nodes": [
+      "VH_F_basal_plate",
+      "VH_F_chorionic_plate"
+    ],
+    "coincidentRimVertices": 233
+  },
+  "topology": {
+    "components": 1,
+    "euler": 2,
+    "openEdges": 0,
+    "nonmanifoldEdges": 0,
+    "misorientedSharedEdges": 0,
+    "degenerateTriangles": 0,
+    "signedVolumeMm3": 112800.4184604414,
+    "intersectingNonincidentPairs": 0
+  },
+  "localBoundsMm": [
+    [
+      -36.11186211486292,
+      33.10056785265998,
+      -91.38713168858993
+    ],
+    [
+      42.76251221747419,
+      65.48369123455261,
+      -0.1626596625672702
+    ]
+  ],
+  "sampledFetusClearanceFieldMm": 2.229639907646343,
+  "sampledSkinClearanceFieldMm": 30.026801838502372,
+  "sampledOuterUterusClearanceFieldMm": 3.6355273595726074,
+  "cordAttachment": {
+    "cordEndpointLocalMm": [
+      7.0000000000000036,
+      47.88935336795163,
+      -38.00000000000002
+    ],
+    "placentalIntervalLocalAnteriorMm": [
+      41.20158446,
+      65.32637729
+    ],
+    "minInsideDepthAlongAnteriorRayMm": 6.687768907951629
+  },
+  "packedToAdaptedSource": {
+    "p95Mm": 0.03851565127271855,
+    "maxMm": 0.15997650591614054,
+    "maxLocationRasMm": [
+      7.20557642,
+      98.617304666,
+      200.452158247
+    ],
+    "samples": 220630
+  },
+  "adaptedSourceToPacked": {
+    "p95Mm": 0.03828653753474387,
+    "maxMm": 0.16539759029844783,
+    "maxLocationRasMm": [
+      7.3142543,
+      98.454155129,
+      200.856624076
+    ],
+    "samples": 198397
+  },
+  "sections": [
+    {
+      "sweep": "pregnancy-late-presentation",
+      "frame": 12,
+      "previousPlacentaPixels": 0,
+      "updatedPlacentaPixels": 0,
+      "editedPlacentaMaskPixels": 0,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-presentation",
+      "frame": 30,
+      "previousPlacentaPixels": 4405,
+      "updatedPlacentaPixels": 4618,
+      "editedPlacentaMaskPixels": 1289,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-presentation",
+      "frame": 48,
+      "previousPlacentaPixels": 289,
+      "updatedPlacentaPixels": 17,
+      "editedPlacentaMaskPixels": 272,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-biometry",
+      "frame": 12,
+      "previousPlacentaPixels": 0,
+      "updatedPlacentaPixels": 0,
+      "editedPlacentaMaskPixels": 0,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-biometry",
+      "frame": 30,
+      "previousPlacentaPixels": 0,
+      "updatedPlacentaPixels": 0,
+      "editedPlacentaMaskPixels": 0,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-biometry",
+      "frame": 48,
+      "previousPlacentaPixels": 2308,
+      "updatedPlacentaPixels": 2795,
+      "editedPlacentaMaskPixels": 985,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-cord",
+      "frame": 12,
+      "previousPlacentaPixels": 3399,
+      "updatedPlacentaPixels": 3724,
+      "editedPlacentaMaskPixels": 853,
+      "rasterShape": [
+        350,
+        500
+      ]
+    },
+    {
+      "sweep": "pregnancy-late-cord",
+      "frame": 48,
+      "previousPlacentaPixels": 0,
+      "updatedPlacentaPixels": 0,
+      "editedPlacentaMaskPixels": 0,
+      "rasterShape": [
+        350,
+        500
+      ]
+    }
+  ],
+  "fitConfigSha256": "07e582680d85672c626096d20a7937d9e9138c748e6b3b790466fcd92f56b87a",
+  "cleanReplaysMatched": true,
+  "savedMaskComparison": "Independent parity-filled plane sections matched the modeled overlay masks pixel for pixel at every late saved stop.",
+  "modeledSweepReplay": {
+    "pregnancy-late-biometry": {
+      "unchangedPoseSha256": "977f7962a47090a14c763949b5b43506cb199c0e0ae8ce56b996cb3d0777cc29",
+      "rasterizedPlacentaSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "changedImageFiles": 26
+    },
+    "pregnancy-late-cord": {
+      "unchangedPoseSha256": "802ad69c421204703b3dc67469025bf772e173aafcfa5a9bb7c03db256d1f157",
+      "rasterizedPlacentaSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "changedImageFiles": 96
+    },
+    "pregnancy-late-presentation": {
+      "unchangedPoseSha256": "00535c2c19ff4d50fe7f69581fdfb4ec3a63a15dcb39029053a7818320069bd4",
+      "rasterizedPlacentaSha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+      "changedImageFiles": 56
+    }
+  }
+}

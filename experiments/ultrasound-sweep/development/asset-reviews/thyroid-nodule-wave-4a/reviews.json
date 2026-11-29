@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-axial-superior",
+      "part": "thyroid-lobe-shell",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell",
+      "meshSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "chapterSha256": "3b094406c2b6b4142be660b20c07aeecad2b3ed8a821bd704cca819848139692",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the isthmus between the two lobes above the index lesion.",
+      "note": "Orient the two lobes and intervening isthmus. The saved transverse section passes above the right mid-lobe nodule.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The gland matches the exact registered r04 donor. Five sagittal isthmus cuts stay within 0.84 mm of the raw half-label. The saved companion uses the CT exterior in its own frame.",
+        "form": "Anterior and reverse clay show the narrower bridge and unequal lobes. The donor half-label comparison shows smoother relief near the inferior lobes and bridge. This limits close surface detail.",
+        "readability": "The superior overview exposes both lobes and their connecting bridge in grayscale. The opposite whole-gland clay view confirms their depth.",
+        "economy": "At the superior teaching view the largest outline shift is 0.71 px at a lobe shoulder in the bilateral silhouette. Reducing 5,900 to 2,950 faces saves 53,100 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior transverse overview",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-axial-superior.webp",
+        "candidateLabel": "The companion shows the bilateral lobes and connecting isthmus. The saved scan plane is above the lesion.",
+        "views": [
+          {
+            "label": "Comparison · matched whole-gland context with the right lobe lesion",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/gland-context.webp",
+            "candidateLabel": "The r04 isthmus and opposite lobe provide orientation. In the companion variant, the lesion and punctate foci are visible within the right lobe."
+          },
+          {
+            "label": "Sections of the smooth worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+            "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-right-long-nodule",
+      "part": "thyroid-lobe-shell",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell",
+      "meshSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "chapterSha256": "1fb42decfef63a03861f57cbb808fe29d66ff8f5b431a4b1d7f4a22b18a7d947",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the index lesion within the right thyroid lobe.",
+      "note": "Locate the smooth mid-lobe nodule within the whole right lobe. The worked longitudinal scan supplies the pole-to-pole calipers.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The gland matches the exact registered r04 donor. Five sagittal isthmus cuts stay within 0.84 mm of the raw half-label. The saved companion uses the CT exterior in its own frame.",
+        "form": "Anterior and reverse clay show the narrower bridge and unequal lobes. The donor half-label comparison shows smoother relief near the inferior lobes and bridge. This limits close surface detail.",
+        "readability": "The whole-lobe lateral view places the enclosed smooth lesion within the gland. The transverse and whole-gland witnesses resolve the isthmus and opposite lobe.",
+        "economy": "At the sagittal teaching view the largest outline shift is 1 px at the lower edge of the projected lobe. Reducing 5,900 to 2,950 faces saves 53,100 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Longitudinal overview of the right lobe",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-right-long-nodule.webp",
+        "candidateLabel": "The smooth nodule lies inside the right lobe. This model supplies spatial orientation in its own frame.",
+        "views": [
+          {
+            "label": "Comparison · matched whole-gland context with the right lobe lesion",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/gland-context.webp",
+            "candidateLabel": "The r04 isthmus and opposite lobe provide orientation. In the companion variant, the lesion and punctate foci are visible within the right lobe."
+          },
+          {
+            "label": "Sections of the smooth worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+            "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-right-long-nodule",
+      "part": "worked-nodule",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@worked-r01:worked-nodule",
+      "meshSha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+      "chapterSha256": "50fc63be4fcb4f3f30f378bcc7ae3e90b3b0c6d982555b00ec0b257e8b341072",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the smooth right-lobe lesion and follow its craniocaudal extent in the longitudinal view.",
+      "note": "Locate the smooth mid-lobe nodule within the whole right lobe. The worked longitudinal scan supplies the pole-to-pole calipers.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Packed center sections reproduce the worked ellipses at 8.0 mm wide, 11.0 mm deep and 14.0 mm long. The lesion lies inside the donor lobe with about 1.24 mm minimum sampled clearance.",
+        "form": "Opposite clay views show an uninterrupted convex margin. Both central sections match the corresponding modeled ellipses. Pires Figure 9 shows a separate left-lobe example with the same smooth, taller-than-wide transverse profile.",
+        "readability": "The default localizes the smooth lesion along the right lobe. The dedicated longitudinal close-up and transverse cut verify its extent and depth.",
+        "economy": "At the sagittal teaching view the largest outline shift is 0.5 px at the side or pole of the smooth lesion. Reducing 2,208 to 1,104 faces saves 19,872 bytes. The selected 2,208-face mesh also saves 52,416 bytes against the first smooth trial. The largest sampled radial error against the two worked ellipses is 0.015 mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Longitudinal overview of the right lobe",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-right-long-nodule.webp",
+        "candidateLabel": "The smooth nodule lies inside the right lobe. This model supplies spatial orientation in its own frame.",
+        "views": [
+          {
+            "label": "Sections of the smooth worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+            "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model."
+          },
+          {
+            "label": "Opposite clay views of the smooth nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-clay.webp",
+            "candidateLabel": "The margin curves continuously in both views. Each uses the same scale and lighting."
+          },
+          {
+            "label": "Transverse worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans.webp",
+            "candidateLabel": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-trans",
+      "part": "thyroid-lobe-shell",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell",
+      "meshSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "chapterSha256": "4d69e09cff4955d243a307493e136dc46367d100ddb61505dbc71563f39de53e",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the right lobe containing the lesion and identify the isthmus.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The gland matches the exact registered r04 donor. Five sagittal isthmus cuts stay within 0.84 mm of the raw half-label. The saved companion uses the CT exterior in its own frame.",
+        "form": "Anterior and reverse clay show the narrower bridge and unequal lobes. The donor half-label comparison shows smoother relief near the inferior lobes and bridge. This limits close surface detail.",
+        "readability": "The superior view locates the nodule beside the isthmus. The lateral detail crops the opposite lobe, so the whole-gland witness is needed to trace the bridge.",
+        "economy": "At the superior teaching view the largest outline shift is 1.12 px at the outer side of the right lobe. Reducing 5,900 to 2,950 faces saves 53,100 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Transverse worked nodule",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans.webp",
+        "candidateLabel": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width.",
+        "views": [
+          {
+            "label": "Comparison · matched whole-gland context with the right lobe lesion",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/gland-context.webp",
+            "candidateLabel": "The r04 isthmus and opposite lobe provide orientation. In the companion variant, the lesion and punctate foci are visible within the right lobe."
+          },
+          {
+            "label": "Sections of the smooth worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+            "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-trans",
+      "part": "tr5-nodule",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:tr5-nodule",
+      "meshSha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+      "chapterSha256": "01f3738e205dd8fc715860003307e1df12b1e189ff88b7d967bb486f99b5a2d3",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Select the comparison and inspect the irregular nodule margin in two orientations.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "In a center-plane cut through the exported lesion, AP depth is 10.7 mm and transverse width is 7.4 mm. Both the cut and reverse view keep it in the right lobe.",
+        "form": "Opposing clay views expose broad faces, shallow recesses and short projections. The separate smooth reference and worked contour support the contrast in margin type. The detailed arrangement of projections is authored.",
+        "readability": "The comparison shows an uneven contour in both chapter views in grayscale. The cut and reverse clay view expose shallower recesses along its surface.",
+        "economy": "At the superior teaching view the largest outline shift is 0.5 px at an upper nodule projection. Reducing 5,120 to 2,560 faces saves 46,080 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Optional feature comparison",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans--feature-variant.webp",
+        "candidateLabel": "With the comparison selected, a cluster of pale foci lies inside an irregular lesion. The worked state is available from the same selector.",
+        "views": [
+          {
+            "label": "Comparison · opposing neutral-clay views of the nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/matched-clay.webp",
+            "candidateLabel": "The lesion has broad smooth faces interrupted by shallow recesses and short marginal projections. Both clay views use the same scale."
+          },
+          {
+            "label": "Comparison · axial and sagittal sections of the authored right thyroid nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/sections.webp",
+            "candidateLabel": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales."
+          },
+          {
+            "label": "Transverse worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans.webp",
+            "candidateLabel": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-trans",
+      "part": "echogenic-foci",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:echogenic-foci",
+      "meshSha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+      "chapterSha256": "e56c8951769657d1a32ba6ecdfaadc79093d1a6168a50a9347b1eb81fdcf26fb",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Select the comparison and locate the punctate foci inside the irregular nodule.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Seven separate solids lie inside the nodule. The smallest vertex-to-host surface clearance recorded for the foci is about 1.15 mm.",
+        "form": "Both comparison views show discrete rounded marks at different depths. Their individual outlines are enlarged teaching geometry. Acquired echoes do not establish their 3D finish.",
+        "readability": "After selecting the comparison, pale marks remain distinct in grayscale from both the irregular margin and the surrounding gland. The sagittal cut places them within the lesion.",
+        "economy": "At the superior teaching view the largest outline shift is 0.5 px at the rim of an upper punctate focus. Reducing 2,240 to 1,120 faces saves 20,160 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Optional feature comparison",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans--feature-variant.webp",
+        "candidateLabel": "With the comparison selected, a cluster of pale foci lies inside an irregular lesion. The worked state is available from the same selector.",
+        "views": [
+          {
+            "label": "Comparison · axial and sagittal sections of the authored right thyroid nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/sections.webp",
+            "candidateLabel": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales."
+          },
+          {
+            "label": "Transverse worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans.webp",
+            "candidateLabel": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-trans",
+      "part": "worked-nodule",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@worked-r01:worked-nodule",
+      "meshSha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+      "chapterSha256": "7e931cd2aaf3560218a9fa938891f4169c7261d385a0ebcf5e6be6d2967636df",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Trace the smooth nodule margin and compare AP depth with transverse width.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Packed center sections reproduce the worked ellipses at 8.0 mm wide, 11.0 mm deep and 14.0 mm long. The lesion lies inside the donor lobe with about 1.24 mm minimum sampled clearance.",
+        "form": "Opposite clay views show an uninterrupted convex margin. Both central sections match the corresponding modeled ellipses. Pires Figure 9 shows a separate left-lobe example with the same smooth, taller-than-wide transverse profile.",
+        "readability": "The superior default shows the greater AP depth and a smooth rim in grayscale. The lateral view confirms the longitudinal extent. Switching to the labeled comparison reveals an irregular edge and punctate foci.",
+        "economy": "At the superior teaching view the largest outline shift is 0.5 px at the side or pole of the smooth lesion. Reducing 2,208 to 1,104 faces saves 19,872 bytes. The selected 2,208-face mesh also saves 52,416 bytes against the first smooth trial. The largest sampled radial error against the two worked ellipses is 0.015 mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Sections of the smooth worked nodule",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+        "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model.",
+        "views": [
+          {
+            "label": "Opposite clay views of the smooth nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-clay.webp",
+            "candidateLabel": "The margin curves continuously in both views. Each uses the same scale and lighting."
+          },
+          {
+            "label": "Transverse worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans.webp",
+            "candidateLabel": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width."
+          },
+          {
+            "label": "Optional feature comparison",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans--feature-variant.webp",
+            "candidateLabel": "With the comparison selected, a cluster of pale foci lies inside an irregular lesion. The worked state is available from the same selector."
+          },
+          {
+            "label": "Comparison · axial and sagittal sections of the authored right thyroid nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/sections.webp",
+            "candidateLabel": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales."
+          },
+          {
+            "label": "Longitudinal worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long.webp",
+            "candidateLabel": "The lateral view shows the smooth, elongated lesion within the right lobe."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-long",
+      "part": "thyroid-lobe-shell",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell",
+      "meshSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "chapterSha256": "408b11f1f490a963a8003a97b5283cd4aee1c8d5b40a2eeb9a9e41840b72f2d1",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the index lesion within the right thyroid lobe.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The gland matches the exact registered r04 donor. Five sagittal isthmus cuts stay within 0.84 mm of the raw half-label. The saved companion uses the CT exterior in its own frame.",
+        "form": "Anterior and reverse clay show the narrower bridge and unequal lobes. The donor half-label comparison shows smoother relief near the inferior lobes and bridge. This limits close surface detail.",
+        "readability": "The superior view locates the nodule beside the isthmus. The lateral detail crops the opposite lobe, so the whole-gland witness is needed to trace the bridge.",
+        "economy": "At the sagittal teaching view the largest outline shift is 1.12 px at the inferior lobe shoulder. Reducing 5,900 to 2,950 faces saves 53,100 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Longitudinal worked nodule",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long.webp",
+        "candidateLabel": "The lateral view shows the smooth, elongated lesion within the right lobe.",
+        "views": [
+          {
+            "label": "Comparison · matched whole-gland context with the right lobe lesion",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/gland-context.webp",
+            "candidateLabel": "The r04 isthmus and opposite lobe provide orientation. In the companion variant, the lesion and punctate foci are visible within the right lobe."
+          },
+          {
+            "label": "Sections of the smooth worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+            "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-long",
+      "part": "tr5-nodule",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:tr5-nodule",
+      "meshSha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+      "chapterSha256": "158cf055f3cafa7cfd92a394064892e0c0ba88d3aca20725f4fd47047c6d5567",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Select the comparison and inspect the irregular nodule margin in two orientations.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "In a center-plane cut through the exported lesion, AP depth is 10.7 mm and transverse width is 7.4 mm. Both the cut and reverse view keep it in the right lobe.",
+        "form": "Opposing clay views expose broad faces, shallow recesses and short projections. The separate smooth reference and worked contour support the contrast in margin type. The detailed arrangement of projections is authored.",
+        "readability": "The comparison shows an uneven contour in both chapter views in grayscale. The cut and reverse clay view expose shallower recesses along its surface.",
+        "economy": "At the sagittal teaching view the largest outline shift is 0.5 px at an upper nodule projection. Reducing 5,120 to 2,560 faces saves 46,080 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Optional feature comparison",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long--feature-variant.webp",
+        "candidateLabel": "With the comparison selected, a cluster of pale foci lies inside an irregular lesion. The worked state is available from the same selector.",
+        "views": [
+          {
+            "label": "Comparison · opposing neutral-clay views of the nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/matched-clay.webp",
+            "candidateLabel": "The lesion has broad smooth faces interrupted by shallow recesses and short marginal projections. Both clay views use the same scale."
+          },
+          {
+            "label": "Comparison · axial and sagittal sections of the authored right thyroid nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/sections.webp",
+            "candidateLabel": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales."
+          },
+          {
+            "label": "Longitudinal worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long.webp",
+            "candidateLabel": "The lateral view shows the smooth, elongated lesion within the right lobe."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-long",
+      "part": "echogenic-foci",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@r01:echogenic-foci",
+      "meshSha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+      "chapterSha256": "48336067164705f46fdb01d34edb70b1e8f064313d9feae04622a1826ee6d38b",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Select the comparison and locate the punctate foci inside the irregular nodule.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Seven separate solids lie inside the nodule. The smallest vertex-to-host surface clearance recorded for the foci is about 1.15 mm.",
+        "form": "Both comparison views show discrete rounded marks at different depths. Their individual outlines are enlarged teaching geometry. Acquired echoes do not establish their 3D finish.",
+        "readability": "After selecting the comparison, pale marks remain distinct in grayscale from both the irregular margin and the surrounding gland. The sagittal cut places them within the lesion.",
+        "economy": "At the sagittal teaching view the largest outline shift is 0.5 px at the rim of an upper punctate focus. Reducing 2,240 to 1,120 faces saves 20,160 bytes."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Optional feature comparison",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long--feature-variant.webp",
+        "candidateLabel": "With the comparison selected, a cluster of pale foci lies inside an irregular lesion. The worked state is available from the same selector.",
+        "views": [
+          {
+            "label": "Comparison · axial and sagittal sections of the authored right thyroid nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/sections.webp",
+            "candidateLabel": "The axial section is deeper anterior-to-posterior than it is wide. The sagittal section shows the foci inside the lesion. The views use independently fitted scales."
+          },
+          {
+            "label": "Longitudinal worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long.webp",
+            "candidateLabel": "The lateral view shows the smooth, elongated lesion within the right lobe."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "thyroid-nodule",
+      "chapter": "thyroid-nodule-long",
+      "part": "worked-nodule",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1127-thyroid-nodule@worked-r01:worked-nodule",
+      "meshSha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+      "chapterSha256": "2a65a216cd88f664f14d2527bb090721e3c11ac623c5bc2fc55b0bc6c9c328f6",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · vascular and neck agent",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the smooth right-lobe lesion and follow its craniocaudal extent in the longitudinal view.",
+      "note": "The s1127 gland supplies orientation. The smooth teaching lesion matches the worked exercise. The optional comparison uses an irregular margin and seven illustrative foci.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Packed center sections reproduce the worked ellipses at 8.0 mm wide, 11.0 mm deep and 14.0 mm long. The lesion lies inside the donor lobe with about 1.24 mm minimum sampled clearance.",
+        "form": "Opposite clay views show an uninterrupted convex margin. Both central sections match the corresponding modeled ellipses. Pires Figure 9 shows a separate left-lobe example with the same smooth, taller-than-wide transverse profile.",
+        "readability": "The lateral default shows the longitudinal axis within the gland. The superior view confirms transverse depth. The continuous border and both axes remain visible in grayscale.",
+        "economy": "At the sagittal teaching view the largest outline shift is 0.5 px at the side or pole of the smooth lesion. Reducing 2,208 to 1,104 faces saves 19,872 bytes. The selected 2,208-face mesh also saves 52,416 bytes against the first smooth trial. The largest sampled radial error against the two worked ellipses is 0.015 mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Longitudinal worked nodule",
+        "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-long.webp",
+        "candidateLabel": "The lateral view shows the smooth, elongated lesion within the right lobe.",
+        "views": [
+          {
+            "label": "Sections of the smooth worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-sections.webp",
+            "candidateLabel": "The transverse cut shows greater depth than width. The longitudinal cut crosses the smooth lesion through its long axis. No foci appear in the worked model."
+          },
+          {
+            "label": "Opposite clay views of the smooth nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/worked-clay.webp",
+            "candidateLabel": "The margin curves continuously in both views. Each uses the same scale and lighting."
+          },
+          {
+            "label": "Transverse worked nodule",
+            "candidate": "asset-reviews/thyroid-nodule-wave-4a/thyroid-nodule--thyroid-nodule-trans.webp",
+            "candidateLabel": "The superior view shows the smooth right-lobe lesion with greater anterior-posterior depth than transverse width."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Packed mesh checks, source and replay identities",
+          "href": "asset-reviews/thyroid-nodule-wave-4a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "gland-context.webp": "f1d9028c72197763e08557aeaaf35b50d87d6cf0e340931fa156f6c397faedc0",
+    "matched-clay.webp": "059b4d0ca4e7ca3c51cfcd5fd8d50eff71463d8ba179fc49971dacb5c35b6117",
+    "sections.webp": "5c68ffda8e00221c97166b08905a8ae110a67daeaf41a4e091a183792a2b2318",
+    "thyroid-nodule--thyroid-axial-superior.webp": "9b4133e40e0fdca36d3218f18db5ff8f7c7f036133d1a3892a0e76fc2d83467d",
+    "thyroid-nodule--thyroid-nodule-long--feature-variant.webp": "8e0b17527edc6aa5509df4972b2de8cf86d7cd7adfefaeefa40ce6105a8a5eb6",
+    "thyroid-nodule--thyroid-nodule-long.webp": "a4fb07fa613d9a8981b0be786686f9c434c4d445a7e5b6017d25a90cceff9404",
+    "thyroid-nodule--thyroid-nodule-trans--feature-variant.webp": "14cf92709e88efffe3d1f7cf40539a35a281324fdff4cb7da33e2f3ce2dbfc2b",
+    "thyroid-nodule--thyroid-nodule-trans.webp": "f2460bdd2f5073a259d670ccb5075e949cf542e06546ab49259c385cba16a009",
+    "thyroid-nodule--thyroid-right-long-nodule.webp": "156fb0c544c5d65f2ac5947778194de66e0fa1216c6d011e3191165e5f8634b3",
+    "worked-clay.webp": "382c88886132acedbb660328666acee1c7948d10b7c4c39dd137a550b953133a",
+    "worked-sections.webp": "caf0dacde04024b534d5ca4093d9e79a9a1b5470e8efb038db50fd4a9946459f"
+  },
+  "measurementsSha256": "4543f763e5361645bc6d32cab7ae07b33df7c49ae1f79a1a89dfdae009b6c968"
+}

@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:s1127-carotid-plaque",
+  "title": "s1127 right carotid bifurcation and authored plaque",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/carotid_bifurcation_s1127",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:s1127:carotid-right@r01:neck",
+      "title": "Governed s1127 right common carotid neck crop",
+      "subject": "s1127",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/carotid_right_s1127/asset.record.json",
+      "path": "models/carotid_right_s1127/exports/r01/neck.mesh",
+      "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+      "bytes": 29732,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "limitations": [
+        "The neck crop resolves the external right common carotid course and contains no separated internal/external branches or focal plaque."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "carotid-bifurcation",
+      "label": "Right common carotid, internal carotid bulb and external branch",
+      "registration": "native"
+    },
+    {
+      "partId": "vessel-lumen",
+      "label": "Residual vessel lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "carotid-plaque",
+      "label": "Focal eccentric plaque",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "frame": {
+        "convention": "voxel-index",
+        "units": "voxel",
+        "evidence": "models/carotid_right_s1127/asset.record.json",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ]
+      },
+      "sourceIds": [
+        "anatomy:s1127:carotid-right@r01:neck"
+      ],
+      "partIds": [
+        "carotid-bifurcation",
+        "vessel-lumen",
+        "carotid-plaque"
+      ],
+      "exports": [
+        {
+          "id": "carotid-bifurcation",
+          "path": "models/carotid_bifurcation_s1127/exports/r01/carotid-bifurcation.mesh",
+          "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+          "bytes": 86432,
+          "format": "mesh",
+          "triangles": 4800,
+          "partIds": [
+            "carotid-bifurcation"
+          ],
+          "voxelGrid": {
+            "case": "s1127",
+            "shape": [
+              275,
+              275,
+              409
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -191.59765625
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -35.09765625
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                -311.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "vessel-lumen",
+          "path": "models/carotid_bifurcation_s1127/exports/r01/vessel-lumen.mesh",
+          "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+          "bytes": 78332,
+          "format": "mesh",
+          "triangles": 4350,
+          "partIds": [
+            "vessel-lumen"
+          ],
+          "voxelGrid": {
+            "case": "s1127",
+            "shape": [
+              275,
+              275,
+              409
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -191.59765625
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -35.09765625
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                -311.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "carotid-plaque",
+          "path": "models/carotid_bifurcation_s1127/exports/r01/carotid-plaque.mesh",
+          "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+          "bytes": 34232,
+          "format": "mesh",
+          "triangles": 1900,
+          "partIds": [
+            "carotid-plaque"
+          ],
+          "voxelGrid": {
+            "case": "s1127",
+            "shape": [
+              275,
+              275,
+              409
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -191.59765625
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -35.09765625
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                -311.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      ],
+      "qualifications": [],
+      "recipeEvidence": {
+        "path": "models/carotid_bifurcation_s1127/rebuild.py",
+        "sha256": "56777246cfa7605d04a4ff1e6d1d5ef5352d838b923243356035c58af8cb8730",
+        "bytes": 12944
+      }
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/carotid_bifurcation_s1127/exports/r01/carotid-bifurcation.mesh",
+      "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+      "bytes": 86432
+    },
+    {
+      "path": "models/carotid_bifurcation_s1127/exports/r01/vessel-lumen.mesh",
+      "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+      "bytes": 78332
+    },
+    {
+      "path": "models/carotid_bifurcation_s1127/exports/r01/carotid-plaque.mesh",
+      "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+      "bytes": 34232
+    }
+  ],
+  "uses": [],
+  "unresolved": [
+    "Authored teaching internal anatomy and pathology. The right internal carotid bulb, internal and external branch courses, wall inset, residual lumen and focal plaque are illustrative additions on the s1127 right common carotid trunk. The proximal common carotid cut and two distal branch caps are editorial.",
+    "The donor confirms the lower common carotid course. The model has no patient-specific bifurcation, plaque, velocity, flow or stenosis-grading claim. Doppler, velocity ratios and measurements belong to the separate worked acquisition."
+  ],
+  "artifacts": [
+    {
+      "path": "models/carotid_bifurcation_s1127/blender_recipe.py",
+      "sha256": "49213f65c3caaaa121b300eca5d8f9fc1cde09650f686d7530762ff0df53d0f4",
+      "bytes": 7870
+    },
+    {
+      "path": "models/carotid_bifurcation_s1127/witness.py",
+      "sha256": "a09663d4ef256b28c9d5e3b8fe15e0d007c67429060ab50a10afc48e4d0ba372",
+      "bytes": 6350
+    },
+    {
+      "path": "models/carotid_bifurcation_s1127/sections.py",
+      "sha256": "01f70de733d355b500cfacd43b5d3cc522634cfb7dfef51f76e5d2a842e19c71",
+      "bytes": 4439
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "sourceRevision": "7b57e7f9",
+  "replay": "Two clean runs of rebuild_calvarium.py produced byte-identical packed exports",
+  "limits": {
+    "components": 1,
+    "euler": -2,
+    "triangles": [
+      1500,
+      8000
+    ],
+    "max3dMm": 1.5,
+    "silhouetteViews": 24,
+    "teachingPixelsPerMm": 3,
+    "maxSilhouettePx": 1.0
+  },
+  "baselines": {
+    "pregnancy-late-presentation": {
+      "poseSha256": "00535c2c19ff4d50fe7f69581fdfb4ec3a63a15dcb39029053a7818320069bd4",
+      "original": {
+        "sha256": "b0b1d2ea775566f6de55e623c6ee641c06a1d297f8de10c4af89100306b0ef22",
+        "bytes": 2287640,
+        "triangles": 127092
+      }
+    },
+    "pregnancy-late-biometry": {
+      "poseSha256": "977f7962a47090a14c763949b5b43506cb199c0e0ae8ce56b996cb3d0777cc29",
+      "original": {
+        "sha256": "b0b1d2ea775566f6de55e623c6ee641c06a1d297f8de10c4af89100306b0ef22",
+        "bytes": 2287640,
+        "triangles": 127092
+      }
+    }
+  },
+  "calvarium": {
+    "export": {
+      "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "bytes": 143984,
+      "triangles": 8000
+    },
+    "topology": {
+      "components": 1,
+      "euler": -2,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0,
+      "misorientedSharedEdges": 0,
+      "degenerateTriangles": 0,
+      "signedVolumeMm3": 55307.0561725785,
+      "intersectingNonincidentPairs": 0
+    },
+    "referenceToCandidate": {
+      "p95Mm": 0.04515027167670432,
+      "maxMm": 0.8968001731512287,
+      "maxLocationRasMm": [
+        16.038594983,
+        24.277471793,
+        5.388751083
+      ],
+      "samples": 967151
+    },
+    "candidateToReference": {
+      "p95Mm": 0.04521892912705186,
+      "maxMm": 0.29176866246972744,
+      "maxLocationRasMm": [
+        11.902292848,
+        78.271528244,
+        -12.662672281
+      ],
+      "samples": 357505
+    },
+    "axisExtremaMaxMm": 0.056417726206802854,
+    "protectedCuts": [
+      {
+        "sweep": "pregnancy-late-presentation",
+        "frame": 12,
+        "referenceToCandidate": {
+          "p95Mm": 0.05212705264510328,
+          "maxMm": 0.7864479290111855,
+          "maxLocationRasMm": [
+            -0.0,
+            60.258637518,
+            -2.435038071
+          ],
+          "samples": 2472
+        },
+        "candidateToReference": {
+          "p95Mm": 0.050474103511359864,
+          "maxMm": 0.2566051071234691,
+          "maxLocationRasMm": [
+            -0.0,
+            24.121626624,
+            4.765232732
+          ],
+          "samples": 934
+        }
+      },
+      {
+        "sweep": "pregnancy-late-biometry",
+        "frame": 12,
+        "referenceToCandidate": {
+          "p95Mm": 0.05225970323392912,
+          "maxMm": 0.4115715892422,
+          "maxLocationRasMm": [
+            32.319295978,
+            76.603775256,
+            -23.209318193
+          ],
+          "samples": 2406
+        },
+        "candidateToReference": {
+          "p95Mm": 0.0510915693671237,
+          "maxMm": 0.3050150618866382,
+          "maxLocationRasMm": [
+            -3.29334136,
+            77.202329426,
+            -25.645186041
+          ],
+          "samples": 1151
+        }
+      }
+    ],
+    "turningSilhouette": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 0.7905694150420949
+    },
+    "failures": []
+  },
+  "fullExteriorRetry": {
+    "disposition": "held",
+    "trials": 22,
+    "samplePitchesAndSigmaMm": [
+      [
+        0.9,
+        0.7
+      ],
+      [
+        0.65,
+        0.45
+      ],
+      [
+        0.9,
+        0.63
+      ],
+      [
+        0.82,
+        0.64
+      ]
+    ],
+    "screeningLowerBoundPx": 1.0307764064044151,
+    "measuredTrial": {
+      "export": {
+        "sha256": "8d7512e296ae770ec766553732d8e01d8a0454d288526658ebd10c899993fbeb",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 1268331.4315781407,
+        "intersectingNonincidentPairs": 0
+      },
+      "referenceToCandidate": {
+        "p95Mm": 0.1736402369470824,
+        "maxMm": 1.6391352984813585,
+        "maxLocationRasMm": [
+          15.692163649,
+          92.769269074,
+          -11.03288416
+        ],
+        "samples": 1378337
+      },
+      "candidateToReference": {
+        "p95Mm": 0.16365640736938106,
+        "maxMm": 0.61329868938044,
+        "maxLocationRasMm": [
+          16.68762188,
+          95.207038879,
+          -13.583734131
+        ],
+        "samples": 1068128
+      },
+      "axisExtremaMaxMm": 0.20234512570232255,
+      "protectedCuts": [
+        {
+          "sweep": "pregnancy-late-presentation",
+          "frame": 12,
+          "referenceToCandidate": {
+            "p95Mm": 0.16996958780076885,
+            "maxMm": 0.4529751883837857,
+            "maxLocationRasMm": [
+              -0.0,
+              84.643790814,
+              -23.70283111
+            ],
+            "samples": 2526
+          },
+          "candidateToReference": {
+            "p95Mm": 0.16715676246632097,
+            "maxMm": 0.4376072191097813,
+            "maxLocationRasMm": [
+              -0.0,
+              85.046132258,
+              -23.487269523
+            ],
+            "samples": 1460
+          }
+        },
+        {
+          "sweep": "pregnancy-late-biometry",
+          "frame": 12,
+          "referenceToCandidate": {
+            "p95Mm": 0.20098626820629614,
+            "maxMm": 0.4876629214466811,
+            "maxLocationRasMm": [
+              30.314698205,
+              84.855962012,
+              -23.475708451
+            ],
+            "samples": 1189
+          },
+          "candidateToReference": {
+            "p95Mm": 0.2025218520957271,
+            "maxMm": 0.35194148335937603,
+            "maxLocationRasMm": [
+              29.863167609,
+              84.670942587,
+              -23.503562928
+            ],
+            "samples": 669
+          }
+        }
+      ],
+      "turningSilhouette": {
+        "views": 24,
+        "pixelsPerMm": 3,
+        "supersample": 4,
+        "maximumDeparturePx": 1.118033988749895
+      },
+      "failures": [
+        "Bidirectional 3D distance exceeds 1.5 mm",
+        "Turning silhouette exceeds one teaching pixel"
+      ]
+    }
+  },
+  "nativeAcquisitionReplay": {
+    "pregnancy-late-presentation": {
+      "unchangedFrameAndPoseFiles": 101,
+      "heldFetusBytesPreserved": true,
+      "nativePorts": {
+        "amniotic_cavity": {
+          "revision": "r01",
+          "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe"
+        },
+        "placenta": {
+          "revision": "r01",
+          "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645"
+        },
+        "cord": {
+          "revision": "r01",
+          "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9"
+        },
+        "calvarium": {
+          "revision": "r02",
+          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+        }
+      }
+    },
+    "pregnancy-late-biometry": {
+      "unchangedFrameAndPoseFiles": 99,
+      "heldFetusBytesPreserved": true,
+      "nativePorts": {
+        "amniotic_cavity": {
+          "revision": "r01",
+          "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe"
+        },
+        "placenta": {
+          "revision": "r01",
+          "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645"
+        },
+        "calvarium": {
+          "revision": "r02",
+          "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e"
+        }
+      }
+    },
+    "pregnancy-late-cord": {
+      "unchangedFrameAndPoseFiles": 99,
+      "heldFetusBytesPreserved": true,
+      "nativePorts": {
+        "amniotic_cavity": {
+          "revision": "r01",
+          "sha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe"
+        },
+        "placenta": {
+          "revision": "r01",
+          "sha256": "cd98419816723d32796e25f91982514e752d20dd11fe4b51111069e5c401e645"
+        },
+        "cord": {
+          "revision": "r01",
+          "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9"
+        }
+      }
+    }
+  },
+  "familyRasterCheck": {
+    "command": "verify_gestational.py",
+    "result": "passed",
+    "stage": "candidate late sweeps and original mid sweeps",
+    "lowestLateSectionDice": 0.9921
+  }
+}

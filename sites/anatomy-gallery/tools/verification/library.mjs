@@ -84,10 +84,16 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   });
   const tracked = baselineGeometry();
   const { records, indexed, counts } = indexedRoutes(tracked, rows);
-  const page = await browser.newPage();
+  let page = await browser.newPage();
+  let visits = 0;
+  async function startBrowserBatch() {
+    // Release decoded images and WebGL contexts as the route inventory grows.
+    if (++visits % 24 !== 0) return;
+    await page.context().close();
+    page = await browser.newPage();
+  }
   const go = (route) => page.goto(base + '/#/' + route);
   const heading = (name) => page.getByRole('heading', { name, level: 1, exact: true });
-  const searchBox = page.getByRole('searchbox', { name: 'Search assets' });
   const links = page.locator('.ga-asset');
 
   await go('library?layout=tree');
@@ -96,6 +102,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   assert.deepEqual(visibleRoutes.sort(), rows.map((row) => row.path).sort());
 
   for (const row of rows) {
+    await startBrowserBatch();
     await go(row.path);
     const title = row.history.find((record) => record.library === row.path)?.title
       ?? (row.id === 's1233-adrenal' ? 'Adrenal glands' : row.label);
@@ -106,6 +113,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   }
 
   for (const [route, record] of records) {
+    await startBrowserBatch();
     await go(route);
     const first = record.exports[0];
     if (record.title) await heading(record.title).waitFor();
@@ -113,6 +121,11 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       await page.locator('nav[aria-label="Asset revision"] a[aria-current="page"][href="#/' + route + '"]').waitFor();
     } else {
       await page.locator('a[href="' + assetUrl(first) + '"]').first().waitFor();
+    }
+    if (record.sweepAsset) {
+      const link = page.getByRole('link', { name: 'Download exact packed mesh' });
+      assert.equal(await link.getAttribute('href'), first.url);
+      continue; // The ultrasound case exercises every selected port, download and use.
     }
     const exportLinks = await page.locator('a[href^="/assets/"]').evaluateAll((elements) => elements.map((link) => link.getAttribute('href')));
     assert.deepEqual(new Set(exportLinks.filter(isGeometry)),
@@ -124,6 +137,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   }
 
   for (const expected of tracked.filter((file) => !file.disposition)) {
+    await startBrowserBatch();
     await go('library?q=' + encodeURIComponent(expected.path));
     await page.waitForFunction((needle) => document.querySelector('input[type=search]')?.value === needle, expected.path);
     const match = page.locator('.ga-asset[href="#/' + indexed.get(expected.path).route + '"]');
@@ -131,6 +145,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   }
   console.log('Checked Library revision history, export ownership and exact-file discovery');
 
+  const searchBox = page.getByRole('searchbox', { name: 'Search assets' });
   async function search(query, expectedRoute) {
     await go('library');
     await searchBox.fill(query);
@@ -210,19 +225,34 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   const ratedRows = rows.filter((row) => row.ratingLabel !== 'Unrated');
   const totals = ratedRows.map(({ score }) => score).filter((score) => score !== null).sort((a, b) => a - b);
   const partialCount = ratedRows.length - totals.length;
+  const ratedLabels = Object.fromEntries(ratedRows.map((row) => [row.path, row.ratingLabel]));
+  const assertRatings = async (scores) => {
+    const ratings = await page.locator('.ga-asset').evaluateAll((cards) =>
+      cards.map((card) => [card.hash.slice(2), card.querySelector('.ga-rating').textContent]));
+    assert.equal(ratings.length, ratedRows.length);
+    assert.deepEqual(Object.fromEntries(ratings), ratedLabels);
+    assert.deepEqual(ratings.map(([, label]) => label.split(' · ')[0]), [
+      ...scores.map((score) => score + '/16'), ...Array(partialCount).fill('Partially rated'),
+    ]);
+  };
   await go('library?rating=rated&sort=rating-low');
   await page.getByText(ratedRows.length + ' entries', { exact: true }).waitFor();
   await showAll();
-  assert.deepEqual(await page.locator('.ga-asset .ga-rating').allTextContents(), [
-    ...totals.map((score) => score + '/16'), ...Array(partialCount).fill('Partially rated'),
-  ]);
+  await assertRatings(totals);
   await page.getByLabel('Sort', { exact: true }).selectOption('rating-high');
-  await page.waitForFunction((value) => document.querySelector('.ga-asset .ga-rating')?.textContent === value,
+  await page.waitForFunction((value) => document.querySelector('.ga-asset .ga-rating')?.textContent.split(' · ')[0] === value,
     totals.at(-1) + '/16');
   await showAll();
-  assert.equal(await page.getByText('Partially rated', { exact: true }).count(), partialCount);
+  await assertRatings(totals.toReversed());
 
-  for (const assessment of [...review.assessments, ...(review.campaign ?? [])]) {
+  const assessments = [...review.assessments, ...(review.campaign ?? [])];
+  for (const [index, assessment] of assessments.entries()) {
+    // These evidence checks are independent. Release decoded images and WebGL
+    // contexts between batches instead of retaining the entire Library in one tab.
+    if (index % 16 === 0) {
+      await page.context().close();
+      page = await browser.newPage();
+    }
     const { date, evaluator, rubric } = assessment;
     assert.equal(digest(git('cat-file', 'blob', rubric.revision + ':' + rubric.path)), rubric.sha256);
     const expected = indexed.get(assessment.export.path);
@@ -266,6 +296,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
         const response = await page.request.get(base + source.url);
         assert.equal(response.status(), 200, source.path);
         assert.equal(digest(await response.body()), source.sha256, source.path);
+        await response.dispose();
       } else if (source.url.includes('github.com/qianyizhang/med-assets/blob/')) {
         const [, revision, sourcePath] = new URL(source.url).pathname.split('/blob/')[1].match(/^([^/]+)\/(.+)$/);
         git('cat-file', '-e', revision + ':' + decodeURIComponent(sourcePath));
@@ -276,7 +307,9 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       assert.equal(await anchor.isVisible(), true);
       const href = await anchor.getAttribute('href');
       assert.equal(href, view.url, view.path);
-      await exactResponse(await page.request.get(base + href), view);
+      const response = await page.request.get(base + href);
+      await exactResponse(response, view);
+      await response.dispose();
       const dimensions = await page.evaluate(async (url) => {
         const image = new Image();
         image.src = url;
@@ -351,6 +384,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     }
   }
   for (const filePath of samples) {
+    await startBrowserBatch();
     const { file, route } = indexed.get(filePath);
     await go(route);
     const href = assetUrl(file);
