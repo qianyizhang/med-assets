@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-first-normal",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-first@r01:fetus",
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled crown and rump on the reference fetus. The measurement remains in the worked chapter.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement.",
+        "form": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction.",
+        "readability": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 111,600 triangles and 2,008,832 bytes. The 24-view turning test found a maximum departure of 0.75 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-first-wave-3a/fetus-clay.webp",
+        "candidateLabel": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction.",
+        "views": [
+          {
+            "label": "Fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement."
+          },
+          {
+            "label": "Fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/pregnancy-fetus-fetus-12.webp",
+            "candidateLabel": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-first-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "crl",
+      "chapterSha256": "9328b410a4bea623e97ab871b43bdc48e3b14e3b9ad2ea4a043d5d344a7f8d28"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-first@r01:fetus",
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled crown and rump on the reference fetus. The measurement remains in the worked chapter.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement.",
+        "form": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction.",
+        "readability": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 111,600 triangles and 2,008,832 bytes. The 24-view turning test found a maximum departure of 0.75 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-first-wave-3a/fetus-clay.webp",
+        "candidateLabel": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction.",
+        "views": [
+          {
+            "label": "Fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement."
+          },
+          {
+            "label": "Fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/pregnancy-fetus-fetus-12.webp",
+            "candidateLabel": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-first-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-first-normal",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-first@r01:fetus",
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Follow the outer fetal contour from the profile to the back of the head in the modeled reference.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement.",
+        "form": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction.",
+        "readability": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 111,600 triangles and 2,008,832 bytes. The 24-view turning test found a maximum departure of 0.75 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-first-wave-3a/fetus-clay.webp",
+        "candidateLabel": "Two neutral views retain the facial profile and flexed limbs. The broad surfaces look even after reduction.",
+        "views": [
+          {
+            "label": "Fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The matched profile and adjacent cuts preserve the broad crown, flexed trunk and rump at the same placement."
+          },
+          {
+            "label": "Fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/pregnancy-fetus-fetus-12.webp",
+            "candidateLabel": "At the midsagittal stop the crown and rump can be located in the scene and compared with the overlay. The worked acquisition owns its measurement."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-first-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "first-profile",
+      "chapterSha256": "7134a4ad7059b0ebd4846a29bbbaf7ae20b623dc483de3e12673f5e32a39944e"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-first@r01:placenta",
+      "meshSha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The model and overlay place the placental plate against the posterior uterine wall.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The thin modeled margin stays at its posterior position relative to the uterine wall in the saved cuts.",
+        "form": "The neutral views retain the broad curved plate and taper at the lower margin.",
+        "readability": "The model and overlay place the placental plate against the posterior uterine wall.",
+        "economy": "The native port uses 7,500 triangles and 135,032 bytes. The previous scene used 49,636 triangles and 893,480 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Posterior placental exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-first-wave-3a/placenta-clay.webp",
+        "candidateLabel": "The neutral views retain the broad curved plate and taper at the lower margin.",
+        "views": [
+          {
+            "label": "Posterior placental exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/placenta-cuts.webp",
+            "candidateLabel": "The thin modeled margin stays at its posterior position relative to the uterine wall in the saved cuts."
+          },
+          {
+            "label": "Posterior placental exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/pregnancy-placenta-placenta-12.webp",
+            "candidateLabel": "The model and overlay place the placental plate against the posterior uterine wall."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-first-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "uterus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-first@r01:uterus",
+      "meshSha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The translucent outline provides uterine orientation around the fetal and placental parts. The overlay anchors the wall at the saved section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored exterior and inner cavity wall keep the same positions through the body and cervical end.",
+        "form": "Broad faces are smooth in two views and the lower neck remains defined. The inner and outer shell winding is checked separately.",
+        "readability": "The translucent outline provides uterine orientation around the fetal and placental parts. The overlay anchors the wall at the saved section.",
+        "economy": "The native port uses 8,000 triangles and 144,056 bytes. The previous scene used 112,316 triangles and 2,021,744 bytes. The 24-view turning test found a maximum departure of 0.56 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Uterine wall and cervix · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-first-wave-3a/uterus-clay.webp",
+        "candidateLabel": "Broad faces are smooth in two views and the lower neck remains defined. The inner and outer shell winding is checked separately.",
+        "views": [
+          {
+            "label": "Uterine wall and cervix · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/uterus-cuts.webp",
+            "candidateLabel": "The authored exterior and inner cavity wall keep the same positions through the body and cervical end."
+          },
+          {
+            "label": "Uterine wall and cervix · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/pregnancy-placenta-uterus-12.webp",
+            "candidateLabel": "The translucent outline provides uterine orientation around the fetal and placental parts. The overlay anchors the wall at the saved section."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-first-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "amniotic_fluid",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "meshSha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The cavity volume puts the fetus and posterior placental plate into one view. Isolating it helps distinguish its rim from the uterine wall.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The cavity border follows the modeled volume on the saved plane and stays within the uterine wall.",
+        "form": "The rounded cavity retains the same outline in neutral clay and the reverse view.",
+        "readability": "The cavity volume puts the fetus and posterior placental plate into one view. Isolating it helps distinguish its rim from the uterine wall.",
+        "economy": "The native port uses 5,500 triangles and 99,032 bytes. The previous scene used 26,516 triangles and 477,320 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Amniotic cavity · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-first-wave-3a/amniotic-fluid-clay.webp",
+        "candidateLabel": "The rounded cavity retains the same outline in neutral clay and the reverse view.",
+        "views": [
+          {
+            "label": "Amniotic cavity · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/amniotic-fluid-cuts.webp",
+            "candidateLabel": "The cavity border follows the modeled volume on the saved plane and stays within the uterine wall."
+          },
+          {
+            "label": "Amniotic cavity · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-first-wave-3a/pregnancy-placenta-amniotic_fluid-12.webp",
+            "candidateLabel": "The cavity volume puts the fetus and posterior placental plate into one view. Isolating it helps distinguish its rim from the uterine wall."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-first-wave-3a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "fetus-clay.webp": "5e43816e3c2a4c5e3d73360997c1b04d63371bbe0e5529c713b8314cf9908b42",
+    "fetus-cuts.webp": "0d45137e73bc1ab1b24c0d10fc79dccbb67f5441d0be3a326d0387ccbe1e0cb3",
+    "pregnancy-fetus-fetus-12.webp": "8a7a56c5377b7b7be3efb8c85d8342bd6e97331b72f1d01f7913b28ae18b7afb",
+    "placenta-clay.webp": "adb09215fa06ff8fbd5d5917675f6bcc4b2e67884032a5578207406d0d871543",
+    "placenta-cuts.webp": "a256fa5f6162fcfa9ceb3428cef48b4818e26fe075c04e2da90beee5ecaba2a2",
+    "pregnancy-placenta-placenta-12.webp": "b98e3895715483be855a4cad69ff17f4510c7a00c2abdea8657c3d7037b3fc5e",
+    "uterus-clay.webp": "9ae37deeb2cfcb9cdbd70364515d53328e2f99a928b763ee768a895de4e4b4db",
+    "uterus-cuts.webp": "5e0006ed4da9288cb4df4364d11122687aa3507fef9e903a4e8f9c9636c342de",
+    "pregnancy-placenta-uterus-12.webp": "b98e3895715483be855a4cad69ff17f4510c7a00c2abdea8657c3d7037b3fc5e",
+    "amniotic-fluid-clay.webp": "891c87d3c4eacf501ae135aab35d9d38f67d9566880a837ef4e6690ddbec3f04",
+    "amniotic-fluid-cuts.webp": "6d6ea25cd130f69bb94319b592cc10e1b8ac4ef4e6241f406a2fb5bc73545272",
+    "pregnancy-placenta-amniotic_fluid-12.webp": "b98e3895715483be855a4cad69ff17f4510c7a00c2abdea8657c3d7037b3fc5e"
+  },
+  "measurementsSha256": "edda2922a50e167be5577ebc1928dd9bef9dd99da9ab844c474848188342d16c"
+}

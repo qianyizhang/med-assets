@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "baselineRevision": "7b57e7f9",
+  "case": "hra-right-axilla-teaching",
+  "frame": "HRA female skin transformed into RAS with positive X right, Y anterior, Z superior",
+  "millimetresPerUnit": 1.5,
+  "skin": {
+    "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+    "doi": "10.48539/HBM466.LKPQ.876",
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78"
+  },
+  "sourceScripts": [
+    {
+      "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
+      "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_compression.py",
+      "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/build_abdomen.py",
+      "sha256": "e6516e3bbc258383e5b28468d54f2e61aae2a3c9c0583d4cd116b0e13aec17fe"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/fit_abdomen.py",
+      "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/display_body.py",
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+    }
+  ],
+  "ports": {
+    "axillary-node": {
+      "slot": "axillary_node",
+      "previousSha256": "ad9833c72196eea388487a49e8bf8b6bf0cf5776c2ad0bb78454324dc4eacf99",
+      "previousBytes": 71456,
+      "previousTriangles": 3968
+    },
+    "fatty-hilum": {
+      "slot": "fatty_hilum",
+      "previousSha256": "da8696ecd7c318dd4bb4f35e3d5bbeb1d529deb3655e9522ec794a39d05799da",
+      "previousBytes": 71456,
+      "previousTriangles": 3968
+    }
+  },
+  "acquisitionControlSha256": {
+    "sweep.js": "f8dae986ba0a6f37b6d485c993fa2cc9a08a69b41e040bdea7677fb235f2482f",
+    "scenes/torso.mesh": "7926871418f3bcb2f23c5ed37de8507fa77666c08d5458a93e80303334a1c343",
+    "scenes/axillary_artery.mesh": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+    "scenes/axillary_vein.mesh": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+    "scenes/axillary_muscle.mesh": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+    "media/scan-12.webp": "29c4144636791a2b29773ba5dbd3d6e3ae5f830fcb4efcb6c228d5c6f2df4a55",
+    "media/scan-48.webp": "d4fdc6d8aa504c38f6a754e5c297357231fcecd464e4ea5beba630adddb089a9",
+    "media/section-12.webp": "70062945718fe96d339e7676fea2157b5b31ece197c4e27234cfe2c52f75afdb",
+    "media/section-48.webp": "15d419de98b1d91595cf03e7a004b6e6ea27b4c1627a8ad06f3c433815ea10c1"
+  },
+  "protectedFrames": [
+    12,
+    48
+  ],
+  "gates": {
+    "turningSilhouetteMaximumPx": 1.0,
+    "turningSilhouetteViews": 24,
+    "turningPixelsPerMm": 3,
+    "globalBidirectionalMaximumMm": 1.5,
+    "triangleRange": [
+      1500,
+      8000
+    ],
+    "degenerateFaces": 0,
+    "nonManifoldEdgesAndVertices": 0,
+    "selfIntersectingFaces": 0,
+    "outwardClosedShellsPerPort": 1
+  }
+}

@@ -78,6 +78,8 @@ def bind_consumer(destination, by_id, evidence, consumer):
               tour.get('meshPaths', {}).get('torso', root + 'scenes/torso.mesh')]
     if companion:
         exemplar = dict(subject=subject, sweep=tour['id'], frame=frame, part=part, observation=consumer['observation'])
+        if subject not in ('s1233', 's1127'):
+            exemplar['referenceKind'] = 'modeled'
         if 'exemplar' in chapter:
             raise ValueError(f'{case}/{chapter_id}: duplicate companion')
         chapter['exemplar'] = exemplar
@@ -100,7 +102,10 @@ def companion_html(chapter):
     if exemplar is None:
         return ''
     query = urlencode({'sweep': exemplar['sweep'], 'frame': exemplar['frame'], 'embed': 1, 'layout': 'probe-scan'})
-    label = escape(f"CT anatomy · {exemplar['subject']} · separate subject")
+    if exemplar.get('referenceKind') == 'modeled':
+        label = 'Modeled reference anatomy · separate scene'
+    else:
+        label = escape(f"CT anatomy · {exemplar['subject']} · separate subject")
     url = escape('../../index.html?' + query, quote=True)
     return (f'<details class="ct-exemplar"><summary>{label}</summary><p>{escape(exemplar["observation"])}</p>'
             f'<iframe loading="lazy" title="{label}" data-src="{url}"></iframe></details>')

@@ -1,0 +1,42 @@
+{
+  "case": "authored-pregnancy-12-weeks",
+  "millimetresPerUnit": 1.5,
+  "sourceFiles": [
+    {
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    }
+  ],
+  "ports": {
+    "fetus": {
+      "samplePitchMm": 0.26,
+      "fairingSigmaMm": 0.32,
+      "triangles": 8000,
+      "components": 1
+    },
+    "placenta": {
+      "samplePitchMm": 0.34,
+      "fairingSigmaMm": 0.4,
+      "triangles": 7500,
+      "components": 1
+    },
+    "uterus": {
+      "samplePitchMm": 0.47,
+      "fairingSigmaMm": 0.34,
+      "triangles": 8000,
+      "components": 2
+    },
+    "amniotic-fluid": {
+      "samplePitchMm": 0.5,
+      "fairingSigmaMm": 0.4,
+      "triangles": 5500,
+      "components": 1
+    }
+  }
+}

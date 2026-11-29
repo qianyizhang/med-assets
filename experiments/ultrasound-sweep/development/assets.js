@@ -97,8 +97,12 @@ function linked(row) {
   if (requirementLabel(row) || independentReference(row)) return undefined;
   const caseScope = { ...row, chapter: '' };
   const unique = counts.get(frameKey(row)) === 1;
-  return reviews.get(rowID(row)) ?? (unique ? uniqueReviews.get(frameKey(row)) : undefined) ??
+  const review = reviews.get(rowID(row)) ?? (unique ? uniqueReviews.get(frameKey(row)) : undefined) ??
     reviews.get(rowID(caseScope)) ?? (unique ? uniqueReviews.get(frameKey(caseScope)) : undefined);
+  if (review?.workedMeshSha256 && (row.referenceKind !== 'retained' || row.meshDigest !== review.workedMeshSha256)) {
+    return { ...review, prior: true };
+  }
+  return review;
 }
 function recordRows(rows) {
   for (const row of rows) {
@@ -1470,7 +1474,10 @@ async function start() {
         const owner = entries.get(record.case)?.owner ?? (record.source === 'aaa' ? 'vascular' : undefined);
         const emittedMesh = manifest.sweepHashes?.[record.case]?.[record.part];
         let prior;
-        if (record.source !== 'sweep' && ('meshSha256' in record || 'chapterSha256' in record)) {
+        if (record.workedRecipeSha256) {
+          prior = manifest.workedRecipeHashes?.[record.case] !== record.workedRecipeSha256 ||
+            manifest.rubricHash !== rubricHash;
+        } else if (record.source !== 'sweep' && ('meshSha256' in record || 'chapterSha256' in record)) {
           prior = await chapterMeshReviewPrior(manifest, record, rubricHash, chapterMeshHashes);
         } else {
           prior = record.source === 'sweep'

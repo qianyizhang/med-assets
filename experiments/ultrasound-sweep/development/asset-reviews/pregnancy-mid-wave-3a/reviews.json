@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled fetus within the cavity and locate the posterior placental margin.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity.",
+        "form": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "readability": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 71,152 triangles and 1,280,768 bytes. The 24-view turning test found a maximum departure of 1.00 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Flexed fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-clay.webp",
+        "candidateLabel": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "views": [
+          {
+            "label": "Flexed fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity."
+          },
+          {
+            "label": "Flexed fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-placenta-fetus-12.webp",
+            "candidateLabel": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "mid-overview",
+      "chapterSha256": "a0a1b6d8821d01463e8d921852c7b5d2a742737455732c55ffb9498e1017969c"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled fetus within the cavity and locate the posterior placental margin.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity.",
+        "form": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "readability": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 71,152 triangles and 1,280,768 bytes. The 24-view turning test found a maximum departure of 1.00 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Flexed fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-clay.webp",
+        "candidateLabel": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "views": [
+          {
+            "label": "Flexed fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity."
+          },
+          {
+            "label": "Flexed fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-placenta-fetus-12.webp",
+            "candidateLabel": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "part": "calvarium",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:calvarium",
+      "meshSha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled calvarial exterior around the transverse reference plane.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The vault outline and basal apertures remain in place through the saved transverse and adjacent cuts.",
+        "form": "The reverse clay view shows a cleaner rim while leaving the modeled basal apertures visible.",
+        "readability": "The field intersects the cranial vault at the head stop. The overlay and axial view separate the outer vault from the intracranial context.",
+        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Calvarial band · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/calvarium-clay.webp",
+        "candidateLabel": "The reverse clay view shows a cleaner rim while leaving the modeled basal apertures visible.",
+        "views": [
+          {
+            "label": "Calvarial band · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/calvarium-cuts.webp",
+            "candidateLabel": "The vault outline and basal apertures remain in place through the saved transverse and adjacent cuts."
+          },
+          {
+            "label": "Calvarial band · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-brain-calvarium-20.webp",
+            "candidateLabel": "The field intersects the cranial vault at the head stop. The overlay and axial view separate the outer vault from the intracranial context."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "biometry-head",
+      "chapterSha256": "5e3fa1a35c4c975a49d23feeceae60512a3e2b87df01ea56edfe6dc612ca57e2"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "calvarium",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:calvarium",
+      "meshSha256": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled calvarial exterior around the transverse reference plane.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The vault outline and basal apertures remain in place through the saved transverse and adjacent cuts.",
+        "form": "The reverse clay view shows a cleaner rim while leaving the modeled basal apertures visible.",
+        "readability": "The field intersects the cranial vault at the head stop. The overlay and axial view separate the outer vault from the intracranial context.",
+        "economy": "The native port uses 8,000 triangles and 143,984 bytes. The previous scene used 127,092 triangles and 2,287,640 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Calvarial band · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/calvarium-clay.webp",
+        "candidateLabel": "The reverse clay view shows a cleaner rim while leaving the modeled basal apertures visible.",
+        "views": [
+          {
+            "label": "Calvarial band · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/calvarium-cuts.webp",
+            "candidateLabel": "The vault outline and basal apertures remain in place through the saved transverse and adjacent cuts."
+          },
+          {
+            "label": "Calvarial band · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-brain-calvarium-20.webp",
+            "candidateLabel": "The field intersects the cranial vault at the head stop. The overlay and axial view separate the outer vault from the intracranial context."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled abdominal exterior in the reference plane and relate it to the spine.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity.",
+        "form": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "readability": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 71,152 triangles and 1,280,768 bytes. The 24-view turning test found a maximum departure of 1.00 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Flexed fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-clay.webp",
+        "candidateLabel": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "views": [
+          {
+            "label": "Flexed fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity."
+          },
+          {
+            "label": "Flexed fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-abdomen-fetus-10.webp",
+            "candidateLabel": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "biometry-abdomen",
+      "chapterSha256": "82c558bf8e06beb3bc05248a674da320463bea9c8b82509c0bd30a0d7fc45269"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "fetus",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Orient the modeled abdominal exterior in the reference plane and relate it to the spine.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity.",
+        "form": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "readability": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark.",
+        "economy": "The native port uses 8,000 triangles and 144,032 bytes. The previous scene used 71,152 triangles and 1,280,768 bytes. The 24-view turning test found a maximum departure of 1.00 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Flexed fetal exterior · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-clay.webp",
+        "candidateLabel": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views.",
+        "views": [
+          {
+            "label": "Flexed fetal exterior · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/fetus-cuts.webp",
+            "candidateLabel": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity."
+          },
+          {
+            "label": "Flexed fetal exterior · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-abdomen-fetus-10.webp",
+            "candidateLabel": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "part": "femur",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:femur",
+      "meshSha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled femoral shafts and distinguish them from the surrounding limb in the reference scene.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both ossified shafts retain their relative orientation and remain separate. The saved cut crosses the intended shaft.",
+        "form": "The reverse clay view keeps the rounded shaft ends and narrow silhouettes without visible voxel facets.",
+        "readability": "At frame 24 the long shaft is visible through the limb in 3D and located in the overlay. The worked case retains its own calipers.",
+        "economy": "The native port uses 3,000 triangles and 54,056 bytes. The previous scene used 10,716 triangles and 192,944 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Paired femoral diaphyses · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/femur-clay.webp",
+        "candidateLabel": "The reverse clay view keeps the rounded shaft ends and narrow silhouettes without visible voxel facets.",
+        "views": [
+          {
+            "label": "Paired femoral diaphyses · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/femur-cuts.webp",
+            "candidateLabel": "Both ossified shafts retain their relative orientation and remain separate. The saved cut crosses the intended shaft."
+          },
+          {
+            "label": "Paired femoral diaphyses · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-spine-limbs-femur-24.webp",
+            "candidateLabel": "At frame 24 the long shaft is visible through the limb in 3D and located in the overlay. The worked case retains its own calipers."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ],
+      "chapter": "biometry-femur",
+      "chapterSha256": "062fb173fca88bae557e6033c53bc49d0fdd8869bb71885ee2722a4d82dcb559"
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "femur",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:femur",
+      "meshSha256": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "Locate the modeled femoral shafts and distinguish them from the surrounding limb in the reference scene.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both ossified shafts retain their relative orientation and remain separate. The saved cut crosses the intended shaft.",
+        "form": "The reverse clay view keeps the rounded shaft ends and narrow silhouettes without visible voxel facets.",
+        "readability": "At frame 24 the long shaft is visible through the limb in 3D and located in the overlay. The worked case retains its own calipers.",
+        "economy": "The native port uses 3,000 triangles and 54,056 bytes. The previous scene used 10,716 triangles and 192,944 bytes. The 24-view turning test found a maximum departure of 0.50 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Paired femoral diaphyses · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/femur-clay.webp",
+        "candidateLabel": "The reverse clay view keeps the rounded shaft ends and narrow silhouettes without visible voxel facets.",
+        "views": [
+          {
+            "label": "Paired femoral diaphyses · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/femur-cuts.webp",
+            "candidateLabel": "Both ossified shafts retain their relative orientation and remain separate. The saved cut crosses the intended shaft."
+          },
+          {
+            "label": "Paired femoral diaphyses · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-spine-limbs-femur-24.webp",
+            "candidateLabel": "At frame 24 the long shaft is visible through the limb in 3D and located in the overlay. The worked case retains its own calipers."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "spine",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:spine",
+      "meshSha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "The segmented line behind the trunk provides orientation at the sagittal spine stop. An axial turn separates that line from the trunk.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored ossification centers remain distinct and follow the same curved axis on the field cuts.",
+        "form": "The oblique view retains separated centers. The reverse view keeps the apparent overlap produced by their placement.",
+        "readability": "The segmented line behind the trunk provides orientation at the sagittal spine stop. An axial turn separates that line from the trunk.",
+        "economy": "The native port uses 8,000 triangles and 144,752 bytes. The previous scene used 23,044 triangles and 415,448 bytes. The 24-view turning test found a maximum departure of 0.79 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Segmented ossification centers · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/spine-clay.webp",
+        "candidateLabel": "The oblique view retains separated centers. The reverse view keeps the apparent overlap produced by their placement.",
+        "views": [
+          {
+            "label": "Segmented ossification centers · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/spine-cuts.webp",
+            "candidateLabel": "The authored ossification centers remain distinct and follow the same curved axis on the field cuts."
+          },
+          {
+            "label": "Segmented ossification centers · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-spine-limbs-spine-10.webp",
+            "candidateLabel": "The segmented line behind the trunk provides orientation at the sagittal spine stop. An axial turn separates that line from the trunk."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "placenta",
+      "occurrence": 1,
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent campaign lead · agent review",
+      "reviewedOn": "2026-11-28",
+      "task": "In the saved posterior-edge section the placental plate sits beside the uterine wall. The overlay marks the edge in the same plane.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The thin posterior margin and the hook at the modeled placental edge stay within the recorded cuts.",
+        "form": "The redesigned rim removes coarse perforations while retaining the hooked profile in the reverse view.",
+        "readability": "In the saved posterior-edge section the placental plate sits beside the uterine wall. The overlay marks the edge in the same plane.",
+        "economy": "The native port uses 8,000 triangles and 144,008 bytes. The previous scene used 10,784 triangles and 194,048 bytes. The 24-view turning test found a maximum departure of 0.56 px at 3 px/mm."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "note": "Modeled reference for 3D exterior orientation and landmark placement. The worked acquisition and its measurements have their own evidence.",
+      "comparison": {
+        "label": "Posterior placental surface · matched surfaces",
+        "candidate": "asset-reviews/pregnancy-mid-wave-3a/placenta-clay.webp",
+        "candidateLabel": "The redesigned rim removes coarse perforations while retaining the hooked profile in the reverse view.",
+        "views": [
+          {
+            "label": "Posterior placental surface · matched authored field cuts",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/placenta-cuts.webp",
+            "candidateLabel": "The thin posterior margin and the hook at the modeled placental edge stay within the recorded cuts."
+          },
+          {
+            "label": "Posterior placental surface · saved reference scene and overlay",
+            "candidate": "asset-reviews/pregnancy-mid-wave-3a/pregnancy-mid-placenta-placenta-12.webp",
+            "candidateLabel": "In the saved posterior-edge section the placental plate sits beside the uterine wall. The overlay marks the edge in the same plane."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source and geometry checks",
+          "href": "asset-reviews/pregnancy-mid-wave-3a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "calvarium-clay.webp": "e435d0105a64d9e63cf74edd1f7123aa4a0b22d096d1987ba45186898b9dd3e2",
+    "calvarium-cuts.webp": "4f6968505545019abd31f4b6e9748a89023df002abecb6fa955152bd07096e2e",
+    "femur-clay.webp": "45786c3bf3a3d678318e13b2afd7bfcce7b0944ecee9641f6ec94429d51bdcb0",
+    "femur-cuts.webp": "8890bfc213e193475b26307a2e9ba2e40873fcc5cde84c25c6f2a5458769236a",
+    "fetus-clay.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "fetus-cuts.webp": "b228c4e5b066665ab94914c936fd517d12c26610a7735f98f9c8df89007c1989",
+    "placenta-clay.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "placenta-cuts.webp": "89de9d1ad3e5862f7b3c4d5325aa8ab994640e6b3809099fa8aa333de8f0f92a",
+    "pregnancy-mid-abdomen-fetus-10.webp": "758a83dbdb79e849b0e51de0a86390d5e7fef47265270dc778df866b47f7225a",
+    "pregnancy-mid-brain-calvarium-20.webp": "5585454b515cf157a419b9506d4c47b3d0493b9ed6476bc5cd113de7a113f08b",
+    "pregnancy-mid-placenta-fetus-12.webp": "dd346351c17e5ea82eb5e6ebeb7ce831bed04824383eaa69e45e950412ce9575",
+    "pregnancy-mid-placenta-placenta-12.webp": "dd346351c17e5ea82eb5e6ebeb7ce831bed04824383eaa69e45e950412ce9575",
+    "pregnancy-mid-spine-limbs-femur-24.webp": "2f7fec9ea56c03525813bb77a35f8299fdba34afff4f8651043fddb80f9dbd3e",
+    "pregnancy-mid-spine-limbs-spine-10.webp": "e78ff24da113776b527ec39e8a536ef74175a721b2604981fe733f4c3a7c4000",
+    "spine-clay.webp": "899c0bc24eb9faa162594a216ca8b026e4ba503b2193d93d0691647778bfc2fe",
+    "spine-cuts.webp": "d099d20c939cbd15b7b1ab2400d97cdd4460f0cc8fa4496f1f974579b1eff70f"
+  },
+  "measurementsSha256": "2d14745f51f32a9bfa8c959bbe76184302a79187bb77863bbdfb7a8d2c8d4697"
+}

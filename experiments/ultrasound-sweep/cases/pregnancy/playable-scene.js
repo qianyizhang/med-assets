@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/build/three.module.js';
 import { loadSweepPart, sweepConfig } from '../../case-scene.js';
+import { loadMesh } from '../../scene.js';
 import { chapters, planeAt, rasterParameters } from './playable.js';
 import { refineSurface } from './playable-surface-refinement.js';
 import { add, cross, dot, ectopicYolk, fluidPocketRadius, landmarks, mul, nativeBiometryAxes, patientEnvelope, sampler, sub, unit, volumeFor } from './playable-model.js';
@@ -211,7 +212,10 @@ async function registeredPart(sweep, part) {
   try {
     const catalog = sweepConfig(sweep);
     if (!catalog) return null;
-    const geometry = await loadSweepPart(sweep, part);
+    const retained = catalog.workedSceneMeshes?.[part];
+    const geometry = retained
+      ? await loadMesh(part, new URL('../../' + retained.path, import.meta.url), retained.sha256)
+      : await loadSweepPart(sweep, part);
     const scale = catalog.voxelMm ?? 1.5;
     geometry.scale(scale, scale, scale);
     return geometry;

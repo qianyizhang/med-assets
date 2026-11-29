@@ -1,0 +1,46 @@
+{
+  "slug": "pregnancy-early-wave-3a",
+  "exportRef": {
+    "record": "models/pregnancy_early_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:pregnancy-early",
+    "revision": "r01",
+    "export": "uterus"
+  },
+  "review": {
+    "case": "pregnancy-early-normal",
+    "chapter": "ta-orientation",
+    "part": "uterus"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled seven-week pregnancy",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled seven-week pregnancy · r01",
+  "revisionLinkLabel": "Modeled seven-week pregnancy",
+  "coordinateFrame": "authored-pregnancy-7-weeks · 1.5 mm per scene unit",
+  "sourceId": "source:authored:gestational-model-early",
+  "sourceLabel": "Authored seven-week zero surfaces and acquisition",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "uterus-clay.webp",
+      "width": 872,
+      "height": 782,
+      "alt": "Anteverted uterus and cervix · matched surfaces",
+      "caption": "Both neutral views keep the fundal curve and lower taper. The continuous inner surface remains distinct from the outer wall."
+    },
+    {
+      "file": "uterus-cuts.webp",
+      "width": 930,
+      "height": 336,
+      "alt": "Anteverted uterus and cervix · matched authored field cuts",
+      "caption": "The uterus keeps its curved body and narrow cervical end. The sac stays within the body in the saved transabdominal cut."
+    },
+    {
+      "file": "pregnancy-early-uterus-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Anteverted uterus and cervix · saved reference scene and overlay",
+      "caption": "At frame 12 the surrounding wall places the sac above the cervix. The section overlay helps distinguish modeled fluid from wall."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "pregnancy-mid-wave-3a",
+  "exportRef": {
+    "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+    "asset": "anatomy:authored:pregnancy-mid",
+    "revision": "r01",
+    "export": "fetus"
+  },
+  "review": {
+    "case": "pregnancy-mid-normal",
+    "chapter": "mid-overview",
+    "part": "fetus"
+  },
+  "adopted": true,
+  "cardTitle": "Modeled 20-week pregnancy",
+  "subtitle": "Modeled reference · frame 12",
+  "revisionTitle": "Modeled 20-week pregnancy · r01",
+  "revisionLinkLabel": "Modeled 20-week pregnancy",
+  "coordinateFrame": "authored-pregnancy-20-weeks · 1.5 mm per scene unit",
+  "sourceId": "source:authored:gestational-model-mid",
+  "sourceLabel": "Authored mid-trimester zero surfaces and stage pose",
+  "detailsLabel": "Field cuts, saved scene and review",
+  "figures": [
+    {
+      "file": "fetus-clay.webp",
+      "width": 872,
+      "height": 782,
+      "alt": "Flexed fetal exterior · matched surfaces",
+      "caption": "The broad trunk stays smooth and the digits retain their silhouette in the oblique and reverse views."
+    },
+    {
+      "file": "fetus-cuts.webp",
+      "width": 930,
+      "height": 596,
+      "alt": "Flexed fetal exterior · matched authored field cuts",
+      "caption": "The field and saved cuts retain the head, flexed trunk and extremities. The fetus keeps its pose relative to the cavity."
+    },
+    {
+      "file": "pregnancy-mid-placenta-fetus-12.webp",
+      "width": 1040,
+      "height": 808,
+      "alt": "Flexed fetal exterior · saved reference scene and overlay",
+      "caption": "Oblique and axial views show the fetal lie or the exterior around the named plane. The overlay locates the plane against the relevant modeled landmark."
+    }
+  ]
+}

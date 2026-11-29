@@ -307,7 +307,15 @@ def configured_tours(output, refs, files, landmark_refs, tracks):
                     tour.pop(key, None)
         verify_inventory(output / root, inventory + ['verification.json'] if slug == 'gallbladder' else inventory)
         if tour.get('sceneAssets'):
-            scene_assets(track, output / root / 'scenes')
+            pinned = scene_assets(track, output / root / 'scenes')
+        else:
+            pinned = {}
+        raster_sources = tour.pop('rasterSceneAssets', ())
+        if raster_sources:
+            receipt = json.loads((output / root / 'verification.json').read_text())
+            raster_identities = {name: sha256(pinned[name]) for name in raster_sources if name in pinned}
+            if len(raster_identities) != len(raster_sources) or receipt.get('rasterSceneAssets') != raster_identities:
+                raise ValueError(f'Rebuild {slug} with the exact native scene meshes for the modeled acquisition.')
         for relative in inventory:
             path = root.removeprefix('./') + relative
             source = output / path
@@ -348,6 +356,18 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
                     ignore=shutil.ignore_patterns('*.md'))
     write_gallery_donors(destination)
     copy_cardiac_study(HERE / 'cardiac', destination)
+    for tour in tours:
+        worked = tour.pop('workedSceneAssets', {})
+        if worked:
+            meshes = scene_assets({**tour, 'sceneAssets': worked})
+            entries = {}
+            for part, raw in meshes.items():
+                relative = Path('cases/pregnancy/worked-meshes') / tour['id'] / f'{part}.mesh'
+                target = destination / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+                entries[part] = {'path': relative.as_posix(), 'sha256': sha256(raw)}
+            tour['workedSceneMeshes'] = entries
     write_case_library(destination, tours, refs, aaa_acquisitions=aaa_acquisitions)
     for name, variable, content in [('references.js', 'abdomenReferences', refs), ('abdomen-tours.js', 'abdomenTours', tours)]:
         (destination / name).write_text(f'const {variable} = ' + json.dumps(content, ensure_ascii=False, indent=2) + ';\n')

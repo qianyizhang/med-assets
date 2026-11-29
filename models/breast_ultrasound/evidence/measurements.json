@@ -1,0 +1,143 @@
+{
+  "fibroglandular-zone": {
+    "identity": {
+      "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+      "bytes": 93632,
+      "triangles": 5200
+    },
+    "doubleCleanReplay": true,
+    "passed": true,
+    "topology": {
+      "closedShells": 1,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "isolatedVertices": 0,
+      "inconsistentWindingEdges": 0,
+      "inwardShells": 0,
+      "degenerateFaces": 0,
+      "selfIntersectingFaces": 0,
+      "totalVolumeMm3": 96154.22730172984
+    },
+    "globalDistance": {
+      "caseToExport": {
+        "p95Mm": 0.35029888434620643,
+        "maxMm": 1.0172603322454357
+      },
+      "exportToCase": {
+        "p95Mm": 0.4868639945983887,
+        "maxMm": 1.2622102439705016
+      }
+    },
+    "turningSilhouettes": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 0.5590169943749475
+    },
+    "savedPlaneDiagnostics": {
+      "caseToExport": {
+        "p95Mm": 0.1429619687998147,
+        "maxMm": 0.7899224701953165
+      },
+      "exportToCase": {
+        "p95Mm": 0.3421227620739351,
+        "maxMm": 0.7669146689930044
+      }
+    },
+    "protectedFrame": 12
+  },
+  "lactiferous-ducts-survey": {
+    "identity": {
+      "sha256": "a635685ee2a798aa4033665588ba73bb029d56df1b21b2478faa0a274147cf3b",
+      "bytes": 145040,
+      "triangles": 8000
+    },
+    "doubleCleanReplay": true,
+    "passed": false,
+    "topology": {
+      "closedShells": 44,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "isolatedVertices": 0,
+      "inconsistentWindingEdges": 0,
+      "inwardShells": 0,
+      "degenerateFaces": 0,
+      "selfIntersectingFaces": 0,
+      "totalVolumeMm3": 2212.8928093397394
+    },
+    "globalDistance": {
+      "caseToExport": {
+        "p95Mm": 0.09157550211317263,
+        "maxMm": 0.39737711538365106
+      },
+      "exportToCase": {
+        "p95Mm": 0.08504904143547504,
+        "maxMm": 0.24402347580053368
+      }
+    },
+    "turningSilhouettes": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 6.149186938124422
+    },
+    "savedPlaneDiagnostics": {
+      "caseToExport": {
+        "p95Mm": 0.08020817865654195,
+        "maxMm": 0.11876275972973126
+      },
+      "exportToCase": {
+        "p95Mm": 0.07475090144229984,
+        "maxMm": 0.11743331120984567
+      }
+    },
+    "protectedFrame": 12
+  },
+  "lactiferous-ducts-focused": {
+    "identity": {
+      "sha256": "75521d01bc986f03d319965066d4319b64d2606dfa0ba0943d5d553407663b31",
+      "bytes": 145064,
+      "triangles": 8000
+    },
+    "doubleCleanReplay": true,
+    "passed": false,
+    "topology": {
+      "closedShells": 44,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "isolatedVertices": 0,
+      "inconsistentWindingEdges": 0,
+      "inwardShells": 0,
+      "degenerateFaces": 0,
+      "selfIntersectingFaces": 0,
+      "totalVolumeMm3": 2730.1088354720678
+    },
+    "globalDistance": {
+      "caseToExport": {
+        "p95Mm": 0.09475930276043916,
+        "maxMm": 0.39737711538365106
+      },
+      "exportToCase": {
+        "p95Mm": 0.0902570010838132,
+        "maxMm": 0.24402347580053368
+      }
+    },
+    "turningSilhouettes": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 6.149186938124422
+    },
+    "savedPlaneDiagnostics": {
+      "caseToExport": {
+        "p95Mm": 0.10963369033857279,
+        "maxMm": 0.26807441014497013
+      },
+      "exportToCase": {
+        "p95Mm": 0.11103804416538668,
+        "maxMm": 0.2633955198970021
+      }
+    },
+    "protectedFrame": 48
+  }
+}

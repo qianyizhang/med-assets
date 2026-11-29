@@ -20,6 +20,7 @@ from geometry import FRAME_COUNT, LENS_RADIUS_MM, RASTER_SIZE, SECTOR_HALF_ANGLE
 from gestational_anatomy import BONES, Gestation
 import gestational_anatomy
 from prepare_scenes import mesh_bytes
+from scene_assets import acquisition_meshes, scene_assets
 
 HERE = Path(__file__).resolve().parent
 TRACKS = HERE / 'gestational-tracks.json'
@@ -123,13 +124,25 @@ def poses(track, model, torso):
     }
 
 
-def sample_section(model, track, grid, frame):
+def sample_section(model, track, grid, frame, raster_meshes=None):
     """Evaluate the section in the same geometry used to create the scene."""
     xyz = grid.coordinates(frame, grid.x, grid.y)
     names = BASE_FIELDS | {part['id'] for part in track['parts']}
     fields = model.sample(xyz*VOXEL_MM, sorted(names))
     clipped = grid.field & (fields['torso'] <= 0)
     labels = {name: (field <= 0) & clipped for name, field in fields.items()}
+    if raster_meshes:
+        authored_placenta = labels['placenta']
+        contact, width, beam = (np.asarray(frame[key]) for key in ('contact', 'width', 'beam'))
+        for name, mesh in raster_meshes.items():
+            labels[name] = section_mask(mesh, contact, width, beam, grid.x[0], grid.y[:, 0]) & clipped
+        if 'placenta' in raster_meshes:
+            # The authored placenta lies inside the uterine wall envelope. Restore
+            # its old wall opening before subtracting the adapted placental section.
+            wall = labels['uterus'] | (authored_placenta & ~labels['amniotic_cavity'])
+            labels['uterus'] = wall & ~labels['placenta']
+        if 'heart' in raster_meshes:
+            labels['lungs'] &= ~labels['heart']
     regions = labels.copy()
     in_fetus = labels['fetus']
     occupied = in_fetus | labels['placenta'] | labels['cord']
@@ -264,14 +277,17 @@ def build_track(track, output, model, meshes, packed, anatomy):
     media, scenes = output/'media', output/'scenes'
     media.mkdir()
     scenes.mkdir()
+    governed = scene_assets(track)
+    display = packed | governed
+    raster_meshes = acquisition_meshes(track, governed)
     for name in names:
-        (scenes/f'{name}.mesh').write_bytes(packed[name])
+        (scenes/f'{name}.mesh').write_bytes(display[name])
     evidence, rois = {}, {}
     checks = {w['frame']: w['minimums'] for w in track['windows'][1:]}
     widths = {stop['frame']:width for stop,width in
               zip(track['stops'], DETAIL_WIDTH_MM.get(track['id'], ())) if width}
     for i, frame in enumerate(frames):
-        gray, labels, regions = sample_section(model, track, grid, frame)
+        gray, labels, regions = sample_section(model, track, grid, frame, raster_meshes)
         if np.count_nonzero(labels['amniotic_cavity']) < 120:
             raise ValueError(f'{track["id"]} frame {i} does not intersect the uterine cavity')
         write_media(media, ('',i), gray, regions, palette)
@@ -281,7 +297,8 @@ def build_track(track, output, model, meshes, packed, anatomy):
             for name, limit in checks[i].items():
                 if values[name]['largestSectionPixels'] < limit:
                     raise ValueError(f'{track["id"]} frame {i} misses {name}: {values[name]} (need {limit})')
-                agreement = mesh_agreement(meshes[name], labels[name], grid, frame)
+                measured_mesh = raster_meshes.get(name, meshes[name])
+                agreement = mesh_agreement(measured_mesh, labels[name], grid, frame)
                 if agreement < .90:
                     raise ValueError(f'{track["id"]} frame {i} {name} mesh Dice is {agreement:.3f}')
                 values[name]['meshSectionDice'] = round(agreement, 4)
@@ -297,7 +314,7 @@ def build_track(track, output, model, meshes, packed, anatomy):
             if i in widths:
                 roi = detail_roi(grid, depth, widths[i])
                 zoom = ImagingGrid(track['sectorDepthMm'], roi=roi)
-                detail, _, regions = sample_section(model, track, zoom, frame)
+                detail, _, regions = sample_section(model, track, zoom, frame, raster_meshes)
                 write_media(media, ('detail-', i), detail, regions, palette)
                 rois[str(i)] = roi
             skin_mm = np.array(frame['contact'])*VOXEL_MM
@@ -325,6 +342,7 @@ def build_track(track, output, model, meshes, packed, anatomy):
         'poseRecipeSha256': pose_recipe_sha256(track['id']),
         'modelRecipeSha256': model_recipe_sha256(),
         'sectionPaletteSha256': section_palette_sha256(track),
+        'rasterSceneAssets': {name: sha256(governed[name]) for name in raster_meshes},
         **report, **anatomy,
         'detailRois': rois,
         'frames': evidence,

@@ -57,6 +57,61 @@ MAX_AXIS_SCORE = 4
 RUBRIC_PATH = "docs/guides/asset-quality.md"
 
 
+def worked_breast_recipe_hashes(destination, records, sweeps):
+    """Bind a worked breast visit to its own renderer, scene and fitted exterior."""
+    breast = [row for row in records if row["family"] == "breast"]
+    if not breast:
+        return {}
+    regional_sweeps = [sweep for sweep in sweeps if sweep.get("bodyRegion") == "Breast"]
+    if not regional_sweeps:
+        return {}
+    destination = destination.resolve()
+    modules = sorted(
+        path.relative_to(destination).as_posix()
+        for path in (destination / "cases/organs").glob("playable*.js")
+    )
+    inputs = {
+        name: sha256(repo_file(destination, name).read_bytes()).hexdigest()
+        for name in (
+            *modules,
+            "case-scene.js",
+            "scene.js",
+            "study.css",
+            "cases/cases.css",
+            "tours/case-sweep.js",
+            "tours/case-sweep.css",
+            "vendor/build/three.module.js",
+            "vendor/build/three.core.js",
+        )
+    }
+    exteriors = {}
+    for sweep in regional_sweeps:
+        torso_path = sweep.get("meshPaths", {}).get(
+            "torso", sweep["assetRoot"].removeprefix("./") + "scenes/torso.mesh"
+        )
+        exteriors[sweep["id"]] = {
+            "voxelMm": sweep.get("voxelMm", 1.5),
+            "sha256": sha256(repo_file(destination, torso_path).read_bytes()).hexdigest(),
+        }
+    return {
+        row["id"]: sha256(
+            json.dumps(
+                {
+                    "inputs": inputs,
+                    "exteriors": exteriors,
+                    "sweepPage": sha256(
+                        repo_file(
+                            destination, row["url"].removesuffix(".html") + "-sweep.html"
+                        ).read_bytes()
+                    ).hexdigest(),
+                },
+                sort_keys=True,
+            ).encode()
+        ).hexdigest()
+        for row in breast
+    }
+
+
 def chapter_mesh_bindings(destination, evidence, *, validate_mesh):
     """Fingerprint files declared by the player for a specific chapter part."""
     bindings = {}
@@ -141,6 +196,24 @@ def validate_reviews(path, *, allow_lfs_pointers=False):
             )
         ):
             raise ValueError(f"Invalid chapter mesh review binding: {path}")
+        worked_review = "workedRecipeSha256" in record or "workedMeshSha256" in record
+        if worked_review and (
+            chapter_mesh_review
+            or record.get("source") != "case"
+            or not record.get("chapter")
+            or extra
+            or type(record.get("occurrence")) is not int
+            or record["occurrence"] < 1
+            or not all(
+                isinstance(value, str) and HEX64.fullmatch(value)
+                for value in (
+                    record.get("workedRecipeSha256"),
+                    record.get("workedMeshSha256"),
+                    document.get("rubricHash"),
+                )
+            )
+        ):
+            raise ValueError(f"Invalid worked mesh review binding: {path}")
         base = {key: value for key, value in record.items() if key != "additionalUses"}
         bindings.append(base)
         for use in extra:

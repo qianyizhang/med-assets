@@ -58,7 +58,7 @@
     "orbits": ["Eye globes", "#85c1c8", 0.86],
     "nasal_bone": ["Nasal bone", "#edd1a9", 0.83],
     "spine": ["Developing spine", "#e1c7a6", 0.93],
-    "heart": ["Myocardium", "#dc7881", 0.37],
+    "heart": ["Illustrative cardiac exterior", "#dc7881", 0.37],
     "lungs": ["Lungs", "#c698a9", 0.46],
     "left_atrium": ["Left atrium", "#d3a6d0", 0.82],
     "right_atrium": ["Right atrium", "#91bdd8", 0.82],
@@ -86,6 +86,26 @@
   "tracks": [
     {
       "id": "pregnancy-mid-brain",
+      "sceneAssets": {
+        "calvarium": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "calvarium",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal brain and face",
       "organ": "calvarium",
@@ -119,6 +139,33 @@
     },
     {
       "id": "pregnancy-mid-heart",
+      "sceneAssets": {
+        "heart": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r02",
+          "export": "heart",
+          "registration": "native"
+        },
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "spine",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
+      "rasterSceneAssets": ["heart"],
       "pregnancyStage": "mid",
       "title": "Fetal heart and great vessels",
       "organ": "heart",
@@ -142,16 +189,36 @@
       ],
       "windows": [
         {"frame": 0, "point": [-4, 0, 38.8], "marker": [1, 0, 0], "outward": [0.03, 1, 0.07], "space": "template", "minimums": {}},
-        {"frame": 8, "point": [-4, 0, 42.5], "marker": [1, 0, 0], "outward": [0, 1, 0], "space": "template", "minimums": {"left_atrium": 16, "right_atrium": 16, "left_ventricle": 16, "right_ventricle": 16, "lungs": 30}},
+        {"frame": 8, "point": [-4, 0, 42.5], "marker": [1, 0, 0], "outward": [0, 1, 0], "space": "template", "minimums": {"heart": 80, "left_atrium": 16, "right_atrium": 16, "left_ventricle": 16, "right_ventricle": 16, "lungs": 30}},
         {"frame": 22, "point": [-6, 5, 50.8], "marker": [1, -0.1, 1.1], "outward": [0, 1, 0.13], "space": "template", "minimums": {"left_ventricle": 20, "aortic_outflow": 14}},
         {"frame": 35, "point": [-1, 8, 50.9], "marker": [1, 0, 0], "outward": [0, 1, 1], "space": "template", "minimums": {"right_ventricle": 10, "pulmonary_outflow": 16}},
         {"frame": 42, "point": [0, 7, 58.6], "marker": [1, 0, 0], "outward": [0, 1, 0], "space": "template", "minimums": {"aortic_outflow": 12, "pulmonary_outflow": 12, "superior_vena_cava": 8}},
         {"frame": 48, "point": [-1.4, 3.9, 64.25], "marker": [1, 0, 0], "outward": [0, 1, 0], "space": "template", "minimums": {"aortic_outflow": 10, "pulmonary_outflow": 10, "superior_vena_cava": 8, "trachea": 8}}
       ],
-      "sourceNote": "Authored singleton at about 20 weeks in one transverse-oblique lie, with a posterior-left placenta. The gray image samples a static teaching volume. The chamber and outflow paths are fixed anatomical teaching shapes."
+      "sourceNote": "Authored singleton at about 20 weeks in one transverse-oblique lie, with a posterior-left placenta. The gray image samples a static teaching volume. The exterior adapts a scaled adult heart for orientation in the fetal chest. The chamber and outflow paths are schematic teaching shapes."
     },
     {
       "id": "pregnancy-mid-abdomen",
+      "sceneAssets": {
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "spine",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal abdomen and urinary tract",
       "organ": "fetus",
@@ -183,6 +250,32 @@
     },
     {
       "id": "pregnancy-mid-spine-limbs",
+      "sceneAssets": {
+        "femur": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "femur",
+          "registration": "native"
+        },
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "spine",
+          "registration": "native"
+        },
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Fetal spine and limbs",
       "organ": "spine",
@@ -214,6 +307,47 @@
     },
     {
       "id": "pregnancy-late-presentation",
+      "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r03",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "amniotic_cavity": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "amniotic-cavity",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r04",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "cord": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "cord",
+          "registration": "native"
+        },
+        "calvarium": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r02",
+          "export": "calvarium",
+          "registration": "native"
+        }
+      },
+      "rasterSceneAssets": ["placenta"],
+      "workedSceneAssets": {
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "late",
       "title": "Fetal presentation, placenta and fluid",
       "organ": "amniotic_cavity",
@@ -239,11 +373,38 @@
         {"frame": 30, "point": [12, 94, 183], "marker": [0, 0, 1], "outward": [-0.1, 1, 0.23], "space": "maternal", "minimums": {"placenta": 500, "uterus": 350}},
         {"frame": 48, "point": [44, 67, 95], "marker": [0, 0, 1], "outward": [0, 1, 0], "space": "maternal", "minimums": {"fluid_span": 40, "fetus": 120, "uterus": 140}}
       ],
-      "sourceNote": "Authored singleton at about 32 weeks in a cephalic lie, with a high anterior placenta. The gray image samples a static teaching volume. The vertical locator spans the clear fluid bounded by the fetus and uterine wall.",
+      "sourceNote": "Authored singleton at about 32 weeks in a cephalic lie, with an anterior placenta adapted from the full-term HRA disc. The scan samples the modeled placement. The vertical locator spans the clear fluid bounded by the fetus and uterine wall.",
       "landmarks": ["pregnancy-related-placenta-cervix"]
     },
     {
       "id": "pregnancy-late-biometry",
+      "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r03",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "amniotic_cavity": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "amniotic-cavity",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r04",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "calvarium": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r02",
+          "export": "calvarium",
+          "registration": "native"
+        }
+      },
+      "rasterSceneAssets": ["placenta"],
       "pregnancyStage": "late",
       "title": "Fetal growth planes",
       "organ": "fetus",
@@ -269,10 +430,37 @@
         {"frame": 30, "point": [0, 3, 16.1], "marker": [1, 0, 0], "outward": [0, 1, 0], "space": "template", "minimums": {"fetus": 800, "stomach": 35, "umbilical_vein": 16}},
         {"frame": 48, "point": [25.5, 11, -53.5], "marker": [11, 22, -51], "outward": [0, 1, 0], "space": "local", "minimums": {"femur": 95}}
       ],
-      "sourceNote": "Authored singleton at about 32 weeks in a cephalic lie, with a high anterior placenta. The gray image samples a static teaching volume. The planes illustrate the anatomical level of common growth measurements."
+      "sourceNote": "Authored singleton at about 32 weeks in a cephalic lie, with an anterior placenta adapted from the full-term HRA disc. The scan samples the modeled placement. The planes illustrate the anatomical level of common growth measurements."
     },
     {
       "id": "pregnancy-late-cord",
+      "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r03",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "amniotic_cavity": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "amniotic-cavity",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r04",
+          "export": "placenta",
+          "registration": "native"
+        },
+        "cord": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r01",
+          "export": "cord",
+          "registration": "native"
+        }
+      },
+      "rasterSceneAssets": ["placenta"],
       "pregnancyStage": "late",
       "title": "Umbilical cord sampling site",
       "organ": "cord",
@@ -295,11 +483,25 @@
         {"frame": 12, "point": [0, 24, 11.6], "marker": [0, 0, 1], "outward": [0, 1, 0], "space": "template", "minimums": {"cord": 35, "umbilical_vein": 15}},
         {"frame": 48, "point": [35, 77, 133], "marker": [1, 0, 0], "outward": [0.1, 1, 0.03], "space": "maternal", "minimums": {"cord": 75}}
       ],
-      "sourceNote": "Authored singleton at about 32 weeks in a cephalic lie, with a high anterior placenta. The gray image samples a static teaching volume. The acquired image alone shows measured Doppler flow.",
+      "sourceNote": "Authored singleton at about 32 weeks in a cephalic lie, with an anterior placenta adapted from the full-term HRA disc. The scan samples the modeled placement. The acquired image alone shows measured Doppler flow.",
       "landmarks": ["pregnancy-related-middle-cerebral-doppler", "pregnancy-related-uterine-artery-doppler"]
     },
     {
       "id": "pregnancy-mid-placenta",
+      "sceneAssets": {
+        "fetus": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "fetus",
+          "registration": "native"
+        },
+        "placenta": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r01",
+          "export": "placenta",
+          "registration": "native"
+        }
+      },
       "pregnancyStage": "mid",
       "title": "Placenta, cervix and cord insertion",
       "organ": "placenta",

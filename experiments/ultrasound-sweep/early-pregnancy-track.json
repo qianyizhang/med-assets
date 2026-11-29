@@ -1,5 +1,37 @@
 {
   "id": "pregnancy-early",
+  "sceneAssets": {
+    "uterus": {
+      "asset": "anatomy:authored:pregnancy-early",
+      "revision": "r01",
+      "export": "uterus",
+      "registration": "native"
+    },
+    "embryo": {
+      "asset": "anatomy:authored:pregnancy-early",
+      "revision": "r01",
+      "export": "embryo",
+      "registration": "native"
+    },
+    "gestational_sac": {
+      "asset": "anatomy:authored:pregnancy-early",
+      "revision": "r01",
+      "export": "gestational-sac",
+      "registration": "native"
+    },
+    "yolk_sac": {
+      "asset": "anatomy:authored:pregnancy-early",
+      "revision": "r01",
+      "export": "yolk-sac",
+      "registration": "native"
+    },
+    "amnion": {
+      "asset": "anatomy:authored:pregnancy-early",
+      "revision": "r01",
+      "export": "amnion",
+      "registration": "native"
+    }
+  },
   "case": "authored-pregnancy-7-weeks",
   "title": "Gestational sac and embryo",
   "bodyRegion": "Pregnancy",

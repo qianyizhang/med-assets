@@ -235,6 +235,24 @@ def verify(source, aaa_acquisitions=None):
             assemble_tours.assemble(staging, destination)
             tours = javascript_value(destination / 'abdomen-tours.js', 'abdomenTours')
             verify_companions(destination, tours)
+            modeled = next((tour for tour in tours if tour.get('sceneAssets')
+                            and tour.get('case') not in ('s1233', 's1127')), None)
+            if modeled:
+                root = staging / modeled['assetRoot']
+                part = next(iter(modeled['sceneAssets']))
+                name = f'scenes/{part}.mesh'
+                mesh, manifest = root / name, root / 'delivery.json'
+                original, seal = mesh.read_bytes(), manifest.read_bytes()
+                tampered = bytearray(original)
+                # Change a position while keeping the packed layout and the rebuilt receipt valid.
+                struct.pack_into('<f', tampered, 8, struct.unpack_from('<f', original, 8)[0] + 1)
+                try:
+                    mesh.write_bytes(tampered)
+                    manifest.write_text(json.dumps({**json.loads(seal), name: sha256(tampered)}))
+                    reject(staging, work / 'wrong-modeled-export', f'Export size or SHA-256 mismatch: {part}.mesh')
+                finally:
+                    mesh.write_bytes(original)
+                    manifest.write_bytes(seal)
             references = javascript_value(destination / 'references.js', 'abdomenReferences')
             # All declared per-view comparison IDs resolve in the complete delivered study.
             if len(tours) == 28 and (destination / 'carotid-survey/protocol.json').is_file():
@@ -245,13 +263,14 @@ def verify(source, aaa_acquisitions=None):
                     for record in family:
                         bound = {rid for v in record['views'] for rid in v.get('referenceIds', [])}
                         assert not bound - sources, (record['id'], bound - sources)
-            projected = set()
+            projected = {}
             for tour in tours:
                 for part in ['torso', *(part['id'] for part in tour['parts'])]:
                     raw = f'{tour["assetRoot"]}scenes/{part}.mesh'
                     packed = tour.get('meshPaths', {}).get(part, raw)
-                    projected.add((destination / packed).resolve())
-                    assert (destination / packed).read_bytes() == (staging / raw).read_bytes()
+                    payload = (destination / packed).read_bytes()
+                    assert payload == (staging / raw).read_bytes()
+                    assert projected.setdefault(sha256(payload), packed) == packed, packed
                 for reference in [*(key['referenceId'] for key in tour['keyframes']), *tour['landmarks']]:
                     row = references[reference]
                     data = (destination / row['path']).read_bytes()
@@ -478,6 +497,15 @@ def verify(source, aaa_acquisitions=None):
                     (bundle / 'assets/aaa-positive/sac-maximum/scan-14.webp', b'wrong image',
                      'AAA acquisition identity mismatch', False),
                 ])
+            for tour in tours:
+                if tour['id'] not in ('axilla', 'pregnancy-mid-heart', 'pregnancy-late-presentation'):
+                    continue
+                seal = staging / tour['assetRoot'] / 'verification.json'
+                data = json.loads(seal.read_text())
+                if data.get('rasterSceneAssets'):
+                    stale = {**data, 'rasterSceneAssets': {}}
+                    cases.append((seal, json.dumps(stale).encode(),
+                                  'exact native scene meshes for the modeled acquisition', False))
             for path, bad, expected, reseal in cases:
                 original = path.read_bytes()
                 if bad is None:

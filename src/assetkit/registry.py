@@ -55,11 +55,14 @@ class VoxelGrid(AssetModel):
 FrameConvention = Literal[
     "glb-y-up-m",
     "voxel-index",
+    "authored-sweep",
     "blender-z-up-m",
     "blender-z-up-bu",
     "tool-probe-m",
     "unverified-frame",
 ]
+
+AUTHORED_SWEEP_AXES = ("right-handed", "+X right", "+Y anterior", "+Z superior")
 
 
 class BlenderToGlb(AssetModel):
@@ -78,9 +81,12 @@ class CoordinateFrame(AssetModel):
     evidence: str | None = None
     unresolved: str | None = None
     blender_to_glb: BlenderToGlb | None = None
+    case: str | None = None
+    sweep: str | None = None
+    millimetres_per_unit: float | None = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
 
     @model_validator(mode="after")
-    def _check_blender_units(self) -> CoordinateFrame:
+    def _check_convention(self) -> CoordinateFrame:
         if self.convention == "blender-z-up-bu":
             if self.units != "BU" or self.blender_to_glb is None:
                 raise ValueError(
@@ -88,6 +94,19 @@ class CoordinateFrame(AssetModel):
                 )
         elif self.blender_to_glb is not None:
             raise ValueError("The Blender-to-GLB transform belongs to a blender-z-up-bu frame")
+        if self.convention == "authored-sweep":
+            if self.units != "scene-unit" or self.axes != AUTHORED_SWEEP_AXES:
+                raise ValueError(
+                    "An authored sweep frame needs scene units and right-handed RAS axes"
+                )
+            if not self.case or not self.case.strip() or self.millimetres_per_unit is None:
+                raise ValueError("An authored sweep frame needs a case and millimetres per unit")
+            if self.sweep is not None and not self.sweep.strip():
+                raise ValueError("An authored sweep placement needs a non-empty route")
+        elif (
+            self.case is not None or self.sweep is not None or self.millimetres_per_unit is not None
+        ):
+            raise ValueError("Case, route and scale belong to an authored sweep frame")
         return self
 
 

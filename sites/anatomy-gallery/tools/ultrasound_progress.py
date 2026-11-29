@@ -76,7 +76,7 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
     scores = review['scores']
     data = dict(ref=ref_key, mesh=mesh, export=expected, previous=measurements['previousSweep'],
                 scores=scores, disposition=review['disposition'], scope=review['note'],
-                observations=review['scoreEvidence'], sourceUrl=source['url'], adopted=adopted,
+                observations=review['scoreEvidence'], sourceUrl=source.get('url'), adopted=adopted,
                 qualified=all(scores.get(axis) == MAX_AXIS_SCORE for axis in AXES))
     for field in ('cardTitle', 'subtitle', 'revisionTitle', 'revisionLinkLabel',
                   'coordinateFrame', 'sourceLabel', 'detailsLabel', 'figures'):

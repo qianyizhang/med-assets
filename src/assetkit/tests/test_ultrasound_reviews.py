@@ -7,7 +7,12 @@ from pathlib import Path
 
 import pytest
 from med_assets.artifacts import declared_identity
-from med_assets.ultrasound_review import RUBRIC_PATH, recipe_hashes, validate_reviews
+from med_assets.ultrasound_review import (
+    RUBRIC_PATH,
+    recipe_hashes,
+    validate_reviews,
+    worked_breast_recipe_hashes,
+)
 
 from assetkit import AssetKitError, AssetRegistry
 from assetkit.ultrasound_reviews import (
@@ -29,6 +34,74 @@ KIDNEY_MESH = "models/kidney_right_s1233/exports/r01/kidney-right.mesh"
 KIDNEY_REVIEW_ID = "ultrasound:case:abdomen-survey:abd-right-kidney:kidney_right"
 ECHO_HASH = "80f5885a9577c09534edc72958c58941e6da5c419de85dc430fa0e3a3ff0bf95"
 RUBRIC_HASH = "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684"
+
+
+def test_worked_breast_recipe_is_scoped_to_the_visit_and_its_exterior(tmp_path: Path) -> None:
+    modules = (
+        "cases/organs/playable.js",
+        "case-scene.js",
+        "scene.js",
+        "study.css",
+        "cases/cases.css",
+        "tours/case-sweep.js",
+        "tours/case-sweep.css",
+        "vendor/build/three.module.js",
+        "vendor/build/three.core.js",
+    )
+    torso = "sweeps/breast/scenes/torso.mesh"
+    duct = "sweeps/breast/scenes/lactiferous_ducts.mesh"
+    for name in (*modules, torso, duct, "tours/breast/a-sweep.html", "tours/breast/b-sweep.html"):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(name)
+    records = [
+        dict(id=slug, family="breast", url=f"tours/breast/{slug}.html") for slug in ("a", "b")
+    ]
+    sweeps = [dict(id="breast", bodyRegion="Breast", assetRoot="./sweeps/breast/", voxelMm=1.5)]
+    original = worked_breast_recipe_hashes(tmp_path, records, sweeps)
+    assert original.keys() == {"a", "b"}
+    (tmp_path / duct).write_text("new standalone-only display port")
+    assert worked_breast_recipe_hashes(tmp_path, records, sweeps) == original
+    (tmp_path / "tours/breast/a-sweep.html").write_text("edited visit")
+    after_visit = worked_breast_recipe_hashes(tmp_path, records, sweeps)
+    assert after_visit["a"] != original["a"] and after_visit["b"] == original["b"]
+    (tmp_path / torso).write_text("new fitted exterior source")
+    after_torso = worked_breast_recipe_hashes(tmp_path, records, sweeps)
+    assert all(after_torso[slug] != after_visit[slug] for slug in after_visit)
+
+
+@pytest.mark.parametrize("wrong", ["recipe", "mesh", "inheritance", "companion"])
+def test_worked_review_rejects_malformed_or_mixed_identity(tmp_path: Path, wrong: str) -> None:
+    row: dict[str, object] = dict(
+        case="example",
+        chapter="saved",
+        part="cortex",
+        occurrence=2,
+        source="case",
+        revision=RUBRIC_HASH,
+        rubric=RUBRIC_PATH,
+        reviewer="lead",
+        reviewedOn="2026-11-28",
+        task="Locate the outline in the saved view",
+        workedRecipeSha256=RUBRIC_HASH,
+        workedMeshSha256=RUBRIC_HASH,
+    )
+    path = tmp_path / "development/asset-reviews/example/reviews.json"
+    path.parent.mkdir(parents=True)
+    doc = dict(version=1, records=[row], rubricHash=RUBRIC_HASH)
+    path.write_text(json.dumps(doc))
+    assert validate_reviews(path)["records"] == [row]
+    if wrong == "recipe":
+        del row["workedRecipeSha256"]
+    elif wrong == "mesh":
+        row["workedMeshSha256"] = "invalid"
+    elif wrong == "inheritance":
+        row["additionalUses"] = [{"case": "neighbor", "chapter": "saved"}]
+    else:
+        row.update(chapterSha256=RUBRIC_HASH, meshSha256=RUBRIC_HASH, occurrence=1)
+    path.write_text(json.dumps(doc))
+    with pytest.raises(ValueError, match="Invalid worked mesh review binding"):
+        validate_reviews(path)
 
 
 def test_pilot_reads_existing_workbench_reviews_without_generated_delivery() -> None:

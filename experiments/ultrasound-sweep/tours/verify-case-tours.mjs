@@ -12,7 +12,7 @@ const captures = process.argv[3];
 if (captures) await mkdir(captures, { recursive: true });
 const selected = process.argv.slice(4);
 const expected = new Map();
-const consumers = (await Promise.all(['organs', 'vascular'].map(async family => {
+const consumers = (await Promise.all(['organs', 'vascular', 'pregnancy'].map(async family => {
   const path = new URL('../cases/' + family + '/consumer.json', import.meta.url);
   return JSON.parse(await readFile(path, 'utf8')).consumers;
 }))).flat();
@@ -395,6 +395,10 @@ try {
           const target = new URL(await extra.getAttribute('data-src'), page.url());
           assert.equal(target.searchParams.get('sweep'), companion.sweep);
           assert.equal(target.searchParams.get('frame'), String(companion.frame));
+          if (companion.requirements[0].subject !== 's1233' && companion.requirements[0].subject !== 's1127') {
+            const summary = page.locator('.chapter:not([hidden]) .ct-exemplar summary');
+            assert.match(await summary.textContent(), /^Modeled reference anatomy/);
+          }
         }
         if (consumer) {
           const saved = linkedFrame(tourPath(record), chapter.id, chapter.evidenceFrame, '#exam');

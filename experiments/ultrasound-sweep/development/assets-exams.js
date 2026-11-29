@@ -51,21 +51,27 @@ function neck(entry, id) {
 function breast(entry, id) {
   const right = sweep('breast', 'mammary_lobes', 'breast_fat', 'retromammary_fat', 'pectoralis', 'chest_wall');
   const left = gallery('breasts_hra', 'breast-left-lobes', 'breast-left-fat', 'breast-left-ducts', 'breast-left-nipple', 'breast-left-areola');
+  const layers = ['Fibroglandular tissue', 'Retromammary fat', 'Pectoral fascia', 'Chest wall'];
+  const layerContext = 'Worked-case tissue layers support depth orientation in the modeled acquisition.';
   if (/^breast-screen-(?:map|(?:right|left)-[0-2])$/.test(id)) return [
     ...(id.includes('left') ? [left] : id === 'breast-screen-map' ? [right, left] : [right]),
-    retained(['Fibroglandular tissue', 'Retromammary fat', 'Pectoral fascia', 'Chest wall'],
+    retained(layers,
       'Named modeled tissue layers for depth comparison. This teaching geometry does not establish equivalent coverage in both breasts.')];
   if (/^breast-cyst-(radial|anti)$/.test(id)) return [left.filter(({ part }) => /ducts|nipple|areola/.test(part)),
     retained(['Anechoic simple cyst'], 'Assessed cyst geometry in the exact worked acquisition. Anechoic signal and enhancement are properties of the scan.'),
+    retained([...layers, ...(id.endsWith('-anti') ? ['Fibroglandular tail'] : [])], layerContext),
     state('breast', 'simple-cyst-characterization', 'Anechoic signal and posterior enhancement')];
   if (/^axillary-(?:node-(?:long|short|opposite)|tail-diagnostic)$/.test(id)) {
     const side = id.endsWith('opposite') ? 'Left' : 'Right';
     return [sweep('axilla', 'axillary_node', 'fatty_hilum'), lymph,
-      retained([side + ' axillary cortex', side + ' fatty hilum',
-        'Fibroglandular tail', 'Pectoral fascia'], 'Named worked-case surfaces. Cortical characterization still depends on the target plane.'),
+      retained([side + ' axillary cortex', side + ' fatty hilum', 'Fibroglandular tail',
+        ...(id.endsWith('tail-diagnostic') ? layers : ['Pectoral fascia']),
+        ...(id.endsWith('node-short') ? ['Retromammary fat'] : [])],
+      'Named worked-case surfaces. Cortical characterization still depends on the target plane.'),
       state('breast', id, id.includes('tail') ? 'Axillary-tail coverage' : 'Cortical thickness and hilar relationship')];
   }
   if (/^breast-(?:limited-adjacent|retro-limited(?:-repeat)?)$/.test(id)) return [left,
+    retained([...layers, ...(id.endsWith('adjacent') ? ['Fibroglandular tail'] : [])], layerContext),
     state('breast', id, 'Retroareolar visualization and repeat')];
 }
 
