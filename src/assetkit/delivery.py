@@ -17,18 +17,19 @@ from .curation import (
     ExportReview,
     Qualification,
     Selection,
-    ultrasound_reviews_for_exports,
 )
 from .discovery import manifests
 from .errors import AssetKitError
 from .models import AssetModel
-from .registry import REGISTRATION_STATES, AssetRegistry, ExportRef, Part, RecordExportRef
+from .registry import REGISTRATION_STATES, AssetRegistry, Part, RecordExportRef
 from .ultrasound import (
     EXTERIOR_ATLAS_CONFIG,
     GALLERY_REFERENCE_CONFIG,
+    SweepSceneAssetRef,
     read_exterior_atlas,
     read_gallery_references,
 )
+from .ultrasound_reviews import load_ultrasound_reviews
 from .vocab import ConceptGraph
 
 CONSUMER_KINDS = frozenset(
@@ -703,7 +704,7 @@ class DeliveryGraph:
                 )
         reviews = curation.reviews_for_exports(exports)
         ultrasound = (
-            ultrasound_reviews_for_exports(repo, registry, exports) if repo is not None else ()
+            load_ultrasound_reviews(repo, registry, exports=exports) if repo is not None else ()
         )
         return ImpactResult(
             target=target,
@@ -1100,10 +1101,13 @@ def _load_ultrasound_sweep_consumers(
         doc = _read_json(track_file)
         common = doc.get("common", {})
         owner = track_file.resolve().relative_to(repo).as_posix()
-        for sweep in doc.get("sweeps", []):
+        # Single-track files use the root object as the sweep. Only a declared
+        # native port introduces a new consumer for these singletons.
+        sweeps = doc.get("sweeps", [doc] if doc.get("sceneAssets") else [])
+        for sweep in sweeps:
             if not isinstance(sweep, dict) or not sweep.get("id"):
                 continue
-            scene_assets = sweep.get("sceneAssets", {})
+            scene_assets = sweep.get("sceneAssets", common.get("sceneAssets", {}))
             if pinned_only and not scene_assets:
                 continue
             cid = f"ultrasound:sweep:{track_file.stem}:{sweep['id']}"
@@ -1112,7 +1116,8 @@ def _load_ultrasound_sweep_consumers(
             existing_ids.add(cid)
             case = sweep.get("case", common.get("case"))
             parts = tuple(
-                p for p in sweep.get("parts", common.get("parts", [])) if isinstance(p, str)
+                p if isinstance(p, str) else p["id"]
+                for p in sweep.get("parts", common.get("parts", []))
             )
             reqs = tuple(
                 Requirement(
@@ -1130,9 +1135,10 @@ def _load_ultrasound_sweep_consumers(
                     revision_id=ref.revision,
                     export_id=ref.export,
                     requirement_id=f"part:{part}",
+                    registration=ref.registration,
                 )
                 for part, raw in scene_assets.items()
-                for ref in (ExportRef.model_validate(raw),)
+                for ref in (SweepSceneAssetRef.model_validate(raw),)
             )
             consumers.append(
                 Consumer(

@@ -15,6 +15,12 @@ Use Cases also opens the bilingual oral-spaces cutaways and four regional locato
 
 The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the left kidney outline trial and both dental film collections. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
 
+### Ultrasound Development
+
+**Use Cases → Ultrasound Anatomy → Development** shows the independent review for each selected comparison, including held trials. Open a card to inspect the previous sweep, protected source sections, saved acquisition and exact downloadable mesh. The chapter counter counts distinct worked chapters with native runtime pins against the 410 audited chapters. Several chapters can use one asset. Savings count each selected previous/current export pair once. The cards work with the study server stopped. [Wave 2B ports and chapter decisions](../../records/campaigns/ultrasound-refinement/wave-2b/README.md) · [Pancreas 3D orientation and held scan-section claim](../../records/campaigns/ultrasound-refinement/wave-2a/pancreas/orientation-r02/README.md)
+
+To add a card, place a `gallery-card.json` beside its workbench `reviews.json`, pinned `measurements.json` and WebPs. Use a unique slug, an exact native export reference and a case, chapter and part selector. Set `adopted` when the chapter has an exact runtime pin. List the lead comparison first, followed by the witnesses to show under the disclosure. The build discovers these declarations and generates `ultrasound-progress/index.json`, with each card's record and payloads in its slug folder. [Right kidney declaration](../../experiments/ultrasound-sweep/development/asset-reviews/kidney-wave-1b/gallery-card.json)
+
 ### Files in the imported atlas packages
 
 The Static Cardiac Atlas entry attaches the ten RAS-mm STL exports and editable Blender file to its [static ED delivery](../../docs/gallery/routes-and-api.md#page-links). The original **All indexed files** disclosure is available on the family overview. For the original texture study, use the [retained UV layout and texture maps](../../heart/Cardiac_Atlas/textures/), [normal-map measurements](../../heart/Cardiac_Atlas/textures/Normal_QA.json) and [diagnostic render recipe](../../heart/Cardiac_Atlas/render_normal_diagnostic.py). The imported guide’s render paths refer to its original distribution.
