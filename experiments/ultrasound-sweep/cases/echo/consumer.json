@@ -8,7 +8,7 @@
       "chapter": "psax-mv-section",
       "presentation": "pathology-companion",
       "workedFrame": 27,
-      "observation": "Identify the individually selectable leaflets at the atlas annulus in this authored static open pose. The worked echo supplies acquisition planes, motion and flow.",
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
       "scene": {
         "initialState": "mitral",
         "initialView": "superior",
@@ -99,7 +99,7 @@
       "chapter": "plax-section",
       "presentation": "pathology-companion",
       "workedFrame": 27,
-      "observation": "Identify the individually selectable leaflets at the atlas annulus in this authored static open pose. The worked echo supplies acquisition planes, motion and flow.",
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
       "scene": {
         "initialState": "mitral",
         "initialView": "oblique",
@@ -190,7 +190,7 @@
       "chapter": "plax-section",
       "presentation": "pathology-companion",
       "workedFrame": 27,
-      "observation": "Identify the individually selectable leaflets at the atlas annulus in this authored static open pose. The worked echo supplies acquisition planes, motion and flow. Here the mitral leaflets provide adjacent inflow orientation. The worked exam supplies the aortic finding.",
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading. The mitral valve orients the inflow side beside the aortic finding.",
       "scene": {
         "initialState": "mitral",
         "initialView": "oblique",
@@ -281,7 +281,7 @@
       "chapter": "rv-inflow-section",
       "presentation": "pathology-companion",
       "workedFrame": 27,
-      "observation": "Identify the individually selectable leaflets at the atlas annulus in this authored static open pose. The worked echo supplies acquisition planes, motion and flow.",
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
       "scene": {
         "initialState": "tricuspid",
         "initialView": "superior",
@@ -393,7 +393,7 @@
       "chapter": "a4c-section",
       "presentation": "pathology-companion",
       "workedFrame": 27,
-      "observation": "Compare the two atrioventricular valves in one atlas frame. Their authored open pose shows the leaflet relationships. The worked echo supplies chamber motion and flow.",
+      "observation": "Follow each leaflet to the annulus in this static open pose. The narrow hinge and commissure gaps separate selectable meshes. Use the worked echo for motion, Doppler, calipers and grading.",
       "scene": {
         "initialState": "both-valves",
         "initialView": "superior",

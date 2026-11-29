@@ -40,7 +40,7 @@
       "width": 1250,
       "height": 573,
       "alt": "Dilated collecting system in the right kidney",
-      "caption": "The lateral view shows the clubbed branches within the translucent exterior. Both renal chapters use this same shape and camera."
+      "caption": "The lateral view shows the clubbed branches within the translucent exterior. The lateral prevoid and postvoid chapters share this shape and camera."
     },
     {
       "file": "bladder-prevoid-section.webp",
@@ -69,6 +69,13 @@
       "height": 573,
       "alt": "Postvoid bladder in right lateral view",
       "caption": "The shallow dome sits near the base. Both states use a fixed scale."
+    },
+    {
+      "file": "bladder-source-and-states.webp",
+      "width": 990,
+      "height": 728,
+      "alt": "Matched oblique and reverse views of atlas bladder patches and two authored filling states",
+      "caption": "The HRA atlas provides the neck and base landmarks. Both rows use the same scale. Its fill level is unknown. The model expands and flattens the dome around the neck."
     }
   ],
   "companionExports": [

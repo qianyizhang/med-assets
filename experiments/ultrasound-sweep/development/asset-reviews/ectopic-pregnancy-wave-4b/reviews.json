@@ -1,14 +1,15 @@
 {
   "version": 1,
   "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
-  "measurementsSha256": "49e0e6e562f7ef69f4bde89905e8e10c4072420dc10813247f5de186f9dee41e",
+  "measurementsSha256": "43e46b43978f17e838dff1f071db857dfdb839689143dbe8ba2af49542a7e206",
   "evidenceSha256": {
     "adnexal-cutaway-lateral.webp": "9f202e67aa9233a5aad55a000876bb8d98830cf736b76505df90db5c275a57db",
     "native-clay-lateral.webp": "464073021078e7c6f9e571738c30272cfd5abf4ca099655ac3706a78c47c7aba",
     "adapted-clay-lateral.webp": "48716056c5830238dc798db3bb24c746246ee8d22f94548b878ac5e22ba776c6",
     "adapted-clay-oblique.webp": "be75a1e3eaefa89eea0c38b56119c243d7c1e352aa53389cf0c7abfb72a1e02d",
     "sac-section-transverse.webp": "3b7b9b697a1b5d1b80ac05f9702c3f52084393c201df1530477df51ae519769b",
-    "live-right-adnexa.webp": "3f9b558e8ef80227217dc0865fd6fa199dcdf6af8cef87f24a24ff3be398112d"
+    "live-right-adnexa.webp": "518206c02391bd74f46d5f451e0bb6300d387a6957edeec4737c0a7efd6d9b87",
+    "live-isolated-sacs.webp": "576842a724d18297e70501d76e6680d183a57646b79ebb5fe983d49eb90ff6ee"
   },
   "records": [
     {
@@ -19,23 +20,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary",
       "meshSha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
-      "chapterSha256": "3825057178acd377936b2c0580ec6623ca4b871af9aef0c3de3664a1bb4ebc23",
+      "chapterSha256": "b0decceb348e8b7b6695b09abba07909e01395a2af6e2114ed7e68aa937b4164",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Identify the separate right ovary beside the expanded tube.",
-      "note": "The ovary preserves the atlas contour and its pose relative to the tube. The atlas frame is independent of the worked acquisition.",
+      "note": "The ovary preserves the atlas contour and its pose relative to the tube. The atlas frame is independent of the worked acquisition. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 4,
         "form": 3,
-        "readability": 3,
-        "economy": 3
+        "readability": 4,
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "Both lateral clay views retain the same ovary. The nearest sampled gap between the ovary and gestational sac is 8.65 mm in the teaching frame.",
-        "form": "The oblique view preserves the broad upper end and narrower opposite pole. The donor surface has a coarse, simplified outline.",
-        "readability": "The lateral launch leaves a visible gap between the opaque ovary and the expanded ampulla. The cutaway locates the sac within the neighboring tube.",
-        "economy": "The single closed 410-triangle exterior occupies 7,412 bytes and provides the ovarian landmark at this zoom."
+        "form": "Matched HRA and adapted clay views preserve the broad pole and taper. The oblique contour remains coarse. Its exact donor supplies little surface detail.",
+        "readability": "The lateral launch preserves a continuous dark gap around the ovary in grayscale. The oblique clay view exposes the ampullary bulge alongside the separate ovarian pole.",
+        "economy": "The half-face trial saves 3,708 packed bytes (410 to 204 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the broader ovarian pole in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -64,9 +65,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -85,23 +91,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary",
       "meshSha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
-      "chapterSha256": "f346a17f6a4dcaf04fe759c390aaaf416936f940d4c4bd6d3200d5e9e7fc2110",
+      "chapterSha256": "a5e46921d7b0a8acdcc9fb99458d53ea274c6ad50221e04970b7a047b0401c76",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Identify the separate right ovary beside the expanded tube.",
-      "note": "The ovary preserves the atlas contour and its pose relative to the tube. The atlas frame is independent of the worked acquisition.",
+      "note": "The ovary preserves the atlas contour and its pose relative to the tube. The atlas frame is independent of the worked acquisition. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 4,
         "form": 3,
-        "readability": 3,
-        "economy": 3
+        "readability": 4,
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "Both lateral clay views retain the same ovary. The nearest sampled gap between the ovary and gestational sac is 8.65 mm in the teaching frame.",
-        "form": "The oblique view preserves the broad upper end and narrower opposite pole. The donor surface has a coarse, simplified outline.",
-        "readability": "The lateral launch leaves a visible gap between the opaque ovary and the expanded ampulla. The cutaway locates the sac within the neighboring tube.",
-        "economy": "The single closed 410-triangle exterior occupies 7,412 bytes and provides the ovarian landmark at this zoom."
+        "form": "Matched HRA and adapted clay views preserve the broad pole and taper. The oblique contour remains coarse. Its exact donor supplies little surface detail.",
+        "readability": "The lateral launch preserves a continuous dark gap around the ovary in grayscale. The oblique clay view exposes the ampullary bulge alongside the separate ovarian pole.",
+        "economy": "The half-face trial saves 3,708 packed bytes (410 to 204 triangles). Across the two chapter angles the largest silhouette difference was 1 px at the broader ovarian pole in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -130,9 +136,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -151,23 +162,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube",
       "meshSha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
-      "chapterSha256": "b7fb8dae3bf50adfc1fb3043c59b96906645ad18de23c89112334ae194ecd037",
+      "chapterSha256": "88f8a901cbf3610d98cab644811c27df99673557bca6d8ca6490d036ad42ff15",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
-      "task": "Follow the tube into and out of the expanded ampulla.",
-      "note": "The atlas isthmus and ampulla form the tube. The widening is authored. Two end rims close the reviewed segment. The fimbriae and infundibulum lie beyond its distal cut.",
+      "task": "Trace the right tube through the expanded ampulla to its upper cut rim in the right lateral view.",
+      "note": "The atlas isthmus and ampulla form the tube. The widening is authored. Two end rims close the reviewed segment. The fimbriae and infundibulum lie beyond its distal cut. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 3,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The matched atlas view shows the original curved route. The adapted view keeps the thin route on either side of the localized expansion.",
-        "form": "The asymmetric expansion and return to a narrow tube persist obliquely. The cutaway shows the lumen and the display rims at the donor segment ends.",
+        "form": "In lateral and oblique clay the narrow tube flares abruptly into a bulge. The matched HRA view supports its course through the ampulla. The modeled expansion and its finish have no registered reference.",
         "readability": "The lateral launch shows the sac inside the expanded outline. In the cutaway, a reviewer can follow the ampullary wall around the sac.",
-        "economy": "One selectable wall with 6,500 triangles preserves the narrow limbs and expanded middle. Both the internal and external surfaces contribute to the section."
+        "economy": "The half-face trial saves 58,500 packed bytes (6,500 to 3,250 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the upper tubal cut rim in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -196,9 +207,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -217,23 +233,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube",
       "meshSha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
-      "chapterSha256": "c82a1a67121e2a8037fbef979d4f1b2d892efc8fec54b2763d63f452a26782c1",
+      "chapterSha256": "bc68342201e0336b60dada3800c46e66e91dd0e717418e5351db6a09736b15de",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
-      "task": "Follow the tube into and out of the expanded ampulla.",
-      "note": "The atlas isthmus and ampulla form the tube. The widening is authored. Two end rims close the reviewed segment. The fimbriae and infundibulum lie beyond its distal cut.",
+      "task": "Trace the right tube through the expanded ampulla to its upper cut rim in the right lateral view.",
+      "note": "The atlas isthmus and ampulla form the tube. The widening is authored. Two end rims close the reviewed segment. The fimbriae and infundibulum lie beyond its distal cut. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 3,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The matched atlas view shows the original curved route. The adapted view keeps the thin route on either side of the localized expansion.",
-        "form": "The asymmetric expansion and return to a narrow tube persist obliquely. The cutaway shows the lumen and the display rims at the donor segment ends.",
+        "form": "In lateral and oblique clay the narrow tube flares abruptly into a bulge. The matched HRA view supports its course through the ampulla. The modeled expansion and its finish have no registered reference.",
         "readability": "The lateral launch shows the sac inside the expanded outline. In the cutaway, a reviewer can follow the ampullary wall around the sac.",
-        "economy": "One selectable wall with 6,500 triangles preserves the narrow limbs and expanded middle. Both the internal and external surfaces contribute to the section."
+        "economy": "The half-face trial saves 58,500 packed bytes (6,500 to 3,250 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the upper tubal cut rim in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -262,9 +278,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -283,23 +304,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:tubal-gestational-sac",
       "meshSha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
-      "chapterSha256": "bed82554c03e43cf6adff022c011450a82c62ada5422154be6fef98495ec521c",
+      "chapterSha256": "d913b439ed14e96d7dcd1fbbaeeaba262e61e010a9a9aa981b70602cb0953e89",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Locate the gestational sac inside the expanded right tube and outside the ovary.",
-      "note": "The cutaway exposes an authored gestational sac in the widened ampulla. The separate ovary remains intact. The worked acquisition supplies the caliper and clinical interpretation.",
+      "note": "The cutaway exposes an authored gestational sac in the widened ampulla. The separate ovary remains intact. The worked acquisition supplies the caliper and clinical interpretation. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The sections place the two-walled sac inside the tube around the smaller yolk sac. The measured model clearances are 0.23 mm to the tube wall and 8.65 mm to the ovary.",
-        "form": "The sac has a curved, tapered outer border and a cavity-facing wall. Both contours can be followed into the transverse cut.",
+        "form": "The lateral and transverse cuts show a cavity and a continuous wall. The SRU tubal-ring examples support an extraovarian sac. They provide no surface reference for the authored three-dimensional wall.",
         "readability": "The transparent launch shows the sac inside the ampullary outline. The transverse cut resolves its wall separately from the yolk sac.",
-        "economy": "Two closed surfaces describe the outer and inner sac walls. The 3,680 triangles preserve both borders at the sectional zoom."
+        "economy": "The half-face trial saves 33,120 packed bytes (3,680 to 1,840 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the upper sac wall in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -328,9 +349,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -349,23 +375,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:tubal-gestational-sac",
       "meshSha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
-      "chapterSha256": "7c00233f6bd82ebe5476c52d6607bc4199d50cabd1e6c12b0f5ac24951e6ee43",
+      "chapterSha256": "dc986a4129d470897d2e5daa63832a110e19aa18a27407cb8cdfb6dbdee9280c",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Identify which modeled sac corresponds to the target named in the extraovarian-sac chapter.",
-      "note": "The cutaway exposes an authored gestational sac in the widened ampulla. The separate ovary remains intact. The worked acquisition supplies the caliper and clinical interpretation.",
+      "note": "The cutaway exposes an authored gestational sac in the widened ampulla. The separate ovary remains intact. The worked acquisition supplies the caliper and clinical interpretation. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The sections place the two-walled sac inside the tube around the smaller yolk sac. The measured model clearances are 0.23 mm to the tube wall and 8.65 mm to the ovary.",
-        "form": "The sac has a curved, tapered outer border and a cavity-facing wall. Both contours can be followed into the transverse cut.",
+        "form": "The lateral and transverse cuts show a cavity and a continuous wall. The SRU tubal-ring examples support an extraovarian sac. They provide no surface reference for the authored three-dimensional wall.",
         "readability": "The transparent launch shows the sac inside the ampullary outline. The transverse cut resolves its wall separately from the yolk sac.",
-        "economy": "Two closed surfaces describe the outer and inner sac walls. The 3,680 triangles preserve both borders at the sectional zoom."
+        "economy": "The half-face trial saves 33,120 packed bytes (3,680 to 1,840 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the upper sac wall in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -394,9 +420,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -415,23 +446,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:yolk-sac",
       "meshSha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
-      "chapterSha256": "7eefa8b90ecc7490fc91ddd187ce163d2fd8eb913437ef791709096119000bc0",
+      "chapterSha256": "e5baaefe09c8d1a730f3651c00e0098051d01d32263f24f0029180a13871d155",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Identify the smaller yolk sac enclosed by the gestational sac.",
-      "note": "The yolk sac is an authored hollow teaching shape. The transverse cut exposes its wall and the surrounding space.",
+      "note": "The yolk sac is an authored hollow teaching shape. The transverse cut exposes its wall and the surrounding space. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The yolk sac remains inside the gestational cavity in two cuts. The smallest sampled distance to the surrounding sac wall is 0.43 mm in the model.",
-        "form": "Both sections show a compact curved wall nested within the larger shell. Its simple rounded form represents the authored surrogate.",
-        "readability": "Its circular outline is subdued through the two transparent walls at launch. The transverse cut clearly separates the smaller shell.",
-        "economy": "The outer and cavity-facing surfaces use 1,904 triangles together. Both are visible in the cut face."
+        "form": "A small round wall surrounds a cavity within the gestational sac in both cuts. The SRU figures support this nested relationship. The smooth idealized shell has no independent surface reference.",
+        "readability": "The inner shell is faint through two walls at launch. The Sac and yolk sac state removes the overlying tube, and the transverse cut confirms enclosure.",
+        "economy": "The half-face trial saves 17,136 packed bytes (1,904 to 952 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the upper rim of the small shell in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -460,9 +491,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },
@@ -481,23 +517,23 @@
       "occurrence": 1,
       "revision": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:yolk-sac",
       "meshSha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
-      "chapterSha256": "20034a0c2fccc1b5bae1df1106d615448ac24716cb77fea2b281f35562b24a94",
+      "chapterSha256": "f5cf8b8ae280ddc5a4ede89e47e55eb337f5b54d92e1b8b336208c6c79be15ec",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Identify the smaller yolk sac enclosed by the gestational sac.",
-      "note": "The yolk sac is an authored hollow teaching shape. The transverse cut exposes its wall and the surrounding space.",
+      "note": "The yolk sac is an authored hollow teaching shape. The transverse cut exposes its wall and the surrounding space. The upper cut rim in the right lateral view ends at the ampulla.",
       "scores": {
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The yolk sac remains inside the gestational cavity in two cuts. The smallest sampled distance to the surrounding sac wall is 0.43 mm in the model.",
-        "form": "Both sections show a compact curved wall nested within the larger shell. Its simple rounded form represents the authored surrogate.",
-        "readability": "Its circular outline is subdued through the two transparent walls at launch. The transverse cut clearly separates the smaller shell.",
-        "economy": "The outer and cavity-facing surfaces use 1,904 triangles together. Both are visible in the cut face."
+        "form": "A small round wall surrounds a cavity within the gestational sac in both cuts. The SRU figures support this nested relationship. The smooth idealized shell has no independent surface reference.",
+        "readability": "The inner shell is faint through two walls at launch. The Sac and yolk sac state removes the overlying tube, and the transverse cut confirms enclosure.",
+        "economy": "The half-face trial saves 17,136 packed bytes (1,904 to 952 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the upper rim of the small shell in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -526,9 +562,14 @@
             "candidateLabel": "The cut crosses the outer tube, gestational wall and smaller yolk sac. The ovarian exterior lies apart."
           },
           {
-            "label": "Worked right-adnexal companion in Chrome",
+            "label": "Right-lateral launch in both worked adnexal chapters",
             "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-right-adnexa.webp",
-            "candidateLabel": "The right-lateral launch preserves the ovarian gap. The yolk sac is faint through the two translucent walls. Both chapter launches use this view."
+            "candidateLabel": "The upper tube ends at the ampullary cut. A visible gap separates it from the ovary. Two translucent walls partially obscure the yolk sac."
+          },
+          {
+            "label": "Sac and yolk sac isolated at the shared lateral scale",
+            "candidate": "asset-reviews/ectopic-pregnancy-wave-4b/live-isolated-sacs.webp",
+            "candidateLabel": "Hiding the right ovary and tube exposes the small yolk sac inside the blue-green gestational shell. Both chapters offer this state."
           }
         ]
       },

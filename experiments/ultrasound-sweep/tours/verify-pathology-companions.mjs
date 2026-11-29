@@ -90,6 +90,19 @@ try {
     const config = JSON.parse(raw);
     assert.deepEqual(config.states, scene.states);
     assert.equal(config.frame, workedFrame);
+    if (caseId === 'thyroid-nodule') {
+      const initial = config.states.find(state => state.id === config.initialState);
+      const aboveLesion = chapter === 'thyroid-axial-superior';
+      assert.deepEqual(initial.parts, aboveLesion ? ['thyroid-lobe-shell'] : ['thyroid-lobe-shell', 'worked-nodule']);
+      if (chapter === 'thyroid-nodule-trans' || chapter === 'thyroid-nodule-long') {
+        const comparison = config.states.find(state => state.id === 'feature-variant');
+        assert.deepEqual(comparison.parts, ['thyroid-lobe-shell', 'tr5-nodule', 'echogenic-foci']);
+      }
+    }
+    if (caseId === 'abdomen-survey' && chapter === 'ivc-long') {
+      assert.ok(inventory.cases.find(row => row.id === caseId).chapters
+        .find(row => row.id === chapter).exemplar, 'Keep the prior CT sweep alongside the confluence companion');
+    }
     for (const pin of pins) {
       const part = pin.requirement.slice('part:'.length);
       const bound = inventory.chapterMeshBindings[caseId][chapter][part];

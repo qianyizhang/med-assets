@@ -1,7 +1,7 @@
 {
   "version": 1,
   "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
-  "measurementsSha256": "e476a7bd9690241bf2ff0b826dda0184c2842c55ac6941ff1b1e4b7108b7d15b",
+  "measurementsSha256": "aafaf586251240626a23868238f76a8f7f2433b0b71372a4ba6bd52b03f471fd",
   "evidenceSha256": {
     "midsagittal-neck-section.webp": "92be7953fa104feb26bf04212d4b4218442bba5f1d0bfcc9ed00cf71f314463f",
     "fetal-profile-clay.webp": "975fcfd12ea217ec13a1547a249b10ed0da4bbfde225bc54428f6697af660b12",
@@ -20,7 +20,7 @@
       "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
       "chapterSha256": "11c85309afcc3738c222368a9a146c5f1e257fa31335ef5c8d39cbdd9fcf0b4a",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Use the fetal profile to orient the posterior neck and the separate amnion.",
       "note": "The fetal exterior is an exact copy of the governed authored 12-week donor. The face and flexed limbs provide orientation.",
@@ -28,13 +28,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 4,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The packed fetal exterior is byte-identical to the governed donor. In section its skin encloses the pocket and remains separated from the amnion.",
-        "form": "The neutral profile has a recognizable forehead, projecting face and flexed limbs. These features remain visible in the oblique view. Facial and limb surfaces are simplified.",
+        "form": "The clay profile and oblique neck view retain the forehead and neck bend. The ISUOG midsagittal profile supports their orientation. The donor face and limbs remain rounded approximations.",
         "readability": "The face establishes the anterior direction at launch. The grayscale section preserves the skin outline between the internal fluid and external amnion.",
-        "economy": "The 8,000-triangle donor remains a single selectable surface. Its profile and nape anchor the two smaller parts."
+        "economy": "The half-face trial saves 72,000 packed bytes (8,000 to 4,000 triangles). Across the two chapter angles the largest silhouette difference was 0.71 px at the upper cranial outline in the sagittal view. Substituting this lighter exterior alone reduced pocket-to-skin clearance to 0.270 mm, below the 0.28 mm gate. Retain the exact donor."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -81,7 +81,7 @@
       "meshSha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
       "chapterSha256": "9fcf3ba265d528763e0ee7e594dafdaf77bebb1b84c4d6167155cdbb39ea3220",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Distinguish the subcutaneous nuchal fluid from the amnion behind the fetal neck.",
       "note": "The pocket follows the posterior contour of the authored fetal exterior. Its thickness is illustrative. The worked acquisition supplies the nuchal measurement.",
@@ -89,13 +89,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 4,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The midline section puts the pocket within the skin contour. The exported model has a sampled minimum skin clearance of 0.32 mm.",
-        "form": "The pocket follows the nape and tapers toward the head and back. Its chevron becomes narrower obliquely. Its thickness is an authored display choice.",
+        "form": "The taper follows the nape in the midsagittal cut and oblique view. The ISUOG image and guideline support the posterior fluid space. The model’s broad chevron and thickness are authored.",
         "readability": "At launch the pocket follows the posterior neck, with a visible gap to the amnion. The oblique view confirms its depth and the grayscale section preserves both boundaries.",
-        "economy": "The 3,456 triangles form a single closed pocket. Curved borders and the tapering rim remain visible at the section zoom."
+        "economy": "The half-face trial saves 31,104 packed bytes (3,456 to 1,728 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the tapered upper tip in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -142,7 +142,7 @@
       "meshSha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
       "chapterSha256": "2854d77f17d9825b919c5c846cb874717359381c4eadc20ef8195a5378f42e3f",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4B pregnancy reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up reviewer · Codex agent",
       "reviewedOn": "2026-11-29",
       "task": "Locate the external amnion window behind the fetal skin.",
       "note": "The isolated patch samples the governed posterior amniotic-cavity boundary. The edge and thickened window indicate the extent of the displayed patch.",
@@ -150,13 +150,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 4,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The sampled patch departs by at most 0.14 mm from the donor boundary along the anterior–posterior axis. Its sampled minimum separation from the fetus is 3.91 mm.",
-        "form": "The midsagittal view shows a thin tapered slice. The oblique view reveals its broader patch and deliberate display edge.",
+        "form": "The thin section becomes a broad, bounded patch in the oblique view. ISUOG supports a membrane separate from the skin. The exposed cut edges and thickness belong to the display window.",
         "readability": "The dark gap between skin and patch remains visible at launch and in grayscale. The oblique view confirms the patch lies outside the fetal profile.",
-        "economy": "One 3,456-triangle closed patch contains the two broad faces and their shared rim. The cropped extent makes it separately selectable."
+        "economy": "The half-face trial saves 31,104 packed bytes (3,456 to 1,728 triangles). Across the two chapter angles the largest silhouette difference was 0.5 px at the superior patch edge in the sagittal view."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {

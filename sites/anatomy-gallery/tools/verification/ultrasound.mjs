@@ -94,6 +94,29 @@ export async function checkWorkedExams({ browser, base, capture, builtApp }) {
       visits.map(visit => prefix + visit.route));
     await groups.locator('summary').first().click();
     if (capture) await groups.screenshot({ path: path.join(capture, 'worked-exam-index.png') });
+    const discovery = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-discovery.json')));
+    for (const model of Object.values(discovery.workedAssets)) {
+      const family = discovery.families[model.asset] ?? model.asset.replaceAll(':', '-');
+      await page.goto(base + '/#/library/' + family + '/' + model.revision + '?file=' + model.sha256);
+      await page.getByText(model.sha256, { exact: true }).waitFor();
+      const href = await page.getByRole('link', { name: 'Download exact packed mesh' }).getAttribute('href');
+      assert.equal(href, prefix + 'pathology/meshes/' + model.sha256 + '.mesh');
+      const resource = await page.request.get(base + href);
+      assert.equal(resource.status(), 200);
+      const mesh = await resource.body();
+      assert.equal(mesh.length, model.bytes);
+      assert.equal(createHash('sha256').update(mesh).digest('hex'), model.sha256);
+      for (const use of model.workedUses) {
+        const link = page.getByRole('link', { name: use.visit + ' · ' + use.chapter, exact: true });
+        assert.equal(await link.getAttribute('href'), use.url);
+        if (!use.review) continue;
+        const task = link.locator('../..');
+        await task.locator('summary').click();
+        assert.equal(await task.locator('dt').count(), 4);
+        assert.ok(await task.getByText(use.review.task, { exact: true }).isVisible());
+        await task.locator('img').evaluate(image => image.decode());
+      }
+    }
     const newRoutes = new Map([
       ['echo-normal', 'a4c-section'],
       ['echo-aortic-stenosis', 'plax-section'],

@@ -19,6 +19,7 @@ import { Scene } from './Scene.jsx';
 import { BalancedDownload } from './BalancedDownload.jsx';
 import { AdrenalReviewLinks } from './BodyPartsReview.jsx';
 import { refinementPath } from './Refinements.jsx';
+import { progressMediaUrl } from './UltrasoundDevelopment.jsx';
 import { Evidence } from './Evidence.jsx';
 import { Link, Label, Heading, Missing } from './GalleryUI.jsx';
 
@@ -52,10 +53,11 @@ function compareRows(a, b, sort) {
 }
 
 function AssetItem({ row, remember, layout }) {
+  const image = row.image ?? (row.reviewFigure && progressMediaUrl(row.reviewFigure.slug, row.reviewFigure.file));
   return (
     <Link className={'ga-asset ga-asset-' + layout} to={row.path} onClick={remember}>
       <div className="ga-asset-image">
-        {row.image ? <img src={row.image} alt="" loading="lazy" /> : <span>No preview</span>}
+        {image ? <img src={image} alt="" loading="lazy" /> : <span>No preview</span>}
       </div>
       <div className="ga-asset-name">
         <span className="ga-classification">

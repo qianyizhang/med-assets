@@ -222,5 +222,20 @@
       "captureSha256": "f9c1b7ae8ebe5204143edb4bd1141fadebaee122203d419b0983677c4f2764e3"
     }
   },
-  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment."
+  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment.",
+  "followupFormReferences": {
+    "reverseExterior": "Matched neutral source and wall in the review. The normal s1233 donor supplies the outer contour. The inner wall and cut window are authored.",
+    "stoneAndLumen": "Bowra et al. (Dr. Darmas), nonimpacted gallstones, The POCUS Atlas. Separate case, reference by citation.",
+    "sourceUrl": "https://www.thepocusatlas.com/hepatobiliary",
+    "referenceManifest": "experiments/ultrasound-sweep/cases/acquired/references.json",
+    "caseKey": "abdomen-biliary-stone"
+  },
+  "independentRimReadback": {
+    "method": "Decode outer triangles from the first vertex half of the packed wall. Count open edges, vertex incidence and graph components. Measure each rim point against all finite donor edges in the 1.5 mm source grid.",
+    "rimEdges": 149,
+    "boundaryComponents": 1,
+    "degreeAtEveryRimVertex": 2,
+    "maxRimVertexToDonorEdgeMm": 2.145e-05,
+    "maxRetainedOuterVertexToDonorEdgeMm": 2.289e-05
+  }
 }

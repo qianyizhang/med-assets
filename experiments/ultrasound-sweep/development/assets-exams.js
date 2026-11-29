@@ -23,10 +23,10 @@ function neck(entry, id, pathology) {
         missingPart('library/lymph_node', 'Lymph node · HRA', id, 'Cervical node location', 'The normal gland and generic lymph node references have no registered cervical nodal levels.')];
     }
     if (!/^thyroid-(?:axial(?:-superior)?|right-long(?:-nodule)?|left-long|nodule-(?:trans|long)|long-limited|left-lower-retry)$/.test(id)) return;
-    const nodule = entry.id === 'thyroid-nodule' && (id.includes('nodule') || id === 'thyroid-axial-superior');
+    const nodule = entry.id === 'thyroid-nodule' && id.includes('nodule');
     return [sweep('thyroid-' + side, 'thyroid_gland', 'trachea', 'common_carotid_artery_' + side),
-      nodule && !pathology?.parts['tr5-nodule'] ? gap('thyroid-suspicious-nodule', 'suspicious-margin-and-foci', 'Suspicious thyroid nodule',
-        'The tour uses a modeled lesion. There is no independently inspectable nodule with the taught margin and echogenic foci.', true) : [],
+      nodule && !pathology?.parts['worked-nodule'] ? gap('thyroid-suspicious-nodule', 'worked-nodule', 'Worked right thyroid nodule',
+        'This chapter has no 3D companion for the smooth, taller-than-wide nodule shown in the worked scan.', true) : [],
       /limited|retry/.test(id) ? state('thyroid', id, 'Lower-pole coverage and repeat') : []];
   }
   const match = /^(right|left)-(transverse|cca-gray|bifurcation-gray|ica-gray|color|proximal-cca|distal-cca|proximal-ica|distal-ica|eca|vertebral|distal-ica-retry|distal-lumen|before|jet|beyond)$/.exec(id);
@@ -191,7 +191,7 @@ function aaa(entry, id, pathology) {
     sweep('aortic-screening', iliac ? 'iliac_artery_left' : 'aorta', ...(iliac ? ['iliac_artery_right'] : ['inferior_vena_cava', 'vertebrae'])),
     state('aaa', id, id.includes('distal-attempt') || id.includes('repeat') ? 'Limited window and repeat acquisition'
       : /long/.test(id) ? 'Long-axis span, flow and caliper endpoints' : 'Outer-wall measurement and caliper endpoints'),
-    entry.id === 'aaa-positive' && /sac|iliac/.test(id) && !pathology?.parts['mural-thrombus'] ? missingPart('aaa:aortic-model', 'Aortic and iliac model', 'mural-thrombus', 'Separate mural thrombus boundary',
+    entry.id === 'aaa-positive' && id.startsWith('sac-') && !pathology?.parts['mural-thrombus'] ? missingPart('aaa:aortic-model', 'Aortic and iliac model', 'mural-thrombus', 'Separate mural thrombus boundary',
       'The registered model provides selectable wall and lumen, without an inspectable separate thrombus surface.') : []];
 }
 

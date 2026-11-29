@@ -516,7 +516,7 @@
       "chapter": "right-adnexa",
       "presentation": "pathology-companion",
       "workedFrame": 8,
-      "observation": "Locate the authored sac within the expanded right ampulla and trace its relationship to the separate HRA-derived ovary. The worked acquisition supplies ultrasound appearance, measurements and diagnosis.",
+      "observation": "Trace the right tube to the widened ampulla beside the ovary. In the right lateral view, the upper cut rim marks the end of the model. The infundibulum and fimbriae lie beyond it. Choose “Sac and yolk sac” to see the nested structures. The worked scan supplies the calipers.",
       "scene": {
         "initialState": "right-adnexa",
         "initialView": "sagittal",
@@ -527,6 +527,14 @@
             "parts": [
               "right-ovary",
               "right-uterine-tube",
+              "tubal-gestational-sac",
+              "yolk-sac"
+            ]
+          },
+          {
+            "id": "sacs",
+            "label": "Sac and yolk sac",
+            "parts": [
               "tubal-gestational-sac",
               "yolk-sac"
             ]
@@ -628,7 +636,7 @@
       "chapter": "tubal-measure",
       "presentation": "pathology-companion",
       "workedFrame": 8,
-      "observation": "Locate the authored sac within the expanded right ampulla and trace its relationship to the separate HRA-derived ovary. The worked acquisition supplies ultrasound appearance, measurements and diagnosis.",
+      "observation": "Trace the right tube to the widened ampulla beside the ovary. In the right lateral view, the upper cut rim marks the end of the model. The infundibulum and fimbriae lie beyond it. Choose “Sac and yolk sac” to see the nested structures. The worked scan supplies the calipers.",
       "scene": {
         "initialState": "right-adnexa",
         "initialView": "sagittal",
@@ -639,6 +647,14 @@
             "parts": [
               "right-ovary",
               "right-uterine-tube",
+              "tubal-gestational-sac",
+              "yolk-sac"
+            ]
+          },
+          {
+            "id": "sacs",
+            "label": "Sac and yolk sac",
+            "parts": [
               "tubal-gestational-sac",
               "yolk-sac"
             ]

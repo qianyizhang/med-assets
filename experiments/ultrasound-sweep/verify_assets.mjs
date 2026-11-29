@@ -259,10 +259,16 @@ async function verifyAbdominalWorkspace(context, entries) {
 
   assert.ok(available.some((row) => row.donor?.source === 'gallery' && row.chapter === 'bladder-uvj'));
 
+  const collecting = chapter => available.find(row => row.chapter === chapter && row.part === 'dilated-collecting-system');
+  assert.ok(collecting('renal-right-hydro')?.meshDigest, 'Prevoid renal companion is unavailable.');
+  assert.equal(collecting('renal-right-postvoid')?.meshDigest, collecting('renal-right-hydro').meshDigest);
+  const postvoidGap = requirements.find(row => row.chapter === 'renal-right-postvoid' && row.part === 'postvoid-collecting-system');
+  assert.match(postvoidGap?.missingReason ?? '', /separate acquired postvoid reference/i);
+
   const standalone = sources.sweeps.find((row) => row.case === 'gallbladder' && row.part === 'gallbladder');
   assert.ok(standalone, 'Standalone gallbladder donor is unavailable.');
-  const biliary = available.find((row) => row.case === 'abdomen-biliary-stone' &&
-    row.chapter === 'biliary-stone-transverse' && row.mesh === standalone.mesh);
+  const biliary = available.find((row) => row.case === 'abdomen-survey' &&
+    row.chapter === 'abd-gb-short' && row.mesh === standalone.mesh);
   assert.ok(biliary, 'Transverse biliary view did not reuse the standalone gallbladder.');
   assert.equal(biliary.meshDigest, standalone.meshDigest);
   assert.equal(biliary.variantId, standalone.variantId);
@@ -271,17 +277,18 @@ async function verifyAbdominalWorkspace(context, entries) {
     .then(response => response.json());
   assert.equal(sha(await meshBytes(page.request, biliary.mesh)), manifest.sweepHashes.gallbladder.gallbladder);
 
-  const calculus = requirements.find((row) => row.case === biliary.case && row.chapter === biliary.chapter &&
-    /calculus/i.test(row.partLabel ?? row.label));
-  assert.equal(calculus?.status, 'rebuild');
+  const transverse = available.filter(row => row.case === 'abdomen-biliary-stone' && row.chapter === 'biliary-stone-transverse' &&
+    row.referenceKind === 'pathology');
+  assert.deepEqual(transverse.map(row => row.part).sort(), ['calculus-supine', 'gallbladder-lumen', 'gallbladder-wall']);
+  const unavailable = requirements.find(row => row.part === 'bowel-gas-and-shadow');
+  assert.equal(unavailable?.status, 'rebuild');
   const wall = requirements.find((row) => row.case === biliary.case && row.chapter === biliary.chapter &&
     /gallbladder wall/i.test(row.partLabel ?? row.label));
   const lumen = requirements.find((row) => row.case === biliary.case && row.chapter === biliary.chapter &&
     /gallbladder lumen/i.test(row.partLabel ?? row.label));
   assert.equal(wall?.status, 'missing');
   assert.equal(lumen?.status, 'missing');
-  assert.ok(requirements.every((row) => !/calculus/i.test(row.partLabel ?? row.label) || row.case === biliary.case),
-    'The calculus requirement leaked into a different tour.');
+  assert.ok(!requirements.some(row => row.part === 'mobile-calculus'), 'An adopted calculus is still listed for rebuild.');
 
   await page.locator('#region').selectOption('abdomen');
   await page.locator('#all-tours').uncheck();
@@ -289,7 +296,7 @@ async function verifyAbdominalWorkspace(context, entries) {
   await tour.check();
   assert.equal(await page.locator('#tour-count').innerText(), '1 of 18 selected');
   const mode = (value) => page.locator('#workspace-mode button[data-mode=' + value + ']');
-  const gapCard = assetCard(page, calculus.assetId);
+  const gapCard = assetCard(page, unavailable.assetId);
   const donorCard = assetCard(page, biliary.assetId);
   await donorCard.click();
   await ready(page);
@@ -325,28 +332,25 @@ async function verifyAbdominalWorkspace(context, entries) {
 
   await page.locator('#region').selectOption('abdomen');
   await page.locator('#all-tours').uncheck();
-  await (await selectionCheckbox(page, biliary.case)).check();
+  await (await selectionCheckbox(page, unavailable.case)).check();
   await page.locator('#availability').selectOption('gaps');
-  const unavailable = calculus;
-  assert.ok(!available.some((item) => item.assetId === unavailable.assetId), 'The calculus requirement has substitute geometry.');
-  const unavailableCard = assetCard(page, unavailable.assetId);
-  assert.ok(await unavailableCard.locator('.requirement-placeholder').isVisible());
-  assert.equal(await unavailableCard.getAttribute('data-requirement'), 'rebuild');
-  const shelfArt = unavailableCard.locator('.requirement-placeholder img');
+  assert.ok(!available.some((item) => item.assetId === unavailable.assetId), 'The pancreatic gas requirement has substitute geometry.');
+  assert.ok(await gapCard.locator('.requirement-placeholder').isVisible());
+  assert.equal(await gapCard.getAttribute('data-requirement'), 'rebuild');
+  const shelfArt = gapCard.locator('.requirement-placeholder img');
   assert.ok(await shelfArt.evaluate((image) => image.decode().then(() => image.naturalWidth > 0)));
-  assert.match(await unavailableCard.innerText(), /AI illustration/);
+  assert.match(await gapCard.innerText(), /AI illustration/);
   const shelfArtSource = await shelfArt.getAttribute('src');
-  await unavailableCard.click();
+  await gapCard.click();
   await assertNoProxy(page);
   await mode('scene').click();
   await assertNoProxy(page);
   assert.match(await page.locator('#requirements').innerText(), /Rebuild required|Missing part/);
-  assert.ok(await page.locator('#requirements a[href*="abdomen-biliary-stone"]').first().isVisible());
-  assert.match(await gapCard.innerText(), /AI illustration/);
+  assert.ok(await page.locator('#requirements a[href*="abdomen-limited-pancreas"]').first().isVisible());
   await page.locator('.workspace').evaluate((element) => element.scrollIntoView({ block: 'start' }));
-  await capture(page, 'biliary-missing-1239');
+  await capture(page, 'pancreatic-window-missing-1239');
 
-  const part = page.locator('#asset-parts details[data-part="mobile-calculus"] a[data-variant]').first();
+  const part = page.locator('#asset-parts details[data-part="bowel-gas-and-shadow"] a[data-variant]').first();
   await reveal(part);
   await part.click();
   await assertNoProxy(page);
@@ -394,19 +398,17 @@ async function verifyAbdominalWorkspace(context, entries) {
 
   await page.locator('#region').selectOption('abdomen');
   await page.locator('#all-tours').uncheck();
-  const other = requirements.find((row) => row.part === 'bowel-gas-and-shadow');
-  await (await selectionCheckbox(page, other.case)).check();
-  await page.locator('#availability').selectOption('gaps');
-  assert.equal(await gapCard.count(), 0, 'The calculus appeared with the biliary tour excluded.');
-  assert.equal(await assetCard(page, other.assetId).getAttribute('data-requirement'), 'rebuild');
   await (await selectionCheckbox(page, biliary.case)).check();
+  await page.locator('#availability').selectOption('gaps');
+  assert.equal(await gapCard.count(), 0, 'The gas interface appeared with the limited-window tour excluded.');
+  await (await selectionCheckbox(page, unavailable.case)).check();
   await gapCard.waitFor();
   assert.equal(await page.locator('#tour-count').innerText(), '2 of 18 selected');
   await page.locator('#all-tours').check();
   assert.equal(await page.locator('#tour-count').innerText(), '18 of 18 selected');
   await gapCard.waitFor();
   await page.locator('#availability').selectOption('geometry');
-  assert.equal(await gapCard.count(), 0, 'Geometry-only shelf exposed a calculus requirement.');
+  assert.equal(await gapCard.count(), 0, 'Geometry-only shelf exposed a pancreatic gap.');
   const diaphragm = available.find((row) => row.part === 'diaphragm' && row.chapter === 'abd-liver');
   const bladder = available.find((row) => row.part === 'left-ureteral-orifice' && row.chapter === 'bladder-uvj');
   const duct = available.find((row) => row.part === 'common-bile-duct' && row.chapter === 'abd-cbd');
@@ -531,10 +533,7 @@ async function verifyCoverage(page, manifest) {
   const images = new Map(coverage.images);
   const illustrationByAsset = new Map();
   const brokenIllustrations = new Set();
-  const curated = new Set([
-    'required:mobile-calculus', 'required:hepatic-vein', 'required:right-hydronephrosis',
-    'required:pancreatic-limited-window', 'required:thyroid-suspicious-nodule',
-  ]);
+  const curated = new Set(['required:pancreatic-limited-window']);
   const available = new Set([
     ...coverage.sweeps.map(([, , , , asset]) => asset),
     ...coverage.parts.filter(({ source }) => source !== 'requirement').map(({ asset }) => asset),
@@ -595,15 +594,10 @@ async function verifyCoverage(page, manifest) {
     assert.ok(rows.some((row) => !/^(torso|patient exterior|body envelope)$/i.test(row.part)),
       'No meaningful chapter-specific anatomy or requirement for ' + chapter);
   }
-  const gapCases = new Map([
-    ['required:mobile-calculus', 'abdomen-biliary-stone'],
-    ['required:thyroid-suspicious-nodule', 'thyroid-nodule'],
-  ]);
-  for (const [asset, requiredCase] of gapCases) {
-    if (!cases.some(({ id }) => id === requiredCase)) continue;
-    const uses = coverage.parts.filter((row) => row.asset === asset);
-    assert.ok(uses.length && uses.every((row) => row.case === requiredCase && row.status === 'rebuild'),
-      'Conditional finding missing or visible outside its worked case: ' + asset);
+  if (cases.some(({ id }) => id === 'abdomen-limited-pancreas')) {
+    const uses = coverage.parts.filter(row => row.asset === 'required:pancreatic-limited-window');
+    assert.ok(uses.length && uses.every(row => row.case === 'abdomen-limited-pancreas' && row.status === 'rebuild'),
+      'The gas interface requirement is missing or leaked outside the limited pancreatic exam.');
   }
   const retainedCases = new Map([
     ['Anechoic simple cyst', 'breast-retroareolar-cyst'],

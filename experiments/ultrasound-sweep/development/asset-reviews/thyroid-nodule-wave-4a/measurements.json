@@ -1,8 +1,8 @@
 {
   "export": {
-    "bytes": 92192,
-    "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
-    "triangles": 5120
+    "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+    "bytes": 39776,
+    "triangles": 2208
   },
   "previousSweep": null,
   "source": {
@@ -26,10 +26,15 @@
       "bytes": 40496,
       "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
       "triangles": 2240
+    },
+    "worked-nodule": {
+      "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+      "bytes": 39776,
+      "triangles": 2208
     }
   },
-  "replay": "Both fresh recipe outputs matched the registered bytes for all three ports.",
-  "geometry": {
+  "replay": "Two fresh replays reproduced the worked export. The three r01 comparison ports retain their independently replayed identities.",
+  "comparisonGeometry": {
     "blenderBuild": "fab76e95306d",
     "donorSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
     "voxelGrid": {
@@ -155,11 +160,100 @@
     ],
     "noduleTransverseApWidthRatio": 1.444566818776432
   },
-  "independentCheck": {
+  "comparisonSectionCheck": {
     "plane": "Packed lesion through center",
     "zVoxel": 385.5333333333333,
     "widthMm": 7.406,
     "anteroposteriorDepthMm": 10.698,
     "depthToWidthRatio": 1.445
+  },
+  "geometry": {
+    "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+    "bytes": 39776,
+    "blenderBuild": "fab76e95306d",
+    "donorSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+    "transverseWidthApAndLongitudinalLengthMm": [
+      7.999991456301274,
+      10.99999111351363,
+      14.000014208447112
+    ],
+    "minimumLobeClearanceMm": 1.2374050617218018,
+    "triangles": 2208,
+    "vertices": 1106,
+    "components": 1,
+    "eulerPerComponent": [
+      2
+    ],
+    "signedVolumeMm3PerComponent": [
+      640.4813401136373
+    ],
+    "minimumTriangleAreaMm2": 0.024543374785061706,
+    "degenerateFaces": 0,
+    "boundaryEdges": 0,
+    "nonIncidentIntersections": 0,
+    "incidentInteriorIntersections": 0
+  },
+  "formReferences": [
+    {
+      "path": "experiments/ultrasound-sweep/cases/acquired/thyroid-tr5-nodule.jpg",
+      "sha256": "9498fb2937975c3631b4368d7bfd5e7b5705b722f4d0c925e89a57b15569617d"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-r04/matched-surfaces.webp",
+      "sha256": "5c52da3be6624dac17571fd74c4510ecd10a44b5e76c3d65b55da96129187019"
+    },
+    {
+      "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-r04/isthmus-cuts.webp",
+      "sha256": "96d922abd0e2fb6a41f61d73a73ab63fe08df845b8b60dbb4306e3f4a35ad151"
+    }
+  ],
+  "workedEllipses": {
+    "method": "At the authored lesion center, intersect every packed triangle with the transverse or longitudinal plane. Compare the outer radius against the ellipse at one-degree intervals. SVG radii use the worked scale of six pixels per millimetre. The longitudinal comparison uses AP then craniocaudal axes.",
+    "sections": [
+      {
+        "chapter": "thyroid-nodule-trans",
+        "workedSvgSha256": "0622286d33f6b618419a8a24f6b955c282ebd450dce1a5d185c130bf288eddb9",
+        "analyticRadiiMm": [
+          4.0,
+          5.5
+        ],
+        "firstTrialMaxRadialErrorMm": 0.004385,
+        "firstTrialSectionDiametersMm": [
+          7.99999,
+          10.99999
+        ],
+        "selectedMaxRadialErrorMm": 0.01165,
+        "selectedSectionDiametersMm": [
+          7.99999,
+          10.99999
+        ]
+      },
+      {
+        "chapter": "thyroid-nodule-long",
+        "workedSvgSha256": "6304468944fade4f37415e24c38e46338369e501d9c20bc1d2c56fec2b27f2f3",
+        "analyticRadiiMm": [
+          5.5,
+          7.0
+        ],
+        "firstTrialMaxRadialErrorMm": 0.006956,
+        "firstTrialSectionDiametersMm": [
+          10.99999,
+          14.00001
+        ],
+        "selectedMaxRadialErrorMm": 0.01497,
+        "selectedSectionDiametersMm": [
+          10.99999,
+          14.00001
+        ]
+      }
+    ],
+    "firstTrial": {
+      "bytes": 92192,
+      "sha256": "4cd0851235dc07df4458abc03114cbb3d5ab06d1a1d1d763503acffae5b543d4"
+    },
+    "selected": {
+      "bytes": 39776,
+      "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa"
+    }
   }
 }

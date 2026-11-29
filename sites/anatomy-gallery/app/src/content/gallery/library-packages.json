@@ -3297,5 +3297,36 @@
       "media": [],
       "revisions": []
     }
-  ]
+  ],
+  "workedAnatomy": {
+    "aaa-thrombus-wave-4a": [
+      "r01"
+    ],
+    "atrioventricular-leaflets-wave-4b": [
+      "r01"
+    ],
+    "carotid-bifurcation-wave-4a": [
+      "r01"
+    ],
+    "ectopic-pregnancy-wave-4b": [
+      "r01"
+    ],
+    "gallbladder-wave-4a": [
+      "r01"
+    ],
+    "hepatic-veins-wave-4a": [
+      "r01"
+    ],
+    "nuchal-translucency-wave-4b": [
+      "r01"
+    ],
+    "renal-obstruction-wave-4a": [
+      "renal-r01",
+      "bladder-r01"
+    ],
+    "thyroid-nodule-wave-4a": [
+      "worked-r01",
+      "r01"
+    ]
+  }
 }

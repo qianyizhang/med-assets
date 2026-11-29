@@ -22,11 +22,12 @@ def write_json(path, value):
 
 
 def chapter_pin(delivery, review, ref, digest):
-    consumer = delivery.get(f"ultrasound:case:{review['case']}:{review['chapter']}")
-    return consumer is not None and any(
+    chapter = f"ultrasound:case:{review['case']}:{review['chapter']}"
+    consumers = (delivery.get(chapter), delivery.get(chapter + ':pathology'))
+    return any(
         (pin.asset_id, pin.revision_id, pin.export_id, pin.sha256, pin.registration)
         == (ref.asset, ref.revision, ref.export, digest, 'native')
-        for pin in consumer.runtime_pins
+        for consumer in consumers if consumer is not None for pin in consumer.runtime_pins
     )
 
 
@@ -41,7 +42,7 @@ def copy_export(repo, destination, export):
     return mesh, expected
 
 
-def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination):
+def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination, *, library=False):
     folder = manifest_path.parent
     package = validate_reviews(repo_file(folder, 'reviews.json'))
     ref_key = f'{ref.asset}@{ref.revision}:{ref.export}'
@@ -97,6 +98,12 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
             raise ValueError(f'{manifest_path}: witness differs from the review pin: {name}')
         (destination / name).write_bytes(witness)
 
+    if library:
+        # Each chapter task may use a different lead view from the Development card.
+        for file in {Path(row['comparison']['candidate']).name for row in package['records']}:
+            if not (destination / file).exists():
+                (destination / file).write_bytes(repo_file(folder, file).read_bytes())
+
     owner = read_json(repo_file(repo, ref.record))
     source, = (row for row in owner['sources'] if row['sourceId'] == card['sourceId'])
     scores = review['scores']
@@ -116,6 +123,7 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
 
 
 def prepare_ultrasound_progress(repo, destination):
+    selected = read_json(repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json')['workedAnatomy']
     manifests = []
     slugs = set()
     for path in sorted((repo / REVIEW_ROOT).glob('*/gallery-card.json')):
@@ -131,7 +139,7 @@ def prepare_ultrasound_progress(repo, destination):
     delivery = DeliveryGraph.load(repo, include_legacy_adapters=False, registry=registry)
     native_exports = {(asset.id, rev.id, exp.id): exp.sha256
                       for asset, rev, exp in registry.iter_exports()}
-    governed = {consumer.id for consumer in delivery.consumers if consumer.kind == 'ultrasound-case'
+    governed = {consumer.id.removesuffix(':pathology') for consumer in delivery.consumers if consumer.kind == 'ultrasound-case'
                 for pin in consumer.runtime_pins
                 if (digest := native_exports.get((pin.asset_id, pin.revision_id, pin.export_id)))
                 and pin.sha256 in (None, digest)}
@@ -143,7 +151,7 @@ def prepare_ultrasound_progress(repo, destination):
     cards = []
     for path, manifest, ref in manifests:
         slug = manifest['slug']
-        card = prepare_card(repo, path, manifest, ref, registry, delivery, destination / slug)
+        card = prepare_card(repo, path, manifest, ref, registry, delivery, destination / slug, library=slug in selected)
         cards.append(slug)
         adopted += card['adopted']
         qualified += card['qualified']

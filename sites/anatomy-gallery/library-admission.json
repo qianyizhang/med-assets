@@ -1513,6 +1513,57 @@
         "record": "lessons/one-breath/terminal-study-r02/asset.record.json"
       }
     },
+    "models/aaa_thrombus_s1233/exports/r01/aaa-lumen.mesh": {
+      "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+      "bytes": 69152,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-aaa-thrombus",
+          "route": "library/anatomy-authored-s1233-aaa-thrombus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-aaa-thrombus",
+        "revision": "r01",
+        "export": "aaa-lumen",
+        "record": "models/aaa_thrombus_s1233/asset.record.json"
+      }
+    },
+    "models/aaa_thrombus_s1233/exports/r01/aaa-outer-wall.mesh": {
+      "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+      "bytes": 138248,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-aaa-thrombus",
+          "route": "library/anatomy-authored-s1233-aaa-thrombus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-aaa-thrombus",
+        "revision": "r01",
+        "export": "aaa-outer-wall",
+        "record": "models/aaa_thrombus_s1233/asset.record.json"
+      }
+    },
+    "models/aaa_thrombus_s1233/exports/r01/mural-thrombus.mesh": {
+      "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+      "bytes": 53888,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-aaa-thrombus",
+          "route": "library/anatomy-authored-s1233-aaa-thrombus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-aaa-thrombus",
+        "revision": "r01",
+        "export": "mural-thrombus",
+        "record": "models/aaa_thrombus_s1233/asset.record.json"
+      }
+    },
     "models/adipose-context/r01/selected-source-pads.glb": {
       "sha256": "e56010adfe8aa587db77c0cd847c0dcdfbb8951bc90c92eddb27643512a38531",
       "bytes": 49724,
@@ -1665,6 +1716,125 @@
         "revision": "teaching-economy-r01",
         "export": "teaching",
         "record": "models/aortic_tree_z/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/mitral-annulus.mesh": {
+      "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+      "bytes": 46088,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "mitral-annulus",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/mitral-anterior-leaflet.mesh": {
+      "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+      "bytes": 47912,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "mitral-anterior-leaflet",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/mitral-posterior-leaflet.mesh": {
+      "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+      "bytes": 47912,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "mitral-posterior-leaflet",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/tricuspid-annulus.mesh": {
+      "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+      "bytes": 46088,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "tricuspid-annulus",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/tricuspid-anterior-leaflet.mesh": {
+      "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+      "bytes": 47912,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "tricuspid-anterior-leaflet",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/tricuspid-posterior-leaflet.mesh": {
+      "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+      "bytes": 47912,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "tricuspid-posterior-leaflet",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
+      }
+    },
+    "models/atrioventricular_leaflets/exports/r01/tricuspid-septal-leaflet.mesh": {
+      "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+      "bytes": 47912,
+      "readers": [
+        {
+          "family": "anatomy-authored-atrioventricular-leaflets",
+          "route": "library/anatomy-authored-atrioventricular-leaflets/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:atrioventricular-leaflets",
+        "revision": "r01",
+        "export": "tricuspid-septal-leaflet",
+        "record": "models/atrioventricular_leaflets/asset.record.json"
       }
     },
     "models/axilla_ultrasound/exports/r02/axillary-node.mesh": {
@@ -2107,6 +2277,57 @@
         "reason": "Earlier Workshop mesh remains an independent historical export."
       }
     },
+    "models/carotid_bifurcation_s1127/exports/r01/carotid-bifurcation.mesh": {
+      "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+      "bytes": 86432,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-carotid-plaque",
+          "route": "library/anatomy-authored-s1127-carotid-plaque/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-carotid-plaque",
+        "revision": "r01",
+        "export": "carotid-bifurcation",
+        "record": "models/carotid_bifurcation_s1127/asset.record.json"
+      }
+    },
+    "models/carotid_bifurcation_s1127/exports/r01/carotid-plaque.mesh": {
+      "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+      "bytes": 34232,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-carotid-plaque",
+          "route": "library/anatomy-authored-s1127-carotid-plaque/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-carotid-plaque",
+        "revision": "r01",
+        "export": "carotid-plaque",
+        "record": "models/carotid_bifurcation_s1127/asset.record.json"
+      }
+    },
+    "models/carotid_bifurcation_s1127/exports/r01/vessel-lumen.mesh": {
+      "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+      "bytes": 78332,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-carotid-plaque",
+          "route": "library/anatomy-authored-s1127-carotid-plaque/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-carotid-plaque",
+        "revision": "r01",
+        "export": "vessel-lumen",
+        "record": "models/carotid_bifurcation_s1127/asset.record.json"
+      }
+    },
     "models/carotid_left_s1127/exports/r01/carotid.mesh": {
       "sha256": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
       "bytes": 34232,
@@ -2338,6 +2559,74 @@
         "record": "models/ears_z/asset.record.json"
       }
     },
+    "models/ectopic_pregnancy_ultrasound/exports/r01/right-ovary.mesh": {
+      "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+      "bytes": 7412,
+      "readers": [
+        {
+          "family": "anatomy-authored-ectopic-pregnancy-ultrasound",
+          "route": "library/anatomy-authored-ectopic-pregnancy-ultrasound/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+        "revision": "r01",
+        "export": "right-ovary",
+        "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+      }
+    },
+    "models/ectopic_pregnancy_ultrasound/exports/r01/right-uterine-tube.mesh": {
+      "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+      "bytes": 117008,
+      "readers": [
+        {
+          "family": "anatomy-authored-ectopic-pregnancy-ultrasound",
+          "route": "library/anatomy-authored-ectopic-pregnancy-ultrasound/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+        "revision": "r01",
+        "export": "right-uterine-tube",
+        "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+      }
+    },
+    "models/ectopic_pregnancy_ultrasound/exports/r01/tubal-gestational-sac.mesh": {
+      "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+      "bytes": 66296,
+      "readers": [
+        {
+          "family": "anatomy-authored-ectopic-pregnancy-ultrasound",
+          "route": "library/anatomy-authored-ectopic-pregnancy-ultrasound/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+        "revision": "r01",
+        "export": "tubal-gestational-sac",
+        "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+      }
+    },
+    "models/ectopic_pregnancy_ultrasound/exports/r01/yolk-sac.mesh": {
+      "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+      "bytes": 34328,
+      "readers": [
+        {
+          "family": "anatomy-authored-ectopic-pregnancy-ultrasound",
+          "route": "library/anatomy-authored-ectopic-pregnancy-ultrasound/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:ectopic-pregnancy-ultrasound",
+        "revision": "r01",
+        "export": "yolk-sac",
+        "record": "models/ectopic_pregnancy_ultrasound/asset.record.json"
+      }
+    },
     "models/esophagus_wall/exports/authored-cutaway-r01/esophagus-wall-cutaway-r01.glb": {
       "sha256": "e4f51a86040ef115776fe06a33443982f7b63243332681e53dadaa77f81c05f5",
       "bytes": 201328,
@@ -2443,6 +2732,74 @@
         "record": "models/gallbladder/asset.record.json"
       }
     },
+    "models/gallbladder_calculus_s1233/exports/r01/calculus-decubitus.mesh": {
+      "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+      "bytes": 34880,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-gallbladder-calculus",
+          "route": "library/anatomy-authored-s1233-gallbladder-calculus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-gallbladder-calculus",
+        "revision": "r01",
+        "export": "calculus-decubitus",
+        "record": "models/gallbladder_calculus_s1233/asset.record.json"
+      }
+    },
+    "models/gallbladder_calculus_s1233/exports/r01/calculus-supine.mesh": {
+      "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+      "bytes": 34880,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-gallbladder-calculus",
+          "route": "library/anatomy-authored-s1233-gallbladder-calculus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-gallbladder-calculus",
+        "revision": "r01",
+        "export": "calculus-supine",
+        "record": "models/gallbladder_calculus_s1233/asset.record.json"
+      }
+    },
+    "models/gallbladder_calculus_s1233/exports/r01/gallbladder-lumen.mesh": {
+      "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+      "bytes": 34880,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-gallbladder-calculus",
+          "route": "library/anatomy-authored-s1233-gallbladder-calculus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-gallbladder-calculus",
+        "revision": "r01",
+        "export": "gallbladder-lumen",
+        "record": "models/gallbladder_calculus_s1233/asset.record.json"
+      }
+    },
+    "models/gallbladder_calculus_s1233/exports/r01/gallbladder-wall.mesh": {
+      "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+      "bytes": 47984,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-gallbladder-calculus",
+          "route": "library/anatomy-authored-s1233-gallbladder-calculus/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-gallbladder-calculus",
+        "revision": "r01",
+        "export": "gallbladder-wall",
+        "record": "models/gallbladder_calculus_s1233/asset.record.json"
+      }
+    },
     "models/gallbladder_s1233/exports/r01/gallbladder.mesh": {
       "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
       "bytes": 34952,
@@ -2496,6 +2853,23 @@
         "revision": "texture-pack-r02",
         "export": "teaching",
         "record": "models/heart/asset.record.json"
+      }
+    },
+    "models/hepatic_veins_s1233/exports/r01/hepatic-veins-caval-junction.mesh": {
+      "sha256": "3c59848cbf6a362ae49321071e06590244667268eeefda54f538b5d1b07e517f",
+      "bytes": 133232,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-hepatic-veins",
+          "route": "library/anatomy-authored-s1233-hepatic-veins/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-hepatic-veins",
+        "revision": "r01",
+        "export": "hepatic-veins-caval-junction",
+        "record": "models/hepatic_veins_s1233/asset.record.json"
       }
     },
     "models/hypothalamus/exports/source-candidate-01/hypothalamus_source_frame.glb": {
@@ -3190,6 +3564,57 @@
         "revision": "nih3d-airspace-r01",
         "export": "cast",
         "record": "models/nose_sinuses/asset.record.json"
+      }
+    },
+    "models/nuchal_translucency_ultrasound/exports/r01/amnion-window.mesh": {
+      "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+      "bytes": 62240,
+      "readers": [
+        {
+          "family": "anatomy-authored-nuchal-translucency",
+          "route": "library/anatomy-authored-nuchal-translucency/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:nuchal-translucency",
+        "revision": "r01",
+        "export": "amnion-window",
+        "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+      }
+    },
+    "models/nuchal_translucency_ultrasound/exports/r01/fetal-profile.mesh": {
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032,
+      "readers": [
+        {
+          "family": "anatomy-authored-nuchal-translucency",
+          "route": "library/anatomy-authored-nuchal-translucency/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:nuchal-translucency",
+        "revision": "r01",
+        "export": "fetal-profile",
+        "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+      }
+    },
+    "models/nuchal_translucency_ultrasound/exports/r01/posterior-neck-fluid.mesh": {
+      "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+      "bytes": 62240,
+      "readers": [
+        {
+          "family": "anatomy-authored-nuchal-translucency",
+          "route": "library/anatomy-authored-nuchal-translucency/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:nuchal-translucency",
+        "revision": "r01",
+        "export": "posterior-neck-fluid",
+        "record": "models/nuchal_translucency_ultrasound/asset.record.json"
       }
     },
     "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb": {
@@ -4014,6 +4439,74 @@
         "record": "models/pulmonary_vein/asset.record.json"
       }
     },
+    "models/renal_obstruction_s1233/exports/bladder-r01/bladder-postvoid.mesh": {
+      "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
+      "bytes": 93632,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-renal-obstruction",
+          "route": "library/anatomy-authored-s1233-renal-obstruction/bladder-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-renal-obstruction",
+        "revision": "bladder-r01",
+        "export": "bladder-postvoid",
+        "record": "models/renal_obstruction_s1233/asset.record.json"
+      }
+    },
+    "models/renal_obstruction_s1233/exports/bladder-r01/bladder-prevoid.mesh": {
+      "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+      "bytes": 93632,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-renal-obstruction",
+          "route": "library/anatomy-authored-s1233-renal-obstruction/bladder-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-renal-obstruction",
+        "revision": "bladder-r01",
+        "export": "bladder-prevoid",
+        "record": "models/renal_obstruction_s1233/asset.record.json"
+      }
+    },
+    "models/renal_obstruction_s1233/exports/renal-r01/dilated-collecting-system.mesh": {
+      "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+      "bytes": 104432,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-renal-obstruction",
+          "route": "library/anatomy-authored-s1233-renal-obstruction/renal-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-renal-obstruction",
+        "revision": "renal-r01",
+        "export": "dilated-collecting-system",
+        "record": "models/renal_obstruction_s1233/asset.record.json"
+      }
+    },
+    "models/renal_obstruction_s1233/exports/renal-r01/kidney-cortex-shell.mesh": {
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1233-renal-obstruction",
+          "route": "library/anatomy-authored-s1233-renal-obstruction/renal-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1233-renal-obstruction",
+        "revision": "renal-r01",
+        "export": "kidney-cortex-shell",
+        "record": "models/renal_obstruction_s1233/asset.record.json"
+      }
+    },
     "models/salivary_glands/exports/z-native-scoped-r02/glands-and-parotid-ducts.glb": {
       "sha256": "a53134ec91195f5c42b8be4cde3536343e62857a7ecf5ab5d11bf3eba6ead515",
       "bytes": 129736,
@@ -4534,6 +5027,74 @@
         "revision": "source-candidate-02",
         "export": "source-surface",
         "record": "models/thyroid_ct_s0189/asset.record.json"
+      }
+    },
+    "models/thyroid_nodule_s1127/exports/r01/echogenic-foci.mesh": {
+      "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+      "bytes": 40496,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-thyroid-nodule",
+          "route": "library/anatomy-authored-s1127-thyroid-nodule/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-thyroid-nodule",
+        "revision": "r01",
+        "export": "echogenic-foci",
+        "record": "models/thyroid_nodule_s1127/asset.record.json"
+      }
+    },
+    "models/thyroid_nodule_s1127/exports/r01/thyroid-lobe-shell.mesh": {
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "bytes": 106232,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-thyroid-nodule",
+          "route": "library/anatomy-authored-s1127-thyroid-nodule/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-thyroid-nodule",
+        "revision": "r01",
+        "export": "thyroid-lobe-shell",
+        "record": "models/thyroid_nodule_s1127/asset.record.json"
+      }
+    },
+    "models/thyroid_nodule_s1127/exports/r01/tr5-nodule.mesh": {
+      "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+      "bytes": 92192,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-thyroid-nodule",
+          "route": "library/anatomy-authored-s1127-thyroid-nodule/r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-thyroid-nodule",
+        "revision": "r01",
+        "export": "tr5-nodule",
+        "record": "models/thyroid_nodule_s1127/asset.record.json"
+      }
+    },
+    "models/thyroid_nodule_s1127/exports/worked-r01/worked-nodule.mesh": {
+      "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+      "bytes": 39776,
+      "readers": [
+        {
+          "family": "anatomy-authored-s1127-thyroid-nodule",
+          "route": "library/anatomy-authored-s1127-thyroid-nodule/worked-r01",
+          "role": "listed-revision"
+        }
+      ],
+      "ref": {
+        "asset": "anatomy:authored:s1127-thyroid-nodule",
+        "revision": "worked-r01",
+        "export": "worked-nodule",
+        "record": "models/thyroid_nodule_s1127/asset.record.json"
       }
     },
     "models/thyroid_s1127/exports/r04/thyroid_gland.mesh": {

@@ -99,6 +99,71 @@
         25.44
       ]
     },
-    "posteriorOrder": "Thrombus extends posterior to the most posterior patent lumen at this section. The anterior lumen edge is anterior to the whole thrombus."
+    "posteriorOrder": "Thrombus extends posterior to the most posterior patent lumen at this section. The anterior lumen edge is anterior to the whole thrombus.",
+    "neckComparison": {
+      "method": "At each axial voxel level, intersect the source and packed meshes. From the midpoint of the donor contour bounds sample the outermost contour in 360 evenly spaced radial directions in the common frame.",
+      "zVoxel": [
+        149.3,
+        151.3,
+        211.3,
+        218.3,
+        223.3
+      ],
+      "maximumRadialDifferenceMm": [
+        0.516,
+        0.4394,
+        0.6863,
+        0.6743,
+        0.7477
+      ],
+      "voxelSpacingMm": 1.5
+    },
+    "lighterInterfaces": {
+      "method": "Intersect all three parts with the axial plane. Cast 360 uniformly spaced rays from the midpoint of the full lumen section bounds. Keep rays with two wall crossings, one lumen crossing and two thrombus crossings. Positive separation denotes a gap and negative separation an overlap.",
+      "zVoxel": 178.7,
+      "validRays": 172,
+      "originalWallToThrombusRangeMm": [
+        0,
+        0
+      ],
+      "originalThrombusToLumenRangeMm": [
+        0,
+        0
+      ],
+      "halfFaceWallToThrombusRangeMm": [
+        -0.10411,
+        0.03119
+      ],
+      "halfFaceThrombusToLumenRangeMm": [
+        -0.07925,
+        0.08222
+      ]
+    }
+  },
+  "formComparison": {
+    "references": [
+      {
+        "path": "experiments/ultrasound-sweep/cases/acquired/aaa-mural-thrombus.jpg",
+        "sha256": "f383eefbda914dd321cf4f2943f0fd5ad154c0f5cc7b7eb9fdea67a01932e6df"
+      }
+    ],
+    "reviewedViews": [
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/neutral-clay.webp",
+        "sha256": "1b3ada8f35e2c96204833d64438478af8086e806a2c1c7b233cb1f3fefcda97d"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/section.webp",
+        "sha256": "26c720aa182470d9ce4bd55e84c508856fd052af757e9ecc1144dca8925d1237"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-long-axis.webp",
+        "sha256": "58e20f5e10fee0f6cc9c4190f76e3094dd9b7ebe01f5c3b134e9f9cdc9fe26cc"
+      },
+      {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aaa-thrombus-wave-4a/aaa-positive--sac-maximum.webp",
+        "sha256": "ab09da1cfb8d997bae4e828f05021ba364ae7de488a5f0bb7ce93fa2b0861514"
+      }
+    ]
   }
 }

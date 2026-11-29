@@ -1,6 +1,6 @@
 # Renal collecting system and bladder filling states
 
-Open the right renal companion to follow the authored dilated pelvis into the upper, midzone and lower calyces. Hide the kidney exterior to see where those branches meet. The worked visit uses the same collecting-system shape before and after voiding. Compare the separate bladder states at a shared camera scale to see the reduction in distension.
+Open the right renal companion to follow the authored dilated pelvis into the upper, midzone and lower calyces. Hide the kidney exterior to see where those branches meet. The transverse chapter opens in superior view, where the branches overlap at the pelvis. The prevoid and postvoid lateral chapters use the same shape and camera to show persistent dilation. The paired bladder chapters compare prevoid and postvoid shapes at a shared camera scale. In the sagittal bladder chapter, follow the prevoid dome down to the neck. Open the worked scan to inspect the posterior wall.
 
 | Revision | Exports | Geometry and frame |
 | --- | --- | --- |

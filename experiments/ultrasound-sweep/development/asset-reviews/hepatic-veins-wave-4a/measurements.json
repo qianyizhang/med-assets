@@ -72,5 +72,11 @@
       "captureSha256": "56c4a2ca7eb57eed946ac49bf3f84d9fe3ac73ccf0e9718df58cc451fc296113"
     }
   },
-  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment."
+  "reviewScope": "Independent agent assessment of the retained neutral-clay, section and worked-companion Chrome captures. No specialist clinical assessment.",
+  "followupFormReferences": {
+    "anatomy": "Okaniwa et al., figure 1 (21), hepatic vein below the diaphragm. The single plane supports regional convergence. It cannot resolve this complete authored confluence.",
+    "sourceUrl": "https://doi.org/10.1007/s10396-022-01272-w",
+    "referenceManifest": "experiments/ultrasound-sweep/research/normal-landmarks.json",
+    "key": "hepatic-vein"
+  }
 }

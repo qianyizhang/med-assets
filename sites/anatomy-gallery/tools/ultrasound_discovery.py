@@ -1,18 +1,20 @@
 """Retain a verified standalone sweep delivery and assemble its portable Gallery player."""
 
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import shutil
+from hashlib import sha256
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from assetkit.delivery import DeliveryGraph
-from assetkit.registry import AssetRegistry
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes
 from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
+from ultrasound_library import worked_library
+
+from assetkit.delivery import DeliveryGraph
+from assetkit.registry import AssetRegistry
 
 STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = 'gallery-discovery'
@@ -194,7 +196,9 @@ def discovery_metadata(repo):
                           note=tour['sourceNote'], landmarks=tour['landmarks']))
     families = {row['ref']['asset']: row['readers'][0]['family'] for row in
                 read(repo / 'sites/anatomy-gallery/library-admission.json')['paths'].values() if row.get('ref')}
-    return dict(tours=links, assets=assets, references=refs, heldTours=catalog['heldTours'], families=families)
+    declarations = read(repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json')
+    worked = worked_library(repo, registry, study, declarations['workedAnatomy'])
+    return dict(tours=links, assets=assets, workedAssets=worked, references=refs, heldTours=catalog['heldTours'], families=families)
 
 
 def prepare_discovery(repo, viewer, public, route_index):

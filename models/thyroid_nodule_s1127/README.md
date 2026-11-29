@@ -1,6 +1,8 @@
 # s1127 right mid-lobe teaching nodule
 
-Compare the nodule’s irregular margin along two orthogonal views, then identify the punctate foci inside it. The companion serves `thyroid-nodule-trans` and `thyroid-nodule-long` in the `thyroid-nodule` worked visit. The 3D model shows a feature variant with an irregular margin and punctate foci. The worked ultrasound uses a smooth margin without foci, with its own measurements and feature scoring.
+Open either dedicated thyroid-nodule view. The superior survey opens on the gland above the lesion, and the right longitudinal survey shows the smooth nodule within the whole lobe. In transverse view the smooth right mid-lobe nodule is deeper than it is wide. The longitudinal view shows its long axis. Select **Comparison · irregular margin and punctate foci** to inspect the earlier variant at the same camera scale. The worked exercise supplies the ultrasound appearance, calipers and feature score.
+
+The [smooth-nodule recipe](worked_nodule.py) places an ellipsoid with the worked section dimensions (8 mm transverse, 11 mm AP and 14 mm longitudinal) inside the same governed right lobe. The teaching shape uses the two author-defined sections from the [case generator](../../experiments/ultrasound-sweep/cases/organs/build.py). It has one closed component and about 1.2 mm minimum sampled clearance inside the lobe. The smooth state uses the r01 thyroid exterior and `worked-r01/worked-nodule.mesh`.
 
 | r01 export | Teaching use | Triangles |
 | --- | --- | ---: |
@@ -8,7 +10,7 @@ Compare the nodule’s irregular margin along two orthogonal views, then identif
 | `tr5-nodule` | Authored solid right mid-lobe lesion with irregular lobulations, recessed margins and short spicules | 5,120 |
 | `echogenic-foci` | Seven authored punctate solids embedded at different depths in the lesion | 2,240 |
 
-Begin in axial view to see anterior-posterior depth against transverse width. The sagittal view shows craniocaudal extent. In oblique view, toggle the exterior and foci to inspect the lesion’s margin. The foci use illustrative color and scale. The geometry describes spatial relationships and carries no acoustic, clinical measurement, biopsy, or malignancy claim.
+In the comparison state, toggle the exterior and foci to inspect the lesion’s margin in oblique view. The foci use illustrative color and scale. The geometry describes spatial relationships and carries no acoustic, clinical measurement, biopsy, or malignancy claim.
 
 ## Provenance and frame
 
@@ -35,4 +37,6 @@ done
   --python "$package/witness.py" -- --output "$work/witness"
 ```
 
-The axial section through the authored center measures about 10.7 mm AP × 7.4 mm transverse in the mesh, with a ratio of 1.44. The sagittal section spans about 13.2 mm craniocaudally. These are replay diagnostics. The decoded meshes meet the one exterior, one nodule, and seven foci closed-component expectations, with consistent winding, nondegenerate faces and no intersections detected. Measured minimum vertex-to-host distances are 1.62 mm for the lesion and 1.15 mm for the foci. The render recipe shows an open thyroid envelope and capped cut faces of the lesion and foci. The exported meshes remain closed.
+For the smooth state, run the same Blender command with `--python "$package/worked_nodule.py" -- --output "$work/worked-replay"` and compare `worked-nodule.mesh` with `exports/worked-r01/worked-nodule.mesh`. The 2,208-triangle export occupies 39,776 bytes. The recipe checks containment, topology and both section spans on reimport. Run `witness.py` with `--worked --output "$work/worked-witness"` to inspect both sections and the neutral-clay views.
+
+For the irregular comparison, the axial section through the authored center measures about 10.7 mm AP × 7.4 mm transverse in the mesh, with a ratio of 1.44. The sagittal section spans about 13.2 mm craniocaudally. These are replay diagnostics. The decoded meshes meet the one exterior, one nodule, and seven foci closed-component expectations, with consistent winding, nondegenerate faces and no intersections detected. Measured minimum vertex-to-host distances are 1.62 mm for the lesion and 1.15 mm for the foci. The render recipe shows an open thyroid envelope and capped cut faces of the lesion and foci. The exported meshes remain closed.

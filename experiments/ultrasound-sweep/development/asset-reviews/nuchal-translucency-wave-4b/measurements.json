@@ -125,5 +125,55 @@
     "nuchalFluidSamplesInsideFetalExterior": 48,
     "amnionSamplesInsideFetalExterior": 0,
     "samplesPerTest": 48
-  }
+  },
+  "halfFaceTrial": {
+    "method": "Blender 5.2.3 collapse trial on each delivered packed mesh. Maximum sampled 3D surface change uses vertices and triangle centers in both directions. The per-chapter contour comparison uses the 1200 × 360 desktop view at the launch camera and a second angle. Values describe the teaching model.",
+    "parts": {
+      "fetal-profile": {
+        "trialSha256": "6cd3068550389da46edcc61d896185f2fde6e1a42f9a07ebbf19df81aa1614be",
+        "trialBytes": 72032,
+        "trialTriangles": 4000,
+        "sampledSurfaceChangeMm": 0.0885
+      },
+      "posterior-neck-fluid": {
+        "trialSha256": "720684d396798e9bd4bdf14cd4f0f73d10c85a1c4ab545afe86d5b040d31ea53",
+        "trialBytes": 31136,
+        "trialTriangles": 1728,
+        "sampledSurfaceChangeMm": 0.0173
+      },
+      "amnion-window": {
+        "trialSha256": "84eae69637b5e3e090706c19621d5f1f3a54d6a68949a47564bd1a684463cb53",
+        "trialBytes": 31136,
+        "trialTriangles": 1728,
+        "sampledSurfaceChangeMm": 0.0071
+      }
+    },
+    "relationships": {
+      "originals": {
+        "fluidSkinMinSampledClearanceMm": 0.3158544898033142,
+        "amnionFetusMinSampledClearanceMm": 3.911914587020874,
+        "crossingMeshPairCount": 0
+      },
+      "fetal-profile": {
+        "rejected": "Placement fails separation: fluid/skin 0.270 mm, amnion/fetus 3.884 mm"
+      },
+      "posterior-neck-fluid": {
+        "fluidSkinMinSampledClearanceMm": 0.302990198135376,
+        "amnionFetusMinSampledClearanceMm": 3.911914587020874,
+        "crossingMeshPairCount": 0
+      },
+      "amnion-window": {
+        "fluidSkinMinSampledClearanceMm": 0.3158544898033142,
+        "amnionFetusMinSampledClearanceMm": 3.9118149280548096,
+        "crossingMeshPairCount": 0
+      },
+      "fetal-profile+posterior-neck-fluid+amnion-window": {
+        "rejected": "Placement fails separation: fluid/skin 0.277 mm, amnion/fetus 3.885 mm"
+      }
+    }
+  },
+  "formReferences": [
+    "https://www.isuog.org/resource/updated-isuog-practice-guidelines-performance-of-11-14-week-ultrasound-scan.html",
+    "models/pregnancy_first_ultrasound/asset.record.json"
+  ]
 }

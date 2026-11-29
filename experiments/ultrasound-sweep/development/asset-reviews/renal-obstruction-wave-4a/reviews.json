@@ -12,7 +12,7 @@
       "meshSha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
       "chapterSha256": "488d518178af18f50e381e5cb0e17205932d897acb7f1da0255f5debd5b45f0d",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Find the upper and lower poles around the dilated collecting system.",
       "note": "The shell is the exact governed s1233 right kidney exterior. Its name refers to external context. Wall layers and cortical thickness are outside this view.",
@@ -20,13 +20,13 @@
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The export has the same digest as the governed donor. The poles and deep medial recess remain identifiable on the reverse view.",
-        "form": "The oblique view preserves the deep hilar indentation and curved lateral border. Shallow horizontal terraces remain at the upper pole.",
+        "form": "The poles and medial recess remain clear from the opposite side. Yadav figures 4b and 5b support the long and transverse outlines. The upper pole steps in the governed CT mesh remain visible under neutral light.",
         "readability": "The translucent lateral view shows the collecting system within the two poles. Orienting the hilum takes the reverse oblique.",
-        "economy": "This single 4,800-triangle shell reuses the donor exactly. Both chapter views use its perimeter to locate the internal anatomy."
+        "economy": "A 2,400-triangle trial saved 43,200 packed bytes from the 4,800-triangle export. The largest silhouette displacement across the saved views was 1 px at the upper pole in sagittal view, with an equal shift at the opposite pole obliquely. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -47,7 +47,7 @@
           {
             "label": "Dilated collecting system in the right kidney",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-right-hydro.webp",
-            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. Both renal chapters use this same shape and camera."
+            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. The lateral prevoid and postvoid chapters share this shape and camera."
           }
         ]
       },
@@ -68,7 +68,7 @@
       "meshSha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
       "chapterSha256": "262071f3c09a3893d7861e22bd3a4f9f670e4f93e8c2f906100a40d8a1506ecc",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Trace the upper, midzone and lower calyceal groups into the dilated right renal pelvis.",
       "note": "The fluid-space silhouette is authored inside the normal s1233 kidney. Its branches illustrate persistent dilation. Obstruction level, patency and hydronephrosis grading require other evidence.",
@@ -76,13 +76,13 @@
         "fidelity": 3,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The surface remains inside the governed right kidney. The recipe found 1.95 mm minimum clearance across 26,102 samples and zero shell crossings.",
-        "form": "The upper curved branch, short central clubs and long inferior group join smoothly at the pelvis. Individual ends are simplified and few in number.",
+        "form": "Zamora’s separate right renal scan shows a broad connected fluid space with rounded recesses. The oblique clay and lateral cutaway show where the authored clubs join. Their small number and uniform rounded ends simplify the clinical form.",
         "readability": "In the lateral view the three levels can be followed to the centre. Central clubs overlap in projection. The cutaway and isolated clay view resolve the overlap.",
-        "economy": "One connected 5,800-triangle surface carries the taper and clubbed ends. It can be isolated as one selection."
+        "economy": "A 2,900-triangle trial saved 52,200 packed bytes from the 5,800-triangle export. The largest silhouette displacement across the saved views was 0.71 px at the junction with the short inferior-facing calyceal branch. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -103,7 +103,7 @@
           {
             "label": "Dilated collecting system in the right kidney",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-right-hydro.webp",
-            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. Both renal chapters use this same shape and camera."
+            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. The lateral prevoid and postvoid chapters share this shape and camera."
           },
           {
             "label": "Sagittal section of the prevoid fill state",
@@ -124,6 +124,11 @@
             "label": "Postvoid bladder in right lateral view",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-bladder-postvoid.webp",
             "candidateLabel": "The shallow dome sits near the base. Both states use a fixed scale."
+          },
+          {
+            "label": "Atlas and both authored filling states from opposite sides",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-source-and-states.webp",
+            "candidateLabel": "All six views use one centre and scale. The HRA bladder has unknown filling. The authored dome rises or flattens above the same neck region."
           }
         ]
       },
@@ -144,21 +149,21 @@
       "meshSha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
       "chapterSha256": "aab4d9fc99f20df69be6f70b766b5a3a9ce7638d890fdc6efac04e27b224d15b",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Use the same renal outline to relocate the internal dilation after voiding.",
-      "note": "The shell is the exact governed s1233 right kidney exterior. Its name refers to external context. Wall layers and cortical thickness are outside this view. The renal geometry is identical at the two visits.",
+      "note": "The worked visit depicts persistent right-sided dilation. The same authored renal shape appears on both visits. No independently acquired postvoid collecting-system reference is available.",
       "scores": {
         "fidelity": 4,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The export has the same digest as the governed donor. The poles and deep medial recess remain identifiable on the reverse view.",
-        "form": "The oblique view preserves the deep hilar indentation and curved lateral border. Shallow horizontal terraces remain at the upper pole.",
+        "form": "The poles and medial recess remain clear from the opposite side. Yadav figures 4b and 5b support the long and transverse outlines. The upper pole steps in the governed CT mesh remain visible under neutral light.",
         "readability": "The translucent lateral view shows the collecting system within the two poles. Orienting the hilum takes the reverse oblique.",
-        "economy": "This single 4,800-triangle shell reuses the donor exactly. Both chapter views use its perimeter to locate the internal anatomy."
+        "economy": "A 2,400-triangle trial saved 43,200 packed bytes from the 4,800-triangle export. The largest silhouette displacement across the saved views was 1 px at the upper pole in sagittal view, with an equal shift at the opposite pole obliquely. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -179,7 +184,7 @@
           {
             "label": "Dilated collecting system in the right kidney",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-right-hydro.webp",
-            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. Both renal chapters use this same shape and camera."
+            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. The lateral prevoid and postvoid chapters share this shape and camera."
           }
         ]
       },
@@ -200,21 +205,21 @@
       "meshSha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
       "chapterSha256": "e8fa108f40b3e271b633fe2ce9fdfc44c57b9986b4f9d94944815941c5a8f6b6",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Identify the persistent modeled calyceal dilation on the postvoid revisit.",
-      "note": "The fluid-space silhouette is authored inside the normal s1233 kidney. Its branches illustrate persistent dilation. Obstruction level, patency and hydronephrosis grading require other evidence. The renal geometry is identical at the two visits.",
+      "note": "The worked visit depicts persistent right-sided dilation. The same authored renal shape appears on both visits. No independently acquired postvoid collecting-system reference is available.",
       "scores": {
         "fidelity": 3,
         "form": 3,
         "readability": 3,
-        "economy": 3
+        "economy": 4
       },
       "scoreEvidence": {
         "fidelity": "The surface remains inside the governed right kidney. The recipe found 1.95 mm minimum clearance across 26,102 samples and zero shell crossings.",
-        "form": "The upper curved branch, short central clubs and long inferior group join smoothly at the pelvis. Individual ends are simplified and few in number.",
+        "form": "Zamora’s separate right renal scan shows a broad connected fluid space with rounded recesses. The oblique clay and lateral cutaway show where the authored clubs join. Their small number and uniform rounded ends simplify the clinical form.",
         "readability": "In the lateral view the three levels can be followed to the centre. Central clubs overlap in projection. The cutaway and isolated clay view resolve the overlap.",
-        "economy": "One connected 5,800-triangle surface carries the taper and clubbed ends. It can be isolated as one selection."
+        "economy": "A 2,900-triangle trial saved 52,200 packed bytes from the 5,800-triangle export. The largest silhouette displacement across the saved views was 0.71 px at the junction with the short inferior-facing calyceal branch. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -235,7 +240,7 @@
           {
             "label": "Dilated collecting system in the right kidney",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-right-hydro.webp",
-            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. Both renal chapters use this same shape and camera."
+            "candidateLabel": "The lateral view shows the clubbed branches within the translucent exterior. The lateral prevoid and postvoid chapters share this shape and camera."
           }
         ]
       },
@@ -256,21 +261,21 @@
       "meshSha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
       "chapterSha256": "6c644609627bc56aca64a650e2c8cfb0d5e34b8d7bf8f85c9bc39346b345b507",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Identify the high rounded dome of the distended prevoid bladder.",
       "note": "This authored distended shape uses the HRA female bladder in a separate frame from the renal case. Its baseline filling state is unknown. The model supports qualitative comparison only. The state selector compares the two at a fixed scale.",
       "scores": {
-        "fidelity": 3,
+        "fidelity": 4,
         "form": 3,
-        "readability": 3,
-        "economy": 3
+        "readability": 4,
+        "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "Dome and base contours derive from the female atlas envelope. At the shared neck reference, the prevoid dome stands visibly higher than its postvoid counterpart.",
-        "form": "The lateral highlight arcs smoothly across an asymmetrical dome and rolls toward the pointed base. Fine internal wall structure is outside the export.",
-        "readability": "The same camera preserves the neck height across the switch. The prevoid dome rises and widens in both the clay section and Chrome comparison.",
-        "economy": "A single 5,200-triangle closed exterior supplies the distended state. Its curved shoulder and taper stay legible at the common display scale."
+        "fidelity": "Independent readback of both packed meshes places their inferior neck tips within 0.005 mm of each other in the shared atlas frame. Superior extent above that tip changes from 76.7 to 25.4 mm. This checks the authored state relationship at the protected neck.",
+        "form": "The matched atlas and reverse views show a widened dome above the common neck. The model smooths the atlas patch seam and expands the superior envelope. The unknown fill of the donor limits the comparison for this distended shape.",
+        "readability": "At the fixed lateral camera, the grayscale silhouettes distinguish the tall dome from the flattened postvoid dome. The matched reverse views confirm the dome-to-neck relationship in depth.",
+        "economy": "A 2,600-triangle trial saved 46,800 packed bytes from the 5,200-triangle export. The largest silhouette displacement across the saved views was 1 px at the high dome. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -297,6 +302,11 @@
             "label": "Prevoid bladder in right lateral view",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-bladder.webp",
             "candidateLabel": "The high rounded dome fills the field. Both states use a fixed scale."
+          },
+          {
+            "label": "Atlas and both authored filling states from opposite sides",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-source-and-states.webp",
+            "candidateLabel": "All six views use one centre and scale. The HRA bladder has unknown filling. The authored dome rises or flattens above the same neck region."
           }
         ]
       },
@@ -317,21 +327,21 @@
       "meshSha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
       "chapterSha256": "a6bc17bbff51d2bc34dcae5be669b4bdf5030d5475a1f367ba86080a127a3a65",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Switch to the emptied bladder and compare dome height with the initial view.",
       "note": "The emptied shape is an authored HRA-based exterior in its own frame. The relative reduction conveys distension only. Residual urine volume and mucosal folds are outside its scope. The state selector compares the two at a fixed scale.",
       "scores": {
-        "fidelity": 3,
+        "fidelity": 4,
         "form": 3,
-        "readability": 3,
-        "economy": 3
+        "readability": 4,
+        "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "The lower landmark stays at the same height in both state bounds. The authored postvoid outer envelope occupies about 8% of the prevoid envelope volume.",
-        "form": "The postvoid dome narrows into a low, asymmetrical ledge above the base. The clay and sagittal sections preserve the taper under the ledge.",
-        "readability": "The shared camera leaves the emptied dome low in the display, with a much shallower superior contour than the prevoid state.",
-        "economy": "A single 5,200-triangle shell preserves the collapsed profile as a separate state. Its topology is closed and its shading has no evident cracks."
+        "fidelity": "Independent readback of both packed meshes places their inferior neck tips within 0.005 mm of each other in the shared atlas frame. Superior extent above that tip changes from 76.7 to 25.4 mm. This checks the authored state relationship at the protected neck.",
+        "form": "Both matched atlas views show the neck beneath the shallow model dome. The reverse view exposes the broad ledge after flattening. The donor has unknown filling and supplies no postvoid fold reference.",
+        "readability": "At the fixed lateral camera, the grayscale silhouettes distinguish the tall dome from the flattened postvoid dome. The matched reverse views confirm the dome-to-neck relationship in depth.",
+        "economy": "A 2,600-triangle trial saved 46,800 packed bytes from the 5,200-triangle export. The largest silhouette displacement across the saved views was 0.71 px at the inferior neck tip. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -358,6 +368,11 @@
             "label": "Prevoid bladder in right lateral view",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-bladder.webp",
             "candidateLabel": "The high rounded dome fills the field. Both states use a fixed scale."
+          },
+          {
+            "label": "Atlas and both authored filling states from opposite sides",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-source-and-states.webp",
+            "candidateLabel": "All six views use one centre and scale. The HRA bladder has unknown filling. The authored dome rises or flattens above the same neck region."
           }
         ]
       },
@@ -378,21 +393,21 @@
       "meshSha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
       "chapterSha256": "34254fb0a34013848bea6c0eb97402bdfac6ac884c78fa9e4fdbb721ab3ece92",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Recall the prevoid contour at the same scale as the postvoid bladder.",
       "note": "This authored distended shape uses the HRA female bladder in a separate frame from the renal case. Its baseline filling state is unknown. The model supports qualitative comparison only. The state selector compares the two at a fixed scale.",
       "scores": {
-        "fidelity": 3,
+        "fidelity": 4,
         "form": 3,
-        "readability": 3,
-        "economy": 3
+        "readability": 4,
+        "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "Dome and base contours derive from the female atlas envelope. At the shared neck reference, the prevoid dome stands visibly higher than its postvoid counterpart.",
-        "form": "The lateral highlight arcs smoothly across an asymmetrical dome and rolls toward the pointed base. Fine internal wall structure is outside the export.",
-        "readability": "The same camera preserves the neck height across the switch. The prevoid dome rises and widens in both the clay section and Chrome comparison.",
-        "economy": "A single 5,200-triangle closed exterior supplies the distended state. Its curved shoulder and taper stay legible at the common display scale."
+        "fidelity": "Independent readback of both packed meshes places their inferior neck tips within 0.005 mm of each other in the shared atlas frame. Superior extent above that tip changes from 76.7 to 25.4 mm. This checks the authored state relationship at the protected neck.",
+        "form": "The matched atlas and reverse views show a widened dome above the common neck. The model smooths the atlas patch seam and expands the superior envelope. The unknown fill of the donor limits the comparison for this distended shape.",
+        "readability": "At the fixed lateral camera, the grayscale silhouettes distinguish the tall dome from the flattened postvoid dome. The matched reverse views confirm the dome-to-neck relationship in depth.",
+        "economy": "A 2,600-triangle trial saved 46,800 packed bytes from the 5,200-triangle export. The largest silhouette displacement across the saved views was 1 px at the high dome. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -419,6 +434,11 @@
             "label": "Postvoid bladder in right lateral view",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-bladder-postvoid.webp",
             "candidateLabel": "The shallow dome sits near the base. Both states use a fixed scale."
+          },
+          {
+            "label": "Atlas and both authored filling states from opposite sides",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-source-and-states.webp",
+            "candidateLabel": "All six views use one centre and scale. The HRA bladder has unknown filling. The authored dome rises or flattens above the same neck region."
           }
         ]
       },
@@ -439,21 +459,21 @@
       "meshSha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e",
       "chapterSha256": "ffc86aec659934f92a9b1b0a61f681d3702292d6a5754b4136931f2431f7afc0",
       "rubric": "docs/guides/asset-quality.md",
-      "reviewer": "Independent Wave 4A abdominal reviewer · agent review",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
       "reviewedOn": "2026-11-29",
       "task": "Identify the flattened postvoid dome above the retained neck region.",
       "note": "The emptied shape is an authored HRA-based exterior in its own frame. The relative reduction conveys distension only. Residual urine volume and mucosal folds are outside its scope. The state selector compares the two at a fixed scale.",
       "scores": {
-        "fidelity": 3,
+        "fidelity": 4,
         "form": 3,
-        "readability": 3,
-        "economy": 3
+        "readability": 4,
+        "economy": 4
       },
       "scoreEvidence": {
-        "fidelity": "The lower landmark stays at the same height in both state bounds. The authored postvoid outer envelope occupies about 8% of the prevoid envelope volume.",
-        "form": "The postvoid dome narrows into a low, asymmetrical ledge above the base. The clay and sagittal sections preserve the taper under the ledge.",
-        "readability": "The shared camera leaves the emptied dome low in the display, with a much shallower superior contour than the prevoid state.",
-        "economy": "A single 5,200-triangle shell preserves the collapsed profile as a separate state. Its topology is closed and its shading has no evident cracks."
+        "fidelity": "Independent readback of both packed meshes places their inferior neck tips within 0.005 mm of each other in the shared atlas frame. Superior extent above that tip changes from 76.7 to 25.4 mm. This checks the authored state relationship at the protected neck.",
+        "form": "Both matched atlas views show the neck beneath the shallow model dome. The reverse view exposes the broad ledge after flattening. The donor has unknown filling and supplies no postvoid fold reference.",
+        "readability": "At the fixed lateral camera, the grayscale silhouettes distinguish the tall dome from the flattened postvoid dome. The matched reverse views confirm the dome-to-neck relationship in depth.",
+        "economy": "A 2,600-triangle trial saved 46,800 packed bytes from the 5,200-triangle export. The largest silhouette displacement across the saved views was 0.71 px at the inferior neck tip. The trial measures the production mesh’s cost at teaching zoom."
       },
       "disposition": "Adopt for the named 3D orientation task",
       "comparison": {
@@ -480,6 +500,164 @@
             "label": "Postvoid bladder in right lateral view",
             "candidate": "asset-reviews/renal-obstruction-wave-4a/live-bladder-postvoid.webp",
             "candidateLabel": "The shallow dome sits near the base. Both states use a fixed scale."
+          },
+          {
+            "label": "Atlas and both authored filling states from opposite sides",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-source-and-states.webp",
+            "candidateLabel": "All six views use one centre and scale. The HRA bladder has unknown filling. The authored dome rises or flattens above the same neck region."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/renal-obstruction-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-right-hydro-trans",
+      "part": "kidney-cortex-shell",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-renal-obstruction@renal-r01:kidney-cortex-shell",
+      "meshSha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "chapterSha256": "52a4f12d5d4ec21ea1c66f5eee891ee11780c3239ddb03fb27a258232078f7e4",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Use the medial indentation to orient the right renal exterior around the dilated collecting system.",
+      "note": "The companion shows an exterior in the s1233 frame. The worked short-axis scan supplies the internal section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The export has the same digest as the governed donor. The poles and deep medial recess remain identifiable on the reverse view.",
+        "form": "The poles and medial recess remain clear from the opposite side. Yadav figures 4b and 5b support the long and transverse outlines. The upper pole steps in the governed CT mesh remain visible under neutral light.",
+        "readability": "The projection down the kidney makes the medial indentation visible at left. The oblique clay view clarifies the long axis and the hilar recess.",
+        "economy": "The 2,400-triangle trial saved 43,200 packed bytes. Across the two views, the largest silhouette shift was 1 px in superior view at the upper projected outline, with an equal shift at the opposite pole in oblique view."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior view from the short-axis renal chapter",
+        "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-right-hydro-trans.webp",
+        "candidateLabel": "The indented renal outline surrounds the upper and lower arms of the collecting system. The central branch group overlaps at this angle.",
+        "views": [
+          {
+            "label": "Right kidney, lateral surface",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/renal-exterior-clay.webp",
+            "candidateLabel": "The upper pole has shallow horizontal steps inherited from the governed exterior."
+          },
+          {
+            "label": "Right kidney, reverse oblique view",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/renal-exterior-oblique-clay.webp",
+            "candidateLabel": "The indentation at the hilum separates the two banks of the medial surface."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/renal-obstruction-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-right-hydro-trans",
+      "part": "dilated-collecting-system",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-renal-obstruction@renal-r01:dilated-collecting-system",
+      "meshSha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
+      "chapterSha256": "62805da207b08aa433e2c5d9695cc2b15b1c7fcbaa976b341afb7b68fbb90e47",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Locate the central dilated pelvis and the calyceal branches inside the renal outline.",
+      "note": "The authored fluid-space envelope represents selected branches. The worked scan supplies the transverse plane.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The surface remains inside the governed right kidney. The recipe found 1.95 mm minimum clearance across 26,102 samples and zero shell crossings.",
+        "form": "Zamora’s separate right renal scan shows a broad connected fluid space with rounded recesses. The oblique clay and lateral cutaway show where the authored clubs join. Their small number and uniform rounded ends simplify the clinical form.",
+        "readability": "The superior view reveals the curled end branches against the translucent shell. The central clubs overlap in this projection. The isolated oblique clay view resolves the branches.",
+        "economy": "The 2,900-triangle trial saved 52,200 packed bytes. Across the two views, the largest silhouette shift was 0.71 px in superior view at the outer edge of the short central club."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Superior view from the short-axis renal chapter",
+        "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-right-hydro-trans.webp",
+        "candidateLabel": "The indented renal outline surrounds the upper and lower arms of the collecting system. The central branch group overlaps at this angle.",
+        "views": [
+          {
+            "label": "Collecting system and teaching cut through the kidney",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/renal-collecting-cutaway.webp",
+            "candidateLabel": "The upper, middle and lower groups lie inside the kidney outline. The cut edge belongs to the view."
+          },
+          {
+            "label": "Isolated collecting system in neutral clay",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/renal-collecting-clay.webp",
+            "candidateLabel": "Broad calyceal ends merge through narrower branches into a central pelvis."
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact mesh, source and geometry checks",
+          "href": "asset-reviews/renal-obstruction-wave-4a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "abdomen-renal-obstruction",
+      "chapter": "renal-bladder-sagittal",
+      "part": "bladder-prevoid",
+      "occurrence": 1,
+      "revision": "anatomy:authored:s1233-renal-obstruction@bladder-r01:bladder-prevoid",
+      "meshSha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5",
+      "chapterSha256": "100e55091c17d05e497c5d36826c4e23d46ad8a999f12914b5b951f00e1226e1",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Independent Wave 4 follow-up · abdominal visual reviewer (Codex agent)",
+      "reviewedOn": "2026-11-29",
+      "task": "Follow the outer profile from the distended dome to the inferior bladder neck in the sagittal companion.",
+      "note": "The chapter opens on the prevoid exterior alone. Inspect the lumen and posterior wall in the worked sagittal scan.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed prevoid envelope rises 76.7 mm above its inferior tip in the shared atlas frame. The tip lies within 0.005 mm of its counterpart after the modeled dome deformation. The reverse atlas comparison confirms the source neck landmark beneath the dome.",
+        "form": "The matched atlas and reverse views show a widened dome above the common neck. The model smooths the atlas patch seam and expands the superior envelope. The unknown fill of the donor limits the comparison for this distended shape.",
+        "readability": "The single exterior fills the sagittal starting view. Its continuous outline runs from the rounded upper-right dome to the narrow lower-left tip, including in grayscale. The reverse atlas comparison confirms the neck beneath the dome.",
+        "economy": "A 2,600-triangle trial saved 46,800 packed bytes. Its greatest silhouette shift was 1.0 px at the superior dome in the sagittal camera and 0.71 px in the oblique camera."
+      },
+      "disposition": "Adopt for the named 3D orientation task",
+      "comparison": {
+        "label": "Prevoid bladder in the worked sagittal chapter",
+        "candidate": "asset-reviews/renal-obstruction-wave-4a/live-renal-bladder-sagittal.webp",
+        "candidateLabel": "The rounded dome descends to the neck at lower left. The full prevoid exterior fits in the starting view.",
+        "views": [
+          {
+            "label": "Sagittal section of the prevoid fill state",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-prevoid-section.webp",
+            "candidateLabel": "The rounded envelope rises above a narrowing base. The cut represents the outer shape."
+          },
+          {
+            "label": "Atlas and both authored filling states from opposite sides",
+            "candidate": "asset-reviews/renal-obstruction-wave-4a/bladder-source-and-states.webp",
+            "candidateLabel": "All six views use one centre and scale. The HRA bladder has unknown filling. The authored dome rises or flattens above the same neck region."
           }
         ]
       },
@@ -504,7 +682,10 @@
     "bladder-prevoid-clay.webp": "2b872445b5a5e049248462d857f004ed1887e5fb26a9a2d8e5fee13ecc98f6d7",
     "bladder-prevoid-section.webp": "5da0a8dda7b0631c6ca0c5e5063de5b2a68882f67f99db687e2c3c9de07b65b6",
     "bladder-postvoid-clay.webp": "86ab15d3b6af9a58db4fd589ac098d4e1648b03818b1c906ff69b9d31714849d",
-    "bladder-postvoid-section.webp": "aecb7252c32e5f5b73be30e3df6f06c608f5b42d9bc4d091c4e9d0a99d65beca"
+    "bladder-postvoid-section.webp": "aecb7252c32e5f5b73be30e3df6f06c608f5b42d9bc4d091c4e9d0a99d65beca",
+    "bladder-source-and-states.webp": "e522f0853af9a20b3651dc8e956520d7b87b1cb029e184794976294af89b60aa",
+    "live-renal-right-hydro-trans.webp": "8e41be2d6eea6ee4b2b2ab47c22ff9e735125d55f47eda3c91caa925f7ff09c1",
+    "live-renal-bladder-sagittal.webp": "eeb44b5532f2467147c8b11a885fc153fad552ded46f21b3cb7ef648a8655104"
   },
-  "measurementsSha256": "3cc3443a374209fe6b8313f50af6293bc73da033672f5531b273b11521b8cda1"
+  "measurementsSha256": "9fff48e47bee3ae7e7b34a4b94b3d29ebd7e817921b1ddf978cb71125401070c"
 }

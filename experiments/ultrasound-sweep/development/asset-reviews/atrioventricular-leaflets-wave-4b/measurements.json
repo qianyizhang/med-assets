@@ -237,5 +237,59 @@
         "minimumZmm": 15.867
       }
     }
-  }
+  },
+  "halfFaceTrial": {
+    "method": "Blender 5.2.3 collapse trial on each delivered packed mesh. Maximum sampled 3D surface change uses vertices and triangle centers in both directions. The per-chapter contour comparison uses the 1200 × 360 desktop view at the launch camera and a second angle. Values describe the teaching model.",
+    "parts": {
+      "mitral-annulus": {
+        "trialSha256": "51f122b707eaba3fd4c3a3915cd87fc63a6803452b6ee918e3fbad3f235708ec",
+        "trialBytes": 23048,
+        "trialTriangles": 1280,
+        "sampledSurfaceChangeMm": 0.0253
+      },
+      "mitral-anterior-leaflet": {
+        "trialSha256": "618d490fc4e2fd8075268431f98e2fb17e4506806f21c705299e115ee6686fa8",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0032
+      },
+      "mitral-posterior-leaflet": {
+        "trialSha256": "566f6271de8d3cc707c30226239aeb0a50c2eb35702f4630a7444bfaed3e899c",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0029
+      },
+      "tricuspid-annulus": {
+        "trialSha256": "6e68e8f9ae56d797f6abced72663802a9ef7eecae889b9592e842895dc66ba4e",
+        "trialBytes": 23048,
+        "trialTriangles": 1280,
+        "sampledSurfaceChangeMm": 0.0247
+      },
+      "tricuspid-anterior-leaflet": {
+        "trialSha256": "43547a39db6bf8845354e6677f87269fd970c497fd7c9f79c7af8dc7fa9ac0da",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0028
+      },
+      "tricuspid-posterior-leaflet": {
+        "trialSha256": "7f01131ce3719c13083b2b44f889bb646a4aaee904b3cc09b8259db02c4eddde",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0022
+      },
+      "tricuspid-septal-leaflet": {
+        "trialSha256": "0b11b550856779d66e4bef40caf6e56241217663d5e3cf3a31255fbb4118ce36",
+        "trialBytes": 23972,
+        "trialTriangles": 1330,
+        "sampledSurfaceChangeMm": 0.0021
+      }
+    },
+    "relationships": {
+      "crossingMeshPairs": 0
+    }
+  },
+  "formReferences": [
+    "https://www.vhlab.umn.edu/atlas/anatomy-tutorial/cardiac-valve-nomenclature.shtml",
+    "heart/Cardiac_Atlas/asset.record.json"
+  ]
 }

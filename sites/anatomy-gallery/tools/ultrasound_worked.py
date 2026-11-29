@@ -33,6 +33,8 @@ def inputs(repo):
     study = repo / STUDY
     sources = [
         repo / 'lib/med_assets/ultrasound_publication.py',
+        repo / 'lib/med_assets/ultrasound_review.py',
+        repo / 'sites/anatomy-gallery/tools/ultrasound_worked.py',
         *(study / name for name in (
             'assemble_tours.py', 'case_library.py', 'exam_sweep.py', 'exam_tours.py',
             'aaa_tours.py', 'aaa_delivery.py', 'survey_exemplars.py', 'pathology_companions.py',
@@ -83,8 +85,7 @@ def verify_curated_study(repo, assembled):
         raise ValueError('Worked case media differs from the licensed local selection.')
 
 
-def visits(assembled):
-    inventory = read(assembled / 'development/asset-inventory.json')
+def visits(assembled, inventory):
     rows = []
     for case in inventory['cases']:
         info = case['record']
@@ -102,7 +103,16 @@ def visits(assembled):
 
 def freeze(repo, assembled, standalone, destination):
     verify_curated_study(repo, assembled)
-    rows = visits(assembled)
+    inventory = read(assembled / 'development/asset-inventory.json')
+    rows = visits(assembled, inventory)
+    chapter_bindings = {}
+    for case in inventory['cases']:
+        for chapter in case['chapters']:
+            if 'pathology' in chapter:
+                parts = inventory['chapterMeshBindings'][case['id']][chapter['id']]
+                chapter_bindings.setdefault(case['id'], {})[chapter['id']] = {
+                    key: parts[key]['chapterSha256'] for key in chapter['pathology']['parts']
+                }
     if destination.exists() or destination.is_symlink():
         raise ValueError('Choose a fresh worked-exam package directory.')
     existing = {}
@@ -137,7 +147,7 @@ def freeze(repo, assembled, standalone, destination):
                 objects[digest] = dict(bytes=len(raw), paths=[], **backing)
             objects[digest]['paths'].append(relative)
         stack.close()
-        (staged / 'catalog.json').write_bytes(encoded(dict(visits=rows, objects=objects)))
+        (staged / 'catalog.json').write_bytes(encoded(dict(visits=rows, objects=objects, chapterMeshBindings=chapter_bindings)))
         (staged / 'receipt.json').write_bytes(encoded(dict(
             version=1, inputs=inputs(repo), catalog=identity(staged / 'catalog.json'),
             archives={name: identity(staged / name) for name in ARCHIVES},

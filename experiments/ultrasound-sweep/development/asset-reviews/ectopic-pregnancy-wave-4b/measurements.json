@@ -201,10 +201,18 @@
     },
     "live-right-adnexa.webp": {
       "capture": "pregnancy-early-abnormal--right-adnexa.png",
-      "captureSha256": "959f559b08caa290a78751404ae4e8b9ff670eeee7fe8cfd731dcd6c119a7d2d",
+      "captureSha256": "2a2ec07f125b68532aece960952ff4e682204c77a56252714f29aff73364b815",
       "chapterCaptures": {
-        "pregnancy-early-abnormal--right-adnexa.png": "959f559b08caa290a78751404ae4e8b9ff670eeee7fe8cfd731dcd6c119a7d2d",
-        "pregnancy-early-abnormal--tubal-measure.png": "959f559b08caa290a78751404ae4e8b9ff670eeee7fe8cfd731dcd6c119a7d2d"
+        "pregnancy-early-abnormal--right-adnexa.png": "2a2ec07f125b68532aece960952ff4e682204c77a56252714f29aff73364b815",
+        "pregnancy-early-abnormal--tubal-measure.png": "2a2ec07f125b68532aece960952ff4e682204c77a56252714f29aff73364b815"
+      }
+    },
+    "live-isolated-sacs.webp": {
+      "capture": "pregnancy-early-abnormal--right-adnexa--sacs.png",
+      "captureSha256": "3dd7cd0cedb1502793ca8a7a51e56bad94d92e8c1f92b2a22f71777a16977d15",
+      "chapterCaptures": {
+        "pregnancy-early-abnormal--right-adnexa--sacs.png": "3dd7cd0cedb1502793ca8a7a51e56bad94d92e8c1f92b2a22f71777a16977d15",
+        "pregnancy-early-abnormal--tubal-measure--sacs.png": "3dd7cd0cedb1502793ca8a7a51e56bad94d92e8c1f92b2a22f71777a16977d15"
       }
     }
   },
@@ -217,5 +225,50 @@
     ],
     "gestationalSamplesInsideOvary": 0,
     "samplesPerTest": 48
-  }
+  },
+  "halfFaceTrial": {
+    "method": "Blender 5.2.3 collapse trial on each delivered packed mesh. Maximum sampled 3D surface change uses vertices and triangle centers in both directions. The per-chapter contour comparison uses the 1200 × 360 desktop view at the launch camera and a second angle. Values describe the teaching model.",
+    "parts": {
+      "right-ovary": {
+        "trialSha256": "3633463ab1b441914aee2c47881654a0df3ae09aa657ac38a2ea6c719ba3798e",
+        "trialBytes": 3704,
+        "trialTriangles": 204,
+        "sampledSurfaceChangeMm": 0.1287
+      },
+      "right-uterine-tube": {
+        "trialSha256": "9865f38a420f2487107c4d63c2d9e4fc12b0781dbe242329bc028351e72383da",
+        "trialBytes": 58508,
+        "trialTriangles": 3250,
+        "sampledSurfaceChangeMm": 0.0335
+      },
+      "tubal-gestational-sac": {
+        "trialSha256": "5466abbc06c7547e507e0d6276116f2f10141ad8d9efddd46fec408046f84ef6",
+        "trialBytes": 33176,
+        "trialTriangles": 1840,
+        "sampledSurfaceChangeMm": 0.015
+      },
+      "yolk-sac": {
+        "trialSha256": "74223781eb51103891e5e411f00e8b30e7724ce87b3c926cfe9a90d2b633dc44",
+        "trialBytes": 17192,
+        "trialTriangles": 952,
+        "sampledSurfaceChangeMm": 0.0115
+      }
+    },
+    "relationships": {
+      "gestationalSacToOvarySampledClearanceMm": 8.631092071533203,
+      "gestationalSacToTubeWallSampledClearanceMm": 0.21863308548927307,
+      "gestationalSacCentreRadialHitsMm": [
+        3.447781562805176,
+        3.8534457683563232,
+        3.8824398517608643,
+        3.2217726707458496
+      ],
+      "yolkSacToGestationalWallSampledClearanceMm": 0.431257963180542,
+      "allPartCrossingPairs": 0
+    }
+  },
+  "formReferences": [
+    "https://pubs.rsna.org/doi/full/10.1148/radiol.240122",
+    "models/ovaries/exports/hra-ovary-tubal-r01/README.md"
+  ]
 }
