@@ -1,5 +1,6 @@
 {
   "baseCommit": "aac37e37eb1f33c2dfe4587725689b6dd8ad0e8e",
+  "deliveryCommit": "a17b74d0cb5bd85d948241a028d803059c701983",
   "testedDiffSha256": "25317c433ef1dc609e571d2bf4536795134bca95509501bbceed99e0362d1f46",
   "testedDiffDefinition": "git diff --full-index --binary BASE DELIVERY -- . excluding this delivery.json and its companion campaign README.md",
   "coverage": {
