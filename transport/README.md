@@ -12,7 +12,7 @@
 | **Anatomy Gallery Site R2** | [Public on-demand downloads](#public-r2-downloads) at `/assets/<sha256>/<name>` | Immutable hash-addressed browser delivery backed by [delivery-index.json](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) and [fetch_asset.py](tools/fetch_asset.py). |
 | **Independent full-tree backup** | Complete committed snapshot plus hydrated binaries | R2 Object Library carries no retention or deletion recovery guarantee. Maintain one independent private or offline copy verified with [backup_check.py](../docs/BACKUP_CHECK.md). The experimental Drive sync coordinator remains frozen. |
 
-> **Current storage:** Gallery models with public download routes retain their Git LFS and Gallery Site R2 copies. Gallery ultrasound playback packs and eligible historical review stills use the Object Library collections below. The cardiac study’s noncommercial BSE reference ZIP and the active large masters remain in Git LFS. [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the compaction and the pending local scratch cleanup.
+> **Current storage:** Gallery models with public download routes retain their Git LFS and Gallery Site R2 copies. Gallery ultrasound playback packs and eligible historical review stills use the Object Library collections below. The cardiac study’s noncommercial BSE reference ZIP and the active large masters remain in Git LFS. [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the compaction and verified local cleanup.
 
 ### Git LFS lifecycle governance
 
