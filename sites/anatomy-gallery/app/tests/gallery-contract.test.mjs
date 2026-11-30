@@ -80,7 +80,7 @@ test('the candidate recommendation leaves the original and public catalogue rout
 test('a newer payload at the same delivery path cannot take over Survey media evidence', () => {
   const delivered = byPath.get('heart/exterior-presentation-r01/exports/static-opaque-exterior.glb');
   const recorded = { path: delivered.path, bytes: delivered.bytes - 1, sha256: 'e'.repeat(64),
-    url: 'https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/' + delivered.path };
+    url: 'https://github.com/qianyizhang/med-assets/blob/main/' + delivered.path };
   const packages = [{ id: 'fixture', media: [recorded] }];
   const row = libraryRows(undefined, { packages, selected: {} }).find(row => row.id === 'fixture');
   assert.deepEqual(row.media, [recorded]);

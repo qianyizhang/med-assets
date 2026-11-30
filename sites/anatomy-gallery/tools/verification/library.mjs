@@ -1,43 +1,20 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { exactResponse, sha256 as digest } from './assertions.mjs';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import admission from '../../library-admission.json' with { type: 'json' };
 import snapshotReference from '../../snapshot-reference.json' with { type: 'json' };
-import { assetUrl, ratingAxes } from '../../app/src/content/gallery/catalog.js';
+import { assetUrl, byPath, ratingAxes } from '../../app/src/content/gallery/catalog.js';
 import { exactExportPath, selectExactExport } from '../../app/src/content/gallery/library-view.js';
 
 export async function checkLibrary({ browser, base, capture, builtApp }) {
-  const baseline = 'e8399bd107cc6129db2d3712113e9cb5a3628664';
   const repo = fileURLToPath(new URL('../../../../', import.meta.url));
-  const git = (...args) => execFileSync('git', args, { cwd: repo, maxBuffer: 20 * 1024 * 1024 });
   const isGeometry = (file) => /\.(glb|stl|blend|obj)$/i.test(file);
+  const admitted = Object.entries(admission.paths).map(([file, record]) => ({ path: file, ...record }));
+  const checkedRubrics = new Set();
 
-  function inputDisposition(file) {
-    if (file.startsWith('sources/datasets/hra/')) return 'Original HRA input. Library lists its teaching derivative.';
-    if (file === 'sources/datasets/marrow-comparison-v1/BP3D-FJ3365.obj') return 'Marrow comparison source input.';
-    return null;
-  }
-
-  function baselineGeometry() {
-    const current = new Set(git('ls-files', '-z').toString().split('\0'));
-    const paths = git('ls-tree', '-r', '--name-only', '-z', baseline).toString().split('\0')
-      .filter((file) => isGeometry(file) && current.has(file));
-    assert.ok(paths.length, 'Expected retained Gallery baseline paths');
-    return paths.map((file) => {
-      const raw = git('cat-file', 'blob', baseline + ':' + file);
-      const pointer = /^version https:\/\/git-lfs\.github\.com\/spec\/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n$/.exec(raw.toString());
-      return {
-        path: file,
-        sha256: pointer ? pointer[1] : digest(raw),
-        bytes: pointer ? Number(pointer[2]) : raw.length,
-        disposition: inputDisposition(file),
-      };
-    });
-  }
-
-  function indexedRoutes(tracked, rows) {
+  function indexedRoutes(rows) {
     const records = new Map();
     const indexed = new Map();
     for (const row of rows) {
@@ -52,20 +29,26 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
         }
       }
     }
-    const counts = { glb: 0, stl: 0, blend: 0, input: 0 };
-    for (const expected of tracked) {
+    const counts = {};
+    for (const expected of admitted) {
       const entry = indexed.get(expected.path);
-      if (expected.disposition) {
-        assert.equal(entry, undefined, expected.path);
-        counts.input++;
-        continue;
-      }
-      assert.ok(entry && !entry.file.unavailable, expected.path);
+      assert.ok(entry, expected.path);
       assert.equal(entry.file.sha256, expected.sha256, expected.path);
       assert.equal(entry.file.bytes, expected.bytes, expected.path);
-      counts[expected.path.split('.').at(-1)]++;
+      assert.equal(entry.file.unavailable ?? null, expected.unavailable ?? null, expected.path);
+      assert.ok(expected.readers.some(reader => reader.route === entry.record.library), expected.path);
+      const delivery = byPath.get(expected.path);
+      if (delivery) {
+        assert.equal(assetUrl(entry.file), assetUrl(delivery), expected.path);
+        assert.equal(delivery.bytes, expected.bytes, expected.path);
+      }
+      const extension = path.extname(expected.path).slice(1);
+      counts[extension] = (counts[extension] ?? 0) + 1;
     }
-    assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), tracked.length);
+    for (const file of indexed.keys()) {
+      assert.ok(!file.startsWith('sources/datasets/hra/') &&
+        file !== 'sources/datasets/marrow-comparison-v1/BP3D-FJ3365.obj', file);
+    }
     return { records, indexed, counts };
   }
 
@@ -82,8 +65,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     'library/bronchial_tree/authored-central-fairing-r13': [4, 2, 3, 2],
     'library/esophagus_wall/authored-cutaway-r01': [3, 3, 3, 3],
   });
-  const tracked = baselineGeometry();
-  const { records, indexed, counts } = indexedRoutes(tracked, rows);
+  const { records, indexed, counts } = indexedRoutes(rows);
   let page = await browser.newPage();
   let visits = 0;
   async function startBrowserBatch() {
@@ -136,7 +118,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     }
   }
 
-  for (const expected of tracked.filter((file) => !file.disposition)) {
+  for (const expected of admitted.filter((file) => !file.unavailable && isGeometry(file.path))) {
     await startBrowserBatch();
     await go('library?q=' + encodeURIComponent(expected.path));
     await page.waitForFunction((needle) => document.querySelector('input[type=search]')?.value === needle, expected.path);
@@ -254,7 +236,12 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       page = await browser.newPage();
     }
     const { date, evaluator, rubric } = assessment;
-    assert.equal(digest(git('cat-file', 'blob', rubric.revision + ':' + rubric.path)), rubric.sha256);
+    if (!checkedRubrics.has(rubric.sha256)) {
+      assert.match(rubric.sha256, /^[0-9a-f]{64}$/u);
+      const proof = await readFile(path.join(repo, 'reviews/teaching-assessments/rubrics', rubric.sha256 + '.md'));
+      assert.equal(digest(proof), rubric.sha256, rubric.revision);
+      checkedRubrics.add(rubric.sha256);
+    }
     const expected = indexed.get(assessment.export.path);
     const route = expected.route;
     if (assessment.route) assert.equal(expected.record.library, assessment.route);
@@ -298,8 +285,10 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
         assert.equal(digest(await response.body()), source.sha256, source.path);
         await response.dispose();
       } else if (source.url.includes('github.com/qianyizhang/med-assets/blob/')) {
-        const [, revision, sourcePath] = new URL(source.url).pathname.split('/blob/')[1].match(/^([^/]+)\/(.+)$/);
-        git('cat-file', '-e', revision + ':' + decodeURIComponent(sourcePath));
+        const [, sourcePath] = new URL(source.url).pathname.split('/blob/')[1].match(/^[^/]+\/(.+)$/);
+        const target = path.resolve(repo, decodeURIComponent(sourcePath));
+        assert.ok(!path.relative(repo, target).startsWith('..'), source.url);
+        assert.ok((await stat(target)).isFile(), source.url);
       }
     }
     for (const view of assessment.views) {
@@ -367,13 +356,13 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     await page.locator('.ga-detail figure img').first().evaluate((image) => image.decode());
   }
   const fetched = [];
-  const samples = new Set(tracked.filter(({ path: file }) =>
+  const samples = new Set(admitted.filter(({ path: file, unavailable }) => !unavailable && (
     /\.(blend|stl)$/.test(file) || [
       historical,
       ...review.assessments.map((assessment) => assessment.export.path),
       'models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb',
       'heart/exterior-presentation-r01/exports/static-opaque-exterior.glb',
-    ].includes(file)).map(({ path: file }) => file));
+    ].includes(file))).map(({ path: file }) => file));
   for (const file of parathyroidFiles) samples.add(file);
   samples.add('reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb');
   for (const entry of review.campaign ?? []) {
@@ -409,11 +398,11 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   assert.equal(wrong.status(), 404);
 
   const receipt = {
-    baseline,
+    admission: 'sites/anatomy-gallery/library-admission.json',
     rows: rows.length,
     revisionAndParentRoutes: records.size,
     counts,
-    tracked: tracked.map((expected) => ({ ...expected, route: indexed.get(expected.path)?.route })),
+    admitted: admitted.map((expected) => ({ ...expected, route: indexed.get(expected.path).route })),
     fetched,
     campaignReviews: review.campaign?.length ?? 0,
     assessments: review.assessments.map(({ route, export: file, axes, evaluator, date, rubric, views }) => ({

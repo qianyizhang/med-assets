@@ -169,9 +169,9 @@ Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository
 to trace exact repository-relative paths. The report includes AssetKit's indexed
 3D dependencies and adoptions, accepted teaching and comparison evidence,
 delivery declarations, the known recipe graph, licenses,
-open work items and recovery records. The recorded public index is checked when
-its commit is in local Git history. External consumers, dynamic lookups and
-current archive availability need separate evidence before retirement.
+open work items and recovery records. It reads the current checkout.
+External consumers, deployed routes, dynamic lookups and current archive
+availability need separate evidence before retirement.
 
 ## Contribution and delivery
 

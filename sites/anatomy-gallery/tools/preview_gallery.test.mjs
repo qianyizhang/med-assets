@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { brotliCompressSync } from 'node:zlib';
+import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
 import delivery from '../app/src/content/assets/delivery-index.json' with { type: 'json' };
 import { compileResources } from '../app/src/content/shared/release-resources.js';
 import localDelivery from '../app/src/content/assets/local-delivery.json' with { type: 'json' };
@@ -190,7 +190,6 @@ test('trachea projection routes serve verified SVG bytes from bounded local stor
   const { checkout, script } = await fixtureCheckout(t, 'projection-preview-test-');
   const projections = delivery.assets.filter(({ path: file }) => file?.startsWith(trachea + '/') && file.endsWith('.svg'));
   assert.equal(projections.length, 2);
-  const revision = '503c33f1dadf403faaec373c1a11a8b40dc523d6';
 
   await release(checkout);
   await withPreview(script, checkout, async (origin) => {
@@ -200,9 +199,7 @@ test('trachea projection routes serve verified SVG bytes from bounded local stor
       const restored = path.join(checkout, asset.path);
       const packed = restored + '.br';
       const packedSource = path.join(repo, asset.path) + '.br';
-      assert.ok(asset.source.includes(revision));
-      const original = execFileSync('git', ['--no-lazy-fetch', 'show', revision + ':' + asset.path],
-        { cwd: repo, maxBuffer: 10_000_000 });
+      const original = brotliDecompressSync(await readFile(packedSource), { maxOutputLength: asset.bytes });
       assert.equal(original.length, asset.bytes);
       assert.equal(createHash('sha256').update(original).digest('hex'), asset.sha256);
 

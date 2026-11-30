@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React from 'react';
 import { assetUrl, byPath, dentalLayerSheet, heartSlice, oneBreathStoryboard } from './catalog.js';
 import { oneBreathPath, tracheaReviewPath } from './airway-data.js';
@@ -18,7 +19,7 @@ export { oneBreathPath };
 export const dentalLayersPath = 'use-cases/' + dentalLayerSheet.id;
 export const dentalShotsPath = 'archive/dental-shot-studies';
 
-const source = 'https://github.com/qianyizhang/med-assets/blob/9d70d2646ec2642f0312ab7ca6d17dc9e7dbd4ef/';
+const source = REPO_BLOB_ROOT;
 const heart = 'heart/synthetic-imaging/beating-heart/imaging/';
 const breath = 'lessons/one-breath/';
 const controls = 'lessons/dental-layer-controls/';

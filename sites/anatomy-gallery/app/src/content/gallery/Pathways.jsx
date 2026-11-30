@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React, { useState } from 'react';
 import systems from './body-systems.json';
 import testisEn from './teaching-inputs/testis-pathway-en.svg?raw';
@@ -9,7 +10,7 @@ import { teachingDisplayPath } from './teaching-data.js';
 import { pathways, pathwayPath } from './pathway-data.js';
 import { LymphPlate, LymphSources } from './LymphPlate.jsx';
 
-const source = 'https://github.com/qianyizhang/med-assets/blob/9d70d26/';
+const source = REPO_BLOB_ROOT;
 const testisVectors = { en: testisEn, zh: testisZh };
 
 export function PathwayLinks({ system, detail }) {

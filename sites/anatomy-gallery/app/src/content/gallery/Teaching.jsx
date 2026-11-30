@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React from 'react';
 import { assetUrl, byPath, salivary } from './catalog.js';
 import { Evidence } from './Evidence.jsx';
@@ -8,7 +9,7 @@ import {
   oralFolder, oralSpaces, oralSpacesPath, ovaryLocator, regionalLessons, regionalPath, teachingDisplayPath,
 } from './teaching-data.js';
 
-const source = 'https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/';
+const source = REPO_BLOB_ROOT;
 const systems = {
   cardiovascular: 'Cardiovascular',
   nervous: 'Nervous and senses',
@@ -98,8 +99,7 @@ export function OvaryTubalLesson({ children }) {
             ...orientation.plate,
             asset: pelvicPlate,
             caption: <span lang="zh">{orientation.plate.titleZh}</span>,
-            sourceUrl: 'https://github.com/qianyizhang/med-assets/blob/' +
-              orientation.plate.sourceRevision + '/' + orientation.plate.path,
+            sourceUrl: REPO_BLOB_ROOT + orientation.plate.path,
           }} />
         </div>
       </section>

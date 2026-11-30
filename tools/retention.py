@@ -4,7 +4,6 @@ import json
 from pathlib import PurePosixPath
 import posixpath
 import re
-import subprocess
 from urllib.parse import unquote, urlsplit
 
 from assetkit import Workspace
@@ -21,7 +20,6 @@ GALLERY_CONTENT = f'{GALLERY}/app/src/content/gallery'
 ARCHIVES = 'transport/collection-archives.json'
 IMPORTS = 'sources/imports/asset-manifest.json'
 CARDIAC_EXPORTS = PurePosixPath('heart/Cardiac_Atlas/exports/EXPORT_CONTRACT.json')
-PUBLICATION = f'{GALLERY}/snapshot-reference.json'
 ACTIVE_STATUS = frozenset({'ready', 'wip', 'blocked', 'deferred'})
 LINK = re.compile(r'\]\((<?[^\s)>]+>?)(?:\s+"[^"]*")?\)')
 CODE_PATH = re.compile(r'`([\w./ -]+)`')
@@ -110,18 +108,6 @@ def explain(root, paths):
         (f'{GALLERY_ASSETS}/local-delivery.json', 'Candidate Gallery read declaration'),
     ):
         add_assets(read_json(root, manifest), label, manifest)
-
-    published = read_json(root, PUBLICATION)['livePublication']
-    revision = published['repositoryRevision']
-    if not re.fullmatch(r'[0-9a-f]{40}', revision):
-        raise ValueError('Published repository revision must be a commit identity')
-    frozen = subprocess.run(['git', '--no-lazy-fetch', 'show', f'{revision}:{DELIVERY_INDEX}'],
-                            cwd=root, capture_output=True)
-    if frozen.returncode == 0:
-        add_assets(json.loads(frozen.stdout, object_pairs_hook=unique_keys),
-                   f"Recorded v{published['version']} Gallery declaration", f'{revision}:{DELIVERY_INDEX}')
-    else:
-        gaps.append(f"Recorded v{published['version']} declarations are unavailable in local Git history ({revision}).")
 
     for name in ('library-packages.json', 'static-reviews.json'):
         owner = f'{GALLERY_CONTENT}/{name}'

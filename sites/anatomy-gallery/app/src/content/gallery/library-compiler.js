@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import { adrenalLibrary } from './adrenal-study.js';
 import assessments from './reviewed-entries.json' with { type: 'json' };
 import { localModels, teachingScenes } from './local-models.js';
@@ -20,7 +21,7 @@ const surveyPackages = declarations.packages.map(({ media, ...row }) => ({
   indexedDate: row.indexedDate ?? indexedDate,
 }));
 
-const ownerRoot = 'https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/';
+const ownerRoot = REPO_BLOB_ROOT;
 const fittedHeart = {
   family: 'cardiac-animated',
   revision: 'fitted-canonical',

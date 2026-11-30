@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React, { useRef, useState } from 'react';
 import image26Stories from './teaching-inputs/image26-stories.json';
 import image26Media from './teaching-inputs/image26-media.json';
@@ -8,7 +9,7 @@ import { assetUrl, byPath } from './catalog.js';
 import { Heading, Link, Missing } from './GalleryUI.jsx';
 import { dentalShotsPath } from './SpecialistStills.jsx';
 
-const source = 'https://github.com/qianyizhang/med-assets/blob/9d70d26/experiments/';
+const source = REPO_BLOB_ROOT + 'experiments/';
 const treatmentsPath = 'dental-video-treatments';
 const image26Path = 'dental-image26';
 const treatmentsCues = readCaptions(treatmentsSrt);

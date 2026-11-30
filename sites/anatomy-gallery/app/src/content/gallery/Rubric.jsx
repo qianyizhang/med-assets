@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import rubric from './rubric.md?raw';
@@ -17,7 +18,7 @@ export function Rubric() {
         .split('|')
         .map((cell) => cell.trim()),
     );
-  const ref = 'https://github.com/qianyizhang/med-assets/blob/main/docs/guides/asset-quality.md';
+  const ref = REPO_BLOB_ROOT + 'docs/guides/asset-quality.md';
   const components = { a: ({ href, children }) => <a href={new URL(href, ref).href}>{children}</a> };
   return (
     <section className="ga-rubric">

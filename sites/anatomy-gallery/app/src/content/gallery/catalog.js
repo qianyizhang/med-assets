@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import { adrenalComparison, adrenalLesson, adrenalLibrary } from './adrenal-study.js';
 import retainedReviews from './static-reviews.json' with { type: 'json' };
 import { pathways } from './pathway-data.js';
@@ -17,7 +18,7 @@ const folder = 'assemblies/endocrine-locator/adrenal-study-';
 const gallery = 'reviews/endocrine-locator/adrenal-study-r05/display/';
 export const portraitAsset = (name) => byPath.get(gallery + name + '.webp');
 export const portrait = (name) => assetUrl(portraitAsset(name));
-export const sourceRoot = 'https://github.com/qianyizhang/med-assets/blob/dea3ed2/';
+export const sourceRoot = REPO_BLOB_ROOT;
 export const adrenalReview = sourceRoot + adrenalComparison.record;
 export const revisions = Object.fromEntries(
   Object.entries(adrenalLibrary.revisions).map(([revision, { suffix }]) => [
@@ -67,7 +68,7 @@ export const bodyPartsAdrenal = {
       caption: 'The kidneys provide localization context. The gland GLB contains only the adrenal pair.',
     },
   ],
-  record: 'https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/reviews/adrenals/2026-10-23-bp3d-bounded-migration/bounded-record.json',
+  record: REPO_BLOB_ROOT + 'reviews/adrenals/2026-10-23-bp3d-bounded-migration/bounded-record.json',
 };
 export const bodyPartsReviewPath = 'compare/' + bodyPartsAdrenal.id;
 export const adrenalCandidateBookmark = '#candidate-' + bodyPartsAdrenal.id;
