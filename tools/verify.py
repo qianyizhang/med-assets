@@ -16,7 +16,6 @@ sys.path.insert(0, str(ROOT / 'tests/review_records'))
 sys.path.insert(0, str(ROOT / 'transport/tools'))
 sys.path.insert(0, str(ROOT / 'lib'))
 from validate_record import reference, validate, validate_structure
-from lfs_transport import load_manifest
 from med_assets.artifacts import parse_pointer, unique_keys, verify_payload
 
 IMPORT_RECORDS = Path('sources/imports')
@@ -95,6 +94,7 @@ def index_pointers(root):
                 'Expected small regular LFS pointer in Git index: ' + name.decode())
     stream = io.BytesIO(git(root, 'cat-file', '--batch', data=oids))
     pointers = {}
+    pointer_sizes = {}
     for name in selected:
         size = int(stream.readline().split()[2])
         data = stream.read(size)
@@ -103,7 +103,10 @@ def index_pointers(root):
             pointers[name.decode()] = parse_pointer(data)
         except ValueError as error:
             raise ValueError(f'{name.decode()}: {error}') from error
-        path, _ = reference(root, {'file': name.decode(), 'sha256': pointers[name.decode()][0]})
+        oid, payload_size = pointers[name.decode()]
+        require(pointer_sizes.setdefault(oid, payload_size) == payload_size,
+                'Conflicting sizes for identical LFS OID: ' + name.decode())
+        path, _ = reference(root, {'file': name.decode(), 'sha256': oid})
         with path.open('rb') as file:
             prefix = file.read(1025)
         if prefix.startswith(b'version ') or b'oid sha256:' in prefix:
@@ -192,24 +195,6 @@ def run_suite(path, stream=None):
             sys.modules.pop(module_name, None)
 
 
-def validate_transport_manifests(root, pointers):
-    manifests = selected_files(root, 'transport/manifests/*.json')
-    sizes = {}
-    for path in manifests:
-        for obj in load_manifest(root, path.stem)['objects']:
-            oid, size = obj['sha256'], obj['bytes']
-            require(oid not in sizes or sizes[oid] == size, 'Conflicting transport manifest sizes: ' + oid)
-            sizes[oid] = size
-    pointer_sizes = {}
-    for name, (oid, size) in pointers.items():
-        require(oid not in pointer_sizes or pointer_sizes[oid] == size,
-                'Conflicting sizes for identical LFS OID: ' + name)
-        pointer_sizes[oid] = size
-        if oid in sizes:
-            require(sizes[oid] == size, 'LFS pointer size/transport mismatch: ' + name)
-    return len(manifests)
-
-
 def validate_lfs_policy(root, pointers):
     policy = read_json(root / 'transport/lfs-policy.json')
     require(policy.get('schemaVersion') == 1, 'Unsupported LFS policy schemaVersion')
@@ -271,7 +256,6 @@ def offline(root):
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
-    manifest_count = validate_transport_manifests(root, pointers)  # No transport call.
     records = foundation_records(root)
     for path in records:
         try:
@@ -279,7 +263,7 @@ def offline(root):
         except (ValueError, KeyError, TypeError) as error:
             raise ValueError(f'{path.relative_to(root)}: {error}') from error
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, maintained register and scorecard; '
-          f'{manifest_count} transport manifests; {len(records)} foundation records; '
+          f'{len(records)} foundation records; '
           f'{imported} import references ({updates} documented updates); {len(pointers)} LFS pointer identities.', flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '
           'Dental dependencies/payload suite, package payload checks, '

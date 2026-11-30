@@ -162,10 +162,6 @@ def explain(root, paths):
             for reference in local_references(body, owner):
                 add(reference, f'Open work item ({status[1]})', owner)
 
-    for record in sorted((root / 'transport/manifests').glob('*.json')):
-        owner = record.relative_to(root)
-        for entry in read_json(root, owner)['objects']:
-            add(entry['file'], 'Pinned transport or recovery record', owner)
     for archive, record in read_json(root, ARCHIVES).items():
         if 'checksumList' in record:
             checksums = record['checksumList']['path']

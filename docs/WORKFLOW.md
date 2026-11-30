@@ -96,7 +96,7 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 | When | Gate | Acceptance |
 | --- | --- | --- |
-| Every change | `uv run python tools/verify.py offline` | Offline regressions, portable Gallery tests, the maintained recipe graph, all accepted teaching tasks and their generated views, import references, LFS identities, transport manifests and selected foundation records. Runs in a shallow LFS-pointer checkout. |
+| Every change | `uv run python tools/verify.py offline` | Offline regressions, portable Gallery tests, the maintained recipe graph, all accepted teaching tasks and their generated views, import references, LFS identities and selected foundation records. Runs in a shallow LFS-pointer checkout. |
 | Python style, lint & types | `uv run pre-commit run` (`ruff` + `ty` + hygiene hooks) | Enforces formatting, imports, lint, and static type checks defined in `pyproject.toml` and `.pre-commit-config.yaml`. |
 | AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
 | Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus all indexed LFS bytes, foundation evidence bindings and selected package checks. Unresolved pointers fail. |
@@ -153,7 +153,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | Viewer offline integration | [Legacy Anatomy Verification fixtures](../tests/viewer/README.md). Actual candidate modules with API doubles. For camera changes, run the [CPU test](../tests/candidate_camera/run_cpu.py) against pinned vendor inputs. WebGL and BFCache require runtime evidence. |
 | Exact-fixture browser runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) owns the heart, lymph and esophagus receipt and [fixture](../tests/runtime/glb-runtime-fixture.json). The manual job was retired because the exact fitted heart fixture depended on a deprecated host. Use the [Gallery browser gates](../sites/anatomy-gallery/README.md#recipes-and-checks) for current Gallery changes. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
-| Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers routine local uploads and manual dispatch of a reviewed LFS manifest on main. |
+| Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. The [FDI31 source check](../.github/workflows/fdi31-source-verification.yml) verifies five files via public Gallery reads. |
 
 ## Retention
 

@@ -8,7 +8,7 @@ Both selections serve the exact tracheal cutaway GLB. In v10 One Breath opens it
 
 ## Page links
 
-Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. The pinned Data Site shell can append `?view=1` before the fragment. This marks a complete dashboard state, including its defaults, for recipients with saved dashboard settings. Gallery links can omit it. The browser owns the fragment, so a deep link, reload or Back navigation can use the same Worker entry. [Legacy file delivery](../../transport/README.md#legacy-file-addresses) owns original model and evidence URLs.
+Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. The pinned Data Site shell can append `?view=1` before the fragment. This marks a complete dashboard state, including its defaults, for recipients with saved dashboard settings. Gallery links can omit it. The browser owns the fragment, so a deep link, reload or Back navigation can use the same Worker entry. [Public file delivery](../../transport/README.md#public-r2-downloads) owns current Gallery model and evidence URLs.
 
 | Address on this Site | Visitor action and owner |
 | --- | --- |

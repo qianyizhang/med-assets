@@ -28,7 +28,7 @@ Decide whether the legacy Head & Neck host can stop serving traffic after its vi
 
 ## Context and Trade-offs
 
-The [Head & Neck migration](AG-GAL-003-migrate-head-and-neck.md) completed with the host in compatibility-only service. At the time, guarded transport required the original host to serve the pinned bytes. The [Head & Neck manifest](../../../transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json) preserves the original addresses.
+The [Head & Neck migration](AG-GAL-003-migrate-head-and-neck.md) completed with the host in compatibility-only service. At the time, guarded transport required the original host to serve the pinned bytes. The [Head & Neck manifest](https://github.com/qianyizhang/med-assets/blob/849368b4d61be3d5cf08118bd369983b3ea7f4ed/transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json) preserves the original addresses.
 
 ## Status History
 
@@ -41,11 +41,11 @@ The [Head & Neck migration](AG-GAL-003-migrate-head-and-neck.md) completed with 
 
 ### 2026-11-30 retirement decision
 
-Head & Neck and the other five standalone Site hosts have retired as repository dependencies. Gallery is the canonical public entry point. The nine Head & Neck pins have exact Gallery index entries, and guarded transport now resolves the manifest digest and byte count there. Original addresses and archived reviews remain in their dated records. The maintainer accepted retirement of old page bookmarks. The Sites dashboard shutdown is a separate owner action.
+Head & Neck and the other five standalone Site hosts have retired as repository dependencies. Gallery is the canonical public entry point. The nine Head & Neck pins have exact Gallery index entries, and at closeout the guarded transport resolved their digest and byte count there. The guarded workflow later retired with the other legacy transport code. Original addresses and archived reviews remain in their dated records. The maintainer accepted retirement of old page bookmarks. The Sites dashboard shutdown is a separate owner action.
 
 ### 2026-11-22 file-service rehearsal
 
-**No-go for host shutdown.** The Head & Neck review's `/page.js` reads `/data.json`, which pins links to all nine model and evidence files by URL, size and SHA-256. Those links and the [review decision](../../../reviews/salivary_glands/2026-10-26-native-scoped-r02/decision.json) agree with the digest-pinned [transport manifest](../../../transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json). The guarded LFS downloader can still select that manifest. The Gallery binds the same identities to nine hash-addressed responses and uses them in its lesson, Compare and Library. Keep the changelog, language and display controls, and the original record, license and evidence links with the old review.
+**No-go for host shutdown.** The Head & Neck review's `/page.js` reads `/data.json`, which pins links to all nine model and evidence files by URL, size and SHA-256. Those links and the [review decision](../../../reviews/salivary_glands/2026-10-26-native-scoped-r02/decision.json) agree with the digest-pinned [transport manifest](https://github.com/qianyizhang/med-assets/blob/849368b4d61be3d5cf08118bd369983b3ea7f4ed/transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json). The guarded LFS downloader can still select that manifest. The Gallery binds the same identities to nine hash-addressed responses and uses them in its lesson, Compare and Library. Keep the changelog, language and display controls, and the original record, license and evidence links with the old review.
 
 The local stand-in served all nine complete original bodies and the preview served all nine exact Gallery bodies. The real guarded manifest loader and downloader's transport-size, digest and file-format checks passed with the network read pointed at the stand-in. The hosted GETs on 2026-11-22 returned 200 and matched all nine on each host. Recorded media types were `image/webp` for the witnesses, `application/octet-stream` for the legacy GLBs and `model/gltf-binary` for the Gallery GLBs. These manifests pin identity transport. Both legacy GLBs supported HEAD and answered range requests with complete 200 responses. The guarded consumer uses a full GET. The Gallery reported exact 206 ranges.
 

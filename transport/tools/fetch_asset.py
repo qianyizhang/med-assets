@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import gzip
+import hashlib
 import io
 import json
-import shutil
 import os
-from pathlib import Path, PurePosixPath
+import shutil
 import stat
 import subprocess
 import tempfile
 import urllib.parse
 import urllib.request
+from pathlib import Path, PurePosixPath
 
 from delivery_catalog import DELIVERY_INDEX, current_paths
 from med_assets.artifacts import install_verified_bytes, parse_pointer, source_path
@@ -108,7 +108,7 @@ def fetch_asset(cache: Path, name: str, digest: str, size: int, *, open_url=None
             os.link(temporary, target)  # Never overwrite another caller's cache entry.
         except FileExistsError:
             if not verified_file(target, digest, size):
-                raise ValueError('Concurrent cache entry disappeared before verification')
+                raise ValueError('Concurrent cache entry disappeared before verification') from None
         return target
     finally:
         Path(temporary).unlink(missing_ok=True)
@@ -141,9 +141,9 @@ def working_pointer(target: Path, digest: str, size: int) -> bytes | None:
                 return None
             stream.seek(0)
         before = stream.read(1024)
-        if before.startswith(b'version https://git-lfs.github.com/spec/v1\n'):
-            if parse_pointer(before) == (digest, size):
-                return before
+        if (before.startswith(b'version https://git-lfs.github.com/spec/v1\n')
+                and parse_pointer(before) == (digest, size)):
+            return before
     raise ValueError('Working file differs from the selected revision; preserving local contents')
 
 
@@ -157,7 +157,8 @@ def hydrate(root: Path, name: str, cached: Path, digest: str, size: int) -> Path
     try:
         with os.fdopen(descriptor, 'wb') as output, cached.open('rb') as source:
             shutil.copyfileobj(source, output, 1024*1024)
-            output.flush(); os.fsync(output.fileno())
+            output.flush()
+            os.fsync(output.fileno())
         if not verified_file(Path(temporary), digest, size):
             raise ValueError('Hydration copy failed verification')
         if target.is_symlink() or target.read_bytes() != before:
@@ -192,10 +193,9 @@ def main() -> int:
         if args.hydrate and restore_compressed(target, digest, size):
             print(target)
             return 0
-        if args.hydrate:
-            if working_pointer(target, digest, size) is None:
-                print(target)
-                return 0
+        if args.hydrate and working_pointer(target, digest, size) is None:
+            print(target)
+            return 0
         filename = route_name(ROOT, digest, size, args.path)
         cached = fetch_asset(args.cache_dir, args.path, digest, size, download_name=filename)
         print(hydrate(ROOT, args.path, cached, digest, size) if args.hydrate else cached)

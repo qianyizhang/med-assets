@@ -19,7 +19,7 @@ sys.path.insert(0, str(SITE.parents[1] / 'lib'))
 sys.path.insert(0, str(SITE.parents[1] / 'transport/tools'))
 from delivery_catalog import assets_by_path
 from med_assets.artifacts import (
-    POINTER_PREFIX, claim_identity, install_verified, parse_pointer, unique_keys, verify_bytes,
+    POINTER_PREFIX, claim_identity, install_verified, parse_pointer, repo_file, unique_keys, verify_bytes,
 )
 from med_assets.derivatives import display_derivatives
 from med_assets.teaching import CurrentTeaching, check_promotion_journal, locked_store, validate_teaching_axes
@@ -147,13 +147,23 @@ def restore_viewer(site: Path, output: Path):
 
 def airway_export_bindings(repo: Path):
     """Read the exact export identities retained by the four Airway studies."""
-    for manifest in (
-        '82e41092aa325de95435e2488126d7dd70ab971f40ca2a993b95366caa6613d3',  # bronchial r13
-        '9b98f353ee334e953d6ba5a81d4d6367337d1ebefab8ce77d4dc0a0d0ee251bb',  # nasal airspace r01
-        '8b443938d5dea33128fe52fe7ee664b1801992705704e04703a05714ba110bc8',  # trachea r05
+    bronchial = 'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json'
+    geometry = json.loads(repo_file(repo, bronchial).read_text())
+    yield {
+        **geometry['original'],
+        'path': 'models/bronchial_tree/exports/authored-central-fairing-r13/bronchial_central_fairing.glb',
+    }
+    for package, revision, export in (
+        ('nose_sinuses', 'nih3d-airspace-r01', 'cast'),
+        ('trachea', 'host-conforming-cbands-r05', 'host'),
     ):
-        record = json.loads((repo / 'transport/manifests' / f'{manifest}.json').read_text())
-        yield from (entry for entry in record['objects'] if entry['file'].endswith('.glb'))
+        owner = repo_file(repo, f'models/{package}/asset.record.json')
+        record = json.loads(owner.read_text(), object_pairs_hook=unique_keys)
+        entries = [entry for row in record['revisions'] if row['revisionId'] == revision
+                   for entry in row['exports'] if entry['id'] == export and entry['format'] == 'glb']
+        if len(entries) != 1:
+            raise ValueError(f'Missing or ambiguous Airway export: {package}/{revision}/{export}')
+        yield entries[0]
 
     record = json.loads((repo / 'reviews/trachea/2026-10-29-open-airway-r06/build-record.json').read_text())
     for variant in record['variants']:
@@ -187,9 +197,6 @@ def check_local_delivery(repo: Path, index: Path):
         **heart['candidate'], 'path': 'heart/exterior-presentation-r02/exports/static-opaque-exterior-repacked.glb',
     })
     bronchial_exports = 'models/bronchial_tree/exports'
-    check_delivery_identity(public, {
-        **geometry['original'], 'path': f'{bronchial_exports}/authored-central-fairing-r13/bronchial_central_fairing.glb',
-    })
     check_delivery_identity(local, {
         **geometry['updated'], 'path': f'{bronchial_exports}/distal-sampling-r14/bronchial_distal_sampling.glb',
     })

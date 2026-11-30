@@ -183,17 +183,7 @@ for the file. The planner writes only its proposal to standard output.
 
 `build_survey.py` refreshes reviewed rows from indexed repository sources;
 `add_previews.py` embeds retained previews; `render_previews.py` uses exact hydrated
-GLBs. These change survey content and require review. Use `prepare_r2_assets.py`
-after a reviewed inline-preview refresh. It writes the prepared image bytes to a
-fresh directory and rewrites the preview URLs and delivery index in the supplied
-app. Use a scratch app containing the generated `src/data.json` and a copy of
-`src/content/assets/delivery-index.json`.
-
-```sh
-python3.12 transport/tools/prepare_r2_assets.py \
-  --app "$survey_app" --output "$preview_objects" \
-  --site-url https://med-assets-model-survey.landy123007.chatgpt.site
-```
+GLBs. These change survey content and require review.
 
 Pillow, Blender, Sharp and Playwright/browser are recipe-specific dependencies.
 `MED_ASSETS_REPO` selects another checkout; optional host overrides are

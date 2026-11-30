@@ -24,11 +24,11 @@ Deliver the salivary teaching stop, exact Library exports and saved review on th
 
 - [x] Give every referenced asset an exact Library disposition. Verify the gland and context exports and preserve their attribution.
 - [x] Teach gland location and the supported duct course. Describe the unresolved crossing at the relevant lesson view and link to the rejected reconstruction and its evidence in Compare.
-- [x] Check the new journey, source limitation, old page bookmarks and actual responses at all nine file addresses against the [page handoff](../../../docs/gallery/routes-and-api.md#legacy-page-handoffs) and [file delivery](../../../transport/README.md#legacy-file-addresses) contracts. After authorized publication and successful readback, replace the old visitor interface with its compatibility page or redirect. Record its destination, the remaining file routes and live checks.
+- [x] Check the new journey, source limitation, old page bookmarks and actual responses at all nine file addresses against the [page handoff](../../../docs/gallery/routes-and-api.md#legacy-page-handoffs) and [file delivery](../../../transport/README.md#public-r2-downloads) contracts. After authorized publication and successful readback, replace the old visitor interface with its compatibility page or redirect. Record its destination, the remaining file routes and live checks.
 
 ## Context and Trade-offs
 
-The [Head & Neck manifest](../../../transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json) identifies two GLBs and seven WebPs. The existing delivery index match establishes recorded identities. The collection can finish while its old host still serves compatibility. Full shutdown is tracked in [AG-GAL-008](AG-GAL-008-retire-head-and-neck-host.md).
+The [Head & Neck manifest](https://github.com/qianyizhang/med-assets/blob/849368b4d61be3d5cf08118bd369983b3ea7f4ed/transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json) identifies two GLBs and seven WebPs. The existing delivery index match establishes recorded identities. The collection can finish while its old host still serves compatibility. Full shutdown is tracked in [AG-GAL-008](AG-GAL-008-retire-head-and-neck-host.md).
 
 ## Status History
 

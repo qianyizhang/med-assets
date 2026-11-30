@@ -4,26 +4,54 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
-import sys
-import subprocess
 import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'lib'))
 sys.path.insert(0, str(ROOT / 'transport/tools'))
-from lfs_transport import Stop, download_gallery, gallery_sources, validate_manifest, verify_bytes, require
-from med_assets.glb import accessor_view, decode_single_buffer
+from fetch_asset import fetch_asset, route_name  # noqa: E402
+from med_assets.artifacts import unique_keys, verify_bytes  # noqa: E402
+from med_assets.glb import accessor_view, decode_single_buffer  # noqa: E402
 
-MANIFEST_SHA256 = 'ab97d341e9490f418a06d4d9943c0ab2743f22713c174446d8d3f3c0b7ee1118'
-MANIFEST = ROOT / 'transport/manifests' / (MANIFEST_SHA256 + '.json')
+EVIDENCE = ROOT / 'reviews/swirendo_fdi31/2026-10-27-interface-locked/evidence-index.json'
+EVIDENCE_SHA256 = '6c6244b4d95e78804e28e90a76c53217e7d991cb1b57db76882893cbe95904cd'
 
 
-def consume(folder, manifest):
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def claim_for(entry):
+    return {'path': (EVIDENCE.parent / entry['file']).relative_to(ROOT).as_posix(),
+            'sha256': entry['sha256'], 'bytes': entry['bytes']}
+
+
+def download(claim, cache):
+    name = claim['path']
+    filename = route_name(ROOT, claim['sha256'], claim['bytes'], name)
+    cached = fetch_asset(cache, name, claim['sha256'], claim['bytes'], download_name=filename)
+    data = verify_bytes(cached.read_bytes(), claim)
+    if name.endswith('.glb'):
+        valid = len(data) >= 20 and struct.unpack_from('<4sII', data) == (b'glTF', 2, len(data))
+    else:
+        valid = (name.endswith('.png') and len(data) >= 24
+                 and data[:16] == b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
+                 and all(struct.unpack_from('>II', data, 16)))
+    require(valid, 'Unmatched FDI31 file signature or header')
+    return data
+
+
+def consume(folder, claims):
     """Parse the actual materialized GLB using the existing reader, not a render."""
-    for obj in manifest['objects']:
-        verify_bytes((folder / Path(obj['file']).name).read_bytes(), obj)
-    model = folder / Path(manifest['objects'][0]['file']).name
+    for claim in claims:
+        verify_bytes((folder / Path(claim['path']).name).read_bytes(), claim)
+    model = folder / Path(claims[0]['path']).name
     doc, binary = decode_single_buffer(model.read_bytes())
     mesh_nodes = [n for n in doc['nodes'] if 'mesh' in n]
     expected = {'SWIRendo_31_T2/' + name for name in ('bone', 'pulp', 'dentin', 'enamel')}
@@ -44,19 +72,20 @@ def consume(folder, manifest):
 
 
 def verify(raw, output=None):
-    manifest = validate_manifest(raw, MANIFEST_SHA256)
+    require(hashlib.sha256(raw).hexdigest() == EVIDENCE_SHA256, 'FDI31 evidence digest differs')
+    evidence = json.loads(raw, object_pairs_hook=unique_keys)
+    claims = [claim_for(entry) for entry in evidence['media']]
     if output is not None:
         output = Path(output)
         require(not output.exists() and not output.is_symlink(), 'Output must be a fresh directory')
         require(output.parent.is_dir(), 'Output parent must already exist')
-    sources = gallery_sources(ROOT)
-    rows, payloads = [], []
-    for obj in manifest['objects']:
-        data = download_gallery(obj, sources)
-        if output is not None:
-            payloads.append((Path(obj['file']).name, data))
-        rows.append({'file': obj['file'], 'bytes': len(data),
-                     'sha256': hashlib.sha256(data).hexdigest()})
+    payloads = []
+    with tempfile.TemporaryDirectory(prefix='fdi31-readback-') as cache:
+        cache_dir = Path(cache).resolve(strict=True)
+        for claim in claims:
+            data = download(claim, cache_dir)
+            if output is not None:
+                payloads.append((Path(claim['path']).name, data))
     consumed = None
     if output is not None:
         output.mkdir()  # Exclusive: never overwrite existing review material.
@@ -65,13 +94,14 @@ def verify(raw, output=None):
                 with (output / name).open('xb') as target:
                     target.write(data)
             (output / 'README.md').write_text((Path(__file__).with_name('fdi31-source') / 'README.md').read_text())
-            consumed = consume(output, manifest)
+            consumed = consume(output, claims)
         except Exception:
             shutil.rmtree(output)
             raise
     return {'sourceOnly': True, 'materialized': output is not None, 'consumer': consumed, 'lfsHydrated': False,
-            'manifestSha256': MANIFEST_SHA256, 'objects': rows,
-            'totalBytes': manifest['totalBytes']}
+            'evidenceSha256': EVIDENCE_SHA256,
+            'objects': [{'file': row['path'], 'bytes': row['bytes'], 'sha256': row['sha256']} for row in claims],
+            'totalBytes': sum(row['bytes'] for row in claims)}
 
 
 def main():
@@ -79,8 +109,8 @@ def main():
     parser.add_argument('--output', type=Path, help='New directory under an existing parent; never repository media hydration')
     args = parser.parse_args()
     try:
-        receipt = verify(MANIFEST.read_bytes(), args.output)
-    except Stop as error:
+        receipt = verify(EVIDENCE.read_bytes(), args.output)
+    except (OSError, ValueError) as error:
         raise SystemExit('STOP: ' + str(error)) from None
     receipt['commit'] = subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
