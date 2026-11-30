@@ -19,7 +19,6 @@ from .registry import AssetRegistry, Export, RecordExportRef
 
 ADMISSION = "sites/anatomy-gallery/library-admission.json"
 CANDIDATE_READER = "sites/anatomy-gallery/app/src/content/gallery/library-compiler.js"
-LEGACY_DENTAL = "sites/anatomy-gallery/app/src/content/assets/legacy-dental-assets.json"
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
 
@@ -35,7 +34,7 @@ class LibraryReader(AssetModel):
 
 
 class Disposition(AssetModel):
-    kind: Literal["replay-only", "historical", "frozen", "external", "unavailable"]
+    kind: Literal["replay-only", "historical", "frozen", "unavailable"]
     evidence: str
     reason: str = Field(min_length=1)
 
@@ -128,25 +127,12 @@ def read_library_admission(
 
 
 def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
-    external = {
-        claim["path"]: (claim["sha256"], claim["bytes"])
-        for claim in _document(repo, LEGACY_DENTAL)["assets"]
-    }
     for path, row in admission.paths.items():
         disposition = row.disposition
         if disposition:
             repo_file(repo, disposition.evidence)
-            if disposition.kind == "external":
-                if disposition.evidence != LEGACY_DENTAL or external.get(path) != (
-                    row.sha256,
-                    row.bytes,
-                ):
-                    raise AssetKitError(
-                        f"Gallery external delivery differs from its receipt: {path}"
-                    )
-                continue
             if disposition.kind == "unavailable":
-                if repo_file(repo, path, exists=False).exists() or path in external:
+                if repo_file(repo, path, exists=False).exists():
                     raise AssetKitError(
                         f"Gallery unavailable export has a file or delivery receipt: {path}"
                     )
@@ -171,10 +157,6 @@ def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
                     raise AssetKitError(
                         f"Gallery replay-only file differs from its package source: {path}"
                     )
-        if path in external:
-            raise AssetKitError(
-                f"Gallery legacy dental delivery requires an external disposition: {path}"
-            )
         blob = verify(repo, path, row.sha256, row.bytes)
         if blob.status not in {"verified", "pointer-match"}:
             raise AssetKitError(

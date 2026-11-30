@@ -258,9 +258,9 @@ The internal delta representation can remain initially. Contributors should not 
 
 ### 5. P2 — Remove reverse dependencies through a shared artifact-integrity module
 
-There is a concrete dependency chain:
+The audit recorded this dependency chain. The retired Dental Review fetcher is listed here as historical evidence.
 
-- `restore_legacy_dental.py` imports `gallery_runtime.verified`.
+- `restore_legacy_dental.py` imported `gallery_runtime.verified`.
 - Gallery orchestration imports assessment and teaching orchestration.
 - Assessment identity imports transport helpers.
 - Assessment validation eagerly loads Gallery display and delivery metadata.

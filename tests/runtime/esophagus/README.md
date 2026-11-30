@@ -2,7 +2,7 @@
 
 - **Goal** · Verify the exact palette candidate in the guarded Three r180 software renderer. [Fixture and source identities](fixture.json).
 - **Current evidence** · Pinned-byte reconstruction and local real-loader CPU anchor repair. Full display, Chinese glyphs and supported product-viewer acceptance remain unverified.
-- **Guard** · [Main-only runtime workflow](../../../.github/workflows/firefox-glb-runtime.yml). Keep download/origin, sequence, size, timeout and sandbox checks. [Local display proposal](#local-display-proposal).
+- **Guard history** · The manual combined Firefox workflow retired with its fitted heart input. Keep the [recorded runtime evidence](../../../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) with its original checks and limits. [Local display proposal](#local-display-proposal).
 
 ## Verified input and replay
 

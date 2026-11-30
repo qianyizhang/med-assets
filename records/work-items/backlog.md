@@ -47,10 +47,11 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 - Review old Gallery preview builds when replacing a walkthrough. Compare their consumers and unique build or recovery inputs before pruning directories with identical rendered HTML.
 - [AG-GAL-034 · Compact cold Git LFS and clean up local builds](items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the merged compaction and verified local cleanup.
 
-## Deferred follow-up
+- [AG-GAL-008 · Head & Neck](items/AG-GAL-008-retire-head-and-neck-host.md) and [AG-GAL-014 · Airway](items/AG-GAL-014-compact-delivery-and-recovery.md) record the repository-side standalone host retirement.
 
-- [AG-GAL-014 — Review backing for the original Airway downloads when a same-origin replacement is available](items/AG-GAL-014-compact-delivery-and-recovery.md)
-- [AG-GAL-008 — Evaluate full Head & Neck host shutdown](items/AG-GAL-008-retire-head-and-neck-host.md)
+## Ready follow-up
+
+- [AG-GAL-035 · Retire cold masters from Gallery LFS](items/AG-GAL-035-retire-cold-masters-from-gallery-lfs.md)
 
 ## Outside the Anatomy Gallery campaign
 

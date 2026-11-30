@@ -37,7 +37,7 @@ let seed = {};
 if (release.previewSnapshotSha256) {
   const expected = release.previewSnapshotSha256;
   if (!/^[a-f0-9]{64}$/u.test(expected)) throw Error('Invalid preview snapshot identity.');
-  const raw = await repoFile('sites/anatomy-gallery/.local/preview/dist/snapshot.' + expected + '.json');
+  const raw = await repoFile('sites/anatomy-gallery/.local/recovery/previews/snapshot.' + expected + '.json');
   if (raw) {
     if (sha256(raw) !== expected) throw Error('Original preview seed identity differs.');
     seed = JSON.parse(raw);
@@ -131,10 +131,6 @@ async function payload(key, index) {
   const entries = index.get(hash);
   if (!entries) return null;
   if (previews.has(hash)) return previews.get(hash);
-  if (index === optional) {
-    const dental = await repoFile('sites/anatomy-gallery/.local/legacy-dental/' + hash);
-    if (dental?.length === entries[0].bytes && sha256(dental) === hash) return dental;
-  }
   for (const asset of entries) {
     const bytes = await trackedPayload(asset);
     if (bytes) return bytes;

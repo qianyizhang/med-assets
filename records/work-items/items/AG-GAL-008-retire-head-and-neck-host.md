@@ -2,10 +2,10 @@
 description: Determine when the compatibility-only Head & Neck host can be shut down safely.
 scope: backlog item
 status: stable
-last_update: 2026-11-22
+last_update: 2026-11-30
 document_class: work_record
 work_id: AG-GAL-008
-work_status: deferred
+work_status: done
 work_kind: decision
 added: 2026-11-20
 tags: transport, gallery
@@ -22,21 +22,26 @@ Decide whether the legacy Head & Neck host can stop serving traffic after its vi
 
 ## Acceptance Criteria
 
-- [ ] Trace consumers of the nine original file addresses and page bookmarks, including guarded LFS transport and pinned historical links. Record their verified replacements or explicit retirement decisions.
-- [ ] Prove that required file routes still return the expected media and exact bytes, or that their consumers have passed a reviewed migration. Test bookmarks and fragments with the intended final routing.
-- [ ] Record a shutdown decision with evidence, remaining obligations and rollback or recovery. If dependencies remain, keep compatibility delivery and document what would reopen the decision. Execute any shutdown through separate authorized work.
+- [x] Trace consumers of the nine original file addresses and page bookmarks, including guarded LFS transport and pinned historical links. Record their verified replacements or explicit retirement decisions.
+- [x] Prove that required file routes still return the expected media and exact bytes, or that their consumers have passed a reviewed migration. Test bookmarks and fragments with the intended final routing.
+- [x] Record a shutdown decision with evidence, remaining obligations and rollback or recovery. If dependencies remain, keep compatibility delivery and document what would reopen the decision. Execute any shutdown through separate authorized work.
 
 ## Context and Trade-offs
 
-The [Head & Neck migration](AG-GAL-003-migrate-head-and-neck.md) completed with the host in compatibility-only service. The [legacy file delivery contract](../../../transport/README.md#legacy-file-addresses) preserves exact-byte responses for guarded transport, which refuses cross-origin redirects. The [Head & Neck manifest](../../../transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json) preserves the original addresses.
+The [Head & Neck migration](AG-GAL-003-migrate-head-and-neck.md) completed with the host in compatibility-only service. At the time, guarded transport required the original host to serve the pinned bytes. The [Head & Neck manifest](../../../transport/manifests/7b3860f7d29b8cf4e19190dee4bf7499bbe69e9924c7057021460edc4239fe53.json) preserves the original addresses.
 
 ## Status History
 
 | Date | Actor | From | To | Reason / evidence |
 | --- | --- | --- | --- | --- |
 | 2026-11-20 | Maintainer and Codex | — | deferred | Captured the accepted separate host shutdown decision |
+| 2026-11-30 | Maintainer and Codex | deferred | done | Gallery migration and retirement of the former standalone hosts. |
 
 ## Implementation Ledger
+
+### 2026-11-30 retirement decision
+
+Head & Neck and the other five standalone Site hosts have retired as repository dependencies. Gallery is the canonical public entry point. The nine Head & Neck pins have exact Gallery index entries, and guarded transport now resolves the manifest digest and byte count there. Original addresses and archived reviews remain in their dated records. The maintainer accepted retirement of old page bookmarks. The Sites dashboard shutdown is a separate owner action.
 
 ### 2026-11-22 file-service rehearsal
 

@@ -2,10 +2,10 @@
 description: Consolidate delivery and recovery for one identified set of assets.
 scope: backlog item
 status: stable
-last_update: 2026-11-22
+last_update: 2026-11-30
 document_class: work_record
 work_id: AG-GAL-014
-work_status: deferred
+work_status: done
 work_kind: build
 added: 2026-11-20
 tags: transport, repository
@@ -22,9 +22,9 @@ Apply the choice supported by [AG-GAL-007](AG-GAL-007-plan-r2-and-recovery.md) a
 
 ## Acceptance Criteria
 
-- [ ] Identify canonical files, SHA-256 values, sizes, required delivery routes and backup members before the change. Name the copies to consolidate and any unique material to preserve.
-- [ ] Apply the accepted change through the [transport workflow](../../../transport/README.md). Fetch the exact files on demand in a fresh checkout and restore each affected retained archive, verifying its required members. Check missing or corrupt remote data and preservation of existing local edits.
-- [ ] Verify affected consumers and any public file routes through their supported entry points. Under the applicable authorization, retire superseded copies once recovery passes. Record the before/after result and any compatibility copy that still has a consumer. If the study finds no redundant copy, close with the evidenced retention decision.
+- [x] Identify canonical files, SHA-256 values, sizes, required delivery routes and backup members before the change. Name the copies to consolidate and any unique material to preserve.
+- [x] Apply the accepted change through the [transport workflow](../../../transport/README.md). Fetch the exact files on demand in a fresh checkout and restore each affected retained archive, verifying its required members. Check missing or corrupt remote data and preservation of existing local edits.
+- [x] Verify affected consumers and any public file routes through their supported entry points. Under the applicable authorization, retire superseded copies once recovery passes. Record the before/after result and any compatibility copy that still has a consumer. If the study finds no redundant copy, close with the evidenced retention decision.
 
 ## Context and Trade-offs
 
@@ -35,10 +35,15 @@ This item owns the asset and storage change. [AG-GAL-012](../../campaigns/anatom
 | Date | Actor | From | To | Reason / evidence |
 | --- | --- | --- | --- | --- |
 | 2026-11-20 | Codex | — | deferred | Consolidate delivery and recovery for one identified set of assets. |
+| 2026-11-30 | Maintainer and Codex | deferred | done | Airway delivery moved to Gallery and the old file-service obligation closed. |
 
 ## Implementation Ledger
 
-### Decision · Retain the public Airway downloads
+### 2026-11-30 retirement decision
+
+The original Airway same-origin links have retired as repository dependencies. Both r06 downloads and all 13 Airway transport identities have exact Gallery delivery entries. The original HTML, pins and prior rollback evidence remain historical. Gallery Compare and Library own the current entry points. The Sites dashboard shutdown is a separate owner action.
+
+### 2026-11-22 decision · Retain the public Airway downloads
 
 Airway v8 still serves the original same-origin `trachea-open.glb` and `trachea-cutaway.glb`, and their linked bytes matched the evidence pins after handoff. Keep both backing copies while the review and evidence file consume them. The [recovery study](AG-GAL-007-plan-r2-and-recovery.md) identified 2,527,180 bytes in deployment inputs. An alternate backing source would need to prove both original addresses still serve the pinned bodies before any copy qualifies for retirement. The [public release record](AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) owns the version and independent rollback.
 

@@ -9,11 +9,10 @@ import {
   skeletalPlatePath, skeletalSource, skeletalStops,
 } from './skeletal-data.js';
 import delivery from '../assets/delivery-index.json' with { type: 'json' };
-import legacyDental from '../assets/legacy-dental-assets.json' with { type: 'json' };
 import { assetRoute, assetsByPath } from '../shared/asset-index.mjs';
 
 export const assetUrl = assetRoute;
-export const byPath = assetsByPath(delivery, legacyDental);
+export const byPath = assetsByPath(delivery);
 const folder = 'assemblies/endocrine-locator/adrenal-study-';
 const gallery = 'reviews/endocrine-locator/adrenal-study-r05/display/';
 export const portraitAsset = (name) => byPath.get(gallery + name + '.webp');

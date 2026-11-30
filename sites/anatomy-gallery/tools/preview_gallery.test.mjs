@@ -45,7 +45,7 @@ async function prepareProject(project) {
 
 async function release(project, { archive = [], reviews = {} } = {}) {
   const resources = compileResources({ selection: 'candidate', publicIndex: delivery,
-    localDelivery, legacyDental: { assets: [] }, archive, reviews });
+    localDelivery, archive, reviews });
   await writeFile(path.join(project, 'src/content/assets/ultrasound-player.json'), '{}');
   await writeFile(path.join(project, 'src/content/assets/gallery-release.json'),
     JSON.stringify({ selection: 'candidate', resources, studies: {} }));

@@ -18,6 +18,9 @@ import zlib
 
 REPOSITORY = 'qianyizhang/med-assets'
 LFS_URL = f'https://github.com/{REPOSITORY}.git/info/lfs'
+GALLERY_HOST = 'med-assets-model-survey.landy123007.chatgpt.site'
+DELIVERY_INDEX = 'sites/anatomy-gallery/app/src/content/assets/delivery-index.json'
+# These hosts identify historical manifest origins. Transfer reads use Gallery.
 SOURCE_HOST = 'anatomy-verification.landy123007.chatgpt.site'
 SOURCE_HOSTS = frozenset({SOURCE_HOST, 'anatomy-airway-review.landy123007.chatgpt.site',
                           'heart-anatomy-imaging-lab.landy123007.chatgpt.site',
@@ -168,6 +171,7 @@ class SameOriginRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         old, new = https_url(req.full_url), https_url(newurl)
         require((old.hostname, old.port or 443) == (new.hostname, new.port or 443), 'Cross-origin redirect refused')
+        require(old.hostname != GALLERY_HOST, 'Gallery asset redirect refused')
         if old.hostname in SOURCE_HOSTS:
             source_url(newurl)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -200,9 +204,8 @@ def verify_bytes(data, o):
     require(valid, 'Unmatched file signature/header')
 
 
-def download_source(o):
+def decode_historical_transport(data, o):
     size, digest = o.get('transportBytes', o['bytes']), o.get('transportSha256', o['sha256'])
-    data = http_bytes(o['url'], size, {'Accept-Encoding': 'identity', 'User-Agent': 'med-assets-bounded-lfs/1.0'})
     require(len(data) == size and hashlib.sha256(data).hexdigest() == digest, 'Source transport size/hash mismatch')
     if o.get('encoding') == 'gzip':
         try:
@@ -210,6 +213,25 @@ def download_source(o):
                 data = compressed.read(o['bytes'] + 1)
         except (OSError, EOFError, zlib.error):
             raise Stop('Invalid gzip transport') from None
+    verify_bytes(data, o)
+    return data
+
+
+def gallery_sources(root):
+    catalog = json.loads(git(root, 'show', 'HEAD:' + DELIVERY_INDEX), object_pairs_hook=unique_keys)
+    sources = {}
+    for entry in catalog['assets']:
+        name, digest = entry['name'], entry['sha256']
+        require(name not in ('.', '..') and PurePosixPath(name).name == name and HEX64.fullmatch(digest),
+                'Invalid Gallery asset identity')
+        sources[(digest, entry['bytes'])] = f'https://{GALLERY_HOST}/assets/{digest}/{urllib.parse.quote(name, safe="")}'
+    return sources
+
+
+def download_gallery(o, sources):
+    url = sources.get((o['sha256'], o['bytes']))
+    require(url is not None, 'Manifest payload has no exact Gallery delivery')
+    data = http_bytes(url, o['bytes'], {'Accept-Encoding': 'identity', 'User-Agent': 'med-assets-bounded-lfs/1.0'})
     verify_bytes(data, o)
     return data
 
@@ -261,10 +283,10 @@ def readback(objects):
     return rows
 
 
-def upload_and_readback(root, manifest, work):
+def upload_and_readback(root, manifest, work, sources):
     objects = manifest['objects']
     for o in objects:
-        (work / o['sha256']).write_bytes(download_source(o))
+        (work / o['sha256']).write_bytes(download_gallery(o, sources))
         print('SOURCE VERIFIED', o['sha256'], o['bytes'], flush=True)
     # No upload before EVERY source and destination preflight check passes.
     missing = missing_objects(objects, batch(objects))
@@ -306,7 +328,7 @@ def main():
             return
         if args.mode == 'run':
             with tempfile.TemporaryDirectory(prefix='bounded-lfs-', dir=os.environ['RUNNER_TEMP']) as temp:
-                result = upload_and_readback(root, manifest, Path(temp))
+                result = upload_and_readback(root, manifest, Path(temp), gallery_sources(root))
         else:
             result = {'objects': readback(manifest['objects']), 'independentReadbackOnly': True}
         receipt = {'manifestSha256': digest, 'repository': REPOSITORY, 'totalBytes': manifest['totalBytes'],

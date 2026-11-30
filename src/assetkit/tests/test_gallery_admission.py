@@ -37,7 +37,7 @@ def test_gallery_admission_indexes_exact_catalog_routes_without_runtime_weight()
     assert all(admission.paths[selection.path].ref for selection, _ in current.selected())
     for path, kind in (
         (LIVER_SOURCE, "replay-only"),
-        (DENTAL_TOOL, "external"),
+        (DENTAL_TOOL, "unavailable"),
         (FITTED_HEART, "unavailable"),
     ):
         disposition = admission.paths[path].disposition
@@ -69,7 +69,6 @@ def test_gallery_admission_indexes_exact_catalog_routes_without_runtime_weight()
         ("ref", "Gallery package ref differs"),
         ("historical", "requires an exact package ref"),
         ("replay", "differs from its package source"),
-        ("external", "external delivery differs"),
         ("unavailable", "identity or availability differs"),
         ("selection", "differs from its maintained task"),
     ],
@@ -111,8 +110,6 @@ def test_gallery_compiler_gate_rejects_false_claims(
         del paths[LIVER]["ref"]
     elif mutation == "replay":
         paths[LIVER_SOURCE]["disposition"]["evidence"] = "models/diaphragm/asset.record.json"
-    elif mutation == "external":
-        paths[DENTAL_TOOL]["disposition"]["evidence"] = path.relative_to(REPO).as_posix()
     elif mutation == "unavailable":
         next(file for file in files if file["path"] == FITTED_HEART)["unavailable"] = None
     elif mutation == "selection":

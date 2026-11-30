@@ -132,11 +132,11 @@ def build():
         "Browse individual assets, variants, review states, files and related products across the collection.",
         "It already owns the asset inventory. This body-systems report adds the minimum teaching setup, the assembly evidence, and the missing joins.",
         "existing-survey.png", "Archived offline survey · 6 November 2026" if (MEDIA / "existing-survey.png").exists() else "Documented inventory snapshot")
-    gallery = comparison_card("Anatomy Verification", "https://anatomy-verification.landy123007.chatgpt.site/review/",
+    gallery = comparison_card("Anatomy Gallery Compare", "https://med-assets-model-survey.landy123007.chatgpt.site/#/compare",
         "Inspect a specific candidate, compare revisions, and check its review evidence.",
         "Its focused comparisons are useful evidence behind this report. For example, the knee study shows finer visual differences than the body-system plate.",
         "existing-gallery.png" if (MEDIA / "existing-gallery.png").exists() else "gallery-knee.png",
-        "Live review gallery · 19 November 2026" if (MEDIA / "existing-gallery.png").exists() else "Retained knee comparison from the gallery integration")
+        "Archived Anatomy Verification capture · 19 November 2026" if (MEDIA / "existing-gallery.png").exists() else "Retained knee comparison from the gallery integration")
     stylesheet = (SOURCE / "style.css").read_text()
     hero = image("urinary-context-iso.png", "Paired kidneys, ureters, and bladder together in the Workshop frame", hero=True)
     html = f"""<!doctype html>

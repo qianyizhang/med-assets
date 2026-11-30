@@ -35,6 +35,7 @@ jobs:
             /transport/tools/lfs_transport.py
             /tests/test_lfs_transport.py
             /transport/manifests/
+            /sites/anatomy-gallery/app/src/content/assets/delivery-index.json
       - name: Offline safety tests
         run: python3 -m unittest discover -s tests -p test_lfs_transport.py
       - name: Verify all sources, upload missing OIDs, fresh HTTP readback

@@ -6,7 +6,7 @@
     "finding": "The revised leader takes a clearer route to the stomach and the label aligns with its neighbors. Only its path and label height changed.",
     "limit": "The previous endpoint already fell inside the stomach and outside the spleen. The review covers the English locator and visual ambiguity. The original organ shapes, materials, positions and metadata were preserved.",
     "credit": "Original whole-body atlas artwork and credits are retained in the SVG.",
-    "record": "https://anatomy-verification.landy123007.chatgpt.site/review/biliary-label-2026-10-25/#label",
+    "record": "https://github.com/qianyizhang/med-assets/blob/2209980a2d46f7f2a786a555b64497383d71863f/reviews/biliary_pathway/2026-10-25-r01/record.json",
     "sections": [
       {
         "title": "Matched locator plates",
@@ -157,10 +157,6 @@
       {
         "href": "https://github.com/qianyizhang/med-assets/blob/9d70d2646ec2642f0312ab7ca6d17dc9e7dbd4ef/reviews/bronchial_tree/2026-10-26-authored-lobar-fairing-r09/evidence-bindings.json",
         "label": "Exact render and GLB bindings"
-      },
-      {
-        "href": "https://anatomy-verification.landy123007.chatgpt.site/review/bronchial-r09-2026-10-26/payload/reviews/bronchial_tree/2026-10-26-authored-lobar-fairing-r09/independent-review.md",
-        "label": "Original independent review"
       }
     ],
     "collection": "Anatomy Verification",
@@ -1136,11 +1132,7 @@
       "models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb"
     ],
     "collection": "Dental Review",
-    "libraryRow": "Specimen research",
-    "inspector": {
-      "href": "https://anatomy-dental-review.landy123007.chatgpt.site/viewer/",
-      "label": "Inspect the two boundaries in 3D on Dental Review"
-    }
+    "libraryRow": "Specimen research"
   },
   {
     "id": "fdi31-interface-locked",
@@ -1353,31 +1345,19 @@
     "finding": "The prepared specimen’s enamel, dentin and pulp-space labels appear side by side at the same scale. Separate visibility and illustrative materials show the relative form of each retained source label.",
     "limit": "The prepared LMU31 T2 specimen retains in-progress labels, open contacts and small islands. Bone is hidden. These are isolated surfaces with matched cameras. Source labels establish neither living tissue detail nor a healthy baseline. The historical r03 export is recorded in Library with its original digest.",
     "credit": "Benz, Heck and Walter (2024), Data: Visualization of Pulpal Structures by SWIR in Endodontic Access Preparation, Open Data LMU, DOI 10.5282/ubm/data.477, CC BY-SA 4.0. The figure changes visibility and materials while retaining the source mesh.",
-    "record": "https://anatomy-dental-review.landy123007.chatgpt.site/review/prepared-31-layer-research/README.md",
+    "record": "https://github.com/qianyizhang/med-assets/blob/2209980a2d46f7f2a786a555b64497383d71863f/sources/datasets/swirendo-pilot/validation-summary.json",
     "sections": [
       {
         "title": "",
         "views": [
           {
-            "path": "dental-review/prepared-31-layer-research/prepared-31-layers.png",
+            "path": "reviews/swirendo_fdi31/prepared-31-layer-research/display/prepared-31-layers.webp",
             "title": "Bilingual source-layer comparison",
             "caption": "Same camera and scale for each rendered panel.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/prepared-31-layer-research/prepared-31-layers.png",
-            "display": "reviews/swirendo_fdi31/prepared-31-layer-research/display/prepared-31-layers.webp",
             "width": 1920,
             "height": 1320
           }
         ]
-      }
-    ],
-    "sources": [
-      {
-        "href": "https://anatomy-dental-review.landy123007.chatgpt.site/review/prepared-31-layer-research/render-bindings.json",
-        "label": "Original layer and camera bindings"
-      },
-      {
-        "href": "https://anatomy-dental-review.landy123007.chatgpt.site/review/prepared-31-layer-research/prepared-31-layers.svg",
-        "label": "Original composed SVG"
       }
     ],
     "collection": "Dental Review",
@@ -1400,17 +1380,15 @@
     "finding": "The revised slender jaws reveal inner serrations. Grip grooves and the joined heel remain legible. The earlier blunt rectangular jaw ends were rejected. The five named regions describe one continuous body.",
     "limit": "These are source-studio renders. Static opening and visual recognizability leave closure, spring force, sterilization, manufacturing and clinical behavior outside scope.",
     "credit": "Generic project-authored geometry and procedural work. The original source declares its own terms. Render grain comes from sampling.",
-    "record": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/cotton-tweezers-r04/payload/README.md",
+    "record": "https://github.com/qianyizhang/med-assets/blob/2209980a2d46f7f2a786a555b64497383d71863f/sources/display-derivatives.json",
     "sections": [
       {
         "title": "",
         "views": [
           {
-            "path": "dental-review/cotton-tweezers-r04/overview.png",
+            "path": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/overview.webp",
             "title": "Open spring body",
             "caption": "Angle, grip and joined heel in the source studio.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/cotton-tweezers-r04/payload/overview.png",
-            "display": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/overview.webp",
             "width": 1000,
             "height": 700
           }
@@ -1420,29 +1398,23 @@
         "title": "Native source-studio details",
         "views": [
           {
-            "path": "dental-review/cotton-tweezers-r04/inner-jaw.png",
+            "path": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/inner-jaw.webp",
             "title": "Inner-jaw serrations",
             "caption": "The narrowed tips expose the transverse details.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/cotton-tweezers-r04/payload/inner-jaw.png",
-            "display": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/inner-jaw.webp",
             "width": 1000,
             "height": 700
           },
           {
-            "path": "dental-review/cotton-tweezers-r04/grip-closeup.png",
+            "path": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/grip-closeup.webp",
             "title": "Outer grip grooves",
             "caption": "Flat normals retain the authored surface transitions.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/cotton-tweezers-r04/payload/grip-closeup.png",
-            "display": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/grip-closeup.webp",
             "width": 1000,
             "height": 700
           },
           {
-            "path": "dental-review/cotton-tweezers-r04/heel-closeup.png",
+            "path": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/heel-closeup.webp",
             "title": "Joined rounded heel",
             "caption": "The two arms meet in one continuous body.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/cotton-tweezers-r04/payload/heel-closeup.png",
-            "display": "reviews/dental_tools/cotton_tweezers/2026-10-26-r04/display/heel-closeup.webp",
             "width": 1000,
             "height": 700
           }
@@ -1451,17 +1423,17 @@
     ],
     "family": "cotton_tweezers",
     "revision": "r04",
-    "exportPaths": [
-      "dental-review/cotton-tweezers-r04/cotton-tweezers.glb"
-    ],
-    "sources": [
-      {
-        "href": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/cotton-tweezers-r04/supported-files.json",
-        "label": "Original exact file inventory"
-      }
-    ],
     "collection": "Dental Review",
-    "libraryRow": "Authored tools"
+    "libraryRow": "Authored tools",
+    "unavailableExports": [
+      {
+        "path": "dental-review/cotton-tweezers-r04/cotton-tweezers.glb",
+        "name": "cotton-tweezers.glb",
+        "sha256": "39627b9d8494033be47285aa61ecfa872f5f4172a987f95b42fa61252cf77a31",
+        "bytes": 591460,
+        "unavailable": "Historical studio export unavailable through Gallery. The review retains the source renderings."
+      }
+    ]
   },
   {
     "id": "mouth-mirror-r01",
@@ -1470,17 +1442,15 @@
     "finding": "Four named meshes give the mirror a recognizable profile. The head detail preserves a narrow reflected light band in the source-studio render.",
     "limit": "The studio lighting demonstrates the authored form. Exact real-time reflections, local scene reflections, a threaded socket, manufacturing tolerances and device performance remain outside scope.",
     "credit": "Generic project-authored geometry and procedural work, with dimensions informed by catalogue categories. The original source declares its own terms.",
-    "record": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/mouth-mirror-r01/payload/reviews/dental_tools/mouth_mirror/2026-10-26-r01/README.md",
+    "record": "https://github.com/qianyizhang/med-assets/blob/2209980a2d46f7f2a786a555b64497383d71863f/sources/display-derivatives.json",
     "sections": [
       {
         "title": "",
         "views": [
           {
-            "path": "dental-review/mouth-mirror-r01/overview.png",
+            "path": "reviews/dental_tools/mouth_mirror/2026-10-26-r01/display/overview.webp",
             "title": "Mouth mirror overview",
             "caption": "Grooved handle, bent shank, head frame and reflective surface.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/mouth-mirror-r01/payload/reviews/dental_tools/mouth_mirror/2026-10-26-r01/overview.png",
-            "display": "reviews/dental_tools/mouth_mirror/2026-10-26-r01/display/overview.webp",
             "width": 1200,
             "height": 800
           }
@@ -1490,20 +1460,16 @@
         "title": "Native source-studio details",
         "views": [
           {
-            "path": "dental-review/mouth-mirror-r01/head-closeup.png",
+            "path": "reviews/dental_tools/mouth_mirror/2026-10-26-r01/display/head-closeup.webp",
             "title": "Mirror head detail",
             "caption": "Flat front-face normals reflect a narrow studio light.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/mouth-mirror-r01/payload/reviews/dental_tools/mouth_mirror/2026-10-26-r01/head-closeup.png",
-            "display": "reviews/dental_tools/mouth_mirror/2026-10-26-r01/display/head-closeup.webp",
             "width": 1200,
             "height": 800
           },
           {
-            "path": "dental-review/mouth-mirror-r01/side.png",
+            "path": "reviews/dental_tools/mouth_mirror/2026-10-26-r01/display/side.webp",
             "title": "Side profile",
             "caption": "The stem sits inside the authored head-frame backing.",
-            "sourceUrl": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/mouth-mirror-r01/payload/reviews/dental_tools/mouth_mirror/2026-10-26-r01/side.png",
-            "display": "reviews/dental_tools/mouth_mirror/2026-10-26-r01/display/side.webp",
             "width": 1200,
             "height": 800
           }
@@ -1512,16 +1478,16 @@
     ],
     "family": "mouth_mirror",
     "revision": "r01",
-    "exportPaths": [
-      "dental-review/mouth-mirror-r01/mouth-mirror.glb"
-    ],
-    "sources": [
-      {
-        "href": "https://anatomy-dental-review.landy123007.chatgpt.site/review/tools/mouth-mirror-r01/supported-files.json",
-        "label": "Original exact file inventory"
-      }
-    ],
     "collection": "Dental Review",
-    "libraryRow": "Authored tools"
+    "libraryRow": "Authored tools",
+    "unavailableExports": [
+      {
+        "path": "dental-review/mouth-mirror-r01/mouth-mirror.glb",
+        "name": "mouth-mirror.glb",
+        "sha256": "8b8d04e835fc33f69625f37f31476a35f6d20cec1b8f60005a99f3ad716a7553",
+        "bytes": 1410928,
+        "unavailable": "Historical studio export unavailable through Gallery. The review retains the source renderings."
+      }
+    ]
   }
 ]

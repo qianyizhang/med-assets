@@ -24,7 +24,7 @@ from med_assets.artifacts import (
 from med_assets.derivatives import display_derivatives
 from med_assets.teaching import CurrentTeaching, check_promotion_journal, locked_store, validate_teaching_axes
 
-DEFAULT_VENDOR = SITE / '.local/viewer-inputs'
+DEFAULT_VENDOR = SITE / '.local/recovery/viewer-inputs'
 DISPLAY_ENCODERS = {'11.3.0': '1.5.0', '12.2.0': '1.6.0'}
 TEACHING_REVIEW = 'reviews/teaching-assessments/2026-11-21-library-pilot/assessments.json'
 

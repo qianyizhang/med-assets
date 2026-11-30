@@ -7,7 +7,7 @@
     "vendor/build/three.core.js"
   ],
   "orbitControls": {
-    "url": "https://anatomy-verification.landy123007.chatgpt.site/vendor/OrbitControls.js",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/0af9729d0c143a86a1d725d6e2c3ad83301f3f34/examples/jsm/controls/OrbitControls.js",
     "bytes": 38703,
     "sha256": "b97879c748170baadeb3fb84cea1ffdf4674e283dc06042f34e2acb95a76042c"
   },

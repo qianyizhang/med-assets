@@ -20,6 +20,7 @@ jobs:
           sparse-checkout: |
             lib/med_assets/__init__.py
             lib/med_assets/glb.py
+            sites/anatomy-gallery/app/src/content/assets/delivery-index.json
             tests/source_checks
             transport/manifests/ab97d341e9490f418a06d4d9943c0ab2743f22713c174446d8d3f3c0b7ee1118.json
             transport/tools/lfs_transport.py

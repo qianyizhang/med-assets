@@ -6,7 +6,7 @@ Owner-requested repository and Site browser review. **Not an approved dental tea
 
 A scan-derived tooth surface and a separately selectable illustration of the space selected inside it. Review whether the outer shape is useful and where the internal-space extraction stops making anatomical sense. **The internal proxy is not a finished root-canal model.**
 
-[Open the browser review](https://anatomy-dental-review.landy123007.chatgpt.site/) to compare the original extraction with the lighter display model and inspect the source overlays. The two named meshes remain separate; this is not a replacement for the mouth model or a complete set of teeth.
+[Open Anatomy Gallery Compare](https://med-assets-model-survey.landy123007.chatgpt.site/#/compare) for the retained UFF witness and the exact display-model entry. The two named meshes remain separate; this is not a replacement for the mouth model or a complete set of teeth.
 
 ## Critical source limitation
 
