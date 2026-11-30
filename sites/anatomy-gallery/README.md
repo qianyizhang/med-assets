@@ -125,6 +125,14 @@ python3.12 transport/tools/restore_collection.py teaching-media --subset dental-
 
 After restoring a film, select **Retry video** in the running preview. The preview serves those six MP4s only when local content matches the member digests. The Gallery uses its existing public delivery index for other media. Image 2.6 playback has a separate public delivery decision.
 
+### FDI31 comparison download
+
+The interface-locked research GLB is an exact Gallery download. To make it
+available in the loopback preview, follow the [comparison recovery command](../../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification).
+The candidate builds offline from its recorded metadata. Preview reads this
+optional verified payload from `.local/recovery/delivery/`. The maintained
+Balanced GLB still comes from the hydrated checkout.
+
 ### Archived Dental Review media
 
 The cotton tweezers, mouth mirror and prepared-incisor reviews use tracked WebP

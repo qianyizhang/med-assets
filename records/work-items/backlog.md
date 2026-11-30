@@ -49,9 +49,7 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 
 - [AG-GAL-008 · Head & Neck](items/AG-GAL-008-retire-head-and-neck-host.md) and [AG-GAL-014 · Airway](items/AG-GAL-014-compact-delivery-and-recovery.md) record the repository-side standalone host retirement.
 
-## Ready follow-up
-
-- [AG-GAL-035 · Retire cold masters from Gallery LFS](items/AG-GAL-035-retire-cold-masters-from-gallery-lfs.md)
+- [AG-GAL-035 · Retire cold masters from Gallery LFS](items/AG-GAL-035-retire-cold-masters-from-gallery-lfs.md) records the exact FDI31 recovery and the nine active sources held in LFS.
 
 ## Outside the Anatomy Gallery campaign
 

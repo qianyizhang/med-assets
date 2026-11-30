@@ -128,6 +128,28 @@ test('a restored film becomes available without restarting or publishing its loc
   });
 });
 
+test('a delivery-only model can recover in the preview without a tracked checkout file', async (t) => {
+  const { checkout, script } = await fixtureCheckout(t, 'preview-delivery-recovery-test-');
+  const bytes = Buffer.from('exact comparison fixture');
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const asset = { path: 'reviews/example.glb', name: 'example.glb', sha256, bytes: bytes.length,
+    mediaType: 'model/gltf-binary', deliveryOnly: true };
+  await writeFile(path.join(checkout, 'src/content/assets/delivery-index.json'), JSON.stringify({ assets: [asset] }));
+  await release(checkout);
+  const cache = path.join(checkout, 'sites/anatomy-gallery/.local/recovery/delivery');
+  await mkdir(cache, { recursive: true });
+  await withPreview(script, checkout, async (origin) => {
+    const url = origin + '/assets/' + sha256 + '/' + asset.name;
+    assert.equal((await fetch(url)).status, 503);
+    await writeFile(path.join(cache, sha256), Buffer.alloc(bytes.length));
+    assert.equal((await fetch(url)).status, 503);
+    await writeFile(path.join(cache, sha256), bytes);
+    const response = await fetch(url);
+    assert.equal(response.status, 200);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+  });
+});
+
 test('local model delivery rejects missing or corrupt bytes and retains exact routes after recovery', async (t) => {
   const { checkout, script } = await fixtureCheckout(t, 'model-preview-restore-test-');
 

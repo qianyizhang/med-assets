@@ -6,6 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / 'reviews/swirendo_fdi31/2026-10-27-interface-locked'
+DELIVERY = ROOT / 'sites/anatomy-gallery/app/src/content/assets/delivery-index.json'
 
 
 class FDI31EvidenceTests(unittest.TestCase):
@@ -22,8 +23,17 @@ class FDI31EvidenceTests(unittest.TestCase):
         self.assertTrue(record['model_delivered_in_this_pr'])
         self.assertTrue(record['pointers_published'])
         self.assertEqual(len(record['media']), 5)
+        candidate, *witnesses = record['media']
         for entry in record['media']:
             self.assertEqual(entry['availability'], 'repository_lfs_verified')
+        candidate_path = (RUN / candidate['file']).relative_to(ROOT).as_posix()
+        matches = [entry for entry in json.loads(DELIVERY.read_text())['assets']
+                   if entry.get('path') == candidate_path]
+        self.assertEqual(len(matches), 1)
+        self.assertIs(matches[0]['deliveryOnly'], True)
+        self.assertEqual((matches[0]['sha256'], matches[0]['bytes']),
+                         (candidate['sha256'], candidate['bytes']))
+        for entry in witnesses:
             path = RUN / entry['file']
             self.assertEqual(path.parent, RUN / 'media')
             data = path.read_bytes()
@@ -33,7 +43,6 @@ class FDI31EvidenceTests(unittest.TestCase):
             else:
                 self.assertEqual(len(data), entry['bytes'])
                 self.assertEqual(hashlib.sha256(data).hexdigest(), entry['sha256'])
-        candidate = record['media'][0]
         self.assertEqual(candidate['bytes'], 26524356)
         self.assertEqual(candidate['sha256'], 'c0884a6bcc8fc6175dd97a99f50e53334024b4eb5e033063c7602358f6da1014')
 

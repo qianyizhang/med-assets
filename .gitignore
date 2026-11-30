@@ -29,6 +29,9 @@ node_modules/
 /assemblies/urinary-junctions/r01/*.blend
 /assemblies/urinary-junctions/r01/*.glb
 /experiments/dental-image26/results/
+
+# Optional replay of the retired FDI31 interface-locked comparison
+/reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb
 /lessons/one-breath/airway-r01/*.blend
 /lessons/one-breath/airway-r01/*.glb
 /models/skin/teaching-block-r01/*.blend

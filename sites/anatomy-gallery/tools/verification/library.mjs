@@ -372,10 +372,10 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       historical,
       ...review.assessments.map((assessment) => assessment.export.path),
       'models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb',
-      'reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb',
       'heart/exterior-presentation-r01/exports/static-opaque-exterior.glb',
     ].includes(file)).map(({ path: file }) => file));
   for (const file of parathyroidFiles) samples.add(file);
+  samples.add('reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb');
   for (const entry of review.campaign ?? []) {
     const baselinePath = entry.target?.baseline;
     if (baselinePath && baselinePath !== entry.export.path) {
