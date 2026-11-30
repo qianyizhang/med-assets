@@ -12,7 +12,7 @@
 | **Anatomy Gallery Site R2** | [Public on-demand downloads](#public-r2-downloads) at `/assets/<sha256>/<name>` | Immutable hash-addressed browser delivery backed by [delivery-index.json](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) and [fetch_asset.py](tools/fetch_asset.py). |
 | **Independent full-tree backup** | Complete committed snapshot plus hydrated binaries | R2 Object Library carries no retention or deletion recovery guarantee. Maintain one independent private or offline copy verified with [backup_check.py](../docs/BACKUP_CHECK.md). The experimental Drive sync coordinator remains frozen. |
 
-> **Current storage:** Gallery models with public download routes retain their Git LFS and Gallery Site R2 copies. Gallery ultrasound playback packs and eligible historical review stills use the Object Library collections below. The cardiac study’s noncommercial BSE reference ZIP and the active large masters remain in Git LFS. [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the compaction and verified local cleanup.
+> **Current storage:** Active Gallery models retain Git LFS and Gallery Site R2 copies. The [FDI31 interface-locked research candidate](../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification) uses its verified on-demand Gallery copy. Gallery ultrasound playback packs and eligible historical review stills use the Object Library collections below. The cardiac study’s noncommercial BSE reference ZIP and the active large masters remain in Git LFS. [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the compaction and verified local cleanup.
 
 ### Git LFS lifecycle governance
 
@@ -24,7 +24,7 @@
 
 ## Public R2 downloads
 
-- **Gallery release** · Put an exact copy of every 3D export selected for an active gallery entry or published for viewing or download in the Anatomy Gallery Site's R2 bucket before the entry goes live. The gallery references the hash-addressed copy and Git / Git LFS retains the canonical export.
+- **Gallery release** · Put an exact copy of every selected 3D export in the Anatomy Gallery Site's R2 bucket before the entry goes live. Active exports also retain their Git LFS copies. A delivery-only comparison must have verified on-demand recovery, exact metadata and no maintained checkout dependency.
 - **URL** · Public HTTPS through the existing Site Worker at `/assets/<sha256>/<name>`. The [asset index](https://med-assets-model-survey.landy123007.chatgpt.site/assets/index.json) lists downloadable aliases, hashes and sizes. The [Git-pinned fetcher](tools/fetch_asset.py) retrieves and verifies these objects.
 - **Acceptance** · Verify size and SHA-256. The fetcher checks Git-pinned identity, serves valid cached/local bytes and refuses corrupt caches, redirects, changed encodings, symlinks and concurrent edits. Hydration requires a matching pointer and preserves permissions.
 - **Recorded coverage** · 694 objects / 976,485,579 bytes verified on 2026-11-06 at `503c33f1dadf403faaec373c1a11a8b40dc523d6`: 689 LFS and five Git blobs ≥1 MB. Index then held 1,001 routes including previews and the frozen framework backup. Upload authorization closed. [Site recovery](../sites/anatomy-gallery/README.md).
@@ -33,7 +33,7 @@
 curl --fail -o kidney_left.glb \
   'https://med-assets-model-survey.landy123007.chatgpt.site/assets/d2139a88cf85b70bdd7981e6134841faff99fcf18d7a480f04224d7e74c73c28/kidney_left.glb'
 
-python3.12 transport/tools/fetch_asset.py models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb --hydrate
+uv run python transport/tools/fetch_asset.py models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb --hydrate
 ```
 
 For the two archived trachea r06 SVG projections, use `fetch_asset.py` with

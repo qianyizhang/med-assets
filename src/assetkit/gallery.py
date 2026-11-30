@@ -18,6 +18,7 @@ from .models import AssetModel
 from .registry import AssetRegistry, Export, RecordExportRef
 
 ADMISSION = "sites/anatomy-gallery/library-admission.json"
+DELIVERY_INDEX = "sites/anatomy-gallery/app/src/content/assets/delivery-index.json"
 CANDIDATE_READER = "sites/anatomy-gallery/app/src/content/gallery/library-compiler.js"
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
@@ -34,7 +35,7 @@ class LibraryReader(AssetModel):
 
 
 class Disposition(AssetModel):
-    kind: Literal["replay-only", "historical", "frozen", "unavailable"]
+    kind: Literal["replay-only", "historical", "frozen", "unavailable", "delivery-only"]
     evidence: str
     reason: str = Field(min_length=1)
 
@@ -127,10 +128,21 @@ def read_library_admission(
 
 
 def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
+    delivery_only = {
+        (asset["path"], asset["sha256"], asset["bytes"])
+        for asset in _document(repo, DELIVERY_INDEX)["assets"]
+        if asset.get("deliveryOnly") is True
+    }
     for path, row in admission.paths.items():
         disposition = row.disposition
         if disposition:
             repo_file(repo, disposition.evidence)
+            if disposition.kind == "delivery-only":
+                if (path, row.sha256, row.bytes) not in delivery_only:
+                    raise AssetKitError(
+                        f"Gallery delivery-only file lacks an exact public entry: {path}"
+                    )
+                continue
             if disposition.kind == "unavailable":
                 if repo_file(repo, path, exists=False).exists():
                     raise AssetKitError(

@@ -1196,6 +1196,10 @@
       {
         "href": "https://github.com/qianyizhang/med-assets/blob/9d70d2646ec2642f0312ab7ca6d17dc9e7dbd4ef/reviews/swirendo_fdi31/2026-10-27-interface-locked/evidence-index.json",
         "label": "Exact witness and decision bindings"
+      },
+      {
+        "href": "https://github.com/qianyizhang/med-assets/blob/main/reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification",
+        "label": "Recover the exact comparison GLB"
       }
     ],
     "collection": "Dental Review"

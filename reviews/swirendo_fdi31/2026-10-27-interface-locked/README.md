@@ -1,7 +1,7 @@
 # FDI 31: retain the interface-locked research candidate
 
-**Retained unapproved candidate delivered:** [model](media/A_1_31_T2_SEG_na__layered.glb)
-and 4 review PNGs are tracked in Git LFS. No canonical asset or quality-status promotion.
+The [interface-locked GLB](https://med-assets-model-survey.landy123007.chatgpt.site/assets/c0884a6bcc8fc6175dd97a99f50e53334024b4eb5e033063c7602358f6da1014/A_1_31_T2_SEG_na__layered.glb)
+remains available from Gallery as an unapproved research candidate. The four review PNGs remain in Git LFS.
 
 ![Matched interface evidence](media/witness-1-enamel-dentin-matched.png)
 
@@ -63,12 +63,19 @@ self-contained geometry reproduction package.
 
 ## Download and verification
 
-After clone, fetch only this review package:
+From the repository root, use the Git-pinned Gallery fetcher to verify the
+exact model against its last tracked LFS identity. The loopback Gallery reads
+the cache on request and can open the comparison after recovery.
 
 ```sh
-git lfs pull --include="reviews/swirendo_fdi31/2026-10-27-interface-locked/media/*" --exclude=""
+uv run python transport/tools/fetch_asset.py \
+  reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb \
+  --commit b7a15e63c0567fa6ec9eac8de82bba496f3bd932 \
+  --cache-dir sites/anatomy-gallery/.local/recovery/delivery
 ```
 
-The evidence index binds all 5 raw SHA256 identities. Upload/readback proves bytes,
-not new visual, anatomy, clinical or browser acceptance. Rejected trial binaries
-are excluded. Authoring inputs/recipes remain outside this scoped delivery.
+For historical scripts that require the original filename and path, copy the
+verified cache entry to `media/A_1_31_T2_SEG_na__layered.glb` in this review directory.
+The read-only [five-file check](../../../tests/source_checks/verify_fdi31_source.py)
+verifies the full Gallery download and can stage it in a fresh directory.
+The [evidence index](evidence-index.json) keeps the original delivery receipt.

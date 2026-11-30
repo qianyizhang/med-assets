@@ -7964,6 +7964,7 @@
     },
     {
       "path": "reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb",
+      "deliveryOnly": true,
       "sha256": "c0884a6bcc8fc6175dd97a99f50e53334024b4eb5e033063c7602358f6da1014",
       "bytes": 26524356,
       "name": "A_1_31_T2_SEG_na__layered.glb",

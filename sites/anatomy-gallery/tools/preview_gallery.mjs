@@ -61,6 +61,10 @@ for (const asset of [...manifest.assets, ...release.resources]) {
 }
 
 async function trackedPayload(asset) {
+  if (asset.deliveryOnly === true && /^[a-f0-9]{64}$/u.test(asset.sha256)) {
+    const bytes = await repoFile('sites/anatomy-gallery/.local/recovery/delivery/' + asset.sha256);
+    if (bytes?.length === asset.bytes && sha256(bytes) === asset.sha256) return bytes;
+  }
   for (const p of [...(asset.paths ?? [asset.path]), ...(asset.historicalPaths ?? [])]) {
     if (!p) continue;
     const bytes = await repoFile(p);

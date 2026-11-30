@@ -24,10 +24,25 @@ LIVER_ROUTE = "library/liver/teaching-economy-r02"
 TERMINAL = "lessons/one-breath/terminal-study-r02/terminal-airspaces.glb"
 DENTAL_TOOL = "dental-review/cotton-tweezers-r04/cotton-tweezers.glb"
 FITTED_HEART = "body/3d/assets/motion/heart_animated_clinical.glb"
+FDI31 = "reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb"
 
 
 def _read(path: Path):
     return json.loads(path.read_text())
+
+
+def test_delivery_only_admission_requires_the_exact_public_entry(monkeypatch: pytest.MonkeyPatch):
+    document = _read(REPO / gate.DELIVERY_INDEX)
+    asset = next(row for row in document["assets"] if row.get("path") == FDI31)
+    asset["bytes"] -= 1
+    original = gate._document
+    monkeypatch.setattr(
+        gate,
+        "_document",
+        lambda repo, name: document if name == gate.DELIVERY_INDEX else original(repo, name),
+    )
+    with pytest.raises(AssetKitError, match="delivery-only file lacks an exact public entry"):
+        gate._check_dispositions(REPO, gate.read_library_admission(REPO))
 
 
 def test_gallery_admission_indexes_exact_catalog_routes_without_runtime_weight() -> None:
