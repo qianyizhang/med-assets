@@ -1,6 +1,7 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React, { useEffect, useRef } from 'react';
 
-const source = 'https://github.com/qianyizhang/med-assets/blob/9d70d26/lessons/';
+const source = REPO_BLOB_ROOT + 'lessons/';
 
 export function RetainedLesson({ name, html, css, connect }) {
   const host = useRef(null);

@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React, { useEffect, useState } from 'react';
 import { assetUrl } from './catalog.js';
 import projection from './teaching-inputs/lymph-projection.json';
@@ -7,7 +8,7 @@ const height = 1960;
 const views = Object.entries(projection.selected_projection);
 const caps = views.flatMap(([, { panel_points }]) => [panel_points[0], panel_points.at(-1)]);
 const motionQuery = '(prefers-reduced-motion: reduce)';
-const source = 'https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/';
+const source = REPO_BLOB_ROOT;
 const openStax = 'https://openstax.org/books/anatomy-and-physiology-2e/pages/';
 const labels = {
   en: {

@@ -1,3 +1,4 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 import React, { useCallback } from 'react';
 import html from './teaching-inputs/kidney-location/index.html?raw';
 import css from './teaching-inputs/kidney-location/style.css.txt?raw';
@@ -7,7 +8,7 @@ import { assetUrl, byPath } from './catalog.js';
 import { Link } from './GalleryUI.jsx';
 import { RetainedLesson } from './RetainedLesson.jsx';
 
-const sourceLink = 'https://github.com/qianyizhang/med-assets/blob/9d70d26/lessons/kidney-location/README.md';
+const sourceLink = REPO_BLOB_ROOT + 'lessons/kidney-location/README.md';
 const asset = byPath.get(source.url.replace('../../', ''));
 const imageUrl = asset && asset.sha256 === source.sha256 ? assetUrl(asset) : null;
 

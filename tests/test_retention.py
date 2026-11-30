@@ -26,6 +26,8 @@ class RetentionTest(unittest.TestCase):
             'unknown/retention-fixture.file',
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn('local Git history', result.stdout)
+        self.assertNotIn('Recorded v10 Gallery declaration', result.stdout)
         for text in ('models/liver_s1233/exports/r02/liver.mesh\n'
                      '  AssetKit 3D dependency · gallery:candidate:library/anatomy-s1233-liver-window/r02 '
                      '(sites/anatomy-gallery/library-admission.json)\n'

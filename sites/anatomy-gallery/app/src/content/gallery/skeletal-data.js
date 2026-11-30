@@ -1,8 +1,9 @@
+import { REPO_BLOB_ROOT } from '../shared/repository-links.js';
 export const skeletalPath = 'use-cases/skeletal-relationships';
 export const skeletalDate = '2026-10-23';
 export const skeletalReview = 'reviews/skeletal_teaching/' + skeletalDate + '/record.json';
 export const skeletalPackage = 'assemblies/skeletal-teaching/README.md';
-export const skeletalSource = 'https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/';
+export const skeletalSource = REPO_BLOB_ROOT;
 export const skeletalCredit = 'BodyParts3D © The Database Center for Life Science';
 export const skeletalLicense = 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html';
 

@@ -192,8 +192,8 @@ Pillow, Blender, Sharp and Playwright/browser are recipe-specific dependencies.
 `MODEL_SURVEY_PREVIEW_URL`. The Gallery browser runner prints results and saves
 captures and any case receipts in case directories under `.artifacts/gallery-verification/`.
 Set `MODEL_SURVEY_CAPTURE_DIR` for a dedicated run. Set `MODEL_SURVEY_APP_DIR` to the preview's generated app
-directory when it differs from `.local/gallery-candidate`. The Library verifier compares the built
-catalog with the pinned AG-GAL-018 Git baseline and checks exact downloads and teaching evidence.
+directory when it differs from `.local/gallery-candidate`. The Library verifier checks the built catalog against current admission and
+delivery records, exact downloads and retained rubric evidence.
 The build assembles the dated pilot, owner-held `reviews/<asset>/<review>/teaching-assessment.json` files and the [current teaching assessments](../../reviews/teaching-assessments/current-assessments.json). Each current record pins its base assessment and carries accepted changes and reviewer attribution. The [maintained selections](../../docs/gallery/maintained-selections.json) bind each export and stable learner task ID to that accepted record. The [shared resolver](../../lib/med_assets/teaching.py) supplies those records to the Gallery and [scorecard](../../records/campaigns/teaching-asset-review/current-coverage.md). Run `uv run assetkit review` from the repository root to print the generated Markdown to stdout. Its tracked destination is the [Teaching register](../../docs/gallery/maintained-models.md). Run `uv run assetkit review check` to validate all accepted tasks and verify the register and scorecard. Use the [promotion workflow](../../docs/guides/teaching-assessments.md) to update the accepted state.
 
 Bind each review to the exact export's path, size and SHA-256. Use a local source path or HTTPS reference and give every reviewed image a digest and size. An optional `teachingView` selects one image for the learner. Preview verifies evidence bytes before delivery. An accepted local review can declare its exact `library/<family>/<revision>` route. Files that share a route keep their own tasks, views and scores. When a refinement candidate matches a maintained export in SHA-256 and size, the download uses that export's filename and verified bytes.
@@ -201,7 +201,7 @@ Bind each review to the exact export's path, size and SHA-256. Use a local sourc
 The [first target review](../../records/campaigns/teaching-asset-target.md), [reopened exemptions](../../records/campaigns/teaching-exemption-recheck.md), and [refinement review](../../records/campaigns/teaching-asset-refinement.md) retain the earlier decisions and comparison evidence. The scorecard links to the explicit historical audit.
 
 The focused authoring run uses the same loopback runner as the full Gallery check. It exercises the real s1233 study through all four surfaces, including an unavailable comparison witness, the exact Library download, and a Stage shared view and its WebP.
-Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. The Library case requires the AG-GAL-018 Git baseline. Archive playback requires the restored teaching-media selection. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for a separate published rehearsal to check what is included there. The packaged bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
+Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. Archive playback requires the restored teaching-media selection. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for a separate published rehearsal to check what is included there. The packaged bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
 
 ```sh
 python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v
@@ -221,8 +221,8 @@ node sites/anatomy-gallery/tools/verify_gallery.mjs --all
 ## Retention
 
 Keep the frozen ZIP and its delivery entry while the pinned framework or survey
-depends on it. Keep source/data/license references, publishing history, original
-offline exports (`app/.data-app-*`), authoring Git bundle and unique deployment
+depends on it. Keep source/data/license references, publishing history,
+the authoring Git bundle and unique deployment
 archives in the existing ignored recovery locations. The ZIP is never added to
 Git. Historical source recovery also remains in the original publication manifest
 under `.local/recovery/` and publication commit

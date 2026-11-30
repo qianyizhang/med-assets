@@ -1,6 +1,6 @@
 {
   "survey": {
-    "sourceRoot": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/",
+    "sourceRoot": "https://github.com/qianyizhang/med-assets/blob/main/",
     "indexedDate": "2026-11-06"
   },
   "packages": [
@@ -55,7 +55,7 @@
           "finding": "BP3D exterior silhouettes; kidney context in review",
           "limit": "No internal zones; source replay not portable",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/adrenals/2026-10-23-bp3d-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/adrenals/2026-10-23-bp3d-bounded-migration/bounded-record.json",
           "exports": [
             "models/adrenals/exports/source-candidate-01/adrenals_source_frame.glb"
           ]
@@ -91,7 +91,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/aorta/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/aorta/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/aorta/exports/metadata-cleanup-r01/aorta.glb"
           ]
@@ -127,7 +127,7 @@
           "finding": "15 source structures in 9 meshes; arch locators",
           "limit": "Open rims and unfused joins; no continuous lumen",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/aortic_tree_z/2026-10-29-arch-locators/review.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/aortic_tree_z/2026-10-29-arch-locators/review.json",
           "exports": [
             "models/aortic_tree_z/exports/r02/aortic_tree_z_source_frame.glb"
           ]
@@ -167,7 +167,7 @@
           "title": "Bladder · hra-female-context-r03",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/bladder/hra-female-context-r03/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/bladder/hra-female-context-r03/bounded-record.json",
           "exports": [
             "models/bladder/exports/hra-female-context-r03/bladder_hra_female_context_r03.glb"
           ]
@@ -180,7 +180,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/bladder/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/bladder/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/bladder/exports/metadata-cleanup-r01/bladder.glb"
           ]
@@ -221,7 +221,7 @@
           "title": "Blood-cell forms · authored-r05",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/blood_cell_study/authored-r05/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/blood_cell_study/authored-r05/record.json",
           "exports": [
             "models/blood_cell_study/exports/authored-r05/blood-cell-authored-study-r05.glb",
             "models/blood_cell_study/source/blood-cell-authored-study-r05-public.blend"
@@ -284,7 +284,7 @@
           "title": "Brain · bodyparts3d-4.0-atlas-r2",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/brain/2026-10-24-bodyparts3d-4.0-atlas-r2-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/brain/2026-10-24-bodyparts3d-4.0-atlas-r2-bounded-migration/bounded-record.json",
           "exports": [
             "models/brain/exports/bodyparts3d-4.0-atlas-r2/brain-source-frame.glb"
           ]
@@ -297,7 +297,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/brain/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/brain/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/brain/exports/metadata-cleanup-r01/brain.glb"
           ]
@@ -333,7 +333,7 @@
           "finding": "HRA sculpted layers and simplified ducts",
           "limit": "Open/nonmanifold parts; no complete microanatomy",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/breasts_hra/2026-10-24-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/breasts_hra/2026-10-24-bounded-migration/bounded-record.json",
           "exports": [
             "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb"
           ]
@@ -384,7 +384,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/bronchial_tree/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/bronchial_tree/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/bronchial_tree/exports/metadata-cleanup-r01/bronchial_tree.glb"
           ]
@@ -425,7 +425,7 @@
           "finding": "Teeth 35–37, bone crop and separate synthetic PDL view",
           "limit": "No fine crown relief, internal tissues or trabecular microstructure",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/dental-root-support/v3/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/dental-root-support/v3/README.md",
           "exports": [
             "models/dental-root-support/v3/molar-support-v3.glb",
             "models/dental-root-support/v3/synthetic-pdl-v3.glb"
@@ -467,7 +467,7 @@
           "finding": "Native static gross shape with auxiliary skeletal context",
           "limit": "No differentiated tendon/fibres; earlier breathing schematic needs revision",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/diaphragm/2026-10-24-z-static-study/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/diaphragm/2026-10-24-z-static-study/record.json",
           "exports": [
             "models/diaphragm/exports/z-native-static-r01/diaphragm_z_context_static.glb",
             "models/diaphragm/exports/z-native-static-r01/diaphragm_z_native_static.glb"
@@ -504,7 +504,7 @@
           "finding": "Z-native external ear envelopes",
           "limit": "No canal, tympanum, middle or inner ear",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/z-small-studies/2026-10-24-bounded-migration/ears_z/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/z-small-studies/2026-10-24-bounded-migration/ears_z/record.json",
           "exports": [
             "models/ears_z/exports/r04/ears_z.glb"
           ]
@@ -562,7 +562,7 @@
           "finding": "Three-structure cornea–pupil-opening–lens teaching order",
           "limit": "Seven-node export includes rejected ciliary/zonular teaching geometry",
           "status": "Limited supplement",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/eye_anterior_segment/2026-10-23-hra-v1.3-r01/historical-review.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/eye_anterior_segment/2026-10-23-hra-v1.3-r01/historical-review.json",
           "exports": [
             "models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb"
           ]
@@ -598,7 +598,7 @@
           "finding": "Two scenes, globe envelopes and extraocular courses",
           "limit": "Optic ends are source cuts; no chiasm, action or attachment validation",
           "status": "Limited supplement",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/eye_exterior/2026-10-30-z-native-courses-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/eye_exterior/2026-10-30-z-native-courses-r01/README.md",
           "exports": [
             "models/eye_exterior/exports/z-native-courses-r01/eye-exterior-courses.glb"
           ]
@@ -648,7 +648,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/gallbladder/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/gallbladder/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/gallbladder/exports/metadata-cleanup-r01/gallbladder.glb"
           ]
@@ -684,7 +684,7 @@
           "finding": "Metadata correction of the original Breathing heart shell. The one clip retains the source translation.",
           "limit": "Illustrative breathing motion of a surface. Cardiac contraction and internal anatomy are outside scope.",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/models/heart/exports/metadata-cleanup-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/heart/exports/metadata-cleanup-r01/README.md",
           "exports": [
             "models/heart/exports/metadata-cleanup-r01/heart.glb"
           ]
@@ -720,7 +720,7 @@
           "finding": "Two low-detail BP3D exterior/localization surfaces",
           "limit": "No nuclei; original pituitary stalk envelopes overlap",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/hypothalamus/2026-10-23-bp3d-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/hypothalamus/2026-10-23-bp3d-bounded-migration/bounded-record.json",
           "exports": [
             "models/hypothalamus/exports/source-candidate-01/hypothalamus_source_frame.glb"
           ]
@@ -770,7 +770,7 @@
           "title": "Regional joints · z-elbow-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/joints/exports/z-elbow-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/joints/exports/z-elbow-r01/README.md",
           "exports": [
             "models/joints/exports/z-elbow-r01/elbow_z_native.glb"
           ]
@@ -782,7 +782,7 @@
           "title": "Regional joints · z-knee-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/joints/exports/z-knee-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/joints/exports/z-knee-r01/README.md",
           "exports": [
             "models/joints/exports/z-knee-r01/knee_z_native.glb"
           ]
@@ -794,7 +794,7 @@
           "title": "Regional joints · z-rotator-cuff-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/joints/exports/z-rotator-cuff-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/joints/exports/z-rotator-cuff-r01/README.md",
           "exports": [
             "models/joints/exports/z-rotator-cuff-r01/right-rotator-cuff.glb"
           ]
@@ -806,7 +806,7 @@
           "title": "Regional joints · z-shoulder-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/joints/exports/z-shoulder-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/joints/exports/z-shoulder-r01/README.md",
           "exports": [
             "models/joints/exports/z-shoulder-r01/shoulder_z_native.glb"
           ]
@@ -846,7 +846,7 @@
           "title": "Left kidney · hra-female-v1.3-r02",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/kidney_left/2026-10-23-hra-female-v1.3-r02/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/kidney_left/2026-10-23-hra-female-v1.3-r02/record.json",
           "exports": [
             "models/kidney_left/exports/hra-female-v1.3-r02/kidney_left.glb"
           ]
@@ -859,7 +859,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/kidney_left/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/kidney_left/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb"
           ]
@@ -899,7 +899,7 @@
           "title": "Right kidney · hra-female-v1.3-r02",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/kidney_right/2026-10-23-hra-female-v1.3-r02/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/kidney_right/2026-10-23-hra-female-v1.3-r02/record.json",
           "exports": [
             "models/kidney_right/exports/hra-female-v1.3-r02/kidney_right.glb"
           ]
@@ -912,7 +912,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/kidney_right/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/kidney_right/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/kidney_right/exports/metadata-cleanup-r01/kidney_right.glb"
           ]
@@ -948,7 +948,7 @@
           "finding": "Ten BP3D exterior components; taenia teaching ribbons",
           "limit": "Disconnected exterior; no validated continuous lumen",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/intestines/2026-10-24-bounded-migration/large-intestine/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/intestines/2026-10-24-bounded-migration/large-intestine/record.json",
           "exports": [
             "models/large-intestine/exports/source-candidate-v4/large-intestine.glb"
           ]
@@ -988,7 +988,7 @@
           "title": "Liver · hra-female-v1.10-r02",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/liver/2026-10-23-hra-female-v1.10-r02/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/liver/2026-10-23-hra-female-v1.10-r02/record.json",
           "exports": [
             "models/liver/exports/hra-female-v1.10-r02/liver.glb"
           ]
@@ -1001,7 +1001,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/liver/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/liver/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/liver/exports/metadata-cleanup-r01/liver.glb"
           ]
@@ -1037,7 +1037,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/lung_left/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lung_left/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/lung_left/exports/metadata-cleanup-r01/lung_left.glb"
           ]
@@ -1073,7 +1073,7 @@
           "finding": "Combined lobes and supplied intrapulmonary branches",
           "limit": "56 open-boundary meshes; no main bronchi/trachea; five-color draft pending review",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/lung_pair/2026-10-24-bounded-migration/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lung_pair/2026-10-24-bounded-migration/record.json",
           "exports": [
             "models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb"
           ]
@@ -1109,7 +1109,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/lung_right/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lung_right/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/lung_right/exports/metadata-cleanup-r01/lung_right.glb"
           ]
@@ -1145,7 +1145,7 @@
           "finding": "Seven selected routes reconstructed from the pinned source scene. The dimmed scaffold and body silhouette provide orientation.",
           "limit": "Editorial contour and source-named terminations. Physiological flow and body registration are unverified.",
           "status": "Limited supplement",
-          "record": "https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/models/lymph-collecting-routes/source-context-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/lymph-collecting-routes/source-context-r01/README.md",
           "exports": [
             "models/lymph-collecting-routes/source-context-r01/selected-source-routes.glb"
           ]
@@ -1181,7 +1181,7 @@
           "finding": "Seven HRA source meshes; reviewed layer contacts",
           "limit": "Source vascular network identity conflicts; open/non-two-incidence edges",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/lymph_node/2026-10-23-hra-v1.2/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/lymph_node/2026-10-23-hra-v1.2/record.json",
           "exports": [
             "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb"
           ]
@@ -1217,7 +1217,7 @@
           "finding": "462 muscle/part meshes plus 47 support meshes",
           "limit": "41 source topology warnings; no attachment, fibre or mechanics validation",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/muscle/2026-10-24-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/muscle/2026-10-24-bounded-migration/bounded-record.json",
           "exports": [
             "models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb"
           ]
@@ -1275,7 +1275,7 @@
           "finding": "Ten native HRA surfaces with fimbrial/tubal context",
           "limit": "No follicles, uterus, ligaments or continuous lumen; gaps/cuts preserved",
           "status": "Limited supplement",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/ovaries/exports/hra-ovary-tubal-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/ovaries/exports/hra-ovary-tubal-r01/README.md",
           "exports": [
             "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb"
           ]
@@ -1315,7 +1315,7 @@
           "title": "Pancreas · hra-female-context-r04",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/pancreas/hra-female-context-r04/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/pancreas/hra-female-context-r04/bounded-record.json",
           "exports": [
             "models/pancreas/exports/hra-female-context-r04/pancreas_hra_female_context_r04.glb"
           ]
@@ -1328,7 +1328,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/pancreas/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/pancreas/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/pancreas/exports/metadata-cleanup-r01/pancreas.glb"
           ]
@@ -1391,7 +1391,7 @@
           "finding": "Z-native outer gland envelopes",
           "limit": "No ducts/deep lobes; overlaps broader salivary localization study",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/z-small-studies/2026-10-24-bounded-migration/parotid_glands/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/z-small-studies/2026-10-24-bounded-migration/parotid_glands/record.json",
           "exports": [
             "models/parotid_glands/exports/source-candidate-02/parotid_glands_source_frame.glb"
           ]
@@ -1458,7 +1458,7 @@
           "title": "Regional peripheral nerves · median-wrist-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/peripheral_nerves/exports/median-wrist-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/peripheral_nerves/exports/median-wrist-r01/README.md",
           "exports": [
             "models/peripheral_nerves/exports/median-wrist-r01/right-median-wrist.glb"
           ]
@@ -1470,7 +1470,7 @@
           "title": "Regional peripheral nerves · sciatic-hip-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/README.md",
           "exports": [
             "models/peripheral_nerves/exports/sciatic-hip-r01/right-sciatic-hip.glb"
           ]
@@ -1482,7 +1482,7 @@
           "title": "Regional peripheral nerves · ulnar-elbow-r01",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/README.md",
           "exports": [
             "models/peripheral_nerves/exports/ulnar-elbow-r01/right-ulnar-elbow.glb"
           ]
@@ -1518,7 +1518,7 @@
           "finding": "33 BP3D dissected muscle/cartilage/ligament components",
           "limit": "Disputed laterality labels; no mucosal airway or swallowing/voice mechanics",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/pharynx_larynx/2026-10-24-r03-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/pharynx_larynx/2026-10-24-r03-bounded-migration/bounded-record.json",
           "exports": [
             "models/pharynx_larynx/exports/r03/pharynx_larynx.glb"
           ]
@@ -1554,7 +1554,7 @@
           "finding": "BP3D low-detail exterior envelope",
           "limit": "No lobes/fine neuroanatomy; stalk overlap in original source pair",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/pituitary/2026-10-23-bp3d-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/pituitary/2026-10-23-bp3d-bounded-migration/bounded-record.json",
           "exports": [
             "models/pituitary/exports/source-candidate-01/pituitary_source_frame.glb"
           ]
@@ -1590,7 +1590,7 @@
           "finding": "Eight named HRA layers; material-only refinement",
           "limit": "505 non-two-incidence edges; no perfusion, exchange or numerical gestational age",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/placenta/2026-10-23-hra-v1.1-r02/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/placenta/2026-10-23-hra-v1.1-r02/record.json",
           "exports": [
             "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb"
           ]
@@ -1626,7 +1626,7 @@
           "finding": "HRA zones and accessory source structures",
           "limit": "Open annotation patches; no complete tract or continuous lumen",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/prostate/2026-10-23-hra-v1.1/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/prostate/2026-10-23-hra-v1.1/record.json",
           "exports": [
             "models/prostate/exports/hra-v1.1/VH_M_Prostate.glb"
           ]
@@ -1662,7 +1662,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/pulmonary_vein/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/pulmonary_vein/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb"
           ]
@@ -1725,7 +1725,7 @@
           "finding": "271 representation meshes: bone-category, cartilage/disc and dental context",
           "limit": "206 bone-category meshes are not 206 validated bones; no rig/mechanics",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/skeleton/2026-10-24-source-candidate-03-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/skeleton/2026-10-24-source-candidate-03-bounded-migration/bounded-record.json",
           "exports": [
             "models/skeleton/exports/source-candidate-03/skeleton_source_frame.glb"
           ]
@@ -1761,7 +1761,7 @@
           "finding": "Adult male BP3D external envelope for navigation",
           "limit": "No skin layers, thickness, demographic coverage or rigging",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/skin/2026-10-24-bp3d-envelope-r01-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/skin/2026-10-24-bp3d-envelope-r01-bounded-migration/bounded-record.json",
           "exports": [
             "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb"
           ]
@@ -1797,7 +1797,7 @@
           "finding": "55 BP3D exterior components; authored proximal bridge",
           "limit": "Respiratory morph is not peristalsis; no continuous validated lumen",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/intestines/2026-10-24-bounded-migration/small-intestine/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/intestines/2026-10-24-bounded-migration/small-intestine/record.json",
           "exports": [
             "models/small-intestine/exports/source-candidate-v4/small-intestine.glb"
           ]
@@ -1864,7 +1864,7 @@
           "title": "Spleen · hra-female-v1.10-r03",
           "finding": "",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/spleen/2026-10-23-hra-female-v1.10-r03/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/spleen/2026-10-23-hra-female-v1.10-r03/record.json",
           "exports": [
             "models/spleen/exports/hra-female-v1.10-r03/spleen.glb"
           ]
@@ -1877,7 +1877,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/spleen/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/spleen/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/spleen/exports/metadata-cleanup-r01/spleen.glb"
           ]
@@ -1913,7 +1913,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/stomach/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/stomach/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/stomach/exports/metadata-cleanup-r01/stomach.glb"
           ]
@@ -1949,7 +1949,7 @@
           "finding": "Balanced educational LOD; four source-labelled tissues",
           "limit": "Prepared T2 specimen, islands/open interfaces/cuts; no certified LOD error bound",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/swirendo_fdi31/exports/balanced-20261028/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/swirendo_fdi31/exports/balanced-20261028/README.md",
           "exports": [
             "models/swirendo_fdi31/exports/balanced-20261028/FDI31-balanced.glb"
           ]
@@ -2007,7 +2007,7 @@
           "finding": "Four native Z testis/epididymis gross exteriors",
           "limit": "No ductus deferens, scrotum, internal anatomy or tract continuity",
           "status": "Limited supplement",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/models/testes/exports/z-native-epididymis-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/models/testes/exports/z-native-epididymis-r01/README.md",
           "exports": [
             "models/testes/exports/z-native-epididymis-r01/testicular-region.glb"
           ]
@@ -2043,7 +2043,7 @@
           "finding": "Two BP3D lobe exteriors with retrosternal review context",
           "limit": "Sternum occlusion; no histology or age-dependent morphology",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/thymus/2026-10-23-bp3d-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/thymus/2026-10-23-bp3d-bounded-migration/bounded-record.json",
           "exports": [
             "models/thymus/exports/source-candidate-01/thymus_source_frame.glb"
           ]
@@ -2083,7 +2083,7 @@
           "title": "Thyroid · s0189 · illustrative-exterior-r01",
           "finding": "Sample-specific exterior with editorial smoothing of the superficial ridges.",
           "limit": "No healthy or normative claim. Exact same-case trachea is unavailable locally.",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/review.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/review.json",
           "exports": [
             "models/thyroid_ct_s0189/exports/illustrative-exterior-r01/thyroid-illustrative-exterior.glb"
           ]
@@ -2095,7 +2095,7 @@
           "title": "Thyroid · s0189 · source-candidate-02",
           "finding": "Source-frame case s0189 exterior retained as the reference for the illustrative exterior.",
           "limit": "Case-specific segmented surface with retained irregularities. No normative claim.",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/thyroid_ct_s0189/2026-10-24-thyroid-vagina-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/thyroid_ct_s0189/2026-10-24-thyroid-vagina-bounded-migration/bounded-record.json",
           "exports": [
             "models/thyroid_ct_s0189/exports/source-candidate-02/thyroid_ct_s0189_source_frame.glb"
           ]
@@ -2131,7 +2131,7 @@
           "finding": "HRA-derived dorsum/papillae plus authored body/ventral joins",
           "limit": "Four provenance partitions are not removable layers; no oral floor or internal muscles",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/tongue_authored_study/authored-p11/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/tongue_authored_study/authored-p11/record.json",
           "exports": [
             "models/tongue_authored_study/exports/authored-p11/tongue-authored-hra-hybrid-p11.glb"
           ]
@@ -2182,7 +2182,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/trachea/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/trachea/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/trachea/exports/metadata-cleanup-r01/trachea.glb"
           ]
@@ -2240,7 +2240,7 @@
           "finding": "HRA exterior derivative omits overlapping source wall solids",
           "limit": "No created cavity, complete tubes/ovaries or full-system acceptance",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/uterus/2026-10-23-hra-v1.1-r02/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/uterus/2026-10-23-hra-v1.1-r02/record.json",
           "exports": [
             "models/uterus/exports/hra-v1.1-r02/uterus_exterior.glb"
           ]
@@ -2276,7 +2276,7 @@
           "finding": "HRA exterior with selected pelvic source context",
           "limit": "No vulva, mucosa, validated lumen or complete pelvis",
           "status": "Scoped static",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/vagina_hra/2026-10-24-thyroid-vagina-bounded-migration/bounded-record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/vagina_hra/2026-10-24-thyroid-vagina-bounded-migration/bounded-record.json",
           "exports": [
             "models/vagina_hra/exports/context-r02/vagina_hra_same_atlas_context_r02.glb"
           ]
@@ -2312,7 +2312,7 @@
           "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
           "limit": "",
           "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/reviews/vertebrae_L3/2026-10-23-metadata-cleanup-r01/record.json",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/vertebrae_L3/2026-10-23-metadata-cleanup-r01/record.json",
           "exports": [
             "models/vertebrae_L3/exports/metadata-cleanup-r01/vertebrae_L3.glb"
           ]
@@ -2439,7 +2439,7 @@
           "title": "Workshop r1 · original delivery",
           "finding": "Original independently viewable Workshop components and the shared editable scene. The components keep their imported attribution and coordinates.",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/body/anatomy-workshop-r1/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/body/anatomy-workshop-r1/README.md",
           "exports": [
             "body/anatomy-workshop-r1/meshes/aorta.glb",
             "body/anatomy-workshop-r1/meshes/bladder.glb",
@@ -2549,7 +2549,7 @@
           "title": "Breathing · original delivery",
           "finding": "Eleven independently delivered clips and their shared editable assembly. The four-second movement is illustrative.",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/body/breathing/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/body/breathing/README.md",
           "exports": [
             "body/breathing/diaphragm_breathing.glb",
             "body/breathing/gallbladder_breathing.glb",
@@ -2672,7 +2672,7 @@
           "title": "Cardiac Atlas · end diastole",
           "finding": "The static clinical full view, cutaway and baked walls share the native scene. The individual STL surfaces use the documented ED RAS-mm frame.",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/heart/Cardiac_Atlas/docs/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/heart/Cardiac_Atlas/docs/README.md",
           "exports": [
             "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Cutaway_ED.glb",
             "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb",
@@ -2737,7 +2737,7 @@
           "title": "Cardiac Atlas · original authored animation",
           "finding": "The clinical, tissue and cutaway views share the editable animated source and its authored loop.",
           "limit": "",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/heart/Cardiac_Atlas_Animated/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/heart/Cardiac_Atlas_Animated/README.md",
           "exports": [
             "heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb",
             "heart/Cardiac_Atlas_Animated/Heart_Cutaway_Animated.glb",
@@ -2782,7 +2782,7 @@
           "finding": "Opaque visibility correction derived from Heart_Clinical_Animated.glb. Retains the authored loop and 109 exterior channels.",
           "limit": "The separate fitted Site animation has a different identity.",
           "status": "Repository-source animation",
-          "record": "https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/heart/exterior-presentation-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/heart/exterior-presentation-r01/README.md",
           "exports": [
             "heart/exterior-presentation-r01/exports/animated-source-opaque-exterior.glb"
           ]
@@ -2795,7 +2795,7 @@
           "finding": "Opaque visibility correction derived from Workshop heart_detailed.glb. The source-tagged internal and cutaway nodes are excluded from the displayed scene.",
           "limit": "Presentation correction only. Vessel joins and visible gaps remain.",
           "status": "Original static delivery · r01",
-          "record": "https://github.com/qianyizhang/med-assets/blob/503c33f1dadf403faaec373c1a11a8b40dc523d6/heart/exterior-presentation-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/heart/exterior-presentation-r01/README.md",
           "exports": [
             "heart/exterior-presentation-r01/exports/static-opaque-exterior.glb"
           ]
@@ -2866,7 +2866,7 @@
           "finding": "Separate authored continuous exterior resolves intersecting stalk envelopes",
           "limit": "No nuclei, lobes, axons or measured junction",
           "status": "Limited supplement",
-          "record": "https://github.com/qianyizhang/med-assets/blob/e63006dca598031d58bdf66485fed24a24194558/assemblies/hypothalamus-pituitary/teaching-stalk-r01/README.md",
+          "record": "https://github.com/qianyizhang/med-assets/blob/main/assemblies/hypothalamus-pituitary/teaching-stalk-r01/README.md",
           "exports": [
             "assemblies/hypothalamus-pituitary/teaching-stalk-r01/hypothalamus-pituitary-teaching.glb"
           ]
