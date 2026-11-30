@@ -80,7 +80,7 @@ async function workedVisit(visit) {
       const features = [chapter.mode, chapter.signal?.mode ?? chapter.signal, chapter.doppler, chapter.measure?.type].filter(Boolean).join(' ');
       const signals = [
         (chapter.color || chapter.colorIds?.length || /color/i.test(features)) && 'Color Doppler',
-        /spectral|doppler|\b[pc]w\b/i.test(features) && 'Doppler trace',
+        (chapter.spectral || /spectral|doppler|\b[pc]w\b/i.test(features)) && 'Doppler trace',
         /m.?mode/i.test(features) && 'M-mode',
         (chapter.measure || chapter.caliper || chapter.marks?.length || chapter.mode === 'diameter') && 'Calipers',
       ].filter(Boolean);

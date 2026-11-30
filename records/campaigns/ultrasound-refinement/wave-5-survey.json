@@ -51,8 +51,8 @@
   "by_relation": {
     "canonical": 250,
     "companion-only": 117,
-    "exception": 1033,
-    "unmigrated-gap": 7569
+    "exception": 763,
+    "unmigrated-gap": 7841
   },
   "by_surface": {
     "cardiac": {
@@ -65,23 +65,23 @@
     },
     "sweep": {
       "canonical": 72,
-      "exception": 12,
-      "unmigrated-gap": 136
+      "exception": 7,
+      "unmigrated-gap": 141
     },
     "worked": {
       "canonical": 178,
       "companion-only": 117,
-      "exception": 950,
-      "unmigrated-gap": 6372
+      "exception": 685,
+      "unmigrated-gap": 6639
     }
   },
-  "csv_bytes": 2657991,
-  "csv_sha256": "4c6209ac116d06f46072071311b77c47499fb9a05c5f534daee97daa2d7b08f3",
+  "csv_bytes": 2635829,
+  "csv_sha256": "73a99e566ba18111b72a0144f94e02200ad9474ee706fab302af527af3aa1af9",
   "gap_rows_by_wave": {
-    "5A": 136,
-    "5B": 1953,
+    "5A": 141,
+    "5B": 2023,
     "5C": 2037,
-    "5D": 1963,
+    "5D": 2160,
     "5E": 1480
   },
   "mesh_reviews": {
@@ -89,13 +89,17 @@
     "exemplar": 13,
     "qualified": 146
   },
+  "pinned_primary_uses_needing_task_review_by_wave": {
+    "5A": 27,
+    "5D": 178
+  },
   "rated_inventory_rows": {
     "below-target": 1,
     "exemplar": 12,
     "qualified": 143,
     "recorded": 1
   },
-  "rows": 8969,
+  "rows": 8971,
   "units": {
     "cardiac": 17,
     "carotid-duplex": 18,

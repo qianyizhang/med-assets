@@ -10,6 +10,8 @@ from html import unescape
 from io import StringIO
 from pathlib import Path
 
+from med_assets.artifacts import unique_keys
+
 from assetkit.registry import AssetRegistry
 from assetkit.ultrasound_reviews import load_ultrasound_reviews
 
@@ -44,9 +46,6 @@ EXCEPTIONS = {
     "procedural-motion": "Parameterized time evolution, with a separate requirement for the anatomical base.",
 }
 DIFFUSE = {
-    "amniotic and gestational fluid",
-    "amniotic_fluid",
-    "amniotic_cavity",
     "fluid pocket",
     "fluid pocket boundary",
     "fluid_span",
@@ -61,8 +60,6 @@ DIFFUSE = {
     "pectoral fascia",
     "echogenic septum",
     "strap muscle",
-    "tracheal air interface",
-    "vertebral interface",
 }
 ACOUSTIC = {"bowel gas", "bowel gas shadow", "posterior enhancement", "clavicular shadow"}
 PREGNANCY_SWEEPS = {
@@ -102,6 +99,33 @@ def grade(review):
 def scene_file(root, config, part):
     path = config.get("meshPaths", {}).get(part, config["assetRoot"] + "scenes/" + part + ".mesh")
     return root / path
+
+
+def standalone_sweeps(player):
+    catalog = read_json(STUDY / "gallery-discovery/catalog.json")["tours"]
+    declaration = (player / "abdomen-tours.js").read_text().strip()
+    prefix = "const abdomenTours = "
+    if not declaration.startswith(prefix) or not declaration.endswith(";"):
+        raise ValueError("Invalid standalone abdomenTours declaration")
+    delivered = json.loads(declaration[len(prefix) : -1], object_pairs_hook=unique_keys)
+    if delivered != catalog:
+        raise ValueError(
+            "Delivered standalone sweep catalog differs from gallery-discovery/catalog.json"
+        )
+    return delivered
+
+
+def fully_pinned_worked_chapters(rows):
+    pinned, gaps = set(), set()
+    for row in rows:
+        if row["surface"] != "worked" or row["role"] not in ("primary-3d", "section-input"):
+            continue
+        chapter = (row["unit"], row["chapter"])
+        if row["assetkit_relation"] == "unmigrated-gap":
+            gaps.add(chapter)
+        elif row["role"] == "primary-3d" and row["assetkit_relation"] != "exception":
+            pinned.add(chapter)
+    return len(pinned - gaps)
 
 
 def pregnancy_source(visit, part, sweeps, player, references):
@@ -156,6 +180,7 @@ def pregnancy_source(visit, part, sweeps, player, references):
 
 
 def inventory(player):
+    standalone = standalone_sweeps(player)
     worked_catalog_path = STUDY / "gallery-worked/catalog.json"
     scenes = json.loads(
         subprocess.check_output(
@@ -221,6 +246,12 @@ def inventory(player):
         relation = relation or "unmigrated-gap"
         matches = review_index[key[2], key[3], ref, review_part or part]
         review = matches[0] if len(matches) == 1 else None
+        rating = grade(review)
+        needs_task_review = (
+            role in ("primary-3d", "section-input")
+            and relation != "exception"
+            and rating not in ("qualified", "exemplar")
+        )
         row = dict(zip(FIELDS[:4], key, strict=True))
         title, description = units[key]
         row.update(
@@ -233,18 +264,17 @@ def inventory(player):
             assetkit_relation=relation,
             assetkit_ref=ref,
             review_id=review.id if review else "",
-            rating_status=grade(review),
+            rating_status=rating,
             exception_category=category,
             reason=reason,
             target_wave=wave
-            if relation == "unmigrated-gap" or grade(review) == "below-target"
+            if relation == "unmigrated-gap" or needs_task_review or rating == "below-target"
             else "",
         )
         row.update({axis: review.scores.get(axis) if review else "" for axis in AXES})
         rows.append(row)
 
     sweeps = {row["id"]: row for row in scenes["sweeps"]}
-    standalone = read_json(STUDY / "gallery-discovery/catalog.json")["tours"]
     for config in standalone:
         unit = config["id"]
         key = ("sweep", config["region"], unit, "")
@@ -255,6 +285,10 @@ def inventory(player):
             raise ValueError(f"Pin names an undeclared mesh slot: {unit}")
         for part in parts:
             digest = sha256(scene_file(player, config, part).read_bytes()).hexdigest()
+            if digest != config["meshSha256"][part]:
+                raise ValueError(
+                    f"Portable sweep bytes differ from the delivered digest: {unit}/{part}"
+                )
             pin = config["sceneAssets"].get(part)
             if pin:
                 ref = ref_key(pin)
@@ -426,7 +460,6 @@ def inventory(player):
         if row["assetkit_relation"] in ("canonical", "companion-only") and row["assetkit_ref"]
     }
     mesh_reviews = [review for review in reviews if review.kind == "mesh"]
-    work_keys = {k for k in units if k[0] == "worked"}
     by_role = defaultdict(list)
     for row in rows:
         by_role[row["surface"], row["role"]].append(row)
@@ -469,6 +502,16 @@ def inventory(player):
         rated_inventory_rows=dict(
             sorted(Counter(row["rating_status"] for row in rows if row["review_id"]).items())
         ),
+        pinned_primary_uses_needing_task_review_by_wave=dict(
+            sorted(
+                Counter(
+                    row["target_wave"]
+                    for row in rows
+                    if row["assetkit_relation"] in ("canonical", "variant", "adapted-downstream")
+                    and row["target_wave"]
+                ).items()
+            )
+        ),
         mesh_reviews=dict(sorted(Counter(grade(review) for review in mesh_reviews).items())),
         below_target_reviews=[
             dict(id=review.id, ref=review_key(review), scores=review.scores)
@@ -498,14 +541,7 @@ def inventory(player):
                 if row["assetkit_relation"] == "companion-only"
             }
         ),
-        worked_chapters_fully_pinned=len(
-            work_keys
-            - {
-                tuple(row[k] for k in FIELDS[:4])
-                for row in primary
-                if row["assetkit_relation"] == "unmigrated-gap"
-            }
-        ),
+        worked_chapters_fully_pinned=fully_pinned_worked_chapters(rows),
     )
     return rows, summary
 
