@@ -9,7 +9,8 @@ The source GLB is also the export; do not duplicate it. Source/license metadata 
 After git lfs pull, from repo root:
 
 ```sh
-python tests/review_records/validate_record.py --root . reviews/lymph_node/2026-10-23-hra-v1.2/record.json
+# The October validator is archived in Git. Use the current verifier for checkout checks.
+uv run python tools/verify.py offline
 blender --background --factory-startup --disable-autoexec --python models/lymph_node/recipes/review_exact_source.py -- --model models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb --output /tmp/lymph-review-new --checks-only
 ```
 
@@ -20,3 +21,5 @@ Omit --checks-only to render the source-native views into a new output directory
 - Fresh Blender 4.3.2 replay completed all 12 declared views from the unchanged GLB; 7 meshes, 851 boundary /1,602 non-two-incidence edges, 0 zero-area triangles reproduced. This is recipe execution, not a new anatomy/runtime approval or bit-identical contact-sheet claim.
 - Local foundation record/hash validation passed.
 - The four LFS payloads (7,776,280 bytes) were independently fetched from GitHub outside the upload runner at 08:45:08 UTC; every SHA/size and GLB/WebP magic matched before pointer publication. Upload run: https://github.com/qianyizhang/med-assets/actions/runs/39926775746 . This is transport verification, not model quality CI.
+
+The [October record validator](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/review_records/validate_record.py) remains available with the historical receipts.

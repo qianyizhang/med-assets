@@ -10,7 +10,7 @@ The reviewed v47 change is incorporated in retained Site v50. The historical
 applicator and application-only preservation tests are retired. The current
 candidate is owned by `tests/viewer/candidate.js`; its exact helper identities and
 Site source commit are bound by
-[`tests/viewer/source.json`](../../../tests/viewer/source.json). Change the owning
+[`tests/viewer/source.json`](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/viewer/source.json). Change the owning
 Site source before refreshing this fixture; this repository does not deploy it.
 
 The two HTML files are historical Site templates. See the test binding above for the executable local entry point.
@@ -18,7 +18,7 @@ The two HTML files are historical Site templates. See the test binding above for
 ## Model delivery
 
 The unchanged immutable manifest serves whole r01 only when selected. Cutaway
-uses the exact same-origin path in the [bound record](../../../tests/eye_inspection/fixtures/record.json); an authorized delivery must
+uses the exact same-origin path in the [bound record](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/eye_inspection/fixtures/record.json); an authorized delivery must
 separately supply its existing 6,139,756-byte gzip (SHA-256
 `d57b6728b35179c85a6b22019566db5890e8f50ee386d96e987846a8e6939a84`).
 Decoded r03 is 12,061,144 bytes, SHA-256
@@ -28,7 +28,7 @@ No model or duplicate image payload is retained by this recipe.
 ## Checks and limits
 
 - `python3 tests/viewer/run.py --suite eye` runs explicit media-free suites;
-  `python3 tools/verify.py offline` includes them through `tests/test_viewer.py`.
+  The offline gate in that checkout included those tests.
 - Current candidate composition now runs camera/zoom retention, lazy switching,
   failed-switch recovery/retry and disabled controls offline with synthetic
   transport/parser doubles. Transport integrity is separate from those state tests.

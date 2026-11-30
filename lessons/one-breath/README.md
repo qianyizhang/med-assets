@@ -24,7 +24,7 @@ Open `http://127.0.0.1:8766`. The server binds only to loopback. Preparation res
 every model from this script's repository, regardless of the working directory;
 `--asset-root` optionally selects another hydrated checkout. It checks the input and
 generated selection identities before staging the official Three.js 0.180.0 files
-pinned in `tests/runtime/glb-runtime-fixture.json`. Pass `--vendor-dir` with a previously
+pinned in the [Gallery viewer lock](../../sites/anatomy-gallery/viewer.lock.json). Pass `--vendor-dir` with a previously
 staged `vendor/` directory to reuse those bytes offline. A failed dependency read leaves
 the destination free for retry. A new `.local/` output is required;
 existing files are not overwritten. The model loader rejects missing, altered or

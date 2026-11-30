@@ -50,11 +50,6 @@ class VerificationTests(unittest.TestCase):
 
     def offline_checkout(self):
         self.indexed_fixture(self.pointer)
-        for name in ('sources/imports/SHA256SUMS', 'sources/imports/asset-manifest.json',
-                     'sources/imports/current-import-overrides.json'):
-            path = self.root / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes((ROOT / name).read_bytes())
         self.track('tests/test_survivor.py', b'import unittest\n'
                    b'class Survivor(unittest.TestCase):\n def test_pass(self): pass\n')
         self.track('sites/anatomy-gallery/app/tests/survivor.test.mjs',
@@ -88,10 +83,6 @@ class VerificationTests(unittest.TestCase):
                                b'import test from "node:test"; test("retired", () => {});\n',
                                lambda: verify.run_gallery_suites(self.root))
 
-    def test_foundation_omission_fails_but_staged_retirement_passes(self):
-        self.assert_retirement('reviews/synthetic/2026-10-23-metadata-cleanup-r01/record.json',
-                               b'{}', lambda: verify.foundation_records(self.root))
-
     def test_pointer_requires_complete_canonical_fields(self):
         self.assertEqual(verify.parse_pointer(self.pointer), (self.digest, len(self.data)))
         for bad in (self.pointer.replace(b'sha256:', b'sha1:'), self.pointer + b'extra\n',
@@ -122,98 +113,33 @@ class VerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Working pointer differs'):
             verify.index_pointers(self.root)
 
-    def test_current_text_corruption_fails(self):
-        path = self.root / 'head.svg'
-        path.write_bytes(self.data)
-        ref = {'file': path.name, 'sha256': self.digest}
-        self.assertEqual(verify.check_reference(self.root, {}, ref), self.digest)
-        path.write_bytes(self.data + b'corruption')
-        with self.assertRaisesRegex(ValueError, 'Current file SHA-256 mismatch'):
-            verify.check_reference(self.root, {}, ref)
+    def test_linked_payload_is_rejected_in_both_modes(self):
+        self.indexed_fixture(self.pointer)
+        asset = self.root / 'asset.glb'
+        copy = asset.with_name('other.bin')
+        asset.rename(copy)
+        asset.symlink_to(copy)
+        with self.assertRaisesRegex(ValueError, 'Linked artifact path'):
+            verify.index_pointers(self.root)
+        with self.assertRaisesRegex(ValueError, 'Linked artifact path'):
+            verify.payload_integrity(self.root, {'asset.glb': (self.digest, len(self.data))})
 
     def test_pointer_identity_is_not_payload_integrity(self):
         path = self.root / 'asset.glb'
         path.write_bytes(self.pointer)
         pointers = {'asset.glb': (self.digest, len(self.data))}
-        self.assertEqual(verify.check_reference(self.root, pointers, {'file': path.name, 'sha256': self.digest}), self.digest)
         with self.assertRaisesRegex(ValueError, 'Unresolved LFS pointer'):
-            verify.payload_integrity(self.root, pointers, [])
+            verify.payload_integrity(self.root, pointers)
 
     def test_payload_corruption_fails_after_good_bytes_pass(self):
         path = self.root / 'asset.glb'
         path.write_bytes(self.data)
         pointers = {'asset.glb': (self.digest, len(self.data))}
         with patch.object(verify, 'PAYLOAD_CHECKS', ()), contextlib.redirect_stdout(io.StringIO()):
-            verify.payload_integrity(self.root, pointers, [])
+            verify.payload_integrity(self.root, pointers)
         path.write_bytes(b'X' + self.data[1:])  # Same length, wrong hash.
         with self.assertRaisesRegex(ValueError, 'File differs from its recorded size or SHA-256'):
-            verify.payload_integrity(self.root, pointers, [])
-
-    def test_pointer_reference_mismatch_fails(self):
-        (self.root / 'asset.glb').write_bytes(self.pointer)
-        with self.assertRaisesRegex(ValueError, 'LFS pointer OID/reference mismatch'):
-            verify.check_reference(self.root, {'asset.glb': (self.digest, len(self.data))},
-                                   {'file': 'asset.glb', 'sha256': '0'*64})
-
-    def test_historical_checksum_rewrite_fails(self):
-        (self.root / 'sources/imports').mkdir(parents=True)
-        (self.root / 'sources/imports/SHA256SUMS').write_bytes(b'new checksums hide drift\n')
-        with self.assertRaisesRegex(ValueError, 'Historical SHA256SUMS changed'):
-            verify.current_import_checks(self.root, {})
-
-    def test_historical_import_manifest_rewrite_fails(self):
-        (self.root / 'sources/imports').mkdir(parents=True)
-        (self.root / 'sources/imports/SHA256SUMS').write_bytes((ROOT / 'sources/imports/SHA256SUMS').read_bytes())
-        path = self.root / 'sources/imports/asset-manifest.json'
-        path.write_text('{}')
-        with self.assertRaisesRegex(ValueError, 'Historical asset manifest changed'):
-            verify.current_import_checks(self.root, {})
-
-    def test_imported_lfs_pointer_wrong_size_fails(self):
-        pointers = verify.index_pointers(ROOT)
-        name = 'heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb'
-        oid, size = pointers[name]
-        pointers[name] = (oid, size + 1)
-        with self.assertRaisesRegex(ValueError, 'LFS pointer size/import mismatch'):
-            verify.current_import_checks(ROOT, pointers)
-
-    def test_lfs_import_override_requires_current_size(self):
-        pointers = verify.index_pointers(ROOT)
-        name = 'heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb'
-        overrides = json.loads((ROOT / 'sources/imports/current-import-overrides.json').read_text())
-        overrides[name] = {'importSha256': pointers[name][0], 'currentSha256': '1'*64,
-                           'changeCommit': '5fae2dd', 'reason': 'synthetic fixture'}
-        read_json = verify.read_json
-        def with_override(path):
-            return overrides if path.name == 'current-import-overrides.json' else read_json(path)
-        with patch.object(verify, 'read_json', side_effect=with_override):
-            with self.assertRaisesRegex(ValueError, 'LFS import override requires currentBytes'):
-                verify.current_import_checks(ROOT, pointers)
-
-    def imported_checkout(self):
-        # Preserve the complete historical evidence but retain one current text asset.
-        overrides = json.loads((ROOT / 'sources/imports/current-import-overrides.json').read_text())
-        names = [line.split('  ', 1)[1] for line in (ROOT / 'sources/imports/SHA256SUMS').read_text().splitlines()]
-        name = next(name for name in names if name.endswith('.md') and name not in overrides)
-        for name_to_copy in ('sources/imports/SHA256SUMS', 'sources/imports/asset-manifest.json',
-                             'sources/imports/current-import-overrides.json', name):
-            path = self.root / name_to_copy
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes((ROOT / name_to_copy).read_bytes())
-        oid = verify.git(self.root, 'hash-object', '-w', '--stdin',
-                         data=(self.root / name).read_bytes()).decode().strip()
-        verify.git(self.root, 'update-index', '--add', '--cacheinfo', '100644', oid, name)
-        return self.root / name
-
-    def test_retired_import_paths_remain_provenance_not_current_requirements(self):
-        self.imported_checkout()
-        self.assertEqual(verify.current_import_checks(self.root, {}), (1, 0))
-
-    def test_missing_tracked_import_still_fails(self):
-        retained = self.imported_checkout()
-        retained.unlink()
-        with self.assertRaisesRegex(ValueError, 'Missing reference'):
-            verify.current_import_checks(self.root, {})
+            verify.payload_integrity(self.root, pointers)
 
     def test_same_oid_with_conflicting_pointer_sizes_fails(self):
         self.track('.gitattributes', b'*.glb filter=lfs -text\n')

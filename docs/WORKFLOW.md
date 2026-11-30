@@ -17,7 +17,7 @@
 | [docs](../docs/) | Product requirements, shared guides and repository policy. |
 | [records](../records/) | Campaigns and work items with scope, acceptance and delivery evidence. |
 | [sites](../sites/) | Anatomy Gallery source in `sites/anatomy-gallery/`. Keep report and replay tooling with its maintained collection or historical package. Publishing checkouts and inline media payloads stay ignored. |
-| [tests](../tests/), [.github/workflows](../.github/workflows/) | Regression suites and pinned executable fixtures. Browser probes belong under `tests/runtime/` and source checks under `tests/source_checks/`. Workflow definitions own online invocation and guards. |
+| [tests](../tests/), [.github/workflows](../.github/workflows/) | Regression suites and pinned executable fixtures. Gallery browser checks live with the Site and source checks under `tests/source_checks/`. Workflows own hosted invocation and guards. |
 | [lib/med_assets](../lib/med_assets/) | Shared artifact, teaching and recipe contracts used by repository commands. |
 | [tools](../tools/) | Repository-wide commands, including the offline verifier. Package-specific parameters and replay stay with their owners. |
 | [transport](../transport/) | Content-addressed delivery, manifests and recovery policy. [Transport tools](../transport/tools/) hold fetch, upload, backup and restore implementations. Keep an old command path where an external consumer requires it. |
@@ -96,31 +96,31 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 | When | Gate | Acceptance |
 | --- | --- | --- |
-| Every change | `uv run python tools/verify.py offline` | Offline regressions, portable Gallery tests, the maintained recipe graph, all accepted teaching tasks and their generated views, import references, LFS identities and selected foundation records. Runs in a shallow LFS-pointer checkout. |
+| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery Node suites, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, and indexed LFS identities and policy. Runs in a shallow LFS-pointer checkout. |
 | Python style, lint & types | `uv run pre-commit run` (`ruff` + `ty` + hygiene hooks) | Enforces formatting, imports, lint, and static type checks defined in `pyproject.toml` and `.pre-commit-config.yaml`. |
 | AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
-| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus all indexed LFS bytes, foundation evidence bindings and selected package checks. Unresolved pointers fail. |
+| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and the Workshop and Cardiac texture checks. Unresolved pointers fail. |
 | UFF dental changes | `uv run python tools/verify.py dental` | Separate suite including the actual pinned GLB hash. Use an isolated environment with [UFF requirements](../models/dental_specimens/uff_tomo1b/recipes/requirements-uff.txt). Missing dependencies leave coverage unavailable. |
 | Dental film production changes | [Film replay checks](../experiments/dental-video-treatments/REPLAY.md) | The ordinary gate pins the retained films, captions and credits. Run the package replay suite explicitly for renderer or production changes. |
 | Changed recipes, consumers or recovery | Owning recipe and stable entry points | Representative source → export → clean reimport, consumer behavior and changed failure paths. Major refactors and releases need full applicable checks. |
 
 - **Index** · Stage deliberate retirements before checks. [Verifier](../tools/verify.py) owns suite discovery, selection and failure rules.
 - **Evidence** · Bind checks to exact inputs and outputs. Reuse evidence for unchanged inputs. Record unavailable checks. A replay exit records process completion. Verify output identities and inspect pixels separately.
-- **Scope** · Offline coverage is selective. The scorecard verifies declared display bindings and source identities. Gallery assembly and serving verify actual display bytes. Payload coverage proves local byte identity and selected consistency. Geometry, pixels, anatomy, runtime and availability require their own evidence.
+- **Scope** · Offline coverage is selective. The scorecard verifies declared display bindings and source identities. Gallery assembly and serving verify actual display bytes. Payload coverage proves local LFS byte identity and exact embedded texture recovery. Geometry, pixels, anatomy, runtime and availability require their own evidence.
 
 ## Import and source integrity
 
 | Record | Contract |
 | --- | --- |
 | [Original checksums](../sources/imports/SHA256SUMS), [import manifest](../sources/imports/asset-manifest.json) | Immutable 2026-10-22 import, 591 extracted members. Earlier records retain original archive identities. |
-| [Current overrides](../sources/imports/current-import-overrides.json) | Changed indexed import paths record original/current hashes, reason and actual change commit. LFS also records `currentBytes`. Missing indexed paths fail. Retired paths remain in historical provenance. Commit fields are provenance declarations. |
+| [Current overrides](../sources/imports/current-import-overrides.json) | Historical changed paths record original and current hashes, reason and change commit. LFS entries also record `currentBytes`. The import ledgers preserve provenance. The Workshop and Cardiac texture checks still use the original checksums. |
 
 - **Asset identity** · Preserve coordinates, transforms, materials, textures, source → export bindings, attribution and full source-specific licenses. See [source records](../sources/).
 - **Public tree** · Use public-source or authorized evidence. Keep credentials, private/signed URLs, conversations and personal/internal paths outside Git.
 
 ## Review records
 
-- **Owner** · Use the package record and its validator. [Foundation v1 validator](../tests/review_records/validate_record.py) owns schema, status values, containment and identity checks.
+- **Owner** · Use the owning [AssetKit package record](../src/assetkit/README.md), review and recipe. Historical October receipts remain with their packages.
 - **Accepted teaching** · Use the [promotion workflow](guides/teaching-assessments.md) to bind an exact owner review to a maintained selection or retained alternative.
 - **Evidence** · Use immutable review identity and exact artifact/evidence bindings. Bind each comparison image to its actual artifact, and bind an asset's review currency to its own delivered artifact (or scoped case/part inputs) rather than a family-wide monolith hash so parallel changes to unrelated siblings do not invalidate current assessments. Record gate scope, missing structures, limits and remaining checks.
 - **Metadata-only exports** · [Shared replay, patches and exact reviews](../reviews/accounting/2026-10-23/README.md).
@@ -150,14 +150,14 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | Boundary | Owner and completion |
 | --- | --- |
 | Offline PR CI | [Workflow](../.github/workflows/offline-verification.yml). Every PR runs the read-only offline gate. The [FDI31 source check](../.github/workflows/fdi31-source-verification.yml) is a manual download and byte check for the five staged objects. |
-| Viewer offline integration | [Legacy Anatomy Verification fixtures](../tests/viewer/README.md). Actual candidate modules with API doubles. For camera changes, run the [CPU test](../tests/candidate_camera/run_cpu.py) against pinned vendor inputs. WebGL and BFCache require runtime evidence. |
-| Exact-fixture browser runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) owns the heart, lymph and esophagus receipt and [fixture](../tests/runtime/glb-runtime-fixture.json). The manual job was retired because the exact fitted heart fixture depended on a deprecated host. Use the [Gallery browser gates](../sites/anatomy-gallery/README.md#recipes-and-checks) for current Gallery changes. |
+| Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
+| Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart, lymph and esophagus evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
 | Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. The [FDI31 source check](../.github/workflows/fdi31-source-verification.yml) verifies five files via public Gallery reads. |
 
 ## Retention
 
-The repository is in beta. Prefer a small, verified iteration that migrates current readers and removes the superseded implementation in the same change. Backward compatibility is a low priority. Use Git history for ordinary retired beta artifacts. Keep an older file, route, shim or manifest entry only for a named consumer, required rebuild or recovery, attribution, import integrity, or evidence supporting an active teaching claim. A link or listing maintained solely for that retired artifact can be removed with it.
+The repository is in beta. Prefer a small, verified iteration that migrates current readers and removes the superseded implementation in the same change. Backward compatibility is a low priority. Git history is the archive for retired beta trials, host harnesses and superseded snapshots. Current UI and checks should use maintained records and stable paths. Retire historical-only gates from the verifier and local recovery refs once their active readers have moved. Keep independently recoverable copies of unique private inputs. Keep an older file, route, shim or manifest entry only for a named consumer, required rebuild or recovery, attribution, import integrity, or evidence supporting an active teaching claim. A link or listing maintained solely for that retired artifact can be removed with it.
 
 - **Keep** · Canonical editable inputs and current exports, licenses, source identities, replay, current decisions and exact evidence for active claims or defects. Keep unique recovery material independently of Git history. [Cold collection archives](../transport/README.md#restore-an-archived-collection) retain infrequently replayed inputs outside the normal checkout. Follow the [artifact backup policy](../transport/README.md#artifact-backups).
 - **Derived files** · Keep the canonical input and a reproducible recipe. Generate display and delivery variants during assembly. Track a derivative when it supplies unique review evidence or a named consumer or recovery need requires the file. Follow the [Lean Hybrid storage policy](../transport/README.md#storage-policy): keep Git LFS for active canonical working sources and place derived `.zip` playback packs and cold bulk archives in [R2 Object Library](../transport/README.md#restore-an-archived-collection) rather than Git LFS. When a consumer requires exact bytes, verify them on replay or migrate the consumer to its reviewed replacement. Check live delivery before retiring an address used outside the repository.
