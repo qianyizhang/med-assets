@@ -70,6 +70,29 @@ async function fixtureCheckout(t, prefix) {
   return { checkout, script };
 }
 
+test('a real build reached through a symlink still serves verified player files', async (t) => {
+  const { checkout, script } = await fixtureCheckout(t, 'preview-player-test-');
+  await release(checkout);
+  const url = '/ultrasound-player/index.html';
+  const bytes = Buffer.from('<div id="scan">retained player fixture</div>');
+  const entry = { name: 'index.html', bytes: bytes.length, inline: true, mediaType: 'text/html',
+    sha256: createHash('sha256').update(bytes).digest('hex') };
+  await writeFile(path.join(checkout, 'src/content/assets/ultrasound-player.json'),
+    JSON.stringify({ [url]: entry }));
+  const file = path.join(checkout, 'dist', url);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, bytes);
+  const linkedProject = path.join(checkout, 'preview-link');
+  await symlink(checkout, linkedProject, 'dir');
+  await withPreview(script, linkedProject, async (origin) => {
+    const response = await fetch(origin + url + '?embed=1');
+    assert.equal(response.status, 200);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+    await writeFile(file, Buffer.alloc(bytes.length));
+    assert.equal((await fetch(origin + url)).status, 503);
+  });
+});
+
 test('a restored film becomes available without restarting or publishing its local route', async (t) => {
   const scratch = path.join(repo, '.artifacts');
   await mkdir(scratch, { recursive: true });
