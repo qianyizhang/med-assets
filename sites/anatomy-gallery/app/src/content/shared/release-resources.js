@@ -16,7 +16,7 @@ export function compileResources({ selection, publicIndex, localDelivery, archiv
       throw Error('Invalid release resource address: ' + url);
     }
     const previous = resources.get(url) ?? published.get(url);
-    if (previous && (previous.sha256 !== sha256 || previous.bytes !== bytes || previous.mediaType !== mediaType)) {
+    if (previous && (Boolean(previous.localOnly) !== Boolean(options.localOnly) || previous.sha256 !== sha256 || previous.bytes !== bytes || previous.mediaType !== mediaType)) {
       throw Error('Conflicting resource identities at ' + url);
     }
     // A candidate read must never shadow a published write admission.

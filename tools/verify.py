@@ -14,7 +14,10 @@ sys.path.insert(0, str(ROOT / 'transport/tools'))
 sys.path.insert(0, str(ROOT / 'lib'))
 from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_payload
 
-GALLERY_NODE_TESTS = 'sites/anatomy-gallery/app/tests/*.test.mjs'
+GALLERY_NODE_TESTS = (
+    'sites/anatomy-gallery/app/tests/*.test.mjs',
+    'sites/anatomy-gallery/tools/pack_gallery.test.mjs',
+)
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),
     ('tools/restore_textures.py', 'cardiac', '--check'),
@@ -150,7 +153,7 @@ def validate_lfs_policy(root, pointers):
 
 
 def run_gallery_suites(root):
-    suites = selected_files(root, GALLERY_NODE_TESTS)
+    suites = selected_files(root, *GALLERY_NODE_TESTS)
     require(suites, 'No portable Gallery Node test suites found; full checkout required')
     subprocess.run(['node', '--test', *(str(path.relative_to(root)) for path in suites)], cwd=root, check=True)
     return len(suites)

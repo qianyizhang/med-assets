@@ -16,7 +16,7 @@ uv run python transport/tools/restore_collection.py ultrasound-gallery-discovery
 uv run python transport/tools/restore_collection.py ultrasound-gallery-discovery-05
 ```
 
-Run the ordinary [Gallery candidate build](../../../sites/anatomy-gallery/README.md#restore-and-build-locally) with the restored packs and hydrated tracked media. The build verifies the ZIPs against the tracked receipt. Keep the emitted `dist/ultrasound-player/` beside the built Gallery HTML. It contains the original player, the pinned Three.js runtime and the assembled playback files. The generated Worker reads the same routes from its digest-bound object manifest. The local preview supplies those bytes from this build.
+Run the ordinary [Gallery candidate build](../../../sites/anatomy-gallery/README.md#restore-and-build-locally) with the restored packs and hydrated tracked media. The build verifies the ZIPs against the tracked receipt. The candidate seals the player, pinned Three.js runtime and assembled playback files into verified release packs. Serve the Gallery with its packed preview. To use a static HTTP server, [export a portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) from the selected release.
 
 ## Refresh the playback packs
 

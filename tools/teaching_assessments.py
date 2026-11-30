@@ -219,7 +219,7 @@ def target_round(repo, rows, paths, review, *, reopened=False):
 
 
 def collect_candidates(repo, directories):
-    """Install only reviewed recipe outputs into the loopback preview's content store."""
+    """Install only reviewed recipe outputs for a Gallery source build."""
     repo = repo.resolve()
     current = CurrentTeaching(repo)
     maintained = current.maintained_exports()

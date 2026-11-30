@@ -73,3 +73,29 @@ test('a worked-exam directory resolves only an indexed, digest-bound index', asy
   assert.equal((await handle(request(directory), {})).status, 503);
   assert.equal((await handle(request(directory + 'absent/'), env)).status, 404);
 });
+
+test('packed aliases share a single member and an out-of-bounds slice fails before storage', async () => {
+  const alias = { ...older, name: 'alias.glb' };
+  const index = { assets: [older, alias] };
+  const readOnly = '/review-evidence/' + sha256 + '/compatibility.glb';
+  const packed = {
+    routes: { [readOnly]: { ...older, inline: true } },
+    members: { [sha256]: { pack: sha256, offset: 0, bytes: older.bytes } },
+    packs: { [sha256]: { bytes: older.bytes } },
+  };
+  const handle = createGalleryDelivery(index, () => true, { studies: {} }, undefined, packed);
+  const request = (url, method) => new Request('https://fixture.test' + url, { method });
+  const get = async (key, { range }) => {
+    assert.equal(key, 'assets/sha256/' + sha256);
+    assert.deepEqual(range, { offset: 0, length: expected.length });
+    return { size: expected.length, customMetadata: { sha256 }, range, body: expected };
+  };
+  for (const file of index.assets) {
+    const response = await handle(request('/assets/' + sha256 + '/' + file.name), { BUCKET: { get } });
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), expected);
+  }
+  assert.equal((await handle(request(readOnly, 'PUT'), {})).status, 405);
+  packed.members[sha256].offset = 1;
+  const deny = () => assert.fail('Invalid member slice reached storage');
+  assert.equal((await handle(request(readOnly), { BUCKET: { get: deny, head: deny } })).status, 503);
+});

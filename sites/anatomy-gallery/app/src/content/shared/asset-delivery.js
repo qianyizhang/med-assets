@@ -1,4 +1,5 @@
 import { assetsByRoute, HASH } from './asset-index.mjs';
+import { packKey } from './packed-release.mjs';
 const headers = { 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' };
 
 function reply(value, status = 200, extra = {}) {
@@ -8,7 +9,7 @@ function reply(value, status = 200, extra = {}) {
   } });
 }
 
-export function createAssetDelivery(manifest, ownerCanEdit) {
+export function createAssetDelivery(manifest, ownerCanEdit, read = readAsset) {
   const entries = assetsByRoute(manifest);
   async function mayUpload(request, env) {
     const origin = request.headers.get('origin');
@@ -33,7 +34,7 @@ export function createAssetDelivery(manifest, ownerCanEdit) {
     }
     const asset = entries.get(url.pathname);
     if (!asset) return reply({ error: 'Unknown published asset.' }, 404);
-    const key = `assets/sha256/${asset.sha256}`;
+    const key = packKey(asset.sha256);
     if (request.method === 'PUT') {
       if (!(await mayUpload(request, env))) return reply({ error: 'Owner upload authorization is required.' }, 403);
       if (request.headers.get('content-length') !== String(asset.bytes)
@@ -57,12 +58,11 @@ export function createAssetDelivery(manifest, ownerCanEdit) {
         return reply({ sha256: asset.sha256, bytes: result.size });
       } catch { return reply({ error: 'Asset upload failed integrity or storage validation.' }, 400); }
     }
-    return readAsset(request, env.BUCKET, asset);
+    return read(request, env.BUCKET, asset);
   };
 }
 
-export async function readAsset(request, bucket, asset) {
-  const key = `assets/sha256/${asset.sha256}`;
+export async function readAsset(request, bucket, asset, storage = { ...asset, offset: 0 }, packed = false) {
   function unavailable(error) {
     const response = reply({ error }, 503);
     return request.method === 'HEAD' ? new Response(null, response) : response;
@@ -73,10 +73,13 @@ export async function readAsset(request, bucket, asset) {
     'access-control-allow-headers': 'Range',
   } });
   try {
-    const metadata = await bucket?.head(key);
-    if (!metadata || metadata.size !== asset.bytes || metadata.customMetadata?.sha256 !== asset.sha256) {
-      return unavailable('Published asset is unavailable.');
-    }
+    const missing = () => unavailable('Published asset is unavailable.');
+    if (!storage || !bucket) return missing();
+    const key = packKey(storage.sha256);
+    const matches = object => object?.size === storage.bytes && object.customMetadata?.sha256 === storage.sha256;
+    // Packed GET validates the metadata returned with the exact range it streams.
+    const available = async () => matches(await bucket.head(key));
+    if (!packed && !await available()) return missing();
     const responseHeaders = { ...headers, 'content-type': asset.mediaType,
       'content-length': String(asset.bytes), etag: `"${asset.sha256}"`,
       'cache-control': asset.immutable === false ? 'no-store' : 'public, max-age=31536000, immutable',
@@ -86,24 +89,38 @@ export async function readAsset(request, bucket, asset) {
       ...(asset.mediaType.startsWith('application/') && !asset.inline ? { 'content-disposition': `attachment; filename="${asset.name}"` } : {}),
     };
     if (request.headers.get('if-none-match') === responseHeaders.etag) {
+      if (packed && !await available()) return missing();
       delete responseHeaders['content-length'];
       return new Response(null, { status: 304, headers: responseHeaders });
     }
-    if (request.method === 'HEAD') return new Response(null, { headers: responseHeaders });
+    if (request.method === 'HEAD') {
+      return packed && !await available() ? missing() : new Response(null, { headers: responseHeaders });
+    }
     let range;
     if (request.headers.has('range')) {
       const match = /^bytes=(\d+)-(\d*)$/u.exec(request.headers.get('range'));
       const offset = match ? Number(match[1]) : NaN;
       const end = match?.[2] ? Number(match[2]) : asset.bytes - 1;
       if (!Number.isSafeInteger(offset) || !Number.isSafeInteger(end) || offset > end || offset >= asset.bytes) {
+        if (packed && !await available()) return missing();
         return reply({ error: 'Unsupported byte range.' }, 416, { 'content-range': `bytes */${asset.bytes}` });
       }
       range = { offset, length: Math.min(end, asset.bytes - 1) - offset + 1 };
       responseHeaders['content-length'] = String(range.length);
       responseHeaders['content-range'] = `bytes ${offset}-${offset + range.length - 1}/${asset.bytes}`;
     }
-    const object = await bucket.get(key, range ? { range } : undefined);
-    if (!object?.body) return unavailable('Published asset is unavailable.');
+    const requested = packed
+      ? { offset: storage.offset + (range?.offset ?? 0), length: range?.length ?? asset.bytes }
+      : range;
+    const object = await bucket.get(key, requested ? { range: requested } : undefined);
+    if (!object?.body) return missing();
+    if (packed) {
+      const actual = object.range ?? { offset: 0, length: object.size };
+      if (!matches(object) || actual.offset !== requested.offset || actual.length !== requested.length) {
+        await object.body.cancel();
+        return missing();
+      }
+    }
     return new Response(object.body, { status: range ? 206 : 200, headers: responseHeaders });
   } catch { return unavailable('Asset storage is unavailable.'); }
 }

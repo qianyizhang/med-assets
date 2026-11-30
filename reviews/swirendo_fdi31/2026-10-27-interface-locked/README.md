@@ -64,8 +64,9 @@ self-contained geometry reproduction package.
 ## Download and verification
 
 From the repository root, use the Git-pinned Gallery fetcher to verify the
-exact model against its last tracked LFS identity. The loopback Gallery reads
-the cache on request and can open the comparison after recovery.
+exact model against its last tracked LFS identity. The Gallery source build
+verifies this cache entry before sealing the public delivery pack. For an
+existing packed build, use the [release restore](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player).
 
 ```sh
 uv run python transport/tools/fetch_asset.py \

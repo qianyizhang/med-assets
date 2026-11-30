@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, open, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import publication from '../snapshot-reference.json' with { type: 'json' };
 import airway from '../../../lessons/one-breath/assets.json' with { type: 'json' };
+import { Readable } from 'node:stream';
+import { memberSlice, packKey } from '../app/src/content/shared/packed-release.mjs';
+import { packFile } from '../../../transport/tools/gallery_release_files.mjs';
 import { assertIdentity, sha256 as digest } from './verification/assertions.mjs';
 
 const address = ({ sha256, name }) => `/assets/${sha256}/${name}`;
@@ -91,48 +94,32 @@ async function checkWorker(project, origin, expected, candidate) {
   assert.equal((await request('/assets/index.json')).status, 200);
   if (!candidate) {
     assert.equal((await request(address(candidateFile))).status, 404);
+    const old = await worker.fetch(new Request(origin + address(retiredElbow), { method: 'HEAD' }), {
+      BUCKET: { head: async key => {
+        assert.equal(key, packKey(retiredElbow.sha256));
+        return { size: retiredElbow.bytes, customMetadata: { sha256: retiredElbow.sha256 } };
+      } },
+    });
+    assert.equal(old.status, 200);
+    assert.equal(old.headers.get('etag'), '"' + retiredElbow.sha256 + '"');
     return;
   }
 
-  const player = JSON.parse(await readFile(resolve(project, 'src/content/assets/ultrasound-player.json')));
+  const directory = resolve(project, 'release');
+  const packed = JSON.parse(await readFile(join(directory, 'manifest.json')));
+  const { publicIndex, recovery, ...delivery } = packed;
+  assert.deepEqual(delivery, JSON.parse(await readFile(resolve(project, 'src/content/assets/packed-release.json'))));
   const stop = '/ultrasound-player/sweeps/pregnancy-late-presentation/media/section-30.webp';
-  const bound = player[stop];
-  const bytes = await readFile(join(project, 'dist', stop));
-  assertIdentity(bytes, bound);
-  const requestFrame = env => worker.fetch(new Request(origin + stop), env);
-  assert.equal((await requestFrame({})).status, 503);
-  const loaded = await requestFrame({ BUCKET: {
-    head: async key => {
-      assert.equal(key, 'assets/sha256/' + bound.sha256);
-      return { size: bound.bytes, customMetadata: { sha256: bound.sha256 } };
-    }, get: async () => ({ body: bytes }),
-  } });
-  assert.equal(loaded.status, 200);
-  assert.equal(loaded.headers.get('content-type'), 'image/webp');
-  assertIdentity(Buffer.from(await loaded.arrayBuffer()), bound);
-  assert.equal((await request('/ultrasound-player/unknown')).status, 404);
-
   const exams = '/ultrasound-player/worked/tours/';
-  const examIndex = player[exams + 'index.html'];
-  const examBytes = await readFile(join(project, 'dist', exams, 'index.html'));
-  assertIdentity(examBytes, examIndex);
-  const requestExams = env => worker.fetch(new Request(origin + exams), env);
-  assert.equal((await requestExams({})).status, 503);
-  const loadedExams = await requestExams({ BUCKET: {
-    head: async key => {
-      assert.equal(key, 'assets/sha256/' + examIndex.sha256);
-      return { size: examIndex.bytes, customMetadata: { sha256: examIndex.sha256 } };
-    },
-    get: async () => ({ body: examBytes }),
-  } });
-  assert.equal(loadedExams.status, 200);
-  assertIdentity(Buffer.from(await loadedExams.arrayBuffer()), examIndex);
-
   const model = release.resources.find(file => file.url === address(candidateFile));
   const evidence = release.resources.find(file =>
     file.sha256 === '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281');
   const receipt = release.resources.find(file =>
     file.path === 'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json');
+  assert.deepEqual(packed.routes[exams], packed.routes[exams + 'index.html']);
+  assert.ok(memberSlice(packed, packed.routes[stop]).offset > 0);
+  assert.equal((await request('/ultrasound-player/unknown')).status, 404);
+
   const archive = JSON.parse(await readFile(resolve(project, 'src/content/gallery/teaching-inputs/image26-media.json')));
   const localOnly = release.resources.filter(file => file.localOnly);
   const identity = ({ path, sha256, bytes, mediaType }) => [path, sha256, bytes, mediaType];
@@ -145,47 +132,120 @@ async function checkWorker(project, origin, expected, candidate) {
   assert.equal(release.resources.filter(file => file.immutable === false).length, 4);
   const index = await (await request('/assets/index.json')).json();
   assert.equal(index.assets.some(file => file.sha256 === model.sha256), false);
-  const publicModel = index.assets.find(file => file.sha256 === publishedFile.sha256);
-  for (const entry of [model, evidence, receipt, { ...publicModel, url: address(publicModel) }]) {
-    const bytes = await readFile(new URL('../../../' + entry.path, import.meta.url));
-    assertIdentity(bytes, entry);
-    const key = 'assets/sha256/' + entry.sha256;
-    let object;
+  const largest = index.assets.filter(asset => asset.mediaType === 'model/gltf-binary')
+    .sort((a, b) => b.bytes - a.bytes)[0];
+  const primary = index.assets.find(file => file.paths?.length > 1) ?? index.assets[0];
+  const paths = [stop, exams, model.url, evidence.url, receipt.url, address(largest), address(primary)];
+  for (const url of paths) {
+    const entry = packed.routes[url];
+    assert.ok(entry, url);
+    const slice = memberSlice(packed, entry);
+    const key = packKey(slice.sha256);
+    const file = packFile(directory, slice.sha256);
+    const rangeReads = [];
+    let metadata;
     const fake = {
       head: async actual => {
         assert.equal(actual, key);
-        return object?.metadata;
+        return metadata;
       },
-      get: async (actual, options) => {
+      get: async (actual, { range }) => {
         assert.equal(actual, key);
-        const range = options?.range;
-        return object && { body: range ? bytes.subarray(range.offset, range.offset + range.length) : bytes };
+        if (!metadata) return null;
+        assert.ok(range.offset >= slice.offset && range.offset + range.length <= slice.offset + entry.bytes);
+        rangeReads.push(range);
+        const handle = await open(file);
+        return { ...metadata, range, body: Readable.toWeb(handle.createReadStream({
+          start: range.offset, end: range.offset + range.length - 1,
+        })) };
       },
       put: () => assert.fail('Read-only Worker probe attempted a write'),
     };
-    function read(method = 'GET', headers) {
-      return worker.fetch(new Request(origin + entry.url, { method, headers }), { BUCKET: fake });
+    function read(method = 'GET', headers, path = url) {
+      return worker.fetch(new Request(origin + path, { method, headers }), { BUCKET: fake });
     }
     assert.equal((await read()).status, 503);
     assert.equal((await read('HEAD')).status, 503);
-    object = { metadata: { size: bytes.length, customMetadata: { sha256: 'wrong' } } };
+    metadata = { size: slice.bytes, customMetadata: { sha256: 'wrong' } };
     assert.equal((await read()).status, 503);
-    object.metadata.customMetadata.sha256 = entry.sha256;
+    metadata.customMetadata.sha256 = slice.sha256;
+    metadata.size += 1;
+    assert.equal((await read()).status, 503);
+    metadata.size -= 1;
     const response = await read();
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('content-type'), entry.mediaType);
-    assertIdentity(Buffer.from(await response.arrayBuffer()), entry);
+    assert.equal(response.headers.get('access-control-allow-origin'), '*');
+    assert.equal(response.headers.get('cache-control'), entry.immutable === false
+      ? 'no-store' : 'public, max-age=31536000, immutable');
+    if (entry.sandbox) assert.equal(response.headers.get('content-security-policy'), "default-src 'none'; sandbox");
+    const body = Buffer.from(await response.arrayBuffer());
+    assertIdentity(body, entry);
+    assert.deepEqual(rangeReads.at(-1), { offset: slice.offset, length: entry.bytes });
     const head = await read('HEAD');
     assert.equal(head.status, 200);
     assert.equal(head.headers.get('content-length'), String(entry.bytes));
     assert.equal(await head.text(), '');
-    const partial = await read('GET', { Range: 'bytes=0-15' });
-    assert.equal(partial.status, 206);
-    assert.equal(partial.headers.get('content-range'), 'bytes 0-15/' + entry.bytes);
-    assert.deepEqual(Buffer.from(await partial.arrayBuffer()), bytes.subarray(0, 16));
+    assert.equal((await read('OPTIONS')).status, 204);
+    assert.equal((await read('GET', { 'If-None-Match': '"' + entry.sha256 + '"' })).status, 304);
+    for (const offset of [0, entry.bytes - 1]) {
+      const partial = await read('GET', { Range: 'bytes=' + offset + '-' + offset });
+      assert.equal(partial.status, 206);
+      assert.equal(partial.headers.get('content-range'), 'bytes ' + offset + '-' + offset + '/' + entry.bytes);
+      assert.deepEqual(rangeReads.at(-1), { offset: slice.offset + offset, length: 1 });
+      assert.deepEqual(Buffer.from(await partial.arrayBuffer()), body.subarray(offset, offset + 1));
+    }
     assert.equal((await read('GET', { Range: 'bytes=' + entry.bytes + '-' })).status, 416);
-    assert.equal((await request(entry.url, 'PUT')).status, entry === model || entry === evidence || entry === receipt ? 405 : 403);
+    assert.equal((await request(url, 'PUT')).status, entry.indexed ? 403 : 405);
+    const query = await read('HEAD', {}, url + '?fixture=1');
+    assert.equal(query.status, url.startsWith('/ultrasound-player/') ? 200 : 400);
+    if (entry.indexed) assert.deepEqual(slice, { sha256: entry.sha256, bytes: entry.bytes, offset: 0 });
   }
+
+  const runtimeManifest = await import(pathToFileURL(resolve(project, 'src/content/assets/packed-release.json')),
+    { with: { type: 'json' } });
+  const frameSlice = runtimeManifest.default.members[packed.routes[stop].sha256];
+  const originalOffset = frameSlice.offset;
+  let reads = 0;
+  try {
+    frameSlice.offset = packed.packs[frameSlice.pack].bytes;
+    const response = await worker.fetch(new Request(origin + stop), {
+      BUCKET: { get: async () => { reads += 1; } },
+    });
+    assert.equal(response.status, 503);
+    assert.equal(reads, 0, 'An out-of-bounds slice reached object storage');
+  } finally {
+    frameSlice.offset = originalOffset;
+  }
+
+  const raw = await readFile(packFile(directory, primary.sha256));
+  const token = 'generated-worker-fixture';
+  const tokenEnv = { ASSET_UPLOAD_TOKEN_SHA256: digest(token),
+    ASSET_UPLOAD_TOKEN_EXPIRES_AT: '2999-01-01T00:00:00Z' };
+  let object;
+  const writable = {
+    head: async key => {
+      assert.equal(key, packKey(primary.sha256));
+      return object;
+    },
+    put: async (key, stream, options) => {
+      assert.equal(key, packKey(primary.sha256));
+      assert.deepEqual(options.onlyIf, { etagDoesNotMatch: '*' });
+      assert.equal(options.sha256, primary.sha256);
+      assertIdentity(Buffer.from(await new Response(stream).arrayBuffer()), primary);
+      object = { size: raw.length, customMetadata: options.customMetadata };
+      return object;
+    },
+  };
+  const write = path => worker.fetch(new Request(origin + path, { method: 'PUT',
+    headers: { 'x-asset-upload-token': token, 'content-length': String(raw.length) },
+    body: raw, duplex: 'half',
+  }), { BUCKET: writable, ...tokenEnv });
+  assert.equal((await write(address(primary))).status, 200);
+  assert.equal((await (await write(address(primary))).json()).reused, true);
+  object.size += 1;
+  assert.equal((await write(address(primary))).status, 409);
+  assert.equal((await write(model.url)).status, 405);
 
   assert.equal((await request(address(retiredElbow))).status, 404);
   assert.equal((await request('/review-evidence/' + evidence.sha256 + '/unselected.webp')).status, 404);

@@ -234,6 +234,10 @@ def prepare_discovery(repo, viewer, public, route_index):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(verify_bytes(repo_file(viewer, name).read_bytes(), item))
     native = {exp.sha256: exp for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
+    mesh_uses = {}
+    for tour in tours:
+        for digest in tour['meshSha256'].values():
+            mesh_uses.setdefault(digest, set()).add(tour['id'])
     used_meshes = set()
     for tour in tours:
         slug = tour['id']
@@ -280,8 +284,19 @@ def prepare_discovery(repo, viewer, public, route_index):
     routes = {}
     for file in sorted(p for p in public.rglob('*') if p.is_file()):
         url = '/ultrasound-player/' + file.relative_to(public).as_posix()
-        routes[url] = dict(**identity(file), mediaType=types[file.suffix], name=file.name,
-                           immutable=file.parent == public / 'geometry', inline=True)
+        geometry = file.parent == public / 'geometry'
+        row = dict(**identity(file), mediaType=types[file.suffix], name=file.name,
+                   immutable=geometry, inline=True)
+        if geometry:
+            owners = mesh_uses[file.stem]
+            row['packOwner'] = ('independent' if file.stem in native else
+                                f'player/sweeps/{next(iter(owners))}' if len(owners) == 1
+                                else 'player/shared-geometry')
+        elif file.parent == public / 'scenes':
+            row['packOwner'] = 'player/shared-geometry'
+        elif file == public / 'sweep.js':
+            row['packOwner'] = 'player/sweeps/gallbladder'
+        routes[url] = row
     route_index.write_bytes(encoded(routes))
 
 

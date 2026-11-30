@@ -69,7 +69,7 @@ export async function checkUltrasound({ browser, base, capture, builtApp }) {
 export async function checkWorkedExams({ browser, base, capture, builtApp }) {
   const prefix = '/ultrasound-player/worked/';
   const visits = JSON.parse(await readFile(path.join(builtApp, 'src/content/gallery/teaching-inputs/ultrasound-worked.json')));
-  const routes = JSON.parse(await readFile(path.join(builtApp, 'src/content/assets/ultrasound-player.json')));
+  const { routes } = JSON.parse(await readFile(path.join(builtApp, 'release/manifest.json')));
   const page = await browser.newPage({ viewport: { width: 1250, height: 900 } });
   const external = [];
   const errors = [];

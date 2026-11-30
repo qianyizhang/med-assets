@@ -65,6 +65,7 @@ async function fixtureCheckout(t, prefix) {
   }
   const script = path.join(fixtureSite, 'tools/preview_gallery.mjs');
   await cp(path.join(site, 'tools/preview_gallery.mjs'), script);
+  await cp(path.join(site, 'tools/gallery_payloads.mjs'), path.join(fixtureSite, 'tools/gallery_payloads.mjs'));
   await mkdir(path.join(checkout, 'dist'));
   await writeFile(path.join(checkout, 'dist/index.html'), 'fixture');
   return { checkout, script };

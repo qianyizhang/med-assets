@@ -19,7 +19,7 @@ The Gallery also opens the three bilingual pathway diagrams and the interactive 
 
 Open **Use Cases → Ultrasound Anatomy** and choose a named view. The candidate includes all 28 standalone sweeps and the original fixed gallbladder exercise. A sweep links to each native export in its 3D scene. From **Asset Library**, search for an anatomical model, exact export path or SHA-256, then follow its sweep links. The HRA breast family links to its adapted ultrasound exports. The stage-specific pregnancy entries identify their modeled subject and their source revisions.
 
-The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the offline player. Serve the built `dist/ultrasound-player/` alongside the Gallery entry. The [discovery work item](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and holds.
+The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the source playback inputs. Run the [packed preview](#restore-and-build-locally) for the Gallery or [export the portable player](#recover-a-release-or-export-the-player) for a static HTTP server. The [discovery work item](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and holds.
 
 Open **Worked exams** in the same collection to browse the 32 visits by exam family. Each tour has named chapters and links to the worked findings and report. The [worked-exam package](../../experiments/ultrasound-sweep/gallery-worked/README.md) adds playback under `/ultrasound-player/worked/` to the same digest-bound Worker manifest. The local candidate serves both players with the study server stopped. Restricted acquired comparisons appear as citations.
 
@@ -80,7 +80,7 @@ the release that passed Chrome readback for the index, Balanced GLB and framewor
 Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. For the candidate, restore the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs) from R2 Object Library. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
-python3.12 sites/anatomy-gallery/tools/bootstrap.py --selection candidate \
+uv run python sites/anatomy-gallery/tools/bootstrap.py --selection candidate \
   --backup "$SURVEY_BACKUP_ZIP" --output sites/anatomy-gallery/.local/gallery-candidate
 node sites/anatomy-gallery/tools/preview_gallery.mjs sites/anatomy-gallery/.local/gallery-candidate 8858
 ```
@@ -92,12 +92,34 @@ Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm p
 - **Generated WebPs** · [Display bindings](../../sources/display-derivatives.json) select Pillow 11.3.0 with libwebp 1.5.0 or Pillow 12.2.0 with libwebp 1.6.0. Bootstrap verifies the hydrated PNGs and any cached WebPs, and fills missing display bytes before validating campaign evidence. The lossless WebP settings preserve exact RGBA.
 - **Published rehearsal** · Use `--selection published --source /path/to/site-checkout` and a fresh `--output`. The selected checkout must contain the exact commit in [the live publication record](snapshot-reference.json). Bootstrap verifies the seed-derived snapshot before building the rehearsal.
 
-Assembly writes the Library and study API read models and the release’s resource
-manifest into the built project. Preview uses the selected project’s read handler
-and verifies exact local payload bytes. The generated candidate Worker uses the
-same read rules with R2. The public asset index owns upload admission. See
-[Library selections](../../docs/gallery/asset-library.md#making-a-release-selection)
+The candidate build writes the manifest and pack files below `release/`. The
+generated Worker uses route, member and pack tables generated from that manifest under
+`src/content/assets/`.
+The preview verifies the local packs, then streams member slices using the same
+route resolver as the Worker. The public asset index still owns upload
+admission. The frozen v10 rehearsal reads its own recorded resources.
+
+See [Library selections](../../docs/gallery/asset-library.md#making-a-release-selection)
 and the [route and API contract](../../docs/gallery/routes-and-api.md).
+
+### Recover a release or export the player
+
+Use the SHA-256 in the release receipt. The transport command verifies the
+complete manifest and every member slice. A restore can resume in the same
+directory after interruption. Add `--from /path/to/verified-release` to restore
+from an existing local copy. Without it the command reads R2 Object Library.
+
+```sh
+node transport/tools/gallery_release.mjs restore "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
+node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
+node transport/tools/gallery_release.mjs export "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --output "$PORTABLE"
+python3.12 -m http.server 8859 --bind 127.0.0.1 --directory "$PORTABLE"
+```
+
+Open `http://127.0.0.1:8859/ultrasound-player/` for the standalone player or
+`http://127.0.0.1:8859/ultrasound-player/worked/tours/` for the worked tours. The
+export includes the shared runtime, credits and licenses. When preview logs a
+missing or corrupt pack, run its restore command and retry the same route.
 
 The [Library package declarations](app/src/content/gallery/library-packages.json)
 record the Survey source revision and date for the catalogued families. Media
@@ -128,10 +150,13 @@ After restoring a film, select **Retry video** in the running preview. The previ
 ### FDI31 comparison download
 
 The interface-locked research GLB is an exact Gallery download. To make it
-available in the loopback preview, follow the [comparison recovery command](../../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification).
-The candidate builds offline from its recorded metadata. Preview reads this
-optional verified payload from `.local/recovery/delivery/`. The maintained
-Balanced GLB still comes from the hydrated checkout.
+available in a source build, follow the [comparison recovery command](../../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification).
+Packed assembly requires exact bytes for every public route, including this
+delivery-only GLB and retained indexed members. Place verified recovery copies
+at `.local/recovery/delivery/<sha256>` if the original sources are absent. The
+builder checks every copy against the current declaration. A failed build lists
+unresolved digests. Restore the packed release to preview it without rebuilding
+those source inputs.
 
 ### Archived Dental Review media
 
@@ -175,6 +200,7 @@ for the file. The planner writes only its proposal to standard output.
 
 | Goal | Acceptance |
 | --- | --- |
+| Stage packed payloads | Generate the manifest-pinned [transfer and backup inventories](../../transport/README.md#gallery-release-recovery). Probe for existing objects and reconcile conflicts before authorized writes. |
 | Package custom Worker | Authorized Data/Sites publication from the generated project. Use `--source` without `--separate-data`. npm builds the client. Source packaging compiles the Worker. |
 | Preserve live identity | Reconcile newer remote source. Retain Site/artifact IDs, public audience, owner environment, stored edits, DB/BUCKET and publishing ancestry. Append checked source and exact packaged output through the Sites helper. |
 | Verify publication | Check the deployed revision and affected live flow. Apply [transport upload acceptance](../../transport/README.md#upload-acceptance) to uploaded assets. Update `snapshot-reference.json` with deployed identities. [Temporary upload closeout](../../transport/README.md#add-or-reverify-r2-copies). |
@@ -208,6 +234,7 @@ python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v
 node sites/anatomy-gallery/.local/gallery-candidate/scripts/verify-protected-runtime.mjs
 node --test sites/anatomy-gallery/app/tests/r2-assets.test.mjs
 node --test sites/anatomy-gallery/app/tests/fdi31-download.test.mjs
+node --test sites/anatomy-gallery/tools/pack_gallery.test.mjs
 node --test sites/anatomy-gallery/tools/preview_gallery.test.mjs
 node sites/anatomy-gallery/tools/verify_gallery.mjs --authoring
 node sites/anatomy-gallery/tools/verify_gallery.mjs

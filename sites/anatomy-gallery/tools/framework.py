@@ -181,15 +181,15 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
                 prepare_ultrasound_progress(site.parents[1], gallery / 'ultrasound-progress')
             inputs = viewer_inputs or site / '.local/recovery/viewer-inputs'
             prepare_gallery(site, inputs, gallery, offline=offline)
+            player = None
             if (gallery / 'UltrasoundDiscovery.jsx').is_file():
                 from ultrasound_discovery import prepare_discovery
-
-                prepare_discovery(site.parents[1], inputs, staged / 'public/ultrasound-player',
-                                  gallery.parent / 'assets/ultrasound-player.json')
                 from ultrasound_worked import prepare_worked
 
-                prepare_worked(site.parents[1], staged / 'public/ultrasound-player',
-                               gallery.parent / 'assets/ultrasound-player.json',
+                player = Path(temporary) / 'ultrasound-player'
+                routes = gallery.parent / 'assets/ultrasound-player.json'
+                prepare_discovery(site.parents[1], inputs, player, routes)
+                prepare_worked(site.parents[1], player, routes,
                                gallery / 'teaching-inputs/ultrasound-worked.json')
             # The protected Worker at the pinned framework revision still imports this filename.
             index = gallery.parent / 'assets/delivery-index.json'
@@ -200,6 +200,13 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
         (staged / 'src/data.json').write_bytes(raw)
         if gallery.is_dir():
             compile_library(site, staged, 'candidate', offline=offline)
+            packer = site / 'tools/pack_gallery.mjs'
+            if (gallery.parent / 'shared/r2-assets.js').is_file():
+                subprocess.run(['node', str(packer), str(staged), *([str(player)] if player else [])],
+                               check=True)
+                # Sites source collection honors Git ignores. Only the Worker manifest is source.
+                with (staged / '.gitignore').open('a', encoding='utf-8') as ignores:
+                    ignores.write('\n/release/\n')
         # rename refuses an existing nonempty project; no source/history is replaced.
         if output.exists() or output.is_symlink():
             raise ValueError('Output was created meanwhile; refusing to replace it.')

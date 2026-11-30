@@ -93,6 +93,9 @@ def bootstrap(site, output, *, selection, source=None, seed_input=None,
         subprocess.run(['npm', 'run', 'build'], cwd=project, check=True)
         if not (project / 'dist/index.html').is_file():
             raise ValueError('Gallery build did not produce dist/index.html.')
+        if selection == 'candidate':
+            subprocess.run(['node', str(site / 'tools/pack_gallery.mjs'), str(project), '--finish'],
+                           check=True)
         if present(output):
             raise ValueError('Output was created meanwhile; refusing to replace it.')
         project.rename(output)

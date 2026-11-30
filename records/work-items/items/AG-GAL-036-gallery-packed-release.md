@@ -14,7 +14,7 @@ depends_on: none
 
 # AG-GAL-036 · Build the Gallery release once for playback and recovery
 
-**Handoff · 2026-11-30.** The design is accepted and local implementation is underway. Release qualification is pending. Site R2 writes, Object Library writes, promotion and deletion remain on hold pending their respective authorization.
+**Handoff · 2026-11-30.** The packed candidate builds and plays locally. Destination reconciliation and independent Object Library readback remain open. Site R2 writes, Object Library writes, promotion and deletion remain on hold pending their respective authorization.
 
 **Outcome.** Ship the existing URLs, models, frames, worked exams, evidence and teaching receipts from one immutable pack format. Local preview and the deployed Worker use the same route resolver. A portable player folder is available on request. The complete release can be restored and played offline.
 
@@ -57,4 +57,23 @@ depends_on: none
 
 **Promotion.** Under authorization, transfer the missing packs and verify a fresh restore of the exact manifest and packs from the independent Object Library before promotion. Publish the qualified custom Worker using the [existing Site procedure](../../../sites/anatomy-gallery/README.md#publish). Verify live playback, a member range, a large model, a retained v10 address and owner state. Record deployment and saved version. Preserve rollback objects and review cleanup separately under [retention](../../../docs/WORKFLOW.md#retention).
 
-**Documentation at cutover.** Update the [Gallery README](../../../sites/anatomy-gallery/README.md) and [standalone discovery README](../../../experiments/ultrasound-sweep/gallery-discovery/README.md), which currently direct users to keep the loose player tree. Update the [worked package README](../../../experiments/ultrasound-sweep/gallery-worked/README.md) and [transport guide](../../../transport/README.md) with the implemented preview, explicit restore, portable export and backup commands. Keep the frozen v10 rehearsal instructions available for rollback.
+**Operator guides.** The [Gallery README](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player), [standalone source package](../../../experiments/ultrasound-sweep/gallery-discovery/README.md), [worked-exam source package](../../../experiments/ultrasound-sweep/gallery-worked/README.md) and [transport guide](../../../transport/README.md#gallery-release-recovery) describe packed preview, source replay, restore, portable export and staging. The Gallery README retains the frozen v10 rehearsal.
+
+## Local candidate receipt
+
+Two fresh offline bootstraps from the hydrated checkout, verified playback ZIPs and hash-checked delivery cache produced manifest SHA-256 `481c97c99e99a4dc49a55214997017afac085702475eee169e04eef8cad170d4`. The tested implementation was built on work-item revision `5eeba9c`. The release bundle, verified inventories, Sites package and local test evidence are under `.artifacts/ag-gal-036/`. Review that scratch bundle after 30 days. Retain the selected release and its evidence while destination qualification is open.
+
+| Measurement | Local result |
+| --- | --- |
+| Routes and media | 9,754 routes, including 6 local-only routes. 6,369 public members, 1,503,974,906 bytes. |
+| Site pack inventory | 1,622 packs, 1,503,974,906 bytes. The largest is a 42,497,262-byte singleton. Sites manages the hosted HTML and snapshot separately. |
+| Independent backup inventory | 1,624 objects, 1,531,596,771 bytes including the exact manifest and offline HTML. A clean local restore verified the inventory and replayed without the built project. |
+| Generated client output | 534,137,270 bytes loose and 23,298,869 bytes packed. The client and public output contain no loose player tree. |
+| Packaged Worker | The same Sites source packager and deterministic Python gzip level 9 yielded 566,982 bytes for the loose Worker and 1,046,131 for the packed Worker, an increase of 479,149 bytes. The packed module is 4,723,931 bytes uncompressed, SHA-256 `93477cf148a910bf0fa275240c8cf6e0bf686720c83b8106f2f81ee7b050bb75`. |
+| One frame edit | A controlled edit to pregnancy late-presentation section 30 changed one 1,409,182-byte pack. The oversized sweep fixture kept later frame windows unchanged when the first overflowed. |
+| One model edit | A fixture vertex edit to the 7,401,468-byte first bronchial fork GLB changed one 7,401,504-byte singleton. The other 555 geometry routes retained their slices. A separate sub-8 MiB fixture verified that a public read route and player alias of the same export reuse its singleton across revisions. |
+| Browser latency | Apple Silicon, Chrome 158 and five interleaved runs per build with a fresh context, disabled browser cache and warm local file cache. First decoded frame medians were 79 ms loose and 71 ms packed, with ranges of 60–97 ms and 53–100 ms. The 8.2 MB heart rendered in 156 ms and 157 ms at the median, with ranges of 147–182 ms and 147–188 ms. Both builds sent the exact 15,726-byte scan frame. Local variation overlaps. |
+
+The generated Workers and two-origin browser rehearsals passed against the packed candidate and frozen v10. The packaged Worker passed bookmark replay and the exact FDI31 download. The restored release and separate static export passed sweep scrubbing and a worked chapter/report with off-origin requests denied and the study server stopped. The restored release also rendered the heart. An unchanged pack reused verification. A same-length edit outside a warmed range returned 503, and explicit restore returned the original slice with 206 in the same process. Removal, restore and interrupted restore retry passed. The full Gallery browser suite passed, including all 32 worked exams and 410 chapter links. The repository offline, AssetKit and protected runtime gates passed.
+
+The local staging fixture accepted every required Site pack key with a freshly generated allowlist. It verified exact bytes for a sweep pack and rejected conflicting metadata and unlisted keys. Live missing counts and bytes for Site R2 and Object Library still require destination probes. The matching packaged snapshot is `41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d`, identical to the v10 pin. The packaged hosted HTML is `7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d`. The manifest pins the framework, framework backup, source seed and offline HTML. The frozen rollback source is `ae6c41ffe395e7f4cb9bf21eb7aec52e081d39f9` at saved version 10. Confirm the actual rollback target and owner state before any promotion.

@@ -2,7 +2,7 @@
 
 Anatomy Gallery uses the existing Site and serves one HTML application. A page link identifies where a visitor was working. An asset URL identifies exact bytes. An API response supplies data. Preserve these three contracts independently when adding a collection or migrating a host.
 
-Assembly selects the candidate or the last approved public release. The Library, study API and read routes use that build’s selections at every origin. The candidate Worker and loopback preview use the same handler for models, evidence and byte-pinned receipts. The published rehearsal reproduces the recorded v10 source and its delivery declarations. [Build and preview](../../sites/anatomy-gallery/README.md#restore-and-build-locally)
+Assembly selects the candidate or the last approved public release. The Library, study API and read routes use that build’s selections at every origin. The candidate Worker and loopback preview use the same pack resolver for player assets, models, evidence and byte-pinned receipts. The published rehearsal reproduces the recorded v10 source and its delivery declarations. [Build and preview](../../sites/anatomy-gallery/README.md#restore-and-build-locally)
 
 Both selections serve the exact tracheal cutaway GLB. In v10 One Breath opens its storyboard. The candidate adds interactive tracheal Stage presets and retains the storyboard. A v10 visitor can still use the adrenal Stage.
 
@@ -85,9 +85,9 @@ Keep page and file mappings independently restorable. After a failed handoff, re
 
 The protected framework owns snapshot, presentation and deployment endpoints. The Survey seed supplies the dated Planning and Archive data. The [read-only local preview](../../sites/anatomy-gallery/tools/preview_gallery.mjs) supplies verified local bytes to the selected build’s read handler. Restored Image 2.6 films use optional local storage. Static dental reviews use the admitted Gallery witnesses. The public index declares which digest and filename pairs are eligible for owner upload.
 
-The candidate read handler serves the [static heart r02 GLB](../../heart/exterior-presentation-r02/README.md) through R2 or the preview’s local adapter. Missing storage, a Git LFS pointer or mismatched bytes return 503. The route is outside the public asset index and becomes usable in the running preview as soon as the exact local payload is restored.
+The candidate read handler serves the [static heart r02 GLB](../../heart/exterior-presentation-r02/README.md) from its exact pack. A range is relative to the requested member. Missing packs and identity mismatches return 503. Run the [release restore](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to recover exact bytes in a running preview.
 
-The local `#/compare/teaching-refinements?asset=<control-sha256>` route opens the evidence for the selected starting file. The stomach and gallbladder Stage presets preserve the selected source or section group. The cardiac wall preset also preserves its normalized cycle phase. The [recovery instructions](../../reviews/teaching-assessments/refinement-economy/README.md#serve-recovered-candidates-locally) describe how candidate downloads become available from the loopback preview.
+The local `#/compare/teaching-refinements?asset=<control-sha256>` route opens the evidence for the selected starting file. The stomach and gallbladder Stage presets preserve the selected source or section group. The cardiac wall preset also preserves its normalized cycle phase. Use the [refinement replay](../../reviews/teaching-assessments/refinement-economy/README.md#serve-recovered-candidates-locally) to recover source exports before building. For a running packed preview, restore the release's verified pack.
 
 ## Sharing and authorship
 
