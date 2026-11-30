@@ -1,7 +1,8 @@
 # Anatomy Gallery
 
 [Public Site](https://med-assets-model-survey.landy123007.chatgpt.site/) ·
-[Public asset index](https://med-assets-model-survey.landy123007.chatgpt.site/assets/index.json)
+[Public asset index](https://med-assets-model-survey.landy123007.chatgpt.site/assets/index.json) ·
+[Changelog](changelog.md) ([Site endpoint](https://med-assets-model-survey.landy123007.chatgpt.site/changelog.md))
 
 - **Model Survey archive** · The dated catalogue records 62 asset families, 31 products and 141 GLB paths at `e63006dca598031d58bdf66485fed24a24194558`. 92 preview rows use 153 image pairs. Asset directories and review records own current status. Fetus is recipe-only, the FDI31/46 pilot preview is FDI31, and neutral renders remain unreviewed.
 
@@ -9,7 +10,7 @@ Use the [Gallery authoring guide](../../docs/gallery/README.md#author-a-gallery-
 
 ## Gallery entry points
 
-The candidate opens on the Anatomy Gallery landing page. Asset Library opens its searchable list, and Use Cases leads to the teaching collections, Lessons and Experiments & Archive. The recorded v10 entry opens directly on Asset Library. Its list, tree and cards share metadata, filters and rating-aware sort. Body Systems opens an eleven-system teaching collection under Use Cases. The s1233 adrenal study runs through Use Cases, Compare and 3D Stage. The separate BodyParts3D review opens in Compare and returns to the selected family. Head & Neck uses retained salivary views in Use Cases and Compare and links the two exact r02 exports in Library. Airway Review opens the nasal, tracheal and bronchial studies. Its local first-fork teaching stop opens r15 and links the original r13 comparison. Old family bookmarks and the planning survey remain available. See the [canonical routes and API](../../docs/gallery/routes-and-api.md). The [public release record](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) identifies the live Gallery and its rollback point.
+The candidate opens on the Anatomy Gallery landing page. Asset Library opens its searchable list, and Use Cases leads to the teaching collections, Lessons and Experiments & Archive. The recorded v10 entry opens directly on Asset Library. Its list, tree and cards share metadata, filters and rating-aware sort. Body Systems opens an eleven-system teaching collection under Use Cases. The s1233 adrenal study runs through Use Cases, Compare and 3D Stage. The separate BodyParts3D review opens in Compare and returns to the selected family. Head & Neck uses retained salivary views in Use Cases and Compare and links the two exact r02 exports in Library. Airway Review opens the nasal, tracheal and bronchial studies. Its local first-fork teaching stop opens r15 and links the original r13 comparison. Old family bookmarks and the planning survey remain available. See the [canonical routes and API](../../docs/gallery/routes-and-api.md). The [publication record](snapshot-reference.json) identifies the live Gallery and its rollback point.
 
 Use Cases also opens the bilingual oral-spaces cutaways and four regional locators. The local preview serves their owner-held WebPs and retained PNG fallback through the asset index. Each regional stop links the exact source GLB, and the oral lesson links the original vectors. See [Head & Neck](../../docs/gallery/use-cases/head-and-neck.md) and [Regional locators](../../docs/gallery/use-cases/regional-locators.md).
 
@@ -51,7 +52,7 @@ From **Use Cases → Airway Review → Trace the first bronchial fork**, select 
 | `app/.openai/hosting.json` | Existing Site identity and DB/BUCKET bindings. |
 | `framework.lock.json` | Pinned external framework and frozen ZIP URL/size/hash. |
 | `viewer.lock.json` | Official Three.js r180 module and MIT license URLs, sizes and SHA-256 values. |
-| `snapshot-reference.json` | `surveySeedPublication` pins the frozen Survey inputs and v7 recovery. `livePublication` binds the current Gallery release, HTML, snapshot and API response. `frozenV10Publication` preserves the v10 rehearsal and rollback pins. |
+| `snapshot-reference.json` | `surveySeedPublication` pins the frozen Survey inputs and v7 recovery. `livePublication` binds the current Gallery release, HTML, snapshot and API response. `previousPackedPublication` pins v14 and its pack archive. `frozenV10Publication` preserves the v10 rehearsal and rollback pins. |
 | `tools/` | Survey reproduction, local preview and framework assembly. |
 | [Transport tools](../../transport/tools/) | Seed and collection restore, delivery manifest preparation, fetch and upload. |
 | `.local/publication/` | Ignored publishing Git checkout; retain its remote ancestry. |

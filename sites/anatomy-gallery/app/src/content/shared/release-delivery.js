@@ -13,8 +13,18 @@ export function createGalleryDelivery(publicIndex, ownerCanEdit, release, player
   const serveAsset = createAssetDelivery(publicIndex, ownerCanEdit, readPublic);
   const resources = packed ? new Map(Object.entries(packed.routes))
     : new Map(release.resources.map(resource => [resource.url, resource]));
+  const changelog = typeof release.changelog === 'string' ? new TextEncoder().encode(release.changelog) : null;
   return (request, env) => {
     const url = new URL(request.url);
+    if (url.pathname === '/changelog.md' && changelog) {
+      const metadata = { ...headers, allow: 'GET, HEAD' };
+      if (!['GET', 'HEAD'].includes(request.method)) {
+        return Response.json({ error: 'Read only.' }, { status: 405, headers: metadata });
+      }
+      return new Response(request.method === 'HEAD' ? null : changelog, { headers: {
+        ...metadata, 'content-type': 'text/markdown; charset=utf-8', 'content-length': String(changelog.byteLength),
+      } });
+    }
     if (url.pathname === '/rubric' || url.pathname === '/api/gallery/v1/studies') {
       if (!['GET', 'HEAD'].includes(request.method)) {
         return Response.json({ error: 'Read only.' }, { status: 405, headers });

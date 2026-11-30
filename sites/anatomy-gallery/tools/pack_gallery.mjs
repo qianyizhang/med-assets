@@ -174,7 +174,7 @@ export async function sealRelease(directory, { publicIndex, release, playerFiles
   }
   if (unresolved.length) throw Error('Unresolved public Gallery members:\n' + unresolved.join('\n'));
   const manifest = { version: 1, recovery, studies: release.studies, publicIndex,
-    routes: ordered(routes), members: ordered(members), packs: ordered(packs) };
+    routes: ordered(routes), members: ordered(members), packs: ordered(packs), changelog: release.changelog };
   checkManifest(manifest);
   return manifest;
 }

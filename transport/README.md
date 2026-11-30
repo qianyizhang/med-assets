@@ -102,6 +102,29 @@ tar -xf "$BACKUP_ARCHIVE" -C "$VERIFIED_BACKUP"
 node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
 ```
 
+Gallery v15 reuses the v14 pack archive. In the
+[publication record](../sites/anatomy-gallery/snapshot-reference.json), use
+`previousPackedPublication.backupArchive` and verify the extracted release
+against `previousPackedPublication.manifestSha256` first. From the repository
+root, add the changelog to the extracted manifest. Use the changelog from the
+v15 release and set `RELEASE_SHA256` to `livePublication.manifestSha256`.
+
+```sh
+node --input-type=module - "$VERIFIED_BACKUP/manifest.json" "$RELEASE_SHA256" <<'JS'
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+const [path, expected] = process.argv.slice(2);
+const manifest = JSON.parse(await readFile(path, 'utf8'));
+manifest.changelog = await readFile('sites/anatomy-gallery/changelog.md', 'utf8');
+const restored = JSON.stringify(manifest) + '\n';
+if (createHash('sha256').update(restored).digest('hex') !== expected) {
+  throw new Error('Restored manifest differs from the v15 release pin.');
+}
+await writeFile(path, restored);
+JS
+node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
+```
+
 Preview the verified release directly or use `restore --from` to install missing
 or damaged packs atomically. [Run the loopback preview](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player).
 

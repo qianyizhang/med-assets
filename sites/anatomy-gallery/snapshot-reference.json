@@ -43,6 +43,39 @@
     "sourceSeedBytes": 520272
   },
   "livePublication": {
+    "version": 15,
+    "publicationCommit": "c1b988f6cf01d6ca9bc7d0bf3868f09e9292c205",
+    "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_a281906dfdb48191b1788e81d55fb0f4",
+    "deploymentId": "appgdep_6b0d6ddadd74819180f6d9442472104e",
+    "environmentRevision": 12,
+    "publishedAt": "2026-11-30T12:36:48.545318+00:00",
+    "archiveSha256": "ad1bfba1e45a0bc00003bbb84399467e3a1b52aed6e8330d25f7c48a48c54562",
+    "accessMode": "public",
+    "workerSha256": "489077f0c244e8193ea1b1f7ccdbb5a49fbee50b7e387fb06dc2ac26d85aa415",
+    "manifestSha256": "7f7ed10cc307223b854964f2ab591f38c0dbe6c14a13745132055407ad2c1ad4",
+    "changelogSha256": "73f774c974c8081cc2ed3ac6842cf01e84a8ae270b98b67cc1f92c15f6b87204",
+    "html": {
+      "key": "data-app/html/7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d",
+      "sha256": "7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d",
+      "bytes": 23298956
+    },
+    "snapshot": {
+      "key": "data-app/snapshot/41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "sha256": "41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "bytes": 409860
+    },
+    "snapshotResponse": {
+      "sha256": "89525017f3873260cbb24a04ce8177c60b63b39cbd8586f36521d283fc1a9984",
+      "bytes": 409860,
+      "queryCount": 4,
+      "rowCount": 238
+    },
+    "studiesResponseSha256": "6e0475430539f34e21636699dcdd6926e8ce3fbcf36e4af668c63488f30b62e3",
+    "presentationRevision": 0,
+    "recoveryBase": "previousPackedPublication",
+    "rollbackVersion": "previousPackedPublication"
+  },
+  "previousPackedPublication": {
     "version": 14,
     "publicationCommit": "012879a4675dc34de55d3406385301a253f63e90",
     "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_6f043a0f42588191be1d0c0e39032cba",

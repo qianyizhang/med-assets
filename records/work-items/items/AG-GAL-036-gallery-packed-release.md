@@ -14,7 +14,7 @@ depends_on: none
 
 # AG-GAL-036 · Build the Gallery release once for playback and recovery
 
-**Delivery · 2026-11-30.** The packed release is live as public Gallery v14. The independent Object Library restore passed and frozen v10 remains the rollback. Existing recovery objects and source playback archives remain retained.
+**Delivery · 2026-11-30.** The packed release went live as public Gallery v14. The independent Object Library restore passed and frozen v10 remains the v14 rollback. Existing recovery objects and source playback archives remain retained.
 
 **Outcome.** Ship the existing URLs, models, frames, worked exams, evidence and teaching receipts from one immutable pack format. Local preview and the deployed Worker use the same route resolver. A portable player folder is available on request. The complete release can be restored and played offline.
 
@@ -80,12 +80,12 @@ The local staging fixture accepted every required Site pack key with a freshly g
 
 ## Production receipt
 
-[Gallery v14](https://med-assets-model-survey.landy123007.chatgpt.site/) serves the exact packed Worker qualified in `e13e866`. The [publication record](../../../sites/anatomy-gallery/snapshot-reference.json) holds the Sites commit, saved version, deployment, source and Worker hashes, owner environment revision, backup locator, and frozen v10 rollback. The public audience, recorded snapshot, and owner presentation revision passed readback. The temporary v13 bridge served v10 while staging and its former token receives 404 on v14.
+Gallery v14 served the exact packed Worker qualified in `e13e866`. The [publication record](../../../sites/anatomy-gallery/snapshot-reference.json) holds the v14 Sites commit, saved version, deployment, source and Worker hashes, owner environment revision, backup locator, and frozen v10 rollback under `previousPackedPublication`. The public audience, recorded snapshot, and owner presentation revision passed readback. The temporary v13 bridge served v10 while staging and its former token received 404 on v14.
 
 | Destination | Reconciliation and acceptance |
 | --- | --- |
 | Gallery Site R2 | Reused 1,423 packs and the hosted snapshot. Uploaded the 199 missing packs (374,547,137 bytes) and one hosted HTML object (23,298,956 bytes). Exact readback passed for every uploaded object and the final metadata probe found all 1,624 required objects. |
-| Independent Object Library | The release namespace was empty. One multipart archive carries the exact manifest and pack files, including offline HTML. Its returned key, 1,532,852,224-byte length and SHA-256 are in `livePublication.backupArchive`. The upload resumed within the same session. The independent archive download matched its pin, the manifest and every pack verified, and the restored loopback served the exact frame, range and worked page. |
+| Independent Object Library | The release namespace was empty. One multipart archive carries the exact manifest and pack files, including offline HTML. Its returned key, 1,532,852,224-byte length and SHA-256 are in `previousPackedPublication.backupArchive`. The upload resumed within the same session. The independent archive download matched its pin, the manifest and every pack verified, and the restored loopback served the exact frame, range and worked page. |
 | Live visitor and owner checks | Browser sweep and worked-exam playback passed, along with the local-only dental transcript fallback and heart structure selection. Live HTTP checks passed for the qualified client module, study API, snapshot, presentation state, exact frame, member-relative 206 response, large model range, cardiac receipt identity and a retained v10 model URL. |
 
 Use the recorded Object Library locator and the [archive recovery procedure](../../../transport/README.md#gallery-release-recovery) for a fresh offline restore. Keep provider receipts and integrity metadata for clean uploads. Use independent readback after an interrupted transfer or for a named recovery qualification.

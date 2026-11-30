@@ -99,3 +99,20 @@ test('packed aliases share a single member and an out-of-bounds slice fails befo
   const deny = () => assert.fail('Invalid member slice reached storage');
   assert.equal((await handle(request(readOnly), { BUCKET: { get: deny, head: deny } })).status, 503);
 });
+
+test('the release changelog serves exact Markdown without storage and rejects writes', async () => {
+  const changelog = '# Gallery changelog\n\n## v15 · Changelog\n';
+  const handle = createGalleryDelivery({ assets: [] }, () => false, { resources: [], changelog });
+  const ask = (method, path = '/changelog.md') => handle(new Request('https://fixture.test' + path, { method }), {});
+  const get = await ask('GET');
+  assert.equal(get.status, 200);
+  assert.equal(get.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  assert.equal(await get.text(), changelog);
+  const head = await ask('HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get('content-length'), String(Buffer.byteLength(changelog)));
+  assert.equal(await head.text(), '');
+  assert.equal((await ask('PUT')).status, 405);
+  const frozen = createGalleryDelivery({ assets: [] }, () => false, { resources: [] });
+  assert.equal(await frozen(new Request('https://fixture.test/changelog.md'), {}), null);
+});

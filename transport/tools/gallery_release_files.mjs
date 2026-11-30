@@ -23,6 +23,9 @@ export function routeParts(route) {
 
 export function checkManifest(manifest) {
   if (manifest.version !== 1) throw Error('Unsupported Gallery release manifest version.');
+  if (manifest.changelog !== undefined && (typeof manifest.changelog !== 'string' || !manifest.changelog.trim())) {
+    throw Error('Invalid Gallery changelog.');
+  }
   const indexed = assetsByRoute(manifest.publicIndex);
   const used = new Set();
   for (const [url, asset] of Object.entries(manifest.routes)) {

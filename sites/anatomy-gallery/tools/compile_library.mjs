@@ -99,8 +99,9 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
   const planning = (candidate ? libraryRows(undefined, { localPreview: false }) : libraryRows(frozenSurvey))
     .map(({ id, label, path }) => ({ id, label, path }));
   await writeFile(join(gallery, 'selected-library.json'), JSON.stringify({ candidate, ...selected, planning }));
+  const changelog = candidate ? await readFile(new URL('../changelog.md', import.meta.url), 'utf8') : undefined;
   await writeFile(join(gallery, '../assets/gallery-release.json'),
-    JSON.stringify({ selection, studies: studyCatalog, previewSnapshotSha256, resources }));
+    JSON.stringify({ selection, studies: studyCatalog, previewSnapshotSha256, resources, changelog }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

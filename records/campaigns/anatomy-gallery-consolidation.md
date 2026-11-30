@@ -22,7 +22,7 @@ The [glossary](../../GLOSSARY.md#gallery-and-surfaces) owns names. The [gallery 
 
 The agreed Gallery migration rollout is complete. The [collection ledger](../work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the destinations and accepted exceptions. Keep the verified UFF inspector bridge and the [static placements for deferred specialist journeys](../work-items/items/AG-GAL-016-integrate-retained-teaching.md#specialist-stills). Revisit the historical FDI31 r03, spinal raster and adipose searches when new sources appear.
 
-[Gallery v14](https://med-assets-model-survey.landy123007.chatgpt.site/) is live. The [v14 production receipt](../work-items/items/AG-GAL-036-gallery-packed-release.md#production-receipt) covers packed delivery, live playback, the independent backup restore and frozen v10 rollback.
+[Gallery v15](https://med-assets-model-survey.landy123007.chatgpt.site/) serves the [release changelog](https://med-assets-model-survey.landy123007.chatgpt.site/changelog.md) and reuses the v14 media packs. The [v14 production receipt](../work-items/items/AG-GAL-036-gallery-packed-release.md#production-receipt) covers packed delivery, live playback, the independent backup restore and frozen v10 rollback.
 
 The [November 22 release record](../work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) covers Gallery v10, [Head & Neck v2](https://anatomy-head-neck-review.landy123007.chatgpt.site/) and [Airway v8](https://anatomy-airway-review.landy123007.chatgpt.site/), including their exact-file checks and separate rollback points. The legacy hosts continue to serve their consumed original files.
 
