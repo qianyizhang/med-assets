@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "maxBytes": 15728640,
+  "disallowedExtensions": [
+    ".zip"
+  ],
+  "exemptZipPaths": {
+    "experiments/ultrasound-sweep/cardiac/reference/bse-table1.zip": "Noncommercial BSE reference replay archive; barred from public R2 Object Library."
+  },
+  "exemptLargePaths": {
+    "body/anatomy-workshop-r1/Anatomy_Workshop.blend": {
+      "maxBytes": 17571351,
+      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+    },
+    "body/breathing/Breathing_Assembly.blend": {
+      "maxBytes": 42497262,
+      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+    },
+    "heart/Cardiac_Atlas/Cardiac_Atlas.blend": {
+      "maxBytes": 42381432,
+      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+    },
+    "heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend": {
+      "maxBytes": 42393708,
+      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+    },
+    "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb": {
+      "maxBytes": 37499672,
+      "reason": "Legacy heavy HRA export; supersession audit candidate in AG-GAL-034 Slice 34B."
+    },
+    "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb": {
+      "maxBytes": 32567624,
+      "reason": "Active teaching-economy HRA breast export."
+    },
+    "models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb": {
+      "maxBytes": 20434544,
+      "reason": "Active UFF dental display export pinned by dental verification suite."
+    },
+    "models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb": {
+      "maxBytes": 23253972,
+      "reason": "Active HRA lung export."
+    },
+    "models/muscle/exports/teaching-economy-r02/muscle_z_native_frame.glb": {
+      "maxBytes": 22558848,
+      "reason": "Active teaching-economy muscle export."
+    },
+    "models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb": {
+      "maxBytes": 30517312,
+      "reason": "Legacy Z-Anatomy muscle export; supersession audit candidate in AG-GAL-034 Slice 34B."
+    },
+    "reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb": {
+      "maxBytes": 26524356,
+      "reason": "Historical FDI31 review witness; cold-archive candidate in AG-GAL-034 Slice 34B."
+    }
+  }
+}

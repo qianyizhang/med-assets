@@ -1,6 +1,6 @@
 # s1233 liver dome pretrial · 2026-11-28
 
-**Keep `anatomy:s1233:liver-window@r01:liver` for the lobe-identification task.** Compared with r01, the candidate has fewer visible terraces along the superior dome. Forty-two previously nondegenerate triangles have a negative dot product between their baseline and candidate normals. A separate calculation on the serialized vertices found 42 reversals and zero new collapses among the failed faces. This fails the [predeclared acceptance criteria](decision-before-candidate.md). The existing lesson pin and its 3/3/4/4 review still apply. [Campaign specification](../../../../docs/ULTRASOUND_REFINEMENT_SPEC.md)
+**Keep `anatomy:s1233:liver-window@r01:liver` for the lobe-identification task.** Compared with r01, the candidate has fewer visible terraces along the superior dome. Forty-two previously nondegenerate triangles have a negative dot product between their baseline and candidate normals. A separate calculation on the serialized vertices found 42 reversals and zero new collapses among the failed faces. This fails the [predeclared acceptance criteria](decision-before-candidate.md). The existing lesson pin and its 3/3/4/4 review still apply. [Campaign specification](../../../../docs/ultrasound/refinement-spec.md)
 
 ## Matched witnesses
 

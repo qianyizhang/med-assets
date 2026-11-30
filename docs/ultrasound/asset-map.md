@@ -1,6 +1,6 @@
 # Ultrasound Anatomy asset map
 
-This is the canonical inventory of Ultrasound Anatomy asset types, their owners, and remaining campaign work. See [Ultrasound refinement specification](ULTRASOUND_REFINEMENT_SPEC.md) for campaign gates and [AG-GAL-032](../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) for Gallery Discovery.
+This is the canonical inventory of Ultrasound Anatomy asset types, their owners, and remaining campaign work. See [Ultrasound refinement specification](refinement-spec.md) for campaign gates and [AG-GAL-032](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) for Gallery Discovery.
 
 ## Coverage after the Wave 4 independent review
 
@@ -21,7 +21,7 @@ This is the canonical inventory of Ultrasound Anatomy asset types, their owners,
 | **3. Project-authored modeled stages** | Deterministic multi-port meshes for gestational stages where no stage-calibrated patient CT/atlas exists (`7`, `12`, `20`, `32` weeks). | `models/pregnancy_{early,first,mid,late}_ultrasound/` + field recipes in `experiments/ultrasound-sweep/{build_early_pregnancy,pregnancy_anatomy,gestational_anatomy}.py` | **AssetKit** (`authored-sweep` frame + replayable recipes + scoped companion reviews). |
 | **4. Clinical pathology & internal anatomy** | Replayable Blender/Python teaching geometry based on governed normal CT and HRA exports. The worked tours disclose the authored anatomy and the limits of the comparison. | Dedicated multi-part packages under `models/` + scoped `cases/*/consumer.json` companion bindings | **AssetKit** (`sourceIds` pinning the governed normal base + independent 4-axis review). |
 | **5. Worked-case analytic exercises & acquisition states** | Live JS analytic raycasters (`tissue(...)` ellipsoids/tubes), Doppler gates, M-mode, calipers, limited-window retries, and clinical reports across 32 visits (410 chapters). | `experiments/ultrasound-sweep/cases/{organs,vascular,pregnancy,echo}/` (`cases.json`, `playable-*.js`, `consumer.json`) | **Recipe-governed** (verified by `verify_cases.py`, `verify-case-geometry.mjs`, `verify-case-tours.mjs`, and family review hashes in `development/asset-reviews/`). |
-| **6. Acquired comparisons and Gallery playback packs** | Licensed media, 28 frozen sweep archives, and a worked-exam layer with two digest-bound archives. | [Standalone packs](../experiments/ultrasound-sweep/gallery-discovery/README.md) and [worked-exam packs](../experiments/ultrasound-sweep/gallery-worked/README.md). | **Gallery delivery and retention** through `ultrasound_discovery.py`, `ultrasound_worked.py` and the Gallery Worker manifest. |
+| **6. Acquired comparisons and Gallery playback packs** | Licensed media, 28 frozen sweep archives, and a worked-exam layer with two digest-bound archives. | [Standalone packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md). | **Gallery delivery and retention** through `ultrasound_discovery.py`, `ultrasound_worked.py` and the Gallery Worker manifest. |
 
 ## Coverage map across the 10 exam families
 
@@ -43,7 +43,7 @@ Seven added pathology companions bring six more chapters into governed coverage.
 - **Carotids, cervical nodes and organ subdivisions.** Left carotid, external carotid (ECA) and vertebral artery (VA) chapter-specific detail, registered cervical node levels and normal organ subparts still need suitable sources and reviewed placements.
 - **Acquisition-only teaching.** The bowel-gas shadow and repeat window, simple cyst and omphalocele remain in the worked acquisitions. Their acoustic appearance or finding has no qualified standalone 3D counterpart here.
 
-The [independent follow-up](../records/campaigns/ultrasound-refinement/wave-4-review/README.md), [Wave 4A receipt](../records/campaigns/ultrasound-refinement/wave-4a/README.md) and [Wave 4B receipt](../records/campaigns/ultrasound-refinement/wave-4b/README.md) list the exact packages and chapter bindings. The worked cases supply acquisition, Doppler and measurement evidence.
+The [independent follow-up](../../records/campaigns/ultrasound-refinement/wave-4-review/README.md), [Wave 4A receipt](../../records/campaigns/ultrasound-refinement/wave-4a/README.md) and [Wave 4B receipt](../../records/campaigns/ultrasound-refinement/wave-4b/README.md) list the exact packages and chapter bindings. The worked cases supply acquisition, Doppler and measurement evidence.
 
 ## Key readers & verification entry points
 

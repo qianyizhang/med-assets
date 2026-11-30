@@ -210,6 +210,38 @@ def validate_transport_manifests(root, pointers):
     return len(manifests)
 
 
+def validate_lfs_policy(root, pointers):
+    policy = read_json(root / 'transport/lfs-policy.json')
+    require(policy.get('schemaVersion') == 1, 'Unsupported LFS policy schemaVersion')
+    max_bytes = policy.get('maxBytes')
+    require(type(max_bytes) is int and max_bytes > 0, 'LFS policy maxBytes must be a positive integer')
+    bad_exts = {ext.lower() for ext in policy.get('disallowedExtensions', ())}
+    require(bad_exts and all(ext.startswith('.') for ext in bad_exts),
+            'LFS policy disallowedExtensions must list dotted extensions')
+    exempt_zips = policy.get('exemptZipPaths', {})
+    exempt_large = policy.get('exemptLargePaths', {})
+    require(isinstance(exempt_zips, dict) and isinstance(exempt_large, dict),
+            'LFS policy exemptions must be JSON objects')
+    for name, (_oid, size) in sorted(pointers.items()):
+        ext = Path(name).suffix.lower()
+        if ext in bad_exts:
+            reason = exempt_zips.get(name)
+            require(isinstance(reason, str) and reason.strip(),
+                    f'Disallowed LFS archive ({ext}) without transport/lfs-policy.json exemption: {name}')
+        if size >= max_bytes:
+            row = exempt_large.get(name)
+            require(isinstance(row, dict) and isinstance(row.get('reason'), str) and row['reason'].strip()
+                    and type(row.get('maxBytes')) is int and size <= row['maxBytes'],
+                    f'LFS payload >= {max_bytes} bytes without valid transport/lfs-policy.json exemption: {name} ({size} bytes)')
+    for name in sorted(exempt_zips):
+        require(name in pointers and Path(name).suffix.lower() in bad_exts,
+                f'Stale exemptZipPaths entry in transport/lfs-policy.json: {name}')
+    for name in sorted(exempt_large):
+        require(name in pointers and pointers[name][1] >= max_bytes,
+                f'Stale exemptLargePaths entry in transport/lfs-policy.json: {name}')
+    return len(exempt_zips), len(exempt_large)
+
+
 def foundation_records(root):
     return selected_files(root, *FOUNDATION_PATTERNS)
 
@@ -233,6 +265,7 @@ def offline(root):
     suites = selected_files(root, 'tests/test_*.py', 'tests/review_records/test_*.py')
     require(suites, 'No offline test suites found; full checkout required')
     pointers = index_pointers(root)
+    validate_lfs_policy(root, pointers)
     imported, updates = current_import_checks(root, pointers)
     count = sum(run_suite(path) for path in suites)
     gallery_suites = run_gallery_suites(root)

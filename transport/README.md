@@ -20,7 +20,7 @@
 2. **Size and cold-master cap** · Files `>= 10 MB` (especially `.blend` masters, raw scan volumes and dense source-candidate `.glb` files) require either an active consumer pin in AssetKit/Gallery or archival in [collection-archives.json](collection-archives.json) instead of live LFS.
 3. **Campaign-closeout stills** · Review `.webp` witnesses may live on a working branch during an active wave. At wave closeout, keep only compact `.json`/`.md` receipts and Gallery-displayed stills in live LFS, and bundle bulk per-frame or legacy witness screenshots into a pinned R2 collection archive.
 4. **Supersession** · When a lighter or refined export replaces a heavy one (`> 5 MB`), check readers with `uv run python tools/verify.py retained <path>` and move unconsumed superseded payloads out of live LFS into a cold collection archive in the same closeout slice.
-5. **Automated guardrail** · [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) adds an offline verifier check rejecting new `*.zip` LFS entries and unexempted LFS files `>= 15 MB`.
+5. **Automated guardrail** · `tools/verify.py offline` enforces [transport/lfs-policy.json](lfs-policy.json), rejecting unexempted `*.zip` LFS entries, unexempted LFS files `>= 15 MiB`, size growth beyond exempted bounds and stale exemptions. Use `uv run python tools/cleanup_local.py` for read-only local scratch audits.
 
 ## Public R2 downloads
 

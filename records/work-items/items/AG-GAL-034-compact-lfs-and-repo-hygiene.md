@@ -2,10 +2,10 @@
 description: Compact cold Git LFS payloads into R2 Object Library, add LFS/hygiene guardrails, perform bounded code/doc layout polish, and reclaim local scratch after AG-GAL-033 lands on main.
 scope: storage governance and repository hygiene
 status: stable
-last_update: 2026-11-29
+last_update: 2026-11-30
 document_class: work_record
 work_id: AG-GAL-034
-work_status: ready
+work_status: wip
 work_kind: build
 added: 2026-11-29
 tags: repository, transport, gallery
@@ -14,40 +14,37 @@ depends_on: AG-GAL-033
 
 # AG-GAL-034 — Compact cold Git LFS, add hygiene guardrails, and polish code/doc layout
 
-**Owner** · Repository maintainer, after [AG-GAL-033](AG-GAL-033-reconcile-asset-governance-branch.md) merges to `main`.
+**Owner** · Repository maintainer, after [AG-GAL-033](AG-GAL-033-reconcile-asset-governance-branch.md) merged to `main` (`99f68a79`, PR #263).
 
-Even after `AG-GAL-033` evicts the ~154 MB of derived ultrasound playback ZIPs, `HEAD` Git LFS still carries ~2,030 files (~1.1 GB) driven by two distinct sources: ~1,100 small (`< 200 KB`) historical/legacy review stills (4.7% of bytes, ~70% of object count) and a small set of cold heavy masters (`.blend` files, closed `reviews/*` media, and superseded `> 10 MB` model GLBs). Meanwhile, Python library code is split across `lib/med_assets/` and `src/assetkit/`, ultrasound docs sit loose at `docs/` root, and local `.artifacts/` holds ~36 GB of historical scratch.
+Even after `AG-GAL-033` evicted the 30 derived ultrasound playback ZIPs (~154 MiB), `HEAD` Git LFS still carries 2,049 files (~1.12 GB) driven by two distinct sources: ~1,100 small (`< 200 KB`) historical/legacy review stills and a small set of cold heavy masters (`.blend` files, closed `reviews/*` media, and superseded `> 10 MB` model GLBs). Meanwhile, local `.artifacts/` holds ~36 GB of historical scratch.
 
 This item executes the post-merge [Model A · Lean Hybrid storage policy](../../../transport/README.md#storage-policy), enforces the [Git LFS lifecycle governance rules](../../../transport/README.md#git-lfs-lifecycle-governance), and applies bounded non-breaking layout polish without rewriting published `main` history or moving load-bearing asset trees.
 
-## Scope
+## Slice 34A · Completed on `main` (2026-11-30)
 
-### 1. Cold Git LFS compaction → R2 Object Library (`transport/collection-archives.json`)
-Package, upload with verified SHA-256 readback (`r2-object-backup`), prove fresh `restore_collection.py` recovery, and retire from live `HEAD` LFS (preserving published `main` commit history):
+- **Automated LFS guardrails:** Added [transport/lfs-policy.json](../../../transport/lfs-policy.json) enforced by `tools/verify.py offline` (plus negative tests in `tests/test_lfs_governance.py`), rejecting new `*.zip` LFS entries, unexempted LFS files `>= 15 MiB`, size growth beyond exempted bounds, and stale exemptions.
+- **Read-only local hygiene utility:** Added `tools/cleanup_local.py` (dry-run only; tested in `tests/test_cleanup_local.py`) reporting `.artifacts/` age/size, `sites/anatomy-gallery/.local/` builds, and optional `git lfs prune --dry-run --verify-remote`.
+- **Bounded doc layout polish:** Grouped ultrasound campaign docs into [docs/ultrasound/asset-map.md](../../../docs/ultrasound/asset-map.md) and [docs/ultrasound/refinement-spec.md](../../../docs/ultrasound/refinement-spec.md) and updated all links.
+- **Path-stability decision (`lib/med_assets/`):** Retained `lib/med_assets/` at its existing path because `experiments/ultrasound-sweep/gallery-worked/receipt.json`, `models/nuchal_translucency_ultrasound/asset.record.json`, `tools/verify_recipe_dependencies.py`, and 35+ scripts pin `lib/med_assets/` directly; moving it would violate path stability for purely cosmetic benefit.
 
-- **Closed historical `reviews/*` media** (~400–450 files / ~200 MB) → `historical-reviews-2026` archive (retain compact `.md`/`.json` ledgers and stills actively rendered by Gallery in live checkout).
-- **Cold `.blend` masters** (7 files / 167 MB, including the 40 MB `body/breathing` and `heart/Cardiac_Atlas*` masters) → `atlas-blend-sources` archive.
-- **Legacy ultrasound stills** (`experiments/ultrasound-sweep/development/asset-reviews/{pregnancy,vascular,organs,originals}`, `research/`, `carotid-survey/` — ~516 files / ~21 MB) → `ultrasound-legacy-reviews` archive.
-- **Unconsumed superseded heavy `models/` exports (`> 10 MB`)** verified with `uv run python tools/verify.py retained <path>` (for example superseded `source-candidate-*` / raw `z-anatomy` GLBs replaced by adopted `teaching-economy-*` exports) → `superseded-model-revisions` archive.
+## Scope Remaining (Slice 34B & Slice 34C)
 
-Target `HEAD` LFS footprint after compaction: **~550–750 objects / ~450–550 MB** (down ~65% in count and ~60% in bytes).
+### Slice 34B · Cold Git LFS compaction → R2 Object Library (`transport/collection-archives.json`)
+Verify public-access rights and `uv run python tools/verify.py retained <path>` for every candidate, package into Object Library chunks (`<= 32 MiB` per archive), upload with verified SHA-256 readback (`r2-object-backup`), prove fresh `restore_collection.py` recovery, remove retired exemptions from `transport/lfs-policy.json`, and retire from live `HEAD` LFS (preserving published `main` commit history):
 
-### 2. Automated LFS & local hygiene guardrails
-- Add a check in `tools/verify.py offline` that fails if a change adds new `*.zip` entries to Git LFS or adds unexempted LFS files `>= 15 MB` outside an explicit allowlist.
-- Add a dry-run local hygiene script (`tools/cleanup_local.py --dry-run`) reporting `.artifacts/` directories older than 14/30 days, superseded `sites/anatomy-gallery/.local/` builds, and `git lfs prune --dry-run` candidates.
+- **Closed historical `reviews/*` media** (~400–450 files / ~200 MB) → `historical-reviews-2026-*` archives (retain compact `.md`/`.json` ledgers and stills actively rendered by Gallery in live checkout).
+- **Cold `.blend` masters** (7 files / 167 MB, including the four `>= 15 MiB` atlas masters) → `atlas-blend-sources-*` archives (verify each master's license allows public Object Library storage first).
+- **Legacy ultrasound stills** (`experiments/ultrasound-sweep/development/asset-reviews/{pregnancy,vascular,organs,originals}`, `research/`, `carotid-survey/` — ~516 files / ~21 MB) → `ultrasound-legacy-reviews` archive (keep any still directly loaded by Gallery or tests).
+- **Unconsumed superseded heavy `models/` exports (`> 10 MB`)** verified with `tools/verify.py retained` → `superseded-model-revisions-*` archives.
 
-### 3. Bounded code & documentation layout polish (no asset-tree moves)
-- Consolidate `lib/med_assets/` → `src/med_assets/` and remove top-level `lib/` (update `pyproject.toml`, `ruff`, `ty`, and `.pre-commit-config.yaml`; keep Python import name `med_assets` unchanged).
-- Group active ultrasound docs (`ULTRASOUND_ASSET_MAP.md`, `ULTRASOUND_REFINEMENT_SPEC.md`) under `docs/ultrasound/`, matching `docs/gallery/` and `docs/dental-atlas/`, and update all internal links.
-- *(Optional, only when refreshing ultrasound delivery receipts)* Organize the ~70 loose root scripts in `experiments/ultrasound-sweep/` into `builders/`, `tracks/`, and `verifiers/`.
-- Explicitly **keep** `body/`, `heart/`, flat `models/<package>/`, `reviews/`, and `experiments/ultrasound-sweep/` at their established paths (see [AG-ATL-001](AG-ATL-001-rehome-imported-atlases.md)).
+Target `HEAD` LFS footprint after Slice 34B: **~550–750 objects / ~450–550 MB**.
 
-### 4. Local disk cleanup (deferred to last)
-- Run after remote verification and merge: audit and prune obsolete `.artifacts/` staging trees (~36 GB) and superseded `sites/anatomy-gallery/.local/` builds (~550+ MB), then run `git lfs prune --verify-remote` (~222 MB local LFS cache) and record space reclaimed.
+### Slice 34C · Local disk cleanup (deferred to last)
+- Run after remote verification and merge: audit and prune obsolete `.artifacts/` staging trees (~36 GB) and superseded `sites/anatomy-gallery/.local/` builds (~550+ MB) using `tools/cleanup_local.py`, then run `git lfs prune --verify-remote` (~222 MB local LFS cache) and record space reclaimed.
 
 ## Acceptance
-1. Every newly created R2 Object Library archive in `transport/collection-archives.json` passes full-byte readback and fresh-directory restore via `transport/tools/restore_collection.py`.
-2. Every retired LFS path passes `uv run python tools/verify.py retained <path>` and leaves no broken Gallery, AssetKit, or test readers.
-3. `tools/verify.py offline` enforces the new `*.zip` and `>= 15 MB` LFS guardrails (verified with negative unit tests).
-4. `src/med_assets` consolidation and `docs/ultrasound/` links pass `uv run python tests/test_study_navigation.py`, `uv run ruff check src/`, `uv run ty check src/`, `uv run pytest src/assetkit/tests -q`, `uv run python tools/verify.py offline`, and `uv run python tools/verify.py payload-integrity`.
-5. Local cleanup runs last only after remote recovery is confirmed, preserving active receipts and recovery bundles.
+1. [x] `tools/verify.py offline` enforces `transport/lfs-policy.json` (`*.zip`, `>= 15 MiB`, and stale-exemption checks) with negative unit tests, `tools/cleanup_local.py` passes unit tests, and `docs/ultrasound/` links pass offline verification.
+2. [ ] Every newly created R2 Object Library archive in `transport/collection-archives.json` is cleared for public access, passes full-byte readback, and restores cleanly into a fresh directory via `transport/tools/restore_collection.py`.
+3. [ ] Every retired LFS path passes `uv run python tools/verify.py retained <path>`, removes its stale `transport/lfs-policy.json` exemption if present, and leaves no broken Gallery, AssetKit, or test readers.
+4. [ ] All repository gates (`uv run pytest src/assetkit/tests -q`, `uv run assetkit validate`, `uv run assetkit review check`, `uv run python tools/verify.py offline`, `uv run python tools/verify.py payload-integrity`) pass after Slice 34B.
+5. [ ] Local cleanup (Slice 34C) runs last only after remote recovery is confirmed, preserving active receipts and recovery bundles.
