@@ -210,7 +210,7 @@ Choose **Rebuilds and missing parts** under **Availability** to see the remainin
 
 For available geometry, **Unrated** means no current assessment covers that part and teaching task. Opening another use of the same shape can reveal a review for a different task. Only a retained assessment with an explicit matching binding supplies the score.
 
-A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../../guides/asset-quality.md). The ultrasound workbench uses **Qualified** for **4/4 on each axis**. Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
+A **qualification review** names one learner task and binds its evidence to the part and geometry revision. Use the [canonical four-axis rubric](../../guides/asset-quality.md). The [Wave 5 qualification rule](../../ultrasound/refinement-spec.md#qualification-and-acceptance) requires at least 3 on every axis. The current workbench and Gallery ultrasound progress cards still show the Wave 4 threshold. Retain unrated and below-target results so the coverage is visible. An inventory entry, a fitted exterior, or a qualified part for a different task carries no qualification for the current acquisition.
 
 In the standalone study, Development opens on the sweep collection so a reviewer can spot an outlier before opening an individual frame. See [batch replay and verification](../../../experiments/ultrasound-sweep/README.md#review-a-renderer-change).
 

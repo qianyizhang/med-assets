@@ -1,16 +1,58 @@
 # Ultrasound Anatomy asset map
 
-This is the canonical inventory of Ultrasound Anatomy asset types, their owners, and remaining campaign work. See [Ultrasound refinement specification](refinement-spec.md) for campaign gates and [AG-GAL-032](../../records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) for Gallery Discovery.
+Use this map to find the expected owner for a rendered structure and the evidence for its current binding. The [refinement specification](refinement-spec.md) defines acquisition and rating requirements. The [Wave 5 plan](wave-5-plan.md) owns migration and exit criteria.
 
-## Coverage after the Wave 4 independent review
+## Wave 5 survey baseline
 
-| Dimension | Current state | Scope & ceiling |
+| Surface | Survey scope | Primary anatomy and source coverage |
 | --- | --- | --- |
-| Standalone sweeps | **28 / 28 native** (`14` CT + `14` modeled/atlas-adapted) | Complete. Legacy unpinned sweep projection in `src/assetkit/delivery.py` is retired. |
-| Gallery playback | **28 sweeps · 73 keyframes · 74 ultrasound Library exports (28 owners) · 32 worked visits** | Standalone sweeps and worked exams run offline from the local Gallery build. |
-| Worked chapters (410 across 32 visits) | **59 / 410** natively bound through scoped companions and exemplars | Structural and pathological orientation covers all ten exam families. Acquisition, Doppler, caliper, and limited-window tasks remain recipe-governed. |
-| Acquired clinical comparisons | Licensed media and source-only citations | The standalone and worked players carry their permitted media and credit. Noncommercial comparisons remain citation-only. |
-| Remaining scope | Clinical qualification and acquisition-specific gaps | Individual chapters retain gaps for tasks outside the named 3D reviews. |
+| Standalone sweeps | 28 sweeps, 220 3D slots | 72 slots explicitly pinned to AssetKit. The remaining 148 contain 136 gaps and 12 proposed procedural exceptions. Three unpinned liver slots already match a registered export by digest. |
+| Worked exams | 32 visits, 410 chapters | 178 chapters load an exact part through an existing sweep pin in the primary scene. These are pregnancy placenta or cord parts. Every chapter retains a primary anatomy gap. 59 chapters have a separate pinned companion. |
+| Standalone cardiac | 17 selectable views | The procedural heart and separately fitted torso supply geometry without AssetKit bindings. Credit for a reviewed static leaflet companion stays with that use. |
+| Bilateral carotid duplex | 18 stations | The station and source declarations identify Z-Anatomy acquisition anatomy, displayed skin and derived stitched lumina. Their inputs lack AssetKit bindings. |
+
+The baseline replays the retained packed Gallery player (`481c97c99e99a4dc49a55214997017afac085702475eee169e04eef8cad170d4`) against repository source at `56dcc04`. The [survey receipt](../../records/campaigns/ultrasound-refinement/wave-5-survey.json) records counts, the generated CSV identity and below-target reviews. The standalone cardiac and duplex apps are outside that packed release. Cardiac is enumerated from its current view and geometry code. Duplex coverage comes from the station protocol, extraction manifest and builder. It requires a rebuilt standalone witness before release admission.
+
+The worked census uses the delivered scene models at each saved evidence frame. It records named mesh slots with occurrence counts, chapter-scoped companions and selected source-declared section labels and signal overlays. Shared source context can appear in multiple chapters. The totals count uses of parts. The two composed orientation tours reuse the standalone sweep bindings. Frame-by-frame visibility, all 2D layers, live browser playback and sonographic fidelity need separate evidence.
+
+All 74 active pinned exports have a verified mesh review for at least one task. Among all 163 verified mesh review records, 13 score four 4s, 146 meet the new floor with at least one 3, and four fall below it. One below-target review concerns an active export, pancreas r02. The remaining three concern pancreas r01 and thyroid r03. A task rating stays with its exact review, even when another chapter uses the same mesh. The recorded echo recipe review has separate evidence.
+
+## AssetKit ownership and exceptions
+
+Use AssetKit for every discrete structure, including contextual exteriors, ribs, vessels and lumina, ducts, cysts, nodes and fetal subparts. Look for compatible isolated parts first. Preserve the regional donor and frame wherever same-subject placement matters. Keep adjacent parts separable even when the renderer packages them together. Register each geometry-changing case adaptation with an exact revision, export and part, plus provenance through its revision `sourceIds`. Retain known fit, source and acquisition limits.
+
+| Source region | Starting lineage |
+| --- | --- |
+| Abdomen and aorta | TotalSegmentator `s1233` and its registered subject-specific context |
+| Thyroid and neck orientation | TotalSegmentator `s1127` with its own laterality, contact and source volumes |
+| Bilateral duplex | Z-Anatomy cervical donor and current duplex frame. Reuse across worked carotid after case registration is evidenced. |
+| Breast, axilla, pelvis and adult heart | Established HRA or governed regional atlas donors |
+| Exteriors and skeleton | BodyParts3D where used, with independently registered regional fits |
+| Pregnancy | The authored 7-, 12-, 20- and 32-week lineages and evidenced stage-specific donor parts |
+
+Procedural exceptions cover diffuse layers or interfaces, acoustic effects, signal and measurement overlays, and kinematic deformation. A kinematic exception requires a separately governed static anatomy base. A layer or waveform exception carries its scope and reason in the chapter inventory. A discrete structure with insufficient sources, rating or registration stays a gap. Exceptions approved for a named use can become candidates for a future procedural AssetKit record.
+
+| Relation | Inventory meaning |
+| --- | --- |
+| `canonical` | The primary use resolves to an exact AssetKit export, possibly through an existing sweep pin. |
+| `variant` | The primary use pins a case or pathology variant with recorded donor provenance. |
+| `adapted-downstream` | An exact pin with a downstream operation limited to rigid placement, clipping, styling or composition. |
+| `companion-only` | The exact export appears as a secondary anatomy view. The primary part has its own row. |
+| `exception` | A recorded procedural use in one of the four allowed categories. Baseline classifications are candidates for Wave 5A confirmation. |
+| `unmigrated-gap` | A current structural use lacks a conforming binding. A known donor or matching digest is recorded when available. |
+
+## Inventory replay and checks
+
+Generate the chapter–asset CSV from a verified [portable release export](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player). Its key is surface, visit/sweep/view/station, chapter where applicable, role and named part. Each row includes its description, representation, optional AssetKit reference and review, scores when bound, disposition, exception reason and remediation wave. A row with a recorded review describes the review binding and retains the published score. It does not requalify the reader or live acquisition. The full deterministic CSV is generated under ignored `.artifacts` and its compact receipt is tracked under [retention](../WORKFLOW.md#retention).
+
+```sh
+uv run python experiments/ultrasound-sweep/survey_chapter_assets.py \
+  "$PORTABLE/ultrasound-player" \
+  .artifacts/ultrasound-asset-governance/chapter-asset-inventory.csv \
+  --summary records/campaigns/ultrasound-refinement/wave-5-survey.json --check
+```
+
+Use `--write` and omit `--summary` for a fresh local CSV. To check a fresh receipt before updating the tracked baseline, pass a scratch path to `--summary`. Keep the baseline receipt fixed until a reviewed refresh. The replay rejects missing scenes or chapters, duplicate rows, unresolved pins and mismatched served bytes on surveyed primary pins. It compares anchors from the emitted tour against the chapters from the player code. Wave 5A adds automated coverage for changed source declarations and a release gate that checks all affected render inputs, rejects new undocumented structural gaps and verifies explicit exception scope.
 
 ## Asset classes and where they live
 
@@ -23,9 +65,9 @@ This is the canonical inventory of Ultrasound Anatomy asset types, their owners,
 | **5. Worked-case analytic exercises & acquisition states** | Live JS analytic raycasters (`tissue(...)` ellipsoids/tubes), Doppler gates, M-mode, calipers, limited-window retries, and clinical reports across 32 visits (410 chapters). | `experiments/ultrasound-sweep/cases/{organs,vascular,pregnancy,echo}/` (`cases.json`, `playable-*.js`, `consumer.json`) | **Recipe-governed** (verified by `verify_cases.py`, `verify-case-geometry.mjs`, `verify-case-tours.mjs`, and family review hashes in `development/asset-reviews/`). |
 | **6. Acquired comparisons and Gallery playback packs** | Licensed media, 28 frozen sweep archives, and a worked-exam layer with two digest-bound archives. | [Standalone packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md). | **Gallery delivery and retention** through `ultrasound_discovery.py`, `ultrasound_worked.py` and the Gallery Worker manifest. |
 
-## Coverage map across the 10 exam families
+## Historical Wave 4 coverage across the 10 exam families
 
-| Exam family | Standalone sweeps (all native) | AssetKit coverage through Wave 3B | Recipe-governed (no static mesh needed) | Wave 4 companion coverage and remaining gaps |
+| Exam family | Standalone sweeps with native targets | AssetKit coverage through Wave 3B | Acquisition exercises | Wave 4 companion coverage and remaining gaps |
 | --- | --- | --- | --- | --- |
 | **Abdomen** (`4` cases, `49` ch) | `liver`, `gallbladder`, `pancreas`, `spleen`, `kidney-right`, `kidney-left`, `portal-vein`, `aorta`, `ivc` | All 9 `s1233` organs/vessels native; 9 `abdomen-survey` chapters bound | Doppler/spectral waveforms, caliper exercises, limited-window bowel-gas shadow retry | **Wave 4A and follow-up:** 12 pathology companions covering gallbladder wall, lumen and calculus positions, right renal dilation, bladder filling and emptying, and the hepatic vein–caval junction. |
 | **AAA screening** (`3` cases, `20` ch) | `aortic-screening` | `s1233` aorta screening crop native; `aaa-negative / mid-aorta` bound | Indeterminate bowel-gas views, outer-wall AP caliper mechanics | **Wave 4A:** 2 additional `aaa-positive` chapters with the authored fusiform sac, lumen and mural thrombus. |

@@ -1,0 +1,111 @@
+{
+  "active_export_refs": 74,
+  "active_exports_with_verified_mesh_review": 74,
+  "active_mesh_reviews": {
+    "below-target": 1,
+    "exemplar": 12,
+    "qualified": 143
+  },
+  "below_target_reviews": [
+    {
+      "id": "ultrasound:case:abdomen-survey:abd-pancreas:pancreas",
+      "ref": "anatomy:s1233:pancreas@r02:pancreas",
+      "scores": {
+        "economy": 4,
+        "fidelity": 3,
+        "form": 2,
+        "readability": 3
+      }
+    },
+    {
+      "id": "ultrasound:case:abdomen-survey:abd-pancreas:pancreas",
+      "ref": "anatomy:s1233:pancreas@r01:pancreas",
+      "scores": {
+        "economy": 4,
+        "fidelity": 2,
+        "form": 2,
+        "readability": 3
+      }
+    },
+    {
+      "id": "ultrasound:sweep:thyroid-left:thyroid_gland",
+      "ref": "anatomy:s1127:thyroid@r03:thyroid",
+      "scores": {
+        "economy": 4,
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3
+      }
+    },
+    {
+      "id": "ultrasound:case:thyroid-normal:thyroid-left-long:thyroid_gland",
+      "ref": "anatomy:s1127:thyroid@r03:thyroid",
+      "scores": {
+        "economy": 4,
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3
+      }
+    }
+  ],
+  "by_relation": {
+    "canonical": 250,
+    "companion-only": 117,
+    "exception": 1033,
+    "unmigrated-gap": 7569
+  },
+  "by_surface": {
+    "cardiac": {
+      "exception": 17,
+      "unmigrated-gap": 629
+    },
+    "carotid-duplex": {
+      "exception": 54,
+      "unmigrated-gap": 432
+    },
+    "sweep": {
+      "canonical": 72,
+      "exception": 12,
+      "unmigrated-gap": 136
+    },
+    "worked": {
+      "canonical": 178,
+      "companion-only": 117,
+      "exception": 950,
+      "unmigrated-gap": 6372
+    }
+  },
+  "csv_bytes": 2657991,
+  "csv_sha256": "4c6209ac116d06f46072071311b77c47499fb9a05c5f534daee97daa2d7b08f3",
+  "gap_rows_by_wave": {
+    "5A": 136,
+    "5B": 1953,
+    "5C": 2037,
+    "5D": 1963,
+    "5E": 1480
+  },
+  "mesh_reviews": {
+    "below-target": 4,
+    "exemplar": 13,
+    "qualified": 146
+  },
+  "rated_inventory_rows": {
+    "below-target": 1,
+    "exemplar": 12,
+    "qualified": 143,
+    "recorded": 1
+  },
+  "rows": 8969,
+  "units": {
+    "cardiac": 17,
+    "carotid-duplex": 18,
+    "sweep": 28,
+    "worked": 410
+  },
+  "worked_chapters_fully_pinned": 0,
+  "worked_chapters_with_companion": 59,
+  "worked_chapters_with_exact_primary": 178,
+  "worked_chapters_with_fitted_assetkit_donor": 120,
+  "worked_primary_mesh_rows": 6854,
+  "worked_visits": 32
+}
