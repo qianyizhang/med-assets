@@ -26,7 +26,7 @@ from geometry import (
 )
 
 HERE = Path(__file__).resolve().parent
-VENDOR_FIXTURE = HERE.parents[1] / 'tests/runtime/glb-runtime-fixture.json'
+VENDOR_LOCK = HERE.parents[1] / 'sites/anatomy-gallery/viewer.lock.json'
 VENDOR_PATHS = {'vendor/LICENSE', 'vendor/build/three.core.js', 'vendor/build/three.module.js'}
 
 
@@ -42,9 +42,9 @@ def mesh_bytes(vertices, triangles):
 
 
 def read_vendor(vendor_dir):
-    fixture = json.loads(VENDOR_FIXTURE.read_text())
+    lock = json.loads(VENDOR_LOCK.read_text())
     files = {}
-    for item in fixture['resources']:
+    for item in lock['resources']:
         path = item['path']
         if path not in VENDOR_PATHS:
             continue
@@ -57,7 +57,7 @@ def read_vendor(vendor_dir):
             raise ValueError(f'Three.js dependency identity mismatch: {path}')
         files[path] = raw
     if files.keys() != VENDOR_PATHS:
-        raise ValueError('Incomplete Three.js fixture')
+        raise ValueError('Incomplete Three.js lock')
     return files
 
 

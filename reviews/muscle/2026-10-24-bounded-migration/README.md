@@ -14,4 +14,4 @@ Exact media transfer and independent GitHub LFS SHA/size/header readback passed 
 
 Exact canonical GLB plus 3 selected current WebPs, unchanged. Original PNG identity remains separate from actual WebP identity. Historical records and recipes are explicitly external; no portable rebuild or new gate claim.
 
-Run `python3 tools/verify_source_package.py muscle`. It checks retained source, model and evidence identities without fetching, rendering or validating runtime.
+The [October package checker](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tools/verify_source_package.py) is preserved with the historical replay.

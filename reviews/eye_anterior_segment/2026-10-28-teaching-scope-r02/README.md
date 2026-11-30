@@ -38,6 +38,7 @@ Opaque lens color, translucent cornea, double-sided surfaces and editorial hidin
 With exact existing LFS eye bytes, Python 3.11+, NumPy, Pillow, DejaVu Sans, and Blender 4.3.2:
 
 ```sh
+# Historical replay from Git revision 584542cf
 python3 -m unittest discover -s tests -p test_eye_source_coverage.py
 python3 models/eye_anterior_segment/recipes/verify_source_coverage.py
 python3 models/eye_anterior_segment/recipes/replay.py --output /tmp/eye-replay-NEW

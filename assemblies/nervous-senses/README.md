@@ -42,7 +42,10 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$owner/
 python3.12 "$owner/compare_replay.py" "$owner/nervous-senses.glb" .artifacts/nervous-senses-replay/nervous-senses.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$owner/check.py" -- "$owner/nervous-senses.glb"
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/render_teaching.py -- --glb "$owner/nervous-senses.glb" --views "$owner/views.json" --output .artifacts/nervous-senses-review
-python3.12 tests/review_records/validate_record.py reviews/nervous-senses/record.json
+# The October validator is archived in Git. Use the current verifier for checkout checks.
+uv run python tools/verify.py offline
 ```
 
 [Eight matched pairs, findings and limits](../../reviews/nervous-senses/README.md).
+
+The [October record validator](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/review_records/validate_record.py) remains available with the historical receipts.

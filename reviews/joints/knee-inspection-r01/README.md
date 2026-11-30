@@ -20,10 +20,10 @@ interactively on request, with exterior default unchanged.
 The reviewed v44 change is incorporated in Site v50. The historical applicator,
 v44 candidate copy and application-only tests are retired. Current candidate and
 helper identities are bound in
-[`tests/viewer/source.json`](../../../tests/viewer/source.json). Change the owning
+[`tests/viewer/source.json`](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/viewer/source.json). Change the owning
 Site source, then refresh that bound fixture after review.
 
-Run `python3 tests/viewer/run.py --suite knee` or `python3 tools/verify.py offline`.
+The [historical viewer runner](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/viewer/run.py) contains the original knee suite.
 The helper and actual current candidate composition exercise exact bindings,
 atomic refusal, bilingual disclosure, inspection/reset, lifecycle and context
 cleanup. Each invocation stages source privately. DOM/renderer doubles establish

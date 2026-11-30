@@ -52,24 +52,16 @@ def gallery_files():
 
 
 def viewer_vendor(fetch):
-    fixture = json.loads((SOURCE.parents[1] / "tests/runtime/glb-runtime-fixture.json").read_text())
-    controls_path = SOURCE.parents[1] / "tests/candidate_camera/vendor-binding.json"
-    controls = json.loads(controls_path.read_text())["orbitControls"]
-    orbit = "vendor/examples/jsm/controls/OrbitControls.js"
-    resources = [item for item in fixture["resources"] if item["path"].startswith("vendor/")]
-    resources.append({
-        **controls, "path": orbit,
-        "url": f"https://raw.githubusercontent.com/mrdoob/three.js/{fixture['threeCommit']}/examples/jsm/controls/OrbitControls.js",
-    })
+    lock_root = REPO / "sites/anatomy-gallery"
+    resources = json.loads((lock_root / "viewer.lock.json").read_text())["resources"]
+    pinned_cache = lock_root / ".local/recovery/viewer-inputs"
     cache = GALLERY / "viewer-vendor"
     files = {}
     for resource in resources:
         relative = resource["path"]
         wanted = resource["sha256"]
         cached = cache / relative
-        paths = [cached, REPO / "lessons/one-breath/.local" / relative]
-        if relative == orbit:
-            paths.append(REPO / ".artifacts/verification-consolidation/vendor/OrbitControls.js")
+        paths = [cached, pinned_cache / relative, REPO / "lessons/one-breath/.local" / relative]
         candidate = next((p for p in paths if p.is_file() and digest(p) == wanted), None)
         if candidate is None and fetch:
             with urlopen(resource["url"], timeout=30) as response:

@@ -29,7 +29,10 @@ blender -b -t 1 --factory-startup --disable-autoexec --python-exit-code 1 -P "$o
 shasum -a 256 .artifacts/airway-route-replay/airway-route.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$owner/check.py" -- .artifacts/airway-route-replay/airway-route.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/render_teaching.py -- --glb "$owner/airway-route.glb" --views "$owner/views.json" --output .artifacts/airway-route-views
-python3.12 tests/review_records/validate_record.py reviews/one-breath/airway-r01/record.json
+# The October validator is archived in Git. Use the current verifier for checkout checks.
+uv run python tools/verify.py offline
 ```
 
 After [preparing the lesson](../README.md), run `node lessons/one-breath/airway-r01/check-phases.mjs` to compare all five lung lobes at rest and peak inspiration and check exact geometric recovery. [Evidence and gate results](../../../reviews/one-breath/airway-r01/README.md).
+
+The [October record validator](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/review_records/validate_record.py) remains available with the historical receipts.

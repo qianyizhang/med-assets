@@ -47,6 +47,7 @@ The revision re-exports the loaded baseline master and checks its complete GLB h
 
 From the repository root:
 
+    # Historical replay from Git revision 584542cf
     python3 -m unittest discover -s tests -p 'test_fdi36_surface_fields.py' -v
     python3 tools/verify.py offline
 

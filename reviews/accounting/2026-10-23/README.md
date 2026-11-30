@@ -16,7 +16,8 @@
 
 ```sh
 python3 tools/patch_scene_metadata.py --patch "$approved_patch" "$baseline_glb" "$fresh_output"
-python3 tests/review_records/validate_record.py "$review_record"
+# The October validator is archived in Git. Use the current verifier for checkout checks.
+uv run python tools/verify.py offline
 ```
 
 ### Patches and reviews
@@ -38,3 +39,5 @@ python3 tests/review_records/validate_record.py "$review_record"
 | [spleen](../../../models/spleen/exports/metadata-cleanup-r01/) | [Patch](../../../models/spleen/recipes/metadata/approved-patch.json) | [Review](../../spleen/2026-10-23-metadata-cleanup-r01/record.json) |
 | [stomach](../../../models/stomach/exports/metadata-cleanup-r01/) | [Patch](../../../models/stomach/recipes/metadata/approved-patch.json) | [Review](../../stomach/2026-10-23-metadata-cleanup-r01/record.json) |
 | [trachea](../../../models/trachea/exports/metadata-cleanup-r01/) | [Patch](../../../models/trachea/recipes/metadata/approved-patch.json) | [Review](../../trachea/2026-10-23-metadata-cleanup-r01/record.json) |
+
+The [October record validator](https://github.com/qianyizhang/med-assets/blob/584542cff0c4233b81031587bdd36ea1bd059d14/tests/review_records/validate_record.py) remains available with the historical receipts.

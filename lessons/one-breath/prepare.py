@@ -34,11 +34,11 @@ def stage(asset_root, out, vendor_dir=None):
         raise FileExistsError('Use a new local staging directory')
     manifest = json.loads((ROOT / 'assets.json').read_text())
     sources = [(item, model_bytes(item, asset_root)) for item in manifest['assets']]
-    fixture = json.loads((REPO / 'tests/runtime/glb-runtime-fixture.json').read_text())
+    lock = json.loads((REPO / 'sites/anatomy-gallery/viewer.lock.json').read_text())
     vendors = []
-    for item in fixture['resources']:
+    for item in lock['resources']:
         path = item['path']
-        if not path.startswith('vendor/'):
+        if path == 'vendor/examples/jsm/controls/OrbitControls.js':
             continue
         if vendor_dir is None:
             with urllib.request.urlopen(item['url'], timeout=45) as response:
@@ -56,8 +56,8 @@ def stage(asset_root, out, vendor_dir=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
     (out / 'vendor/package.json').write_text('{"name":"three","type":"module","exports":"./build/three.module.js"}\n')
-    receipt = {'assets': manifest['assets'], 'threeVersion': fixture['threeVersion'],
-               'source': 'Exact hydrated inputs and selections with fixture-pinned dependencies'}
+    receipt = {'assets': manifest['assets'], 'threeVersion': lock['threeVersion'],
+               'source': 'Exact hydrated inputs and selections with lock-pinned dependencies'}
     (out / 'staging-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
 
 

@@ -1,55 +1,29 @@
 #!/usr/bin/env python3
 """Local verification with explicit metadata, payload and dental boundaries. No network."""
 import argparse
-import hashlib
 import importlib.util
 import io
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tests/review_records'))
 sys.path.insert(0, str(ROOT / 'transport/tools'))
 sys.path.insert(0, str(ROOT / 'lib'))
-from validate_record import reference, validate, validate_structure
-from med_assets.artifacts import parse_pointer, unique_keys, verify_payload
+from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_payload
 
-IMPORT_RECORDS = Path('sources/imports')
-SNAPSHOT_SHA256 = '903eb7bc1c456e75b9eb3b1246a038f7134046d7c0964b1ebcc9ecfe25c0b821'
-IMPORT_MANIFEST_SHA256 = '48953d622e4ea3730185c90452bd3125b14935fa654541f0636e5f69c031cc30'
-FOUNDATION_PATTERNS = ('reviews/*/2026-10-23-metadata-cleanup-r01/record.json',
-                       'reviews/*/2026-10-23-hra-*/record.json')
 GALLERY_NODE_TESTS = 'sites/anatomy-gallery/app/tests/*.test.mjs'
-# Existing package-specific assertions remain authoritative; no schema migration.
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),
     ('tools/restore_textures.py', 'cardiac', '--check'),
-    ('tests/bp3d_glands/verify_bounded_receipt.py',),
-    ('assemblies/bladder-pancreas/recipes/verify_bounded_receipt.py',),
-    ('tests/thyroid_vagina/verify_receipt.py', '--strict'),
-    ('tests/bp3d-head-studies/verify_bounded.py',),
-    ('tests/bp3d-body-studies/verify_bounded.py',),
-    ('tests/bp3d_bowels/verify_bounded.py',),
-    ('tools/verify_source_package.py', 'joints'),
-    ('tools/verify_source_package.py', 'muscle'),
-    ('tools/verify_source_package.py', 'breasts_hra'),
-    ('tests/hra_lung/verify_bounded.py',),
-    ('tests/z_small_studies/verify_bounded.py',),
 )
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def sha256(path):
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def read_json(path):
@@ -106,64 +80,12 @@ def index_pointers(root):
         oid, payload_size = pointers[name.decode()]
         require(pointer_sizes.setdefault(oid, payload_size) == payload_size,
                 'Conflicting sizes for identical LFS OID: ' + name.decode())
-        path, _ = reference(root, {'file': name.decode(), 'sha256': oid})
+        path = repo_file(root, name.decode())
         with path.open('rb') as file:
             prefix = file.read(1025)
         if prefix.startswith(b'version ') or b'oid sha256:' in prefix:
             require(parse_pointer(prefix) == pointers[name.decode()], 'Working pointer differs from index: ' + name.decode())
     return pointers
-
-
-def current_import_checks(root, pointers):
-    records = root / IMPORT_RECORDS
-    snapshot = records / 'SHA256SUMS'
-    require(sha256(snapshot) == SNAPSHOT_SHA256, 'Historical SHA256SUMS changed; preserve import snapshot')
-    expected = {}
-    for line in snapshot.read_text().splitlines():
-        digest, name = line.split('  ', 1)
-        require(name not in expected, 'Duplicate imported path')
-        expected[name] = digest
-    require(len(expected) == 591, 'Import snapshot must contain 591 paths')
-    manifest_path = records / 'asset-manifest.json'
-    require(sha256(manifest_path) == IMPORT_MANIFEST_SHA256,
-            'Historical asset manifest changed; preserve import evidence')
-    sizes = {}
-    for bundle in read_json(manifest_path)['bundles']:
-        for entry in bundle['files']:
-            name, digest, size = entry['path'], entry['sha256'], entry['bytes']
-            require(name in expected and expected[name] == digest and type(size) is int and size >= 0,
-                    'Import manifest/snapshot mismatch: ' + name)
-            require(name not in sizes or sizes[name] == size, 'Conflicting import size: ' + name)
-            sizes[name] = size
-    require(set(sizes) == set(expected), 'Import manifest/snapshot paths differ')
-    overrides = read_json(records / 'current-import-overrides.json')
-    for name, row in overrides.items():
-        require(name in expected and row['importSha256'] == expected[name], 'Override must bind original import hash: ' + name)
-        require(re.fullmatch(r'[0-9a-f]{7,40}', row['changeCommit']) and row['reason'].strip(), 'Override requires change provenance')
-        require(row['currentSha256'] != expected[name], 'Redundant import override: ' + name)
-        expected[name] = row['currentSha256']
-        if name in pointers:
-            size = row.get('currentBytes')
-            require(type(size) is int and size >= 0, 'LFS import override requires currentBytes: ' + name)
-            sizes[name] = size
-    tracked = {name.decode() for name in git(root, 'ls-files', '-z').split(b'\0') if name}
-    retained = expected.keys() & tracked
-    for name in sorted(retained):
-        digest = expected[name]
-        check_reference(root, pointers, {'file': name, 'sha256': digest})
-        if name in pointers:
-            require(pointers[name][1] == sizes[name], 'LFS pointer size/import mismatch: ' + name)
-    return len(retained), len(retained & overrides.keys())
-
-
-def check_reference(root, pointers, entry):
-    path, digest = reference(root, entry)
-    require(path.is_file(), 'Missing reference: ' + entry['file'])
-    if entry['file'] in pointers:
-        require(pointers[entry['file']][0] == digest, 'LFS pointer OID/reference mismatch: ' + entry['file'])
-    else:
-        require(sha256(path) == digest, 'Current file SHA-256 mismatch: ' + entry['file'])
-    return digest
 
 
 def run_suite(path, stream=None):
@@ -227,10 +149,6 @@ def validate_lfs_policy(root, pointers):
     return len(exempt_zips), len(exempt_large)
 
 
-def foundation_records(root):
-    return selected_files(root, *FOUNDATION_PATTERNS)
-
-
 def run_gallery_suites(root):
     suites = selected_files(root, GALLERY_NODE_TESTS)
     require(suites, 'No portable Gallery Node test suites found; full checkout required')
@@ -247,44 +165,30 @@ def check_teaching(root):
 
 
 def offline(root):
-    suites = selected_files(root, 'tests/test_*.py', 'tests/review_records/test_*.py')
+    suites = selected_files(root, 'tests/test_*.py')
     require(suites, 'No offline test suites found; full checkout required')
     pointers = index_pointers(root)
     validate_lfs_policy(root, pointers)
-    imported, updates = current_import_checks(root, pointers)
     count = sum(run_suite(path) for path in suites)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
-    records = foundation_records(root)
-    for path in records:
-        try:
-            validate_structure(read_json(path), lambda entry: check_reference(root, pointers, entry))
-        except (ValueError, KeyError, TypeError) as error:
-            raise ValueError(f'{path.relative_to(root)}: {error}') from error
-    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, maintained register and scorecard; '
-          f'{len(records)} foundation records; '
-          f'{imported} import references ({updates} documented updates); {len(pointers)} LFS pointer identities.', flush=True)
+    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
+          f'maintained register and scorecard; maintained recipe graph; {len(pointers)} LFS pointer identities.',
+          flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '
-          'Dental dependencies/payload suite, package payload checks, '
-          'replay, visual/anatomy/runtime and remote transport are outside this phase.', flush=True)
-    return pointers, records
+          'Dental, replay, visual/anatomy/runtime and remote transport have separate checks.', flush=True)
+    return pointers
 
 
-def payload_integrity(root, pointers, records):
+def payload_integrity(root, pointers):
     total = 0
     for name, (digest, size) in pointers.items():
-        path, _ = reference(root, {'file': name, 'sha256': digest})
-        verify_payload(path, {'path': name, 'sha256': digest, 'bytes': size})
+        verify_payload(repo_file(root, name), {'path': name, 'sha256': digest, 'bytes': size})
         total += size
-    for path in records:
-        validate(read_json(path), root)  # Existing strict byte validator, unchanged contract.
-    print('Running retained package checks. Their historical status fields do not establish fresh '
-          'remote availability or quality approval.', flush=True)
     for command in PAYLOAD_CHECKS:
         subprocess.run([sys.executable, *command], cwd=root, check=True)
-    print(f'PASS payload-integrity: {len(pointers)} local LFS files / {total} bytes, '
-          f'{len(records)} foundation records, {len(PAYLOAD_CHECKS)} package checks. '
+    print(f'PASS payload-integrity: {len(pointers)} local LFS files / {total} bytes and Workshop/Cardiac texture checks. '
           'No dental suite, reconstruction, visual/anatomy/runtime or remote-availability claim.', flush=True)
 
 
@@ -306,9 +210,9 @@ def main():
         count = run_suite(ROOT / 'tests/dental/test_uff_tomo1b.py')
         print(f'PASS dental: {count} required tests including actual pinned GLB hash; no source replay or anatomy approval.')
     else:
-        pointers, records = offline(ROOT)
+        pointers = offline(ROOT)
         if args.mode == 'payload-integrity':
-            payload_integrity(ROOT, pointers, records)
+            payload_integrity(ROOT, pointers)
 
 
 if __name__ == '__main__':

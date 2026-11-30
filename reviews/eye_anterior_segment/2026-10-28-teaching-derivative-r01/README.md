@@ -58,6 +58,7 @@ diagnostic payload; the recipe does not download or hydrate it. Use new output
 directories; existing artifacts are never overwritten.
 
 ```sh
+# Historical replay from Git revision 584542cf
 python3 -m unittest discover -s tests -p test_eye_teaching_derivative.py
 python3 -O -m unittest discover -s tests -p test_eye_teaching_derivative.py
 python3 models/eye_anterior_segment/recipes/teaching/build.py --source /path/to/anterior_segment.glb --output /tmp/eye-order-NEW
