@@ -102,23 +102,24 @@ tar -xf "$BACKUP_ARCHIVE" -C "$VERIFIED_BACKUP"
 node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
 ```
 
-Gallery v15 reuses the v14 pack archive. In the
-[publication record](../sites/anatomy-gallery/snapshot-reference.json), use
-`previousPackedPublication.backupArchive` and verify the extracted release
-against `previousPackedPublication.manifestSha256` first. From the repository
-root, add the changelog to the extracted manifest. Use the changelog from the
-v15 release and set `RELEASE_SHA256` to `livePublication.manifestSha256`.
+For a documentation build with a `recoveryBase` in the
+[publication record](../sites/anatomy-gallery/snapshot-reference.json), use the
+base publication's `backupArchive` and verify the extracted release against
+the base `manifestSha256` first. Set `CHANGELOG_PATH` to the Markdown from the
+target build and `RELEASE_SHA256` to the target manifest hash. The current build
+uses `sites/anatomy-gallery/changelog.md`. For Site build 15, recover that file
+from repository commit `c6ac3af`.
 
 ```sh
-node --input-type=module - "$VERIFIED_BACKUP/manifest.json" "$RELEASE_SHA256" <<'JS'
+node --input-type=module - "$VERIFIED_BACKUP/manifest.json" "$CHANGELOG_PATH" "$RELEASE_SHA256" <<'JS'
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-const [path, expected] = process.argv.slice(2);
+const [path, changelogPath, expected] = process.argv.slice(2);
 const manifest = JSON.parse(await readFile(path, 'utf8'));
-manifest.changelog = await readFile('sites/anatomy-gallery/changelog.md', 'utf8');
+manifest.changelog = await readFile(changelogPath, 'utf8');
 const restored = JSON.stringify(manifest) + '\n';
 if (createHash('sha256').update(restored).digest('hex') !== expected) {
-  throw new Error('Restored manifest differs from the v15 release pin.');
+  throw new Error('Restored manifest differs from the target release pin.');
 }
 await writeFile(path, restored);
 JS

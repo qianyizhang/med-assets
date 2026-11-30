@@ -1,66 +1,40 @@
 # Anatomy Gallery changelog
 
-The version numbers are for the Anatomy Gallery Site, originally published as the Medical Model Survey. Temporary staging deployments and saved-only versions are identified in the history. The separate Head & Neck and Airway Sites have their own version numbers.
+**The current Gallery release is 0.3.0.** Gallery product releases use [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Site build numbers identify saved deployments and recovery points. Head & Neck and Airway have their own Site histories.
 
-## v15 · Changelog
-
-- Published this release history at `/changelog.md`. The Gallery and its media continue to use the v14 content.
-
-## v14 · Packed Gallery and ultrasound playback · November 30, 2026
+## 0.3.0 · Packed Gallery and ultrasound playback · November 30, 2026
 
 - Added the Gallery landing page, 28 standalone ultrasound sweeps, and 32 worked exams with chapter playback, findings and reports.
 - Expanded teaching and review destinations, including the first bronchial fork, static heart exterior and part-based lessons.
-- Moved Gallery delivery to immutable packs. Existing file addresses still identify individual bytes. Added offline restore and a portable ultrasound player export. [v14 release and recovery](https://github.com/qianyizhang/med-assets/blob/78fd706/records/work-items/items/AG-GAL-036-gallery-packed-release.md#production-receipt)
+- Moved delivery to immutable packs and kept existing file URLs bound to exact bytes. Added offline restore and a portable ultrasound player export. [Packed release and recovery](https://github.com/qianyizhang/med-assets/blob/78fd706/records/work-items/items/AG-GAL-036-gallery-packed-release.md#production-receipt)
 
-## v13 · Temporary staging · November 30, 2026
-
-- Kept v10 visitor behavior live while the Gallery bucket received the missing packed media and hosted HTML for v14.
-
-## v12 · Saved only
-
-- Saved the candidate Gallery and ultrasound build with loose-file delivery. It had no production deployment.
-
-## v11 · Temporary staging · November 30, 2026
-
-- Kept v10 visitor behavior live while staging loose media for the first ultrasound publication attempt. The Site returned to v10 before the packed release.
-
-## v10 · Integrated Anatomy Gallery · November 22, 2026
+## 0.2.0 · Integrated Anatomy Gallery · November 22, 2026
 
 - Published the integrated Asset Library, Use Cases, Compare and 3D Stage, including Body Systems, Head & Neck and Airway material.
-- Preserved Survey bookmarks, the verified FDI31 download and saved presentation state. This is the frozen rollback for the packed release. [v10 release and readback](https://github.com/qianyizhang/med-assets/blob/78fd706/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback)
+- Preserved Survey bookmarks, the verified FDI31 download and saved presentation state. [Integrated release and readback](https://github.com/qianyizhang/med-assets/blob/78fd706/records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback)
 
-## v9 · Corrected release preparation · November 22, 2026
+## 0.1.0 · Medical Model Survey and FDI31 · November 6–19, 2026
 
-- Restored the exact Survey HTML and staged the media, HTML and snapshot for the integrated Gallery. Verified the preparation before v10.
+- Published the original Survey with its catalogue, products, baseline status and media inventory. Added hash-addressed previews and models, byte-range delivery and a recovery archive.
+- Added the prepared FDI31 specimen, its review and limitations, and the verified Balanced GLB download. [FDI31 handoff record](https://github.com/qianyizhang/med-assets/blob/78fd706/sites/anatomy-gallery/README.md#fdi31-prepared-specimen)
 
-## v8 · First release preparation · November 22, 2026
+## Site build history
 
-- Started preparing the Gallery bucket for the integrated release. The Survey home failed its byte check, so preparation stopped before any writes and the Site returned to v7.
-
-## v7 · Verified FDI31 handoff · November 19, 2026
-
-- Qualified the prepared FDI31 specimen handoff with the exact Balanced GLB, source snapshot and recovery pins. This version later served as the rollback during v10 preparation. [FDI31 handoff record](https://github.com/qianyizhang/med-assets/blob/78fd706/sites/anatomy-gallery/README.md#fdi31-prepared-specimen)
-
-## v6 · FDI31 specimen page · November 19, 2026
-
-- Added the prepared tooth to the Survey with its review, limitations and verified Balanced GLB download.
-
-## v5 · Expanded public file index
-
-- Expanded the hash-addressed asset index and its delivery checks beyond the initial R2 trial.
-
-## v4 · Recovery ZIP and report cleanup · November 6, 2026
-
-- Added the frozen framework and source recovery ZIP to the public index. Removed obsolete report presentation components.
-
-## v3 · R2 delivery trial · November 6, 2026
-
-- Added hash-addressed delivery for the left kidney model and Survey previews, including verified download and byte-range handling.
-
-## v2 · Survey recovery baseline · November 6, 2026
-
-- Updated the Survey publication metadata. This version is the retained baseline for original Survey snapshot and HTML recovery.
-
-## v1 · Medical Model Survey · November 6, 2026
-
-- Published the original Survey with its catalogue, products, baseline status and media inventory.
+| Site build | Date | Deployment history |
+| --- | --- | --- |
+| 16 | November 30, 2026 | Documented Gallery product versions. |
+| 15 | November 30, 2026 | Added this changelog endpoint. |
+| 14 | November 30, 2026 | Published Gallery 0.3.0. |
+| 13 | November 30, 2026 | Temporary staging. Served build 10 while packed media and HTML transferred. |
+| 12 | | Saved only. Built the candidate with loose media delivery. |
+| 11 | November 30, 2026 | Temporary staging. Served build 10 while staging loose media. |
+| 10 | November 22, 2026 | Published Gallery 0.2.0. Retained as the frozen pre-pack rollback. |
+| 9 | November 22, 2026 | Restored the exact Survey home and staged the integrated Gallery. |
+| 8 | November 22, 2026 | Stopped release preparation after the Survey home failed its byte check. Returned to build 7 before upload. |
+| 7 | November 19, 2026 | Verified the FDI31 handoff and recovery. Retained as the Survey milestone build. |
+| 6 | November 19, 2026 | Added the FDI31 specimen page and its Balanced GLB. |
+| 5 | | Expanded the public file index and its delivery checks. |
+| 4 | November 6, 2026 | Added the frozen recovery ZIP and removed unused presentation components. |
+| 3 | November 6, 2026 | Added verified delivery and ranges for the left kidney model and Survey previews. |
+| 2 | November 6, 2026 | Updated publication metadata and established the retained Survey recovery baseline. |
+| 1 | November 6, 2026 | Published the original Medical Model Survey. |

@@ -1,6 +1,6 @@
 # Gallery product requirements
 
-Anatomy Gallery brings the maintained public views of med-assets into one Site. Its landing page should offer two ways in. Asset Library helps visitors choose something to reuse, and Use Cases shows what they can teach with it. A visitor should be able to move from either entrance to the exact asset revision, teaching stop and supporting review without knowing how the repository stores or delivers them. The candidate opens on the Gallery landing page. The recorded public release opens directly on Asset Library. [Implemented routes](routes-and-api.md#page-links)
+Anatomy Gallery brings the maintained public views of med-assets into one Site. Its landing page offers two ways in. Asset Library helps visitors choose something to reuse, and Use Cases shows what they can teach with it. Visitors can move from either entrance to the exact asset revision, teaching stop and supporting review. [Implemented routes](routes-and-api.md#page-links)
 
 | Surface PRD | Visitor’s question | Record it owns |
 | --- | --- | --- |
@@ -20,6 +20,14 @@ Publish all public gallery experiences on the existing Site as [Anatomy Gallery]
 Asset Library should make every publicly listable, independently reusable asset discoverable, including those first encountered inside an assembly, lesson or review. The [Library requirements](asset-library.md) define what gets its own page. Every public interactive 3D showcase uses the shared 3D scene presentation owned by 3D Stage. A visitor can inspect the scene in context or open the same preset in Stage. A lesson or saved review retains control of its narrative, sequence and evidence.
 
 Follow the [display image policy](design.md#display-images) and the [storage and delivery policy](../../transport/README.md) when adding or migrating a surface.
+
+## Release versioning
+
+Use [Semantic Versioning](https://semver.org/spec/v2.0.0.html) for Gallery product releases. The [changelog](../../sites/anatomy-gallery/changelog.md) names the product milestones. The [publication record](../../sites/anatomy-gallery/snapshot-reference.json) binds each recorded deployment to its Site build number, saved version ID, byte pins and rollback. Staging, deployment retries and edits to the release history can carry the same product version across Site builds. Independently released meshes retain their own [asset versions](../WORKFLOW.md#asset-releases).
+
+Batch compatible fixes into patches and use minor releases for compatible capabilities. After `1.0.0`, use a major bump for incompatible changes to the documented public routes, shared-view links or API contracts. The [route and API guide](routes-and-api.md) defines the compatibility surface. Choose the increment by the change visitors and API consumers experience.
+
+Target `1.0.0` when the open ultrasound anatomy issues that affect published teaching tasks are resolved and those tasks pass review. Verify the documented routes, shared links and API contracts before that release. Record the scope and limits of the teaching tasks with their evidence. Clinical qualification follows the separate [ultrasound review criteria](use-cases/ultrasound-anatomy.md#acceptance).
 
 ## Author a Gallery entry
 

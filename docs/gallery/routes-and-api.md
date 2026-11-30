@@ -12,7 +12,7 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 
 | Address on this Site | Visitor action and owner |
 | --- | --- |
-| `/`, `/#/` | The candidate opens the Gallery landing page with Asset Library and Use Cases. The brand link returns here. The recorded public release opens the Library. |
+| `/`, `/#/` | The public Gallery opens the landing page with Asset Library and Use Cases. The brand link returns here. The frozen 0.2.0 build opens the Library. |
 | `/#/use-cases/lessons` | The candidate indexes shorter lessons and pathway diagrams. Each entry opens its existing teaching address. |
 | `/#/use-cases/ultrasound-development` | Browse the package-owned comparison cards, review dispositions and exact meshes. |
 | `/#/use-cases/ultrasound-development/kidney-right-r01` | Inspect the exact AssetKit revision and download its verified packed mesh. |

@@ -43,6 +43,40 @@
     "sourceSeedBytes": 520272
   },
   "livePublication": {
+    "version": 16,
+    "publicationCommit": "c59279639cf37b00de30c2ce5cd55f20bcffd947",
+    "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_eb7947a00eb88191bd688187ffa22eab",
+    "deploymentId": "appgdep_6b0d747635c88191ba0ed160cc454476",
+    "environmentRevision": 12,
+    "publishedAt": "2026-11-30T13:05:00.636114+00:00",
+    "archiveSha256": "d033038436f1587082735e9b617825236fdfbe021c8022e4e0be8859ca89b515",
+    "accessMode": "public",
+    "workerSha256": "adb2983489f09aa65c27a613c1fd7e3e3896fdfa0eddc7f7d2085cb25e102306",
+    "manifestSha256": "50181c8740fdb231811666b80d5b79c26d2a626ab1e53131a5e4612f0efb8da2",
+    "changelogSha256": "ede1ec7c7ad38148e21ac97849367220d90fa9c33e4cbe760461db1983df1b19",
+    "html": {
+      "key": "data-app/html/7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d",
+      "sha256": "7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d",
+      "bytes": 23298956
+    },
+    "snapshot": {
+      "key": "data-app/snapshot/41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "sha256": "41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d",
+      "bytes": 409860
+    },
+    "snapshotResponse": {
+      "sha256": "89525017f3873260cbb24a04ce8177c60b63b39cbd8586f36521d283fc1a9984",
+      "bytes": 409860,
+      "queryCount": 4,
+      "rowCount": 238
+    },
+    "studiesResponseSha256": "6e0475430539f34e21636699dcdd6926e8ce3fbcf36e4af668c63488f30b62e3",
+    "presentationRevision": 0,
+    "recoveryBase": "previousPackedPublication",
+    "rollbackVersion": "previousChangelogPublication",
+    "productVersion": "0.3.0"
+  },
+  "previousChangelogPublication": {
     "version": 15,
     "publicationCommit": "c1b988f6cf01d6ca9bc7d0bf3868f09e9292c205",
     "savedVersionId": "appgprj_6aed57a59dc88191a981c07e56d283e7~appgver_a281906dfdb48191b1788e81d55fb0f4",
@@ -73,7 +107,8 @@
     "studiesResponseSha256": "6e0475430539f34e21636699dcdd6926e8ce3fbcf36e4af668c63488f30b62e3",
     "presentationRevision": 0,
     "recoveryBase": "previousPackedPublication",
-    "rollbackVersion": "previousPackedPublication"
+    "rollbackVersion": "previousPackedPublication",
+    "productVersion": "0.3.0"
   },
   "previousPackedPublication": {
     "version": 14,
@@ -110,7 +145,8 @@
       "bytes": 1532852224,
       "sha256": "3a4bac0fcb727987b29021ad5fc02b7e1ab93a408d65273b5764c773713e5c0f"
     },
-    "rollbackVersion": "frozenV10Publication"
+    "rollbackVersion": "frozenV10Publication",
+    "productVersion": "0.3.0"
   },
   "frozenV10Publication": {
     "repositoryRevision": "5f8fddf247abcf358d77dba19700b8e80af4967f",
@@ -139,6 +175,7 @@
       "rowCount": 238
     },
     "presentationRevision": 0,
-    "rollbackVersion": "surveySeedPublication"
+    "rollbackVersion": "surveySeedPublication",
+    "productVersion": "0.2.0"
   }
 }
