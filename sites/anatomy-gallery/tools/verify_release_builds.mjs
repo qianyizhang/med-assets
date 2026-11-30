@@ -133,7 +133,15 @@ async function checkWorker(project, origin, expected, candidate) {
     file.sha256 === '25f4c42dd5bd378dc9a2fbcd90758f65d17e4d006de9aedad8eaaa202d0d9281');
   const receipt = release.resources.find(file =>
     file.path === 'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json');
-  assert.equal(release.resources.filter(file => file.localOnly).length, 16);
+  const archive = JSON.parse(await readFile(resolve(project, 'src/content/gallery/teaching-inputs/image26-media.json')));
+  const localOnly = release.resources.filter(file => file.localOnly);
+  const identity = ({ path, sha256, bytes, mediaType }) => [path, sha256, bytes, mediaType];
+  assert.ok(archive.length > 0, 'Expected the Image 2.6 archive manifest');
+  assert.deepEqual(localOnly.map(identity).sort(), archive.map(identity).sort());
+  for (const file of localOnly) {
+    assert.equal((await request(file.url)).status, 503);
+    assert.equal((await request(file.url, 'PUT')).status, 405);
+  }
   assert.equal(release.resources.filter(file => file.immutable === false).length, 4);
   const index = await (await request('/assets/index.json')).json();
   assert.equal(index.assets.some(file => file.sha256 === model.sha256), false);
