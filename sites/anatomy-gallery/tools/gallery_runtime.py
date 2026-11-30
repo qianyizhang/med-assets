@@ -147,23 +147,26 @@ def restore_viewer(site: Path, output: Path):
 
 def airway_export_bindings(repo: Path):
     """Read the exact export identities retained by the four Airway studies."""
+    from assetkit.registry import AssetRegistry, RecordExportRef
+
     bronchial = 'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json'
     geometry = json.loads(repo_file(repo, bronchial).read_text())
     yield {
         **geometry['original'],
         'path': 'models/bronchial_tree/exports/authored-central-fairing-r13/bronchial_central_fairing.glb',
     }
-    for package, revision, export in (
-        ('nose_sinuses', 'nih3d-airspace-r01', 'cast'),
-        ('trachea', 'host-conforming-cbands-r05', 'host'),
-    ):
-        owner = repo_file(repo, f'models/{package}/asset.record.json')
-        record = json.loads(owner.read_text(), object_pairs_hook=unique_keys)
-        entries = [entry for row in record['revisions'] if row['revisionId'] == revision
-                   for entry in row['exports'] if entry['id'] == export and entry['format'] == 'glb']
-        if len(entries) != 1:
-            raise ValueError(f'Missing or ambiguous Airway export: {package}/{revision}/{export}')
-        yield entries[0]
+    refs = (
+        RecordExportRef(record='models/nose_sinuses/asset.record.json', asset='anatomy:nih3d:nasal-airspace',
+                        revision='nih3d-airspace-r01', export='cast'),
+        RecordExportRef(record='models/trachea/asset.record.json', asset='anatomy:s1233:trachea',
+                        revision='host-conforming-cbands-r05', export='host'),
+    )
+    registry = AssetRegistry.load_records(repo, (ref.record for ref in refs))
+    for ref in refs:
+        _, _, export = registry.require_record_export(ref)
+        if export.format != 'glb' or not export.sha256 or export.bytes is None:
+            raise ValueError(f'Airway export needs an exact GLB identity: {export.path}')
+        yield {'path': export.path, 'sha256': export.sha256, 'bytes': export.bytes}
 
     record = json.loads((repo / 'reviews/trachea/2026-10-29-open-airway-r06/build-record.json').read_text())
     for variant in record['variants']:

@@ -84,20 +84,15 @@ Tested local integration revision `4068489e` against the original `48c9df94`. Al
 
 Local receipts are under `.artifacts/assetkit-gallery-original-final/`, `.artifacts/assetkit-migration-review/`, and `.artifacts/assetkit-liver-final/`. The downloadable assets, teaching assessment register, public transport configuration and frozen release selection retain their pre-migration identities. New geometry, rights resolution, cold storage, live publication and remote availability have separate owners and evidence requirements.
 
-## Remaining adapters and retirement conditions
+## Compatibility retirement
 
-The default workspace includes the following compatibility projections. Native reader acceptance uses `--native-only`. The [disposition inventory](assetkit-dispositions.md) lists the retained payloads separately from the code that makes them discoverable.
+The [directory package projection](../../src/assetkit/registry.py) is the remaining legacy adapter. Default `find`, `show`, and `impact` still discover unowned historical siblings as `legacy-candidate`. Before retiring the scan, account for each remaining path through native ownership, another maintained discovery interface or an explicit lookup retirement. [Path coverage tests](../../src/assetkit/tests/test_legacy_package_coverage.py) · [Retained payload inventory](assetkit-dispositions.md)
 
-| Adapter and maintenance owner | Remaining readers at migration close | Removal condition |
-| --- | --- | --- |
-| [Workshop delivery projection](../../src/assetkit/registry.py) · AssetKit registry, with the Workshop package owner | In a checkout with the delivery manifest and no Workshop owner record, default discovery exposes the old `s1233-body-delivery` identity. The native Workshop record suppresses this projection in the integrated checkout. | Retire support for manifest-only Workshop discovery once supported checkouts and callers use the native Workshop identity. Verify the atlas lookup and component paths. |
-| [Directory package projection](../../src/assetkit/registry.py) · AssetKit registry | Default `find`, `show`, and `impact` expose unowned sibling files as `legacy-candidate`, including the historical liver metadata-cleanup export and the original HRA exterior used for replay. [Path coverage tests](../../src/assetkit/tests/test_legacy_package_coverage.py) | Account for each remaining path through native ownership, another maintained discovery interface, or an explicit retirement of its lookup. Verify the retained lookups and exact native matches before dropping the scan. |
-| [Reviewed Body Systems stop projection](../../src/assetkit/delivery.py) · AssetKit delivery with Body Systems | Default consumer lookup retains the 11 reviewed stop descriptions. Native plates and pelvic stops load separately. | Give each remaining requirement a consumer-owned replacement or retire its lookup with the lesson owner. Verify the affected descriptions and consumers before removing the projection. |
-| [Pre-register assessment and selection readers](../../src/assetkit/curation.py) · AssetKit curation | When the current assessment register is absent, default review and selection queries can read the older assessment files and maintained-selections format. This fallback is inactive in the integrated checkout. | Retire support for that older layout after verifying that supported review, selection and Gallery queries resolve the same intended tasks and file identities through the maintained register. |
+The native Workshop record now owns Workshop discovery. The current teaching register supplies reviews and selections in both discovery modes. A checkout without the assessment register contributes no register reviews or selections. When a lookup needs the register, its selections file must also be present.
 
-The current teaching-register reader is a continuing integration with the owners of selection and assessment. The separately supported metadata fixture exercises its own versioned schema. Neither has a scheduled removal under this migration.
+AssetKit consumer lookup retired the 11 reviewed Body Systems stop descriptions. The lesson still owns and renders the [reviewed teaching checks](../../lessons/body-systems/reviewed-stops.json). AssetKit still reads the native plates and pelvic actions. The Gallery resolves the nasal and tracheal review exports through AssetKit package records.
 
-Wave 3A retired the unpinned standalone ultrasound sweep projection. All 28 standalone sweeps have native `sceneAssets` pins. Immediately before retirement the legacy path added zero sweep consumers. The regression tests exercise unpinned manifests, the retained Body Systems adapter and parity between native and default sweep discovery. [Wave 3A evidence](ultrasound-refinement/wave-3a/README.md)
+Wave 3A retired the unpinned standalone ultrasound sweep projection. All 28 standalone sweeps have native `sceneAssets` pins. Immediately before retirement the legacy path added zero sweep consumers. [Wave 3A evidence](ultrasound-refinement/wave-3a/README.md)
 
 ## Shared concepts
 

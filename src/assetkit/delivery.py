@@ -293,6 +293,7 @@ class DeliveryGraph:
         include_legacy_adapters: bool = True,
         registry: AssetRegistry | None = None,
     ) -> DeliveryGraph:
+        """Load native consumers. The legacy flag is retained for existing callers."""
         from .body_systems import DISPLAY_INDEX, REPLAY_BINDINGS
         from .gallery import ADMISSION, CANDIDATE_READER
 
@@ -332,8 +333,6 @@ class DeliveryGraph:
             consumers.extend(_body_systems_consumers(root, registry))
         if (root / ADMISSION).is_file() or (root / CANDIDATE_READER).is_file():
             consumers.extend(_gallery_consumers(root, registry))
-        if include_legacy_adapters:
-            consumers.extend(_project_legacy_consumers(root, existing_ids))
         return cls(consumers=tuple(consumers))
 
     def get(self, consumer_id: str) -> Consumer | None:
@@ -1056,37 +1055,6 @@ def _load_native_consumers(repo: Path) -> list[Consumer]:
                     local_files=tuple(row.get("localFiles", ())),
                 )
             )
-    return consumers
-
-
-def _project_legacy_consumers(repo: Path, existing_ids: set[str]) -> list[Consumer]:
-    """Project the remaining reviewed Body Systems stops."""
-    consumers: list[Consumer] = []
-    stops_path = repo / "lessons/body-systems/reviewed-stops.json"
-    if stops_path.is_file():
-        doc = _read_json(stops_path)
-        owner = stops_path.resolve().relative_to(repo).as_posix()
-        for row in doc.get("stops", []):
-            cid = f"body-systems:{row['system']}:{row['detail']}"
-            if cid in existing_ids:
-                continue
-            existing_ids.add(cid)
-            consumers.append(
-                Consumer(
-                    id=cid,
-                    title=f"{str(row['system']).title()} · {row['detail']}",
-                    kind="lesson-stop",
-                    owner_path=owner,
-                    requirements=(
-                        Requirement(
-                            id=row["detail"],
-                            description=row["action"],
-                            status="satisfied" if row.get("status") == "passed" else "provisional",
-                        ),
-                    ),
-                )
-            )
-
     return consumers
 
 

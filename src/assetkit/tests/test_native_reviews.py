@@ -124,21 +124,31 @@ def test_record_pin_mismatch_cannot_attach_current_review_or_selection(
         assert not workspace.impact(MAIN).reviews and not workspace.impact(MAIN).selections
 
 
-def test_legacy_discovery_is_scoped_and_incomplete_current_store_fails_closed(
-    tmp_path: Path,
-) -> None:
+def test_incomplete_current_store_fails_closed_in_both_modes(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / SELECTIONS).unlink()
-    assert not Workspace.load(tmp_path, include_legacy_adapters=False).impact(MAIN).reviews
-    with pytest.raises(ValueError, match="Missing artifact file.*maintained-selections.json"):
-        Workspace.load(tmp_path)
+    for legacy in (False, True):
+        with pytest.raises(ValueError, match="Missing artifact file.*maintained-selections.json"):
+            Workspace.load(tmp_path, include_legacy_adapters=legacy)
 
+
+def test_pre_register_assessments_and_selections_are_ignored(tmp_path: Path) -> None:
+    _fixture(tmp_path)
     (tmp_path / ASSESSMENTS).unlink()
     old = json.loads((tmp_path / "reviews/fixture/assessment.json").read_bytes())
-    _write_json(tmp_path, "reviews/teaching-assessments/old.json", old)
-    assert not Workspace.load(tmp_path, include_legacy_adapters=False).impact(MAIN).reviews
-    (review,) = Workspace.load(tmp_path).impact(MAIN).reviews
-    assert review.kind == "legacy-assessment"
+    _write_json(tmp_path, "reviews/teaching-assessments/teaching-assessment.json", old)
+    _write_json(
+        tmp_path,
+        SELECTIONS,
+        {
+            "collections": [
+                {"id": "legacy", "families": [{"id": "old", "exports": [{"path": MAIN}]}]}
+            ]
+        },
+    )
+    for legacy in (False, True):
+        impact = Workspace.load(tmp_path, include_legacy_adapters=legacy).impact(MAIN)
+        assert not impact.reviews and not impact.selections
 
 
 def test_targeted_native_load_skips_unrelated_review_evidence(tmp_path: Path) -> None:

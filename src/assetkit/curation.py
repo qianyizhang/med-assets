@@ -46,7 +46,7 @@ class Review(AssetModel):
     part_id: str | None = None
     scores: dict[str, Any] = Field(default_factory=dict)
     limits: tuple[str, ...] = ()
-    kind: Literal["gallery-assessment", "legacy-assessment"] | None = None
+    kind: Literal["gallery-assessment"] | None = None
     bytes: int | None = None
     reviewer: str | None = None
     assessed_at: str | None = None
@@ -221,14 +221,13 @@ class CurationStore:
         registry: AssetRegistry | None = None,
         review_paths: set[str] | None = None,
     ) -> CurationStore:
-        from med_assets.teaching import ASSESSMENTS, SELECTIONS
+        from med_assets.teaching import ASSESSMENTS
 
         root = repo.resolve()
         reviews: list[Review] = []
         selections: list[Selection] = []
         qualifications, adoptions = _load_record_curation(root)
-        has_current = (root / ASSESSMENTS).is_file()
-        if has_current and (include_legacy_adapters or (root / SELECTIONS).is_file()):
+        if (root / ASSESSMENTS).is_file():
             native_exports = None
             if not include_legacy_adapters:
                 if registry is None:
@@ -244,9 +243,6 @@ class CurationStore:
                     and (review_paths is None or export.path in review_paths)
                 }
             reviews, selections = _load_current_teaching(root, native_exports=native_exports)
-        elif include_legacy_adapters and not has_current:
-            reviews = _load_teaching_assessments(root)
-            selections = _load_maintained_selections(root)
         return cls(
             reviews=tuple(reviews),
             selections=tuple(selections),
@@ -728,84 +724,3 @@ def _load_current_teaching(
         if assessment.sha256 in reviewed
     ]
     return reviews, selections
-
-
-def _load_teaching_assessments(repo: Path) -> list[Review]:
-    reviews: list[Review] = []
-    review_dir = repo / "reviews/teaching-assessments"
-    if not review_dir.is_dir():
-        return reviews
-
-    for path in sorted(review_dir.rglob("*.json")):
-        doc = _read_json(path)
-        if not isinstance(doc, dict):
-            continue
-        rows = doc.get("assessments")
-        if not isinstance(rows, list):
-            rows = [doc] if "export" in doc and "task" in doc else []
-        rel_owner = path.resolve().relative_to(repo).as_posix()
-        for idx, row in enumerate(rows, 1):
-            if not isinstance(row, dict) or "export" not in row or "task" not in row:
-                continue
-            exp = row["export"]
-            exp_path = exp.get("path") if isinstance(exp, dict) else None
-            if not isinstance(exp_path, str):
-                continue
-            task_id = str(row.get("taskId") or row.get("id") or f"{path.stem}:{idx}")
-            target_status = (row.get("target") or {}).get("status", "accepted")
-            status = "blocked" if target_status == "blocked" else "accepted"
-            axes = row.get("axes")
-            scores = (
-                {f"axis{i + 1}": a.get("score") for i, a in enumerate(axes) if isinstance(a, dict)}
-                if isinstance(axes, list)
-                else (axes if isinstance(axes, dict) else {})
-            )
-            reviews.append(
-                Review(
-                    id=f"review:{rel_owner}#{idx}",
-                    export_path=exp_path,
-                    task_id=task_id,
-                    task=str(row["task"]),
-                    status=status,
-                    owner_path=rel_owner,
-                    sha256=exp.get("sha256"),
-                    scores=scores,
-                    kind="legacy-assessment",
-                )
-            )
-    return reviews
-
-
-def _load_maintained_selections(repo: Path) -> list[Selection]:
-    selections: list[Selection] = []
-    sel_path = repo / "docs/gallery/maintained-selections.json"
-    if not sel_path.is_file():
-        return selections
-    doc = _read_json(sel_path)
-    rel_owner = sel_path.resolve().relative_to(repo).as_posix()
-    seq = 0
-    for col in doc.get("collections", []):
-        if not isinstance(col, dict):
-            continue
-        col_id = col.get("id")
-        for fam in col.get("families", []):
-            if not isinstance(fam, dict):
-                continue
-            fam_id = fam.get("id")
-            for exp in fam.get("exports", []):
-                if not isinstance(exp, dict) or not exp.get("path"):
-                    continue
-                seq += 1
-                selections.append(
-                    Selection(
-                        id=f"selection:{seq}:{col_id}:{fam_id}",
-                        kind="teaching-default",
-                        export_path=str(exp["path"]),
-                        owner_path=rel_owner,
-                        collection_id=col_id,
-                        family_id=fam_id,
-                        task_id=exp.get("taskId"),
-                        review_id=exp.get("assessmentSha256"),
-                    )
-                )
-    return selections

@@ -280,10 +280,6 @@ class AssetRegistry:
         )
         assets.extend(record_assets)
         if include_legacy_adapters:
-            atlas = _project_body_atlas(root, covered_dirs, inspect_glbs=inspect_glbs)
-            for item in atlas:
-                existing_ids.add(item.id)
-            assets.extend(atlas)
             export_paths = {
                 export.path
                 for asset in assets
@@ -782,116 +778,6 @@ def _load_asset_records(
             )
         )
     return assets
-
-
-def _project_body_atlas(repo: Path, covered_dirs: set[str], *, inspect_glbs: bool) -> list[Asset]:
-    manifest = repo / "body/anatomy-workshop-r1/body-3d-delivery/manifest.json"
-    if not manifest.is_file() or "body/anatomy-workshop-r1" in covered_dirs:
-        return []
-    doc = _read_json(manifest)
-    coords = doc.get("coordinates", {})
-    raw_matrix = coords.get("RASmm_to_scene")
-    flat_matrix = (
-        tuple(float(v) for row in raw_matrix for v in row)
-        if isinstance(raw_matrix, list) and len(raw_matrix) == 4
-        else None
-    )
-    exports: list[Export] = []
-    for item in doc.get("assets", []):
-        if not isinstance(item, dict) or not item.get("id") or not item.get("file"):
-            continue
-        rel_path = normalize_path(f"body/anatomy-workshop-r1/body-3d-delivery/{item['file']}")
-        chk = verify(repo, rel_path)
-        tris = None
-        if inspect_glbs and rel_path.endswith(".glb") and chk.status == "hydrated":
-            stats = inspect_mesh(repo, rel_path)
-            if stats is not None:
-                tris = stats.triangles
-        item_spatial = _build_spatial(units=coords.get("units"), transform=flat_matrix)
-        item_prov = Provenance(
-            source=item.get("provenance"),
-            subject=item.get("sourceCase"),
-            license=item.get("license"),
-            registration="native" if item.get("sourceCase") else "unknown",
-            spatial=item_spatial,
-        )
-        organ_ids = tuple(x for x in item.get("organIds", []) if isinstance(x, str))
-        parts: list[Part] = [
-            Part(
-                id=item["id"],
-                label=(
-                    item.get("name", {}).get("en")
-                    if isinstance(item.get("name"), dict)
-                    else str(item.get("name", item["id"]))
-                ),
-                selectors=(item["id"], item["file"], *organ_ids),
-                concepts=organ_ids or (item["id"],),
-                kind="glb-component",
-                provenance=item_prov,
-            )
-        ]
-        seen_part_ids = {item["id"]}
-        for node in item.get("nodes", []):
-            if not isinstance(node, dict) or not node.get("anatomy_id"):
-                continue
-            nid = str(node["anatomy_id"])
-            if nid in seen_part_ids:
-                continue
-            seen_part_ids.add(nid)
-            derivation = node.get("derivation", "")
-            parts.append(
-                Part(
-                    id=nid,
-                    label=str(node.get("name", nid)),
-                    selectors=tuple(x for x in (node.get("name"), nid) if isinstance(x, str)),
-                    kind="mesh-node",
-                    provenance=Provenance(
-                        source=item.get("provenance"),
-                        subject=item.get("sourceCase"),
-                        license=item.get("license"),
-                        registration="native" if derivation == "source-derived" else "illustrative",
-                        spatial=item_spatial,
-                    ),
-                )
-            )
-        exports.append(
-            Export(
-                id=item["id"],
-                path=rel_path,
-                format=Path(rel_path).suffix.lstrip(".") or "glb",
-                role="atlas-component",
-                sha256=chk.sha256,
-                bytes=chk.bytes,
-                triangles=tris,
-                storage_status=chk.status,
-                parts=tuple(parts),
-            )
-        )
-    if not exports:
-        return []
-    return [
-        Asset(
-            id="s1233-body-delivery",
-            title="Body Systems 3D Delivery Atlas",
-            kind="assembly",
-            owner_dir="body/anatomy-workshop-r1",
-            families=("body-and-support",),
-            revisions=(
-                Revision(
-                    id="r1",
-                    status="active",
-                    provenance=Provenance(
-                        subject="s1233",
-                        registration="native",
-                        spatial=_build_spatial(units=coords.get("units"), transform=flat_matrix),
-                    ),
-                    capabilities=("isolate-parts",),
-                    exports=tuple(exports),
-                ),
-            ),
-            source_manifest=_rel(repo, manifest),
-        )
-    ]
 
 
 def _project_directory_packages(

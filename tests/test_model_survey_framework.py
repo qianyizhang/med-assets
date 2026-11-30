@@ -354,6 +354,33 @@ class FrameworkTests(unittest.TestCase):
                 self.assertIn(row['path'], str(error.exception))
                 row['sha256'] = digest
 
+    def test_airway_binding_rejects_missing_and_non_glb_exports(self):
+        from assetkit import AssetKitError
+
+        runtime_spec = importlib.util.spec_from_file_location('gallery_runtime', recipe.with_name('gallery_runtime.py'))
+        runtime = importlib.util.module_from_spec(runtime_spec)
+        runtime_spec.loader.exec_module(runtime)
+        repo = self.output
+        nasal = 'models/nose_sinuses/asset.record.json'
+        for path in (
+            'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json',
+            nasal, 'models/trachea/asset.record.json',
+        ):
+            target = repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((recipe.parents[3] / path).read_bytes())
+        record = json.loads((repo / nasal).read_text())
+        revision = next(row for row in record['revisions'] if row['revisionId'] == 'nih3d-airspace-r01')
+        export = next(item for item in revision['exports'] if item['id'] == 'cast')
+        export['format'] = 'stl'
+        (repo / nasal).write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, 'Airway export needs an exact GLB identity'):
+            list(runtime.airway_export_bindings(repo))
+        revision['exports'].remove(export)
+        (repo / nasal).write_text(json.dumps(record))
+        with self.assertRaisesRegex(AssetKitError, 'Unknown package export.*nih3d-airspace-r01:cast'):
+            list(runtime.airway_export_bindings(repo))
+
     def test_existing_destination_is_preserved(self):
         self.output.mkdir(); (self.output/'edits').write_text('keep')
         with self.assertRaises(ValueError): self.prepare()

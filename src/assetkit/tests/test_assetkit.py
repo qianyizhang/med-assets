@@ -1009,7 +1009,7 @@ def test_standalone_sweeps_have_the_same_native_pins_in_both_modes() -> None:
     assert all(c.pins and all(p.registration == "native" for p in c.pins) for c in native.values())
 
 
-def test_unpinned_sweeps_are_not_projected_but_reviewed_stops_are(tmp_path: Path) -> None:
+def test_legacy_sweeps_and_reviewed_stops_are_not_projected(tmp_path: Path) -> None:
     path = tmp_path / "experiments/ultrasound-sweep/test-tracks.json"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps({"sweeps": [{"id": "old", "parts": ["example"]}]}))
@@ -1018,7 +1018,12 @@ def test_unpinned_sweeps_are_not_projected_but_reviewed_stops_are(tmp_path: Path
     stops.write_text(
         json.dumps({"stops": [{"system": "demo", "detail": "stop", "action": "Inspect"}]})
     )
-    native = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
-    default = DeliveryGraph.load(tmp_path)
-    assert not native.consumers
-    assert [c.id for c in default.consumers] == ["body-systems:demo:stop"]
+    for legacy in (False, True):
+        assert not Workspace.load(tmp_path, include_legacy_adapters=legacy).delivery.consumers
+
+
+def test_legacy_workshop_manifest_does_not_register_an_asset(tmp_path: Path) -> None:
+    manifest = tmp_path / "body/anatomy-workshop-r1/body-3d-delivery/manifest.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({"assets": [{"id": "liver", "file": "liver.glb"}]}))
+    assert not AssetRegistry.load(tmp_path).assets
