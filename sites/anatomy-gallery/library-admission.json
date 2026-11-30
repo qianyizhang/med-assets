@@ -955,10 +955,11 @@
         }
       ],
       "disposition": {
-        "kind": "external",
-        "evidence": "sites/anatomy-gallery/app/src/content/assets/legacy-dental-assets.json",
-        "reason": "Original cotton tweezers object from the external Dental Review Studio. Its existing delivery receipt owns recovery and the Library route."
-      }
+        "kind": "unavailable",
+        "evidence": "sources/display-derivatives.json",
+        "reason": "The retained source renderings support a static review. The retired studio download has no admitted Gallery model."
+      },
+      "unavailable": "Historical studio export unavailable through Gallery. The review retains the source renderings."
     },
     "dental-review/mouth-mirror-r01/mouth-mirror.glb": {
       "sha256": "8b8d04e835fc33f69625f37f31476a35f6d20cec1b8f60005a99f3ad716a7553",
@@ -976,10 +977,11 @@
         }
       ],
       "disposition": {
-        "kind": "external",
-        "evidence": "sites/anatomy-gallery/app/src/content/assets/legacy-dental-assets.json",
-        "reason": "Original mouth mirror object from the external Dental Review Studio. Its existing delivery receipt owns recovery and the Library route."
-      }
+        "kind": "unavailable",
+        "evidence": "sources/display-derivatives.json",
+        "reason": "The retained source renderings support a static review. The retired studio download has no admitted Gallery model."
+      },
+      "unavailable": "Historical studio export unavailable through Gallery. The review retains the source renderings."
     },
     "heart/Cardiac_Atlas/Cardiac_Atlas.blend": {
       "sha256": "9655499d29c8498de84c172c2e160d329950ecedf06bee86c2668e0f42b9c837",

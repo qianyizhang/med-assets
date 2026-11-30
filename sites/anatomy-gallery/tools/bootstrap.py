@@ -77,7 +77,7 @@ def bootstrap(site, output, *, selection, source=None, seed_input=None,
         if selection == 'published':
             prepare_published(site, source, project, seed_path=seed)
         else:
-            inputs = site / '.local/viewer-inputs' if viewer_inputs is None else viewer_inputs
+            inputs = site / '.local/recovery/viewer-inputs' if viewer_inputs is None else viewer_inputs
             if not present(inputs):
                 if offline:
                     raise ValueError('Missing pinned viewer inputs in offline mode. Run without --offline to restore them.')

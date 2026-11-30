@@ -53,10 +53,10 @@ From **Use Cases → Airway Review → Trace the first bronchial fork**, select 
 | `viewer.lock.json` | Official Three.js r180 module and MIT license URLs, sizes and SHA-256 values. |
 | `snapshot-reference.json` | `surveySeedPublication` pins the frozen Survey inputs and v7 recovery. `livePublication` binds the current Gallery release, HTML, snapshot and API response. |
 | `tools/` | Survey reproduction, local preview and framework assembly. |
-| [Transport tools](../../transport/tools/) | Seed and legacy media restore, delivery manifest preparation, fetch and upload. |
+| [Transport tools](../../transport/tools/) | Seed and collection restore, delivery manifest preparation, fetch and upload. |
 | `.local/publication/` | Ignored publishing Git checkout; retain its remote ancestry. |
 | `.local/gallery-candidate/` | Default location for the candidate preview and browser checks. Bootstrap assembles the generated project from the `app/` overlays. |
-| `.local/preview/` | Retained split preview and original snapshot. The old preview was stopped during the package move. Use the loopback command below for the current Gallery. |
+| `.local/recovery/` | Pinned viewer inputs, original snapshot and framework recovery ZIP. |
 
 - **Asset bytes** · [Public downloads and R2 migration](../../transport/README.md).
 - **Delivery index** · [The source index](app/src/content/assets/delivery-index.json) declares the public asset routes. Assembly writes a byte-identical `r2-trial.json` in the generated project for the protected Worker imported from the pinned framework.
@@ -68,16 +68,12 @@ opens the Library specimen with its preview, review, limitations and Balanced GL
 The download checks the published manifest and verifies the file size and
 SHA-256 before saving. The card also links to the GitHub export.
 
-The [legacy focus review](https://dental-fdi31-focus-review-oct28.landy123007.chatgpt.site/fdi31/)
-serves the [bilingual notice](retirements/fdi31/index.html) with links to
-the survey and canonical R2 bytes. On 2026-11-19 the survey and legacy
-notice reached public version 7. The survey revision is recorded in
-[`snapshot-reference.json`](snapshot-reference.json). The legacy Site
-source is `75c28214f68cec33cf7a83abcab7bcdcee2d543a` and its deployment
-is `appgdep_6afea201fdb4819185df77820acaa74a`.
-
-At the November 19 release, Chrome readback matched the 1,001-route index, Balanced GLB, and
-the pinned framework backup ZIP against their checked-in identities.
+The former standalone focus review was handed off to Gallery in public version 7 on
+2026-11-19. Its archived deployment was `appgdep_6afea201fdb4819185df77820acaa74a`
+at source `75c28214f68cec33cf7a83abcab7bcdcee2d543a`. The portable review and
+its evidence remain in [the specimen package](../../reviews/swirendo_fdi31/2026-10-28-balanced-focus/README.md).
+The [November 19 publication and recovery pins](snapshot-reference.json) bind
+the release that passed Chrome readback for the index, Balanced GLB and framework ZIP.
 
 ## Restore and build locally
 
@@ -92,7 +88,7 @@ node sites/anatomy-gallery/tools/preview_gallery.mjs sites/anatomy-gallery/.loca
 Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm packages and uv wheels already available. Bootstrap verifies the local framework commit, tree, runtime manifest, Site bindings and seed identity on each run. The first run can fetch the pinned Three.js files and MIT license, install the lockfile's npm packages, and fetch the exact Pillow versions. A build appears at `--output` after protected runtime verification and client compilation. For byte-for-byte rehearsal comparisons, prefix the bootstrap command with `env -u CODEX_SESSION_ID -u CODEX_THREAD_ID`. The pinned framework embeds a local chat link in the HTML when either variable contains a valid thread ID.
 
 - **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title.
-- **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json). Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
+- **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from `.local/recovery/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
 - **Generated WebPs** · [Display bindings](../../sources/display-derivatives.json) select Pillow 11.3.0 with libwebp 1.5.0 or Pillow 12.2.0 with libwebp 1.6.0. Bootstrap verifies the hydrated PNGs and any cached WebPs, and fills missing display bytes before validating campaign evidence. The lossless WebP settings preserve exact RGBA.
 - **Published rehearsal** · Use `--selection published --source /path/to/site-checkout` and a fresh `--output`. The selected checkout must contain the exact commit in [the live publication record](snapshot-reference.json). Bootstrap verifies the seed-derived snapshot before building the rehearsal.
 
@@ -114,7 +110,7 @@ requires source reconstruction. Once a compatible immutable release bundle
 replays the UI, API and resource routes, retire the source patch for that release.
 
 For legacy catalogue thumbnails and portraits, the loopback preview can also read
-the exact original snapshot from `.local/preview/dist/snapshot.<sourceSnapshotSha256>.json`.
+the exact original snapshot from `.local/recovery/previews/snapshot.<sourceSnapshotSha256>.json`.
 The retained original snapshot and the standalone offline HTML have their own
 recovery paths. Neither supplies the Site's Three.js modules.
 
@@ -124,27 +120,19 @@ A hydrated checkout supplies the dental video treatments and the retained kidney
 
 ```sh
 python3.12 transport/tools/restore_collection.py teaching-media --subset dental-image26 \
-  --from-zip .artifacts/teaching-backup/med-assets-teaching-c803735.zip
+  --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip
 ```
 
 After restoring a film, select **Retry video** in the running preview. The preview serves those six MP4s only when local content matches the member digests. The Gallery uses its existing public delivery index for other media. Image 2.6 playback has a separate public delivery decision.
 
-### Legacy Dental Review media
+### Archived Dental Review media
 
-The local dental reviews include the exact original studio PNGs and GLBs for
-cotton tweezers and mouth mirror, plus the historical prepared-incisor PNG.
-Restore those ten payloads from the repository root with Python 3.12 and curl.
-
-```sh
-python3.12 transport/tools/restore_legacy_dental.py
-```
-
-The [lock](app/src/content/assets/legacy-dental-assets.json) pins the public
-source URL, byte count and SHA-256 for each original. The command writes the
-verified bytes to the ignored `.local/legacy-dental/` cache. The read-only
-preview checks the cache at request time, so a restored file becomes available
-on reload. The tracked WebPs preserve the reviewed pixels. Public cutover of
-these exact routes needs a separate delivery decision.
+The cotton tweezers, mouth mirror and prepared-incisor reviews use tracked WebP
+witnesses bound in the [display manifest](../../sources/display-derivatives.json).
+The tweezers and mirror Studio GLBs have unavailable Library entries with their
+exact historical identities. For an authorized audit, the 10 original PNG and
+GLB bodies are in the ignored private recovery ZIP
+`.artifacts/recovery-cache/private/retired-dental-originals.zip`.
 
 ## Candidate Library admission
 

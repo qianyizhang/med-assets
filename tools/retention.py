@@ -108,7 +108,6 @@ def explain(root, paths):
     for manifest, label in (
         (DELIVERY_INDEX, 'Current public Gallery declaration'),
         (f'{GALLERY_ASSETS}/local-delivery.json', 'Candidate Gallery read declaration'),
-        (f'{GALLERY_ASSETS}/legacy-dental-assets.json', 'Optional legacy Dental Review declaration'),
     ):
         add_assets(read_json(root, manifest), label, manifest)
 

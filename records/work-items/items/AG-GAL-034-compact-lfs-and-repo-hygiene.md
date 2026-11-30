@@ -47,7 +47,7 @@ The audited base is `5b2a9b059cdcd08811261164f9ef1f6de51a4b00`. Applied the elig
 
 The [archive catalog](../../../transport/collection-archives.json) pins both immutable ZIP identities and their original-path member manifests. The review packages are adrenal r04 and r05, the kidney location prototype, HRA ovary–tubal r01, ulnar elbow r01, pharynx/larynx visibility and the skin navigation trial. Reuse terms and source attribution travel in the per-member records. The corresponding READMEs describe recovery and link to existing copies of figures.
 
-The source revision and published Git history remain available for rollback. Slice 34C preserved the verified local ZIP copies and receipts under `.artifacts/ag-gal-034b/`. The first carotid upload remains in Object Library. The catalog pins its replacement with publicly resolvable attribution links and identical payload bytes.
+The source revision and published Git history remain available for rollback. The verified ZIP copies and selected receipts now live under `.artifacts/recovery-cache/`. The first carotid upload remains in Object Library. The catalog pins its replacement with publicly resolvable attribution links and identical payload bytes.
 
 ### Verification
 
@@ -68,7 +68,20 @@ Completed on 2026-11-30 from the verified merge. A fresh restore from the merged
 
 The hydrated payload gate passed with all 1,982 current LFS paths. The offline Gallery reproduced the verified Slice 34B HTML and three manifests byte-for-byte and served all 340 declared image and model URLs with the study server stopped.
 
-The cleanup inventory, receipts, and preview archive are under `.artifacts/ag-gal-034c/`. The scratch receipt SHA-256 is `24f81fe02e0b39cf93477ccb83f7cfd4980d49b44b055a8f1d87a52e38b08dae`. The LFS receipt SHA-256 is `31fafced591da4fdaea9bc451e6d1cb865766155bf0c1d871202fa1e1ef0c2e8`. The preview archive SHA-256 is `ffd87926b8e89b759abef0a59be17084688bc5a2d77ed4f25ec9975c0f8d7d92`.
+Selected receipts now live under `.artifacts/recovery-cache/deep-clean/earlier-receipts/ag-gal-034c/`. The subsequent deep clean retired the superseded trial preview archive. The scratch receipt SHA-256 is `24f81fe02e0b39cf93477ccb83f7cfd4980d49b44b055a8f1d87a52e38b08dae`. The LFS receipt SHA-256 is `31fafced591da4fdaea9bc451e6d1cb865766155bf0c1d871202fa1e1ef0c2e8`. The preview archive SHA-256 is `ffd87926b8e89b759abef0a59be17084688bc5a2d77ed4f25ec9975c0f8d7d92`.
+
+## Deep-clean follow-up · 2026-11-30
+
+| Area | Verified result |
+| --- | --- |
+| Local scratch | Removed 172 entries from `.artifacts/`. The volume gained 36,864,000,000 available bytes during this step. Kept the verified collection ZIPs, dental inputs and receipts, plus a private Git and payload recovery bundle. |
+| Gallery build cache | Removed 31 entries accounting for 468,091,261 logical bytes. The volume gained 409,600,000 available bytes during this step. Kept `app`, `gallery-candidate`, `publication` and `recovery`, including the pinned framework ZIP, Three.js inputs and original snapshot. |
+| Git refs and LFS | Removed six local and four remote retired branches, expired reflogs and collected unreachable Git objects. Purged 550 local LFS objects totaling 424,997,212 logical bytes. Verified hydrated bytes for all 1,982 main paths and 1,944 distinct LFS identities. |
+
+The before and after audits, recovery verification and deletion receipts are
+under `.artifacts/recovery-cache/deep-clean/`. The corresponding Gallery work
+retired the six former host dependencies. The master and comparison follow-up
+is [AG-GAL-035](AG-GAL-035-retire-cold-masters-from-gallery-lfs.md).
 
 ## Acceptance
 1. [x] `tools/verify.py offline` enforces `transport/lfs-policy.json` (`*.zip`, `>= 15 MiB`, and stale-exemption checks) with negative unit tests, `tools/cleanup_local.py` passes unit tests, and `docs/ultrasound/` links pass offline verification.

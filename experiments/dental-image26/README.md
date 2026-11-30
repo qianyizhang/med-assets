@@ -27,13 +27,13 @@ list is [stories.json](stories.json); the script document is derived from it.
 ## Restore frozen inputs
 
 From the repository root, use
-`.artifacts/dental-image26/dental-image26-inputs-06bfb80.zip`.
+`.artifacts/recovery-cache/dental-image26-inputs-06bfb80.zip`.
 This **36,488,692-byte** local archive restores 17 files to their original
 repository-relative paths. The files carry the same byte identities as the
 original branch's LFS inputs. [Input hashes](input-sha256.txt).
 
 ```sh
-zip=.artifacts/dental-image26/dental-image26-inputs-06bfb80.zip
+zip=.artifacts/recovery-cache/dental-image26-inputs-06bfb80.zip
 printf '%s  %s\n' ffca11fb6520963db292433187e4383fa8d27d777d0a35a18a5327bed6c48c3e "$zip" |
   shasum -a 256 -c &&
   unzip -n "$zip" &&

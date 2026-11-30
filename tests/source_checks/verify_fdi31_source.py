@@ -12,7 +12,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'lib'))
 sys.path.insert(0, str(ROOT / 'transport/tools'))
-from lfs_transport import Stop, download_source, validate_manifest, verify_bytes, require
+from lfs_transport import Stop, download_gallery, gallery_sources, validate_manifest, verify_bytes, require
 from med_assets.glb import accessor_view, decode_single_buffer
 
 MANIFEST_SHA256 = 'ab97d341e9490f418a06d4d9943c0ab2743f22713c174446d8d3f3c0b7ee1118'
@@ -49,9 +49,10 @@ def verify(raw, output=None):
         output = Path(output)
         require(not output.exists() and not output.is_symlink(), 'Output must be a fresh directory')
         require(output.parent.is_dir(), 'Output parent must already exist')
+    sources = gallery_sources(ROOT)
     rows, payloads = [], []
     for obj in manifest['objects']:
-        data = download_source(obj)
+        data = download_gallery(obj, sources)
         if output is not None:
             payloads.append((Path(obj['file']).name, data))
         rows.append({'file': obj['file'], 'bytes': len(data),

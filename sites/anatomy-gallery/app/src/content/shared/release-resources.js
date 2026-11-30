@@ -1,6 +1,6 @@
 import { assetRoute, assetsByRoute, HASH } from './asset-index.mjs';
 
-export function compileResources({ selection, publicIndex, localDelivery, legacyDental, archive, reviews }) {
+export function compileResources({ selection, publicIndex, localDelivery, archive, reviews }) {
   const published = assetsByRoute(publicIndex);
   const resources = new Map();
   if (selection === 'published') return [];
@@ -28,7 +28,6 @@ export function compileResources({ selection, publicIndex, localDelivery, legacy
     add({ ...file, mediaType });
   }
 
-  for (const file of legacyDental.assets) add(file, { localOnly: true });
   for (const file of archive) add(file, { localOnly: true });
   for (const file of localDelivery.assets) add(file);
   for (const file of localDelivery.receipts) add(file, { url: '/' + file.path, immutable: false, inline: true, sandbox: true });

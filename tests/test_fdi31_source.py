@@ -13,8 +13,14 @@ spec.loader.exec_module(source)
 
 
 class SourceOnlyTests(unittest.TestCase):
+    def setUp(self):
+        sources = source.gallery_sources(ROOT)
+        patcher = patch.object(source, 'gallery_sources', return_value=sources)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_manifest_failure_stops_before_network(self):
-        with patch.object(source, 'download_source') as download:
+        with patch.object(source, 'download_gallery') as download:
             with self.assertRaises(source.Stop):
                 source.verify(source.MANIFEST.read_bytes() + b' ')
             download.assert_not_called()
@@ -23,7 +29,7 @@ class SourceOnlyTests(unittest.TestCase):
         with patch('lfs_transport.http_bytes', return_value=b'bad bytes') as http, \
              patch('lfs_transport.batch') as lfs_batch, \
              patch('lfs_transport.git') as git:
-            with self.assertRaisesRegex(source.Stop, 'Source transport size/hash mismatch'):
+            with self.assertRaisesRegex(source.Stop, 'Object size/SHA-256 mismatch'):
                 source.verify(source.MANIFEST.read_bytes())
             self.assertEqual(http.call_count, 1)
             lfs_batch.assert_not_called()
@@ -36,7 +42,7 @@ class SourceOnlyTests(unittest.TestCase):
         self.assertTrue(all(o['url'].startswith('https://anatomy-dental-review.landy123007.chatgpt.site/review/fdi31-interface-locked-20261027/') for o in m['objects']))
 
     def test_existing_output_is_refused_before_network(self):
-        with tempfile.TemporaryDirectory() as directory, patch.object(source, 'download_source') as download:
+        with tempfile.TemporaryDirectory() as directory, patch.object(source, 'download_gallery') as download:
             with self.assertRaisesRegex(source.Stop, 'fresh directory'):
                 source.verify(source.MANIFEST.read_bytes(), Path(directory))
             download.assert_not_called()
@@ -50,7 +56,7 @@ class SourceOnlyTests(unittest.TestCase):
 
     def test_consumer_failure_removes_new_output(self):
         with tempfile.TemporaryDirectory() as directory, \
-             patch.object(source, 'download_source', return_value=b'fixture'), \
+             patch.object(source, 'download_gallery', return_value=b'fixture'), \
              patch.object(source, 'consume', side_effect=source.Stop('parse failed')):
             output = Path(directory) / 'new'
             with self.assertRaisesRegex(source.Stop, 'parse failed'):

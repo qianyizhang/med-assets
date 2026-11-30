@@ -36,6 +36,11 @@ class CleanupLocalTests(unittest.TestCase):
             (new_art / "blob.bin").write_bytes(b"y" * 512)
             os.utime(new_art, (now - 2 * 86400, now - 2 * 86400))
 
+            recovery_cache = repo / ".artifacts/recovery-cache"
+            recovery_cache.mkdir()
+            os.utime(recovery_cache, (now - 20 * 86400, now - 20 * 86400))
+            (repo / "sites/anatomy-gallery/.local/recovery").mkdir(parents=True)
+
             keep_build = repo / "sites/anatomy-gallery/.local/app"
             keep_build.mkdir(parents=True)
             (keep_build / "bundle.js").write_bytes(b"a" * 1024)
@@ -46,12 +51,12 @@ class CleanupLocalTests(unittest.TestCase):
 
             report = cleanup_local.collect_report(repo, min_age_days=14.0, now=now)
             self.assertEqual(report["mode"], "dry-run")
-            self.assertEqual(report["artifacts"]["count"], 2)
+            self.assertEqual(report["artifacts"]["count"], 3)
             self.assertEqual(report["artifacts"]["totalBytes"], 2560)
             self.assertEqual(report["artifacts"]["agedCount"], 1)
             self.assertEqual(report["artifacts"]["agedBytes"], 2048)
 
-            self.assertEqual(report["galleryLocal"]["count"], 2)
+            self.assertEqual(report["galleryLocal"]["count"], 3)
             self.assertEqual(report["galleryLocal"]["unprotectedCount"], 1)
             self.assertEqual(report["galleryLocal"]["unprotectedBytes"], 4096)
 

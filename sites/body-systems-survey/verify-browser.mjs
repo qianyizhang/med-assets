@@ -197,17 +197,17 @@ try {
       verified.modelSurvey = error.message;
     }
     try {
-      await goto("https://anatomy-verification.landy123007.chatgpt.site/review/", "body");
+      await goto("https://med-assets-model-survey.landy123007.chatgpt.site/#/compare", "body");
       await pause(1600);
       const state = await evaluate(`({url: location.href, title: document.title, body: document.body.innerText.slice(0,850)})`);
-      if (!state.url.startsWith("https://anatomy-verification.landy123007.chatgpt.site/review/") ||
+      if (!state.url.startsWith("https://med-assets-model-survey.landy123007.chatgpt.site/#/compare") ||
           !/model review|anatomy|模型审查|解剖/i.test(state.title) || state.body.length < 50) {
         throw new Error(`Review route returned "${state.title || "untitled"}" with ${state.body.length} visible characters`);
       }
       await capture(out("existing-gallery.png"));
-      verified.gallery = "Live review route capture";
+      verified.galleryCompareCapture = "Live Gallery Compare route capture";
     } catch (error) {
-      verified.gallery = error.message;
+      verified.galleryCompareCapture = error.message;
     }
   }
   if (viewerOrigin) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  adrenalCandidateBookmark, assetUrl,
+  assetUrl,
   bodyPartsAdrenal, bodyPartsReviewPath, comparePath, matchesBodyPartsExport,
 } from './catalog.js';
 import { Evidence } from './Evidence.jsx';
@@ -52,9 +52,6 @@ export function BodyPartsReview() {
       <div className="ga-related">
         <a href={assetUrl(review.artifact)} download>Download this GLB ↓</a>
         <a href={review.record}>Bounded review record and source identities ↗</a>
-        <a href={`https://anatomy-verification.landy123007.chatgpt.site/review/${adrenalCandidateBookmark}`}>
-          Open published verification ↗
-        </a>
         <Link to={comparePath}>Related s1233 teaching study →</Link>
       </div>
     </>

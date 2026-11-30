@@ -165,7 +165,7 @@ From the repository root, restore to the original paths with the verified collec
 
 ```sh
 python3.12 transport/tools/restore_collection.py teaching-media \
-  --from-zip .artifacts/teaching-backup/med-assets-teaching-c803735.zip
+  --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip
 ```
 
 The local integration passed the 434-test offline suite and payload integrity

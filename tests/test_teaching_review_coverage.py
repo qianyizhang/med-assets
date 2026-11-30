@@ -487,7 +487,7 @@ class TeachingPromotionTests(unittest.TestCase):
                 const catalog = compileLibrary(selected, reviews);
                 const publicIndex = { assets: [] };
                 const resources = compileResources({ selection: 'candidate', publicIndex, reviews,
-                  localDelivery: { assets: [], receipts: [] }, legacyDental: { assets: [] }, archive: [] });
+                  localDelivery: { assets: [], receipts: [] }, archive: [] });
                 checkMembership(catalog, publicIndex, resources);
                 const { rows: [row] } = decodeLibrary(catalog);
                 console.log(JSON.stringify({

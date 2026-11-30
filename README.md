@@ -35,10 +35,6 @@ uv run pytest src/assetkit/tests
 - **Backup coverage** · [Exact-tree planning and local byte checks](docs/BACKUP_CHECK.md).
 - **Original import** · [Source identities and current exceptions](docs/WORKFLOW.md#import-and-source-integrity).
 
-## Published consumers
+## Public teaching site
 
-| Site | Entry |
-| --- | --- |
-| Anatomy Gallery | [Public Site](https://med-assets-model-survey.landy123007.chatgpt.site/) · [Build and recovery](sites/anatomy-gallery/) |
-| Body & Heart | [Atlas](https://heart-anatomy-imaging-lab.landy123007.chatgpt.site/) · [3D studio](https://heart-anatomy-imaging-lab.landy123007.chatgpt.site/body/3d/) |
-| Anatomy Verification | [Site](https://anatomy-verification.landy123007.chatgpt.site/) · [Viewer integration](tests/viewer/README.md) |
+[Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) is the canonical teaching site. Use the [build and recovery guide](sites/anatomy-gallery/) for local use and the [collection inventory](docs/gallery/existing-visualizations.md) for records of the earlier standalone sites.

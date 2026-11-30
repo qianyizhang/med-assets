@@ -38,14 +38,31 @@ class Validation(unittest.TestCase):
         compressed = gzip.compress(GLB)
         m['objects'][0].update(encoding='gzip', transportBytes=len(compressed), transportSha256=hashlib.sha256(compressed).hexdigest())
         t.validate_manifest(*encode(m))
-        with patch.object(t, 'http_bytes', return_value=compressed):
-            self.assertEqual(t.download_source(m['objects'][0]), GLB)
+        self.assertEqual(t.decode_historical_transport(compressed, m['objects'][0]), GLB)
 
     def test_manifest_hash_and_size(self):
         raw, digest = encode(MANIFEST)
         for data, sha in [(raw + b' ', digest), (raw, '../escape'), (b' ' * (t.MAX_MANIFEST + 1), digest)]:
             with self.subTest(sha=sha), self.assertRaises(t.Stop):
                 t.validate_manifest(data, sha)
+
+    def test_gallery_download_uses_exact_identity_instead_of_historical_url(self):
+        name = 'legacy model.glb'
+        index = {'assets': [{'name': name, 'sha256': OID, 'bytes': len(GLB)}]}
+        with patch.object(t, 'git', return_value=json.dumps(index)) as git:
+            sources = t.gallery_sources(Path('.'))
+        git.assert_called_once_with(Path('.'), 'show', 'HEAD:' + t.DELIVERY_INDEX)
+        url = f'https://{t.GALLERY_HOST}/assets/{OID}/legacy%20model.glb'
+        with patch.object(t, 'http_bytes', return_value=GLB) as read:
+            self.assertEqual(t.download_gallery(OBJ, sources), GLB)
+            self.assertEqual(read.call_args.args[:2], (url, len(GLB)))
+            read.reset_mock()
+            with self.assertRaisesRegex(t.Stop, 'no exact Gallery delivery'):
+                t.download_gallery({**OBJ, 'bytes': len(GLB) + 1}, sources)
+            read.assert_not_called()
+            read.return_value = GLB[:-1] + b'x'
+            with self.assertRaises(t.Stop):
+                t.download_gallery(OBJ, sources)
 
     def test_duplicate_json_key(self):
         raw = b'{"objects":[],"objects":[],"totalBytes":1}'
@@ -142,11 +159,11 @@ class Validation(unittest.TestCase):
         o = copy.deepcopy(OBJ)
         data = gzip.compress(GLB + b'oversized')
         o.update(encoding='gzip', transportBytes=len(data), transportSha256=hashlib.sha256(data).hexdigest())
-        with patch.object(t, 'http_bytes', return_value=data), self.assertRaises(t.Stop):
-            t.download_source(o)
+        with self.assertRaises(t.Stop):
+            t.decode_historical_transport(data, o)
         o['transportSha256'] = '0' * 64
-        with patch.object(t, 'http_bytes', return_value=data), self.assertRaises(t.Stop):
-            t.download_source(o)
+        with self.assertRaises(t.Stop):
+            t.decode_historical_transport(data, o)
 
     def test_header_and_exact_bytes(self):
         t.verify_bytes(GLB, OBJ)
@@ -212,10 +229,10 @@ class TriggerAndExecution(unittest.TestCase):
 
     def test_no_upload_if_any_source_fails(self):
         other = dict(OBJ, sha256='2' * 64)
-        with tempfile.TemporaryDirectory() as tmp, patch.object(t, 'download_source', side_effect=[GLB, t.Stop('bad source')]), \
+        with tempfile.TemporaryDirectory() as tmp, patch.object(t, 'download_gallery', side_effect=[GLB, t.Stop('bad source')]), \
              patch.object(t, 'git') as git, patch.object(t, 'batch') as batch:
             with self.assertRaises(t.Stop):
-                t.upload_and_readback(Path('.'), {'objects': [OBJ, other]}, Path(tmp))
+                t.upload_and_readback(Path('.'), {'objects': [OBJ, other]}, Path(tmp), {})
             git.assert_not_called()
             batch.assert_not_called()
 
@@ -231,10 +248,10 @@ class TriggerAndExecution(unittest.TestCase):
                 oid = args[2].removeprefix('approved-')
                 return f'version https://git-lfs.github.com/spec/v1\noid sha256:{oid}\nsize 24\n'.encode()
             return b''
-        with tempfile.TemporaryDirectory() as tmp, patch.object(t, 'download_source', return_value=GLB), \
+        with tempfile.TemporaryDirectory() as tmp, patch.object(t, 'download_gallery', return_value=GLB), \
              patch.object(t, 'batch', return_value=remote), patch.object(t, 'git', side_effect=git), \
              patch.object(t, 'readback', return_value=[{'verified': True}]) as readback:
-            result = t.upload_and_readback(Path('.'), {'objects': [OBJ, existing]}, Path(tmp))
+            result = t.upload_and_readback(Path('.'), {'objects': [OBJ, existing]}, Path(tmp), {})
         self.assertEqual([x for x in calls if x[:2] == ('lfs', 'push')], [('lfs', 'push', '--object-id', 'origin', OID)])
         self.assertEqual(result['uploadedObjects'], 1)
         self.assertEqual(result['existingObjectsSkipped'], 1)

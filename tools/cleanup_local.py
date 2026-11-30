@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTECTED_GALLERY_LOCAL = frozenset({"app", "gallery-candidate", "publication"})
+PROTECTED_GALLERY_LOCAL = frozenset({"app", "gallery-candidate", "publication", "recovery"})
 
 
 def entry_size_bytes(path: Path) -> int:
@@ -79,7 +79,10 @@ def collect_report(
     now: float | None = None,
 ) -> dict:
     ts = time.time() if now is None else now
-    artifacts = scan_directory(repo / ".artifacts", now=ts)
+    artifacts = scan_directory(repo / ".artifacts", now=ts, protected=frozenset({"recovery-cache"}))
+    aged_artifacts = [
+        row for row in artifacts if not row["protected"] and row["ageDays"] >= min_age_days
+    ]
     gallery_local = scan_directory(
         repo / "sites/anatomy-gallery/.local", now=ts, protected=PROTECTED_GALLERY_LOCAL
     )
@@ -90,8 +93,8 @@ def collect_report(
         "artifacts": {
             "count": len(artifacts),
             "totalBytes": sum(row["bytes"] for row in artifacts),
-            "agedCount": sum(1 for row in artifacts if row["ageDays"] >= min_age_days),
-            "agedBytes": sum(row["bytes"] for row in artifacts if row["ageDays"] >= min_age_days),
+            "agedCount": len(aged_artifacts),
+            "agedBytes": sum(row["bytes"] for row in aged_artifacts),
             "entries": artifacts,
         },
         "galleryLocal": {
@@ -126,7 +129,7 @@ def render_text(report: dict, *, top: int = 15) -> str:
         f"({art['agedCount']} entries >= {report['minAgeDays']:.0f}d: {fmt_bytes(art['agedBytes'])})",
     ]
     for row in art["entries"][:top]:
-        flag = "aged" if row["ageDays"] >= report["minAgeDays"] else "recent"
+        flag = "keep" if row["protected"] else "aged" if row["ageDays"] >= report["minAgeDays"] else "recent"
         lines.append(f"  {fmt_bytes(row['bytes']):>10}  {row['ageDays']:5.1f}d  [{flag:6}]  .artifacts/{row['name']}")
     lines.append("")
     lines.append(

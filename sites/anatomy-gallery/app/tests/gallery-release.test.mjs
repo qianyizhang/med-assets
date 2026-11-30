@@ -14,7 +14,7 @@ const archive = make('experiments/film.mp4', 'video/mp4');
 const older = { ...make('models/older.glb', 'model/gltf-binary'), name: 'older.glb' };
 const publicIndex = { assets: [older] };
 const inputs = { publicIndex, localDelivery: { assets: [model], receipts: [receipt] },
-  legacyDental: { assets: [] }, archive: [archive], reviews: { campaign: [{ sources: [], views: [evidence] }] } };
+  archive: [archive], reviews: { campaign: [{ sources: [], views: [evidence] }] } };
 
 test('a selected release combines pin-verified reads while leaving public listing and write admission independent', async () => {
   const resources = compileResources({ selection: 'candidate', ...inputs });

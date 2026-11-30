@@ -179,7 +179,7 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
                 from ultrasound_progress import prepare_ultrasound_progress
 
                 prepare_ultrasound_progress(site.parents[1], gallery / 'ultrasound-progress')
-            inputs = viewer_inputs or site / '.local/viewer-inputs'
+            inputs = viewer_inputs or site / '.local/recovery/viewer-inputs'
             prepare_gallery(site, inputs, gallery, offline=offline)
             if (gallery / 'UltrasoundDiscovery.jsx').is_file():
                 from ultrasound_discovery import prepare_discovery

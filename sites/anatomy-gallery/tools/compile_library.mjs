@@ -78,7 +78,6 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
   const resources = compileResources({
     selection, publicIndex, reviews: review,
     ...(candidate && { localDelivery: await read('../assets/local-delivery.json'),
-      legacyDental: await read('../assets/legacy-dental-assets.json'),
       archive: await readTeaching('image26-media.json') }),
   });
   let studyCatalog = studies;
