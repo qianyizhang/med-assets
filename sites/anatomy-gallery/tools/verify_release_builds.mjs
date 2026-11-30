@@ -32,7 +32,8 @@ async function checkCompiledCatalog(project, candidate) {
   const compiled = await import(pathToFileURL(join(gallery, 'selected-library.js')));
   const read = async (name) => JSON.parse(await readFile(join(gallery, name), 'utf8'));
   const rawReview = await read('teaching-inputs/teaching-assessments.json');
-  const expected = candidate ? libraryRows(rawReview)
+  const expected = candidate
+    ? libraryRows(rawReview, { assetkitExports: await read('teaching-inputs/assetkit-exports.json') })
     : libraryRows(await read('../../data.json'), rawReview, { localPreview: false });
   if (candidate) {
     const { addSweepRevisions } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));

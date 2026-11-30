@@ -337,9 +337,12 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
 
 
 def prepare_library_inputs(repo, index, teaching):
+    from assetkit.gallery import export_native_catalog
     from ultrasound_discovery import discovery_metadata, encoded
 
     teaching.mkdir()
+    (teaching / 'assetkit-exports.json').write_text(
+        json.dumps(export_native_catalog(repo), sort_keys=True, indent=2) + '\n', encoding='utf-8')
     (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery_metadata(repo)))
     prepare_teaching_assessments(repo, index, teaching)
     prepare_archive_films(repo, teaching)

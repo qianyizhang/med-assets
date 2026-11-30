@@ -57,6 +57,13 @@ class RetentionTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn(text, result.stdout)
 
+    def test_native_package_media_keeps_its_library_reader(self):
+        path = 'models/adipose-context/r01/selected-source-pads.glb'
+        result = self.query(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('AssetKit 3D dependency · gallery:candidate:library/adipose-context/r01 '
+                      '(sites/anatomy-gallery/library-admission.json)', result.stdout)
+
     def test_path_traversal_is_rejected(self):
         result = self.query('../outside')
         self.assertNotEqual(result.returncode, 0)

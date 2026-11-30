@@ -94,6 +94,27 @@ AssetKit consumer lookup retired the 11 reviewed Body Systems stop descriptions.
 
 Wave 3A retired the unpinned standalone ultrasound sweep projection. All 28 standalone sweeps have native `sceneAssets` pins. Immediately before retirement the legacy path added zero sweep consumers. [Wave 3A evidence](ultrasound-refinement/wave-3a/README.md)
 
+## Gallery compiler consolidation
+
+The candidate package declarations now bind 103 native media entries by exact
+AssetKit export reference. Forty retained non-native media entries keep their
+recorded identities. Candidate assembly and admission planning stage verified
+package identities for the compiler. A listed native export needs verified
+local bytes or a matching Git LFS pointer. The candidate checks any matching
+public and local delivery declarations against that identity. The committed
+[admission ledger](../../sites/anatomy-gallery/library-admission.json) still
+records reverse routes and retained dispositions for the candidate.
+
+Compared with `1a4b4f2`, the hydrated offline build reproduced the selected
+Library, release resource model, proposed admission ledger and built HTML byte
+for byte. The ledger also matched the committed file. The HTML SHA-256 is
+`99fd68a150d8ad188db9e6edec07a2f7512acb5a451c58542e02cff2e2c245b6`.
+The [compiler regressions](../../src/assetkit/tests/test_gallery_admission.py)
+cover unresolved references, duplicate identity fields, raw native declarations,
+delivery drift, missing or invalid payload identities and preservation of the
+previous compiled output. The retained lookup still reports the native reader
+through the admission ledger.
+
 ## Shared concepts
 
 The 83 native package records were integrated using exact export and part identities. The shared [concept graph](../../src/assetkit/vocab.py) has zero nodes and edges at migration close. The animated Cardiac Atlas declares five provisional package-local concept IDs. Those IDs do not establish shared relationships. Defer a shared vocabulary until a named reader needs cross-package concept expansion. At that point, record the necessary concepts and evidenced relationships and exercise that reader's resolution.

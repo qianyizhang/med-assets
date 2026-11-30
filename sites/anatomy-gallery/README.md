@@ -125,8 +125,10 @@ export includes the shared runtime, credits and licenses. When preview logs a
 missing or corrupt pack, run its restore command and retry the same route.
 
 The [Library package declarations](app/src/content/gallery/library-packages.json)
-record the Survey source revision and date for the catalogued families. Media
-entries pin their recorded byte counts and SHA-256 values. Entries marked
+record the Survey source revision and date for the catalogued families. Native
+3D media entries name the package record, asset, revision and export. The build
+resolves their byte counts and SHA-256 values through AssetKit. Retained
+non-native media entries carry their file identities directly. Entries marked
 `deliveryOnly` have no archived Survey source link.
 
 The v10 rehearsal uses the frozen publication source and a catalog adapter so its
@@ -174,7 +176,10 @@ GLB bodies are in the ignored private recovery ZIP
 
 The candidate compiler checks each listed 3D file and its family, revision and
 recommendation routes against [Library admission](library-admission.json).
-Package records own native exports. The maintained register and accepted
+Package records own native exports. Candidate assembly and admission planning
+stage their verified identities in `teaching-inputs/assetkit-exports.json`.
+The compiler checks the native files it uses against AssetKit and any matching
+public or local delivery entries. The maintained register and accepted
 assessment store still own selection and review evidence. The admission records
 why retained history, replay sources, frozen deliveries, external dental tools and
 unavailable originals keep their routes. AssetKit `impact` uses the native

@@ -6,7 +6,7 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, TypedDict
 
 from med_assets.artifacts import repo_file, source_path, unique_keys
 from med_assets.teaching import CurrentTeaching
@@ -103,6 +103,55 @@ def _native_exports(registry: AssetRegistry) -> dict[str, list[tuple[RecordExpor
     return exports
 
 
+class NativeExport(TypedDict):
+    ref: dict[str, str]
+    path: str
+    sha256: str
+    bytes: int
+    format: str
+
+
+class NativeExportCatalog(TypedDict):
+    schemaVersion: Literal[1]
+    byRef: dict[str, NativeExport]
+    byPath: dict[str, list[str]]
+
+
+def export_native_catalog(repo: Path) -> NativeExportCatalog:
+    """Stage compiler identities. Keep unverified paths visible without supplying their bytes."""
+    native = _native_exports(AssetRegistry.load(repo, include_legacy_adapters=False))
+    by_ref: dict[str, NativeExport] = {}
+    by_path: dict[str, list[str]] = {}
+    for path, entries in sorted(native.items()):
+        refs: list[str] = []
+        for ref, export in entries:
+            if (
+                not export.sha256
+                or not export.bytes
+                or export.storage_status not in {"verified", "pointer-match"}
+            ):
+                continue
+            key = f"{ref.record}#{ref.asset}@{ref.revision}:{ref.export}"
+            if key in by_ref:
+                raise AssetKitError(f"Ambiguous Gallery native export: {key}")
+            by_ref[key] = {
+                "ref": {
+                    "record": ref.record,
+                    "asset": ref.asset,
+                    "revision": ref.revision,
+                    "export": ref.export,
+                },
+                "path": path,
+                "sha256": export.sha256,
+                "bytes": export.bytes,
+                "format": export.format,
+            }
+            refs.append(key)
+        # An invalid native export must not be mistaken for a retained non-native path.
+        by_path[path] = sorted(refs)
+    return {"schemaVersion": 1, "byRef": by_ref, "byPath": by_path}
+
+
 def read_library_admission(
     repo: Path,
     registry: AssetRegistry | None = None,
@@ -125,6 +174,16 @@ def read_library_admission(
         if (export.path, export.sha256, export.bytes) != (path, row.sha256, row.bytes):
             raise AssetKitError(f"Gallery package ref differs from the exact Library file: {path}")
     return admission
+
+
+def _check_native_storage(registry: AssetRegistry, admission: LibraryAdmission) -> None:
+    for path, row in admission.paths.items():
+        if row.ref is not None:
+            _, _, export = registry.require_record_export(row.ref)
+            if export.storage_status not in {"verified", "pointer-match"}:
+                raise AssetKitError(
+                    f"Gallery native export storage is {export.storage_status}: {path}"
+                )
 
 
 def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
@@ -235,8 +294,10 @@ def _check_compiled_selections(
 
 def check_compiled_library(repo: Path, compiled: CompiledLibrary) -> None:
     """Validate the real compiler's observations before writing the candidate read models."""
-    admission = read_library_admission(repo)
+    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    admission = read_library_admission(repo, registry)
     _check_compiled_files(admission, compiled)
+    _check_native_storage(registry, admission)
     _check_dispositions(repo, admission)
     _check_compiled_selections(repo, admission, compiled)
 
@@ -256,7 +317,8 @@ def plan_library_admission(repo: Path, compiled: CompiledLibrary) -> LibraryAdmi
         raise AssetKitError(
             f"Remove retired Gallery dispositions before refreshing: {', '.join(sorted(stale))}"
         )
-    native = _native_exports(AssetRegistry.load(repo, include_legacy_adapters=False))
+    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    native = _native_exports(registry)
     proposed: dict[str, Admission] = {}
     for path, matches in sorted(observed.items()):
         source_path(path)
@@ -302,6 +364,7 @@ def plan_library_admission(repo: Path, compiled: CompiledLibrary) -> LibraryAdmi
         )
     admission = LibraryAdmission(schema_version=1, paths=proposed)
     _check_compiled_files(admission, compiled)
+    _check_native_storage(registry, admission)
     _check_dispositions(repo, admission)
     _check_compiled_selections(repo, admission, compiled)
     return admission

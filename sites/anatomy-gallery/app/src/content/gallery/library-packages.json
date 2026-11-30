@@ -19,9 +19,12 @@
       "detailImage": "/assets/a3acf4e965db3746138691cfe476bd87359c6da639bb4845b817b604160fab37/preview.webp",
       "media": [
         {
-          "path": "models/adipose-context/r01/selected-source-pads.glb",
-          "bytes": 49724,
-          "sha256": "e56010adfe8aa587db77c0cd847c0dcdfbb8951bc90c92eddb27643512a38531"
+          "ref": {
+            "asset": "anatomy:authored:adipose-pads",
+            "revision": "r01",
+            "export": "teaching",
+            "record": "models/adipose-context/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -77,9 +80,12 @@
       "detailImage": "/assets/3863b41f055cf2e71bc44f8e73d0616e595958e8a4f3e3a930bb9d86708d0af9/preview.webp",
       "media": [
         {
-          "path": "models/aorta/exports/metadata-cleanup-r01/aorta.glb",
-          "bytes": 1189384,
-          "sha256": "f3c68980cbdbfbc1142751062e79d15f96e4d0dc6690e12d42d294c9d4d3b4ef"
+          "ref": {
+            "asset": "anatomy:s1233:aorta",
+            "revision": "metadata-cleanup-r01",
+            "export": "teaching",
+            "record": "models/aorta/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -149,9 +155,12 @@
       "detailImage": "/assets/bf4f4b5636ed3eb0bfd40aabe7a01bae40a793d42c4949a69956dcd66f7c8464/preview.webp",
       "media": [
         {
-          "path": "models/bladder/exports/hra-female-context-r03/bladder_hra_female_context_r03.glb",
-          "bytes": 2449600,
-          "sha256": "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9"
+          "ref": {
+            "asset": "anatomy:hra:bladder",
+            "revision": "hra-female-context-r03",
+            "export": "pelvic-context",
+            "record": "models/bladder/asset.record.json"
+          }
         },
         {
           "path": "models/bladder/exports/metadata-cleanup-r01/bladder.glb",
@@ -207,10 +216,13 @@
           "sha256": "4c7c738b3ca6ae6cc7e44a449be0f7d26d04ceb9975e43d3b834a2caad96618c"
         },
         {
-          "path": "models/blood_cell_study/source/blood-cell-authored-study-r05-public.blend",
-          "bytes": 8560432,
-          "sha256": "f3123f0c84444ada60a2c0abe81520b166da4a4be69ba447211c11ada2191ad1",
-          "deliveryOnly": true
+          "deliveryOnly": true,
+          "ref": {
+            "asset": "anatomy:authored:blood-cell-forms",
+            "revision": "native-r05",
+            "export": "editable",
+            "record": "models/blood_cell_study/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -406,14 +418,20 @@
       "detailImage": "/assets/27a6302ea4bcae17b27e3d79f6eb53875a16d03725575d93dcdb3d7a7513a732/preview.webp",
       "media": [
         {
-          "path": "models/dental-root-support/v3/molar-support-v3.glb",
-          "bytes": 3078744,
-          "sha256": "4989befb8409d951d2a0220948c97a9afaf4ac62193fdfa3b97450201e457a02"
+          "ref": {
+            "asset": "anatomy:synthetic:molar-root-support",
+            "revision": "v3",
+            "export": "molar-support",
+            "record": "models/dental-root-support/asset.record.json"
+          }
         },
         {
-          "path": "models/dental-root-support/v3/synthetic-pdl-v3.glb",
-          "bytes": 3305740,
-          "sha256": "0d53613e1fa392657c20e597e04c3945d18150bf41c707f022d73acb37bc7463"
+          "ref": {
+            "asset": "anatomy:synthetic:molar-root-support",
+            "revision": "v3-pdl",
+            "export": "synthetic-pdl",
+            "record": "models/dental-root-support/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -526,9 +544,12 @@
       "detailImage": "/assets/008a9f8007d962e1236c24e5d518359547a2771ab30cffff8a2bd05ff35e90fb/preview.webp",
       "media": [
         {
-          "path": "models/esophagus_wall/exports/authored-cutaway-r01/esophagus-wall-cutaway-r01.glb",
-          "bytes": 201328,
-          "sha256": "e4f51a86040ef115776fe06a33443982f7b63243332681e53dadaa77f81c05f5"
+          "ref": {
+            "asset": "anatomy:authored:esophageal-wall",
+            "revision": "authored-cutaway-r01",
+            "export": "teaching",
+            "record": "models/esophagus_wall/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -548,9 +569,12 @@
       "detailImage": "/assets/c89e5744760e8c3cf83afcb361532fbe5173b2fb0af486a290d28131485b1624/preview.webp",
       "media": [
         {
-          "path": "models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb",
-          "bytes": 10054784,
-          "sha256": "457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750"
+          "ref": {
+            "asset": "anatomy:hra:eye-anterior-segment",
+            "revision": "hra-v1-3-r01",
+            "export": "diagnostic",
+            "record": "models/eye_anterior_segment/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -584,9 +608,12 @@
       "detailImage": "/assets/de855c6568a0c4de94a441f17573dc5803d8255f473137808e0c8a4d7489adf5/preview.webp",
       "media": [
         {
-          "path": "models/eye_exterior/exports/z-native-courses-r01/eye-exterior-courses.glb",
-          "bytes": 674580,
-          "sha256": "39fd2cc18b2352b2ac73b46e76f486aa7eb7a8c0cc301a77a9b178a1cb8f70b9"
+          "ref": {
+            "asset": "anatomy:z-anatomy:eye-exterior-courses",
+            "revision": "z-native-courses-r01",
+            "export": "teaching",
+            "record": "models/eye_exterior/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -634,9 +661,12 @@
       "detailImage": "/assets/cbc76513fb4b0c250a2f8930c826bed60a624df177e870ff570b5cc896507564/preview.webp",
       "media": [
         {
-          "path": "models/gallbladder/exports/metadata-cleanup-r01/gallbladder.glb",
-          "bytes": 2124988,
-          "sha256": "faa06e38130b3f63cc0094914eeb9adfb874ba2a2dc78da49e1c255c1f740227"
+          "ref": {
+            "asset": "anatomy:s1233:gallbladder-display",
+            "revision": "metadata-cleanup-r01",
+            "export": "teaching",
+            "record": "models/gallbladder/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -706,9 +736,12 @@
       "detailImage": "/assets/3a53136f108eeee09be7dcaa026f5fb973346843e11e03c710df1074ed157702/preview.webp",
       "media": [
         {
-          "path": "models/hypothalamus/exports/source-candidate-01/hypothalamus_source_frame.glb",
-          "bytes": 75720,
-          "sha256": "b6d73d6b5a33006391a743c650ccc06b65b9b9afaaaebbcf1d05102d4399274c"
+          "ref": {
+            "asset": "anatomy:bp3d:hypothalamus",
+            "revision": "source-candidate-01",
+            "export": "teaching",
+            "record": "models/hypothalamus/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -747,14 +780,20 @@
           "sha256": "cd6cd488943fe721101955322b343a8c9441f1d4ff8c5042dd4e1ca7462f7891"
         },
         {
-          "path": "models/joints/exports/z-knee-r01/knee_z_native.glb",
-          "bytes": 365864,
-          "sha256": "6dcc793e4132e62e4962e504bef0d595bb2e7d3a31881137244f31eadbb53aad"
+          "ref": {
+            "asset": "anatomy:z-anatomy:right-knee",
+            "revision": "z-knee-r01",
+            "export": "teaching",
+            "record": "models/joints/knee/asset.record.json"
+          }
         },
         {
-          "path": "models/joints/exports/z-rotator-cuff-r01/right-rotator-cuff.glb",
-          "bytes": 703536,
-          "sha256": "edf5c2fc5322adc1c75703143b3fba5a2be3ecd87d5559bce1441c1977a4eb30"
+          "ref": {
+            "asset": "anatomy:z-anatomy:right-rotator-cuff",
+            "revision": "z-rotator-cuff-r01",
+            "export": "teaching",
+            "record": "models/joints/rotator-cuff/asset.record.json"
+          }
         },
         {
           "path": "models/joints/exports/z-shoulder-r01/shoulder_z_native.glb",
@@ -1095,9 +1134,12 @@
       "detailImage": "/assets/297f4d2ae6155dc98286937d8422b76c16f4376d512eea25f94c20c8e39be1f5/preview.webp",
       "media": [
         {
-          "path": "models/lung_right/exports/metadata-cleanup-r01/lung_right.glb",
-          "bytes": 2653664,
-          "sha256": "3f8476ddd9d04448f4c1f63e85408860d7957f099e87170e8099efe635c16a78"
+          "ref": {
+            "asset": "anatomy:s1233:right-lung-display",
+            "revision": "metadata-cleanup-r01",
+            "export": "teaching",
+            "record": "models/lung_right/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1203,9 +1245,12 @@
       "detailImage": "/assets/b5e24f198b5b1db84809da529810f1a1a75d150ee1953423f7bb5320ef97a595/preview.webp",
       "media": [
         {
-          "path": "models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb",
-          "bytes": 30517312,
-          "sha256": "7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7"
+          "ref": {
+            "asset": "anatomy:z-anatomy:muscle",
+            "revision": "z-anatomy-r02",
+            "export": "muscle",
+            "record": "models/muscle/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1239,9 +1284,12 @@
       "detailImage": "/assets/972942c905e37918595ac124f3556f265bd8d4e72393b1e25fa49b1faebd6969/preview.webp",
       "media": [
         {
-          "path": "models/nose_sinuses/exports/nih3d-airspace-r01/nasal_airspace.glb",
-          "bytes": 4758484,
-          "sha256": "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be"
+          "ref": {
+            "asset": "anatomy:nih3d:nasal-airspace",
+            "revision": "nih3d-airspace-r01",
+            "export": "cast",
+            "record": "models/nose_sinuses/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -1261,9 +1309,12 @@
       "detailImage": "/assets/8be17e546a7cb1d054a15e86d8ea45365e9bac326bda28f3e11c9fbc8029862a/preview.webp",
       "media": [
         {
-          "path": "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb",
-          "bytes": 681552,
-          "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1"
+          "ref": {
+            "asset": "anatomy:hra:ovaries",
+            "revision": "hra-ovary-tubal-r01",
+            "export": "reference",
+            "record": "models/ovaries/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1297,9 +1348,12 @@
       "detailImage": "/assets/d37972d01ab388e1ca2888e94e89ce810c41560a5b33f3280d316bacb2810242/preview.webp",
       "media": [
         {
-          "path": "models/pancreas/exports/hra-female-context-r04/pancreas_hra_female_context_r04.glb",
-          "bytes": 1373872,
-          "sha256": "aa15f9248027c248886a9cf8d4f5f401b2753176c800851f648b03d88d97ebed"
+          "ref": {
+            "asset": "anatomy:hra:pancreas",
+            "revision": "hra-female-context-r04",
+            "export": "reference",
+            "record": "models/pancreas/asset.record.json"
+          }
         },
         {
           "path": "models/pancreas/exports/metadata-cleanup-r01/pancreas.glb",
@@ -1350,14 +1404,20 @@
       "detailImage": "/assets/5ad5b274a2ad1451d8028e869141cb3775a9dd27917c5694a322d9099272b97f/preview.webp",
       "media": [
         {
-          "path": "models/parathyroids/exports/z-localization-r01/parathyroids_native.glb",
-          "bytes": 11544,
-          "sha256": "b6fbbabfa7efd12b8c377f5bc56193bd81776daab999a8c1ac8286f693b85b45"
+          "ref": {
+            "asset": "anatomy:z-anatomy:parathyroids",
+            "revision": "z-localization-r01",
+            "export": "glands",
+            "record": "models/parathyroids/asset.record.json"
+          }
         },
         {
-          "path": "models/parathyroids/exports/z-localization-r01/parathyroids_thyroid_context.glb",
-          "bytes": 59456,
-          "sha256": "7759008c5682ac76e77f39f68f5cd421ea42cfe5252cebe9bd82ecc54dc04345"
+          "ref": {
+            "asset": "anatomy:z-anatomy:parathyroids",
+            "revision": "z-localization-r01",
+            "export": "thyroid-context",
+            "record": "models/parathyroids/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -1377,9 +1437,12 @@
       "detailImage": "/assets/e857648a55299f7d098110f28595bbc42b9a154ee424eb263c14bef2e2d17377/preview.webp",
       "media": [
         {
-          "path": "models/parotid_glands/exports/source-candidate-02/parotid_glands_source_frame.glb",
-          "bytes": 63688,
-          "sha256": "fc21df4c24bad92c3fb11873adf601ebf5bad066365b60be6e4366aced731d34"
+          "ref": {
+            "asset": "anatomy:z-anatomy:parotid-pair",
+            "revision": "source-candidate-02",
+            "export": "pair",
+            "record": "models/parotid_glands/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1413,9 +1476,12 @@
       "detailImage": "/assets/4704ae34c1228e1330bde13886597ec963915e1cef1f23905346a9c8c217e59f/preview.webp",
       "media": [
         {
-          "path": "models/penis/exports/z-native-components-r04/penile_internal_components.glb",
-          "bytes": 61664,
-          "sha256": "c44d35e13be11d2fb35141747d819d4609a45ca0a5527c89e1015618d17cab70"
+          "ref": {
+            "asset": "anatomy:z-anatomy:penile-components",
+            "revision": "z-native-components-r04",
+            "export": "components",
+            "record": "models/penis/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -1435,19 +1501,28 @@
       "detailImage": "/assets/4844dd1f9174285dd9273449875c1c17f73d8139b0b9b054e61d4289574be404/preview.webp",
       "media": [
         {
-          "path": "models/peripheral_nerves/exports/median-wrist-r01/right-median-wrist.glb",
-          "bytes": 834404,
-          "sha256": "6094265d2263f3b501f4e487ff7f859b83205bde99bca9312d48c26f29680c50"
+          "ref": {
+            "asset": "anatomy:z-anatomy:median-wrist",
+            "revision": "median-wrist-r01",
+            "export": "regional",
+            "record": "models/peripheral_nerves/median-wrist/asset.record.json"
+          }
         },
         {
-          "path": "models/peripheral_nerves/exports/sciatic-hip-r01/right-sciatic-hip.glb",
-          "bytes": 559144,
-          "sha256": "72077a97a8a935a7a4623443c1c0fd61ab48a9bf4ad895af058345b7a372abd6"
+          "ref": {
+            "asset": "anatomy:z-anatomy:sciatic-hip",
+            "revision": "sciatic-hip-r01",
+            "export": "regional",
+            "record": "models/peripheral_nerves/sciatic-hip/asset.record.json"
+          }
         },
         {
-          "path": "models/peripheral_nerves/exports/ulnar-elbow-r01/right-ulnar-elbow.glb",
-          "bytes": 187708,
-          "sha256": "94a7bde3f8a2882cc632082301d7701a737a769e1d1afe0f55629ecac3013ac3"
+          "ref": {
+            "asset": "anatomy:z-anatomy:ulnar-elbow",
+            "revision": "ulnar-elbow-r01",
+            "export": "regional",
+            "record": "models/peripheral_nerves/ulnar-elbow/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1504,9 +1579,12 @@
       "detailImage": "/assets/ec66b0e94a2e4499f7ef2291bcc7f70a5c89591667f94b20c67788bcad268330/preview.webp",
       "media": [
         {
-          "path": "models/pharynx_larynx/exports/r03/pharynx_larynx.glb",
-          "bytes": 5050088,
-          "sha256": "d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530"
+          "ref": {
+            "asset": "anatomy:bp3d:pharynx-larynx",
+            "revision": "r03",
+            "export": "regional",
+            "record": "models/pharynx_larynx/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1540,9 +1618,12 @@
       "detailImage": "/assets/267586028bc6ce67514f749ddc6ba0eac1d020ea0032e1f1365cff9ac4066b3c/preview.webp",
       "media": [
         {
-          "path": "models/pituitary/exports/source-candidate-01/pituitary_source_frame.glb",
-          "bytes": 22296,
-          "sha256": "8eae4c6d05b0c9de5128ae6f574a97265cb392a44567fcac5ea0b9b7f1dbca68"
+          "ref": {
+            "asset": "anatomy:bp3d:pituitary",
+            "revision": "source-candidate-01",
+            "export": "exterior",
+            "record": "models/pituitary/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1576,9 +1657,12 @@
       "detailImage": "/assets/d2b0e6efae3c6ce035ce834429c222c9f1c5e994b33a97862790824579646df7/preview.webp",
       "media": [
         {
-          "path": "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb",
-          "bytes": 4917576,
-          "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa"
+          "ref": {
+            "asset": "anatomy:hra:placenta",
+            "revision": "hra-v1-1-r02",
+            "export": "reference",
+            "record": "models/placenta/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1612,9 +1696,12 @@
       "detailImage": "/assets/4c2886f2a8d8d09f4a899c2c98dd9e0eec9054910778d9de8177a91293ecfc64/preview.webp",
       "media": [
         {
-          "path": "models/prostate/exports/hra-v1.1/VH_M_Prostate.glb",
-          "bytes": 4086328,
-          "sha256": "ec1023e0a1b81f71865872bb720404abc7bb6378a54ac71fa9f24579b097f48a"
+          "ref": {
+            "asset": "anatomy:hra:prostate",
+            "revision": "hra-v1-1",
+            "export": "prostate",
+            "record": "models/prostate/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1648,9 +1735,12 @@
       "detailImage": "/assets/a158fb102688e89170963cb5f69ebb344afb5da890eaf2b3e7a39a852444348d/preview.webp",
       "media": [
         {
-          "path": "models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb",
-          "bytes": 1718704,
-          "sha256": "9e0454c0a920bcd9292d1aced370ff781b97aa8fb87b0439eb1f0ac21517a593"
+          "ref": {
+            "asset": "anatomy:s1233:pulmonary-vein",
+            "revision": "metadata-cleanup-r01",
+            "export": "surface",
+            "record": "models/pulmonary_vein/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1684,14 +1774,20 @@
       "detailImage": "/assets/940b3bd59b246d867e04beb13e451d0192590fce3bb90f3e613264297aa117cc/preview.webp",
       "media": [
         {
-          "path": "models/salivary_glands/exports/z-native-scoped-r02/glands-and-parotid-ducts.glb",
-          "bytes": 129736,
-          "sha256": "a53134ec91195f5c42b8be4cde3536343e62857a7ecf5ab5d11bf3eba6ead515"
+          "ref": {
+            "asset": "anatomy:z-anatomy:major-salivary-glands",
+            "revision": "z-native-scoped-r02",
+            "export": "glands-and-ducts",
+            "record": "models/salivary_glands/asset.record.json"
+          }
         },
         {
-          "path": "models/salivary_glands/exports/z-native-scoped-r02/same-source-context.glb",
-          "bytes": 763124,
-          "sha256": "1764c63011e698b9047d1abe79c647b8b609b7d8f9b18b740b17cdc65db930f8"
+          "ref": {
+            "asset": "anatomy:z-anatomy:major-salivary-glands",
+            "revision": "z-native-scoped-r02",
+            "export": "gross-context",
+            "record": "models/salivary_glands/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -1711,9 +1807,12 @@
       "detailImage": "/assets/985dfa2522c5a02bab8406464624f0fda820226eb5c70205508f7511ac069d42/preview.webp",
       "media": [
         {
-          "path": "models/skeleton/exports/source-candidate-03/skeleton_source_frame.glb",
-          "bytes": 12705356,
-          "sha256": "d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e"
+          "ref": {
+            "asset": "anatomy:bp3d:skeleton",
+            "revision": "source-candidate-03",
+            "export": "skeleton",
+            "record": "models/skeleton/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1747,9 +1846,12 @@
       "detailImage": "/assets/731a38322365e78faacdf14c546675f7fe5f32ad0509706e539146260a73646f/preview.webp",
       "media": [
         {
-          "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
-          "bytes": 4901132,
-          "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f"
+          "ref": {
+            "asset": "anatomy:bp3d:skin",
+            "revision": "bp3d-envelope-r01",
+            "export": "envelope",
+            "record": "models/skin/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1783,9 +1885,12 @@
       "detailImage": "/assets/0d47171df24b9dc7c78e75c3f9100b54639cc92d651c08538006f8aca8568fdc/preview.webp",
       "media": [
         {
-          "path": "models/small-intestine/exports/source-candidate-v4/small-intestine.glb",
-          "bytes": 2366552,
-          "sha256": "a9459afc67cb13c28084b518615fdbb5e05c135a47eafa3036908139aece94da"
+          "ref": {
+            "asset": "anatomy:bp3d:small-intestine",
+            "revision": "source-candidate-v4",
+            "export": "surface",
+            "record": "models/small-intestine/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1819,14 +1924,20 @@
       "detailImage": "/assets/87787106f840225058c4e29a65697b2bacd1df3977e295d91a2c6ba18a1ba64f/preview.webp",
       "media": [
         {
-          "path": "models/spinal_cord/exports/authored-relationships-r03/spinal_relationships.glb",
-          "bytes": 1561260,
-          "sha256": "5d9f0f88ff8498f611aea583e080558691d592a3ce50c89ecb847cf18b4d1471"
+          "ref": {
+            "asset": "anatomy:authored:spinal-roots",
+            "revision": "authored-relationships-r03",
+            "export": "relationships",
+            "record": "models/spinal_cord/asset.record.json"
+          }
         },
         {
-          "path": "models/spinal_cord/exports/authored-roots-r04/candidate.glb",
-          "bytes": 2663288,
-          "sha256": "a37783fbd1ad25ba9a2bcfbed1419a2d3f655b42cec643bf32a77266ca82a9d0"
+          "ref": {
+            "asset": "anatomy:authored:spinal-roots",
+            "revision": "authored-roots-r04",
+            "export": "relationships",
+            "record": "models/spinal_cord/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -1846,14 +1957,20 @@
       "detailImage": "/assets/bbd30c70ba3b74f77cd3f4a2231ab2b457e73193c642577b08bbc25e3efddbea/preview.webp",
       "media": [
         {
-          "path": "models/spleen/exports/hra-female-v1.10-r03/spleen.glb",
-          "bytes": 278576,
-          "sha256": "4e2637cf6c844aef85ab77c2c1049d4e7647348a13c34d784795b98825f7c8c7"
+          "ref": {
+            "asset": "anatomy:hra:spleen",
+            "revision": "hra-female-v1-10-r03",
+            "export": "exterior",
+            "record": "models/spleen/asset.record.json"
+          }
         },
         {
-          "path": "models/spleen/exports/metadata-cleanup-r01/spleen.glb",
-          "bytes": 1856468,
-          "sha256": "1bfc1c7b38c18a6eb7fbd4a05e9a7ec0444cc411ef60a45b2d0fa49317cbfefd"
+          "ref": {
+            "asset": "anatomy:s1233:spleen",
+            "revision": "metadata-cleanup-r01",
+            "export": "surface",
+            "record": "models/spleen_s1233/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1899,9 +2016,12 @@
       "detailImage": "/assets/a9074b2babca756d12d15e53527ba18b8b70098d8e3fa6a6c1a9d7ab67553009/preview.webp",
       "media": [
         {
-          "path": "models/stomach/exports/metadata-cleanup-r01/stomach.glb",
-          "bytes": 3402184,
-          "sha256": "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6"
+          "ref": {
+            "asset": "anatomy:s1233:stomach",
+            "revision": "metadata-cleanup-r01",
+            "export": "teaching",
+            "record": "models/stomach/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1935,9 +2055,12 @@
       "detailImage": "/assets/449ba449a55b51f52d1a4ec46266d462f6bb3f973db1c0ed8a36b3a1d65157d8/preview.webp",
       "media": [
         {
-          "path": "models/swirendo_fdi31/exports/balanced-20261028/FDI31-balanced.glb",
-          "bytes": 2052220,
-          "sha256": "90006e54c2b9f79f6c201397a50f92228d9ad6fa4450f20e0ad20c5fe70c19f7"
+          "ref": {
+            "asset": "anatomy:swirendo:fdi31",
+            "revision": "balanced-20261028",
+            "export": "balanced",
+            "record": "models/swirendo_fdi31/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -1971,9 +2094,12 @@
       "detailImage": "/assets/819d454c9fc96715a7bf0190e572f88762a2fef00ed153445ebf2ccceb46301b/preview.webp",
       "media": [
         {
-          "path": "models/teeth_gums/exports/r02/teeth_gums.glb",
-          "bytes": 814328,
-          "sha256": "82bfaeead46bb51b1fa5bdfdb06c918dfd01aa23b28acae733ab75ec2cd6897f"
+          "ref": {
+            "asset": "anatomy:bp3d:teeth-gums",
+            "revision": "r02",
+            "export": "dentition",
+            "record": "models/teeth_gums/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -1993,9 +2119,12 @@
       "detailImage": "/assets/ed9904bc0b3399be74b31f14a57cac65fe690bbffc7b3fdac3f9e60fe6237d9a/preview.webp",
       "media": [
         {
-          "path": "models/testes/exports/z-native-epididymis-r01/testicular-region.glb",
-          "bytes": 220184,
-          "sha256": "e35457062c7bba79d938700beab7de851c75fa8dbbbbc76872d47290f2833d0d"
+          "ref": {
+            "asset": "anatomy:z-anatomy:testicular-region",
+            "revision": "z-native-epididymis-r01",
+            "export": "regional",
+            "record": "models/testes/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2029,9 +2158,12 @@
       "detailImage": "/assets/f080ade9ade8b90c348880ee91734ac91296fb878ef947f7d1d7e3a1fc04facd/preview.webp",
       "media": [
         {
-          "path": "models/thymus/exports/source-candidate-01/thymus_source_frame.glb",
-          "bytes": 39696,
-          "sha256": "897d7c9d9885c895862235291e05ce8b85208a276e1624f0cbb273d0a887b2a9"
+          "ref": {
+            "asset": "anatomy:bp3d:thymus",
+            "revision": "source-candidate-01",
+            "export": "exterior",
+            "record": "models/thymus/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2065,14 +2197,20 @@
       "detailImage": "/assets/414ebf92df8f1888d7e7853d1c700c6333bb545e44b21ae69406624ae679265e/preview.webp",
       "media": [
         {
-          "path": "models/thyroid_ct_s0189/exports/illustrative-exterior-r01/thyroid-illustrative-exterior.glb",
-          "bytes": 152124,
-          "sha256": "4c2dee513f713fd8d649e7d1928ba3859ce1d25e81468e707b65a5fbeeee216a"
+          "ref": {
+            "asset": "anatomy:s0189:thyroid",
+            "revision": "illustrative-exterior-r01",
+            "export": "exterior",
+            "record": "models/thyroid_ct_s0189/asset.record.json"
+          }
         },
         {
-          "path": "models/thyroid_ct_s0189/exports/source-candidate-02/thyroid_ct_s0189_source_frame.glb",
-          "bytes": 151580,
-          "sha256": "4add07e2efed2d67efb1d4ba225a109fe448043c79182e3d2e1a96e671534883"
+          "ref": {
+            "asset": "anatomy:s0189:thyroid",
+            "revision": "source-candidate-02",
+            "export": "source-surface",
+            "record": "models/thyroid_ct_s0189/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2117,9 +2255,12 @@
       "detailImage": "/assets/0691998f51b6a00bfb40ebe0a6f41c1223784babe85839772701f0d5f008354a/preview.webp",
       "media": [
         {
-          "path": "models/tongue_authored_study/exports/authored-p11/tongue-authored-hra-hybrid-p11.glb",
-          "bytes": 4983044,
-          "sha256": "efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a"
+          "ref": {
+            "asset": "anatomy:hra-hybrid:tongue",
+            "revision": "authored-p11",
+            "export": "hybrid",
+            "record": "models/tongue_authored_study/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2153,24 +2294,36 @@
       "detailImage": "/assets/5583ada96451c8aad89b6c36826676c52a5940390946d06e133e202f9a41fcbb/preview.webp",
       "media": [
         {
-          "path": "models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb",
-          "bytes": 707132,
-          "sha256": "af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d"
+          "ref": {
+            "asset": "anatomy:s1233:trachea",
+            "revision": "host-conforming-cbands-r05",
+            "export": "host",
+            "record": "models/trachea/asset.record.json"
+          }
         },
         {
-          "path": "models/trachea/exports/metadata-cleanup-r01/trachea.glb",
-          "bytes": 2858536,
-          "sha256": "04667b54ff0b71e3841975dc23bae31930898e4917092a42d7d1ad553fd8b3c8"
+          "ref": {
+            "asset": "anatomy:s1233:trachea",
+            "revision": "metadata-cleanup-r01",
+            "export": "surface",
+            "record": "models/trachea/asset.record.json"
+          }
         },
         {
-          "path": "models/trachea/exports/open-airway-r06/trachea-cutaway.glb",
-          "bytes": 1564740,
-          "sha256": "42b25a9e3de950db1a083da3802d4bb982c9084c425f768824c8973dc08be283"
+          "ref": {
+            "asset": "anatomy:s1233:trachea",
+            "revision": "open-airway-r06",
+            "export": "cutaway",
+            "record": "models/trachea/asset.record.json"
+          }
         },
         {
-          "path": "models/trachea/exports/open-airway-r06/trachea-open.glb",
-          "bytes": 962440,
-          "sha256": "eb3ce52962aacc4d109a9840685aa172ca1d97bfc835367f4e36fd32de6b6cbb"
+          "ref": {
+            "asset": "anatomy:s1233:trachea",
+            "revision": "open-airway-r06",
+            "export": "open",
+            "record": "models/trachea/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2204,9 +2357,12 @@
       "detailImage": "/assets/aeac84884033fcfe1cb40ccccfd6f775038ddb04436028da663cbf2be3e23598/preview.webp",
       "media": [
         {
-          "path": "models/urethra_male/exports/z-native-context-r01/urethral-context.glb",
-          "bytes": 195932,
-          "sha256": "d2d88c936287f4ea5978aba1f17e86975c587a102e498595dd7a58aa07c269e7"
+          "ref": {
+            "asset": "anatomy:z-anatomy:male-urethral-context",
+            "revision": "z-native-context-r01",
+            "export": "context",
+            "record": "models/urethra_male/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -2226,9 +2382,12 @@
       "detailImage": "/assets/8f3f7f24d731f462aa7c854241116c0be1f330dab0cdd38f0ae809991d39f3eb/preview.webp",
       "media": [
         {
-          "path": "models/uterus/exports/hra-v1.1-r02/uterus_exterior.glb",
-          "bytes": 291776,
-          "sha256": "627f169a5e02f95102af994f7346cd0f85e454651231867c6829618ef1b0c356"
+          "ref": {
+            "asset": "anatomy:hra:uterus",
+            "revision": "hra-v1-1-r02",
+            "export": "exterior",
+            "record": "models/uterus/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2262,9 +2421,12 @@
       "detailImage": "/assets/ebb577365f43f73a98638a06264e045291c0fead47b989e07205e8d16140db7d/preview.webp",
       "media": [
         {
-          "path": "models/vagina_hra/exports/context-r02/vagina_hra_same_atlas_context_r02.glb",
-          "bytes": 2718584,
-          "sha256": "c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037"
+          "ref": {
+            "asset": "anatomy:hra:vagina",
+            "revision": "context-r02",
+            "export": "reference",
+            "record": "models/vagina_hra/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2298,9 +2460,12 @@
       "detailImage": "/assets/e419db9a131d58066d7d506ddb84fb844ca3f2c7ac60b611eb782189b6e47cd1/preview.webp",
       "media": [
         {
-          "path": "models/vertebrae_L3/exports/metadata-cleanup-r01/vertebrae_L3.glb",
-          "bytes": 2034520,
-          "sha256": "ba74f52842207d396bd0e959d40fedc0adf69e787072117e037b0ba9d18eebfe"
+          "ref": {
+            "asset": "anatomy:s1233:l3-vertebra",
+            "revision": "metadata-cleanup-r01",
+            "export": "surface",
+            "record": "models/vertebrae_L3/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2335,100 +2500,157 @@
       "detailImage": "/assets/dca447723248003d46ebb9afa96a311710cbb23af11034ca0398a5424dcdc1e6/preview.webp",
       "media": [
         {
-          "path": "body/anatomy-workshop-r1/meshes/aorta.glb",
-          "bytes": 1189864,
-          "sha256": "1a20d6322cefb6c6c85c7c8ed95295e8314e568a12420434ccda40beb4f8cc31"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "aorta",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/bladder.glb",
-          "bytes": 1524184,
-          "sha256": "798329114cfcd241d7f8342fc8faa70ff33fdbded6029bb128d82c3d6f50d8c5"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "bladder",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/brain.glb",
-          "bytes": 3142576,
-          "sha256": "51b7ddc3b0564f767bbd5842dee6e05ad0c0505665cc2c5670040af705b4afc5"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "brain",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/bronchial_tree.glb",
-          "bytes": 1640504,
-          "sha256": "2d2d4e269995f11179cfa423a302f144d9d163883ccde0995a2987e83dd2e898"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "bronchial-tree",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/gallbladder.glb",
-          "bytes": 2120780,
-          "sha256": "97f24edd4a5770629d959e11ff74d50d0be5d92866a3e937cd44a3f9510d4bad"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "gallbladder",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/heart.glb",
-          "bytes": 2035436,
-          "sha256": "8c2ac314c97400f3989dbc5e706827dd5134814ae9b6793768fac60b20198a7e"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "heart",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/heart_detailed.glb",
-          "bytes": 9056304,
-          "sha256": "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "heart-detailed",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/kidney_left.glb",
-          "bytes": 2502280,
-          "sha256": "1e99499c4afb6b920475065cb72319e4fcf71426eaa6ea118f6d6fc4b1d78cab"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "kidney-left",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/kidney_right.glb",
-          "bytes": 2522628,
-          "sha256": "02d26dad6603db7426b6b7eca8c7ad851163f064c24a68cde83f9f4e0149d97c"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "kidney-right",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/liver.glb",
-          "bytes": 1861060,
-          "sha256": "78e27dd417702c4f872162ef78b2d044f1cc0aba944c9ac672b00e12b6678362"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "liver",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/lung_left.glb",
-          "bytes": 2293040,
-          "sha256": "6ec2acc585e59f4d11dcc11bbf6bbfdf880a171c8733587bb858fe72476dba9c"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "lung-left",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/lung_right.glb",
-          "bytes": 2384572,
-          "sha256": "232166f23bff9c4c7142147e4e5f51cdb4519bc183c5aeb81ed1b264659f9b8f"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "lung-right",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/pancreas.glb",
-          "bytes": 1937248,
-          "sha256": "a5c3519a56a5edab37ee4f5808cfb884080e1b2b156a5559b650993b3d9ec591"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "pancreas",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/pulmonary_vein.glb",
-          "bytes": 1719172,
-          "sha256": "9dcafbb0fcc625ad7952443e0b6274d200e4a97c9792ccecaa3645bd80214355"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "pulmonary-vein",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/spleen.glb",
-          "bytes": 1854852,
-          "sha256": "de7a5e45c0cecca51c639fee6ba2114a5776e5578781e9705b5c7ca6751f8619"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "spleen",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/stomach.glb",
-          "bytes": 3385504,
-          "sha256": "cc4a9c4bee03d921b9985fa39b8a96021e31dade3237a285a2cac20ff670a8a6"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "stomach",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/trachea.glb",
-          "bytes": 2858964,
-          "sha256": "5390537c1e27e9630ec93d4d5437d29081c26f88e87889834091e3fca47ccd45"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "trachea",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/meshes/vertebrae_L3.glb",
-          "bytes": 2035060,
-          "sha256": "823ab88a4cc7d3f9b7ee58a2039521d8fdc41367bb0913fe034133334d99fec4"
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "vertebrae-l3",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         },
         {
-          "path": "body/anatomy-workshop-r1/Anatomy_Workshop.blend",
-          "bytes": 17571351,
-          "sha256": "c773480a49471e697e12ca1a710a4c93314217a8683e6ab224b3fa83d9a12fbc",
-          "deliveryOnly": true
+          "deliveryOnly": true,
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "native-r1",
+            "export": "editable",
+            "record": "body/anatomy-workshop-r1/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2480,65 +2702,101 @@
       "detailImage": "/assets/30b9ebe5d3d8586046843e11e271ecef0d72d6be23e820ec4ee09c586ea99c0a/preview.webp",
       "media": [
         {
-          "path": "body/breathing/diaphragm_breathing.glb",
-          "bytes": 74140,
-          "sha256": "7aa24dcf98016381c87857c7ec31a7733a78c5b590f56ff6f2f617a342ae4d33"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "diaphragm",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/gallbladder_breathing.glb",
-          "bytes": 2125208,
-          "sha256": "5c403eeb19149ae9989dd3f26b63f002359c1184a9d22bffd868ac0be45cff4f"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "gallbladder",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/heart_breathing.glb",
-          "bytes": 2037364,
-          "sha256": "3894d51df42a6e5941f0d2b076992d5359279f5e3ddb3b6d4ff6c00f58328086"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "heart",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/kidney_left_breathing.glb",
-          "bytes": 2527980,
-          "sha256": "af69ae49a012f8d5ccc469eb78adaec8fb563b45594de2a4583302cede50262c"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "kidney-left",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/kidney_right_breathing.glb",
-          "bytes": 2548328,
-          "sha256": "819bc96e46a99a0735df1b2ffc802d4e4fed03f888ec5eb73716b33c07ae0ec3"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "kidney-right",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/liver_breathing.glb",
-          "bytes": 1862988,
-          "sha256": "1bc31b52f4b9d326cca6adb339c01a11d497cb0880ede682c8bb52889f5dc49f"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "liver",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/lung_left_breathing.glb",
-          "bytes": 2525316,
-          "sha256": "e3439ed20ea7e5f022b71accd9d474e5bd0a8625498d1398ada402d0c035cee0"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "lung-left",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/lung_right_breathing.glb",
-          "bytes": 2653988,
-          "sha256": "450f49c0733697d3d05f16c4a1f24a28b1ae5f9b09b77f3bf470a00a4386e9b4"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "lung-right",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/pancreas_breathing.glb",
-          "bytes": 1940428,
-          "sha256": "df8b88d8fe5dac619ac5840ddcb57c2968dab0db76086dee2b7925f0c5f53d80"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "pancreas",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/spleen_breathing.glb",
-          "bytes": 1856780,
-          "sha256": "a645df334901e46f24ad44b756d30234ce18bfa74e821d9a1b7ae432a045181b"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "spleen",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/stomach_breathing.glb",
-          "bytes": 3402440,
-          "sha256": "f1e8dfe7918361822503e9f6e5232204960f8c74b45bf9b294556c10d024ca82"
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "r1",
+            "export": "stomach",
+            "record": "body/breathing/asset.record.json"
+          }
         },
         {
-          "path": "body/breathing/Breathing_Assembly.blend",
-          "bytes": 42497262,
-          "sha256": "fc68b49ca75d02d50330e9d5b5d5182843e6d0e7ca4d43d665cbde48ac23b841",
-          "deliveryOnly": true
+          "deliveryOnly": true,
+          "ref": {
+            "asset": "assembly:workshop:breathing",
+            "revision": "native-r1",
+            "export": "editable",
+            "record": "body/breathing/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2583,25 +2841,37 @@
       "detailImage": "/assets/6a853cc6ca891db9635a19e8cfdee814a809f1bcd94b67a711b99ce6d8ef627b/preview.webp",
       "media": [
         {
-          "path": "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Cutaway_ED.glb",
-          "bytes": 3778568,
-          "sha256": "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a"
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas-static",
+            "revision": "static-ed-r01",
+            "export": "clinical-cutaway",
+            "record": "heart/Cardiac_Atlas/asset.record.json"
+          }
         },
         {
-          "path": "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb",
-          "bytes": 4864488,
-          "sha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f"
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas-static",
+            "revision": "static-ed-r01",
+            "export": "clinical-full",
+            "record": "heart/Cardiac_Atlas/asset.record.json"
+          }
         },
         {
-          "path": "heart/Cardiac_Atlas/exports/Cardiac_Walls_Baked_PBR_ED.glb",
-          "bytes": 8642164,
-          "sha256": "b157375af19ff503580b67004d5b9c342266beb68f249ef86ecbc47061b4d945"
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas-static",
+            "revision": "static-ed-r01",
+            "export": "wall-pbr",
+            "record": "heart/Cardiac_Atlas/asset.record.json"
+          }
         },
         {
-          "path": "heart/Cardiac_Atlas/Cardiac_Atlas.blend",
-          "bytes": 42381432,
-          "sha256": "9655499d29c8498de84c172c2e160d329950ecedf06bee86c2668e0f42b9c837",
-          "deliveryOnly": true
+          "deliveryOnly": true,
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas-static",
+            "revision": "native-r01",
+            "export": "editable",
+            "record": "heart/Cardiac_Atlas/asset.record.json"
+          }
         },
         {
           "path": "heart/Cardiac_Atlas/exports/STL_RAS_mm/bloodpool_LA.stl",
@@ -2708,25 +2978,37 @@
       "detailImage": "/assets/6a6155fcf86e91f8b9b325528c795f3e4b33490008e9efca5cee9f7b48c5167e/preview.webp",
       "media": [
         {
-          "path": "heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb",
-          "bytes": 8180224,
-          "sha256": "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263"
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas",
+            "revision": "portable-motion-r01",
+            "export": "clinical",
+            "record": "heart/Cardiac_Atlas_Animated/asset.record.json"
+          }
         },
         {
-          "path": "heart/Cardiac_Atlas_Animated/Heart_Cutaway_Animated.glb",
-          "bytes": 5543020,
-          "sha256": "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f"
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas",
+            "revision": "portable-motion-r01",
+            "export": "cutaway",
+            "record": "heart/Cardiac_Atlas_Animated/asset.record.json"
+          }
         },
         {
-          "path": "heart/Cardiac_Atlas_Animated/Heart_Tissue_Animated.glb",
-          "bytes": 14657880,
-          "sha256": "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1"
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas",
+            "revision": "portable-motion-r01",
+            "export": "tissue",
+            "record": "heart/Cardiac_Atlas_Animated/asset.record.json"
+          }
         },
         {
-          "path": "heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend",
-          "bytes": 42393708,
-          "sha256": "6c8051cc269c9ca8af392ac58f19e22c24cde678b4c95159f5e3a6a19c20d01b",
-          "deliveryOnly": true
+          "deliveryOnly": true,
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas",
+            "revision": "native-r01",
+            "export": "editable",
+            "record": "heart/Cardiac_Atlas_Animated/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2763,14 +3045,20 @@
       "detailImage": "/assets/6b47efcb8a3f533f192278be07d213c69f3b031110e43473b3970a6f069fe21d/preview.webp",
       "media": [
         {
-          "path": "heart/exterior-presentation-r01/exports/animated-source-opaque-exterior.glb",
-          "bytes": 8158708,
-          "sha256": "aec9c13d3b9a0fa919bdc362ed17c582f895f77fc44f5e29cd184cea57599e0f"
+          "ref": {
+            "asset": "anatomy:heart:opaque-exterior",
+            "revision": "animated-source-r01",
+            "export": "exterior",
+            "record": "heart/exterior-presentation-r01/asset.record.json"
+          }
         },
         {
-          "path": "heart/exterior-presentation-r01/exports/static-opaque-exterior.glb",
-          "bytes": 8951936,
-          "sha256": "595380d0aff153db4494fc5f9e8ffba062d0732c2bf0886242ebe1a188d3806f"
+          "ref": {
+            "asset": "anatomy:heart:opaque-exterior",
+            "revision": "static-r01",
+            "export": "exterior",
+            "record": "heart/exterior-presentation-r01/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2852,9 +3140,12 @@
       "detailImage": "/assets/6e56b383fad9cfc698b028698a18f1d33587510d3a429820c96037f1ecbd8225/preview.webp",
       "media": [
         {
-          "path": "assemblies/hypothalamus-pituitary/teaching-stalk-r01/hypothalamus-pituitary-teaching.glb",
-          "bytes": 130668,
-          "sha256": "31ddd537a8aa3ac7dcd75a9a9789132fb10bcfeccb4149e14443d845fd7fb373"
+          "ref": {
+            "asset": "assembly:bp3d:hypothalamus-pituitary",
+            "revision": "teaching-stalk-r01",
+            "export": "stalk",
+            "record": "assemblies/hypothalamus-pituitary/asset.record.json"
+          }
         }
       ],
       "revisions": [
@@ -2940,19 +3231,28 @@
       "detailImage": "/assets/af1e99673f9a92ca4b2c67ff9149119eded3544f9af55441f6497c6fe4583ccd/preview.webp",
       "media": [
         {
-          "path": "assemblies/marrow-comparison/2026-10-23/bp3d-right-femur-exterior.glb",
-          "bytes": 57812,
-          "sha256": "3dc45bb8496f9796cf418257a39aa88afc2cc60cbd3738335a391eaec9632745"
+          "ref": {
+            "asset": "anatomy:bp3d:right-femur-exterior",
+            "revision": "comparison-2026-10-23",
+            "export": "exterior",
+            "record": "assemblies/marrow-comparison/femur-exterior/asset.record.json"
+          }
         },
         {
-          "path": "assemblies/marrow-comparison/2026-10-23/illustrative-container-r03.glb",
-          "bytes": 64456,
-          "sha256": "17d3b2a45d4bc369cbb3ca770a48c550e0bf5438f8112b7a7bd31d2cbd12a02c"
+          "ref": {
+            "asset": "assembly:bp3d:marrow-container",
+            "revision": "illustrative-r03",
+            "export": "container",
+            "record": "assemblies/marrow-comparison/illustrative-container/asset.record.json"
+          }
         },
         {
-          "path": "assemblies/marrow-comparison/2026-10-23/independent-measured-trabecular-reference.glb",
-          "bytes": 5323328,
-          "sha256": "5b4f9c8c4e0aa3738213e32a0e19f293580acf8a17f29c4c59200bd38be89fca"
+          "ref": {
+            "asset": "anatomy:kuczynski:trabecular-reference",
+            "revision": "comparison-2026-10-23",
+            "export": "reference",
+            "record": "assemblies/marrow-comparison/trabecular-reference/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -2973,9 +3273,12 @@
       "detailImage": "/assets/8e36611418d48bc5a17d420c5db863968b8b6898bf5e6187e14360d02506825a/preview.webp",
       "media": [
         {
-          "path": "assemblies/musculoskeletal-teaching/2026-10-23/achilles-right-context.glb",
-          "bytes": 517676,
-          "sha256": "e38e33c1d0ceb791e4a2ad676dedd7923f53b5ad8d7dc8b195202565609354ea"
+          "ref": {
+            "asset": "assembly:z-anatomy:achilles-context",
+            "revision": "context-20261023",
+            "export": "context",
+            "record": "assemblies/musculoskeletal-teaching/asset.record.json"
+          }
         }
       ],
       "revisions": []
@@ -2996,14 +3299,20 @@
       "detailImage": "/assets/6d1ad1d3a9f1e283eb4d6ca610d1f9907c4cb238eced635f9c1b2b9cf515e9dc/preview.webp",
       "media": [
         {
-          "path": "assemblies/skeletal-teaching/2026-10-23/L3-L4-disc.glb",
-          "bytes": 256144,
-          "sha256": "d476f7efe89cea84fa3a7670b505e557c328ddae10526cc4083e4c95313b80d5"
+          "ref": {
+            "asset": "assembly:bp3d:l3-l4-disc",
+            "revision": "l3-l4-disc-2026-10-23",
+            "export": "context",
+            "record": "assemblies/skeletal-teaching/l3-l4-disc/asset.record.json"
+          }
         },
         {
-          "path": "assemblies/skeletal-teaching/2026-10-23/second-costal.glb",
-          "bytes": 497332,
-          "sha256": "181d3e175e93702bb52f98535f2ebfe1d9387425dd432f19318161db7db99f05"
+          "ref": {
+            "asset": "assembly:bp3d:second-costal",
+            "revision": "second-costal-2026-10-23",
+            "export": "context",
+            "record": "assemblies/skeletal-teaching/second-costal/asset.record.json"
+          }
         }
       ],
       "revisions": []

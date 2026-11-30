@@ -12,14 +12,41 @@ import declarations from './library-packages.json' with { type: 'json' };
 import recommendations from './library-recommendations.json' with { type: 'json' };
 
 const { sourceRoot: surveySource, indexedDate } = declarations.survey;
-const surveyPackages = declarations.packages.map(({ media, ...row }) => ({
-  ...row,
-  ...(row.evidence && { evidence: { ...row.evidence, url: row.evidence.url ?? surveySource + row.evidence.path } }),
-  media: (media ?? []).map(({ deliveryOnly, ...file }) => deliveryOnly ? file : {
-    ...file, url: file.url ?? surveySource + file.path,
-  }),
-  indexedDate: row.indexedDate ?? indexedDate,
-}));
+const refFields = ['record', 'asset', 'revision', 'export'];
+
+function resolveMediaEntry(entry, assetkitExports) {
+  const { deliveryOnly, ...declaration } = entry;
+  let file = declaration;
+  if (Object.hasOwn(entry, 'ref')) {
+    if (['path', 'bytes', 'sha256'].some(field => Object.hasOwn(entry, field))) {
+      throw Error('Gallery media ref cannot include a path, byte count or SHA-256.');
+    }
+    const { ref } = entry;
+    if (!ref || Object.keys(ref).length !== refFields.length
+      || !refFields.every(field => Object.hasOwn(ref, field) && typeof ref[field] === 'string' && ref[field])) {
+      throw Error('Gallery media requires an exact AssetKit export ref.');
+    }
+    const key = `${ref.record}#${ref.asset}@${ref.revision}:${ref.export}`;
+    const asset = Object.hasOwn(assetkitExports.byRef, key) && assetkitExports.byRef[key];
+    if (!asset || !refFields.every(field => ref[field] === asset.ref[field])) {
+      throw Error('Unknown or unverified Gallery native export: ' + key);
+    }
+    const { path, bytes, sha256 } = asset;
+    file = { path, bytes, sha256 };
+  } else if (Object.hasOwn(assetkitExports.byPath, file.path)) {
+    throw Error('Gallery native media requires an AssetKit export ref: ' + file.path);
+  }
+  return deliveryOnly ? file : { ...file, url: file.url ?? surveySource + file.path };
+}
+
+function surveyPackages(assetkitExports) {
+  return declarations.packages.map(({ media, ...row }) => ({
+    ...row,
+    ...(row.evidence && { evidence: { ...row.evidence, url: row.evidence.url ?? surveySource + row.evidence.path } }),
+    media: (media ?? []).map(entry => resolveMediaEntry(entry, assetkitExports)),
+    indexedDate: row.indexedDate ?? indexedDate,
+  }));
+}
 
 const ownerRoot = REPO_BLOB_ROOT;
 const fittedHeart = {
@@ -41,9 +68,17 @@ const fittedHeart = {
 };
 
 
-function declaredAsset(path) {
+function sameIdentity(left, right) {
+  return left?.sha256 === right.sha256 && left?.bytes === right.bytes;
+}
+
+function declaredAsset(path, assetkitExports) {
   const asset = byPath.get(path);
   if (!asset) throw Error('Missing Library delivery: ' + path);
+  if (Object.hasOwn(assetkitExports.byPath, path)
+    && !assetkitExports.byPath[path].some(key => sameIdentity(assetkitExports.byRef[key], asset))) {
+    throw Error('Library delivery differs from the verified AssetKit export: ' + path);
+  }
   return asset;
 }
 
@@ -52,17 +87,20 @@ function assessmentForFile(campaign, file) {
   return entry && entry.export.sha256 === file.sha256 && entry.export.bytes === file.bytes ? entry : undefined;
 }
 
-function collectionRow(row, authoredReviews, campaign, replacements, localPreview, selectedRoute) {
+function collectionRow(row, authoredReviews, campaign, replacements, localPreview, selectedRoute, assetkitExports) {
   const { media: entries = [], revisions = [], ...family } = row;
   const media = entries.map(file => {
     const asset = byPath.get(file.path);
-    return asset?.sha256 === file.sha256 && asset.bytes === file.bytes ? { ...file, ...asset } : file;
+    if (asset && Object.hasOwn(assetkitExports.byPath, file.path) && !sameIdentity(asset, file)) {
+      throw Error('Library delivery differs from the verified AssetKit export: ' + file.path);
+    }
+    return sameIdentity(asset, file) ? { ...file, ...asset } : file;
   });
   const label = row.id === 'adrenals' ? 'Adrenal pair · BodyParts3D' : row.label;
   const local = localPreview && localModels.find((model) => model.family === row.id);
   const records = [
     ...exactLibraryRecords.filter(record => record.family === row.id),
-    ...revisions.map(record => ({ ...record, exports: record.exports.map(declaredAsset) })),
+    ...revisions.map(record => ({ ...record, exports: record.exports.map(path => declaredAsset(path, assetkitExports)) })),
     ...(row.id === fittedHeart.family ? [fittedHeart] : []),
   ];
   if (local) records.unshift(...localModels.filter((model) => model.family === row.id));
@@ -144,14 +182,19 @@ function collectionRow(row, authoredReviews, campaign, replacements, localPrevie
   };
 }
 
-export function libraryRows(teachingReview, { localPreview = true, packages = surveyPackages, selected = recommendations } = {}) {
+export function libraryRows(teachingReview, {
+  localPreview = true, assetkitExports = { byRef: {}, byPath: {} },
+  packages = surveyPackages(assetkitExports), selected = recommendations,
+} = {}) {
   const authoredReviews = new Map(teachingReview?.assessments.map((assessment) => [assessment.route, assessment]));
   const campaign = new Map((localPreview ? teachingReview?.campaign ?? [] : [])
     .map((assessment) => [assessment.export.path, assessment]));
   const replacements = [...campaign.values()].filter(entry => entry.route || editionsByPath[entry.export.path]);
   const adrenalAssessment = (revision) => assessmentForFile(campaign, revisions[revision]);
   const collections = [...packages, ...additionalLibraryRows]
-    .map(row => collectionRow(row, authoredReviews, campaign, replacements, localPreview, localPreview && selected[row.id]));
+    .map(row => collectionRow(
+      row, authoredReviews, campaign, replacements, localPreview, localPreview && selected[row.id], assetkitExports,
+    ));
   if (localPreview) {
     for (const family of Object.keys(selected)) {
       if (family !== 'cardiac-atlas' && !collections.some(row => row.id === family)) {

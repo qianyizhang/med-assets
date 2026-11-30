@@ -7,12 +7,25 @@ import { compileResources } from '../app/src/content/shared/release-resources.js
 import { checkMembership, compileLibrary } from '../app/src/content/gallery/library-model.js';
 import { assetRoute, assetsByPath } from '../app/src/content/shared/asset-index.mjs';
 
-function checkCandidateAdmission(selected, offline, plan) {
+function checkCandidateAdmission(selected, offline, plan, assetkitExports, deliveryIndexes) {
   const files = [];
   const usedAssessments = new Set();
   function add(row, route, role, model) {
     const { path, sha256, bytes, unavailable } = model;
     if (!/\.(glb|blend|stl|mesh)$/i.test(path)) return;
+    if (Object.hasOwn(assetkitExports.byPath, path)) {
+      const exact = assetkitExports.byPath[path].some(key => {
+        const asset = assetkitExports.byRef[key];
+        return asset.sha256 === sha256 && asset.bytes === bytes;
+      });
+      if (!exact) throw Error('Library delivery differs from the verified AssetKit export: ' + path);
+      for (const index of deliveryIndexes) {
+        const delivery = index.get(path);
+        if (delivery && (delivery.sha256 !== sha256 || delivery.bytes !== bytes)) {
+          throw Error('Library delivery differs from the verified AssetKit export: ' + path);
+        }
+      }
+    }
     if (model.url?.startsWith('/assets/') && model.url !== assetRoute(model)) {
       throw Error('Gallery Library export points to a different resource route: ' + path);
     }
@@ -72,13 +85,15 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
     }),
   })) } : rawReview;
   const frozenSurvey = candidate ? undefined : await read('../../data.json');
+  const assetkitExports = candidate ? await readTeaching('assetkit-exports.json') : undefined;
+  if (candidate && assetkitExports.schemaVersion !== 1) throw Error('Unsupported AssetKit export catalog.');
+  const localDelivery = candidate ? await read('../assets/local-delivery.json') : undefined;
   const rows = candidate
-    ? libraryRows(review)
+    ? libraryRows(review, { assetkitExports })
     : libraryRows(frozenSurvey, review, { localPreview: false });
   const resources = compileResources({
     selection, publicIndex, reviews: review,
-    ...(candidate && { localDelivery: await read('../assets/local-delivery.json'),
-      archive: await readTeaching('image26-media.json') }),
+    ...(candidate && { localDelivery, archive: await readTeaching('image26-media.json') }),
   });
   let studyCatalog = studies;
   if (candidate) {
@@ -92,11 +107,12 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
   const selected = compileLibrary(rows, candidate ? review : undefined);
   if (candidate) {
     checkMembership(selected, publicIndex, resources);
-    checkCandidateAdmission(selected, mode === '--offline', Boolean(planInputs));
+    checkCandidateAdmission(selected, mode === '--offline', Boolean(planInputs), assetkitExports,
+      [byPath, assetsByPath(localDelivery)]);
   }
   if (planInputs) return;
   // Planning describes the historical Survey, using the corresponding family links.
-  const planning = (candidate ? libraryRows(undefined, { localPreview: false }) : libraryRows(frozenSurvey))
+  const planning = (candidate ? libraryRows(undefined, { localPreview: false, assetkitExports }) : libraryRows(frozenSurvey))
     .map(({ id, label, path }) => ({ id, label, path }));
   await writeFile(join(gallery, 'selected-library.json'), JSON.stringify({ candidate, ...selected, planning }));
   const changelog = candidate ? await readFile(new URL('../changelog.md', import.meta.url), 'utf8') : undefined;

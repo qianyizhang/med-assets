@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import mimetypes
 import shutil
 import subprocess
+from copy import deepcopy
 from pathlib import Path
 from urllib.parse import quote
 
@@ -18,6 +20,8 @@ from assetkit import gallery as gate
 
 REPO = Path(__file__).resolve().parents[3]
 SITE = REPO / "sites/anatomy-gallery"
+ADIPOSE = "models/adipose-context/r01/selected-source-pads.glb"
+FIRST_FORK = "models/bronchial_tree/exports/first-fork-fairing-r15/bronchial-first-fork.glb"
 LIVER = "models/liver/exports/teaching-economy-r02/liver.glb"
 LIVER_SOURCE = "models/liver/exports/hra-female-v1.10-r02/liver.glb"
 LIVER_ROUTE = "library/liver/teaching-economy-r02"
@@ -142,6 +146,81 @@ def test_gallery_compiler_gate_rejects_false_claims(
         gate.check_compiled_library(REPO, compiled)
 
 
+@pytest.mark.parametrize("broken", ["missing", "invalid-pointer", "mismatch"])
+def test_native_catalog_checks_payloads_without_blocking_unrelated_exports(
+    tmp_path: Path, broken: str
+) -> None:
+    payload = b"test native asset"
+    digest = hashlib.sha256(payload).hexdigest()
+    package = tmp_path / "models/demo"
+    package.mkdir(parents=True)
+    record = "models/demo/asset.record.json"
+    valid_path = "models/demo/valid.glb"
+    broken_path = "models/demo/broken.glb"
+    (tmp_path / valid_path).write_text(
+        f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {len(payload)}\n"
+    )
+    if broken == "invalid-pointer":
+        (tmp_path / broken_path).write_text("version https://git-lfs.github.com/spec/v1\ninvalid")
+    elif broken == "mismatch":
+        (tmp_path / broken_path).write_bytes(payload + b"!")
+    (tmp_path / record).write_text(
+        json.dumps(
+            {
+                "assetId": "anatomy:fixture:demo",
+                "revisions": [
+                    {
+                        "revisionId": "r01",
+                        "exports": [
+                            {"id": name, "path": path, "sha256": digest, "bytes": len(payload)}
+                            for name, path in (("valid", valid_path), ("broken", broken_path))
+                        ],
+                    }
+                ],
+            }
+        )
+    )
+    catalog = gate.export_native_catalog(tmp_path)
+    (key,) = catalog["byPath"][valid_path]
+    assert catalog["byRef"][key]["sha256"] == digest
+    assert catalog["byPath"][broken_path] == []
+    assert len(catalog["byRef"]) == 1
+
+    admission = gate.LibraryAdmission.model_validate(
+        {
+            "schemaVersion": 1,
+            "paths": {
+                broken_path: {
+                    "sha256": digest,
+                    "bytes": len(payload),
+                    "readers": [
+                        {"family": "demo", "route": "library/demo", "role": "family-media"}
+                    ],
+                    "ref": {**catalog["byRef"][key]["ref"], "export": "broken"},
+                }
+            },
+        }
+    )
+    admission_path = tmp_path / gate.ADMISSION
+    admission_path.parent.mkdir(parents=True)
+    admission_path.write_text(admission.to_json())
+    compiled = gate.CompiledLibrary.model_validate(
+        {
+            "files": [
+                {
+                    "path": broken_path,
+                    "sha256": digest,
+                    "bytes": len(payload),
+                    "reader": {"family": "demo", "route": "library/demo", "role": "family-media"},
+                }
+            ],
+            "selections": [],
+        }
+    )
+    with pytest.raises(AssetKitError, match=f"Gallery native export storage is {broken}"):
+        gate.check_compiled_library(tmp_path, compiled)
+
+
 def _stage_compiler_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     tools = SITE / "tools"
     monkeypatch.syspath_prepend(str(REPO))
@@ -228,6 +307,7 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
     )
 
     editions = content / "library-editions.json"
+    original_editions = editions.read_bytes()
     declarations = _read(editions)
     new_route = "library/liver/refreshed-edition"
     declarations[LIVER] = new_route
@@ -247,15 +327,75 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
     assert (REPO / gate.ADMISSION).read_bytes() == before
     assert compiled.read_bytes() == previous
 
+    editions.write_bytes(original_editions)
     packages = content / "library-packages.json"
-    declarations = _read(packages)
+    original_packages = _read(packages)
+    adipose_ref = prior_paths[ADIPOSE]["ref"]
+    cases = [
+        (
+            {"ref": {**adipose_ref, "export": "unknown"}},
+            "Unknown or unverified Gallery native export",
+        ),
+        ({"ref": adipose_ref, "bytes": None}, "Gallery media ref cannot include"),
+        (
+            {
+                "path": ADIPOSE,
+                **{field: prior_paths[ADIPOSE][field] for field in ("sha256", "bytes")},
+            },
+            "Gallery native media requires an AssetKit export ref",
+        ),
+        (
+            {"ref": prior_paths[LIVER]["ref"]},
+            "Compiled Gallery Library reader routes or roles differ",
+        ),
+    ]
+    for entry, error in cases:
+        declarations = deepcopy(original_packages)
+        row = next(item for item in declarations["packages"] if item["id"] == "adipose-context")
+        row["media"][0] = entry
+        packages.write_text(json.dumps(declarations))
+        result = compile_candidate()
+        assert result.returncode != 0
+        assert error in result.stderr
+        assert compiled.read_bytes() == previous
+
+    declarations = deepcopy(original_packages)
     row = next(item for item in declarations["packages"] if item["id"] == "liver")
-    next(item for item in row["media"] if item["path"] == LIVER_SOURCE)["bytes"] += 1
+    next(item for item in row["media"] if item.get("path") == LIVER_SOURCE)["bytes"] += 1
     packages.write_text(json.dumps(declarations))
     result = compile_candidate(str(content / "teaching-inputs"))
     assert result.returncode != 0
     assert LIVER_SOURCE in result.stderr
     assert compiled.read_bytes() == previous
+
+    packages.write_text(json.dumps(original_packages))
+    for filename, path in (("delivery-index.json", ADIPOSE), ("local-delivery.json", FIRST_FORK)):
+        index = content.parent / "assets" / filename
+        original = index.read_bytes()
+        catalog = json.loads(original)
+        next(item for item in catalog["assets"] if item.get("path") == path)["sha256"] = "f" * 64
+        index.write_text(json.dumps(catalog))
+        result = compile_candidate()
+        assert result.returncode != 0
+        assert (
+            f"Library delivery differs from the verified AssetKit export: {path}" in result.stderr
+        )
+        assert compiled.read_bytes() == previous
+        if filename == "delivery-index.json":
+            declarations = deepcopy(original_packages)
+            row = next(row for row in declarations["packages"] if row["id"] == "adipose-context")
+            row["media"] = []
+            row["revisions"] = [{"exports": [path]}]
+            packages.write_text(json.dumps(declarations))
+            result = compile_candidate()
+            assert result.returncode != 0
+            assert (
+                f"Library delivery differs from the verified AssetKit export: {path}"
+                in result.stderr
+            )
+            assert compiled.read_bytes() == previous
+            packages.write_text(json.dumps(original_packages))
+        index.write_bytes(original)
 
 
 def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(monkeypatch):
