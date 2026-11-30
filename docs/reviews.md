@@ -315,11 +315,11 @@ A new ordinary study should usually add a case rather than another executable ve
 
 ### 8. P2/P3 — Consolidate recovery and decide the supported scope of Drive sync
 
-Two transport follow-ups remain deliberately deferred.
+This audit recorded two follow-ups. Collection restore now owns the teaching archive and subset selection. The Drive coordinator retired after the supported exact-tree checker was separated.
 
 **Archive recovery:** the existing collection restore command verifies archives and members, while teaching-archive recovery still involves separate documented recipes. Register the existing 327-member archive and extend the current restore command with its member-manifest format and optional subset selection. Preserve the archive’s identity. [Collection restore](https://github.com/qianyizhang/med-assets/blob/aa2d63c2d2faad5c7f26f10c0512f90dd812eac5/transport/tools/restore_collection.py) · [Separate teaching recovery](https://github.com/qianyizhang/med-assets/blob/aa2d63c2d2faad5c7f26f10c0512f90dd812eac5/sites/body-systems-survey/README.md)
 
-**Drive coordination:** three coordinator generations remain in `backup_transfer.py`, while remote full-tree sync, readback, and restore are still documented as unverified. The generation-specific implementation and test surface is roughly 1,200 lines worth reviewing. [Coordinator implementations](https://github.com/qianyizhang/med-assets/blob/aa2d63c2d2faad5c7f26f10c0512f90dd812eac5/transport/tools/backup_transfer.py) · [Verification status](https://github.com/qianyizhang/med-assets/blob/aa2d63c2d2faad5c7f26f10c0512f90dd812eac5/docs/BACKUP_CHECK.md)
+**Drive coordination:** the audit found three coordinator generations in `backup_transfer.py`. Remote full-tree sync, readback and restore were unverified. The generation-specific implementation and test surface is roughly 1,200 lines worth reviewing. [Coordinator implementations](https://github.com/qianyizhang/med-assets/blob/aa2d63c2d2faad5c7f26f10c0512f90dd812eac5/transport/tools/backup_transfer.py) · [Verification status](https://github.com/qianyizhang/med-assets/blob/aa2d63c2d2faad5c7f26f10c0512f90dd812eac5/docs/BACKUP_CHECK.md)
 
 **Fix:** retain the useful exact-tree checker. Either freeze sync coordination as an experiment or support one coordinator with demonstrated end-to-end recovery.
 

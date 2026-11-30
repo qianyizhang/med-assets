@@ -90,7 +90,7 @@ Original record `AG-GAL-012-consolidate-transport-tools.md`.
 
 ## Learning ledger
 
-- A declared R2 entry proves a recorded identity match. [Live file checks](../../transport/README.md#legacy-file-addresses) establish the response returned to a consumer.
+- A declared R2 entry proves a recorded identity match. [Live file checks](../../transport/README.md#public-r2-downloads) establish the response returned to a consumer.
 - [The Site build](../../sites/anatomy-gallery/tools/gallery_runtime.py) reads the maintained Body Systems display export and restores Three.js independently from its own lock. The dated reports and backup member paths have their own replay package.
 
 ## Closeout

@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 import argparse
-from copy import deepcopy
-from dataclasses import dataclass
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import stat
 import subprocess
 import urllib.parse
+from copy import deepcopy
+from dataclasses import dataclass
+from pathlib import Path
 
 from delivery_catalog import DELIVERY_INDEX, assets_by_path, current_paths
 from med_assets.artifacts import parse_pointer, source_path

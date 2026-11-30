@@ -1,64 +1,68 @@
-"""Offline safety checks for the source-only route."""
+"""Offline checks for the five-file FDI31 Gallery readback."""
 import importlib.util
 import json
-from pathlib import Path
-import unittest
 import tempfile
+import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('fdi31_source', ROOT / 'tests/source_checks/verify_fdi31_source.py')
+spec = importlib.util.spec_from_file_location(
+    'fdi31_source', ROOT / 'tests/source_checks/verify_fdi31_source.py'
+)
 source = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(source)
 
 
 class SourceOnlyTests(unittest.TestCase):
-    def setUp(self):
-        sources = source.gallery_sources(ROOT)
-        patcher = patch.object(source, 'gallery_sources', return_value=sources)
-        patcher.start()
-        self.addCleanup(patcher.stop)
+    def test_changed_evidence_stops_before_network(self):
+        with patch.object(source, 'fetch_asset') as fetch:
+            with self.assertRaisesRegex(ValueError, 'evidence digest differs'):
+                source.verify(source.EVIDENCE.read_bytes() + b' ')
+            fetch.assert_not_called()
 
-    def test_manifest_failure_stops_before_network(self):
-        with patch.object(source, 'download_gallery') as download:
-            with self.assertRaises(source.Stop):
-                source.verify(source.MANIFEST.read_bytes() + b' ')
-            download.assert_not_called()
+    def test_fixed_evidence_scope_resolves_all_five_gallery_routes(self):
+        claims = [source.claim_for(row) for row in json.loads(source.EVIDENCE.read_text())['media']]
+        self.assertEqual(len(claims), 5)
+        self.assertEqual(sum(claim['bytes'] for claim in claims), 27593900)
+        for claim in claims:
+            self.assertEqual(
+                source.route_name(ROOT, claim['sha256'], claim['bytes'], claim['path']),
+                Path(claim['path']).name,
+            )
 
-    def test_hash_failure_stops_batch_without_lfs(self):
-        with patch('lfs_transport.http_bytes', return_value=b'bad bytes') as http, \
-             patch('lfs_transport.batch') as lfs_batch, \
-             patch('lfs_transport.git') as git:
-            with self.assertRaisesRegex(source.Stop, 'Object size/SHA-256 mismatch'):
-                source.verify(source.MANIFEST.read_bytes())
-            self.assertEqual(http.call_count, 1)
-            lfs_batch.assert_not_called()
-            git.assert_not_called()
-
-    def test_fixed_manifest_identity_and_scope(self):
-        m = source.validate_manifest(source.MANIFEST.read_bytes(), source.MANIFEST_SHA256)
-        self.assertEqual(len(m['objects']), 5)
-        self.assertEqual(m['totalBytes'], 27593900)
-        self.assertTrue(all(o['url'].startswith('https://anatomy-dental-review.landy123007.chatgpt.site/review/fdi31-interface-locked-20261027/') for o in m['objects']))
+    def test_missing_gallery_identity_stops_before_network(self):
+        claim = source.claim_for(json.loads(source.EVIDENCE.read_text())['media'][0])
+        with patch.object(source, 'fetch_asset') as fetch:
+            with self.assertRaisesRegex(ValueError, 'no unambiguous published R2 delivery'):
+                source.download({**claim, 'bytes': claim['bytes'] + 1}, Path('.'))
+            fetch.assert_not_called()
 
     def test_existing_output_is_refused_before_network(self):
-        with tempfile.TemporaryDirectory() as directory, patch.object(source, 'download_gallery') as download:
-            with self.assertRaisesRegex(source.Stop, 'fresh directory'):
-                source.verify(source.MANIFEST.read_bytes(), Path(directory))
-            download.assert_not_called()
+        with tempfile.TemporaryDirectory() as directory, patch.object(source, 'fetch_asset') as fetch:
+            with self.assertRaisesRegex(ValueError, 'fresh directory'):
+                source.verify(source.EVIDENCE.read_bytes(), Path(directory))
+            fetch.assert_not_called()
 
-    def test_hash_failure_leaves_no_output(self):
-        with tempfile.TemporaryDirectory() as directory, patch('lfs_transport.http_bytes', return_value=b'bad'):
-            output = Path(directory) / 'new'
-            with self.assertRaises(source.Stop):
-                source.verify(source.MANIFEST.read_bytes(), output)
-            self.assertFalse(output.exists())
+    def test_corrupt_bytes_leave_no_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            corrupt = path / 'corrupt'
+            corrupt.write_bytes(b'bad bytes')
+            with (
+                patch.object(source, 'fetch_asset', return_value=corrupt),
+                self.assertRaisesRegex(ValueError, 'recorded size or SHA-256'),
+            ):
+                source.verify(source.EVIDENCE.read_bytes(), path / 'new')
+            self.assertFalse((path / 'new').exists())
 
     def test_consumer_failure_removes_new_output(self):
-        with tempfile.TemporaryDirectory() as directory, \
-             patch.object(source, 'download_gallery', return_value=b'fixture'), \
-             patch.object(source, 'consume', side_effect=source.Stop('parse failed')):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(source, 'download', return_value=b'fixture'),
+            patch.object(source, 'consume', side_effect=ValueError('parse failed')),
+        ):
             output = Path(directory) / 'new'
-            with self.assertRaisesRegex(source.Stop, 'parse failed'):
-                source.verify(source.MANIFEST.read_bytes(), output)
+            with self.assertRaisesRegex(ValueError, 'parse failed'):
+                source.verify(source.EVIDENCE.read_bytes(), output)
             self.assertFalse(output.exists())

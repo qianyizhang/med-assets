@@ -2,15 +2,20 @@
 import argparse
 import io
 import json
-from pathlib import Path
 import stat
-import sys
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZipFile
 
 from med_assets.artifacts import (
-    HEX64, install_verified_bytes, repo_file, source_path, unique_keys, verify_bytes, verify_payload,
+    HEX64,
+    install_verified_bytes,
+    repo_file,
+    source_path,
+    unique_keys,
+    verify_bytes,
+    verify_payload,
 )
 
 ROOT = Path(__file__).resolve().parents[2]

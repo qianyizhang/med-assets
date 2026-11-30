@@ -2,140 +2,79 @@
 
 ## Storage policy
 
-**Model A (Lean Hybrid):** Each binary class has one primary owner so derived packs and cold archives are not uploaded to both Git LFS and R2:
-
-| Layer | Owns | Boundary and recovery |
-| --- | --- | --- |
-| **Git (plain text)** | Code, recipes, `asset.record.json`, reviews, manifests, SHA-256 receipts, docs | Source of truth for paths, hashes, licenses and provenance. No derived ZIPs or multi-MB audit dumps. |
-| **Git LFS** | Active canonical working sources only (e.g. `.mesh`, active `.glb`, small `.webp` review witnesses) | Recover with `git lfs pull` and verify [payload integrity](../docs/WORKFLOW.md#verification). Do **not** add new derived `.zip` playback packs or cold bulk archives to `.gitattributes`. |
-| **R2 Object Library** | [Cold collection archives and derived playback packs](#artifact-backups) pinned in [collection-archives.json](collection-archives.json) | Upload once with verified SHA-256 readback and restore on demand via `restore_collection.py`. Target home for assembled Gallery playback ZIPs (`gallery-discovery/*.zip`, `gallery-worked/*.zip`) and cold heavy sources. |
-| **Anatomy Gallery Site R2** | [Public on-demand downloads](#public-r2-downloads) at `/assets/<sha256>/<name>` | Immutable hash-addressed browser delivery backed by [delivery-index.json](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) and [fetch_asset.py](tools/fetch_asset.py). |
-| **Independent full-tree backup** | Complete committed snapshot plus hydrated binaries | R2 Object Library carries no retention or deletion recovery guarantee. Maintain one independent private or offline copy verified with [backup_check.py](../docs/BACKUP_CHECK.md). The experimental Drive sync coordinator remains frozen. |
-
-> **Current storage:** Active Gallery models retain Git LFS and Gallery Site R2 copies. The [FDI31 interface-locked research candidate](../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification) uses its verified on-demand Gallery copy. Gallery ultrasound playback packs and eligible historical review stills use the Object Library collections below. The cardiac study’s noncommercial BSE reference ZIP and the active large masters remain in Git LFS. [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the compaction and verified local cleanup.
+| Owner | Role |
+| --- | --- |
+| Git | Package records, recipes, identifiers, evidence and provenance. |
+| Git LFS | Active rebuild inputs and canonical working exports. |
+| [R2 Object Library](#artifact-backups) | Approved public cold archives and derived playback packs. |
+| [Anatomy Gallery Site R2](#public-r2-downloads) | Immutable hash-addressed public assets, including documented delivery-only comparisons. |
+| [Independent offline verification](../docs/BACKUP_CHECK.md) | Check a separately retained local tree or ZIP against an exact Git commit. |
 
 ### Git LFS lifecycle governance
 
-1. **Admission** · Admit only active canonical working assets (`.mesh`, active `.glb`, small active `.webp` consumed by Gallery or lessons). Never track `*.zip` packs, derived playback bundles or raw staging outputs in Git LFS.
-2. **Size and cold-master cap** · Files `>= 10 MB` (especially `.blend` masters, raw scan volumes and dense source-candidate `.glb` files) require either an active consumer pin in AssetKit/Gallery or archival in [collection-archives.json](collection-archives.json) instead of live LFS.
-3. **Campaign-closeout stills** · Review `.webp` witnesses may live on a working branch during an active wave. At wave closeout, keep only compact `.json`/`.md` receipts and Gallery-displayed stills in live LFS, and bundle bulk per-frame or legacy witness screenshots into a pinned R2 collection archive.
-4. **Supersession** · When a lighter or refined export replaces a heavy one (`> 5 MB`), check readers with `uv run python tools/verify.py retained <path>` and move unconsumed superseded payloads out of live LFS into a cold collection archive in the same closeout slice.
-5. **Automated guardrail** · `tools/verify.py offline` enforces [transport/lfs-policy.json](lfs-policy.json), rejecting unexempted `*.zip` LFS entries, unexempted LFS files `>= 15 MiB`, size growth beyond exempted bounds and stale exemptions. Use `uv run python tools/cleanup_local.py` for read-only local scratch audits.
+Use Git LFS for active working sources and reviewed exports. Keep generated
+ZIPs and cold bulk media in a pinned collection. Review consumers, recovery
+and rights before moving a payload. [Retained asset check](../docs/WORKFLOW.md#retention)
 
-## Public R2 downloads
-
-- **Gallery release** · Put an exact copy of every selected 3D export in the Anatomy Gallery Site's R2 bucket before the entry goes live. Active exports also retain their Git LFS copies. A delivery-only comparison must have verified on-demand recovery, exact metadata and no maintained checkout dependency.
-- **URL** · Public HTTPS through the existing Site Worker at `/assets/<sha256>/<name>`. The [asset index](https://med-assets-model-survey.landy123007.chatgpt.site/assets/index.json) lists downloadable aliases, hashes and sizes. The [Git-pinned fetcher](tools/fetch_asset.py) retrieves and verifies these objects.
-- **Acceptance** · Verify size and SHA-256. The fetcher checks Git-pinned identity, serves valid cached/local bytes and refuses corrupt caches, redirects, changed encodings, symlinks and concurrent edits. Hydration requires a matching pointer and preserves permissions.
-- **Recorded coverage** · 694 objects / 976,485,579 bytes verified on 2026-11-06 at `503c33f1dadf403faaec373c1a11a8b40dc523d6`: 689 LFS and five Git blobs ≥1 MB. Index then held 1,001 routes including previews and the frozen framework backup. Upload authorization closed. [Site recovery](../sites/anatomy-gallery/README.md).
-
-```sh
-curl --fail -o kidney_left.glb \
-  'https://med-assets-model-survey.landy123007.chatgpt.site/assets/d2139a88cf85b70bdd7981e6134841faff99fcf18d7a480f04224d7e74c73c28/kidney_left.glb'
-
-uv run python transport/tools/fetch_asset.py models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb --hydrate
-```
-
-For the two archived trachea r06 SVG projections, use `fetch_asset.py` with
-`--commit 503c33f1dadf403faaec373c1a11a8b40dc523d6` and either original repository
-path under `reviews/trachea/2026-10-29-open-airway-r06/`. The delivery index
-retains the original digest routes and the dated migration receipt. For offline
-recovery, [restore the exact SVGs from the local Brotli copies](../reviews/trachea/2026-10-29-open-airway-r06/README.md#restore-the-exact-svgs-offline).
-
-## Legacy file addresses
-
-Anatomy Gallery is the canonical host for live download routes. The six former
-standalone hosts have retired from repository delivery. The manifest digests,
-historical URLs and compressed transport metadata under [manifests](manifests/)
-remain as provenance.
-
-The [guarded LFS downloader](tools/lfs_transport.py) resolves the requested
-SHA-256 and byte count in the Git-pinned Gallery delivery index. It rejects
-redirects and fails before upload if an exact asset is missing or its full
-response fails validation. Gallery WebP witnesses may differ from archived
-original bytes. See the [retirement decision](../records/work-items/items/AG-GAL-008-retire-head-and-neck-host.md)
-for preserved evidence and the owner dashboard handoff.
+`uv run python tools/verify.py offline` enforces
+[the LFS policy](lfs-policy.json), including the ZIP restriction, 15 MiB cap
+with path-specific exemptions, and stale-exemption checks. Verify hydrated
+objects with `uv run python tools/verify.py payload-integrity`.
+For authorized pointer delivery, push only the reviewed OID and verify a
+fresh GitHub download against its size and SHA-256 before merge.
 
 ## Artifact backups
 
-Back up other important retained artifacts with the [R2 Object Library](https://r2-object-library.landy123007.chatgpt.site/). Examples include unique build and recovery bundles, release archives and evidence that would be costly to recreate. Use this public service only for artifacts cleared for public access. Use approved private storage for restricted material.
-
-Record the source revision, object key, byte size, SHA-256 and restore steps with the owning package. Verify a fresh download before counting the backup as recoverable. For multi-file archives, record and check member hashes on restore. [Teaching media backup example](../sites/body-systems-survey/README.md#restore-the-media)
+The [archive catalog](collection-archives.json) pins each Object Library ZIP
+by key, size and SHA-256. Collections also pin member checksums, original
+paths and attribution. Use approved private storage for restricted assets.
+A fresh ZIP download and member-by-member restore establish recovery.
 
 ### Restore an archived collection
 
-The [archive index](collection-archives.json) pins each ZIP by immutable Object Library key, size and SHA-256. The collection declares an embedded member manifest or a pinned external checksum list, with original paths and attribution. The original Gallery downloads keep their exact addresses. The teaching-media collection has a [source and recovery record](../sites/body-systems-survey/README.md#restore-the-media).
+```sh
+uv run python transport/tools/restore_collection.py hra-replay-sources
+uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26
+```
 
-| Collection | Contents | When to restore |
-| --- | --- | --- |
-| `teaching-media` | 327 teaching and recovery files, including 13 dental result files | Restore the full survey or use `--subset dental-image26` for the six films and companions |
-| `hra-replay-sources` | Ten HRA source GLBs and their credit records | Before running the derivative packages' source replay or source-byte audit |
-| `bronchial-trial-plates` | Eight r13/r14 comparison plates, attribution and measurement records | To inspect the full simplification trial; the first-fork plate remains in Git |
-| `ultrasound-gallery-discovery-01` through `ultrasound-gallery-discovery-05` | 28 standalone playback ZIPs across five collections | [Restore the standalone sweep packs before building the candidate](../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) |
-| `ultrasound-gallery-worked` | Worked exam and AAA acquisition ZIPs | [Restore the worked-exam packs before building the candidate](../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs) |
-| `ultrasound-legacy-reviews` | Two modeled carotid documentation plates | [Restore the original comparison figures](../experiments/ultrasound-sweep/carotid-survey/README.md#restore-the-two-documentation-plates) |
-| `historical-reviews-2026-01` | Historical figures from seven review packages | Restore the original figures before inspecting an archived review or recomposing its plates. The [Slice 34B result](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md#slice-34b--cold-lfs-compaction) lists the packages. |
+Use `--from-zip PATH` for an offline restore and `--output DIRECTORY` for a
+fresh target. The command verifies the ZIP and member identities and refuses
+conflicting local bytes. For Gallery builds, restore both the
+[standalone sweep packs](../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs)
+and the [worked exam packs](../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs).
 
-From the repository root, run `python3.12 transport/tools/restore_collection.py hra-replay-sources` or substitute the other collection name. For an offline restore, pass `--from-zip PATH`. Use `--output DIRECTORY` to restore into an empty tree. The command verifies the ZIP and member digests, installs missing payloads at their original paths, and refuses conflicting bytes.
+## Public R2 downloads
 
-The Workshop and Cardiac Atlas base-color and normal PNGs restore directly from their retained GLBs. Run `python3.12 tools/restore_textures.py workshop` or `python3.12 tools/restore_textures.py cardiac` from a hydrated checkout. These exact bytes are verified against the [original import checksums](../sources/imports/SHA256SUMS).
+The [delivery index](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json)
+declares Gallery routes at `/assets/<sha256>/<name>`. The
+[Git-pinned fetcher](tools/fetch_asset.py) verifies exact bytes and rejects
+redirects, changed encodings, corrupt cache entries and linked paths.
+
+```sh
+uv run python transport/tools/fetch_asset.py models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb --hydrate
+```
+
+Hydration requires a matching Git LFS pointer. For removed paths with a
+verified Gallery copy, select the last tracked revision with `--commit`.
+See the [FDI31 comparison](../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification)
+and [archived trachea projections](../reviews/trachea/2026-10-29-open-airway-r06/README.md#restore-the-exact-svgs-offline).
 
 ## Add or reverify R2 copies
 
 ### Upload acceptance
 
-- **Routine local uploads** · On the user's Mac, record successful upload of the intended asset as verified. Use a separate download for an explicit remote byte or restore check, or when a guarded workflow requires one.
-- **Consumer changes** · Exercise the affected consumer when the change is to a live route, download action or recovery flow.
+1. Use [the planner](tools/r2_migration.py) on the exact checkout and review
+   path, rights, size, SHA-256, media type and the proposed index aliases.
+2. Run [the uploader's read-only check](tools/r2_upload.mjs) with
+   `--check <plan> <index>`. The bounded planner allows up to 32 paths and
+   64 MB.
+3. For an authorized upload, use the approved plan and catalog. Provide
+   `planPath`, `catalogPath`, `token` and an ignored `statePath` as one hidden
+   stdin JSON line. On failure, resolve the owning error before explicitly
+   resuming. The uploader rechecks verified objects before success.
+4. Check the live consumer and exact downloaded bytes before retiring the
+   previous copy. Use [the Gallery recovery guide](../sites/anatomy-gallery/README.md#retention)
+   for the maintained release and build artifacts.
 
-| Goal | Acceptance |
-| --- | --- |
-| Reviewed candidate | [Planner](tools/r2_migration.py) verifies exact selected Git or hydrated LFS paths at checkout HEAD. Review paths, rights and disclosure scope. |
-| Valid public delivery | [Delivery index](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) declares immutable routes and current aliases. The Worker enforces hash, size, MIME/extension, attachment safety and object bounds. |
-| Bounded upload | [Uploader](tools/r2_upload.mjs) checks the plan against the approved index and checkout HEAD. It uses short-lived hidden-stdin or in-memory authorization and includes anonymous byte readback. |
-| Failure and resume | HTTP, quota, permission or integrity failure stops after the active group. Explicit resume rechecks readback and preserves verified uploads. Budgets, providers and permissions require their own authority. |
-| Closeout | Close asset-upload authorization and redeploy the same saved version with owner environment and audience intact. Confirm coverage and consumers before retiring any old copy. |
-
-- **Provider limits** · [Workers request limits](https://developers.cloudflare.com/workers/platform/limits/) · [R2 upload methods](https://developers.cloudflare.com/r2/objects/upload-objects/).
-
-### Plan and preflight a transfer
-
-1. From the repository root, choose exact tracked sources cleared for this delivery. Repeat `--path` for each. Keep each plan within 32 selected paths and 64 MB of selected file bytes. Use a fresh ignored directory.
-
-   ```sh
-   mkdir -p .artifacts/r2-transfer
-   python3.12 transport/tools/r2_migration.py \
-     --path models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb \
-     --plan-output .artifacts/r2-transfer/plan.json \
-     --catalog-output .artifacts/r2-transfer/delivery-index.json
-   node transport/tools/r2_upload.mjs --check .artifacts/r2-transfer/plan.json \
-     .artifacts/r2-transfer/delivery-index.json
-   ```
-
-2. Review both files. The plan lists the selected local source and exact digest, name, size and media type for each upload. Identical digests transfer once. The catalog preserves the historical `repositoryPayloads` receipt and each admitted digest/name route. Its current aliases use `paths` when present, or `path` alone. A replacement moves the previous alias to `historicalPaths` on the older route. Use `--retire-path OLD` for a removed path absent from HEAD. For a rename, also select the new path. A catalog-only retirement needs only `--catalog-output`.
-
-3. Have the destination Worker use the approved catalog before transfer. If admission changes checkout HEAD, generate and check a fresh plan for that HEAD. Pass the approved plan and catalog to the uploader with one hidden stdin JSON line containing `planPath`, `catalogPath`, `token` and an ignored `statePath`. Leave the token out of files and command arguments.
-
-4. If interrupted, resume with the same plan and state path. The uploader validates the whole plan before transfer, saves readback progress after each active group, and freshly reads back verified objects before reporting success.
-
-## Git LFS delivery and recovery
-
-- **Direct path** · Authorized exact OID, reviewed remote and executor authentication. Use `git lfs push --object-id origin <reviewed-oid>`. Keep sanitized auth/network/quota/integrity/permission results.
-- **Completion** · Apply [upload acceptance](#upload-acceptance) to routine local uploads. For remote pointer delivery, verify size and SHA-256 from a fresh GitHub or empty-store download before merge. Retain authorized verified backups.
-- **Fallback** · Only for unresolved technical failure with the same reviewed bytes and rights. Permission, quota, integrity and action denials require resolution at the owning boundary.
-
-## Guarded CI fallback
-
-| Outcome | Required evidence |
-| --- | --- |
-| Reviewed scope | Exact asset, source, privacy and licensing scope. One manifest-only PR adding `transport/manifests/<sha256-of-file>.json`. Corrected manifests use new hashes. |
-| Guarded execution | [Main-only workflow](../.github/workflows/bounded-lfs-transport.yml) and [executor](tools/lfs_transport.py) own event, repository, ref, origin, format, size, count and schema bounds. Fetch and verify all sources before upload. After the manifest lands on main, an authorized operator starts the workflow manually with that exact manifest SHA. |
-| Byte proof | Job fetches all uploaded or existing OIDs from GitHub. Independently repeat readback from another executor. |
-| Separate pointer delivery | Current CI, branch rules and exact head. Guarded merge with `expected_head_sha` and applicable authorization for readiness and merge. |
-
-```sh
-python3.12 transport/tools/lfs_transport.py validate --manifest-sha256 "$manifest_sha256"
-python3.12 transport/tools/lfs_transport.py readback --manifest-sha256 "$manifest_sha256"
-```
-
-- **Security** · Source and upload limits live in the executor. Extend allowlists or formats through code review. Preserve read-only ordinary PR CI and keep credentials, signed URLs and raw credential-bearing errors out of reports.
-- **Review limits** · Transport proves byte identity. Asset quality, clinical/anatomical status, runtime, licensing and de-identification need independent evidence. [Historical executor recovery](../sources/recovery/completed-pilots/README.md).
+The retired guarded LFS workflow and its 26 source manifests remain in
+[the pinned historical tree](https://github.com/qianyizhang/med-assets/tree/849368b4d61be3d5cf08118bd369983b3ea7f4ed/transport/manifests).

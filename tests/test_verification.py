@@ -14,7 +14,6 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import verify
-from lfs_transport import Stop, load_manifest
 
 
 class VerificationTests(unittest.TestCase):
@@ -88,11 +87,6 @@ class VerificationTests(unittest.TestCase):
         self.assert_retirement('sites/anatomy-gallery/app/tests/retired.test.mjs',
                                b'import test from "node:test"; test("retired", () => {});\n',
                                lambda: verify.run_gallery_suites(self.root))
-
-    def test_transport_omission_fails_but_staged_retirement_passes(self):
-        source = next((ROOT / 'transport/manifests').glob('*.json'))
-        self.assert_retirement('transport/manifests/' + source.name, source.read_bytes(),
-                               lambda: verify.validate_transport_manifests(self.root, {}))
 
     def test_foundation_omission_fails_but_staged_retirement_passes(self):
         self.assert_retirement('reviews/synthetic/2026-10-23-metadata-cleanup-r01/record.json',
@@ -221,65 +215,13 @@ class VerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing reference'):
             verify.current_import_checks(self.root, {})
 
-    def test_transport_lfs_pointer_wrong_size_fails(self):
-        source = ROOT / 'transport/manifests/96dfb7956224d3331b0a095f26e4d89f34e8d7a4c6054f8b52bc826b041dda45.json'
-        obj = json.loads(source.read_text())['objects'][0]
-        with self.assertRaisesRegex(ValueError, 'LFS pointer size/transport mismatch'):
-            verify.validate_transport_manifests(ROOT, {'synthetic.glb': (obj['sha256'], obj['bytes'] + 1)})
-
     def test_same_oid_with_conflicting_pointer_sizes_fails(self):
-        oid = '0'*64
+        self.track('.gitattributes', b'*.glb filter=lfs -text\n')
+        self.track('a.glb', self.pointer)
+        self.track('b.glb', self.pointer.replace(
+            f'size {len(self.data)}'.encode(), f'size {len(self.data) + 1}'.encode()))
         with self.assertRaisesRegex(ValueError, 'Conflicting sizes for identical LFS OID'):
-            verify.validate_transport_manifests(ROOT, {'a.glb': (oid, 10), 'b.glb': (oid, 11)})
-
-    def test_same_oid_with_conflicting_manifest_sizes_fails(self):
-        source = ROOT / 'transport/manifests/96dfb7956224d3331b0a095f26e4d89f34e8d7a4c6054f8b52bc826b041dda45.json'
-        directory = self.root / 'transport/manifests'
-        directory.mkdir(parents=True)
-        for path in (ROOT / 'transport/manifests').glob('*.json'):
-            (directory / path.name).write_bytes(path.read_bytes())
-        changed = json.loads(source.read_text())
-        changed['objects'][0]['bytes'] += 1
-        changed['totalBytes'] += 1
-        data = json.dumps(changed).encode()
-        (directory / (hashlib.sha256(data).hexdigest() + '.json')).write_bytes(data)
-        with self.assertRaisesRegex(ValueError, 'Conflicting transport manifest sizes'):
-            verify.validate_transport_manifests(self.root, {})
-
-    def test_new_transport_manifest_needs_no_baseline_update(self):
-        directory = self.root / 'transport/manifests'
-        directory.mkdir(parents=True)
-        paths = sorted((ROOT / 'transport/manifests').glob('*.json'))
-        for path in paths:
-            (directory / path.name).write_bytes(path.read_bytes())
-        source = ROOT / 'transport/manifests/96dfb7956224d3331b0a095f26e4d89f34e8d7a4c6054f8b52bc826b041dda45.json'
-        changed = json.loads(source.read_text())
-        changed['scope'] = 'Synthetic additional manifest; test only'
-        data = json.dumps(changed).encode()
-        (directory / (hashlib.sha256(data).hexdigest() + '.json')).write_bytes(data)
-        self.assertEqual(verify.validate_transport_manifests(self.root, {}), len(paths) + 1)
-
-    def test_content_addressed_manifest_mutation_fails(self):
-        source = next((ROOT / 'transport/manifests').glob('*.json'))
-        target = self.root / 'transport/manifests' / source.name
-        target.parent.mkdir(parents=True)
-        target.write_bytes(source.read_bytes())
-        load_manifest(self.root, source.stem)
-        target.write_bytes(source.read_bytes() + b'\n')
-        with self.assertRaisesRegex(Stop, 'Manifest byte/hash mismatch'):
-            load_manifest(self.root, source.stem)
-
-    def test_invalid_manifest_fails_even_with_matching_content_hash(self):
-        source = next((ROOT / 'transport/manifests').glob('*.json'))
-        manifest = json.loads(source.read_text())
-        manifest['objects'][0]['url'] = 'https://unapproved.example.invalid/review/asset.glb'
-        data = json.dumps(manifest).encode()
-        digest = hashlib.sha256(data).hexdigest()
-        target = self.root / 'transport/manifests' / (digest + '.json')
-        target.parent.mkdir(parents=True)
-        target.write_bytes(data)
-        with self.assertRaisesRegex(Stop, 'Source host/query not allowed'):
-            load_manifest(self.root, digest)
+            verify.index_pointers(self.root)
 
     def fixture_suite(self, body):
         path = self.root / 'test_required.py'
