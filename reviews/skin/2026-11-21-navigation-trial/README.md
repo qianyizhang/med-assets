@@ -12,7 +12,7 @@ The candidate meets the geometry and view checks and the 25% triangle target. It
 
 ## Paired views
 
-[Anterior and isometric comparison at the 680-pixel teaching scale](overview.webp) · [Neutral hand and foot crops at fourfold scale](hands-and-feet.webp)
+[Anterior and isometric comparison at the 680-pixel teaching scale](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/skin/2026-11-21-navigation-trial/overview.webp) · [Neutral hand and foot crops at fourfold scale](hands-and-feet.webp)
 
 The rendered outline shifted by a maximum of **0.25 display pixels** in each view at 4× sampling. The native 680-pixel masks had a one-pixel worst difference in each view after binarization. The largest sampled 4× shifts include the top of the head in both views. The shoulder caps, head and neck outline, torso and knees read the same in the matched overviews. All four interdigital gaps on each hand read in the anterior crops. The thigh occludes part of the left-hand gaps in the isometric view in both revisions, and the visible gaps survive on both sides. The wrist transitions, ankle outlines, toe scallops and heel shapes remain legible. The few changed hand and foot mask samples were at the upper crop edges over a forearm or lower leg.
 
@@ -31,3 +31,7 @@ The complete replay in a fresh directory reproduced the candidate GLB and both W
 The trial GLB and raw renders are ignored. The two retained comparison sheets add 477,414 current-tree LFS bytes. No files retire in this slice, so the net addition is 477,414 bytes.
 
 The control’s fidelity assessment still needs a direct comparison to the archived FJ2810 member. Its surface-form assessment, browser performance and public cutover remain open.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.

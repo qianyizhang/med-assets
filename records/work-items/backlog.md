@@ -48,8 +48,7 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 
 ## Deferred follow-up
 
-- [AG-GAL-033 — Reconcile `asset-governance-v1` into `main` (evict playback ZIPs to R2 Object Library + < 10 commits on fresh branch from `main`)](items/AG-GAL-033-reconcile-asset-governance-branch.md)
-- [AG-GAL-034 — Compact cold Git LFS, add hygiene guardrails, polish code/doc layout, and run final local cleanup](items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) (after `AG-GAL-033`; implements [Model A lifecycle rules](../../transport/README.md#git-lfs-lifecycle-governance))
+- [AG-GAL-034 — Compact cold Git LFS, add hygiene guardrails, polish doc layout, and run final local cleanup](items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) (Slice 34A guardrails and doc layout complete; Slice 34B cold LFS compaction and Slice 34C local cleanup remain; implements [Model A lifecycle rules](../../transport/README.md#git-lfs-lifecycle-governance))
 - [AG-GAL-014 — Review backing for the original Airway downloads when a same-origin replacement is available](items/AG-GAL-014-compact-delivery-and-recovery.md)
 - [AG-GAL-008 — Evaluate full Head & Neck host shutdown](items/AG-GAL-008-retire-head-and-neck-host.md)
 

@@ -38,7 +38,7 @@ Use the [study replay environment](../../../../experiments/ultrasound-sweep/READ
 
 The [governance delivery receipt](delivery.json) records the initial verified pins, preserved files, and held duct trials. The pre-retirement check found zero extra sweep consumers from the unpinned path. AssetKit retains the [Body Systems reviewed-stop adapter](../../assetkit-migration.md#remaining-adapters-and-retirement-conditions).
 
-The [updated refinement guide](../../../../docs/ULTRASOUND_REFINEMENT_SPEC.md#modeled-schematic-and-atlas-adapted-assets) ended further tuning of the overlapping duct surfaces. The already-verified fetal r03 recipe uses a vertex correction table that predates the updated guide. Use a surface recipe that follows the current guide for a future fetal geometry revision.
+The [updated refinement guide](../../../../docs/ultrasound/refinement-spec.md#modeled-schematic-and-atlas-adapted-assets) ended further tuning of the overlapping duct surfaces. The already-verified fetal r03 recipe uses a vertex correction table that predates the updated guide. Use a surface recipe that follows the current guide for a future fetal geometry revision.
 
 Package recipes, exact scene ports, and decisive review witnesses are retained by their owners.
 

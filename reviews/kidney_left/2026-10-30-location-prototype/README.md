@@ -13,9 +13,9 @@ the controls used to reach each captured state.
 
 | Capture | Meaning | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| [Original](original-en.png) | Internal view, outline off; unchanged source pixels | 140016 | `77caf2159bf88c96a03d4e2eb6ba855a1f14c6926717231a6d21fd3ea6156129` |
+| [Original](https://med-assets-model-survey.landy123007.chatgpt.site/assets/77caf2159bf88c96a03d4e2eb6ba855a1f14c6926717231a6d21fd3ea6156129/original-en.png) | Internal view, outline off; unchanged source pixels | 140016 | `77caf2159bf88c96a03d4e2eb6ba855a1f14c6926717231a6d21fd3ea6156129` |
 | [Updated](updated-en.png) | Same internal view with the editorial exterior locator | 149407 | `db0fc6c2dc84717407c9ebc15e0c42cc55dfd378bb64eac284d8f9a0779ee93c` |
-| [Simpler paired control](paired-en.png) | Exterior and internal views together at equal scale | 172388 | `fd764bd3456f8bfd481b91941177de67990a4d92d621f81ddc5e9642fff70d50` |
+| [Simpler paired control](https://med-assets-model-survey.landy123007.chatgpt.site/assets/fd764bd3456f8bfd481b91941177de67990a4d92d621f81ddc5e9642fff70d50/paired-en.png) | Exterior and internal views together at equal scale | 172388 | `fd764bd3456f8bfd481b91941177de67990a4d92d621f81ddc5e9642fff70d50` |
 
 The outline supplies **2D editorial positional context**. It is not an anatomical
 boundary, measured depth or a cutaway. The historical contact compositor is
@@ -36,3 +36,7 @@ Source credit: Kristen Browne and Heidi Schlehlein (2024), HRA / HuBMAP female l
 kidney v1.3, [DOI](https://doi.org/10.48539/HBM449.JPXL.964), CC BY 4.0.
 The existing [attribution](../../../models/kidney_left/ATTRIBUTION.md) and source
 records are unchanged. No clinical/anatomical approval or endorsement is claimed.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.

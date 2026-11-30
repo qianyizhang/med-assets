@@ -27,7 +27,7 @@ The assembled inventory has **59 distinct governed chapters among 410**. The sev
 | Abdominal survey and limited-pancreas visit | IVC long-axis, with CT context and selectable authored confluence in both visits |
 | Thyroid nodule | Superior gland above the nodule and longitudinal right-lobe context |
 
-The [Library admission](../../../../sites/anatomy-gallery/library-admission.json) adds 33 native exports in 11 revisions across the nine packages. The earlier standalone selection contributes 41 exports and 19 owners. The [worked pack](../../../../experiments/ultrasound-sweep/gallery-worked/README.md) binds the packed files, scene states, chapter identities and two archives. Restricted comparisons remain citation-only and the separate cardiac reference player has its own delivery scope. The [asset map](../../../../docs/ULTRASOUND_ASSET_MAP.md#held-and-deferred-3d-tasks) records the remaining gaps.
+The [Library admission](../../../../sites/anatomy-gallery/library-admission.json) adds 33 native exports in 11 revisions across the nine packages. The earlier standalone selection contributes 41 exports and 19 owners. The [worked pack](../../../../experiments/ultrasound-sweep/gallery-worked/README.md) binds the packed files, scene states, chapter identities and two archives. Restricted comparisons remain citation-only and the separate cardiac reference player has its own delivery scope. The [asset map](../../../../docs/ultrasound/asset-map.md#held-and-deferred-3d-tasks) records the remaining gaps.
 
 ## Replaying the lighter-mesh measurements
 

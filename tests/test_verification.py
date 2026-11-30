@@ -60,6 +60,10 @@ class VerificationTests(unittest.TestCase):
                    b'class Survivor(unittest.TestCase):\n def test_pass(self): pass\n')
         self.track('sites/anatomy-gallery/app/tests/survivor.test.mjs',
                    b'import test from "node:test"; test("survivor", () => {});\n')
+        self.track('transport/lfs-policy.json', json.dumps({
+            'schemaVersion': 1, 'maxBytes': 15728640, 'disallowedExtensions': ['.zip'],
+            'exemptZipPaths': {}, 'exemptLargePaths': {},
+        }).encode())
 
     def assert_retirement(self, name, data, check):
         path = self.track(name, data)
