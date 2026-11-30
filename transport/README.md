@@ -47,28 +47,42 @@ and the [worked exam packs](../experiments/ultrasound-sweep/gallery-worked/READM
 
 Use [gallery_release.mjs](tools/gallery_release.mjs) with the release directory
 and its pinned manifest SHA-256. The verified inventory lists exact Site
-storage keys and independent Object Library keys. Object Library keeps the
-manifest and identical pack bytes below `library/med-assets/gallery/`, including
-the built HTML needed by the offline preview. Keep the framework and seed pins
-in the manifest and retain the source inputs under their current owners.
+storage keys and independent recovery inputs. The Object Library backup
+stores the exact manifest and pack files in one multipart archive below
+`library/med-assets/gallery/`, including the built HTML needed by the offline preview.
+Keep the server-assigned archive key, byte count and SHA-256 with the release
+receipt. The manifest retains the framework and seed pins.
 
 ```sh
 node transport/tools/gallery_release.mjs inventory "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
 node transport/tools/gallery_release.mjs stage-plan "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
-node transport/tools/gallery_release.mjs restore "$FRESH_RELEASE" --manifest-sha256 "$RELEASE_SHA256"
+node transport/tools/gallery_release.mjs restore "$FRESH_RELEASE" --manifest-sha256 "$RELEASE_SHA256" --from "$VERIFIED_BACKUP"
 ```
 
 `stage-plan` emits the verified transfer list and matching staging targets.
 Use a newly authorized staging allowlist for these keys. Probe the required
 objects first, reject conflicts in size or digest metadata, and transfer only
 missing objects. The public-index uploader below retains its own write
-admission. Use the independent backup inventory for Object Library. Verify a
-fresh readback into an empty directory and play it offline before qualifying
-the backup. The earlier playback ZIPs remain source-rebuild inputs.
+admission. Use the independent backup inventory for Object Library. Keep the
+completion receipt and matching integrity metadata for a clean upload. Verify a
+fresh readback and offline playback after an interrupted upload or when the
+release qualification calls for an independent restore. The earlier playback ZIPs
+remain source-rebuild inputs.
 
-To restore without network, supply `--from /path/to/verified-release`. The
-command installs each verified pack atomically. A restored release can run
-directly in the [loopback preview](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player).
+Use the archive key and both hashes in the release receipt. Check the archive
+hash before extracting into a fresh directory.
+
+```sh
+curl --fail --get --data-urlencode "key=$BACKUP_KEY" \
+  https://r2-object-library.landy123007.chatgpt.site/download --output "$BACKUP_ARCHIVE"
+printf '%s  %s\n' "$BACKUP_SHA256" "$BACKUP_ARCHIVE" | shasum -a 256 -c -
+mkdir "$VERIFIED_BACKUP"
+tar -xf "$BACKUP_ARCHIVE" -C "$VERIFIED_BACKUP"
+node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
+```
+
+Preview the verified release directly or use `restore --from` to install missing
+or damaged packs atomically. [Run the loopback preview](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player).
 
 ## Public R2 downloads
 

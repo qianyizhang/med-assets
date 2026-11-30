@@ -51,7 +51,7 @@ From **Use Cases → Airway Review → Trace the first bronchial fork**, select 
 | `app/.openai/hosting.json` | Existing Site identity and DB/BUCKET bindings. |
 | `framework.lock.json` | Pinned external framework and frozen ZIP URL/size/hash. |
 | `viewer.lock.json` | Official Three.js r180 module and MIT license URLs, sizes and SHA-256 values. |
-| `snapshot-reference.json` | `surveySeedPublication` pins the frozen Survey inputs and v7 recovery. `livePublication` binds the current Gallery release, HTML, snapshot and API response. |
+| `snapshot-reference.json` | `surveySeedPublication` pins the frozen Survey inputs and v7 recovery. `livePublication` binds the current Gallery release, HTML, snapshot and API response. `frozenV10Publication` preserves the v10 rehearsal and rollback pins. |
 | `tools/` | Survey reproduction, local preview and framework assembly. |
 | [Transport tools](../../transport/tools/) | Seed and collection restore, delivery manifest preparation, fetch and upload. |
 | `.local/publication/` | Ignored publishing Git checkout; retain its remote ancestry. |
@@ -90,7 +90,7 @@ Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm p
 - **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title.
 - **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from `.local/recovery/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
 - **Generated WebPs** · [Display bindings](../../sources/display-derivatives.json) select Pillow 11.3.0 with libwebp 1.5.0 or Pillow 12.2.0 with libwebp 1.6.0. Bootstrap verifies the hydrated PNGs and any cached WebPs, and fills missing display bytes before validating campaign evidence. The lossless WebP settings preserve exact RGBA.
-- **Published rehearsal** · Use `--selection published --source /path/to/site-checkout` and a fresh `--output`. The selected checkout must contain the exact commit in [the live publication record](snapshot-reference.json). Bootstrap verifies the seed-derived snapshot before building the rehearsal.
+- **Frozen v10 rehearsal** · Use `--selection published --source /path/to/site-checkout` and a fresh `--output`. The selected checkout must contain the exact `frozenV10Publication` commit in [the publication record](snapshot-reference.json). Bootstrap verifies the seed-derived snapshot before building the rehearsal.
 
 The candidate build writes the manifest and pack files below `release/`. The
 generated Worker uses route, member and pack tables generated from that manifest under
@@ -104,13 +104,14 @@ and the [route and API contract](../../docs/gallery/routes-and-api.md).
 
 ### Recover a release or export the player
 
-Use the SHA-256 in the release receipt. The transport command verifies the
-complete manifest and every member slice. A restore can resume in the same
-directory after interruption. Add `--from /path/to/verified-release` to restore
-from an existing local copy. Without it the command reads R2 Object Library.
+Use the SHA-256 in the release receipt. Follow the [Object Library archive
+recovery procedure](../../transport/README.md#gallery-release-recovery) to
+download and verify a published backup. To install or repair the release from
+that verified directory, supply `--from`. The command checks the manifest and
+every member slice. An interrupted restore can resume.
 
 ```sh
-node transport/tools/gallery_release.mjs restore "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
+node transport/tools/gallery_release.mjs restore "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --from "$VERIFIED_BACKUP"
 node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
 node transport/tools/gallery_release.mjs export "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --output "$PORTABLE"
 python3.12 -m http.server 8859 --bind 127.0.0.1 --directory "$PORTABLE"

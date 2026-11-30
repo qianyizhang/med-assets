@@ -5,7 +5,7 @@ status: stable
 last_update: 2026-11-30
 document_class: work_record
 work_id: AG-GAL-036
-work_status: wip
+work_status: done
 work_kind: build
 added: 2026-11-30
 tags: gallery, transport, repository
@@ -14,11 +14,11 @@ depends_on: none
 
 # AG-GAL-036 · Build the Gallery release once for playback and recovery
 
-**Handoff · 2026-11-30.** The packed candidate builds and plays locally. Destination reconciliation and independent Object Library readback remain open. Site R2 writes, Object Library writes, promotion and deletion remain on hold pending their respective authorization.
+**Delivery · 2026-11-30.** The packed release is live as public Gallery v14. The independent Object Library restore passed and frozen v10 remains the rollback. Existing recovery objects and source playback archives remain retained.
 
 **Outcome.** Ship the existing URLs, models, frames, worked exams, evidence and teaching receipts from one immutable pack format. Local preview and the deployed Worker use the same route resolver. A portable player folder is available on request. The complete release can be restored and played offline.
 
-**Baseline.** This handoff was checked against med-assets `fbc7a6d`. The [publication record](../../../sites/anatomy-gallery/snapshot-reference.json) identifies the recorded v10 rollback under `livePublication`, Site `appgprj_6aed57a59dc88191a981c07e56d283e7`, publication commit `ae6c41ffe395e7f4cb9bf21eb7aec52e081d39f9`. Confirm the actual deployment, owner state and rollback target before cutover. “v12” names the candidate in this handoff. Record the actual version assigned at publication.
+**Baseline.** This handoff was checked against med-assets `fbc7a6d`. The [publication record](../../../sites/anatomy-gallery/snapshot-reference.json) keeps the v10 rollback under `frozenV10Publication`, Site `appgprj_6aed57a59dc88191a981c07e56d283e7`, publication commit `ae6c41ffe395e7f4cb9bf21eb7aec52e081d39f9`. Confirm the actual deployment, owner state and rollback target before cutover. “v12” names the candidate in this handoff. Record the actual version assigned at publication.
 
 ## Release contract
 
@@ -76,4 +76,16 @@ Two fresh offline bootstraps from the hydrated checkout, verified playback ZIPs 
 
 The generated Workers and two-origin browser rehearsals passed against the packed candidate and frozen v10. The packaged Worker passed bookmark replay and the exact FDI31 download. The restored release and separate static export passed sweep scrubbing and a worked chapter/report with off-origin requests denied and the study server stopped. The restored release also rendered the heart. An unchanged pack reused verification. A same-length edit outside a warmed range returned 503, and explicit restore returned the original slice with 206 in the same process. Removal, restore and interrupted restore retry passed. The full Gallery browser suite passed, including all 32 worked exams and 410 chapter links. The repository offline, AssetKit and protected runtime gates passed.
 
-The local staging fixture accepted every required Site pack key with a freshly generated allowlist. It verified exact bytes for a sweep pack and rejected conflicting metadata and unlisted keys. Live missing counts and bytes for Site R2 and Object Library still require destination probes. The matching packaged snapshot is `41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d`, identical to the v10 pin. The packaged hosted HTML is `7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d`. The manifest pins the framework, framework backup, source seed and offline HTML. The frozen rollback source is `ae6c41ffe395e7f4cb9bf21eb7aec52e081d39f9` at saved version 10. Confirm the actual rollback target and owner state before any promotion.
+The local staging fixture accepted every required Site pack key with a freshly generated allowlist. It verified exact bytes for a sweep pack and rejected conflicting metadata and unlisted keys. The deployed receipt below records the completed destination checks. The matching packaged snapshot is `41141aef81fa7aa28a055ee275b42f35a8f52c5b2c60eef0109c0c21b6ae487d`, identical to the v10 pin. The packaged hosted HTML is `7b488cff6d234437a13568ea6a022b09308b3ec50e76ee6108f6a44471f8e01d`. The manifest pins the framework, framework backup, source seed and offline HTML. The frozen rollback source is `ae6c41ffe395e7f4cb9bf21eb7aec52e081d39f9` at saved version 10. Confirm the actual rollback target and owner state before any promotion.
+
+## Production receipt
+
+[Gallery v14](https://med-assets-model-survey.landy123007.chatgpt.site/) serves the exact packed Worker qualified in `e13e866`. The [publication record](../../../sites/anatomy-gallery/snapshot-reference.json) holds the Sites commit, saved version, deployment, source and Worker hashes, owner environment revision, backup locator, and frozen v10 rollback. The public audience, recorded snapshot, and owner presentation revision passed readback. The temporary v13 bridge served v10 while staging and its former token receives 404 on v14.
+
+| Destination | Reconciliation and acceptance |
+| --- | --- |
+| Gallery Site R2 | Reused 1,423 packs and the hosted snapshot. Uploaded the 199 missing packs (374,547,137 bytes) and one hosted HTML object (23,298,956 bytes). Exact readback passed for every uploaded object and the final metadata probe found all 1,624 required objects. |
+| Independent Object Library | The release namespace was empty. One multipart archive carries the exact manifest and pack files, including offline HTML. Its returned key, 1,532,852,224-byte length and SHA-256 are in `livePublication.backupArchive`. The upload resumed within the same session. The independent archive download matched its pin, the manifest and every pack verified, and the restored loopback served the exact frame, range and worked page. |
+| Live visitor and owner checks | Browser sweep and worked-exam playback passed, along with the local-only dental transcript fallback and heart structure selection. Live HTTP checks passed for the qualified client module, study API, snapshot, presentation state, exact frame, member-relative 206 response, large model range, cardiac receipt identity and a retained v10 model URL. |
+
+Use the recorded Object Library locator and the [archive recovery procedure](../../../transport/README.md#gallery-release-recovery) for a fresh offline restore. Keep provider receipts and integrity metadata for clean uploads. Use independent readback after an interrupted transfer or for a named recovery qualification.

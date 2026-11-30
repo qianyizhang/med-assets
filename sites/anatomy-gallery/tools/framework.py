@@ -72,7 +72,7 @@ def read_seed(site, reference, seed_path):
 def prepare_published(site, source, output, *, seed_path=None):
     """Rehearse the approved Site source with its public catalog on any preview origin."""
     reference = json.loads((site / 'snapshot-reference.json').read_text())
-    release = reference['livePublication']
+    release = reference.get('frozenV10Publication') or reference['livePublication']
     seed = json.loads(read_seed(site, reference, seed_path))
     commit = release['publicationCommit']
     if not re.fullmatch('[0-9a-f]{40}', commit):

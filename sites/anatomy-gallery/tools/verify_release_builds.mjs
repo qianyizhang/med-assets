@@ -9,6 +9,7 @@ import { memberSlice, packKey } from '../app/src/content/shared/packed-release.m
 import { packFile } from '../../../transport/tools/gallery_release_files.mjs';
 import { assertIdentity, sha256 as digest } from './verification/assertions.mjs';
 
+const frozenV10 = publication.frozenV10Publication ?? publication.livePublication;
 const address = ({ sha256, name }) => `/assets/${sha256}/${name}`;
 const candidateFile = { name: 'bronchial-first-fork.glb', bytes: 7401468,
   sha256: 'dec2886f07745086e56a31676b96005e0741d4475782fd879f47faf15769a42e' };
@@ -75,7 +76,7 @@ function browseAsset(page, name) {
 async function checkWorker(project, origin, expected, candidate) {
   const { createDataAppWorker } = await import(pathToFileURL(resolve(project, 'src/data-app-worker.js')));
   const worker = createDataAppWorker({
-    deploymentAssets: { html: publication.livePublication.html, snapshot: publication.livePublication.snapshot },
+    deploymentAssets: { html: frozenV10.html, snapshot: frozenV10.snapshot },
   });
   const deniedBucket = new Proxy({}, { get() { assert.fail('A rejection or value route must not access storage'); } });
   const request = (path, method = 'GET') => worker.fetch(new Request(origin + path, { method }), { BUCKET: deniedBucket });
@@ -448,7 +449,7 @@ try {
   }
   assert.notEqual(releases.candidate.download.sha256, releases.published.download.sha256);
   await writeFile(join(capture, 'release-browser.json'), JSON.stringify({
-    browser: browser.version(), origins, publishedVersion: publication.livePublication.version, releases,
+    browser: browser.version(), origins, publishedVersion: frozenV10.version, releases,
   }, null, 2) + '\n');
 } finally {
   await browser.close();
