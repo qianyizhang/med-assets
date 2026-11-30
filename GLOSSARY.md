@@ -1,6 +1,6 @@
 # med-assets glossary
 
-Shared terms for the public gallery and the anatomical relationships it presents.
+Shared terms for the public gallery, storage and recovery, and the anatomical relationships it presents.
 
 ## Gallery and surfaces
 
@@ -32,6 +32,22 @@ Shared terms for the public gallery and the anatomical relationships it presents
 | 3D scene | One or more asset revisions composed for interactive display, including their placement, visible parts and appearance. |
 | Scene preset | A saved, versioned configuration that reopens a scene in its intended view and state. Its persistent link identifies that preset revision. |
 | Poster | A still image representing a view. A Stage-exported poster identifies the scene preset that produced it. |
+
+## Storage, delivery and recovery
+
+| Canonical term | Meaning |
+| --- | --- |
+| Object Library | The public cold-archive and independent disaster-recovery Site (`r2-object-library.landy123007.chatgpt.site`) holding immutable collection archives and standalone Gallery release backup archives. Avoid *r2-object-storage*, *R2 backup*, *Gallery R2* or *storage site*. |
+| Gallery Site R2 | The serving R2 bucket bound to the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`) holding immutable content-addressed release packs and indexed public assets. Avoid *Object Library*, *R2 backup*, *backup bucket* or *storage site*. |
+| Local recovery cache | Ignored repository-local storage (such as `.local/recovery/` and `.artifacts/recovery-cache/`) holding verified copies for offline builds, delivery-only artifacts or restricted local-only media. |
+| Collection archive | A pinned ZIP archive in Object Library preserving cold source inputs or playback inputs outside normal Git LFS checkouts, indexed in `transport/collection-archives.json`. |
+| Release pack | An immutable raw-concatenated byte bundle stored in Gallery Site R2 under `assets/sha256/<pack-sha256>`. A single-member pack has offset zero and keeps the original file’s SHA-256. |
+| Release manifest | The pinned map for a Gallery release binding every public URL to its member digest, release pack digest, byte offset, byte length and HTTP metadata. |
+| Release backup archive | A multipart archive in Object Library under `library/med-assets/gallery/` containing a Gallery release’s exact manifest, all release packs and offline HTML for independent recovery. |
+| Delivery index | The public write-admitted asset catalog (`delivery-index.json`) declaring `/assets/<sha256>/<name>` routes served from Gallery Site R2 as single-member packs. |
+| Delivery-only artifact | A retained public Gallery file with no remaining tracked source path in Git, recovered by exact digest from Gallery Site R2 or `.local/recovery/delivery/<sha256>`. |
+| Local-only media | Restricted or non-public media (such as Image 2.6 films) served only in local loopback preview from verified local files and excluded from Gallery Site R2, Object Library and portable exports. |
+| Portable player export | An on-demand static directory materialized from a verified Gallery release so standalone ultrasound sweeps and worked exams run on a plain HTTP server. |
 
 ## Anatomy and spatial alignment
 

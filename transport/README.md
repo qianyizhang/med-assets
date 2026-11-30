@@ -6,9 +6,30 @@
 | --- | --- |
 | Git | Package records, recipes, identifiers, evidence and provenance. |
 | Git LFS | Active rebuild inputs and canonical working exports. |
-| [R2 Object Library](#artifact-backups) | Approved public cold archives, source playback inputs and independent Gallery release recovery. |
-| [Anatomy Gallery Site R2](#public-r2-downloads) | Immutable hash-addressed public assets, including documented delivery-only comparisons. |
+| [Object Library](#artifact-backups) | Approved public cold archives, source playback inputs and independent Gallery release recovery (`r2-object-library.landy123007.chatgpt.site`). |
+| [Gallery Site R2](#public-r2-downloads) | Immutable hash-addressed serving bucket for the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`). |
 | [Independent offline verification](../docs/BACKUP_CHECK.md) | Check a separately retained local tree or ZIP against an exact Git commit. |
+
+See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
+
+### When to update what to where
+
+| Change or artifact | Destination | Auth / credential | Procedure |
+| --- | --- | --- | --- |
+| Canonical editable sources & reviewed working exports (`<= 15 MiB` or exempted) | **Git / Git LFS** | GitHub push | [Git LFS lifecycle governance](#git-lfs-lifecycle-governance) |
+| Cold bulk source inputs & playback ZIPs (`collection-archives.json`) | **Object Library** | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Artifact backups](#artifact-backups) |
+| New or updated Gallery release packs (`assets/sha256/<pack-sha256>`) | **Gallery Site R2** | Authorized Gallery staging allowlist | [Gallery release recovery](#gallery-release-recovery) |
+| Public-index `/assets/<sha256>/<name>` writes (`delivery-index.json`) | **Gallery Site R2** | Gallery owner session or upload token | [Upload acceptance](#upload-acceptance) |
+| Independent offline snapshot of a Gallery release (manifest + packs + offline HTML) | **Object Library** (`library/med-assets/gallery/`) | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Gallery release recovery](#gallery-release-recovery) |
+| Private, restricted or `localOnly` media (e.g., Image 2.6 films, retired dental originals) | **Local Recovery Cache** or approved private storage only | Never upload to Object Library or Gallery Site R2 | [Archive media](../sites/anatomy-gallery/README.md#archive-media) |
+
+### Credentials and `.env.local`
+
+- **Check `.env.local` first for Object Library uploads.** Read `OBJECT_LIBRARY_UPLOAD_PASSWORD` from the ignored repository-root `.env.local` (or the current process environment) before asking the user. Pass it only via stdin or request header (`x-upload-password`), with shell tracing off (`set +x`) and verbose output disabled; keep secrets out of argv, shell history, logs and Git. Ask the user only when `.env.local` does not define it or the endpoint rejects it with `403`.
+- **Keep destination and action credentials separate.** Object Library and Gallery Site R2 are separate Sites with separate buckets and credentials:
+  - `OBJECT_LIBRARY_UPLOAD_PASSWORD` uploads to **Object Library** only; it cannot delete objects and does not apply to **Gallery Site R2**.
+  - **Object Library deletion** requires its separate owner-generated **Delete API key** (issued once under `/setup` → Owner settings) or the owner UI Delete action.
+  - **Gallery Site R2 writes and deletions** require Gallery owner authorization, a Gallery upload token, or a freshly authorized Gallery staging allowlist.
 
 ### Git LFS lifecycle governance
 
@@ -116,6 +137,71 @@ and [archived trachea projections](../reviews/trachea/2026-10-29-open-airway-r06
 4. Check the live consumer and exact downloaded bytes before retiring the
    previous copy. Use [the Gallery recovery guide](../sites/anatomy-gallery/README.md#retention)
    for the maintained release and build artifacts.
+
+## Retiring and deleting stored objects
+
+Object Library (`r2-object-library.landy123007.chatgpt.site`) and Gallery Site R2
+(`med-assets-model-survey.landy123007.chatgpt.site`) are independent Sites with separate
+buckets, APIs and credentials. Never apply Object Library's Delete button, API or secret
+key to Gallery Site R2, or pass a raw SHA-256 in place of an exact storage key.
+
+### Object Library deletion
+
+Reference: [Object Library API guide](https://r2-object-library.landy123007.chatgpt.site/api-guide.md).
+Deletion is permanent, operates on one exact opaque key at a time, and requires a separate
+owner-generated **Delete API key** (or the owner UI Delete action); `OBJECT_LIBRARY_UPLOAD_PASSWORD`
+cannot delete objects.
+
+1. Inventory the exact opaque key from the listing (`library/...`), check
+   [collection-archives.json](collection-archives.json), release receipts and downstream
+   consumers, confirm an independent copy or approved retirement, and obtain explicit user
+   approval on the exact key(s).
+2. With shell tracing off (`set +x`) and verbose output disabled, pass the Delete API key
+   through stdin (`Authorization: Bearer <DELETE_SK>`) to delete one exact key:
+
+   ```bash
+   set +x
+   BASE='https://r2-object-library.landy123007.chatgpt.site'
+   KEY='library/path/exact-key-from-listing'
+   read -rs -p 'Delete API key: ' DELETE_SK; printf '\n'
+   printf 'Authorization: Bearer %s\n' "$DELETE_SK" | curl --silent --show-error \
+     --header @- --request DELETE --get --data-urlencode "key=$KEY" \
+     --write-out '\nHTTP %{http_code}\n' "$BASE/api/objects"
+   unset DELETE_SK
+   curl --silent --show-error --head --get --data-urlencode "key=$KEY" "$BASE/download"
+   ```
+
+3. Expect `DELETE` **204** (`404` means already absent), then confirm `HEAD /download?key=...`
+   returns **404** and the key is absent from the parent listing. On network uncertainty,
+   check `HEAD` and the listing before retrying.
+
+### Gallery Site R2 retirement and deletion
+
+Applies only to Anatomy Gallery (`med-assets-model-survey.landy123007.chatgpt.site`).
+Do not touch Object Library during Gallery retirement.
+
+1. **Resolve exact keys.** Start from this guide, the [delivery index](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json),
+   the active release manifest, and the deployed Gallery Worker's asset lookup
+   ([asset-delivery.js](../sites/anatomy-gallery/app/src/content/shared/asset-delivery.js),
+   [release-delivery.js](../sites/anatomy-gallery/app/src/content/shared/release-delivery.js)).
+   Resolve each supplied SHA-256 or URL to its exact Gallery Site R2 key (`assets/sha256/<sha256>`
+   or pack key). Never infer the key from the public URL. If no candidates were supplied, ask
+   the user for them.
+2. **Dry-run and approval.** For each candidate key, report its SHA-256 and byte size, every
+   alias or consumer still referencing it, and where a verified recovery copy lives. Check
+   Ultrasound Anatomy, Body Systems, restore manifests, release packs and
+   `uv run python tools/verify.py retained`. Skip anything still in use, shared with a
+   retained asset or pack, or lacking a verified recovery copy. Obtain explicit user approval
+   on the exact remaining keys before permanent deletion.
+3. **Unlist, verify, then exact-key delete.** After approval, remove obsolete Gallery
+   references first and verify that retained consumers still work. Delete only the approved
+   keys through an existing authorized Gallery operation. If none exists, stop, report the
+   blocker and propose a Gallery-only, owner-authenticated exact-key operation; test any new
+   operation on a disposable object before using it on real assets. Never use wildcard,
+   prefix or bucket deletion.
+4. **Verify and report.** Confirm each deleted key is absent from Gallery Site R2, its old
+   URL no longer serves the object, and a retained neighboring asset still serves cleanly.
+   Report the exact keys deleted, checks passed, and anything skipped or only unlisted.
 
 The retired guarded LFS workflow and its 26 source manifests remain in
 [the pinned historical tree](https://github.com/qianyizhang/med-assets/tree/849368b4d61be3d5cf08118bd369983b3ea7f4ed/transport/manifests).
