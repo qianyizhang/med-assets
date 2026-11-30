@@ -41,18 +41,22 @@ The two secondary pancreatic pieces survive unchanged. Across all seven shells t
 
 | Inspect full resolution | Previous | Updated |
 | --- | --- | --- |
-| Posterior assembly | [View](original-ortho.png) | [View](updated-ortho.png) |
-| Isolated glands, posterior | [View](original-detail-ortho.png) | [View](updated-detail-ortho.png) |
-| Isolated glands, oblique, neutral material | [View](original-neutral-detail-iso.png) | [View](updated-neutral-detail-iso.png) |
+| Posterior assembly | [View](original-ortho.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-ortho.png) |
+| Isolated glands, posterior | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/original-detail-ortho.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-detail-ortho.png) |
+| Isolated glands, oblique, neutral material | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/original-neutral-detail-iso.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-neutral-detail-iso.png) |
 
 ## Where the gland tunnels went
 
 The posterior locator marks two sections through the actual exported triangles. Each crosshair sits on a straight line that passes through the old gland without hitting a face in either direction. The same point lies inside the updated gland. The openings seen in these planes are smaller than the 1.5 mm source grid spacing. Their presence in the mesh is verifiable. Their anatomical meaning in this individual remains uncertain. [Section coordinates and exact contours](tunnel-sections.json) · [Replay the section check](../../../assemblies/endocrine-locator/adrenal-study-r04/section.py)
 
-![Posterior locator and matched triangle sections. A small opening in the upper left gland and one near the lower tip of the right gland close in the teaching exterior. Scale bar 1 mm.](tunnel-sections.png)
+![Posterior locator and matched triangle sections. A small opening in the upper left gland and one near the lower tip of the right gland close in the teaching exterior. Scale bar 1 mm.](https://media.githubusercontent.com/media/qianyizhang/med-assets/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/tunnel-sections.png)
 
 ## Verification
 
 The geometry-only replay reproduced the delivered GLB byte for byte. Clean import preserved five named objects and seven shells. The recipe rejected an incorrect parent model. The report loader rejected a modified poster. All eight view records bind the identified GLBs and 16 images.
 
 The local gallery browser check decoded all 334 images across 11 systems and opened all 45 offered 3D scenes in WebGL, including the updated adrenal comparison. The missing-asset retry and keyboard orbit checks passed. The repository’s offline and hydrated payload-integrity gates passed. Anatomical review here covers gross placement and the interpreted surface for teaching. Case-specific tissue boundaries, material mechanics and specialist acceptance remain open.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.

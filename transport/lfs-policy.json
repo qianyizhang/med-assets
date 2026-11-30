@@ -10,23 +10,23 @@
   "exemptLargePaths": {
     "body/anatomy-workshop-r1/Anatomy_Workshop.blend": {
       "maxBytes": 17571351,
-      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+      "reason": "Gallery Library Workshop source and maintained recipe input."
     },
     "body/breathing/Breathing_Assembly.blend": {
       "maxBytes": 42497262,
-      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+      "reason": "Gallery Library breathing source and maintained recipe input."
     },
     "heart/Cardiac_Atlas/Cardiac_Atlas.blend": {
       "maxBytes": 42381432,
-      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+      "reason": "Gallery Library source for the static atlas and great-vessels comparison."
     },
     "heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend": {
       "maxBytes": 42393708,
-      "reason": "Legacy imported Blender master; cold-archive candidate in AG-GAL-034 Slice 34B."
+      "reason": "Gallery Library animation source and great-vessels comparison dependency."
     },
     "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb": {
       "maxBytes": 37499672,
-      "reason": "Legacy heavy HRA export; supersession audit candidate in AG-GAL-034 Slice 34B."
+      "reason": "Retained Gallery and accepted teaching comparison source."
     },
     "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb": {
       "maxBytes": 32567624,
@@ -46,11 +46,11 @@
     },
     "models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb": {
       "maxBytes": 30517312,
-      "reason": "Legacy Z-Anatomy muscle export; supersession audit candidate in AG-GAL-034 Slice 34B."
+      "reason": "Retained Gallery and accepted teaching comparison source."
     },
     "reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb": {
       "maxBytes": 26524356,
-      "reason": "Historical FDI31 review witness; cold-archive candidate in AG-GAL-034 Slice 34B."
+      "reason": "Pinned Gallery dental comparison download and transport recovery source."
     }
   }
 }

@@ -46,3 +46,7 @@ The centroids of the left and right glands are respectively 47.05 mm and 77.72 m
 An independent replay reproduced the final GLB, lighter GLB and geometry measurements byte for byte. The replay rejected a wrong source and failed numerical subprocess. The plate builder rejected an altered render. The final Blender export reimported with five selectable structures. I opened the gallery’s default WebGL view and isolated the right adrenal, which rendered its expected 1,500 triangles. The browser lighting gives the glands a darker amber appearance than the studio plates. Use the matched plates to judge the finish and the live model to check the fold from another angle.
 
 The local browser check decoded 334 images and launched all 45 available 3D scenes. It exercised the two gallery routes by keyboard, browser Back and reload, and opened every blind-comparison view from both disk and loopback. The exact-version builder also rejected an unrelated digest and a missing candidate. These checks cover this checkout and selected teaching task. Specialist review and patient-specific material measurements remain open.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.

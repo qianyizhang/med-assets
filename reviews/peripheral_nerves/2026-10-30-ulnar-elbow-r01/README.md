@@ -1,6 +1,6 @@
 # Right ulnar nerve at the elbow — regional supplement
 
-![Source study v1 / v2, matched whole and detail views](evidence/comparison.png)
+![Source study v1 / v2, matched whole and detail views](https://med-assets-model-survey.landy123007.chatgpt.site/assets/e857ed3bc9664496eb6af2666e317f6171e4ec9502b58367a787e6f96ff9ed26/comparison.png)
 
 ![Source-bound teaching views](evidence/teaching.png)
 
@@ -100,3 +100,7 @@ Science — CC BY-SA 2.1 Japan** (historical attribution). Kousaku Okubo, Gauthi
 Kervyn and Marcin Zielinski retain their provider-stated roles. No endorsement.
 [Provenance and retained provider license](../../../sources/datasets/z-anatomy/ulnar-elbow/provenance.json).
 Full atlas, source add-on, kidney, inner ear and cranial nerve materials are excluded.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.

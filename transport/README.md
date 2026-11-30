@@ -12,7 +12,7 @@
 | **Anatomy Gallery Site R2** | [Public on-demand downloads](#public-r2-downloads) at `/assets/<sha256>/<name>` | Immutable hash-addressed browser delivery backed by [delivery-index.json](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) and [fetch_asset.py](tools/fetch_asset.py). |
 | **Independent full-tree backup** | Complete committed snapshot plus hydrated binaries | R2 Object Library carries no retention or deletion recovery guarantee. Maintain one independent private or offline copy verified with [backup_check.py](../docs/BACKUP_CHECK.md). The experimental Drive sync coordinator remains frozen. |
 
-> **Current transition note:** Active Gallery `.glb` models still appear in both Git LFS and Gallery Site R2. The Gallery ultrasound playback ZIPs on this branch use the Object Library collections below. The separate cardiac study retains its noncommercial BSE reference ZIP in Git LFS. Cold LFS compaction (`.blend`, archival `.png`, closed review media, legacy ultrasound stills), automated guardrails and local `.artifacts/` hygiene follow after `main` reconciliation in [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md).
+> **Current storage:** Gallery models with public download routes retain their Git LFS and Gallery Site R2 copies. Gallery ultrasound playback packs and eligible historical review stills use the Object Library collections below. The cardiac study’s noncommercial BSE reference ZIP and the active large masters remain in Git LFS. [AG-GAL-034](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) records the compaction and the pending local scratch cleanup.
 
 ### Git LFS lifecycle governance
 
@@ -67,6 +67,8 @@ The [archive index](collection-archives.json) pins each ZIP by immutable Object 
 | `bronchial-trial-plates` | Eight r13/r14 comparison plates, attribution and measurement records | To inspect the full simplification trial; the first-fork plate remains in Git |
 | `ultrasound-gallery-discovery-01` through `ultrasound-gallery-discovery-05` | 28 standalone playback ZIPs across five collections | [Restore the standalone sweep packs before building the candidate](../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) |
 | `ultrasound-gallery-worked` | Worked exam and AAA acquisition ZIPs | [Restore the worked-exam packs before building the candidate](../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs) |
+| `ultrasound-legacy-reviews` | Two modeled carotid documentation plates | [Restore the original comparison figures](../experiments/ultrasound-sweep/carotid-survey/README.md#restore-the-two-documentation-plates) |
+| `historical-reviews-2026-01` | Historical figures from seven review packages | Restore the original figures before inspecting an archived review or recomposing its plates. The [Slice 34B result](../records/work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md#slice-34b--cold-lfs-compaction) lists the packages. |
 
 From the repository root, run `python3.12 transport/tools/restore_collection.py hra-replay-sources` or substitute the other collection name. For an offline restore, pass `--from-zip PATH`. Use `--output DIRECTORY` to restore into an empty tree. The command verifies the ZIP and member digests, installs missing payloads at their original paths, and refuses conflicting bytes.
 

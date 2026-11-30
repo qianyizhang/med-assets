@@ -298,13 +298,14 @@ async function checkCollections(p, dest, repo, dir) {
     await p.waitForURL((url) => new URLSearchParams(url.hash.split('?')[1]).get('sort') === sort);
     await p.waitForFunction((order) => {
       const totals = [...document.querySelectorAll('.ga-asset .ga-rating')]
-        .map((cell) => cell.textContent)
+        .map((cell) => cell.textContent.split(' · ')[0])
         .filter((rating) => rating.endsWith('/16'))
         .map((rating) => parseInt(rating, 10));
       return totals.length >= 4 && totals.every((total, i) => !i || (total - totals[i - 1]) * order >= 0);
     }, direction);
     await expandEntries();
-    const ratings = await entries.locator('.ga-rating').allTextContents();
+    const ratings = (await entries.locator('.ga-rating').allTextContents())
+      .map((label) => label.split(' · ')[0]);
     const totals = ratings.filter((rating) => rating.endsWith('/16')).map((rating) => parseInt(rating, 10));
     assert.ok(totals.length >= 4);
     assert.ok(totals.every((total, i) => !i || (total - totals[i - 1]) * direction >= 0));

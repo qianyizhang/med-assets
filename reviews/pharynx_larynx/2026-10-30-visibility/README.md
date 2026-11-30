@@ -1,8 +1,8 @@
 # Pharynx/larynx: inspect retained cartilage layers
 
-![Matched full context and cartilage isolation](v1/comparison-posterior-oblique.png)
+![Matched full context and cartilage isolation](https://med-assets-model-survey.landy123007.chatgpt.site/assets/37a0a821f9ccc6af2eafafac8e00dc953a16fa6d881b0fed4cb366a3baf856c1/comparison-posterior-oblique.png)
 
-![Matched cartilage detail](v1/comparison-cartilage-detail.png)
+![Matched cartilage detail](https://med-assets-model-survey.landy123007.chatgpt.site/assets/053e3dd728682b43c347f42805943be1b25f815e75962fc08b30a6435be0b289/comparison-cartilage-detail.png)
 
 *Actual offline Cycles renders of the unchanged GLB, with matched camera, scale,
 light and exposure within each plate. These are visibility illustrations, not
@@ -27,7 +27,7 @@ browser/UI screenshots or a new model.*
 
 ## V2 correction
 
-![Explicit camera fit: target and distance intentionally change](v2/comparison-fit.png)
+![Explicit camera fit: target and distance intentionally change](https://med-assets-model-survey.landy123007.chatgpt.site/assets/c698b32096960e62646b744b89b899aa75270344e81426151749b2c8bf2fb82a/comparison-fit.png)
 
 The V1 isolated cartilage group remained low in the full-model framing. The
 new fit action uses effectively visible mesh bounds, keeps the view direction
@@ -85,3 +85,7 @@ The repository offline gate and fresh GitHub hash/size readback passed on
 result does not establish current remote availability. Public inline-media display
 remains unverified. Technical checks are recorded separately in `review.json`. No runtime or clinical
 status is promoted by those checks.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.

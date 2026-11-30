@@ -59,10 +59,14 @@ mesovarium, uterus, follicle detail, attachment, continuous lumen or motion is c
 
 Evidence: [teaching](../../../lessons/ovary-tubal-context/teaching.png),
 [Original/Updated](../../../lessons/ovary-tubal-context/original-updated.png),
-[matched overview](screenshots/matched-overview.png),
-[matched source R](screenshots/matched-detail-R.png),
-[matched source L](screenshots/matched-detail-L.png),
+[matched overview](https://med-assets-model-survey.landy123007.chatgpt.site/assets/6bb149bcaf376fbf88a03582b6b2e3f50465681d2616f2c9c5832097a53ea645/matched-overview.png),
+[matched source R](https://med-assets-model-survey.landy123007.chatgpt.site/assets/107b9c2b8c2a6c71378fc758c3482f2d5b546a0c62c9bd23642ac1fe4410c7ae/matched-detail-R.png),
+[matched source L](https://med-assets-model-survey.landy123007.chatgpt.site/assets/12cd4d2e3e2f8e56c802420b1020a63f62a2a4f67e03df6eb427243a00422506/matched-detail-L.png),
 [grayscale](screenshots/teaching-grayscale.png).
 
 This is a bounded package receipt, not a historical foundation-v1 record or a
 promotion of its separate anatomy/runtime gates.
+
+## Restore archived figures
+
+From the repository root, run `uv run python transport/tools/restore_collection.py historical-reviews-2026-01` to restore the archived figures to their original paths. The [archive catalog](../../../transport/collection-archives.json) pins the ZIP and its member manifest.
