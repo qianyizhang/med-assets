@@ -21,3 +21,16 @@ uv run --no-project --python 3.12 --with numpy==2.3.5 --with Pillow==12.2.0 \
 ```
 
 The renderer verifies both compressed inputs, their grid, the pose's slice position, and the markers' label occupancy before writing. Compare both regenerated WebPs with the [candidate delivery index](../../sites/anatomy-gallery/app/src/content/assets/local-delivery.json). That index pins the exact read routes and file identities. The existing body image is copied into the build only after a SHA-256 check. The local Gallery can prove the learner action and preserve the alternate view if media is unavailable. Public delivery requires its own selection and asset admission.
+
+## Worked visits
+
+The [visit folders](visits/) own the 32 maintained declarations, their visit-specific browser scripts and accompanying notes. A declaration binds the exact meshes, saved chapters and acquisition settings. Most visits keep an `acquisition.js` beside `visit.json`. The three AAA declarations pin their shared adapters in the original pretrial source tree. The [shared carotid ratio helper](visits/shared/carotid-ratios.js) keeps the issued name `wave5c-carotid-ratios.js` in the player.
+
+Use the [canonical Worked pack replay](../../experiments/ultrasound-sweep/gallery-worked/README.md#rebuild-the-canonical-local-packs) to verify the maintained inputs and served routes. The authoring recipes in the visit notes use the original paths from the Wave 5 compact landing at `23465228` and the exact bundles named in those notes. Run those recipes from that checkout when a visit does not name a more specific revision. The [opt-in replay instructions](../../experiments/ultrasound-sweep/worked_slicer/README.md) also describe the original overlay.
+
+The sealed declarations and the frozen Workbench inventory scope preserve the evidence paths recorded at approval. The current evidence is available in the lesson.
+
+- [Abdomen survey inventory evidence](visits/abdomen-survey/README.md) for the original `worked_slicer/visits/abdomen-survey/README.md` scope entry
+- [Renal obstruction hold](visits/abdomen-renal-obstruction/README.md)
+- [Axillary node hold](visits/breast-axillary-node/README.md)
+- [Thyroid nodule proposed exceptions](visits/thyroid-nodule/README.md#proposed-exceptions)

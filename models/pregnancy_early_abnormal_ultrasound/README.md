@@ -14,7 +14,7 @@ The original ovarian and tube donor derives from the Human Reference Atlas sourc
 
 ## Replay
 
-Use Python 3.12 and the pinned Wave 5D ultrasound environment. Run the [worked visit replay](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/README.md) to freeze the seal’s original timeline. Then regenerate the fitted exports from that receipt.
+Use Python 3.12 and the pinned Wave 5D ultrasound environment. Run the [worked visit replay](../../lessons/ultrasound-anatomy/visits/pregnancy-early-abnormal/README.md) to freeze the seal’s original timeline. Then regenerate the fitted exports from that receipt.
 
 ```sh
 python models/pregnancy_early_abnormal_ultrasound/rebuild.py \

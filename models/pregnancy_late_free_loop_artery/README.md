@@ -10,4 +10,4 @@ Replay from the repository root in the Wave 5 Python 3.12 environment.
 python models/pregnancy_late_free_loop_artery/rebuild.py "$FRESH_EXPORTS"
 ```
 
-The [source pins](inputs.json) bind the native cord, fetal pelvic arteries and exact stage recipe. The [owner record](asset.record.json) binds the packed paths. The [worked abnormal visit](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/README.md) checks continuous arterial containment, path, gate and renderer behavior.
+The [source pins](inputs.json) bind the native cord, fetal pelvic arteries and exact stage recipe. The [owner record](asset.record.json) binds the packed paths. The [worked abnormal visit](../../lessons/ultrasound-anatomy/visits/pregnancy-late-abnormal/README.md) checks continuous arterial containment, path, gate and renderer behavior.

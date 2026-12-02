@@ -1,6 +1,6 @@
 # Left retroareolar simple cyst
 
-This authored 12 × 10 × 8 mm closed envelope belongs to the [worked left breast case](../../experiments/ultrasound-sweep/worked_slicer/visits/breast-retroareolar-cyst/README.md). The model sits behind the left 12 o’clock surface site. It supplies an anechoic-volume boundary for the two modeled sections. The background signal, posterior enhancement, and assumed mammographic and Doppler findings belong to the visit. The geometry has no patient-specific or clinical qualification.
+This authored 12 × 10 × 8 mm closed envelope belongs to the [worked left breast case](../../lessons/ultrasound-anatomy/visits/breast-retroareolar-cyst/README.md). The model sits behind the left 12 o’clock surface site. It supplies an anechoic-volume boundary for the two modeled sections. The background signal, posterior enhancement, and assumed mammographic and Doppler findings belong to the visit. The geometry has no patient-specific or clinical qualification.
 
 The [AssetKit record](asset.record.json) pins the HRA native-focused female torso, left papillary landmarks, and bilateral breast fat envelope in the original 1.5 mm scene units. The target surface point lies 10 mm superior to the left papillary apex. The cyst center lies 17 mm along the common inward beam from this site. A closed 1,280-triangle ellipsoid is oriented with independent orthogonal radial and antiradial sections. The 23,072-byte export retains exact asset provenance and uses the native right, anterior and superior axes.
 

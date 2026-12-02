@@ -1,6 +1,6 @@
 # Right proximal ICA plaque in the Z-Anatomy atlas
 
-Find the eccentric posterior plaque in the right ICA and trace the patent channel through it. The paired transverse views show the narrowing and unaffected local reference. The long-axis view intersects both caliper lines. [Worked visit](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/README.md) · [Exact AssetKit exports](asset.record.json)
+Find the eccentric posterior plaque in the right ICA and trace the patent channel through it. The paired transverse views show the narrowing and unaffected local reference. The long-axis view intersects both caliper lines. [Worked visit](../../lessons/ultrasound-anatomy/visits/carotid-plaque/README.md) · [Exact AssetKit exports](asset.record.json)
 
 | r01 export | Contents | Triangles |
 | --- | --- | ---: |

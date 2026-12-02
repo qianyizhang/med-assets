@@ -31,6 +31,8 @@ from .portable import CACHE, PLAYER, materialize_player
 from .schema import EXCEPTIONS, bundle_bytes, mesh_bytes, part_registry, visit_data, visit_parts
 from .schema import load_visit as load_visit_raw
 
+from assetkit.ultrasound.visits import CAROTID_RATIOS
+
 TAG = 'wave5c-'
 VISITS = {'aaa-positive', 'aaa-indeterminate', 'carotid-plaque', 'carotid-normal'}
 OVERNIGHT_VISITS = VISITS | {'aaa-negative', 'carotid-limited'}
@@ -230,7 +232,7 @@ def pilot_assets(declaration, record, adapter, exports, bundle, baseline, *, ove
         original = (REPO / SHARED_MODULES['wave5c-doppler.js']).read_text()
         assets[root + carotid_runtime.DOPPLER] = carotid_runtime.doppler_runtime(original).encode()
         assets[root + carotid_runtime.CORE] = (REPO / SHARED_MODULES['wave5c-duplex.js']).read_bytes()
-        assets[root + carotid_runtime.RATIOS] = (PACKAGE / 'visits/wave-5c/carotid-ratios.js').read_bytes()
+        assets[root + carotid_runtime.RATIOS] = (REPO / CAROTID_RATIOS).read_bytes()
         assets['worked/tours/' + carotid_runtime.REPORT] = carotid_runtime.report_bytes()
     if tag == 'wave5d-':
         from . import pregnancy_runtime
@@ -314,16 +316,16 @@ def assemble(release, pin, declarations, bundle, output, *, cache=CACHE, portabl
         eligible = ids <= (OVERNIGHT_VISITS if overnight else VISITS)
     elif tag == worked_echo_runtime.TAG:
         eligible = overnight and ids <= worked_echo_runtime.CASES and all(
-            path.parent.parent.name == 'wave-5e' and visit['owner'] == 'echo'
+            visit['owner'] == 'echo'
             and visit['record']['family'] == 'echo'
             and visit['record']['workedSlicer']['mediaRoot'] == f"{tag}{visit['record']['id']}/"
-            for path, visit, _ in visits
+            for _, visit, _ in visits
         )
     else:
         eligible = tag == 'wave5d-' and overnight and all(
-            path.parent.parent.name == 'wave-5d' and visit['record']['family'].startswith('pregnancy-')
+            visit['record']['family'].startswith('pregnancy-')
             and visit['record']['workedSlicer']['mediaRoot'] == f"{tag}{visit['record']['id']}/"
-            for path, visit, _ in visits
+            for _, visit, _ in visits
         )
     if not visits or not eligible or len(ids) != len(visits):
         raise ValueError(f'Select distinct visits owned by {tag}')

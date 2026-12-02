@@ -1,6 +1,6 @@
 # Limited early-pregnancy pelvic anatomy
 
-Use this modeled pelvis in the [pregnancy-of-unknown-location visit](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/README.md). The right and left ovaries follow the exact centers, radii and follicle fields of the frozen Worked sampler. The native early-pregnancy uterine corpus and cervix support an authored thin, empty endometrial cavity. The display canal provides a contact surface for transvaginal probes in the same maternal frame.
+Use this modeled pelvis in the [pregnancy-of-unknown-location visit](../../lessons/ultrasound-anatomy/visits/pregnancy-early-limited/README.md). The right and left ovaries follow the exact centers, radii and follicle fields of the frozen Worked sampler. The native early-pregnancy uterine corpus and cervix support an authored thin, empty endometrial cavity. The display canal provides a contact surface for transvaginal probes in the same maternal frame.
 
 All exports use the native right-handed maternal frame at 1.5 mm per scene unit. The model contains no gestational sac, embryo, cardiac region, ectopic gestation, or cul-de-sac fluid. The acoustic limitation belongs to the visit and does not remove anatomy from these meshes. The cavity and vaginal canal are schematic teaching geometry.
 

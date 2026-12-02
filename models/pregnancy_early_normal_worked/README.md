@@ -1,6 +1,6 @@
 # Seven-week normal worked surfaces
 
-The [normal early pregnancy visit](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/README.md) uses six surfaces in the authored maternal frame. The calibrated embryo and internal cardiac interface reuse the exact governed seven-week donor meshes. Both apply the worked sampler’s inverse superior-axis scale of `1 / 1.07` about `z = 1.35 mm`. The unchanged axis preserves the saved crown and rump landmarks in their original sagittal plane.
+The [normal early pregnancy visit](../../lessons/ultrasound-anatomy/visits/pregnancy-early-normal/README.md) uses six surfaces in the authored maternal frame. The calibrated embryo and internal cardiac interface reuse the exact governed seven-week donor meshes. Both apply the worked sampler’s inverse superior-axis scale of `1 / 1.07` about `z = 1.35 mm`. The unchanged axis preserves the saved crown and rump landmarks in their original sagittal plane.
 
 Each ovarian exterior and its two internal follicles reproduce the corresponding fields from the same worked case. The volumes are schematic. The two sides remain separate, and each follicle port carries two disjoint closed components. The ovary and follicle ports provide landmarks of the modeled adnexal window. The actual acquired example remains a separate case.
 
@@ -15,4 +15,4 @@ export PYTHONPATH="$PWD/experiments/ultrasound-sweep:${PYTHONPATH:-}"
 python models/pregnancy_early_normal_worked/rebuild.py "$DESTINATION"
 ```
 
-The recipe checks input and output bytes against the asset record. The [visit replay](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/README.md#replay) measures the cuts and endpoints against separately sampled fields.
+The recipe checks input and output bytes against the asset record. The [visit replay](../../lessons/ultrasound-anatomy/visits/pregnancy-early-normal/README.md#replay) measures the cuts and endpoints against separately sampled fields.

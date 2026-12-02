@@ -24,7 +24,7 @@ with patch.object(sys, 'path', [str(STUDY), str(TOOLS), *sys.path]):
 
     from worked_slicer import canonical, compact, overlay, schema, verify_overlay
 
-THYROID = STUDY / 'worked_slicer/visits/thyroid-normal/visit.json'
+THYROID = REPO / 'lessons/ultrasound-anatomy/visits/thyroid-normal/visit.json'
 NODULE = THYROID.parent.parent / 'thyroid-nodule/visit.json'
 THYROID_OWNER = Path('models/thyroid_s1127')
 THYROID_PIN = BytePin('ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5', 106232)
@@ -91,6 +91,22 @@ class WorkedSlicerTests(unittest.TestCase):
                     raw = path.read_bytes()
                     path.write_bytes(raw + b'\n')
                     with self.assertRaisesRegex(ValueError, 'Worked-exam inputs changed'):
+                        prepare_worked(repo, standalone, index, visits, package=package)
+                    self.assertFalse(standalone.exists())
+                    self.assertFalse(visits.exists())
+                    path.write_bytes(raw)
+
+            for relative, expected in (
+                (THYROID.relative_to(REPO), 'Authored Worked declarations: missing'),
+                (THYROID.with_name('acquisition.js').relative_to(REPO), 'Missing artifact file'),
+                (Path('experiments/ultrasound-sweep/worked_slicer/pretrial_visits/aaa-positive/acquisition.js'),
+                 'Missing artifact file'),
+            ):
+                with self.subTest(missing=relative):
+                    path = repo / relative
+                    raw = path.read_bytes()
+                    path.unlink()
+                    with self.assertRaisesRegex(ValueError, expected):
                         prepare_worked(repo, standalone, index, visits, package=package)
                     self.assertFalse(standalone.exists())
                     self.assertFalse(visits.exists())

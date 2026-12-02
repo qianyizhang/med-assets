@@ -6,9 +6,9 @@ Astra High passed all 19 saved chapters and authorized advancing. The 23 active 
 
 | Visit | Decisive evidence |
 | --- | --- |
-| Normal | The saved crown-to-rump chord spans 9.987 mm. The two endpoint errors are 0.005 and 0.008 mm. The calibrated measurement shows 10.0 mm and 49 days. The cardiac interface supports a modeled 144 bpm across three cycles in 1.25 s. The reconstructed harmonic motion is anchored to the registered saved interface. [Normal recipe and measurements](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/README.md) |
+| Normal | The saved crown-to-rump chord spans 9.987 mm. The two endpoint errors are 0.005 and 0.008 mm. The calibrated measurement shows 10.0 mm and 49 days. The cardiac interface supports a modeled 144 bpm across three cycles in 1.25 s. The reconstructed harmonic motion is anchored to the registered saved interface. [Normal recipe and measurements](../../../../lessons/ultrasound-anatomy/visits/pregnancy-early-normal/README.md) |
 | Finding | A right ovary, tubal sac, sac cavity and yolk rim remain distinguishable across both saved right-adnexal planes. The outer sac chord is 18.0 mm as displayed. CRL and heart rate remain unassigned. [Exact fit evidence](../../../../.artifacts/wave-5d-bundles/batch-1/abnormal/accuracy.json) |
-| Limited | The cavity has no established intrauterine sac. The oblique repeat exposes 1,625 of 4,433 sampled ovarian pixels. The initial view exposes 813 of 4,677 and the left control exposes all 4,869. Both right approaches preserve a blind spot. [Limited recipe and probes](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/README.md) |
+| Limited | The cavity has no established intrauterine sac. The oblique repeat exposes 1,625 of 4,433 sampled ovarian pixels. The initial view exposes 813 of 4,677 and the left control exposes all 4,869. Both right approaches preserve a blind spot. [Limited recipe and probes](../../../../lessons/ultrasound-anatomy/visits/pregnancy-early-limited/README.md) |
 
 ## Review scope
 

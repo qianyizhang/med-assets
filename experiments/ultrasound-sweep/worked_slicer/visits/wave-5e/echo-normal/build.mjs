@@ -65,7 +65,7 @@ function claim(path, name) {
   return {path: 'echo-normal/' + name, bundle: 'batch', sha256: sha(raw), bytes: raw.length};
 }
 function modulePin(name) {
-  const raw = readFileSync(join(import.meta.dirname, name));
+  const raw = readFileSync(new URL('../../../../../../lessons/ultrasound-anatomy/visits/echo-normal/' + name, import.meta.url));
   return {sha256: sha(raw), bytes: raw.length};
 }
 function ports() {
@@ -132,7 +132,7 @@ function pairs(a, b) {
   return Math.max(...tests[0]) <= Math.max(...tests[1]) ? tests[0] : tests[1];
 }
 
-const [bundle, freeze, output = join(import.meta.dirname, 'visit.json')] = process.argv.slice(2);
+const [bundle, freeze, output = join(bundle, 'visit.json')] = process.argv.slice(2);
 const frozen = parse(freeze).cases.find(({id}) => id === 'echo-normal');
 const source = parse('experiments/ultrasound-sweep/cases/echo/cases.json').find(({id}) => id === 'echo-normal');
 const geometry = parse(join(bundle, 'audit-meshes.json'));

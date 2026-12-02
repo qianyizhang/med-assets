@@ -2,7 +2,7 @@
 
 **Slices 1–4 implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The terminal-airspace package now has a stable directory for its revisions. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
 
-The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../experiments/ultrasound-sweep/worked_slicer/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
+The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../lessons/ultrasound-anatomy/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
 ```text
 Thyroid lesson build

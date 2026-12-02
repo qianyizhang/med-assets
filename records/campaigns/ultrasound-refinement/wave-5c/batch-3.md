@@ -4,9 +4,9 @@ The three opt-in visits bind 70 saved frame-14 chapters to the native bilateral 
 
 | Visit | Saved chapters | Observed acquisition |
 | --- | ---: | --- |
-| [Normal](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/README.md) | 22 | Saved pairs retain their modeled PSV and EDV. Right and left ICA/CCA ratios are 1.17 and 1.21. The bilateral fork overlay distinguishes the daughter branches; the 70° left bulb supports color only. |
-| [Limited](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/README.md) | 23 | An anterior and a posterolateral acquisition at one high distal cervical ICA target retain native mandibular shadow. Both withhold color and PW at that target. The right ICA/CCA ratio is 1.17 and the left ratio stays withheld. |
-| [Plaque](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/README.md) | 25 | The atlas-local wall deposit and continuous residual lumen reproduce 2.70 mm at the lesion and 6.09 mm just beyond it. The farther cervical ICA has its own spectral window. Before, jet and beyond render 94/27, 207/67, and 122/39 cm/s. Same-visit ratios are 2.88 right and 1.21 left. |
+| [Normal](../../../../lessons/ultrasound-anatomy/visits/carotid-normal/README.md) | 22 | Saved pairs retain their modeled PSV and EDV. Right and left ICA/CCA ratios are 1.17 and 1.21. The bilateral fork overlay distinguishes the daughter branches; the 70° left bulb supports color only. |
+| [Limited](../../../../lessons/ultrasound-anatomy/visits/carotid-limited/README.md) | 23 | An anterior and a posterolateral acquisition at one high distal cervical ICA target retain native mandibular shadow. Both withhold color and PW at that target. The right ICA/CCA ratio is 1.17 and the left ratio stays withheld. |
+| [Plaque](../../../../lessons/ultrasound-anatomy/visits/carotid-plaque/README.md) | 25 | The atlas-local wall deposit and continuous residual lumen reproduce 2.70 mm at the lesion and 6.09 mm just beyond it. The farther cervical ICA has its own spectral window. Before, jet and beyond render 94/27, 207/67, and 122/39 cm/s. Same-visit ratios are 2.88 right and 1.21 left. |
 
 ## Geometry and signal evidence
 

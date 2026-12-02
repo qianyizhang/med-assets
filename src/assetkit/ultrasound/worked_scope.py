@@ -8,12 +8,12 @@ from med_assets.artifacts import HEX64, repo_file
 from med_assets.ultrasound.player import PLAYER_PREFIX, fingerprint
 
 from .compact import load_visit
-from .receipts import STUDY
-from .schema import part_registry, slug, visit_data, visit_parts
-from .study_paths import CAMPAIGN, check_membership
+from .receipts import COMBINED_DECISION as COMBINED_DECISION
+from .schema import part_registry, visit_data, visit_parts
+from .study_paths import CAMPAIGN
+from .visits import check_visit_membership, visit_path
 
 CLOSEOUT = f"{CAMPAIGN}/wave-5b/closeout.json"
-COMBINED_DECISION = f"{CAMPAIGN}/wave-5-closeout.json"
 COMBINED_WAVE = "5C-5E"
 EXPECTED_CHAPTERS = 86
 EXPECTED_REGISTERED = 78
@@ -127,11 +127,9 @@ def wave_5b_declarations(repo, historical, *, compacted=None):
     pins = historical if compacted is None else compacted
     if not isinstance(pins, dict) or pins.keys() != historical.keys():
         raise ValueError("Compacted Wave 5B source pins must cover the exact approved visits")
-    folder = f"{STUDY}/worked_slicer"
     declarations = {}
     for name, expected in pins.items():
-        path = repo_file(repo, f"{folder}/visits/{slug(name)}/visit.json")
-        declaration, digest = load_visit(path)
+        declaration, digest = load_visit(visit_path(repo, name))
         if digest != expected:
             raise ValueError(f"Accepted Worked declaration changed: {name}")
         declarations[name] = declaration
@@ -231,10 +229,6 @@ def checked_catalog_scope(
     pinned = decision["visitManifestSha256"]
     if accepted and pinned != accepted:
         raise ValueError("Closeout visit pins differ from the accepted overlay receipt")
-    paths = {
-        path.parent.name for path in (repo / STUDY / "worked_slicer/visits").glob("*/visit.json")
-    }
-    check_membership("Accepted Worked declarations", pinned, paths)
     sources = wave_5b_declarations(repo, pinned, compacted=compacted)
     parts = list(visit_parts(sources.values()))
     if any(not isinstance(part["ref"], dict) or "record" not in part["ref"] for part in parts):
@@ -363,6 +357,9 @@ def checked_combined_scope(
         raise ValueError(
             "Combined canonical Worked catalog requires the Wave 5C–5E reseal decision"
         )
+    check_visit_membership(
+        repo, legacy_decision["visitManifestSha256"].keys() | decision["visits"].keys()
+    )
     legacy = predecessor_metadata(catalog, decision)
     checked_catalog_scope(
         repo,

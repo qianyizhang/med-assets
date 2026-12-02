@@ -7,6 +7,8 @@ from pathlib import PurePosixPath
 
 from med_assets.artifacts import repo_file, unique_keys
 
+from .visits import visit_inputs
+
 STUDY = "experiments/ultrasound-sweep"
 
 
@@ -14,6 +16,7 @@ WORKED_PACKAGE = f"{STUDY}/gallery-worked"
 
 
 CLOSEOUT = "records/campaigns/ultrasound-refinement/wave-5b/closeout.json"
+COMBINED_DECISION = "records/campaigns/ultrasound-refinement/wave-5-closeout.json"
 
 
 WAVE_5B_RECEIPT = "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1"
@@ -120,8 +123,6 @@ def worked_inputs(repo, *, decision=None, package=None):
                 slicer / "worked-slicer-report.js",
                 study / "mesh-slicer.js",
                 study / "mesh-bmode.js",
-                *slicer.glob("visits/*/visit.json"),
-                *slicer.glob("visits/*/acquisition.js"),
             )
         )
     package = package if package is not None else repo / WORKED_PACKAGE
@@ -131,9 +132,19 @@ def worked_inputs(repo, *, decision=None, package=None):
     if decision is not None:
         decision_source = repo_file(repo, relative_path(decision))
         sources.append(decision_source)
-        sources.extend(
-            repo_file(repo, relative_path(path)) for path in read(decision_source)["recipeInputs"]
-        )
+        closeout = read(decision_source)
+        sources.extend(repo_file(repo, relative_path(path)) for path in closeout["recipeInputs"])
+        if decision == COMBINED_DECISION:
+            sources.extend(
+                visit_inputs(
+                    repo,
+                    closeout["compactedPredecessorVisitSha256"].keys() | closeout["visits"].keys(),
+                )
+            )
+    if decision != COMBINED_DECISION and (repo / CLOSEOUT).is_file():
+        # Historical recipes use their original checkout and source coordinates.
+        sources.extend((study / "worked_slicer/visits").glob("*/visit.json"))
+        sources.extend((study / "worked_slicer/visits").glob("*/acquisition.js"))
     pins = {
         p.relative_to(repo).as_posix(): identity(p)["sha256"]
         for p in sorted(set(sources))

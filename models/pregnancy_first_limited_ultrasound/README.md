@@ -1,6 +1,6 @@
 # Limited first-trimester fetal and cervical anatomy
 
-The [first-trimester limited visit](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/README.md) uses these meshes to measure CRL in a neutral sagittal plane, compare two failed nuchal views, and identify selected fetal and maternal landmarks. All parts share the native maternal RAS frame at 1.5 mm per scene unit.
+The [first-trimester limited visit](../../lessons/ultrasound-anatomy/visits/pregnancy-first-limited/README.md) uses these meshes to measure CRL in a neutral sagittal plane, compare two failed nuchal views, and identify selected fetal and maternal landmarks. All parts share the native maternal RAS frame at 1.5 mm per scene unit.
 
 The [governed first-trimester donor](../pregnancy_first_ultrasound/README.md) supplies seven fetal mesh ports. The replay scales their longitudinal coordinates by 59/63 and fits the crown and rump to the frozen dating plane. Longitudinal calibration leaves the torso, placenta, amniotic cavity, uterus, and cord on their original frames and exact ports. Separate case meshes supply the modeled cardiac region, left-sided stomach, posterior skin, nuchal fluid, amnion fold, four external limb surfaces, and cervical canal. The limb ports preserve the original resting poses and separate the right and left extremities. The cervical canal identifies the modeled internal os near the cavity boundary.
 

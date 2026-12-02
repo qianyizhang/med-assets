@@ -1,0 +1,31 @@
+# Early pregnancy of unknown location
+
+Run the offline authoring commands below from revision `23465228` with the recorded input bundles.
+
+Open the six ordinary frame-8 stops on the Wave 5D overlay. Locate the bladder and uterus transabdominally, then examine the empty endometrial cavity from the vaginal canal. Compare the unobscured left ovary with both right adnexal approaches. The oblique repeat reveals more ovary and retains a blind spot. The saved impression remains pregnancy of unknown location with limited right adnexal assessment. No dating or rate measurement is available.
+
+| Saved chapter | Worst visible contour p95, frames 6–10 | Evidence |
+| --- | ---: | --- |
+| Transabdominal uterine orientation | 0.04 mm | Bladder and cavity in the native pelvis |
+| Transvaginal uterine cavity | 0.04 mm | Empty endometrial cavity, internal contact |
+| Left adnexal sweep | 0.20 mm | 4,869 of 4,869 ovarian pixels exposed |
+| Right adnexal sweep | 0.21 mm | 813 of 4,677 ovarian pixels exposed |
+| Right adnexa · repeat oblique window | 0.04 mm | 1,625 of 4,433 ovarian pixels exposed |
+| Cul-de-sac and cervix | 0.07 mm | Posterior survey without a modeled fluid collection |
+
+The pixel counts are frame-8 comparisons against the same acquisitions with the acoustic mask disabled at the frozen 280 × 160 sampling size. Across all 17 frames of each adnexal approach, the continuous ovarian field and the frozen sampling agree on the number of exposed pixels. The two right chapters carry a proposed acoustic-phenomenon exception. Independent 0.05 mm cut sampling tests the unshadowed contours and the acquired portions separately with a 0.5 mm p95 limit. All six chapters withhold endpoint measurements.
+
+The [new model](../../../../models/pregnancy_early_limited_ultrasound/README.md) supplies the case-specific uterus, cavity, vagina, ovaries and follicles. The visit reuses the governed [exterior](../../../../models/pregnancy_early_ultrasound/README.md) and [bladder](../../../../models/pregnancy_early_ultrasound_context/README.md). The frozen posterior survey's schematic probe origin falls inside the cervix in the continuous native model. The overlay seats its physical probe on the canal wall along the same beam. It keeps the B-mode crop and axes of each saved frame. Every endocavitary contact clears the uterus.
+
+## Replay
+
+Use Node 24 and the study environment named by the model owner. Run from the repository root with the Wave 5B manifest and its exact portable player.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/experiments/ultrasound-sweep"
+export OMP_NUM_THREADS=1
+uv run python experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/build.py \
+  "$WAVE_5B_MANIFEST" "$WAVE_5B_PORTABLE/ultrasound-player" "$WAVE_5D_BATCH_BUNDLE"
+```
+
+The recipe validates the source routes against the independently pinned manifest and rewrites [visit.json](visit.json). It writes `limited/authored-accuracy.json`, `limited/shadow-witness.json`, and the captured runtime cuts into the batch bundle. The declaration names two missing-mesh checks for the browser gate. The underlying anatomy and acoustic signal are modeled teaching evidence.

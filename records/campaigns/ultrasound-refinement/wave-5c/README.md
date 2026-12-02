@@ -17,7 +17,7 @@ The consult reproduced the maintained duplex spectral suite and cold visibility 
 
 ## Batch 5C-1 · AAA
 
-The three visit slices run independently. New declarations live at `worked_slicer/visits/wave-5c/` so they stay outside the Wave 5B canonical input glob. The Wave 5C assembler adds named routes beside the frozen player. Held chapters retain their ordinary case acquisition at the original saved address. Start with the manifest-keyed portable base and keep verification receipts and screenshots in `.artifacts/wave-5c-bundles/`.
+The three visit slices run independently. The batch originally kept its declarations under `worked_slicer/visits/wave-5c/` outside the Wave 5B input glob. The [lesson](../../../../lessons/ultrasound-anatomy/README.md#worked-visits) now owns the authored declarations. The Wave 5C assembler adds named routes beside the frozen player. Held chapters retain their ordinary case acquisition at the original saved address. Start with the manifest-keyed portable base and keep verification receipts and screenshots in `.artifacts/wave-5c-bundles/`.
 
 Astra High accepted the repaired batch with 18 registered chapters and two ordinary bifurcation holds. The gate authorizes 5C-2 under the pinned bilateral frame and the standalone scope above. [Batch 5C-1](batch-1.md)
 

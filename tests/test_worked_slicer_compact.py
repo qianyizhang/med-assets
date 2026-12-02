@@ -13,7 +13,7 @@ from assetkit import AssetRegistry
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
-VISITS = STUDY / 'worked_slicer/visits'
+VISITS = REPO / 'lessons/ultrasound-anatomy/visits'
 with patch.object(sys, 'path', [str(STUDY), *sys.path]):
     from exam_sweep import sweep_page
     from worked_slicer import compact, schema

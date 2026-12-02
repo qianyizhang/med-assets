@@ -353,49 +353,49 @@
     "experiments/ultrasound-sweep/worked_slicer/pregnancy_runtime.py",
     "experiments/ultrasound-sweep/worked_slicer/pretrial.py",
     "experiments/ultrasound-sweep/worked_slicer/pretrial_visits/carotid-normal/wave5c-doppler.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/acquisition.js",
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/verify-windows.mjs",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-ratios.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-normal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-normal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-limited/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-limited/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-normal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-normal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-abnormal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-abnormal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-limited/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-limited/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-normal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-normal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/wave5e-as-signal.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-limited/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-limited/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/acquisition.js",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/visit.json",
-    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/wave5e-normal-physics.js",
+    "lessons/ultrasound-anatomy/visits/aaa-indeterminate/visit.json",
+    "lessons/ultrasound-anatomy/visits/aaa-negative/visit.json",
+    "lessons/ultrasound-anatomy/visits/aaa-positive/visit.json",
+    "lessons/ultrasound-anatomy/visits/carotid-limited/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/carotid-limited/visit.json",
+    "lessons/ultrasound-anatomy/visits/carotid-normal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/carotid-normal/visit.json",
+    "lessons/ultrasound-anatomy/visits/carotid-plaque/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/carotid-plaque/visit.json",
+    "lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/visit.json",
+    "lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/wave5e-as-signal.js",
+    "lessons/ultrasound-anatomy/visits/echo-limited/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/echo-limited/visit.json",
+    "lessons/ultrasound-anatomy/visits/echo-normal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/echo-normal/visit.json",
+    "lessons/ultrasound-anatomy/visits/echo-normal/wave5e-normal-physics.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-early-abnormal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-early-abnormal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-early-limited/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-early-limited/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-early-normal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-early-normal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-first-limited/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-first-limited/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-first-normal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-first-normal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-late-abnormal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-late-abnormal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-late-limited/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-late-limited/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-late-normal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-late-normal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-mid-abnormal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-mid-abnormal/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-mid-limited/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-mid-limited/visit.json",
+    "lessons/ultrasound-anatomy/visits/pregnancy-mid-normal/acquisition.js",
+    "lessons/ultrasound-anatomy/visits/pregnancy-mid-normal/visit.json",
+    "lessons/ultrasound-anatomy/visits/shared/carotid-ratios.js",
     "sites/anatomy-gallery/tools/ultrasound_discovery.py",
     "src/assetkit/ultrasound/__init__.py",
     "src/assetkit/ultrasound/cases.py",
@@ -407,6 +407,7 @@
     "src/assetkit/ultrasound/receipts.py",
     "src/assetkit/ultrasound/schema.py",
     "src/assetkit/ultrasound/study_paths.py",
+    "src/assetkit/ultrasound/visits.py",
     "src/assetkit/ultrasound/worked_scope.py",
     "src/med_assets/artifacts.py",
     "src/med_assets/ultrasound/catalog.py",
@@ -635,7 +636,7 @@
   ],
   "visits": {
     "aaa-indeterminate": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/aaa-indeterminate/visit.json",
       "exceptions": [
         {
           "category": "acoustic-phenomenon",
@@ -653,7 +654,7 @@
       "sha256": "f73f68f9134797a8a33b76ff40e36f8eebf26cd1d2e8c35e2c97746f5fa515fa"
     },
     "aaa-negative": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/aaa-negative/visit.json",
       "exceptions": [],
       "originalPlayback": {
         "iliac-bifurcation": {
@@ -667,7 +668,7 @@
       "sha256": "18fc21dfeda45ac6efcac13519668c5ecffba1108ba3d0eb5ea347adff8b026b"
     },
     "aaa-positive": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/aaa-positive/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -691,7 +692,7 @@
       "sha256": "92e2a71f670a30f02221831452a1d80b4f168d90a089e4987f9a9e00a340d3da"
     },
     "carotid-limited": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/carotid-limited/visit.json",
       "exceptions": [
         {
           "category": "acoustic-phenomenon",
@@ -751,7 +752,7 @@
       "sha256": "ae824427d245d4d76ca09461a06fa51ed73f72d719237fb77dfaff36e36f5c33"
     },
     "carotid-normal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/carotid-normal/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -803,7 +804,7 @@
       "sha256": "26f3f25d9b80a3041f5bfb01888b016f45049d9beae07a519be724a9976603c8"
     },
     "carotid-plaque": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/carotid-plaque/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -859,7 +860,7 @@
       "sha256": "24ba1a3e7356b27481d768b761c00e4cc60dd602cf98926968093dcd8f95123f"
     },
     "echo-aortic-stenosis": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -878,7 +879,7 @@
       "sha256": "5713f68e7deb648ee879a37485d682c9e5f8195bb3ace6008a1db92d0e86c647"
     },
     "echo-limited": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-limited/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/echo-limited/visit.json",
       "exceptions": [
         {
           "category": "procedural-motion",
@@ -910,7 +911,7 @@
       "sha256": "f57de9c76a03d59a6d3e2171f7995b3f50c68f500fde1fd3096ae3f7f1838ca2"
     },
     "echo-normal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/echo-normal/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -1000,14 +1001,14 @@
       "sha256": "ea0375df9d78f33d923fcc06af628227c76b67830bd19bd84283ae83835845c8"
     },
     "pregnancy-early-abnormal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-abnormal/visit.json",
       "exceptions": [],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-abnormal.html",
       "sha256": "29b17b5039fa22bd731c2f85d7a0244afdb9022c22992711159dc57e47a48603"
     },
     "pregnancy-early-limited": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-limited/visit.json",
       "exceptions": [
         {
           "category": "acoustic-phenomenon",
@@ -1025,7 +1026,7 @@
       "sha256": "0be7429e3ee1f15cc8a5525678191d2f9af56963718414f00921b927db1034a0"
     },
     "pregnancy-early-normal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-normal/visit.json",
       "exceptions": [
         {
           "category": "procedural-motion",
@@ -1051,7 +1052,7 @@
       "sha256": "0cdfbf4b8a71ab3dd60ba149667daf0b1d1fc8156065860394592064deb0416a"
     },
     "pregnancy-first-abnormal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/visit.json",
       "exceptions": [
         {
           "category": "procedural-motion",
@@ -1077,7 +1078,7 @@
       "sha256": "116ed59c02c58183203778b35d301ab7a7c0f215d60b371a960a5603323375fd"
     },
     "pregnancy-first-limited": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-limited/visit.json",
       "exceptions": [
         {
           "category": "acoustic-phenomenon",
@@ -1113,7 +1114,7 @@
       "sha256": "95fb0f1ff264bc9d9fc936584db7fbe1e94e8aa95e5829e04ec221b7755ac1a4"
     },
     "pregnancy-first-normal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-normal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-normal/visit.json",
       "exceptions": [
         {
           "category": "procedural-motion",
@@ -1139,7 +1140,7 @@
       "sha256": "ba90210007a9f8d320b00a319b67796eae918cdd7e54ebd0585042b976e3dfe2"
     },
     "pregnancy-late-abnormal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-late-abnormal/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -1164,7 +1165,7 @@
       "sha256": "a2a7958147fbc3134ab2873f240feaed43c8e114152917a37d23c2bfbc9b644e"
     },
     "pregnancy-late-limited": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-limited/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-late-limited/visit.json",
       "exceptions": [
         {
           "category": "acoustic-phenomenon",
@@ -1194,7 +1195,7 @@
       "sha256": "303bef00d8ad72feafe77508996ec27b6b7605b803da71686a9e681579d4ff43"
     },
     "pregnancy-late-normal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-normal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-late-normal/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -1211,7 +1212,7 @@
       "sha256": "ee96e03556b6b44f1592f6e533faadfcafaf2a72e76af163b70a98bb742091d4"
     },
     "pregnancy-mid-abnormal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-abnormal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-mid-abnormal/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -1245,7 +1246,7 @@
       "sha256": "f3b62b813d163b7b7318a8a9026eef85ba1ff7e1cca832cf4c713727040e8cfd"
     },
     "pregnancy-mid-limited": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-limited/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-mid-limited/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
@@ -1287,7 +1288,7 @@
       "sha256": "1526cfd0a4007f483a187f8abd8447128ea8e3ebbdc61507279a92dae6f70cce"
     },
     "pregnancy-mid-normal": {
-      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-normal/visit.json",
+      "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-mid-normal/visit.json",
       "exceptions": [
         {
           "category": "signal-measurement",
