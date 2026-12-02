@@ -25,6 +25,7 @@ from med_assets.artifacts import (
     verify_payload,
 )
 from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
+from med_assets.ultrasound.catalog import verify_worked_files
 from med_assets.ultrasound.review_archives import ReviewArchives
 
 from assetkit.delivery import DeliveryGraph
@@ -1212,19 +1213,7 @@ def check_release_files(
         )
         for path, claim in routes.items():
             verify_payload(repo_file(player, path), {"path": path, **claim})
-    worked_files = {
-        f"worked/{path}": (digest, claim["bytes"])
-        for digest, claim in worked["objects"].items()
-        for path in claim["paths"]
-    }
-    check_membership(
-        "Worked player release files",
-        worked_files,
-        {path for path in routes if path.startswith("worked/")},
-    )
-    for path, expected in worked_files.items():
-        if expected != (routes[path]["sha256"], routes[path]["bytes"]):
-            raise ValueError(f"Release file differs from its worked catalog binding: {path}")
+    verify_worked_files(worked, routes)
     approved = approved_standalone_routes(worked)
     wave_routes = {url: claim for url, claim in release["routes"].items()
                    if standalone_namespace(url) is not None and not claim.get("localOnly")}

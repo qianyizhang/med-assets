@@ -9,6 +9,7 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from assetkit import AssetRegistry, BytePin, ExportRef
 
@@ -38,6 +39,30 @@ class WorkedSlicerTests(unittest.TestCase):
         cls.declaration, _ = compact.load_visit(THYROID)
         packages = [part['ref']['record'] for part in cls.declaration['record']['workedSlicer']['parts']]
         cls.registry = AssetRegistry.load_records(REPO, sorted(set(packages)))
+
+    def test_gallery_restore_rejects_a_worked_file_outside_the_catalog(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            package = repo / 'package'
+            package.mkdir()
+            archives = {}
+            for name in ultrasound_worked.ARCHIVES:
+                with ZipFile(package / name, 'w'):
+                    pass
+                archives[name] = identity((package / name).read_bytes())
+            catalog = package / 'catalog.json'
+            catalog.write_text('{"objects":{},"visits":[]}')
+            (package / 'receipt.json').write_text(json.dumps({
+                'version': 1, 'inputs': {}, 'catalog': identity(catalog.read_bytes()), 'archives': archives,
+            }))
+            index, visits = repo / 'routes.json', repo / 'visits.json'
+            route = '/ultrasound-player/worked/undeclared.html'
+            initial = json.dumps({route: identity(b'undeclared')}).encode()
+            index.write_bytes(initial)
+            with self.assertRaisesRegex(ValueError, r'Worked player release files.*new.*worked/undeclared\.html'):
+                prepare_worked(repo, repo / 'player', index, visits, package=package)
+            self.assertEqual(index.read_bytes(), initial)
+            self.assertFalse(visits.exists())
 
     def test_gallery_restore_rejects_a_modified_worked_contract(self):
         receipt = STUDY / 'gallery-worked/receipt.json'

@@ -306,6 +306,11 @@ class ChapterSurveyTests(unittest.TestCase):
                 (worked, "a" * 64, "independently pinned SHA-256"),
                 ({"objects": {}}, digest, "Worked player release files.*new"),
                 (
+                    {"objects": {hashes["worked/view.html"]: {"bytes": 4, "paths": ["view.html", "view.html"]}}},
+                    digest,
+                    "Duplicate Worked catalog file",
+                ),
+                (
                     {"objects": {"a" * 64: {"bytes": 4, "paths": ["view.html"]}}},
                     digest,
                     "differs from its worked catalog binding",

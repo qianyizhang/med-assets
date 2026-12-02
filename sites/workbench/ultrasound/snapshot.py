@@ -9,10 +9,12 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
+from med_assets.artifacts import repo_file
 from med_assets.ultrasound import AXES
 from survey_chapter_assets import WAVES, fully_pinned_worked_chapters, scene_path
 from worked_slicer.schema import ACCURACY_FILES
 
+from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry
 
 TORSO_BATCH = "asset-reviews/pregnancy-torsos-wave-5a/reviews.json"
@@ -123,8 +125,11 @@ def _governed_exports(repo, tours, hashes, registry, documents):
             asset, revision, export = resolved
             path = asset.source_manifest
             if path not in documents:
-                documents[path] = json.loads((repo / path).read_text())
-            native = next(r for r in documents[path]["revisions"] if r["revisionId"] == revision.id)
+                owner = repo_file(repo, path)
+                _, assets = record_assets(json.loads(owner.read_bytes()), owner)
+                documents[path] = {item["assetId"]: item for item in assets}
+            native = next(r for r in documents[path][asset.id]["revisions"]
+                          if r["revisionId"] == revision.id)
             frame = export.frame or revision.frame
             exports[key] = dict(
                 asset=asset.id,

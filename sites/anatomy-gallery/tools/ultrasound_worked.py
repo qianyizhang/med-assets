@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog, write_catalog
+from med_assets.ultrasound.catalog import verify_worked_files
 from ultrasound_discovery import (
     encoded,
     identity,
@@ -349,6 +350,10 @@ def prepare_worked(repo, standalone, route_index, visit_catalog, *, package=None
                                    name=target.name, immutable=name.startswith('pathology/meshes/'), inline=True)
         if any(remaining.values()):
             raise ValueError('Worked archive contains undeclared files.')
+        verify_worked_files(catalog, {
+            url.removeprefix(PREFIX): claim for url, claim in routes.items()
+            if url.startswith(PREFIX + 'worked/') and not url.endswith('/')
+        })
         for visit in catalog['visits']:
             if PREFIX + 'worked/' + relative_path(visit['route']) not in routes:
                 raise ValueError(f"Worked-exam route missing from delivery: {visit['id']}")

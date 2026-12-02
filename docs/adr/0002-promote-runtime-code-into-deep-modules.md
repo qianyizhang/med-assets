@@ -1,6 +1,8 @@
 # Promote shared runtime code into maintained modules
 
-**Proposed for discussion.** Gallery and Workbench depend on an ultrasound engine currently housed in an experiment. Give the engine a maintained Python home in the existing `med_assets.ultrasound` namespace and the shared browser player a home in `packages/ultrasound-runtime/`. Keep authored visits with the lesson and host-specific composition with each site. This gives a physics change, a new teaching visit and a Workbench change distinct owners.
+**First Python extraction implemented.** Gallery assembly and Workbench release preflight share the [Worked file verifier](../../src/med_assets/ultrasound/catalog.py). It checks that the delivered Worked files match the paths and byte pins in the catalog. Gallery still assembles the player, and Workbench still verifies its inputs and builds its inventory.
+
+The remaining proposal gives the ultrasound engine a maintained Python home in the existing `med_assets.ultrasound` namespace and the shared browser player a home in `packages/ultrasound-runtime/`. Keep authored visits with the lesson and host-specific composition with each site. This gives a physics change, a new teaching visit and a Workbench change distinct owners.
 
 Develop this independently of package relocation. Verify installed imports and delivered playback before retiring each old entry point. Keep historical receipts pinned to their producer revisions. Reseal the current Worked receipt following the established [compaction precedent](../../records/campaigns/repository-compaction.md). Preserve the Body Systems teaching-media restore when folding its maintained exporter into the lesson and shared library.
 

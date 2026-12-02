@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / "experiments/ultrasound-sweep"
 with patch.object(sys, "path", [str(REPO), str(STUDY), *sys.path]):
     from sites.workbench import build
-    from sites.workbench.ultrasound.snapshot import SnapshotRelease, project_snapshot
+    from sites.workbench.ultrasound.snapshot import SnapshotRelease, _governed_exports, project_snapshot
 
 
 class WorkbenchBuildTests(unittest.TestCase):
@@ -39,6 +39,22 @@ class WorkbenchBuildTests(unittest.TestCase):
         self.linked = self.make_build("build-linked")
         (self.verification / "fixture").symlink_to("../build-linked/portable/ultrasound-player")
         self.commands = []
+
+    def test_governed_export_reads_v2_revision_sources(self):
+        record = "models/thyroid_s1127/asset.record.json"
+        registry = AssetRegistry.load_records(REPO, [record])
+        asset, revision, export = registry.resolve_export("anatomy:s1127:thyroid", "r04", "thyroid")
+        pin = {"asset": asset.id, "revision": revision.id, "export": export.id}
+        tour = {"id": "fixture", "sceneAssets": {"thyroid": pin}}
+        documents = {}
+        (result,) = _governed_exports(
+            REPO, [tour], {"fixture": {"thyroid": export.sha256}}, registry, documents,
+        ).values()
+        declaration = json.loads((REPO / record).read_bytes())["assets"][0]
+        native = next(row for row in declaration["revisions"] if row["revisionId"] == revision.id)
+        self.assertEqual(result["sourceIds"], native["sourceIds"])
+        self.assertTrue(result["sourceIds"])
+        self.assertEqual(result["record"], record)
 
     def test_saved_playback_frames_do_not_replace_review_frames(self):
         ordinary = "tours/abdomen/visit.html"
