@@ -1,6 +1,7 @@
 """Assemble the playable visit pages and their adjacent worked material."""
 import json
 from html import escape
+from pathlib import Path
 import shutil
 from urllib.parse import urlencode
 
@@ -9,6 +10,9 @@ from exam_sweep import sweep_page
 from survey_exemplars import companion_html
 from tour_timeline import timeline_controls
 from assetkit.ultrasound.cases import evidence_index as evidence_index
+from assetkit.ultrasound.runtime import runtime_file
+
+REPO = Path(__file__).resolve().parents[2]
 
 
 def tour_path(record):
@@ -84,7 +88,7 @@ def write_exam_tours(destination, root, grouped, families, catalog, evidence, sh
     tours = destination / 'tours'
     tours.mkdir(exist_ok=True)
     for filename in ('case-sweep.js', 'case-sweep.css'):
-        shutil.copyfile(root.parent / 'tours' / filename, tours / filename)
+        shutil.copyfile(runtime_file(REPO, f'tours/{filename}'), tours / filename)
     for family, records in grouped.items():
         name, owner, _ = families[family]
         modules = sorted((root / owner).glob('playable*.js'))

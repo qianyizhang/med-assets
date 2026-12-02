@@ -16,10 +16,10 @@ from med_assets.ultrasound.player import PLAYER_PREFIX, read_player_declaration
 from assetkit.registry import AssetRegistry
 from assetkit.ultrasound.receipts import STUDY, discovery_inputs as inputs, identity, read
 from assetkit.ultrasound.gallery import worked_geometry_readers
+from assetkit.ultrasound.runtime import STANDALONE_FILES as PLAYER, runtime_file
 
 PACKAGE = 'gallery-discovery'
 DISCOVERY_COLLECTIONS = tuple(f'ultrasound-gallery-discovery-{part:02d}' for part in range(1, 6))
-PLAYER = ('index.html', 'study.css', 'study.js', 'study-picker.js', 'scene.js', 'probe-steering.js')
 PROBE_FILES = ('geometry.json', 'housing.mesh', 'lens.mesh', 'relief.mesh')
 NOTICES = (
     'body/anatomy-workshop-r1/docs/licenses/NOTICE.md',
@@ -273,7 +273,7 @@ def prepare_discovery(repo, viewer, public, route_index):
     (public / 'credits.txt').write_text('\n\n'.join(
         name + '\n\n' + repo_file(repo, name).read_text() for name in NOTICES))
     for name in PLAYER:
-        shutil.copyfile(study / name, public / name)
+        shutil.copyfile(runtime_file(repo, name), public / name)
     for item in read(repo / 'sites/anatomy-gallery/viewer.lock.json')['resources']:
         name = item['path']
         if name.startswith('vendor/examples/'):

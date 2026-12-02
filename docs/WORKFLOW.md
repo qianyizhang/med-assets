@@ -17,6 +17,7 @@
 | [docs](../docs/) | Product requirements, shared guides and repository policy. |
 | [records](../records/) | Campaigns and work items with scope, acceptance and delivery evidence. |
 | [sites](../sites/) | Anatomy Gallery source in `sites/anatomy-gallery/` and the local [Ultrasound Workbench](../sites/workbench/README.md). Keep report and replay tooling with its maintained collection or historical package. Publishing checkouts and inline media payloads stay ignored. |
+| [packages/ultrasound-runtime](../packages/ultrasound-runtime/) | Shared ultrasound browser files, Node 24 slicer tests, and chapter inventory runners. Assembly keeps delivered routes and case-owned payloads at their established paths. |
 | [tests](../tests/), [.github/workflows](../.github/workflows/) | Regression suites and pinned executable fixtures. Gallery browser checks live with the Site. Workflows own hosted invocation and guards. |
 | [src/med_assets](../src/med_assets/) | Shared artifact, teaching and recipe contracts used by repository commands. The [ultrasound package](../src/med_assets/ultrasound/) owns Worked catalog I/O, publication rules and review validation. |
 | [tools](../tools/) | Repository-wide commands, including the offline verifier. Package-specific parameters and replay stay with their owners. |
@@ -172,6 +173,7 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 | --- | --- |
 | Offline PR CI | [Workflow](../.github/workflows/offline-verification.yml). Every PR runs the read-only offline gate. |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
+| Ultrasound player runtime | [Package tests](../packages/ultrasound-runtime/README.md) check the slicer and B-mode renderer. Gallery and Workbench browser checks cover assembled playback, including runtime imports and visit-owned scripts. |
 | Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
 | Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. |

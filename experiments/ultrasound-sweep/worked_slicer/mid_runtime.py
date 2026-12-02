@@ -1,6 +1,8 @@
 """Add mid-trimester measurements without replacing an accepted earlier route."""
 
-from .overlay import PACKAGE, replace_once
+from assetkit.ultrasound.runtime import runtime_file
+
+from .overlay import REPO, replace_once
 
 BIOMETRY = 'wave5d-mid-biometry.js'
 
@@ -85,4 +87,5 @@ def modules(runtime, bmode, base_bmode, scan, stage='mid'):
         )),
     ):
         runtime = replace_once(runtime, before, after)
-    return runtime, {stage_bmode: bmode.encode(), BIOMETRY: (PACKAGE / 'pregnancy-biometry.js').read_bytes()}
+    return runtime, {stage_bmode: bmode.encode(),
+                     BIOMETRY: runtime_file(REPO, 'worked_slicer/pregnancy-biometry.js').read_bytes()}

@@ -15,6 +15,7 @@ from urllib.parse import unquote
 
 from ultrasound_worked import inputs as worked_inputs
 
+from assetkit.ultrasound.runtime import runtime_file
 from med_assets.artifacts import repo_file, source_path, unique_keys, verify_payload
 from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound.player import read_player_declaration
@@ -265,11 +266,13 @@ def assemble(release, manifest_sha256, visit_paths, bundle, output, *, portable=
             stage.mkdir()
             copy_tree(portable, player, symlinks=True)
         verify_tree(player, baseline)
-        additions = {f'worked/{name}': (STUDY / name).read_bytes() for name in ('mesh-slicer.js', 'mesh-bmode.js')}
+        additions = {f'worked/{name}': runtime_file(repo, name).read_bytes()
+                     for name in ('mesh-slicer.js', 'mesh-bmode.js')}
         for name in ('case-sweep-slicer.js', 'case-sweep-slicer.css', 'worked-slicer-report.js'):
-            additions[f'worked/tours/{name}'] = (PACKAGE / name).read_bytes()
+            additions[f'worked/tours/{name}'] = runtime_file(repo, f'worked_slicer/{name}').read_bytes()
+        renderer = runtime_file(repo, 'worked_slicer/slicer-registered.js').read_bytes()
         for owner in {data['owner'] for _, data, _ in declarations}:
-            additions[f'worked/cases/{owner}/slicer-registered.js'] = (PACKAGE / 'slicer-registered.js').read_bytes()
+            additions[f'worked/cases/{owner}/slicer-registered.js'] = renderer
         replacements = {}
         visits = []
         for path, data, digest in declarations:

@@ -180,7 +180,7 @@ def assemble(player, release, release_identity):
     worked_tours = read_player_declaration(worked / "abdomen-tours.js", "abdomenTours")
     cases = STUDY / "cases"
     grouped = load_cases(cases)
-    evidence = evidence_index(cases, grouped, FAMILIES)
+    evidence = evidence_index(cases, grouped, FAMILIES, repo=REPO)
     configure_exemplars(REPO, worked, worked_tours, evidence)
     shutil.copytree(ULTRASOUND / "frontend", player / "development")
     shutil.copytree(

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ultrasound anatomy</title>
+    <link rel="stylesheet" href="study.css" />
+    <script defer src="abdomen-tours.js"></script>
+    <script defer src="references.js"></script>
+    <script defer src="study-picker.js"></script>
+    <script defer src="study.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="bar">
+        <div class="tourHeading">
+          <h1 id="tourTitle">Ultrasound anatomy</h1>
+          <label class="sweepPickerLabel" for="sweepPicker">
+            <span>Study</span>
+            <select id="sweepPicker" disabled></select>
+          </label>
+        </div>
+        <nav aria-label="Study views">
+          <a class="caseLink" href="tours/index.html">Tours</a>
+          <a class="caseLink" href="cases/index.html">Worked cases</a>
+          <a class="caseLink" href="development/index.html">Development reviews</a>
+          <button id="tourTab" disabled aria-pressed="true">Sweep</button>
+          <button id="assetTab" disabled aria-pressed="false">Keyframe assets</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p id="tourStatus" role="status" hidden></p>
+      <section id="tour" aria-labelledby="tourTitle" hidden>
+        <nav id="siblingRoutes" class="routeNav" hidden></nav>
+        <div id="pregnancyNavigation" hidden>
+          <nav id="pregnancyStages" aria-label="Pregnancy stages"></nav>
+          <nav id="pregnancyRoutes" aria-label="Sweeps in this stage"></nav>
+        </div>
+        <div class="transport">
+          <div class="transportTop">
+            <button class="primary" id="play" disabled>Play sweep</button>
+            <div class="current">
+              <output id="readout" for="position" aria-live="off">Long axis</output>
+              <span id="angle">0°</span>
+              <span id="frameNumber">12 / 48</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <label class="sr" for="position">Sweep position</label>
+            <ol id="phases" class="phases" aria-label="Sweep phases"></ol>
+            <input id="position" type="range" min="0" max="48" step="1" value="12" disabled />
+            <div id="ticks" class="ticks" aria-label="Reference keyframes"></div>
+          </div>
+        </div>
+
+        <div id="stage">
+          <figure class="panel" id="scenePanel">
+            <figcaption>
+              <span>Probe and scan plane</span>
+              <button type="button" id="showRoute" class="viewButton" aria-pressed="true" hidden disabled>Scan path</button>
+              <fieldset id="cameraPresets" class="cameraTools" disabled>
+                <legend class="sr">Camera views</legend>
+              </fieldset>
+            </figcaption>
+            <div class="view sceneView">
+              <canvas id="sceneCanvas" aria-label="Probe, scan sector, torso and internal abdominal anatomy" aria-describedby="sceneHelp" tabindex="0" hidden></canvas>
+              <p class="mediaStatus" id="sceneStatus">Loading 3D view…</p>
+              <span class="orbitHelp" id="sceneHelp" hidden>Drag or use arrow keys to orbit · ± to zoom</span>
+            </div>
+            <fieldset id="steering" class="steering" hidden>
+              <legend class="sr">Probe steering</legend>
+              <button id="compression" type="button" class="viewButton" aria-pressed="false" hidden>Firmer pressure</button>
+            </fieldset>
+            <div class="panelFoot sceneFoot">
+              <ul id="sceneLegend" class="legend" aria-label="3D scene"></ul>
+              <div class="opacityControl">
+                <label for="torsoOpacity" id="surfaceOpacityLabel">Torso opacity</label>
+                <input id="torsoOpacity" type="range" min="0" max="100" step="1" value="32" aria-valuetext="32%" disabled />
+                <output id="torsoOpacityValue" for="torsoOpacity" aria-live="off">32%</output>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="panel" id="scanPanel">
+            <figcaption>
+              <span id="scanTitle">Simulated scan</span>
+              <div class="scanTools">
+                <button id="apToggle" class="viewButton" title="Show the anterior–posterior span of the modeled aortic contour" aria-pressed="false" aria-controls="apMarks apReadout" hidden>AP span</button>
+                <button id="scanZoom" class="viewButton" title="Magnify this section and outline it in the 3D field" aria-pressed="false" hidden>Magnify section</button>
+                <button id="section" class="viewButton" aria-pressed="false">Anatomy overlay</button>
+              </div>
+            </figcaption>
+            <div class="view rasterView" id="scanArea" aria-busy="true">
+              <p class="mediaStatus" id="scanStatus">Loading scan…</p>
+              <div id="apMarks" class="rasterAnnotation" aria-hidden="true" hidden>
+                <svg viewBox="0 0 500 350"><path id="apChord"/><path id="apEnds"/></svg>
+              </div>
+            </div>
+            <div class="panelFoot">
+              <span id="scanDetail"></span>
+              <output id="apReadout" for="apToggle position" hidden></output>
+              <ul class="legend" id="legend" aria-label="Section anatomy" hidden></ul>
+            </div>
+          </figure>
+
+          <figure class="panel" id="refPanel">
+            <figcaption><span>Acquired ultrasound</span><small id="referenceDepth">Different case</small></figcaption>
+            <div class="view rasterView" id="referenceArea" aria-busy="true">
+              <p class="mediaStatus" id="refStatus">Loading comparison…</p>
+            </div>
+            <div class="panelFoot" id="referenceNote"></div>
+          </figure>
+        </div>
+        <p id="comparisonFinding" hidden></p>
+      </section>
+
+      <section id="assets" aria-labelledby="assetTitle" hidden>
+        <div class="assetHeader">
+          <h2 id="assetTitle">Keyframe assets</h2>
+          <label for="assetFrame">Frame
+            <select id="assetFrame">
+              <option value="-1">Current transition</option>
+            </select>
+          </label>
+        </div>
+        <div id="assetControls" class="assetControls" role="group" aria-label="Keyframe review"></div>
+        <div class="assetLayout">
+          <div id="assetEvidence" aria-busy="false"></div>
+          <div>
+            <h3 id="assetName"></h3>
+            <p id="binding"></p>
+            <p id="assetFinding"></p>
+            <p id="assetSources" class="assetSources" hidden></p>
+          </div>
+        </div>
+        <button id="return">Return to this pose</button>
+        <details id="relatedAnatomy" class="relatedAnatomy" hidden>
+          <summary>Related anatomy</summary>
+          <div id="relatedPlates" class="relatedPlates" aria-busy="false"></div>
+          <p id="relatedLicense" class="assetSources relatedLicense" hidden></p>
+        </details>
+      </section>
+
+      <footer>
+        <details>
+          <summary>Sources</summary>
+          <p id="anatomySource" hidden></p>
+          <p id="atlasSource" hidden>
+            This tour’s exterior is fitted from <span id="atlasFitScope">the BodyParts3D adult skin and rib models</span>,
+            © The Database Center for Life Science (DBCLS),
+            <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">CC BY 4.0</a>.
+            The fit is anchored to the CT surface near this tour’s probe contact.
+          </p>
+          <p id="tourSourceNote" hidden></p>
+          <div id="referenceSources"></div>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>

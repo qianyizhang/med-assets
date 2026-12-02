@@ -24,7 +24,7 @@ sites/workbench/workbench check-assets
 
 `check` exercises the refresh browser gates. `check-assets` runs the full regional Assets regression against the served build. Both accept a base URL and the optional `WORKBENCH_SCREENSHOT_DIR` environment variable.
 
-For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers local build code, study inputs such as illustrations, and the specific asset records and recipe paths the builder reads. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
+For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers the build code, shared player package, lesson visit inputs, study illustrations and specific asset records and recipes used by the builder. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
 
 Study assembly and Workbench refresh stage archived witnesses at the original
 review URLs. Restore the [original sweep trial collection](../../transport/collection-archives.json)

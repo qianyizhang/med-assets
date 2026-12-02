@@ -6,6 +6,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from assetkit.ultrasound.runtime import runtime_file
+
 import numpy as np
 import pregnancy_anatomy as native
 import pymeshlab
@@ -16,7 +18,6 @@ from build import (
     LIMITED,
     OS,
     REPO,
-    STUDY,
     STYLE,
     UNIT_MM,
     fitted,
@@ -142,7 +143,7 @@ def main():
     runtime = temp / "worked/tours/pregnancy"
     runtime.mkdir(parents=True, exist_ok=True)
     for path in [temp / "mesh-slicer.js", temp / "worked/mesh-slicer.js"]:
-        shutil.copyfile(STUDY / "mesh-slicer.js", path)
+        shutil.copyfile(runtime_file(REPO, "mesh-slicer.js"), path)
     for key, data in modules("pregnancy-first").items():
         (runtime / key).write_bytes(data)
     bodies = parts_and_replay(args.bundle, temp)

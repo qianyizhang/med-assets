@@ -6,12 +6,13 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from assetkit.ultrasound.runtime import runtime_file
+
 import numpy as np
 import pymeshlab
 from build import (
     FIT,
     REPO,
-    STUDY,
     STYLE,
     crop_segments,
     fit,
@@ -224,7 +225,7 @@ def main():
     organized = temp / "worked/tours/pregnancy"
     organized.mkdir(parents=True, exist_ok=True)
     for target in (temp / "mesh-slicer.js", temp / "worked/mesh-slicer.js"):
-        shutil.copyfile(STUDY / "mesh-slicer.js", target)
+        shutil.copyfile(runtime_file(REPO, "mesh-slicer.js"), target)
     for key, value in modules("pregnancy-mid").items():
         (organized / key).write_bytes(value)
     bodies = check_ports(temp, args.bundle)

@@ -7,6 +7,8 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .runtime import runtime_file
+
 FAMILIES = {
     "aaa": ("Abdominal aortic aneurysm", "vascular", "aortic-screening"),
     "carotid": ("Bilateral carotid duplex", "vascular", "carotid-right"),
@@ -75,14 +77,16 @@ def load_cases(root):
     return grouped
 
 
-def evidence_index(root, groups, families):
+def evidence_index(root, groups, families, *, repo=None):
     visits = [
         {"owner": families[family][1], "record": record}
         for family, records in groups.items()
         for record in records
     ]
+    root = Path(root).resolve()
+    runner = runtime_file(repo if repo is not None else root.parents[2], "tours/case-evidence.mjs")
     result = subprocess.run(
-        ["node", str(root.parent / "tours/case-evidence.mjs")],
+        ["node", str(runner), str(root)],
         input=json.dumps(visits),
         capture_output=True,
         text=True,

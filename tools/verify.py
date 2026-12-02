@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
     'sites/anatomy-gallery/tools/pack_gallery.test.mjs',
-    'experiments/ultrasound-sweep/mesh-slicer.test.mjs',
+    'packages/ultrasound-runtime/mesh-slicer.test.mjs',
 )
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),

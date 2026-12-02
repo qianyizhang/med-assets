@@ -9,7 +9,7 @@ import {heartFrame} from '../../../../cardiac/heart-geometry.js';
 import {bodyPoint} from '../../../../cardiac/torso/registration.js';
 import {velocity} from '../../../../cardiac/measure/calculations.js';
 import {flowCase} from '../../../../cases/echo/playable-signals.js';
-import {bindEchoPhase, makeEchoClock} from '../../../echo-phase.js';
+import {bindEchoPhase, makeEchoClock} from '../../../../../../packages/ultrasound-runtime/worked_slicer/echo-phase.js';
 import {asClockAnchors, ordinaryBeatSeconds} from '../../../../../../models/cardiac_echo_valves/as-clock.mjs';
 import {registeredEchoParts} from '../../../../../../models/cardiac_echo_chambers/motion.mjs';
 import {createValveParts} from '../../../../../../models/cardiac_echo_valves/valve-geometry.mjs';
@@ -268,7 +268,7 @@ async function verifyAdapter() {
   const sources = {
     'acquisition.js': new URL('../../../../../../lessons/ultrasound-anatomy/visits/echo-limited/acquisition.js', import.meta.url),
     'wave5e-as-signal.js': new URL('../../../../../../lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/wave5e-as-signal.js', import.meta.url),
-    'wave5e-echo-phase.js': new URL('../../../echo-phase.js', import.meta.url),
+    'wave5e-echo-phase.js': new URL('../../../../../../packages/ultrasound-runtime/worked_slicer/echo-phase.js', import.meta.url),
     'wave5e-as-clock.mjs': join(root, 'models/cardiac_echo_valves/as-clock.mjs'),
     'wave5e-flow-corridor.mjs': join(root, 'models/cardiac_echo_valves/flow-corridor.mjs'),
   };

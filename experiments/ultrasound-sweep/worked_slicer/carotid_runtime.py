@@ -1,6 +1,8 @@
 """Build the opt-in Worked carotid signal and report modules from pinned readers."""
 
-from .overlay import PACKAGE, replace_once
+from assetkit.ultrasound.runtime import runtime_file
+
+from .overlay import REPO, replace_once
 
 RATIOS = 'wave5c-carotid-ratios.js'
 REPORT = 'wave5c-carotid-report.js'
@@ -98,7 +100,7 @@ def ratio_runtime(source):
 
 
 def report_bytes():
-    original = (PACKAGE / 'worked-slicer-report.js').read_text()
+    original = runtime_file(REPO, 'worked_slicer/worked-slicer-report.js').read_text()
     original = replace_once(original, "  const summary = document.querySelector('[data-impression-chapters]');", '''
   for (const output of document.querySelectorAll('[data-carotid-ratio]')) {
     const ratio = data.ratios?.[output.dataset.carotidRatio];

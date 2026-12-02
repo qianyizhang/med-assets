@@ -21,6 +21,7 @@ from worked_slicer.compact import encoded, expand_chapter
 from worked_slicer.pregnancy_runtime import check_chapters, modules
 
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.runtime import runtime_file
 
 HERE = Path(__file__).resolve().parent
 PACKAGE = HERE.parents[2]
@@ -418,7 +419,7 @@ def run_runtime(chapters, parts, paths, out, kind, shadows):
     write(request_path, request)
     with TemporaryDirectory(prefix="runtime-", dir=out) as directory:
         root = Path(directory)
-        copyfile(STUDY / "mesh-slicer.js", root / "mesh-slicer.js")
+        copyfile(runtime_file(REPO, "mesh-slicer.js"), root / "mesh-slicer.js")
         owner = root / "cases/pregnancy"
         owner.mkdir(parents=True)
         for name, code in modules("pregnancy-mid").items():

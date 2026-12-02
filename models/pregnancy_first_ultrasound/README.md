@@ -20,6 +20,8 @@ The [r02 cord recipe](recipes/shared-context-r02/README.md) replays the exact sh
 
 Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay) and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. Run from the repository root with `experiments/ultrasound-sweep` on `PYTHONPATH`. Use fresh scratch output and report paths.
 
+The [fetal-detail source record](recipes/fetal-detail-surfaces-r01/inputs.json) pins the [frozen scene witness](../../experiments/ultrasound-sweep/scene.js). Its comparison assembler is recorded at `8832851b`. The [runtime package](../../packages/ultrasound-runtime/) owns current playback.
+
 ```sh
 python models/pregnancy_first_ultrasound/rebuild.py "$REPLAY" --blender "$BLENDER"
 python models/pregnancy_first_ultrasound/verify.py "$REPLAY" "$BASELINE_SWEEPS" "$REPORT"

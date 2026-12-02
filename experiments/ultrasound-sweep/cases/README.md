@@ -33,7 +33,7 @@ The AAA check exercises the composed tours, their standalone sweeps, finding lin
 
 ## Editable anatomy and B-mode assets
 
-The family scene adapters provide case geometry in patient coordinates to the [shared case scene](../case-scene.js). The [3D modeling standard](../../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) defines the relationship to standalone sweeps and the checks at a saved finding.
+The family scene adapters provide case geometry in patient coordinates to the [shared case scene](../../../packages/ultrasound-runtime/case-scene.js). The [3D modeling standard](../../../docs/gallery/use-cases/ultrasound-anatomy.md#3d-modeling-standard-for-sweeps-and-tours) defines the relationship to standalone sweeps and the checks at a saved finding.
 
 | Family | Geometry, acquisition and inspection |
 | --- | --- |

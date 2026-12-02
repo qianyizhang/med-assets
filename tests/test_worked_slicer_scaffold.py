@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 from assetkit import AssetRegistry, BytePin, ExportRef
 from assetkit.ultrasound import receipts
+from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, runtime_file
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
@@ -21,8 +22,15 @@ with patch.object(sys, 'path', [str(STUDY), str(TOOLS), *sys.path]):
     import ultrasound_worked
     from ultrasound_worked import inputs as worked_inputs
     from ultrasound_worked import prepare_worked
-
-    from worked_slicer import canonical, compact, overlay, schema, verify_overlay
+    from worked_slicer import (
+        canonical,
+        compact,
+        overlay,
+        pregnancy_runtime,
+        schema,
+        verify_overlay,
+        worked_echo_runtime,
+    )
 
 THYROID = REPO / 'lessons/ultrasound-anatomy/visits/thyroid-normal/visit.json'
 NODULE = THYROID.parent.parent / 'thyroid-nodule/visit.json'
@@ -84,7 +92,10 @@ class WorkedSlicerTests(unittest.TestCase):
             index, visits = repo / 'routes.json', repo / 'visits.json'
             for relative in (
                 'src/med_assets/ultrasound/review.py',
-                'experiments/ultrasound-sweep/tours/case-evidence.mjs',
+                f'{RUNTIME_PACKAGE}/tours/case-evidence.mjs',
+                'models/cardiac_echo_valves/flow-corridor.mjs',
+                'experiments/ultrasound-sweep/worked_slicer/standalone_echo/registered-measurements.js',
+                'models/cardiac_echo_chest/ports.json',
             ):
                 with self.subTest(input=relative):
                     path = repo / relative
@@ -99,6 +110,7 @@ class WorkedSlicerTests(unittest.TestCase):
             for relative, expected in (
                 (THYROID.relative_to(REPO), 'Authored Worked declarations: missing'),
                 (THYROID.with_name('acquisition.js').relative_to(REPO), 'Missing artifact file'),
+                (Path(RUNTIME_PACKAGE) / 'mesh-bmode.js', 'Worked-exam inputs changed'),
                 (Path('experiments/ultrasound-sweep/worked_slicer/pretrial_visits/aaa-positive/acquisition.js'),
                  'Missing artifact file'),
             ):
@@ -124,6 +136,24 @@ class WorkedSlicerTests(unittest.TestCase):
         self.assertEqual(closeout['baselineWorkedReceiptSha256'], self.declaration['workedReceiptSha256'])
         self.assertEqual(combined['compactedPredecessorVisitSha256']['thyroid-normal'], sha256(THYROID.read_bytes()).hexdigest())
         self.assertEqual(overlay.worked_inputs(REPO), json.loads(raw)['inputs'])
+
+    def test_pregnancy_and_echo_staging_use_the_shared_runtime_package(self):
+        first = pregnancy_runtime.modules('pregnancy-first')
+        late = pregnancy_runtime.modules('pregnancy-late')
+        echo = worked_echo_runtime.modules()
+        for files, route, name in (
+            (first, 'wave5d-pregnancy-scan.js', 'pregnancy-scan.js'),
+            (first, 'wave5d-first-nuchal.js', 'pregnancy-nuchal.js'),
+            (late, 'wave5d-mid-biometry.js', 'pregnancy-biometry.js'),
+            (late, 'wave5d-late-growth.js', 'late-growth.js'),
+            (late, 'wave5d-late-ua.js', 'late-ua.js'),
+            (echo, 'wave5e-echo-phase.js', 'echo-phase.js'),
+            (echo, 'wave5e-echo-flow.js', 'echo-flow.js'),
+            (echo, 'wave5e-echo-runtime.js', 'worked-echo.js'),
+        ):
+            with self.subTest(route=route):
+                self.assertEqual(files[route], runtime_file(REPO, f'worked_slicer/{name}').read_bytes())
+        self.assertIn(b"from '../../mesh-slicer.js';", echo['wave5e-echo-frame.js'])
 
     def test_moved_thyroid_package_replays_the_real_worked_binding(self):
         declaration, _ = compact.load_visit(NODULE)
@@ -313,6 +343,15 @@ class WorkedSlicerTests(unittest.TestCase):
                 self.assertEqual(receipt['unchangedRoutes'], 1)
                 player = result / 'ultrasound-player'
                 self.assertEqual((player / control).read_bytes(), (portable / control).read_bytes())
+                for source, route in (
+                    ('mesh-slicer.js', 'worked/mesh-slicer.js'),
+                    ('mesh-bmode.js', 'worked/mesh-bmode.js'),
+                    ('worked_slicer/case-sweep-slicer.js', 'worked/tours/case-sweep-slicer.js'),
+                    ('worked_slicer/case-sweep-slicer.css', 'worked/tours/case-sweep-slicer.css'),
+                    ('worked_slicer/worked-slicer-report.js', 'worked/tours/worked-slicer-report.js'),
+                    ('worked_slicer/slicer-registered.js', 'worked/cases/organs/slicer-registered.js'),
+                ):
+                    self.assertEqual((player / route).read_bytes(), runtime_file(REPO, source).read_bytes())
                 for page in pages:
                     self.assertEqual((player / page).read_bytes(), pages[page])
                     self.assertEqual((portable / page).read_bytes(), b'ordinary Worked route')

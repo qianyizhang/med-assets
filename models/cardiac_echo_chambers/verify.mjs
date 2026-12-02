@@ -7,7 +7,7 @@ import {largestContour, polygonArea} from '../../experiments/ultrasound-sweep/ca
 import {diskTrace, diskVolume, fractionalChange} from '../../experiments/ultrasound-sweep/cardiac/measure/calculations.js';
 import {chamberTrace} from '../../experiments/ultrasound-sweep/cardiac/measure/sections.js';
 import {chapters, sample} from '../../experiments/ultrasound-sweep/cases/echo/playable.js';
-import {createScanPlane, prepareMeshShell, sliceMeshShell} from '../../experiments/ultrasound-sweep/mesh-slicer.js';
+import {createScanPlane, prepareMeshShell, sliceMeshShell} from '../../packages/ultrasound-runtime/mesh-slicer.js';
 import {annularRings, diameterRing, registeredEchoParts} from './motion.mjs';
 import {build, packMesh, sha256} from './rebuild.mjs';
 

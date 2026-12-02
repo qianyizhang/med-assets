@@ -10,6 +10,8 @@ from html import escape, unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from assetkit.ultrasound.runtime import runtime_file
+from assetkit.ultrasound.visits import CAROTID_RATIOS
 from med_assets.artifacts import repo_file, source_path, verify_bytes
 from ultrasound_worked import read
 
@@ -31,8 +33,6 @@ from .portable import CACHE, PLAYER, materialize_player
 from .schema import EXCEPTIONS, bundle_bytes, mesh_bytes, part_registry, visit_data, visit_parts
 from .schema import load_visit as load_visit_raw
 
-from assetkit.ultrasound.visits import CAROTID_RATIOS
-
 TAG = 'wave5c-'
 VISITS = {'aaa-positive', 'aaa-indeterminate', 'carotid-plaque', 'carotid-normal'}
 OVERNIGHT_VISITS = VISITS | {'aaa-negative', 'carotid-limited'}
@@ -47,7 +47,7 @@ SHARED_MODULES = {
 
 def registered_runtime(*, curved=False, carotid=False):
     """Adapt the shared registered renderer only for the pilot's signal hook."""
-    source = (PACKAGE / 'slicer-registered.js').read_text()
+    source = runtime_file(REPO, 'worked_slicer/slicer-registered.js').read_text()
     edits = (
         ('createAcquisition(record)', 'createAcquisition(record, { decorateScan } = {})'),
         ('let raster, calipers, status, legends;', 'let raster, calipers, status, legends, signal;'),
@@ -99,7 +99,7 @@ def registered_runtime(*, curved=False, carotid=False):
 
 
 def curved_bmode():
-    source = (PACKAGE.parent / 'mesh-bmode.js').read_text()
+    source = runtime_file(REPO, 'mesh-bmode.js').read_text()
     edits = (
         ("from './mesh-slicer.js'", "from '../../mesh-slicer.js'"),
         ('    const halfWidth = plane.fieldWidthMm / 2;', '''    const lens = plane.lensRadiusMm;
@@ -345,7 +345,7 @@ def assemble(release, pin, declarations, bundle, output, *, cache=CACHE, portabl
         stage = Path(directory) / 'pilot'
         baseline = materialize_player(release, pin, stage, cache=cache, portable=portable, clean_export=clean_export)
         player = stage / PLAYER
-        controller = replace_once((PACKAGE / CONTROLLER).read_bytes(), b"record.id + '.html'",
+        controller = replace_once(runtime_file(REPO, f'worked_slicer/{CONTROLLER}').read_bytes(), b"record.id + '.html'",
                                   f"'{tag}' + record.id + '.html'".encode())
         if overnight:
             controller = replace_once(controller, b'url.search = location.search;',

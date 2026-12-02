@@ -7,13 +7,14 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from med_assets.copy_tree import copy_tree
-
 from assetkit.blobs import read_verified
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, runtime_file
+from med_assets.artifacts import repo_file
+from med_assets.copy_tree import copy_tree
 
 from .compose_wave5c import verified_overlay
-from .overlay import PACKAGE, PREFIX, REPO, STUDY, encoded, replace_once, verify_tree
+from .overlay import PREFIX, REPO, STUDY, encoded, replace_once, verify_tree
 from .portable import PLAYER
 from .verify_wave5c import candidate, fingerprint, read
 
@@ -29,9 +30,9 @@ OWNERS = {
 MODULES = {
     "chamber-motion.mjs": "models/cardiac_echo_chambers/motion.mjs",
     "valve-geometry.mjs": "models/cardiac_echo_valves/valve-geometry.mjs",
-    "echo-phase.js": "experiments/ultrasound-sweep/worked_slicer/echo-phase.js",
-    "echo-flow.js": "experiments/ultrasound-sweep/worked_slicer/echo-flow.js",
-    "mesh-slicer.js": "experiments/ultrasound-sweep/mesh-slicer.js",
+    "echo-phase.js": f"{RUNTIME_PACKAGE}/worked_slicer/echo-phase.js",
+    "echo-flow.js": f"{RUNTIME_PACKAGE}/worked_slicer/echo-flow.js",
+    "mesh-slicer.js": f"{RUNTIME_PACKAGE}/mesh-slicer.js",
 }
 ORIGINAL_CHECKS = {"cycle", "contact", "measure", "exam", "browser", "measurement-ui"}
 
@@ -71,7 +72,7 @@ def bind_geometry(cardiac):
                 (registered / file).write_bytes(native)
                 data["parts"][key] = dict(binding, file=file, referencePhase=0)
     for name, source in MODULES.items():
-        copyfile(REPO / source, registered / name)
+        copyfile(repo_file(REPO, source), registered / name)
         data["modules"][name] = fingerprint(registered / name)
     index = registered / "geometry-bindings.json"
     index.write_bytes(encoded(data))
@@ -153,7 +154,7 @@ def assemble(previous, release, dispatch_path, dispatch_pin, output):
         geometry_pin = bind_geometry(cardiac)
         link_study(scope, player)
         (cardiac / "heart-geometry.js").rename(cardiac / "heart-geometry-source.js")
-        copyfile(PACKAGE / "echo-heart-frame.js", cardiac / "heart-geometry.js")
+        copyfile(runtime_file(REPO, "worked_slicer/echo-heart-frame.js"), cardiac / "heart-geometry.js")
         apply_runtime(cardiac)
         torso = cardiac / "torso/torso-view.js"
         runtime = replace_once(torso.read_bytes(), b"'../../vendor/", b"'../../../vendor/")

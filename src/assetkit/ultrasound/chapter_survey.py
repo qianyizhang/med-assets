@@ -42,6 +42,7 @@ from med_assets.ultrasound.review_archives import ReviewArchives
 
 from .receipts import STUDY as STUDY_PATH
 from .receipts import discovery_inputs, worked_inputs
+from .runtime import runtime_file
 from .study_paths import CAMPAIGN, check_membership
 from .worked_scope import (
     CLOSEOUT,
@@ -53,6 +54,12 @@ from .worked_scope import (
 )
 
 COMBINED_STANDALONE_NAMESPACES = ("wave5c", "wave5e")
+SCENE_SURVEY = "survey_chapter_scenes.mjs"
+LOCKED_RUNTIME_INPUTS = {"probe-steering.js", "study-picker.js", SCENE_SURVEY}
+SCENE_SURVEY_RELOCATION = {
+    # Only the relative import of the legacy cardiac geometry changed.
+    "902af2e7ed12432faf97208e32f671cbc5784f027bb85fd92d070a33b2830251": "10da9735f069445d4f08de6057471a9d9e4d6439c8ed11398a123b0d99d45401",
+}
 AXES = ("fidelity", "form", "readability", "economy")
 PANCREAS_SCOPE = ("pancreas", "pancreas")
 PANCREAS_QUALITY_LOCK = "pancreasQualityExceptionSha256"
@@ -276,14 +283,10 @@ def pregnancy_source(visit, part, sweeps, player, references):
 
 
 def worked_scenes(repo, player, worked_package):
-    scene_reader = (
-        "survey_chapter_packed.mjs"
-        if isinstance(player, PackedPlayer)
-        else "survey_chapter_scenes.mjs"
-    )
+    scene_reader = "survey_chapter_packed.mjs" if isinstance(player, PackedPlayer) else SCENE_SURVEY
     command = [
         "node",
-        str((repo / STUDY_PATH) / scene_reader),
+        str(runtime_file(repo, scene_reader)),
         str(player.directory) if isinstance(player, PackedPlayer) else str(player),
         str(worked_package / "catalog.json"),
         *([player.digest] if isinstance(player, PackedPlayer) else []),
@@ -687,6 +690,19 @@ def require_digest(path, expected):
         raise ValueError(f"Stale or mismatched digest: {path}")
 
 
+def require_out_of_wave_input(repo, relative, digest):
+    if relative == SCENE_SURVEY:
+        if digest not in SCENE_SURVEY_RELOCATION:
+            raise ValueError(f"Unknown historical digest for {relative}")
+        digest = SCENE_SURVEY_RELOCATION[digest]
+    path = (
+        runtime_file(repo, relative)
+        if relative in LOCKED_RUNTIME_INPUTS
+        else repo_file(repo / STUDY_PATH, relative)
+    )
+    require_digest(path, digest)
+
+
 def checked_catalog(repo, package, *, source_inputs):
     root = (repo / STUDY_PATH) / package
     receipt = read_json(root / "receipt.json")
@@ -1065,7 +1081,7 @@ def metadata_gate(
     for relative, digest in lock["outOfWave"].items():
         if canonical_worked and relative == "gallery-worked/catalog.json":
             continue
-        require_digest(repo_file((repo / STUDY_PATH), relative), digest)
+        require_out_of_wave_input(repo, relative, digest)
     # The Gallery freezer owns source-file discovery, including newly added declarations.
     require_digest(
         (repo / STUDY_PATH) / "gallery-discovery/receipt.json", lock["discoveryReceiptSha256"]

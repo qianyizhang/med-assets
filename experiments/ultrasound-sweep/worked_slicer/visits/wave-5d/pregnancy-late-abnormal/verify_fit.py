@@ -8,6 +8,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from assetkit.ultrasound.runtime import runtime_file
+
 import numpy as np
 import pymeshlab
 from build import ARTERY, FIT, HERE, REPO, STYLE, fit, load_part, read
@@ -16,7 +18,6 @@ from ua_steering import RayBody
 from worked_slicer.late_runtime import validate
 from worked_slicer.pregnancy_runtime import modules
 
-STUDY = HERE.parents[3]
 loader = importlib.util.spec_from_file_location(
     "late_ua_fit", (REPO / ARTERY).with_name("rebuild.py")
 )
@@ -145,7 +146,7 @@ def main():
     stage = cache / "worked/tours/pregnancy"
     stage.mkdir(parents=True, exist_ok=True)
     for target in (cache / "mesh-slicer.js", cache / "worked/mesh-slicer.js"):
-        shutil.copyfile(STUDY / "mesh-slicer.js", target)
+        shutil.copyfile(runtime_file(REPO, "mesh-slicer.js"), target)
     for name, payload in modules("pregnancy-late").items():
         (stage / name).write_bytes(payload)
     bodies = check_ports(cache, args.bundle)

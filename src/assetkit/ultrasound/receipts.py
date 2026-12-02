@@ -7,6 +7,7 @@ from pathlib import PurePosixPath
 
 from med_assets.artifacts import repo_file, unique_keys
 
+from .runtime import RUNTIME_PACKAGE, STANDALONE_FILES
 from .visits import visit_inputs
 
 STUDY = "experiments/ultrasound-sweep"
@@ -67,6 +68,7 @@ def wave_5b_replay_receipt(repo, package, *, required=False):
 
 def worked_inputs(repo, *, decision=None, package=None):
     study = repo / STUDY
+    runtime = repo / RUNTIME_PACKAGE
     sources = [
         repo / "src/med_assets/collection_members.py",
         repo / "src/med_assets/ultrasound/__init__.py",
@@ -88,12 +90,6 @@ def worked_inputs(repo, *, decision=None, package=None):
                 "asset_qualification.py",
                 "thyroid_tour.py",
                 "tour_timeline.py",
-                "index.html",
-                "study.js",
-                "scene.js",
-                "case-scene.js",
-                "study.css",
-                "cases/cases.css",
                 "cardiac/reference/sources.json",
                 "cases/acquired/references.json",
                 "gallery-discovery/receipt.json",
@@ -102,9 +98,10 @@ def worked_inputs(repo, *, decision=None, package=None):
         *study.glob("cases/*/cases.json"),
         *study.glob("cases/*/consumer.json"),
         *study.glob("cases/*/playable*.js"),
-        *study.glob("composed-tour/*.*"),
-        *study.glob("pathology/*.*"),
-        *study.glob("tours/case-sweep.*"),
+        *(runtime / name for name in (*STANDALONE_FILES, "case-scene.js", "cases/cases.css")),
+        *runtime.glob("composed-tour/*.*"),
+        *runtime.glob("pathology/*.*"),
+        *runtime.glob("tours/case-sweep.*"),
         *study.glob("tours/aaa/*.*"),
         *study.glob("cardiac/heart-*.js"),
         *study.glob("cardiac/measure/*.js"),
@@ -117,12 +114,12 @@ def worked_inputs(repo, *, decision=None, package=None):
                 slicer / "canonical.py",
                 slicer / "schema.py",
                 slicer / "overlay.py",
-                slicer / "slicer-registered.js",
-                slicer / "case-sweep-slicer.js",
-                slicer / "case-sweep-slicer.css",
-                slicer / "worked-slicer-report.js",
-                study / "mesh-slicer.js",
-                study / "mesh-bmode.js",
+                runtime / "worked_slicer/slicer-registered.js",
+                runtime / "worked_slicer/case-sweep-slicer.js",
+                runtime / "worked_slicer/case-sweep-slicer.css",
+                runtime / "worked_slicer/worked-slicer-report.js",
+                runtime / "mesh-slicer.js",
+                runtime / "mesh-bmode.js",
             )
         )
     package = package if package is not None else repo / WORKED_PACKAGE

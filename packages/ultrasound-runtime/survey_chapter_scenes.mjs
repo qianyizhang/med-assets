@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runInThisContext } from 'node:vm';
-import { CARDIAC_VIEWS, heartFrame } from './cardiac/heart-geometry.js';
+import { CARDIAC_VIEWS, heartFrame } from '../../experiments/ultrasound-sweep/cardiac/heart-geometry.js';
 
 const [player, catalog] = process.argv.slice(2);
 const root = pathToFileURL(resolve(player, 'worked') + '/');

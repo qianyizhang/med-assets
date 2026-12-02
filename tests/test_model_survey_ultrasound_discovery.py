@@ -9,6 +9,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from zipfile import ZipFile
 
+from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, STANDALONE_FILES
+
 TOOLS = Path(__file__).resolve().parents[1] / "sites/anatomy-gallery/tools"
 sys.path.insert(0, str(TOOLS))
 try:
@@ -131,6 +133,27 @@ class RetainedDiscoveryGeometryTests(unittest.TestCase):
         route = discovery.read(self.routes)[f"/ultrasound-player/{self.member}"]
         self.assertEqual(route["packOwner"], "player/sweeps/owner")
         self.assertEqual(route["sha256"], self.digest)
+
+    def test_prepare_stages_package_runtime_and_refuses_missing_probe_module(self):
+        self.seed_frozen_package()
+        package = self.root / RUNTIME_PACKAGE
+        package.mkdir(parents=True)
+        for name in STANDALONE_FILES:
+            (package / name).write_bytes(b"canonical " + name.encode())
+        (self.root / discovery.STUDY / "scene.js").write_bytes(b"frozen recipe witness")
+        with patch.object(discovery, "PLAYER", STANDALONE_FILES):
+            discovery.prepare_discovery(self.root, self.viewer, self.player, self.routes)
+            routes = discovery.read(self.routes)
+            for name in STANDALONE_FILES:
+                raw = (package / name).read_bytes()
+                self.assertEqual((self.player / name).read_bytes(), raw)
+                self.assertEqual(routes[f"/ultrasound-player/{name}"]["sha256"], sha256(raw).hexdigest())
+
+            (package / "probe-steering.js").unlink()
+            missing_routes = self.root / "missing-routes.json"
+            with self.assertRaisesRegex(ValueError, r"Missing artifact file: .*probe-steering\.js"):
+                discovery.prepare_discovery(self.root, self.viewer, self.root / "missing-player", missing_routes)
+            self.assertFalse(missing_routes.exists())
 
     def former_active_slot(self, *, duplicate_owner=False):
         self.seed_frozen_package()

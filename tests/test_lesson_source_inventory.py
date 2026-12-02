@@ -1,12 +1,12 @@
 """Verify author-owned lesson coverage without hydrating playback media."""
 
 import json
-import subprocess
 import unittest
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
+from assetkit.ultrasound.cases import FAMILIES, evidence_index
 from med_assets.artifacts import repo_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,15 +55,12 @@ class LessonSourceInventoryTest(unittest.TestCase):
         self.assertEqual(len(case_ids), 32)
         views = [view for visit in visits for view in visit["record"]["views"]]
         self.assertEqual(len(views), 163)
-        chapters = json.loads(
-            subprocess.run(
-                ["node", str(ULTRASOUND / "tours/case-evidence.mjs")],
-                input=json.dumps(visits),
-                text=True,
-                stdout=subprocess.PIPE,
-                check=True,
-            ).stdout
-        )
+        groups = {family: [] for family in FAMILIES}
+        for visit in visits:
+            record = visit["record"]
+            self.assertEqual(visit["owner"], FAMILIES[record["family"]][1])
+            groups[record["family"]].append(record)
+        chapters = evidence_index(ULTRASOUND / "cases", groups, FAMILIES, repo=ROOT)
         self.assertEqual(chapters.keys(), case_ids)
         self.assertEqual(sum(map(len, chapters.values())), 410)
 

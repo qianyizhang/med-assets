@@ -4,6 +4,9 @@ import json
 import subprocess
 from functools import cache
 
+from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, runtime_file
+from med_assets.artifacts import repo_file
+
 from .overlay import PACKAGE, REPO, STUDY, encoded, replace_once
 
 TAG = "wave5e-"
@@ -12,13 +15,13 @@ CASES = {"echo-normal", "echo-aortic-stenosis", "echo-limited"}
 CHEST = {"skin", "bones", "cartilage"}
 
 MODULES = {
-    RUNTIME: PACKAGE / "worked-echo.js",
-    "wave5e-chamber-motion.mjs": REPO / "models/cardiac_echo_chambers/motion.mjs",
-    "wave5e-valve-geometry.mjs": REPO / "models/cardiac_echo_valves/valve-geometry.mjs",
-    "wave5e-as-clock.mjs": REPO / "models/cardiac_echo_valves/as-clock.mjs",
-    "wave5e-flow-corridor.mjs": REPO / "models/cardiac_echo_valves/flow-corridor.mjs",
-    "wave5e-echo-phase.js": PACKAGE / "echo-phase.js",
-    "wave5e-echo-flow.js": PACKAGE / "echo-flow.js",
+    RUNTIME: f"{RUNTIME_PACKAGE}/worked_slicer/worked-echo.js",
+    "wave5e-chamber-motion.mjs": "models/cardiac_echo_chambers/motion.mjs",
+    "wave5e-valve-geometry.mjs": "models/cardiac_echo_valves/valve-geometry.mjs",
+    "wave5e-as-clock.mjs": "models/cardiac_echo_valves/as-clock.mjs",
+    "wave5e-flow-corridor.mjs": "models/cardiac_echo_valves/flow-corridor.mjs",
+    "wave5e-echo-phase.js": f"{RUNTIME_PACKAGE}/worked_slicer/echo-phase.js",
+    "wave5e-echo-flow.js": f"{RUNTIME_PACKAGE}/worked_slicer/echo-flow.js",
 }
 
 
@@ -94,7 +97,7 @@ def check_visit(record):
 
 
 def _frame_module():
-    source = (PACKAGE / "echo-heart-frame.js").read_text()
+    source = runtime_file(REPO, "worked_slicer/echo-heart-frame.js").read_text()
     imports, source = source.split("const CHAMBERS", maxsplit=1)
     imports = imports[: imports.index("export {")]
     for previous, target in {
@@ -203,7 +206,7 @@ def modules():
         "const lumen = slice.chambers[name]?.lumen ?? [];",
     )
     return {
-        **{name: path.read_bytes() for name, path in MODULES.items()},
+        **{name: repo_file(REPO, path).read_bytes() for name, path in MODULES.items()},
         "wave5e-echo-frame.js": _frame_module(),
         "wave5e-chest-visibility.js": chest.encode(),
         "wave5e-heart-echo.js": renderer.encode(),

@@ -13,8 +13,10 @@ from exam_tours import evidence_index, evidence_url, tour_path, write_exam_tours
 from survey_exemplars import configure as configure_survey_exemplars
 from thyroid_tour import write_thyroid_tour
 from assetkit.ultrasound.cases import FAMILIES as FAMILIES, KINDS as KINDS, load_cases as load_cases
+from assetkit.ultrasound.runtime import runtime_file
 
 ROOT = Path(__file__).with_name('cases')
+REPO = ROOT.resolve().parents[2]
 def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
@@ -141,7 +143,7 @@ def family_section(family, records, *, tours=False):
 def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=None, gallery_worked=False):
     grouped = load_cases(root)
     findings = finding_comparisons(root, grouped)
-    evidence = evidence_index(root, grouped, FAMILIES)
+    evidence = evidence_index(root, grouped, FAMILIES, repo=REPO)
     configure_survey_exemplars(destination, tours, evidence)
     if aaa_acquisitions is not None:
         from aaa_delivery import install_acquisitions
@@ -150,7 +152,7 @@ def write_case_library(destination, tours, refs, root=ROOT, *, aaa_acquisitions=
                              {case['id']: evidence[case['id']] for case in grouped['aaa']})
     target = destination / 'cases'
     target.mkdir(exist_ok=True)
-    shutil.copyfile(root / 'cases.css', target / 'cases.css')
+    shutil.copyfile(runtime_file(REPO, 'cases/cases.css'), target / 'cases.css')
     if gallery_worked:
         findings = {key: gallery_reference(row) for key, row in findings.items()}
     for row in findings.values():
