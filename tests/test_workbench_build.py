@@ -4,17 +4,20 @@ import json
 import sys
 import unittest
 from contextlib import nullcontext
+from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from assetkit.registry import AssetRegistry
+
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / "experiments/ultrasound-sweep"
 with patch.object(sys, "path", [str(REPO), str(STUDY), *sys.path]):
     from sites.workbench import build
-    from sites.workbench.ultrasound.snapshot import project_worked_acquisitions
+    from sites.workbench.ultrasound.snapshot import SnapshotRelease, project_snapshot
 
 
 class WorkbenchBuildTests(unittest.TestCase):
@@ -42,6 +45,7 @@ class WorkbenchBuildTests(unittest.TestCase):
         cases = [
             {
                 "id": "visit",
+                "owner": "aaa",
                 "url": ordinary,
                 "chapters": [
                     {"id": "registered", "evidenceFrame": 18},
@@ -60,7 +64,29 @@ class WorkbenchBuildTests(unittest.TestCase):
             "visits": [{"id": "visit", "route": ordinary}],
             "registeredAcquisitions": {"visits": [visit]},
         }
-        legacy = project_worked_acquisitions(cases, legacy_catalog, {route})
+        player = self.release / "ultrasound-player"
+        (player / "scenes").mkdir(parents=True)
+        (player / "scenes/geometry.json").write_text("{}")
+        draft = {"cases": cases, "sweepHashes": {}, "reviews": [], "chapterMeshBindings": {}}
+        before = deepcopy(draft)
+        gate = {"approvedExceptions": [], "pendingExceptions": [], "pinnedUsesNeedingTaskReview": []}
+        probe_claims = {
+            f"/ultrasound-player/scenes/{name}.mesh": {"sha256": "fixture"}
+            for name in ("lens", "housing", "relief")
+        }
+
+        def project(catalog, routes):
+            release = SnapshotRelease(
+                AssetRegistry(), {"chapterMeshBindings": {}} | catalog, gate,
+                dict.fromkeys(routes) | probe_claims, canonical_worked=True,
+            )
+            inventory, _ = project_snapshot(
+                self.release, player, draft=draft, worked_tours=[], standalone_tours=[],
+                rows=[], release=release,
+            )
+            return inventory
+
+        legacy = project(legacy_catalog, {route})["workedAcquisitions"]
         self.assertEqual(
             legacy,
             {
@@ -98,7 +124,7 @@ class WorkbenchBuildTests(unittest.TestCase):
             "registeredAcquisitions": {"visits": [visit], "waves": waves},
         }
         routes = {route, visit["route"], duplex, cardiac}
-        combined = project_worked_acquisitions(cases, catalog, routes)
+        combined = project(catalog, routes)["workedAcquisitions"]
         self.assertEqual(
             combined,
             {
@@ -117,17 +143,19 @@ class WorkbenchBuildTests(unittest.TestCase):
                 "standalone": {"duplex": "wave5c/carotid-survey/", "cardiac": "wave5e/cardiac/"},
             },
         )
-        self.assertEqual([chapter["evidenceFrame"] for chapter in cases[0]["chapters"]], [18, 35])
+        self.assertEqual(draft, before)
+        with self.assertRaisesRegex(ValueError, "Worked chapter fingerprints differ"):
+            project(catalog | {"chapterMeshBindings": {"visit": {"registered": {}}}}, routes)
         with self.assertRaisesRegex(ValueError, "Invalid canonical standalone playback: cardiac"):
-            project_worked_acquisitions(cases, catalog, routes - {cardiac})
+            project(catalog, routes - {cardiac})
         with self.assertRaisesRegex(ValueError, "Invalid canonical Worked playback"):
-            project_worked_acquisitions(cases, catalog, routes - {route})
+            project(catalog, routes - {route})
         visit["heldChapters"]["held"]["route"] = route + "?chapter=registered&frame=21"
         with self.assertRaisesRegex(ValueError, "Invalid ordinary Worked playback: visit/held"):
-            project_worked_acquisitions(cases, catalog, routes)
+            project(catalog, routes)
         visit["heldChapters"] = {}
         with self.assertRaisesRegex(ValueError, "Canonical Worked chapters differ"):
-            project_worked_acquisitions(cases, catalog, routes)
+            project(catalog, routes)
 
     def make_build(self, name):
         directory = self.output / name
@@ -135,7 +163,7 @@ class WorkbenchBuildTests(unittest.TestCase):
         (directory / "source.json").write_text("{}")
         return directory
 
-    def refresh(self, *, fail=False, digest="seal", worked_overlay=None):
+    def refresh(self, *, fail=False, snapshot_error=None, digest="seal", worked_overlay=None):
         manifest = {"reviews": [], "preview": {"revision": "fixture", "modifiedInputs": [], "checkpoint": {}}}
         original_run = build.subprocess.run
 
@@ -156,10 +184,10 @@ class WorkbenchBuildTests(unittest.TestCase):
             index = player / "index.html"
             if index.read_text() != "pristine":
                 raise build.InvalidPortablePlayer("Corrupt fixture")
+            if snapshot_error is not None:
+                raise snapshot_error
             index.write_text("Workbench changes")
-            development = player / "development"
-            development.mkdir()
-            (development / "asset-inventory.json").write_text(json.dumps(manifest))
+            (player / "development").mkdir()
             return manifest
 
         with (
@@ -195,6 +223,20 @@ class WorkbenchBuildTests(unittest.TestCase):
             self.refresh(fail=True)
         self.assertEqual(sorted(self.output.iterdir()), before)
         self.assertEqual(self.current.resolve().parent.parent, self.previous)
+
+    def test_snapshot_failure_preserves_current_and_verified_cache(self):
+        self.refresh()
+        current = self.current.readlink()
+        before = sorted(self.output.iterdir())
+        cache = self.output / build.PLAYER_CACHE
+        cached_player = cache / "portable/ultrasound-player/index.html"
+        with self.assertRaisesRegex(ValueError, "Worked chapter fingerprints differ"):
+            self.refresh(snapshot_error=ValueError("Worked chapter fingerprints differ"))
+        self.assertEqual(self.current.readlink(), current)
+        self.assertEqual(sorted(self.output.iterdir()), before)
+        self.assertEqual(cached_player.read_text(), "pristine")
+        self.assertEqual((cache / "manifest-sha256").read_text().strip(), "seal")
+        self.assertEqual(self.commands, ["export", "verify"])
 
     def test_corrupt_cache_is_replaced_and_new_manifest_gets_a_fresh_seed(self):
         self.refresh()
@@ -236,9 +278,11 @@ class WorkbenchBuildTests(unittest.TestCase):
         self.assertEqual(coverage["visits"][0]["chapters"][0]["url"],
                          f"http://127.0.0.1:8875{route}?chapter=saved&frame=12#exam")
         before = self.current.readlink()
+        commands = list(self.commands)
         with self.assertRaisesRegex(ValueError, "different Gallery release"):
             self.refresh(digest="other", worked_overlay=receipt)
         self.assertEqual(self.current.readlink(), before)
+        self.assertEqual(self.commands, commands)
 
         proof_dir = overlay / "verification/thyroid-normal"
         proof_dir.mkdir(parents=True)

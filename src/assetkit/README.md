@@ -24,6 +24,10 @@ uv run assetkit show anatomy:heart:cardiac-atlas
 # Compute reuse, load fan-out, part/byte utilization, and merge/split advice
 uv run assetkit economy
 
+# Inspect package footprints, exact-hash duplicates, and near-duplicate mesh clusters
+uv run assetkit inventory
+uv run assetkit inventory --dupes -f breast
+
 # Trace affected consumers, reviews, and selections for an asset, export, or path
 uv run assetkit impact anatomy:s1233:liver-window@r01:liver
 

@@ -1,15 +1,19 @@
-"""Project verified standalone teaching uses without changing their source records."""
+"""Project verified ultrasound teaching uses into the Workbench inventory."""
 
 import json
 import math
 import re
 from collections import defaultdict
+from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 from med_assets.ultrasound_review import AXES
+from survey_chapter_assets import WAVES, fully_pinned_worked_chapters, scene_path
 from worked_slicer.schema import ACCURACY_FILES
+
+from assetkit.registry import AssetRegistry
 
 TORSO_BATCH = "asset-reviews/pregnancy-torsos-wave-5a/reviews.json"
 TORSO_STAGES = {
@@ -22,6 +26,147 @@ WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8875"
 ADDITIVE_WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8877"
 ADDITIVE_ACCURACY_FILES = (("authoredAccuracy", "authored-accuracy.json"),)
 PLAYER_PREFIX = "/ultrasound-player/"
+
+
+@dataclass(frozen=True)
+class SnapshotRelease:
+    registry: AssetRegistry
+    catalog: dict
+    gate: dict
+    routes: dict
+    canonical_worked: bool
+
+
+def project_snapshot(repo, player, *, draft, worked_tours, standalone_tours, rows, release):
+    """Return the inventory and source paths from verified release inputs and disposed rows.
+
+    Recipe previews are written under the staged player's Development directory.
+    The draft, tour declarations and release facts are read-only inputs.
+    """
+    _check_chapter_bindings(draft, release.catalog)
+    worked_hashes = draft["sweepHashes"]
+    standalone_hashes = {
+        tour["id"]: {
+            part: sha256((player / scene_path(tour, part)).read_bytes()).hexdigest()
+            for part in ["torso", *(row["id"] for row in tour["parts"])]
+        }
+        for tour in standalone_tours
+    }
+    documents = {}
+    exports = _governed_exports(repo, worked_tours, worked_hashes, release.registry, documents)
+    exports.update(
+        _governed_exports(repo, standalone_tours, standalone_hashes, release.registry, documents)
+    )
+    active = {tour["id"]: tour for tour in standalone_tours}
+    worked = []
+    for tour in worked_tours:
+        sweep = tour["id"]
+        matched = {
+            part: pin
+            for part, pin in active[sweep].get("sceneAssets", {}).items()
+            if worked_hashes[sweep].get(part) == standalone_hashes[sweep][part]
+        }
+        projected_tour = dict(tour)
+        if matched:
+            projected_tour["matchedStandaloneExports"] = (
+                tour.get("matchedStandaloneExports", {}) | matched
+            )
+        worked.append(projected_tour)
+
+    manifest = dict(draft, sweepHashes=standalone_hashes, workedCoverage=_worked_coverage(rows))
+    cases = manifest["cases"]
+    release_files = {
+        path.removeprefix(PLAYER_PREFIX): identity for path, identity in release.routes.items()
+    }
+    review = _project_review(player, standalone_tours, manifest, release_files)
+    manifest["reviewSnapshot"] = review
+    manifest["coverage"] = _project_coverage(rows, cases, release.gate)
+    if release.canonical_worked:
+        manifest["workedAcquisitions"] = _project_worked_acquisitions(
+            cases, release.catalog, release.routes
+        )
+    manifest["declaredAssets"], source_paths = _project_assets(
+        rows, cases, review, release.registry, repo, player / "development"
+    )
+    manifest.update(
+        workedRoot="worked/",
+        workedSweeps=worked,
+        exports=exports,
+        exceptions=release.gate["approvedExceptions"],
+    )
+    source_paths.update(documents)
+    return manifest, source_paths
+
+
+def _check_chapter_bindings(draft, catalog):
+    bound = {
+        case: {
+            chapter: {part: row["chapterSha256"] for part, row in parts.items()}
+            for chapter, parts in chapters.items()
+        }
+        for case, chapters in draft["chapterMeshBindings"].items()
+    }
+    if catalog["chapterMeshBindings"] != bound:
+        raise ValueError("Worked chapter fingerprints differ from the frozen Gallery catalog")
+
+
+def _governed_exports(repo, tours, hashes, registry, documents):
+    exports = {}
+    for tour in tours:
+        for part, pin in tour.get("sceneAssets", {}).items():
+            key = export_key(pin)
+            resolved = registry.resolve_export(pin["asset"], pin["revision"], pin["export"])
+            if not resolved or resolved[2].sha256 != hashes[tour["id"]].get(part):
+                raise ValueError(f"{tour['id']}/{part}: delivered geometry differs from {key}")
+            if key in exports:
+                continue
+            asset, revision, export = resolved
+            path = asset.source_manifest
+            if path not in documents:
+                documents[path] = json.loads((repo / path).read_text())
+            native = next(r for r in documents[path]["revisions"] if r["revisionId"] == revision.id)
+            frame = export.frame or revision.frame
+            exports[key] = dict(
+                asset=asset.id,
+                title=asset.title,
+                record=path,
+                revision=revision.id,
+                export=export.id,
+                sha256=export.sha256,
+                bytes=export.bytes,
+                triangles=export.triangles,
+                sourceIds=native.get("sourceIds", []),
+                license=revision.provenance.license,
+                frame=frame.to_dict() if frame else None,
+            )
+    return exports
+
+
+def _worked_coverage(rows):
+    visits = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        if row["surface"] == "worked":
+            visits[row["unit"]][row["chapter"]].append(row)
+    return {
+        visit: {
+            chapter: dict(
+                primary=sum(
+                    bool(r["assetkit_ref"]) and r["assetkit_relation"] != "unmigrated-gap"
+                    for r in parts
+                    if r["role"] == "primary-3d"
+                ),
+                companion=sum(r["assetkit_relation"] == "companion-only" for r in parts),
+                fullyPinned=bool(fully_pinned_worked_chapters(parts)),
+                gaps=sum(
+                    r["assetkit_relation"] == "unmigrated-gap"
+                    for r in parts
+                    if r["role"] in ("primary-3d", "section-input")
+                ),
+            )
+            for chapter, parts in chapters.items()
+        }
+        for visit, chapters in visits.items()
+    }
 
 
 def project_worked_overlay(path, manifest_sha256):
@@ -133,7 +278,7 @@ def project_worked_overlay(path, manifest_sha256):
     )
 
 
-def project_worked_acquisitions(cases, catalog, routes):
+def _project_worked_acquisitions(cases, catalog, routes):
     """Project exact playback links alongside the separate historical review frames."""
     registered = catalog["registeredAcquisitions"]
     indexed = {case["id"]: case for case in cases}
@@ -338,7 +483,7 @@ def geometry_groups(keys, uses, *, batch=None):
     )
 
 
-def project_review(player, tours, manifest, release_files):
+def _project_review(player, tours, manifest, release_files):
     """Read only inputs previously verified by the Wave 5 gate and review loader."""
     indexed = {tour["id"]: tour for tour in tours}
     reviews = current_reviews(player / "development", manifest, indexed)
@@ -433,7 +578,7 @@ def project_review(player, tours, manifest, release_files):
     )
 
 
-def project_coverage(rows, cases, gate, worked_waves):
+def _project_coverage(rows, cases, gate):
     """Count acquisition units from the same survey rows used by the release gate."""
     approvals = {(r["unit"], r["part"]): r for r in gate["approvedExceptions"]}
     pending = {tuple(scope) for scope in gate["pendingExceptions"]}
@@ -468,7 +613,7 @@ def project_coverage(rows, cases, gate, worked_waves):
         band = "gap" if "gap" in states else "pending" if states & {"pending", "below"} else "ready"
         bands[band].append(sweep)
 
-    case_waves = {case["id"]: worked_waves[case["owner"]] for case in cases}
+    case_waves = {case["id"]: WAVES[case["owner"]] for case in cases}
     surfaces = {
         "worked": [
             (wave, "chapters", [row for row in other["worked"] if case_waves[row["unit"]] == wave])
@@ -495,7 +640,7 @@ def project_coverage(rows, cases, gate, worked_waves):
     )
 
 
-def project_assets(rows, cases, review, registry, repo, staging):
+def _project_assets(rows, cases, review, registry, repo, staging):
     """Expose exact declared uses and recipes, and return their local source paths."""
     from med_assets.artifacts import repo_file, source_path
 

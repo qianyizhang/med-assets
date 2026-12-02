@@ -22,6 +22,7 @@ from med_assets.teaching_promotion import Promotion
 from . import AssetModel, Workspace
 from .build import BuildResult, plan_build, run_build, sync_manifest
 from .errors import AssetKitError
+from .inventory import format_inventory_report
 from .records import PortExpectation, check_port
 from .registry import ExportRef
 from .ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID
@@ -215,6 +216,73 @@ def show(
 def economy(ctx: typer.Context) -> None:
     """Compute reuse, load counts, part/byte utilization, and budget advice."""
     _run(lambda: _state(ctx).load().economy())
+
+
+@app.command()
+def inventory(
+    ctx: typer.Context,
+    filter_query: Annotated[
+        str | None,
+        typer.Option(
+            "--filter",
+            "-f",
+            help="Case-insensitive substring filter across asset, dir, part, concept, frame, or donor",
+        ),
+    ] = None,
+    dupes: Annotated[
+        bool,
+        typer.Option("--dupes", help="Show only exact hash duplicates and near-duplicate clusters"),
+    ] = False,
+    cross_asset: Annotated[
+        bool,
+        typer.Option(
+            "--cross-asset",
+            help="Restrict near-duplicate clusters to structures spanning multiple assets",
+        ),
+    ] = False,
+    limit: Annotated[
+        int,
+        typer.Option("--limit", "-n", help="Maximum rows per section (0 for unlimited)"),
+    ] = 15,
+    min_bytes: Annotated[
+        int,
+        typer.Option(
+            "--min-bytes", help="Minimum combined bytes for a near-duplicate cluster to appear"
+        ),
+    ] = 0,
+    verbose: Annotated[
+        bool,
+        typer.Option(
+            "--verbose", "-v", help="List individual exports inside each near-duplicate cluster"
+        ),
+    ] = False,
+    as_json: Annotated[
+        bool,
+        typer.Option("--json", help="Emit the full InventoryReport as structured JSON"),
+    ] = False,
+) -> None:
+    """Display inventory footprints, exact hash duplicates, and near-duplicate mesh clusters."""
+
+    try:
+        report = (
+            _state(ctx)
+            .load()
+            .inventory(
+                query=filter_query,
+                min_cluster_bytes=min_bytes,
+                cross_asset_only=cross_asset,
+            )
+        )
+        if as_json:
+            _emit(report)
+            return
+        typer.echo(
+            format_inventory_report(report, limit=limit, dupes_only=dupes, verbose=verbose),
+            nl=False,
+        )
+    except (AssetKitError, OSError, ValueError, KeyError, TypeError) as exc:
+        typer.echo(f"assetkit: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
 
 
 @app.command()

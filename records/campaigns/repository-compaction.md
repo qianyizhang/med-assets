@@ -2,7 +2,7 @@
 description: Compact repository file count, JSON/script LOC, governance formats, and Git LFS footprint while preserving provenance and recovery.
 scope: multi-session repository compaction and governance
 status: draft
-last_update: 2026-12-01
+last_update: 2026-12-02
 document_class: coordination
 ---
 
@@ -45,10 +45,11 @@ Each item is bounded, independently verifiable, and keeps its own acceptance cri
 | --- | --- | --- | --- |
 | **1 · Guardrails & compact formats** | Prevent growth in Wave 5C and later work. Start with indexed guardrails, the verified clone cache, and forward-only compact authoring. | [RGC-001 · Repository bloat and hygiene guardrails](../work-items/items/RGC-001-repo-bloat-guardrails.md) · [RGC-002 · Compact visit and governance formats](../work-items/items/RGC-002-compact-visit-and-governance-formats.md) | Preserve Wave 5B source identities. Use compact declarations and a verified APFS clone by default for the new pilot. [Scoped decision and proof](ultrasound-refinement/wave-5c/pretrial.md#phase-0) |
 | **2 · Cold witness & review compaction** | Archive closed witness floods, PNG review stills, and legacy raw JSON dumps to R2 | [RGC-003 · Archive ultrasound development witnesses](../work-items/items/RGC-003-archive-ultrasound-development-witnesses.md) · [RGC-004 · Compact review stills and legacy JSON audit dumps](../work-items/items/RGC-004-compact-review-stills-and-audit-dumps.md) | ~1,150–1,350 fewer LFS files (`-170–200 MiB`), ~180k+ fewer JSON LOC |
-| **3 · Superseded LFS GLBs & script consolidation** | Break intermediate GLB source chains and retire copied scripts | [RGC-005 · Unchain and prune superseded model GLBs in LFS](../work-items/items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) · [RGC-006 · Consolidate per-asset recipe and campaign scripts](../work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md) | ~50–70 fewer LFS GLBs (`-150–250 MiB`), `-59` duplicate LFS paths, retire 38 `records/` scripts + shared recipe runners |
+| **3 · Superseded LFS GLBs & script consolidation** | Break intermediate GLB source chains, consolidate `src/` libraries, and retire copied scripts | [RGC-005 · Unchain and prune superseded model GLBs in LFS](../work-items/items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) · [RGC-006 · Consolidate per-asset recipe and campaign scripts](../work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md) · [RGC-008 · Consolidate `src/` library root and shared ultrasound contracts](../work-items/items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md) | ~50–70 fewer LFS GLBs (`-150–250 MiB`), `-59` duplicate LFS paths, retire 38 `records/` scripts + unified `src/` libraries and shared ultrasound contracts |
+| **4 · Canonical body exteriors (post-Wave-5)** | Replace posture-baked `torso` / `skin` copies with shared canonical exteriors + runtime transform/deformation | [RGC-007 · Shared canonical body exteriors and runtime posture transforms](../work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) | Collapse `19` `torso.mesh` (`40.15 MiB`), `14` `models/skin/` (`37.12 MiB`), and supine/native breast exterior duplication (`-35–50 MiB` LFS) without re-authoring tiny organ meshes |
 
 ## Boundaries and authorization
 
 - **No published Git history rewrite** (`main` remains untouched; pruning removes paths from `HEAD` and future checkouts).
-- **Preserve active work and contracts:** Do not disturb in-flight [Wave 5B](ultrasound-refinement/wave-5b/README.md) edits, immutable [import provenance](../../docs/WORKFLOW.md#import-and-source-integrity), published Gallery URLs, or AssetKit/teaching review contracts.
+- Preserve the [Wave 5B seal and rollback evidence](ultrasound-refinement/wave-5b/README.md), immutable [import provenance](../../docs/WORKFLOW.md#import-and-source-integrity), published Gallery URLs, and AssetKit and teaching review contracts.
 - **Explicit gates before retirement:** Every LFS or archive retirement requires `uv run python tools/verify.py retained <path>`, verified full-byte recovery (R2 Object Library readback or Gallery hash readback), passing `offline` and `payload-integrity` gates, and explicit maintainer authorization for uploads, deletions, or merges.

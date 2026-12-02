@@ -61,6 +61,8 @@ The [repository compaction campaign](../campaigns/repository-compaction.md) addr
 - [RGC-004 · Compact review stills and legacy JSON audit dumps](items/RGC-004-compact-review-stills-and-audit-dumps.md) — archive closed review PNGs and legacy >100 KB raw JSON dumps to R2; transcode active review PNGs to WebP.
 - [RGC-005 · Unchain and prune superseded model GLBs in LFS](items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) — allow R2/Gallery recovery locators for historical `asset.record.json` sources, archive superseded GLB revisions, and deduplicate duplicate LFS OIDs.
 - [RGC-006 · Consolidate per-asset recipe and campaign scripts](items/RGC-006-consolidate-recipe-and-campaign-scripts.md) — retire closed `.py` scripts in `records/` and extract parameterized shared runners for repeated model/review recipes.
+- [RGC-007 · Shared canonical body exteriors and runtime posture transforms](items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) — post-Wave-5 architectural generalization replacing posture-baked `torso.mesh` / `models/skin/` copies and doubled supine/native breast exteriors with canonical exterior meshes plus runtime transforms/deformation.
+- [RGC-008 · Consolidate `src/` library root and shared ultrasound contracts](items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md) — post-Wave-5 relocation of `lib/med_assets` under `src/` with frozen-receipt/runtime verification, plus narrow extraction of bottom-layer ultrasound contracts (catalog I/O, publication rules, review validation).
 
 ## Outside the Anatomy Gallery campaign
 

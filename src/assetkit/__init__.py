@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import blobs, build, curation, delivery, models, registry, vocab
+from . import blobs, build, curation, delivery, inventory, models, registry, vocab
 from .blobs import BlobRef, MeshStats, inspect_mesh, normalize_path, verify
 from .build import (
     BuildResult,
@@ -50,6 +50,16 @@ from .delivery import (
     UseCaseMetrics,
 )
 from .errors import AssetKitError
+from .inventory import (
+    AssetFootprint,
+    ExactDuplicateGroup,
+    InventoryExportEntry,
+    InventoryReport,
+    InventorySummary,
+    NearDuplicateCluster,
+    build_inventory,
+    format_inventory_report,
+)
 from .models import AssetModel
 from .records import PortCheck, PortExpectation, check_port
 from .registry import (
@@ -87,6 +97,7 @@ __all__ = [
     "Adoption",
     "AffectedConsumer",
     "Asset",
+    "AssetFootprint",
     "AssetHeader",
     "AssetKitError",
     "AssetModel",
@@ -107,6 +118,7 @@ __all__ = [
     "CurationStore",
     "DeliveryGraph",
     "EconomyReport",
+    "ExactDuplicateGroup",
     "Export",
     "ExportRef",
     "ExportReview",
@@ -116,7 +128,11 @@ __all__ = [
     "GalleryProjection",
     "GalleryRevisionView",
     "ImpactResult",
+    "InventoryExportEntry",
+    "InventoryReport",
+    "InventorySummary",
     "MeshStats",
+    "NearDuplicateCluster",
     "OpenGap",
     "Part",
     "PartSummary",
@@ -155,10 +171,13 @@ __all__ = [
     "apply_record_sync",
     "blobs",
     "build",
+    "build_inventory",
     "check_port",
     "curation",
     "delivery",
+    "format_inventory_report",
     "inspect_mesh",
+    "inventory",
     "models",
     "normalize_path",
     "plan_build",

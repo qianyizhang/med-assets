@@ -42,4 +42,4 @@ uv run python -m worked_slicer.verify_canonical_replay "$scratch/prepared" "$scr
 
 The [Worked package instructions](../../../experiments/ultrasound-sweep/gallery-worked/README.md) cover restoring the combined archives and rebuilding the Wave 5B archives separately. Each catalog table stays under the indexed size limit and has a digest in the catalog. Packing from those tables reproduced the same Gallery manifest. The [asset map](../../../docs/ultrasound/asset-map.md#inventory-replay-and-checks) gives the strict packed Gallery command. Workbench uses the release manifest to open the exact registered routes and carries the saved historical review frames separately.
 
-The closeout is local. Repository compaction, clean release-branch preparation, main landing and public Gallery delivery are separate queued work.
+The closeout was verified locally on `codex/ultrasound-anatomy-wave-5`. Retain that branch for the exact source revisions named in the delivery and rollback evidence. The compact landing history groups those changes for review. Main integration and public Gallery delivery are separate decisions.

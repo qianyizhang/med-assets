@@ -8,7 +8,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
 
@@ -16,13 +15,10 @@ from med_assets.artifacts import verify_bytes
 from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound_review import RUBRIC_PATH
 from survey_chapter_assets import (
-    WAVES,
     apply_release_dispositions,
     check_release_files,
-    fully_pinned_worked_chapters,
     inventory,
     metadata_gate,
-    scene_path,
     standalone_sweeps,
 )
 
@@ -35,10 +31,8 @@ from sites.workbench.checkpoint import (
 )
 from sites.workbench.serve import BUILD_NAME, OUTPUT, staging_server
 from sites.workbench.ultrasound.snapshot import (
-    project_assets,
-    project_coverage,
-    project_review,
-    project_worked_acquisitions,
+    SnapshotRelease,
+    project_snapshot,
     project_worked_overlay,
 )
 
@@ -59,48 +53,6 @@ def declaration(path):
     if not raw.startswith(prefix) or not raw.endswith(";"):
         raise ValueError(f"Invalid player declaration: {path}")
     return json.loads(raw[len(prefix) : -1])
-
-
-def governed_exports(tours, hashes, registry, documents):
-    exports = {}
-    for tour in tours:
-        for part, pin in tour.get("sceneAssets", {}).items():
-            key = f"{pin['asset']}@{pin['revision']}:{pin['export']}"
-            resolved = registry.resolve_export(pin["asset"], pin["revision"], pin["export"])
-            if not resolved or resolved[2].sha256 != hashes[tour["id"]].get(part):
-                raise ValueError(f"{tour['id']}/{part}: delivered geometry differs from {key}")
-            if key in exports:
-                continue
-            asset, revision, export = resolved
-            path = asset.source_manifest
-            if path not in documents:
-                documents[path] = json.loads((REPO / path).read_text())
-            native = next(r for r in documents[path]["revisions"] if r["revisionId"] == revision.id)
-            frame = export.frame or revision.frame
-            exports[key] = dict(
-                asset=asset.id,
-                title=asset.title,
-                record=path,
-                revision=revision.id,
-                export=export.id,
-                sha256=export.sha256,
-                bytes=export.bytes,
-                triangles=export.triangles,
-                sourceIds=native.get("sourceIds", []),
-                license=revision.provenance.license,
-                frame=frame.to_dict() if frame else None,
-            )
-    return exports
-
-
-def sweep_hashes(root, tours):
-    return {
-        t["id"]: {
-            part: sha256((root / scene_path(t, part)).read_bytes()).hexdigest()
-            for part in ["torso", *(p["id"] for p in t["parts"])]
-        }
-        for t in tours
-    }
 
 
 def local_references(player):
@@ -254,85 +206,34 @@ def assemble(player, release, release_identity):
     target = player / "development"
     for name in ("asset-reviews", "asset-rubric.md"):
         (generated / name).rename(target / name)
-    manifest = json.loads((generated / "asset-inventory.json").read_text())
+    draft = json.loads((generated / "asset-inventory.json").read_text())
     shutil.rmtree(generated)
-    documents = {}
-    exports = governed_exports(worked_tours, manifest["sweepHashes"], registry, documents)
-    frozen_hashes = manifest["sweepHashes"]
-    manifest["sweepHashes"] = sweep_hashes(player, tours)
-    # Identify a shared source slot across the two players only when its exact body agrees.
-    active = {tour["id"]: tour for tour in tours}
-    for tour in worked_tours:
-        for part, pin in active[tour["id"]].get("sceneAssets", {}).items():
-            if frozen_hashes[tour["id"]].get(part) == manifest["sweepHashes"][tour["id"]][part]:
-                tour.setdefault("matchedStandaloneExports", {})[part] = pin
-    exports.update(governed_exports(tours, manifest["sweepHashes"], registry, documents))
     rows, _ = inventory(player, registry=registry)
     apply_release_dispositions(rows, pinned, lock, gate)
-    visits = defaultdict(lambda: defaultdict(list))
-    for row in rows:
-        if row["surface"] == "worked":
-            visits[row["unit"]][row["chapter"]].append(row)
-    manifest["workedCoverage"] = {
-        visit: {
-            chapter: dict(
-                primary=sum(
-                    bool(r["assetkit_ref"]) and r["assetkit_relation"] != "unmigrated-gap"
-                    for r in parts
-                    if r["role"] == "primary-3d"
-                ),
-                companion=sum(r["assetkit_relation"] == "companion-only" for r in parts),
-                fullyPinned=bool(fully_pinned_worked_chapters(parts)),
-                gaps=sum(
-                    r["assetkit_relation"] == "unmigrated-gap"
-                    for r in parts
-                    if r["role"] in ("primary-3d", "section-input")
-                ),
-            )
-            for chapter, parts in chapters.items()
-        }
-        for visit, chapters in visits.items()
-    }
     routes = json.loads((release / "manifest.json").read_text())["routes"]
-    release_files = {
-        path.removeprefix("/ultrasound-player/"): identity for path, identity in routes.items()
-    }
-    review = project_review(player, tours, manifest, release_files)
-    manifest["reviewSnapshot"] = review
-    manifest["coverage"] = project_coverage(rows, manifest["cases"], gate, WAVES)
-    if canonical_worked:
-        manifest["workedAcquisitions"] = project_worked_acquisitions(
-            manifest["cases"], catalog, routes
-        )
-    manifest["declaredAssets"], catalog_inputs = project_assets(
-        rows, manifest["cases"], review, registry, REPO, target
-    )
-    asset_inputs.update(catalog_inputs, (export["record"] for export in exports.values()))
-    modified_inputs = changed_build_inputs(REPO, asset_inputs | {RUBRIC_PATH})
-    manifest.update(
-        workedRoot="worked/",
-        workedSweeps=worked_tours,
-        exports=exports,
-        exceptions=gate["approvedExceptions"],
-        preview=dict(
-            revision=revision,
-            modified=bool(modified_inputs),
-            modifiedInputs=modified_inputs,
-            manifestSha256=release_identity,
-            checkpoint=checkpoint,
+    manifest, snapshot_inputs = project_snapshot(
+        REPO,
+        player,
+        draft=draft,
+        worked_tours=worked_tours,
+        standalone_tours=tours,
+        rows=rows,
+        release=SnapshotRelease(
+            registry=registry,
+            catalog=catalog,
+            gate=gate,
+            routes=routes,
+            canonical_worked=canonical_worked,
         ),
     )
-    (target / "asset-inventory.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n")
-    expected = catalog["chapterMeshBindings"]
-    bound = {
-        case: {
-            chapter: {part: row["chapterSha256"] for part, row in parts.items()}
-            for chapter, parts in chapters.items()
-        }
-        for case, chapters in manifest["chapterMeshBindings"].items()
-    }
-    if expected != bound:
-        raise ValueError("Worked chapter fingerprints differ from the frozen Gallery catalog")
+    modified_inputs = changed_build_inputs(REPO, asset_inputs | snapshot_inputs | {RUBRIC_PATH})
+    manifest["preview"] = dict(
+        revision=revision,
+        modified=bool(modified_inputs),
+        modifiedInputs=modified_inputs,
+        manifestSha256=release_identity,
+        checkpoint=checkpoint,
+    )
     return manifest
 
 
@@ -433,7 +334,6 @@ def refresh(release, digest, output, *, worked_overlay=None):
         manifest = prepare_player(release, digest, stage, cache)
         if overlay is not None:
             manifest["workedOverlay"] = overlay
-            (player / "development/asset-inventory.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n")
         # configure() reconstructs chapter declarations. Confirm every served Worked byte
         # still belongs to this release before replacing the link used by the server.
         routes = json.loads((release / "manifest.json").read_text())["routes"]
@@ -444,6 +344,9 @@ def refresh(release, digest, output, *, worked_overlay=None):
                     file = file / "index.html"
                 if sha256(file.read_bytes()).hexdigest() != identity["sha256"]:
                     raise ValueError(f"Worked playback changed: {route}")
+        (player / "development/asset-inventory.json").write_text(
+            json.dumps(manifest, separators=(",", ":")) + "\n"
+        )
         (stage / "source.json").write_text(
             json.dumps(
                 dict(

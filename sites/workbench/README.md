@@ -46,8 +46,8 @@ See the [Worked slicer](../../experiments/ultrasound-sweep/worked_slicer/README.
 
 ## Source boundaries
 
-The [snapshot](ultrasound/snapshot.py) projects verified delivery inputs. [AssetKit](../../src/assetkit/README.md) resolves exports, lesson declarations own the use and placement, and the [campaign](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) owns wave scope and exceptions. The packed player and public selections are Gallery inputs to this local build.
+The [snapshot](ultrasound/snapshot.py) joins verified delivery inputs into the Workbench inventory. It resolves exact mesh identities and keeps saved playback addresses separate from review evidence frames. [AssetKit](../../src/assetkit/README.md) resolves exports, lesson declarations own the use and placement, and the [campaign](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) owns wave scope and exceptions.
 
-The experiment assembler copies the maintained frontend here and serves it at the existing `/development/` routes. The Wave 5B batch gates recorded the 15 former source compatibility links separately from the 85 frozen Worked inputs. Worked packaging excludes Development files, and its replay verifies the frozen player routes.
+The [Workbench builder](build.py) stages the frontend and writes the final inventory for the `/development/` routes after verifying the Worked playback bytes. The Wave 5B batch gates recorded the 15 former source compatibility links separately from the 85 frozen Worked inputs. Worked packaging excludes Development files, and its replay verifies the frozen player routes.
 
 Use the [render comparison helper](ultrasound/compare_renders.py) and [Motion capture](ultrasound/capture_motion.mjs) for a renderer review. [Renderer comparison procedure](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change)

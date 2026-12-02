@@ -26,6 +26,7 @@ from .delivery import (
     RuntimeBundle,
 )
 from .errors import AssetKitError
+from .inventory import InventoryReport, build_inventory
 from .models import AssetModel
 from .registry import AssetRegistry, CoordinateFrame, Part, Provenance, VoxelGrid
 from .sweep_loads import SweepLoadBudgets
@@ -240,6 +241,22 @@ class Workspace:
     def economy(self, policy: BudgetPolicy | None = None) -> EconomyReport:
         budgets = SweepLoadBudgets.read(self.repository) if policy is None else None
         return self.delivery.economy(self.registry, policy, sweep_load_budgets=budgets)
+
+    def inventory(
+        self,
+        *,
+        query: str | None = None,
+        min_cluster_bytes: int = 0,
+        cross_asset_only: bool = False,
+    ) -> InventoryReport:
+        return build_inventory(
+            self.registry,
+            self.delivery,
+            query=query,
+            min_cluster_bytes=min_cluster_bytes,
+            cross_asset_only=cross_asset_only,
+            repo=self.repository,
+        )
 
     def compile_gallery(self) -> GalleryProjection:
         return self.curation.compile_gallery(self.registry, self.delivery)
