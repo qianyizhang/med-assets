@@ -4,10 +4,10 @@ Use the ordinary [Anatomy Gallery preview](../../sites/anatomy-gallery/README.md
 
 The [Body Systems use-case brief](../../docs/gallery/use-cases/body-systems.md) owns the learner journey and display requirements.
 
-The [dated Body Systems survey](../../sites/body-systems-survey/README.md) owns its report, optional 3D viewer, render recipes and teaching backup. After rebuilding the report and selecting the reviewed plates, run the exporter from the repository root with Pillow installed.
+The [dated Body Systems survey](../../sites/body-systems-survey/README.md) owns its report, optional 3D viewer, render recipes and teaching backup. After rebuilding the report and selecting the reviewed plates, run the exporter from the repository root.
 
 ```sh
-python3.12 sites/body-systems-survey/export_gallery.py
+uv run --with Pillow python sites/body-systems-survey/export_gallery.py
 ```
 
 The exporter validates the selected PNGs against the survey plans and receipts. It writes the display WebPs, collection index, [replay bindings](display/replay-bindings.json) and Site delivery entries. When a source PNG matches its approved identity, it preserves the verified WebP bytes. A missing or invalid approved WebP requires exact reconstruction or restoration. Each replay binding uses the system, plate kind and plate ID. It records the survey scene and view, receipt identity, ordered PNG hashes and original mesh inputs. The index hash also remains bound to the [reviewed stops](reviewed-stops.json).
@@ -19,7 +19,7 @@ The optional 3D actions for Left vesical and Female context use the [pelvic laye
 Check the replay bindings against local survey receipts with:
 
 ```sh
-python3.12 sites/body-systems-survey/export_gallery.py --check-replay-bindings
+uv run python sites/body-systems-survey/export_gallery.py --check-replay-bindings
 ```
 
 The Reproductive left-pickup stop uses the [shared ovary lesson](../ovary-tubal-context/README.md) for pelvic orientation, enlarged HRA-derived views and the source comparison. The display index preserves the original survey plates.

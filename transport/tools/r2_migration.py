@@ -14,8 +14,8 @@ from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
-from delivery_catalog import DELIVERY_INDEX, assets_by_path, current_paths
 from med_assets.artifacts import parse_pointer, source_path
+from med_assets.delivery_catalog import DELIVERY_INDEX, assets_by_path, current_paths
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_SELECTION = 32

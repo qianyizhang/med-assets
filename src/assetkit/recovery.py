@@ -11,6 +11,7 @@ from pydantic import Field, TypeAdapter, ValidationError
 
 from med_assets.artifacts import claim_identity, repo_file, source_path, unique_keys
 from med_assets.collection_members import COLLECTION_ID_PATTERN, collection_members
+from med_assets.delivery_catalog import DELIVERY_INDEX
 from med_assets.teaching_archive import teaching_archive_member
 
 from .blobs import BlobRef, verify
@@ -73,9 +74,6 @@ def _member(repo: Path, collection: str, name: str) -> dict[str, Any] | None:
 def _gallery(
     repo: Path, route: str, path: str, identity: tuple[str, int], *, require_alias: bool = True
 ) -> None:
-    # Gallery owns the public delivery index and imports the AssetKit registry.
-    from .gallery import DELIVERY_INDEX
-
     match = GALLERY_ROUTE.fullmatch(route)
     if match is None or match[2] in {".", ".."} or match[1] != identity[0]:
         raise AssetKitError(f"Malformed immutable Gallery recovery route for {path}")

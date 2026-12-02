@@ -9,12 +9,11 @@ import subprocess
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'transport/tools'))
-sys.path.insert(0, str(ROOT / 'src'))
 from assetkit.recovery import check_asset_recoveries
 from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_payload
 from med_assets.repo_hygiene import validate_repo_hygiene
+
+ROOT = Path(__file__).resolve().parents[1]
 
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
@@ -223,7 +222,7 @@ def main():
     if args.mode == 'retained':
         if not args.paths:
             parser.error('retained requires at least one repository path')
-        from retention import print_explanation
+        from assetkit.retention import print_explanation
         print_explanation(ROOT, args.paths)
         return
     if args.paths:

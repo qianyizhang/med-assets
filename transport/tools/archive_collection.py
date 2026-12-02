@@ -24,9 +24,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, build_opener
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-from delivery_catalog import DELIVERY_INDEX
 from r2_migration import tree_entries
-from restore_collection import ENDPOINT, NoRedirect, checksum_members, restore
+from restore_collection import ENDPOINT, NoRedirect, restore
 
 from med_assets.artifacts import (
     HEX64,
@@ -41,7 +40,9 @@ from med_assets.artifacts import (
     verify_payload,
 )
 from med_assets.collection_members import COLLECTION_ID_PATTERN, member_manifest_pin
+from med_assets.delivery_catalog import DELIVERY_INDEX
 from med_assets.governance import write_atomic
+from med_assets.teaching_archive import checksum_members
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES
 from med_assets.ultrasound.review_archives import REVIEW_ROLE, ReviewArchives, review_image_owner
 
@@ -76,7 +77,8 @@ RESEARCH_REFERENCES = tuple(RESEARCH / f"{name}.json" for name in (
     "renal-splenic", "thyroid",
 ))
 GREAT_VESSEL_SOURCES = RESEARCH / "great-vessels-sources.json"
-DELIVERY_DOCUMENTS = (DELIVERY_INDEX, DELIVERY_INDEX.with_name("local-delivery.json"))
+PUBLIC_DELIVERY = Path(DELIVERY_INDEX)
+DELIVERY_DOCUMENTS = (PUBLIC_DELIVERY, PUBLIC_DELIVERY.with_name("local-delivery.json"))
 RIGHTS_CONTROLS = (*DELIVERY_DOCUMENTS, ACQUIRED_REFERENCES, CARDIAC_REFERENCES,
                    CAROTID_REFERENCES, *RESEARCH_REFERENCES, GREAT_VESSEL_SOURCES, ORGANS_REVIEW)
 JSON_MEMBER = "members.json"
@@ -382,13 +384,9 @@ def collect_members(root: Path, revision: str, names: list[str], restrictions) -
 
 
 def retained_report(root: Path, names: list[str]):
-    # Reuse the exact implementation behind tools/verify.py retained.
-    sys.path.insert(0, str(ROOT / "tools"))
-    try:
-        from retention import explain
-        readers, gaps = explain(root, names)
-    finally:
-        sys.path.pop(0)
+    from assetkit.retention import explain
+
+    readers, gaps = explain(root, names)
     return {name: [list(row) for row in readers[name]] for name in names}, gaps
 
 

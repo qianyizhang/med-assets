@@ -13,5 +13,5 @@ The [original export](../metadata-cleanup-r01/stomach.glb) is the canonical inpu
 From the repository root, use the hydrated source and Python 3.12 and Pillow 13.0.0. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/stomach/recipes/teaching-economy-r02.json .artifacts/rebuild-stomach-teaching-economy-r02
+uv run --with Pillow==13.0.0 python tools/rebuild_asset.py models/stomach/recipes/teaching-economy-r02.json .artifacts/rebuild-stomach-teaching-economy-r02
 ```

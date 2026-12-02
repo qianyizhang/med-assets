@@ -1,10 +1,7 @@
 """Container boundaries shared by asset recipes; no geometry or anatomy claim."""
-from pathlib import Path
 import struct
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from med_assets.glb import buffer_view_bytes, decode, encode, pack_buffer_view
 from med_assets.glb import accessor_view, decode_single_buffer
 

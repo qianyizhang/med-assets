@@ -440,7 +440,7 @@ def render_scorecard(current):
         "The total counts distinct register IDs under the existing `families` key across collections. Coverage and target counts apply to selected export–task pairs. See the [counting rules](../../../docs/gallery/asset-library.md#review-coverage) for the scope of both counts.", "",
         "Use the [rubric](../../../docs/guides/asset-quality.md) for the anchors and the "
         "[exemption recheck](../teaching-exemption-recheck.md) for the current before/after decisions and owned follow-ups.", "",
-        "Run `python3.12 tools/teaching_review_coverage.py --audit --baseline a6f4b3c` for every identity, "
+        "Run `uv run python tools/teaching_review_coverage.py --audit --baseline a6f4b3c` for every identity, "
         "historical alternate, evidence gap and register change.", "",
     ]
     count_columns = ("At target", "Exemption", "Open", *STATES, "Export–task pairs")

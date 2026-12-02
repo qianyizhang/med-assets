@@ -15,5 +15,5 @@ Nevit Dilmen (nevitdilmen), Upper respiratory airways cast, NIH 3D 3DPX-002305. 
 From the repository root, use the hydrated source and Python 3.12. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/nose_sinuses/recipes/index-pack-r02.json .artifacts/rebuild-nose_sinuses-index-pack-r02
+uv run python tools/rebuild_asset.py models/nose_sinuses/recipes/index-pack-r02.json .artifacts/rebuild-nose_sinuses-index-pack-r02
 ```

@@ -164,7 +164,7 @@ matched the archive size and SHA-256. All 327 extracted files matched the
 From the repository root, restore to the original paths with the verified collection command. Omit `--from-zip` to download the pinned ZIP, or pass `--output DIRECTORY` to rehearse in an empty tree. Existing conflicting files stop restoration before any missing members are installed.
 
 ```sh
-python3.12 transport/tools/restore_collection.py teaching-media \
+uv run python transport/tools/restore_collection.py teaching-media \
   --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip
 ```
 

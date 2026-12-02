@@ -178,7 +178,7 @@ display binding to materialize a verified copy into that review's scratch tree.
 A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../body-systems-survey/README.md#restore-the-media). To restore only this study, from the repository root:
 
 ```sh
-python3.12 transport/tools/restore_collection.py teaching-media --subset dental-image26 \
+uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26 \
   --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip
 ```
 

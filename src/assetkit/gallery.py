@@ -11,6 +11,7 @@ from typing import Annotated, Any, Literal, TypedDict
 from pydantic import Field, model_validator
 
 from med_assets.artifacts import claim_identity, repo_file, source_path, unique_keys
+from med_assets.delivery_catalog import DELIVERY_INDEX
 from med_assets.governance import encode_ledger
 from med_assets.teaching import CurrentTeaching
 
@@ -21,7 +22,6 @@ from .package_records import PackagePaths, record_assets
 from .registry import AssetRegistry, BytePin, Export, ExportRef
 
 ADMISSION = "sites/anatomy-gallery/library-admission.json"
-DELIVERY_INDEX = "sites/anatomy-gallery/app/src/content/assets/delivery-index.json"
 CANDIDATE_READER = "sites/anatomy-gallery/app/src/content/gallery/library-compiler.js"
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 

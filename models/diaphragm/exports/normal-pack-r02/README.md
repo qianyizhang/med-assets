@@ -15,5 +15,5 @@ Z-Anatomy, Kousaku Okubo, Gauthier Kervyn and Marcin Zielinski. BodyParts3D / Th
 From the repository root, use the hydrated source and Python 3.12. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/diaphragm/recipes/normal-pack-r02.json .artifacts/rebuild-diaphragm-normal-pack-r02
+uv run python tools/rebuild_asset.py models/diaphragm/recipes/normal-pack-r02.json .artifacts/rebuild-diaphragm-normal-pack-r02
 ```

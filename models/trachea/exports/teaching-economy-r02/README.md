@@ -13,5 +13,5 @@ The [original export](../open-airway-r06/trachea-open.glb) is the canonical inpu
 From the repository root, use the hydrated source and Python 3.12. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/trachea/recipes/teaching-economy-r02.json .artifacts/rebuild-trachea-teaching-economy-r02
+uv run python tools/rebuild_asset.py models/trachea/recipes/teaching-economy-r02.json .artifacts/rebuild-trachea-teaching-economy-r02
 ```

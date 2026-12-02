@@ -32,7 +32,7 @@ Start at the repository root. The maintained GLBs are under the `path` entries i
 3. Rebuild the s1233 texture repack using the lung package's recipe. [Texture results](lung-textures.json) include the encoded size and exact decoded identity for each texture. [Render results](lung-render.json) pin the edition used for the clean-import image pair.
 
    ```sh
-   python3.12 tools/rebuild_asset.py models/lung_left/recipes/teaching-economy-r01.json .artifacts/taq-015-lung-replay
+   uv run --with Pillow==13.0.0 python tools/rebuild_asset.py models/lung_left/recipes/teaching-economy-r01.json .artifacts/taq-015-lung-replay
    blender --background --factory-startup --disable-autoexec --threads 6 --python-exit-code 1 \
      --python reviews/teaching-assessments/target-economy/sweep.py -- \
      --out .artifacts/taq-015-lung-render --only lung_left --repacked-lung .artifacts/taq-015-lung-replay

@@ -8,8 +8,6 @@ import re
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 from med_assets.artifacts import declared_identity, unique_keys
 from med_assets.derivatives import AssessmentIdentities
 from med_assets.teaching import (
@@ -17,6 +15,8 @@ from med_assets.teaching import (
     retained_assessment_files, selections as current_selections, table,
 )
 from teaching_assessments import campaign_rows, register_rows
+
+ROOT = Path(__file__).resolve().parents[1]
 
 GALLERY = "sites/anatomy-gallery/app/src/content/gallery/"
 PILOT = "reviews/teaching-assessments/2026-11-21-library-pilot/assessments.json"

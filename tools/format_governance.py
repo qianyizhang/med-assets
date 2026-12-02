@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 
 from med_assets.artifacts import repo_file, unique_keys
+from med_assets.delivery_catalog import DELIVERY_INDEX
 from med_assets.governance import encode_ledger, write_atomic
 from med_assets.teaching import ASSESSMENTS, check_promotion_journal, locked_store
 
-from assetkit.gallery import ADMISSION, DELIVERY_INDEX
+from assetkit.gallery import ADMISSION
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGERS = {DELIVERY_INDEX: "assets", ASSESSMENTS: "assessments", ADMISSION: "paths"}

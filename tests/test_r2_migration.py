@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'transport/tools'))
-from delivery_catalog import DELIVERY_INDEX, assets_by_path
+from med_assets.delivery_catalog import DELIVERY_INDEX, assets_by_path
 import fetch_asset
 import r2_migration as migration
 

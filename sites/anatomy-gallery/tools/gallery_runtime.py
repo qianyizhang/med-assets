@@ -14,15 +14,15 @@ from itertools import chain
 from urllib.parse import quote
 from urllib.request import urlopen
 
-SITE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SITE.parents[1] / 'src'))
-sys.path.insert(0, str(SITE.parents[1] / 'transport/tools'))
-from delivery_catalog import assets_by_path
 from med_assets.artifacts import (
     POINTER_PREFIX, claim_identity, install_verified, parse_pointer, repo_file, unique_keys, verify_bytes,
 )
+from med_assets.delivery_catalog import assets_by_path
 from med_assets.derivatives import AssessmentIdentities, display_derivatives, tracked_display_identity
 from med_assets.teaching import CurrentTeaching, check_promotion_journal, locked_store, validate_teaching_axes
+from med_assets.teaching_archive import checksum_members
+
+SITE = Path(__file__).resolve().parents[1]
 
 DEFAULT_VENDOR = SITE / '.local/recovery/viewer-inputs'
 DISPLAY_ENCODERS = {'11.3.0': '1.5.0', '12.2.0': '1.6.0'}
@@ -75,7 +75,7 @@ def prepare_display_images(repo, by_path, *, offline=True):
             continue
         uv_flags = ['--offline'] if offline else []
         result = subprocess.run(
-            ['uv', 'run', *uv_flags, '--no-project', '--python', '3.12',
+            ['uv', 'run', *uv_flags, '--project', str(SITE.parents[1]), '--no-sync',
              '--with', f'Pillow=={pillow}', 'python', '-I', str(Path(__file__).resolve()),
              '--encode-displays', pillow],
             input=json.dumps(pending), text=True,
@@ -545,7 +545,6 @@ def prepare_image26_films(repo, teaching):
     results = 'experiments/dental-image26/results/'
     paths = [results + 'dental-condition-to-treatment.mp4']
     paths.extend(results + 'films/' + story['id'] + '.mp4' for story in stories)
-    from transport.tools.restore_collection import checksum_members
     collection = json.loads((repo / 'transport/collection-archives.json').read_text())['teaching-media']
     members = checksum_members(repo, collection)
     (teaching / 'image26-media.json').write_text(json.dumps([

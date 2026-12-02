@@ -4,15 +4,11 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO
 import json
-import sys
 import xml.etree.ElementTree as ET
 
 from gallery_plan import GALLERY, REPO, SOURCE, WORKSHOP_ASSEMBLIES, WORKSHOP_CONFIG, core_scenes, study_records
-from report import presentation, workshop_presentation
-
-if __name__ == "__main__":
-    sys.path.insert(0, str(SOURCE.parents[1] / "src"))
 from med_assets.governance import encode_ledger, write_atomic
+from report import presentation, workshop_presentation
 
 DISPLAY = REPO / "lessons/body-systems/display"
 DISPLAY_INDEX = DISPLAY / "index.json"

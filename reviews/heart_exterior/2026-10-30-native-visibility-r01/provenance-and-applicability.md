@@ -40,7 +40,7 @@ source upload, Site deployment or clinical claim.
 The canonical URL is recorded in
 [`source-provenance.json`](../../runtime/2026-10-23-software-ci-heart-lymph/source-provenance.json).
 It has **no identified tracked repository path**. `assets/heart.glb` in
-`tests/runtime/glb-runtime-fixture.json` is the runtime harness's transient download
+`tests/runtime/glb-runtime-fixture.json` in the archived harness records a transient download
 destination, not a retained repository asset.
 
 The exact fitted bytes were absent from the available checkout/history and local
@@ -58,11 +58,22 @@ independently decodes the actual repository-source animation and compares it wit
 the retained exact-canonical fixture. All 228 track names/node indices, 247 mesh
 and 251 primitive counts, and 912 scalar weights at 0, 0.2, 0.4 and 0.8 seconds
 agree, with zero numerical error. The source has 248 nodes; the canonical receipt
-records 249. See [the exact result](checks/canonical-fixture-compatibility.json).
+records 249. See [the recorded result](checks/canonical-fixture-compatibility.json).
+The harness was retired from the current checkout. Replay its source and fixtures
+from the last revision before retirement, using the hydrated GLB in the current checkout.
 
 ```sh
-python3 heart/exterior-presentation-r01/recipes/compare_canonical_fixture.py --source-repo . --output /tmp/heart-canonical-samples-new.json
+scratch=$(mktemp -d)
+git archive 584542cff0c4233b81031587bdd36ea1bd059d14 -- \
+  heart/exterior-presentation-r01/recipes \
+  tests/runtime/glb_runtime_fixture.py tests/runtime/glb-runtime-fixture.json \
+  tests/runtime/fixtures/source-expected-morph-fixture.json | tar -x -C "$scratch"
+uv run python "$scratch/heart/exterior-presentation-r01/recipes/compare_canonical_fixture.py" \
+  --source-repo "$PWD" --output "$scratch/comparison.json"
 ```
+
+The replay records the fixture's location at that revision. Its SHA-256 and
+comparison results match the recorded result.
 
 This is recorded-sample compatibility, not proof of canonical mesh data, fitting
 transforms, all intermediate samples, clean reimport or replacement applicability.

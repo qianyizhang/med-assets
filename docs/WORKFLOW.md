@@ -114,7 +114,7 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 ## Verification
 
-**Runtime** · `uv` with Python 3.12 (pinned in `.python-version` and `pyproject.toml`), Git and Node.js 24. Run `uv sync` and `uv run pre-commit install` in a fresh checkout; invoke repository commands through `uv run` (without Python `-O`) instead of adding `sys.path.insert` shims.
+**Runtime** · Use `uv` with Python 3.12 (pinned in `.python-version` and `pyproject.toml`), Git and Node.js 24. Run `uv sync` and `uv run pre-commit install` in a fresh checkout. Invoke maintained Python commands through `uv run` to import the installed `med_assets` and `assetkit` packages. Run verification with assertions enabled. Use the owning replay instructions for Blender and frozen reconstructions.
 
 | When | Gate | Acceptance |
 | --- | --- | --- |

@@ -16,8 +16,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path, PurePosixPath
 
-from delivery_catalog import DELIVERY_INDEX, current_paths
 from med_assets.artifacts import install_verified_bytes, parse_pointer, source_path
+from med_assets.delivery_catalog import DELIVERY_INDEX, current_paths
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_ORIGIN = 'https://med-assets-model-survey.landy123007.chatgpt.site'
