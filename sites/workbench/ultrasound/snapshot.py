@@ -12,8 +12,8 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from med_assets.artifacts import repo_file
 from med_assets.ultrasound import AXES
 from med_assets.ultrasound.player import PLAYER_PREFIX
-from survey_chapter_assets import WAVES, fully_pinned_worked_chapters, scene_path
-from worked_slicer.schema import ACCURACY_FILES
+from assetkit.ultrasound.chapter_survey import WAVES, fully_pinned_worked_chapters, scene_path
+from assetkit.ultrasound.schema import ACCURACY_FILES
 
 from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry

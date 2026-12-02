@@ -81,10 +81,22 @@ class VerificationTests(unittest.TestCase):
         for name, field in LEDGERS.items():
             entries = {} if field == 'paths' else []
             self.track(name, encode_ledger({'schemaVersion': 1, field: entries}, field).encode())
-        self.track('experiments/ultrasound-sweep/survey_chapter_assets.py',
-                   b"import sys\nassert sys.argv[1:] == ['gate-metadata']\n")
+        run = subprocess.run
+
+        def run_fixture(command, **kwargs):
+            if command[:2] == [sys.executable, '-m']:
+                self.assertEqual(command, [
+                    sys.executable, '-m', 'assetkit.ultrasound.chapter_survey',
+                    '--repo', str(self.root), 'gate-metadata',
+                ])
+                self.assertEqual(kwargs['cwd'], self.root)
+                self.assertTrue(kwargs['check'])
+                return subprocess.CompletedProcess(command, 0)
+            return run(command, **kwargs)
+
         with (patch.object(verify, 'check_teaching'), patch.object(verify, 'check_recipe_dependencies'),
-              patch.object(verify, 'run_gallery_suites')):
+              patch.object(verify, 'run_gallery_suites'),
+              patch.object(verify.subprocess, 'run', side_effect=run_fixture)):
             self.assert_retirement('tests/test_retired.py',
                                    b'import unittest\nclass Retired(unittest.TestCase):\n def test_pass(self): pass\n',
                                    lambda: verify.offline(self.root))

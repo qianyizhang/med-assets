@@ -9,16 +9,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from med_assets.artifacts import repo_file, unique_keys, verify_bytes, verify_payload
-from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog
+from med_assets.artifacts import repo_file, verify_bytes, verify_payload
+from med_assets.ultrasound import GALLERY_MEDIA_LICENSES
 from med_assets.ultrasound.player import PLAYER_PREFIX, read_player_declaration
-from ultrasound_library import worked_library
 
-from assetkit.delivery import ultrasound_sweep_consumers
-from assetkit.package_records import record_assets
-from assetkit.registry import AssetRegistry, ExportRef
+from assetkit.registry import AssetRegistry
+from assetkit.ultrasound.receipts import STUDY, discovery_inputs as inputs, identity, read
+from assetkit.ultrasound.gallery import worked_geometry_readers
 
-STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = 'gallery-discovery'
 DISCOVERY_COLLECTIONS = tuple(f'ultrasound-gallery-discovery-{part:02d}' for part in range(1, 6))
 PLAYER = ('index.html', 'study.css', 'study.js', 'study-picker.js', 'scene.js', 'probe-steering.js')
@@ -35,17 +33,8 @@ NOTICES = (
 )
 
 
-def read(path):
-    return json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
-
-
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n').encode()
-
-
-def identity(path):
-    raw = path.read_bytes()
-    return {'sha256': sha256(raw).hexdigest(), 'bytes': len(raw)}
 
 
 def verified_playback_pack(package, name, claim, collections):
@@ -57,12 +46,6 @@ def verified_playback_pack(package, name, claim, collections):
         )
         raise ValueError(f'Missing Gallery playback pack {name}. Run from the repository root:\n{commands}')
     return verify_payload(path, dict(path=name, **claim))
-
-
-def inputs(study):
-    paths = [*study.glob('*-track*.json'), study / 'pregnancy-stages.json',
-             *study.glob('research/*.json'), study / 'carotid-survey/sources.json']
-    return {p.relative_to(study).as_posix(): identity(p)['sha256'] for p in sorted(paths)}
 
 
 def member(archive, name, data):
@@ -201,74 +184,6 @@ def freeze_into(repo, assembled, destination):
         catalog=identity(destination / 'catalog.json')), indent=2) + '\n')
 
 
-def native_library_entry(repo, asset, revision, export):
-    path = repo_file(repo, asset.source_manifest)
-    _, declarations = record_assets(read(path), path)
-    owner, = (row for row in declarations if row['assetId'] == asset.id)
-    rev = next(row for row in owner['revisions'] if row['revisionId'] == revision)
-    sources = [row for row in owner['sources'] if row['sourceId'] in rev['sourceIds']]
-    return dict(asset=asset.id, title=asset.title, revision=revision, port=export.id, path=export.path,
-                sha256=export.sha256, bytes=export.bytes, sources=sources, status=rev['status'])
-
-
-def discovery_metadata(repo, registry, admission):
-    study = repo / STUDY
-    package = study / PACKAGE
-    receipt = read(package / 'receipt.json')
-    verify_bytes((package / 'catalog.json').read_bytes(), dict(path='catalog.json', **receipt['catalog']))
-    catalog = read(package / 'catalog.json')
-    if inputs(study) != receipt['inputs']:
-        raise ValueError('Sweep or reference declarations changed. Refresh the Gallery discovery package.')
-    consumers = {c.id.rsplit(':', 1)[-1]: c for c in ultrasound_sweep_consumers(repo, registry)}
-    tours, refs = catalog['tours'], catalog['references']
-    if set(consumers) != set(receipt['packs']) or len(tours) != len(consumers) or {t['id'] for t in tours} != set(consumers):
-        raise ValueError('Gallery sweep coverage differs from the native catalog.')
-    assets, links = {}, []
-    for tour in tours:
-        slug = tour['id']
-        pins = {pin.requirement_id.removeprefix('part:'): (pin.asset_id, pin.revision_id, pin.export_id)
-                for pin in consumers[slug].pins}
-        if pins != {k: (v['asset'], v['revision'], v['export']) for k, v in tour['sceneAssets'].items()}:
-            raise ValueError(f'Stale native sweep bindings: {slug}')
-        uses = []
-        for slot, (aid, rid, eid) in pins.items():
-            asset, _, export = registry.resolve_export(aid, rid, eid)
-            if export.sha256 != tour['meshSha256'][slot]:
-                raise ValueError(f'Assembled slot differs from its exact export: {slug}/{slot}')
-            key = f'{aid}@{rid}:{eid}'
-            uses.append(key)
-            if key in assets:
-                continue
-            assets[key] = native_library_entry(repo, asset, rid, export)
-        stops = [dict(id=f'frame-{k["frame"]}', frame=k['frame'], label=k['label'], reference=k['referenceId'])
-                 for k in tour['keyframes']]
-        group = tour.get('bodyRegion', 'Abdomen')
-        if tour.get('pregnancyStage'):
-            group += ' · ' + tour['pregnancyStage']['age']
-        links.append(dict(id=slug, title=tour['title'], group=group, stops=stops, exports=uses,
-                          note=tour['sourceNote'], landmarks=tour['landmarks']))
-    native = [(path, row, ExportRef.model_validate(row['ref'])) for path, row in admission.items() if row.get('ref')]
-    families = {ref.asset: row['readers'][0]['family'] for _, row, ref in native}
-    aliases = {ref.key: path for path, _, ref in native}
-    active = {digest for tour in tours for digest in tour['meshSha256'].values()}
-    already_archived = catalog.get('retainedGeometry', {})
-    worked_readers = worked_geometry_readers(repo)
-    # Prior Library revisions stay discoverable while an exact Worked alias retains them.
-    for path, row, ref in native:
-        digest = row['sha256']
-        if digest in active or digest in already_archived or digest not in worked_readers:
-            continue
-        asset, _, export = registry.resolve_export(ref.asset, ref.revision, ref.export)
-        if export.format != 'mesh' or (export.sha256, export.bytes) != (digest, worked_readers[digest]):
-            raise ValueError(f'Retained native Library revision differs from its Worked reader: {path}')
-        assets[ref.key] = native_library_entry(repo, asset, ref.revision, export) | {'group': 'Ultrasound'}
-    declarations = read(repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json')
-    worked = worked_library(repo, registry, study, declarations['workedAnatomy'])
-    for key, entry in (*assets.items(), *worked.items()):
-        entry['path'] = aliases.get(key, entry['path'])
-    return dict(tours=links, assets=assets, workedAssets=worked, references=refs, heldTours=catalog['heldTours'], families=families)
-
-
 def previous_geometry_owner(package, tours, packs, digest, size):
     """Locate the one verified prior sweep pack that supplied a former active slot."""
     name = f'geometry/{digest}.mesh'
@@ -294,16 +209,6 @@ def native_geometry_bytes(repo, export):
         repo_file(repo, export.path).read_bytes(),
         dict(path=export.path, sha256=export.sha256, bytes=export.bytes),
     )
-
-
-def worked_geometry_readers(repo):
-    package = repo / STUDY / 'gallery-worked'
-    if not (package / 'catalog.json').exists() and not (package / 'receipt.json').exists():
-        return {}
-    return {
-        digest: item['bytes'] for digest, item in load_catalog(package)['objects'].items()
-        if item.get('standalone') == f'geometry/{digest}.mesh' and item.get('paths')
-    }
 
 
 def retained_worked_geometry(repo, catalog, packs, current_digests, *, native=(), refreshing=False):

@@ -1,8 +1,8 @@
 # Promote shared runtime code into maintained modules
 
-**Python verification implemented.** Gallery assembly and Workbench release preflight share the [Worked file verifier](../../src/med_assets/ultrasound/catalog.py) and [standalone player checks](../../src/med_assets/ultrasound/player.py). These verify file paths and byte pins, parse player declarations and check standalone directory aliases against their index claims. Gallery assembles the player, and Workbench verifies its inputs and builds its inventory.
+**Python verification and orchestration implemented.** Gallery assembly and Workbench release preflight share the [Worked file verifier](../../src/med_assets/ultrasound/catalog.py) and [standalone player checks](../../src/med_assets/ultrasound/player.py). The [AssetKit ultrasound package](../../src/assetkit/ultrasound/) owns repository-side inventory, metadata, and Worked scope checks. Hosts supply the repository or declared input paths. Frozen acquisition generators and their hash-pinned dependencies retain their original locations.
 
-The remaining proposal gives the ultrasound engine a maintained Python home in the existing `med_assets.ultrasound` namespace and the shared browser player a home in `packages/ultrasound-runtime/`. Keep authored visits with the lesson and host-specific composition with each site. This gives a physics change, a new teaching visit and a Workbench change distinct owners.
+Move the shared browser player to `packages/ultrasound-runtime/` and keep authored visits with the lesson. Gallery owns release composition and Workbench owns its local display and staging.
 
 Develop this independently of package relocation. Verify installed imports and delivered playback before retiring each old entry point. Keep historical receipts pinned to their producer revisions. Reseal the current Worked receipt following the established [compaction precedent](../../records/campaigns/repository-compaction.md). Preserve the Body Systems teaching-media restore when folding its maintained exporter into the lesson and shared library.
 

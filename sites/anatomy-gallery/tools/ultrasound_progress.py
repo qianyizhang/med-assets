@@ -17,8 +17,8 @@ from med_assets.ultrasound import (
 from assetkit.delivery import DeliveryGraph
 from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.gallery import REVIEW_ROOT
 
-REVIEW_ROOT = 'experiments/ultrasound-sweep/development/asset-reviews'
 AUDIT = 'records/campaigns/ultrasound-refinement/wave-0/audit-summary.json'
 WORKED_PACKAGE = 'experiments/ultrasound-sweep/gallery-worked'
 MIN_QUALIFIED_SCORE = 3

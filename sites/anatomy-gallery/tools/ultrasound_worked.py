@@ -3,7 +3,6 @@
 import argparse
 import mimetypes
 import os
-import re
 from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
@@ -24,18 +23,20 @@ from ultrasound_discovery import (
 )
 
 from assetkit.registry import AssetRegistry
+from assetkit.ultrasound.receipts import (
+    CLOSEOUT as CLOSEOUT,
+    FREEZER_SOURCES as FREEZER_SOURCES,
+    STUDY,
+    WAVE_5B_RECEIPT as WAVE_5B_RECEIPT,
+    WORKED_PACKAGE as PACKAGE,
+    relative_path,
+    wave_5b_replay_receipt as wave_5b_replay_receipt,
+    worked_inputs as inputs,
+)
 
-STUDY = 'experiments/ultrasound-sweep'
-PACKAGE = f'{STUDY}/gallery-worked'
 ARCHIVES = ('exams.zip', 'aaa-acquisitions.zip')
 STANDALONE_ARCHIVE = 'standalone-additions.zip'
 WORKED_COLLECTION = 'ultrasound-gallery-worked'
-CLOSEOUT = 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json'
-WAVE_5B_RECEIPT = '1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1'
-FREEZER_SOURCES = (
-    'sites/anatomy-gallery/tools/ultrasound_worked.py',
-    f'{STUDY}/worked_slicer/canonical.py',
-)
 EXCLUDED = {'development', 'exams'}
 MEDIA_TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -43,82 +44,6 @@ MEDIA_TYPES = {
     '.mesh': 'application/octet-stream', '.raw': 'application/octet-stream',
     '.txt': 'text/plain; charset=utf-8',
 }
-
-
-def installed_wave_5b_receipt(package):
-    receipt = package / 'receipt.json'
-    if receipt.is_file() and identity(receipt)['sha256'] == WAVE_5B_RECEIPT:
-        return read(receipt)
-    return None
-
-
-def wave_5b_replay_receipt(repo, package, *, required=False):
-    """Validate the exact legacy receipt against the recorded source checkout."""
-    historical = installed_wave_5b_receipt(package)
-    if historical is None:
-        if required:
-            raise ValueError('Legacy replay requires the exact Wave 5B package.')
-    elif inputs(repo, package=package) != historical['inputs']:
-        raise ValueError('Replay the exact Wave 5B receipt from its recorded source checkout.')
-    return historical
-
-
-def inputs(repo, *, decision=None, package=None):
-    study = repo / STUDY
-    sources = [
-        repo / 'src/med_assets/collection_members.py',
-        repo / 'src/med_assets/ultrasound/__init__.py',
-        repo / 'src/med_assets/ultrasound/publication.py',
-        repo / 'src/med_assets/ultrasound/review.py',
-        repo / 'src/med_assets/ultrasound/review_archives.py',
-        repo / 'sites/anatomy-gallery/tools/ultrasound_worked.py',
-        *(study / name for name in (
-            'assemble_tours.py', 'case_library.py', 'exam_sweep.py', 'exam_tours.py',
-            'aaa_tours.py', 'aaa_delivery.py', 'survey_exemplars.py', 'pathology_companions.py',
-            'asset_qualification.py', 'thyroid_tour.py', 'tour_timeline.py',
-            'index.html', 'study.js', 'scene.js', 'case-scene.js', 'study.css',
-            'cases/cases.css', 'cardiac/reference/sources.json',
-            'cases/acquired/references.json', 'gallery-discovery/receipt.json',
-        )),
-        *study.glob('cases/*/cases.json'), *study.glob('cases/*/consumer.json'),
-        *study.glob('cases/*/playable*.js'), *study.glob('composed-tour/*.*'),
-        *study.glob('pathology/*.*'), *study.glob('tours/case-sweep.*'),
-        *study.glob('tours/aaa/*.*'), *study.glob('cardiac/heart-*.js'),
-        *study.glob('cardiac/measure/*.js'),
-    ]
-    if (repo / CLOSEOUT).is_file():
-        slicer = study / 'worked_slicer'
-        sources.extend((
-            repo / CLOSEOUT, slicer / 'canonical.py', slicer / 'schema.py',
-            slicer / 'overlay.py', slicer / 'slicer-registered.js',
-            slicer / 'case-sweep-slicer.js', slicer / 'case-sweep-slicer.css',
-            slicer / 'worked-slicer-report.js', study / 'mesh-slicer.js', study / 'mesh-bmode.js',
-            *slicer.glob('visits/*/visit.json'), *slicer.glob('visits/*/acquisition.js'),
-        ))
-    package = package if package is not None else repo / PACKAGE
-    installed = package / 'receipt.json'
-    if decision is None and installed.is_file():
-        decision = read(installed).get('closeoutDecision')
-    if decision is not None:
-        decision_source = repo_file(repo, relative_path(decision))
-        sources.append(decision_source)
-        sources.extend(repo_file(repo, relative_path(path)) for path in read(decision_source)['recipeInputs'])
-    pins = {p.relative_to(repo).as_posix(): identity(p)['sha256'] for p in sorted(set(sources)) if p.is_file()
-            and not p.name.startswith('verify-')}
-    historical = installed_wave_5b_receipt(package) if decision is None else None
-    if historical is not None:
-        # These producer scripts describe the historical seal. Its exact receipt pins
-        # their old bytes. Playback sources still have to match the current checkout.
-        pins.update({path: historical['inputs'][path] for path in FREEZER_SOURCES})
-    return pins
-
-
-def relative_path(value):
-    path = PurePosixPath(value)
-    if (path.as_posix() != value or path.is_absolute() or '..' in path.parts
-            or not re.fullmatch(r'[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*', value)):
-        raise ValueError(f'Invalid worked-exam path: {value!r}')
-    return value
 
 
 def media_type(name):

@@ -1,6 +1,7 @@
 """Check Workbench publication and rollback retention with a disposable player."""
 
 import json
+import subprocess
 import sys
 import unittest
 from contextlib import nullcontext
@@ -14,8 +15,7 @@ from unittest.mock import patch
 from assetkit.registry import AssetRegistry
 
 REPO = Path(__file__).resolve().parents[1]
-STUDY = REPO / "experiments/ultrasound-sweep"
-with patch.object(sys, "path", [str(REPO), str(STUDY), *sys.path]):
+with patch.object(sys, "path", [str(REPO), *sys.path]):
     from sites.workbench import build
     from sites.workbench.ultrasound.snapshot import SnapshotRelease, _governed_exports, project_snapshot
 
@@ -239,6 +239,14 @@ class WorkbenchBuildTests(unittest.TestCase):
             self.refresh(fail=True)
         self.assertEqual(sorted(self.output.iterdir()), before)
         self.assertEqual(self.current.resolve().parent.parent, self.previous)
+
+    def test_missing_and_invalid_gallery_releases_leave_current_available(self):
+        before = set(self.output.iterdir())
+        for release in (self.release.with_name("missing"), self.release):
+            with self.subTest(release=release), self.assertRaises(subprocess.CalledProcessError):
+                build.refresh(release, "0" * 64, self.output)
+            self.assertEqual(self.current.resolve().parent.parent, self.previous)
+            self.assertEqual(set(self.output.iterdir()), before)
 
     def test_snapshot_failure_preserves_current_and_verified_cache(self):
         self.refresh()

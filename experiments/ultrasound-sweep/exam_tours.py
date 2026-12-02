@@ -2,20 +2,13 @@
 import json
 from html import escape
 import shutil
-import subprocess
 from urllib.parse import urlencode
 
 from aaa_tours import write_aaa_tours
 from exam_sweep import sweep_page
 from survey_exemplars import companion_html
 from tour_timeline import timeline_controls
-
-
-def evidence_index(root, groups, families):
-    visits = [{'owner': families[family][1], 'record': record} for family, records in groups.items() for record in records]
-    result = subprocess.run(['node', str(root.parent / 'tours/case-evidence.mjs')], input=json.dumps(visits),
-                            capture_output=True, text=True, check=True)
-    return json.loads(result.stdout)
+from assetkit.ultrasound.cases import evidence_index as evidence_index
 
 
 def tour_path(record):

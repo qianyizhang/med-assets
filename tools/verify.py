@@ -184,7 +184,7 @@ def offline(root):
     validate_repo_hygiene(root, git, entries, pointers)
     check_asset_recoveries(root)
     subprocess.run([sys.executable, 'tools/format_governance.py'], cwd=root, check=True)
-    command = [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata']
+    command = [sys.executable, '-m', 'assetkit.ultrasound.chapter_survey', '--repo', str(root), 'gate-metadata']
     metadata = 'Wave 5A metadata'
     if (root / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').is_file():
         command.append('--canonical-worked')

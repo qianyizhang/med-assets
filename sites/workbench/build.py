@@ -15,7 +15,7 @@ from med_assets.artifacts import verify_bytes
 from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound import RUBRIC_PATH
 from med_assets.ultrasound.player import read_player_declaration
-from survey_chapter_assets import (
+from assetkit.ultrasound.chapter_survey import (
     apply_release_dispositions,
     check_release_files,
     inventory,
@@ -25,6 +25,11 @@ from survey_chapter_assets import (
 
 from assetkit.sweep_loads import SweepLoadBudgets
 from assetkit.ultrasound import read_gallery_references
+from assetkit.ultrasound.cases import FAMILIES, evidence_index, load_cases
+from assetkit.ultrasound.development import write_asset_inventory
+from assetkit.ultrasound.donors import write_gallery_donors
+from assetkit.ultrasound.exemplars import configure_exemplars
+from assetkit.ultrasound.references import reference_sources
 from sites.workbench.checkpoint import (
     WAVE_LOCK,
     changed_build_inputs,
@@ -49,10 +54,9 @@ class InvalidPortablePlayer(ValueError):
 
 
 def local_references(player):
-    from assemble_tours import reference_sources
-
     # Development has local rights-cleared comparisons which public playback omits.
     refs, files, _ = reference_sources(
+        STUDY / "research",
         [
             "thyroid.json",
             "carotid.json",
@@ -103,7 +107,7 @@ def capture_motion(player, previous, digest, url):
     old = previous / "development/clips"
     receipt = old / "receipt.json"
     recipe = sha256((ULTRASOUND / "capture_motion.mjs").read_bytes()).hexdigest()
-    ids = [tour["id"] for tour in standalone_sweeps(player)]
+    ids = [tour["id"] for tour in standalone_sweeps(REPO, player)]
     names = [f"{key}.{ext}" for key in ids for ext in ("mp4", "webp")]
     if receipt.is_file():
         record = json.loads(receipt.read_text())
@@ -149,12 +153,6 @@ def annotate_gallery_donor_refs(player):
 
 
 def assemble(player, release, release_identity):
-    from asset_qualification import write_asset_inventory
-    from case_library import FAMILIES, ROOT, load_cases
-    from exam_tours import evidence_index
-    from gallery_reference_sources import write_gallery_donors
-    from survey_exemplars import configure
-
     checkpoint = committed_checkpoint(REPO)
     raw_lock = (REPO / WAVE_LOCK).read_bytes()
     if sha256(raw_lock).hexdigest() != checkpoint["sha256"]:
@@ -164,10 +162,11 @@ def assemble(player, release, release_identity):
     canonical_worked = (worked / "composed-tour/worked-slicer-tour.js").is_file()
     budgets = SweepLoadBudgets.read(REPO, required=True)
     registry, catalog, pinned, gate = metadata_gate(
-        lock, None, hydrated=True, load_budgets=budgets, canonical_worked=canonical_worked,
+        REPO, lock, None, hydrated=True, load_budgets=budgets, canonical_worked=canonical_worked,
     )
     try:
         check_release_files(
+            REPO,
             player,
             release / "manifest.json",
             release_identity,
@@ -177,11 +176,12 @@ def assemble(player, release, release_identity):
         )
     except (OSError, ValueError) as error:
         raise InvalidPortablePlayer(str(error)) from error
-    tours = standalone_sweeps(player)
+    tours = standalone_sweeps(REPO, player)
     worked_tours = read_player_declaration(worked / "abdomen-tours.js", "abdomenTours")
-    grouped = load_cases(ROOT)
-    evidence = evidence_index(ROOT, grouped, FAMILIES)
-    configure(worked, worked_tours, evidence)
+    cases = STUDY / "cases"
+    grouped = load_cases(cases)
+    evidence = evidence_index(cases, grouped, FAMILIES)
+    configure_exemplars(REPO, worked, worked_tours, evidence)
     shutil.copytree(ULTRASOUND / "frontend", player / "development")
     shutil.copytree(
         STUDY / "development/illustrations",
@@ -189,20 +189,20 @@ def assemble(player, release, release_identity):
         ignore=shutil.ignore_patterns("*.md"),
     )
     local_references(player)
-    write_gallery_donors(player)
+    write_gallery_donors(REPO, player)
     asset_inputs = annotate_gallery_donor_refs(player)
     revision = subprocess.check_output(
         ["git", "rev-parse", "--short", "HEAD"], cwd=REPO, text=True
     ).strip()
-    write_asset_inventory(worked, grouped, FAMILIES, evidence, worked_tours)
+    write_asset_inventory(REPO, worked, grouped, FAMILIES, evidence, worked_tours)
     generated = worked / "development"
     target = player / "development"
     for name in ("asset-reviews", "asset-rubric.md"):
         (generated / name).rename(target / name)
     draft = json.loads((generated / "asset-inventory.json").read_text())
     shutil.rmtree(generated)
-    rows, _ = inventory(player, registry=registry)
-    apply_release_dispositions(rows, pinned, lock, gate)
+    rows, _ = inventory(REPO, player, registry=registry)
+    apply_release_dispositions(REPO, rows, pinned, lock, gate)
     routes = json.loads((release / "manifest.json").read_text())["routes"]
     manifest, snapshot_inputs = project_snapshot(
         REPO,

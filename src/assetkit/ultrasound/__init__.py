@@ -11,11 +11,11 @@ from pydantic import Field, model_validator
 
 from med_assets.artifacts import repo_file, unique_keys
 
-from .blobs import HEX64, safe_path
-from .errors import AssetKitError
-from .models import AssetModel
-from .package_records import record_assets
-from .registry import Asset, Export, ExportRef, RecordExportRef, VoxelGrid
+from ..blobs import HEX64, safe_path
+from ..errors import AssetKitError
+from ..models import AssetModel
+from ..package_records import record_assets
+from ..registry import Asset, Export, ExportRef, RecordExportRef, VoxelGrid
 
 EXTERIOR_ATLAS_CONFIG = "experiments/ultrasound-sweep/exterior-atlas.json"
 GALLERY_REFERENCE_CONFIG = "experiments/ultrasound-sweep/gallery-reference-assets.json"

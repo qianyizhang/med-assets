@@ -3,12 +3,11 @@ set -eu
 
 site=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 repo=$(CDPATH='' cd -- "$site/../.." && pwd)
-study="$repo/experiments/ultrasound-sweep"
 command=${1:-}
 if [ "$#" -gt 0 ]; then shift; fi
 case "$command" in
     build|serve)
-        export PYTHONPATH="$repo:$study${PYTHONPATH:+:$PYTHONPATH}"
+        export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
         exec "${WORKBENCH_PYTHON:-python3.12}" -m "sites.workbench.$command" "$@"
         ;;
     check)

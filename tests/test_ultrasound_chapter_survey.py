@@ -1,8 +1,8 @@
 """Regression checks for the Wave 5 chapter inventory."""
 
 import csv
-import importlib.util
 import json
+import sys
 import unittest
 from copy import deepcopy
 from hashlib import sha256
@@ -14,18 +14,16 @@ from unittest.mock import patch
 
 from assetkit.delivery import Consumer, Pin, Requirement
 from assetkit.registry import Asset, CoordinateFrame, Export, Revision
+from assetkit.ultrasound import chapter_survey as survey
 
-STUDY = Path(__file__).resolve().parents[1] / "experiments/ultrasound-sweep"
-spec = importlib.util.spec_from_file_location("chapter_survey", STUDY / "survey_chapter_assets.py")
-assert spec and spec.loader
-survey = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(survey)
+REPO = Path(__file__).resolve().parents[1]
+STUDY = REPO / survey.STUDY_PATH
 
 
 class ChapterSurveyTests(unittest.TestCase):
     def pancreas_quality_inputs(self):
         lock = {survey.PANCREAS_QUALITY_LOCK: survey.PANCREAS_QUALITY_SHA256}
-        quality = survey.approved_pancreas_quality_exception(lock)
+        quality = survey.approved_pancreas_quality_exception(REPO, lock)
         scope = survey.PANCREAS_SCOPE
         ref = quality["exportRef"]
         mesh = quality["meshSha256"]
@@ -54,7 +52,7 @@ class ChapterSurveyTests(unittest.TestCase):
                 catalog.write_text(f"const abdomenTours = {json.dumps(tours)};\n")
 
             write(expected)
-            self.assertEqual(survey.standalone_sweeps(player), expected)
+            self.assertEqual(survey.standalone_sweeps(REPO, player), expected)
             missing_part = deepcopy(expected)
             missing_part[0]["parts"].pop()
             missing_pin = deepcopy(expected)
@@ -62,7 +60,7 @@ class ChapterSurveyTests(unittest.TestCase):
             for tours in (expected[1:], missing_part, missing_pin):
                 write(tours)
                 with self.assertRaisesRegex(ValueError, "standalone sweep catalog differs"):
-                    survey.inventory(player)
+                    survey.inventory(REPO, player)
 
     def test_structural_section_gap_blocks_only_its_worked_visit(self):
         def row(unit, role, relation):
@@ -144,7 +142,7 @@ class ChapterSurveyTests(unittest.TestCase):
             "protectedExportDigests": {ref: digest},
         }
         references = {ref: (asset, revision, export)}
-        pinned, gaps, proposals = survey.check_sweep_metadata([tour], [source], lock, references)
+        pinned, gaps, proposals = survey.check_sweep_metadata(REPO, [tour], [source], lock, references)
         self.assertEqual(pinned, {("unit", "organ"): (ref, "canonical")})
         self.assertEqual(gaps, {("unit", "torso")})
         self.assertFalse(proposals)
@@ -153,11 +151,11 @@ class ChapterSurveyTests(unittest.TestCase):
         scoped = export.model_copy(update={"frame": scope})
         scoped_refs = {ref: (asset, revision, scoped)}
         self.assertEqual(
-            survey.check_sweep_metadata([tour], [source], lock, scoped_refs)[0], pinned
+            survey.check_sweep_metadata(REPO, [tour], [source], lock, scoped_refs)[0], pinned
         )
         mismatch = scoped.model_copy(update={"frame": scope.model_copy(update={"slot": "other"})})
         with self.assertRaisesRegex(ValueError, "requires the exact slot 'other', got 'organ'"):
-            survey.check_sweep_metadata([tour], [source], lock, {ref: (asset, revision, mismatch)})
+            survey.check_sweep_metadata(REPO, [tour], [source], lock, {ref: (asset, revision, mismatch)})
 
         for changed, error in (
             ({**tour, "parts": []}, "Standalone slots.*missing"),
@@ -170,29 +168,29 @@ class ChapterSurveyTests(unittest.TestCase):
             ),
         ):
             with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
-                survey.check_sweep_metadata([changed], [source], lock, references)
+                survey.check_sweep_metadata(REPO, [changed], [source], lock, references)
 
         for incorrect in (
             source.model_copy(update={"owner_path": "test.json"}),
             source.model_copy(update={"id": "ultrasound:sweep:other:unit"}),
         ):
             with self.assertRaisesRegex(ValueError, "Stale standalone source owner"):
-                survey.check_sweep_metadata([tour], [incorrect], lock, references)
+                survey.check_sweep_metadata(REPO, [tour], [incorrect], lock, references)
         unexpected = deepcopy(lock)
         unexpected["sweeps"]["unit"]["slots"]["organ"] = "gap"
         with self.assertRaisesRegex(ValueError, "Undocumented new AssetKit pin"):
-            survey.check_sweep_metadata([tour], [source], unexpected, references)
+            survey.check_sweep_metadata(REPO, [tour], [source], unexpected, references)
 
         changed = source.model_copy(update={"pins": ()})
         with self.assertRaisesRegex(ValueError, "Source and catalog pins"):
-            survey.check_sweep_metadata([tour], [changed], lock, references)
+            survey.check_sweep_metadata(REPO, [tour], [changed], lock, references)
         with self.assertRaisesRegex(ValueError, "Protected AssetKit pin regressed"):
-            survey.check_sweep_metadata([{**tour, "sceneAssets": {}}], [changed], lock, references)
+            survey.check_sweep_metadata(REPO, [{**tour, "sceneAssets": {}}], [changed], lock, references)
         wrong = source.model_copy(
             update={"pins": (pin.model_copy(update={"registration": "fitted"}),)}
         )
         with self.assertRaisesRegex(ValueError, "Stale standalone pin or registration"):
-            survey.check_sweep_metadata([tour], [wrong], lock, references)
+            survey.check_sweep_metadata(REPO, [tour], [wrong], lock, references)
 
     def test_variant_requires_declared_sources(self):
         with TemporaryDirectory() as tmp:
@@ -214,30 +212,29 @@ class ChapterSurveyTests(unittest.TestCase):
                 sha256="a" * 64,
                 storage_status="pointer-match",
             )
-            with patch.object(survey, "ROOT", root):
-                for version in (1, 2):
-                    for source_fields in ({}, {"sourceIds": ["missing"]}, {"sourceIds": ["donor"]}):
-                        declared = {
-                            "assetId": asset.id,
-                            "revisions": [
-                                {"revisionId": "r00", "sourceIds": ["donor"]},
-                                {"revisionId": revision.id, **source_fields},
-                            ],
-                            "sources": [{"sourceId": "donor"}],
-                        }
-                        sibling = {
-                            "assetId": "anatomy:test:sibling",
-                            "revisions": [{"revisionId": revision.id, "sourceIds": ["missing"]}],
-                            "sources": [{"sourceId": "missing"}],
-                        }
-                        package = declared if version == 1 else {"assets": [sibling, declared]}
-                        path.write_text(json.dumps({"schemaVersion": version, **package}))
-                        with self.subTest(version=version, source_fields=source_fields):
-                            if source_fields == {"sourceIds": ["donor"]}:
-                                survey.check_export(asset, revision, export, export.sha256, hydrated=False)
-                            else:
-                                with self.assertRaisesRegex(ValueError, "variant lacks declared revision sourceIds"):
-                                    survey.check_export(asset, revision, export, export.sha256, hydrated=False)
+            for version in (1, 2):
+                for source_fields in ({}, {"sourceIds": ["missing"]}, {"sourceIds": ["donor"]}):
+                    declared = {
+                        "assetId": asset.id,
+                        "revisions": [
+                            {"revisionId": "r00", "sourceIds": ["donor"]},
+                            {"revisionId": revision.id, **source_fields},
+                        ],
+                        "sources": [{"sourceId": "donor"}],
+                    }
+                    sibling = {
+                        "assetId": "anatomy:test:sibling",
+                        "revisions": [{"revisionId": revision.id, "sourceIds": ["missing"]}],
+                        "sources": [{"sourceId": "missing"}],
+                    }
+                    package = declared if version == 1 else {"assets": [sibling, declared]}
+                    path.write_text(json.dumps({"schemaVersion": version, **package}))
+                    with self.subTest(version=version, source_fields=source_fields):
+                        if source_fields == {"sourceIds": ["donor"]}:
+                            survey.check_export(root, asset, revision, export, export.sha256, hydrated=False)
+                        else:
+                            with self.assertRaisesRegex(ValueError, "variant lacks declared revision sourceIds"):
+                                survey.check_export(root, asset, revision, export, export.sha256, hydrated=False)
 
     def test_exception_approval_requires_exact_scope_and_reason(self):
         scope = "pregnancy-late-presentation", "fluid_span"
@@ -293,7 +290,7 @@ class ChapterSurveyTests(unittest.TestCase):
                 {"abdomen-tours.js": [hashes["abdomen-tours.js"], 4]}
             )
             self.assertEqual(
-                survey.check_release_files(player, manifest, digest, worked, standalone_sha), 2
+                survey.check_release_files(root, player, manifest, digest, worked, standalone_sha), 2
             )
             # Even a newly sealed manifest cannot silently replace the reviewed renderer or view.
             same_length_change = b"tour".upper()
@@ -305,7 +302,7 @@ class ChapterSurveyTests(unittest.TestCase):
             manifest.write_bytes(new_manifest)
             (player / "abdomen-tours.js").write_bytes(same_length_change)
             with self.assertRaisesRegex(ValueError, "Standalone render inputs differ"):
-                survey.check_release_files(
+                survey.check_release_files(root,
                     player, manifest, sha256(new_manifest).hexdigest(), worked, standalone_sha
                 )
             manifest.write_bytes(raw)
@@ -325,21 +322,21 @@ class ChapterSurveyTests(unittest.TestCase):
                 ),
             ):
                 with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
-                    survey.check_release_files(
+                    survey.check_release_files(root,
                         player, manifest, bad_manifest, bad_worked, standalone_sha
                     )
             view = player / "worked/view.html"
             view.write_bytes(b"drift")
             with self.assertRaisesRegex(ValueError, "recorded size or SHA-256"):
-                survey.check_release_files(player, manifest, digest, worked, standalone_sha)
+                survey.check_release_files(root, player, manifest, digest, worked, standalone_sha)
             view.write_bytes(
                 f"version https://git-lfs.github.com/spec/v1\noid sha256:{hashes['worked/view.html']}\nsize 4\n".encode()
             )
             with self.assertRaisesRegex(ValueError, "Unresolved LFS pointer"):
-                survey.check_release_files(player, manifest, digest, worked, standalone_sha)
+                survey.check_release_files(root, player, manifest, digest, worked, standalone_sha)
             view.unlink()
             with self.assertRaisesRegex(ValueError, "Portable player files.*missing"):
-                survey.check_release_files(player, manifest, digest, worked, standalone_sha)
+                survey.check_release_files(root, player, manifest, digest, worked, standalone_sha)
 
     def test_release_inventory_rejects_missing_new_and_stale_rows(self):
         old = dict.fromkeys(survey.FIELDS, "") | dict(
@@ -362,21 +359,21 @@ class ChapterSurveyTests(unittest.TestCase):
             writer.writerow(old)
             raw = output.getvalue().encode()
             baseline.write_bytes(raw)
-            (root / "wave-5-survey.json").write_text(
+            (root / survey.CAMPAIGN).mkdir(parents=True)
+            (root / survey.CAMPAIGN / "wave-5-survey.json").write_text(
                 json.dumps(dict(csv_sha256=sha256(raw).hexdigest(), csv_bytes=len(raw)))
             )
-            with patch.object(survey, "CAMPAIGN", root):
-                survey.check_release_rows(baseline, [old], {}, {"changedSweepRows": []})
-                for rows, error in (
-                    ([], "Release inventory rows.*missing"),
-                    ([old, {**old, "part": "new"}], "Release inventory rows.*new"),
-                    ([{**old, "occurrences": 2}], "Stale out-of-wave inventory row"),
-                ):
-                    with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
-                        survey.check_release_rows(baseline, rows, {}, {"changedSweepRows": []})
-                baseline.write_bytes(raw.replace(b"organ", b"clava"))
-                with self.assertRaisesRegex(ValueError, "recorded size or SHA-256"):
-                    survey.check_release_rows(baseline, [old], {}, {"changedSweepRows": []})
+            survey.check_release_rows(root, baseline, [old], {}, {"changedSweepRows": []})
+            for rows, error in (
+                ([], "Release inventory rows.*missing"),
+                ([old, {**old, "part": "new"}], "Release inventory rows.*new"),
+                ([{**old, "occurrences": 2}], "Stale out-of-wave inventory row"),
+            ):
+                with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                    survey.check_release_rows(root, baseline, rows, {}, {"changedSweepRows": []})
+            baseline.write_bytes(raw.replace(b"organ", b"clava"))
+            with self.assertRaisesRegex(ValueError, "recorded size or SHA-256"):
+                survey.check_release_rows(root, baseline, [old], {}, {"changedSweepRows": []})
 
     def test_release_only_allows_the_exact_reviewed_standalone_row(self):
         old = dict.fromkeys(survey.FIELDS, "") | dict(
@@ -410,35 +407,35 @@ class ChapterSurveyTests(unittest.TestCase):
             baseline = root / "baseline.csv"
             raw = survey.csv_bytes([old])
             baseline.write_bytes(raw)
-            (root / "wave-5-survey.json").write_text(
+            (root / survey.CAMPAIGN).mkdir(parents=True)
+            (root / survey.CAMPAIGN / "wave-5-survey.json").write_text(
                 json.dumps(dict(csv_sha256=sha256(raw).hexdigest(), csv_bytes=len(raw)))
             )
-            with patch.object(survey, "CAMPAIGN", root):
-                survey.check_release_rows(baseline, [changed], pinned, records)
-                for field, value in (
-                    ("title", "Stale"),
-                    ("description", "Cardiac"),
-                    ("assetkit_relation", "variant"),
-                    ("rating_status", "qualified"),
-                    ("reason", "prior source"),
-                    ("occurrences", "9"),
-                ):
-                    with self.subTest(field=field), self.assertRaises(ValueError):
-                        survey.check_release_rows(
-                            baseline, [{**changed, field: value}], pinned, records
-                        )
-                for mutated in (old | {"description": "Cardiac"}, old | {"assetkit_ref": "wrong"}):
-                    with self.assertRaisesRegex(
-                        ValueError, "Undocumented standalone inventory change"
-                    ):
-                        survey.check_release_rows(baseline, [mutated], {}, {"changedSweepRows": []})
-                with self.assertRaisesRegex(ValueError, "Missing authorized standalone changes"):
-                    survey.check_release_rows(
-                        baseline,
-                        [old],
-                        {},
-                        {"changedSweepRows": [dict(unit="other", part="organ", fields={})]},
+            survey.check_release_rows(root, baseline, [changed], pinned, records)
+            for field, value in (
+                ("title", "Stale"),
+                ("description", "Cardiac"),
+                ("assetkit_relation", "variant"),
+                ("rating_status", "qualified"),
+                ("reason", "prior source"),
+                ("occurrences", "9"),
+            ):
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    survey.check_release_rows(root,
+                        baseline, [{**changed, field: value}], pinned, records
                     )
+            for mutated in (old | {"description": "Cardiac"}, old | {"assetkit_ref": "wrong"}):
+                with self.assertRaisesRegex(
+                    ValueError, "Undocumented standalone inventory change"
+                ):
+                    survey.check_release_rows(root, baseline, [mutated], {}, {"changedSweepRows": []})
+            with self.assertRaisesRegex(ValueError, "Missing authorized standalone changes"):
+                survey.check_release_rows(root,
+                    baseline,
+                    [old],
+                    {},
+                    {"changedSweepRows": [dict(unit="other", part="organ", fields={})]},
+                )
 
     def test_preview_diffs_authorized_rows_against_retained_baseline(self):
         def row(part, surface="sweep"):
@@ -533,11 +530,11 @@ class ChapterSurveyTests(unittest.TestCase):
             adjudicatedInventorySha256=sha256(raw).hexdigest(),
             adjudicatedInventoryBytes=len(raw),
         )
-        before = survey.previous_release_dispositions(receipt, previous, pinned, lock)
+        before = survey.previous_release_dispositions(REPO, receipt, previous, pinned, lock)
         self.assertEqual(before, {scope: "qualified"})
         pending = [[*scope, "unrated"]]
         candidate = [row.copy()]
-        after = survey.apply_release_dispositions(
+        after = survey.apply_release_dispositions(REPO,
             candidate, pinned, lock, {**receipt, "pinnedUsesNeedingTaskReview": pending}
         )
         self.assertEqual(after, {scope: "unrated"})
@@ -565,11 +562,11 @@ class ChapterSurveyTests(unittest.TestCase):
         ):
             survey.check_preview_dispositions(before, before, {scope: {}}, set())
         with self.assertRaisesRegex(ValueError, "inconsistent pending task dispositions"):
-            survey.previous_release_dispositions(
+            survey.previous_release_dispositions(REPO,
                 {**receipt, "pinnedUsesNeedingTaskReview": pending * 2}, previous, pinned, lock
             )
         with self.assertRaisesRegex(ValueError, "previous adjudicated inventory"):
-            survey.previous_release_dispositions(
+            survey.previous_release_dispositions(REPO,
                 {**receipt, "pinnedUsesNeedingTaskReview": pending}, previous, pinned, lock
             )
 
@@ -596,8 +593,9 @@ class ChapterSurveyTests(unittest.TestCase):
                 return survey.read_json(path)
             return validate_reviews(path, allow_lfs_pointers=allow_lfs_pointers)
 
-        with TemporaryDirectory() as tmp, patch.object(survey, "STUDY", Path(tmp)):
-            review_root = Path(tmp) / "development/asset-reviews"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            review_root = root / survey.STUDY_PATH / "development/asset-reviews"
             for package, records in (("originals", [old]), (name, [review])):
                 path = review_root / package / "reviews.json"
                 path.parent.mkdir(parents=True)
@@ -646,24 +644,25 @@ class ChapterSurveyTests(unittest.TestCase):
                     self.subTest(error=error, records=records),
                     patch.object(survey, "declared_identity", side_effect=fixture_identity),
                     patch.object(survey, "validate_reviews", side_effect=fixture_reviews),
+                    patch.object(survey.ReviewArchives, "read"),
                     patch.object(survey, "current_chapter_pins", return_value={}),
                     patch.object(survey, "check_export"),
                 ):
                     if error:
                         with self.assertRaisesRegex(ValueError, error):
-                            survey.check_review_bindings(
+                            survey.check_review_bindings(root,
                                 {}, receipt, refs, pinned, lock, quality, hydrated=False
                             )
                     else:
                         for hydrated in (False, True):
                             self.assertEqual(
-                                survey.check_review_bindings(
+                                survey.check_review_bindings(root,
                                     {}, receipt, refs, pinned, lock, quality, hydrated=hydrated
                                 ),
                                 [],
                             )
                         self.assertEqual(
-                            survey.check_review_bindings(
+                            survey.check_review_bindings(root,
                                 {}, receipt, refs, pinned, lock, None, hydrated=False
                             ),
                             [[*survey.PANCREAS_SCOPE, "below-target"]],
@@ -695,7 +694,7 @@ class ChapterSurveyTests(unittest.TestCase):
         )
         rows = [row.copy()]
         before = {scope: "unrated"}
-        after = survey.apply_release_dispositions(rows, pinned, lock, results)
+        after = survey.apply_release_dispositions(REPO, rows, pinned, lock, results)
         self.assertEqual(after, {scope: survey.PANCREAS_QUALITY_DISPOSITION})
         self.assertEqual(rows, [row | {"target_wave": "", "reason": quality["reason"]}])
         self.assertEqual(results["pinnedUsesNeedingTaskReview"], [])
@@ -713,21 +712,20 @@ class ChapterSurveyTests(unittest.TestCase):
             adjudicatedInventoryBytes=len(effective),
         )
         self.assertEqual(
-            survey.previous_release_dispositions(receipt, previous, pinned, lock), after
+            survey.previous_release_dispositions(REPO, receipt, previous, pinned, lock), after
         )
         with self.assertRaisesRegex(ValueError, "differs from its approved pancreas quality use"):
-            survey.previous_release_dispositions(
+            survey.previous_release_dispositions(REPO,
                 receipt | {"approvedQualityExceptions": []}, previous, pinned, lock
             )
         with self.assertRaisesRegex(ValueError, "differs from the raw inventory row"):
-            survey.apply_release_dispositions([row | {"form": 3}], pinned, lock, results)
+            survey.apply_release_dispositions(REPO, [row | {"form": 3}], pinned, lock, results)
 
         with (
-            patch.object(survey.sys, "argv", ["survey", "gate-metadata", "--require-closed"]),
             patch.object(survey, "metadata_gate", return_value=(None, None, pinned, results)),
-            patch.object(survey.sys, "stdout", new_callable=StringIO) as stdout,
+            patch.object(sys, "stdout", new_callable=StringIO) as stdout,
         ):
-            survey.gate_cli("gate-metadata")
+            survey.gate_cli(REPO, "gate-metadata", ["--require-closed"])
         self.assertEqual(json.loads(stdout.getvalue()), results)
 
     def test_reviewed_structural_decision_applies_only_to_its_proposed_slot(self):
@@ -745,11 +743,11 @@ class ChapterSurveyTests(unittest.TestCase):
         lock = {"structuralDecisions": [decision]}
         results = {"structuralGaps": [["breast", "breast_fat"]], "approvedExceptions": []}
         rows = [old.copy()]
-        survey.adjudicate_rows(rows, lock, results)
+        survey.adjudicate_rows(REPO, rows, lock, results)
         self.assertEqual(rows[0]["assetkit_relation"], "unmigrated-gap")
         self.assertEqual(rows[0]["target_wave"], "5A")
         self.assertEqual(rows[0]["exception_category"], "")
         with self.assertRaisesRegex(ValueError, "Missing structural decision"):
-            survey.adjudicate_rows([old.copy()], {"structuralDecisions": []}, results)
+            survey.adjudicate_rows(REPO, [old.copy()], {"structuralDecisions": []}, results)
         with self.assertRaisesRegex(ValueError, "Stale structural decision"):
-            survey.adjudicate_rows(rows, lock, results)
+            survey.adjudicate_rows(REPO, rows, lock, results)

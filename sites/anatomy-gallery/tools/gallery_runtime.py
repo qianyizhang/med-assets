@@ -343,13 +343,18 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
 def prepare_library_inputs(repo, index, teaching, *, planning=False):
     from assetkit.gallery import prepare_library_bindings
     from assetkit.registry import AssetRegistry
-    from ultrasound_discovery import discovery_metadata, encoded
+    from assetkit.ultrasound.gallery import discovery_metadata
+    from med_assets.ultrasound.catalog import encode
 
     teaching.mkdir()
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     bindings = prepare_library_bindings(repo, registry=registry, planning=planning)
-    discovery = discovery_metadata(repo, registry, bindings['admission'])
-    (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery))
+    packages = json.loads(
+        (repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json').read_bytes(),
+        object_pairs_hook=unique_keys,
+    )
+    discovery = discovery_metadata(repo, registry, bindings['admission'], packages['workedAnatomy'])
+    (teaching / 'ultrasound-discovery.json').write_bytes(encode(discovery))
     accepted_pins = prepare_teaching_assessments(repo, index, teaching)
     digest = hashlib.sha256((teaching / 'teaching-assessments.json').read_bytes())
     if not planning:

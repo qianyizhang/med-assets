@@ -11,7 +11,7 @@ Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-c
 
 ## Build and serve
 
-Use the [hydrated ultrasound replay environment](../../experiments/ultrasound-sweep/README.md#replay) with Python 3.12, Node 24, ffmpeg and Playwright. Set `WORKBENCH_PYTHON` to the interpreter with those Python dependencies if needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations.
+Use Python 3.12 with the installed `med-assets` package and Pillow, plus Node 24, ffmpeg and Playwright. Set `WORKBENCH_PYTHON` to that interpreter when needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations. The [replay environment](../../experiments/ultrasound-sweep/README.md#replay) also supports regenerating the underlying acquisitions.
 
 From the repository root, select a packed release with its independently recorded manifest SHA-256 and the matching committed Wave 5 checkout. The builder verifies the release, current pins and reviews, and every Worked route.
 
@@ -61,7 +61,7 @@ See the [Worked slicer](../../experiments/ultrasound-sweep/worked_slicer/README.
 
 ## Source boundaries
 
-The [snapshot](ultrasound/snapshot.py) joins verified delivery inputs into the Workbench inventory. It resolves exact mesh identities and keeps saved playback addresses separate from review evidence frames. [AssetKit](../../src/assetkit/README.md) resolves exports, lesson declarations own the use and placement, and the [campaign](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) owns wave scope and exceptions.
+The [snapshot](ultrasound/snapshot.py) joins verified delivery inputs into the Workbench inventory. It resolves exact mesh identities and keeps saved playback addresses separate from review evidence frames. The [AssetKit ultrasound modules](../../src/assetkit/ultrasound/) read declarations, verify the canonical Worked scope and assemble the inventory from declared case evidence. Lesson declarations own the use and placement, and the [campaign](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) owns wave scope and exceptions.
 
 The [Workbench builder](build.py) stages the frontend and writes the final inventory for the `/development/` routes after verifying the Worked playback bytes. The Wave 5B batch gates recorded the 15 former source compatibility links separately from the 85 frozen Worked inputs. Worked packaging excludes Development files, and its replay verifies the frozen player routes.
 

@@ -12,6 +12,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from assetkit import AssetRegistry, BytePin, ExportRef
+from assetkit.ultrasound import receipts
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
@@ -79,14 +80,21 @@ class WorkedSlicerTests(unittest.TestCase):
                 path.write_bytes((REPO / relative).read_bytes())
             self.assertEqual(worked_inputs(repo), sealed['inputs'])
 
-            review = repo / 'src/med_assets/ultrasound/review.py'
-            review.write_bytes(review.read_bytes() + b'\n# Deliberate stale input.\n')
             standalone = repo / 'player'
             index, visits = repo / 'routes.json', repo / 'visits.json'
-            with self.assertRaisesRegex(ValueError, 'Worked-exam inputs changed'):
-                prepare_worked(repo, standalone, index, visits, package=package)
-            self.assertFalse(standalone.exists())
-            self.assertFalse(visits.exists())
+            for relative in (
+                'src/med_assets/ultrasound/review.py',
+                'experiments/ultrasound-sweep/tours/case-evidence.mjs',
+            ):
+                with self.subTest(input=relative):
+                    path = repo / relative
+                    raw = path.read_bytes()
+                    path.write_bytes(raw + b'\n')
+                    with self.assertRaisesRegex(ValueError, 'Worked-exam inputs changed'):
+                        prepare_worked(repo, standalone, index, visits, package=package)
+                    self.assertFalse(standalone.exists())
+                    self.assertFalse(visits.exists())
+                    path.write_bytes(raw)
 
     def test_thyroid_declaration_matches_frozen_inputs(self):
         record, exports = schema.visit_data(self.declaration, self.registry)
@@ -216,7 +224,7 @@ class WorkedSlicerTests(unittest.TestCase):
             raw = json.dumps({'inputs': sources}).encode()
             (package / 'receipt.json').write_bytes(raw)
             output = repo / 'new-directory' / 'legacy'
-            with patch.object(ultrasound_worked, 'WAVE_5B_RECEIPT', sha256(raw).hexdigest()):
+            with patch.object(receipts, 'WAVE_5B_RECEIPT', sha256(raw).hexdigest()):
                 with self.assertRaisesRegex(ValueError, 'Replay the exact Wave 5B receipt from its recorded source checkout'):
                     canonical.freeze(repo / 'overlay', repo / 'release', repo / 'predecessor',
                                      output, repo=repo, historical_package=package)

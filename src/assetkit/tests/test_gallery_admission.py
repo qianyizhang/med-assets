@@ -16,6 +16,7 @@ import pytest
 
 from assetkit import AssetKitError, Review, Workspace
 from assetkit import gallery as gate
+from assetkit.ultrasound import gallery as library
 from med_assets.teaching import CurrentTeaching
 
 REPO = Path(__file__).resolve().parents[3]
@@ -469,9 +470,6 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
 
 
 def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(monkeypatch):
-    monkeypatch.syspath_prepend(str(SITE / "tools"))
-    library = importlib.import_module("ultrasound_library")
-
     selections = _read(SITE / "app/src/content/gallery/library-packages.json")["workedAnatomy"]
     registry = Workspace.load(REPO, include_legacy_adapters=False).registry
     study = REPO / "experiments/ultrasound-sweep"

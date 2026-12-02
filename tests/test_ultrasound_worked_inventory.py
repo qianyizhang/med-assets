@@ -9,9 +9,9 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from unittest.mock import patch
 from zipfile import ZipFile
 
+from assetkit.ultrasound import chapter_survey as survey
 from med_assets.ultrasound.player import parse_player_declaration
 
 STUDY = Path(__file__).resolve().parents[1] / "experiments/ultrasound-sweep"
@@ -106,7 +106,6 @@ class WorkedInventoryTests(unittest.TestCase):
                 )
 
     def test_combined_standalone_routes_require_exact_reviewed_aliases_and_legacy_files(self):
-        survey = inventory.survey
         prefix = survey.PLAYER_PREFIX
         paths = ("abdomen-tours.js", "wave5c/carotid-survey/index.html", "wave5e/cardiac/index.html")
         contents = {path: path.encode() for path in paths}
@@ -135,61 +134,61 @@ class WorkedInventoryTests(unittest.TestCase):
                 target = player / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(body)
-            approval = root / "decision.json"
+            approval = root / survey.COMBINED_DECISION
+            approval.parent.mkdir(parents=True)
             approval.write_text(json.dumps(decision))
             manifest = root / "manifest.json"
-            with patch.object(inventory, "COMBINED_DECISION", approval):
-                for actual, expected, error in (
-                    (routes, legacy_pin, ""),
-                    (routes | {prefix + "wave5c/unreviewed/": claims[paths[1]]}, legacy_pin, "Combined standalone release routes"),
-                    (routes | {duplex_alias: claims[paths[2]]}, legacy_pin, "Combined standalone release claims"),
-                    (routes, "0" * 64, "Standalone render inputs differ"),
-                ):
-                    raw = json.dumps({"version": 1, "routes": actual}).encode()
-                    manifest.write_bytes(raw)
-                    digest = sha256(raw).hexdigest()
-                    if error:
-                        with self.assertRaisesRegex(ValueError, error):
-                            survey.check_release_files(player, manifest, digest, worked, expected)
-                    else:
-                        self.assertEqual(survey.check_release_files(player, manifest, digest, worked, expected), 3)
-
-                raw = json.dumps({"version": 1, "routes": routes}).encode()
+            for actual, expected, error in (
+                (routes, legacy_pin, ""),
+                (routes | {prefix + "wave5c/unreviewed/": claims[paths[1]]}, legacy_pin, "Combined standalone release routes"),
+                (routes | {duplex_alias: claims[paths[2]]}, legacy_pin, "Combined standalone release claims"),
+                (routes, "0" * 64, "Standalone render inputs differ"),
+            ):
+                raw = json.dumps({"version": 1, "routes": actual}).encode()
                 manifest.write_bytes(raw)
                 digest = sha256(raw).hexdigest()
-                archive_bytes = BytesIO()
-                with ZipFile(archive_bytes, "w") as archive:
-                    for path in paths[1:]:
-                        archive.writestr(path, contents[path])
-                with ZipFile(archive_bytes) as archive:
-                    restored = root / "gallery-restored"
-                    restore_routes = {}
-                    gallery.restore_standalone(restored, restore_routes, archive, approved, decision)
-                    self.assertEqual(restore_routes, {prefix + path: claims[path] for path in paths[1:]})
-                    for path in paths[1:]:
-                        self.assertEqual((restored / path).read_bytes(), contents[path])
+                if error:
+                    with self.assertRaisesRegex(ValueError, error):
+                        survey.check_release_files(root, player, manifest, digest, worked, expected)
+                else:
+                    self.assertEqual(survey.check_release_files(root, player, manifest, digest, worked, expected), 3)
 
-                    changed_pin = {**claims[paths[1]], "sha256": "0" * 64}
-                    for changed, error in (
-                        (approved | {duplex_alias: changed_pin, prefix + paths[1]: changed_pin},
-                         "files differ from the approved wave5c checkpoint"),
-                        (approved | {prefix + "other/index.html": changed_pin},
-                         "outside its approved namespace"),
-                        (approved | {duplex_alias: {**claims[paths[1]], "inline": False}},
-                         "directory does not match its index"),
-                    ):
-                        # A new route digest still has to satisfy the independent checks.
-                        resealed = decision | {"standaloneRoutesSha256": survey.fingerprint(changed)}
-                        approval.write_text(json.dumps(resealed))
-                        with self.subTest(error=error):
-                            target = root / "rejected"
-                            with self.assertRaisesRegex(ValueError, error):
-                                gallery.restore_standalone(target, {}, archive, changed, resealed)
-                            self.assertFalse(target.exists())
-                            with self.assertRaisesRegex(ValueError, error):
-                                survey.check_release_files(
-                                    player, manifest, digest, worked | {"standaloneRoutes": changed}, legacy_pin
-                                )
+            raw = json.dumps({"version": 1, "routes": routes}).encode()
+            manifest.write_bytes(raw)
+            digest = sha256(raw).hexdigest()
+            archive_bytes = BytesIO()
+            with ZipFile(archive_bytes, "w") as archive:
+                for path in paths[1:]:
+                    archive.writestr(path, contents[path])
+            with ZipFile(archive_bytes) as archive:
+                restored = root / "gallery-restored"
+                restore_routes = {}
+                gallery.restore_standalone(restored, restore_routes, archive, approved, decision)
+                self.assertEqual(restore_routes, {prefix + path: claims[path] for path in paths[1:]})
+                for path in paths[1:]:
+                    self.assertEqual((restored / path).read_bytes(), contents[path])
+
+                changed_pin = {**claims[paths[1]], "sha256": "0" * 64}
+                for changed, error in (
+                    (approved | {duplex_alias: changed_pin, prefix + paths[1]: changed_pin},
+                     "files differ from the approved wave5c checkpoint"),
+                    (approved | {prefix + "other/index.html": changed_pin},
+                     "outside its approved namespace"),
+                    (approved | {duplex_alias: {**claims[paths[1]], "inline": False}},
+                     "directory does not match its index"),
+                ):
+                    # A new route digest still has to satisfy the independent checks.
+                    resealed = decision | {"standaloneRoutesSha256": survey.fingerprint(changed)}
+                    approval.write_text(json.dumps(resealed))
+                    with self.subTest(error=error):
+                        target = root / "rejected"
+                        with self.assertRaisesRegex(ValueError, error):
+                            gallery.restore_standalone(target, {}, archive, changed, resealed)
+                        self.assertFalse(target.exists())
+                        with self.assertRaisesRegex(ValueError, error):
+                            survey.check_release_files(root,
+                                player, manifest, digest, worked | {"standaloneRoutes": changed}, legacy_pin
+                            )
 
 
 if __name__ == "__main__":
