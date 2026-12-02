@@ -1,6 +1,6 @@
 # Location-independent packages and export resolution
 
-**Thyroid pilot implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. Slices 2–4 remain proposed. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
+**Slices 1 and 2 implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Slices 3–4 remain proposed. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
 
 The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../experiments/ultrasound-sweep/worked_slicer/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
@@ -81,7 +81,7 @@ thyroid = registry.require_export(
 
 ## What a package declares
 
-The approved package boundary is the directory that moves together. It contains one `asset.record.json`. Every v2 record requires a nonempty `assets` array, including a single-asset package. A top-level `assetId` is invalid in v2, even if `assets` is also present. Local paths resolve from that directory. The proposed excerpt shows the identity and location fields of one export. Unshown fields retain the current contract for rights, provenance, frames, parts, recipes and qualifications.
+The approved package boundary is the directory that moves together. It contains one `asset.record.json`. Every v2 record requires a nonempty `assets` array, including a single-asset package. A top-level `assetId` is invalid in v2, even if `assets` is also present. Local paths resolve from that directory. The excerpt shows the identity and location fields of one export. Unshown fields retain the current contract for rights, provenance, frames, parts, recipes and qualifications.
 
 ```json
 {
@@ -105,10 +105,18 @@ Every authored JSON export reference has exactly three fields. For example, a cr
 
 | Existing arrangement | Proposed representation |
 | --- | --- |
-| Several records own files in a shared dated directory | Put one declaration at their common maintained package root. For the [marrow comparison](../../assemblies/marrow-comparison/femur-exterior/asset.record.json), keep distinct asset IDs for the femur exterior, container and trabecular reference. Reject overlapping file ownership across nested packages. |
+| Several records own files in a shared dated directory | Put one declaration at their common maintained package root. For the [marrow comparison](../../assemblies/marrow-comparison/asset.record.json), keep distinct asset IDs for the femur exterior, container and trabecular reference. Reject overlapping file ownership across nested packages. |
 | A part, recipe or other package consumes a governed mesh | Bind to the exact export ref. Retain the input pin, part selectors and coordinate evidence wherever they constrain the use. |
 | Input is a script, original atlas member, diagram or source manifest | Keep its source ID, rights and pin. Use a package-relative member for owned inputs. For shared inputs, retain an explicit owner-scoped locator (for example, a dataset and member or a Git revision and path for an immutable script). Migrate a live path when its owner can resolve a stable member. |
 | Historical input has been archived | Keep original provenance, pin and exact recovery locator. Keep archive member names as issued. Transport owns archive identity and recovery verification. |
+
+A package input ref can carry `sha256` and `bytes` alongside the three-field
+reference. Supply both together. The registry checks both against the referenced
+export before any consumer opens its bytes. A package may use
+`{"owner":"sources/datasets/example","member":"source.obj"}` in a source or
+evidence path field for a shared tracked file outside governed packages. Use an
+export reference for a governed input. The named owner must contain the member. Recipes and export `localPath` fields stay package-relative.
+A direct source with an immutable recovery locator may omit its local path.
 
 Safe local paths forbid absolute paths, parent traversal, symlink escape and crossing into a nested package’s ownership. Apply the rule to recipe evidence, reviews and ancillary files as well as exports. Historical path strings retain their meaning in the checkout or archive where they were recorded.
 
@@ -133,6 +141,18 @@ Run each implementation slice after the compaction baseline lands on main. Pin t
 | **2. Representative packages and readers** | Convert a shared-directory assembly, a consumer bundle and a recovery-backed source. Exercise read, build, sync and validation with mixed v1/v2 records. Reconcile logical IDs, pins, ownership, provenance and reader sets on both sides. Have a deterministic migration preview report every unmapped field or ambiguous owner. Stop on either. Apply reviewed changes as a unit and verify a repeat preview is empty. Retire v1 once surviving records and supported readers pass. |
 | **3. Gallery and teaching** | Generate the bindings with AssetKit. Exercise the isolated assembly path in the [framework fixture](../../tests/test_model_survey_framework.py) using those inputs with AssetKit and Pydantic unavailable. Reject a missing or inconsistent binding. Compare every admission disposition, reader route, assessment/task binding, public name and availability. Exercise both a model and a portrait, archived recovery, an unavailable download and a restricted asset. Compare the finished release and Worked playback to their pins. |
 | **4. Optional physical move** | Select a package with a concrete maintenance benefit. Agree on its mapping, migrate remaining live consumers and policy exceptions, check original coordinates and restore into a fresh location. Update the [path-stability policy](../WORKFLOW.md#ownership) for the qualified scope. Atlas moves retain the acceptance criteria of [AG-ATL-001](../../records/work-items/items/AG-ATL-001-rehome-imported-atlases.md). |
+
+The [Slice 2 preview mapping](location-independent-packages-slice-2.json)
+combines the marrow lineages at their existing assembly root, keeps the
+hypothalamus–pituitary bundle's source pins on its two exact exports, and binds
+the terminal-airspace comparison input to its issued teaching-archive member.
+Run `uv run assetkit migration-preview docs/architecture/location-independent-packages-slice-2.json`
+to inspect the input hashes, proposed records and replacements. The preview
+withholds writes on unmapped fields or ambiguous ownership. A repeat preview
+compares each entire destination record with its reviewed result digest. The
+live marrow and stalk README pins follow their restore and verification
+instructions. The mapping retains both original digests and the issued reviews
+retain their original evidence.
 
 **Runtime consolidation is independently deliverable.** The proposed Python home is the existing `med_assets.ultrasound`; JS shared between hosts goes under `packages/ultrasound-runtime/`; maintained visit data belongs to `lessons/ultrasound-anatomy/`. Workbench and Gallery’s repository-side preparation use the registry. Check installed Python imports and actual browser build inputs, including dynamic loads. Preserve historical Worked receipts at their pinned commits. Reseal the current receipt against the new producer locations and compare every route and member digest. For Body Systems, move the teaching-media checksum list with its [transport locator](../../transport/collection-archives.json) and prove archive restore before retiring the survey harness. Shared runners earn promotion through maintained callers. Frozen recipes retain their historical replay.
 

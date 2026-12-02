@@ -25,6 +25,15 @@ _LOCAL_FIELDS = {
 }
 
 
+def _package_path(value: object) -> str:
+    if not isinstance(value, str):
+        raise ValueError("Expected a package-relative file path")
+    relative = source_path(value)
+    if re.match(r"^[a-zA-Z]:", relative):
+        raise ValueError("Drive-qualified package path")
+    return relative
+
+
 def record_assets(document: object, context: Path | str) -> tuple[int, list[dict[str, Any]]]:
     if (
         not isinstance(document, dict)
@@ -38,6 +47,10 @@ def record_assets(document: object, context: Path | str) -> tuple[int, list[dict
         if "assetId" in document or not isinstance(assets, list) or not assets:
             raise AssetKitError(
                 f"Schema v2 requires nonempty assets and forbids top-level assetId in {context}"
+            )
+        if "recovery" in document:
+            raise AssetKitError(
+                f"Recovery belongs on a source or export, outside the package envelope in {context}"
             )
     else:
         raise AssetKitError(f"Unsupported package schema version {version} in {context}")
@@ -54,13 +67,26 @@ class PackagePaths:
     owner: Path
     owners: frozenset[Path]
 
+    def member(self, value: object) -> str:
+        """Resolve an owned member or a file named within another explicit owner."""
+        if not isinstance(value, dict):
+            return self.relative(value)
+        if set(value) != {"owner", "member"}:
+            raise AssetKitError(f"Expected owner and member in file locator: {value!r}")
+        try:
+            root = safe_path(self.repo, _package_path(value["owner"]))
+        except (ValueError, RuntimeError, OSError) as exc:
+            raise AssetKitError(f"Unsafe file locator owner {value['owner']!r}: {exc}") from exc
+        for parent in (root, *root.parents):
+            if parent in self.owners or (parent / RECORD).is_file():
+                raise AssetKitError(f"Shared file locator enters governed package {parent}")
+            if parent == self.repo:
+                break
+        return PackagePaths(self.repo, root, self.owners).relative(value["member"])
+
     def relative(self, value: object) -> str:
         try:
-            if not isinstance(value, str):
-                raise ValueError("Expected a package-relative file path")
-            relative = source_path(value)
-            if re.match(r"^[a-zA-Z]:", relative):
-                raise ValueError("Drive-qualified package path")
+            relative = _package_path(value)
             path = self.owner / relative
             repo_relative = path.relative_to(self.repo).as_posix()
             safe_path(self.repo, repo_relative)
@@ -80,14 +106,28 @@ class PackagePaths:
             ):
                 raise AssetKitError(f"Path {path} belongs to nested package {parent}")
 
-    def validate(self, value: object, *, path_field: bool = False) -> None:
+    def validate(
+        self, value: object, *, field: str | None = None, parent: str | None = None
+    ) -> None:
         """Check local file claims while leaving recovery and export locators intact."""
-        if isinstance(value, dict):
+        if field == "path" or field == "evidence" and not isinstance(value, list):
+            if value is None:
+                return
+            if field == "evidence" or parent in {"sources", "evidence", "recipeEvidence"}:
+                self.member(value)
+            else:
+                self.relative(value)
+        elif field in _LOCAL_FIELDS - {"path", "evidence"} and value is not None:
+            self.relative(value)
+        elif isinstance(value, dict):
             for key, child in value.items():
                 if key not in {"ref", "sourceRef", "exportRef", "recovery"}:
-                    self.validate(child, path_field=key in _LOCAL_FIELDS)
+                    self.validate(child, field=key, parent=field or parent)
         elif isinstance(value, list):
             for child in value:
-                self.validate(child, path_field=path_field)
-        elif path_field and value is not None:
-            self.relative(value)
+                self.validate(child, parent=field or parent)
+
+    def frame(self, value: dict[str, Any]) -> dict[str, Any]:
+        """Keep owned frame evidence relative and project shared evidence for existing readers."""
+        evidence = value.get("evidence")
+        return value | {"evidence": self.member(evidence)} if isinstance(evidence, dict) else value

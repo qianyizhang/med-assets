@@ -30,6 +30,9 @@
     "subsets": {
       "dental-image26": "experiments/dental-image26/results"
     },
+    "recoveryMemberBytes": {
+      "lessons/one-breath/airway-r01/airway-route.glb": 2083460
+    },
     "mediaBytes": {
       "experiments/dental-image26/results/dental-condition-to-treatment.mp4": 11080773,
       "experiments/dental-image26/results/films/01-early-decay.mp4": 1272584,

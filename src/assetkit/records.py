@@ -19,11 +19,13 @@ from .delivery import ImpactResult
 from .errors import AssetKitError
 from .models import AssetModel
 from .package_records import ASSET_ID, RECORD, PackagePaths, record_assets
-from .recovery import record_recoveries
+from .recovery import observe_export_recovery, record_recoveries
 from .registry import (
+    AssetRegistry,
     CoordinateFrame,
     ExportRef,
     VoxelGrid,
+    ref_byte_pin,
     scoped_whole_packed_export,
 )
 from .workspace import ShowAssetResult, ShowExportView, Workspace
@@ -229,6 +231,7 @@ def _verify_edition_recipe(
     sources: list[dict[str, Any]],
     exports: list[dict[str, Any]],
     paths: PackagePaths | None,
+    referenced: dict[str, BlobRef],
 ) -> tuple[BlobRef, ...]:
     """Bind the maintained portable recipe's source and output declarations."""
     if not recipe.path.endswith(".json"):
@@ -243,7 +246,7 @@ def _verify_edition_recipe(
     source, output = doc.get("source"), doc.get("output")
     if not isinstance(source, dict) or not isinstance(output, dict):
         raise AssetKitError(f"Missing portable recipe source or output pin in {recipe.path}")
-    path_for = paths.relative if paths else source_path
+    path_for = paths.member if paths else source_path
     # Portable recipe pins are consumed by tools/rebuild_asset.py. Their own
     # schema keeps repository-relative paths across package-record versions.
     try:
@@ -254,12 +257,15 @@ def _verify_edition_recipe(
     if not {"sha256", "bytes"} <= source.keys() or not {"sha256", "bytes"} <= output.keys():
         raise AssetKitError(f"Incomplete portable recipe input or output pin in {recipe.path}")
     source_pin, output_pin = claim_identity(source), claim_identity(output)
-    if not any(
-        row.get("path") is not None
-        and (path_for(row["path"]), row.get("sha256"), row.get("bytes"))
-        == (source_file, *source_pin)
-        for row in sources
-    ):
+
+    def source_identity(row):
+        if observed := referenced.get(row["sourceId"]):
+            return observed.path, observed.sha256, observed.bytes
+        if row.get("path") is not None:
+            return path_for(row["path"]), row.get("sha256"), row.get("bytes")
+        return None
+
+    if not any(source_identity(row) == (source_file, *source_pin) for row in sources):
         raise AssetKitError(
             f"Portable recipe source differs from declared revision sources: {recipe.path}"
         )
@@ -277,14 +283,19 @@ def _verify_edition_recipe(
     return _observe(repo, source_file, source), _observe(repo, output_file, output)
 
 
-def _check_source(row: dict[str, Any], unresolved: tuple[str, ...]) -> None:
+def _check_source(row: dict[str, Any], unresolved: tuple[str, ...], *, v2: bool) -> None:
     source_id = row["sourceId"]
     reason = row.get("unresolved")
     explicit_gap = isinstance(reason, str) and reason in unresolved
     if not any(
         isinstance(value := row.get(field), str) and value.strip()
         for field in ("path", "url", "doi")
-    ) and not (_rows(row, "evidence") or explicit_gap):
+    ) and not (
+        _rows(row, "evidence")
+        or explicit_gap
+        or v2
+        and any(key in row for key in ("path", "ref", "recovery"))
+    ):
         raise AssetKitError(f"Missing source locator or unresolved source evidence for {source_id}")
     license = row.get("license")
     if ("license" in row and (not isinstance(license, str) or not license.strip())) or (
@@ -311,6 +322,11 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
     paths = PackagePaths(repo, record_file.parent, frozenset()) if version == 2 else None
     if paths:
         paths.validate(document)
+    registry = (
+        AssetRegistry.discover(repo)
+        if paths and any("ref" in source for asset in assets for source in _rows(asset, "sources"))
+        else None
+    )
     exports: list[RecordExport] = []
     inputs: list[BlobRef] = []
     recipes: list[BlobRef] = []
@@ -318,7 +334,7 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
         if not ASSET_ID.fullmatch(asset_id):
             raise AssetKitError(f"Expected a three-segment assetId in {path}: {asset_id}")
         entries, observations, verified_recipes = _read_asset(
-            repo, path, asset, paths, strict=strict
+            repo, path, asset, paths, registry, strict=strict
         )
         exports.extend(entries)
         inputs.extend(observations)
@@ -327,7 +343,13 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
 
 
 def _read_asset(
-    repo: Path, path: str, doc: dict[str, Any], paths: PackagePaths | None, *, strict: bool
+    repo: Path,
+    path: str,
+    doc: dict[str, Any],
+    paths: PackagePaths | None,
+    registry: AssetRegistry | None,
+    *,
+    strict: bool,
 ) -> tuple[list[RecordExport], list[BlobRef], list[BlobRef]]:
     owner = Path(path).parent
     asset_id = doc["assetId"]
@@ -336,20 +358,38 @@ def _read_asset(
         or (paths is None and doc.get("owner") != owner.as_posix())
     ):
         raise AssetKitError(f"Expected the canonical owner and provisional status in {path}")
-    path_for = paths.relative if paths else source_path
+    path_for = paths.member if paths else source_path
     path_key = "localPath" if paths else "path"
 
     def export_path_for(row: dict[str, Any]) -> str:
         if paths and "path" in row:
             raise AssetKitError(f"Use localPath for v2 export in {path}")
         if path_key in row:
-            return path_for(row[path_key])
+            return paths.relative(row[path_key]) if paths else path_for(row[path_key])
         if paths and "recovery" in row:
             return ""
         raise AssetKitError(f"Missing locator for {row.get('id')} in {path}")
 
     sources = _index_rows(_rows(doc, "sources"), "sourceId")
     recovered = record_recoveries(repo, doc, path, paths=paths)
+    referenced: dict[str, BlobRef] = {}
+    if registry is not None:
+        for row in sources.values():
+            if "ref" not in row:
+                continue
+            ref = ExportRef.from_json(row["ref"], context=asset_id)
+            export = registry.require_export(ref, expected=ref_byte_pin(row, ref.key))
+            local = export.local_path.relative_to(repo).as_posix() if export.local_path else None
+            if export.recovery is not None:
+                observed = observe_export_recovery(
+                    repo, export.recovery, ref.key, local, (export.pin.sha256, export.pin.bytes)
+                )
+            else:
+                assert local is not None  # require_export guarantees a locator
+                observed = _observe(
+                    repo, local, {"sha256": export.pin.sha256, "bytes": export.pin.bytes}
+                )
+            referenced[row["sourceId"]] = observed
     parts = _index_rows(_rows(doc, "parts"), "partId", stable_segment=strict)
     unresolved = _unique_text(doc.get("unresolved", []), f"{path} unresolved")
     dependencies: list[tuple[str, dict[str, Any]]] = []
@@ -383,11 +423,16 @@ def _read_asset(
         rev_sources = [sources[sid] for sid in source_ids]
         if strict:
             for source in rev_sources:
-                _check_source(source, unresolved)
+                _check_source(source, unresolved, v2=paths is not None)
         if strict or "frame" in rev:
-            rev_frame = _frame(rev.get("frame"), unresolved, context)
-            if rev_frame.evidence:
-                dependencies.append((path_for(rev_frame.evidence), {}))
+            raw_frame = rev.get("frame")
+            rev_frame = _frame(
+                paths.frame(raw_frame) if paths and isinstance(raw_frame, dict) else raw_frame,
+                unresolved,
+                context,
+            )
+            if isinstance(raw_frame, dict) and rev_frame.evidence:
+                dependencies.append((path_for(raw_frame["evidence"]), {}))
         else:
             rev_frame = None
 
@@ -402,12 +447,12 @@ def _read_asset(
             raise AssetKitError(f"No declared exports for {context}")
         if "recipe" in rev:
             recipe_path = (
-                path_for(rev["recipe"]) if paths else _recipe_path(repo, owner, rev["recipe"])
+                paths.relative(rev["recipe"]) if paths else _recipe_path(repo, owner, rev["recipe"])
             )
             recipe = _observe(repo, recipe_path, {})
             verified_recipes.append(recipe)
             verified_recipes.extend(
-                _verify_edition_recipe(repo, recipe, rev_sources, export_rows, paths)
+                _verify_edition_recipe(repo, recipe, rev_sources, export_rows, paths, referenced)
             )
         seen_paths: set[str] = set()
         for row in export_rows:
@@ -416,9 +461,14 @@ def _read_asset(
                 raise AssetKitError(f"Duplicate export path in {context}: {export_path}")
             seen_paths.add(export_path)
             if "frame" in row:
-                frame = _frame(row["frame"], unresolved, export_path)
+                raw_frame = row["frame"]
+                frame = _frame(
+                    paths.frame(raw_frame) if paths and isinstance(raw_frame, dict) else raw_frame,
+                    unresolved,
+                    export_path,
+                )
                 if frame.evidence:
-                    dependencies.append((path_for(frame.evidence), {}))
+                    dependencies.append((path_for(raw_frame["evidence"]), {}))
             else:
                 frame = rev_frame
             selectors: tuple[str, ...] = ()
@@ -473,6 +523,12 @@ def _read_asset(
         recovered[row["sourceId"]] if "recovery" in row else _observe(repo, p, row)
         for p, row in dependencies
     )
+    inputs.extend(
+        recovered[sid]
+        for sid, source in sources.items()
+        if sid in recovered and "path" not in source
+    )
+    inputs.extend(referenced.values())
     inputs.extend(verified_recipes)
     return exports, inputs, verified_recipes
 

@@ -325,3 +325,90 @@ def test_delivery_only_legacy_path_stays_visible_and_out_of_upload_plans(tmp_pat
     public_index(tmp_path, delivery_only=True, size=1)
     with pytest.raises(AssetKitError, match="differs from the public identity"):
         Workspace.load(tmp_path)
+
+
+def test_v2_teaching_archive_source_needs_exact_member_size(tmp_path):
+    checksums = f"{DIGEST}  {SOURCE}\n".encode()
+    write(tmp_path, "transport/teaching-sha256.txt", checksums)
+    teaching = {
+        "file": "old-teaching.zip",
+        "bytes": 1024,
+        "sha256": ZIP_SHA,
+        "key": "library/med-assets/teaching/archive--old-teaching.zip",
+        "payloads": 1,
+        "checksumList": {
+            "path": "transport/teaching-sha256.txt",
+            "sha256": sha256(checksums).hexdigest(),
+            "bytes": len(checksums),
+        },
+    }
+    locator = {"kind": "collection", "collection": "teaching-media", "member": SOURCE}
+    asset = record(tmp_path, locator)
+    asset.pop("schemaVersion")
+    asset.pop("owner")
+    asset["sources"][0].pop("path")
+    export = asset["revisions"][0]["exports"][0]
+    export.pop("path")
+    export.update(
+        localPath="exports/current/model.glb", bytes=13, sha256=sha256(b"active export").hexdigest()
+    )
+    write_json(tmp_path, RECORD, {"schemaVersion": 2, "assets": [asset]})
+    assert AssetRegistry.discover(tmp_path).get(asset["assetId"])
+    write_json(tmp_path, COLLECTIONS, {"teaching-media": teaching})
+    with pytest.raises(AssetKitError, match="Missing archived member byte count"):
+        check_asset_recoveries(tmp_path)
+    teaching["mediaBytes"] = {SOURCE: SIZE}
+    write_json(tmp_path, COLLECTIONS, {"teaching-media": teaching})
+    with pytest.raises(AssetKitError, match="local-only"):
+        check_asset_recoveries(tmp_path)
+    teaching["recoveryMemberBytes"] = teaching.pop("mediaBytes")
+    write_json(tmp_path, COLLECTIONS, {"teaching-media": teaching})
+    inputs = load_record(tmp_path, RECORD, strict=False).inputs
+    assert [(r.path, r.status) for r in inputs] == [(OUTPUT, "verified"), (SOURCE, "recoverable")]
+    teaching["recoveryMemberBytes"] = {SOURCE: SIZE + 1}
+    write_json(tmp_path, COLLECTIONS, {"teaching-media": teaching})
+    with pytest.raises(AssetKitError, match="Missing or mismatched recovery"):
+        check_asset_recoveries(tmp_path)
+
+
+def test_sync_observes_reference_to_recovery_only_export(tmp_path):
+    from assetkit.build import plan_record_sync
+
+    collection(tmp_path)
+    provider = {
+        "assetId": "anatomy:test:provider",
+        "revisions": [
+            {
+                "revisionId": "r01",
+                "exports": [{"id": "mesh", "recovery": COLLECTION, **CLAIM}],
+            }
+        ],
+    }
+    write_json(tmp_path, "provider/asset.record.json", {"schemaVersion": 2, "assets": [provider]})
+    consumer = {
+        "assetId": "anatomy:test:consumer",
+        "sources": [
+            {
+                "sourceId": "input",
+                "ref": {"asset": provider["assetId"], "revision": "r01", "export": "mesh"},
+                **CLAIM,
+            }
+        ],
+        "revisions": [
+            {
+                "revisionId": "r01",
+                "sourceIds": ["input"],
+                "exports": [{"id": "copy", "localPath": "copy.bin", **CLAIM}],
+            }
+        ],
+    }
+    write(tmp_path, "consumer/copy.bin", PAYLOAD)
+    target = "consumer/asset.record.json"
+    write_json(tmp_path, target, {"schemaVersion": 2, "assets": [consumer]})
+    plan = plan_record_sync(tmp_path, target)
+    assert [(r.path, r.sha256, r.bytes) for r in plan.inputs if r.status == "recoverable"] == [
+        (SOURCE, DIGEST, SIZE)
+    ]
+    collection(tmp_path, claim={**CLAIM, "bytes": SIZE + 1})
+    with pytest.raises(AssetKitError, match="mismatched recovery"):
+        plan_record_sync(tmp_path, target)

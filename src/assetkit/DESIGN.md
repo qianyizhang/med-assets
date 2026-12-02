@@ -18,7 +18,7 @@ Keep source identity, frame, units, laterality, derivation, and reuse rights wit
 
 ## Record contract
 
-**Identity.** Use three lowercase ASCII kebab-case segments, `<domain>:<lineage-or-subject>:<slug>` (domains: `anatomy`, `assembly`, `prop`, `rig`). Bind each revision/export ID to its repository-relative path, exact SHA-256, byte count, and evidenced part selectors. Keep the source, license, and recipe or replay reference with the package.
+**Identity.** Use three lowercase ASCII kebab-case segments, `<domain>:<lineage-or-subject>:<slug>` (domains: `anatomy`, `assembly`, `prop`, `rig`). Bind each revision/export ID to exact SHA-256, byte count, evidenced part selectors and a locator. V1 paths are repository-relative. V2 exports use a package-relative `localPath`, an immutable recovery locator, or both. Keep the source, license, and recipe or replay reference with the package.
 
 **Coordinates.** Declare the convention of the stored coordinates for every revision and export, with units and axes where known. Preserve source/subject identity separately. Compatibility for placement requires the expected frame or an evidenced source-to-target transform for that use.
 

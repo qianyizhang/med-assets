@@ -9,7 +9,6 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZipFile
 
 from med_assets.artifacts import (
-    HEX64,
     install_verified_bytes,
     repo_file,
     source_path,
@@ -18,6 +17,7 @@ from med_assets.artifacts import (
     verify_payload,
 )
 from med_assets.collection_members import member_manifest_pin
+from med_assets.teaching_archive import checksum_members
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -28,24 +28,6 @@ ENDPOINT = "https://r2-object-library.landy123007.chatgpt.site/download"
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
-
-
-def checksum_members(repo, row):
-    """Read the exact external SHA256SUMS used by recovery and film assembly."""
-    record = row['checksumList']
-    raw = verify_bytes(repo_file(repo, record['path']).read_bytes(), record)
-    members = {}
-    for line in raw.decode().splitlines():
-        digest, name = line.split('  ', 1)
-        source_path(name)
-        if name in members or not HEX64.fullmatch(digest):
-            raise ValueError(f'Invalid or duplicate archive checksum: {name}')
-        members[name] = {'path': name, 'sha256': digest, 'role': 'payload'}
-    if len(members) != row['payloads']:
-        raise ValueError('Archive checksum list count differs')
-    for name, size in row.get('mediaBytes', {}).items():
-        members[name]['bytes'] = size
-    return members
 
 
 def manifest(archive, row, repo):

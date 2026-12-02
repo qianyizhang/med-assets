@@ -3235,7 +3235,7 @@
             "asset": "anatomy:bp3d:right-femur-exterior",
             "revision": "comparison-2026-10-23",
             "export": "exterior",
-            "record": "assemblies/marrow-comparison/femur-exterior/asset.record.json"
+            "record": "assemblies/marrow-comparison/asset.record.json"
           }
         },
         {
@@ -3243,7 +3243,7 @@
             "asset": "assembly:bp3d:marrow-container",
             "revision": "illustrative-r03",
             "export": "container",
-            "record": "assemblies/marrow-comparison/illustrative-container/asset.record.json"
+            "record": "assemblies/marrow-comparison/asset.record.json"
           }
         },
         {
@@ -3251,7 +3251,7 @@
             "asset": "anatomy:kuczynski:trabecular-reference",
             "revision": "comparison-2026-10-23",
             "export": "reference",
-            "record": "assemblies/marrow-comparison/trabecular-reference/asset.record.json"
+            "record": "assemblies/marrow-comparison/asset.record.json"
           }
         }
       ],

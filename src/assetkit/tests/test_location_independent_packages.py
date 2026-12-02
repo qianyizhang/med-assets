@@ -12,6 +12,7 @@ import pytest
 
 from assetkit.discovery import declarations
 from assetkit.errors import AssetKitError
+from assetkit.recovery import check_asset_recoveries
 from assetkit.registry import AssetRegistry, BytePin, ExportRef
 
 REPO = Path(__file__).resolve().parents[3]
@@ -133,7 +134,8 @@ def test_downstream_catalogs_are_never_read_as_native_manifests(tmp_path):
     assert AssetRegistry.discover(tmp_path).counts()["assets"] == 1
 
 
-def test_v2_record_binds_existing_portable_recipe_without_rewriting_its_pins(tmp_path):
+@pytest.mark.parametrize("use_ref", [False, True])
+def test_v2_record_binds_existing_portable_recipe_without_rewriting_its_pins(tmp_path, use_ref):
     from assetkit.records import load_record
 
     document = package()
@@ -146,16 +148,30 @@ def test_v2_record_binds_existing_portable_recipe_without_rewriting_its_pins(tmp
     owner = write_record(tmp_path, "package", document).parent
     for member in ("mesh.glb", "input.glb"):
         (owner / member).write_bytes(b"mesh")
+    source_file = "package/input.glb"
+    if use_ref:
+        upstream = package("anatomy:test:input")
+        upstream["assets"][0]["revisions"][0]["exports"][0].update(pin)
+        provider = write_record(tmp_path, "provider", upstream).parent
+        (provider / "mesh.glb").write_bytes(b"mesh")
+        source_file = "provider/mesh.glb"
+        asset["sources"][0].pop("path")
+        asset["sources"][0]["ref"] = {
+            "asset": "anatomy:test:input",
+            "revision": "r01",
+            "export": "mesh",
+        }
+        write_record(tmp_path, "package", document)
     recipe = {
         "operation": "normal-i8",
-        "source": {"path": "package/input.glb", **pin},
+        "source": {"path": source_file, **pin},
         "output": {"path": "package/mesh.glb", **pin},
     }
     (owner / "recipe.json").write_text(json.dumps(recipe))
     record = load_record(tmp_path, "package/asset.record.json", strict=False)
     assert [item.path for item in record.recipe_inputs] == [
         "package/recipe.json",
-        "package/input.glb",
+        source_file,
         "package/mesh.glb",
     ]
 
@@ -172,6 +188,31 @@ def test_v2_record_binds_existing_portable_recipe_without_rewriting_its_pins(tmp
 def test_v2_requires_nonempty_asset_array(tmp_path, document):
     write_record(tmp_path, "package", document)
     with pytest.raises(AssetKitError, match="requires nonempty assets"):
+        AssetRegistry.discover(tmp_path)
+
+
+def test_v2_recovery_cannot_be_declared_on_the_package_envelope(tmp_path):
+    write_record(tmp_path, "package", package() | {"recovery": None})
+    for read in (AssetRegistry.discover, AssetRegistry.load, check_asset_recoveries):
+        with pytest.raises(AssetKitError, match="Recovery belongs on a source or export"):
+            read(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("pin", "message"),
+    [
+        ({"sha256": "b" * 64, "bytes": 42}, "Conflicting byte pin"),
+        ({"sha256": "a" * 64, "bytes": 43}, "Conflicting byte pin"),
+        ({"sha256": "a" * 64}, "Malformed byte pin"),
+    ],
+)
+def test_v2_source_reference_checks_the_input_pin(tmp_path, pin, message):
+    use = package("anatomy:test:consumer")
+    ref = {"asset": "anatomy:test:mesh", "revision": "r01", "export": "mesh"}
+    use["assets"][0]["sources"] = [{"sourceId": "input", "ref": ref} | pin]
+    write_record(tmp_path, "a-use", use)
+    write_record(tmp_path, "z-owner", package())
+    with pytest.raises(AssetKitError, match=message):
         AssetRegistry.discover(tmp_path)
 
 
@@ -317,4 +358,21 @@ def test_discovery_checks_recovery_shape_without_opening_catalogs(tmp_path):
     export["recovery"]["member"] = "../outside.glb"
     write_record(tmp_path, "package", document)
     with pytest.raises(AssetKitError, match="Invalid recovery locator"):
+        AssetRegistry.discover(tmp_path)
+
+
+@pytest.mark.parametrize("placement", ["artifact", "invented-owner"])
+def test_explicit_file_owner_only_applies_to_shared_inputs_and_evidence(tmp_path, placement):
+    document = package()
+    asset = document["assets"][0]
+    external = {"owner": "shared", "member": "data/file"}
+    if placement == "artifact":
+        asset["artifacts"] = [{"path": external}]
+    else:
+        write_record(tmp_path, "shared", package("anatomy:test:upstream"))
+        asset["sources"] = [
+            {"sourceId": "input", "path": {"owner": "shared/data", "member": "file"}}
+        ]
+    write_record(tmp_path, "consumer", document)
+    with pytest.raises(AssetKitError):
         AssetRegistry.discover(tmp_path)

@@ -31,14 +31,14 @@ The GLB has no external buffers/textures and can be imported directly. Its nativ
 source-frame location is retained, so frame the selected object in a viewer.
 Carry [ATTRIBUTION.md](ATTRIBUTION.md) with redistributed files.
 
-From a repository checkout with Git LFS installed, hydrate the two existing
+From a checkout with Git LFS and uv installed, hydrate the two existing
 source GLBs and this package/evidence. No private bundle or external atlas archive
 is required:
 
 ```sh
 git lfs install --local
 git lfs pull --include='models/hypothalamus/exports/source-candidate-01/*.glb,models/pituitary/exports/source-candidate-01/*.glb,assemblies/hypothalamus-pituitary/teaching-stalk-r01/*.glb,reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/*.png'
-python3 assemblies/hypothalamus-pituitary/recipes/verify_package.py
+uv run python assemblies/hypothalamus-pituitary/recipes/verify_package.py
 ```
 
 Recipe prerequisite: **Blender 4.3.2**, no third-party Python modules. Use new

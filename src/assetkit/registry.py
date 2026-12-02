@@ -436,13 +436,7 @@ class AssetRegistry:
         assets.extend(records)
         registry = cls(tuple(assets), root, owners)
         registry.validate()
-        for ref, context in dependencies:
-            try:
-                registry.require_export(ref)
-            except AssetKitError as exc:
-                raise AssetKitError(
-                    f"Unresolved export reference {ref.key} in {context}: {exc}"
-                ) from exc
+        registry._require_inputs(dependencies)
         if include_legacy_adapters:
             export_paths = {
                 export.path
@@ -461,19 +455,32 @@ class AssetRegistry:
             )
         return cls(tuple(assets), root, owners)
 
+    def _require_inputs(
+        self, dependencies: Iterable[tuple[ExportRef, BytePin | None, str]]
+    ) -> None:
+        for ref, expected, context in dependencies:
+            try:
+                self.require_export(ref, expected=expected)
+            except AssetKitError as exc:
+                raise AssetKitError(
+                    f"Unresolved export reference {ref.key} in {context}: {exc}"
+                ) from exc
+
     @classmethod
     def load_records(cls, repo: Path, paths: Iterable[str]) -> Self:
-        """Resolve explicit package records without discovering or inspecting other assets."""
+        """Read selected records, using declaration discovery for cross-package inputs."""
         paths = tuple(dict.fromkeys(paths))
         records = tuple(safe_path(repo, path) for path in paths)
         if any(path.name != RECORD for path in records):
             raise AssetKitError("Expected package-owned asset.record.json paths")
         owners = frozenset(path.parent for path in records)
-        assets, _ = _load_asset_records(
+        assets, dependencies = _load_asset_records(
             repo.resolve(), records, owners, inspect_glbs=False, observe_payloads=False
         )
         registry = cls(tuple(assets), repo.resolve(), owners)
         registry.validate()
+        if dependencies:
+            cls.discover(repo)._require_inputs(dependencies)
         return registry
 
     @cached_property
@@ -817,11 +824,19 @@ def _validate_legacy_pin(row: dict[str, Any], context: str) -> None:
     _byte_pin(context, row.get("sha256", "0" * 64), row.get("bytes", 0))
 
 
-def _declared_refs(value: object, context: str) -> Iterable[ExportRef]:
+def ref_byte_pin(row: dict[str, Any], context: str) -> BytePin | None:
+    """Parse an optional input pin. A supplied identity must include both fields."""
+    if "sha256" in row or "bytes" in row:
+        return _byte_pin(context, row.get("sha256"), row.get("bytes"))
+    return None
+
+
+def _declared_refs(value: object, context: str) -> Iterable[tuple[ExportRef, BytePin | None]]:
     if isinstance(value, dict):
         for key, child in value.items():
             if key in {"ref", "sourceRef", "exportRef"}:
-                yield ExportRef.from_json(child, context=context)
+                ref = ExportRef.from_json(child, context=context)
+                yield ref, ref_byte_pin(value, f"{ref.key} in {context}")
             elif key != "recovery":
                 yield from _declared_refs(child, context)
     elif isinstance(value, list):
@@ -837,9 +852,9 @@ def _load_asset_records(
     inspect_glbs: bool,
     declaration_only: bool = False,
     observe_payloads: bool = True,
-) -> tuple[list[Asset], list[tuple[ExportRef, str]]]:
+) -> tuple[list[Asset], list[tuple[ExportRef, BytePin | None, str]]]:
     assets: list[Asset] = []
-    dependencies: list[tuple[ExportRef, str]] = []
+    dependencies: list[tuple[ExportRef, BytePin | None, str]] = []
     for record_path in record_paths:
         owner = _rel(repo, record_path)
         try:
@@ -848,7 +863,9 @@ def _load_asset_records(
             paths = PackagePaths(repo, record_path.parent, owners) if version == 2 else None
             if paths:
                 paths.validate(document)
-                dependencies.extend((ref, owner) for ref in _declared_refs(document, owner))
+                dependencies.extend(
+                    (ref, pin, owner) for ref, pin in _declared_refs(document, owner)
+                )
             for row in rows:
                 record_recoveries(repo, row, owner, paths=paths, declaration_only=declaration_only)
                 assets.append(
@@ -899,7 +916,7 @@ def _record_asset(
     def frame_from(value: object) -> CoordinateFrame | None:
         if not isinstance(value, dict):
             return None
-        return CoordinateFrame.model_validate(value)
+        return CoordinateFrame.model_validate(paths.frame(value) if paths else value)
 
     revisions: list[Revision] = []
     for rev_row in doc.get("revisions", []):
@@ -930,12 +947,14 @@ def _record_asset(
             else "unknown"
         )
 
+        source = primary_src.get("path") or primary_src.get("title") if primary_src else None
+        if paths and primary_src:
+            if "ref" in primary_src:
+                source = ExportRef.from_json(primary_src["ref"], context=asset_id).key
+            elif "path" in primary_src:
+                source = paths.member(primary_src["path"])
         rev_prov = Provenance(
-            source=(
-                primary_src.get("path") or primary_src.get("title")
-                if primary_src is not None
-                else None
-            ),
+            source=source,
             subject=primary_src.get("subject") if primary_src is not None else None,
             license=(
                 str(primary_src["license"])

@@ -1,0 +1,77 @@
+{
+  "packages": [
+    {
+      "target": "assemblies/marrow-comparison/asset.record.json",
+      "records": [
+        "assemblies/marrow-comparison/femur-exterior/asset.record.json",
+        "assemblies/marrow-comparison/illustrative-container/asset.record.json",
+        "assemblies/marrow-comparison/trabecular-reference/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:right-femur-exterior",
+        "assembly:bp3d:marrow-container",
+        "anatomy:kuczynski:trabecular-reference"
+      ],
+      "resultSha256": "69b3a5d48a6db01f2eed3a0c9ecb98ca9d6f234fdbbd36e03f0d90c1451d6f33"
+    },
+    {
+      "target": "assemblies/hypothalamus-pituitary/asset.record.json",
+      "records": [
+        "assemblies/hypothalamus-pituitary/asset.record.json"
+      ],
+      "assetIds": [
+        "assembly:bp3d:hypothalamus-pituitary"
+      ],
+      "resultSha256": "ac29fe7502eb6be1eecf1bea34280b8377e53af120483259fa0e2b4116a561ab"
+    },
+    {
+      "target": "lessons/one-breath/terminal-study-r02/asset.record.json",
+      "records": [
+        "lessons/one-breath/terminal-study-r02/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:terminal-airspaces"
+      ],
+      "resultSha256": "824c8826f5c806c4e4dca8a1154634bdaf37087c0f2388d58833ac6bad4c463f"
+    }
+  ],
+  "sharedOwners": [
+    "lessons/one-breath/licenses",
+    "reviews/body-systems/2026-11-20-surface-quality",
+    "reviews/draft_bone/2026-10-23-marrow-comparison",
+    "reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01",
+    "reviews/teaching-assessments/2026-11-22-respiratory",
+    "sources/datasets/bp3d-4.0-glands",
+    "sources/datasets/marrow-comparison-v1",
+    "tools"
+  ],
+  "sourceRefs": {
+    "models/hypothalamus/exports/source-candidate-01/hypothalamus_source_frame.glb": {
+      "asset": "anatomy:bp3d:hypothalamus",
+      "revision": "source-candidate-01",
+      "export": "teaching"
+    },
+    "models/pituitary/exports/source-candidate-01/pituitary_source_frame.glb": {
+      "asset": "anatomy:bp3d:pituitary",
+      "revision": "source-candidate-01",
+      "export": "exterior"
+    }
+  },
+  "sourceRecoveries": {
+    "source:one-breath:archived-terminal-comparison": {
+      "kind": "collection",
+      "collection": "teaching-media",
+      "member": "lessons/one-breath/airway-r01/airway-route.glb"
+    }
+  },
+  "evidenceRepins": {
+    "assemblies/marrow-comparison/2026-10-23/README.md": {
+      "before": "fb0581c674b4dc0194111ab8312ce0b72888f55d09cc579f690a3300c630be0f",
+      "after": "9448fd0e4ee4e144bb82f516f48c5e5584ab21fd50cd6c5e11f3797b58aea90c"
+    },
+    "assemblies/hypothalamus-pituitary/teaching-stalk-r01/README.md": {
+      "before": "d00b1eb5dc0d4e8a1618dbe413c239372bd63a5931d420135577ddb351e80f24",
+      "after": "d93b50d89b2666377813e57419b92c1029c48726fc05de03f216017221fb0e24"
+    }
+  }
+}
