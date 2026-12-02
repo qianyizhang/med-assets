@@ -16,6 +16,7 @@ from .blobs import BlobRef, verify
 from .discovery import manifests
 from .errors import AssetKitError
 from .models import AssetModel
+from .package_records import PackagePaths, record_assets
 
 COLLECTIONS = "transport/collection-archives.json"
 GALLERY_ROUTE = re.compile(r"/assets/([0-9a-f]{64})/([A-Za-z0-9_.-]+)")
@@ -32,7 +33,24 @@ class GalleryRecovery(AssetModel):
     route: str
 
 
+type RecoveryLocator = CollectionRecovery | GalleryRecovery
+
 _LOCATOR = TypeAdapter(Annotated[CollectionRecovery | GalleryRecovery, Field(discriminator="kind")])
+
+
+def parse_recovery(raw: object, context: str, *, sha256: str) -> RecoveryLocator:
+    """Check immutable locator shape without consulting either recovery catalog."""
+    try:
+        locator = _LOCATOR.validate_python(raw)
+        if isinstance(locator, CollectionRecovery):
+            source_path(locator.member)
+        else:
+            match = GALLERY_ROUTE.fullmatch(locator.route)
+            if match is None or match[2] in {".", ".."} or match[1] != sha256:
+                raise ValueError(f"Malformed immutable Gallery recovery route: {locator.route}")
+    except (ValidationError, ValueError) as exc:
+        raise AssetKitError(f"Invalid recovery locator for {context}: {exc}") from exc
+    return locator
 
 
 def _json(repo: Path, path: str) -> Any:
@@ -49,7 +67,9 @@ def _members(repo: Path, collection: str) -> dict[str, dict[str, Any]]:
     return collection_members(repo, collection, entry)
 
 
-def _gallery(repo: Path, route: str, path: str, identity: tuple[str, int]) -> None:
+def _gallery(
+    repo: Path, route: str, path: str, identity: tuple[str, int], *, require_alias: bool = True
+) -> None:
     # Gallery owns the public delivery index and imports the AssetKit registry.
     from .gallery import DELIVERY_INDEX
 
@@ -69,32 +89,34 @@ def _gallery(repo: Path, route: str, path: str, identity: tuple[str, int]) -> No
     if (
         not isinstance(aliases, list)
         or not isinstance(historical, list)
-        or path not in [entry.get("path"), *aliases, *historical]
+        or (require_alias and path not in [entry.get("path"), *aliases, *historical])
         or claim_identity(entry | {"path": path}) != identity
         or any(entry.get(flag) is True for flag in ("localOnly", "private", "restricted"))
     ):
         raise AssetKitError(f"Gallery recovery differs from the published identity of {path}")
 
 
-def _observe_source(repo: Path, source: dict[str, Any]) -> BlobRef:
-    path = source_path(source["path"])
+def _observe_source(
+    repo: Path, source: dict[str, Any], *, paths: PackagePaths | None, declaration_only: bool
+) -> BlobRef | None:
+    raw_path = source["path"]
+    path = paths.relative(raw_path) if paths else source_path(raw_path)
     identity = claim_identity(source)
     if not isinstance(source.get("license"), str) or not source["license"].strip():
         raise AssetKitError(f"Missing recovery source rights for {path}")
     if identity[1] < 1:
         raise AssetKitError(f"Empty recovery source: {path}")
-    try:
-        locator = _LOCATOR.validate_python(source["recovery"])
-    except ValidationError as exc:
-        raise AssetKitError(f"Invalid recovery locator for {path}: {exc}") from exc
+    locator = parse_recovery(source["recovery"], path, sha256=identity[0])
+    if declaration_only:
+        return None
     if isinstance(locator, CollectionRecovery):
-        if source_path(locator.member) != path:
+        if paths is None and locator.member != path:
             raise AssetKitError(f"Recovery member must name the historical source path: {path}")
-        member = _members(repo, locator.collection).get(path)
+        member = _members(repo, locator.collection).get(locator.member)
         if member is None or claim_identity(member | {"path": path}) != identity:
             raise AssetKitError(f"Missing or mismatched recovery collection member: {path}")
     else:
-        _gallery(repo, locator.route, path, identity)
+        _gallery(repo, locator.route, path, identity, require_alias=paths is None)
 
     repo_file(repo, path, exists=False)
     observed = verify(repo, path, *identity)
@@ -108,22 +130,38 @@ def _observe_source(repo: Path, source: dict[str, Any]) -> BlobRef:
     return observed
 
 
-def _check_placement(value: Any, source_rows: set[int]) -> None:
+def _check_placement(value: Any, allowed_rows: set[int]) -> None:
     if isinstance(value, dict):
-        if "recovery" in value and id(value) not in source_rows:
-            raise AssetKitError("External recovery is allowed only on an asset record source")
+        if "recovery" in value and id(value) not in allowed_rows:
+            raise AssetKitError(
+                "External recovery is allowed only on an asset record source or a v2 export"
+            )
         for key, child in value.items():
             if key != "recovery":
-                _check_placement(child, source_rows)
+                _check_placement(child, allowed_rows)
     elif isinstance(value, list):
         for child in value:
-            _check_placement(child, source_rows)
+            _check_placement(child, allowed_rows)
+
+
+def check_export_recovery(
+    repo: Path, locator: RecoveryLocator, context: str, identity: tuple[str, int]
+) -> None:
+    if isinstance(locator, CollectionRecovery):
+        member = _members(repo, locator.collection).get(locator.member)
+        if member is None or claim_identity(member | {"path": locator.member}) != identity:
+            raise AssetKitError(f"Missing or mismatched recovery collection member for {context}")
+    else:
+        _gallery(repo, locator.route, context, identity, require_alias=False)
 
 
 def record_recoveries(
     repo: Path,
     document: dict[str, Any],
     owner: str,
+    *,
+    paths: PackagePaths | None = None,
+    declaration_only: bool = False,
 ) -> dict[str, BlobRef]:
     """Validate every locator, including those on a source with no current readers."""
     try:
@@ -131,7 +169,27 @@ def record_recoveries(
         rows = (
             [row for row in sources if isinstance(row, dict)] if isinstance(sources, list) else []
         )
-        _check_placement(document, {id(row) for row in rows})
+        export_rows = (
+            [
+                exp
+                for rev in document.get("revisions", [])
+                if isinstance(rev, dict)
+                for exp in rev.get("exports", [])
+                if isinstance(exp, dict)
+            ]
+            + [exp for exp in document.get("exports", []) if isinstance(exp, dict)]
+            if paths
+            else []
+        )
+        _check_placement(document, {id(row) for row in (*rows, *export_rows)})
+        for row in export_rows:
+            if "recovery" not in row:
+                continue
+            context = f"{document['assetId']}:{row.get('id')} in {owner}"
+            identity = claim_identity(row | {"path": context})
+            locator = parse_recovery(row["recovery"], context, sha256=identity[0])
+            if not declaration_only:
+                check_export_recovery(repo, locator, context, identity)
         recovered = {}
         for row in rows:
             if "recovery" not in row:
@@ -143,7 +201,9 @@ def record_recoveries(
                 or sum(candidate.get("sourceId") == source_id for candidate in rows) != 1
             ):
                 raise AssetKitError("Recovery requires a unique sourceId")
-            recovered[source_id] = _observe_source(repo, row)
+            observed = _observe_source(repo, row, paths=paths, declaration_only=declaration_only)
+            if observed is not None:
+                recovered[source_id] = observed
         return recovered
     except (ValueError, OSError, KeyError, TypeError) as exc:
         raise AssetKitError(f"Invalid source recovery in {owner}: {exc}") from exc
@@ -152,8 +212,16 @@ def record_recoveries(
 def check_asset_recoveries(repo: Path) -> None:
     """Apply the same source contract in the offline and review gates."""
     repo = repo.resolve()
-    for path in manifests(repo, "asset.record.json"):
+    records = manifests(repo, "asset.record.json")
+    owners = frozenset(path.parent for path in records)
+    for path in records:
         owner = path.relative_to(repo).as_posix()
         doc = _json(repo, owner)
         if isinstance(doc, dict):
-            record_recoveries(repo, doc, owner)
+            if doc.get("schemaVersion") == 2:
+                _, assets = record_assets(doc, owner)
+                paths = PackagePaths(repo, path.parent, owners)
+                for asset in assets:
+                    record_recoveries(repo, asset, owner, paths=paths)
+            else:
+                record_recoveries(repo, doc, owner)

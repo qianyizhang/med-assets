@@ -12,8 +12,6 @@ from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound import load_catalog
 from ultrasound_worked import CLOSEOUT, freeze_playback, read, standalone_files, wave_5b_replay_receipt
 
-from assetkit.registry import AssetRegistry
-
 from .compact import load_visit
 from .overlay import (
     PACKAGE,
@@ -25,7 +23,7 @@ from .overlay import (
     replace_once,
     verify_tree,
 )
-from .schema import slug, visit_data
+from .schema import part_registry, slug, visit_data, visit_parts
 
 
 def digest(raw):
@@ -79,8 +77,7 @@ def wave_visits(repo, decision, receipt):
                 or visit['proposedExceptions'] != source['exceptions']):
             raise ValueError(f'Wave decision differs from the reviewed declaration: {name}')
         loaded[name] = declaration
-    owners = {part['ref']['record'] for entry in loaded.values() for part in entry['record']['workedSlicer']['parts']}
-    registry = AssetRegistry.load_records(repo, sorted(owners))
+    registry = part_registry(repo, visit_parts(loaded.values()))
     promoted = []
     for name, visit in selected.items():
         record, _ = visit_data(loaded[name], registry)
@@ -271,9 +268,7 @@ def registered_acquisitions(repo, decision, receipt, retirements, *, compacted=N
             or {visit['id']: visit['manifestSha256'] for visit in visits} != decision['visitManifestSha256']):
         raise ValueError('Canonical chapter dispositions differ from the 86 accepted uses')
     declarations = wave_5b_declarations(repo, decision['visitManifestSha256'], compacted=compacted)
-    owner_paths = {part['ref']['record'] for declaration in declarations.values()
-                   for part in declaration['record']['workedSlicer']['parts']}
-    registry = AssetRegistry.load_records(repo, sorted(owner_paths))
+    registry = part_registry(repo, visit_parts(declarations.values()))
     promoted_count = 0
     for visit in visits:
         declaration = declarations[visit['id']]

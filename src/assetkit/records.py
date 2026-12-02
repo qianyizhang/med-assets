@@ -18,9 +18,9 @@ from .blobs import HEX64, BlobRef, MeshStats, inspect_mesh_bytes, read_verified,
 from .delivery import ImpactResult
 from .errors import AssetKitError
 from .models import AssetModel
+from .package_records import ASSET_ID, RECORD, PackagePaths, record_assets
 from .recovery import record_recoveries
 from .registry import (
-    MANIFEST_VERSION,
     CoordinateFrame,
     ExportRef,
     VoxelGrid,
@@ -29,13 +29,12 @@ from .registry import (
 from .workspace import ShowAssetResult, ShowExportView, Workspace
 
 _SEGMENT = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-_ASSET_ID = re.compile(rf"{_SEGMENT}:{_SEGMENT}:{_SEGMENT}")
 _ID = re.compile(_SEGMENT)
-_RECORD = "asset.record.json"
 
 
 @dataclass(frozen=True)
 class RecordExport:
+    asset_id: str
     revision_id: str | None
     export_id: str | None
     path: str
@@ -92,13 +91,6 @@ def _rows(owner: dict[str, Any], key: str) -> list[dict[str, Any]]:
     if not isinstance(values, list) or not all(isinstance(row, dict) for row in values):
         raise AssetKitError(f"Expected a list of objects for {key}")
     return values
-
-
-def _claim_path(row: dict[str, Any]) -> str:
-    path = row.get("path")
-    if not isinstance(path, str):
-        raise AssetKitError("Expected a repository-relative path in the artifact declaration")
-    return source_path(path)
 
 
 def _unique_text(values: object, context: str) -> tuple[str, ...]:
@@ -236,6 +228,7 @@ def _verify_edition_recipe(
     recipe: BlobRef,
     sources: list[dict[str, Any]],
     exports: list[dict[str, Any]],
+    paths: PackagePaths | None,
 ) -> tuple[BlobRef, ...]:
     """Bind the maintained portable recipe's source and output declarations."""
     if not recipe.path.endswith(".json"):
@@ -250,18 +243,30 @@ def _verify_edition_recipe(
     source, output = doc.get("source"), doc.get("output")
     if not isinstance(source, dict) or not isinstance(output, dict):
         raise AssetKitError(f"Missing portable recipe source or output pin in {recipe.path}")
-    source_file, output_file = _claim_path(source), _claim_path(output)
+    path_for = paths.relative if paths else source_path
+    # Portable recipe pins are consumed by tools/rebuild_asset.py. Their own
+    # schema keeps repository-relative paths across package-record versions.
+    try:
+        source_file = source_path(source.get("path"))
+        output_file = source_path(output.get("path"))
+    except ValueError as exc:
+        raise AssetKitError(f"Invalid source or output path in {recipe.path}: {exc}") from exc
     if not {"sha256", "bytes"} <= source.keys() or not {"sha256", "bytes"} <= output.keys():
         raise AssetKitError(f"Incomplete portable recipe input or output pin in {recipe.path}")
     source_pin, output_pin = claim_identity(source), claim_identity(output)
     if not any(
-        (row.get("path"), row.get("sha256"), row.get("bytes")) == (source_file, *source_pin)
+        row.get("path") is not None
+        and (path_for(row["path"]), row.get("sha256"), row.get("bytes"))
+        == (source_file, *source_pin)
         for row in sources
     ):
         raise AssetKitError(
             f"Portable recipe source differs from declared revision sources: {recipe.path}"
         )
-    declared_output = next((row for row in exports if row.get("path") == output_file), None)
+    key = "localPath" if paths else "path"
+    declared_output = next(
+        (row for row in exports if key in row and path_for(row[key]) == output_file), None
+    )
     if declared_output is None or any(
         field in declared_output and declared_output[field] != value
         for field, value in zip(("sha256", "bytes"), output_pin, strict=True)
@@ -290,35 +295,61 @@ def _check_source(row: dict[str, Any], unresolved: tuple[str, ...]) -> None:
         _identity_claim(row, source_id)
 
 
-def _read_record(repo: Path, path: str) -> tuple[bytes, dict[str, Any]]:
-    if Path(source_path(path)).name != _RECORD:
-        raise AssetKitError(f"Expected a package-owned {_RECORD}: {path}")
+def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
+    """Read a record losslessly for sync, or enforce the batch contract for registration."""
+    repo = repo.resolve()
+    if Path(source_path(path)).name != RECORD:
+        raise AssetKitError(f"Expected a package-owned {RECORD}: {path}")
     record_file = safe_path(repo, path)
     if not record_file.is_file():
         raise AssetKitError(f"Missing canonical owner record: {path}")
     raw = record_file.read_bytes()
-    doc = json.loads(raw, object_pairs_hook=unique_keys)
-    if (
-        not isinstance(doc, dict)
-        or type(doc.get("schemaVersion")) is not int
-        or doc["schemaVersion"] != MANIFEST_VERSION
-        or not isinstance(doc.get("assetId"), str)
-        or not _ASSET_ID.fullmatch(doc["assetId"])
-    ):
-        raise AssetKitError(f"Expected AssetKit schema v1 and a three-segment assetId in {path}")
-    return raw, doc
+    document = json.loads(raw, object_pairs_hook=unique_keys)
+    if not isinstance(document, dict) or "schemaVersion" not in document:
+        raise AssetKitError(f"Expected an explicit package schemaVersion in {path}")
+    version, assets = record_assets(document, path)
+    paths = PackagePaths(repo, record_file.parent, frozenset()) if version == 2 else None
+    if paths:
+        paths.validate(document)
+    exports: list[RecordExport] = []
+    inputs: list[BlobRef] = []
+    recipes: list[BlobRef] = []
+    for asset_id, asset in _index_rows(assets, "assetId").items():
+        if not ASSET_ID.fullmatch(asset_id):
+            raise AssetKitError(f"Expected a three-segment assetId in {path}: {asset_id}")
+        entries, observations, verified_recipes = _read_asset(
+            repo, path, asset, paths, strict=strict
+        )
+        exports.extend(entries)
+        inputs.extend(observations)
+        recipes.extend(verified_recipes)
+    return AssetRecord(path, raw, document, tuple(exports), tuple(inputs), tuple(recipes))
 
 
-def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
-    """Read a record losslessly for sync, or enforce the batch contract for registration."""
-    raw, doc = _read_record(repo, path)
+def _read_asset(
+    repo: Path, path: str, doc: dict[str, Any], paths: PackagePaths | None, *, strict: bool
+) -> tuple[list[RecordExport], list[BlobRef], list[BlobRef]]:
     owner = Path(path).parent
     asset_id = doc["assetId"]
-    if strict and (doc.get("owner") != owner.as_posix() or doc.get("status") != "provisional"):
+    if strict and (
+        doc.get("status") != "provisional"
+        or (paths is None and doc.get("owner") != owner.as_posix())
+    ):
         raise AssetKitError(f"Expected the canonical owner and provisional status in {path}")
+    path_for = paths.relative if paths else source_path
+    path_key = "localPath" if paths else "path"
+
+    def export_path_for(row: dict[str, Any]) -> str:
+        if paths and "path" in row:
+            raise AssetKitError(f"Use localPath for v2 export in {path}")
+        if path_key in row:
+            return path_for(row[path_key])
+        if paths and "recovery" in row:
+            return ""
+        raise AssetKitError(f"Missing locator for {row.get('id')} in {path}")
 
     sources = _index_rows(_rows(doc, "sources"), "sourceId")
-    recovered = record_recoveries(repo, doc, path)
+    recovered = record_recoveries(repo, doc, path, paths=paths)
     parts = _index_rows(_rows(doc, "parts"), "partId", stable_segment=strict)
     unresolved = _unique_text(doc.get("unresolved", []), f"{path} unresolved")
     dependencies: list[tuple[str, dict[str, Any]]] = []
@@ -330,9 +361,9 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
 
     for row in (*sources.values(), *_rows(doc, "artifacts")):
         if "path" in row:
-            dependencies.append((_claim_path(row), row))
+            dependencies.append((path_for(row["path"]), row))
         for evidence in _rows(row, "evidence"):
-            dependencies.append((_claim_path(evidence), evidence))
+            dependencies.append((path_for(evidence["path"]), evidence))
 
     for revision_id, rev in all_revisions.items():
         context = f"{asset_id}@{revision_id}"
@@ -344,7 +375,7 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
             evidence = rev["recipeEvidence"]
             if not isinstance(evidence, dict):
                 raise AssetKitError(f"Invalid recipe evidence for {context}")
-            dependencies.append((_claim_path(evidence), evidence))
+            dependencies.append((path_for(evidence["path"]), evidence))
 
         source_ids = _unique_text(rev.get("sourceIds", []), f"{context} sourceIds")
         if set(source_ids) - sources.keys() or (strict and not source_ids):
@@ -356,7 +387,7 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
         if strict or "frame" in rev:
             rev_frame = _frame(rev.get("frame"), unresolved, context)
             if rev_frame.evidence:
-                dependencies.append((source_path(rev_frame.evidence), {}))
+                dependencies.append((path_for(rev_frame.evidence), {}))
         else:
             rev_frame = None
 
@@ -370,19 +401,24 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
         if not export_rows:
             raise AssetKitError(f"No declared exports for {context}")
         if "recipe" in rev:
-            recipe = _observe(repo, _recipe_path(repo, owner, rev["recipe"]), {})
+            recipe_path = (
+                path_for(rev["recipe"]) if paths else _recipe_path(repo, owner, rev["recipe"])
+            )
+            recipe = _observe(repo, recipe_path, {})
             verified_recipes.append(recipe)
-            verified_recipes.extend(_verify_edition_recipe(repo, recipe, rev_sources, export_rows))
+            verified_recipes.extend(
+                _verify_edition_recipe(repo, recipe, rev_sources, export_rows, paths)
+            )
         seen_paths: set[str] = set()
         for row in export_rows:
-            export_path = _claim_path(row)
-            if export_path in seen_paths:
+            export_path = export_path_for(row)
+            if export_path and export_path in seen_paths:
                 raise AssetKitError(f"Duplicate export path in {context}: {export_path}")
             seen_paths.add(export_path)
             if "frame" in row:
                 frame = _frame(row["frame"], unresolved, export_path)
                 if frame.evidence:
-                    dependencies.append((source_path(frame.evidence), {}))
+                    dependencies.append((path_for(frame.evidence), {}))
             else:
                 frame = rev_frame
             selectors: tuple[str, ...] = ()
@@ -390,7 +426,7 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
                 part_ids = _unique_text(row.get("partIds", []), f"{context} partIds")
                 if set(part_ids) - parts.keys():
                     raise AssetKitError(f"Unknown part declaration for {export_path}")
-                if not scoped_whole_packed_export(export_path, frame, part_ids):
+                if not export_path or not scoped_whole_packed_export(export_path, frame, part_ids):
                     selectors = tuple(
                         selector
                         for part_id in part_ids
@@ -401,15 +437,19 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
             if frame is not None:
                 _check_voxel_grid(row, frame, export_path)
             exports.append(
-                RecordExport(revision_id, row.get("id"), export_path, row, selectors, frame)
+                RecordExport(
+                    asset_id, revision_id, row.get("id"), export_path, row, selectors, frame
+                )
             )
 
     for row in _rows(doc, "exports"):
-        exports.append(RecordExport(None, row.get("id"), _claim_path(row), row))
+        exports.append(RecordExport(asset_id, None, row.get("id"), export_path_for(row), row))
 
     claims: dict[str, dict[str, Any]] = {}
     inventory_paths: set[str] = set()
     for entry in exports:
+        if not entry.path:
+            continue
         if entry.revision_id is None:
             if entry.path in inventory_paths:
                 raise AssetKitError(f"Duplicate inventory export {entry.path}")
@@ -434,7 +474,7 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
         for p, row in dependencies
     )
     inputs.extend(verified_recipes)
-    return AssetRecord(path, raw, doc, tuple(exports), tuple(inputs), tuple(verified_recipes))
+    return exports, inputs, verified_recipes
 
 
 def export_mesh(repo: Path, observed: BlobRef, *, packed_mesh: bool = False) -> MeshStats | None:
@@ -479,7 +519,8 @@ def check_port(
         (
             entry
             for entry in record.exports
-            if (entry.revision_id, entry.export_id) == (ref.revision, ref.export)
+            if (entry.asset_id, entry.revision_id, entry.export_id)
+            == (ref.asset, ref.revision, ref.export)
         ),
         None,
     )
@@ -500,7 +541,9 @@ def check_port(
     ) != pin:
         raise AssetKitError(f"Declared export identity differs from the independent pin for {key}")
 
-    for use in _rows(record.doc, "uses"):
+    _, assets = record_assets(record.doc, expected.record)
+    owner_asset = next(row for row in assets if row["assetId"] == ref.asset)
+    for use in _rows(owner_asset, "uses"):
         if use.get("status") != "provisional":
             raise AssetKitError(f"New adoption must be provisional in {expected.record}")
     missing_selectors = set(expected.selectors) - set(selected.selectors)
@@ -532,7 +575,7 @@ def check_port(
                 raise AssetKitError(
                     f"Hydrated bytes required for recipe input: {recipe_input.path}"
                 )
-    if _read_record(repo, expected.record)[0] != record.raw:
+    if safe_path(repo, expected.record).read_bytes() != record.raw:
         raise AssetKitError(f"Owner record changed during acceptance for {key}")
     return PortCheck(
         record=expected.record,

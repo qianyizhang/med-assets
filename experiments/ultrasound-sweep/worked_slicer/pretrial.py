@@ -13,7 +13,6 @@ from tempfile import TemporaryDirectory
 from med_assets.artifacts import repo_file, source_path, verify_bytes
 from ultrasound_worked import read
 
-from assetkit.registry import AssetRegistry
 
 from . import carotid_runtime, worked_echo_runtime
 from .compact import load_visit
@@ -29,7 +28,7 @@ from .overlay import (
     worked_inputs,
 )
 from .portable import CACHE, PLAYER, materialize_player
-from .schema import EXCEPTIONS, bundle_bytes, mesh_bytes, visit_data
+from .schema import EXCEPTIONS, bundle_bytes, mesh_bytes, part_registry, visit_data, visit_parts
 from .schema import load_visit as load_visit_raw
 
 TAG = 'wave5c-'
@@ -338,8 +337,7 @@ def assemble(release, pin, declarations, bundle, output, *, cache=CACHE, portabl
         for claim in visit['evidence'].values():
             bundle_bytes(bundle, claim, batch_bundle=bundle)
 
-    packages = {part['ref']['record'] for _, visit, _ in visits for part in visit['record']['workedSlicer']['parts']}
-    registry = AssetRegistry.load_records(REPO, sorted(packages))
+    registry = part_registry(REPO, visit_parts(visit for _, visit, _ in visits))
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='.vascular-pilot-', dir=output.parent) as directory:
         stage = Path(directory) / 'pilot'

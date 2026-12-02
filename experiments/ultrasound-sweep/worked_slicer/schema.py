@@ -5,6 +5,7 @@ import math
 import re
 from copy import deepcopy
 from hashlib import sha256
+from pathlib import Path
 
 from med_assets.artifacts import (
     HEX64,
@@ -16,7 +17,7 @@ from med_assets.artifacts import (
 )
 
 from assetkit.blobs import read_verified
-from assetkit.registry import RecordExportRef
+from assetkit.registry import AssetRegistry, BytePin, ExportRef, RecordExportRef
 
 MODES = {'ct-raster', 'runtime-slicer'}
 EXCEPTIONS = {'diffuse-interface', 'acoustic-phenomenon', 'signal-measurement', 'procedural-motion'}
@@ -29,6 +30,10 @@ ACCURACY_FILES = (
     ('shadowAccuracy', 'shadow-witness.json'),
     ('reusedAccuracy', 'reused-accuracy.json'),
 )
+# The sealed player embeds this historical field. It has no role in source lookup.
+FROZEN_PLAYER_RECORDS = {
+    ('thyroid-nodule', 'thyroid'): 'models/thyroid_s1127/asset.record.json',
+}
 
 
 def slug(value):
@@ -66,6 +71,61 @@ def check_pose(pose):
         raise ValueError('Probe width must be positive millimetres')
 
 
+def part_registry(repo, parts):
+    """Share one declaration read across all parts, using targeted reads for legacy-only input."""
+    refs = [part['ref'] for part in parts]
+    if any(not isinstance(ref, dict) or 'record' not in ref for ref in refs):
+        return AssetRegistry.discover(repo)
+    return AssetRegistry.load_records(repo, sorted({
+        RecordExportRef.from_json(ref, context='Worked part').record for ref in refs
+    }))
+
+
+def visit_parts(declarations):
+    return (part for entry in declarations for part in entry['record']['workedSlicer']['parts'])
+
+
+def binding_path(registry, part, coordinates, *, visit, sweep):
+    raw = part['ref']
+    context = f'{visit}/{part["id"]}'
+    if isinstance(raw, dict) and 'record' in raw and (visit, part['id']) not in FROZEN_PLAYER_RECORDS:
+        _, _, export = registry.require_record_export(RecordExportRef.from_json(raw, context=context))
+        if not export.path or (part['sha256'], part['bytes']) != (export.sha256, export.bytes):
+            raise ValueError(f'AssetKit identity differs from the mesh pin: {part["id"]}')
+        return export.path
+
+    ref = ExportRef.from_json(raw, context=context)
+    export = registry.require_export(ref, expected=BytePin(part['sha256'], part['bytes']))
+    grid = export.voxel_grid
+    # The migrated lesson consumes native voxel indices directly in its named case.
+    identity = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    if (export.frame is None or export.frame.convention != 'voxel-index'
+            or export.frame.units not in (None, 'voxel') or grid is None
+            or coordinates.get('meshUnits') != f'{grid.case} native voxel indices'
+            or part.get('meshToVoxel', identity) != identity
+            or grid.shape != tuple(coordinates['shape'])
+            or grid.ras_mm_from_voxel != tuple(map(tuple, coordinates['rasMmFromVoxel']))
+            or any(not math.isclose(math.hypot(*(row[axis] for row in grid.ras_mm_from_voxel[:3])),
+                                    coordinates['voxelMm'], abs_tol=1e-6)
+                   for axis in range(3))):
+        raise ValueError(f'Incompatible voxel placement for {ref.key} in {context}')
+    export.frame.require_voxel_sweep(sweep)
+    if export.local_path is None:
+        raise ValueError(f'Worked playback requires a local mesh for {ref.key}')
+    return export.local_path
+
+
+def player_record(record):
+    """Reproduce the embedded record of the sealed player for the migrated binding."""
+    if not any(visit == record['id'] for visit, _ in FROZEN_PLAYER_RECORDS):
+        return record
+    result = deepcopy(record)
+    for part in result['workedSlicer']['parts']:
+        if alias := FROZEN_PLAYER_RECORDS.get((record['id'], part['id'])):
+            part['ref']['record'] = alias
+    return result
+
+
 def visit_data(declaration, registry):
     if declaration['version'] != 1 or not all(HEX64.fullmatch(declaration[key]) for key in (
         'baselineManifest', 'workedReceiptSha256',
@@ -94,10 +154,9 @@ def visit_data(declaration, registry):
         if (type(part['displayOnly']) is not bool or part['displayOnly'] != (part['tissue'] is None)
                 or not finite(part['opacity']) or not 0 <= part['opacity'] <= 1):
             raise ValueError(f'Invalid tissue, opacity or pose-only assignment: {part_id}')
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(part['ref']))
-        if not export.path or part['sha256'] != export.sha256 or part['bytes'] != export.bytes:
-            raise ValueError(f'AssetKit identity differs from the mesh pin: {part_id}')
-        exports[part_id] = export.path
+        exports[part_id] = binding_path(
+            registry, part, coordinates, visit=record['id'], sweep=declaration['standaloneSweep'],
+        )
         source_path(part['file'])
         if 'meshToVoxel' in part:
             affine = part['meshToVoxel']
@@ -223,4 +282,7 @@ def bundle_bytes(bundle, claim, *, batch_bundle=None):
 
 
 def mesh_bytes(repo, part, exported_path):
-    return read_verified(repo, exported_path, part['sha256'], part['bytes'])
+    path = Path(exported_path)
+    if path.is_absolute():
+        path = path.relative_to(repo.resolve())
+    return read_verified(repo, path.as_posix(), part['sha256'], part['bytes'])

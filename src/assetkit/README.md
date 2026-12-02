@@ -91,16 +91,18 @@ Run `uv run assetkit review check` to validate the maintained teaching register 
 An `asset.record.json` source can retain its historical repository path, source
 credit, exact `sha256` and `bytes` after the payload moves to a verified public
 collection or an immutable Gallery route. Only a direct `sources` row may
-declare a `recovery` entry.
+declare a `recovery` entry in v1. A v2 export can declare its own immutable
+recovery locator. The v2 locator retains the archive member or Gallery route
+when the package moves.
 
 For a collection use `{"kind":"collection","collection":"collection-id","member":"models/package/exports/r01/source.glb"}`.
-The member must be the historical source path. The collection catalog pins the
+In v1 the member must be the historical source path. The collection catalog pins the
 ZIP and the exact copy of its embedded payload manifest in `membersManifest`.
 The member's size and digest must match the source declaration.
 
 For Gallery use `{"kind":"gallery","route":"/assets/<sha256>/<name>"}`.
-The public delivery index must bind that exact route, source path, bytes and
-digest. Validation succeeds offline with matching local bytes, a matching LFS
+The public delivery index must bind the exact route, byte count and digest.
+V1 also requires the source path among the route’s published or historical paths. Validation succeeds offline with matching local bytes, a matching LFS
 pointer, or an absent historical file and its verified recovery metadata. Use
 the [transport restore procedure](../../transport/README.md#restore-an-archived-collection) to recover payload bytes for an old recipe.
 

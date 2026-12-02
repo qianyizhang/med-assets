@@ -2691,7 +2691,7 @@
     "models/skin/asset.record.json": "71fbfd134d841f5b746bea7ac1418ae8b5fc6742cb48a50b5955bed043ddc774",
     "models/spleen_s1233/asset.record.json": "a33eb2aa3b36daf5ff7334130eff1a26dc7e8d1170163b90caf2927dd0e30e3b",
     "models/thoracolumbar_vertebrae_s1233/asset.record.json": "cdb2757c9554980861861fb66eb0d36dc77e91dd02f598077be5bd636b83832d",
-    "models/thyroid_s1127/asset.record.json": "ba021ae0a431bca316e0ab1afd240094c7e849a45b0c830cf3e0279d0624d37f",
+    "models/thyroid_s1127/asset.record.json": "f9634df72cb9a2a29f5473c93786862942d2294b77dbeeb5e0906b635787dcac",
     "models/trachea_s1127/asset.record.json": "392c48be2cee67d627571d1c2e758622be6ccfa97dbd8c5375dd5101b30cff0a"
   },
   "protectedExportDigests": {

@@ -8,6 +8,7 @@ from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
 from ultrasound_progress import REVIEW_ROOT
 from ultrasound_progress import read_json as read
 
+from assetkit.package_records import record_assets
 from assetkit.registry import RecordExportRef
 
 
@@ -27,7 +28,9 @@ def worked_library(repo, registry, study, selections):
         folder = repo_file(repo, f'{REVIEW_ROOT}/{slug}/gallery-card.json').parent
         card = read(folder / 'gallery-card.json')
         package = validate_reviews(folder / 'reviews.json', allow_lfs_pointers=True)
-        owner = read(repo_file(repo, card['exportRef']['record']))
+        path = repo_file(repo, card['exportRef']['record'])
+        _, declarations = record_assets(read(path), path)
+        owner, = (row for row in declarations if row['assetId'] == card['exportRef']['asset'])
         if package['rubricHash'] != rubric or card['slug'] != slug:
             raise ValueError(f'Outdated Library review or wrong card: {slug}')
         scores = {(r['case'], r['chapter'], r['revision']): r for r in package['records']}

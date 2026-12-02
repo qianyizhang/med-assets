@@ -15,7 +15,7 @@ import survey_chapter_assets as survey
 
 from assetkit.sweep_loads import SweepLoadBudgets
 
-from .schema import mesh_bytes, visit_data
+from .schema import mesh_bytes, part_registry, player_record, visit_data, visit_parts
 
 PACKAGE = Path(__file__).resolve().parent
 DECISION = survey.CAMPAIGN / "wave-5b/closeout.json"
@@ -95,6 +95,9 @@ def checked_catalog_scope(catalog, registry, decision, *, overlay_receipt=None, 
     paths = declaration_files()
     survey.check_membership("Accepted Worked declarations", pinned, paths)
     sources = wave_5b_declarations(survey.ROOT, pinned, compacted=compacted)
+    parts = list(visit_parts(sources.values()))
+    if any(not isinstance(part["ref"], dict) or "record" not in part["ref"] for part in parts):
+        registry = part_registry(survey.ROOT, parts)
     visits = []
     checked = {}
     for id_, declaration in sorted(sources.items()):
@@ -253,7 +256,7 @@ def registered_scene(player, declaration, record, exports):
     config = record["workedSlicer"]
     acquisition = player.read(f"worked/tours/{family}/{visit}-sweep.html").decode()
     match = re.search(r'<script[^>]*id="record"[^>]*>([\s\S]*?)</script>', acquisition)
-    if match is None or json.loads(match[1], object_pairs_hook=survey.unique_keys) != record:
+    if match is None or json.loads(match[1], object_pairs_hook=survey.unique_keys) != player_record(record):
         raise ValueError(f"Packed Worked acquisition record differs: {visit}")
     adapter = f"slicer-{visit}.js"
     if f'data-slicer-adapter="../cases/{owner}/{adapter}"' not in acquisition:

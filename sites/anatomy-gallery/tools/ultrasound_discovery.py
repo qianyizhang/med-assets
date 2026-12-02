@@ -14,6 +14,7 @@ from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog
 from ultrasound_library import worked_library
 
 from assetkit.delivery import DeliveryGraph
+from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
 
 STUDY = 'experiments/ultrasound-sweep'
@@ -208,7 +209,9 @@ def freeze_into(repo, assembled, destination):
 
 
 def native_library_entry(repo, asset, revision, export):
-    owner = read(repo_file(repo, asset.source_manifest))
+    path = repo_file(repo, asset.source_manifest)
+    _, declarations = record_assets(read(path), path)
+    owner, = (row for row in declarations if row['assetId'] == asset.id)
     rev = next(row for row in owner['revisions'] if row['revisionId'] == revision)
     sources = [row for row in owner['sources'] if row['sourceId'] in rev['sourceIds']]
     return dict(asset=asset.id, title=asset.title, revision=revision, port=export.id, path=export.path,

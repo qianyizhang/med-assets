@@ -27,7 +27,7 @@ from verify_mesh_slicer import (
     sampled_segments,
 )
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from worked_slicer.schema import binding_path, mesh_bytes, part_registry
 
 STUDY = Path(__file__).resolve().parents[3]
 REPO = STUDY.parents[1]
@@ -378,17 +378,17 @@ def run_gate(visit, frozen_path, output, reference_path=None):
     ):
         raise ValueError("Nodule registration differs from the pinned s1127 coordinate system.")
 
-    registry = AssetRegistry.load_records(
-        REPO, sorted({part["ref"]["record"] for part in config["parts"]})
-    )
+    registry = part_registry(REPO, config["parts"])
     meshes = {}
     for part in config["parts"]:
         if part["id"] not in {LESION, "torso", *MASKS}:
             continue
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(part["ref"]))
-        if (part["sha256"], part["bytes"]) != (export.sha256, export.bytes):
-            raise ValueError(f"AssetKit identity differs for {part['id']}.")
-        meshes[part["id"]] = {"id": part["id"], "sha256": export.sha256, "path": str(export.path)}
+        path = binding_path(
+            registry, part, coords, visit=visit["record"]["id"], sweep=visit["standaloneSweep"]
+        )
+        mesh_bytes(REPO, part, path)
+        relative = path.relative_to(REPO).as_posix() if isinstance(path, Path) else path
+        meshes[part["id"]] = {"id": part["id"], "sha256": part["sha256"], "path": relative}
 
     outline = config["chapters"]
     if len(outline) != 8 or {chapter["id"] for chapter in outline} != {

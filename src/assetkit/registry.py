@@ -5,19 +5,27 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Self
 
 from pydantic import Field, FiniteFloat, PositiveInt, model_validator
 
 from med_assets.artifacts import unique_keys
 
-from .blobs import inspect_mesh, normalize_path, safe_path, verify
-from .discovery import SKIP_DIRS, manifests
+from .blobs import HEX64, inspect_mesh, normalize_path, safe_path, verify
+from .discovery import SKIP_DIRS, declarations
 from .errors import AssetKitError
 from .models import AssetModel
-from .recovery import record_recoveries
+from .package_records import RECORD, PackagePaths, record_assets
+from .recovery import (
+    CollectionRecovery,
+    GalleryRecovery,
+    RecoveryLocator,
+    parse_recovery,
+    record_recoveries,
+)
 from .vocab import ConceptGraph
 
 ASSET_KINDS = frozenset({"model", "assembly", "diagram", "rig", "generator", "detail"})
@@ -35,6 +43,20 @@ class ExportRef(AssetModel):
     asset: str
     revision: str
     export: str
+
+    @property
+    def key(self) -> str:
+        return f"{self.asset}@{self.revision}:{self.export}"
+
+    @classmethod
+    def from_json(cls, value: object, *, context: str) -> Self:
+        try:
+            ref = cls.model_validate(value)
+            if not all(field.strip() for field in (ref.asset, ref.revision, ref.export)):
+                raise ValueError("Export reference IDs must be nonempty")
+            return ref
+        except ValueError as exc:
+            raise AssetKitError(f"Invalid export reference {value!r} in {context}: {exc}") from exc
 
 
 class RecordExportRef(ExportRef):
@@ -261,10 +283,11 @@ class Export(AssetModel):
     parts: tuple[Part, ...] = ()
     voxel_grid: VoxelGrid | None = None
     frame: CoordinateFrame | None = None
+    recovery: CollectionRecovery | GalleryRecovery | None = None
 
     def validate_invariants(self, context: str) -> None:
-        if not self.id.strip() or not self.path.strip():
-            raise AssetKitError(f"Export requires non-empty id and path in {context}")
+        if not self.id.strip() or not (self.path.strip() or self.recovery is not None):
+            raise AssetKitError(f"Export requires an id and a locator in {context}")
         if self.bytes is not None and self.bytes < 0:
             raise AssetKitError(f"Negative export bytes on '{self.id}' in {context}")
         if self.triangles is not None and self.triangles < 0:
@@ -315,6 +338,7 @@ class Asset(AssetModel):
     source_manifest: str | None = None
     unresolved: tuple[str, ...] = ()
     status: str | None = None
+    package_schema: int | None = Field(default=None, exclude=True)
 
     def validate_invariants(self) -> None:
         if not self.id.strip() or not self.owner_dir.strip():
@@ -330,10 +354,44 @@ class Asset(AssetModel):
 
 
 @dataclass(frozen=True)
+class BytePin:
+    sha256: str
+    bytes: int
+
+    def __post_init__(self) -> None:
+        if (
+            not isinstance(self.sha256, str)
+            or not HEX64.fullmatch(self.sha256)
+            or type(self.bytes) is not int
+            or self.bytes < 0
+        ):
+            raise AssetKitError(f"Malformed byte pin: {self!r}")
+
+
+@dataclass(frozen=True)
+class ResolvedExport:
+    ref: ExportRef
+    pin: BytePin
+    local_path: Path | None
+    recovery: RecoveryLocator | None
+    frame: CoordinateFrame | None
+    voxel_grid: VoxelGrid | None
+    parts: tuple[Part, ...]
+    provenance: Provenance
+
+
+@dataclass(frozen=True)
 class AssetRegistry:
     """Owns all maintained Assets, Revisions, Exports, and Parts."""
 
     assets: tuple[Asset, ...] = ()
+    _root: Path | None = field(default=None, repr=False, compare=False)
+    _owners: frozenset[Path] = field(default_factory=frozenset, repr=False, compare=False)
+
+    @classmethod
+    def discover(cls, repo: Path) -> Self:
+        """Read declared exports and locator shapes independently of delivery and payloads."""
+        return cls._read(repo, declaration_only=True)
 
     @classmethod
     def load(
@@ -342,15 +400,49 @@ class AssetRegistry:
         *,
         include_legacy_adapters: bool = True,
         inspect_glbs: bool = False,
-    ) -> AssetRegistry:
-        root = repo.resolve()
-        assets, covered_dirs = _load_native_assets(root, inspect_glbs=inspect_glbs)
-        manifest_dirs = covered_dirs.copy()
-        existing_ids = {a.id for a in assets}
-        record_assets = _load_asset_records(
-            root, covered_dirs, existing_ids, inspect_glbs=inspect_glbs
+    ) -> Self:
+        return cls._read(
+            repo,
+            declaration_only=False,
+            inspect_glbs=inspect_glbs,
+            include_legacy_adapters=include_legacy_adapters,
         )
-        assets.extend(record_assets)
+
+    @classmethod
+    def _read(
+        cls,
+        repo: Path,
+        *,
+        declaration_only: bool,
+        inspect_glbs: bool = False,
+        include_legacy_adapters: bool = False,
+    ) -> Self:
+        root = repo.resolve()
+        files = declarations(root, "assets.json", RECORD)
+        owners = frozenset(path.parent for path in files if path.name == RECORD)
+        assets, manifest_dirs = _load_native_assets(
+            root,
+            (p for p in files if p.name == "assets.json"),
+            inspect_glbs=inspect_glbs,
+            declaration_only=declaration_only,
+        )
+        records, dependencies = _load_asset_records(
+            root,
+            (p for p in files if p.name == RECORD),
+            owners,
+            inspect_glbs=inspect_glbs,
+            declaration_only=declaration_only,
+        )
+        assets.extend(records)
+        registry = cls(tuple(assets), root, owners)
+        registry.validate()
+        for ref, context in dependencies:
+            try:
+                registry.require_export(ref)
+            except AssetKitError as exc:
+                raise AssetKitError(
+                    f"Unresolved export reference {ref.key} in {context}: {exc}"
+                ) from exc
         if include_legacy_adapters:
             export_paths = {
                 export.path
@@ -360,31 +452,55 @@ class AssetRegistry:
             }
             assets.extend(
                 _project_directory_packages(
-                    root, manifest_dirs, existing_ids, export_paths, inspect_glbs=inspect_glbs
+                    root,
+                    manifest_dirs,
+                    {a.id for a in assets},
+                    export_paths,
+                    inspect_glbs=inspect_glbs,
                 )
             )
-        return cls(assets=tuple(assets))
+        return cls(tuple(assets), root, owners)
 
     @classmethod
-    def load_records(cls, repo: Path, paths: Iterable[str]) -> AssetRegistry:
+    def load_records(cls, repo: Path, paths: Iterable[str]) -> Self:
         """Resolve explicit package records without discovering or inspecting other assets."""
         paths = tuple(dict.fromkeys(paths))
         records = tuple(safe_path(repo, path) for path in paths)
-        if any(path.name != "asset.record.json" for path in records):
+        if any(path.name != RECORD for path in records):
             raise AssetKitError("Expected package-owned asset.record.json paths")
-        assets = _load_asset_records(
-            repo.resolve(), set(), set(), inspect_glbs=False, record_paths=records
+        owners = frozenset(path.parent for path in records)
+        assets, _ = _load_asset_records(
+            repo.resolve(), records, owners, inspect_glbs=False, observe_payloads=False
         )
-        return cls(assets=tuple(assets))
+        registry = cls(tuple(assets), repo.resolve(), owners)
+        registry.validate()
+        return registry
+
+    @cached_property
+    def _assets_by_id(self) -> dict[str, Asset]:
+        assets: dict[str, Asset] = {}
+        for asset in self.assets:
+            if previous := assets.get(asset.id):
+                raise AssetKitError(
+                    f"Duplicate asset id {asset.id!r}: {previous.source_manifest} and {asset.source_manifest}"
+                )
+            assets[asset.id] = asset
+        return assets
+
+    @cached_property
+    def _exports_by_key(self) -> dict[tuple[str, str, str], tuple[Asset, Revision, Export]]:
+        exports: dict[tuple[str, str, str], tuple[Asset, Revision, Export]] = {}
+        for asset, revision, export in self.iter_exports():
+            key = asset.id, revision.id, export.id
+            if key in exports:
+                raise AssetKitError(f"Duplicate export id {asset.id}@{revision.id}:{export.id}")
+            exports[key] = asset, revision, export
+        return exports
 
     def validate(self, vocab: ConceptGraph | None = None) -> list[str]:
         warnings: list[str] = []
         known_concepts = vocab.ids if vocab is not None else set()
-        seen: set[str] = set()
-        for asset in self.assets:
-            if asset.id in seen:
-                raise AssetKitError(f"Duplicate asset id '{asset.id}'")
-            seen.add(asset.id)
+        for asset in self._assets_by_id.values():
             asset.validate_invariants()
             if known_concepts:
                 for cid in asset.concepts:
@@ -393,21 +509,50 @@ class AssetRegistry:
         return warnings
 
     def get(self, asset_id: str) -> Asset | None:
-        return next((a for a in self.assets if a.id == asset_id), None)
+        return self._assets_by_id.get(asset_id)
 
     def resolve_export(
         self, asset_id: str, revision_id: str, export_id: str
     ) -> tuple[Asset, Revision, Export] | None:
-        asset = self.get(asset_id)
-        if asset is None:
-            return None
-        rev = next((r for r in asset.revisions if r.id == revision_id), None)
-        if rev is None:
-            return None
-        exp = next((e for e in rev.exports if e.id == export_id), None)
-        if exp is None:
-            return None
-        return (asset, rev, exp)
+        return self._exports_by_key.get((asset_id, revision_id, export_id))
+
+    def require_export(self, ref: ExportRef, *, expected: BytePin | None = None) -> ResolvedExport:
+        """Bind an exact consumer pin to a declared export without opening payload bytes."""
+        resolved = self.resolve_export(ref.asset, ref.revision, ref.export)
+        if resolved is None or resolved[0].source_manifest is None:
+            raise AssetKitError(f"Unknown declared export: {ref.key}")
+        asset, revision, export = resolved
+        if export.sha256 is None or export.bytes is None:
+            raise AssetKitError(
+                f"Incomplete byte pin for {ref.key}: {export.sha256!r}, {export.bytes!r}"
+            )
+        pin = _byte_pin(ref.key, export.sha256, export.bytes)
+        if expected is not None and expected != pin:
+            raise AssetKitError(
+                f"Conflicting byte pin for {ref.key}: expected {expected}, declared {pin}"
+            )
+        local_path = None
+        if export.path:
+            root = self._root
+            if root is None:
+                raise AssetKitError(f"Missing package root for {ref.key}")
+            try:
+                local_path = safe_path(root, export.path)
+                PackagePaths(root, root / asset.owner_dir, self._owners).check_owner(local_path)
+            except (ValueError, RuntimeError, OSError) as exc:
+                raise AssetKitError(f"Unsupported package layout for {ref.key}: {exc}") from exc
+        if local_path is None and export.recovery is None:
+            raise AssetKitError(f"Missing locator for {ref.key}")
+        return ResolvedExport(
+            ref,
+            pin,
+            local_path,
+            export.recovery,
+            export.frame or revision.frame,
+            export.voxel_grid,
+            export.parts,
+            revision.provenance,
+        )
 
     def require_record_export(self, ref: RecordExportRef) -> tuple[Asset, Revision, Export]:
         """Resolve an export and require the package record named by its reader."""
@@ -536,10 +681,16 @@ def _parse_provenance(data: dict[str, Any] | None) -> Provenance:
     )
 
 
-def _load_native_assets(repo: Path, *, inspect_glbs: bool) -> tuple[list[Asset], set[str]]:
+def _load_native_assets(
+    repo: Path,
+    paths: Iterable[Path],
+    *,
+    inspect_glbs: bool,
+    declaration_only: bool,
+) -> tuple[list[Asset], set[str]]:
     assets: list[Asset] = []
     covered_dirs: set[str] = set()
-    for manifest in manifests(repo, "assets.json"):
+    for manifest in paths:
         doc = _read_json(manifest)
         if not isinstance(doc, dict) or doc.get("schemaVersion") != MANIFEST_VERSION:
             continue
@@ -553,17 +704,27 @@ def _load_native_assets(repo: Path, *, inspect_glbs: bool) -> tuple[list[Asset],
                 exports: list[Export] = []
                 for exp_row in rev_row.get("exports", []):
                     raw_path = exp_row["path"]
-                    full_rel = (
-                        raw_path
-                        if (repo / raw_path).exists()
-                        else normalize_path(f"{owner_dir}/{raw_path}")
+                    repo_relative = (
+                        (repo / raw_path).is_relative_to(manifest.parent)
+                        if declaration_only
+                        else (repo / raw_path).exists()
                     )
-                    chk = verify(repo, full_rel, exp_row.get("sha256"), exp_row.get("bytes"))
+                    full_rel = normalize_path(
+                        raw_path if repo_relative else f"{owner_dir}/{raw_path}"
+                    )
+                    context = f"{row['id']}@{rev_row['id']}:{exp_row['id']}"
+                    chk = None
+                    if declaration_only:
+                        _validate_legacy_pin(exp_row, context)
+                        safe_path(repo, full_rel)
+                    else:
+                        chk = verify(repo, full_rel, exp_row.get("sha256"), exp_row.get("bytes"))
                     tris = exp_row.get("triangles")
                     node_tris: dict[str, int] = {}
                     if (
                         inspect_glbs
                         and full_rel.endswith(".glb")
+                        and chk is not None
                         and chk.status in {"verified", "hydrated"}
                     ):
                         stats = inspect_mesh(repo, full_rel)
@@ -608,12 +769,12 @@ def _load_native_assets(repo: Path, *, inspect_glbs: bool) -> tuple[list[Asset],
                             ),
                             role=exp_row.get("role", "teaching-mesh"),
                             variant=exp_row.get("variant", "normal"),
-                            sha256=exp_row.get("sha256") or chk.sha256,
+                            sha256=exp_row.get("sha256") or (chk.sha256 if chk else None),
                             bytes=exp_row.get("bytes")
                             if exp_row.get("bytes") is not None
-                            else chk.bytes,
+                            else (chk.bytes if chk else None),
                             triangles=tris,
-                            storage_status=chk.status,
+                            storage_status=chk.status if chk else "unverified",
                             parts=tuple(parts),
                         )
                     )
@@ -644,226 +805,293 @@ def _load_native_assets(repo: Path, *, inspect_glbs: bool) -> tuple[list[Asset],
     return assets, covered_dirs
 
 
+def _byte_pin(context: str, sha256: Any, size: Any) -> BytePin:
+    try:
+        return BytePin(sha256, size)
+    except AssetKitError as exc:
+        raise AssetKitError(f"{exc} for {context}") from exc
+
+
+def _validate_legacy_pin(row: dict[str, Any], context: str) -> None:
+    # Legacy declarations may omit pin fields until registration. Validate any supplied values.
+    _byte_pin(context, row.get("sha256", "0" * 64), row.get("bytes", 0))
+
+
+def _declared_refs(value: object, context: str) -> Iterable[ExportRef]:
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key in {"ref", "sourceRef", "exportRef"}:
+                yield ExportRef.from_json(child, context=context)
+            elif key != "recovery":
+                yield from _declared_refs(child, context)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _declared_refs(child, context)
+
+
 def _load_asset_records(
     repo: Path,
-    covered_dirs: set[str],
-    existing_ids: set[str],
+    record_paths: Iterable[Path],
+    owners: frozenset[Path],
     *,
     inspect_glbs: bool,
-    record_paths: tuple[Path, ...] | None = None,
-) -> list[Asset]:
-    """Read package-owned asset.record.json declarations without synthesizing directory IDs."""
+    declaration_only: bool = False,
+    observe_payloads: bool = True,
+) -> tuple[list[Asset], list[tuple[ExportRef, str]]]:
     assets: list[Asset] = []
-    for record_path in (
-        manifests(repo, "asset.record.json") if record_paths is None else record_paths
-    ):
-        owner_dir = _rel(repo, record_path.parent)
-        doc = json.loads(record_path.read_bytes(), object_pairs_hook=unique_keys)
-        if isinstance(doc, dict):
-            record_recoveries(repo, doc, record_path.relative_to(repo).as_posix())
-        if not isinstance(doc, dict) or not doc.get("assetId"):
-            if record_paths is not None:
-                raise AssetKitError(f"Missing assetId in package record: {record_path}")
+    dependencies: list[tuple[ExportRef, str]] = []
+    for record_path in record_paths:
+        owner = _rel(repo, record_path)
+        try:
+            document = json.loads(record_path.read_bytes(), object_pairs_hook=unique_keys)
+            version, rows = record_assets(document, owner)
+            paths = PackagePaths(repo, record_path.parent, owners) if version == 2 else None
+            if paths:
+                paths.validate(document)
+                dependencies.extend((ref, owner) for ref in _declared_refs(document, owner))
+            for row in rows:
+                record_recoveries(repo, row, owner, paths=paths, declaration_only=declaration_only)
+                assets.append(
+                    _record_asset(
+                        repo,
+                        record_path,
+                        row,
+                        paths,
+                        strict_pins=declaration_only or paths is not None,
+                        observe_payloads=observe_payloads and not declaration_only,
+                        inspect_glbs=inspect_glbs,
+                    )
+                )
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            raise AssetKitError(f"Invalid declaration {owner}: {exc}") from exc
+    return assets, dependencies
+
+
+def _record_asset(
+    repo: Path,
+    record_path: Path,
+    doc: dict[str, Any],
+    paths: PackagePaths | None,
+    *,
+    strict_pins: bool,
+    observe_payloads: bool,
+    inspect_glbs: bool,
+) -> Asset:
+    owner_dir = _rel(repo, record_path.parent)
+    asset_id = doc["assetId"]
+    raw_kind = str(doc.get("kind", "model"))
+    kind = raw_kind if raw_kind in ASSET_KINDS else "model"
+
+    concepts = tuple(
+        str(c["conceptId"])
+        for c in doc.get("concepts", [])
+        if isinstance(c, dict) and c.get("conceptId")
+    )
+    sources_by_id: dict[str, dict[str, Any]] = {
+        str(s["sourceId"]): s
+        for s in doc.get("sources", [])
+        if isinstance(s, dict) and s.get("sourceId")
+    }
+    parts_by_id: dict[str, dict[str, Any]] = {
+        str(p["partId"]): p for p in doc.get("parts", []) if isinstance(p, dict) and p.get("partId")
+    }
+
+    def frame_from(value: object) -> CoordinateFrame | None:
+        if not isinstance(value, dict):
+            return None
+        return CoordinateFrame.model_validate(value)
+
+    revisions: list[Revision] = []
+    for rev_row in doc.get("revisions", []):
+        if not isinstance(rev_row, dict) or not rev_row.get("revisionId"):
             continue
-        asset_id = str(doc["assetId"])
-        if asset_id in existing_ids:
-            raise AssetKitError(f"Duplicate asset id {asset_id!r} in {record_path}")
-        covered_dirs.add(owner_dir)
-        existing_ids.add(asset_id)
+        rev_id = str(rev_row["revisionId"])
+        rev_status = str(rev_row.get("status", "provisional"))
+        if rev_status not in REVISION_STATUSES:
+            rev_status = "provisional"
 
-        raw_kind = str(doc.get("kind", "model"))
-        kind = raw_kind if raw_kind in ASSET_KINDS else "model"
+        src_ids = [str(s) for s in rev_row.get("sourceIds", []) if isinstance(s, str)]
+        primary_src = sources_by_id.get(src_ids[0]) if src_ids else None
+        limits: list[str] = []
+        for sid in src_ids:
+            src = sources_by_id.get(sid)
+            if src:
+                limits.extend(str(x) for x in src.get("limitations", []) if isinstance(x, str))
 
-        concepts = tuple(
-            str(c["conceptId"])
-            for c in doc.get("concepts", [])
-            if isinstance(c, dict) and c.get("conceptId")
+        rev_part_regs = {
+            parts_by_id[str(pid)].get("registration")
+            for pid in rev_row.get("partIds", [])
+            if str(pid) in parts_by_id
+        }
+        valid_regs = {r for r in rev_part_regs if r in REGISTRATION_STATES}
+        rev_reg = (
+            next(iter(valid_regs))
+            if len(rev_part_regs) == 1 and len(valid_regs) == 1
+            else "unknown"
         )
-        sources_by_id: dict[str, dict[str, Any]] = {
-            str(s["sourceId"]): s
-            for s in doc.get("sources", [])
-            if isinstance(s, dict) and s.get("sourceId")
-        }
-        parts_by_id: dict[str, dict[str, Any]] = {
-            str(p["partId"]): p
-            for p in doc.get("parts", [])
-            if isinstance(p, dict) and p.get("partId")
-        }
 
-        revisions: list[Revision] = []
-        for rev_row in doc.get("revisions", []):
-            if not isinstance(rev_row, dict) or not rev_row.get("revisionId"):
-                continue
-            rev_id = str(rev_row["revisionId"])
-            rev_status = str(rev_row.get("status", "provisional"))
-            if rev_status not in REVISION_STATUSES:
-                rev_status = "provisional"
+        rev_prov = Provenance(
+            source=(
+                primary_src.get("path") or primary_src.get("title")
+                if primary_src is not None
+                else None
+            ),
+            subject=primary_src.get("subject") if primary_src is not None else None,
+            license=(
+                str(primary_src["license"])
+                if primary_src is not None and primary_src.get("license")
+                else None
+            ),
+            registration=rev_reg,
+            limits=tuple(limits),
+        )
 
-            src_ids = [str(s) for s in rev_row.get("sourceIds", []) if isinstance(s, str)]
-            primary_src = sources_by_id.get(src_ids[0]) if src_ids else None
-            limits: list[str] = []
-            for sid in src_ids:
-                src = sources_by_id.get(sid)
-                if src:
-                    limits.extend(str(x) for x in src.get("limitations", []) if isinstance(x, str))
-
-            rev_part_regs = {
-                parts_by_id[str(pid)].get("registration")
-                for pid in rev_row.get("partIds", [])
-                if str(pid) in parts_by_id
-            }
-            valid_regs = {r for r in rev_part_regs if r in REGISTRATION_STATES}
-            rev_reg = (
-                next(iter(valid_regs))
-                if len(rev_part_regs) == 1 and len(valid_regs) == 1
-                else "unknown"
+        exports: list[Export] = []
+        rev_frame = rev_row.get("frame")
+        seen_eids: set[str] = set()
+        for exp_row in rev_row.get("exports", []):
+            if not isinstance(exp_row, dict):
+                raise AssetKitError(f"Expected an export object in {asset_id}@{rev_id}")
+            eid = exp_row.get("id")
+            context = f"{asset_id}@{rev_id}:{eid}"
+            recovery = None
+            if paths:
+                if "path" in exp_row:
+                    raise AssetKitError(f"Use localPath for v2 export {context}")
+                exp_path = paths.relative(exp_row["localPath"]) if "localPath" in exp_row else ""
+                if not isinstance(eid, str) or not eid.strip():
+                    raise AssetKitError(f"Missing export id in {context}")
+                if "recovery" in exp_row:
+                    pin = _byte_pin(context, exp_row.get("sha256"), exp_row.get("bytes"))
+                    recovery = parse_recovery(exp_row["recovery"], context, sha256=pin.sha256)
+            else:
+                exp_path = normalize_path(exp_row["path"]) if exp_row.get("path") else ""
+                eid = str(eid or Path(exp_path).stem)
+                context = f"{asset_id}@{rev_id}:{eid}"
+            if not (exp_path or recovery):
+                raise AssetKitError(f"Missing locator for {context}")
+            if eid in seen_eids:
+                raise AssetKitError(f"Duplicate export id {context}")
+            seen_eids.add(eid)
+            if paths:
+                _byte_pin(context, exp_row.get("sha256"), exp_row.get("bytes"))
+            elif strict_pins:
+                _validate_legacy_pin(exp_row, context)
+            chk = (
+                verify(repo, exp_path, exp_row.get("sha256"), exp_row.get("bytes"))
+                if observe_payloads and exp_path
+                else None
             )
+            tris = exp_row.get("triangles")
+            node_tris: dict[str, int] = {}
+            if (
+                inspect_glbs
+                and exp_path.endswith(".glb")
+                and chk is not None
+                and chk.status in {"verified", "hydrated"}
+            ):
+                stats = inspect_mesh(repo, exp_path)
+                if stats is not None:
+                    tris = tris if tris is not None else stats.triangles
+                    node_tris = stats.node_triangles
 
-            rev_prov = Provenance(
-                source=(
-                    primary_src.get("path") or primary_src.get("title")
-                    if primary_src is not None
-                    else None
-                ),
-                subject=primary_src.get("subject") if primary_src is not None else None,
-                license=(
-                    str(primary_src["license"])
-                    if primary_src is not None and primary_src.get("license")
-                    else None
-                ),
-                registration=rev_reg,
-                limits=tuple(limits),
-            )
-
-            exports: list[Export] = []
-            rev_frame = rev_row.get("frame")
-            seen_eids: set[str] = set()
-            for exp_row in rev_row.get("exports", []):
-                if not isinstance(exp_row, dict) or not exp_row.get("path"):
+            frame = frame_from(exp_row.get("frame", rev_frame))
+            part_ids = exp_row.get("partIds", [])
+            whole_packed = bool(exp_path) and scoped_whole_packed_export(exp_path, frame, part_ids)
+            exp_parts: list[Part] = []
+            for pid in part_ids:
+                prow = parts_by_id.get(str(pid))
+                if prow is None:
                     continue
-                exp_path = normalize_path(str(exp_row["path"]))
-                base_eid = str(exp_row.get("id") or Path(exp_path).stem)
-                eid = base_eid if base_eid not in seen_eids else exp_path
-                seen_eids.add(eid)
-                chk = (
-                    verify(repo, exp_path, exp_row.get("sha256"), exp_row.get("bytes"))
-                    if record_paths is None
+                selectors = (
+                    ()
+                    if whole_packed and paths is None
+                    else tuple(str(s) for s in prow.get("selectors", []) if isinstance(s, str))
+                )
+                part_tris = None
+                if node_tris:
+                    for sel in selectors:
+                        if sel in node_tris:
+                            part_tris = node_tris[sel]
+                            break
+                raw_reg = prow.get("registration")
+                reg_state = raw_reg if raw_reg in REGISTRATION_STATES else "unknown"
+                reg_note = (
+                    str(raw_reg)
+                    if isinstance(raw_reg, str) and raw_reg not in REGISTRATION_STATES
                     else None
                 )
-                tris = exp_row.get("triangles")
-                node_tris: dict[str, int] = {}
-                if (
-                    inspect_glbs
-                    and exp_path.endswith(".glb")
-                    and chk is not None
-                    and chk.status in {"verified", "hydrated"}
-                ):
-                    stats = inspect_mesh(repo, exp_path)
-                    if stats is not None:
-                        tris = tris if tris is not None else stats.triangles
-                        node_tris = stats.node_triangles
-
-                raw_frame = exp_row.get("frame", rev_frame)
-                frame = (
-                    CoordinateFrame.model_validate(raw_frame)
-                    if isinstance(raw_frame, dict)
-                    else None
-                )
-                part_ids = exp_row.get("partIds", [])
-                whole_packed = scoped_whole_packed_export(exp_path, frame, part_ids)
-                exp_parts: list[Part] = []
-                for pid in part_ids:
-                    prow = parts_by_id.get(str(pid))
-                    if prow is None:
-                        continue
-                    selectors = (
-                        ()
-                        if whole_packed
-                        else tuple(str(s) for s in prow.get("selectors", []) if isinstance(s, str))
-                    )
-                    part_tris = None
-                    if node_tris:
-                        for sel in selectors:
-                            if sel in node_tris:
-                                part_tris = node_tris[sel]
-                                break
-                    raw_reg = prow.get("registration")
-                    reg_state = raw_reg if raw_reg in REGISTRATION_STATES else "unknown"
-                    reg_note = (
-                        str(raw_reg)
-                        if isinstance(raw_reg, str) and raw_reg not in REGISTRATION_STATES
-                        else None
-                    )
-                    exp_parts.append(
-                        Part(
-                            id=str(prow["partId"]),
-                            label=str(prow.get("label", prow["partId"])),
-                            selectors=selectors,
-                            concepts=tuple(
-                                str(c) for c in prow.get("conceptIds", []) if isinstance(c, str)
-                            ),
-                            triangles=part_tris,
-                            provenance=Provenance(
-                                source=prow.get("sourcePath"),
-                                registration=reg_state,
-                                registration_note=reg_note,
-                                spatial=_build_spatial(
-                                    source_frame=prow.get("sourceFrame"),
-                                    frame=prow.get("frame"),
-                                    transform_evidence=prow.get("transformEvidence"),
-                                ),
-                            ),
-                        )
-                    )
-
-                exports.append(
-                    Export(
-                        id=eid,
-                        path=exp_path,
-                        format=str(
-                            exp_row.get("format") or Path(exp_path).suffix.lstrip(".") or "bin"
+                exp_parts.append(
+                    Part(
+                        id=str(prow["partId"]),
+                        label=str(prow.get("label", prow["partId"])),
+                        selectors=selectors,
+                        concepts=tuple(
+                            str(c) for c in prow.get("conceptIds", []) if isinstance(c, str)
                         ),
-                        role=str(exp_row.get("role", "teaching-mesh")),
-                        variant=str(exp_row.get("variant", "normal")),
-                        sha256=exp_row.get("sha256"),
-                        bytes=exp_row.get("bytes"),
-                        triangles=tris,
-                        storage_status=chk.status if chk is not None else "unverified",
-                        parts=tuple(exp_parts),
-                        voxel_grid=VoxelGrid.model_validate(exp_row["voxelGrid"])
-                        if "voxelGrid" in exp_row
-                        else None,
-                        frame=frame,
+                        triangles=part_tris,
+                        provenance=_parse_provenance(prow["provenance"])
+                        if "provenance" in prow
+                        else Provenance(
+                            source=prow.get("sourcePath"),
+                            registration=reg_state,
+                            registration_note=reg_note,
+                            spatial=_build_spatial(
+                                source_frame=prow.get("sourceFrame"),
+                                frame=prow.get("frame"),
+                                transform_evidence=prow.get("transformEvidence"),
+                            ),
+                        ),
                     )
                 )
 
-            revisions.append(
-                Revision(
-                    id=rev_id,
-                    status=rev_status,
-                    recipe=rev_row.get("recipe"),
-                    provenance=rev_prov,
-                    exports=tuple(exports),
-                    frame=CoordinateFrame.model_validate(rev_frame)
-                    if isinstance(rev_frame, dict)
+            exports.append(
+                Export(
+                    id=eid,
+                    path=exp_path,
+                    format=str(exp_row.get("format") or Path(exp_path).suffix.lstrip(".") or "bin"),
+                    role=str(exp_row.get("role", "teaching-mesh")),
+                    variant=str(exp_row.get("variant", "normal")),
+                    sha256=exp_row.get("sha256"),
+                    bytes=exp_row.get("bytes"),
+                    triangles=tris,
+                    storage_status=chk.status if chk is not None else "unverified",
+                    parts=tuple(exp_parts),
+                    voxel_grid=VoxelGrid.model_validate(exp_row["voxelGrid"])
+                    if exp_row.get("voxelGrid") is not None
                     else None,
+                    frame=frame,
+                    recovery=recovery,
                 )
             )
 
-        assets.append(
-            Asset(
-                id=asset_id,
-                title=str(doc.get("title", asset_id)),
-                kind=kind,
-                owner_dir=owner_dir,
-                concepts=concepts,
-                revisions=tuple(revisions),
-                source_manifest=_rel(repo, record_path),
-                unresolved=tuple(str(u) for u in doc.get("unresolved", []) if isinstance(u, str)),
-                status=doc.get("status"),
+        revisions.append(
+            Revision(
+                id=rev_id,
+                status=rev_status,
+                recipe=paths.relative(rev_row["recipe"])
+                if paths and rev_row.get("recipe")
+                else rev_row.get("recipe"),
+                provenance=_parse_provenance(rev_row["provenance"])
+                if "provenance" in rev_row
+                else rev_prov,
+                exports=tuple(exports),
+                frame=frame_from(rev_frame),
             )
         )
-    return assets
+
+    return Asset(
+        id=asset_id,
+        title=str(doc.get("title", asset_id)),
+        kind=kind,
+        owner_dir=owner_dir,
+        concepts=concepts,
+        revisions=tuple(revisions),
+        source_manifest=_rel(repo, record_path),
+        unresolved=tuple(str(u) for u in doc.get("unresolved", []) if isinstance(u, str)),
+        status=doc.get("status"),
+        package_schema=2 if paths else 1,
+    )
 
 
 def _project_directory_packages(

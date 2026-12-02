@@ -17,10 +17,8 @@ from med_assets.artifacts import repo_file, source_path, unique_keys, verify_pay
 from med_assets.copy_tree import copy_tree
 from ultrasound_worked import inputs as worked_inputs
 
-from assetkit.registry import AssetRegistry
-
 from .compact import load_visit
-from .schema import bundle_bytes, mesh_bytes, visit_data
+from .schema import bundle_bytes, mesh_bytes, part_registry, player_record, visit_data, visit_parts
 
 PACKAGE = Path(__file__).resolve().parent
 STUDY = PACKAGE.parent
@@ -157,7 +155,7 @@ def render_pages(player, declaration, record):
     course = replace_once(course, '</body>',
                           f'<script src="../worked-slicer-report.js" data-visit="{visit}"></script></body>')
 
-    sweep = sweep_page(record, owner, title)
+    sweep = sweep_page(player_record(record), owner, title)
     sweep = replace_once(sweep, '<script type="module" src="../case-sweep.js"></script>',
                          '<link rel="stylesheet" href="../case-sweep-slicer.css">\n'
                          '  <script type="module" src="../case-sweep-slicer.js"></script>')
@@ -252,8 +250,7 @@ def assemble(release, manifest_sha256, visit_paths, bundle, output, *, portable=
             or worked_inputs(repo) != json.loads(receipt_bytes)['inputs']):
         raise ValueError('Frozen Worked input fingerprints have drifted')
     baseline = pinned_routes(release / 'manifest.json', manifest_sha256)
-    packages = {part['ref']['record'] for _, data, _ in declarations for part in data['record']['workedSlicer']['parts']}
-    registry = AssetRegistry.load_records(repo, sorted(packages))
+    registry = part_registry(repo, visit_parts(data for _, data, _ in declarations))
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='.worked-slicer-', dir=output.parent) as scratch:
         stage = Path(scratch).resolve() / 'overlay'

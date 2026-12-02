@@ -6,10 +6,11 @@ import unittest
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from assetkit import AssetRegistry
+from assetkit import AssetRegistry, BytePin, ExportRef
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
@@ -22,6 +23,9 @@ with patch.object(sys, 'path', [str(STUDY), str(TOOLS), *sys.path]):
     from worked_slicer import canonical, compact, overlay, schema, verify_overlay
 
 THYROID = STUDY / 'worked_slicer/visits/thyroid-normal/visit.json'
+NODULE = THYROID.parent.parent / 'thyroid-nodule/visit.json'
+THYROID_OWNER = Path('models/thyroid_s1127')
+THYROID_PIN = BytePin('ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5', 106232)
 
 
 def identity(raw):
@@ -71,6 +75,95 @@ class WorkedSlicerTests(unittest.TestCase):
         self.assertEqual(closeout['baselineWorkedReceiptSha256'], self.declaration['workedReceiptSha256'])
         self.assertEqual(combined['compactedPredecessorVisitSha256']['thyroid-normal'], sha256(THYROID.read_bytes()).hexdigest())
         self.assertEqual(overlay.worked_inputs(REPO), json.loads(raw)['inputs'])
+
+    def test_moved_thyroid_package_replays_the_real_worked_binding(self):
+        declaration, _ = compact.load_visit(NODULE)
+        parts = declaration['record']['workedSlicer']['parts']
+        thyroid = next(part for part in parts if part['id'] == 'thyroid')
+        ref = ExportRef.from_json(thyroid['ref'], context='thyroid-nodule')
+        before = AssetRegistry.discover(REPO).require_export(ref, expected=THYROID_PIN)
+        self.assertIsNotNone(before.local_path)
+        self.assertEqual(thyroid['file'], 'thyroid.mesh')
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            initial = repo / THYROID_OWNER
+            initial.parent.mkdir()
+            copytree(REPO / THYROID_OWNER, initial)
+            for relative in {part['ref']['record'] for part in parts if 'record' in part['ref']}:
+                target = repo / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(REPO / relative, target)
+            moved = repo / 'packages/neck/thyroid_s1127'
+            moved.parent.mkdir(parents=True)
+            initial.rename(moved)
+            self.assertFalse(initial.exists())
+
+            registry = schema.part_registry(repo, parts)
+            record, paths = schema.visit_data(declaration, registry)
+            after = registry.require_export(ref, expected=THYROID_PIN)
+            self.assertEqual(paths['thyroid'], moved / 'exports/r04/thyroid_gland.mesh')
+            self.assertEqual(before.voxel_grid, after.voxel_grid)
+            self.assertEqual(before.frame, after.frame)
+            self.assertEqual(after.frame.evidence, 'README.md')
+            self.assertTrue((moved / after.frame.evidence).is_file())
+            self.assertEqual(record['workedSlicer']['coordinates'],
+                             declaration['record']['workedSlicer']['coordinates'])
+            self.assertEqual(next(p for p in record['workedSlicer']['parts'] if p['id'] == 'thyroid'), thyroid)
+
+            if before.local_path.read_bytes().startswith(b'version https://git-lfs.github.com/spec/'):
+                self.skipTest('Hydrate the pinned thyroid mesh to exercise exact playback bytes')
+            raw = schema.mesh_bytes(repo, thyroid, paths['thyroid'])
+            self.assertEqual(raw, schema.mesh_bytes(REPO, thyroid, before.local_path))
+            self.assertEqual(identity(raw), {'bytes': THYROID_PIN.bytes, 'sha256': THYROID_PIN.sha256})
+
+    def test_thyroid_binding_refuses_legacy_field_and_bad_placement(self):
+        declaration, _ = compact.load_visit(NODULE)
+        config = declaration['record']['workedSlicer']
+        thyroid = next(part for part in config['parts'] if part['id'] == 'thyroid')
+        registry = schema.part_registry(REPO, config['parts'])
+        for ref in ('anatomy:s1127:thyroid@r04:thyroid',
+                    thyroid['ref'] | {'record': 'models/thyroid_s1127/asset.record.json'}):
+            broken = deepcopy(declaration)
+            broken['record']['workedSlicer']['parts'][0]['ref'] = ref
+            with self.assertRaisesRegex(ValueError, 'Invalid export reference'):
+                schema.visit_data(broken, registry)
+        broken = deepcopy(declaration)
+        broken['record']['workedSlicer']['parts'][0]['meshToVoxel'] = [
+            [1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1],
+        ]
+        with self.assertRaisesRegex(ValueError, 'Incompatible voxel placement'):
+            schema.visit_data(broken, registry)
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            owner = json.loads((REPO / THYROID_OWNER / 'asset.record.json').read_bytes())
+            revision = next(row for row in owner['assets'][0]['revisions'] if row['revisionId'] == 'r04')
+            revision['exports'][0]['voxelGrid']['case'] = 's1233'
+            (repo / 'asset.record.json').write_text(json.dumps(owner))
+            with self.assertRaisesRegex(ValueError, 'Incompatible voxel placement'):
+                schema.visit_data(declaration, AssetRegistry.discover(repo))
+        config['coordinates']['rasMmFromVoxel'][0][3] += 1
+        with self.assertRaisesRegex(ValueError, 'Incompatible voxel placement'):
+            schema.visit_data(declaration, registry)
+
+    def test_thyroid_pointer_resolves_metadata_but_cannot_play(self):
+        declaration, _ = compact.load_visit(NODULE)
+        config = declaration['record']['workedSlicer']
+        thyroid = next(part for part in config['parts'] if part['id'] == 'thyroid')
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            copytree(REPO / THYROID_OWNER, repo / 'thyroid')
+            resolved = AssetRegistry.discover(repo).require_export(
+                ExportRef.from_json(thyroid['ref'], context='thyroid-nodule'), expected=THYROID_PIN,
+            )
+            resolved.local_path.write_text(
+                'version https://git-lfs.github.com/spec/v1\n'
+                f'oid sha256:{THYROID_PIN.sha256}\nsize {THYROID_PIN.bytes}\n'
+            )
+            registry = AssetRegistry.discover(repo)
+            path = schema.binding_path(registry, thyroid, config['coordinates'],
+                                       visit='thyroid-nodule', sweep=declaration['standaloneSweep'])
+            with self.assertRaisesRegex(ValueError, 'needs LFS hydration'):
+                schema.mesh_bytes(repo, thyroid, path)
 
     def test_compacted_wave_5b_source_checks_membership_and_exact_bytes(self):
         historical = {'thyroid-normal': '0' * 64}

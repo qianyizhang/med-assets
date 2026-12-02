@@ -9,12 +9,12 @@ import survey_chapter_assets as survey
 from med_assets.artifacts import repo_file, verify_payload
 from ultrasound_discovery import identity
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import RecordExportRef
 
 from .canonical import read_pinned
 from .compact import load_visit
 from .overlay import PREFIX, REPO, encoded, file_route, verify_tree
-from .schema import mesh_bytes, visit_data
+from .schema import mesh_bytes, part_registry, visit_data, visit_parts
 
 WORKED = "worked"
 DUPLEX = "carotid-duplex"
@@ -192,13 +192,7 @@ def reconcile(prepared, baseline, decision_path, overlay, sections, output, *, r
         for row in catalog["registeredAcquisitions"]["visits"]
         if row["id"] in declarations
     }
-    parts = [
-        part
-        for declaration in declarations.values()
-        for part in declaration["record"]["workedSlicer"]["parts"]
-    ]
-    owners = {row["ref"]["record"] for row in [*bound.values(), *parts]}
-    registry = AssetRegistry.load_records(repo, sorted(owners))
+    registry = part_registry(repo, [*bound.values(), *visit_parts(declarations.values())])
     saved, scenes = {}, {}
     for name, decl in declarations.items():
         record, exports = visit_data(decl, registry)

@@ -14,6 +14,7 @@ from .blobs import HEX64
 from .discovery import manifests
 from .errors import AssetKitError
 from .models import AssetModel
+from .package_records import PackagePaths, record_assets
 from .ultrasound_reviews import UltrasoundReview
 
 if TYPE_CHECKING:
@@ -559,101 +560,114 @@ def _load_record_curation(repo: Path) -> tuple[list[Qualification], list[Adoptio
     qualifications: list[Qualification] = []
     adoptions: list[Adoption] = []
     for record_path in manifests(repo, "asset.record.json"):
-        doc = _read_json(record_path)
-        if not isinstance(doc, dict) or not doc.get("assetId"):
+        version, assets = record_assets(_read_json(record_path), record_path)
+        rel_owner = record_path.relative_to(repo).as_posix()
+        paths = PackagePaths(repo, record_path.parent, frozenset()) if version == 2 else None
+        for doc in assets:
+            _load_asset_curation(doc, rel_owner, paths, qualifications, adoptions)
+    return qualifications, adoptions
+
+
+def _load_asset_curation(
+    doc: dict[str, Any],
+    rel_owner: str,
+    paths: PackagePaths | None,
+    qualifications: list[Qualification],
+    adoptions: list[Adoption],
+) -> None:
+    asset_id = doc["assetId"]
+
+    def export_path(value: str | None) -> str | None:
+        return paths.relative(value) if paths and value is not None else value
+
+    for rev in doc.get("revisions", []):
+        if not isinstance(rev, dict) or not rev.get("revisionId"):
             continue
-        asset_id = str(doc["assetId"])
-        rel_owner = record_path.resolve().relative_to(repo).as_posix()
-
-        for rev in doc.get("revisions", []):
-            if not isinstance(rev, dict) or not rev.get("revisionId"):
+        rev_id = str(rev["revisionId"])
+        for idx, qrow in enumerate(rev.get("qualifications", []), 1):
+            if not isinstance(qrow, dict):
                 continue
-            rev_id = str(rev["revisionId"])
-            for idx, qrow in enumerate(rev.get("qualifications", []), 1):
-                if not isinstance(qrow, dict):
-                    continue
-                qid = str(
-                    qrow.get("qualificationId") or qrow.get("id") or f"{asset_id}:{rev_id}:q{idx}"
-                )
-                decision = str(qrow.get("decision", "provisional"))
-                if decision not in QUALIFICATION_DECISIONS:
-                    decision = "provisional"
-                qualifications.append(
-                    Qualification(
-                        id=qid,
-                        asset_id=asset_id,
-                        revision_id=rev_id,
-                        scope=str(qrow.get("scope", "general")),
-                        decision=decision,
-                        owner_path=rel_owner,
-                        export_path=qrow.get("exportPath"),
-                        sha256=qrow.get("sha256"),
-                        use_id=qrow.get("useId"),
-                        task_id=qrow.get("taskId"),
-                        part_ids=tuple(
-                            str(p) for p in qrow.get("partIds", []) if isinstance(p, str)
-                        ),
-                        reviewer=qrow.get("reviewer"),
-                        assessed_at=qrow.get("assessedAt"),
-                        evidence=tuple(e for e in qrow.get("evidence", []) if isinstance(e, dict)),
-                    )
-                )
-
-        for use in doc.get("uses", []):
-            if not isinstance(use, dict) or not use.get("useId") or not use.get("exportPath"):
-                continue
-            use_id = str(use["useId"])
-            status = str(use.get("status", "provisional"))
-            if status not in ADOPTION_STATUSES:
-                status = "provisional"
-            rev_id = str(use.get("revisionId", ""))
-            adoptions.append(
-                Adoption(
-                    use_id=use_id,
-                    consumer_id=str(use.get("consumerId", use_id)),
+            qid = str(
+                qrow.get("qualificationId") or qrow.get("id") or f"{asset_id}:{rev_id}:q{idx}"
+            )
+            decision = str(qrow.get("decision", "provisional"))
+            if decision not in QUALIFICATION_DECISIONS:
+                decision = "provisional"
+            qualifications.append(
+                Qualification(
+                    id=qid,
                     asset_id=asset_id,
                     revision_id=rev_id,
-                    export_path=str(use["exportPath"]),
-                    status=status,
+                    scope=str(qrow.get("scope", "general")),
+                    decision=decision,
                     owner_path=rel_owner,
-                    sha256=use.get("sha256"),
-                    bytes=use.get("bytes"),
-                    part_ids=tuple(str(p) for p in use.get("partIds", []) if isinstance(p, str)),
-                    requirement_ids=tuple(
-                        str(r) for r in use.get("requirementIds", []) if isinstance(r, str)
-                    ),
+                    export_path=export_path(qrow.get("exportPath")),
+                    sha256=qrow.get("sha256"),
+                    use_id=qrow.get("useId"),
+                    task_id=qrow.get("taskId"),
+                    part_ids=tuple(str(p) for p in qrow.get("partIds", []) if isinstance(p, str)),
+                    reviewer=qrow.get("reviewer"),
+                    assessed_at=qrow.get("assessedAt"),
+                    evidence=tuple(e for e in qrow.get("evidence", []) if isinstance(e, dict)),
                 )
             )
-            for idx, qrow in enumerate(use.get("qualifications", []), 1):
-                if not isinstance(qrow, dict):
-                    continue
-                qid = str(qrow.get("qualificationId") or qrow.get("id") or f"{use_id}:q{idx}")
-                decision = str(qrow.get("decision", "provisional"))
-                if decision not in QUALIFICATION_DECISIONS:
-                    decision = "provisional"
-                qualifications.append(
-                    Qualification(
-                        id=qid,
-                        asset_id=asset_id,
-                        revision_id=rev_id,
-                        scope=str(qrow.get("scope", "task")),
-                        decision=decision,
-                        owner_path=rel_owner,
-                        export_path=str(use["exportPath"]),
-                        sha256=qrow.get("sha256") or use.get("sha256"),
-                        use_id=use_id,
-                        task_id=qrow.get("taskId"),
-                        part_ids=tuple(
-                            str(p)
-                            for p in (qrow.get("partIds") or use.get("partIds") or [])
-                            if isinstance(p, str)
-                        ),
-                        reviewer=qrow.get("reviewer"),
-                        assessed_at=qrow.get("assessedAt"),
-                        evidence=tuple(e for e in qrow.get("evidence", []) if isinstance(e, dict)),
-                    )
+
+    for use in doc.get("uses", []):
+        if not isinstance(use, dict) or not use.get("useId") or not use.get("exportPath"):
+            continue
+        use_id = str(use["useId"])
+        status = str(use.get("status", "provisional"))
+        if status not in ADOPTION_STATUSES:
+            status = "provisional"
+        rev_id = str(use.get("revisionId", ""))
+        adoptions.append(
+            Adoption(
+                use_id=use_id,
+                consumer_id=str(use.get("consumerId", use_id)),
+                asset_id=asset_id,
+                revision_id=rev_id,
+                export_path=paths.relative(use["exportPath"]) if paths else str(use["exportPath"]),
+                status=status,
+                owner_path=rel_owner,
+                sha256=use.get("sha256"),
+                bytes=use.get("bytes"),
+                part_ids=tuple(str(p) for p in use.get("partIds", []) if isinstance(p, str)),
+                requirement_ids=tuple(
+                    str(r) for r in use.get("requirementIds", []) if isinstance(r, str)
+                ),
+            )
+        )
+        for idx, qrow in enumerate(use.get("qualifications", []), 1):
+            if not isinstance(qrow, dict):
+                continue
+            qid = str(qrow.get("qualificationId") or qrow.get("id") or f"{use_id}:q{idx}")
+            decision = str(qrow.get("decision", "provisional"))
+            if decision not in QUALIFICATION_DECISIONS:
+                decision = "provisional"
+            qualifications.append(
+                Qualification(
+                    id=qid,
+                    asset_id=asset_id,
+                    revision_id=rev_id,
+                    scope=str(qrow.get("scope", "task")),
+                    decision=decision,
+                    owner_path=rel_owner,
+                    export_path=paths.relative(use["exportPath"])
+                    if paths
+                    else str(use["exportPath"]),
+                    sha256=qrow.get("sha256") or use.get("sha256"),
+                    use_id=use_id,
+                    task_id=qrow.get("taskId"),
+                    part_ids=tuple(
+                        str(p)
+                        for p in (qrow.get("partIds") or use.get("partIds") or [])
+                        if isinstance(p, str)
+                    ),
+                    reviewer=qrow.get("reviewer"),
+                    assessed_at=qrow.get("assessedAt"),
+                    evidence=tuple(e for e in qrow.get("evidence", []) if isinstance(e, dict)),
                 )
-    return qualifications, adoptions
+            )
 
 
 def _load_current_teaching(

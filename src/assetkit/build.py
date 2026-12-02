@@ -116,7 +116,7 @@ def plan_build(
 
     recipe_rel = (
         rev.recipe
-        if (repo / rev.recipe).exists()
+        if asset.package_schema == 2 or (repo / rev.recipe).exists()
         else normalize_path(f"{asset.owner_dir}/{rev.recipe}")
     )
     recipe_file = safe_path(repo, recipe_rel)
@@ -138,7 +138,7 @@ def plan_build(
         owner_dir=asset.owner_dir,
         recipe_path=recipe_rel,
         command=cmd,
-        expected_outputs=tuple(e.path for e in rev.exports),
+        expected_outputs=tuple(e.path for e in rev.exports if e.path),
     )
 
 
@@ -203,6 +203,8 @@ def _record_sync(repo: Path, record: AssetRecord) -> SyncDiff:
     meshes: dict[str, MeshStats | None] = {}
     packed_paths = {export.path for export in record.exports if export.is_packed_mesh}
     for export in record.exports:
+        if not export.path:
+            continue
         blob = observed[export.path]
         if blob.status == "pointer-match" and not {"sha256", "bytes"} <= export.row.keys():
             raise AssetKitError(
@@ -225,7 +227,7 @@ def _record_sync(repo: Path, record: AssetRecord) -> SyncDiff:
         if updates:
             changes.append(
                 SyncExportChange(
-                    asset_id=record.doc["assetId"],
+                    asset_id=export.asset_id,
                     revision_id=export.revision_id,
                     export_id=export.export_id,
                     path=export.path,

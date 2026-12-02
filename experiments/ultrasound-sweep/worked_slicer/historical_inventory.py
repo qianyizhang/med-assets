@@ -15,13 +15,13 @@ from med_assets.artifacts import repo_file, verify_payload
 from med_assets.ultrasound import load_catalog
 from ultrasound_discovery import identity
 
-from assetkit.registry import AssetRegistry, RecordExportRef
-
 from .canonical import digest, read_pinned
 from .compact import load_visit
 from .historical_scope import ECHO_3D, pregnancy_parts, standalone_parts
 from .overlay import PREFIX, REPO, encoded, file_route
-from .schema import mesh_bytes, visit_data
+from assetkit.registry import AssetRegistry, RecordExportRef
+
+from .schema import mesh_bytes, part_registry, player_record, visit_data, visit_parts
 
 WAVE_SURFACES = {"5D": {"worked": 2160}, "5E": {"worked": 851, "cardiac": 629}}
 WORKED_SCOPE = {"5D": (12, 195, 2), "5E": (3, 27, 10)}
@@ -88,7 +88,7 @@ def check_embedded_record(player, routes, visit, record):
         for part in record["workedSlicer"]["parts"]:
             if part["id"] in {"bones", "cartilage"}:
                 part["label"] = part["id"].capitalize()
-    if json.loads(match[1], object_pairs_hook=survey.unique_keys) != record:
+    if json.loads(match[1], object_pairs_hook=survey.unique_keys) != player_record(record):
         raise ValueError(f"Embedded acquisition differs from the governed declaration: {route}")
 
 
@@ -97,14 +97,12 @@ def checked_worked(repo, decision, catalog, player, routes):
     promoted = catalog["registeredAcquisitions"]["visits"]
     visits = survey.index_rows(promoted, lambda row: row["id"], "canonical Worked visit")
     scenes, verified_routes = {}, set()
+    registry = part_registry(repo, visit_parts(declaration for _, declaration in sources.values()))
     for name, (wave, declaration) in sources.items():
         visit = visits[name]
         if visit["manifestSha256"] != decision["visits"][name]["sha256"]:
             raise ValueError(f"Canonical declaration pin differs: {name}")
         config = declaration["record"]["workedSlicer"]
-        registry = AssetRegistry.load_records(
-            repo, sorted({p["ref"]["record"] for p in config["parts"]})
-        )
         record, exports = visit_data(declaration, registry)
         check_embedded_record(player, routes, visit, record)
         route_bytes(player, routes, visit["route"])

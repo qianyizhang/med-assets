@@ -15,6 +15,8 @@ from med_assets.ultrasound import mesh_measurement
 from scipy import ndimage
 from skimage.measure import marching_cubes
 
+from assetkit.registry import AssetRegistry, ExportRef
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 FREEZE = REPO / "records/campaigns/ultrasound-refinement/wave-2b/thyroid/reference.json"
@@ -223,11 +225,10 @@ def evaluate(reference, baseline, candidate, output, dense, previous_revision=No
     frozen = json.loads(FREEZE.read_text())
     previous = check_previous(baseline)
     if previous_revision is not None:
-        record = json.loads((REPO / "models/thyroid_s1127/asset.record.json").read_bytes())
-        revision, = (r for r in record["revisions"] if r["revisionId"] == previous_revision)
-        export, = revision["exports"]
-        previous = REPO / export["path"]
-        if identity(previous) != {key: export[key] for key in ("sha256", "bytes")}:
+        ref = ExportRef(asset="anatomy:s1127:thyroid", revision=previous_revision, export="thyroid")
+        export = AssetRegistry.discover(HERE.parents[1]).require_export(ref)
+        previous = export.local_path
+        if previous is None or identity(previous) != {"sha256": export.pin.sha256, "bytes": export.pin.bytes}:
             raise ValueError("Previous thyroid export differs from its registration")
     if identity(reference) != frozen["reference"]:
         raise ValueError("Frozen half-label array identity changed")

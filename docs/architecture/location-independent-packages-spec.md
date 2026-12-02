@@ -1,11 +1,11 @@
 # Location-independent packages and export resolution
 
-**Draft for discussion · 2026-12-02.** The proposed first slice is one AssetKit resolver and one thyroid lesson binding. Repository-wide migration follows acceptance of the design and completion of the [compaction campaign](../../records/campaigns/repository-compaction.md).
+**Thyroid pilot implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. Slices 2–4 remain proposed. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
 
 The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../experiments/ultrasound-sweep/worked_slicer/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
 ```text
-Proposed build for the thyroid lesson
+Thyroid lesson build
 
 Package declaration ──provides──► thyroid / r04 / thyroid ◄──selects── Lesson
                                            │
@@ -30,7 +30,7 @@ A **reference** names an export by asset, revision and export ID. A **pin** iden
 
 ## Core module and interface
 
-Extend [`assetkit.registry`](../../src/assetkit/registry.py). It already defines `ExportRef`, `AssetRegistry` and tuple-based `resolve_export()`. The proposed public additions below give builders a declaration-only entry point and a strict lookup. Maintain existing callers while they migrate.
+[`assetkit.registry`](../../src/assetkit/registry.py) provides a declaration-only entry point and a strict lookup alongside the existing tuple-based `resolve_export()` used by legacy callers.
 
 ```python
 class AssetRegistry:
@@ -40,7 +40,7 @@ class AssetRegistry:
         self, ref: ExportRef, *, expected: BytePin | None = None
     ) -> ResolvedExport: ...
 
-# Proposed immutable values. ExportRef already exists.
+# Immutable values returned by the registry.
 class BytePin:
     sha256: str
     bytes: int
@@ -77,7 +77,7 @@ thyroid = registry.require_export(
 
 **Bytes and recovery.** `require_export` compares the consumer pin with the owner declaration. Its local path, when declared, is absolute and contained by the package root. It may name a missing file or an LFS pointer. A recovery locator, when declared, identifies a collection and member or an immutable Gallery route. At least one locator is required. A builder uses the existing [artifact checks](../../src/med_assets/artifacts.py) at the point of reading. Offline metadata validation can accept a matching pointer. Playback and release assembly require verified payload bytes. Transport checks recovery evidence and handles explicit restoration. A missing local file never triggers a download during discovery.
 
-**Dependency direction.** The registry reads declarations and basic artifact types. It can resolve the thyroid export with Gallery, lesson, review and transport catalogs absent. The [Workspace](../../src/assetkit/workspace.py) composes the registry with delivery and curation to answer “who uses this export?” Gallery’s repository-side input preparation resolves admission against the registry and passes JSON to the isolated compiler. Keep recovery-catalog validation and legacy Gallery adapters on this caller side. Exercise a fresh Python import too: the current [package initializer](../../src/assetkit/__init__.py) eagerly imports higher-level modules. Preserve its supported imports while making basic registry use independent.
+**Dependency direction.** The registry reads declarations and basic artifact types. It can resolve the thyroid export with Gallery, lesson, review and transport catalogs absent. The [Workspace](../../src/assetkit/workspace.py) composes the registry with delivery and curation to answer “who uses this export?” Gallery’s repository-side input preparation resolves admission against the registry and passes JSON to the isolated compiler. Keep recovery-catalog validation and legacy Gallery adapters on this caller side. The [package initializer](../../src/assetkit/__init__.py) loads each public export on demand, and the registry tests check the import boundary in a fresh interpreter.
 
 ## What a package declares
 
