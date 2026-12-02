@@ -51,7 +51,7 @@ The four deep and retromammary fat slots depict continuous tissue layers derived
 
 The [mesh preflight](../../../../docs/ultrasound/refinement-spec.md#wave-5-mesh-preflight) read the seven stock landmark meshes on both first-trimester sweeps from Gallery seal `ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a`. The 1,448-triangle fetal bladder passed with **Hide fetal exterior** and was held in the default view despite a visible cord control. The nasal bone, falx, nuchal space, spinal echoes and stock calvarium called for lighter trials. The choroid plexus was held for two degenerate faces and 14 flagged nonincident pairs. These are dispatch decisions on the stock captures.
 
-The [focused CLI regression](../../../../experiments/ultrasound-sweep/tests/test_mesh_preflight.py) covers the two visibility modes, failed positive control, topology defects, and changed mesh and capture bytes. Run it with `python -m unittest discover -s experiments/ultrasound-sweep/tests -p test_mesh_preflight.py` in the sweep environment.
+The [focused CLI regression](../../../../experiments/ultrasound-sweep/tests/test_mesh_preflight.py) covers the two visibility modes, failed positive control, topology defects, and changed mesh and capture bytes. Run `python -m unittest discover -s experiments/ultrasound-sweep/tests -p test_mesh_preflight.py` in the sweep environment, which includes Pillow. The repository offline gate runs the JavaScript mesh-slicer suite.
 
 ## Foundation checkpoint
 

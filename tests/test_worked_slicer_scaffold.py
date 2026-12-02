@@ -1,0 +1,203 @@
+"""Check explicit worked-slicer inputs and the frozen ordinary player boundary."""
+
+import json
+import sys
+import unittest
+from copy import deepcopy
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from assetkit import AssetRegistry
+
+REPO = Path(__file__).resolve().parents[1]
+STUDY = REPO / 'experiments/ultrasound-sweep'
+TOOLS = REPO / 'sites/anatomy-gallery/tools'
+with patch.object(sys, 'path', [str(STUDY), str(TOOLS), *sys.path]):
+    from worked_slicer import overlay, schema, verify_overlay
+
+THYROID = STUDY / 'worked_slicer/visits/thyroid-normal/visit.json'
+
+
+def identity(raw):
+    return {'bytes': len(raw), 'sha256': sha256(raw).hexdigest()}
+
+
+class WorkedSlicerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.declaration, _ = schema.load_visit(THYROID)
+        packages = [part['ref']['record'] for part in cls.declaration['record']['workedSlicer']['parts']]
+        cls.registry = AssetRegistry.load_records(REPO, sorted(set(packages)))
+
+    def test_thyroid_declaration_matches_frozen_inputs(self):
+        record, exports = schema.visit_data(self.declaration, self.registry)
+        self.assertEqual(len(exports), 11)
+        self.assertEqual([c['acquisition'] for c in record['workedSlicer']['chapters']],
+                         ['ct-raster'] * 3 + ['runtime-slicer'] * 3)
+        self.assertEqual({c['evidenceFrame'] for c in record['workedSlicer']['chapters']}, {12})
+        raw = overlay.WORKED_RECEIPT.read_bytes()
+        closeout = json.loads((REPO / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').read_bytes())
+        self.assertEqual(closeout['baselineWorkedReceiptSha256'], self.declaration['workedReceiptSha256'])
+        self.assertEqual(closeout['visitManifestSha256']['thyroid-normal'], sha256(THYROID.read_bytes()).hexdigest())
+        self.assertEqual(overlay.worked_inputs(REPO), json.loads(raw)['inputs'])
+
+    def test_refuses_invalid_mesh_roles_refs_digests_and_exceptions(self):
+        def pose_only(config):
+            config['chapters'][0]['marks'][0]['part'] = 'torso'
+
+        def unknown(config):
+            config['parts'][0]['ref']['export'] = 'missing'
+
+        def digest(config):
+            config['parts'][0]['sha256'] = '0' * 64
+
+        def exception(config):
+            config['chapters'][0]['exceptions'].append('unapproved')
+
+        for edit, message in [(pose_only, 'pose-only shell'), (unknown, 'Unknown package export'),
+                              (digest, 'differs from the mesh pin'), (exception, 'Undeclared chapter exception')]:
+            with self.subTest(edit=edit.__name__), self.assertRaisesRegex(ValueError, message):
+                trial = deepcopy(self.declaration)
+                edit(trial['record']['workedSlicer'])
+                schema.visit_data(trial, self.registry)
+
+    def fixture(self, root):
+        release, portable, bundle = (root / name for name in ('release', 'portable', 'bundle'))
+        for path in (release, portable, bundle):
+            path.mkdir()
+        declaration = deepcopy(self.declaration)
+        record = declaration['record']
+        config = record['workedSlicer']
+        record['views'] = []
+        config['parts'] = [config['parts'][0]]
+        config['chapters'] = [dict(config['chapters'][4], exceptions=[])]
+        material = b'synthetic acoustic sample'
+        local = bundle / 'sample.raw'
+        local.write_bytes(material)
+        config['material'] = dict(file='sample.raw', **identity(material))
+        declaration['media'] = {'sample.raw': dict(path='sample.raw', **identity(material))}
+        declaration['approvedExceptions'] = {}
+        declaration['evidence'] = {}
+        replacements = overlay.selected_pages(record['id'], record['family'])
+        control = 'worked/tours/control.html'
+        files = {path: b'ordinary Worked route' for path in replacements | {control}}
+        for name, content in files.items():
+            path = portable / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        routes = {overlay.PREFIX + name: identity(content) for name, content in files.items()}
+        raw = overlay.encoded({'version': 1, 'routes': routes})
+        (release / 'manifest.json').write_bytes(raw)
+        declaration['baselineManifest'] = sha256(raw).hexdigest()
+        declaration['workedReceiptSha256'] = sha256(overlay.WORKED_RECEIPT.read_bytes()).hexdigest()
+        visit = root / 'visit.json'
+        visit.write_bytes(overlay.encoded(declaration))
+        (root / 'acquisition.js').write_text('export {};')
+        pages = {name: b'opt-in Worked route' for name in replacements}
+        return declaration, release, portable, bundle, visit, pages, control
+
+    def test_portable_overlay_isolated_from_control_routes_and_fails_on_drift(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            data, release, portable, bundle, visit, pages, control = self.fixture(root)
+            result = root / 'assembled'
+            with patch.object(overlay, 'render_pages', return_value=pages), patch.object(
+                overlay, 'mesh_bytes', return_value=b'synthetic geometry',
+            ):
+                receipt = overlay.assemble(release, data['baselineManifest'], [visit], bundle, result, portable=portable)
+                self.assertEqual(receipt['unchangedRoutes'], 1)
+                player = result / 'ultrasound-player'
+                self.assertEqual((player / control).read_bytes(), (portable / control).read_bytes())
+                for page in pages:
+                    self.assertEqual((player / page).read_bytes(), pages[page])
+                    self.assertEqual((portable / page).read_bytes(), b'ordinary Worked route')
+                (portable / control).write_bytes(b'tampered ordinary route')
+                with self.assertRaisesRegex(ValueError, 'differs from its recorded'):
+                    overlay.assemble(release, data['baselineManifest'], [visit], bundle, root / 'failed', portable=portable)
+            self.assertFalse((root / 'failed').exists())
+
+    def test_missing_mesh_or_bundle_and_bad_media_fail_before_publication(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            data, release, portable, bundle, visit, _, _ = self.fixture(root)
+            result = root / 'failed'
+
+            def assemble(source):
+                return overlay.assemble(release, data['baselineManifest'], [visit], source, result, portable=portable)
+
+            with self.assertRaisesRegex(ValueError, 'Missing local trial input bundle'):
+                assemble(root / 'missing')
+            with (patch.object(overlay, 'mesh_bytes',
+                               side_effect=lambda _, part, name: schema.mesh_bytes(root, part, name)),
+                  self.assertRaisesRegex(ValueError, 'Missing export bytes')):
+                assemble(bundle)
+            (bundle / 'sample.raw').write_bytes(b'bad input')
+            with self.assertRaisesRegex(ValueError, 'recorded size or SHA-256'):
+                assemble(bundle)
+            self.assertFalse(result.exists())
+
+    def test_two_declarations_share_the_renderer_without_overlapping_visits(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            one, release, portable, bundle, first, _, _ = self.fixture(root)
+            two = deepcopy(one)
+            two['record']['id'] = 'second-visit'
+            second = root / 'second' / 'visit.json'
+            second.parent.mkdir()
+            (second.parent / 'acquisition.js').write_text('export {};')
+            raw_manifest = release / 'manifest.json'
+            document = json.loads(raw_manifest.read_bytes())
+            for page in overlay.selected_pages('second-visit', two['record']['family']):
+                bytes_ = b'ordinary second page'
+                (portable / page).write_bytes(bytes_)
+                document['routes'][overlay.PREFIX + page] = identity(bytes_)
+            raw_manifest.write_bytes(overlay.encoded(document))
+            digest = sha256(raw_manifest.read_bytes()).hexdigest()
+            for path, value in [(first, one), (second, two)]:
+                path.write_bytes(overlay.encoded(dict(value, baselineManifest=digest)))
+
+            def render(_, declaration, record):
+                return {page: b'opt-in page' for page in overlay.selected_pages(record['id'], record['family'])}
+
+            with patch.object(overlay, 'render_pages', side_effect=render), patch.object(
+                overlay, 'mesh_bytes', return_value=b'synthetic geometry',
+            ):
+                receipt = overlay.assemble(release, digest, [first, second], bundle, root / 'two', portable=portable)
+                conflict = b'different bytes for the same served route'
+                (bundle / 'conflict.raw').write_bytes(conflict)
+                two['baselineManifest'] = digest
+                two['media']['sample.raw'] = dict(path='conflict.raw', **identity(conflict))
+                two['record']['workedSlicer']['material'] = dict(file='sample.raw', **identity(conflict))
+                second.write_bytes(overlay.encoded(two))
+                with self.assertRaisesRegex(ValueError, 'Conflicting shared overlay payload: .*sample.raw'):
+                    overlay.assemble(release, digest, [first, second], bundle, root / 'failed', portable=portable)
+            self.assertEqual(len(receipt['replacedRoutes']), 6)
+            self.assertEqual({visit['id'] for visit in receipt['visits']}, {'thyroid-normal', 'second-visit'})
+            self.assertEqual(receipt['addedRoutes'].count(overlay.PREFIX + 'worked/tours/case-sweep-slicer.js'), 1)
+            self.assertEqual(receipt['addedRoutes'].count(overlay.PREFIX + 'worked/cases/organs/thyroid-pilot/sample.raw'), 1)
+            self.assertFalse((root / 'failed').exists())
+
+    def test_verify_overlay_resolves_multi_token_families_and_optional_accuracy(self):
+        families = verify_overlay.control_families(REPO)
+        self.assertEqual(families['thyroid-normal'], 'thyroid')
+        self.assertEqual(families['pregnancy-early-normal'], 'pregnancy-early')
+        self.assertEqual(families['pregnancy-late-limited'], 'pregnancy-late')
+        with TemporaryDirectory() as tmp:
+            proof = Path(tmp)
+            with self.assertRaisesRegex(ValueError, 'Missing native accuracy receipt'):
+                verify_overlay.visit_accuracy(proof)
+            ct = b'{"pass":true}'
+            (proof / 'ct-accuracy.json').write_bytes(ct)
+            self.assertEqual(verify_overlay.visit_accuracy(proof), {'ctAccuracy': sha256(ct).hexdigest()})
+
+    def test_reused_accuracy_keeps_nodule_additions_local_to_the_new_chapter(self):
+        visit = deepcopy(self.declaration)
+        chapter = visit['record']['workedSlicer']['chapters'][0]
+        chapter['referenceChapter'] = chapter['id']
+        chapter['id'] = 'nodule-survey'
+        reference = {chapter['referenceChapter']: {'sections': {'thyroid': {'status': 'section'}}, 'calipers': {}}}
+        reused = verify_overlay.reused_cuts(visit, self.declaration, reference)
+        reused[chapter['id']]['sections']['worked-nodule'] = {'status': 'empty'}
+        self.assertEqual(set(reference[chapter['referenceChapter']]['sections']), {'thyroid'})

@@ -53,7 +53,7 @@ uv run python experiments/ultrasound-sweep/survey_chapter_assets.py \
 
 Hydrate the reviewed AssetKit mesh exports for the matching checkout. Use `--check` to compare a previously generated CSV. To replay the historical launch receipt, use the original checkout and pass the retained `ultrasound-player` directory using the portable command recorded at that revision. The replay checks the shipped standalone catalog, digests for all standalone meshes and worked chapter anchors. The [Wave 5A checkpoint](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) records the candidate separately and links the scoped exception decisions.
 
-Run the declaration gate with the ordinary checkout, including a Git LFS pointer-only checkout. The hydrated gate checks the packed release from the same revision against its independently recorded manifest identity. It replays the inventory and applies the recorded standalone disposition decisions.
+Run the Wave 5A declaration gate in the matching historical checkout, including a Git LFS pointer-only checkout. The Wave 5A hydrated gate checks its packed release against the independently recorded manifest identity. It replays the inventory and applies the recorded standalone disposition decisions.
 
 ```sh
 survey=experiments/ultrasound-sweep/survey_chapter_assets.py
@@ -67,6 +67,20 @@ uv run python "$survey" gate-release "$RELEASE" "$RELEASE/manifest.json" --packe
 ```
 
 Add `--require-closed` to check whether the wave can close. The hydrated gate requires current task reviews for all pinned standalone uses. Use the same `--packed` input with `preview-lock`. The legacy portable-export inputs remain available for replay. Standalone cardiac and carotid duplex need their own runtime witnesses when those waves change them.
+
+For the canonical Wave 5B release, add `--canonical-worked` to the declaration gate. Use the [Wave 5B closeout decision and receipt](../../records/campaigns/ultrasound-refinement/wave-5b/README.md) to select the packed manifest, retained Wave 5A Worked package and accepted cumulative overlay. Run the hydrated gate with those exact inputs and a fresh output directory.
+
+```sh
+uv run python "$survey" gate-metadata --canonical-worked --require-closed
+uv run python "$survey" gate-worked-release "$RELEASE" \
+  --manifest-sha256 "$MANIFEST_SHA256" \
+  --baseline .artifacts/ultrasound-asset-governance/chapter-asset-inventory.csv \
+  --baseline-worked .artifacts/wave-5b-closeout/rollback-worked \
+  --approved-overlay .artifacts/wave-5b-bundles/batch-3/candidate-final \
+  --output "$FRESH_INVENTORY"
+```
+
+The Wave 5B gate verifies the packed routes, hydrated registered mesh identities, historical standalone closure and approved drawer changes. Its CSV accounts for every baseline Worked gap in scope by visit, chapter, role and part. A pose-only binding receives orientation credit. Rows in original-playback holds, task holds and legacy uses without an equivalent active binding retain their stated limits.
 
 ## Asset classes and where they live
 
@@ -96,14 +110,14 @@ Seven added pathology companions bring six more chapters into governed coverage.
 ## Held and deferred 3D tasks
 
 - **Breast ducts, pancreas and right kidney.** Independent review qualified two exact standalone duct exports at the scoped 12,000-triangle cap. The breast survey task locates the modeled duct beside the gland. The focused sweep task locates the branch beneath the right papilla. The Worked duct tasks remain held. The pancreas exterior is available for orientation. Its raw scan section failed review. The right-kidney pole-to-pole chord crosses the medial recess, so the continuous-tissue caliper task stays open. [Wave 5A breast and axilla checkpoint](../../records/campaigns/ultrasound-refinement/wave-5a/README.md#breast-and-axilla-checkpoint)
-- **Carotids, cervical nodes and organ subdivisions.** Left carotid, external carotid (ECA) and vertebral artery (VA) chapter-specific detail, registered cervical node levels and normal organ subparts still need suitable sources and reviewed placements.
-- **Worked acquisitions.** The bowel-gas shadow and repeat window are acquisition effects. The breast cyst requires a governed structural variant in Wave 5B. The omphalocele membrane, herniated bowel and altered cord require governed variants in Wave 5D.
+- **Carotids, cervical nodes and organ subdivisions.** The [opt-in thyroid pilot](../../records/campaigns/ultrasound-refinement/wave-5b-trial/README.md#independent-asset-ratings) verified bilateral level III node placement with separate cortex and hilum. Additional cervical node levels, left carotid, external carotid (ECA) and vertebral artery (VA) chapter-specific detail, and normal organ subparts still need suitable sources and reviewed placements.
+- **Worked acquisitions.** The bowel-gas shadow and repeat window are acquisition effects. Wave 5B registered the governed left cyst in both saved planes. [Canonical decisions](../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) The omphalocele membrane, herniated bowel and altered cord require governed variants in Wave 5D.
 
 The [independent follow-up](../../records/campaigns/ultrasound-refinement/wave-4-review/README.md), [Wave 4A receipt](../../records/campaigns/ultrasound-refinement/wave-4a/README.md) and [Wave 4B receipt](../../records/campaigns/ultrasound-refinement/wave-4b/README.md) list the exact packages and chapter bindings. The worked cases supply acquisition, Doppler and measurement evidence.
 
 ## Key readers & verification entry points
 
 - **AssetKit registry & impact:** `uv run assetkit validate`, `uv run assetkit --native-only find <term>`, `uv run assetkit --native-only impact <export-ref>`
-- **Workbench & review packages:** `experiments/ultrasound-sweep/development/asset-reviews/*/reviews.json` (plus `assets-abdomen.js` and `assets-exams.js` declaring chapter requirements and open gaps)
+- **Workbench & review packages:** `experiments/ultrasound-sweep/development/asset-reviews/*/reviews.json` (plus the [Workbench frontend](../../sites/workbench/ultrasound/frontend/) for chapter requirements and open gaps)
 - **Gallery discovery & admission:** `sites/anatomy-gallery/library-admission.json`, `sites/anatomy-gallery/tools/ultrasound_discovery.py`, `sites/anatomy-gallery/tools/ultrasound_progress.py`
 - **Repository gates:** `uv run python tools/verify.py offline` and `uv run python tools/verify.py payload-integrity`

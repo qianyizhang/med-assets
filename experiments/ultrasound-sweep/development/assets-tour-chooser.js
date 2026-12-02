@@ -1,1 +1,0 @@
-../../../sites/workbench/ultrasound/frontend/assets-tour-chooser.js

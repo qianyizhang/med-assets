@@ -1,6 +1,6 @@
 # Wave 5B thyroid-normal trial
 
-**Lead approved Go for the isolated six-chapter trial on 2026-12-01.** Independent Gate 2 passed after one fallback fix and a passing second review. The tested implementation commit is `aca8ff3ba914159b398edf5d5d22d90424f18107` on frozen base `847cfecd437751fc391a4157297c20c22c902d21`. The trial covers the six saved frame-12 chapters of `thyroid-normal`. Its history, assets and local evidence are consolidated on `codex/ultrasound-anatomy-wave-5`. Opening Wave 5B and expanding the pilot require separate authorization.
+**Lead approved Go for the isolated six-chapter trial on 2026-12-01.** Independent Gate 2 passed after one fallback fix and a passing second review. The tested implementation commit is `aca8ff3ba914159b398edf5d5d22d90424f18107` on frozen base `847cfecd437751fc391a4157297c20c22c902d21`. The trial covers the six saved frame-12 chapters of `thyroid-normal`. Its history, assets and local evidence are consolidated on `codex/ultrasound-anatomy-wave-5`. The [Wave 5B campaign record](../wave-5b/README.md) owns the subsequent expansion decisions and batch gates.
 
 ## Acquisition and accuracy
 

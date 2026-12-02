@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "wave": "5B",
+  "status": "closed-local",
+  "closedOn": "2026-12-01",
+  "branchAtCloseout": "codex/ultrasound-anatomy-wave-5",
+  "qualifiedCandidateCommit": "7f6ccef1cce4f01b459d70744ab24e605cb6e01e",
+  "decision": {
+    "path": "records/campaigns/ultrasound-refinement/wave-5b/closeout.json",
+    "sha256": "27d3c5a589902f645a42ed98d8dc9468cdfe3226b912b217e57a321ba180ed17"
+  },
+  "deliveryScope": "Local campaign branch and local Gallery and Workbench previews.",
+  "canonicalWorked": {
+    "catalog": {
+      "path": "experiments/ultrasound-sweep/gallery-worked/catalog.json",
+      "sha256": "548c4eb9d4a735b5dd6710d41bbaf40d7f8b3c1803ce44ce537169ab883913dd"
+    },
+    "receipt": {
+      "path": "experiments/ultrasound-sweep/gallery-worked/receipt.json",
+      "sha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1"
+    },
+    "archives": {
+      "exams.zip": {
+        "path": ".artifacts/wave-5b-closeout/worked-final/exams.zip",
+        "sha256": "fb7238c6f7a86335006c9cb31a8b97c7414040828515043538553b4778c83bac"
+      },
+      "aaa-acquisitions.zip": {
+        "path": ".artifacts/wave-5b-closeout/worked-final/aaa-acquisitions.zip",
+        "sha256": "a3681c30615d7cbdd419ce2f5dafe877b3305590d693053605b1c82e06e9503b"
+      }
+    },
+    "replay": {
+      "path": ".artifacts/wave-5b-closeout/worked-replay.log",
+      "sha256": "707e6ebaa458ce5c76ef18d295915501da1f20fe54c78b1ea0643e51c6d0d8bc"
+    },
+    "visits": 11,
+    "registeredChapters": 78,
+    "originalPlaybackChapters": 8,
+    "newApprovedAcousticUses": 4,
+    "approvedExceptionUsesIncludingPilot": 32,
+    "taskLimits": {
+      "continuous-right-kidney-caliper": "Continuous pole-to-pole measurement remains held.",
+      "native-glandular-axillary-tail": "Native glandular tail localization remains held, including both screening upper stations.",
+      "pancreas-r02": "Exterior orientation only.",
+      "worked-breast-ducts": "Worked duct orientation, tracing and lumen continuity or patency remain held."
+    }
+  },
+  "packedGallery": {
+    "manifest": {
+      "path": ".artifacts/wave-5b-closeout/packed/release/manifest.json",
+      "sha256": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0"
+    },
+    "preview": "http://127.0.0.1:8865/",
+    "verifiedPlayerRoutes": 8171,
+    "verifiedPlayerFiles": 8163,
+    "packVerification": {
+      "path": ".artifacts/wave-5b-closeout/packed-verify.log",
+      "sha256": "98e7ddebfa58505737f52cd645883b8072d702a3b7d9a22b59765dbaa004dcf5"
+    },
+    "browser": {
+      "path": ".artifacts/wave-5b-closeout/packed-ultrasound.log",
+      "sha256": "5098dd815ba118838473fd27eda6c608a241d40a93ed6a361aeb90f64092b18d"
+    }
+  },
+  "acceptedOverlay": {
+    "commit": "590ad12efa578b25cc759910f587aa6782389f73",
+    "routeIndex": {
+      "path": ".artifacts/wave-5b-bundles/batch-3/candidate-final/routes.json",
+      "sha256": "196644ee3e72ae9d1976d9f0b42df28d3711ba0102021b8a4b99964112915158"
+    },
+    "receipt": {
+      "path": ".artifacts/wave-5b-bundles/batch-3/candidate-final/overlay-receipt.json",
+      "sha256": "7018eb8b0da2a689a7a5526b5061d8041321036a218188db846c5396d8436f51"
+    },
+    "verification": {
+      "path": ".artifacts/wave-5b-bundles/batch-3/candidate-final/verification/verification.json",
+      "sha256": "ff91a3063ad18d5c83c99c577f79a4534da5cd22e8bcb1957b04e2ea1c58d912"
+    }
+  },
+  "inventory": {
+    "baselineRows": 8971,
+    "baseline": {
+      "path": ".artifacts/ultrasound-asset-governance/chapter-asset-inventory.csv",
+      "sha256": "73a99e566ba18111b72a0144f94e02200ad9474ee706fab302af527af3aa1af9"
+    },
+    "baselineWorkedGapRows": 2023,
+    "dispositions": {
+      "original-playback-hold": 234,
+      "registered-orientation-only": 407,
+      "registered-primary": 76,
+      "retained-legacy-gap": 1285,
+      "task-hold": 21
+    },
+    "verifiedRegisteredMeshUses": 487,
+    "closedStandaloneSlots": 220,
+    "receipt": {
+      "path": ".artifacts/wave-5b-closeout/inventory/receipt.json",
+      "sha256": "63eea01f57bd6895b63bbc7f826be23a51f0386aa8a2f54a11089bdc25d6c75c"
+    },
+    "rowLedger": {
+      "path": ".artifacts/wave-5b-closeout/inventory/worked-gap-reconciliation.csv",
+      "sha256": "08b207b7e5b86c7f51787809a4210fec93cc8cd9305b3ef092d71478ad8c1f2e"
+    }
+  },
+  "retirements": {
+    "drawers": [
+      {
+        "afterSha256": "400567e48899aff8e952238978d4ce91b25dc94839e55bc45aa45f4beac1ed1e",
+        "beforeSha256": "eafb00360d3b00a97d2285f3c486f4110efd5720a21e6321df53d137367f62c4",
+        "chapter": "thyroid-axial-superior",
+        "route": "/ultrasound-player/worked/tours/thyroid/thyroid-nodule.html",
+        "visit": "thyroid-nodule"
+      },
+      {
+        "afterSha256": "5213733bbc54dd8b7c5a88d3d2bf97ad560e6a82603627d0e3771e7ad2e3bf61",
+        "beforeSha256": "400567e48899aff8e952238978d4ce91b25dc94839e55bc45aa45f4beac1ed1e",
+        "chapter": "thyroid-right-long-nodule",
+        "route": "/ultrasound-player/worked/tours/thyroid/thyroid-nodule.html",
+        "visit": "thyroid-nodule"
+      }
+    ],
+    "beforeRemoval": [
+      {
+        "path": ".artifacts/wave-5b-closeout/pre-retirement-http.json",
+        "sha256": "2cc87498086f2461c2916295926c20deab27cd91ff663d33b0db30c6f68e0271"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/independent/packed-before-retirement/drawers.json",
+        "sha256": "13516f12a89e81c4fe9854d0376808687030c94b1c3f546fb5735608907f853e"
+      }
+    ],
+    "sourceSymlinks": 15,
+    "readerAudit": [
+      {
+        "path": ".artifacts/wave-5b-closeout/retirement/retained-links.log",
+        "sha256": "1a29bb141bdd7415896a994d1be53b6168e6b25c1b75355671c5ae641dd66904"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/retirement/retained-targets.log",
+        "sha256": "030ffbab8f07309773c67a65f17ebfcdacabb1f8eb956c0ad3f8e01d4b6ad39d"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/retirement/copy-and-git-recovery.json",
+        "sha256": "4c25cb9d48aed39288e92175ae9256878f2b1eddf69877796e17edbd57a00af2"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/retirement/retired-links.json",
+        "sha256": "be7243ece43d3298ea46077b3d434799588b174b938a69015e40273d7a45efac"
+      }
+    ]
+  },
+  "independentReview": [
+    {
+      "path": ".artifacts/wave-5b-closeout/independent/README.md",
+      "sha256": "924754f3761f1b0b0d4cd7a25e4048c66fd63fc02bada69d7fe3f67f9ace83d2"
+    },
+    {
+      "path": ".artifacts/wave-5b-closeout/independent/final-pack-review.json",
+      "sha256": "34612f8fbd069651ccd699048b6c0ddba6a462f296d4c6401167f74bc6a0eeef"
+    },
+    {
+      "path": ".artifacts/wave-5b-closeout/independent/final-playback/browser-review.json",
+      "sha256": "d86bcb7682ac0c91d00f555c4e07ebf42900afd872192929e62dd8d0598cdc73"
+    }
+  ],
+  "workbench": {
+    "origin": "http://127.0.0.1:8874/",
+    "source": {
+      "path": ".artifacts/ultrasound-development/build-uygie0p8/source.json",
+      "sha256": "fd6623c27cdbbf294815d1b7468fbe127530c8651553de11fc31144287d93471"
+    },
+    "evidence": [
+      {
+        "path": ".artifacts/wave-5b-closeout/workbench-build.log",
+        "sha256": "4ac9b22472d1dc8eec4cccf1c0cdfbfb6440ff9d33cc30258b255afcaeb19f9c"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/workbench-check.log",
+        "sha256": "8d40e4217c9a061e5c57bddaecba8278679b091819672330f77079ba7be0a26f"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/workbench-check-assets.log",
+        "sha256": "5f3c11cf6842edbbea9eb82fa4d0c3d446ffbc963c99c31ff00684e04cf9dc9d"
+      },
+      {
+        "path": ".artifacts/wave-5b-closeout/workbench-live.json",
+        "sha256": "93c293dcbdc7b2d2c093bcdd77fde0a6e32310647ebbf78d7ace555bc245fda7"
+      }
+    ]
+  },
+  "repositoryVerification": [
+    {
+      "path": ".artifacts/wave-5b-closeout/repository-payload-integrity-rerun.log",
+      "sha256": "fc3f03ad0010acc17db3c9b34d706893a3064ce76462e5a630df684d49889e3f"
+    },
+    {
+      "path": ".artifacts/wave-5b-closeout/assetkit-tests.log",
+      "sha256": "82326c61e9fdd923da19616b2e0105fe77e9eea93a9b21297d6e5d56b99ae51e"
+    }
+  ],
+  "rollback": {
+    "manifest": {
+      "path": ".artifacts/ultrasound-wave5-b7-production/packed/release/manifest.json",
+      "sha256": "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49"
+    },
+    "verification": {
+      "path": ".artifacts/wave-5b-closeout/rollback-verify.log",
+      "sha256": "a32cc6499d588dc1527f3cea89ab5c18865f5a6cf7fc0ff3999375907e5c76b4"
+    },
+    "workedReceipt": {
+      "path": ".artifacts/wave-5b-closeout/rollback-worked/receipt.json",
+      "sha256": "f806d96caa0f50d9a8fde35eee4cfed114cbf7900273f08b2ed12eaf84e36d96"
+    },
+    "workedCatalog": {
+      "path": ".artifacts/wave-5b-closeout/rollback-worked/catalog.json",
+      "sha256": "2c50d5a85fd8ff6aaa0b439c2f3834cd3f2de58a7394155557bef210821845db"
+    },
+    "sourceCommit": "590ad12efa578b25cc759910f587aa6782389f73",
+    "previousWorkbenchSource": {
+      "path": ".artifacts/ultrasound-development/build-jl5w3jd0/source.json",
+      "sha256": "027ef3d23ad716eb0473e1f389e75cb7c787b569cc291f5b1dd1808fe394c86d"
+    }
+  }
+}

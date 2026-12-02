@@ -1038,13 +1038,15 @@ def check_review_bindings(worked, receipt, references, pinned, lock, quality, *,
     return needing_review
 
 
-def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None):
+def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None, canonical_worked=False):
     if lock["version"] != 1:
         raise ValueError("Unsupported Wave 5 metadata version")
     survey_path = CAMPAIGN / "wave-5-survey.json"
     require_digest(survey_path, lock["surveyReceiptSha256"])
     receipt = read_json(survey_path)
     for relative, digest in lock["outOfWave"].items():
+        if canonical_worked and relative == "gallery-worked/catalog.json":
+            continue
         require_digest(repo_file(STUDY, relative), digest)
     # The Gallery freezer owns source-file discovery, including newly added declarations.
     sys.path.insert(0, str(ROOT / "sites/anatomy-gallery/tools"))
@@ -1058,19 +1060,27 @@ def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None):
         "gallery-discovery", source_inputs=discovery_inputs(STUDY)
     )
     worked, worked_receipt = checked_catalog("gallery-worked", source_inputs=worked_sources(ROOT))
-    worked_inputs = worked_receipt["inputs"].copy()
-    worked_inputs.pop(f"{STUDY_PATH}/gallery-discovery/receipt.json")
-    if (
-        sha256(json.dumps(worked_inputs, sort_keys=True).encode()).hexdigest()
-        != lock["workedInputsSha256"]
-    ):
-        raise ValueError("The declared worked-exam inputs changed outside Wave 5A")
+    if not canonical_worked:
+        worked_inputs = worked_receipt["inputs"].copy()
+        worked_inputs.pop(f"{STUDY_PATH}/gallery-discovery/receipt.json")
+        if (
+            sha256(json.dumps(worked_inputs, sort_keys=True).encode()).hexdigest()
+            != lock["workedInputsSha256"]
+        ):
+            raise ValueError("The declared worked-exam inputs changed outside Wave 5A")
     check_membership("Standalone playback packs", lock["sweeps"], discovery_receipt["packs"])
     registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
     references = {
         f"{asset.id}@{rev.id}:{exp.id}": (asset, rev, exp)
         for asset, rev, exp in registry.iter_exports()
     }
+    if canonical_worked:
+        from worked_slicer.inventory import DECISION, checked_catalog_scope
+
+        decision = read_json(DECISION)
+        if decision["baselineWorkedCatalogSha256"] != lock["outOfWave"]["gallery-worked/catalog.json"]:
+            raise ValueError("Canonical Worked approval differs from the historical Wave 5A catalog pin")
+        checked_catalog_scope(worked, registry, decision)
     graph = DeliveryGraph.load(ROOT, include_legacy_adapters=False, registry=registry)
     if load_budgets is not None:
         load_budgets.validate_consumers(graph.consumers)
@@ -1665,12 +1675,15 @@ def gate_cli(mode):
             "--inventory-csv", type=Path, help="Write the adjudicated inventory to a new file"
         )
         parser.add_argument("--baseline", type=Path, required=True, help="Retained survey CSV")
+    if not hydrated:
+        parser.add_argument("--canonical-worked", action="store_true", help="Validate the canonical Wave 5B Worked catalog")
     args = parser.parse_args(sys.argv[2:])
     try:
         lock = read_json(CAMPAIGN / "wave-5-metadata.json")
         load_budgets = SweepLoadBudgets.read(ROOT, required=True) if hydrated else None
         registry, worked, pinned, results = metadata_gate(
-            lock, args.exceptions, hydrated=hydrated, load_budgets=load_budgets
+            lock, args.exceptions, hydrated=hydrated, load_budgets=load_budgets,
+            canonical_worked=getattr(args, "canonical_worked", False),
         )
         if hydrated:
             player = args.player.resolve()
@@ -1709,6 +1722,11 @@ def gate_cli(mode):
 
 
 def main():
+    if sys.argv[1:2] == ["gate-worked-release"]:
+        from worked_slicer.inventory import cli
+
+        cli(sys.argv[2:])
+        return
     if sys.argv[1:2] == ["mesh-preflight"]:
         from mesh_preflight import cli
 

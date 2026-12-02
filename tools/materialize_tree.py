@@ -51,7 +51,14 @@ def hydrate(repo, tree, lfs, relative):
         if matches(source, digest, size):
             target.unlink()
             if sys.platform == "darwin":
-                subprocess.run(["/bin/cp", "-c", source, target], check=True)
+                clone = subprocess.run(
+                    ["/bin/cp", "-c", source, target],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                if clone.returncode != 0:
+                    target.unlink(missing_ok=True)
+                    shutil.copyfile(source, target)
             else:
                 shutil.copyfile(source, target)
             if not matches(target, digest, size):
@@ -61,6 +68,8 @@ def hydrate(repo, tree, lfs, relative):
 
 
 def materialize(repo, revision, output, hydrate_paths):
+    repo = repo.resolve()
+    output = output.parent.resolve() / output.name
     if output.exists() or output.is_symlink():
         raise ValueError(f"Choose a fresh review tree: {output}")
     commit = git(repo, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}")

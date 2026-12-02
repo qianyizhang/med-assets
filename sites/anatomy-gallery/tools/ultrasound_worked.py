@@ -28,6 +28,7 @@ PACKAGE = f'{STUDY}/gallery-worked'
 PREFIX = '/ultrasound-player/'
 ARCHIVES = ('exams.zip', 'aaa-acquisitions.zip')
 WORKED_COLLECTION = 'ultrasound-gallery-worked'
+CLOSEOUT = 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json'
 EXCLUDED = {'development', 'exams'}
 MEDIA_TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -57,6 +58,15 @@ def inputs(repo):
         *study.glob('tours/aaa/*.*'), *study.glob('cardiac/heart-*.js'),
         *study.glob('cardiac/measure/*.js'),
     ]
+    if (repo / CLOSEOUT).is_file():
+        slicer = study / 'worked_slicer'
+        sources.extend((
+            repo / CLOSEOUT, slicer / 'canonical.py', slicer / 'schema.py',
+            slicer / 'overlay.py', slicer / 'slicer-registered.js',
+            slicer / 'case-sweep-slicer.js', slicer / 'case-sweep-slicer.css',
+            slicer / 'worked-slicer-report.js', study / 'mesh-slicer.js', study / 'mesh-bmode.js',
+            *slicer.glob('visits/*/visit.json'), *slicer.glob('visits/*/acquisition.js'),
+        ))
     return {p.relative_to(repo).as_posix(): identity(p)['sha256'] for p in sorted(sources) if p.is_file()
             and not p.name.startswith('verify-')}
 
@@ -110,6 +120,8 @@ def visits(assembled, inventory):
 
 
 def freeze(repo, assembled, standalone, destination):
+    if (repo / CLOSEOUT).is_file():
+        raise ValueError('Use the canonical Worked rebuild in gallery-worked/README.md.')
     verify_curated_study(repo, assembled)
     inventory = read(assembled / 'development/asset-inventory.json')
     rows = visits(assembled, inventory)
@@ -118,12 +130,17 @@ def freeze(repo, assembled, standalone, destination):
                for chapter, parts in chapters.items()}
         for case, chapters in inventory['chapterMeshBindings'].items()
     }
+    freeze_playback(repo, assembled, standalone, destination, dict(visits=rows, chapterMeshBindings=chapter_bindings))
+
+
+def freeze_playback(repo, assembled, standalone, destination, metadata):
     if destination.exists() or destination.is_symlink():
         raise ValueError('Choose a fresh worked-exam package directory.')
     existing = {}
     for path in sorted(standalone.rglob('*')):
-        if path.is_file():
-            existing[identity(path)['sha256']] = path.relative_to(standalone).as_posix()
+        relative = path.relative_to(standalone)
+        if relative.parts[0] != 'worked' and path.is_file():
+            existing[identity(path)['sha256']] = relative.as_posix()
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -152,7 +169,8 @@ def freeze(repo, assembled, standalone, destination):
                 objects[digest] = dict(bytes=len(raw), paths=[], **backing)
             objects[digest]['paths'].append(relative)
         stack.close()
-        (staged / 'catalog.json').write_bytes(encoded(dict(visits=rows, objects=objects, chapterMeshBindings=chapter_bindings)))
+        catalog = {'visits': metadata['visits'], 'objects': objects, **metadata}
+        (staged / 'catalog.json').write_bytes(encoded(catalog))
         (staged / 'receipt.json').write_bytes(encoded(dict(
             version=1, inputs=inputs(repo), catalog=identity(staged / 'catalog.json'),
             archives={name: identity(staged / name) for name in ARCHIVES},
@@ -172,6 +190,8 @@ def prepare_worked(repo, standalone, route_index, visit_catalog):
     archives = {}
     try:
         for name, claim in receipt['archives'].items():
+            if 'registeredAcquisitions' in catalog and not (package / name).is_file():
+                raise ValueError(f'Missing canonical Worked pack {name}. Rebuild with gallery-worked/README.md.')
             path = verified_playback_pack(package, name, claim, (WORKED_COLLECTION,))
             archives[name] = ZipFile(path)
         remaining = {name: set(archive.namelist()) for name, archive in archives.items()}

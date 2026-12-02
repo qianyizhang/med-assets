@@ -1,0 +1,185 @@
+"""Check Workbench publication and rollback retention with a disposable player."""
+
+import json
+import sys
+import unittest
+from contextlib import nullcontext
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
+
+REPO = Path(__file__).resolve().parents[1]
+STUDY = REPO / "experiments/ultrasound-sweep"
+with patch.object(sys, "path", [str(REPO), str(STUDY), *sys.path]):
+    from sites.workbench import build
+    from sites.workbench.ultrasound.snapshot import project_worked_acquisition_frames
+
+
+class WorkbenchBuildTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        self.output = root / "output"
+        self.output.mkdir()
+        self.release = root / "release"
+        self.release.mkdir()
+        (self.release / "manifest.json").write_text('{"routes": {}}')
+        self.previous = self.make_build("build-previous")
+        self.old = self.make_build("build-old")
+        self.current = self.output / "current"
+        self.current.symlink_to("build-previous/portable/ultrasound-player")
+        self.verification = self.output / "verification"
+        self.verification.mkdir()
+        self.linked = self.make_build("build-linked")
+        (self.verification / "fixture").symlink_to("../build-linked/portable/ultrasound-player")
+        self.commands = []
+
+    def test_saved_playback_frames_do_not_replace_review_frames(self):
+        cases = [{"id": "visit", "url": "tours/abdomen/visit.html", "chapters": [
+            {"id": "registered", "evidenceFrame": 18}, {"id": "held", "evidenceFrame": 35},
+        ]}]
+        visit = {"id": "visit", "route": "/ultrasound-player/worked/tours/abdomen/visit.html",
+                 "chapters": [{"id": "registered", "frame": 12}], "heldChapters": {"held": {}}}
+        self.assertEqual(project_worked_acquisition_frames(cases, None), {})
+        self.assertEqual(project_worked_acquisition_frames(cases, {"visits": [visit]}),
+                         {"visit": {"registered": 12}})
+        self.assertEqual([chapter["evidenceFrame"] for chapter in cases[0]["chapters"]], [18, 35])
+        with self.assertRaisesRegex(ValueError, "Canonical Worked chapters differ"):
+            project_worked_acquisition_frames(cases, {"visits": [{**visit, "heldChapters": {}}]})
+
+    def make_build(self, name):
+        directory = self.output / name
+        (directory / "portable/ultrasound-player").mkdir(parents=True)
+        (directory / "source.json").write_text("{}")
+        return directory
+
+    def refresh(self, *, fail=False, digest="seal", worked_overlay=None):
+        manifest = {"reviews": [], "preview": {"revision": "fixture", "modifiedInputs": [], "checkpoint": {}}}
+        original_run = build.subprocess.run
+
+        def run(command, **kwargs):
+            if command[0] == "/bin/cp":
+                return original_run(command, **kwargs)
+            if command[2] == "export":
+                player = Path(command[-1]) / "ultrasound-player"
+                player.mkdir(parents=True)
+                (player / "index.html").write_text("pristine")
+                self.commands.append("export")
+            elif command[2] == "verify":
+                self.commands.append("verify")
+            elif fail:
+                raise OSError("Browser verification failed")
+
+        def assemble(player, *_):
+            index = player / "index.html"
+            if index.read_text() != "pristine":
+                raise build.InvalidPortablePlayer("Corrupt fixture")
+            index.write_text("Workbench changes")
+            development = player / "development"
+            development.mkdir()
+            (development / "asset-inventory.json").write_text(json.dumps(manifest))
+            return manifest
+
+        with (
+            patch.object(build, "sys", SimpleNamespace(platform="darwin", stderr=sys.stderr)),
+            patch.object(build.subprocess, "run", side_effect=run),
+            patch.object(build, "assemble", side_effect=assemble),
+            patch.object(build, "staging_server", return_value=nullcontext("http://test/")),
+            patch.object(build, "capture_motion"),
+        ):
+            build.refresh(self.release, digest, self.output, worked_overlay=worked_overlay)
+
+    def test_verified_refresh_keeps_previous_and_linked_builds(self):
+        unowned = self.output / "build-unowned"
+        unowned.mkdir()
+        self.refresh()
+        selected = self.current.resolve().parent.parent
+        self.assertTrue((selected / "source.json").is_file())
+        self.assertTrue(self.previous.is_dir())
+        self.assertTrue(self.linked.is_dir())
+        self.assertTrue(self.verification.is_dir())
+        self.assertTrue(unowned.is_dir())
+        self.assertFalse(self.old.exists())
+
+        self.refresh()
+        self.assertNotEqual(self.current.resolve().parent.parent, selected)
+        self.assertTrue(selected.is_dir())
+        self.assertFalse(self.previous.exists())
+        self.assertEqual(self.commands, ["export", "verify"])
+
+    def test_failed_refresh_leaves_current_and_older_builds(self):
+        before = sorted(self.output.iterdir())
+        with self.assertRaisesRegex(OSError, "Browser verification failed"):
+            self.refresh(fail=True)
+        self.assertEqual(sorted(self.output.iterdir()), before)
+        self.assertEqual(self.current.resolve().parent.parent, self.previous)
+
+    def test_corrupt_cache_is_replaced_and_new_manifest_gets_a_fresh_seed(self):
+        self.refresh()
+        cache = self.output / build.PLAYER_CACHE
+        seed = cache / "portable/ultrasound-player/index.html"
+        self.assertEqual(seed.read_text(), "pristine")
+        seed.write_text("corrupt")
+
+        self.refresh()
+        self.assertEqual(self.commands, ["export", "verify", "export"])
+        self.assertEqual(seed.read_text(), "pristine")
+        self.assertEqual((self.current / "index.html").read_text(), "Workbench changes")
+
+        self.refresh(digest="next seal")
+        self.assertEqual(self.commands[-1], "export")
+        self.assertEqual((cache / "manifest-sha256").read_text().strip(), "next seal")
+
+    def test_overlay_is_explicit_and_rejects_foreign_receipts(self):
+        overlay = self.output.parent / "overlay"
+        overlay.mkdir()
+        routes = b"{}"
+        (overlay / "routes.json").write_bytes(routes)
+        receipt = overlay / "overlay-receipt.json"
+        route = "/ultrasound-player/worked/tours/thyroid/thyroid-normal.html"
+        receipt.write_text(json.dumps({
+            "version": 1, "baselineManifestSha256": "seal", "routesSha256": sha256(routes).hexdigest(),
+            "replacedRoutes": [route], "visits": [{
+                "id": "thyroid-normal", "title": "Thyroid", "route": route, "chapters": [{
+                    "id": "saved", "title": "Saved view", "frame": 12, "mode": "ct-raster", "exceptions": [],
+                }],
+            }],
+        }))
+        inventory = self.current / "development/asset-inventory.json"
+        self.refresh()
+        self.assertNotIn("workedOverlay", json.loads(inventory.read_bytes()))
+        self.refresh(worked_overlay=receipt)
+        coverage = json.loads(inventory.read_bytes())["workedOverlay"]
+        self.assertEqual(coverage["status"], "Assembled")
+        self.assertEqual(coverage["visits"][0]["chapters"][0]["url"],
+                         f"http://127.0.0.1:8875{route}?chapter=saved&frame=12#exam")
+        before = self.current.readlink()
+        with self.assertRaisesRegex(ValueError, "different Gallery release"):
+            self.refresh(digest="other", worked_overlay=receipt)
+        self.assertEqual(self.current.readlink(), before)
+
+        proof_dir = overlay / "verification/thyroid-normal"
+        proof_dir.mkdir(parents=True)
+        ct_bytes = b'{"pass":true}'
+        (proof_dir / "ct-accuracy.json").write_bytes(ct_bytes)
+        (overlay / "verification/verification.json").write_text(json.dumps({
+            "version": 1, "status": "passed",
+            "overlayReceiptSha256": sha256(receipt.read_bytes()).hexdigest(),
+            "controls": 80,
+            "visits": {"thyroid-normal": {"ctAccuracy": sha256(ct_bytes).hexdigest(), "timings": []}},
+        }))
+        self.refresh(worked_overlay=receipt)
+        verified = json.loads(inventory.read_bytes())["workedOverlay"]
+        self.assertEqual(verified["status"], "Verified")
+        self.assertEqual(list(verified["visits"][0]["evidence"]), ["ctAccuracy"])
+        (overlay / "verification/verification.json").write_text(json.dumps({
+            "version": 1, "status": "passed",
+            "overlayReceiptSha256": sha256(receipt.read_bytes()).hexdigest(),
+            "controls": 80,
+            "visits": {"thyroid-normal": {"timings": []}},
+        }))
+        with self.assertRaisesRegex(ValueError, "Missing Worked overlay accuracy receipt"):
+            self.refresh(worked_overlay=receipt)

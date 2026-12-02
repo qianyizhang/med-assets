@@ -60,7 +60,8 @@ uv run python transport/tools/restore_collection.py teaching-media --subset dent
 
 Use `--from-zip PATH` for an offline restore and `--output DIRECTORY` for a
 fresh target. The command verifies the ZIP and member identities and refuses
-conflicting local bytes. For Gallery builds, restore both the
+conflicting local bytes. For Gallery builds, follow the pack-specific recovery
+instructions for the
 [standalone sweep packs](../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs)
 and the [worked exam packs](../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs).
 

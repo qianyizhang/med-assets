@@ -18,7 +18,7 @@ At the saved frames, **283 of 410 chapters** instantiate at least one analytic p
 
 ## Reading the ledger
 
-For the hepatic vein task, find `abdomen-survey / abd-hepatic-vein-doppler` at frame 12. Its actual 3D model draws an analytic hepatic vein and IVC. The workbench links the standalone IVC and liver as independent references and calls for a separately traced hepatic vein. The held claim is an evidenced continuation into the IVC in one registered source; the analytic case lesson remains playable within its stated scope. [Abdominal model](../../../../experiments/ultrasound-sweep/cases/organs/playable-abdomen.js) · [Workbench requirements](../../../../experiments/ultrasound-sweep/development/assets-abdomen.js)
+For the hepatic vein task, find `abdomen-survey / abd-hepatic-vein-doppler` at frame 12. Its actual 3D model draws an analytic hepatic vein and IVC. The workbench links the standalone IVC and liver as independent references and calls for a separately traced hepatic vein. The held claim is an evidenced continuation into the IVC in one registered source; the analytic case lesson remains playable within its stated scope. [Abdominal model](../../../../experiments/ultrasound-sweep/cases/organs/playable-abdomen.js) · [Workbench requirements](../../../../sites/workbench/ultrasound/frontend/assets-abdomen.js)
 
 | Ledger section | Evidence |
 | --- | --- |

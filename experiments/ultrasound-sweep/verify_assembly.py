@@ -10,6 +10,7 @@ import tempfile
 
 from assetkit import AssetKitError, AssetRegistry
 from assetkit.ultrasound import GALLERY_REFERENCE_CONFIG, read_gallery_references
+from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound_review import chapter_mesh_bindings
 
 import assemble_tours
@@ -276,14 +277,14 @@ def verify(source, aaa_acquisitions=None):
             raise AssertionError('Workbench accepted a donor with an unexpected digest')
         staging = work / 'staging'
         destination = work / 'delivery'
-        shutil.copytree(source, staging)
+        copy_tree(source, staging)
         bundle = staging / 'aaa-acquisitions'
         if aaa_acquisitions is not None:
             if bundle.exists():
                 shutil.rmtree(bundle)
-            shutil.copytree(aaa_acquisitions, bundle)
+            copy_tree(aaa_acquisitions, bundle)
         cardiac = work / 'cardiac-input'
-        shutil.copytree(assemble_tours.HERE / 'cardiac', cardiac)
+        copy_tree(assemble_tours.HERE / 'cardiac', cardiac)
         reference = json.loads((cardiac / 'acquisition.json').read_text())
         cases = [
             (reference['file'], 'Unexpected acquired cardiac cine identity'),
@@ -304,7 +305,7 @@ def verify(source, aaa_acquisitions=None):
             assert not (work / 'invalid-cardiac').exists()
             path.write_bytes(original)
         research = work / 'research'
-        shutil.copytree(assemble_tours.RESEARCH, research)
+        copy_tree(assemble_tours.RESEARCH, research)
         original_research = assemble_tours.RESEARCH
         assemble_tours.RESEARCH = research
         try:

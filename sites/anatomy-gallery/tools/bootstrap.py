@@ -1,11 +1,13 @@
 """Restore verified Gallery inputs and build a fresh candidate or published rehearsal."""
 
 import argparse
-import errno
+import fcntl
 import hashlib
 import io
 import json
+import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -15,6 +17,7 @@ from pathlib import Path
 from framework import (
     SITE,
     build_cache,
+    cache_path,
     prepare,
     prepare_published,
     read_seed,
@@ -22,6 +25,7 @@ from framework import (
 )
 from gallery_runtime import restore_viewer
 from med_assets.artifacts import verify_bytes
+from med_assets.copy_tree import copy_tree
 from restore_snapshot import restore
 
 
@@ -52,11 +56,43 @@ def restore_backup(site, backup, scratch, *, framework=None, seed=None):
             restore(archived_seed, seed, site=site)
 
 
-def copy_dependencies(source, output):
-    if sys.platform == 'darwin':
-        subprocess.run(['/bin/cp', '-cR', source, output], check=True)
-    else:
-        shutil.copytree(source, output, symlinks=True)
+DEPENDENCY_RECEIPT = '.gallery-dependencies.sha256'
+
+
+def dependency_digest(tree):
+    digest = hashlib.sha256()
+    for path in sorted(tree.rglob('*')):
+        if path == tree / DEPENDENCY_RECEIPT:
+            continue
+        mode = path.lstat().st_mode
+        if stat.S_ISLNK(mode):
+            identity = ['link', os.readlink(path)]
+        elif stat.S_ISDIR(mode):
+            identity = ['directory']
+        elif stat.S_ISREG(mode):
+            with path.open('rb') as content:
+                identity = ['file', mode & 0o111, hashlib.file_digest(content, 'sha256').hexdigest()]
+        else:
+            raise ValueError(f'Unexpected Gallery dependency entry: {path}')
+        digest.update(json.dumps([path.relative_to(tree).as_posix(), *identity]).encode() + b'\n')
+    return digest.hexdigest()
+
+
+def restore_dependencies(seed, installed):
+    receipt = seed / DEPENDENCY_RECEIPT
+    try:
+        if not receipt.is_symlink() and receipt.is_file():
+            expected = receipt.read_text().strip()
+            copy_tree(seed, installed, symlinks=True)
+            if dependency_digest(installed) == expected:
+                (installed / DEPENDENCY_RECEIPT).unlink()
+                return True
+    except (OSError, ValueError):
+        # The disposable seed may have been damaged or removed since its last use.
+        pass
+    if installed.exists():
+        shutil.rmtree(installed)
+    return False
 
 
 def install_dependencies(project, cache, *, offline):
@@ -73,29 +109,35 @@ def install_dependencies(project, cache, *, offline):
         contents = project / name
         if contents.is_file():
             identity.update(name.encode() + hashlib.sha256(contents.read_bytes()).digest())
-    if cache.resolve() != cache:
-        raise ValueError('Linked Gallery dependency cache.')
+    cache = cache_path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
     installed = project / 'node_modules'
     seed = cache / identity.hexdigest()
-    if seed.is_dir():
+    descriptor = os.open(cache, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
         if seed.is_symlink():
             raise ValueError('Linked Gallery dependency cache.')
-        # Vite and npm can write below node_modules. A private clone keeps builds independent.
-        copy_dependencies(seed, installed)
-        return
-
-    subprocess.run(command, cwd=project, check=True)
-    if not installed.is_dir():
-        return
-    cache.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='.install-', dir=cache) as temporary:
-        staged = Path(temporary) / 'node_modules'
-        copy_dependencies(installed, staged)
-        try:
+        if seed.is_dir():
+            # Vite can write into node_modules. Verify the exact private copy the build will use.
+            if restore_dependencies(seed, installed):
+                return
+            try:
+                shutil.rmtree(seed)
+            except FileNotFoundError:
+                pass
+        elif seed.exists():
+            seed.unlink()
+        subprocess.run(command, cwd=project, check=True)
+        if not installed.is_dir():
+            return
+        with tempfile.TemporaryDirectory(prefix='.install-', dir=cache) as temporary:
+            staged = Path(temporary) / 'node_modules'
+            copy_tree(installed, staged, symlinks=True)
+            (staged / DEPENDENCY_RECEIPT).write_text(dependency_digest(staged) + '\n')
             staged.rename(seed)
-        except OSError as exc:
-            if exc.errno not in (errno.EEXIST, errno.ENOTEMPTY) or not seed.is_dir():
-                raise
+    finally:
+        os.close(descriptor)
 
 
 def bootstrap(site, output, *, selection, source=None, seed_input=None,

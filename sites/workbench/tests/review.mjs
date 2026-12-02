@@ -143,6 +143,30 @@ try {
   assert.equal(await page.locator('#route-coverage details').count(), Object.keys(manifest.sweepHashes).length);
   await page.locator('#coverage > summary').click();
   assert.match(await page.locator('#coverage-content').textContent(), /companion parts/);
+  const optIn = page.locator('#worked-overlay-coverage').filter({has: page.getByRole('heading', {name: 'Opt-in Wave 5B'})});
+  if (manifest.workedOverlay) {
+    await optIn.waitFor();
+    const {visits, receiptUrl, status, verificationUrl} = manifest.workedOverlay;
+    assert.match(await optIn.innerText(), new RegExp(status));
+    assert.equal(await optIn.getByRole('link', {name: 'Assembly receipt'}).getAttribute('href'), receiptUrl);
+    if (verificationUrl) {
+      assert.equal(await optIn.getByRole('link', {name: 'Verification and timing'}).getAttribute('href'), verificationUrl);
+    }
+    for (const visit of visits) {
+      const entry = optIn.locator('details').filter({has: page.locator('summary').filter({hasText: visit.title})});
+      if (!await entry.evaluate(node => node.open)) await entry.locator('summary').click();
+      for (const chapter of visit.chapters) {
+        assert.equal(await entry.getByRole('link', {name: chapter.title, exact: true}).getAttribute('href'), chapter.url);
+      }
+      const links = await entry.getByRole('link').evaluateAll(items => items.map(item => item.href));
+      for (const evidence of Object.values(visit.evidence)) assert.ok(links.includes(evidence), evidence);
+    }
+    if (process.env.WORKBENCH_SCREENSHOT_DIR) {
+      await optIn.screenshot({path: process.env.WORKBENCH_SCREENSHOT_DIR + '/worked-overlay-coverage.png'});
+    }
+  } else {
+    assert.equal(await optIn.count(), 0);
+  }
   if (manifest.coverage) {
     const { bands, scopes } = manifest.coverage;
     const sweepSection = page.locator('#route-coverage');

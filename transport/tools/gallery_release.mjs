@@ -7,7 +7,7 @@ import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 import { HASH } from '../../sites/anatomy-gallery/app/src/content/shared/asset-index.mjs';
 import { memberSlice, packKey } from '../../sites/anatomy-gallery/app/src/content/shared/packed-release.mjs';
-import { checkManifest, openRegular, packFile, routeParts, sha256, verifyPack } from './gallery_release_files.mjs';
+import { checkManifest, clonePack, openRegular, packFile, routeParts, sha256, verifyPack } from './gallery_release_files.mjs';
 
 const ENDPOINT = 'https://r2-object-library.landy123007.chatgpt.site/download';
 const PREFIX = 'library/med-assets/gallery';
@@ -72,6 +72,19 @@ async function exists(file) {
   }
 }
 
+async function copyWholePack(source, target, bytes) {
+  const handle = await openRegular(source);
+  try {
+    if ((await handle.stat()).size !== bytes) throw Error('Source pack size differs: ' + source);
+    await clonePack(source, target);
+    // Keep the permissions of the previous fresh byte copy, including for a read-only backup.
+    const copy = await openRegular(target);
+    try { await copy.chmod(0o666 & ~process.umask()); } finally { await copy.close(); }
+  } finally {
+    await handle.close();
+  }
+}
+
 async function restore(directory, digest, source) {
   await ensureDirectory(directory);
   const target = join(directory, 'manifest.json');
@@ -99,11 +112,7 @@ async function restore(directory, digest, source) {
       }
       const staged = join(scratch, hash);
       if (source) {
-        const handle = await openRegular(packFile(source, hash));
-        try {
-          if ((await handle.stat()).size !== pack.bytes) throw Error('Backup pack size differs: ' + hash);
-          await pipeline(handle.createReadStream({ autoClose: false }), createWriteStream(staged, { flags: 'wx' }));
-        } finally { await handle.close(); }
+        await copyWholePack(packFile(source, hash), staged, pack.bytes);
       } else await download(archivePackKey(hash), staged, pack.bytes);
       await verifyPack(staged, hash, pack, slices.get(hash));
       await syncFile(staged);
@@ -134,11 +143,16 @@ async function exportPlayer(directory, release, output) {
       const slice = memberSlice(release, asset);
       const out = join(scratch, ...routeParts(url));
       await mkdir(dirname(out), { recursive: true });
-      const handle = await openRegular(packFile(directory, slice.sha256));
-      try {
-        await pipeline(handle.createReadStream({ start: slice.offset,
-          end: slice.offset + asset.bytes - 1, autoClose: false }), createWriteStream(out, { flags: 'wx' }));
-      } finally { await handle.close(); }
+      const pack = packFile(directory, slice.sha256);
+      if (slice.offset === 0 && asset.bytes === release.packs[slice.sha256].bytes) {
+        await copyWholePack(pack, out, asset.bytes);
+      } else {
+        const handle = await openRegular(pack);
+        try {
+          await pipeline(handle.createReadStream({ start: slice.offset,
+            end: slice.offset + asset.bytes - 1, autoClose: false }), createWriteStream(out, { flags: 'wx' }));
+        } finally { await handle.close(); }
+      }
       await verifyPack(out, asset.sha256, asset);
       files += 1;
     }

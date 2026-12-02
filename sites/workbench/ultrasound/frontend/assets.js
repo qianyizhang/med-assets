@@ -1230,6 +1230,59 @@ async function showFreshness(build) {
   }
 }
 
+function workedOverlayCoverage(overlay) {
+  const panel = make('section');
+  panel.id = 'worked-overlay-coverage';
+  panel.append(make('h3', 'Opt-in Wave 5B'));
+  const status = overlay.controlChapters === null ? overlay.status
+    : overlay.status + ' · ' + overlay.controlChapters + ' control chapters checked';
+  const evidence = make('p', status + ' · ');
+  const receipt = make('a', 'Assembly receipt');
+  receipt.href = overlay.receiptUrl;
+  evidence.append(receipt);
+  if (overlay.verificationUrl) {
+    const timing = make('a', 'Verification and timing');
+    timing.href = overlay.verificationUrl;
+    evidence.append(' · ', timing);
+  }
+  panel.append(evidence);
+  for (const visit of overlay.visits) {
+    const entry = make('details');
+    entry.open = overlay.visits.length === 1;
+    entry.append(make('summary', visit.title + ' · ' + visit.chapters.length + ' chapters'));
+    const list = make('ul');
+    for (const chapter of visit.chapters) {
+      const item = make('li');
+      const playback = make('a', chapter.title);
+      playback.href = chapter.url;
+      item.append(playback, chapter.mode === 'ct-raster' ? ' · CT raster' : ' · Runtime slicer');
+      for (const exception of chapter.exceptions) item.append(' · ' + exception.part + ' (' + exception.category + ')');
+      list.append(item);
+    }
+    entry.append(list);
+    const held = Object.keys(visit.heldChapters ?? {}).length;
+    if (held) {
+      entry.append(make('p', `${held} ${held === 1 ? 'chapter retains' : 'chapters retain'} ordinary playback pending review.`));
+    }
+    for (const [name, label] of [
+      ['ctAccuracy', 'CT accuracy'], ['nodeAccuracy', 'Authored node accuracy'],
+      ['noduleAccuracy', 'Nodule and gland accuracy'], ['shadowAccuracy', 'Shadow visibility'],
+      ['abdomenAccuracy', 'Abdomen accuracy'],
+      ['breastAccuracy', 'Breast and axilla accuracy'],
+      ['reusedAccuracy', 'Replayed pilot accuracy'],
+    ]) {
+      if (!visit.evidence[name]) continue;
+      const link = make('a', label);
+      link.href = visit.evidence[name];
+      const line = make('p');
+      line.append(link);
+      entry.append(line);
+    }
+    panel.append(entry);
+  }
+  return panel;
+}
+
 function coverageView(manifest) {
   const panel = $('coverage');
   const content = $('coverage-content');
@@ -1243,6 +1296,8 @@ function coverageView(manifest) {
   panel.querySelector('summary').textContent =
     'Study coverage · ' + cases.length + ' case tours · ' + chapters + ' chapters · ' + sweeps.length + ' standalone sweeps';
   content.replaceChildren();
+  $('worked-overlay-coverage')?.remove();
+  if (manifest.workedOverlay) content.before(workedOverlayCoverage(manifest.workedOverlay));
   if (manifest.workedCoverage) panel.querySelector('summary').textContent = 'Worked tours · ' + cases.length + ' tours · ' + chapters + ' chapters';
   const families = grouped(cases, (entry) => entry.family ?? '');
   const caseTitle = make('h3', 'Case tours');
@@ -1262,7 +1317,8 @@ function coverageView(manifest) {
       for (const chapter of entry.chapters) {
         const item = make('li');
         const link = make('a', chapter.title);
-        link.href = acquisitionURL({ ...chapter, url: new URL(workedURL(entry.url)), chapter: chapter.id, frame: chapter.evidenceFrame });
+        const frame = manifest.workedAcquisitionFrames?.[entry.id]?.[chapter.id] ?? chapter.evidenceFrame;
+        link.href = acquisitionURL({ ...chapter, url: new URL(workedURL(entry.url)), chapter: chapter.id, frame });
         item.append(link);
         const facts = manifest.workedCoverage?.[entry.id]?.[chapter.id];
         if (facts) item.append(' · ' + (facts.fullyPinned ? 'Fully pinned primary anatomy' :

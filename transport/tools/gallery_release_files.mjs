@@ -1,13 +1,31 @@
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
-import { open, realpath, readFile } from 'node:fs/promises';
+import { copyFile, open, realpath, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 import { HASH, assetsByRoute } from '../../sites/anatomy-gallery/app/src/content/shared/asset-index.mjs';
 import { memberSlice, packKey } from '../../sites/anatomy-gallery/app/src/content/shared/packed-release.mjs';
 
 export const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
 export const packFile = (directory, digest) => join(directory, 'packs', packKey(digest));
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+
+const run = promisify(execFile);
+
+export async function clonePack(source, target, { clone = run } = {}) {
+  // Callers use a fresh path in a private staging directory. On macOS request an APFS
+  // clone explicitly, falling back to an exclusive file copy across volumes or mounts.
+  if (process.platform === 'darwin') {
+    try {
+      await clone('/bin/cp', ['-c', source, target]);
+      return;
+    } catch {
+      await rm(target, { force: true });
+    }
+  }
+  await copyFile(source, target, constants.COPYFILE_FICLONE | constants.COPYFILE_EXCL);
+}
 
 export function routeParts(route) {
   if (typeof route !== 'string' || !route.startsWith('/') || /[\\?#]/u.test(route)

@@ -17,6 +17,7 @@ from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_p
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
     'sites/anatomy-gallery/tools/pack_gallery.test.mjs',
+    'experiments/ultrasound-sweep/mesh-slicer.test.mjs',
 )
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),
@@ -172,16 +173,18 @@ def offline(root):
     require(suites, 'No offline test suites found; full checkout required')
     pointers = index_pointers(root)
     validate_lfs_policy(root, pointers)
-    subprocess.run(
-        [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata'],
-        cwd=root, check=True,
-    )
+    command = [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata']
+    metadata = 'Wave 5A metadata'
+    if (root / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').is_file():
+        command.append('--canonical-worked')
+        metadata += ' and canonical Worked metadata'
+    subprocess.run(command, cwd=root, check=True)
     count = sum(run_suite(path) for path in suites)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
-          f'maintained register and scorecard; maintained recipe graph; Wave 5A metadata; '
+          f'maintained register and scorecard; maintained recipe graph; {metadata}; '
           f'{len(pointers)} LFS pointer identities.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '

@@ -35,6 +35,7 @@ from survey_delivery import STUDY, survey_files
 
 HERE = Path(__file__).resolve().parent
 RESEARCH = HERE / 'research'
+WORKBENCH_FRONTEND = HERE.parents[1] / 'sites/workbench/ultrasound/frontend'
 
 
 def reference_sources(regional_sources):
@@ -351,16 +352,17 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
             'href="development/index.html">Development reviews',
             'href="/#/use-cases/ultrasound">Gallery Ultrasound Anatomy',
         ))
-    for folder, names in (
-        ('development', ('index.html', 'review.css', 'review.js', 'comparison.js', 'assets.html', 'assets.css',
-                         'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
-                         'assets-abdomen.js', 'assets-exams.js', 'assets-provenance.js', 'assets-illustrations.js')),
-        ('composed-tour', ('index.html', 'tour.css', 'tour.js', 'liver-window.css', 'liver-window.js')),
-        ('pathology', ('index.html', 'companion.js', 'companion.css')),
+    for folder, source, names in (
+        ('development', WORKBENCH_FRONTEND,
+         ('index.html', 'review.css', 'review.js', 'comparison.js', 'assets.html', 'assets.css',
+          'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
+          'assets-abdomen.js', 'assets-exams.js', 'assets-provenance.js', 'assets-illustrations.js')),
+        ('composed-tour', HERE / 'composed-tour', ('index.html', 'tour.css', 'tour.js', 'liver-window.css', 'liver-window.js')),
+        ('pathology', HERE / 'pathology', ('index.html', 'companion.js', 'companion.css')),
     ):
         (destination / folder).mkdir(exist_ok=True)
         for name in names:
-            shutil.copyfile(HERE / folder / name, destination / folder / name)
+            shutil.copyfile(source / name, destination / folder / name)
     shutil.copytree(HERE / 'development/illustrations', destination / 'development/illustrations',
                     ignore=shutil.ignore_patterns('*.md'))
     write_gallery_donors(destination)

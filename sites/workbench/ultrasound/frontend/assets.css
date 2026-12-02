@@ -220,9 +220,9 @@ figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: conta
 
 #coverage { margin-block: .7rem; }
 #coverage > summary, #binding-provenance > summary { cursor: pointer; color: var(--teal); }
-#coverage-content { border: 1px solid var(--line); padding: .7rem 1rem; border-radius: .45rem; margin-top: .45rem; background: var(--paper); }
-#coverage-content details { margin-block: .55rem; }
-#coverage-content ul, #binding-provenance ul { padding-inline-start: 1.35rem; }
+:is(#coverage-content, #worked-overlay-coverage) { border: 1px solid var(--line); padding: .7rem 1rem; border-radius: .45rem; margin-top: .45rem; background: var(--paper); }
+:is(#coverage-content, #worked-overlay-coverage) details { margin-block: .55rem; }
+:is(#coverage-content, #worked-overlay-coverage, #binding-provenance) ul { padding-inline-start: 1.35rem; }
 #binding-provenance { border-top: 1px solid var(--line); margin-top: .7rem; padding-top: .55rem; }
 #binding-provenance dt { font-weight: 700; }
 #binding-provenance dd { margin: 0 0 .45rem; overflow-wrap: anywhere; }

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:axillary-worked",
+  "title": "Worked axillary node with focal cortical thickening and a contralateral comparison",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/axillary_nodes_worked",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
+      "title": "Governed HRA-adapted r02 axillary node",
+      "sourceType": "governed export",
+      "subject": "HRA atlas-derived axillary teaching node",
+      "license": "HRA source anatomy CC BY 4.0; retain upstream atlas and authored model attribution.",
+      "path": "models/axilla_ultrasound/exports/r02/axillary-node.mesh",
+      "bytes": 28832,
+      "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b"
+    },
+    {
+      "sourceId": "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
+      "title": "Governed HRA-adapted r02 fatty hilum",
+      "sourceType": "governed export",
+      "subject": "HRA atlas-derived axillary teaching node",
+      "license": "HRA source anatomy CC BY 4.0; retain upstream atlas and authored model attribution.",
+      "path": "models/axilla_ultrasound/exports/r02/fatty-hilum.mesh",
+      "bytes": 13532,
+      "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967"
+    },
+    {
+      "sourceId": "source:hra:female-skin-v1-3",
+      "title": "HRA female skin v1.3",
+      "subject": "HRA female reference body",
+      "sourceType": "HRA atlas model",
+      "license": "CC BY 4.0 by Kristen Browne and Heidi Schlehlein",
+      "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+      "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+      "bytes": 12246132,
+      "limitations": [
+        "The female skin supplies independent surface landmarks, not a pathology label."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "right-capsule",
+      "label": "Right capsule",
+      "registration": "native"
+    },
+    {
+      "partId": "right-hilum",
+      "label": "Right hilum",
+      "registration": "native"
+    },
+    {
+      "partId": "left-capsule",
+      "label": "Left capsule",
+      "registration": "native"
+    },
+    {
+      "partId": "left-hilum",
+      "label": "Left hilum",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/axillary_nodes_worked/rebuild.py",
+        "bytes": 4496,
+        "sha256": "39353a0af9336b37a7f15c7d20a132624ead8b14606a029e13a6b8bb14f98694"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "hra-female-bilateral-axilla-worked",
+        "sweep": "axilla",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/axillary_nodes_worked/README.md"
+      },
+      "sourceIds": [
+        "anatomy:authored:axilla-ultrasound@r02:axillary-node",
+        "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
+        "source:hra:female-skin-v1-3"
+      ],
+      "partIds": [
+        "right-capsule",
+        "right-hilum",
+        "left-capsule",
+        "left-hilum"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "right-capsule",
+          "format": "mesh",
+          "partIds": [
+            "right-capsule"
+          ],
+          "triangles": 1600,
+          "path": "models/axillary_nodes_worked/exports/r01/right-capsule.mesh",
+          "bytes": 28832,
+          "sha256": "c15078827dcc63f50ba52c10588b94175328dc4504005f9c7d820461cb47fe6d"
+        },
+        {
+          "id": "right-hilum",
+          "format": "mesh",
+          "partIds": [
+            "right-hilum"
+          ],
+          "triangles": 750,
+          "path": "models/axillary_nodes_worked/exports/r01/right-hilum.mesh",
+          "bytes": 13532,
+          "sha256": "0d2d6c7dd4a91a1f26d87c055f58dae1b648cdb3fdddea7f3c2fcba154e07b9c"
+        },
+        {
+          "id": "left-capsule",
+          "format": "mesh",
+          "partIds": [
+            "left-capsule"
+          ],
+          "triangles": 1600,
+          "path": "models/axillary_nodes_worked/exports/r01/left-capsule.mesh",
+          "bytes": 28832,
+          "sha256": "b124e7ef5e825d7e215ea2feb2ec9f5ef4f389fdb72ec05feed5c4d6e5ecaf30"
+        },
+        {
+          "id": "left-hilum",
+          "format": "mesh",
+          "partIds": [
+            "left-hilum"
+          ],
+          "triangles": 750,
+          "path": "models/axillary_nodes_worked/exports/r01/left-hilum.mesh",
+          "bytes": 13532,
+          "sha256": "e548cca63bd45555655a9a4676aace12784370cc70427f24c5be5a9dc40f70c7"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/axillary_nodes_worked/exports/r01/right-capsule.mesh",
+      "bytes": 28832,
+      "sha256": "c15078827dcc63f50ba52c10588b94175328dc4504005f9c7d820461cb47fe6d"
+    },
+    {
+      "path": "models/axillary_nodes_worked/exports/r01/right-hilum.mesh",
+      "bytes": 13532,
+      "sha256": "0d2d6c7dd4a91a1f26d87c055f58dae1b648cdb3fdddea7f3c2fcba154e07b9c"
+    },
+    {
+      "path": "models/axillary_nodes_worked/exports/r01/left-capsule.mesh",
+      "bytes": 28832,
+      "sha256": "b124e7ef5e825d7e215ea2feb2ec9f5ef4f389fdb72ec05feed5c4d6e5ecaf30"
+    },
+    {
+      "path": "models/axillary_nodes_worked/exports/r01/left-hilum.mesh",
+      "bytes": 13532,
+      "sha256": "e548cca63bd45555655a9a4676aace12784370cc70427f24c5be5a9dc40f70c7"
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Authored bilateral morphology comparison. The independent HRA capsule and modeled hilum supply anatomy references; the fit represents a fictional worked case.",
+    "No Doppler, tissue diagnosis, patient-specific geometry, or anatomy outside the named worked windows."
+  ]
+}

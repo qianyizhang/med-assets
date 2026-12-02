@@ -42,10 +42,11 @@ const [player, catalog, expectedDigest] = process.argv.slice(2);
 if (!player || !catalog || !/^[a-f0-9]{64}$/u.test(expectedDigest ?? '')) {
   throw Error('Expected packed release, worked catalog and independent manifest SHA-256');
 }
-const virtualPlayer = join(resolve(player), '.survey-player');
+const packedDirectory = realpathSync(resolve(player));
+const virtualPlayer = join(packedDirectory, '.survey-player');
 const root = pathToFileURL(virtualPlayer + '/worked/');
 const scenes = new URL('./survey_chapter_scenes.mjs', import.meta.url);
-const readPacked = packedReader(resolve(player), expectedDigest, root);
+const readPacked = packedReader(packedDirectory, expectedDigest, root);
 
 // Supply only the survey runner's file reader and its relative player modules. All other reads
 // use Node's ordinary resolver. The virtual player paths are never created on disk.
@@ -64,7 +65,6 @@ const hooks = registerHooks({
     if (specifier === 'node:fs' && context.parentURL === scenes.href) {
       return { url: fsShim, shortCircuit: true };
     }
-    if (specifier.startsWith(root.href)) return { url: specifier, shortCircuit: true };
     if (context.parentURL?.startsWith(root.href)) {
       if (!specifier.startsWith('./') && !specifier.startsWith('../')) {
         throw Error('Expected a relative packed scene module: ' + specifier);
@@ -72,6 +72,9 @@ const hooks = registerHooks({
       const url = new URL(specifier, context.parentURL);
       if (!url.href.startsWith(root.href)) throw Error('Packed scene module escaped the player: ' + url);
       return { url: url.href, shortCircuit: true };
+    }
+    if (context.parentURL === scenes.href && specifier.startsWith(root.href)) {
+      return { url: specifier, shortCircuit: true };
     }
     return nextResolve(specifier, context);
   },

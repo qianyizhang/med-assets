@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:breast-worked-fat",
+  "title": "Closed HRA breast fat for worked ultrasound views",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/breast_worked_fat",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:breast-ultrasound@r03:breast-fat",
+      "title": "Governed r03 HRA breast fat envelope",
+      "sourceType": "governed export",
+      "subject": "hra-breast-right",
+      "license": "HRA source anatomy CC BY 4.0, with upstream definitions and artwork attribution retained.",
+      "path": "models/breast_ultrasound/exports/r03/breast-fat.mesh",
+      "bytes": 1710056,
+      "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2"
+    },
+    {
+      "sourceId": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+      "title": "Governed r04 HRA breast fat envelope",
+      "sourceType": "governed export",
+      "subject": "hra-breast-right",
+      "license": "HRA source anatomy CC BY 4.0, with upstream definitions and artwork attribution retained.",
+      "path": "models/breast_ultrasound/exports/r04/breast-fat.mesh",
+      "bytes": 1873172,
+      "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a"
+    }
+  ],
+  "parts": [
+    {
+      "partId": "breast-fat",
+      "label": "Bilateral HRA mammary fat envelope",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "worked-fat-r01",
+      "status": "provisional",
+      "recipe": "recipes/worked-fat-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/breast_worked_fat/recipes/worked-fat-r01/geometry.json",
+        "sha256": "324104164eaab01981bb0bdc7994443df8b1cd63063824e5ad5345816b3ff53f",
+        "bytes": 1253
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "hra-breast-right",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/breast_worked_fat/recipes/worked-fat-r01/geometry.json"
+      },
+      "sourceIds": [
+        "anatomy:authored:breast-ultrasound@r03:breast-fat",
+        "anatomy:authored:breast-ultrasound@r04:breast-fat"
+      ],
+      "partIds": [
+        "breast-fat"
+      ],
+      "exports": [
+        {
+          "id": "left-focused-fat",
+          "path": "models/breast_worked_fat/exports/worked-fat-r01/left-focused-fat.mesh",
+          "sha256": "b6251fb7655e46ffa8da321983309b86cdaacedd003296c0c3e7b3379fdfda3a",
+          "bytes": 398192,
+          "triangles": 22144,
+          "variant": "normal",
+          "format": "mesh",
+          "partIds": [
+            "breast-fat"
+          ]
+        },
+        {
+          "id": "left-survey-fat",
+          "path": "models/breast_worked_fat/exports/worked-fat-r01/left-survey-fat.mesh",
+          "sha256": "f1ca422c972a837d163a2eb75e3c79e06b8cde120ffb62ce9ac334698817cace",
+          "bytes": 401432,
+          "triangles": 22324,
+          "variant": "normal",
+          "format": "mesh",
+          "partIds": [
+            "breast-fat"
+          ]
+        },
+        {
+          "id": "right-survey-fat",
+          "path": "models/breast_worked_fat/exports/worked-fat-r01/right-survey-fat.mesh",
+          "sha256": "07e76062cea4f80f99f9361a19222e2977d408c2b91a2d51b37bc14f455765c3",
+          "bytes": 1306628,
+          "triangles": 72758,
+          "variant": "normal",
+          "format": "mesh",
+          "partIds": [
+            "breast-fat"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "uses": [],
+  "unresolved": [
+    "Use is restricted to the tested worked teaching stations. HRA atlas geometry does not establish lesion detection, tissue classification, duct orientation or clinical coverage."
+  ]
+}

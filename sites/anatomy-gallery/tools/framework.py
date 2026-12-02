@@ -18,11 +18,20 @@ sys.path.insert(0, str(SITE / 'tools'))
 from restore_snapshot import verify_source_seed
 
 
+def cache_path(path):
+    path = path.expanduser().absolute()
+    if sys.platform == 'darwin' and len(path.parts) > 1:
+        anchor = Path('/') / path.parts[1]
+        if anchor in (Path('/tmp'), Path('/var')) and anchor.resolve() == Path('/private') / anchor.name:
+            path = Path('/private') / path.relative_to('/')
+    if path != path.resolve():
+        raise ValueError(f'Linked Gallery build cache: {path}')
+    return path
+
+
 def build_cache(site):
     destination = os.environ.get('MED_ASSETS_GALLERY_BUILD_CACHE')
-    if destination:
-        return Path(destination).expanduser().resolve()
-    return site / '.local/build-cache'
+    return cache_path(Path(destination) if destination else site / '.local/build-cache')
 
 
 def git(source, *args):

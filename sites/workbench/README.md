@@ -26,12 +26,26 @@ sites/workbench/workbench check-assets
 
 For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers local build code, study inputs such as illustrations, and the specific asset records and recipe paths the builder reads. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
 
-The server binds to loopback on port 8874. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the last verified build available. A top-level reload follows the current build. Imports and subframes in flight retain their original build paths. Keep the last verified build and its source receipt while it serves as a recovery point.
+On macOS, a successful refresh keeps one pristine player export under the output directory's `.player-cache`. Refreshes with the same manifest clone that export into a private build tree and verify its files. A new manifest or a damaged cache triggers a fresh export. The cache can be removed when no build is running.
+
+The server binds to loopback on port 8874. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the available builds intact. A successful refresh keeps the current build, the previous current build as rollback, and builds linked by other files under the output directory. A top-level reload follows the current build. Imports and subframes resolve against their pinned build while that build is retained.
+
+## Worked coverage
+
+The normal Workbench build from the canonical Wave 5B seal opens the registered frame and the retained ordinary frame from Coverage. The [closeout ledger](../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) records their use and hold scopes.
+
+### Opt-in Worked coverage
+
+From a historical batch checkout, build with `--worked-overlay "$OVERLAY/overlay-receipt.json"` to show its separate candidate and verification in Coverage. Serve the assembled overlay with `python3.12 -m http.server 8875 --bind 127.0.0.1 --directory "$OVERLAY"` to open its saved playback and evidence. The ordinary case links use that checkout's sealed Gallery player.
+
+The matching Wave 5A checkout can rebuild its verified release. The previous built player stays available to its pinned subframes while Workbench retains that build.
+
+See the [Worked slicer](../../experiments/ultrasound-sweep/worked_slicer/README.md) for assembly and verification.
 
 ## Source boundaries
 
 The [snapshot](ultrasound/snapshot.py) projects verified delivery inputs. [AssetKit](../../src/assetkit/README.md) resolves exports, lesson declarations own the use and placement, and the [campaign](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) owns wave scope and exceptions. The packed player and public selections are Gallery inputs to this local build.
 
-The experiment assembler still reads frontend files through compatibility links at its original paths. Its source bytes are part of the frozen Worked input receipt. The links point to the single maintained frontend here. Worked packaging excludes Development files, and its replay continues to verify the frozen routes.
+The experiment assembler copies the maintained frontend here and serves it at the existing `/development/` routes. The Wave 5B batch gates recorded the 15 former source compatibility links separately from the 85 frozen Worked inputs. Worked packaging excludes Development files, and its replay verifies the frozen player routes.
 
 Use the [render comparison helper](ultrasound/compare_renders.py) and [Motion capture](ultrasound/capture_motion.mjs) for a renderer review. [Renderer comparison procedure](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change)

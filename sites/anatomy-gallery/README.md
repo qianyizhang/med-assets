@@ -79,7 +79,7 @@ the release that passed Chrome readback for the index, Balanced GLB and framewor
 
 ## Restore and build locally
 
-Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. For the candidate, restore the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs) from R2 Object Library. Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
+Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
 uv run python sites/anatomy-gallery/tools/bootstrap.py --selection candidate \
@@ -106,7 +106,7 @@ and the [route and API contract](../../docs/gallery/routes-and-api.md).
 
 ### Packed ultrasound checks
 
-Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build gets independent files, including writable dependency files for Vite. Use `--clean-build` to rebuild both from pinned inputs for an independent qualification. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
+Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build checks its own dependency copy before Vite can write to it. Bootstrap rebuilds a missing or damaged npm seed from the lockfile. Use `--clean-build` for a fresh npm install and seal from pinned inputs. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
 
 Set the browser environment from [Recipes and checks](#recipes-and-checks), then run the maintained ultrasound checks through a pinned loopback preview.
 

@@ -1,0 +1,8 @@
+body { display: flow-root; }
+
+#value {
+  display: block;
+  min-height: 2rem;
+  padding: .15rem .875rem .5rem;
+  font-size: .9rem;
+}

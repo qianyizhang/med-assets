@@ -4,9 +4,12 @@ import json
 import math
 import re
 from collections import defaultdict
+from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlencode
 
 from med_assets.ultrasound_review import AXES
+from worked_slicer.schema import ACCURACY_FILES
 
 TORSO_BATCH = "asset-reviews/pregnancy-torsos-wave-5a/reviews.json"
 TORSO_STAGES = {
@@ -15,6 +18,82 @@ TORSO_STAGES = {
     "Mid-trimester": "20 weeks",
     "Third trimester": "32 weeks",
 }
+WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8875"
+
+
+def project_worked_overlay(path, manifest_sha256):
+    raw = path.read_bytes()
+    receipt = json.loads(raw)
+    if receipt["version"] != 1 or receipt["baselineManifestSha256"] != manifest_sha256:
+        raise ValueError("Worked overlay receipt belongs to a different Gallery release")
+    routes = (path.parent / "routes.json").read_bytes()
+    if sha256(routes).hexdigest() != receipt["routesSha256"]:
+        raise ValueError("Worked overlay route index differs from its receipt")
+    receipt_sha256 = sha256(raw).hexdigest()
+    verification = path.parent / "verification/verification.json"
+    proof = json.loads(verification.read_bytes()) if verification.is_file() else None
+    if proof is not None and (proof["status"] != "passed" or proof["overlayReceiptSha256"] != receipt_sha256):
+        raise ValueError("Worked overlay verification belongs to a different receipt")
+
+    visits = []
+    for visit in receipt["visits"]:
+        route = visit["route"]
+        key = visit["id"]
+        if not (
+            re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)
+            and re.fullmatch(r"/ultrasound-player/worked/tours/[a-z0-9-]+/[a-z0-9-]+\.html", route)
+            and route.endswith(f"/{key}.html")
+            and route in receipt["replacedRoutes"]
+        ):
+            raise ValueError("Invalid opt-in Worked route")
+        links = {}
+        if proof:
+            evidence = proof["visits"][key]
+            for name, file in ACCURACY_FILES:
+                if name not in evidence:
+                    continue
+                relative = f"verification/{key}/{file}"
+                if sha256((path.parent / relative).read_bytes()).hexdigest() != evidence[name]:
+                    raise ValueError(f"Worked overlay accuracy receipt changed: {key}/{file}")
+                links[name] = f"{WORKED_OVERLAY_ORIGIN}/{relative}"
+            if not links:
+                raise ValueError(f"Missing Worked overlay accuracy receipt: {key}")
+        chapters = [dict(chapter, url=(f"{WORKED_OVERLAY_ORIGIN}{route}?" + urlencode({
+            "chapter": chapter["id"], "frame": chapter["frame"],
+        }) + "#exam")) for chapter in visit["chapters"]]
+        held = visit.get("heldChapters", {})
+        visits.append(dict(id=key, title=visit["title"], chapters=chapters, evidence=links,
+                           heldChapters=held))
+    return dict(
+        status="Verified" if proof else "Assembled",
+        controlChapters=proof["controls"] if proof else None,
+        receiptSha256=receipt_sha256,
+        receiptUrl=f"{WORKED_OVERLAY_ORIGIN}/overlay-receipt.json",
+        verificationUrl=f"{WORKED_OVERLAY_ORIGIN}/verification/verification.json" if proof else None,
+        visits=visits,
+    )
+
+
+def project_worked_acquisition_frames(cases, registered):
+    """Project canonical playback frames independently of the historical review frames."""
+    if registered is None:
+        return {}
+    indexed = {case["id"]: case for case in cases}
+    result = {}
+    for visit in registered["visits"]:
+        key = visit["id"]
+        case = indexed.get(key)
+        if case is None or visit["route"] != f"/ultrasound-player/worked/{case['url']}":
+            raise ValueError(f"Canonical Worked route differs from Coverage: {key}")
+        chapter_frames = {chapter["id"]: chapter["frame"] for chapter in visit["chapters"]}
+        held = visit.get("heldChapters", {})
+        chapters = {chapter["id"] for chapter in case["chapters"]}
+        if (chapter_frames.keys() & held.keys()
+                or chapters != chapter_frames.keys() | held.keys()
+                or any(type(frame) is not int or frame < 0 for frame in chapter_frames.values())):
+            raise ValueError(f"Canonical Worked chapters differ from Coverage: {key}")
+        result[key] = chapter_frames
+    return result
 
 
 def export_key(pin):

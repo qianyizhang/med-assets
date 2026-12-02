@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-01",
+  "baselineManifestSha256": "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49",
+  "baselineWorkedReceiptSha256": "f806d96caa0f50d9a8fde35eee4cfed114cbf7900273f08b2ed12eaf84e36d96",
+  "baselineWorkedCatalogSha256": "2c50d5a85fd8ff6aaa0b439c2f3834cd3f2de58a7394155557bef210821845db",
+  "overlayReceiptSha256": "7018eb8b0da2a689a7a5526b5061d8041321036a218188db846c5396d8436f51",
+  "overlayRoutesSha256": "196644ee3e72ae9d1976d9f0b42df28d3711ba0102021b8a4b99964112915158",
+  "overlayVerificationSha256": "ff91a3063ad18d5c83c99c577f79a4534da5cd22e8bcb1957b04e2ea1c58d912",
+  "decision": "records/campaigns/ultrasound-refinement/wave-5b/batch-3.md#lead-decision",
+  "exceptions": {
+    "breast-retroareolar-cyst": {
+      "posterior-enhancement": {
+        "category": "acoustic-phenomenon",
+        "chapters": [
+          "breast-cyst-radial",
+          "breast-cyst-anti"
+        ],
+        "evidence": "cystReference",
+        "part": "Simple-fluid posterior enhancement",
+        "geometry": "breast_cyst_hra@r01 closed fluid boundary",
+        "scope": "Both saved views and the verified disabled-enhancement control."
+      }
+    },
+    "breast-limited": {
+      "papillary-shadow": {
+        "category": "acoustic-phenomenon",
+        "chapters": [
+          "breast-retro-limited",
+          "breast-retro-limited-repeat"
+        ],
+        "evidence": "breastReference",
+        "part": "Left papillary acoustic shadow",
+        "geometry": "Closed native left papilla barrier",
+        "scope": "Both scoped partial left retroareolar windows."
+      }
+    }
+  },
+  "originalPlayback": {
+    "abdomen-biliary-stone": [
+      "abd-cbd"
+    ],
+    "abdomen-limited-pancreas": [
+      "abd-cbd"
+    ],
+    "abdomen-renal-obstruction": [
+      "bladder-uvj"
+    ],
+    "abdomen-survey": [
+      "abd-cbd",
+      "abd-hepatic-vein-doppler",
+      "abd-left-liver",
+      "abd-portal-doppler"
+    ],
+    "breast-axillary-node": [
+      "axillary-tail-diagnostic"
+    ]
+  },
+  "taskLimits": {
+    "pancreas-r02": "Exterior orientation only.",
+    "continuous-right-kidney-caliper": "Continuous pole-to-pole measurement remains held.",
+    "worked-breast-ducts": "Worked duct orientation, tracing and lumen continuity or patency remain held.",
+    "native-glandular-axillary-tail": "Native glandular tail localization remains held, including both screening upper stations."
+  },
+  "retiredDrawers": [
+    {
+      "visit": "thyroid-nodule",
+      "chapter": "thyroid-axial-superior",
+      "drawerSha256": "3ac3c1847f1d34005a75897b1eae927ef5d7d02d5443624a6ff35cd7776270a7"
+    },
+    {
+      "visit": "thyroid-nodule",
+      "chapter": "thyroid-right-long-nodule",
+      "drawerSha256": "63e3dbb0eb9dc526bb213aed71578538f6a5720f60c9302b87669c31fe3935c4"
+    }
+  ],
+  "visitManifestSha256": {
+    "abdomen-biliary-stone": "84de2d4c8c86579437debf84d4147c08efd16196819c4fb8c9bf78d157497562",
+    "abdomen-limited-pancreas": "87b004f204394ed188d8d5d78a749430e02e7e0fbfb07e6a288d36664aefc674",
+    "abdomen-renal-obstruction": "d28859a86069d3da869afaafca7e1a1a2b7b221bbf7dc2f26cda0faeef31a3df",
+    "abdomen-survey": "f648f9999be918230fd252b97b36be868683de767372a8e0b62c38a6e77acb6b",
+    "breast-axillary-node": "4f737435415e2605c59febe8b671e4eb8d426a90135cdb44cc0421445bdc793f",
+    "breast-limited": "3068bd80ae276096da384fbbfb49ca2604874c885f0d5e0a24aa5ee6740edaf8",
+    "breast-retroareolar-cyst": "d326c3be7da27376d1b20d72a8db21549ace613f490f716e52761fac5ac6931c",
+    "breast-supplemental-screening": "8a632a4c072e069a83142f4a292ad7c58979702b19986f1f6b5db6fc12dbe19d",
+    "thyroid-limited": "bd8e4f4c30a5da5175107933474a1be799e887998822a98ceb867f4f75f97762",
+    "thyroid-nodule": "95817cdef79c30d977ca2e4e554c46f82ace509c560467b8419491caf7edaf92",
+    "thyroid-normal": "524a78c415f92039e178b94f2bd6b6215c91107a7f9e71651c22dc9e1918f1a3"
+  }
+}

@@ -5,18 +5,30 @@ const cross = (a, b) => [
   a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0],
 ];
 
-export function createScanPlane({contact, width, beam, fieldWidthMm, fieldDepthMm}, mmPerUnit) {
+export function createScanPlane({contact, width, beam, fieldWidthMm, fieldDepthMm, lensRadiusMm, sectorHalfAngleDeg}, mmPerUnit) {
   if ([contact, width, beam].some(v => v?.length !== 3 || !Array.from(v).every(Number.isFinite))
     || [fieldWidthMm, fieldDepthMm, mmPerUnit].some(value => !Number.isFinite(value) || value <= 0)
     || Math.abs(dot(width, width) - 1) > 1e-6 || Math.abs(dot(beam, beam) - 1) > 1e-6
     || Math.abs(dot(width, beam)) > 1e-6) {
     throw new RangeError('The scan needs a finite orthonormal pose and positive physical dimensions.');
   }
-  return {contact, width, beam, normal: cross(width, beam), fieldWidthMm, fieldDepthMm, mmPerUnit};
+  return {contact, width, beam, normal: cross(width, beam), fieldWidthMm, fieldDepthMm, mmPerUnit,
+    ...(lensRadiusMm && {lensRadiusMm, sectorHalfAngleDeg})};
 }
 
 export function linearRaster(plane, columns = 500, rows = 350) {
+  if (plane.lensRadiusMm) {
+    return {columns, rows, pitchMm: Math.max(.41, plane.fieldDepthMm / (rows - 21)), origin: [columns / 2, 12]};
+  }
   return {columns, rows, pitchMm: plane.fieldDepthMm / (rows - 14), origin: [(columns - 1) / 2, 6.5]};
+}
+
+function inField(plane, x, y) {
+  if (!plane.lensRadiusMm) return Math.abs(x) <= plane.fieldWidthMm / 2 && y >= 0 && y <= plane.fieldDepthMm;
+  const radius = Math.hypot(x, y + plane.lensRadiusMm);
+  const angle = Math.atan2(x, y + plane.lensRadiusMm);
+  return radius >= plane.lensRadiusMm && radius <= plane.lensRadiusMm + plane.fieldDepthMm
+    && Math.abs(angle) <= plane.sectorHalfAngleDeg * Math.PI / 180;
 }
 
 export function scanPixel(raster, [x, y]) {
@@ -225,7 +237,7 @@ export function sectionSpans(section, axis, atMm) {
 
 // A mark retains its authored line when a frame changes. A crop edge is
 // never a measured endpoint.
-export function sectionCaliper(section, {axis, atMm, sourceX}) {
+export function sectionCaliper(section, {axis, atMm, sourceX, span, innerPart}, inner) {
   if (section?.status !== 'section') return unavailable(section?.reason ?? 'no-measurable-section');
   if (!['width', 'depth'].includes(axis) || !Number.isFinite(atMm)) {
     throw new RangeError('A caliper needs a width or depth axis and a finite line location.');
@@ -245,14 +257,21 @@ export function sectionCaliper(section, {axis, atMm, sourceX}) {
   }
   const spans = sectionSpans(section, axis, atMm).map(([start, end]) =>
     [Math.max(start, lower), Math.min(end, upper)]).filter(([start, end]) => end - start > EPSILON);
-  const best = spans.reduce((longest, span) => !longest || span[1] - span[0] > longest[1] - longest[0]
-    ? span : longest, null);
+  const best = span === 'anterior' ? spans.find(([, end]) => end > 0) : spans.reduce((longest, interval) =>
+    !longest || interval[1] - interval[0] > longest[1] - longest[0] ? interval : longest, null);
   if (!best) return unavailable('no-measurable-section');
-  const endpointsMm = best.map(value => width ? [value, atMm] : [atMm, value]);
-  if (endpointsMm.some(([x, y]) => Math.abs(x) > plane.fieldWidthMm / 2 || y < 0 || y > plane.fieldDepthMm)) {
+  let interval = best;
+  if (innerPart) {
+    if (inner?.status !== 'section') return unavailable(inner?.reason ?? 'no-measurable-inner-section');
+    const inside = sectionSpans(inner, axis, atMm).find(([start, end]) => start > best[0] && end < best[1]);
+    if (!inside) return unavailable('inner-shell-not-enclosed-on-caliper');
+    interval = [best[0], inside[0]];
+  }
+  const endpointsMm = interval.map(value => width ? [value, atMm] : [atMm, value]);
+  if (endpointsMm.some(([x, y]) => !inField(plane, x, y))) {
     return {...unavailable('outside-field'), outsideFieldEndpointsMm: endpointsMm};
   }
-  return {status: 'measured', endpointsMm, lengthMm: best[1] - best[0]};
+  return {status: 'measured', endpointsMm, lengthMm: interval[1] - interval[0]};
 }
 
 // Separate masks preserve overlapping anatomy and allow a nested hilum

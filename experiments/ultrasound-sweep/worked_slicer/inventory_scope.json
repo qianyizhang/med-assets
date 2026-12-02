@@ -1,0 +1,532 @@
+{
+  "families": {
+    "abdomen": {
+      "bindings": {
+        "Aorta": {
+          "parts": [
+            "aorta"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Bladder lumen": {
+          "parts": [
+            "bladder-prevoid",
+            "bladder-postvoid"
+          ],
+          "reason": "Exact registered modeled bladder filling state. Posterior wall layers, UVJ and volume stay open."
+        },
+        "Dilated renal pelvis": {
+          "parts": [
+            "right-collecting"
+          ],
+          "reason": "Registered authored collecting system encloses the dilated pelvis in the observed right kidney."
+        },
+        "Gallbladder lumen": {
+          "parts": [
+            "biliary-lumen"
+          ],
+          "reason": "Separate authored biliary lumen with independent cuts. A native survey lumen outline has no independent lumen mesh."
+        },
+        "Gallbladder wall": {
+          "orientationOnly": true,
+          "parts": [
+            "biliary-wall",
+            "gallbladder"
+          ],
+          "reason": "Exact modeled wall in biliary. In the native survey, the CT label supports the contour without a discrete anterior-wall thickness claim."
+        },
+        "IVC": {
+          "parts": [
+            "ivc"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Left kidney": {
+          "parts": [
+            "kidney-left"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Lower calyx": {
+          "orientationOnly": true,
+          "parts": [
+            "right-collecting"
+          ],
+          "reason": "The integral authored collecting system includes the lower calyx. No separate calyx mesh or dimension."
+        },
+        "Main portal vein": {
+          "orientationOnly": true,
+          "parts": [
+            "portal-vein"
+          ],
+          "reason": "Governed portal and splenic vein exterior provides static contour and orientation. The Doppler gate task has separate evidence requirements."
+        },
+        "Mobile calculus": {
+          "parts": [
+            "calculus-supine",
+            "calculus-decubitus"
+          ],
+          "reason": "Exact authored calculus in the selected filling and pose state."
+        },
+        "Patient exterior": {
+          "orientationOnly": true,
+          "parts": [
+            "biliary-torso",
+            "torso-pancreas",
+            "torso-liver",
+            "torso-gallbladder",
+            "torso-spleen",
+            "torso-kidney-right",
+            "torso-kidney-left",
+            "torso-aorta",
+            "torso-ivc",
+            "right-torso",
+            "left-torso"
+          ],
+          "reason": "The registered window uses this fitted exterior for orientation. Pelvic contact may come from native CT and supplies no replacement pose mesh."
+        },
+        "Right hepatic lobe": {
+          "orientationOnly": true,
+          "parts": [
+            "liver",
+            "biliary-liver",
+            "liver-kidney-right"
+          ],
+          "reason": "Registered right liver window supports contour and orientation. A unique full craniocaudal span is unavailable."
+        },
+        "Right kidney": {
+          "parts": [
+            "right-kidney",
+            "kidney-right"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Spleen": {
+          "parts": [
+            "spleen"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Splenic vein": {
+          "orientationOnly": true,
+          "parts": [
+            "portal-vein"
+          ],
+          "reason": "The combination export includes the splenic venous exterior for orientation. No separate lumen or flow claim."
+        },
+        "Upper calyx": {
+          "orientationOnly": true,
+          "parts": [
+            "right-collecting"
+          ],
+          "reason": "The integral authored collecting system includes the upper calyx. No separate calyx mesh or dimension."
+        }
+      },
+      "evidence": "experiments/ultrasound-sweep/worked_slicer/visits/abdomen-survey/README.md",
+      "unbound": {
+        "Aortic lumen": "The selected vessels supply exterior contours. A separate wall or lumen structure has no registered replacement.",
+        "Bladder wall": "The modeled filling envelope supplies neither independent bladder wall layers nor bilateral ureterovesical junction anatomy.",
+        "Diaphragm": "There is no equivalent declared structure in the registered station scene.",
+        "Extrahepatic duct": "The native label set lacks a governed extrahepatic lumen and independently localized inner-wall endpoints.",
+        "Extrahepatic duct walls": "The native label set lacks a governed extrahepatic lumen and independently localized inner-wall endpoints.",
+        "Hepatic vein": "The separate governed confluence remains an orientation comparison. No native hepatic vein primary binding.",
+        "Hepatic vein wall": "The separate governed confluence remains an orientation comparison. No native hepatic vein primary binding.",
+        "Left UVJ": "The modeled filling envelope supplies neither independent bladder wall layers nor bilateral ureterovesical junction anatomy.",
+        "Left hepatic lobe": "The qualified right liver window does not establish a matched left subxiphoid and left portal landmark.",
+        "Left renal sinus": "The chapter can show a native CT landmark or the regional organ outline without a separate mesh for this former analytic structure.",
+        "Main portal vein wall": "The selected vessels supply exterior contours. A separate wall or lumen structure has no registered replacement.",
+        "Pancreatic body": "The approved gross r02 pancreas exterior does not provide a discrete primary mesh for this subdivision. See the exact chapter overrides for qualified orientation.",
+        "Pancreatic head": "The approved gross r02 pancreas exterior does not provide a discrete primary mesh for this subdivision. See the exact chapter overrides for qualified orientation.",
+        "Pancreatic tail": "The approved gross r02 pancreas exterior does not provide a discrete primary mesh for this subdivision. See the exact chapter overrides for qualified orientation.",
+        "Right UVJ": "The modeled filling envelope supplies neither independent bladder wall layers nor bilateral ureterovesical junction anatomy.",
+        "Right renal sinus": "The chapter can show a native CT landmark or the regional organ outline without a separate mesh for this former analytic structure.",
+        "Splenic hilum": "The chapter can show a native CT landmark or the regional organ outline without a separate mesh for this former analytic structure.",
+        "Uncinate process": "The approved gross r02 pancreas exterior does not provide a discrete primary mesh for this subdivision. See the exact chapter overrides for qualified orientation.",
+        "Vertebral interface": "There is no equivalent declared structure in the registered station scene."
+      }
+    },
+    "breast": {
+      "bindings": {
+        "Anechoic simple cyst": {
+          "parts": [
+            "simple-cyst"
+          ],
+          "reason": "Exact smooth left retroareolar modeled cyst with measured radial and antiradial cuts."
+        },
+        "Chest wall": {
+          "orientationOnly": true,
+          "parts": [
+            "posterior-wall"
+          ],
+          "reason": "Governed chest-wall backing for the saved screening or limited view, without a clinical segmentation claim."
+        },
+        "Fibroglandular tissue": {
+          "orientationOnly": true,
+          "parts": [
+            "survey-mantle",
+            "survey-lobes",
+            "focused-lobes"
+          ],
+          "reason": "Right modeled mantle where active and HRA lobules in the pose. This is narrower than the former bilateral analytic tissue use. No tissue classification or independent left gland section."
+        },
+        "Left axillary cortex": {
+          "parts": [
+            "left-capsule"
+          ],
+          "reason": "Distinct authored left Level I orientation and morphology comparison."
+        },
+        "Left fatty hilum": {
+          "parts": [
+            "left-hilum"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Left nipple": {
+          "orientationOnly": true,
+          "parts": [
+            "survey-papilla",
+            "focused-papilla",
+            "papilla"
+          ],
+          "reason": "Governed papilla orientation in the selected HRA scene. Papillary shadow is a separate chapter approval."
+        },
+        "Patient exterior": {
+          "orientationOnly": true,
+          "parts": [
+            "torso-focused",
+            "torso-survey",
+            "torso"
+          ],
+          "reason": "HRA fitted skin context in the selected view. Its deformation remains in the authored frame."
+        },
+        "Right axillary cortex": {
+          "parts": [
+            "right-capsule"
+          ],
+          "reason": "Authored right Level I morphology. Cortex is assessed against the separate hilar shell."
+        },
+        "Right axillary vessel": {
+          "orientationOnly": true,
+          "parts": [
+            "right-vessel"
+          ],
+          "reason": "Governed right axillary vein for regional orientation. Flow remains illustrative."
+        },
+        "Right fatty hilum": {
+          "parts": [
+            "right-hilum"
+          ],
+          "reason": "Registered anatomy in the selected pose scene."
+        },
+        "Right nipple": {
+          "orientationOnly": true,
+          "parts": [
+            "survey-papilla",
+            "focused-papilla"
+          ],
+          "reason": "The governed bilateral mesh includes the right papilla for orientation."
+        }
+      },
+      "evidence": "records/campaigns/ultrasound-refinement/wave-5b/batch-3.md",
+      "unbound": {
+        "Fibroglandular tail": "The HRA source lacks a reviewed continuous primary glandular axillary tail.",
+        "Left axillary vessel": "The left comparison has no matched left axillary vessel binding.",
+        "Normal duct": "Standalone static duct allowances are limited to their named uses. Worked orientation, tracing, lumen continuity and patency remain held."
+      }
+    },
+    "thyroid": {
+      "bindings": {
+        "Echogenic fatty hilum": {
+          "orientationOnly": true,
+          "parts": [
+            "left-fatty-hilum",
+            "right-fatty-hilum"
+          ],
+          "reason": "Both Level III hilum shells are available in the pose. Exact section scope comes from the saved acquisition."
+        },
+        "Isthmus": {
+          "orientationOnly": true,
+          "parts": [
+            "thyroid"
+          ],
+          "reason": "Identifiable in the governed whole gland. The lobe and isthmus are integral and do not have separately selectable meshes."
+        },
+        "Left carotid": {
+          "orientationOnly": true,
+          "parts": [
+            "carotid-left"
+          ],
+          "reason": "Common carotid orientation only. Additional left carotid, ECA and VA chapter specificity remains open."
+        },
+        "Left jugular vein": {
+          "orientationOnly": true,
+          "parts": [
+            "internal-jugular-left"
+          ],
+          "reason": "Registered internal jugular orientation."
+        },
+        "Left lateral node": {
+          "orientationOnly": true,
+          "parts": [
+            "left-cortex",
+            "left-fatty-hilum"
+          ],
+          "reason": "Registered left Level III node only. Other cervical nodal levels remain open."
+        },
+        "Left lobe": {
+          "orientationOnly": true,
+          "parts": [
+            "thyroid"
+          ],
+          "reason": "Identifiable in the governed whole gland. The lobe and isthmus are integral and do not have separately selectable meshes."
+        },
+        "Patient exterior": {
+          "orientationOnly": true,
+          "parts": [
+            "torso"
+          ],
+          "reason": "Fitted s1127 exterior for probe and pose orientation."
+        },
+        "Right carotid": {
+          "orientationOnly": true,
+          "parts": [
+            "carotid-right"
+          ],
+          "reason": "Right common carotid orientation beside the thyroid."
+        },
+        "Right jugular vein": {
+          "orientationOnly": true,
+          "parts": [
+            "internal-jugular-right"
+          ],
+          "reason": "Registered internal jugular orientation."
+        },
+        "Right lateral node": {
+          "orientationOnly": true,
+          "parts": [
+            "right-cortex",
+            "right-fatty-hilum"
+          ],
+          "reason": "Registered right Level III node only. Other cervical nodal levels remain open."
+        },
+        "Right lobe": {
+          "orientationOnly": true,
+          "parts": [
+            "thyroid"
+          ],
+          "reason": "Identifiable in the governed whole gland. The lobe and isthmus are integral and do not have separately selectable meshes."
+        },
+        "Solid hypoechoic nodule": {
+          "parts": [
+            "worked-nodule"
+          ],
+          "reason": "Exact smooth right mid-lobe modeled case variant. The irregular counterpart remains a separate comparison."
+        },
+        "Tracheal air interface": {
+          "orientationOnly": true,
+          "parts": [
+            "trachea"
+          ],
+          "reason": "Governed tracheal exterior supplies orientation. The former separate analytic air interface has no structural binding."
+        }
+      },
+      "evidence": "records/campaigns/ultrasound-refinement/wave-5b/batch-1.md",
+      "unbound": {
+        "Clavicle": "The registered clavicular acoustic barrier supports only the approved shadow effect. There is no primary clavicle mesh in the selected scene."
+      }
+    }
+  },
+  "heldNames": {
+    "breast": [
+      "Normal duct"
+    ]
+  },
+  "overrides": [
+    {
+      "binding": {
+        "parts": [
+          "biliary-wall"
+        ],
+        "reason": "Separate authored anterior wall with the saved independent wall cuts."
+      },
+      "chapters": [
+        "biliary-stone-supine",
+        "biliary-stone-transverse",
+        "biliary-stone-roll"
+      ],
+      "part": "Gallbladder wall",
+      "visits": [
+        "abdomen-biliary-stone"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "pancreas"
+        ],
+        "reason": "R02 exterior provides pancreas-body orientation. The raw body-section contour failed and section tracing remains held."
+      },
+      "chapters": [
+        "abd-pancreas"
+      ],
+      "part": "Pancreatic body",
+      "visits": [
+        "abdomen-survey"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "pancreas"
+        ],
+        "reason": "Whole r02 exterior orients the head. Detailed tracing and measurements remain held."
+      },
+      "chapters": [
+        "pancreatic-head"
+      ],
+      "part": "Pancreatic head",
+      "visits": [
+        "abdomen-survey"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "pancreas"
+        ],
+        "reason": "The region is oriented in the whole r02 exterior. There is no separate uncinate part or measured section."
+      },
+      "chapters": [
+        "pancreatic-head"
+      ],
+      "part": "Uncinate process",
+      "visits": [
+        "abdomen-survey"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "pancreas"
+        ],
+        "reason": "The registered splenic-window CT validates visible tail orientation. The r02 pose remains a whole exterior."
+      },
+      "chapters": [
+        "abd-tail"
+      ],
+      "part": "Pancreatic tail",
+      "visits": [
+        "abdomen-survey"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "pancreas"
+        ],
+        "reason": "The registered head remains visible. The full r02 exterior provides orientation."
+      },
+      "chapters": [
+        "abd-pancreas-limited",
+        "pancreas-retry"
+      ],
+      "part": "Pancreatic head",
+      "visits": [
+        "abdomen-limited-pancreas"
+      ]
+    },
+    {
+      "chapters": [
+        "abd-pancreas-limited",
+        "pancreas-retry"
+      ],
+      "hold": true,
+      "part": "Pancreatic body",
+      "retained": "The approved shadow obscures this target in both acquisition modes. The full pose exterior remains for orientation.",
+      "visits": [
+        "abdomen-limited-pancreas"
+      ]
+    },
+    {
+      "chapters": [
+        "abd-pancreas-limited",
+        "pancreas-retry"
+      ],
+      "hold": true,
+      "part": "Pancreatic tail",
+      "retained": "The approved shadow obscures this target in both acquisition modes. The full pose exterior remains for orientation.",
+      "visits": [
+        "abdomen-limited-pancreas"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "kidney-right"
+        ],
+        "reason": "The exterior orients the hilar recess and poles. The continuous-tissue caliper remains held."
+      },
+      "chapters": [
+        "abd-right-kidney"
+      ],
+      "part": "Right kidney",
+      "visits": [
+        "abdomen-survey",
+        "abdomen-limited-pancreas"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "right-kidney"
+        ],
+        "reason": "The registered exterior supports orientation and persistent hydronephrosis. A continuous pole-to-pole caliper remains held at the medial recess."
+      },
+      "chapters": [
+        "renal-right-hydro",
+        "renal-right-postvoid"
+      ],
+      "part": "Right kidney",
+      "visits": [
+        "abdomen-renal-obstruction"
+      ]
+    },
+    {
+      "chapters": [
+        "breast-screen-left-0",
+        "breast-screen-right-0"
+      ],
+      "hold": true,
+      "part": "Fibroglandular tail",
+      "retained": "Upper passes teach the visible layers and pectoralis. Native glandular axillary-tail localization remains held.",
+      "visits": [
+        "breast-supplemental-screening"
+      ]
+    },
+    {
+      "binding": {
+        "orientationOnly": true,
+        "parts": [
+          "thyroid"
+        ],
+        "reason": "The full left lobe is visible only in the pose; the tissue behind the clavicular shadow and the inferior-pole length remain untraceable."
+      },
+      "chapters": [
+        "thyroid-long-limited",
+        "thyroid-left-lower-retry"
+      ],
+      "part": "Left lobe",
+      "visits": [
+        "thyroid-limited"
+      ]
+    }
+  ],
+  "version": 1
+}

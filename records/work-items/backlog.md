@@ -2,7 +2,7 @@
 description: Discover and triage cross-session med-assets work.
 scope: backlog
 status: stable
-last_update: 2026-11-30
+last_update: 2026-12-01
 document_class: coordination
 ---
 
@@ -50,6 +50,17 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 - [AG-GAL-008 · Head & Neck](items/AG-GAL-008-retire-head-and-neck-host.md) and [AG-GAL-014 · Airway](items/AG-GAL-014-compact-delivery-and-recovery.md) record the repository-side standalone host retirement.
 
 - [AG-GAL-035 · Retire cold masters from Gallery LFS](items/AG-GAL-035-retire-cold-masters-from-gallery-lfs.md) records the exact FDI31 recovery and the nine active sources held in LFS.
+
+## Repository compaction and governance
+
+The [repository compaction campaign](../campaigns/repository-compaction.md) addresses tracked file-count, JSON/script LOC, governance format, local scratch cloning, and Git LFS growth beyond `AG-GAL-034`/`035`.
+
+- [RGC-001 · Repository bloat and hygiene guardrails](items/RGC-001-repo-bloat-guardrails.md) — automated text/JSON/PNG/script caps in `tools/verify.py offline`, `.gitattributes` JPEG hygiene, and APFS `--portable` cloning by default.
+- [RGC-002 · Compact visit and governance formats](items/RGC-002-compact-visit-and-governance-formats.md) — chapter-default + compact-row `visit.json`, compact generated index serialization, and single-source-of-truth ledger contract.
+- [RGC-003 · Archive ultrasound development witnesses](items/RGC-003-archive-ultrasound-development-witnesses.md) — pack closed Wave 1–5A witness stills into pinned R2 archives and verify digests against the archive manifest.
+- [RGC-004 · Compact review stills and legacy JSON audit dumps](items/RGC-004-compact-review-stills-and-audit-dumps.md) — archive closed review PNGs and legacy >100 KB raw JSON dumps to R2; transcode active review PNGs to WebP.
+- [RGC-005 · Unchain and prune superseded model GLBs in LFS](items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) — allow R2/Gallery recovery locators for historical `asset.record.json` sources, archive superseded GLB revisions, and deduplicate duplicate LFS OIDs.
+- [RGC-006 · Consolidate per-asset recipe and campaign scripts](items/RGC-006-consolidate-recipe-and-campaign-scripts.md) — retire closed `.py` scripts in `records/` and extract parameterized shared runners for repeated model/review recipes.
 
 ## Outside the Anatomy Gallery campaign
 

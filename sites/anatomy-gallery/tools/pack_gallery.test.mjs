@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { PACK_LIMIT, sealRelease } from './pack_gallery.mjs';
 import { sha256, checkManifest, packFile } from '../../../transport/tools/gallery_release_files.mjs';
@@ -32,6 +32,77 @@ async function build(t, files, overrides = {}) {
   }, ({ sha256 }) => raw.get(sha256));
   return { directory, release };
 }
+
+const survey = name => fileURLToPath(new URL(`../../../experiments/ultrasound-sweep/${name}.mjs`, import.meta.url));
+
+async function surveyFixture(t, { missing = false, moduleImport = './data.js' } = {}) {
+  const route = 'tours/example/visit.html';
+  const files = {
+    'abdomen-tours.js': 'const abdomenTours = [{id: "fixture"}];',
+    [route]: '<section class="chapter" id="saved"><div><h2>Saved section</h2><p>Example</p>',
+    'tours/example/visit-sweep.html': '<body data-owner="demo"><script id="record">{}</script>',
+    'cases/demo/playable.js': `import ${JSON.stringify(moduleImport)}; export const chapters = () => [{id: "saved", evidenceFrame: 12, marks: [{}]}];`,
+    'cases/demo/playable-scene.js': `export const createCaseModel = () => ({update() {}, anatomy: {
+      visible: true, isMesh: true, name: 'Fixture', geometry: {attributes: {position: {count: 3}}}, children: []}});`,
+    'cases/demo/data.js': 'export {};',
+  };
+  if (missing) delete files[route];
+  const { directory, release } = await build(t, Object.entries(files).map(([name, raw]) =>
+    [player + 'worked/' + name, Buffer.from(raw), 'fixture']));
+  const portable = join(directory, 'portable');
+  for (const [name, raw] of Object.entries(files)) {
+    const path = join(portable, 'worked', name);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, raw);
+  }
+  const catalog = join(directory, 'catalog.json');
+  await writeFile(catalog, JSON.stringify({ visits: [{ id: 'fixture', route, chapters: 1 }] }));
+  const manifest = JSON.stringify(release);
+  await writeFile(join(directory, 'manifest.json'), manifest);
+  const pin = sha256(manifest);
+  const packed = (digest = pin) => spawnSync(process.execPath,
+    [survey('survey_chapter_packed'), directory, catalog, digest], { encoding: 'utf8' });
+  return { directory, release, route, packed, catalog, portable };
+}
+
+test('packed chapter survey matches equivalent portable playback', async t => {
+  const { packed, catalog, portable } = await surveyFixture(t);
+  const fromPortable = spawnSync(process.execPath, [survey('survey_chapter_scenes'), portable, catalog], { encoding: 'utf8' });
+  const fromPack = packed();
+  assert.equal(fromPortable.status, 0, fromPortable.stderr);
+  assert.equal(fromPack.status, 0, fromPack.stderr);
+  assert.equal(fromPack.stdout, fromPortable.stdout);
+  assert.deepEqual(JSON.parse(fromPack.stdout).worked[0].chapters[0].parts, { Fixture: 1 });
+});
+
+test('packed chapter survey rejects wrong pins, missing routes and tampered bytes', async t => {
+  const { directory, release, route, packed } = await surveyFixture(t);
+  const rejects = (result, message) => {
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, message);
+  };
+  rejects(packed('0'.repeat(64)), /manifest differs from its pin/);
+  const missing = await surveyFixture(t, { missing: true });
+  rejects(missing.packed(), /Missing packed scene route/);
+  const slice = memberSlice(release, release.routes[player + 'worked/' + route]);
+  const file = packFile(directory, slice.sha256);
+  const raw = await readFile(file);
+  raw[slice.offset] ^= 1;
+  await writeFile(file, raw);
+  rejects(packed(), /Packed scene bytes differ/);
+});
+
+test('packed chapter survey refuses nonrelative and out-of-player module imports', async t => {
+  for (const [moduleImport, message] of [
+    ['node:path', /Expected a relative packed scene module/],
+    ['../../../outside.js', /Packed scene module escaped the player/],
+  ]) {
+    const fixture = await surveyFixture(t, { moduleImport });
+    const result = fixture.packed();
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, message);
+  }
+});
 
 test('a frame edit changes one owning pack and preserves the previous release', async t => {
   const index = Buffer.from('<p>Offline sweep</p>');

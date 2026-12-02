@@ -91,6 +91,60 @@ test('a physical endpoint off the acquired field remains unavailable and is audi
   assert.deepEqual(result, {status: 'unavailable', reason: 'outside-field', outsideFieldEndpointsMm: [[-1, 2], [1, 2]]});
 });
 
+test('an anterior wall caliper selects the first depth interval', () => {
+  const far = positions.map((value, i) => i % 3 === 1 ? 4 + (value - 1) * 1.5 : value);
+  const combined = prepareMeshShell([...positions, ...far], [...indices, ...indices.map(i => i + 8)]);
+  const section = sliceMeshShell(combined, makePlane());
+  const mark = {axis: 'depth', atMm: 0};
+  assert.deepEqual(sectionCaliper(section, mark).endpointsMm, [[0, 4], [0, 7]]);
+  assert.deepEqual(sectionCaliper(section, {...mark, span: 'anterior'}).endpointsMm, [[0, 1], [0, 3]]);
+});
+
+test('a cortical caliper stops on the enclosed hilar shell', () => {
+  const innerShell = prepareMeshShell(positions.map((value, i) => i % 3 === 1
+    ? 2 + (value - 2) * .5 : value * .5), indices);
+  const plane = makePlane();
+  const outer = sliceMeshShell(shell, plane);
+  const inner = sliceMeshShell(innerShell, plane);
+  const mark = {axis: 'depth', atMm: 0, innerPart: 'hilum'};
+  assert.deepEqual(sectionCaliper(outer, mark, inner).endpointsMm, [[0, 1], [0, 1.5]]);
+  assert.equal(sectionCaliper(outer, mark).status, 'unavailable');
+  assert.equal(sectionCaliper(outer, mark, outer).reason, 'inner-shell-not-enclosed-on-caliper');
+});
+
+test('a cyst transmits more signal to its posterior ray than a fluid control', () => {
+  const render = createMeshBModeRenderer({columns: 180, rows: 150, sampleMaterial: () => 80});
+  const plane = makePlane();
+  const cyst = render(plane, [{id: 'cyst', shell, tissue: 'simple-cyst'}]);
+  const raster = cyst.raster;
+  const offset = (x, y) => {
+    const [col, row] = scanPixel(raster, [x, y]).map(Math.round);
+    return row * raster.columns + col;
+  };
+  assert.ok(cyst.gray[offset(0, 2)] <= 12);
+  const enhanced = cyst.gray[offset(0, 5)];
+  const lateral = cyst.gray[offset(2, 5)];
+  const control = render(plane, [{id: 'fluid', shell, tissue: 'fluid'}]);
+  assert.ok(enhanced > control.gray[offset(0, 5)]);
+  assert.equal(lateral, control.gray[offset(2, 5)]);
+});
+
+test('the cast shadow suppresses posterior tissue in grayscale and overlay', () => {
+  const posterior = prepareMeshShell(positions.map((value, i) => i % 3 === 1 ? value + 4 : value), indices);
+  const parts = [{id: 'tissue', shell: posterior, tissue: 'liver'}, {id: 'stone', shell, tissue: 'calculus'}];
+  const render = createMeshBModeRenderer({columns: 160, rows: 100});
+  const plane = makePlane();
+  const read = (result, [x, y]) => {
+    const [col, row] = scanPixel(result.raster, [x, y]).map(Math.round);
+    const offset = (row * result.raster.columns + col) * 4;
+    return [...result.pixels.slice(offset, offset + 3)];
+  };
+  const clear = read(render(plane, parts, [], true), [0, 6]);
+  assert.ok(Math.max(...clear) > 35);
+  assert.deepEqual(read(render(plane, parts, [], false, null, 'stone'), [0, 6]), [0, 0, 0]);
+  assert.deepEqual(read(render(plane, parts, [], true, null, 'stone'), [0, 6]), [0, 0, 0]);
+});
+
 test('volume background is trilinear in native coordinates and a strong interface casts a shadow', () => {
   const sample = createBModeVolume(Uint8Array.of(0, 1, 2, 3, 4, 5, 6, 7),
     {shape: [2, 2, 2], origin: [10, 20, 30], offsetHu: 0, stepHu: 2});

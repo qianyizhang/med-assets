@@ -56,6 +56,18 @@ const profiles = {
   bone: {tint: [225, 207, 164], shift: 0, scatter: .55, reflection: 50, opacity: .85},
   cortex: {tint: [141, 175, 148], shift: -22, scatter: .52, reflection: 4},
   hilum: {tint: [239, 208, 153], shift: 39, scatter: .80, reflection: 10},
+  nodule: {tint: [177, 133, 197], shift: -4, scatter: .50, reflection: 12},
+  liver: {tint: [184, 132, 113], shift: 18, scatter: .76, reflection: 14},
+  wall: {tint: [222, 175, 136], shift: 48, scatter: .55, reflection: 36},
+  calculus: {tint: [238, 216, 157], shift: 75, scatter: .30, reflection: 93},
+  'renal-parenchyma': {tint: [189, 120, 119], shift: 12, scatter: .64, reflection: 13},
+  fluid: {tint: [106, 162, 221], shift: -85, scatter: .07, reflection: 7},
+  abdomen: {tint: [177, 147, 124], shift: 9, scatter: .75, reflection: 10},
+  'breast-fat': {tint: [191, 158, 101], shift: 5, scatter: .66, reflection: 8},
+  gland: {tint: [211, 144, 138], shift: 23, scatter: .77, reflection: 13},
+  muscle: {tint: [174, 110, 119], shift: -14, scatter: .70, reflection: 11},
+  nipple: {tint: [222, 154, 155], shift: 3, scatter: .51, reflection: 21},
+  'simple-cyst': {tint: [107, 181, 207], shift: -96, scatter: .05, reflection: 18, transmission: .09},
 };
 const background = {shift: 0, scatter: 1, reflection: 0, opacity: 0, tint: [0, 0, 0]};
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -76,14 +88,20 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
   const status = new Map();
   const buffers = new Map();
   const shadow = new Float32Array(columns);
+  const blocked = new Uint8Array(columns);
+  const transmitted = new Float32Array(columns);
   const previousHu = new Float32Array(columns);
   const gray = new Uint8ClampedArray(columns * rows);
   const pixels = new Uint8ClampedArray(columns * rows * 4);
 
-  return function render(plane, parts, marks = [], overlay = false) {
+  return function render(plane, parts, marks = [], overlay = false, sampleBarrier, shadowPart) {
     const raster = linearRaster(plane, columns, rows);
     const sections = sliceMeshParts(parts, plane);
     const materials = [background];
+    const enhances = parts.some(part => part.tissue === 'simple-cyst');
+    const hasBarrier = Boolean(sampleBarrier || shadowPart);
+    const visible = hasBarrier ? new Uint8Array(parts.length + 1) : null;
+    const materialParts = [];
     labels.fill(0);
     status.clear();
     for (const part of parts) {
@@ -93,6 +111,7 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
       const mask = rasterizeSection(section, raster, buffers.get(part.id));
       const material = materials.length;
       materials.push(getProfile(part));
+      materialParts[material] = part.id;
       for (let i = 0; i < mask.length; i += 1) {
         if (mask[i]) labels[i] = material;
       }
@@ -100,6 +119,9 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
     }
 
     const {origin, pitchMm} = raster;
+    const blockingMask = shadowPart && sections.get(shadowPart)?.status === 'section' && buffers.get(shadowPart);
+    const blockerMaterial = materialParts.indexOf(shadowPart);
+    const blockerEcho = parts.find(part => part.id === shadowPart)?.tissue === 'calculus' ? 230 : 134;
     const halfWidth = plane.fieldWidthMm / 2;
     const firstCol = Math.max(0, Math.ceil(origin[0] - halfWidth / pitchMm));
     const lastCol = Math.min(columns - 1, Math.floor(origin[0] + halfWidth / pitchMm));
@@ -109,6 +131,8 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
     const [wx, wy, wz] = plane.width.map(value => value / plane.mmPerUnit);
     const [bx, by, bz] = plane.beam.map(value => value / plane.mmPerUnit);
     shadow.fill(1);
+    blocked.fill(0);
+    if (enhances) transmitted.fill(0);
     previousHu.fill(-980);
     gray.fill(0);
     pixels.fill(0);
@@ -120,10 +144,21 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
       const rowAt = row * columns;
       for (let col = firstCol; col <= lastCol; col += 1) {
         const i = rowAt + col;
+        // After the first bone return, nothing behind that interface supplies
+        // signal or structural annotation in either scan mode.
+        if (hasBarrier && blocked[col]) continue;
         const lateral = (col - origin[0]) * pitchMm;
         const x = cx + wx * lateral + bx * depth;
         const y = cy + wy * lateral + by * depth;
         const z = cz + wz * lateral + bz * depth;
+        if (blockingMask?.[i] || (sampleBarrier && sampleBarrier(x, y, z) >= .5)) {
+          blocked[col] = 1;
+          const echo = blockingMask?.[i] ? blockerEcho : 134;
+          gray[i] = echo;
+          pixels.fill(echo, 4 * i, 4 * i + 3);
+          if (blockingMask?.[i]) visible[blockerMaterial] = 1;
+          continue;
+        }
         const captured = sampleMaterial?.(x, y, z);
         // A supplied native volume bounds the acquired signal. Keep its unobserved
         // margins opaque black in both modes, including at the superior CT limit.
@@ -131,13 +166,20 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
         const hu = captured ?? -25 + 30 * Math.sin(depth * .4 + lateral * .2);
         const noise = scatter(x, y, z);
         const id = labels[i], anteriorId = labels[i - columns];
+        if (visible) visible[id] = 1;
         const material = materials[id], anterior = materials[anteriorId];
+        // A fluid path loses less energy than equal-depth adjacent tissue.
+        // Retain a bounded transmission difference only along crossed rays.
+        if (enhances && material.transmission) {
+          transmitted[col] = Math.min(.8, transmitted[col] + material.transmission * pitchMm);
+        }
+        const gain = enhances && !material.transmission ? 1 + transmitted[col] : 1;
         const tissueReturn = id === anteriorId ? 0 : Math.max(material.reflection, anterior?.reflection ?? 0);
         const interfaceReturn = clamp(Math.abs(previousHu[col] - hu) * .58, 0, 110);
         const surfaceReturn = depth < 2 ? 23 * Math.exp(-((depth - 1) ** 2) * 4) : 0;
         const base = 42 + clamp((hu + 67) * .21, -24, 28) + material.shift;
         const backscatter = (base + surfaceReturn + interfaceReturn + tissueReturn + 60 * noise * material.scatter)
-          * shadow[col] * attenuation;
+          * shadow[col] * attenuation * gain;
         const signal = clamp(backscatter, 1, 245);
         gray[i] = signal;
         const alpha = overlay && id ? .30 : 0;
@@ -154,8 +196,11 @@ export function createMeshBModeRenderer({sampleMaterial, columns = 500, rows = 3
         previousHu[col] = hu;
       }
     }
-    const calipers = new Map(marks.map(mark => [mark.id, sectionCaliper(sections.get(mark.part), mark)]));
-    return {raster, gray, pixels, sections, status, calipers};
+    const calipers = new Map(marks.map(mark => [
+      mark.id, sectionCaliper(sections.get(mark.part), mark, sections.get(mark.innerPart)),
+    ]));
+    const visibleParts = visible && materialParts.filter((id, i) => visible[i]);
+    return {raster, gray, pixels, sections, status, calipers, visibleParts};
   };
 }
 

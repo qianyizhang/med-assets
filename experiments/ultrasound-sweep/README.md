@@ -108,7 +108,7 @@ When changing a standalone sweep mesh or a builder that also supplies Worked exa
 2. Reopen the same case, chapter and saved frame. Compare case context, probe poses, B-mode scans and tissue overlays against the baseline. Match frame, camera, scale and overlay state for visual comparisons. Record exact identities alongside the comparison.
 3. In scratch, corrupt a shared mesh and exercise the [ordinary assembly verifier](verify_assembly.py) to confirm rejection. At the served chapter, confirm that unusable 3D leaves the same saved B-mode and overlay playable. Record the expected and observed failure and fallback.
 
-Use the [Worked pack replay](gallery-worked/README.md#refresh-the-playback-packs) and the [packed Gallery browser checks](../../sites/anatomy-gallery/README.md#packed-ultrasound-checks) to verify the delivered routes.
+Use the [canonical Worked pack replay](gallery-worked/README.md#rebuild-the-canonical-local-packs) and the [packed Gallery browser checks](../../sites/anatomy-gallery/README.md#packed-ultrasound-checks) to verify the delivered routes.
 
 ### Source and authoring dispositions
 

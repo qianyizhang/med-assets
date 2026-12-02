@@ -1,15 +1,12 @@
 // Seal the verified route declarations before the framework builds the client.
-import { execFile } from 'node:child_process';
-import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, mkdtemp, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { promisify } from 'node:util';
 import { assetRoute, assetsByRoute, HASH } from '../app/src/content/shared/asset-index.mjs';
 import { packKey } from '../app/src/content/shared/packed-release.mjs';
 import { createPayloadReader, sha256 } from './gallery_payloads.mjs';
-import { checkManifest, verifyPack, routeParts, readJson } from '../../../transport/tools/gallery_release_files.mjs';
+import { checkManifest, clonePack, verifyPack, routeParts, readJson } from '../../../transport/tools/gallery_release_files.mjs';
 
 export const PACK_LIMIT = 32 * 1024 * 1024;
 const LARGE_MEMBER = 8 * 1024 * 1024;
@@ -105,17 +102,6 @@ async function cachedPack(cache, { key, bytes, slices }) {
   } catch (error) {
     if (error.code === 'EACCES' || error.code === 'EPERM') throw error;
     // A missing or damaged cache entry is rebuilt from the pinned inputs.
-  }
-}
-
-const run = promisify(execFile);
-
-async function clonePack(source, target) {
-  // Node's copyFile clone flag falls back to a byte copy on macOS.
-  if (process.platform === 'darwin') {
-    await run('/bin/cp', ['-c', source, target]);
-  } else {
-    await copyFile(source, target, constants.COPYFILE_FICLONE | constants.COPYFILE_EXCL);
   }
 }
 
