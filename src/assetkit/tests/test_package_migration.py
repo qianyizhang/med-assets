@@ -177,3 +177,70 @@ def test_unused_mapping_entries_block_both_initial_and_repeat_previews(tmp_path)
             "Unmapped sourceRecoveries entry: typo",
             "Unmapped sourceRefs entry: unused/old",
         ]
+
+
+def test_source_evidence_repin_preserves_size_and_requires_reviewed_bytes(tmp_path):
+    target = "package/asset.record.json"
+    evidence = "reviews/current.txt"
+    original = b"prior instructions"
+    current = b"fresh instructions"
+    before = sha256(original).hexdigest()
+    after = sha256(current).hexdigest()
+    record(
+        tmp_path,
+        target,
+        "anatomy:test:left",
+        "package/file",
+        sources=[
+            {
+                "sourceId": "base",
+                "evidence": [{"path": evidence, "sha256": before, "bytes": len(original)}],
+            }
+        ],
+    )
+    path = tmp_path / evidence
+    path.parent.mkdir()
+    path.write_bytes(current)
+    group = {"target": target, "records": [target]}
+    mapping = {
+        "packages": [group],
+        "sharedOwners": ["reviews"],
+        "evidenceRepins": {evidence: {"before": before, "after": after}},
+    }
+    report = preview_package_migration(tmp_path, mapping)
+    assert not report["issues"]
+    result = report["writes"][target]
+    assert result["assets"][0]["sources"][0]["evidence"] == [
+        {
+            "path": {"owner": "reviews", "member": "current.txt"},
+            "sha256": after,
+            "bytes": len(current),
+        }
+    ]
+    path.write_bytes(original)
+    rejected = preview_package_migration(tmp_path, mapping)
+    assert rejected["issues"] and not rejected["writes"]
+
+
+def test_preview_moves_part_evidence_and_preserves_owned_artifact_boundary(tmp_path):
+    target = "package/asset.record.json"
+    source = record(
+        tmp_path,
+        target,
+        "anatomy:test:left",
+        "package/mesh",
+        parts=[{"partId": "wall", "sourcePath": "reviews/shape.txt"}],
+        artifacts=[{"path": "package/witness.json"}],
+    )
+    mapping = {"packages": [{"target": target, "records": [target]}], "sharedOwners": ["reviews"]}
+    report = preview_package_migration(tmp_path, mapping)
+    assert not report["issues"]
+    (asset,) = report["writes"][target]["assets"]
+    assert asset["parts"][0]["sourcePath"] == {"owner": "reviews", "member": "shape.txt"}
+    assert asset["artifacts"][0]["path"] == "witness.json"
+    document = json.loads(source.read_bytes())
+    document["artifacts"][0]["path"] = "reviews/shape.txt"
+    source.write_text(json.dumps(document))
+    rejected = preview_package_migration(tmp_path, mapping)
+    assert "outside proposed owner" in rejected["issues"][0]
+    assert rejected["writes"] == {}

@@ -21,18 +21,22 @@ from .registry import AssetRegistry, ExportRef, ref_byte_pin
 
 # Conversions are intentionally explicit. A newly encountered structure needs a mapping.
 _FIELDS = {
-    "asset": "schemaVersion assetId title kind status owner concepts sources parts revisions exports uses unresolved",
+    "asset": "schemaVersion assetId title kind status owner concepts sources parts revisions exports uses unresolved artifacts retirement",
     "asset.concepts[]": "conceptId role",
     "asset.sources[]": "sourceId title sourceType subject license unresolved evidence path sha256 bytes doi url limitations recovery",
     "asset.sources[].evidence[]": "path sha256 bytes",
-    "asset.parts[]": "partId label registration selectors conceptIds",
+    "asset.parts[]": "partId label registration selectors conceptIds sourcePath sourceFrame frame",
     "asset.revisions[]": "revisionId status recipe recipeEvidence frame sourceIds partIds exports qualifications",
     "asset.revisions[].recipeEvidence": "path sha256 bytes",
-    "asset.revisions[].frame": "convention units axes evidence unresolved",
-    "asset.revisions[].exports[]": "id path format sha256 bytes triangles partIds role variant",
+    "asset.revisions[].frame": "convention units axes evidence unresolved case sweep sweeps slot millimetresPerUnit",
+    "asset.revisions[].exports[]": "id path format sha256 bytes triangles partIds role variant frame voxelGrid",
+    "asset.revisions[].exports[].voxelGrid": "case rasMmFromVoxel shape",
+    "asset.artifacts[]": "artifactId path bytes sha256 role limitations verification evidence",
+    "asset.artifacts[].evidence[]": "path bytes sha256",
     "asset.exports[]": "id path format sha256 bytes triangles partIds role variant",
     "asset.sources[].recovery": "kind collection member route",
 }
+_FIELDS["asset.revisions[].exports[].frame"] = _FIELDS["asset.revisions[].frame"]
 
 
 def _unmapped(value: Any, shape: str, context: str, issues: list[str]) -> None:
@@ -89,10 +93,27 @@ class _Preview:
         )
         return path
 
+    def evidence(self, row: dict[str, Any], owner: Path, context: str) -> None:
+        path = row["path"]
+        if pin := self.mapping.get("evidenceRepins", {}).get(path):
+            digest, size = declared_identity(self.repo, path)
+            if (
+                set(pin) != {"before", "after"}
+                or row.get("sha256") != pin["before"]
+                or digest != pin["after"]
+                or row.get("bytes", size) != size
+            ):
+                self.issues.append(f"Evidence repin differs from recorded inputs for {path}")
+            else:
+                row["sha256"] = digest
+        row["path"] = self.member(path, owner, context)
+
     def asset(self, source: dict[str, Any], owner: Path, old_owner: Path) -> dict[str, Any]:
         row = deepcopy(source)
         context = row["assetId"]
         _unmapped(row, "asset", context, self.issues)
+        if row.get("retirement") is not None:
+            self.issues.append(f"Unmapped retirement decision for {context}")
         row.pop("schemaVersion", None)
         declared_owner = row.pop("owner", None)
         if declared_owner not in (None, old_owner.as_posix()):
@@ -123,10 +144,31 @@ class _Preview:
                 digest, _ = claim_identity(item | {"path": source_id})
                 parse_recovery(item["recovery"], source_id, sha256=digest)
             for evidence in item.get("evidence", []):
-                evidence["path"] = self.member(evidence["path"], owner, source_id)
+                self.evidence(evidence, owner, source_id)
+
+        for part in row.get("parts", []):
+            if path := part.get("sourcePath"):
+                part["sourcePath"] = self.member(path, owner, context)
+
+        for artifact in row.get("artifacts", []):
+            path = Path(source_path(artifact["path"]))
+            if not path.is_relative_to(owner) or path == owner:
+                self.issues.append(
+                    f"Artifact {path} is outside proposed owner {owner} for {context}"
+                )
+            else:
+                artifact["path"] = self.within(path, owner, context)
+            for evidence in artifact.get("evidence", []):
+                evidence["path"] = self.member(evidence["path"], owner, context)
+
+        def frame_paths(entry):
+            frame = entry.get("frame", {})
+            if evidence := frame.get("evidence"):
+                frame["evidence"] = self.member(evidence, owner, context)
 
         def exports(rows):
             for export in rows:
+                frame_paths(export)
                 claim_identity(export)
                 path = Path(source_path(export.pop("path")))
                 if not path.is_relative_to(owner) or path == owner:
@@ -148,21 +190,8 @@ class _Preview:
                         f"Recipe {path} is outside proposed owner {owner} for {context}"
                     )
             if evidence := revision.get("recipeEvidence"):
-                path = evidence["path"]
-                if pin := self.mapping.get("evidenceRepins", {}).get(path):
-                    if (
-                        evidence.get("sha256") != pin["before"]
-                        or declared_identity(self.repo, path)[0] != pin["after"]
-                    ):
-                        self.issues.append(
-                            f"Evidence repin differs from recorded inputs for {path}"
-                        )
-                    else:
-                        evidence["sha256"] = pin["after"]
-                evidence["path"] = self.member(path, owner, context)
-            frame = revision.get("frame", {})
-            if evidence := frame.get("evidence"):
-                frame["evidence"] = self.member(evidence, owner, context)
+                self.evidence(evidence, owner, context)
+            frame_paths(revision)
             exports(revision.get("exports", []))
         exports(row.get("exports", []))
         return row
@@ -189,20 +218,27 @@ def _unused_overrides(
                         original = local.relative_to(repo).as_posix()
                         if mapping.get("sourceRefs", {}).get(original) == source["ref"]:
                             unused["sourceRefs"].discard(original)
-            for revision in asset.get("revisions", []):
-                if evidence := revision.get("recipeEvidence"):
-                    path = evidence["path"]
-                    if isinstance(path, dict):
-                        original = (Path(path["owner"]) / path["member"]).as_posix()
-                    else:
-                        original = (Path(target).parent / path).as_posix()
-                    repin = mapping.get("evidenceRepins", {}).get(original)
-                    if (
-                        repin
-                        and set(repin) == {"before", "after"}
-                        and repin["after"] == evidence.get("sha256")
-                    ):
-                        unused["evidenceRepins"].discard(original)
+            evidence_rows = [
+                entry for source in asset.get("sources", []) for entry in source.get("evidence", [])
+            ]
+            evidence_rows.extend(
+                revision["recipeEvidence"]
+                for revision in asset.get("revisions", [])
+                if "recipeEvidence" in revision
+            )
+            for evidence in evidence_rows:
+                path = evidence["path"]
+                if isinstance(path, dict):
+                    original = (Path(path["owner"]) / path["member"]).as_posix()
+                else:
+                    original = (Path(target).parent / path).as_posix()
+                repin = mapping.get("evidenceRepins", {}).get(original)
+                if (
+                    repin
+                    and set(repin) == {"before", "after"}
+                    and repin["after"] == evidence.get("sha256")
+                ):
+                    unused["evidenceRepins"].discard(original)
     return [f"Unmapped {name} entry: {key}" for name in names for key in sorted(unused[name])]
 
 

@@ -1,6 +1,6 @@
 # Location-independent packages and export resolution
 
-**Slices 1–4 implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The terminal-airspace package now has a stable directory for its revisions. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
+**Mixed-version rollout · 2026-12-03.** Of 136 package declarations, 49 use v2 and 87 still require v1. The [in-place migration](#repository-wide-migration) follows the four representative slices. The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The terminal-airspace package now has a stable directory for its revisions. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
 
 The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../lessons/ultrasound-anatomy/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
@@ -154,6 +154,32 @@ compares each entire destination record with its reviewed result digest. The
 live marrow and stalk README pins follow their restore and verification
 instructions. The mapping retains both original digests and the issued reviews
 retain their original evidence.
+
+## Repository-wide migration
+
+The [runtime handoff](../../records/campaigns/runtime-consolidation-handoff.md) at `d4e0ba05` is the baseline. Its 136 discovered declarations comprised four v2 and 132 v1 records. The [in-place mapping](location-independent-packages-in-place.json) converts 45 declarations with 63 revisions and 66 exports at their existing locations. It also binds the L3 vertebra's governed input to the Workshop's exact vertebra export. The target hashes cover complete declarations. Each of the ten evidence updates records both hashes, covering nine READMEs and the regional teaching trial script. Historical reviews retain their original pins.
+
+Run the following from the migrated checkout. A successful repeat returns empty inputs, writes, retirements and issues. To reproduce the initial proposal, run the migrated CLI with `--repo` pointing to an unpacked `d4e0ba05` tree and pass the **absolute** path of the mapping in the migrated checkout.
+
+```sh
+uv run assetkit migration-preview docs/architecture/location-independent-packages-in-place.json
+```
+
+All 45 declarations passed strict registration and sync proposed zero export changes. All 596 exact exports retained their keys, resolved file identities, frames, voxel grids, parts and provenance. In pointer-only trees the consumer and curation indexes, reverse lookups for every export and Gallery bindings matched the handoff. The hydrated candidate reproduced the full Gallery manifest `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09` and all 1,685 packs.
+
+### Remaining ownership and reader work
+
+Keep the v1 reader available for all 87 outstanding records. The provisional in-place preview separates them into three groups. Qualify a group together with the readers that observe its declaration bytes or fields.
+
+| Records | Evidence from the remaining declarations | What closes the group |
+| ---: | --- | --- |
+| 55 | The preview reports an unmapped field or a file outside its permitted owner. Twelve exports span package boundaries across 11 declarations. Two pregnancy packages also share an executable recipe in a third package. | Agree the ownership mapping for split lineages. Map non-export records, rights and review files to an explicit source identity. Validate recipe and ancillary paths and repeat the preview with zero issues. |
+| 20 | Another package, an issued review, the Wave 5 metadata lock or the current Worked receipt cites the exact declaration digest. | Preserve the cited declaration at its historical revision, migrate each live reader and qualify any new current receipt against the existing catalog and member bytes. |
+| 12 | Their declarations have a prospective v2 mapping. Worked visits still cite the owner path, or the owning recipe or witness reads v1 fields. | Migrate the authoring references and reader together. Preserve each issued player's embedded reference, placement and payload, and rerun the normal recipe or witness. |
+
+For the parallel skeletal, joint and peripheral-nerve layouts, the common assembly or family directory is a candidate multi-asset root, following the marrow example. The s1233 spleen needs a different mapping. Its historical GLB sits inside the HRA owner's directory and its current mesh sits in its own package. Move the historical member into the s1233 package while preserving the issued alias, subject to the physical-move checks above. The cardiac exterior similarly needs one maintained root for its two revision directories. The early and late pregnancy owners need local recipe entry points or a shared implementation with owned entry points. These mappings remain proposals.
+
+For the breast and axilla pilot, the [breast declaration](../../models/breast_ultrasound/asset.record.json) cites the HRA breast declaration and attribution evidence. The [axilla declaration](../../models/axilla_ultrasound/asset.record.json) cites the HRA lymph-node declaration, attribution and selection evidence. An export ref identifies the mesh. These ancillary evidence files still need stable locators before those declaration bytes can change.
 
 ## Terminal airspace package move
 

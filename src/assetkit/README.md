@@ -94,7 +94,7 @@ ownership block the entire preview. Set each group’s `resultSha256` to the SHA
 [representative mapping](../../docs/architecture/location-independent-packages-slice-2.json)
 records the reviewed Slice 2 locations at commit `d443bfd9` and shows how to
 bind a formerly path-based source to an exact export. Use that checkout to
-repeat the preview. If the source specifies a byte pin, provide both SHA-256
+repeat the preview. The [in-place mapping](../../docs/architecture/location-independent-packages-in-place.json) covers the next 45 declarations after the runtime handoff. The [migration spec](../../docs/architecture/location-independent-packages-spec.md#repository-wide-migration) records its baseline, repeat check and remaining ownership decisions. If the source specifies a byte pin, provide both SHA-256
 and size.
 
 ### Historical source recovery

@@ -499,7 +499,8 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((recipe.parents[3] / path).read_bytes())
         record = json.loads((repo / nasal).read_text())
-        revision = next(row for row in record['revisions'] if row['revisionId'] == 'nih3d-airspace-r01')
+        asset, = record['assets']
+        revision = next(row for row in asset['revisions'] if row['revisionId'] == 'nih3d-airspace-r01')
         export = next(item for item in revision['exports'] if item['id'] == 'cast')
         export['format'] = 'stl'
         (repo / nasal).write_text(json.dumps(record))

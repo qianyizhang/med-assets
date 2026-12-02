@@ -107,7 +107,7 @@ def test_native_owner_exact_export_and_source_replay_pin() -> None:
     assert revision["provenance"]["license"] == "CC-BY-4.0"
     assert revision["provenance"]["registration"] == "native"
     assert "s1233" in " ".join(shown["asset"]["unresolved"])
-    assert (REPO / "models/liver" / revision["recipe"]) == REPO / RECIPE
+    assert revision["recipe"] == RECIPE
     (export,) = revision["exports"]
     assert export["id"] == "teaching-economy"
     assert {field: export[field] for field in EXPORT_PIN} == EXPORT_PIN
@@ -122,15 +122,19 @@ def test_native_owner_exact_export_and_source_replay_pin() -> None:
     assert {s for part in export["parts"] for s in part["selectors"]} == set(SELECTORS)
 
     recipe = json.loads((REPO / RECIPE).read_text())
-    record = json.loads((REPO / RECORD).read_text())
+    (record,) = json.loads((REPO / RECORD).read_text())["assets"]
     (source,) = record["sources"]
-    assert {field: source[field] for field in recipe["source"]} == recipe["source"]
+    assert (Path(RECORD).parent / source["path"]).as_posix() == recipe["source"]["path"]
+    assert (source["sha256"], source["bytes"]) == (
+        recipe["source"]["sha256"],
+        recipe["source"]["bytes"],
+    )
     assert recipe["source"]["path"] == SOURCE
     assert recipe["output"] == EXPORT_PIN
     source_identity = verify(REPO, SOURCE, source["sha256"], source["bytes"])
     assert source_identity.status in {"verified", "pointer-match"}
     replay = record["revisions"][0]["recipeEvidence"]
-    assert replay["path"] == REPLAY
+    assert (Path(replay["path"]["owner"]) / replay["path"]["member"]).as_posix() == REPLAY
     assert verify(REPO, REPLAY, replay["sha256"]).status == "verified"
 
     checked = _check_port(REPO)
@@ -336,7 +340,8 @@ def test_check_port_rejects_drift(hra_copy: Path, change: str, message: str) -> 
         key = f"{ASSET}@r02:hra-female-v1-10"
     elif change == "wrong-selector":
         changed = json.loads(record.read_text())
-        bare_area = next(part for part in changed["parts"] if part["partId"] == "bare-area")
+        (asset,) = changed["assets"]
+        bare_area = next(part for part in asset["parts"] if part["partId"] == "bare-area")
         bare_area["selectors"] = ["Liver"]
         record.write_text(json.dumps(changed))
     elif change == "missing-payload":

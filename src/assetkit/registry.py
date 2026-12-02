@@ -1052,7 +1052,9 @@ def _record_asset(
                         provenance=_parse_provenance(prow["provenance"])
                         if "provenance" in prow
                         else Provenance(
-                            source=prow.get("sourcePath"),
+                            source=paths.member(prow["sourcePath"])
+                            if paths and prow.get("sourcePath")
+                            else prow.get("sourcePath"),
                             registration=reg_state,
                             registration_note=reg_note,
                             spatial=_build_spatial(

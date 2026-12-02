@@ -110,10 +110,20 @@ class PackagePaths:
         self, value: object, *, field: str | None = None, parent: str | None = None
     ) -> None:
         """Check local file claims while leaving recovery and export locators intact."""
-        if field == "path" or field == "evidence" and not isinstance(value, list):
+        if field in {"path", "sourcePath"} or field == "evidence" and not isinstance(value, list):
             if value is None:
                 return
-            if field == "evidence" or parent in {"sources", "evidence", "recipeEvidence"}:
+            shared_part_source = field == "sourcePath" and parent == "parts"
+            if (
+                shared_part_source
+                or field == "evidence"
+                or parent
+                in {
+                    "sources",
+                    "evidence",
+                    "recipeEvidence",
+                }
+            ):
                 self.member(value)
             else:
                 self.relative(value)
