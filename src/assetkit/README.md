@@ -81,10 +81,28 @@ Run `uv run assetkit review check` to validate the maintained teaching register 
 
 ## Register a package
 
-1. Write the owner record with explicit IDs, source references, and stored coordinate conventions. A revision frame may also apply to its exports. Give an export its own frame when storage uses a different convention. Declare known axes and units in `frame`, link its evidence, and keep patient or source identity separate. An `unverified-frame` names the matching issue from the record's `unresolved` list. Use the [batch contract](../../docs/MIGRATION_SPEC.md#record-contract) for the allowed conventions and placement rules.
+1. Write the owner record with explicit IDs, source references, and stored coordinate conventions. A revision frame may also apply to its exports. Give an export its own frame when storage uses a different convention. Declare known axes and units in `frame`, link its evidence, and keep patient or source identity separate. An `unverified-frame` names the matching issue from the record's `unresolved` list. Use the [record contract](DESIGN.md#record-contract) for the allowed conventions and placement rules.
 2. Preview `sync` and review the changes, input fingerprints, and affected readers. Apply using the returned `planToken` or the Python functions `plan_record_sync()` and `apply_record_sync()`. Identical token reuse preserves the installed bytes. Sync rejects changes to a pinned export, the reviewed record, or its observed inputs. The metadata fixture still supports its `assets.json` sync command.
 3. Run `check-port` with an expected identity from the package assignment or an existing owner pin. Supply repeatable `--selector` flags and `--triangles` for independent expectations when available. The command requires an exact native owner and verifies every declared selector on the selected hydrated export. `--allow-lfs-pointer` permits a match on both pinned SHA-256 and size in offline CI. A pointer receipt omits mesh statistics. The Python API is `check_port(repo, PortExpectation(...))`.
 4. Follow the package's replay instructions and reader acceptance. The generic `build` command runs Python entry points, including those that require Blender. An owner-defined JSON recipe uses the package's documented command, as in the [HRA liver rebuild](../../models/liver/exports/teaching-economy-r02/README.md#rebuild). AssetKit verifies the maintained portable recipe's declared source and output pins against the record and local artifacts.
+
+### Historical source recovery
+
+An `asset.record.json` source can retain its historical repository path, source
+credit, exact `sha256` and `bytes` after the payload moves to a verified public
+collection or an immutable Gallery route. Only a direct `sources` row may
+declare a `recovery` entry.
+
+For a collection use `{"kind":"collection","collection":"collection-id","member":"models/package/exports/r01/source.glb"}`.
+The member must be the historical source path. The collection catalog pins the
+ZIP and the exact copy of its embedded payload manifest in `membersManifest`.
+The member's size and digest must match the source declaration.
+
+For Gallery use `{"kind":"gallery","route":"/assets/<sha256>/<name>"}`.
+The public delivery index must bind that exact route, source path, bytes and
+digest. Validation succeeds offline with matching local bytes, a matching LFS
+pointer, or an absent historical file and its verified recovery metadata. Use
+the [transport restore procedure](../../transport/README.md#restore-an-archived-collection) to recover payload bytes for an old recipe.
 
 Use the [package change safeguards](DESIGN.md#safeguards-for-package-changes) for evidence, qualification, and retirement. For hydration and archived recovery, use the [transport workflow](../../transport/README.md).
 

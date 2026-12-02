@@ -46,6 +46,8 @@ The frozen reference, measurements and two rendered comparison WebPs also reprod
 
 ## Reproduce the trial
 
+Run this replay from the root of the [pinned historical checkout](../historical-script-replay.md).
+
 Use the source case and versions in the [sweep replay guide](../../../../experiments/ultrasound-sweep/README.md#replay). The `measure.py freeze` command takes the s1233 case directory, sealed compact Wave 0 delivery and a fresh scratch directory. Put `experiments/ultrasound-sweep` on `PYTHONPATH` for the owning recipe imports. Run `measure.py evaluate` with the same arguments to compare the exact mesh and exercise the grid guard. `witnesses.py` takes scratch, delivery and a witness output directory.
 
 For the disposable live preview, assemble the compact study, serve it on loopback and run `node player.mjs STUDY_URL SCRATCH WAVE0_STAGE` in the approved Chrome for Testing environment. The script injects the preview in its disposable browser context. Production routes serve the schematic at the saved survey stop. The witness script uses the PNG crops from that browser run to produce the final WebP.

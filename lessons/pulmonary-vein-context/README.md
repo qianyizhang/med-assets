@@ -61,7 +61,6 @@ inkscape /tmp/pulmonary-context-teaching/detail-comparison.svg \
   --export-type=png --export-filename=/tmp/pulmonary-context-teaching/detail-comparison.png
 python3 models/pulmonary_vein/recipes/context/check_visuals.py --root . \
   --renders /tmp/pulmonary-context-renders --output /tmp/pulmonary-context-teaching
-python3 -m unittest discover -s tests -p 'test_pulmonary_vein_context.py' -v
 ```
 
 The output contains a combined teaching sheet and separate Original/Updated

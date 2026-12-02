@@ -69,7 +69,7 @@ def main():
     parser.add_argument("output", type=Path, help="fresh witness output directory")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
-    rendering = runpy.run_path(str(recipe["REPO"] / "lib/med_assets/rendering.py"))
+    rendering = runpy.run_path(str(recipe["REPO"] / "src/med_assets/rendering.py"))
     record = json.loads((PACKAGE / "asset.record.json").read_text())
     (exported,) = record["revisions"]
     parts, identities = {}, {}

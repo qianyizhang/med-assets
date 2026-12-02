@@ -1,7 +1,7 @@
-import {COPY, MEDIA, initialState, validateCoverage, describe, plateSVG, step} from './plate.mjs';
+import {COPY, DISPLAY, initialState, validateCoverage, describe, plateSVG, step} from './plate.mjs';
 
 export function mount(root, coverage, {
-  imageSources = arch => [MEDIA + arch + '-occlusal-teeth.png'],
+  imageSources = arch => [DISPLAY + arch + '-occlusal-teeth.webp'],
   standalone = true,
   initialArch = 'upper',
 } = {}) {

@@ -12,9 +12,9 @@ from mathutils import Vector
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "lib"), str(REPO)]
+sys.path[:0] = [str(REPO / "src"), str(REPO)]
 from med_assets.triangle_geometry import edges, neighbors, oriented, preserves_faces
-from tools.glb import decode, encode
+from med_assets.glb import decode, encode
 
 CONTROL_SHA = "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f"
 CONTROL_BYTES = 4_901_132

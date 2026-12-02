@@ -3,9 +3,9 @@
 The [interface-locked GLB](https://med-assets-model-survey.landy123007.chatgpt.site/assets/c0884a6bcc8fc6175dd97a99f50e53334024b4eb5e033063c7602358f6da1014/A_1_31_T2_SEG_na__layered.glb)
 remains available from Gallery as an unapproved research candidate. The four review PNGs remain in Git LFS.
 
-![Matched interface evidence](media/witness-1-enamel-dentin-matched.png)
+![Matched interface evidence](media/display/witness-1-enamel-dentin-matched.webp)
 
-![Retained candidate and rejected simplifications](media/FDI31-one-round-no-change-comparison.png)
+![Retained candidate and rejected simplifications](media/display/FDI31-one-round-no-change-comparison.webp)
 
 ## Decision
 
@@ -77,6 +77,4 @@ uv run python transport/tools/fetch_asset.py \
 
 For historical scripts that require the original filename and path, copy the
 verified cache entry to `media/A_1_31_T2_SEG_na__layered.glb` in this review directory.
-The read-only [five-file check](../../../tests/source_checks/verify_fdi31_source.py)
-verifies the full Gallery download and can stage it in a fresh directory.
 The [evidence index](evidence-index.json) keeps the original delivery receipt.

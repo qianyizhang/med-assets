@@ -1,9 +1,25 @@
-"""Read-only exact receipt integrity; no anatomical/runtime certification."""
+"""Verify the exact payloads in the retained Achilles review receipt."""
+import argparse
+import json
 from pathlib import Path
-import json,hashlib
-R=Path(__file__).resolve().parents[3]
-r=json.loads((R/'reviews/draft_muscle/2026-10-23-achilles-context/record.json').read_text())
-assert r['newAcceptedCandidateCount']==0 and not r['originalGatesChanged']
-for e in r['files']:
- p=(R/e['file']).resolve();assert p.is_relative_to(R.resolve());b=p.read_bytes();assert len(b)==e['bytes'] and hashlib.sha256(b).hexdigest()==e['sha256']
-print('24 exact payloads verified; limited static supplement only.')
+
+from med_assets.derivatives import verified_review_source
+
+ROOT = Path(__file__).resolve().parents[3]
+RECEIPT = 'reviews/draft_muscle/2026-10-23-achilles-context/record.json'
+
+
+def verify(repo: Path) -> int:
+    receipt = json.loads((repo / RECEIPT).read_text())
+    if receipt['newAcceptedCandidateCount'] != 0 or receipt['originalGatesChanged']:
+        raise ValueError('Unexpected Achilles review scope.')
+    for entry in receipt['files']:
+        verified_review_source(repo, {**entry, 'path': entry['file']})
+    return len(receipt['files'])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, default=ROOT)
+    args = parser.parse_args()
+    print(f'{verify(args.repo)} exact payloads verified. The evidence is a limited static supplement.')

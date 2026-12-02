@@ -5,7 +5,7 @@ Rebuild each bilateral HRA lobe display from the exact native nodes and its orig
 Use the [pinned Blender build, Python packages, HRA donor and verified ZIPs](inputs.json). From the repository root, choose a fresh output directory and run:
 
 ```bash
-export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib"
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src"
 python models/breast_ultrasound/recipes/lobes-protected-r01/rebuild.py \
   --blender "$BLENDER" --work "$LOBE_REPLAY"
 python models/breast_ultrasound/recipes/lobes-protected-r01/verify.py --work "$LOBE_REPLAY"

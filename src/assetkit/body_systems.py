@@ -7,9 +7,10 @@ import json
 from pathlib import Path
 from typing import Annotated, Literal
 
+from pydantic import Field, model_validator
+
 from med_assets.artifacts import unique_keys
 from med_assets.teaching import CurrentTeaching
-from pydantic import Field, model_validator
 
 from .blobs import inspect_mesh, safe_path, verify
 from .errors import AssetKitError

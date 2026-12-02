@@ -12,7 +12,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(ROOT / "lib"), str(ROOT)]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from med_assets.glb import decode
 from med_assets.glb_repack import compact_normals
 

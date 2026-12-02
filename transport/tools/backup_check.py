@@ -15,7 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'lib'))
+sys.path.insert(0, str(ROOT / 'src'))
 from med_assets.artifacts import POINTER_PREFIX, parse_pointer  # noqa: E402
 
 SCOPE = ('One committed tree, with LFS payload bytes; excludes Git history, other '

@@ -27,10 +27,12 @@ export function compileResources({ selection, publicIndex, localDelivery, archiv
     const mediaType = ({ glb: 'model/gltf-binary', blend: 'application/octet-stream' })[file.path.split('.').at(-1)];
     add({ ...file, mediaType });
   }
-
   for (const file of archive) add(file, { localOnly: true });
   for (const file of localDelivery.assets) add(file);
   for (const file of localDelivery.receipts) add(file, { url: '/' + file.path, immutable: false, inline: true, sandbox: true });
+  for (const file of localDelivery.retainedReviewEvidence ?? []) {
+    add(file, { url: '/review-evidence/' + file.sha256 + '/' + encodeURIComponent(file.name), sandbox: true, inline: true });
+  }
   for (const row of reviews.campaign ?? []) {
     if (row.route || row.target || row.maintained) model(row.export);
     if (row.refinement?.candidate?.download) model(row.refinement.candidate);

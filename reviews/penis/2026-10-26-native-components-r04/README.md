@@ -19,8 +19,8 @@ Only source selection, visibility and teaching materials. Native mesh coordinate
 仅调整源对象选择、可见性及教学材质。保留原生网格、拓扑及有效对象变换；未暗中修补、补接、造腔、平滑或物理缩放。
 
 ## Evidence
-- `annotated-context.png`: readable teaching labels, separate from native evidence.
-- `review-comparison.png`: old draft versus source study; explicitly unregistered.
+- [Annotated context](display/annotated-context.webp) provides teaching labels alongside the native evidence.
+- The [review comparison](display/review-comparison.webp) shows the old draft and source study in their unregistered views. Use [Gallery recovery](../../../sites/anatomy-gallery/README.md#restore-original-review-pngs) for the original captures.
 - Native lossless WebPs: plus-y, side, oblique, inferior-source. The fifth minus-y view was reviewed but omitted from this lean publication closure; camera record retains it as external working evidence, not a packaged file.
 - Independent visual verdict and source-export checks are distinct from anatomy validation. Fresh portable verifier additionally checks the exact pinned original Startup.blend, not an unshipped local inspection file.
 

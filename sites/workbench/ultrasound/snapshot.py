@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-from med_assets.ultrasound_review import AXES
+from med_assets.ultrasound import AXES
 from survey_chapter_assets import WAVES, fully_pinned_worked_chapters, scene_path
 from worked_slicer.schema import ACCURACY_FILES
 

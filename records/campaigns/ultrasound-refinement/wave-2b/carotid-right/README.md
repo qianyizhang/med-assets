@@ -13,6 +13,8 @@ The center and parallel cuts at longitudinal frame 48 agree within 0.90 mm. The 
 
 ## Reproduce the checks
 
+Run this replay from the root of the [pinned historical checkout](../../historical-script-replay.md).
+
 The [frozen packet](frozen.json) pins the local baseline `.artifacts/us-pancreas-r02/{stage,final}` and raw half-label CT surfaces. Run the [package recipe](../../../../../models/carotid_right_s1127/README.md#replay) twice into fresh directories. Both reruns matched the packaged bytes for each export. The Git LFS filter covers both files. Each candidate shifted 6 mm exited 1 in the same raw-label checker.
 
 ```sh

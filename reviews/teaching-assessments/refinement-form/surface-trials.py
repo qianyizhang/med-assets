@@ -10,7 +10,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(ROOT / "lib"), str(ROOT)]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from med_assets.surface_fairing import blend, export_trial, fair, load_mesh
 
 thyroid_recipe = ROOT / "models/thyroid_ct_s0189/recipes/illustrative-exterior-r02/build.py"

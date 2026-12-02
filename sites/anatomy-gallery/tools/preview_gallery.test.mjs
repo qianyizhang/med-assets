@@ -151,6 +151,31 @@ test('a delivery-only model can recover in the preview without a tracked checkou
   });
 });
 
+test('a frozen index resolves an older font path from the verified shared font', async (t) => {
+  const { checkout, script } = await fixtureCheckout(t, 'preview-shared-font-');
+  const name = 'DejaVuSans.ttf';
+  const shared = path.join('sources/fonts/dejavu', name);
+  const bytes = Buffer.from('shared font fixture');
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const asset = { path: 'experiments/dental-video-treatments/fonts/' + name, name, sha256,
+    bytes: bytes.length, mediaType: 'font/ttf' };
+  const assets = path.join(checkout, 'src/content/assets');
+  await writeFile(path.join(assets, 'delivery-index.json'), JSON.stringify({ assets: [asset] }));
+  await writeFile(path.join(assets, 'gallery-release.json'), JSON.stringify({ selection: 'published', resources: [] }));
+  const font = path.join(checkout, shared);
+  await mkdir(path.dirname(font), { recursive: true });
+  await withPreview(script, checkout, async (origin) => {
+    const url = origin + '/assets/' + sha256 + '/' + name;
+    assert.equal((await fetch(url)).status, 503);
+    await writeFile(font, Buffer.alloc(bytes.length));
+    assert.equal((await fetch(url)).status, 503);
+    await writeFile(font, bytes);
+    const response = await fetch(url);
+    assert.equal(response.status, 200);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+  });
+});
+
 test('local model delivery rejects missing or corrupt bytes and retains exact routes after recovery', async (t) => {
   const { checkout, script } = await fixtureCheckout(t, 'model-preview-restore-test-');
 

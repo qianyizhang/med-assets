@@ -9,13 +9,14 @@ import numpy as np
 from build_abdomen import ImagingGrid
 from build_breast import section_mask
 from build_gestational import read_tracks
-from check_geometry import campaign_helper, packed
+from check_geometry import packed
 from delivery import read_poses
 from geometry import VOXEL_MM
 from gestational_anatomy import Gestation
 from rebuild_heart import signed_distance
 from scipy.spatial import cKDTree
 from verify_pregnancy import plane_segments, rasterize
+from med_assets import mesh_topology
 
 NEIGHBORS = (
     "fetus",
@@ -175,7 +176,7 @@ def main():
     mature = anatomy["atlas_vertices"], anatomy["atlas_faces"]
     dense = anatomy["vertices"], anatomy["faces"]
     samples = surface_samples(template, faces)
-    topology = campaign_helper("wave-1").topology(vertices, faces)
+    topology = mesh_topology.topology(vertices, faces)
     clean_keys = (
         "openEdges",
         "nonmanifoldEdges",

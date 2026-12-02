@@ -21,6 +21,8 @@ A shallow inferior shoulder remains in the neutral-clay view. The source label s
 
 ## Reproduce the decisive checks
 
+Run this replay from the root of the [pinned historical checkout](../../historical-script-replay.md).
+
 Restore the exact Wave 1B delivery at the paths in [frozen.json](frozen.json). Use the case and environment in the [package recipe](../../../../../models/gallbladder_s1233/README.md#rebuild). Run from the repository root. The freeze command validates the sealed inputs and regenerates the reference arrays. Perform the package replay into two fresh directories and compare with `cmp`.
 
 ```sh

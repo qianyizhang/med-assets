@@ -11,8 +11,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT))
-from tools.glb import decode, encode
+sys.path.insert(0, str(ROOT / 'src'))
+from med_assets.glb import decode, encode
 from models.lymph_node.recipes.editorial_window_r03.gltf_source import accessor
 
 ORIGIN = ROOT / "sources/datasets/hra/lymph-node-v1.2/source.json"

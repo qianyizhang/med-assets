@@ -2,7 +2,7 @@
 
 A learner can answer an anatomy question by following a sequence of authored views. Each collection owns the question, the order of views and the action a learner should be able to complete.
 
-This table links the current collection briefs. Body Systems is established in the Gallery. Ultrasound Anatomy is active in the local candidate, with named views across the standalone sweeps and a retained fixed gallbladder exercise. The candidate has a Lessons index and linked Teaching and Development views within each body system. The same paired-page organization is the target for Ultrasound Anatomy.
+Body Systems and Ultrasound Anatomy are the [maintained teaching collections](../../guides/collection-maintenance.md). The 0.3.0 public release added 28 standalone sweeps and 32 worked exams. Use the local candidate for later refinements and the linked Teaching and Development views within each body system. The same paired-page organization is the target for Ultrasound Anatomy. [Gallery release history](../../../sites/anatomy-gallery/changelog.md#030--packed-gallery-and-ultrasound-playback--november-30-2026)
 
 | Collection | What the learner does |
 | --- | --- |
@@ -11,7 +11,7 @@ This table links the current collection briefs. Body Systems is established in t
 | [Regional locators](regional-locators.md) | Place a local structure in its region and interpret the corresponding close-up. |
 | [Pathway diagrams](pathway-diagrams.md) | Trace a named route through its structures using a bilingual figure. |
 | [Dental arch identification](dental-arch-identification.md) | Identify a crown, its FDI number, its arch and the patient's side. |
-| [Ultrasound Anatomy](ultrasound-anatomy.md) · Local candidate | Relate a probe position, anatomical section and ultrasound-style view. |
+| [Ultrasound Anatomy](ultrasound-anatomy.md) | Relate a probe position, anatomical section and ultrasound-style view. |
 
 The [route contract](../routes-and-api.md#page-links) lists the individual lesson addresses. The [local teaching checks](../../../reviews/teaching-assessments/use-case-checks.json) record the actions reviewed outside Body Systems.
 

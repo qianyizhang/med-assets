@@ -12,4 +12,4 @@ subprocess.run(['inkscape','--version'],check=True,capture_output=True);O.mkdir(
 
 subprocess.run(['inkscape',str(O/'annotated-context-editable.svg'),'--export-text-to-path','--export-plain-svg','--export-type=svg','--export-filename='+str(O/'annotated-context.svg')],check=True,capture_output=True)
 subprocess.run(['inkscape',str(O/'annotated-context.svg'),'--export-type=png','--export-filename='+str(O/'annotated-context.png')],check=True,capture_output=True)
-im=Image.open(O/'annotated-context.png').convert('RGBA');im.save(O/'annotated-context.png');expected=Image.open(P/'reviews/spinal_cord/2026-10-26-authored-relationships-r03/annotated-context.png').convert('RGBA');assert im.size==expected.size and im.tobytes()==expected.tobytes(),'Annotation pixel mismatch'
+im=Image.open(O/'annotated-context.png').convert('RGBA');im.save(O/'annotated-context.png');expected=Image.open(P/'reviews/spinal_cord/2026-10-26-authored-relationships-r03/display/annotated-context.webp').convert('RGBA');assert im.size==expected.size and im.tobytes()==expected.tobytes(),'Annotation pixel mismatch'

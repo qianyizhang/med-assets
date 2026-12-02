@@ -19,7 +19,8 @@ from .overlay import (
     selected_pages,
     verify_tree,
 )
-from .schema import ACCURACY_FILES, bundle_bytes, load_visit, slug
+from .compact import load_visit
+from .schema import ACCURACY_FILES, bundle_bytes, slug
 
 
 def evidence(bundle, visit, name, *, batch_bundle=None):

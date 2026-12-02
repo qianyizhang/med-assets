@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(ROOT / "lib"), str(ROOT)]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from med_assets.surface_fairing import blend, export_trial, fair, load_mesh
 
 THYROID_SOURCE = {

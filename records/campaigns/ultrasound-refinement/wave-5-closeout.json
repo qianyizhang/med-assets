@@ -5,6 +5,19 @@
   "baselineWorkedCatalogSha256": "548c4eb9d4a735b5dd6710d41bbaf40d7f8b3c1803ce44ce537169ab883913dd",
   "baselineWorkedMetadataSha256": "d9603aefca2cfca8e3a44f7769c94251c85ae6df8f09c77a42a8530062ad02e8",
   "baselineWorkedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "compactedPredecessorVisitSha256": {
+    "abdomen-biliary-stone": "40a6d6ac91261b9688781969c398980410bd42b5b0ac4c4309d6dc3070d656c1",
+    "abdomen-limited-pancreas": "d8adaa2a0965dfd3b49df2d1afed513acad4c4d20068fcae432ef692db68e77d",
+    "abdomen-renal-obstruction": "1642fcee4d7544afae6af9b5b54f5ca8fd4b82d772db299c02e5e66eb93e99bf",
+    "abdomen-survey": "7363a3a473b44be3a6c4d0e5d347ace1da96b209bd711bea3b365e24068521c0",
+    "breast-axillary-node": "e4618c6e7729960233532e625cf12da884d07a8ef4afb73788fcd5fe6fdfb493",
+    "breast-limited": "56be7dbcfd735fabfa4c6c46496e8dd006542993d3b56ab8f2cc578444e4095a",
+    "breast-retroareolar-cyst": "a2f251040279aa89b49c686754b8ab2f810218cf655ccf8cd22a0404be3f3594",
+    "breast-supplemental-screening": "e4d3789a3e42087a4b372f0c95a417901a44fc612defebf25466dee0fb221c15",
+    "thyroid-limited": "6cf926a46297421f18e9e0cc9d69df435808085386996fbe57dd9eed485edd98",
+    "thyroid-nodule": "8bde01a983eb151c5219cb7e2a304e20a3ccf7ad06cb517e5f56a1f86378d80c",
+    "thyroid-normal": "e553890cb43c3ec0523937b3743becc20e58e18726bcc67481fc82a77947c339"
+  },
   "decision": "wave-5-combined-lead-authorization-2026-12-02",
   "expected": {
     "cardiacViews": 17,
@@ -382,7 +395,7 @@
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/acquisition.js",
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/visit.json",
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/wave5e-normal-physics.js",
-    "lib/med_assets/ultrasound_worked_catalog.py"
+    "src/med_assets/ultrasound/catalog.py"
   ],
   "routeNamespace": "wave5e-",
   "schemaVersion": 2,

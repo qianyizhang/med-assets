@@ -88,7 +88,7 @@ def main():
     parser.add_argument("--mesh-dir", type=Path, default=HERE / "exports/r01")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     recipe = runpy.run_path(str(HERE / "rebuild.py"))
-    rendering = runpy.run_path(str(HERE.parents[1] / "lib/med_assets/rendering.py"))
+    rendering = runpy.run_path(str(HERE.parents[1] / "src/med_assets/rendering.py"))
     source_path = recipe["SOURCE"]
     if recipe["sha"](source_path) != recipe["SOURCE_SHA"]:
         raise ValueError("The governed s1233 donor differs from its pin")

@@ -7,7 +7,7 @@ import re
 import shutil
 from urllib.parse import urlsplit
 
-from med_assets.ultrasound_publication import gallery_reference
+from med_assets.ultrasound import gallery_reference
 
 from asset_qualification import write_asset_inventory
 from exam_tours import evidence_index, evidence_url, tour_path, write_exam_tours

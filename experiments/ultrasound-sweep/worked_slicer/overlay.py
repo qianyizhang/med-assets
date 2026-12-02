@@ -19,7 +19,8 @@ from ultrasound_worked import inputs as worked_inputs
 
 from assetkit.registry import AssetRegistry
 
-from .schema import bundle_bytes, load_visit, mesh_bytes, visit_data
+from .compact import load_visit
+from .schema import bundle_bytes, mesh_bytes, visit_data
 
 PACKAGE = Path(__file__).resolve().parent
 STUDY = PACKAGE.parent

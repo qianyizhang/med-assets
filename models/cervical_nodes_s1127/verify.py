@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 
@@ -13,6 +12,8 @@ from build_study import volume
 from delivery import decode_mesh
 from rebuild import OWNER, REPO, read_placement
 from scipy.spatial import cKDTree
+from med_assets import mesh_topology
+from med_assets.ultrasound import mesh_measurement
 
 SECTION_LIMIT_MM = 0.5
 SILHOUETTE_LIMIT_PX = 1.0
@@ -24,16 +25,6 @@ NECK_MESH_ASSETS = {
     "anatomy:s1127:carotid-right",
     "anatomy:s1127:internal-jugular-right",
 }
-
-
-def methods(wave):
-    path = REPO / f"records/campaigns/ultrasound-refinement/{wave}/measure.py"
-    spec = importlib.util.spec_from_file_location(f"measure_{wave}", path)
-    if spec is None or spec.loader is None:
-        raise ImportError(path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def mesh(path, scale, digest=None):
@@ -61,7 +52,7 @@ def samples(surface):
     return np.vstack((vertices, triangles.mean(axis=1), edge_midpoints))
 
 
-def compare_ports(first, second, geometry, turn, config):
+def compare_ports(first, second, config):
     scale = config["millimetresPerUnit"]
     receipts, exports, references = {}, {}, {}
     for side in config["sides"]:
@@ -76,7 +67,7 @@ def compare_ports(first, second, geometry, turn, config):
             if pin != repeat or pin != package or pin["triangles"] != target or target > 2000:
                 raise ValueError(f"Exact export/economy gate failed: {name}")
             points, faces = export
-            topology = geometry.topology(points, faces)
+            topology = mesh_topology.topology(points, faces)
             decoded = trimesh.Trimesh(points, faces, process=False)
             closed = (
                 topology["components"] == 1
@@ -96,7 +87,7 @@ def compare_ports(first, second, geometry, turn, config):
             )
             if not closed:
                 raise ValueError(f"Expected one closed outward shell: {name}: {topology}")
-            outline = turn.silhouette(dense[0][dense[1]], points[faces], TEACHING_ZOOM_PX_PER_MM)
+            outline = mesh_measurement.silhouette(dense[0][dense[1]], points[faces], TEACHING_ZOOM_PX_PER_MM)
             if outline["maximumDeparturePx"] > SILHOUETTE_LIMIT_PX:
                 raise ValueError(f"Teaching-zoom silhouette drift: {name}: {outline}")
             voxel_z = points[:, 2] / scale
@@ -129,7 +120,7 @@ def compare_ports(first, second, geometry, turn, config):
     return receipts, exports, references
 
 
-def surface_contacts(a, b, geometry):
+def surface_contacts(a, b):
     """Separate crossing counts from pre-existing within-surface intersections."""
     av, af = a
     bv, bf = b
@@ -140,23 +131,23 @@ def surface_contacts(a, b, geometry):
     relevant_faces = bf[relevant]
     if not len(relevant_faces):
         return 0
-    crossings = geometry.self_intersections(
+    crossings = mesh_topology.self_intersections(
         np.vstack((av, bv)), np.vstack((af, relevant_faces + len(av)))
     )
     return (
         crossings
-        - geometry.self_intersections(av, af)
-        - geometry.self_intersections(bv, relevant_faces)
+        - mesh_topology.self_intersections(av, af)
+        - mesh_topology.self_intersections(bv, relevant_faces)
     )
 
 
-def nesting(meshes, geometry):
+def nesting(meshes):
     result = {}
     for side in ("left", "right"):
         cortex = meshes[f"{side}-cortex"]
         hilum = meshes[f"{side}-fatty-hilum"]
         signed = closest_signed(samples(hilum), cortex)
-        contacts = surface_contacts(hilum, cortex, geometry)
+        contacts = surface_contacts(hilum, cortex)
         if signed.max() >= 0 or contacts:
             raise ValueError(f"{side} fatty hilum breaches close cortex envelope")
         result[side] = {
@@ -166,7 +157,7 @@ def nesting(meshes, geometry):
     return result
 
 
-def clearance(export, config, geometry, case, frozen, left_ijv, left_digest):
+def clearance(export, config, case, frozen, left_ijv, left_digest):
     scale = config["millimetresPerUnit"]
     grid = frozen["coordinateSystem"]
     context = {}
@@ -199,7 +190,7 @@ def clearance(export, config, geometry, case, frozen, left_ijv, left_digest):
         by_shape = results["nodes"][side] = {}
         for aid, specimen in context.items():
             distances = closest_signed(surface_samples, specimen)
-            crossings = surface_contacts(node, specimen, geometry)
+            crossings = surface_contacts(node, specimen)
             if crossings or distances.min() <= 0:
                 raise ValueError(f"{side} node intersects {aid}")
             by_shape[aid] = {
@@ -230,15 +221,15 @@ def plane_segments(surface, origin, normal):
     return trimesh.intersections.mesh_plane(decoded, normal, origin)
 
 
-def check_closed_section(segments, geometry):
+def check_closed_section(segments):
     points, inverse = np.unique(segments.reshape(-1, 3).round(7), axis=0, return_inverse=True)
     edges = inverse.reshape(-1, 2)
     degrees = np.bincount(inverse, minlength=len(points))
-    if not np.all(degrees == 2) or geometry.connectivity(edges)[0] != 1:
+    if not np.all(degrees == 2) or mesh_topology.connectivity(edges)[0] != 1:
         raise ValueError("Expected one closed section loop")
 
 
-def sections(config, exports, reference, geometry):
+def sections(config, exports, reference):
     result = {}
     for name, frame in config["chapters"].items():
         origin = np.asarray(frame["contact"]) * config["millimetresPerUnit"]
@@ -266,10 +257,10 @@ def sections(config, exports, reference, geometry):
             for section in (measured, measured_reference):
                 if not len(section) or (section < lower).any() or (section > upper).any():
                     raise ValueError(f"{name}: frame misses or clips the {part} teaching section")
-            check_closed_section(actual, geometry)
-            check_closed_section(expected, geometry)
+            check_closed_section(actual)
+            check_closed_section(expected)
             comparisons = {
-                direction: geometry.compare(a, b)
+                direction: mesh_measurement.compare(a, b)
                 for direction, a, b in (
                     ("denseToExport", expected, actual),
                     ("exportToDense", actual, expected),
@@ -315,21 +306,19 @@ def main():
     args = parser.parse_args()
     config = read_placement()
     frozen = json.loads(args.frozen.read_text())
-    geometry, turn = methods("wave-1"), methods("wave-1b")
-    ports, exports, references = compare_ports(args.first, args.second, geometry, turn, config)
+    ports, exports, references = compare_ports(args.first, args.second, config)
     report = {
         "testedBase": frozen["base"],
         "allFourPackagedPortsMatchTwoCleanReplays": True,
         "ports": ports,
         "totalBytes": sum(p["bytes"] for p in ports.values()),
         "totalTriangles": sum(p["triangles"] for p in ports.values()),
-        "sections": sections(config, exports, references, geometry),
-        "nesting": nesting(exports, geometry),
-        "denseReferenceNesting": nesting(references, geometry),
+        "sections": sections(config, exports, references),
+        "nesting": nesting(exports),
+        "denseReferenceNesting": nesting(references),
         "clearance": clearance(
             exports,
             config,
-            geometry,
             args.case,
             frozen,
             args.left_ijv,

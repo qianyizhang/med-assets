@@ -7,6 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from med_assets.derivatives import verified_review_source
 
 OWNER = Path(__file__).resolve().parent
 BATCHES = Path("reviews/teaching-assessments")
@@ -190,7 +191,9 @@ def tooth(out):
     record = {r["file"]: r for r in json.loads((DENTAL.parent / "media-sanitization.json").read_text())}
     def dental(name):
         row = record[name]
-        return load(DENTAL / name, {"sha256": row["public_sha256"], "bytes": row["public_bytes"]})
+        claim = {"path": (DENTAL / name).as_posix(), "sha256": row["public_sha256"],
+                 "bytes": row["public_bytes"]}
+        return load(verified_review_source(Path.cwd(), claim))
     plate = Plate(1220, 865, "Why this extracted space closes early",
                   "Compare the tooth surface, computed space and three source scan slices near one end.")
     crop = (0, 305, 900, 575)

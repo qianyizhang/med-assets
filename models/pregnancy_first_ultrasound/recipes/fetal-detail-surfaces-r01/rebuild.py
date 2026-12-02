@@ -1,7 +1,6 @@
 """Replay the four frozen authored 12-week fetal detail surfaces."""
 import argparse
 from hashlib import sha256
-import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -12,6 +11,7 @@ import numpy as np
 from delivery import decode_mesh
 import pregnancy_anatomy
 from prepare_scenes import mesh_bytes
+from med_assets import mesh_topology
 
 D = Path(__file__).resolve().parent
 TREE = D.parents[3]
@@ -23,14 +23,6 @@ def claim(data):
 
 def packed(data):
     return claim(data) | {'triangles': unpack_from('<2I', data)[1]}
-
-
-def metrics(wave):
-    path = TREE / f'records/campaigns/ultrasound-refinement/{wave}/measure.py'
-    spec = importlib.util.spec_from_file_location('frozen_measurement', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def main():
@@ -49,7 +41,6 @@ def main():
     args.output.mkdir(parents=True)
     scale = doc['frame']['sceneMillimetresPerUnit']
     assert pregnancy_anatomy.VOXEL_MM == scale
-    kernel = metrics('wave-1')
     report = {}
     for slot, spec in doc['roles'].items():
         body = mesh_bytes(*pregnancy_anatomy.mesh_for(slot))
@@ -60,7 +51,7 @@ def main():
         vertices, faces = decode_mesh(source, slot)
         vertices = vertices.astype(float) * scale
         edges = faces[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)
-        n, labels = kernel.connectivity(edges)
+        n, labels = mesh_topology.connectivity(edges)
         assert n == spec['expectedComponents'], slot
         np.savez(args.output / f'{slot}-input.npz', vertices=vertices, faces=faces, labels=labels)
         report[slot] = {'stock': packed(body), 'reducerInput': packed(source)}

@@ -67,8 +67,7 @@ captures with Python 3.11+, Pillow and Noto Sans CJK Regular.
 python3 models/joints/recipes/rotator-cuff/compose.py \
   --run reviews/joints/2026-10-30-rotator-cuff-r01 --out /tmp/cuff-presentation
 python3 models/joints/recipes/rotator-cuff/verify.py
-python3 tests/test_rotator_cuff.py
-python3 tools/verify.py offline
+uv run python tools/verify.py offline
 ```
 
 `compose.py --version 1` reconstructs the first V1 caption. The retained captures

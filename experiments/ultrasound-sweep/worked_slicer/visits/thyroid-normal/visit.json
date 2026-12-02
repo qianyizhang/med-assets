@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "owner": "organs",
   "familyTitle": "Thyroid",
   "standaloneSweep": "thyroid-right",
@@ -22,9 +22,7 @@
         "image": "images/thyroid-axial.svg",
         "caption": "Measure the transverse and AP dimensions of both lobes and the AP thickness of the isthmus at the saved CT section.",
         "measurement": "Right W 19.9 mm · Right AP 20.1 mm · Left W 20.2 mm · Left AP 20.4 mm · Isthmus AP 8.6 mm",
-        "referenceIds": [
-          "thyroid-isthmus"
-        ],
+        "referenceIds": ["thyroid-isthmus"],
         "plateImage": "thyroid-pilot/thyroid-axial/section-00.webp"
       },
       {
@@ -32,9 +30,7 @@
         "image": "images/thyroid-right-long.svg",
         "caption": "Find both poles in this single reauthored longitudinal CT acquisition. The saved caliper spans the right lobe.",
         "measurement": "Right length 40.0 mm",
-        "referenceIds": [
-          "thyroid-right-48"
-        ],
+        "referenceIds": ["thyroid-right-48"],
         "plateImage": "thyroid-pilot/thyroid-right-long/section-00.webp"
       },
       {
@@ -42,9 +38,7 @@
         "image": "images/thyroid-left-long.svg",
         "caption": "Follow the left lobe into the longitudinal view. The saved caliper spans both poles.",
         "measurement": "Left length 33.0 mm",
-        "referenceIds": [
-          "thyroid-left-48"
-        ],
+        "referenceIds": ["thyroid-left-48"],
         "plateImage": "thyroid-pilot/thyroid-left-long/section-48.webp"
       },
       {
@@ -69,268 +63,33 @@
     ],
     "workedSlicer": {
       "coordinates": {
-        "shape": [
-          275,
-          275,
-          409
-        ],
+        "shape": [275, 275, 409],
         "meshUnits": "s1127 native voxel indices",
         "voxelMm": 1.5,
         "rasMmFromVoxel": [
-          [
-            1.5,
-            0.0,
-            0.0,
-            -191.59765625
-          ],
-          [
-            0.0,
-            1.5,
-            0.0,
-            -35.09765625
-          ],
-          [
-            0.0,
-            0.0,
-            1.5,
-            -311.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
+          [1.5, 0.0, 0.0, -191.59765625],
+          [0.0, 1.5, 0.0, -35.09765625],
+          [0.0, 0.0, 1.5, -311.0],
+          [0.0, 0.0, 0.0, 1.0]
         ],
         "rightIsIncreasingVoxelX": true
       },
       "parts": [
-        {
-          "id": "thyroid",
-          "label": "Thyroid gland",
-          "color": "#d9a26b",
-          "opacity": 0.64,
-          "tissue": "thyroid",
-          "tint": [
-            217,
-            162,
-            107
-          ],
-          "displayOnly": false,
-          "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-          "file": "thyroid.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:thyroid",
-            "revision": "r04",
-            "export": "thyroid",
-            "record": "models/thyroid_s1127/asset.record.json"
-          },
-          "bytes": 106232
-        },
-        {
-          "id": "trachea",
-          "label": "Trachea",
-          "color": "#83b8bd",
-          "opacity": 0.62,
-          "tissue": "airway",
-          "tint": [
-            131,
-            184,
-            189
-          ],
-          "displayOnly": false,
-          "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
-          "file": "trachea.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:trachea",
-            "revision": "r01",
-            "export": "thyroid",
-            "record": "models/trachea_s1127/asset.record.json"
-          },
-          "bytes": 52232
-        },
-        {
-          "id": "carotid-left",
-          "label": "Left common carotid artery",
-          "color": "#b16aca",
-          "opacity": 0.76,
-          "tissue": "lumen",
-          "tint": [
-            177,
-            106,
-            202
-          ],
-          "displayOnly": false,
-          "sha256": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
-          "file": "carotid-left.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:carotid-left",
-            "revision": "r01",
-            "export": "carotid",
-            "record": "models/carotid_left_s1127/asset.record.json"
-          },
-          "bytes": 34232
-        },
-        {
-          "id": "carotid-right",
-          "label": "Right common carotid artery",
-          "color": "#e26071",
-          "opacity": 0.76,
-          "tissue": "lumen",
-          "tint": [
-            226,
-            96,
-            113
-          ],
-          "displayOnly": false,
-          "sha256": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
-          "file": "carotid-right.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:carotid-right",
-            "revision": "r01",
-            "export": "carotid",
-            "record": "models/carotid_right_s1127/asset.record.json"
-          },
-          "bytes": 34232
-        },
-        {
-          "id": "internal-jugular-right",
-          "label": "Right internal jugular vein",
-          "color": "#78a6c1",
-          "opacity": 0.65,
-          "tissue": "lumen",
-          "tint": null,
-          "displayOnly": false,
-          "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
-          "file": "internal-jugular-right.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:internal-jugular-right",
-            "revision": "r01",
-            "export": "internal-jugular-vein-right",
-            "record": "models/internal_jugular_right_s1127/asset.record.json"
-          },
-          "bytes": 53384
-        },
-        {
-          "id": "internal-jugular-left",
-          "label": "Left internal jugular vein",
-          "color": "#7099bd",
-          "opacity": 0.65,
-          "tissue": "lumen",
-          "tint": null,
-          "displayOnly": false,
-          "sha256": "eb9ecadbdec1d95ccffc5bc2d624211318245adee2dde3a6f0323613f1e13d30",
-          "file": "internal-jugular-left.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:internal-jugular-left",
-            "revision": "r01",
-            "export": "internal-jugular-vein-left",
-            "record": "models/internal_jugular_left_s1127/asset.record.json"
-          },
-          "bytes": 30488
-        },
-        {
-          "id": "right-cortex",
-          "label": "Right level III node cortex",
-          "color": "#94b69a",
-          "opacity": 0.5,
-          "tissue": "cortex",
-          "tint": null,
-          "displayOnly": false,
-          "sha256": "dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c",
-          "file": "right-cortex.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:cervical-nodes",
-            "revision": "r01",
-            "export": "right-cortex",
-            "record": "models/cervical_nodes_s1127/asset.record.json"
-          },
-          "bytes": 28832
-        },
-        {
-          "id": "right-fatty-hilum",
-          "label": "Right fatty hilum",
-          "color": "#efd099",
-          "opacity": 0.93,
-          "tissue": "hilum",
-          "tint": null,
-          "displayOnly": false,
-          "sha256": "16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464",
-          "file": "right-fatty-hilum.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:cervical-nodes",
-            "revision": "r01",
-            "export": "right-fatty-hilum",
-            "record": "models/cervical_nodes_s1127/asset.record.json"
-          },
-          "bytes": 13532
-        },
-        {
-          "id": "left-cortex",
-          "label": "Left level III node cortex",
-          "color": "#94b69a",
-          "opacity": 0.5,
-          "tissue": "cortex",
-          "tint": null,
-          "displayOnly": false,
-          "sha256": "ec412b02dfbf4d888762b29b88e4976e1beef14c39eb5e2e662a27ebba8c7360",
-          "file": "left-cortex.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:cervical-nodes",
-            "revision": "r01",
-            "export": "left-cortex",
-            "record": "models/cervical_nodes_s1127/asset.record.json"
-          },
-          "bytes": 28832
-        },
-        {
-          "id": "left-fatty-hilum",
-          "label": "Left fatty hilum",
-          "color": "#efd099",
-          "opacity": 0.93,
-          "tissue": "hilum",
-          "tint": null,
-          "displayOnly": false,
-          "sha256": "4435d527b43938ce51325fd149724800d8e6e9be94b2a1e062a832d656bc22ff",
-          "file": "left-fatty-hilum.mesh",
-          "ref": {
-            "asset": "anatomy:s1127:cervical-nodes",
-            "revision": "r01",
-            "export": "left-fatty-hilum",
-            "record": "models/cervical_nodes_s1127/asset.record.json"
-          },
-          "bytes": 13532
-        },
-        {
-          "id": "torso",
-          "label": "Fitted neck exterior",
-          "color": "#dbad93",
-          "opacity": 0.32,
-          "tissue": null,
-          "tint": null,
-          "displayOnly": true,
-          "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-          "file": "torso.mesh",
-          "ref": {
-            "asset": "anatomy:bp3d:skin",
-            "revision": "s1127-thyroid-bilateral-fit-r01",
-            "export": "torso",
-            "record": "models/skin/asset.record.json"
-          },
-          "bytes": 2082536
-        }
+        {"id": "thyroid", "label": "Thyroid gland", "color": "#d9a26b", "opacity": 0.64, "tissue": "thyroid", "tint": [217, 162, 107], "displayOnly": false, "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5", "file": "thyroid.mesh", "ref": {"asset": "anatomy:s1127:thyroid", "revision": "r04", "export": "thyroid", "record": "models/thyroid_s1127/asset.record.json"}, "bytes": 106232},
+        {"id": "trachea", "label": "Trachea", "color": "#83b8bd", "opacity": 0.62, "tissue": "airway", "tint": [131, 184, 189], "displayOnly": false, "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41", "file": "trachea.mesh", "ref": {"asset": "anatomy:s1127:trachea", "revision": "r01", "export": "thyroid", "record": "models/trachea_s1127/asset.record.json"}, "bytes": 52232},
+        {"id": "carotid-left", "label": "Left common carotid artery", "color": "#b16aca", "opacity": 0.76, "tissue": "lumen", "tint": [177, 106, 202], "displayOnly": false, "sha256": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4", "file": "carotid-left.mesh", "ref": {"asset": "anatomy:s1127:carotid-left", "revision": "r01", "export": "carotid", "record": "models/carotid_left_s1127/asset.record.json"}, "bytes": 34232},
+        {"id": "carotid-right", "label": "Right common carotid artery", "color": "#e26071", "opacity": 0.76, "tissue": "lumen", "tint": [226, 96, 113], "displayOnly": false, "sha256": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98", "file": "carotid-right.mesh", "ref": {"asset": "anatomy:s1127:carotid-right", "revision": "r01", "export": "carotid", "record": "models/carotid_right_s1127/asset.record.json"}, "bytes": 34232},
+        {"id": "internal-jugular-right", "label": "Right internal jugular vein", "color": "#78a6c1", "opacity": 0.65, "tissue": "lumen", "tint": null, "displayOnly": false, "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d", "file": "internal-jugular-right.mesh", "ref": {"asset": "anatomy:s1127:internal-jugular-right", "revision": "r01", "export": "internal-jugular-vein-right", "record": "models/internal_jugular_right_s1127/asset.record.json"}, "bytes": 53384},
+        {"id": "internal-jugular-left", "label": "Left internal jugular vein", "color": "#7099bd", "opacity": 0.65, "tissue": "lumen", "tint": null, "displayOnly": false, "sha256": "eb9ecadbdec1d95ccffc5bc2d624211318245adee2dde3a6f0323613f1e13d30", "file": "internal-jugular-left.mesh", "ref": {"asset": "anatomy:s1127:internal-jugular-left", "revision": "r01", "export": "internal-jugular-vein-left", "record": "models/internal_jugular_left_s1127/asset.record.json"}, "bytes": 30488},
+        {"id": "right-cortex", "label": "Right level III node cortex", "color": "#94b69a", "opacity": 0.5, "tissue": "cortex", "tint": null, "displayOnly": false, "sha256": "dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c", "file": "right-cortex.mesh", "ref": {"asset": "anatomy:s1127:cervical-nodes", "revision": "r01", "export": "right-cortex", "record": "models/cervical_nodes_s1127/asset.record.json"}, "bytes": 28832},
+        {"id": "right-fatty-hilum", "label": "Right fatty hilum", "color": "#efd099", "opacity": 0.93, "tissue": "hilum", "tint": null, "displayOnly": false, "sha256": "16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464", "file": "right-fatty-hilum.mesh", "ref": {"asset": "anatomy:s1127:cervical-nodes", "revision": "r01", "export": "right-fatty-hilum", "record": "models/cervical_nodes_s1127/asset.record.json"}, "bytes": 13532},
+        {"id": "left-cortex", "label": "Left level III node cortex", "color": "#94b69a", "opacity": 0.5, "tissue": "cortex", "tint": null, "displayOnly": false, "sha256": "ec412b02dfbf4d888762b29b88e4976e1beef14c39eb5e2e662a27ebba8c7360", "file": "left-cortex.mesh", "ref": {"asset": "anatomy:s1127:cervical-nodes", "revision": "r01", "export": "left-cortex", "record": "models/cervical_nodes_s1127/asset.record.json"}, "bytes": 28832},
+        {"id": "left-fatty-hilum", "label": "Left fatty hilum", "color": "#efd099", "opacity": 0.93, "tissue": "hilum", "tint": null, "displayOnly": false, "sha256": "4435d527b43938ce51325fd149724800d8e6e9be94b2a1e062a832d656bc22ff", "file": "left-fatty-hilum.mesh", "ref": {"asset": "anatomy:s1127:cervical-nodes", "revision": "r01", "export": "left-fatty-hilum", "record": "models/cervical_nodes_s1127/asset.record.json"}, "bytes": 13532},
+        {"id": "torso", "label": "Fitted neck exterior", "color": "#dbad93", "opacity": 0.32, "tissue": null, "tint": null, "displayOnly": true, "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9", "file": "torso.mesh", "ref": {"asset": "anatomy:bp3d:skin", "revision": "s1127-thyroid-bilateral-fit-r01", "export": "torso", "record": "models/skin/asset.record.json"}, "bytes": 2082536}
       ],
       "material": {
-        "origin": [
-          80,
-          102,
-          360
-        ],
-        "shape": [
-          101,
-          74,
-          49
-        ],
+        "origin": [80, 102, 360],
+        "shape": [101, 74, 49],
         "offsetHu": -1024,
         "stepHu": 8,
         "sourceSha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
@@ -353,10 +112,7 @@
               "part": "thyroid",
               "axis": "width",
               "atMm": 46.79999999999982,
-              "sourceX": [
-                131.5,
-                null
-              ],
+              "sourceX": [131.5, null],
               "label": "Right W"
             },
             {
@@ -364,10 +120,7 @@
               "part": "thyroid",
               "axis": "depth",
               "atMm": -7.4000000000024215,
-              "sourceX": [
-                131.5,
-                null
-              ],
+              "sourceX": [131.5, null],
               "label": "Right AP"
             },
             {
@@ -375,10 +128,7 @@
               "part": "thyroid",
               "axis": "width",
               "atMm": 46.69999999999982,
-              "sourceX": [
-                null,
-                131.5
-              ],
+              "sourceX": [null, 131.5],
               "label": "Left W"
             },
             {
@@ -386,10 +136,7 @@
               "part": "thyroid",
               "axis": "depth",
               "atMm": 18.199999999996123,
-              "sourceX": [
-                null,
-                131.5
-              ],
+              "sourceX": [null, 131.5],
               "label": "Left AP"
             },
             {
@@ -397,29 +144,14 @@
               "part": "thyroid",
               "axis": "depth",
               "atMm": 6.799999999996771,
-              "sourceX": [
-                130.25,
-                132.75
-              ],
+              "sourceX": [130.25, 132.75],
               "label": "Isthmus AP"
             }
           ],
           "pose": {
-            "contact": [
-              137.18704496063523,
-              164.33806200794055,
-              390.08451550198515
-            ],
-            "width": [
-              -0.9970017734448731,
-              0.07506836882408456,
-              0.018767092206021144
-            ],
-            "beam": [
-              -0.07737870345113111,
-              -0.9672337931391388,
-              -0.24180844828478468
-            ],
+            "contact": [137.18704496063523, 164.33806200794055, 390.08451550198515],
+            "width": [-0.9970017734448731, 0.07506836882408456, 0.018767092206021144],
+            "beam": [-0.07737870345113111, -0.9672337931391388, -0.24180844828478468],
             "degrees": 0.0,
             "fieldWidthMm": 52,
             "fieldDepthMm": 78
@@ -449,376 +181,23 @@
               }
             ],
             "frames": [
-              {
-                "source": "thyroid-right",
-                "frame": 12,
-                "pose": {
-                  "contact": [
-                    129.51649233013092,
-                    165.76672514794296,
-                    387.2567939885225
-                  ],
-                  "width": [
-                    -0.9876839420792278,
-                    -0.15525018843915744,
-                    -0.01943732359258249
-                  ],
-                  "beam": [
-                    0.15646223365028591,
-                    -0.9800327820249665,
-                    -0.12270010430952569
-                  ],
-                  "degrees": 15.1,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-12.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-12.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 11,
-                "pose": {
-                  "contact": [
-                    130.19756320175244,
-                    165.6564189594144,
-                    387.5140927387221
-                  ],
-                  "width": [
-                    -0.990550368805823,
-                    -0.1360491040612431,
-                    -0.017338054757698652
-                  ],
-                  "beam": [
-                    0.13714518508150575,
-                    -0.9815779870222491,
-                    -0.1330257629269946
-                  ],
-                  "degrees": 13.8,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-11.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-11.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 10,
-                "pose": {
-                  "contact": [
-                    130.87048567104324,
-                    165.53325230938896,
-                    387.7648500876072
-                  ],
-                  "width": [
-                    -0.9930394339651691,
-                    -0.1168185140113375,
-                    -0.01503719968341842
-                  ],
-                  "beam": [
-                    0.11776598972765885,
-                    -0.9826483226246858,
-                    -0.14329496050578994
-                  ],
-                  "degrees": 12.6,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-10.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-10.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 9,
-                "pose": {
-                  "contact": [
-                    131.53333576513938,
-                    165.41578317906433,
-                    388.0119205228653
-                  ],
-                  "width": [
-                    -0.9951499370422318,
-                    -0.09756769350363134,
-                    -0.012535868108110824
-                  ],
-                  "beam": [
-                    0.09833399447759705,
-                    -0.9832432725926846,
-                    -0.15350274405139397
-                  ],
-                  "degrees": 11.3,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-09.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-09.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 8,
-                "pose": {
-                  "contact": [
-                    132.18823485474357,
-                    165.29023879672172,
-                    388.2535329682942
-                  ],
-                  "width": [
-                    -0.9968808601083847,
-                    -0.07830592750978133,
-                    -0.009835266463094974
-                  ],
-                  "beam": [
-                    0.07885857168638735,
-                    -0.983362549972575,
-                    -0.1636441901902354
-                  ],
-                  "degrees": 10.1,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-08.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-08.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 7,
-                "pose": {
-                  "contact": [
-                    132.83556954166565,
-                    165.15319592501834,
-                    388.4891693882676
-                  ],
-                  "width": [
-                    -0.9982313683123764,
-                    -0.05904250628062321,
-                    -0.00693669729075971
-                  ],
-                  "beam": [
-                    0.059349114654878715,
-                    -0.9830060972350125,
-                    -0.17371440754431236
-                  ],
-                  "degrees": 8.8,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-07.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-07.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 6,
-                "pose": {
-                  "contact": [
-                    133.4744821759616,
-                    165.0248268228111,
-                    388.7225757001395
-                  ],
-                  "width": [
-                    -0.9992008102829889,
-                    -0.0397867208653387,
-                    -0.003841558616326811
-                  ],
-                  "beam": [
-                    0.03981503309916635,
-                    -0.9821740863027244,
-                    -0.1837085390903785
-                  ],
-                  "degrees": 7.6,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-06.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-06.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 5,
-                "pose": {
-                  "contact": [
-                    134.10619200099458,
-                    164.90163298136534,
-                    388.95365264367945
-                  ],
-                  "width": [
-                    -0.9997887184432056,
-                    -0.02054785863023694,
-                    -0.0005513432735616813
-                  ],
-                  "beam": [
-                    0.02026574861213818,
-                    -0.9808669184675893,
-                    -0.19362176450256277
-                  ],
-                  "degrees": 6.3,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-05.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-05.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 4,
-                "pose": {
-                  "contact": [
-                    134.7316339668077,
-                    164.7754164448055,
-                    389.1811757431514
-                  ],
-                  "width": [
-                    -0.9999948092357306,
-                    -0.001335198779312902,
-                    0.0029323618152437255
-                  ],
-                  "beam": [
-                    0.000710690119293761,
-                    -0.9790852241970872,
-                    -0.20344930247728688
-                  ],
-                  "degrees": 5.0,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-04.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-04.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 3,
-                "pose": {
-                  "contact": [
-                    135.3514839683086,
-                    164.658901691145,
-                    389.4081419221083
-                  ],
-                  "width": [
-                    -0.9998189832597527,
-                    0.017841992121257984,
-                    0.006607876404668334
-                  ],
-                  "beam": [
-                    -0.01884071066897415,
-                    -0.9768298628302158,
-                    -0.21318641303936278
-                  ],
-                  "degrees": 3.8,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-03.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-03.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 2,
-                "pose": {
-                  "contact": [
-                    135.96689026370777,
-                    164.55101891043597,
-                    389.6349240706948
-                  ],
-                  "width": [
-                    -0.9992613253188897,
-                    0.0369744646125295,
-                    0.010473427736570597
-                  ],
-                  "beam": [
-                    -0.03837902380644091,
-                    -0.9741019221630187,
-                    -0.22282839982815741
-                  ],
-                  "degrees": 2.5,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-02.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-02.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 1,
-                "pose": {
-                  "contact": [
-                    136.57867374598538,
-                    164.4466103874916,
-                    389.86087435921104
-                  ],
-                  "width": [
-                    -0.998322104380283,
-                    0.05605299080394324,
-                    0.01452715139511744
-                  ],
-                  "beam": [
-                    -0.057894825659260435,
-                    -0.9709027179239216,
-                    -0.23237061236272089
-                  ],
-                  "degrees": 1.3,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-right/media/scan-01.webp",
-                "overlay": "../../../sweeps/thyroid-right/media/section-01.webp"
-              },
-              {
-                "source": "thyroid-right",
-                "frame": 0,
-                "pose": {
-                  "contact": [
-                    137.18704496063523,
-                    164.33806200794055,
-                    390.08451550198515
-                  ],
-                  "width": [
-                    -0.9970017734448731,
-                    0.07506836882408456,
-                    0.018767092206021144
-                  ],
-                  "beam": [
-                    -0.07737870345113111,
-                    -0.9672337931391388,
-                    -0.24180844828478468
-                  ],
-                  "degrees": 0.0,
-                  "fieldWidthMm": 52,
-                  "fieldDepthMm": 78
-                },
-                "scan": "thyroid-axial/scan-00.webp",
-                "overlay": "thyroid-axial/section-00.webp"
-              }
+              {"source": "thyroid-right", "frame": 12, "pose": {"contact": [129.51649233013092, 165.76672514794296, 387.2567939885225], "width": [-0.9876839420792278, -0.15525018843915744, -0.01943732359258249], "beam": [0.15646223365028591, -0.9800327820249665, -0.12270010430952569], "degrees": 15.1, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-12.webp", "overlay": "../../../sweeps/thyroid-right/media/section-12.webp"},
+              {"source": "thyroid-right", "frame": 11, "pose": {"contact": [130.19756320175244, 165.6564189594144, 387.5140927387221], "width": [-0.990550368805823, -0.1360491040612431, -0.017338054757698652], "beam": [0.13714518508150575, -0.9815779870222491, -0.1330257629269946], "degrees": 13.8, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-11.webp", "overlay": "../../../sweeps/thyroid-right/media/section-11.webp"},
+              {"source": "thyroid-right", "frame": 10, "pose": {"contact": [130.87048567104324, 165.53325230938896, 387.7648500876072], "width": [-0.9930394339651691, -0.1168185140113375, -0.01503719968341842], "beam": [0.11776598972765885, -0.9826483226246858, -0.14329496050578994], "degrees": 12.6, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-10.webp", "overlay": "../../../sweeps/thyroid-right/media/section-10.webp"},
+              {"source": "thyroid-right", "frame": 9, "pose": {"contact": [131.53333576513938, 165.41578317906433, 388.0119205228653], "width": [-0.9951499370422318, -0.09756769350363134, -0.012535868108110824], "beam": [0.09833399447759705, -0.9832432725926846, -0.15350274405139397], "degrees": 11.3, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-09.webp", "overlay": "../../../sweeps/thyroid-right/media/section-09.webp"},
+              {"source": "thyroid-right", "frame": 8, "pose": {"contact": [132.18823485474357, 165.29023879672172, 388.2535329682942], "width": [-0.9968808601083847, -0.07830592750978133, -0.009835266463094974], "beam": [0.07885857168638735, -0.983362549972575, -0.1636441901902354], "degrees": 10.1, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-08.webp", "overlay": "../../../sweeps/thyroid-right/media/section-08.webp"},
+              {"source": "thyroid-right", "frame": 7, "pose": {"contact": [132.83556954166565, 165.15319592501834, 388.4891693882676], "width": [-0.9982313683123764, -0.05904250628062321, -0.00693669729075971], "beam": [0.059349114654878715, -0.9830060972350125, -0.17371440754431236], "degrees": 8.8, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-07.webp", "overlay": "../../../sweeps/thyroid-right/media/section-07.webp"},
+              {"source": "thyroid-right", "frame": 6, "pose": {"contact": [133.4744821759616, 165.0248268228111, 388.7225757001395], "width": [-0.9992008102829889, -0.0397867208653387, -0.003841558616326811], "beam": [0.03981503309916635, -0.9821740863027244, -0.1837085390903785], "degrees": 7.6, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-06.webp", "overlay": "../../../sweeps/thyroid-right/media/section-06.webp"},
+              {"source": "thyroid-right", "frame": 5, "pose": {"contact": [134.10619200099458, 164.90163298136534, 388.95365264367945], "width": [-0.9997887184432056, -0.02054785863023694, -0.0005513432735616813], "beam": [0.02026574861213818, -0.9808669184675893, -0.19362176450256277], "degrees": 6.3, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-05.webp", "overlay": "../../../sweeps/thyroid-right/media/section-05.webp"},
+              {"source": "thyroid-right", "frame": 4, "pose": {"contact": [134.7316339668077, 164.7754164448055, 389.1811757431514], "width": [-0.9999948092357306, -0.001335198779312902, 0.0029323618152437255], "beam": [0.000710690119293761, -0.9790852241970872, -0.20344930247728688], "degrees": 5.0, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-04.webp", "overlay": "../../../sweeps/thyroid-right/media/section-04.webp"},
+              {"source": "thyroid-right", "frame": 3, "pose": {"contact": [135.3514839683086, 164.658901691145, 389.4081419221083], "width": [-0.9998189832597527, 0.017841992121257984, 0.006607876404668334], "beam": [-0.01884071066897415, -0.9768298628302158, -0.21318641303936278], "degrees": 3.8, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-03.webp", "overlay": "../../../sweeps/thyroid-right/media/section-03.webp"},
+              {"source": "thyroid-right", "frame": 2, "pose": {"contact": [135.96689026370777, 164.55101891043597, 389.6349240706948], "width": [-0.9992613253188897, 0.0369744646125295, 0.010473427736570597], "beam": [-0.03837902380644091, -0.9741019221630187, -0.22282839982815741], "degrees": 2.5, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-02.webp", "overlay": "../../../sweeps/thyroid-right/media/section-02.webp"},
+              {"source": "thyroid-right", "frame": 1, "pose": {"contact": [136.57867374598538, 164.4466103874916, 389.86087435921104], "width": [-0.998322104380283, 0.05605299080394324, 0.01452715139511744], "beam": [-0.057894825659260435, -0.9709027179239216, -0.23237061236272089], "degrees": 1.3, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-right/media/scan-01.webp", "overlay": "../../../sweeps/thyroid-right/media/section-01.webp"},
+              {"source": "thyroid-right", "frame": 0, "pose": {"contact": [137.18704496063523, 164.33806200794055, 390.08451550198515], "width": [-0.9970017734448731, 0.07506836882408456, 0.018767092206021144], "beam": [-0.07737870345113111, -0.9672337931391388, -0.24180844828478468], "degrees": 0.0, "fieldWidthMm": 52, "fieldDepthMm": 78}, "scan": "thyroid-axial/scan-00.webp", "overlay": "thyroid-axial/section-00.webp"}
             ],
-            "order": [
-              0,
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              11,
-              10,
-              9,
-              8,
-              7,
-              6,
-              5,
-              4,
-              3,
-              2,
-              1,
-              0
-            ]
+            "order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
           },
-          "exceptions": [
-            "strap-muscle"
-          ]
+          "exceptions": ["strap-muscle"]
         },
         {
           "id": "thyroid-right-long",
@@ -834,29 +213,14 @@
               "part": "thyroid",
               "axis": "width",
               "atMm": 44.849999999999824,
-              "sourceX": [
-                131.5,
-                null
-              ],
+              "sourceX": [131.5, null],
               "label": "Right length"
             }
           ],
           "pose": {
-            "contact": [
-              143.05626355645487,
-              164.60713247613967,
-              384.5210738732572
-            ],
-            "width": [
-              -0.5580714775854412,
-              0.08730951995711521,
-              -0.8251868113527147
-            ],
-            "beam": [
-              -0.15014520076202048,
-              -0.9886592113941082,
-              -0.003063072593504912
-            ],
+            "contact": [143.05626355645487, 164.60713247613967, 384.5210738732572],
+            "width": [-0.5580714775854412, 0.08730951995711521, -0.8251868113527147],
+            "beam": [-0.15014520076202048, -0.9886592113941082, -0.003063072593504912],
             "degrees": 58.9,
             "fieldWidthMm": 52.0,
             "fieldDepthMm": 78
@@ -885,65 +249,18 @@
                 "opacity": 0.83
               }
             ],
-            "frames": [
-              {
-                "source": "s1127-thyroid-right-long-reauthored",
-                "frame": 0,
-                "pose": {
-                  "contact": [
-                    143.05626355645487,
-                    164.60713247613967,
-                    384.5210738732572
-                  ],
-                  "width": [
-                    -0.5580714775854412,
-                    0.08730951995711521,
-                    -0.8251868113527147
-                  ],
-                  "beam": [
-                    -0.15014520076202048,
-                    -0.9886592113941082,
-                    -0.003063072593504912
-                  ],
-                  "degrees": 58.9,
-                  "fieldWidthMm": 52.0,
-                  "fieldDepthMm": 78
-                },
-                "scan": "thyroid-right-long/scan-00.webp",
-                "overlay": "thyroid-right-long/section-00.webp"
-              }
-            ],
-            "order": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ]
+            "frameTable": {
+              "source": "s1127-thyroid-right-long-reauthored",
+              "scan": "thyroid-right-long/scan-{frame:02d}.webp",
+              "overlay": "thyroid-right-long/section-{frame:02d}.webp",
+              "fields": [],
+              "rows": [
+                [0]
+              ]
+            },
+            "order": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
           },
-          "exceptions": [
-            "strap-muscle"
-          ]
+          "exceptions": ["strap-muscle"]
         },
         {
           "id": "thyroid-left-long",
@@ -959,29 +276,14 @@
               "part": "thyroid",
               "axis": "width",
               "atMm": 47.999999999999815,
-              "sourceX": [
-                null,
-                131.5
-              ],
+              "sourceX": [null, 131.5],
               "label": "Left length"
             }
           ],
           "pose": {
-            "contact": [
-              126.86526829786841,
-              166.86261442006438,
-              382.2780609551097
-            ],
-            "width": [
-              0.32321883323778355,
-              -0.027351727078991306,
-              -0.9459288920770961
-            ],
-            "beam": [
-              -0.03408510311302332,
-              -0.9992701000593094,
-              0.017247401927023454
-            ],
+            "contact": [126.86526829786841, 166.86261442006438, 382.2780609551097],
+            "width": [0.32321883323778355, -0.027351727078991306, -0.9459288920770961],
+            "beam": [-0.03408510311302332, -0.9992701000593094, 0.017247401927023454],
             "degrees": 110.4,
             "fieldWidthMm": 47,
             "fieldDepthMm": 78
@@ -1011,376 +313,23 @@
               }
             ],
             "frames": [
-              {
-                "source": "thyroid-left",
-                "frame": 36,
-                "pose": {
-                  "contact": [
-                    127.92960591616793,
-                    166.89694173112804,
-                    382.6686533894647
-                  ],
-                  "width": [
-                    -0.29122394407419105,
-                    0.03536738731924549,
-                    -0.9560009217108965
-                  ],
-                  "beam": [
-                    -0.10835879063522663,
-                    -0.994104710110778,
-                    -0.003768000482705841
-                  ],
-                  "degrees": 75.4,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-36.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-36.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 37,
-                "pose": {
-                  "contact": [
-                    127.8217621971023,
-                    166.88723845520633,
-                    382.69707315259717
-                  ],
-                  "width": [
-                    -0.24127826814369518,
-                    0.02845614983778033,
-                    -0.9700386821451964
-                  ],
-                  "beam": [
-                    -0.10184068928005507,
-                    -0.9947932651834058,
-                    -0.003851435148297222
-                  ],
-                  "degrees": 78.2,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-37.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-37.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 38,
-                "pose": {
-                  "contact": [
-                    127.71558546304888,
-                    166.8785392502374,
-                    382.7137851729054
-                  ],
-                  "width": [
-                    -0.19062761803554706,
-                    0.02179567447202757,
-                    -0.9814204296917824
-                  ],
-                  "beam": [
-                    -0.09532293211491305,
-                    -0.9954399215065205,
-                    -0.003591835757376538
-                  ],
-                  "degrees": 81.1,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-38.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-38.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 39,
-                "pose": {
-                  "contact": [
-                    127.61165305317641,
-                    166.8709372330751,
-                    382.7189208577133
-                  ],
-                  "width": [
-                    -0.1394127795941932,
-                    0.01540447432392783,
-                    -0.9901145282524768
-                  ],
-                  "beam": [
-                    -0.08882363554984535,
-                    -0.9960428816687106,
-                    -0.0029899238785600912
-                  ],
-                  "degrees": 84.0,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-39.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-39.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 40,
-                "pose": {
-                  "contact": [
-                    127.51052093928547,
-                    166.864423026556,
-                    382.7126375114341
-                  ],
-                  "width": [
-                    -0.08777610685186901,
-                    0.009300314032394008,
-                    -0.9960968121748146
-                  ],
-                  "beam": [
-                    -0.0823608646827973,
-                    -0.9966004697140811,
-                    -0.002047372553989152
-                  ],
-                  "degrees": 87.0,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-40.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-40.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 41,
-                "pose": {
-                  "contact": [
-                    127.41274884749882,
-                    166.8591839279976,
-                    382.6951181888464
-                  ],
-                  "width": [
-                    -0.03586112634892416,
-                    0.0035001603956696936,
-                    -0.9993506534216063
-                  ],
-                  "beam": [
-                    -0.07595258308683445,
-                    -0.9971111358006532,
-                    -0.0007668016490336715
-                  ],
-                  "degrees": 89.9,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-41.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-41.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 42,
-                "pose": {
-                  "contact": [
-                    127.31887139645337,
-                    166.8552944708529,
-                    382.6665696556732
-                  ],
-                  "width": [
-                    0.01618786180489032,
-                    -0.0019798647886785647,
-                    -0.9998670077893381
-                  ],
-                  "beam": [
-                    -0.06961660287955035,
-                    -0.9975734605082203,
-                    0.0008482294297472714
-                  ],
-                  "degrees": 92.8,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-42.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-42.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 43,
-                "pose": {
-                  "contact": [
-                    127.22940712251527,
-                    166.8528145213577,
-                    382.6272218338598
-                  ],
-                  "width": [
-                    0.06822618501930705,
-                    -0.0071245295350484406,
-                    -0.9976444400469617
-                  ],
-                  "beam": [
-                    -0.06337053521345704,
-                    -0.9979861587836936,
-                    0.0027932316281409075
-                  ],
-                  "degrees": 95.7,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-43.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-43.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 44,
-                "pose": {
-                  "contact": [
-                    127.14485834528806,
-                    166.8517925263415,
-                    382.5773269408992
-                  ],
-                  "width": [
-                    0.12010920034775477,
-                    -0.011919534007817978,
-                    -0.9926891279251826
-                  ],
-                  "beam": [
-                    -0.05723174132496439,
-                    -0.9983480835129673,
-                    0.005062798721817419
-                  ],
-                  "degrees": 98.7,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-44.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-44.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 45,
-                "pose": {
-                  "contact": [
-                    127.06570886442393,
-                    166.852228056887,
-                    382.5171589563709
-                  ],
-                  "width": [
-                    0.17169269652917593,
-                    -0.01635155026840368,
-                    -0.9850148449451717
-                  ],
-                  "beam": [
-                    -0.051217284278014474,
-                    -0.9986582287093756,
-                    0.007650622343181146
-                  ],
-                  "degrees": 101.6,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-45.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-45.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 46,
-                "pose": {
-                  "contact": [
-                    126.99242872787072,
-                    166.85416023885645,
-                    382.4470124616277
-                  ],
-                  "width": [
-                    0.22283329482995207,
-                    -0.020408259320889632,
-                    -0.9746429221344189
-                  ],
-                  "beam": [
-                    -0.04534388153649804,
-                    -0.9989157323098783,
-                    0.010549509515774602
-                  ],
-                  "degrees": 104.5,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-46.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-46.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 47,
-                "pose": {
-                  "contact": [
-                    126.92547068103157,
-                    166.8576248046469,
-                    382.3672018091948
-                  ],
-                  "width": [
-                    0.2733888475717822,
-                    -0.024078385353249188,
-                    -0.9616021887361498
-                  ],
-                  "beam": [
-                    -0.03962785849728523,
-                    -0.9991198785712085,
-                    0.01375140264749014
-                  ],
-                  "degrees": 107.5,
-                  "fieldWidthMm": 44,
-                  "fieldDepthMm": 78
-                },
-                "scan": "../../../sweeps/thyroid-left/media/scan-47.webp",
-                "overlay": "../../../sweeps/thyroid-left/media/section-47.webp"
-              },
-              {
-                "source": "thyroid-left",
-                "frame": 48,
-                "pose": {
-                  "contact": [
-                    126.86526829786841,
-                    166.86261442006438,
-                    382.2780609551097
-                  ],
-                  "width": [
-                    0.32321883323778355,
-                    -0.027351727078991306,
-                    -0.9459288920770961
-                  ],
-                  "beam": [
-                    -0.03408510311302332,
-                    -0.9992701000593094,
-                    0.017247401927023454
-                  ],
-                  "degrees": 110.4,
-                  "fieldWidthMm": 47,
-                  "fieldDepthMm": 78
-                },
-                "scan": "thyroid-left-long/scan-48.webp",
-                "overlay": "thyroid-left-long/section-48.webp"
-              }
+              {"source": "thyroid-left", "frame": 36, "pose": {"contact": [127.92960591616793, 166.89694173112804, 382.6686533894647], "width": [-0.29122394407419105, 0.03536738731924549, -0.9560009217108965], "beam": [-0.10835879063522663, -0.994104710110778, -0.003768000482705841], "degrees": 75.4, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-36.webp", "overlay": "../../../sweeps/thyroid-left/media/section-36.webp"},
+              {"source": "thyroid-left", "frame": 37, "pose": {"contact": [127.8217621971023, 166.88723845520633, 382.69707315259717], "width": [-0.24127826814369518, 0.02845614983778033, -0.9700386821451964], "beam": [-0.10184068928005507, -0.9947932651834058, -0.003851435148297222], "degrees": 78.2, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-37.webp", "overlay": "../../../sweeps/thyroid-left/media/section-37.webp"},
+              {"source": "thyroid-left", "frame": 38, "pose": {"contact": [127.71558546304888, 166.8785392502374, 382.7137851729054], "width": [-0.19062761803554706, 0.02179567447202757, -0.9814204296917824], "beam": [-0.09532293211491305, -0.9954399215065205, -0.003591835757376538], "degrees": 81.1, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-38.webp", "overlay": "../../../sweeps/thyroid-left/media/section-38.webp"},
+              {"source": "thyroid-left", "frame": 39, "pose": {"contact": [127.61165305317641, 166.8709372330751, 382.7189208577133], "width": [-0.1394127795941932, 0.01540447432392783, -0.9901145282524768], "beam": [-0.08882363554984535, -0.9960428816687106, -0.0029899238785600912], "degrees": 84.0, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-39.webp", "overlay": "../../../sweeps/thyroid-left/media/section-39.webp"},
+              {"source": "thyroid-left", "frame": 40, "pose": {"contact": [127.51052093928547, 166.864423026556, 382.7126375114341], "width": [-0.08777610685186901, 0.009300314032394008, -0.9960968121748146], "beam": [-0.0823608646827973, -0.9966004697140811, -0.002047372553989152], "degrees": 87.0, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-40.webp", "overlay": "../../../sweeps/thyroid-left/media/section-40.webp"},
+              {"source": "thyroid-left", "frame": 41, "pose": {"contact": [127.41274884749882, 166.8591839279976, 382.6951181888464], "width": [-0.03586112634892416, 0.0035001603956696936, -0.9993506534216063], "beam": [-0.07595258308683445, -0.9971111358006532, -0.0007668016490336715], "degrees": 89.9, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-41.webp", "overlay": "../../../sweeps/thyroid-left/media/section-41.webp"},
+              {"source": "thyroid-left", "frame": 42, "pose": {"contact": [127.31887139645337, 166.8552944708529, 382.6665696556732], "width": [0.01618786180489032, -0.0019798647886785647, -0.9998670077893381], "beam": [-0.06961660287955035, -0.9975734605082203, 0.0008482294297472714], "degrees": 92.8, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-42.webp", "overlay": "../../../sweeps/thyroid-left/media/section-42.webp"},
+              {"source": "thyroid-left", "frame": 43, "pose": {"contact": [127.22940712251527, 166.8528145213577, 382.6272218338598], "width": [0.06822618501930705, -0.0071245295350484406, -0.9976444400469617], "beam": [-0.06337053521345704, -0.9979861587836936, 0.0027932316281409075], "degrees": 95.7, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-43.webp", "overlay": "../../../sweeps/thyroid-left/media/section-43.webp"},
+              {"source": "thyroid-left", "frame": 44, "pose": {"contact": [127.14485834528806, 166.8517925263415, 382.5773269408992], "width": [0.12010920034775477, -0.011919534007817978, -0.9926891279251826], "beam": [-0.05723174132496439, -0.9983480835129673, 0.005062798721817419], "degrees": 98.7, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-44.webp", "overlay": "../../../sweeps/thyroid-left/media/section-44.webp"},
+              {"source": "thyroid-left", "frame": 45, "pose": {"contact": [127.06570886442393, 166.852228056887, 382.5171589563709], "width": [0.17169269652917593, -0.01635155026840368, -0.9850148449451717], "beam": [-0.051217284278014474, -0.9986582287093756, 0.007650622343181146], "degrees": 101.6, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-45.webp", "overlay": "../../../sweeps/thyroid-left/media/section-45.webp"},
+              {"source": "thyroid-left", "frame": 46, "pose": {"contact": [126.99242872787072, 166.85416023885645, 382.4470124616277], "width": [0.22283329482995207, -0.020408259320889632, -0.9746429221344189], "beam": [-0.04534388153649804, -0.9989157323098783, 0.010549509515774602], "degrees": 104.5, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-46.webp", "overlay": "../../../sweeps/thyroid-left/media/section-46.webp"},
+              {"source": "thyroid-left", "frame": 47, "pose": {"contact": [126.92547068103157, 166.8576248046469, 382.3672018091948], "width": [0.2733888475717822, -0.024078385353249188, -0.9616021887361498], "beam": [-0.03962785849728523, -0.9991198785712085, 0.01375140264749014], "degrees": 107.5, "fieldWidthMm": 44, "fieldDepthMm": 78}, "scan": "../../../sweeps/thyroid-left/media/scan-47.webp", "overlay": "../../../sweeps/thyroid-left/media/section-47.webp"},
+              {"source": "thyroid-left", "frame": 48, "pose": {"contact": [126.86526829786841, 166.86261442006438, 382.2780609551097], "width": [0.32321883323778355, -0.027351727078991306, -0.9459288920770961], "beam": [-0.03408510311302332, -0.9992701000593094, 0.017247401927023454], "degrees": 110.4, "fieldWidthMm": 47, "fieldDepthMm": 78}, "scan": "thyroid-left-long/scan-48.webp", "overlay": "thyroid-left-long/section-48.webp"}
             ],
-            "order": [
-              0,
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              11,
-              10,
-              9,
-              8,
-              7,
-              6,
-              5,
-              4,
-              3,
-              2,
-              1,
-              0
-            ]
+            "order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
           },
-          "exceptions": [
-            "strap-muscle"
-          ]
+          "exceptions": ["strap-muscle"]
         },
         {
           "id": "thyroid-node",
@@ -1401,32 +350,13 @@
           ],
           "pose": {
             "frame": 12,
-            "targetVoxel": [
-              160,
-              129.5,
-              402
-            ],
-            "contact": [
-              160.0,
-              152.2786280810833,
-              402.0
-            ],
-            "width": [
-              -1,
-              0,
-              0
-            ],
-            "beam": [
-              0,
-              -1,
-              0
-            ],
+            "targetVoxel": [160, 129.5, 402],
+            "contact": [160.0, 152.2786280810833, 402.0],
+            "width": [-1, 0, 0],
+            "beam": [0, -1, 0],
             "fieldWidthMm": 44,
             "fieldDepthMm": 55,
-            "expectedSectionParts": [
-              "right-cortex",
-              "right-fatty-hilum"
-            ],
+            "expectedSectionParts": ["right-cortex", "right-fatty-hilum"],
             "caliper": {
               "part": "right-cortex",
               "axis": "depth",
@@ -1435,9 +365,7 @@
           },
           "stepMm": 0.125,
           "acquisition": "runtime-slicer",
-          "exceptions": [
-            "strap-muscle"
-          ]
+          "exceptions": ["strap-muscle"]
         },
         {
           "id": "thyroid-node-left",
@@ -1450,38 +378,17 @@
           "marks": [],
           "pose": {
             "frame": 12,
-            "targetVoxel": [
-              108.5,
-              133.5,
-              402
-            ],
-            "contact": [
-              108.5,
-              156.51356943976134,
-              402.0
-            ],
-            "width": [
-              0,
-              0,
-              -1
-            ],
-            "beam": [
-              0,
-              -1,
-              0
-            ],
+            "targetVoxel": [108.5, 133.5, 402],
+            "contact": [108.5, 156.51356943976134, 402.0],
+            "width": [0, 0, -1],
+            "beam": [0, -1, 0],
             "fieldWidthMm": 44,
             "fieldDepthMm": 55,
-            "expectedSectionParts": [
-              "left-cortex",
-              "left-fatty-hilum"
-            ]
+            "expectedSectionParts": ["left-cortex", "left-fatty-hilum"]
           },
           "stepMm": 0.125,
           "acquisition": "runtime-slicer",
-          "exceptions": [
-            "strap-muscle"
-          ]
+          "exceptions": ["strap-muscle"]
         },
         {
           "id": "thyroid-node-central",
@@ -1494,35 +401,17 @@
           "marks": [],
           "pose": {
             "frame": 12,
-            "targetVoxel": [
-              131.5,
-              136,
-              383
-            ],
-            "contact": [
-              131.5,
-              166.88710218667984,
-              383
-            ],
-            "width": [
-              -1,
-              0,
-              0
-            ],
-            "beam": [
-              0,
-              -1,
-              0
-            ],
+            "targetVoxel": [131.5, 136, 383],
+            "contact": [131.5, 166.88710218667984, 383],
+            "width": [-1, 0, 0],
+            "beam": [0, -1, 0],
             "fieldWidthMm": 44,
             "fieldDepthMm": 62,
             "expectedSectionParts": []
           },
           "stepMm": 0.125,
           "acquisition": "runtime-slicer",
-          "exceptions": [
-            "strap-muscle"
-          ]
+          "exceptions": ["strap-muscle"]
         }
       ],
       "runtimeSource": "runtime-s1127",
@@ -1533,14 +422,7 @@
     "strap-muscle": {
       "part": "Strap muscle",
       "category": "diffuse-interface",
-      "chapters": [
-        "thyroid-axial",
-        "thyroid-right-long",
-        "thyroid-left-long",
-        "thyroid-node",
-        "thyroid-node-left",
-        "thyroid-node-central"
-      ],
+      "chapters": ["thyroid-axial", "thyroid-right-long", "thyroid-left-long", "thyroid-node", "thyroid-node-left", "thyroid-node-central"],
       "decision": "records/campaigns/ultrasound-refinement/wave-5b-trial/README.md#lead-decision"
     }
   },

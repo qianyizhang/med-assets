@@ -8,7 +8,7 @@ The [scorecard](../../records/campaigns/teaching-asset-review/current-coverage.m
 
 Each multi-model Blender entry opens an editable assembly for its stated task. Use the [Library](asset-library.md) for exact asset revisions, component meshes, alternatives, credits and evidence.
 
-Each selection serves the learner task recorded in the scorecard. Source studies, editable masters and alternate views remain available through revision history. The [exemption recheck](../../records/campaigns/teaching-exemption-recheck.md) identifies local default changes, their before/after evidence and exceptions. Existing published routes retain their original deliveries.
+Each selection serves the learner task recorded in the scorecard. Look in the owning package for source studies, available editable masters and recovery instructions. The [exemption recheck](../../records/campaigns/teaching-exemption-recheck.md) identifies local default changes, their before/after evidence and exceptions. Each [sealed release](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) preserves its exact deliveries.
 
 ## Body & support
 

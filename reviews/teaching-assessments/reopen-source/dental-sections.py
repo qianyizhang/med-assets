@@ -20,8 +20,8 @@ from scipy.spatial import cKDTree
 from skimage.measure import find_contours
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "tools"))
-from glb import decode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode
 
 BG = (245, 245, 239)
 INK = (30, 43, 47)

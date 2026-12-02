@@ -5,7 +5,7 @@ Replay the modeled stomach, kidneys, renal pelves, umbilical arteries, umbilical
 Use the pinned study environment described in the [owner README](../../README.md). Run this command from repository root with a fresh output directory.
 
 ```sh
-PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" OMP_NUM_THREADS=1 \
+PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" OMP_NUM_THREADS=1 \
   python models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/rebuild.py "$FRESH_OUTPUT"
 ```
 

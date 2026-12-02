@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 import pytest
-from med_assets.teaching import ASSESSMENTS, SELECTIONS, CurrentTeaching
 from typer.testing import CliRunner, Result
 
 from assetkit import AssetKitError, Workspace, inspect_mesh, verify
@@ -17,6 +16,7 @@ from assetkit.cli import app
 from assetkit.curation import Review
 from assetkit.registry import ExportRef, VoxelGrid
 from assetkit.ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID, UltrasoundReview
+from med_assets.teaching import ASSESSMENTS, SELECTIONS, CurrentTeaching
 
 REPO = Path(__file__).resolve().parents[3]
 ASSET = "anatomy:hra:liver"

@@ -9,8 +9,10 @@ from hashlib import sha256
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
+from pydantic import Field
+
 from med_assets.artifacts import repo_file, unique_keys
-from med_assets.ultrasound_review import (
+from med_assets.ultrasound import (
     AXES,
     MAX_AXIS_SCORE,
     RUBRIC_PATH,
@@ -18,7 +20,7 @@ from med_assets.ultrasound_review import (
     review_images,
     validate_reviews,
 )
-from pydantic import Field
+from med_assets.ultrasound.review_archives import ReviewArchives
 
 from .blobs import HEX64, safe_path, verify
 from .errors import AssetKitError
@@ -287,6 +289,10 @@ def load_ultrasound_reviews(
     if include_echo and not by_digest and echo_path.is_file():
         paths.append(echo_path)
 
+    try:
+        archives = ReviewArchives.read(repo)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        raise AssetKitError(f"Invalid ultrasound review archive metadata: {exc}") from exc
     reviews = []
     echo = None
     for path in paths:
@@ -300,7 +306,7 @@ def load_ultrasound_reviews(
                 for record in _read_json(path)["records"]
             ):
                 continue
-            package = validate_reviews(path, allow_lfs_pointers=True)
+            package = validate_reviews(path, allow_lfs_pointers=True, archives=archives)
             if not HEX64.fullmatch(package["rubricHash"]):
                 raise ValueError("Invalid workbench rubric identity")
             for record in package["records"]:

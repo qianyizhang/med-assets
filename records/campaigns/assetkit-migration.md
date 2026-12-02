@@ -1,6 +1,6 @@
 # AssetKit migration acceptance
 
-Use the [migration specification](../../docs/MIGRATION_SPEC.md) for the gates and the [landscape](../../docs/ASSET_LANDSCAPE.md) for the initial inventory. Waves 0–3 are complete on the local `asset-governance-v1` branch. The [final integration results](#final-integration) cover all three readers and the [disposition inventory](assetkit-dispositions.md) identifies every deferred path.
+The completed migration specification and initial landscape are archived in Git history at `23465228` (`docs/MIGRATION_SPEC.md`, `docs/ASSET_LANDSCAPE.md`); the live [record contract](../../src/assetkit/DESIGN.md#record-contract) lives in AssetKit. Waves 0–3 are complete on the local `asset-governance-v1` branch. The [final integration results](#final-integration) cover all three readers and the [disposition inventory](assetkit-dispositions.md) identifies every deferred path.
 
 ## Wave 0
 

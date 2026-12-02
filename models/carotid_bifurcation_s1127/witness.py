@@ -62,7 +62,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     args.output.mkdir(parents=True)
-    rendering = runpy.run_path(str(REPO / "lib/med_assets/rendering.py"))
+    rendering = runpy.run_path(str(REPO / "src/med_assets/rendering.py"))
     decode = runpy.run_path(str(HERE / "blender_recipe.py"))["decode"]
     sha = rendering["sha256"]
     record = json.loads((HERE / "asset.record.json").read_text())

@@ -51,6 +51,44 @@ by key, size and SHA-256. Collections also pin member checksums, original
 paths and attribution. Use approved private storage for restricted assets.
 A fresh ZIP download and member-by-member restore establish recovery.
 
+### Plan and verify a new collection
+
+Run the [collection planner](tools/archive_collection.py) from the repository
+root with exact, hydrated paths and public rights evidence for the selected
+bytes and names.
+
+```sh
+uv run python transport/tools/archive_collection.py plan --collection "$COLLECTION" \
+  --paths-file "$PATH_LIST" --rights-evidence "path:$PUBLIC_RIGHTS_RECORD"
+```
+
+Use a JSON path array, one repository-relative path per line, or repeated
+`--path` arguments. A rights record can be a repository-relative file or
+a short public attestation supplied with `note:`. The plan checks the selected
+files against Git HEAD and the index. It rejects the immutable import ledger's
+paths and documented restricted content.
+
+Review `.artifacts/r2-backup-plans/<collection>/plan.md` with its matching
+`plan.json`. The plan records source and rights identities, retained readers
+and exact ZIP identities. Each ZIP is at most 32 MiB, including its metadata.
+A member too large to store as-is is tested as a separate compressed ZIP.
+
+Record approval of the exact plan hash before running the `apply` command
+shown in `plan.md`. Apply checks for drift and rebuilds the ZIPs locally before
+contacting Object Library. It skips matching remote objects, verifies anonymous
+readback and restores every member into a fresh directory before updating the
+archive catalog and writing apply receipts. New catalog entries also pin a
+tracked copy of the exact ZIP member manifest in `transport/collection-members/`.
+When a selected ultrasound review image matches its package's committed
+`evidenceSha256`, the planner groups it with other bound images and records
+the `ultrasound-review` role in the plan and catalog. Workbench uses that
+role to discover witnesses after restore. General recovery files remain in
+separate chunks when a plan selects both.
+AssetKit uses that copy to verify historical source recovery offline. A resumable failure leaves the
+tracked sources in place. Reuse the same reviewed plan after the reported
+provider wait or after resolving the failure. Retirement is a separate change
+that also verifies any migrated readers.
+
 ### Restore an archived collection
 
 ```sh
@@ -138,11 +176,17 @@ declares Gallery routes at `/assets/<sha256>/<name>`. The
 redirects, changed encodings, corrupt cache entries and linked paths.
 
 ```sh
-uv run python transport/tools/fetch_asset.py models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb --hydrate
+uv run python transport/tools/fetch_asset.py \
+  models/kidney_left/exports/metadata-cleanup-r01/kidney_left.glb \
+  --commit 3c811a17d7a2284e37da01e73caad4ccff1d705f \
+  --cache-dir sites/anatomy-gallery/.local/recovery/delivery
 ```
 
-Hydration requires a matching Git LFS pointer. For removed paths with a
-verified Gallery copy, select the last tracked revision with `--commit`.
+For a removed path with a verified Gallery copy, select the last tracked
+revision with `--commit` to restore into the cache while its URL is served.
+Use `--hydrate` for a matching Git LFS pointer. For Cardiac Atlas JSON,
+`--hydrate` verifies and expands the tracked gzip source locally. The
+[Atlas recovery command](../heart/Cardiac_Atlas/geometry_inputs.py) restores both geometry files.
 See the [FDI31 comparison](../reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md#download-and-verification)
 and [archived trachea projections](../reviews/trachea/2026-10-29-open-airway-r06/README.md#restore-the-exact-svgs-offline).
 

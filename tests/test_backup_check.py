@@ -49,9 +49,9 @@ class BackupCheckTests(unittest.TestCase):
         tool = self.root / 'transport/tools/backup_check.py'
         tool.parent.mkdir(parents=True)
         tool.write_bytes(Path(b.__file__).read_bytes())
-        primitives = self.root / 'lib/med_assets/artifacts.py'
+        primitives = self.root / 'src/med_assets/artifacts.py'
         primitives.parent.mkdir(parents=True)
-        primitives.write_bytes((b.ROOT / 'lib/med_assets/artifacts.py').read_bytes())
+        primitives.write_bytes((b.ROOT / 'src/med_assets/artifacts.py').read_bytes())
         result = subprocess.run([sys.executable, '-S', str(tool), '--help'],
                                 capture_output=True, text=True, cwd=self.root)
         self.assertEqual(result.returncode, 0, result.stderr)

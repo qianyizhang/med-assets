@@ -5,14 +5,14 @@ from hashlib import sha256
 from pathlib import Path
 
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes
-from med_assets.ultrasound_review import (
+from med_assets.ultrasound import (
     AXES,
     MAX_AXIS_SCORE,
     RUBRIC_PATH,
+    load_catalog,
     review_images,
     validate_reviews,
 )
-from med_assets.ultrasound_worked_catalog import load_catalog
 
 from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry, RecordExportRef

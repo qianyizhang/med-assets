@@ -10,7 +10,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path[:0] = [str(ROOT / "lib"), str(ROOT)]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from med_assets.blender_scene import evaluated_positions
 from med_assets.glb_selection import identity
 

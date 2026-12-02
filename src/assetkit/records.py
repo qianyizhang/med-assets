@@ -10,13 +10,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from med_assets.artifacts import claim_identity, source_path, unique_keys
 from pydantic import Field, ValidationError
+
+from med_assets.artifacts import claim_identity, source_path, unique_keys
 
 from .blobs import HEX64, BlobRef, MeshStats, inspect_mesh_bytes, read_verified, safe_path, verify
 from .delivery import ImpactResult
 from .errors import AssetKitError
 from .models import AssetModel
+from .recovery import record_recoveries
 from .registry import (
     MANIFEST_VERSION,
     CoordinateFrame,
@@ -316,6 +318,7 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
         raise AssetKitError(f"Expected the canonical owner and provisional status in {path}")
 
     sources = _index_rows(_rows(doc, "sources"), "sourceId")
+    recovered = record_recoveries(repo, doc, path)
     parts = _index_rows(_rows(doc, "parts"), "partId", stable_segment=strict)
     unresolved = _unique_text(doc.get("unresolved", []), f"{path} unresolved")
     dependencies: list[tuple[str, dict[str, Any]]] = []
@@ -426,7 +429,10 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
             merged[key] = value
 
     inputs = [_observe(repo, p, row) for p, row in claims.items()]
-    inputs.extend(_observe(repo, p, row) for p, row in dependencies)
+    inputs.extend(
+        recovered[row["sourceId"]] if "recovery" in row else _observe(repo, p, row)
+        for p, row in dependencies
+    )
     inputs.extend(verified_recipes)
     return AssetRecord(path, raw, doc, tuple(exports), tuple(inputs), tuple(verified_recipes))
 

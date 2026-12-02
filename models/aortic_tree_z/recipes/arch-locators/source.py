@@ -3,8 +3,8 @@ import hashlib
 from pathlib import Path
 import struct
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from tools.glb import decode as decode_glb
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'src'))
+from med_assets.glb import decode as decode_glb
 
 MODEL_PATH = "models/aortic_tree_z/exports/r02/aortic_tree_z_source_frame.glb"
 MODEL_SHA = "d4b3dbd2d09fd76795f47bb96844acdeba5f1b4f48dd630f2a294f33816deaeb"

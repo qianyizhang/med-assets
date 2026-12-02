@@ -1,6 +1,6 @@
 # Workbench requirement illustrations
 
-The workbench uses one ImageGen thumbnail per wholly missing asset. The gallbladder wall has a separate context illustration for the paired inspection demo. All eight images were generated with the built-in ImageGen tool and resized to WebP for local display. Use the visible AI label and the caption from the [illustration registry](../assets-illustrations.js) wherever these images appear. The neck-space illustration resembles a scan and is synthetic.
+The workbench uses one ImageGen thumbnail per wholly missing asset. The gallbladder wall has a separate context illustration for the paired inspection demo. All eight images were generated with the built-in ImageGen tool and resized to WebP for local display. Use the visible AI label and the caption from the [illustration registry](../../../../sites/workbench/ultrasound/frontend/assets-illustrations.js) wherever these images appear. The neck-space illustration resembles a scan and is synthetic.
 
 ## Generation prompts
 

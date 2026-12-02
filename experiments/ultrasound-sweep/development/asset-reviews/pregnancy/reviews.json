@@ -1001,8 +1001,8 @@
           },
           {
             "label": "Matched live case",
-            "baseline": "asset-reviews/pregnancy/fluid-live-before.webp",
-            "candidate": "asset-reviews/pregnancy/fluid-live-after.webp"
+            "baseline": "asset-reviews/pregnancy/live-fluid-before.webp",
+            "candidate": "asset-reviews/pregnancy/live-fluid-after.webp"
           }
         ]
       },
@@ -1156,8 +1156,6 @@
     "fluid-boundary-before-reverse.webp": "fec5a9be2616bd0967ca977df6c3386df9034349cce2fb2f7432f52cbd29ec80",
     "fluid-boundary-light-oblique.webp": "c50f213d0bc461353a39cf7ba4e8a81db26e89367a3c313e1706ece5b268ad2b",
     "fluid-light-oblique.webp": "80fd57bb905b389cbe0165b736febc00c8375798aa75a93e44da7b30f1cac395",
-    "fluid-live-after.webp": "c69f67356232b9640a7e2222d89190015045a3843af44c62cdc513dd48ffa2dc",
-    "fluid-live-before.webp": "e7759f474005f79f5680cdadd72350b552e1ea925eb0832dcf7d777909f173fe",
     "late-cord-after-gray.webp": "85e3a8b03b5b97f8edece2b6bd77cc7d90c94c985097139a0ee0d52a8b013596",
     "late-cord-after-oblique.webp": "21582793b8300a50166bfb32b36b80211c2d53140eb41a4b57797d9992494b6a",
     "late-cord-after-reverse.webp": "359d490632b7c4a64d7729156ec6375bdf903668968073681e04883f6a1d1ca1",

@@ -5,7 +5,7 @@ These two revisions contract the same rib-registered BodyParts3D torso used by t
 Use pinned NumPy, SciPy, scikit-image, Pillow and Blender versions from [inputs.json](inputs.json). From the repository root:
 
 ```bash
-export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/lib:$PWD/src"
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src"
 for sweep in ivc aortic-screening; do
     python models/skin/recipes/s1233-ivc-screening-fits-r01/rebuild.py \
         --sweep "$sweep" --case "$S1233_CASE" --blender "$BLENDER" \

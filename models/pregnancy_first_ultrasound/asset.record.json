@@ -76,13 +76,13 @@
       "sourceType": "project-authored field recipe",
       "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
       "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/inputs.json",
-      "bytes": 2509,
-      "sha256": "9423c4a2a448c3639404df3c448b15c48b89b9b6053768899a8436959fca7405",
+      "bytes": 2672,
+      "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d",
       "evidence": [
         {
           "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/rebuild.py",
-          "bytes": 2599,
-          "sha256": "224f5b125abf5dba4f313a7addb6bb398b25c60282c1aad2a66c1f7996a06b4a"
+          "bytes": 480,
+          "sha256": "efbfb4594efddd74d89853c48a6c9a0077f2655ffd010e4bc934577b3cde697b"
         },
         {
           "path": "experiments/ultrasound-sweep/delivery.py",
@@ -103,6 +103,11 @@
           "path": "experiments/ultrasound-sweep/prepare_scenes.py",
           "bytes": 5064,
           "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "src/med_assets/ultrasound/maternal_mesh.py",
+          "bytes": 2764,
+          "sha256": "922e9de5aed315f87ed6048e0581f747f545effb9981533e954a6e3085cd4343"
         }
       ],
       "limitations": [
@@ -156,13 +161,13 @@
       "subject": "authored-pregnancy-12-weeks",
       "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
       "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json",
-      "sha256": "23c281b2139de1ebfc45a9ccdfc5c124506a2a9d7ebc02223bd2d643646aa039",
-      "bytes": 9419,
+      "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
+      "bytes": 9526,
       "evidence": [
         {
           "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py",
-          "sha256": "3a8943a42c0ce9e2139828525e99e77554a1c4e9c4371c4ed6a454b9baa80b03",
-          "bytes": 3101
+          "sha256": "f25993b20f2aba41d1d7614ae39132c3dc2e8df4d911b9673f523f132412f956",
+          "bytes": 2809
         },
         {
           "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/blender-collapse.py",
@@ -178,13 +183,13 @@
       "subject": "authored-pregnancy-12-weeks",
       "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
       "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/inputs.json",
-      "sha256": "8df5a502354928ebc81008f40c4c7a55f0c524c184f154578584c4f952d449ef",
-      "bytes": 4244,
+      "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+      "bytes": 4383,
       "evidence": [
         {
           "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/rebuild.py",
-          "sha256": "74f0e61efca9014e426efacb5ac211aa94c2aa691b83418dca9ecaf0ed1d51ed",
-          "bytes": 6131
+          "sha256": "21e80c10b8d3a244eae897eb4408a7ee3b4110c4c40933b86c41b8303dedd276",
+          "bytes": 5866
         },
         {
           "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/collapse.py",
@@ -442,8 +447,8 @@
       "recipe": "recipes/maternal-context-r01/rebuild.py",
       "recipeEvidence": {
         "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/inputs.json",
-        "bytes": 2509,
-        "sha256": "9423c4a2a448c3639404df3c448b15c48b89b9b6053768899a8436959fca7405"
+        "bytes": 2672,
+        "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d"
       },
       "frame": {
         "convention": "authored-sweep",
@@ -576,8 +581,8 @@
       "recipe": "recipes/fetal-detail-surfaces-r01/rebuild.py",
       "recipeEvidence": {
         "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json",
-        "sha256": "23c281b2139de1ebfc45a9ccdfc5c124506a2a9d7ebc02223bd2d643646aa039",
-        "bytes": 9419
+        "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
+        "bytes": 9526
       },
       "frame": {
         "convention": "authored-sweep",
@@ -657,8 +662,8 @@
       "recipe": "recipes/choroid-plexus-r01/rebuild.py",
       "recipeEvidence": {
         "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/inputs.json",
-        "sha256": "8df5a502354928ebc81008f40c4c7a55f0c524c184f154578584c4f952d449ef",
-        "bytes": 4244
+        "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+        "bytes": 4383
       },
       "frame": {
         "convention": "authored-sweep",

@@ -57,7 +57,7 @@ const [{ abdomenRequirements }, { examRequirements, selectsRetained }, { meshPar
 const inventory = json('development/asset-inventory.json');
 const assembly = sourceJSON('records/campaigns/ultrasound-refinement/wave-0/assembly.json');
 git('diff', '--quiet', assembly.sourceRevision, '--', study, 'assemblies/workshop-s1233/inputs.json',
-  'models/**/asset.record.json', 'lib/med_assets/ultrasound_review.py', 'docs/guides/asset-quality.md',
+  'models/**/asset.record.json', 'src/med_assets/ultrasound/review.py', 'docs/guides/asset-quality.md',
   ':(exclude,glob)experiments/ultrasound-sweep/**/*.md');
 assert.equal(assembly.delivery.inventorySha256, sha(read('development/asset-inventory.json')));
 assert.equal(assembly.delivery.sweepCatalogueSha256, sha(read('abdomen-tours.js')));

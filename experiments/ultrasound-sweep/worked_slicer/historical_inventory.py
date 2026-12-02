@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import survey_chapter_assets as survey
 from med_assets.artifacts import repo_file, verify_payload
-from med_assets.ultrasound_worked_catalog import load_catalog
+from med_assets.ultrasound import load_catalog
 from ultrasound_discovery import identity
 
 from assetkit.registry import AssetRegistry, RecordExportRef

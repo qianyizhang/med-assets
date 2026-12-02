@@ -102,5 +102,32 @@
     "payloads": 65,
     "payloadBytes": 25409936,
     "key": "library/med-assets/collections/d1c91172a7ec3be1e0631c6e3f9f2e2aa93a8e4f3068c35d023dd4a67ab0c7af--historical-reviews-2026-01.zip"
+  },
+  "ultrasound-development-originals-trials": {
+    "file": "ultrasound-development-originals-trials.zip",
+    "bytes": 31487,
+    "sha256": "110aa75307b683d30bffff1e33c5390c0b5df20ed99cb9cef3a08fec5ae13a3b",
+    "payloads": 7,
+    "payloadBytes": 19300,
+    "key": "library/med-assets/collections/110aa75307b683d30bffff1e33c5390c0b5df20ed99cb9cef3a08fec5ae13a3b--ultrasound-development-originals-trials.zip",
+    "role": "ultrasound-review",
+    "membersManifest": {
+      "path": "transport/collection-members/ultrasound-development-originals-trials.json",
+      "bytes": 10225,
+      "sha256": "5b6e6fd5b15d6c9c16e86786cbb9d4c8b989004b279f116c6dd86d195842a310"
+    }
+  },
+  "rgc004-heart-lymph-frame-results": {
+    "file": "rgc004-heart-lymph-frame-results.zip",
+    "bytes": 876845,
+    "sha256": "ef7dd29e7c1f438806f39305908e71f0f54b916cd868f3bdb5a6ded7ef71a064",
+    "payloads": 1,
+    "payloadBytes": 874844,
+    "key": "library/med-assets/collections/ef7dd29e7c1f438806f39305908e71f0f54b916cd868f3bdb5a6ded7ef71a064--rgc004-heart-lymph-frame-results.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/rgc004-heart-lymph-frame-results.json",
+      "sha256": "55b83410f5317f406ea9e069c4795fe47fbba0bb30647eb774f6744dd027a9cb",
+      "bytes": 1665
+    }
   }
 }

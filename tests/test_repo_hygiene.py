@@ -123,12 +123,12 @@ class RepositoryHygieneTests(unittest.TestCase):
         del self.policy['legacyJpeg'][name]
         self.check()
 
-    def test_jpeg_attributes_preserve_existing_paths_and_select_new_paths(self):
+    def test_jpeg_attributes_select_existing_and_new_paths(self):
         self.track('.gitattributes', (ROOT / '.gitattributes').read_bytes())
         old = 'reviews/body-systems/2026-11-20-surface-quality/comparison.jpg'
         actual = self.git(self.root, 'check-attr', '--cached', 'filter', '--', old, 'new.jpg', 'new.JPEG')
         self.assertEqual(actual.splitlines(), [
-            f'{old}: filter: unspecified'.encode(), b'new.jpg: filter: lfs', b'new.JPEG: filter: lfs',
+            f'{old}: filter: lfs'.encode(), b'new.jpg: filter: lfs', b'new.JPEG: filter: lfs',
         ])
 
     def test_missing_policy_fails_closed(self):

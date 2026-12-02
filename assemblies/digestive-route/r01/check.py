@@ -8,8 +8,8 @@ from pathlib import Path
 import struct
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from glb import decode
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
+from med_assets.glb import decode
 
 
 def read_accessor(document, data, index, fmt):

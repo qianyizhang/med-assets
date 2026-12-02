@@ -1,7 +1,6 @@
 """Check the early-pregnancy packed ports and the original registered planes."""
 
 import argparse
-import importlib.util
 import json
 import struct
 from hashlib import sha256
@@ -13,9 +12,10 @@ from delivery import read_poses, validate_mesh
 from geometry import VOXEL_MM
 from rebuild import PORTS
 from scipy.spatial import cKDTree
+from med_assets import mesh_topology
+from med_assets.ultrasound import mesh_measurement
 
 ROOT = Path(__file__).resolve().parents[2]
-CAMPAIGN = ROOT / "records/campaigns/ultrasound-refinement"
 CAVITIES = {"uterus", "yolk-sac", "amnion"}
 PLANES = {
     "uterus": (12,),
@@ -26,14 +26,9 @@ PLANES = {
 }
 
 
-def campaign_helper(wave):
-    path = CAMPAIGN / wave / "measure.py"
-    spec = importlib.util.spec_from_file_location(f"wave_{wave}", path)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot load comparison methods from {path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def identity(path):
+    raw = path.read_bytes()
+    return {"sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
 
 
 def packed(path):
@@ -45,14 +40,14 @@ def packed(path):
     return points, indices
 
 
-def shell_volumes(geometry, points, faces):
+def shell_volumes(points, faces):
     edges = faces[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)
-    _, components = geometry.connectivity(edges)
+    _, components = mesh_topology.connectivity(edges)
     a, b, c = points[faces].transpose(1, 0, 2)
-    return np.bincount(components[faces[:, 0]], weights=geometry.dot(a, np.cross(b, c)) / 6)
+    return np.bincount(components[faces[:, 0]], weights=mesh_measurement.dot(a, np.cross(b, c)) / 6)
 
 
-def assess(geometry, turns, baseline, replay, poses, name):
+def assess(baseline, replay, poses, name):
     path = replay / f"{name}.mesh"
     original = baseline / "scenes" / f"{name.replace('-', '_')}.mesh"
     _, old_faces = packed(original)
@@ -61,8 +56,8 @@ def assess(geometry, turns, baseline, replay, poses, name):
     points, faces = packed(path)
     points *= VOXEL_MM
     dense, candidate = rv[rf], points[faces]
-    topology = geometry.topology(points, faces)
-    volumes = shell_volumes(geometry, points, faces)
+    topology = mesh_topology.topology(points, faces)
+    volumes = shell_volumes(points, faces)
     sign_pattern = [-1, 1] if name in CAVITIES else [1]
     topology_ok = (
         topology["components"] == len(sign_pattern)
@@ -80,8 +75,8 @@ def assess(geometry, turns, baseline, replay, poses, name):
             )
         )
     )
-    turning = turns.silhouette(dense, candidate, 3)
-    field_sample, mesh_sample = (geometry.samples(tris) for tris in (dense, candidate))
+    turning = mesh_measurement.silhouette(dense, candidate, 3)
+    field_sample, mesh_sample = (mesh_measurement.samples(tris) for tris in (dense, candidate))
     distance = {}
     for label, source, target in (
         ("fieldToMesh", field_sample, mesh_sample),
@@ -97,9 +92,9 @@ def assess(geometry, turns, baseline, replay, poses, name):
         normal = np.cross(pose["width"], pose["beam"])
         for offset in (-1.5, 0.0, 1.5):
             origin = np.asarray(pose["contact"]) * VOXEL_MM + offset * normal
-            a, b = (geometry.cut(mesh, origin, normal) for mesh in (dense, candidate))
+            a, b = (mesh_measurement.cut(mesh, origin, normal) for mesh in (dense, candidate))
             cut = (
-                max(geometry.compare(a, b)["maxMm"], geometry.compare(b, a)["maxMm"])
+                max(mesh_measurement.compare(a, b)["maxMm"], mesh_measurement.compare(b, a)["maxMm"])
                 if len(a) and len(b)
                 else None
             )
@@ -112,7 +107,7 @@ def assess(geometry, turns, baseline, replay, poses, name):
                     meshSegments=len(b),
                 )
             )
-    reference_volume = shell_volumes(geometry, rv, rf).sum()
+    reference_volume = shell_volumes(rv, rf).sum()
     volume_delta = float((topology["signedVolumeMm3"] / reference_volume - 1) * 100)
     bounds_error = float(
         np.max(np.abs(np.array([points.min(0), points.max(0)]) - np.array([rv.min(0), rv.max(0)])))
@@ -121,7 +116,7 @@ def assess(geometry, turns, baseline, replay, poses, name):
         max(
             float(
                 np.sqrt(
-                    geometry.squared_distance(
+                    mesh_measurement.squared_distance(
                         np.repeat([pole], len(candidate), axis=0), candidate
                     ).min()
                 )
@@ -143,7 +138,7 @@ def assess(geometry, turns, baseline, replay, poses, name):
     raw = path.read_bytes()
     return dict(
         mesh=dict(sha256=sha256(raw).hexdigest(), bytes=len(raw), triangles=len(faces)),
-        baseline=geometry.identity(original) | {"triangles": len(old_faces)},
+        baseline=identity(original) | {"triangles": len(old_faces)},
         topology=topology,
         signedShellsMm3=volumes.tolist(),
         turningSilhouette=turning,
@@ -163,11 +158,10 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
 
-    geometry, turns = (campaign_helper(wave) for wave in ("wave-1", "wave-1b"))
     poses = read_poses(args.baseline / "sweep.js")
     results = {}
     for name in PORTS:
-        result = assess(geometry, turns, args.baseline, args.replay, poses, name)
+        result = assess(args.baseline, args.replay, poses, name)
         results[name] = result
         print(name, result["gates"], flush=True)
     staged = {

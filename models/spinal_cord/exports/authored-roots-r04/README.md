@@ -4,9 +4,9 @@
 makes the dorsal ganglion, separate ventral root and their distal mixed-nerve
 union visible. It preserves the r03 cord, conus and non-neural filum exactly.
 
-![Matched pair geometry projections](../../../../reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-pair.svg)
+![Matched pair geometry projections](../../../../reviews/spinal_cord/2026-10-29-authored-roots-r04/display/comparison-pair.webp)
 
-The image is a **flat SVG projection of the generated geometry, not a screenshot**.
+The image displays the [exact SVG projection](../../../../reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-pair.svg) of the generated geometry.
 The independent visual review inspected matched, neutral-shaded Cycles PNGs.
 The exact reviewed [candidate GLB](candidate.glb) is now referenced through Git LFS on this branch. Fresh independent GitHub HTTPS readback matched its hash and size; see [delivery receipt](delivery.json). Reviewed PNGs remain separately retained. This does not change existing gallery/model selection. Whole-model status remains **Needs
 revision**; no quality-count increase is claimed.

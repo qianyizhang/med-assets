@@ -28,5 +28,5 @@ for recipe in ('render_source.py', 'render_context.py'):
     subprocess.run(['blender', '-b', '--python', str(out / 'scripts' / recipe)], check=True)
 produced = out / 'models/prostate_hra/exports/source-candidate-01/prostate_hra_native_frame.glb'
 assert hashlib.sha256(produced.read_bytes()).hexdigest() == paths['VH_M_Prostate.glb'][1]
-subprocess.run(['blender', '-b', '--python', str(ROOT / 'tests/blender/audit_exact_tuple_topology.py'), '--', str(produced), str(out / 'exact-tuple-topology.json')], check=True)
+subprocess.run(['blender', '-b', '--python', str(ROOT / 'tools/audit_exact_tuple_topology.py'), '--', str(produced), str(out / 'exact-tuple-topology.json')], check=True)
 print('PASS source identity, offline rendering execution and explicit edge audit. No anatomy/runtime certification.')

@@ -11,6 +11,7 @@ Shared terms for the public gallery, storage and recovery, and the anatomical re
 | Asset | An independently reusable work, such as a model, assembly, diagram or generator. Several use cases can use the same asset. |
 | Asset Library | The Gallery’s curated index of publicly listable, reusable assets. An **asset page** brings together one asset’s revisions, parts, capabilities, uses and available exports. |
 | Use Cases | Gallery destination for authored teaching experiences. A **use case** is a learner question addressed by an authored experience. A **collection** groups related use cases. A **lesson stop** is one step within a use case. |
+| Maintained teaching collection | A collection whose learner activities, asset bindings and supporting evidence have ongoing maintenance. |
 | Teaching | The learner’s view of a use case, such as a system assembly, diagram or ultrasound sweep presented for a particular question. |
 | Development | The author’s view of the same use case. It connects a stop or keyframe to the exact assets and parts involved, open questions and evidence for decisions. |
 | Experiments & Archive | Collection within Use Cases for retained public experiments and historical teaching material. An entry identifies its purpose, status and limitations. |

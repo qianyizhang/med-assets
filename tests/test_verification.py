@@ -14,6 +14,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import verify
+from format_governance import LEDGERS
+from med_assets.governance import encode_ledger
 
 
 class VerificationTests(unittest.TestCase):
@@ -75,6 +77,10 @@ class VerificationTests(unittest.TestCase):
 
     def test_offline_suite_omission_fails_but_staged_retirement_passes(self):
         self.offline_checkout()
+        self.track('tools/format_governance.py', (ROOT / 'tools/format_governance.py').read_bytes())
+        for name, field in LEDGERS.items():
+            entries = {} if field == 'paths' else []
+            self.track(name, encode_ledger({'schemaVersion': 1, field: entries}, field).encode())
         self.track('experiments/ultrasound-sweep/survey_chapter_assets.py',
                    b"import sys\nassert sys.argv[1:] == ['gate-metadata']\n")
         with (patch.object(verify, 'check_teaching'), patch.object(verify, 'check_recipe_dependencies'),
@@ -82,6 +88,26 @@ class VerificationTests(unittest.TestCase):
             self.assert_retirement('tests/test_retired.py',
                                    b'import unittest\nclass Retired(unittest.TestCase):\n def test_pass(self): pass\n',
                                    lambda: verify.offline(self.root))
+
+    def test_offline_rejects_an_unknown_source_recovery(self):
+        self.offline_checkout()
+        self.track('transport/collection-archives.json', b'{}')
+        self.track('models/fixture/asset.record.json', json.dumps({
+            'sources': [{
+                'sourceId': 'prior',
+                'path': 'models/fixture/old.glb',
+                'sha256': self.digest,
+                'bytes': len(self.data),
+                'license': 'CC BY 4.0',
+                'recovery': {
+                    'kind': 'collection',
+                    'collection': 'unknown',
+                    'member': 'models/fixture/old.glb',
+                },
+            }],
+        }).encode())
+        with self.assertRaisesRegex(ValueError, 'Unknown recovery collection'):
+            verify.offline(self.root)
 
     def test_gallery_suite_omission_fails_but_staged_retirement_passes(self):
         self.offline_checkout()

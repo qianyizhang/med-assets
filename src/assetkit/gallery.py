@@ -8,9 +8,11 @@ from collections import defaultdict
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, Literal, TypedDict
 
-from med_assets.artifacts import repo_file, source_path, unique_keys
-from med_assets.teaching import CurrentTeaching
 from pydantic import Field, model_validator
+
+from med_assets.artifacts import claim_identity, repo_file, source_path, unique_keys
+from med_assets.governance import encode_ledger
+from med_assets.teaching import CurrentTeaching
 
 from .blobs import verify
 from .errors import AssetKitError
@@ -184,6 +186,49 @@ def _check_native_storage(registry: AssetRegistry, admission: LibraryAdmission) 
                 raise AssetKitError(
                     f"Gallery native export storage is {export.storage_status}: {path}"
                 )
+
+
+def retained_delivery_glbs(repo: Path) -> dict[str, tuple[str, int]]:
+    """Allow an exact delivered legacy GLB to stay discoverable after local retirement."""
+    if not all(
+        repo_file(repo, path, exists=False).exists() for path in (ADMISSION, DELIVERY_INDEX)
+    ):
+        return {}
+    indexed = defaultdict(list)
+    for row in _document(repo, DELIVERY_INDEX)["assets"]:
+        if "path" in row:
+            indexed[row["path"]].append(row)
+    claims = {}
+    for path, raw in _document(repo, ADMISSION)["paths"].items():
+        parts = PurePosixPath(path).parts
+        if (
+            len(parts) != 5
+            or parts[0] != "models"
+            or parts[2] != "exports"
+            or not parts[-1].endswith(".glb")
+        ):
+            continue
+        disposition = raw.get("disposition")
+        if not isinstance(disposition, dict) or disposition.get("kind") != "delivery-only":
+            continue
+        source_path(path)
+        row = Admission.model_validate(raw)
+        matches = indexed[path]
+        asset = matches[0] if len(matches) == 1 else {}
+        if (
+            asset.get("deliveryOnly") is not True
+            or asset.get("mediaType") != "model/gltf-binary"
+            or asset.get("name") != parts[-1]
+            or claim_identity(asset) != (row.sha256, row.bytes)
+            or any(asset.get(flag) is True for flag in ("localOnly", "private", "restricted"))
+        ):
+            raise AssetKitError(
+                f"Legacy delivery-only GLB differs from the public identity: {path}"
+            )
+        repo_file(repo, disposition["evidence"])
+        repo_file(repo, path, exists=False)
+        claims[path] = (row.sha256, row.bytes)
+    return claims
 
 
 def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
@@ -376,7 +421,8 @@ def main() -> None:
             json.load(sys.stdin, object_pairs_hook=unique_keys)
         )
         if sys.argv[1:] == ["--plan"]:
-            print(plan_library_admission(Path.cwd(), compiled).to_json())
+            plan = plan_library_admission(Path.cwd(), compiled)
+            print(encode_ledger(plan.to_dict(), "paths"), end="")
         else:
             check_compiled_library(Path.cwd(), compiled)
     except (AssetKitError, KeyError, ValueError, OSError) as exc:

@@ -8,8 +8,11 @@ from urllib.parse import unquote, urlsplit
 
 from assetkit import Workspace
 from med_assets.artifacts import repo_file, source_path, unique_keys
+from med_assets.collection_members import collection_members, member_manifest_pin
 from med_assets.derivatives import DISPLAY_DERIVATIVES
 from med_assets.teaching import ASSESSMENTS, SELECTIONS, CurrentTeaching, check_promotion_journal, locked_store
+from med_assets.ultrasound import review_images
+from med_assets.ultrasound.review_archives import REVIEW_ROOT, is_review_archive, review_archive_members
 from delivery_catalog import DELIVERY_INDEX, current_paths
 from restore_collection import checksum_members
 from verify_recipe_dependencies import recipe_roots, verify_graph
@@ -148,6 +151,14 @@ def explain(root, paths):
             for reference in local_references(body, owner):
                 add(reference, f'Open work item ({status[1]})', owner)
 
+    if any(path.startswith(REVIEW_ROOT + '/') for path in wanted):
+        development = PurePosixPath(REVIEW_ROOT).parent
+        for path in sorted((root / REVIEW_ROOT).glob('*/reviews.json')):
+            owner = path.relative_to(root)
+            for record in read_json(root, owner)['records']:
+                for image in review_images(record):
+                    add((development / source_path(image)).as_posix(), 'Workbench comparison witness', owner)
+
     for archive, record in read_json(root, ARCHIVES).items():
         if 'checksumList' in record:
             checksums = record['checksumList']['path']
@@ -156,6 +167,17 @@ def explain(root, paths):
                 add(path, f'Declared recovery member · {archive}', checksums)
             for path in record.get('mediaBytes', {}):
                 add(path, 'Optional local Gallery film', ARCHIVES)
+        elif is_review_archive(record):
+            claims = review_archive_members(root, archive, record)
+            manifest = member_manifest_pin(record)['path']
+            add(manifest, f'Archive review manifest · {archive}', ARCHIVES)
+            for claim in claims.values():
+                add(claim['path'], f'Declared recovery member · {archive}', manifest)
+        elif 'membersManifest' in record:
+            manifest = record['membersManifest']['path']
+            add(manifest, f'Archive member manifest · {archive}', ARCHIVES)
+            for path in collection_members(root, archive, record):
+                add(path, f'Declared recovery member · {archive}', manifest)
         else:
             gaps.append(f'{archive} lists members inside its ZIP. That member list was not inspected.')
 

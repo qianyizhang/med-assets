@@ -98,9 +98,13 @@
       "sha256": "0278b20fd0f232119214651bde722c3f80b25f97bce695db55943868ca89e0ad",
       "bytes": 2089
     },
-    "records/campaigns/ultrasound-refinement/wave-1/measure.py": {
-      "sha256": "dbe542387aa2bc24f63c9d35e716123f6c7c1c2c953b808720b0fe6f7b6cdad7",
-      "bytes": 17992
+    "src/med_assets/mesh_topology.py": {
+      "sha256": "e38535d68a5fbe33e83a535f8dc5ed0438b108ce4d9284f113b5191b7be7b868",
+      "bytes": 3700
+    },
+    "src/med_assets/ultrasound/mesh_measurement.py": {
+      "sha256": "d93a9b0ea5297de201fb24691ebb74e75cb61154ebbd447d4ea9b76f3330cf5b",
+      "bytes": 6300
     }
   },
   "frozenComparisonSha256": "c6ab5757a6aa3b26fccf6011ff27e3e551555ed1aadd8397cd51141f27bedb67",

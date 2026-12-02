@@ -10,8 +10,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PREVIOUS = HERE.parent / "refinement-economy"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "lib"))
-from tools.glb import decode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode
 from med_assets.glb_projection import count_triangles, project, verify
 
 def run(task, options, folder, helpers):

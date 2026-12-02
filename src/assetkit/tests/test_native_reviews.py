@@ -8,13 +8,13 @@ import runpy
 from pathlib import Path
 
 import pytest
-from med_assets.teaching import ASSESSMENTS, SELECTIONS
 from typer.testing import CliRunner
 
 from assetkit import Workspace
 from assetkit.cli import app
 from assetkit.curation import Review
 from assetkit.workspace import ShowAssetResult
+from med_assets.teaching import ASSESSMENTS, SELECTIONS
 
 ASSET = "anatomy:fixture:review"
 MAIN = "models/fixture/main.glb"

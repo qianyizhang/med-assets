@@ -50,10 +50,6 @@ export async function createPayloadReader(repo, previewSnapshotSha256) {
       if (bytes?.length === asset.bytes && sha256(bytes) === asset.sha256) return bytes;
       const projection = await readRetainedProjection(p, asset);
       if (projection) return projection;
-      if (/^experiments\/dental-video-treatments\/fonts\/DejaVuSans(?:-Bold)?\.ttf$/u.test(p)) {
-        const font = await repoFile('sources/fonts/dejavu/' + path.basename(p));
-        if (font?.length === asset.bytes && sha256(font) === asset.sha256) return font;
-      }
       if (/^heart\/Cardiac_Atlas\/exports\/anatomy_(meshes|details)\.json$/u.test(p)) {
         const packed = await repoFile(p + '.gz');
         if (packed) {
@@ -61,6 +57,11 @@ export async function createPayloadReader(repo, previewSnapshotSha256) {
           if (original.length === asset.bytes && sha256(original) === asset.sha256) return original;
         }
       }
+    }
+    // Published indexes can name an older copy of a shared repository font.
+    if (asset.mediaType === 'font/ttf' && /^DejaVuSans(?:-Bold)?\.ttf$/u.test(asset.name)) {
+      const font = await repoFile('sources/fonts/dejavu/' + asset.name);
+      if (font?.length === asset.bytes && sha256(font) === asset.sha256) return font;
     }
     return null;
   }

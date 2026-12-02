@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 import point_cloud_utils as pcu
-from verify import disconnected_vertex_links, metrics, nesting, unpack
+from verify import disconnected_vertex_links, nesting, unpack
+from med_assets import mesh_topology
 
 OWNER = Path(__file__).resolve().parent
 
@@ -44,7 +45,7 @@ def read_npz(path):
         return data["vertices"], data["faces"].astype(np.int32)
 
 
-def verify_export(geometry, name, reference_name, config, first, second, sweep):
+def verify_export(name, reference_name, config, first, second, sweep):
     candidate = first / f"{name}.mesh"
     raw = candidate.read_bytes()
     if raw != (second / candidate.name).read_bytes():
@@ -55,8 +56,8 @@ def verify_export(geometry, name, reference_name, config, first, second, sweep):
         )
     scene = unpack(candidate, config["millimetresPerUnit"])
     points, faces = scene
-    topology = geometry.topology(points, faces)
-    topology["disconnectedVertexLinks"] = disconnected_vertex_links(geometry, faces)
+    topology = mesh_topology.topology(points, faces)
+    topology["disconnectedVertexLinks"] = disconnected_vertex_links(faces)
     if (
         topology["components"] != 1
         or topology["euler"] != 2
@@ -102,13 +103,12 @@ def main():
     parser.add_argument("receipt", type=Path)
     args = parser.parse_args()
     config = json.loads((OWNER / "atlas_reference.json").read_bytes())
-    geometry = metrics("wave-1")
     detail, meshes = {}, {}
     for name, ref in (("axillary-node", "closed-capsule"), ("fatty-hilum", "modeled-hilum")):
         detail[name], meshes[name] = verify_export(
-            geometry, name, ref, config, args.first, args.second, args.candidate_sweep
+            name, ref, config, args.first, args.second, args.candidate_sweep
         )
-    enclosure = nesting(geometry, meshes["axillary-node"], meshes["fatty-hilum"])
+    enclosure = nesting(meshes["axillary-node"], meshes["fatty-hilum"])
     if enclosure["intersectingNonincidentPairs"] or not np.isclose(
         enclosure["hilumInteriorWinding"], 1
     ):

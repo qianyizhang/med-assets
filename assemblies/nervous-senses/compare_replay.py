@@ -4,8 +4,8 @@ import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tools'))
-from glb import decode
+sys.path.insert(0, str(ROOT / 'src'))
+from med_assets.glb import decode
 
 
 def snapshot(path):

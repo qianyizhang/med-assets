@@ -10,7 +10,7 @@ bracket outside the tissue, not an anatomical cap or reconstructed cord.
 small SVGs referencing the existing exact contact image. Native PNG comparisons,
 portable SVGs and printable PDFs were produced locally; the front comparison was
 shared privately and independently reviewed. The exact approved
-[front Original/Updated comparison](screenshots/front-comparison.png) is now
+[front Original/Updated comparison](screenshots/display/front-comparison.webp) is now
 delivered through Git LFS with fresh GitHub size/hash readback; see
 [publication.json](publication.json). Other private raster evidence remains private.
 The committed SVG's external image may not display in GitHub's

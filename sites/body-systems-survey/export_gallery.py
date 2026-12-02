@@ -4,10 +4,15 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import sys
 import xml.etree.ElementTree as ET
 
 from gallery_plan import GALLERY, REPO, SOURCE, WORKSHOP_ASSEMBLIES, WORKSHOP_CONFIG, core_scenes, study_records
 from report import presentation, workshop_presentation
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(SOURCE.parents[1] / "src"))
+from med_assets.governance import encode_ledger, write_atomic
 
 DISPLAY = REPO / "lessons/body-systems/display"
 DISPLAY_INDEX = DISPLAY / "index.json"
@@ -232,8 +237,10 @@ def export():
     if index_bytes != previous_index:
         DISPLAY_INDEX.write_bytes(index_bytes)
     if ordered_assets != manifest["assets"]:
+        if manifest_path.read_bytes() != manifest_bytes:
+            raise ValueError("Gallery delivery index changed during Body Systems export.")
         manifest["assets"] = ordered_assets
-        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        write_atomic(manifest_path, encode_ledger(manifest, "assets"))
     if replay != REPLAY_BINDINGS.read_text():
         REPLAY_BINDINGS.write_text(replay)
 

@@ -1,7 +1,6 @@
 """Verify clean packed ports against the dense authored reference and saved planes."""
 
 import argparse
-import importlib.util
 import json
 import struct
 from hashlib import sha256
@@ -13,9 +12,10 @@ from geometry import VOXEL_MM
 from PIL import Image, ImageDraw, ImageFont
 from rebuild import PORTS
 from scipy.spatial import cKDTree
+from med_assets import mesh_topology
+from med_assets.ultrasound import mesh_measurement
 
 ROOT = Path(__file__).resolve().parents[2]
-CAMPAIGN = ROOT / "records/campaigns/ultrasound-refinement"
 # The calvarial band wraps the vault with bilateral orbital notches.
 # The spine and femora intentionally contain separate solid components.
 TOPOLOGY = {
@@ -45,14 +45,9 @@ BASELINE = {
 DIRECTIONS = ("fieldToMesh", "meshToField")
 
 
-def campaign_helper(wave):
-    path = CAMPAIGN / wave / "measure.py"
-    spec = importlib.util.spec_from_file_location(f"wave_{wave}", path)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot load comparison methods from {path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def identity(path):
+    raw = path.read_bytes()
+    return {"sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
 
 
 def packed(path):
@@ -64,9 +59,9 @@ def packed(path):
     return points * VOXEL_MM, indices
 
 
-def distances(geometry, reference, candidate):
+def distances(reference, candidate):
     """Use 0.5 mm covering samples to bound the continuous 3D error."""
-    samples = [geometry.samples(primitives) for primitives in (reference, candidate)]
+    samples = [mesh_measurement.samples(primitives) for primitives in (reference, candidate)]
     checks = {}
     for label, source, target in zip(DIRECTIONS, samples, reversed(samples), strict=True):
         d = cKDTree(target).query(source, workers=2)[0]
@@ -81,14 +76,14 @@ def distances(geometry, reference, candidate):
     return checks
 
 
-def component_volumes(geometry, points, faces):
+def component_volumes(points, faces):
     edges = faces[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)
-    _, components = geometry.connectivity(edges)
+    _, components = mesh_topology.connectivity(edges)
     a, b, c = points[faces].transpose(1, 0, 2)
-    return np.bincount(components[faces[:, 0]], weights=geometry.dot(a, np.cross(b, c)) / 6)
+    return np.bincount(components[faces[:, 0]], weights=mesh_measurement.dot(a, np.cross(b, c)) / 6)
 
 
-def draw_sections(name, geometry, source, original, candidate, baselines, output):
+def draw_sections(name, source, original, candidate, baselines, output):
     """Render matched full cuts at the saved plane and two parallel offsets."""
     width, height = 310, 260
     ink = ("#ffc16e", "#a89abf", "#49e6db")
@@ -110,7 +105,7 @@ def draw_sections(name, geometry, source, original, candidate, baselines, output
         offsets = (-1.5, 0.0, 1.5)
         cuts = [
             [
-                geometry.cut(triangles, contact + offset * normal, normal)
+                mesh_measurement.cut(triangles, contact + offset * normal, normal)
                 for triangles in (source, original, candidate)
             ]
             for offset in offsets
@@ -139,7 +134,7 @@ def draw_sections(name, geometry, source, original, candidate, baselines, output
                 dict(
                     zip(
                         DIRECTIONS,
-                        (geometry.compare(field, refined), geometry.compare(refined, field)),
+                        (mesh_measurement.compare(field, refined), mesh_measurement.compare(refined, field)),
                         strict=True,
                     )
                 )
@@ -170,7 +165,6 @@ def main():
     parser.add_argument("--only", choices=PORTS, action="append")
     args = parser.parse_args()
     args.output.mkdir(parents=True)
-    geometry, turns = (campaign_helper(wave) for wave in ("wave-1", "wave-1b"))
     results = {}
     all_passed = True
     for name in args.only or PORTS:
@@ -181,9 +175,9 @@ def main():
             source_points, source_faces = reference["vertices"], reference["faces"]
         points, faces = packed(path)
         dense, candidate = source_points[source_faces], points[faces]
-        topology = geometry.topology(points, faces)
+        topology = mesh_topology.topology(points, faces)
         components, euler = TOPOLOGY[name]
-        shell_volumes = component_volumes(geometry, points, faces)
+        shell_volumes = component_volumes(points, faces)
         topology_ok = (
             topology["components"] == components
             and topology["euler"] == euler
@@ -199,9 +193,9 @@ def main():
                 )
             )
         )
-        turning = turns.silhouette(dense, candidate, 3)
-        distance = distances(geometry, dense, candidate)
-        volume = component_volumes(geometry, source_points, source_faces).sum()
+        turning = mesh_measurement.silhouette(dense, candidate, 3)
+        distance = distances(dense, candidate)
+        volume = component_volumes(source_points, source_faces).sum()
         volume_delta = float((topology["signedVolumeMm3"] / volume - 1) * 100)
         bounds = float(
             np.max(
@@ -225,14 +219,14 @@ def main():
         raw = path.read_bytes()
         results[name] = dict(
             mesh={"sha256": sha256(raw).hexdigest(), "bytes": len(raw), "triangles": len(faces)},
-            baseline=geometry.identity(baseline) | {"triangles": len(rf)},
+            baseline=identity(baseline) | {"triangles": len(rf)},
             topology=topology,
             turningSilhouette=turning,
             bidirectionalSurfaceDistance=distance,
             volumeDeltaPercent=volume_delta,
             boundsErrorMm=bounds,
             savedPlaneDiagnostics=draw_sections(
-                name, geometry, dense, rv[rf], candidate, args.baseline, args.output
+                name, dense, rv[rf], candidate, args.baseline, args.output
             ),
             gates=gates,
         )

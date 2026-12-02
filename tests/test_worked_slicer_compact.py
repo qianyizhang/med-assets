@@ -50,7 +50,7 @@ class CompactVisitTests(unittest.TestCase):
 
     def runtime_fixture(self):
         source = VISITS / 'breast-supplemental-screening/visit.json'
-        original, _ = schema.load_visit(source)
+        original, _ = compact.load_visit(source)
         authoring = deepcopy(original)
         authoring['version'] = 2
         for chapter in chapters(authoring):
@@ -65,17 +65,17 @@ class CompactVisitTests(unittest.TestCase):
         return source, original, authoring
 
     def test_runtime_compacts_saved_pose_and_expands_exact_page(self):
-        source, original, authoring = self.runtime_fixture()
+        _, original, authoring = self.runtime_fixture()
         table = chapters(authoring)[0]['poseTimeline']
         lines = compact.encoded(authoring).decode().splitlines()
-        self.assertLessEqual(len(lines), len(source.read_bytes().splitlines()) // 4)
+        self.assertLessEqual(len(lines), len(json.dumps(original, indent=2).splitlines()) // 4)
         row = json.dumps(table['rows'][0], ensure_ascii=False)
         rows = next(i for i, line in enumerate(lines) if '"rows": [' in line)
         self.assertEqual(lines[rows + 1].strip().removesuffix(','), row)
         self.compare_page(original, self.resolve(authoring))
 
     def test_ct_table_expands_source_frames_and_paths_exactly(self):
-        original, _ = schema.load_visit(VISITS / 'abdomen-survey/visit.json')
+        original, _ = compact.load_visit(VISITS / 'abdomen-survey/visit.json')
         authoring = deepcopy(original)
         authoring['version'] = 2
         chapter = chapters(authoring)[0]
@@ -118,6 +118,8 @@ class CompactVisitTests(unittest.TestCase):
             self.resolve(authoring)
 
     def test_version_one_passes_through(self):
-        for path in sorted(VISITS.glob('*/visit.json')):
-            with self.subTest(visit=path.parent.name):
-                self.assertEqual(compact.load_visit(path), schema.load_visit(path))
+        _, original, _ = self.runtime_fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'visit.json'
+            path.write_text(json.dumps(original, indent=2))
+            self.assertEqual(compact.load_visit(path), schema.load_visit(path))

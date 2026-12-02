@@ -5,8 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from tools.glb import decode, encode
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'src'))
+from med_assets.glb import decode, encode
 
 MANIFEST = 'sources/datasets/hra/ovary-tubal-context/source-manifest.json'
 GENERATOR = 'med-assets native ovary/tubal context r01'

@@ -12,8 +12,8 @@ from pathlib import Path
 import numpy as np
 
 PACKAGE = Path(__file__).resolve().parent
-sys.path.insert(0, str(PACKAGE.parents[1] / 'tools'))
-from glb import decode
+sys.path.insert(0, str(PACKAGE.parents[1] / 'src'))
+from med_assets.glb import decode
 
 CLIP = 'Illustrative breathing · 4 seconds'
 AMPLITUDES = {

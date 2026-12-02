@@ -6,13 +6,6 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
-from med_assets.artifacts import declared_identity
-from med_assets.ultrasound_review import (
-    RUBRIC_PATH,
-    recipe_hashes,
-    validate_reviews,
-    worked_breast_recipe_hashes,
-)
 
 from assetkit import AssetKitError, AssetRegistry
 from assetkit.ultrasound_reviews import (
@@ -23,6 +16,14 @@ from assetkit.ultrasound_reviews import (
     REVIEW_ROOT,
     load_ultrasound_reviews,
 )
+from med_assets.artifacts import declared_identity
+from med_assets.ultrasound import (
+    RUBRIC_PATH,
+    recipe_hashes,
+    validate_reviews,
+    worked_breast_recipe_hashes,
+)
+from med_assets.ultrasound.review_archives import COLLECTIONS
 
 REPO = Path(__file__).resolve().parents[3]
 LIVER_RECORD = "models/liver_s1233/asset.record.json"
@@ -252,8 +253,19 @@ def test_liver_requires_an_exact_governed_mesh_and_accepts_pointer_identity(tmp_
             f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {length}\n"
         )
     registry = AssetRegistry.load_records(root, (LIVER_RECORD,))
+    archived = f"{folder}/liver-trial-reverse.webp"
+    assert not (root / archived).exists()
+    with pytest.raises(AssetKitError, match="Missing or unpinned archived review witness"):
+        load_ultrasound_reviews(root, registry, target=LIVER_REVIEW_ID)
+
+    collection = "ultrasound-development-originals-trials"
+    entry = json.loads((REPO / COLLECTIONS).read_bytes())[collection]
+    manifest = copy_file(root, entry["membersManifest"]["path"])
+    (root / COLLECTIONS).write_text(json.dumps({collection: entry}))
     (result,) = load_ultrasound_reviews(root, registry, target=LIVER_REVIEW_ID)
     assert result.binding_status == "recorded" and result.mesh_sha256 == LIVER_HASH
+    images = {image.path: image.sha256 for image in result.images}
+    assert images[archived] == json.loads(manifest.read_bytes())[archived]["sha256"]
     track_path = root / LIVER_TRACK
     text = track_path.read_text()
     track_path.write_text(text.replace("anatomy:s1233:liver-window", "anatomy:hra:liver"))

@@ -16,7 +16,7 @@ The [gallery product requirements](README.md) define the four surfaces and link 
 
 The ordinary local Site connects the s1233 Library entry, lesson, comparison and Stage preset. Keep the BodyParts3D pair and s1233 distinct and link them as related studies. Each review or rating belongs to its own export. Preserve direct reload, Back and a return link to the selected revision or imported family. An unavailable model should offer its retained poster and a return route. [Current routes and API](routes-and-api.md)
 
-The exact BodyParts3D review opens in Compare and links back to the same Library family. The [dated census](existing-visualizations.md) records the original survey and legacy inspection routes.
+The exact BodyParts3D review opens in Compare and links back to the same Library family.
 
 ## Shared design across four surfaces
 

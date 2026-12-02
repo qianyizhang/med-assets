@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "evidenceId": "software-ci-heart-lymph-2026-10-23",
   "fileCount": 26,
-  "totalBytes": 1672937,
+  "totalBytes": 821940,
   "files": [
     {
       "file": "ATTRIBUTION.md",
@@ -11,8 +11,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 1959,
-      "sha256": "7c41a04e55e8eb5f43033fbcb8d1ef978a7f7b09bb41a8c87eb667f7a98f18a6"
+      "bytes": 2367,
+      "sha256": "fb57fbbb1112e2d5c5e463e2b4052b7b85622c636efd85022f7ec00e949ec201"
     },
     {
       "file": "browser-provenance.json",
@@ -20,9 +20,9 @@
       "sha256": "4b5df05e9f328b50c313e10e02e9d2e5615d31cc1c5b0aa5bcc40210726c61cc"
     },
     {
-      "file": "frame-results.json",
-      "bytes": 874844,
-      "sha256": "0e23db5e2a374ff72c9d8ee6ecf82540222254e8d6bdc38157e67658eb839ca8"
+      "file": "frame-summary.json",
+      "bytes": 23439,
+      "sha256": "8eb03b1fe8abb3380da2fba41295936abff5510a86c38d188192f99996128000"
     },
     {
       "file": "images/heart-full-0.canvas.png",
@@ -133,6 +133,15 @@
       "file": "test-provenance.json",
       "bytes": 1861,
       "sha256": "6d9bf9f5df21c647bf8c1d5710630b5d52d6e8ab099abf5728d0508c7654279d"
+    }
+  ],
+  "archivedFiles": [
+    {
+      "collection": "rgc004-heart-lymph-frame-results",
+      "archiveSha256": "ef7dd29e7c1f438806f39305908e71f0f54b916cd868f3bdb5a6ded7ef71a064",
+      "file": "frame-results.json",
+      "bytes": 874844,
+      "sha256": "0e23db5e2a374ff72c9d8ee6ecf82540222254e8d6bdc38157e67658eb839ca8"
     }
   ]
 }

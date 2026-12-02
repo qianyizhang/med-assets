@@ -13,7 +13,7 @@ Replay the exact 20-week maternal RAS display meshes for the standalone Mid Brai
 Use the pinned study environment in the [owner README](../../README.md). Run from repository root with a fresh output directory.
 
 ```sh
-PYTHONPATH="$PWD:$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" OMP_NUM_THREADS=1 \
+PYTHONPATH="$PWD:$PWD/experiments/ultrasound-sweep:$PWD/src" OMP_NUM_THREADS=1 \
   python models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/rebuild.py "$FRESH_OUTPUT"
 ```
 

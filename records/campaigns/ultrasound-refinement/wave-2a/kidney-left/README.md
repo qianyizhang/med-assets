@@ -21,6 +21,8 @@ The source label resolves the renal exterior and recess. A measured renal length
 
 ## Reproduce the decisive checks
 
+Run this replay from the root of the [pinned historical checkout](../../historical-script-replay.md).
+
 Restore the exact Wave 1B delivery and staging tree at the paths in [frozen.json](frozen.json). Use the case and environment in the [package recipe](../../../../../models/kidney_left_s1233/README.md#rebuild). Run these commands from the repository root. The freeze command revalidates the sealed prior mesh and source and regenerates the reference arrays. Perform the package replay into two fresh directories and compare the results with `cmp`.
 
 ```sh

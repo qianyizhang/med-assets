@@ -13,90 +13,11 @@ experiments/ultrasound-sweep/cardiac/reference/*.webm filter=lfs diff=lfs merge=
 experiments/ultrasound-sweep/cardiac/reference/*.zip filter=lfs diff=lfs merge=lfs -text
 experiments/ultrasound-sweep/cases/acquired/*.gif filter=lfs diff=lfs merge=lfs -text
 
-# New JPEGs use LFS. Exact legacy paths retain their existing Git blobs.
 *.[jJ][pP][gG] filter=lfs diff=lfs merge=lfs -text
 *.[jJ][pP][eE][gG] filter=lfs diff=lfs merge=lfs -text
-[attr]legacy-jpeg !filter !diff !merge -text
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/fetus-amniotic_fluid.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/fetus-placenta.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/fetus-uterus.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/late-biometry-amniotic_cavity.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/late-cord-amniotic_cavity.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/late-presentation-cord.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-late-standalone-final-wave-5a/placenta-fetus.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-abdomen-48.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-brain-48.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-heart-8.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-placenta-12.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-spine-limbs-10.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-abdomen-48.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-brain-48.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-heart-8.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-placenta-12.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-placenta-48.jpg legacy-jpeg
-experiments/ultrasound-sweep/development/asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-spine-limbs-10.jpg legacy-jpeg
-lessons/dental-animation/fdi31-layer-reveal/editorial-reveal.jpg legacy-jpeg
-lessons/dental-animation/fdi31-layer-reveal/source-pose.jpg legacy-jpeg
-lessons/dental-layer-controls/media/control-pulp.jpg legacy-jpeg
-lessons/dental-layer-controls/media/control-reset.jpg legacy-jpeg
-lessons/dental-layer-controls/media/control-review-sheet.jpg legacy-jpeg
-lessons/dental-layer-controls/media/control-separated.jpg legacy-jpeg
-lessons/dental-layer-controls/media/control-source.jpg legacy-jpeg
-lessons/dental-layer-controls/media/presentation-review.jpg legacy-jpeg
-lessons/one-breath/review/narrow-unavailable-zh.jpg legacy-jpeg
-lessons/one-breath/review/unavailable-en.jpg legacy-jpeg
-reviews/body-systems/2026-11-20-surface-quality/comparison.jpg legacy-jpeg
-reviews/bone_marrow/2026-11-22-lattice-economy-trial/detail.jpg legacy-jpeg
-reviews/bone_marrow/2026-11-22-lattice-economy-trial/locator.jpg legacy-jpeg
-reviews/bone_marrow/2026-11-22-lattice-economy-trial/overview.jpg legacy-jpeg
-reviews/bone_marrow/2026-11-22-lattice-economy-trial/worst-forward.jpg legacy-jpeg
-reviews/bone_marrow/2026-11-22-lattice-economy-trial/worst-reverse.jpg legacy-jpeg
-reviews/endocrine-locator/adrenal-study-r04/comparison.jpg legacy-jpeg
-reviews/endocrine-locator/adrenal-study-r05/comparison.jpg legacy-jpeg
-reviews/endocrine-locator/adrenal-study-r05/specimen-comparison.jpg legacy-jpeg
-reviews/lung_pair/2026-10-28-five-lobe-teaching/matched-context.jpg legacy-jpeg
-reviews/lung_pair/2026-10-28-five-lobe-teaching/matched-reverse-detail.jpg legacy-jpeg
-reviews/swirendo_fdi31/2026-10-28-balanced-focus/matched-overview-detail.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/bladder-base-comparison.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-0.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-1.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-10.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-11.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-12.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-13.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-14.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-15.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-16.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-17.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-18.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-19.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-2.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-3.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-4.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-5.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-6.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-7.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-8.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/views-9.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/motion-detail.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/motion-neutral-detail.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/motion-whole.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-1.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-2.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-3.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-4.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-5.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-6.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-7.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-8.jpg legacy-jpeg
-reviews/teaching-assessments/2026-11-22-respiratory/views-9.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/bladder-base-landmarks.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/breathing-dome-descent.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/cardiac-wall-motion.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/eye-anterior-order.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/gallbladder-exterior-and-section.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/lymph-node-capsule-and-regions.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/parathyroids-targets-and-companion.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/stomach-exterior-and-section.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/uff-proxy-terminal-evidence.jpg legacy-jpeg
-reviews/teaching-assessments/refinement-risk/views/urethra-course-in-context.jpg legacy-jpeg
+
+# Exact review projections and teaching sheet.
+reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.svg filter=lfs diff=lfs merge=lfs -text
+reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-lower.svg filter=lfs diff=lfs merge=lfs -text
+reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-pair.svg filter=lfs diff=lfs merge=lfs -text
+reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-whole.svg filter=lfs diff=lfs merge=lfs -text

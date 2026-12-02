@@ -1,8 +1,13 @@
+"""Check the exact payloads in the bounded marrow comparison receipt."""
+import json
 from pathlib import Path
-import hashlib,json
-R=Path(__file__).resolve().parents[3]
-r=json.loads((R/'reviews/draft_bone/2026-10-23-marrow-comparison/bounded-record.json').read_text())
-assert r['newAcceptedCandidateCount']==0 and not r['originalGatesChanged']
-for e in r['files']:
- p=(R/e['file']).resolve();assert p.is_relative_to(R.resolve());b=p.read_bytes();assert len(b)==e['bytes'] and hashlib.sha256(b).hexdigest()==e['sha256']
-print('Exact bounded comparison inputs verified; no anatomy/runtime pass.')
+
+from med_assets.derivatives import verified_review_source
+
+ROOT = Path(__file__).resolve().parents[3]
+receipt = json.loads((ROOT / 'reviews/draft_bone/2026-10-23-marrow-comparison/bounded-record.json').read_text())
+if receipt['newAcceptedCandidateCount'] != 0 or receipt['originalGatesChanged']:
+    raise ValueError('Unexpected marrow comparison scope.')
+for entry in receipt['files']:
+    verified_review_source(ROOT, {**entry, 'path': entry['file']})
+print('Exact inputs for the bounded static marrow comparison verified.')

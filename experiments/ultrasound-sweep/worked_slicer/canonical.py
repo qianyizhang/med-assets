@@ -9,12 +9,12 @@ from tempfile import TemporaryDirectory
 
 from med_assets.artifacts import repo_file, verify_payload
 from med_assets.copy_tree import copy_tree
-from med_assets.ultrasound_worked_catalog import load_catalog
-from ultrasound_worked import CLOSEOUT, freeze_playback, read, standalone_files
+from med_assets.ultrasound import load_catalog
+from ultrasound_worked import CLOSEOUT, freeze_playback, read, standalone_files, wave_5b_replay_receipt
 
 from assetkit.registry import AssetRegistry
 
-from .compact import load_visit as load_compact
+from .compact import load_visit
 from .overlay import (
     PACKAGE,
     PREFIX,
@@ -25,7 +25,7 @@ from .overlay import (
     replace_once,
     verify_tree,
 )
-from .schema import load_visit, visit_data
+from .schema import slug, visit_data
 
 
 def digest(raw):
@@ -67,7 +67,7 @@ def wave_visits(repo, decision, receipt):
         raise ValueError('Wave decision differs from the independently reviewed visit order')
     loaded = {}
     for name, source in sources.items():
-        declaration, pin = load_compact(repo_file(repo, source['declaration']))
+        declaration, pin = load_visit(repo_file(repo, source['declaration']))
         visit = selected[name]
         if (pin != visit['manifestSha256'] or pin != source['sha256']
                 or declaration['record']['id'] != name
@@ -213,6 +213,10 @@ def prepare_wave(overlay, release, baseline_package, output, decision_path, revi
     if parent['catalog']['sha256'] != decision['baselineWorkedCatalogSha256']:
         raise ValueError('Predecessor catalog pin differs from its accepted receipt.')
     legacy = load_catalog(baseline_package, parent)
+    if 'compactedPredecessorVisitSha256' in decision:
+        approved = read(repo_file(repo, CLOSEOUT))
+        wave_5b_declarations(repo, approved['visitManifestSha256'],
+                             compacted=decision['compactedPredecessorVisitSha256'])
     metadata = wave_catalog(legacy, decision, receipt, wave_visits(repo, decision, receipt))
     if 'expected' in decision:
         check_expected_scope(metadata, routes, decision)
@@ -243,21 +247,36 @@ def prepare_wave(overlay, release, baseline_package, output, decision_path, revi
         stage.rename(output)
 
 
-def registered_acquisitions(repo, decision, receipt, retirements):
+def wave_5b_declarations(repo, historical, *, compacted=None):
+    """Read current declarations while retaining the separate approved overlay digests."""
+    pins = historical if compacted is None else compacted
+    if not isinstance(pins, dict) or pins.keys() != historical.keys():
+        raise ValueError('Compacted Wave 5B source pins must cover the exact approved visits')
+    folder = PACKAGE.relative_to(REPO).as_posix()
+    declarations = {}
+    for name, expected in pins.items():
+        path = repo_file(repo, f'{folder}/visits/{slug(name)}/visit.json')
+        declaration, digest = load_visit(path)
+        if digest != expected:
+            raise ValueError(f'Accepted Worked declaration changed: {name}')
+        declarations[name] = declaration
+    return declarations
+
+
+def registered_acquisitions(repo, decision, receipt, retirements, *, compacted=None):
     visits = deepcopy(receipt['visits'])
     actual_holds = {visit['id']: sorted(visit['heldChapters']) for visit in visits if visit.get('heldChapters')}
     if (actual_holds != decision['originalPlayback'] or sum(map(len, actual_holds.values())) != 8
             or len(visits) != 11 or sum(len(visit['chapters']) for visit in visits) != 78
             or {visit['id']: visit['manifestSha256'] for visit in visits} != decision['visitManifestSha256']):
         raise ValueError('Canonical chapter dispositions differ from the 86 accepted uses')
-    declarations = [load_visit(PACKAGE / 'visits' / visit['id'] / 'visit.json') for visit in visits]
-    owner_paths = {part['ref']['record'] for declaration, _ in declarations
+    declarations = wave_5b_declarations(repo, decision['visitManifestSha256'], compacted=compacted)
+    owner_paths = {part['ref']['record'] for declaration in declarations.values()
                    for part in declaration['record']['workedSlicer']['parts']}
     registry = AssetRegistry.load_records(repo, sorted(owner_paths))
     promoted_count = 0
-    for visit, (declaration, revision) in zip(visits, declarations, strict=True):
-        if visit['manifestSha256'] != revision:
-            raise ValueError(f"Canonical visit inputs differ from the accepted overlay: {visit['id']}")
+    for visit in visits:
+        declaration = declarations[visit['id']]
         record, _ = visit_data(declaration, registry)
         chapters = {chapter['id']: chapter for chapter in visit['chapters']}
         if set(chapters) != {chapter['id'] for chapter in record['workedSlicer']['chapters']}:
@@ -312,6 +331,8 @@ def remove_drawers(player, decisions, visits, routes):
 def freeze(overlay, release, baseline_package, output, *, repo=REPO, historical_package=None):
     if output.exists() or output.is_symlink():
         raise ValueError('Choose a fresh canonical Worked package directory.')
+    if historical_package is not None:
+        wave_5b_replay_receipt(repo, historical_package, required=True)
     decision = read(repo / CLOSEOUT)
     if decision['schemaVersion'] != 1:
         raise ValueError('Unsupported canonical Worked decision version')

@@ -21,6 +21,10 @@
     "experiments/ultrasound-sweep/prepare_scenes.py": {
       "bytes": 5064,
       "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    },
+    "src/med_assets/ultrasound/maternal_mesh.py": {
+      "bytes": 2764,
+      "sha256": "922e9de5aed315f87ed6048e0581f747f545effb9981533e954a6e3085cd4343"
     }
   },
   "environment": {

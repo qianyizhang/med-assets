@@ -77,8 +77,7 @@ The replay adds editorial placement only; the SWIRendo derivative retains its
 share-alike license. No mesh copies or new visual revisions are committed here.
 
 ```sh
-python3 -m unittest discover -s tests -p test_dental_alignment_replay.py
-python3 tools/verify.py offline
+uv run python tools/verify.py offline
 ```
 
 Actual-payload replay was also compared to all three reviewed aligned GLBs on

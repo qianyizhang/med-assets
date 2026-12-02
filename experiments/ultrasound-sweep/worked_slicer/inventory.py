@@ -15,7 +15,7 @@ import survey_chapter_assets as survey
 
 from assetkit.sweep_loads import SweepLoadBudgets
 
-from .schema import load_visit, mesh_bytes, visit_data
+from .schema import mesh_bytes, visit_data
 
 PACKAGE = Path(__file__).resolve().parent
 DECISION = survey.CAMPAIGN / "wave-5b/closeout.json"
@@ -85,8 +85,8 @@ def declared_visit(declaration, digest):
     return result
 
 
-def checked_catalog_scope(catalog, registry, decision, *, overlay_receipt=None):
-    from .canonical import registered_acquisitions
+def checked_catalog_scope(catalog, registry, decision, *, overlay_receipt=None, compacted=None):
+    from .canonical import registered_acquisitions, wave_5b_declarations
 
     accepted = {row["id"]: row["manifestSha256"] for row in overlay_receipt["visits"]} if overlay_receipt else {}
     pinned = decision["visitManifestSha256"]
@@ -94,18 +94,18 @@ def checked_catalog_scope(catalog, registry, decision, *, overlay_receipt=None):
         raise ValueError("Closeout visit pins differ from the accepted overlay receipt")
     paths = declaration_files()
     survey.check_membership("Accepted Worked declarations", pinned, paths)
+    sources = wave_5b_declarations(survey.ROOT, pinned, compacted=compacted)
     visits = []
     checked = {}
-    for id_, path in sorted(paths.items()):
-        declaration, digest = load_visit(path)
-        if (digest, declaration["baselineManifest"], declaration["workedReceiptSha256"]) != (
-            pinned[id_], decision["baselineManifestSha256"], decision["baselineWorkedReceiptSha256"],
+    for id_, declaration in sorted(sources.items()):
+        if (declaration["baselineManifest"], declaration["workedReceiptSha256"]) != (
+            decision["baselineManifestSha256"], decision["baselineWorkedReceiptSha256"],
         ):
             raise ValueError(f"Accepted Worked declaration changed: {id_}")
         record, exports = visit_data(declaration, registry)
         if record["id"] != id_:
             raise ValueError(f"Worked visit owner differs from its directory: {id_}")
-        visits.append(declared_visit(declaration, digest))
+        visits.append(declared_visit(declaration, pinned[id_]))
         checked[id_] = declaration, record, exports
 
     if overlay_receipt and visits != overlay_receipt["visits"]:
@@ -122,7 +122,7 @@ def checked_catalog_scope(catalog, registry, decision, *, overlay_receipt=None):
             not survey.HEX64.fullmatch(row[k]) for k in ("beforeSha256", "afterSha256")
         ):
             raise ValueError(f"Invalid retired drawer route identity: {row}")
-    expected = registered_acquisitions(survey.ROOT, decision, {"visits": visits}, retired)
+    expected = registered_acquisitions(survey.ROOT, decision, {"visits": visits}, retired, compacted=compacted)
     if scope != expected:
         raise ValueError("Canonical Worked catalog differs from the exact approved visits and dispositions")
     if (sum(len(v["chapters"]) for v in visits) != EXPECTED_REGISTERED
@@ -187,7 +187,8 @@ def checked_combined_scope(catalog, registry, legacy_decision, decision, *, over
     if decision["schemaVersion"] != 2 or decision["wave"] != COMBINED_WAVE or decision["authority"] != "reseal":
         raise ValueError("Combined canonical Worked catalog requires the Wave 5C–5E reseal decision")
     legacy = predecessor_metadata(catalog, decision)
-    checked_catalog_scope(legacy, registry, legacy_decision)
+    checked_catalog_scope(legacy, registry, legacy_decision,
+                          compacted=decision.get("compactedPredecessorVisitSha256"))
     projected = combined_receipt(decision)
     if overlay_receipt is not None and any(overlay_receipt[key] != rows for key, rows in projected.items()):
         raise ValueError("Combined closeout decisions differ from the accepted cumulative overlay")

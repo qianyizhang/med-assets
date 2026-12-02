@@ -1,0 +1,327 @@
+"""Reject stale external recovery metadata through normal AssetKit entry points."""
+
+import json
+from hashlib import sha256
+from pathlib import Path
+
+import pytest
+from typer.testing import CliRunner
+
+from assetkit import AssetKitError, AssetRegistry, ShowAssetResult, UnknownTargetResult, Workspace
+from assetkit.cli import app
+from assetkit.curation import CurationStore, Selection
+from assetkit.gallery import ADMISSION, DELIVERY_INDEX
+from assetkit.records import load_record
+from assetkit.recovery import COLLECTIONS, check_asset_recoveries
+
+OWNER = "models/study"
+RECORD = f"{OWNER}/asset.record.json"
+SOURCE = f"{OWNER}/exports/old/old.glb"
+OUTPUT = f"{OWNER}/exports/current/model.glb"
+MEMBERS = "transport/collection-members/example.json"
+PAYLOAD = b"fixture archived bytes"
+DIGEST = sha256(PAYLOAD).hexdigest()
+SIZE = len(PAYLOAD)
+CLAIM = {"sha256": DIGEST, "bytes": SIZE}
+ZIP_SHA = "a" * 64
+GALLERY_ROUTE = f"/assets/{DIGEST}/old.glb"
+COLLECTION = {"kind": "collection", "collection": "example", "member": SOURCE}
+GALLERY = {"kind": "gallery", "route": GALLERY_ROUTE}
+
+
+def write(repo: Path, name: str, data: bytes) -> None:
+    path = repo / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def write_json(repo: Path, name: str, doc: object) -> None:
+    write(repo, name, json.dumps(doc).encode())
+
+
+def collection(repo, *, member=SOURCE, claim=None, files=1, zip_key=None):
+    raw = json.dumps({member: {"role": "payload", **(CLAIM if claim is None else claim)}}).encode()
+    write(repo, MEMBERS, raw)
+    write_json(
+        repo,
+        COLLECTIONS,
+        {
+            "example": {
+                "file": "example.zip",
+                "bytes": 1024,
+                "sha256": ZIP_SHA,
+                "key": zip_key or f"library/med-assets/collections/{ZIP_SHA}--example.zip",
+                "payloads": files,
+                "payloadBytes": (CLAIM if claim is None else claim)["bytes"],
+                "membersManifest": {
+                    "path": MEMBERS,
+                    "sha256": sha256(raw).hexdigest(),
+                    "bytes": len(raw),
+                },
+            }
+        },
+    )
+
+
+def public_index(repo, *, history=(), path=SOURCE, sha=DIGEST, size=SIZE, delivery_only=False):
+    write_json(
+        repo,
+        DELIVERY_INDEX,
+        {
+            "assets": [
+                {
+                    "path": path,
+                    "historicalPaths": list(history),
+                    "name": "old.glb",
+                    "sha256": sha,
+                    "bytes": size,
+                    "mediaType": "model/gltf-binary",
+                    "deliveryOnly": delivery_only,
+                }
+            ]
+        },
+    )
+
+
+def record(repo, locator, *, identity=None, license="CC BY 4.0"):
+    write(repo, OUTPUT, b"active export")
+    doc = {
+        "schemaVersion": 1,
+        "assetId": "anatomy:fixture:study",
+        "owner": OWNER,
+        "sources": [
+            {
+                "sourceId": "predecessor",
+                "path": SOURCE,
+                "license": license,
+                "recovery": locator,
+                **(CLAIM if identity is None else identity),
+            }
+        ],
+        "revisions": [
+            {
+                "revisionId": "current",
+                "sourceIds": ["predecessor"],
+                "exports": [{"id": "default", "path": OUTPUT}],
+            }
+        ],
+    }
+    write_json(repo, RECORD, doc)
+    return doc
+
+
+@pytest.mark.parametrize("locator", [COLLECTION, GALLERY])
+def test_source_accepts_offline_pin_and_matching_checkout_bytes(tmp_path, locator, monkeypatch):
+    if locator == COLLECTION:
+        collection(tmp_path)
+    else:
+        public_index(tmp_path, path=OUTPUT, history=[SOURCE])
+    record(tmp_path, locator)
+    monkeypatch.setattr("assetkit.cli.check_teaching", lambda repo: "fixture teaching verified\n")
+    cli = CliRunner()
+    for cmd in (["validate"], ["review", "check"]):
+        result = cli.invoke(app, ["--repo", str(tmp_path), *cmd])
+        assert result.exit_code == 0, result.output
+    check_asset_recoveries(tmp_path)
+    expected = ["recoverable", "verified", "pointer-match"]
+    local = [
+        None,
+        PAYLOAD,
+        f"version https://git-lfs.github.com/spec/v1\noid sha256:{DIGEST}\nsize {len(PAYLOAD)}\n".encode(),
+    ]
+    for raw, status in zip(local, expected, strict=True):
+        if raw is not None:
+            write(tmp_path, SOURCE, raw)
+        owner = load_record(tmp_path, RECORD, strict=False)
+        source = next(item for item in owner.inputs if item.path == SOURCE)
+        assert (source.sha256, source.bytes, source.status) == (DIGEST, len(PAYLOAD), status)
+    write(tmp_path, SOURCE, b"wrong content")
+    with pytest.raises(AssetKitError, match="Local recovery source differs"):
+        AssetRegistry.load_records(tmp_path, [RECORD])
+
+
+@pytest.mark.parametrize(
+    ("locator", "message"),
+    [
+        ({**COLLECTION, "collection": "unknown"}, "Unknown recovery collection"),
+        ({**COLLECTION, "member": "models/other/old.glb"}, "member must name"),
+        ({**COLLECTION, "member": "../escape.glb"}, "exact repository-relative file path"),
+        ({**COLLECTION, "route": GALLERY_ROUTE}, "Invalid recovery locator"),
+        ({**GALLERY, "route": GALLERY_ROUTE + "?alias=bad"}, "Malformed immutable Gallery"),
+        (
+            {**GALLERY, "route": GALLERY_ROUTE.replace("old.glb", "%2E%2E")},
+            "Malformed immutable Gallery",
+        ),
+        (
+            {**GALLERY, "route": GALLERY_ROUTE.replace("old.glb", "no-such.glb")},
+            "Unknown or ambiguous",
+        ),
+        (
+            {**GALLERY, "route": GALLERY_ROUTE.replace(DIGEST, ZIP_SHA)},
+            "Malformed immutable Gallery",
+        ),
+        ({"kind": "other", "route": GALLERY_ROUTE}, "Invalid recovery locator"),
+    ],
+)
+def test_bad_locators_fail_even_with_exact_local_payload(tmp_path, locator, message):
+    collection(tmp_path)
+    public_index(tmp_path)
+    record(tmp_path, locator)
+    write(tmp_path, SOURCE, PAYLOAD)
+    with pytest.raises(AssetKitError, match=message):
+        AssetRegistry.load_records(tmp_path, [RECORD])
+
+
+@pytest.mark.parametrize(
+    "identity",
+    [
+        {},
+        {"sha256": DIGEST},
+        {"bytes": len(PAYLOAD)},
+        {**CLAIM, "bytes": str(len(PAYLOAD))},
+        {**CLAIM, "bytes": True},
+        {**CLAIM, "sha256": "not-a-digest"},
+    ],
+)
+def test_recovery_requires_exact_identity(tmp_path, identity):
+    public_index(tmp_path)
+    record(tmp_path, GALLERY, identity=identity)
+    with pytest.raises(AssetKitError, match="Invalid source recovery"):
+        check_asset_recoveries(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ("size", "Missing or mismatched recovery collection member"),
+        ("hash", "Missing or mismatched recovery collection member"),
+        ("unknown-member", "Missing or mismatched recovery collection member"),
+        ("corrupt-manifest", "recorded size or SHA-256"),
+        ("missing-manifest", "Missing artifact file"),
+        ("unattested", "lacks a pinned member manifest"),
+        ("key", "Invalid recovery collection ZIP identity"),
+    ],
+)
+def test_bad_collection_attestations_fail(tmp_path, change, message):
+    record(tmp_path, COLLECTION)
+    collection(
+        tmp_path,
+        member=OUTPUT if change == "unknown-member" else SOURCE,
+        claim={**CLAIM, "bytes": 9}
+        if change == "size"
+        else {**CLAIM, "sha256": ZIP_SHA}
+        if change == "hash"
+        else None,
+        zip_key="library/other/path" if change == "key" else None,
+    )
+    if change == "corrupt-manifest":
+        write(tmp_path, MEMBERS, b"{}")
+    if change == "missing-manifest":
+        (tmp_path / MEMBERS).unlink()
+    if change == "unattested":
+        doc = json.loads((tmp_path / COLLECTIONS).read_bytes())
+        del doc["example"]["membersManifest"]
+        write_json(tmp_path, COLLECTIONS, doc)
+    with pytest.raises(AssetKitError, match=message):
+        check_asset_recoveries(tmp_path)
+
+
+@pytest.mark.parametrize("category", ["size", "source-path", "duplicate"])
+def test_gallery_requires_exact_unambiguous_existing_public_provenance(tmp_path, category):
+    record(tmp_path, GALLERY)
+    public_index(
+        tmp_path,
+        path=OUTPUT if category == "source-path" else SOURCE,
+        size=9 if category == "size" else len(PAYLOAD),
+    )
+    if category == "duplicate":
+        doc = json.loads((tmp_path / DELIVERY_INDEX).read_bytes())
+        doc["assets"] *= 2
+        write_json(tmp_path, DELIVERY_INDEX, doc)
+    with pytest.raises(AssetKitError, match="public Gallery|published identity"):
+        check_asset_recoveries(tmp_path)
+
+
+@pytest.mark.parametrize("location", ["artifact", "output", "source-evidence", "recipe-evidence"])
+def test_recovery_is_a_direct_source_property_only(tmp_path, location):
+    public_index(tmp_path)
+    doc = record(tmp_path, GALLERY)
+    ext = {"path": SOURCE, **CLAIM, "recovery": GALLERY}
+    if location == "artifact":
+        doc["artifacts"] = [ext]
+    elif location == "output":
+        doc["revisions"][0]["exports"][0]["recovery"] = GALLERY
+    elif location == "source-evidence":
+        doc["sources"][0]["evidence"] = [ext]
+    else:
+        doc["revisions"][0]["recipeEvidence"] = ext
+    write_json(tmp_path, RECORD, doc)
+    with pytest.raises(AssetKitError, match="allowed only on an asset record source"):
+        AssetRegistry.load_records(tmp_path, [RECORD])
+
+
+def test_source_recovery_does_not_admit_a_missing_output(tmp_path):
+    public_index(tmp_path)
+    record(tmp_path, GALLERY)
+    (tmp_path / OUTPUT).unlink()
+    with pytest.raises(AssetKitError, match=f"Cannot verify {OUTPUT}: missing"):
+        load_record(tmp_path, RECORD, strict=False)
+
+
+def test_nonregular_and_unlicensed_recovery_sources_fail(tmp_path):
+    public_index(tmp_path)
+    record(tmp_path, GALLERY, license="")
+    with pytest.raises(AssetKitError, match="Missing recovery source rights"):
+        check_asset_recoveries(tmp_path)
+    record(tmp_path, GALLERY)
+    (tmp_path / SOURCE).mkdir(parents=True)
+    with pytest.raises(AssetKitError, match="not a regular file"):
+        check_asset_recoveries(tmp_path)
+
+
+def test_delivery_only_legacy_path_stays_visible_and_out_of_upload_plans(tmp_path):
+    evidence = "reviews/study/retirement.md"
+    write(tmp_path, evidence, b"Historical review")
+    (tmp_path / OWNER).mkdir(parents=True)
+    public_index(tmp_path, delivery_only=True)
+    disposition = {"kind": "delivery-only", "evidence": evidence, "reason": "Historical review"}
+    admission = {
+        "schemaVersion": 1,
+        "paths": {
+            SOURCE: {
+                **CLAIM,
+                "readers": [
+                    {"family": "study", "route": "library/study/old", "role": "listed-revision"}
+                ],
+                "disposition": disposition,
+            }
+        },
+    }
+    write_json(tmp_path, ADMISSION, admission)
+    workspace = Workspace.load(tmp_path)
+    view = workspace.show(SOURCE)
+    assert isinstance(view, ShowAssetResult)
+    assert view.asset.status == "legacy-candidate"
+    assert workspace.impact(SOURCE).matched_export_paths == (SOURCE,)
+    (item,) = view.revisions[0].exports
+    assert (item.sha256, item.bytes, item.storage_status) == (DIGEST, len(PAYLOAD), "delivery-only")
+    selection = Selection(
+        id="history",
+        kind="gallery-selection",
+        family_id="study",
+        export_path=SOURCE,
+        owner_path=evidence,
+    )
+    assert not CurationStore(selections=(selection,)).plan_r2_sync(
+        workspace.registry, workspace.delivery
+    )
+    native = Workspace.load(tmp_path, include_legacy_adapters=False)
+    assert isinstance(native.show(SOURCE), UnknownTargetResult)
+    disposition["kind"] = "historical"
+    write_json(tmp_path, ADMISSION, admission)
+    assert isinstance(Workspace.load(tmp_path).show(SOURCE), UnknownTargetResult)
+    disposition["kind"] = "delivery-only"
+    write_json(tmp_path, ADMISSION, admission)
+    public_index(tmp_path, delivery_only=True, size=1)
+    with pytest.raises(AssetKitError, match="differs from the public identity"):
+        Workspace.load(tmp_path)

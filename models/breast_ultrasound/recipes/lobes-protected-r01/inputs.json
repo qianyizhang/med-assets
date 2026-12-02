@@ -57,7 +57,7 @@
       "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
       "bytes": 5064
     },
-    "lib/med_assets/triangle_geometry.py": {
+    "src/med_assets/triangle_geometry.py": {
       "sha256": "8eb51df1814ef76580821386ea5bf976d4b59cd2791814cf91d81af1b2520184",
       "bytes": 975
     },
@@ -70,7 +70,7 @@
       "bytes": 6851
     },
     "models/skin/recipes/navigation-trial/build.py": {
-      "sha256": "32218e25d3fe39a2cb1d59c5236ad783a38d75f5fca1caddb6fcc8d5cc966094",
+      "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
       "bytes": 6995
     }
   },

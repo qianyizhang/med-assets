@@ -9,8 +9,9 @@ from hashlib import sha256
 from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Literal, TypedDict
 
-from med_assets.artifacts import repo_file, unique_keys
 from pydantic import Field
+
+from med_assets.artifacts import repo_file, unique_keys
 
 from .errors import AssetKitError
 from .models import AssetModel

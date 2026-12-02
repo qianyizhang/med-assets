@@ -6,7 +6,7 @@ Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery c
 
 ## Restore the playback packs
 
-For the combined local seal, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its receipt, catalog and catalog shards against the tracked files and verify the three archive identities against the receipt before copying the ZIPs into this directory. The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
+For the combined local seal, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
 
 The earlier Wave 5A context uses the pinned archival collection through its pre-closeout source revision. From that checkout, restore the [Object Library collection](../../../transport/collection-archives.json).
 
@@ -20,7 +20,7 @@ The ordinary [Gallery build](../../../sites/anatomy-gallery/README.md#restore-an
 
 Use the [combined replay procedure](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md#replay) with the signed cumulative Wave 5C–5E overlay and the retained Wave 5B packed release and Worked package. Compare the result to the tracked catalog and receipt before installing its ZIPs.
 
-For a Wave 5B rollback replay, use the retained Wave 5B Batch 3 candidate with its verification directory, the pinned Wave 5A packed release, and the retained Wave 5A and Wave 5B Worked packages. The [canonical freezer](../worked_slicer/canonical.py) checks the [approved scopes and drawer retirements](../../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) and reproduces the frozen Wave 5B package.
+For an exact Wave 5B rollback replay, run from the retained Wave 5 source checkout at `bc7685d4` or the compact landing at `23465228`. Use the retained Wave 5B Batch 3 candidate with its verification directory, the pinned Wave 5A packed release, and the retained Wave 5A and Wave 5B Worked packages. The canonical freezer checks the [approved scopes and drawer retirements](../../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) and reproduces the frozen Wave 5B package.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools"

@@ -23,7 +23,7 @@ import { Compare } from './Compare.jsx';
 import { Refinements, TeachingTarget } from './Refinements.jsx';
 import { BodyPartsReview } from './BodyPartsReview.jsx';
 import { SalivaryLesson, SalivaryReview } from './Salivary.jsx';
-import { Archive, DentalFilms } from './Archive.jsx';
+import { Archive, Image26Films, image26ArchivePath } from './Archive.jsx';
 import {
   DentalLayers, DentalShotStudies, HeartSlice, OneBreath,
   dentalLayersPath, dentalShotsPath, heartSlicePath, oneBreathPath,
@@ -229,8 +229,7 @@ export function Gallery() {
     else if (path === '/' + dentalShotsPath) page = <DentalShotStudies />;
     else if (surface === 'archive' && id === 'kidney-outline-trial' && !revision)
       page = <KidneyTrial query={query} />;
-    else if (surface === 'archive' && ['dental-image26', 'dental-video-treatments'].includes(id))
-      page = <DentalFilms collection={id} id={revision} />;
+    else if (surface + '/' + id === image26ArchivePath) page = <Image26Films id={revision} />;
     else if (surface === 'archive' && id === 'planning')
       page = <Planning snapshot={snapshot} section={revision || 'overlaps'} />;
   }

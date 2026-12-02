@@ -86,7 +86,7 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     repo = recipe["REPO"]
-    rendering = runpy.run_path(str(repo / "lib/med_assets/rendering.py"))
+    rendering = runpy.run_path(str(repo / "src/med_assets/rendering.py"))
     record = json.loads((PACKAGE / "asset.record.json").read_text())
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene

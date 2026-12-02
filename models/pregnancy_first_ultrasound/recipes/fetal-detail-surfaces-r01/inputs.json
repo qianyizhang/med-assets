@@ -53,10 +53,6 @@
       "sha256": "9701c357b281bf5e4f8a2a6254368545f2e93b92a7567f65627c1392ed16610d",
       "bytes": 3587
     },
-    "experiments/ultrasound-sweep/assemble_tours.py": {
-      "sha256": "5d1e2e3625bbdcdd75bcde9c2b6e60ebad81e9c765f6c6ce2d66e3ead40cae04",
-      "bytes": 29681
-    },
     "experiments/ultrasound-sweep/scene.js": {
       "sha256": "8bafa2b0f59664911cb95b3fcc78b66acd39b7af779a1441d47dd776759888b8",
       "bytes": 44222
@@ -69,13 +65,9 @@
       "sha256": "0278b20fd0f232119214651bde722c3f80b25f97bce695db55943868ca89e0ad",
       "bytes": 2089
     },
-    "records/campaigns/ultrasound-refinement/wave-1/measure.py": {
-      "sha256": "dbe542387aa2bc24f63c9d35e716123f6c7c1c2c953b808720b0fe6f7b6cdad7",
-      "bytes": 17992
-    },
-    "records/campaigns/ultrasound-refinement/wave-1b/measure.py": {
-      "sha256": "bfb260be15dbf0b28d3d66c0bbdcb8fabe9a108b8df1cc5a3539ca4abc9547d6",
-      "bytes": 14058
+    "src/med_assets/mesh_topology.py": {
+      "sha256": "e38535d68a5fbe33e83a535f8dc5ed0438b108ce4d9284f113b5191b7be7b868",
+      "bytes": 3700
     }
   },
   "roles": {
@@ -228,5 +220,18 @@
       "archivePath": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip"
     }
   },
-  "frozenComparisonSha256": "a83c74c1fe1552a40d755c47e0b4c5e292336b2999c8e051139da2269c093200"
+  "frozenComparisonSha256": "a83c74c1fe1552a40d755c47e0b4c5e292336b2999c8e051139da2269c093200",
+  "historicalComparisonInputs": {
+    "commit": "8832851b1d7518b893e8241d3b02352a065de883",
+    "inputs": {
+      "experiments/ultrasound-sweep/assemble_tours.py": {
+        "sha256": "5d1e2e3625bbdcdd75bcde9c2b6e60ebad81e9c765f6c6ce2d66e3ead40cae04",
+        "bytes": 29681
+      },
+      "records/campaigns/ultrasound-refinement/wave-1b/measure.py": {
+        "sha256": "bfb260be15dbf0b28d3d66c0bbdcb8fabe9a108b8df1cc5a3539ca4abc9547d6",
+        "bytes": 14058
+      }
+    }
+  }
 }

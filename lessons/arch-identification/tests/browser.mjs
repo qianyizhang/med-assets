@@ -45,7 +45,7 @@ try {
     }
     await page.screenshot({path:path.join(out, `narrow-${arch}-zh.png`), fullPage:true});
   }
-  const imageRoute = '**/lower-occlusal-teeth.png';
+  const imageRoute = '**/lower-occlusal-teeth.webp';
   await page.route(imageRoute, route => route.abort());
   await page.reload();
   await page.locator('[data-arch="lower"]').click();

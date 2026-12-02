@@ -119,12 +119,12 @@
     {
       "role": "witness-recipe",
       "path": "models/nuchal_translucency_ultrasound/witness.py",
-      "sha256": "1bc305fd03d5d33e9e14516b670fdd5f7d847779bc6e93b67792a46066e1d6bc",
+      "sha256": "c429c7cc4f0a0feede12606edb89c3d134f0b3b0699550e80d81e3d6120c2ce8",
       "bytes": 6243
     },
     {
       "role": "lighting-and-rendering",
-      "path": "lib/med_assets/rendering.py",
+      "path": "src/med_assets/rendering.py",
       "sha256": "8f40a09bed186c26d28582fec9ebe77d1f070c9faa8f686499a0655f1ca8ad6f",
       "bytes": 5201
     }

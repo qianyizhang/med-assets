@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.verify_recipe_dependencies import owner_configs, verify_graph
 
 
@@ -30,6 +32,18 @@ subprocess.run(["blender", "--python", str(HERE / "export.py")])
         self.write("lessons/example/views.json", json.dumps({"camera": "../../sites/old/pose.json"}))
         with self.assertRaisesRegex(ValueError, "views.json depends on historical or site"):
             verify_graph(self.root, ["lessons/example/views.json"])
+
+    def test_follows_toolkit_package_and_relative_imports(self):
+        entry = "models/example/build.py"
+        package = "src/med_assets/ultrasound"
+        helper = "src/med_assets/artifacts.py"
+        self.write(entry, "from med_assets.ultrasound import load_catalog")
+        self.write(f"{package}/__init__.py", "from .catalog import load_catalog")
+        self.write(f"{package}/catalog.py", "from ..artifacts import repo_file")
+        self.write(helper, "def repo_file(): pass")
+        self.assertEqual(verify_graph(self.root, [entry]), {
+            entry, f"{package}/__init__.py", f"{package}/catalog.py", helper,
+        })
 
     def test_checks_lfs_declarations_without_hydration(self):
         self.write("models/example/build.py", "config = Path(__file__).with_name('inputs.json')")

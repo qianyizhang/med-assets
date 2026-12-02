@@ -31,7 +31,9 @@ The [Library admission](../../../../sites/anatomy-gallery/library-admission.json
 
 ## Replaying the lighter-mesh measurements
 
-From the repository root, run the [Blender trial](lighter_trial.py) with the package-pinned build, then use Python with NumPy, Pillow and SciPy for the [silhouette comparisons](compare_trials.py). Use fresh output directories.
+Run this replay from the root of the [pinned historical checkout](../historical-script-replay.md).
+
+From the repository root, run the `lighter_trial.py` with the package-pinned build, then use Python with NumPy, Pillow and SciPy for the `compare_trials.py`. Use fresh output directories.
 
 ```sh
 review=records/campaigns/ultrasound-refinement/wave-4-review

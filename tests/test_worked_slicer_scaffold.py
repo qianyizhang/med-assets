@@ -15,7 +15,11 @@ REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
 TOOLS = REPO / 'sites/anatomy-gallery/tools'
 with patch.object(sys, 'path', [str(STUDY), str(TOOLS), *sys.path]):
-    from worked_slicer import overlay, schema, verify_overlay
+    import ultrasound_worked
+    from ultrasound_worked import inputs as worked_inputs
+    from ultrasound_worked import prepare_worked
+
+    from worked_slicer import canonical, compact, overlay, schema, verify_overlay
 
 THYROID = STUDY / 'worked_slicer/visits/thyroid-normal/visit.json'
 
@@ -27,9 +31,33 @@ def identity(raw):
 class WorkedSlicerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.declaration, _ = schema.load_visit(THYROID)
+        cls.declaration, _ = compact.load_visit(THYROID)
         packages = [part['ref']['record'] for part in cls.declaration['record']['workedSlicer']['parts']]
         cls.registry = AssetRegistry.load_records(REPO, sorted(set(packages)))
+
+    def test_gallery_restore_rejects_a_modified_worked_contract(self):
+        receipt = STUDY / 'gallery-worked/receipt.json'
+        sealed = json.loads(receipt.read_bytes())
+        decision = json.loads((REPO / sealed['closeoutDecision']).read_bytes())
+        sources = sealed['inputs'].keys() | set(decision['recipeInputs'])
+        sources.add(receipt.relative_to(REPO).as_posix())
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            package = repo / receipt.parent.relative_to(REPO)
+            for relative in sources:
+                path = repo / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((REPO / relative).read_bytes())
+            self.assertEqual(worked_inputs(repo), sealed['inputs'])
+
+            review = repo / 'src/med_assets/ultrasound/review.py'
+            review.write_bytes(review.read_bytes() + b'\n# Deliberate stale input.\n')
+            standalone = repo / 'player'
+            index, visits = repo / 'routes.json', repo / 'visits.json'
+            with self.assertRaisesRegex(ValueError, 'Worked-exam inputs changed'):
+                prepare_worked(repo, standalone, index, visits, package=package)
+            self.assertFalse(standalone.exists())
+            self.assertFalse(visits.exists())
 
     def test_thyroid_declaration_matches_frozen_inputs(self):
         record, exports = schema.visit_data(self.declaration, self.registry)
@@ -39,9 +67,42 @@ class WorkedSlicerTests(unittest.TestCase):
         self.assertEqual({c['evidenceFrame'] for c in record['workedSlicer']['chapters']}, {12})
         raw = overlay.WORKED_RECEIPT.read_bytes()
         closeout = json.loads((REPO / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').read_bytes())
+        combined = json.loads((REPO / json.loads(raw)['closeoutDecision']).read_bytes())
         self.assertEqual(closeout['baselineWorkedReceiptSha256'], self.declaration['workedReceiptSha256'])
-        self.assertEqual(closeout['visitManifestSha256']['thyroid-normal'], sha256(THYROID.read_bytes()).hexdigest())
+        self.assertEqual(combined['compactedPredecessorVisitSha256']['thyroid-normal'], sha256(THYROID.read_bytes()).hexdigest())
         self.assertEqual(overlay.worked_inputs(REPO), json.loads(raw)['inputs'])
+
+    def test_compacted_wave_5b_source_checks_membership_and_exact_bytes(self):
+        historical = {'thyroid-normal': '0' * 64}
+        raw = THYROID.read_bytes()
+        current = {'thyroid-normal': sha256(raw).hexdigest()}
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            source = repo / THYROID.relative_to(REPO)
+            source.parent.mkdir(parents=True)
+            source.write_bytes(raw)
+            self.assertEqual(canonical.wave_5b_declarations(repo, historical, compacted=current),
+                             {'thyroid-normal': self.declaration})
+            with self.assertRaisesRegex(ValueError, 'cover the exact approved visits'):
+                canonical.wave_5b_declarations(repo, historical, compacted={})
+            source.write_bytes(raw + b'\n')
+            with self.assertRaisesRegex(ValueError, 'Accepted Worked declaration changed: thyroid-normal'):
+                canonical.wave_5b_declarations(repo, historical, compacted=current)
+
+    def test_exact_legacy_replay_refuses_current_sources_before_output(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            package = repo / 'legacy-package'
+            package.mkdir()
+            sources = dict.fromkeys((*ultrasound_worked.FREEZER_SOURCES, 'historical-visit/visit.json'), 'a' * 64)
+            raw = json.dumps({'inputs': sources}).encode()
+            (package / 'receipt.json').write_bytes(raw)
+            output = repo / 'new-directory' / 'legacy'
+            with patch.object(ultrasound_worked, 'WAVE_5B_RECEIPT', sha256(raw).hexdigest()):
+                with self.assertRaisesRegex(ValueError, 'Replay the exact Wave 5B receipt from its recorded source checkout'):
+                    canonical.freeze(repo / 'overlay', repo / 'release', repo / 'predecessor',
+                                     output, repo=repo, historical_package=package)
+            self.assertFalse(output.parent.exists())
 
     def test_refuses_invalid_mesh_roles_refs_digests_and_exceptions(self):
         def pose_only(config):

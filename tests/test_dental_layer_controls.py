@@ -11,6 +11,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from med_assets.artifacts import declared_identity
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / 'lessons/dental-layer-controls'
 spec = importlib.util.spec_from_file_location('dental_control_build', PACKAGE / 'build.py')
@@ -145,7 +147,8 @@ class DentalControlTests(unittest.TestCase):
             # Review receipts bind their original prose; current navigation can change.
             if Path(path).suffix == '.md':
                 continue
-            self.assertEqual(hashlib.sha256((PACKAGE / path).read_bytes()).hexdigest(), digest, path)
+            actual, _ = declared_identity(PACKAGE, path)
+            self.assertEqual(actual, digest, path)
         frames = json.loads((PACKAGE / 'preview-frames.json').read_text())
         self.assertTrue(frames['resetPixelsExact'])
         self.assertEqual(len(frames['records']), 20)

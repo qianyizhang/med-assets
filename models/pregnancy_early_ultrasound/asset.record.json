@@ -45,13 +45,13 @@
       "sourceType": "project-authored field recipe",
       "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
       "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/inputs.json",
-      "bytes": 2776,
-      "sha256": "0bdaa14e054a801dcad05443669bd2596ef18c7168b4bb29ade5b69159c1c675",
+      "bytes": 2939,
+      "sha256": "b08da6e43f68eb72655113fd383e7fdc6f668a82b0af856845de94bbfd440f5a",
       "evidence": [
         {
           "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/rebuild.py",
-          "bytes": 2603,
-          "sha256": "3da06b2a6f3d1a17cc812835c13d7e1fdd2a1839facc33653536a6c87203c024"
+          "bytes": 484,
+          "sha256": "e0ee338be1e2c9001b8d1f997c7501cce6e28123fe32f6298c25ce3b20a260bf"
         },
         {
           "path": "experiments/ultrasound-sweep/build_abdomen.py",
@@ -82,6 +82,11 @@
           "path": "experiments/ultrasound-sweep/prepare_scenes.py",
           "bytes": 5064,
           "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "src/med_assets/ultrasound/maternal_mesh.py",
+          "bytes": 2764,
+          "sha256": "922e9de5aed315f87ed6048e0581f747f545effb9981533e954a6e3085cd4343"
         }
       ],
       "limitations": [
@@ -263,8 +268,8 @@
       "recipe": "recipes/maternal-context-r01/rebuild.py",
       "recipeEvidence": {
         "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/inputs.json",
-        "bytes": 2776,
-        "sha256": "0bdaa14e054a801dcad05443669bd2596ef18c7168b4bb29ade5b69159c1c675"
+        "bytes": 2939,
+        "sha256": "b08da6e43f68eb72655113fd383e7fdc6f668a82b0af856845de94bbfd440f5a"
       },
       "frame": {
         "convention": "authored-sweep",

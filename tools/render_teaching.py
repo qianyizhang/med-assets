@@ -8,7 +8,7 @@ import sys
 
 import bpy
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from med_assets.rendering import area_light, configure_scene, render_pair, sha256
 
 __all__ = ["area_light", "configure_scene", "render_pair", "sha256"]

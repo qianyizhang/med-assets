@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "tools"))
-from glb import decode, encode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode, encode
 
 SOURCE = ROOT / "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Cutaway_ED.glb"
 SOURCE_SHA = "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a"

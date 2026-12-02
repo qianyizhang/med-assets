@@ -28,12 +28,13 @@ dev = [
 url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 default = true
 
-[tool.setuptools]
-packages = ["med_assets", "assetkit"]
-
 [tool.setuptools.package-dir]
-med_assets = "lib/med_assets"
-assetkit = "src/assetkit"
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["med_assets", "med_assets.*", "assetkit", "assetkit.*"]
+namespaces = false
 
 [tool.ruff]
 target-version = "py312"
@@ -50,7 +51,7 @@ indent-style = "space"
 
 [tool.ty.environment]
 python-version = "3.12"
-root = ["./src", "./lib"]
+root = ["./src"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/assetkit/tests"]

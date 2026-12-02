@@ -577,7 +577,7 @@ class ChapterSurveyTests(unittest.TestCase):
                 return "a" * 64, 1
             return declared_identity(root, part)
 
-        def fixture_reviews(path, *, allow_lfs_pointers):
+        def fixture_reviews(path, *, allow_lfs_pointers, archives):
             if path.parent.name == "originals":
                 # The retained images may be LFS pointers in the offline checkout.
                 return survey.read_json(path)

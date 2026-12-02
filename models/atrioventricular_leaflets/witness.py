@@ -12,7 +12,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-RENDER = runpy.run_path(str(REPO / "lib/med_assets/rendering.py"))
+RENDER = runpy.run_path(str(REPO / "src/med_assets/rendering.py"))
 BUILD = runpy.run_path(str(HERE / "rebuild.py"))
 PALETTE = {
     "annulus": (0.27, 0.31, 0.42),

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import typer
+
 from med_assets.teaching_cli import (
     REVIEW_ERRORS,
     REVIEW_FAILURE,
@@ -24,6 +25,7 @@ from .build import BuildResult, plan_build, run_build, sync_manifest
 from .errors import AssetKitError
 from .inventory import format_inventory_report
 from .records import PortExpectation, check_port
+from .recovery import check_asset_recoveries
 from .registry import ExportRef
 from .ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID
 
@@ -110,7 +112,13 @@ def review(ctx: typer.Context) -> None:
 @review_app.command("check")
 def review_check(ctx: typer.Context) -> None:
     """Validate accepted teaching tasks and compare the tracked register and scorecard."""
-    _run_review(lambda: check_teaching(_state(ctx).repo))
+
+    def check() -> str:
+        repo = _state(ctx).repo
+        check_asset_recoveries(repo)
+        return check_teaching(repo)
+
+    _run_review(check)
 
 
 @review_app.command("promote")

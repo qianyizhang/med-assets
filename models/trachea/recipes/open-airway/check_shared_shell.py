@@ -9,8 +9,8 @@ from pathlib import Path
 import bpy
 
 root = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(root))
-from tools.glb import decode, buffer_view_bytes
+sys.path.insert(0, str(root / 'src'))
+from med_assets.glb import decode, buffer_view_bytes
 
 source = root / 'models/trachea/exports/open-airway-r06/build.py'
 baseline = root / 'models/trachea/exports/host-conforming-cbands-r05/trachea_host_conforming_illustration.glb'

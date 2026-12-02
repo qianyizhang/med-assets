@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from .overlay import PACKAGE, PREFIX, STUDY, encoded, pinned_routes, verify_tree
-from .schema import bundle_bytes, load_visit
+from .compact import load_visit
+from .schema import bundle_bytes
 
 
 def prepare(portable, release, digest, pilot_bundle, output):

@@ -5,7 +5,7 @@ Replay the cavum septi pellucidi, thalami, fetal stomach, modeled umbilical vein
 Use the pinned study environment linked by the owner README. Run from repository root with a fresh output path.
 
 ```sh
-PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" OMP_NUM_THREADS=1 \
+PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" OMP_NUM_THREADS=1 \
   python models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py "$FRESH_OUTPUT"
 ```
 

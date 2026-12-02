@@ -11,7 +11,7 @@ import tempfile
 from assetkit import AssetKitError, AssetRegistry
 from assetkit.ultrasound import GALLERY_REFERENCE_CONFIG, read_gallery_references
 from med_assets.copy_tree import copy_tree
-from med_assets.ultrasound_review import chapter_mesh_bindings
+from med_assets.ultrasound import chapter_mesh_bindings
 
 import assemble_tours
 from gallery_reference_sources import write_gallery_donors

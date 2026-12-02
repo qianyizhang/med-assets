@@ -17,8 +17,8 @@
 | [docs](../docs/) | Product requirements, shared guides and repository policy. |
 | [records](../records/) | Campaigns and work items with scope, acceptance and delivery evidence. |
 | [sites](../sites/) | Anatomy Gallery source in `sites/anatomy-gallery/` and the local [Ultrasound Workbench](../sites/workbench/README.md). Keep report and replay tooling with its maintained collection or historical package. Publishing checkouts and inline media payloads stay ignored. |
-| [tests](../tests/), [.github/workflows](../.github/workflows/) | Regression suites and pinned executable fixtures. Gallery browser checks live with the Site and source checks under `tests/source_checks/`. Workflows own hosted invocation and guards. |
-| [lib/med_assets](../lib/med_assets/) | Shared artifact, teaching and recipe contracts used by repository commands. |
+| [tests](../tests/), [.github/workflows](../.github/workflows/) | Regression suites and pinned executable fixtures. Gallery browser checks live with the Site. Workflows own hosted invocation and guards. |
+| [src/med_assets](../src/med_assets/) | Shared artifact, teaching and recipe contracts used by repository commands. The [ultrasound package](../src/med_assets/ultrasound/) owns Worked catalog I/O, publication rules and review validation. |
 | [tools](../tools/) | Repository-wide commands, including the offline verifier. Package-specific parameters and replay stay with their owners. |
 | [transport](../transport/) | Content-addressed delivery, manifests and recovery policy. [Transport tools](../transport/tools/) hold fetch, upload, backup and restore implementations. Keep an old command path where an external consumer requires it. |
 
@@ -35,7 +35,27 @@
 | Make the revision available in Gallery | Declare the package, revision route, rights and teaching evidence in the [Gallery release inputs](gallery/asset-library.md#making-a-release-selection). The compiler assembles the Library, studies and resources for the selected release. | [Build the local release](../sites/anatomy-gallery/README.md#restore-and-build-locally) and check its model, evidence and behavior. Public download and upload admission have their own [transport acceptance](../transport/README.md#upload-acceptance). |
 | Restore or retire a file | Check its known readers with `uv run python tools/verify.py retained PATH`. For archived members, use the [collection restore command](../transport/README.md#restore-an-archived-collection). | Verify the restored bytes, or migrate the remaining readers and exercise them. The [retention policy](#retention) covers public URLs, source records and unique evidence. |
 
-The [artifact module](../lib/med_assets/artifacts.py) owns path checks and file identity. Metadata checks can use an LFS pointer. Delivery and restore verify the actual bytes. [Display derivatives](../sources/display-derivatives.json) bind an output to its source, recipe and expected identity.
+The [artifact module](../src/med_assets/artifacts.py) owns path checks and file identity. Metadata checks can use an LFS pointer. Delivery and restore verify the actual bytes. [Display derivatives](../sources/display-derivatives.json) bind an output to its source, recipe and expected identity.
+
+Keep recipe parameters and exact input and output identities in the owner’s
+ledger. When two owners use the same algorithm, keep a small entry point in
+each recipe and give one shared implementation the common verification and
+replay logic. The [maternal mesh runner](../src/med_assets/ultrasound/maternal_mesh.py)
+uses this pattern for the early gestational rim and first-trimester maternal
+bladder. Their ledgers pin the shared runner and their owner records pin the
+entry points. Replay each recipe in a fresh directory to verify its approved
+result and record the environment used for any scientific dependencies.
+
+### Governance records
+
+| Record | Ownership and use |
+| --- | --- |
+| [AssetKit package declarations](../src/assetkit/README.md) | Package owners maintain exact revisions, exports, provenance and recipe inputs in their `asset.record.json` files. |
+| [Library admission](../sites/anatomy-gallery/library-admission.json) | Gallery owners author retained-file dispositions. The Library compiler and AssetKit derive the admission rows from declared package exports and compiled readers, while carrying those dispositions into the proposed ledger. |
+| [Public delivery index](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) | The source index authorizes the published asset routes. Gallery assembly copies its exact bytes to the generated `r2-trial.json` used by the Worker. |
+| [Accepted assessments](../reviews/teaching-assessments/current-assessments.json) and [maintained selections](gallery/maintained-selections.json) | The promotion workflow records the accepted review, attribution and selection. It generates the [teaching register](gallery/maintained-models.md) and [scorecard](../records/campaigns/teaching-asset-review/current-coverage.md) from those records. |
+
+The three ledgers use valid JSON with sorted object keys and one entry per line. Array order follows the source declarations. The offline gate checks the serialized format. Run `uv run python tools/format_governance.py --write` to format authored ledger edits.
 
 ### Asset releases
 
@@ -44,6 +64,8 @@ Give new releases of a reusable asset a semantic version (`MAJOR.MINOR.PATCH`) w
 Choose the increment by what a consumer must change. A coordinate-frame change that forces a scene to reposition the asset is **major**. Adding an optional shape key while existing controls still work is **minor**. Correcting a surface defect while preserving placement, named parts and controls is a **patch**. Lessons and assessments pin the revision and export they used, even across compatible releases.
 
 Prioritize recovery of the current maintained release, including its editable inputs, replay instructions, attribution and exact exports needed by consumers. A major release is a useful point to select a rollback version. Keep older versions for a named use under [retention](#retention), including a lesson pinned to a patch release. A backup counts as recoverable after a verified restore. [Artifact backup procedure](../transport/README.md#artifact-backups)
+
+The [collection maintenance guide](guides/collection-maintenance.md) covers maintained model revisions, on-demand editable masters and experiments that retire from public teaching.
 
 ## Asset admission
 
@@ -101,7 +123,6 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 | AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
 | Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and the Workshop and Cardiac texture checks. Unresolved pointers fail. |
 | UFF dental changes | `uv run python tools/verify.py dental` | Separate suite including the actual pinned GLB hash. Use an isolated environment with [UFF requirements](../models/dental_specimens/uff_tomo1b/recipes/requirements-uff.txt). Missing dependencies leave coverage unavailable. |
-| Dental film production changes | [Film replay checks](../experiments/dental-video-treatments/REPLAY.md) | The ordinary gate pins the retained films, captions and credits. Run the package replay suite explicitly for renderer or production changes. |
 | Changed recipes, consumers or recovery | Owning recipe and stable entry points | Representative source → export → clean reimport, consumer behavior and changed failure paths. Major refactors and releases need full applicable checks. |
 
 - **Index** · Stage deliberate retirements before checks. [Verifier](../tools/verify.py) owns suite discovery, selection and failure rules.
@@ -149,11 +170,11 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 
 | Boundary | Owner and completion |
 | --- | --- |
-| Offline PR CI | [Workflow](../.github/workflows/offline-verification.yml). Every PR runs the read-only offline gate. The [FDI31 source check](../.github/workflows/fdi31-source-verification.yml) is a manual download and byte check for the five staged objects. |
+| Offline PR CI | [Workflow](../.github/workflows/offline-verification.yml). Every PR runs the read-only offline gate. |
 | Gallery browser integration | [Gallery browser checks](../sites/anatomy-gallery/README.md#recipes-and-checks) exercise the maintained viewer and teaching surfaces. The [Gallery viewer lock](../sites/anatomy-gallery/viewer.lock.json) pins the shared local Three.js inputs. |
-| Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart, lymph and esophagus evidence and limits. |
+| Historical runtime evidence | The [archived Firefox run](../reviews/runtime/2026-10-23-software-ci-heart-lymph/README.md) retains its heart and lymph evidence and limits. |
 | Missing live viewer access | Mark runtime `unverified`. Medical/dental delivery and authorized merge may proceed when other required checks, reviews, guards and known defects are satisfied. |
-| Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. The [FDI31 source check](../.github/workflows/fdi31-source-verification.yml) verifies five files via public Gallery reads. |
+| Media transport | [Transport acceptance](../transport/README.md#upload-acceptance) covers reviewed Gallery uploads and exact recovery. |
 
 ## Retention
 

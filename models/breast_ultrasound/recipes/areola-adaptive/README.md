@@ -5,7 +5,7 @@ Rebuild the bilateral areolar rings and tubercles from the four native HRA nodes
 Use Python 3.12 with the dependency versions in [inputs.json](inputs.json). Hydrate the native mammary GLB and the two verified Gallery Discovery ZIPs first. From the repository root, choose a fresh output path and run:
 
 ```bash
-export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib"
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src"
 python models/breast_ultrasound/recipes/areola-adaptive/rebuild.py --work "$AREOLA_REPLAY"
 ```
 

@@ -14,7 +14,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 # Blender's embedded Python ignores the scientific runner's module path.
-geometry = runpy.run_path(str(HERE.parents[3] / "lib/med_assets/triangle_geometry.py"))
+geometry = runpy.run_path(str(HERE.parents[3] / "src/med_assets/triangle_geometry.py"))
 neighbors, oriented, preserves_faces = (
     geometry[name] for name in ("neighbors", "oriented", "preserves_faces")
 )

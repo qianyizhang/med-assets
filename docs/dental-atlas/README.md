@@ -5,7 +5,7 @@
 ## Goal and deliverable
 
 - **Outcome** · Reusable dental exteriors, selectable tissues and procedural illustration assets for 32 permanent and 20 primary teeth.
-- **Owner** · [Inventory](inventory.json) and [validator](validate_inventory.py) define component names, hierarchy and coverage.
+- **Owner** · This specification and [set coverage](set-coverage.json) define component names, hierarchy and verified arch coverage (the earlier planned-tooth JSON inventory is retired in Git history at `23465228`).
 - **Dentitions** · Separate adult and primary scenes. Primary geometry requires its own morphology and developmental evidence.
 
 ## Single-file scene contract

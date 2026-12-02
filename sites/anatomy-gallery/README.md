@@ -81,7 +81,7 @@ the release that passed Chrome readback for the index, Balanced GLB and framewor
 
 ## Restore and build locally
 
-Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Start with the Gallery's tracked media and reviewed PNG masters hydrated. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
+Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media and [restore the exact original image cache](#restore-original-review-pngs) when needed. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
 uv run python sites/anatomy-gallery/tools/bootstrap.py --selection candidate \
@@ -93,7 +93,7 @@ Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm p
 
 - **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title.
 - **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from `.local/recovery/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
-- **Generated WebPs** · [Display bindings](../../sources/display-derivatives.json) select Pillow 11.3.0 with libwebp 1.5.0 or Pillow 12.2.0 with libwebp 1.6.0. Bootstrap verifies the hydrated PNGs and any cached WebPs, and fills missing display bytes before validating campaign evidence. The lossless WebP settings preserve exact RGBA.
+- **Review displays** · [Display bindings](../../sources/display-derivatives.json) pin the original PNG and the lossless WebP at inspection resolution. Bootstrap verifies displays marked `outputTracked` against Git LFS. It generates the remaining displays with Pillow 11.3.0 and libwebp 1.5.0 or Pillow 12.2.0 and libwebp 1.6.0. The lossless WebP settings preserve exact decoded RGBA.
 - **Frozen v10 rehearsal** · Use `--selection published --source /path/to/site-checkout` and a fresh `--output`. The selected checkout must contain the exact `frozenV10Publication` commit in [the publication record](snapshot-reference.json). Bootstrap verifies the seed-derived snapshot before building the rehearsal.
 
 The candidate build writes the manifest and pack files below `release/`. The
@@ -157,7 +157,25 @@ recovery paths. Neither supplies the Site's Three.js modules.
 
 ### Archive media
 
-A hydrated checkout supplies the dental video treatments and the retained kidney contact WebP through the usual Gallery preview. The six Image 2.6 films use the existing [teaching backup](../body-systems-survey/README.md#restore-the-media). To restore only this study, from the repository root:
+#### Restore original review PNGs
+
+The Gallery keeps the original PNG download addresses for tracked WebP review
+plates. Use the [packed build 14 backup](snapshot-reference.json) and the
+[Gallery release recovery procedure](../../transport/README.md#gallery-release-recovery)
+to recover a release containing those exact originals. From the repository root,
+use its pinned manifest SHA-256 to populate the delivery cache:
+
+```sh
+node sites/anatomy-gallery/tools/restore_display_masters.mjs "$VERIFIED_RELEASE" "$RELEASE_SHA256"
+```
+
+This installs only the declared original PNGs into
+`sites/anatomy-gallery/.local/recovery/delivery/`, keyed by SHA-256. The
+same copies supply historical image routes in an offline source build.
+For a historical render audit, use the PNG identity and original path in the
+display binding to materialize a verified copy into that review's scratch tree.
+
+A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../body-systems-survey/README.md#restore-the-media). To restore only this study, from the repository root:
 
 ```sh
 python3.12 transport/tools/restore_collection.py teaching-media --subset dental-image26 \
@@ -242,7 +260,7 @@ captures and any case receipts in case directories under `.artifacts/gallery-ver
 Set `MODEL_SURVEY_CAPTURE_DIR` for a dedicated run. Set `MODEL_SURVEY_APP_DIR` to the preview's generated app
 directory when it differs from `.local/gallery-candidate`. The Library verifier checks the built catalog against current admission and
 delivery records, exact downloads and retained rubric evidence.
-The build assembles the dated pilot, owner-held `reviews/<asset>/<review>/teaching-assessment.json` files and the [current teaching assessments](../../reviews/teaching-assessments/current-assessments.json). Each current record pins its base assessment and carries accepted changes and reviewer attribution. The [maintained selections](../../docs/gallery/maintained-selections.json) bind each export and stable learner task ID to that accepted record. The [shared resolver](../../lib/med_assets/teaching.py) supplies those records to the Gallery and [scorecard](../../records/campaigns/teaching-asset-review/current-coverage.md). Run `uv run assetkit review` from the repository root to print the generated Markdown to stdout. Its tracked destination is the [Teaching register](../../docs/gallery/maintained-models.md). Run `uv run assetkit review check` to validate all accepted tasks and verify the register and scorecard. Use the [promotion workflow](../../docs/guides/teaching-assessments.md) to update the accepted state.
+The build assembles the dated pilot, owner-held `reviews/<asset>/<review>/teaching-assessment.json` files and the [current teaching assessments](../../reviews/teaching-assessments/current-assessments.json). Each current record pins its base assessment and carries accepted changes and reviewer attribution. The [maintained selections](../../docs/gallery/maintained-selections.json) bind each export and stable learner task ID to that accepted record. The [shared resolver](../../src/med_assets/teaching.py) supplies those records to the Gallery and [scorecard](../../records/campaigns/teaching-asset-review/current-coverage.md). Run `uv run assetkit review` from the repository root to print the generated Markdown to stdout. Its tracked destination is the [Teaching register](../../docs/gallery/maintained-models.md). Run `uv run assetkit review check` to validate all accepted tasks and verify the register and scorecard. Use the [promotion workflow](../../docs/guides/teaching-assessments.md) to update the accepted state.
 
 Bind each review to the exact export's path, size and SHA-256. Use a local source path or HTTPS reference and give every reviewed image a digest and size. An optional `teachingView` selects one image for the learner. Preview verifies evidence bytes before delivery. An accepted local review can declare its exact `library/<family>/<revision>` route. Files that share a route keep their own tasks, views and scores. When a refinement candidate matches a maintained export in SHA-256 and size, the download uses that export's filename and verified bytes.
 

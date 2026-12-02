@@ -8,7 +8,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
-sys.path.insert(0, str(REPO / 'lib'))
+sys.path.insert(0, str(REPO / 'src'))
 
 from airway_companion import build_companion
 from med_assets.glb_selection import identity

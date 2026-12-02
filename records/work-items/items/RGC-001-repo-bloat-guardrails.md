@@ -24,7 +24,7 @@ Extend [transport/lfs-policy.json](../../../transport/lfs-policy.json) and `tool
 
 1. **Repo hygiene policy (enforced in `tools/verify.py offline` with negative tests):**
    - Cap newly added tracked `.json` / text data files (e.g. `<= 250 KB` or `<= 2,500` LOC) with an explicit, shrinkage-enforced legacy exemption list (no growth beyond exempted bounds, fail on stale exemptions).
-   - Reject new `.py` files under `records/` (exempt only active tested scripts such as `records/campaigns/teaching-asset-review/coverage.py` until retired in `RGC-006`).
+   - Reject new `.py` files under `records/` (the existing exemptions are removed in `RGC-006`).
    - Reject new `.png` files under `reviews/` and `experiments/ultrasound-sweep/development/` in Git LFS (require `.webp` or a pinned R2 Object Library archive).
    - Cap new plain-Git `.svg` size (e.g. `<= 250 KB`, exempting current legacy outliers).
 2. **Binary attribute hygiene:**

@@ -8,7 +8,7 @@ import sys
 import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "lib"), str(ROOT)]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from med_assets.artifacts import verify_bytes
 from med_assets.blender_scene import scene_import
 from med_assets.mesh_contraction import contract

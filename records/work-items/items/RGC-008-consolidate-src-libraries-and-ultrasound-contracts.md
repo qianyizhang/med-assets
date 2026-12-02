@@ -1,11 +1,11 @@
 ---
-description: Establish src/ as the single canonical Python library root and extract narrow shared ultrasound contracts while preserving frozen release receipts and runtime boundaries.
+description: Establish src/ as the single canonical Python library root and organize narrow shared ultrasound contracts under src/med_assets/ultrasound/ while preserving frozen release receipts and runtime boundaries.
 scope: post-Wave-5 Python library layout and shared ultrasound contract consolidation
 status: stable
 last_update: 2026-12-02
 document_class: work_record
 work_id: RGC-008
-work_status: ready
+work_status: done
 work_kind: build
 added: 2026-12-02
 tags: repository
@@ -18,38 +18,46 @@ depends_on: RGC-001
 
 ## Intent
 
-Shared Python libraries are currently split across two roots ([`src/assetkit/`](../../../src/assetkit/) and [`lib/med_assets/`](../../../lib/med_assets/)), while maintained consumers ([`sites/workbench/`](../../../sites/workbench/), [`sites/anatomy-gallery/`](../../../sites/anatomy-gallery/), [`src/assetkit/`](../../../src/assetkit/), and root tests) share ultrasound catalog, publication, and review contracts alongside experiment-local scripts.
+At `23465228`, shared Python libraries were split across `src/assetkit/` and `lib/med_assets/`, while maintained consumers ([`sites/workbench/`](../../../sites/workbench/), [`sites/anatomy-gallery/`](../../../sites/anatomy-gallery/), [`src/assetkit/`](../../../src/assetkit/), and root tests) share ultrasound catalog, publication, and review contracts alongside experiment-local scripts.
 
-Execute this consolidation **after Wave 5 lands**. The Workbench already owns the inventory joins in [`project_snapshot`](../../../sites/workbench/ultrasound/snapshot.py).
+Execute this consolidation first in **Phase A** on `refactor/repository-compaction` (before `RGC-002` and `RGC-006`) so `src/` paths settle once before format compaction and shared runner extraction:
 
-- Make `src/` the single canonical Python library root.
-- Extract a **narrow bottom-layer shared ultrasound contract library** under `src/` (catalog I/O, publication rules, review validation) without creating a dependency cycle with AssetKit or prematurely relocating Wave 5 policy and case assembly out of [`experiments/ultrasound-sweep/`](../../../experiments/ultrasound-sweep/).
-- **Defer splitting `med_assets` further** and leave shared mesh/render runner design to [RGC-006](RGC-006-consolidate-recipe-and-campaign-scripts.md), where real model recipes can prove the interface.
+- Make `src/` the single canonical Python library root with **two top-level packages**: `src/med_assets/` and `src/assetkit/`. Retire `lib/` completely without compatibility shims.
+- Group the narrow bottom-layer shared ultrasound contract modules (`ultrasound_worked_catalog`, `ultrasound_publication`, `ultrasound_review`) into a dedicated subpackage **`src/med_assets/ultrasound/`** strictly below both `assetkit` and `experiments/ultrasound-sweep/` (`src/med_assets/` has zero `assetkit` or `pydantic` imports).
+- Re-seal the canonical Worked receipt in place after relocating path-keyed `lib/med_assets/*` inputs, proving bit-identical delivered routes and playback member hashes against `main@23465228` (retaining `main@23465228` and Wave 5 commit `bc7685d4` as the rollback anchors).
+- **Defer splitting `med_assets` further** and leave shared mesh/render runner design to [RGC-006](RGC-006-consolidate-recipe-and-campaign-scripts.md).
 
 ## Scope
 
 1. **Receipt, record, and runtime baselines (prerequisite before moving files):**
-   - Inventory every path-keyed pin referencing `lib/med_assets/*`, including the frozen Worked receipt checked in [sites/anatomy-gallery/tools/ultrasound_worked.py](../../../sites/anatomy-gallery/tools/ultrasound_worked.py), the Wave 5 closeout inputs in [records/campaigns/ultrasound-refinement/wave-5-closeout.json](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.json), model `asset.record.json` helper pins (such as `lib/med_assets/rendering.py` in [models/nuchal_translucency_ultrasound/asset.record.json](../../../models/nuchal_translucency_ultrasound/asset.record.json)), [tools/verify_recipe_dependencies.py](../../../tools/verify_recipe_dependencies.py), [.github/workflows/fdi31-source-verification.yml](../../../.github/workflows/fdi31-source-verification.yml), [sites/workbench/checkpoint.py](../../../sites/workbench/checkpoint.py), and [tests/test_model_survey_framework.py](../../../tests/test_model_survey_framework.py).
-   - Define how the existing frozen Worked seal remains replayable and how the candidate Worked receipt and migrated model records will be re-sealed and verified (matching delivered routes and member hashes, plus confirming that mutating a real input still fails).
-2. **Relocate `lib/med_assets` → `src/med_assets` (preserving import names):**
-   - Move `lib/med_assets/` to `src/med_assets/` and update [pyproject.toml](../../../pyproject.toml) (`[tool.setuptools.package-dir]` and `[tool.ty.environment]`), recipe/workflow/test path references, affected receipts/records, the ownership table in [docs/WORKFLOW.md](../../../docs/WORKFLOW.md#target-layout), and the runner destination in [RGC-006](RGC-006-consolidate-recipe-and-campaign-scripts.md).
-   - Keep `med_assets` together as one shared toolkit. Decide teaching ownership by operation rather than moving `teaching.py` wholesale under `assetkit`: keep the lightweight register reader and locking helpers free of `assetkit.__init__` / Pydantic so Gallery's isolated build fixture ([tests/test_model_survey_framework.py](../../../tests/test_model_survey_framework.py)) stays lightweight. Move CLI/orchestration code only where callers and runtime requirements support it, preserving promotion, stale-plan rejection, and interrupted-write recovery across both command entry points and migrating [records/campaigns/teaching-asset-review/coverage.py](../../../records/campaigns/teaching-asset-review/coverage.py) with other callers.
-3. **Extract a narrow shared ultrasound contract library under `src/`:**
-   - Extract only the bottom contract layer — catalog I/O, publication rules, and review validation (`ultrasound_worked_catalog`, `ultrasound_publication`, `ultrasound_review`) — into a focused package under `src/` sitting strictly below both [src/assetkit/ultrasound_reviews.py](../../../src/assetkit/ultrasound_reviews.py) and [experiments/ultrasound-sweep/survey_chapter_assets.py](../../../experiments/ultrasound-sweep/survey_chapter_assets.py) (which loads AssetKit, imports Gallery's freezer at runtime, and applies Wave 5 decisions).
-   - Keep Wave 5 policy, release orchestration, case loading, evidence generation, and donor assembly with their current owners in `experiments/ultrasound-sweep/`. Migrate Workbench operations incrementally only where a shared contract seam is established; removing Workbench's `PYTHONPATH` entry into `experiments/ultrasound-sweep/` is a later milestone, not a requirement of this item.
+   - Inventory every path-keyed pin referencing `lib/med_assets/*`, including the frozen Worked receipt checked in [sites/anatomy-gallery/tools/ultrasound_worked.py](../../../sites/anatomy-gallery/tools/ultrasound_worked.py), the Wave 5 closeout inputs in [records/campaigns/ultrasound-refinement/wave-5-closeout.json](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.json), model `asset.record.json` helper pins (such as `lib/med_assets/rendering.py` in [models/nuchal_translucency_ultrasound/asset.record.json](../../../models/nuchal_translucency_ultrasound/asset.record.json)), [tools/verify_recipe_dependencies.py](../../../tools/verify_recipe_dependencies.py), [sites/workbench/checkpoint.py](../../../sites/workbench/checkpoint.py), and [tests/test_model_survey_framework.py](../../../tests/test_model_survey_framework.py) (`.github/workflows/fdi31-source-verification.yml` was retired separately).
+   - Record the baseline delivered routes and playback member hashes from `main@23465228` so the re-sealed Worked receipt proves bit-identical delivery before and after the move.
+2. **Relocate `lib/med_assets` → `src/med_assets` (retire `lib/` with no shims):**
+   - Move `lib/med_assets/` to `src/med_assets/` and update [pyproject.toml](../../../pyproject.toml) (`[tool.setuptools.package-dir]` and `[tool.ty.environment]`), recipe/workflow/test path references, affected receipts/records, and the ownership table in [docs/WORKFLOW.md](../../../docs/WORKFLOW.md#target-layout).
+   - Keep `med_assets` together as one shared toolkit with zero imports of `assetkit` or `pydantic`. Keep lightweight `teaching.py` register reading and locking in `src/med_assets/` so Gallery's isolated build fixture ([tests/test_model_survey_framework.py](../../../tests/test_model_survey_framework.py)) stays free of `assetkit`/Pydantic. Preserve promotion, stale-plan rejection, and interrupted-write recovery across both teaching CLI entry points (`tools/maintained_teaching.py` and `src/assetkit/cli.py`).
+3. **Organize narrow shared ultrasound contracts under `src/med_assets/ultrasound/`:**
+   - Move the three bottom-layer contract modules (`ultrasound_worked_catalog.py`, `ultrasound_publication.py`, `ultrasound_review.py`) into `src/med_assets/ultrasound/` (`catalog.py`, `publication.py`, `review.py` with clean re-exports from `med_assets.ultrasound`), migrating all maintained callers (`src/assetkit/`, `sites/anatomy-gallery/`, `sites/workbench/`, `experiments/ultrasound-sweep/`, and tests) directly without leaving duplicate top-level shims.
+   - Keep Wave 5 policy, release orchestration, case loading, evidence generation, and donor assembly with their current owners in `experiments/ultrasound-sweep/`. Removing Workbench's `PYTHONPATH` entry into `experiments/ultrasound-sweep/` stays a later milestone.
 4. **Explicitly deferred:**
-   - Splitting `med_assets` into multiple smaller packages.
+   - Splitting `med_assets` into multiple top-level packages.
    - Moving case-specific ultrasound assembly, replay, or Wave 5 orchestration out of `experiments/ultrasound-sweep/`.
    - Designing shared mesh/render recipe runners (owned by [RGC-006](RGC-006-consolidate-recipe-and-campaign-scripts.md)).
 
 ## Acceptance
 
-- [ ] **Frozen Worked receipt & pinned records:** Replay continuity for the existing seal is preserved/documented; the candidate Worked receipt and migrated model `asset.record.json` artifact pins verify with identical delivered routes and member hashes, and a negative test confirms changing a real input still fails.
-- [ ] **Canonical `src/` root & independent runtime checks:** `lib/` is retired and `pyproject.toml`, `docs/WORKFLOW.md`, and `RGC-006` reference `src/`. Every distinct runtime is verified independently (recognizing that `med_assets` includes SciPy in `mesh_topology.py` and `bpy` in `rendering.py`, not stdlib-only code):
-  1. clean wheel build and install outside the checkout (verifying explicit `setuptools` package configuration),
-  2. sparse checkout check matching [.github/workflows/fdi31-source-verification.yml](../../../.github/workflows/fdi31-source-verification.yml),
-  3. Gallery's isolated build fixture ([tests/test_model_survey_framework.py](../../../tests/test_model_survey_framework.py)) without loading `assetkit`/Pydantic, and
-  4. a representative headless Blender recipe (plus `mesh_topology` SciPy callers).
-- [ ] **Narrow ultrasound contracts & acyclic dependencies:** Catalog I/O, publication rules, and review validation live in a focused `src/` package below both `assetkit` and `experiments/ultrasound-sweep/`. Maintained callers (`assetkit`, Gallery, Workbench, and experiment verification entry points) use the shared contracts, without forcing case-specific assembly or replay code out of `experiments/`.
-- [ ] **Teaching contract preserved:** Lightweight register reading/locking remains decoupled from `assetkit`/Pydantic; any migrated teaching command preserves promotion, stale-plan rejection, and interrupted-write recovery across both entry points and updates `records/campaigns/teaching-asset-review/coverage.py`.
-- [ ] **Repository gates:** `uv run python tools/verify.py offline`, `uv run pytest src/assetkit/tests -q`, and `uv run pre-commit run` pass.
+- [x] **Re-sealed Worked receipt & pinned records:** Candidate Worked receipt and migrated model `asset.record.json` pins verify with bit-identical delivered routes and member hashes against `main@23465228`, preserving `main@23465228` / Wave 5 commit `bc7685d4` as documented rollback references; a negative test confirms mutating a real input still fails.
+- [x] **Canonical `src/` root & independent runtime checks:** `lib/` is deleted with no shims; `pyproject.toml` declares exactly two top-level packages (`med_assets`, `assetkit`) under `src/`; `docs/WORKFLOW.md` reflects `src/`. Verify all three distinct runtimes independently:
+  1. clean wheel build and install outside the checkout (`setuptools` package discovery includes `med_assets.ultrasound`),
+  2. Gallery's isolated build fixture ([tests/test_model_survey_framework.py](../../../tests/test_model_survey_framework.py)) without loading `assetkit`/Pydantic, and
+  3. a representative headless Blender recipe (plus `mesh_topology` SciPy callers).
+- [x] **Narrow ultrasound contracts & acyclic dependencies:** `src/med_assets/ultrasound/` owns catalog I/O, publication rules, and review validation with zero `assetkit`/`pydantic` imports, used by all maintained callers without relocating case-specific assembly out of `experiments/`.
+- [x] **Teaching contract preserved:** Lightweight register reading/locking stays free of `assetkit`/Pydantic; promotion, stale-plan rejection, and interrupted-write recovery pass across both entry points.
+- [x] **Repository gates:** `uv run python tools/verify.py offline`, `uv run pytest src/assetkit/tests -q`, and `uv run pre-commit run` pass.
+
+## Local delivery
+
+Independent Astra High review returned **Go** on staged patch `94dd9038` over `4a49a0c5`. The current Worked receipt is `5421bc98a5dfda970cc66d872c039353f24d4d01b9296ba7f55195687e4da20b`. Fresh assembly and restore matched all 9,901 routes and 2,700 archive members against `23465228`. The restore rejected a modified shared contract before creating output. The exact Wave 5B receipt, catalog and two archives were rebuilt from `23465228`. Both campaign rollback anchors remain available.
+
+The external wheel, isolated Gallery build fixture, pinned Blender nuchal recipe and witnesses, SciPy mesh preflight and both teaching entry points passed. Pre-commit required an import-order correction with a fresh Ruff cache. The current acceptance uses three runtimes after `4a49a0c5` retired the FDI31 workflow and tests. The former sparse runtime also passed locally against retained objects from the verified Gallery release.
+
+[Independent review](../../../.artifacts/repository-compaction/RGC-008/independent/README.md) · [Builder evidence and repaired documentation](../../../.artifacts/repository-compaction/RGC-008/builder/README.md) · [Final staged gate receipt](../../../.artifacts/repository-compaction/RGC-008/closeout-gates/receipt.json)

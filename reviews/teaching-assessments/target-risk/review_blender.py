@@ -14,8 +14,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT))
-from tools.glb import decode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode
 sys.path.insert(0, str(ROOT / 'assemblies/hra-female-pelvis'))
 from build import read_bladder_selection
 

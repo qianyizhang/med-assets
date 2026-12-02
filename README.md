@@ -7,7 +7,7 @@ This repository is in beta. We ship in small, verified iterations and retire sup
 - **Find** · [AssetKit for reusable 3D assets](src/assetkit/README.md), [asset and evidence owners](docs/WORKFLOW.md#ownership), [source studies](sources/).
 - **Experiment** · [Dental films and offline replay](experiments/dental-image26/).
 - **Contribute** · [Repository instructions](AGENTS.md), [glossary](GLOSSARY.md), [teaching-asset rubric](docs/guides/asset-quality.md), [asset admission](docs/WORKFLOW.md#asset-admission), [verification](docs/WORKFLOW.md#verification), [decisions](docs/DECISIONS.md).
-- **Maintain an asset** · [Rebuild, promote, release or retire a file](docs/WORKFLOW.md#maintaining-an-asset).
+- **Maintain collections and assets** · [Teaching collection maintenance](docs/guides/collection-maintenance.md) and [asset rebuild, promotion, release and retirement](docs/WORKFLOW.md#maintaining-an-asset).
 - **Follow work** · [Work-item backlog](records/work-items/backlog.md) and [asset toolkit campaign results](records/campaigns/asset-toolkit.md).
 
 The [maintained 3D family list](docs/gallery/maintained-models.md) identifies each maintained family and its selected teaching files. The [collection archives](transport/README.md#restore-an-archived-collection) restore cold replay inputs and historical evidence.
@@ -37,4 +37,4 @@ uv run pytest src/assetkit/tests
 
 ## Public teaching site
 
-[Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) is the canonical teaching site. Use the [build and recovery guide](sites/anatomy-gallery/) for local use and the [collection inventory](docs/gallery/existing-visualizations.md) for records of the earlier standalone sites.
+[Anatomy Gallery](https://med-assets-model-survey.landy123007.chatgpt.site/) is the canonical teaching site. Use the [build and recovery guide](sites/anatomy-gallery/) for local use and the [route and API guide](docs/gallery/routes-and-api.md) for current entry points.

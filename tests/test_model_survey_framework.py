@@ -125,8 +125,8 @@ class FrameworkTests(unittest.TestCase):
         # Exercise the normal command with a valid framework and a mismatched delivery row.
         site = self.site
         (site/'tools').mkdir()
-        for name in ('lib/med_assets/__init__.py', 'lib/med_assets/artifacts.py',
-                     'lib/med_assets/derivatives.py', 'lib/med_assets/teaching.py',
+        for name in ('src/med_assets/__init__.py', 'src/med_assets/artifacts.py',
+                     'src/med_assets/derivatives.py', 'src/med_assets/teaching.py',
                      'transport/tools/delivery_catalog.py'):
             shared = site.parents[1] / name
             shared.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +153,7 @@ class FrameworkTests(unittest.TestCase):
                     {**row, 'sha256': 'b'*64} if row == broken else row
                     for row in (adrenal_row, witness)
                 ]}))
-                result = subprocess.run([sys.executable, str(site/'tools/framework.py'),
+                result = subprocess.run([sys.executable, '-I', '-S', str(site/'tools/framework.py'),
                                          '--source', str(self.source), '--output', str(self.output)],
                                         capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)

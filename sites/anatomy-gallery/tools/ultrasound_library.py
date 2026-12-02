@@ -4,8 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from med_assets.artifacts import repo_file
-from med_assets.ultrasound_review import RUBRIC_PATH, validate_reviews
-from med_assets.ultrasound_worked_catalog import load_catalog
+from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
 from ultrasound_progress import REVIEW_ROOT
 from ultrasound_progress import read_json as read
 

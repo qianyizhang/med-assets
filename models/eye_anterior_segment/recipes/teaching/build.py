@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'lib'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'src'))
 from med_assets.glb import accessor_view as accessor, decode_single_buffer as unpack, encode as encode_glb
 
 BASELINE_SHA256 = '457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750'

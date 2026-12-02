@@ -26,6 +26,21 @@ sites/workbench/workbench check-assets
 
 For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers local build code, study inputs such as illustrations, and the specific asset records and recipe paths the builder reads. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
 
+Study assembly and Workbench refresh stage archived witnesses at the original
+review URLs. Restore the [original sweep trial collection](../../transport/collection-archives.json)
+to the local review cache before rebuilding. With a verified local ZIP, the
+restore and subsequent builds run offline.
+
+```sh
+uv run python transport/tools/restore_collection.py ultrasound-development-originals-trials \
+  --from-zip "$VERIFIED_COLLECTION_ZIP" --output .artifacts/ultrasound-review-cache
+```
+
+To populate the cache from Object Library, run the same restore command without
+`--from-zip`. Metadata verification reads the pinned member manifest in Git and
+runs without the cache. Builds that display the witnesses require their verified
+bytes.
+
 On macOS, a successful refresh keeps one pristine player export under the output directory's `.player-cache`. Refreshes with the same manifest clone that export into a private build tree and verify its files. A new manifest or a damaged cache triggers a fresh export. The cache can be removed when no build is running.
 
 The server binds to loopback on port 8874. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the available builds intact. A successful refresh keeps the current build, the previous current build as rollback, and builds linked by other files under the output directory. A top-level reload follows the current build. Imports and subframes resolve against their pinned build while that build is retained.

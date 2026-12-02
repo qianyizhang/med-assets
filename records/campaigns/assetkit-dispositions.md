@@ -1,6 +1,6 @@
 # AssetKit migration dispositions
 
-The [landscape](../../docs/ASSET_LANDSCAPE.md) has 87 directory entries across the atlas, model and assembly sections. Its 85 candidate directories exclude [the 2D body collection](../../body/2d-v4/) and [the earlier synthetic imaging volumes](../../heart/synthetic-imaging/). The reconciliation at `f691f6f1` compared tracked 3D paths within all 85 directories and elsewhere in the repository with native records and existing readers. In the 205-path Gallery intake, all 81 maintained selections had exact native owner records after adding the [terminal-airspace cutaway](../../lessons/one-breath/terminal-study-r02/asset.record.json). Directory counts describe scope. The [migration acceptance rules](../../docs/MIGRATION_SPEC.md#package-and-wave-acceptance) require the exact export and the owning reader before closing a wave.
+The initial pre-migration landscape (`23465228:docs/ASSET_LANDSCAPE.md`) had 87 directory entries across the atlas, model and assembly sections. Its 85 candidate directories exclude [the 2D body collection](../../body/2d-v4/) and [the earlier synthetic imaging volumes](../../heart/synthetic-imaging/). The reconciliation at `f691f6f1` compared tracked 3D paths within all 85 directories and elsewhere in the repository with native records and existing readers. In the 205-path Gallery intake, all 81 maintained selections had exact native owner records after adding the [terminal-airspace cutaway](../../lessons/one-breath/terminal-study-r02/asset.record.json). Directory counts describe scope. The [AssetKit design](../../src/assetkit/DESIGN.md#record-contract) owns the ongoing record contract.
 
 ## Frozen Gallery and legacy delivery
 
@@ -40,9 +40,9 @@ The other recipe-only directory candidates retain their existing output owners.
 | [`models/fetus`](../../models/fetus/exports/head-face-junction-r01/README.md) | Retain the bounded head–face recipe and historical private review. The November 6 disposition keeps original and candidate media private. The procedural pregnancy sweeps have separate acquisition geometry. |
 | [`src/assetkit/pilot`](../../src/assetkit/pilot/README.md) | Retain the metadata-only fixture and its isolated `assets.json` and `consumer.json` examples. Production liver identity and playback belong to the tracked s1233 package and sweep. |
 
-## Older tracked Library outputs
+## Older Library outputs
 
-These exact paths retain listed historical revisions and their legacy file delivery. A dependency pin preserves replay where the native owner consumes the file. The dated scope and current selection stay with the [Gallery Library](../../sites/anatomy-gallery/app/src/content/gallery/library-packages.json) and [maintained selections](../../docs/gallery/maintained-selections.json). A sibling export cannot substitute for any route below.
+These exact paths identify listed historical revisions and their downloads. The seven metadata-cleanup exports for bladder, brain, bronchial tree, both kidneys, liver and pancreas use their verified Gallery copies. A dependency pin preserves replay where the native owner consumes the file. The dated scope and current selection stay with the [Gallery Library](../../sites/anatomy-gallery/app/src/content/gallery/library-packages.json) and [maintained selections](../../docs/gallery/maintained-selections.json). A sibling export cannot substitute for any route below.
 
 | Path | Retained role |
 | --- | --- |
@@ -71,7 +71,7 @@ These exact paths retain listed historical revisions and their legacy file deliv
 | `models/kidney_right/exports/metadata-cleanup-r01/kidney_right.glb` | `library/kidney_right/metadata-cleanup-r01`. Retain the October 23 metadata-cleanup candidate and its frozen review. |
 | `models/large-intestine/exports/source-candidate-v4/large-intestine.glb` | `library/large-intestine/source-candidate-v4`. [Pinned source](../../models/large-intestine/asset.record.json). |
 | `models/liver/exports/hra-female-v1.10-r02/liver.glb` | `library/liver/hra-female-v1.10-r02`. [Pinned source](../../models/liver/asset.record.json). |
-| `models/liver/exports/metadata-cleanup-r01/liver.glb` | `library/liver/metadata-cleanup-r01`. Historical metadata-cleanup candidate with unresolved lineage. [HRA gate and scope](../../docs/MIGRATION_SPEC.md#local-execution). |
+| `models/liver/exports/metadata-cleanup-r01/liver.glb` | `library/liver/metadata-cleanup-r01`. Historical metadata-cleanup candidate with unresolved lineage. |
 | `models/lung_left/exports/metadata-cleanup-r01/lung_left.glb` | `library/lung_left/metadata-cleanup-r01`. [Pinned source](../../models/lung_left/asset.record.json). |
 | `models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb` | `library/lung_pair/hra-female-normals-r02`. [Pinned source](../../models/lung_pair/asset.record.json). |
 | `models/lymph-collecting-routes/source-context-r01/selected-source-routes.glb` | `library/lymph-collecting-routes/source-context-r01`. [Pinned source](../../models/lymph-collecting-routes/asset.record.json). |
@@ -82,5 +82,5 @@ The [delivery index](../../sites/anatomy-gallery/app/src/content/assets/delivery
 
 ## Evidence corrections found during reconciliation
 
-- The original landscape implied that the private fetal study supplied Gallery and ultrasound. Its owner retains the bounded private review, and the ultrasound steps build independent gestational geometry. [Landscape](../../docs/ASSET_LANDSCAPE.md) · [Fetal study scope](../../models/fetus/exports/head-face-junction-r01/README.md) · [Sweep recipes](../../experiments/ultrasound-sweep/README.md#replay)
+- The original landscape implied that the private fetal study supplied Gallery and ultrasound. Its owner retains the bounded private review, and the ultrasound steps build independent gestational geometry. [Fetal study scope](../../models/fetus/exports/head-face-junction-r01/README.md) · [Sweep recipes](../../experiments/ultrasound-sweep/README.md#replay)
 - Consolidating recipe paths changed the dated Achilles replay receipt and broke its exact evidence pin. The native port restored the original receipt bytes. The assembly guide records the current command. The receipt preserves the historical location. Verification passed the dated evidence ledger. The Blender recipe itself was not rebuilt for this migration. [Current replay guide](../../assemblies/musculoskeletal-teaching/2026-10-23/README.md) · [Historical receipt](../../reviews/draft_muscle/2026-10-23-achilles-context/independent-export-replay.json)

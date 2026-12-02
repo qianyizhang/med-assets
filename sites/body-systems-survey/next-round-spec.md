@@ -147,7 +147,7 @@ connections separately in the owner record.
   Verify dedicated materials on the reimported GLB. If a gallery view is meant
   to show them, exercise a material-preserving view alongside the current
   categorical override. [Workshop materials](../../body/anatomy-workshop-r1/README.md#uvs-and-textures) ·
-  [Look development evidence](../../docs/material-lookdev-research.md)
+  Look development backlog note retired in Git history (`23465228:docs/material-lookdev-research.md`).
 
 ## Build sequence and acceptance
 

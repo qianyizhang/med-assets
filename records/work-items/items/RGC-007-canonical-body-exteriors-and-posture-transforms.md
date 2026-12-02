@@ -14,7 +14,7 @@ depends_on: RGC-005
 
 # RGC-007 · Shared canonical body exteriors and runtime posture transforms
 
-**Campaign** · [Repository compaction and governance](../../campaigns/repository-compaction.md)
+**Campaign** · [Repository compaction and governance](../../campaigns/repository-compaction.md) *(deferred outside `refactor/repository-compaction` to its own follow-up branch/campaign)*
 
 ## Intent
 
@@ -39,6 +39,14 @@ Unify body exteriors onto a small set of canonical exterior meshes driven by exp
    - Archive retired baked exteriors under the [retention policy](../../../docs/WORKFLOW.md#retention) and verify Gallery/Workbench playback and rollback.
 
 ## Acceptance
+
+**Pilot baseline at `23805077`.** The axilla, focused breast and survey breast
+torso exports occupy 7.7 MiB in three unique LFS objects. All have 149,800
+faces, but their triangle index streams differ and the axilla mesh has two
+fewer vertices. Establish surface correspondence and replay the 49 saved
+contacts per sweep before choosing a shared mesh. Keeping one mesh near its
+current size would save about 5.1 MiB before adding crop or deformation
+data. Measure that net result separately from changes to the breast shells.
 
 - [ ] A documented, test-covered runtime contract binds a canonical exterior export with transform/deformation parameters and passes probe-contact, section-cut, and idle frame-timing gates (`<= 16 ms` p95).
 - [ ] Pilot (`breast`, `breast-subareolar`, `axilla`) eliminates duplicate `torso` exports and posture-doubled breast shells while passing independent cut, contact, and browser checks.

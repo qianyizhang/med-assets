@@ -3,8 +3,8 @@ import hashlib
 from pathlib import Path
 import struct
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.glb import decode, encode
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'src'))
+from med_assets.glb import decode, encode
 
 PALETTE = {'globe': [.64, .66, .67, 1], 'muscle': [.32, .35, .37, 1],
            'nerve': [.60, .61, .57, 1], 'trochlea': [.22, .24, .25, 1]}

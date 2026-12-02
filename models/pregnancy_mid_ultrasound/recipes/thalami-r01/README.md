@@ -7,6 +7,6 @@ The 2,000-triangle export preserves 695 oriented stock faces across the two medi
 Use the documented study runtime and PyMeshLab 2025.7.post1. Run from repository root with a fresh output directory.
 
 ```sh
-PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" OMP_NUM_THREADS=1 \
+PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" OMP_NUM_THREADS=1 \
   python models/pregnancy_mid_ultrasound/recipes/thalami-r01/rebuild.py "$PWD" "$FRESH_OUTPUT"
 ```

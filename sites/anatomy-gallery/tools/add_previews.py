@@ -15,6 +15,16 @@ FILES=set(subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitli
 DATA=json.loads(SNAPSHOT.read_text())
 BASE='https://github.com/qianyizhang/med-assets/blob/'+DATA['survey']['revision']+'/'
 FRESH=OUT/'.local/preview-renders'
+DISPLAY_BINDINGS=json.loads((ROOT/'sources/display-derivatives.json').read_text())['derivatives']
+TRACKED_DISPLAYS={
+    row['source']['path']:row['output']['path']
+    for row in DISPLAY_BINDINGS if row.get('outputTracked')
+}
+DELIVERY_ASSETS=json.loads((OUT/'app/src/content/assets/delivery-index.json').read_text())['assets']
+DISPLAY_SOURCES={
+    TRACKED_DISPLAYS[asset['path']]:asset['source']
+    for asset in DELIVERY_ASSETS if asset.get('path') in TRACKED_DISPLAYS
+}
 
 # Explicit selections keep related source models, prototypes and current exports separate.
 PICKS={
@@ -100,7 +110,9 @@ def paths_in(value):
         found=[]
         for k in ['retainedPath','path','file']:
             p=value.get(k)
-            if isinstance(p,str) and p in FILES and Path(p).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.svg'}:
+            if not isinstance(p,str):continue
+            p=TRACKED_DISPLAYS.get(p,p)
+            if p in FILES and Path(p).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.svg'}:
                 found.append(p)
         for k,v in value.items():
             if k not in ['originalFile','originalPngExternal','originalPNG','source','sources']:found.extend(paths_in(v))
@@ -109,7 +121,9 @@ def paths_in(value):
     return []
 
 def select(r):
-    if r['id'] in PICKS:return [p for p in PICKS[r['id']] if p in FILES]
+    if r['id'] in PICKS:
+        paths=(TRACKED_DISPLAYS.get(p,p) for p in PICKS[r['id']])
+        return [p for p in paths if p in FILES]
     p=r['evidence']['path']
     found=[]
     if p.endswith('.json'):found=paths_in(json.loads((ROOT/p).read_text()))
@@ -159,8 +173,9 @@ def main():
                 current={m['path']:m['sha256'] for m in r['media']}
                 assert all(current.get(m['path'])==m['sha256'] for m in binding['inputs']), 'Preview source identity changed: '+p
             if key not in gallery:
+                source_url=DISPLAY_SOURCES.get(p,BASE+p if p in FILES else r['evidence']['url'])
                 with load(path) as im:
-                    gallery[key]={'image':encode(im,(1800,1500),90),'thumb':encode(im,(240,180),85),'width':im.width,'height':im.height,'source':p if not fresh else 'Local exact-GLB preview','sourceSha256':sha,'kind':'Fresh neutral GLB preview · unreviewed' if fresh else ('Schematic / teaching illustration' if '/diagrams/' in '/'+p or path.suffix=='.svg' else 'Retained review image'),'sourceUrl':BASE+p if p in FILES else r['evidence']['url']}
+                    gallery[key]={'image':encode(im,(1800,1500),90),'thumb':encode(im,(240,180),85),'width':im.width,'height':im.height,'source':p if not fresh else 'Local exact-GLB preview','sourceSha256':sha,'kind':'Fresh neutral GLB preview · unreviewed' if fresh else ('Schematic / teaching illustration' if '/diagrams/' in '/'+p or path.suffix=='.svg' else 'Retained review image'),'sourceUrl':source_url}
                     if fresh:gallery[key]['inputBindings']=binding['inputs']
             ids.append(key)
         r['previewIds']=list(dict.fromkeys(ids))

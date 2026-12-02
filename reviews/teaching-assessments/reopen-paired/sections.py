@@ -15,8 +15,8 @@ from skimage.measure import find_contours, marching_cubes
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT))
-from tools.glb import decode, buffer_view_bytes
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode, buffer_view_bytes
 
 SIZE = 520
 SKY, GOLD, CORAL, MINT, INK = "#8eddf0", "#f1c873", "#fa9786", "#91d5b4", "#17272e"

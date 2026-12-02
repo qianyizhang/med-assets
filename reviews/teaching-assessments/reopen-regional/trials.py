@@ -452,8 +452,8 @@ def main():
         result = output / name
         export(result)
         # Keep the teaching interpretation and credit with the separately downloadable GLB.
-        sys.path.insert(0, str(ROOT / "tools"))
-        from glb import decode, encode
+        sys.path.insert(0, str(ROOT / "src"))
+        from med_assets.glb import decode, encode
         doc, blob = decode(result.read_bytes())
         label, provenance = {
             "lymph": ("Interpolated schematic lines and endpoint symbols. No lumen or terminal connection.",

@@ -22,9 +22,10 @@ The original procedural [Cardiac Atlas](../../heart/Cardiac_Atlas/docs/README.md
 
 The circuit order follows the [US National Heart, Lung, and Blood Institute's blood-flow description](https://www.nhlbi.nih.gov/health/heart/blood-flow). The pulmonary outflow stands for trunk and pulmonary arteries. Each return stands for its vessel group. This is an introduction to gross circulation, with no chamber wall, fused open lumen, vessel calibre, perfusion, gas-exchange, valve motion or disease model. Workshop, TotalSegmentator and Z-Anatomy geometry was screened only. Retain the Atlas provenance on derivatives. The Atlas documentation supplies no standalone redistribution grant for this derivative.
 
-From the repository root, with hydrated sources and Blender 5.2.3:
+From the repository root, restore the two pinned Cardiac Atlas JSON files from the tracked gzip copies, then build with Blender 5.2.3.
 
 ```sh
+uv run python heart/Cardiac_Atlas/geometry_inputs.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python assemblies/cardiovascular-loop/build.py -- .artifacts/cardio-build-new
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/render_teaching.py -- --glb .artifacts/cardio-build-new/cardiovascular-loop.glb --views assemblies/cardiovascular-loop/views.json --output .artifacts/cardio-render-new
 python3.12 assemblies/cardiovascular-loop/check.py .artifacts/cardio-build-new .artifacts/cardio-render-new

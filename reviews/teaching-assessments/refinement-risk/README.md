@@ -19,7 +19,7 @@ This follow-up covers the ten exports below 3 for fidelity or teaching readabili
 
 ## Replay the plates
 
-Run from the repository root with hydrated inputs. Use Blender 5.2.3 LTS Release Candidate and Pillow 11.3.0 for this replay. Every command writes a new output directory.
+Run from the repository root with hydrated inputs. Use Blender 5.2.3 LTS Release Candidate and Pillow 11.3.0 for this replay. Restore the [original UFF review PNGs](../../../sites/anatomy-gallery/README.md#restore-original-review-pngs) before composing the plate. Every command writes a new output directory.
 
 ```sh
 risk=reviews/teaching-assessments/refinement-risk
@@ -35,7 +35,7 @@ blender --background --factory-startup --disable-autoexec --threads 3 --python-e
   --python "$digestive/render.py" -- "$digestive/render-receipt.json" "$out/digestive"
 blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
   --python "$urinary/bladder-view.py" -- "$out/bladder"
-python3 "$risk/plates.py" --render "$out/focused" --eye "$out/eye" --digestive "$out/digestive" \
+uv run --with Pillow==11.3.0 python "$risk/plates.py" --render "$out/focused" --eye "$out/eye" --digestive "$out/digestive" \
   --bladder "$out/bladder" --output "$out/plates"
 ```
 

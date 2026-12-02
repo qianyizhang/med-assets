@@ -4,8 +4,8 @@ import hashlib
 from pathlib import Path
 import struct
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from tools.glb import decode, encode
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'src'))
+from med_assets.glb import decode, encode
 
 SOURCE_SHA = '7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd'
 

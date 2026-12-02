@@ -518,7 +518,10 @@ class CurationStore:
         for asset in registry.assets:
             for rev in asset.revisions:
                 for exp in rev.exports:
-                    if exp.role == "editable-master" or exp.path not in needed_paths:
+                    if (
+                        exp.role in {"editable-master", "delivery-only"}
+                        or exp.path not in needed_paths
+                    ):
                         continue
                     if exp.path in seen:
                         continue

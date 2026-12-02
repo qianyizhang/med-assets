@@ -5,7 +5,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from med_assets.copy_tree import copy_tree
-from med_assets.ultrasound_worked_catalog import load_catalog
+from med_assets.ultrasound import load_catalog
 from ultrasound_worked import prepare_worked, read
 
 from .canonical import read_pinned

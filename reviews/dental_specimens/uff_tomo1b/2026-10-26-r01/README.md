@@ -14,7 +14,7 @@ Compare the scan-derived outer tooth surface and the simplified display version,
 - Candidate: SHA-256 `46694985ff0162a4220d959528847446ffe48b3be41e481f5890429500e2d3b3`.
 - Corrected extracted master: `7b7e58a7c8149538dffdeebf9f6f079ccb47f6be1fc53db93510b80073ad9790`.
 - [LOD measurements](lod-report.json), [export checks](export-check.json), [independent checks](independent-check.json), [review summary](independent-review-summary.md).
-- `media/`: 3 matched master/display pairs plus native and terminal source overlays. All public PNG metadata removed; [sanitization receipt](media-sanitization.json) verifies identical decoded RGBA pixels and records superseding hashes.
+- [Review displays](media/display/) include the matched views and the [terminal source overlays](media/display/terminal-overlays.webp). The [sanitization receipt](media-sanitization.json) records the exact reviewed PNG identities. Use [Gallery recovery](../../../../sites/anatomy-gallery/README.md#restore-original-review-pngs) to verify those historical captures or reproduce the plate.
 
 </details>
 

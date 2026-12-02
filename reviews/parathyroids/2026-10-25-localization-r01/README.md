@@ -10,9 +10,9 @@ Four isolated repeated ovals offered no thyroid relationship. Native same-source
 原先四个重复、孤立的卵圆体没有甲状腺参照。通过同源原始坐标的目标与参照提取，可观察其后侧关系；精确导出后的后视、侧视图支持这一表达改善。未改变形状或混合来源配准。腺体仍简化、镜像；甲状腺参照仍棱角明显且存在未判定的显著正中突起。教学图直接标注这些限制。
 
 ## Evidence
-- `teaching-posterior.png`: exact GLB posterior still with English/Chinese callouts. Midline projection explicitly uninterpreted; count/location variability included.
-- `neutral-comparison.png`: matched neutral posterior/side views; independent bounding-box normalization. Not absolute size/registration evidence.
-- `posterior-oblique-display.png`: exact GLB reimport still, metadata stripped with decoded-RGBA identity receipt.
+- [Annotated posterior view](display/teaching-posterior.webp) shows the exact GLB with English and Chinese callouts. It leaves the midline projection uninterpreted and notes variability in gland count and position.
+- [Matched neutral posterior and side views](display/neutral-comparison.webp) use independent bounding-box normalization for presentation.
+- The [posterior oblique view](display/posterior-oblique-display.webp) preserves the decoded RGBA of the exact GLB reimport still. The [display receipt](display-receipt.json) retains the capture identity, and [Gallery recovery](../../../sites/anatomy-gallery/README.md#restore-original-review-pngs) supplies the original PNGs.
 - `build.json`, `exact-export-check.json`, `replay-receipt.json`, `display-receipt.json`, `guard-tests.json`: bounded technical evidence. Four target + one context nodes; finite vertices, indexed edge diagnostics, zero source-selection→export vertex drift; fresh GLB replay byte-identical.
 - Independent source→export vertex checks are separate organizer evidence; vertex agreement alone does not prove topology or anatomy.
 

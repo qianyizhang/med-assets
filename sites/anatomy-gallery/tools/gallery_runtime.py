@@ -15,13 +15,13 @@ from urllib.parse import quote
 from urllib.request import urlopen
 
 SITE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SITE.parents[1] / 'lib'))
+sys.path.insert(0, str(SITE.parents[1] / 'src'))
 sys.path.insert(0, str(SITE.parents[1] / 'transport/tools'))
 from delivery_catalog import assets_by_path
 from med_assets.artifacts import (
     POINTER_PREFIX, claim_identity, install_verified, parse_pointer, repo_file, unique_keys, verify_bytes,
 )
-from med_assets.derivatives import display_derivatives
+from med_assets.derivatives import AssessmentIdentities, display_derivatives, tracked_display_identity
 from med_assets.teaching import CurrentTeaching, check_promotion_journal, locked_store, validate_teaching_axes
 
 DEFAULT_VENDOR = SITE / '.local/recovery/viewer-inputs'
@@ -61,6 +61,10 @@ def prepare_display_images(repo, by_path, *, offline=True):
             if not published or claim_identity(claim) != (published['sha256'], published['bytes']):
                 raise ValueError(f"Delivery differs from the declared display binding: {claim['path']}")
         source, target = repo / original['path'], repo / display['path']
+        if binding.get('outputTracked'):
+            validate_display_paths(source, target)
+            tracked_display_identity(repo, display)
+            continue
         if display_input(source, target, original, display) is not None:
             pending_by_encoder.setdefault(pillow, []).append([str(source), str(target), original, display])
 
@@ -345,12 +349,13 @@ def prepare_library_inputs(repo, index, teaching):
         json.dumps(export_native_catalog(repo), sort_keys=True, indent=2) + '\n', encoding='utf-8')
     (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery_metadata(repo)))
     prepare_teaching_assessments(repo, index, teaching)
-    prepare_archive_films(repo, teaching)
+    prepare_image26_films(repo, teaching)
 
 
 def prepare_teaching_assessments(repo, index, teaching):
     owners = sorted((repo / 'reviews').glob('*/*/teaching-assessment.json'))
     by_path = delivery_by_path(index)
+    identities = AssessmentIdentities(repo)
     assessments = {}
     for file in (repo / TEACHING_REVIEW, *owners):
         review = json.loads(file.read_text())
@@ -366,7 +371,18 @@ def prepare_teaching_assessments(repo, index, teaching):
                 raise ValueError(f'Missing reviewed views for {route}')
             for evidence in (assessment['export'], *assessment['views']):
                 check_delivery_identity(by_path, evidence)
-            assessments[route] = {**assessment, **metadata}
+            views = []
+            active_paths = {view['path'] for view in assessment['views']}
+            for view in assessment['views']:
+                if binding := identities.retained_sources.get(view['path']):
+                    identities.check(view)
+                    display = binding['output']
+                    check_delivery_identity(by_path, display)
+                    if display['path'] in active_paths:
+                        continue
+                    view = {**view, **display}
+                views.append(view)
+            assessments[route] = {**assessment, **metadata, 'views': views}
     campaign = prepare_campaign_reviews(repo, index)
     output = {'assessments': list(assessments.values()), 'campaign': campaign}
     (teaching / 'teaching-assessments.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
@@ -412,10 +428,33 @@ def prepare_campaign_reviews(repo, index):
         else:
             check_delivery_identity(deliveries, export)
         views = []
+        release_evidence = []
+        active_paths = {view['path'] for view in row['views']}
+        projected_paths = {}
         for view in row['views']:
+            if binding := current.identities.retained_sources.get(view['path']):
+                source, display = binding['source'], binding['output']
+                check_delivery_identity(deliveries, source)
+                release_evidence.append({
+                    **view, **source, 'mediaType': 'image/png',
+                    'url': f"/review-evidence/{source['sha256']}/{quote(Path(source['path']).name)}",
+                })
+                projected_paths[source['path']] = display['path']
+                if display['path'] in active_paths:
+                    continue
+                view = {**view, **display}
             entry = local_file(view['path'])
             check_delivery_identity({view['path']: entry}, view)
             views.append({**view, **entry})
+        if row.get('teachingView') in projected_paths:
+            row = {**row, 'teachingView': projected_paths[row['teachingView']]}
+        for field in ('refinement', 'target'):
+            if field in row and projected_paths:
+                comparison = row[field]
+                row = {**row, field: {**comparison, **{
+                    key: projected_paths[comparison[key]] for key in ('before', 'after')
+                    if comparison[key] in projected_paths
+                }}}
         sources = []
         for source in row['sources']:
             if 'path' in source:
@@ -448,7 +487,10 @@ def prepare_campaign_reviews(repo, index):
                 raise ValueError(f'Invalid recipe-built download: {name}')
             recipe = local_file(candidate['recipe'])
             download = {**candidate, 'url': f'/assets/{digest}/{name}', 'recipeUrl': recipe['url']}
-            row = {**row, 'releaseEvidence': [recipe], 'refinement': {**refinement, 'candidate': download}}
+            release_evidence.append(recipe)
+            row = {**row, 'refinement': {**refinement, 'candidate': download}}
+        if release_evidence:
+            row = {**row, 'releaseEvidence': release_evidence}
         result[path] = {**row, **accepted.attribution, 'taskId': accepted.task_id, 'sources': sources, 'views': views}
     return list(result.values())
 
@@ -481,7 +523,7 @@ def prepare_retained_lesson(repo, teaching, name, modules):
     shutil.copyfile(owner / 'style.css', target / 'style.css.txt')
 
 
-def prepare_archive_films(repo, teaching):
+def prepare_image26_films(repo, teaching):
     image26 = repo / 'experiments/dental-image26'
     story_file = image26 / 'stories.json'
     stories = json.loads(story_file.read_text())['stories']
@@ -497,8 +539,6 @@ def prepare_archive_films(repo, teaching):
     ], indent=2) + '\n')
     shutil.copyfile(story_file, teaching / 'image26-stories.json')
     shutil.copyfile(image26 / 'audio/narration.srt', teaching / 'image26-narration.srt')
-    shutil.copyfile(repo / 'experiments/dental-video-treatments/audio/narration.srt',
-                    teaching / 'treatments-narration.srt')
 
 
 if __name__ == '__main__':

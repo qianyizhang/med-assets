@@ -23,8 +23,8 @@ FPS = 30
 STATIC = "cardiac-static-ed.glb"
 MOTION = "ventricular-wall-motion.glb"
 FULL = "full-atlas.glb"
-sys.path.insert(0, str(ROOT))
-from tools.glb import decode, encode
+sys.path.insert(0, str(ROOT / 'src'))
+from med_assets.glb import decode, encode
 
 
 def identity(path):

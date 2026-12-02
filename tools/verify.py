@@ -11,7 +11,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'transport/tools'))
-sys.path.insert(0, str(ROOT / 'lib'))
+sys.path.insert(0, str(ROOT / 'src'))
+from assetkit.recovery import check_asset_recoveries
 from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_payload
 from med_assets.repo_hygiene import validate_repo_hygiene
 
@@ -182,6 +183,8 @@ def offline(root):
     pointers = index_pointers(root, entries)
     validate_lfs_policy(root, pointers)
     validate_repo_hygiene(root, git, entries, pointers)
+    check_asset_recoveries(root)
+    subprocess.run([sys.executable, 'tools/format_governance.py'], cwd=root, check=True)
     command = [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata']
     metadata = 'Wave 5A metadata'
     if (root / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').is_file():
@@ -193,7 +196,7 @@ def offline(root):
     check_teaching(root)
     check_recipe_dependencies(root)
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
-          f'maintained register and scorecard; maintained recipe graph; {metadata}; '
+          f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; {metadata}; '
           f'{len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '

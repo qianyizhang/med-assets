@@ -7,7 +7,7 @@ One fitted BodyParts3D exterior is shared by the left and right standalone thyro
 Run from the repository root with the scientific runtime for the thyroid sweep and Blender commit `fab76e95306d`.
 
 ```sh
-PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" \
+PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" \
   uv run python models/skin/recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py \
   --case /absolute/path/to/s1127 --work /absolute/path/to/fresh-output \
   --blender /absolute/path/to/Blender

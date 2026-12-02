@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "owner": "organs",
   "familyTitle": "Abdomen and urinary tract",
   "standaloneSweep": "gallbladder",
@@ -22,9 +22,7 @@
         "image": "images/biliary-stone-supine.svg",
         "caption": "A bright dependent focus casts a clean posterior shadow. Inspect the surrounding fluid and anterior wall.",
         "measurement": "Anterior wall 2 mm",
-        "referenceIds": [
-          "gallbladder-12"
-        ]
+        "referenceIds": ["gallbladder-12"]
       },
       {
         "title": "Gallbladder · left lateral decubitus repeat",
@@ -37,9 +35,7 @@
         "image": "images/abd-cbd.svg",
         "caption": "Follow the duct along the portal vein. The duct walls are sampled inner edge to inner edge. In the modeled color check, flow fills the portal vein while the duct remains unfilled.",
         "measurement": "Duct lumen 4 mm",
-        "referenceIds": [
-          "extrahepatic-duct"
-        ]
+        "referenceIds": ["extrahepatic-duct"]
       }
     ],
     "impression": "Mobile cholelithiasis. No wall thickening, pericholecystic fluid, focal sonographic Murphy sign or duct dilatation in the modeled exam.",
@@ -61,36 +57,12 @@
     "workedSlicer": {
       "coordinates": {
         "rasMmFromVoxel": [
-          [
-            1.5,
-            0.0,
-            0.0,
-            -215.611328125
-          ],
-          [
-            0.0,
-            1.5,
-            0.0,
-            -37.111328125
-          ],
-          [
-            0.0,
-            0.0,
-            1.5,
-            41.20000076293945
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            1.0
-          ]
+          [1.5, 0.0, 0.0, -215.611328125],
+          [0.0, 1.5, 0.0, -37.111328125],
+          [0.0, 0.0, 1.5, 41.20000076293945],
+          [0.0, 0.0, 0.0, 1.0]
         ],
-        "shape": [
-          265,
-          265,
-          401
-        ],
+        "shape": [265, 265, 401],
         "voxelMm": 1.5
       },
       "runtimeSource": "s1233-biliary",
@@ -99,139 +71,19 @@
         "bytes": 28160225,
         "file": "s1233-material.raw",
         "offsetHu": -1024,
-        "origin": [
-          0,
-          0,
-          0
-        ],
+        "origin": [0, 0, 0],
         "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6",
-        "shape": [
-          265,
-          265,
-          401
-        ],
+        "shape": [265, 265, 401],
         "stepHu": 8
       },
       "parts": [
-        {
-          "id": "biliary-torso",
-          "label": "Fitted s1233 body surface",
-          "color": "#aa7c64",
-          "opacity": 0.32,
-          "tissue": null,
-          "displayOnly": true,
-          "file": "gallbladder-torso.mesh",
-          "ref": {
-            "asset": "anatomy:bp3d:skin",
-            "revision": "s1233-gallbladder-fit-r01",
-            "export": "torso",
-            "record": "models/skin/asset.record.json"
-          },
-          "sha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
-          "bytes": 2625944
-        },
-        {
-          "id": "biliary-ribs",
-          "label": "Right ribs",
-          "color": "#decba9",
-          "opacity": 0.48,
-          "tissue": "bone",
-          "displayOnly": false,
-          "file": "gallbladder-ribs.mesh",
-          "ref": {
-            "asset": "anatomy:s1233:ribs",
-            "revision": "r01",
-            "export": "gallbladder-right-6-10",
-            "record": "models/ribs_s1233/asset.record.json"
-          },
-          "sha256": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
-          "bytes": 228920
-        },
-        {
-          "id": "biliary-liver",
-          "label": "Liver",
-          "color": "#ad6155",
-          "opacity": 0.42,
-          "tissue": "liver",
-          "displayOnly": false,
-          "file": "liver-r02.mesh",
-          "ref": {
-            "asset": "anatomy:s1233:liver-window",
-            "revision": "r02",
-            "export": "liver",
-            "record": "models/liver_s1233/asset.record.json"
-          },
-          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
-          "bytes": 216032
-        },
-        {
-          "id": "biliary-wall",
-          "label": "Gallbladder wall",
-          "color": "#8ad0b7",
-          "opacity": 0.68,
-          "tissue": "wall",
-          "displayOnly": false,
-          "file": "biliary-wall.mesh",
-          "ref": {
-            "asset": "anatomy:authored:s1233-gallbladder-calculus",
-            "revision": "r01",
-            "export": "gallbladder-wall",
-            "record": "models/gallbladder_calculus_s1233/asset.record.json"
-          },
-          "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
-          "bytes": 47984
-        },
-        {
-          "id": "biliary-lumen",
-          "label": "Gallbladder lumen",
-          "color": "#42bda1",
-          "opacity": 0.35,
-          "tissue": "lumen",
-          "displayOnly": false,
-          "file": "biliary-lumen.mesh",
-          "ref": {
-            "asset": "anatomy:authored:s1233-gallbladder-calculus",
-            "revision": "r01",
-            "export": "gallbladder-lumen",
-            "record": "models/gallbladder_calculus_s1233/asset.record.json"
-          },
-          "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
-          "bytes": 34880
-        },
-        {
-          "id": "calculus-supine",
-          "label": "Calculus · supine",
-          "color": "#ffdf85",
-          "opacity": 1.0,
-          "tissue": "calculus",
-          "displayOnly": false,
-          "file": "calculus-supine.mesh",
-          "ref": {
-            "asset": "anatomy:authored:s1233-gallbladder-calculus",
-            "revision": "r01",
-            "export": "calculus-supine",
-            "record": "models/gallbladder_calculus_s1233/asset.record.json"
-          },
-          "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
-          "bytes": 34880
-        },
-        {
-          "id": "calculus-decubitus",
-          "label": "Calculus · left lateral decubitus",
-          "color": "#ffdf85",
-          "opacity": 1.0,
-          "tissue": "calculus",
-          "displayOnly": false,
-          "file": "calculus-decubitus.mesh",
-          "ref": {
-            "asset": "anatomy:authored:s1233-gallbladder-calculus",
-            "revision": "r01",
-            "export": "calculus-decubitus",
-            "record": "models/gallbladder_calculus_s1233/asset.record.json"
-          },
-          "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
-          "bytes": 34880
-        }
+        {"id": "biliary-torso", "label": "Fitted s1233 body surface", "color": "#aa7c64", "opacity": 0.32, "tissue": null, "displayOnly": true, "file": "gallbladder-torso.mesh", "ref": {"asset": "anatomy:bp3d:skin", "revision": "s1233-gallbladder-fit-r01", "export": "torso", "record": "models/skin/asset.record.json"}, "sha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9", "bytes": 2625944},
+        {"id": "biliary-ribs", "label": "Right ribs", "color": "#decba9", "opacity": 0.48, "tissue": "bone", "displayOnly": false, "file": "gallbladder-ribs.mesh", "ref": {"asset": "anatomy:s1233:ribs", "revision": "r01", "export": "gallbladder-right-6-10", "record": "models/ribs_s1233/asset.record.json"}, "sha256": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102", "bytes": 228920},
+        {"id": "biliary-liver", "label": "Liver", "color": "#ad6155", "opacity": 0.42, "tissue": "liver", "displayOnly": false, "file": "liver-r02.mesh", "ref": {"asset": "anatomy:s1233:liver-window", "revision": "r02", "export": "liver", "record": "models/liver_s1233/asset.record.json"}, "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1", "bytes": 216032},
+        {"id": "biliary-wall", "label": "Gallbladder wall", "color": "#8ad0b7", "opacity": 0.68, "tissue": "wall", "displayOnly": false, "file": "biliary-wall.mesh", "ref": {"asset": "anatomy:authored:s1233-gallbladder-calculus", "revision": "r01", "export": "gallbladder-wall", "record": "models/gallbladder_calculus_s1233/asset.record.json"}, "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10", "bytes": 47984},
+        {"id": "biliary-lumen", "label": "Gallbladder lumen", "color": "#42bda1", "opacity": 0.35, "tissue": "lumen", "displayOnly": false, "file": "biliary-lumen.mesh", "ref": {"asset": "anatomy:authored:s1233-gallbladder-calculus", "revision": "r01", "export": "gallbladder-lumen", "record": "models/gallbladder_calculus_s1233/asset.record.json"}, "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7", "bytes": 34880},
+        {"id": "calculus-supine", "label": "Calculus · supine", "color": "#ffdf85", "opacity": 1.0, "tissue": "calculus", "displayOnly": false, "file": "calculus-supine.mesh", "ref": {"asset": "anatomy:authored:s1233-gallbladder-calculus", "revision": "r01", "export": "calculus-supine", "record": "models/gallbladder_calculus_s1233/asset.record.json"}, "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019", "bytes": 34880},
+        {"id": "calculus-decubitus", "label": "Calculus · left lateral decubitus", "color": "#ffdf85", "opacity": 1.0, "tissue": "calculus", "displayOnly": false, "file": "calculus-decubitus.mesh", "ref": {"asset": "anatomy:authored:s1233-gallbladder-calculus", "revision": "r01", "export": "calculus-decubitus", "record": "models/gallbladder_calculus_s1233/asset.record.json"}, "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e", "bytes": 34880}
       ],
       "chapters": [
         {
@@ -253,39 +105,18 @@
             }
           ],
           "pose": {
-            "contact": [
-              162.3670689956876,
-              226.99999642199867,
-              187.9134750920291
-            ],
-            "beam": [
-              0.3968781500836572,
-              -0.9129542748420856,
-              0.09488006130760954
-            ],
-            "width": [
-              0.887032056713264,
-              0.4080588539762243,
-              0.21601412466467879
-            ],
+            "contact": [162.3670689956876, 226.99999642199867, 187.9134750920291],
+            "beam": [0.3968781500836572, -0.9129542748420856, 0.09488006130760954],
+            "width": [0.887032056713264, 0.4080588539762243, 0.21601412466467879],
             "fieldWidthMm": 108,
             "fieldDepthMm": 133,
             "probeWidthMm": 30
           },
           "stepMm": 0.075,
           "acquisition": "runtime-slicer",
-          "parts": [
-            "biliary-torso",
-            "biliary-ribs",
-            "biliary-liver",
-            "biliary-wall",
-            "biliary-lumen",
-            "calculus-supine"
-          ],
+          "parts": ["biliary-torso", "biliary-ribs", "biliary-liver", "biliary-wall", "biliary-lumen", "calculus-supine"],
           "shadowPart": "calculus-supine",
-          "exceptions": [
-            "mobile-calculus-shadow"
-          ],
+          "exceptions": ["mobile-calculus-shadow"],
           "pathology": {
             "sceneSha256": "a848a4ca15d7b47ca6d0b7a283b9c6f2a101c5fdca1174095d7ffff9699e1260",
             "observation": "Open the cutaway to compare the two authored positions at a fixed scale."
@@ -301,39 +132,18 @@
           "measurement": "",
           "marks": [],
           "pose": {
-            "contact": [
-              156.92583389184315,
-              226.88696898792963,
-              180.2166469735662
-            ],
-            "beam": [
-              0.3955814232445669,
-              -0.9006386487398356,
-              0.17990375754799076
-            ],
-            "width": [
-              0.03211610454440139,
-              -0.18219695479739348,
-              -0.9827374143134318
-            ],
+            "contact": [156.92583389184315, 226.88696898792963, 180.2166469735662],
+            "beam": [0.3955814232445669, -0.9006386487398356, 0.17990375754799076],
+            "width": [0.03211610454440139, -0.18219695479739348, -0.9827374143134318],
             "fieldWidthMm": 108,
             "fieldDepthMm": 133,
             "probeWidthMm": 30
           },
           "stepMm": 0.075,
           "acquisition": "runtime-slicer",
-          "parts": [
-            "biliary-torso",
-            "biliary-ribs",
-            "biliary-liver",
-            "biliary-wall",
-            "biliary-lumen",
-            "calculus-supine"
-          ],
+          "parts": ["biliary-torso", "biliary-ribs", "biliary-liver", "biliary-wall", "biliary-lumen", "calculus-supine"],
           "shadowPart": "calculus-supine",
-          "exceptions": [
-            "mobile-calculus-shadow"
-          ],
+          "exceptions": ["mobile-calculus-shadow"],
           "pathology": {
             "sceneSha256": "49b2f9c6f35af9ed9c8cde57b8a7f5341f4d131700656c1405e7ebee4d224fcb",
             "observation": "Rotate the cutaway to see the neck and the authored supine position."
@@ -358,39 +168,18 @@
             }
           ],
           "pose": {
-            "contact": [
-              162.3670689956876,
-              226.99999642199867,
-              187.9134750920291
-            ],
-            "beam": [
-              0.3968781500836572,
-              -0.9129542748420856,
-              0.09488006130760954
-            ],
-            "width": [
-              0.887032056713264,
-              0.4080588539762243,
-              0.21601412466467879
-            ],
+            "contact": [162.3670689956876, 226.99999642199867, 187.9134750920291],
+            "beam": [0.3968781500836572, -0.9129542748420856, 0.09488006130760954],
+            "width": [0.887032056713264, 0.4080588539762243, 0.21601412466467879],
             "fieldWidthMm": 108,
             "fieldDepthMm": 133,
             "probeWidthMm": 30
           },
           "stepMm": 0.075,
           "acquisition": "runtime-slicer",
-          "parts": [
-            "biliary-torso",
-            "biliary-ribs",
-            "biliary-liver",
-            "biliary-wall",
-            "biliary-lumen",
-            "calculus-decubitus"
-          ],
+          "parts": ["biliary-torso", "biliary-ribs", "biliary-liver", "biliary-wall", "biliary-lumen", "calculus-decubitus"],
           "shadowPart": "calculus-decubitus",
-          "exceptions": [
-            "mobile-calculus-shadow"
-          ],
+          "exceptions": ["mobile-calculus-shadow"],
           "pathology": {
             "sceneSha256": "9b680531fcc85dda3c4b6bb1da7e2d5429cc9da5b8ca2746b3b91a0bab710348",
             "observation": "Switch between supine and left lateral decubitus in the cutaway to follow the authored shift."
@@ -398,10 +187,7 @@
         }
       ],
       "reportSummary": {
-        "requires": [
-          "biliary-stone-supine",
-          "biliary-stone-roll"
-        ],
+        "requires": ["biliary-stone-supine", "biliary-stone-roll"],
         "unavailable": "The saved anterior wall assessment is unavailable. Review the acquisition status below."
       }
     }
@@ -410,11 +196,7 @@
     "mobile-calculus-shadow": {
       "part": "Mobile calculus posterior acoustic shadow",
       "category": "acoustic-phenomenon",
-      "chapters": [
-        "biliary-stone-supine",
-        "biliary-stone-transverse",
-        "biliary-stone-roll"
-      ],
+      "chapters": ["biliary-stone-supine", "biliary-stone-transverse", "biliary-stone-roll"],
       "evidence": "biliaryReference",
       "decision": "records/campaigns/ultrasound-refinement/wave-5b/batch-2.md#lead-decision"
     }

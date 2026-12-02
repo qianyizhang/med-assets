@@ -9,8 +9,8 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / "tools"))
-from glb import buffer_view_bytes, decode, encode, pack_buffer_view
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import buffer_view_bytes, decode, encode, pack_buffer_view
 
 CONTROL = ROOT / "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb"
 DIGEST = "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1"

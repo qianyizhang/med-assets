@@ -49,8 +49,8 @@
         },
         {
           "path": "models/pregnancy_first_ultrasound/asset.record.json",
-          "sha256": "12382efd7865f44ab0385c8e3e63ab1d46b49b2ca338e57b96fec009bb076231",
-          "bytes": 27627
+          "sha256": "757fc519a52c27bc70efe173b00c6de057a397d084c7ac0e37271c7bd11b33b1",
+          "bytes": 27823
         },
         {
           "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",

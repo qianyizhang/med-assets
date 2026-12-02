@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import struct
-from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import numpy as np
@@ -12,9 +11,10 @@ import point_cloud_utils as pcu
 from build_breast import slice_segments
 from delivery import read_poses, validate_mesh
 from geometry import VOXEL_MM
-from rebuild import OWNER, REPO, component_labels, meshset
+from rebuild import OWNER, component_labels, meshset
 from scipy.spatial import cKDTree
 
+from med_assets.ultrasound import mesh_measurement
 
 def identity(raw):
     return {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
@@ -104,16 +104,6 @@ def section_delta(source, candidate, pose):
     }
 
 
-def silhouette_function():
-    path = REPO / "records/campaigns/ultrasound-refinement/wave-1b/measure.py"
-    spec = spec_from_file_location("turning_silhouette", path)
-    if spec is None or spec.loader is None:
-        raise ImportError(path)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.silhouette
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("replay", type=Path, help="Build output including --references")
@@ -124,7 +114,6 @@ def main():
     args = parser.parse_args()
     config = json.loads((OWNER / "reference.json").read_bytes())
     limit = config["gates"]
-    silhouette = silhouette_function()
     result = {}
     for name, port in config["ports"].items():
         if name != "fibroglandular-zone" and not args.include_trials:
@@ -146,7 +135,7 @@ def main():
             "caseToExport": global_distance(before, candidate),
             "exportToCase": global_distance(candidate, before),
         }
-        measure = silhouette(
+        measure = mesh_measurement.silhouette(
             dense[0][dense[1]], candidate[0][candidate[1]], limit["turningPixelsPerMm"]
         )
         count = len(candidate[1])

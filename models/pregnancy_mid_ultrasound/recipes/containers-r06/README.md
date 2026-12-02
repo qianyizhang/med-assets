@@ -3,7 +3,7 @@
 Replay the three static context surfaces with the [owner's study Python environment](../../README.md) and a fresh output path.
 
 ```sh
-PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" OMP_NUM_THREADS=1 \
+PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" OMP_NUM_THREADS=1 \
   python models/pregnancy_mid_ultrasound/recipes/containers-r06/rebuild.py "$FRESH_OUTPUT"
 ```
 

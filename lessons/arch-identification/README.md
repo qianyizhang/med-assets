@@ -8,8 +8,8 @@ select its ends. Each arch remembers its own selection when language or view cha
 From the repository root, run `python3 -m http.server 8765 --bind 127.0.0.1` and
 open `http://127.0.0.1:8765/lessons/arch-identification/`. No build, 3D runtime,
 remote service, or runtime package is needed. Serve the repository root so the
-relative media, coverage and attribution links resolve. The two existing PNGs
-must be hydrated; unavailable images retain an FDI selector and a retry action.
+relative media, coverage and attribution links resolve. Hydrate the two lossless
+WebPs. Unavailable images retain an FDI selector and a retry action.
 
 ## Sources and limits
 
@@ -33,20 +33,20 @@ asserted for the collection. See [review](review/README.md) for current evidence
 
 ## Scoped checks
 
-From the repository root, with Node 22+ and Python 3.11+:
+From the repository root, with Node 24, Python 3.12 and uv:
 
 ```sh
 npm install --prefix /tmp/arch-identification-qa --cache /tmp/arch-identification-npm-cache --ignore-scripts --no-audit --no-fund jsdom@26.1.0
 NODE_PATH=/tmp/arch-identification-qa/node_modules node --test lessons/arch-identification/tests/plate.test.mjs
-python3 lessons/arch-identification/tests/verify_sources.py
-python3 tools/verify.py offline
+uv run python lessons/arch-identification/tests/verify_sources.py
+uv run python tools/verify.py offline
 ```
 
 The first suite runs the actual UI handlers in jsdom: all 28 IDs in both
 languages, patient sides, keyboard/focus, state retention, image failure/retry,
 and SVG layout bounds. It does not lay out HTML/CSS or execute a browser engine.
-The source verifier needs the original hydrated GLB and two PNGs; it checks exact
-hashes, source metadata, native transforms, camera projections and 28 ray hits.
+The source verifier needs the original hydrated GLB and [two exact restored PNGs](../../sites/anatomy-gallery/README.md#restore-original-review-pngs).
+It checks hashes, source metadata, native transforms, camera projections and 28 ray hits.
 Ordinary offline verification has its existing repository scope and does not
 subsume these lesson checks.
 

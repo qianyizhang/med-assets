@@ -10,8 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes, verify_payload
-from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
-from med_assets.ultrasound_worked_catalog import load_catalog
+from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog
 from ultrasound_library import worked_library
 
 from assetkit.delivery import DeliveryGraph

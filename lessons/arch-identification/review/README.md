@@ -8,8 +8,8 @@ work was selected.
 
 | Original | Updated |
 | --- | --- |
-| [Unlabelled upper source image](../../../reviews/teeth_gums/2026-10-26-set-contact-checkpoint/media/upper-occlusal-teeth.png) | [Upper EN offline plate](updated-upper-en.png) |
-| [Unlabelled lower source image](../../../reviews/teeth_gums/2026-10-26-set-contact-checkpoint/media/lower-occlusal-teeth.png) | [Lower 中文 narrow offline plate](narrow-lower-zh.png) |
+| [Unlabelled upper source image](../../../reviews/teeth_gums/2026-10-26-set-contact-checkpoint/display/upper-occlusal-teeth.webp) | [Upper EN offline plate](updated-upper-en.png) |
+| [Unlabelled lower source image](../../../reviews/teeth_gums/2026-10-26-set-contact-checkpoint/display/lower-occlusal-teeth.webp) | [Lower 中文 narrow offline plate](narrow-lower-zh.png) |
 
 Updated images are actual **Inkscape renders of the shared SVG component**.
 The image camera, source pixels, aspect and endpoint coordinates match the live

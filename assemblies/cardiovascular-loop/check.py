@@ -8,8 +8,8 @@ import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from glb import decode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode
 
 ORDER = [
     "01 Right atrium", "02 Tricuspid valve - annulus", "03 Right ventricle",

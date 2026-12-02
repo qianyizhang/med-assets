@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'lib'))
+sys.path.insert(0, str(ROOT / 'src'))
 from med_assets.glb import buffer_view_bytes, decode, encode, pack_buffer_view
 from med_assets.glb_selection import select
 

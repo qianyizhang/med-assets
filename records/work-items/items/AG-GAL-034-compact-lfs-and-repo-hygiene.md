@@ -14,7 +14,7 @@ depends_on: AG-GAL-033
 
 # AG-GAL-034 — Compact cold Git LFS, add hygiene guardrails, and polish code/doc layout
 
-**Owner** · Repository maintainer, after [AG-GAL-033](AG-GAL-033-reconcile-asset-governance-branch.md) merged to `main` (`99f68a79`, PR #263).
+**Owner** · Repository maintainer, after [AG-GAL-033](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-033-reconcile-asset-governance-branch.md) merged to `main` (`99f68a79`, PR #263).
 
 After `AG-GAL-033` evicted the 30 derived ultrasound playback ZIPs (~154 MiB), the Slice 34B baseline carried 2,049 LFS paths. Review stills, atlas masters and large model exports were the main candidates for compaction. The local scratch audit estimated about 36 GB under `.artifacts/`.
 
@@ -25,7 +25,7 @@ This item executes the post-merge [Model A · Lean Hybrid storage policy](../../
 - **Automated LFS guardrails:** Added [transport/lfs-policy.json](../../../transport/lfs-policy.json) enforced by `tools/verify.py offline` (plus negative tests in `tests/test_lfs_governance.py`), rejecting new `*.zip` LFS entries, unexempted LFS files `>= 15 MiB`, size growth beyond exempted bounds, and stale exemptions.
 - **Read-only local hygiene utility:** Added `tools/cleanup_local.py` (dry-run only; tested in `tests/test_cleanup_local.py`) reporting `.artifacts/` age/size, `sites/anatomy-gallery/.local/` builds, and optional `git lfs prune --dry-run --verify-remote`.
 - **Bounded doc layout polish:** Grouped ultrasound campaign docs into [docs/ultrasound/asset-map.md](../../../docs/ultrasound/asset-map.md) and [docs/ultrasound/refinement-spec.md](../../../docs/ultrasound/refinement-spec.md) and updated all links.
-- **Path-stability decision (`lib/med_assets/`):** Retained `lib/med_assets/` at its existing path because `experiments/ultrasound-sweep/gallery-worked/receipt.json`, `models/nuchal_translucency_ultrasound/asset.record.json`, `tools/verify_recipe_dependencies.py`, and 35+ scripts pin `lib/med_assets/` directly; moving it would violate path stability for purely cosmetic benefit.
+- **Path-stability decision (`lib/med_assets/`):** Retained `lib/med_assets/` at its existing path because `experiments/ultrasound-sweep/gallery-worked/receipt.json`, `models/nuchal_translucency_ultrasound/asset.record.json`, `tools/verify_recipe_dependencies.py`, and 35+ scripts pin `lib/med_assets/` directly; moving it would violate path stability for purely cosmetic benefit. The later [RGC-008 slice](RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md) migrated these pins and verified exact playback before relocating the toolkit.
 
 ## Slice 34B · Cold LFS compaction
 

@@ -12,13 +12,13 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "records/campaigns/teaching-asset-review/coverage.py"
-spec = importlib.util.spec_from_file_location("teaching_review_coverage", SCRIPT)
-coverage = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(coverage)
+SCRIPT = ROOT / "tools/teaching_review_coverage.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import teaching_review_coverage as coverage
 from teaching_assessments import register_rows, register_selections
 from med_assets.artifacts import declared_identity
 from med_assets.derivatives import AssessmentIdentities, DISPLAY_DERIVATIVES
+from med_assets.governance import encode_ledger
 from med_assets.teaching import (
     ASSESSMENTS, PROMOTION_JOURNAL, REGISTER, SCORECARD, SELECTIONS,
     CurrentTeaching, assessment_digest, render_register, render_scorecard,
@@ -48,6 +48,9 @@ class TeachingReviewCoverage(unittest.TestCase):
         for assessment in (*coverage.read_json(ROOT / coverage.PILOT)["assessments"], *coverage.historical(ROOT)):
             inputs.add(assessment["export"]["path"])
             inputs.update(claim["path"] for claim in assessment["views"])
+        identities = AssessmentIdentities(ROOT)
+        inputs.update(binding["output"]["path"] for source, binding in identities.retained_sources.items()
+                      if source in inputs)
         for path in documents:
             target = repo / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -318,6 +321,8 @@ class TeachingReviewCoverage(unittest.TestCase):
         outcomes = coverage.read_json(ROOT / accepted)["outcomes"]
         recipe = DISPLAY_DERIVATIVES
         bindings = coverage.read_json(ROOT / recipe)
+        for binding in bindings["derivatives"]:
+            binding.pop("outputTracked", None)
         witnesses = [item["before"] for item in outcomes
                      if "/display/" in item["before"]["path"] and item["before"]["path"].endswith(".webp")]
         self.assertEqual(len(witnesses), 2)
@@ -325,7 +330,7 @@ class TeachingReviewCoverage(unittest.TestCase):
             repo = Path(temporary).resolve()
             destination = repo / recipe
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes((ROOT / recipe).read_bytes())
+            destination.write_text(json.dumps(bindings))
             for claim in witnesses:
                 path = claim["path"]
                 with self.subTest(witness=path):
@@ -333,7 +338,7 @@ class TeachingReviewCoverage(unittest.TestCase):
                     source = binding["source"]["path"]
                     original = repo / source
                     original.parent.mkdir(parents=True, exist_ok=True)
-                    digest, size = declared_identity(ROOT, source)
+                    digest, size = binding["source"]["sha256"], binding["source"]["bytes"]
                     pointer = f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {size}\n"
                     original.write_text(pointer)
                     target = repo / path
@@ -359,6 +364,29 @@ class TeachingReviewCoverage(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Display source identity mismatch"):
                         AssessmentIdentities(repo).check(claim)
                     (repo / recipe).write_text(json.dumps(bindings))
+
+    def test_tracked_display_requires_current_output_and_validates_historical_claim(self):
+        bindings = AssessmentIdentities(ROOT).retained_sources
+        binding = next(iter(bindings.values()))
+        source, output = binding["source"], binding["output"]
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary).resolve()
+            write_fixture(repo, DISPLAY_DERIVATIVES, {"schemaVersion": 1, "derivatives": [binding]})
+            identities = AssessmentIdentities(repo)
+            target = repo / output["path"]
+            target.parent.mkdir(parents=True)
+            self.assertFalse((repo / source["path"]).exists())
+            with self.assertRaisesRegex(ValueError, "Missing artifact file"):
+                identities.check(source)
+            digest, size = output["sha256"], output["bytes"]
+            target.write_text(f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {size}\n")
+            self.assertEqual(identities.check(output), (digest, size))
+            self.assertEqual(identities.check(source), (source["sha256"], source["bytes"]))
+            with self.assertRaisesRegex(ValueError, "Identity mismatch"):
+                identities.check({**source, "sha256": "0" * 64})
+            target.write_bytes(b"wrong display")
+            with self.assertRaisesRegex(ValueError, "Tracked display identity mismatch"):
+                identities.check(source)
 
 
 class TeachingPromotionTests(unittest.TestCase):
@@ -543,18 +571,21 @@ class TeachingPromotionTests(unittest.TestCase):
         register["families"]["fixture-family"]["label"] = "Renamed display label"
         write_fixture(self.repo, SELECTIONS, register)
         stale_state = teaching_promotion.read_state(self.repo)
-        for flags in ((), ("--expect-state", plan["planSha256"])):
-            rejected = self.assetkit_cli(*args, "--apply", *flags)
-            self.assertEqual(rejected.returncode, 1, rejected.stderr)
-            self.assertIn("Promotion plan is stale or missing", rejected.stderr)
-            self.assertEqual(teaching_promotion.read_state(self.repo), stale_state)
-            self.assertFalse((self.repo / PROMOTION_JOURNAL).exists())
+        for cli in (self.cli, self.assetkit_cli):
+            for flags in ((), ("--expect-state", plan["planSha256"])):
+                rejected = cli(*args, "--apply", *flags)
+                self.assertEqual(rejected.returncode, 1, rejected.stderr)
+                self.assertIn("Promotion plan is stale or missing", rejected.stderr)
+                self.assertEqual(teaching_promotion.read_state(self.repo), stale_state)
+                self.assertFalse((self.repo / PROMOTION_JOURNAL).exists())
         plan = json.loads(self.cli(*args).stdout)
         self.assertEqual(plan["assessmentAfter"]["taskId"], "trace-branch")
 
         applied = self.assetkit_cli(*args, "--apply", "--expect-state", plan["planSha256"])
         self.assertEqual(applied.returncode, 0, applied.stderr)
         self.assertEqual(json.loads(applied.stdout)["status"], "applied")
+        ledger = (self.repo / ASSESSMENTS).read_text()
+        self.assertEqual(ledger, encode_ledger(json.loads(ledger), "assessments"))
         self.assertEqual(self.cli("--check").returncode, 0)
         teaching = CurrentTeaching(self.repo)
         self.assertEqual(set(teaching.selections), {"models/replacement.glb"})
@@ -628,6 +659,12 @@ class TeachingPromotionTests(unittest.TestCase):
         self.assertIn("distinct stable ID and label", self.cli(*args).stderr)
 
     def test_interrupted_promotion_recovers_and_refuses_conflicting_edits(self):
+        self.assert_recovers_interrupted_promotion(self.assetkit_cli)
+
+    def test_standalone_cli_recovers_interrupted_promotion(self):
+        self.assert_recovers_interrupted_promotion(self.cli)
+
+    def assert_recovers_interrupted_promotion(self, cli):
         row, review = self.replacement_review()
         promotion = teaching_promotion.Promotion(review, assessment_digest(row), row["export"]["path"],
                                                 "trace-branch", "fixture", "fixture-family", "maintained",
@@ -652,13 +689,13 @@ class TeachingPromotionTests(unittest.TestCase):
         original = path.read_text()
         path.write_text("independent edit")
         journal = (self.repo / PROMOTION_JOURNAL).read_bytes()
-        conflict = self.assetkit_cli("recover")
+        conflict = cli("recover")
         self.assertEqual(conflict.returncode, 1, conflict.stderr)
         self.assertIn("Teaching promotion conflicts with an edit", conflict.stderr)
         self.assertEqual(path.read_text(), "independent edit")
         self.assertEqual((self.repo / PROMOTION_JOURNAL).read_bytes(), journal)
         path.write_text(original)
-        recovered = self.assetkit_cli("recover")
+        recovered = cli("recover")
         self.assertEqual(recovered.returncode, 0, recovered.stderr)
         self.assertEqual(recovered.stdout, "Recovered teaching promotion.\n")
         self.assertFalse((self.repo / PROMOTION_JOURNAL).exists())

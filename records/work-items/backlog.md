@@ -32,9 +32,9 @@ The [exemption review](../campaigns/teaching-exemption-recheck.md) owns the six 
 ## Shared Gallery lessons and models
 
 - [AG-GAL-032 · Bring ultrasound tours and assets into Gallery discovery](items/AG-GAL-032-ultrasound-asset-discovery.md) is complete locally, with body-region sweeps, exact reusable revisions and keyframe comparisons.
-- [AG-GAL-026 · Consolidate overlapping lessons](items/AG-GAL-026-consolidate-overlapping-lessons.md) records the bilingual ovary sequence and shared respiratory route.
-- [AG-GAL-027 · Merge reusable organ assets](items/AG-GAL-027-merge-reusable-organ-assets.md) records the Cardiac Atlas pilot, tracheal shell and pelvic selections, including their exact exports and learner checks.
-- [AG-GAL-028 · Reuse Z atlas components](items/AG-GAL-028-reuse-z-atlas-components.md) records the reviewed shared right-arm and salivary selections.
+- [AG-GAL-026 · Consolidate overlapping lessons](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-026-consolidate-overlapping-lessons.md) records the bilingual ovary sequence and shared respiratory route.
+- [AG-GAL-027 · Merge reusable organ assets](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-027-merge-reusable-organ-assets.md) records the Cardiac Atlas pilot, tracheal shell and pelvic selections, including their exact exports and learner checks.
+- [AG-GAL-028 · Reuse Z atlas components](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-028-reuse-z-atlas-components.md) records the reviewed shared right-arm and salivary selections.
 
 ## Part-based lessons
 
@@ -56,13 +56,14 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 The [repository compaction campaign](../campaigns/repository-compaction.md) addresses tracked file-count, JSON/script LOC, governance format, local scratch cloning, and Git LFS growth beyond `AG-GAL-034`/`035`.
 
 - [RGC-001 · Repository bloat and hygiene guardrails](items/RGC-001-repo-bloat-guardrails.md) — automated text/JSON/PNG/script caps in `tools/verify.py offline`, `.gitattributes` JPEG hygiene, and APFS `--portable` cloning by default.
-- [RGC-002 · Compact visit and governance formats](items/RGC-002-compact-visit-and-governance-formats.md) — chapter-default + compact-row `visit.json`, compact generated index serialization, and single-source-of-truth ledger contract.
-- [RGC-003 · Archive ultrasound development witnesses](items/RGC-003-archive-ultrasound-development-witnesses.md) — pack closed Wave 1–5A witness stills into pinned R2 archives and verify digests against the archive manifest.
-- [RGC-004 · Compact review stills and legacy JSON audit dumps](items/RGC-004-compact-review-stills-and-audit-dumps.md) — archive closed review PNGs and legacy >100 KB raw JSON dumps to R2; transcode active review PNGs to WebP.
+- [RGC-002 · Compact visit and governance formats](items/RGC-002-compact-visit-and-governance-formats.md) — chapter-default + compact-row `visit.json`, compact ledger serialization, and single-source-of-truth ledger contract.
+- [RGC-003 · Archive ultrasound development witnesses](items/RGC-003-archive-ultrasound-development-witnesses.md) — retain the evidence for named findings, verify cold recovery where needed and retire approved obsolete trials.
+- [RGC-004 · Compact review stills and legacy JSON audit dumps](items/RGC-004-compact-review-stills-and-audit-dumps.md) — classify closed stills and raw JSON dumps by use and transcode active review PNGs to lossless WebP.
 - [RGC-005 · Unchain and prune superseded model GLBs in LFS](items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) — allow R2/Gallery recovery locators for historical `asset.record.json` sources, archive superseded GLB revisions, and deduplicate duplicate LFS OIDs.
-- [RGC-006 · Consolidate per-asset recipe and campaign scripts](items/RGC-006-consolidate-recipe-and-campaign-scripts.md) — retire closed `.py` scripts in `records/` and extract parameterized shared runners for repeated model/review recipes.
-- [RGC-007 · Shared canonical body exteriors and runtime posture transforms](items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) — post-Wave-5 architectural generalization replacing posture-baked `torso.mesh` / `models/skin/` copies and doubled supine/native breast exteriors with canonical exterior meshes plus runtime transforms/deformation.
-- [RGC-008 · Consolidate `src/` library root and shared ultrasound contracts](items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md) — post-Wave-5 relocation of `lib/med_assets` under `src/` with frozen-receipt/runtime verification, plus narrow extraction of bottom-layer ultrasound contracts (catalog I/O, publication rules, review validation).
+- [RGC-006 · Consolidate per-asset recipe and campaign scripts](items/RGC-006-consolidate-recipe-and-campaign-scripts.md) — move maintained scripts to their owners and retire obsolete scripts so `records/` contains no Python, prune archived-revision scripts, and extract bounded shared runners under `src/med_assets/` and `tools/`.
+- [RGC-007 · Shared canonical body exteriors and runtime posture transforms](items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) — deferred outside `refactor/repository-compaction` to its own follow-up branch/campaign; replaces posture-baked `torso.mesh` / `models/skin/` copies and doubled supine/native breast exteriors with canonical exterior meshes plus runtime transforms/deformation.
+- [RGC-008 · Consolidate `src/` library root and shared ultrasound contracts](items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md) — Phase A relocation of `lib/med_assets` → `src/med_assets` without shims, Worked receipt re-seal, and `src/med_assets/ultrasound/` bottom-layer contracts.
+- [RGC-009 · Reusable R2 Object Library backup scaffold (dry-run & apply)](items/RGC-009-r2-collection-backup-scaffold.md) — Phase B.0 CLI (`transport/tools/archive_collection.py`) producing dual-format JSON + Markdown dry-run plans for human review before hash-pinned Object Library upload and fresh-restore verification.
 
 ## Outside the Anatomy Gallery campaign
 

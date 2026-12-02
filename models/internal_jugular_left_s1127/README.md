@@ -9,7 +9,7 @@ The source is the TotalSegmentator v2.0.1 s1127 contrast CT. Nine native axial s
 Use the [pinned ultrasound study environment](../../experiments/ultrasound-sweep/README.md#replay) with the [project Python dependencies](../../pyproject.toml) available to the same interpreter. The shared vessel builder imports AssetKit. Set `S1127_CASE` to the identified contrast CT and labels, then run from the repository root with a fresh output directory.
 
 ```sh
-PYTHONPATH="$PWD/src:$PWD/lib:$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
+PYTHONPATH="$PWD/src:$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
   python models/internal_jugular_left_s1127/rebuild.py \
   --case "$S1127_CASE" --work .artifacts/s1127-left-jugular-replay
 ```

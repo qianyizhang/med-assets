@@ -36,6 +36,8 @@ The saved oblique cut is a separate diagnostic from the frozen axial cleft brack
 
 ## Reproduce the receipt
 
+Run this replay from the root of the [pinned historical checkout](../../historical-script-replay.md).
+
 Use the [owner replay command](../../../../../models/liver_s1233/README.md#replay) twice in fresh paths and compare the output hashes. The commands below use the replay environment from that package, the retained compact r01 comparison as `LIVER_BASELINE`, and `LIVER_SCRATCH` pointing to a new subdirectory under the ignored campaign staging root. Put a clean `r02.mesh` and its optional `r02-dense.npz` there first.
 
 ```sh
@@ -58,6 +60,6 @@ uv run assetkit validate
 
 `measure.py` verifies the frozen inputs before checking both directions and writes the results before returning nonzero on a failed gate. For the negative control, run the same command with a disposable packed copy whose x coordinates have all been incremented by 8 voxels. Use a fresh `--output` directory.
 
-For live evidence, rebuild `liver` with `build_abdomen.py --track liver` and assemble a compact delivery in an isolated source and staging tree with the candidate pin. Run [player.mjs](player.mjs) with the baseline delivery, candidate delivery, fresh capture path and exact candidate SHA-256 as its four arguments. [render_clay.py](render_clay.py) uses the retained Blender rig to render the clean meshes. [witnesses.py](witnesses.py) builds the four comparison plates from those renders, the measured cuts and browser captures. The retained measurements attach the replay and browser identities to the geometric output.
+For live evidence, rebuild `liver` with `build_abdomen.py --track liver` and assemble a compact delivery in an isolated source and staging tree with the candidate pin. Run [player.mjs](player.mjs) with the baseline delivery, candidate delivery, fresh capture path and exact candidate SHA-256 as its four arguments. `render_clay.py` uses the retained Blender rig to render the clean meshes. `witnesses.py` builds the four comparison plates from those renders, the measured cuts and browser captures. The retained measurements attach the replay and browser identities to the geometric output.
 
 Tested from `e3961e616c8ef71ea2d9b49b8cb94358c0ad3373` with local Wave 2A work. The initial retained regional stage had stale carotid and aortic receipts. The refreshed lead stage resolved assembly, permitted a 28-sweep disposable comparison and left the exact liver baseline intact.

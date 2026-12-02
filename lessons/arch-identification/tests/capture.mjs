@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const out = path.resolve(process.argv[2] || '');
 if (!process.argv[2]) throw Error('Provide a new output directory');
 await fs.mkdir(out, {recursive: false});
-const media = path.relative(out, root + '/reviews/teeth_gums/2026-10-26-set-contact-checkpoint/media') + '/';
+const media = path.relative(out, root + '/reviews/teeth_gums/2026-10-26-set-contact-checkpoint/display') + '/';
 const records = [];
 for (const [name, arch, lang, fdi, width, original, available] of [
   ['original-upper', 'upper', 'en', '11', 640, true, true],

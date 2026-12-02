@@ -17,14 +17,14 @@ The abdominal survey opens the s1233 exterior at frame 12. Rotate it to locate t
 
 Use the [package recipe](../../../../../../models/pancreas_s1233/README.md) with `--revision r02` and the pinned case. Two fresh replays produced SHA-256 `16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96`. A default r01 replay reproduced its earlier digest. The refined coordinates are the exact source-anchored trial bytes.
 
-Run the existing [measurement command](../../spleen/measure.py) with the original frozen reference, previous compact sweep, packed r02 mesh, dense replay and `--pancreas-case`. Preserve its nonzero exit and failures. Then run the narrower test in the same Python environment with the study on `PYTHONPATH`:
+Run the existing [measurement command](../../../../../../experiments/ultrasound-sweep/replay/ct_exterior.py) with the original frozen reference, previous compact sweep, packed r02 mesh, dense replay and `--pancreas-case`. Preserve its nonzero exit and failures. Then run the narrower test in the same Python environment with the checkout's `src` and study directory on `PYTHONPATH`:
 
 ```sh
-python3.12 records/campaigns/ultrasound-refinement/wave-2a/pancreas/orientation-r02/verify_orientation.py \
+python3.12 models/pancreas_s1233/recipes/r02-review/verify_orientation.py \
   "$S1233_CASE" models/pancreas_s1233/exports/r02/pancreas.mesh "$MEASURED/measurements.json"
 ```
 
-The [orientation checker](verify_orientation.py) reuses the frozen distance, topology, volume, triangle and silhouette limits with the declared exterior reference. It checks each protected region and recomputes the 3D error at the worst point in each direction on the interleaved cuts. The adopted export passes. A disposable copy shifted 12 mm fails the 3D checks. The [measurements](../../../../../../experiments/ultrasound-sweep/development/asset-reviews/pancreas-r02/measurements.json) retain the full raw failure, orientation results, exact browser responses and scoped chapter digest.
+The [orientation checker](../../../../../../models/pancreas_s1233/recipes/r02-review/verify_orientation.py) reuses the frozen distance, topology, volume, triangle and silhouette limits with the declared exterior reference. It checks each protected region and recomputes the 3D error at the worst point in each direction on the interleaved cuts. The adopted export passes. A disposable copy shifted 12 mm fails the 3D checks. The [measurements](../../../../../../experiments/ultrasound-sweep/development/asset-reviews/pancreas-r02/measurements.json) retain the full raw failure, orientation results, exact browser responses and scoped chapter digest.
 
 The Gallery retains the earlier r01 card and labels r02 as the adopted exterior. At the r02 review it reported six governed chapters out of 410, seven review cards and zero four-axis qualifications.
 

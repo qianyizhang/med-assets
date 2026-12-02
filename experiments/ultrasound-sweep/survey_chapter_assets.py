@@ -24,8 +24,8 @@ from med_assets.artifacts import (
     verify_bytes,
     verify_payload,
 )
-from med_assets.ultrasound_review import RUBRIC_PATH, validate_reviews
-from med_assets.ultrasound_worked_catalog import load_catalog
+from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
+from med_assets.ultrasound.review_archives import ReviewArchives
 
 from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry
@@ -943,6 +943,7 @@ def check_review_bindings(worked, receipt, references, pinned, lock, quality, *,
     pancreas_reviews = []
     original_pancreas_seen = False
     current = current_chapter_pins(worked, references)
+    archives = ReviewArchives.read(ROOT)
     check_membership(
         "Review packages",
         lock["protectedReviews"],
@@ -952,7 +953,7 @@ def check_review_bindings(worked, receipt, references, pinned, lock, quality, *,
         require_digest(repo_file(root, f"{name}/reviews.json"), digest)
     for path in sorted(root.glob("*/reviews.json")):
         name = path.parent.name
-        package = validate_reviews(path, allow_lfs_pointers=not hydrated)
+        package = validate_reviews(path, allow_lfs_pointers=not hydrated, archives=archives)
         if quality:
             # Normal validation expands aliases and removes their declaration.
             # The donor-limited decision applies only to a directly declared sweep review.

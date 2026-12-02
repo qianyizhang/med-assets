@@ -18,7 +18,7 @@ residual_items: none
 
 ## Intent
 
-Apply the choice supported by [AG-GAL-007](AG-GAL-007-plan-r2-and-recovery.md) and measure the change in maintained copies, stored bytes or recovery steps.
+Apply the choice supported by [AG-GAL-007](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-007-plan-r2-and-recovery.md) and measure the change in maintained copies, stored bytes or recovery steps.
 
 ## Acceptance Criteria
 
@@ -45,7 +45,7 @@ The original Airway same-origin links have retired as repository dependencies. B
 
 ### 2026-11-22 decision · Retain the public Airway downloads
 
-Airway v8 still serves the original same-origin `trachea-open.glb` and `trachea-cutaway.glb`, and their linked bytes matched the evidence pins after handoff. Keep both backing copies while the review and evidence file consume them. The [recovery study](AG-GAL-007-plan-r2-and-recovery.md) identified 2,527,180 bytes in deployment inputs. An alternate backing source would need to prove both original addresses still serve the pinned bodies before any copy qualifies for retirement. The [public release record](AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) owns the version and independent rollback.
+Airway v8 still serves the original same-origin `trachea-open.glb` and `trachea-cutaway.glb`, and their linked bytes matched the evidence pins after handoff. Keep both backing copies while the review and evidence file consume them. The [recovery study](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-007-plan-r2-and-recovery.md) identified 2,527,180 bytes in deployment inputs. An alternate backing source would need to prove both original addresses still serve the pinned bodies before any copy qualifies for retirement. The [public release record](AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback) owns the version and independent rollback.
 
 ### 2026-11-22 retention and file rollback rehearsal
 

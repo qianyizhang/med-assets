@@ -13,7 +13,7 @@ The lead examined the previous standalone sweep mesh (`58d9a1d8…`, 23,156 tria
 
 The two standalone players served the pinned previous and r01 mesh bytes, identical poses, and byte-identical frame-12 B-mode and tissue images. The current chapter adds a labeled span. About 63 mm of its straight line lies in the recess outside the kidney label. Its endpoints can teach exterior orientation. A continuous-tissue chord needs a separately evidenced acquisition. The lead was independent of the builder and had seen its proposed scores before inspecting the exact pair.
 
-To reproduce the new plate, serve the previous and current deliveries from separate loopback roots. Run [compare-players.mjs](compare-players.mjs) with those URLs and a scratch directory. Run [render_clay.py](render_clay.py) through Blender with the frozen reference NPZ, r01 mesh, `SCRATCH/clay` and `--previous PREVIOUS_MESH`. Run [comparison_plate.py](comparison_plate.py) with `SCRATCH` and an output directory. The [review record](../../../../experiments/ultrasound-sweep/development/asset-reviews/kidney-wave-1b/reviews.json) pins the resulting WebP. The lead rebuilt the local Gallery, checked the displayed disposition and readability score, decoded and verified all four witnesses, and downloaded the exact mesh with the study server stopped. A fresh focused chapter run also reproduced the original final measurement receipt byte for byte.
+From the [pinned historical checkout](../historical-script-replay.md), serve the previous and current deliveries from separate loopback roots. Run [compare-players.mjs](compare-players.mjs) with those URLs and a scratch directory. Run `render_clay.py` through Blender with the frozen reference NPZ, r01 mesh, `SCRATCH/clay` and `--previous PREVIOUS_MESH`. Run `comparison_plate.py` with `SCRATCH` and an output directory. The [review record](../../../../experiments/ultrasound-sweep/development/asset-reviews/kidney-wave-1b/reviews.json) pins the resulting WebP. The lead rebuilt the local Gallery, checked the displayed disposition and readability score, decoded and verified all four witnesses, and downloaded the exact mesh with the study server stopped. A fresh focused chapter run also reproduced the original final measurement receipt byte for byte.
 
 | Evidence | Observation |
 | --- | --- |
@@ -37,7 +37,7 @@ The visual baseline is `a9ec4877`, verified against the frozen Wave 1 page, sche
 - Rebuild the standalone track with `build_abdomen.py "$S1233_CASE" "$STUDY_STAGE/sweeps" --track kidney-right` into a complete staging tree. Assemble with `assemble_tours.py "$STUDY_STAGE" --delivery "$STUDY_DELIVERY"`. For fresh live evidence, serve the candidate and frozen baseline on loopback and run `node records/campaigns/ultrasound-refinement/wave-1b/player.mjs "$STUDY_URL" "$BASELINE_URL" "$CAPTURES"` using the approved disposable Chrome harness. The command writes `live-identity.json` beside the captures directory.
 - Build the [Gallery candidate](../../../../sites/anatomy-gallery/README.md#restore-and-build-locally) and stop the study server. Run [gallery.mjs](gallery.mjs) with the Gallery preview URL and a scratch screenshot path. Use the project's disposable Chrome harness settings.
 
-Run one command from the repository root with the pinned [sweep replay environment](../../../../experiments/ultrasound-sweep/README.md#replay). The paths below use the retained local inputs. Choose a fresh output directory and use the output from `player.mjs` to bind a new browser run.
+Run the measurement from the root of the [pinned historical checkout](../historical-script-replay.md) with the pinned [sweep replay environment](../../../../experiments/ultrasound-sweep/README.md#replay). The paths below use the retained local inputs. Choose a fresh output directory and use the output from `player.mjs` to bind a new browser run.
 
 ```sh
 PYTHONPATH="$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
@@ -49,7 +49,7 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
   --live-identity .artifacts/us-wave1b/live-identity.json
 ```
 
-[measure.py](measure.py) checks the reimported mesh and the delivered pose, skin contact and authored calipers. It derives `previousSweep` from the earlier mesh and checks `liveBrowser` against the actual delivered files and the focused browser receipt. It writes `sections.npz` and the final `measurements.json` only after its SHA-256 matches the review pin. [render_clay.py](render_clay.py) takes the frozen NPZ, actual packed mesh and scratch output directory through headless Blender. [witnesses.py](witnesses.py) uses the sections, clay renders and browser captures.
+`measure.py` checks the reimported mesh and the delivered pose, skin contact and authored calipers. It derives `previousSweep` from the earlier mesh and checks `liveBrowser` against the actual delivered files and the focused browser receipt. It writes `sections.npz` and the final `measurements.json` only after its SHA-256 matches the review pin. `render_clay.py` takes the frozen NPZ, actual packed mesh and scratch output directory through headless Blender. `witnesses.py` uses the sections, clay renders and browser captures.
 
 | Check | Basis |
 | --- | --- |

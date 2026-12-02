@@ -13,8 +13,7 @@ from typing import cast
 from zipfile import ZipFile
 
 from med_assets.artifacts import repo_file, verify_bytes
-from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
-from med_assets.ultrasound_worked_catalog import load_catalog, write_catalog
+from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog, write_catalog
 from ultrasound_discovery import (
     encoded,
     identity,
@@ -54,11 +53,25 @@ def installed_wave_5b_receipt(package):
     return None
 
 
+def wave_5b_replay_receipt(repo, package, *, required=False):
+    """Validate the exact legacy receipt against the recorded source checkout."""
+    historical = installed_wave_5b_receipt(package)
+    if historical is None:
+        if required:
+            raise ValueError('Legacy replay requires the exact Wave 5B package.')
+    elif inputs(repo, package=package) != historical['inputs']:
+        raise ValueError('Replay the exact Wave 5B receipt from its recorded source checkout.')
+    return historical
+
+
 def inputs(repo, *, decision=None, package=None):
     study = repo / STUDY
     sources = [
-        repo / 'lib/med_assets/ultrasound_publication.py',
-        repo / 'lib/med_assets/ultrasound_review.py',
+        repo / 'src/med_assets/collection_members.py',
+        repo / 'src/med_assets/ultrasound/__init__.py',
+        repo / 'src/med_assets/ultrasound/publication.py',
+        repo / 'src/med_assets/ultrasound/review.py',
+        repo / 'src/med_assets/ultrasound/review_archives.py',
         repo / 'sites/anatomy-gallery/tools/ultrasound_worked.py',
         *(study / name for name in (
             'assemble_tours.py', 'case_library.py', 'exam_sweep.py', 'exam_tours.py',
@@ -215,8 +228,9 @@ def freeze_playback(repo, assembled, standalone, destination, metadata, *, decis
         if relative.parts[0] != 'worked' and path.is_file():
             existing[identity(path)['sha256']] = relative.as_posix()
     package = historical_package if historical_package is not None else repo / PACKAGE
-    historical = installed_wave_5b_receipt(package) if decision is None else None
-    if historical_package is not None and historical is None:
+    historical = (wave_5b_replay_receipt(repo, package, required=historical_package is not None)
+                  if decision is None else None)
+    if decision is not None and historical_package is not None:
         raise ValueError('Legacy replay requires the exact Wave 5B package.')
     if historical is None:
         registry = AssetRegistry.load(repo, include_legacy_adapters=False)

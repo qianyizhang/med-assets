@@ -11,7 +11,7 @@ from med_assets.artifacts import declared_identity, repo_file
 ROOT = Path(__file__).resolve().parents[1]
 
 FORBIDDEN = {"reviews", "experiments", "sites"}
-REPOSITORY_ROOTS = {"assemblies", "body", "heart", "lessons", "lib", "models", "sources", "tools"}
+REPOSITORY_ROOTS = {"assemblies", "body", "heart", "lessons", "src", "models", "sources", "tools"}
 ENTRY_POINTS = (
     "tools/rebuild_asset.py",
     "tools/rebuild_mesh.py",
@@ -40,7 +40,7 @@ def module_path(root, owner, module):
     if parts[0] in FORBIDDEN:
         raise ValueError(f"{owner} imports a historical or site module: {module}")
     if parts[0] == "med_assets":
-        base = root / "lib"
+        base = root / "src"
     elif parts[0] in REPOSITORY_ROOTS:
         base = root
     else:
@@ -51,6 +51,9 @@ def module_path(root, owner, module):
     candidate = base.joinpath(*parts).with_suffix(".py")
     if candidate.exists():
         return candidate.relative_to(root).as_posix()
+    package = base.joinpath(*parts, "__init__.py")
+    if package.exists():
+        return package.relative_to(root).as_posix()
     if parts[0] == "med_assets" and len(parts) > 1:
         raise ValueError(f"{owner} imports a missing toolkit module: {module}")
     return None
@@ -86,8 +89,12 @@ def python_dependencies(root, owner, source):
                 if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
                     yield (parent / argument.value).as_posix()
         elif isinstance(node, ast.ImportFrom):
-            if node.level == 1 and node.module:
-                yield (parent / Path(*node.module.split(".")).with_suffix(".py")).as_posix()
+            if node.level and node.module:
+                base = parent.parents[node.level - 2] if node.level > 1 else parent
+                module = base.joinpath(*node.module.split("."))
+                package = module / "__init__.py"
+                path = package if (root / package).is_file() else module.with_suffix(".py")
+                yield path.as_posix()
                 continue
             if node.module in ("med_assets", "tools"):
                 names = [f"{node.module}.{alias.name}" for alias in node.names]

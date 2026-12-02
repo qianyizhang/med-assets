@@ -9,7 +9,7 @@ Use the pinned study environment described in the [owner README](../../README.md
 Run the following command from repository root with a fresh output directory.
 
 ```sh
-PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib" OMP_NUM_THREADS=1 \
+PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" OMP_NUM_THREADS=1 \
   python models/pregnancy_mid_ultrasound/recipes/shared-context-r03/rebuild.py "$FRESH_OUTPUT"
 ```
 

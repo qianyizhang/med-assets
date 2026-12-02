@@ -31,16 +31,16 @@ The trial started at `4fd3b35c`. The anchored replay reproduced the mesh and the
 
 ## Replay
 
-Use the [pancreas package environment and r01 replay](../../../../../../models/pancreas_s1233/README.md), the pinned public s1233 case and the [Wave 2A freeze and verifier](../../spleen/measure.py). From the repository root set `S1233_CASE`, `R01_REPLAY` (containing the original dense and packed meshes), `FROZEN`, `BASELINE` (a compact study with the previous sweep), `BLENDER`, and a fresh `TRIAL` directory. Use the study directory on `PYTHONPATH`.
+Use the [pancreas package environment and r01 replay](../../../../../../models/pancreas_s1233/README.md), the pinned public s1233 case and the [Wave 2A freeze and verifier](../../../../../../experiments/ultrasound-sweep/replay/ct_exterior.py). From the repository root set `S1233_CASE`, `R01_REPLAY` (containing the original dense and packed meshes), `FROZEN`, `BASELINE` (a compact study with the previous sweep), `BLENDER`, and a fresh `TRIAL` directory. Use the checkout's `src` and study directory on `PYTHONPATH`.
 
 ```sh
-packet=records/campaigns/ultrasound-refinement/wave-2a/pancreas/contour-trial
-python3.12 "$packet/trial.py" "$S1233_CASE" "$R01_REPLAY" "$TRIAL"
+packet=models/pancreas_s1233/recipes/r02-review
+python3.12 "$packet/contour_trial.py" "$S1233_CASE" "$R01_REPLAY" "$TRIAL"
 for variant in half full anchor; do
   d="$TRIAL/$variant"
   "$BLENDER" --background --factory-startup --disable-autoexec --python-exit-code 1 \
     --python models/pancreas_s1233/retopology.py -- "$d/smooth.npz" "$d/pancreas.mesh" || exit 1
-  python3.12 "$packet/../../spleen/measure.py" evaluate "$FROZEN" "$BASELINE" \
+  python3.12 "experiments/ultrasound-sweep/replay/ct_exterior.py" evaluate "$FROZEN" "$BASELINE" \
     "$d/pancreas.mesh" "$d/smooth.npz" "$d/evidence" --pancreas-case "$S1233_CASE"
   # Each candidate is expected to exit 1 on the raw gate and write its measured failures.
 done

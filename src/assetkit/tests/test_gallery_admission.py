@@ -13,10 +13,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pytest
-from med_assets.teaching import CurrentTeaching
 
 from assetkit import AssetKitError, Workspace
 from assetkit import gallery as gate
+from med_assets.teaching import CurrentTeaching
 
 REPO = Path(__file__).resolve().parents[3]
 SITE = REPO / "sites/anatomy-gallery"

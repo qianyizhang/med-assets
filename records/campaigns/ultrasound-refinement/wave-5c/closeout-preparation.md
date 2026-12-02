@@ -17,7 +17,7 @@ The prepared route index is `4278a8dc3d9d026f9e6a1bb5fef57c78eeb4cd7cb7c539884bd
 
 ## Replay
 
-Run from the repository root. Choose a fresh scratch path. The historical CSV must match the [baseline survey](../wave-5-survey.json).
+Run from the repository root at the historical checkpoint `ecd3a05a`. Choose a fresh scratch path. The historical CSV must match the [baseline survey](../wave-5-survey.json).
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools:$PWD/lib:$PWD/src/assetkit/src"

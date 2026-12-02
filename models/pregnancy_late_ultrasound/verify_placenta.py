@@ -10,9 +10,11 @@ from build_gestational import read_tracks, sample_section
 from delivery import read_poses
 from gestational_anatomy import Gestation
 from rebuild_placenta import load_config
-from verify import campaign_metrics, unpack
+from verify import unpack
 from verify_pregnancy import plane_segments, rasterize
 
+from med_assets import mesh_topology
+from med_assets.ultrasound import mesh_measurement
 
 def cord_ray(local, faces, point):
     """Intersect the case's anterior axis through the existing cord endpoint."""
@@ -36,9 +38,9 @@ def cord_ray(local, faces, point):
     }
 
 
-def check_geometry(metrics, model, vertices, faces, fitted):
+def check_geometry(model, vertices, faces, fitted):
     triangles = vertices[faces]
-    topology = metrics.topology(vertices, faces)
+    topology = mesh_topology.topology(vertices, faces)
     faults = (
         "openEdges",
         "nonmanifoldEdges",
@@ -52,7 +54,7 @@ def check_geometry(metrics, model, vertices, faces, fitted):
         or any(topology[name] for name in faults)
     ):
         raise ValueError(f"Invalid placental shell: {topology}")
-    exterior = metrics.samples(triangles)
+    exterior = mesh_measurement.samples(triangles)
     local = np.asarray(model.local_coordinates(vertices.T)).T
     fetus = float(model.fetus(model.local_coordinates(exterior.T)).min())
     skin = -float(model.torso(exterior.T).max())
@@ -71,8 +73,8 @@ def check_geometry(metrics, model, vertices, faces, fitted):
         "sampledSkinClearanceFieldMm": skin,
         "sampledOuterUterusClearanceFieldMm": uterus,
         "cordAttachment": cord,
-        "packedToAdaptedSource": metrics.compare(triangles, fitted),
-        "adaptedSourceToPacked": metrics.compare(fitted, triangles),
+        "packedToAdaptedSource": mesh_measurement.compare(triangles, fitted),
+        "adaptedSourceToPacked": mesh_measurement.compare(fitted, triangles),
     }
 
 
@@ -127,7 +129,7 @@ def main():
     with np.load(args.replay / "adapted-source.npz", allow_pickle=False) as source:
         fitted = source["vertices"][source["faces"]]
     model = Gestation("late")
-    overview = check_geometry(campaign_metrics("wave-1"), model, vertices, faces, fitted)
+    overview = check_geometry(model, vertices, faces, fitted)
     result = {
         "export": identity,
         "source": config["source"],

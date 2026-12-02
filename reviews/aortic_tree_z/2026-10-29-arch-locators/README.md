@@ -49,8 +49,8 @@ PR #157. Their bytes match `visual-binding.json`; no geometry or image was rebui
 This delivery supersedes the preparation-only publication status above and in
 the historical review record.
 
-![Original / Updated overview](overview-comparison.png)
-![Original / Updated junction detail](junction-comparison.png)
+![Original / Updated overview](display/overview-comparison.webp)
+![Original / Updated junction detail](display/junction-comparison.webp)
 
 These are new recorded-camera views of the exact retained source, not historical
 camera replays. Each pair shares source pixels, crop and scale; only the numbered

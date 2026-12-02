@@ -15,8 +15,8 @@ from scipy import ndimage as ndi
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-from glb import decode, encode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode, encode
 
 helpers = runpy.run_path(str(HERE / "dental-sections.py"))
 BAL = "models/swirendo_fdi31/exports/balanced-20261028/FDI31-balanced.glb"

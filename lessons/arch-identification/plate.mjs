@@ -1,6 +1,7 @@
 // Editorial crown locators in the unchanged 1100 × 1000 source images.
 // The coverage receipt owns identity; these points own only this 2D presentation.
 export const MEDIA = '../../reviews/teeth_gums/2026-10-26-set-contact-checkpoint/media/';
+export const DISPLAY = '../../reviews/teeth_gums/2026-10-26-set-contact-checkpoint/display/';
 export const COVERAGE = '../../docs/dental-atlas/set-coverage.json';
 export const PLACEMENTS = {
   upper: {
@@ -111,7 +112,7 @@ export function plateHeight(state, width) {
   return state.image[state.arch] ? 1000 : (7 * (width < 500 ? 36 : 44) + 16) * 1100 / Math.max(240, width);
 }
 // Shared by the live page and offline render review. No embedded raster copies.
-export function plateSVG(state, width = 640, {media = MEDIA, imageUrl = media + state.arch + '-occlusal-teeth.png', original = false} = {}) {
+export function plateSVG(state, width = 640, {media = DISPLAY, imageUrl = media + state.arch + '-occlusal-teeth.webp', original = false} = {}) {
   const available = state.image[state.arch], height = plateHeight(state, width);
   const c = COPY[state.lang], selected = state.selected[state.arch], unit = 1100 / Math.max(240, width);
   const marks = geometry(state, width);

@@ -18,11 +18,11 @@ from verify import (
     read_packed,
     read_reference,
     section_delta,
-    silhouette_function,
     topology,
 )
 from verify_breast_contact import MAX_RESIDUAL_MM, verify_route
 
+from med_assets.ultrasound import mesh_measurement
 
 def verify_contact(route, candidate, scratch):
     track = next(track for track in read_breast_tracks() if track["id"] == ROUTE)
@@ -65,7 +65,7 @@ def main():
     delivered = tuple(np.ascontiguousarray(a) for a in read_packed(candidate))
     count = len(delivered[1])
     stats = topology(*delivered)
-    turning = silhouette_function()(dense[0][dense[1]], delivered[0][delivered[1]], 3)
+    turning = mesh_measurement.silhouette(dense[0][dense[1]], delivered[0][delivered[1]], 3)
     distances = {
         "caseToExport": global_distance(prior, delivered),
         "exportToCase": global_distance(delivered, prior),

@@ -5,7 +5,7 @@ This shared skin export reproduces the original BodyParts3D carotid fit register
 From the repository root, use the scientific versions and Blender identity in [inputs.json](inputs.json):
 
 ```bash
-export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib"
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src"
 python models/skin/recipes/s1127-carotid-fit-r01/rebuild.py \
   --case "$S1127_CASE" --blender "$BLENDER" --work "$CAROTID_REPLAY"
 ```

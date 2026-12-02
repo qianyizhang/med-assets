@@ -145,5 +145,97 @@
       "name": "gallbladder.webp",
       "mediaType": "image/webp"
     }
+  ],
+  "retainedReviewEvidence": [
+    {
+      "name": "README.md",
+      "bytes": 3707,
+      "sha256": "a94fb27300f2f2b5d613ce19b9a094491ae2259263381cde5478c3d29d8f765d",
+      "mediaType": "text/plain",
+      "sourcePath": "reviews/aortic_tree_z/2026-10-29-arch-locators/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/aortic-arch-locators.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 6103,
+      "sha256": "3cb15dd9a9a71f5b469372568161556af33c23fb24746b96c4e1dc572d2f1722",
+      "mediaType": "text/plain",
+      "sourcePath": "models/esophagus_wall/exports/authored-cutaway-r01/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/esophagus-cutaway.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2090,
+      "sha256": "0ca63947cca15b43d1c0506465482f29d90d65e9756778ccc49b0fe8b5a1e10f",
+      "mediaType": "text/plain",
+      "sourcePath": "reviews/esophagus_wall/2026-11-21-form-assessment-r01/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/esophagus-form-assessment.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2638,
+      "sha256": "fb0581c674b4dc0194111ab8312ce0b72888f55d09cc579f690a3300c630be0f",
+      "mediaType": "text/plain",
+      "sourcePath": "assemblies/marrow-comparison/2026-10-23/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/marrow-comparison.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2271,
+      "sha256": "7874eb7e9bf288b9f24c12d3858f6aa190342c778bded158cc24a65262dab061",
+      "mediaType": "text/plain",
+      "sourcePath": "assemblies/musculoskeletal-teaching/2026-10-23/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/musculoskeletal-teaching.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4383,
+      "sha256": "5aa15d5649b5008cdc40e9a86f3016fd906de3a27e1b4ad8aa867806ffae37ca",
+      "mediaType": "text/plain",
+      "sourcePath": "reviews/penis/2026-10-26-native-components-r04/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/native-penis-components.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 3109,
+      "sha256": "098b50ae4f802d8f5e50b02f3cb1cd8cca58e0326db27899456ca52cc19b1355",
+      "mediaType": "text/plain",
+      "sourcePath": "reviews/parathyroids/2026-10-25-localization-r01/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/parathyroid-localization.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 6818,
+      "sha256": "d19f75f79c4860461485972e38a1e999487fe9e398cda480a39d795f173d78bf",
+      "mediaType": "text/plain",
+      "sourcePath": "reviews/teaching-assessments/refinement-risk/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/refinement-risk.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 5266,
+      "sha256": "a181a85a970c7bc81e8ccdf69938ee5972ddc0d494797860e90b5390b9f21e02",
+      "mediaType": "text/plain",
+      "sourcePath": "models/spinal_cord/exports/authored-roots-r04/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/spinal-roots.txt"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2975,
+      "sha256": "abcb5cfd61e81677e3c127e5ca3c19bebf67726b2f3ab3a54e04aac04c81be28",
+      "mediaType": "text/plain",
+      "sourcePath": "reviews/dental_specimens/uff_tomo1b/2026-10-26-r01/README.md",
+      "revision": "827c1a7662c7b6dea88b9d78aedee61e21717c83",
+      "path": "sites/anatomy-gallery/retained-evidence/uff-tomo1b.txt"
+    }
   ]
 }

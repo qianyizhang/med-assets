@@ -17,6 +17,7 @@ from med_assets.artifacts import (
     verify_bytes,
     verify_payload,
 )
+from med_assets.collection_members import member_manifest_pin
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -64,7 +65,10 @@ def manifest(archive, row, repo):
         if 'members.json' not in files:
             raise ValueError('Collection ZIP is missing its member manifest')
         files.remove('members.json')
-        members = json.loads(archive.read('members.json'), object_pairs_hook=unique_keys)
+        raw = archive.read('members.json')
+        if pin := member_manifest_pin(row):
+            verify_bytes(raw, pin)
+        members = json.loads(raw, object_pairs_hook=unique_keys)
     if set(members) != files:
         raise ValueError('Archive files differ from its member manifest')
     for name, record in members.items():

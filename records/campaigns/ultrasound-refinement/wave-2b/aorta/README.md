@@ -14,6 +14,8 @@ The source label and both crops each have a single foreground component and zero
 
 ## Replay the checks
 
+Run this replay from the root of the [pinned historical checkout](../../historical-script-replay.md).
+
 The [frozen packet](frozen.json) pins the baseline Wave 2A delivery after pancreas r02, originally staged under `.artifacts/us-pancreas-r02/{stage,final}`. It checks the compact index's deduplicated mesh bytes against the stage, the saved poses and scan images, and the raw half-label contours. The abdominal crop opens the frame-12 long axis alongside the cava. The screening crop protects frames 12, 30 and 48 with adjacent cuts. AAA-negative uses a separate modeled wall and lumen with registered calipers. Its existing modeled acquisition is the appropriate baseline for that task.
 
 Use the package Replay twice and compare all three outputs with `cmp`. The hydrated mesh identities matched both clean replays. All three exports have the Git LFS filter. Check each export with the same reference and its own dense geometry, and run the displaced copy with `--distort`. Each 6 mm displacement exited 1.
@@ -30,6 +32,6 @@ for name in aorta aorta-abdomen aorta-screening; do
 done
 ```
 
-The [Chrome capture](player.mjs) starts a loopback server and a disposable Chrome profile, verifies the prior and candidate frame-12 mesh and image response hashes, and captures both oblique and axial views. It swaps the one candidate mesh on each baseline sweep for the matched comparison. The lead verifies the assembled chapter and sweep routes separately. The [clay render](render_clay.py) and [witness layout](witnesses.py) use the frozen reference and the decoded prior and candidate mesh coordinates.
+The [Chrome capture](player.mjs) starts a loopback server and a disposable Chrome profile, verifies the prior and candidate frame-12 mesh and image response hashes, and captures both oblique and axial views. It swaps the one candidate mesh on each baseline sweep for the matched comparison. The lead verifies the assembled chapter and sweep routes separately. The `render_clay.py` and `witnesses.py` use the frozen reference and the decoded prior and candidate mesh coordinates.
 
 Baseline source revision `abe213c44df81a1510558b5595b2d14ffed74d78`. Retain the pinned exports, four witnesses and measurement receipt.

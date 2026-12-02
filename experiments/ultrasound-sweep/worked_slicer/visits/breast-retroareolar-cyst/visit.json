@@ -21,10 +21,7 @@
   "proposedExceptions": {
     "posterior-enhancement": {
       "category": "acoustic-phenomenon",
-      "chapters": [
-        "breast-cyst-radial",
-        "breast-cyst-anti"
-      ],
+      "chapters": ["breast-cyst-radial", "breast-cyst-anti"],
       "evidence": "cystReference",
       "part": "Simple-fluid posterior enhancement"
     }
@@ -61,9 +58,7 @@
         "caption": "The same circumscribed, anechoic oval lesion is visible in the orthogonal plane. Posterior enhancement and absence of internal echoes support a simple cyst.",
         "image": "images/breast-cyst-radial.svg",
         "measurement": "Length 12.0 mm · AP 8.0 mm",
-        "referenceIds": [
-          "breast-48"
-        ],
+        "referenceIds": ["breast-48"],
         "title": "Left 12 o’clock, 1 cm from nipple · radial"
       },
       {
@@ -105,32 +100,14 @@
           ],
           "measurement": "Length 12.0 mm · AP 8.0 mm",
           "observation": "Follow the long axis of the left retroareolar cyst. Compare its dark center with the brighter band behind it.",
-          "parts": [
-            "torso-focused",
-            "papilla",
-            "breast-fat",
-            "pectoral",
-            "simple-cyst"
-          ],
+          "parts": ["torso-focused", "papilla", "breast-fat", "pectoral", "simple-cyst"],
           "pose": {
-            "beam": [
-              0.26478689805842204,
-              -0.8508849836383625,
-              -0.4537429263749932
-            ],
-            "contact": [
-              -68.39641972176932,
-              56.55115806273056,
-              268.23951106263235
-            ],
+            "beam": [0.26478689805842204, -0.8508849836383625, -0.4537429263749932],
+            "contact": [-68.39641972176932, 56.55115806273056, 268.23951106263235],
             "fieldDepthMm": 35.0,
             "fieldWidthMm": 29.0,
             "probeWidthMm": 16.0,
-            "width": [
-              0.13482300895780608,
-              -0.4332498118763652,
-              0.891132625799694
-            ]
+            "width": [0.13482300895780608, -0.4332498118763652, 0.891132625799694]
           },
           "stepMm": 0.04,
           "title": "Left 12 o’clock, 1 cm from nipple · radial",
@@ -153,32 +130,14 @@
           ],
           "measurement": "Width 10.0 mm",
           "observation": "Cross the same left-sided cyst at right angles to record its width and inspect the posterior enhancement.",
-          "parts": [
-            "torso-focused",
-            "papilla",
-            "breast-fat",
-            "pectoral",
-            "simple-cyst"
-          ],
+          "parts": ["torso-focused", "papilla", "breast-fat", "pectoral", "simple-cyst"],
           "pose": {
-            "beam": [
-              0.26478689805842204,
-              -0.8508849836383625,
-              -0.4537429263749932
-            ],
-            "contact": [
-              -68.39641972176932,
-              56.55115806273056,
-              268.23951106263235
-            ],
+            "beam": [0.26478689805842204, -0.8508849836383625, -0.4537429263749932],
+            "contact": [-68.39641972176932, 56.55115806273056, 268.23951106263235],
             "fieldDepthMm": 35.0,
             "fieldWidthMm": 29.0,
             "probeWidthMm": 16.0,
-            "width": [
-              -0.9548354072153808,
-              -0.29713523037135436,
-              -1.3877787807814457e-17
-            ]
+            "width": [-0.9548354072153808, -0.29713523037135436, -1.3877787807814457e-17]
           },
           "stepMm": 0.04,
           "title": "Left 12 o’clock, 1 cm from nipple · antiradial",
@@ -187,30 +146,10 @@
       ],
       "coordinates": {
         "rasMmFromVoxel": [
-          [
-            1.5,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            1.5,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            1.5,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            1
-          ]
+          [1.5, 0, 0, 0],
+          [0, 1.5, 0, 0],
+          [0, 0, 1.5, 0],
+          [0, 0, 0, 1]
         ],
         "voxelMm": 1.5
       },
@@ -219,97 +158,14 @@
       },
       "mediaRoot": "breast-cyst-hra/",
       "parts": [
-        {
-          "bytes": 2699348,
-          "color": "#c58e78",
-          "displayOnly": true,
-          "file": "torso-focused.mesh",
-          "id": "torso-focused",
-          "label": "HRA focused torso",
-          "opacity": 0.32,
-          "ref": {
-            "asset": "anatomy:authored:breast-ultrasound",
-            "export": "torso",
-            "record": "models/breast_ultrasound/asset.record.json",
-            "revision": "torso-focused-r01"
-          },
-          "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-          "tissue": null
-        },
-        {
-          "bytes": 144056,
-          "color": "#dd9d97",
-          "displayOnly": false,
-          "file": "nipple-focused.mesh",
-          "id": "papilla",
-          "label": "Left native papilla",
-          "opacity": 0.65,
-          "ref": {
-            "asset": "anatomy:authored:breast-ultrasound",
-            "export": "nipple",
-            "record": "models/breast_ultrasound/asset.record.json",
-            "revision": "r02"
-          },
-          "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
-          "tissue": "nipple"
-        },
-        {
-          "bytes": 1873172,
-          "color": "#d1a771",
-          "displayOnly": true,
-          "file": "fat-focused.mesh",
-          "id": "breast-fat",
-          "label": "HRA breast envelope",
-          "opacity": 0.2,
-          "ref": {
-            "asset": "anatomy:authored:breast-ultrasound",
-            "export": "breast-fat",
-            "record": "models/breast_ultrasound/asset.record.json",
-            "revision": "r04"
-          },
-          "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-          "tissue": null
-        },
-        {
-          "bytes": 380936,
-          "color": "#af575a",
-          "displayOnly": false,
-          "file": "pectoralis.mesh",
-          "id": "pectoral",
-          "label": "Modeled pectoral plane",
-          "opacity": 0.55,
-          "ref": {
-            "asset": "anatomy:authored:breast-ultrasound",
-            "export": "pectoralis",
-            "record": "models/breast_ultrasound/asset.record.json",
-            "revision": "pectoralis-r01"
-          },
-          "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
-          "tissue": "muscle"
-        },
-        {
-          "bytes": 23072,
-          "color": "#5eaad9",
-          "displayOnly": false,
-          "file": "cyst.mesh",
-          "id": "simple-cyst",
-          "label": "Authored simple cyst",
-          "opacity": 0.78,
-          "ref": {
-            "asset": "anatomy:authored:hra-left-retroareolar-cyst",
-            "export": "simple-cyst",
-            "record": "models/breast_cyst_hra/asset.record.json",
-            "revision": "r01"
-          },
-          "sha256": "e0bd584e60ed89bc3921c14acdb86a25b0607e34cfa49be1334c746181ba518a",
-          "tissue": "simple-cyst"
-        }
+        {"bytes": 2699348, "color": "#c58e78", "displayOnly": true, "file": "torso-focused.mesh", "id": "torso-focused", "label": "HRA focused torso", "opacity": 0.32, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "torso", "record": "models/breast_ultrasound/asset.record.json", "revision": "torso-focused-r01"}, "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6", "tissue": null},
+        {"bytes": 144056, "color": "#dd9d97", "displayOnly": false, "file": "nipple-focused.mesh", "id": "papilla", "label": "Left native papilla", "opacity": 0.65, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "nipple", "record": "models/breast_ultrasound/asset.record.json", "revision": "r02"}, "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697", "tissue": "nipple"},
+        {"bytes": 1873172, "color": "#d1a771", "displayOnly": true, "file": "fat-focused.mesh", "id": "breast-fat", "label": "HRA breast envelope", "opacity": 0.2, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "breast-fat", "record": "models/breast_ultrasound/asset.record.json", "revision": "r04"}, "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a", "tissue": null},
+        {"bytes": 380936, "color": "#af575a", "displayOnly": false, "file": "pectoralis.mesh", "id": "pectoral", "label": "Modeled pectoral plane", "opacity": 0.55, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "pectoralis", "record": "models/breast_ultrasound/asset.record.json", "revision": "pectoralis-r01"}, "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d", "tissue": "muscle"},
+        {"bytes": 23072, "color": "#5eaad9", "displayOnly": false, "file": "cyst.mesh", "id": "simple-cyst", "label": "Authored simple cyst", "opacity": 0.78, "ref": {"asset": "anatomy:authored:hra-left-retroareolar-cyst", "export": "simple-cyst", "record": "models/breast_cyst_hra/asset.record.json", "revision": "r01"}, "sha256": "e0bd584e60ed89bc3921c14acdb86a25b0607e34cfa49be1334c746181ba518a", "tissue": "simple-cyst"}
       ],
       "reportSummary": {
-        "requires": [
-          "breast-cyst-radial",
-          "breast-cyst-anti"
-        ],
+        "requires": ["breast-cyst-radial", "breast-cyst-anti"],
         "unavailable": "The registered cyst dimensions are unavailable."
       },
       "runtimeSource": "hra-left-cyst"
@@ -327,6 +183,6 @@
       }
     ]
   },
-  "version": 1,
+  "version": 2,
   "workedReceiptSha256": "f806d96caa0f50d9a8fde35eee4cfed114cbf7900273f08b2ed12eaf84e36d96"
 }

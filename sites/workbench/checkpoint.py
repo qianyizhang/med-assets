@@ -9,8 +9,10 @@ CHECKPOINT_URL = "/_workbench/checkpoint.json"
 BUILD_SOURCE_PATHS = (
     "sites/workbench",
     "experiments/ultrasound-sweep",
-    "lib/med_assets",
+    "src/med_assets",
     "src/assetkit",
+    "transport/collection-archives.json",
+    "transport/collection-members",
     "transport/tools",
     WAVE_LOCK,
 )

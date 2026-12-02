@@ -4,7 +4,7 @@ The total counts distinct register IDs under the existing `families` key across 
 
 Use the [rubric](../../../docs/guides/asset-quality.md) for the anchors and the [exemption recheck](../teaching-exemption-recheck.md) for the current before/after decisions and owned follow-ups.
 
-Run `python3.12 records/campaigns/teaching-asset-review/coverage.py --audit --baseline a6f4b3c` for every identity, historical alternate, evidence gap and register change.
+Run `python3.12 tools/teaching_review_coverage.py --audit --baseline a6f4b3c` for every identity, historical alternate, evidence gap and register change.
 
 | Collection | Register IDs | At target | Exemption | Open | Full | Partial | Unrated | Export–task pairs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

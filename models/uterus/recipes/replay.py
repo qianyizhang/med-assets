@@ -27,5 +27,5 @@ assert hashlib.sha256(produced.read_bytes()).hexdigest() == '627f169a5e02f95102a
 report = json.loads((out / 'reviews/uterus_hra/source-candidate-02/full-coordinate-tests.json').read_text())
 assert set(report['excluded_source_nodes']) == {'VH_F_anterior_wall_of_uterus', 'VH_F_posterior_wall_of_uterus'}
 assert all(v['all_vertex_coordinates_match_to_0_1_micrometre'] and v['triangle_count_match'] for v in report['checks'].values())
-subprocess.run(['blender', '-b', '--python', str(ROOT / 'tests/blender/audit_exact_tuple_topology.py'), '--', str(produced), str(out / 'exact-tuple-topology.json')], check=True)
+subprocess.run(['blender', '-b', '--python', str(ROOT / 'tools/audit_exact_tuple_topology.py'), '--', str(produced), str(out / 'exact-tuple-topology.json')], check=True)
 print('PASS deterministic export, rounded coordinate sets and triangle counts. No anatomy/runtime certification.')

@@ -36,7 +36,7 @@ for name, digest in expected.items():
     model = out / 'models' / name / (name + '.glb')
     assert hashlib.sha256(model.read_bytes()).hexdigest() == digest
     if options.render:
-        subprocess.run(['blender', '-b', '--python', str(ROOT / 'tests/blender/audit_exact_tuple_topology.py'), '--', str(model), str(out / (name + '-topology.json'))], check=True)
+        subprocess.run(['blender', '-b', '--python', str(ROOT / 'tools/audit_exact_tuple_topology.py'), '--', str(model), str(out / (name + '-topology.json'))], check=True)
 if options.render:
     subprocess.run(['blender', '-b', '--python', str(out / 'scripts/render_candidates.py'), '--', *expected], check=True)
 print('PASS exact source-bound pair reconstruction; no anatomy/runtime certification or automatic source download.')

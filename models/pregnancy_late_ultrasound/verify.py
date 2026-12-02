@@ -1,7 +1,6 @@
 """Measure cleanly imported late-pregnancy ports against the fixed modeled reference."""
 
 import argparse
-import importlib.util
 import json
 import struct
 from hashlib import sha256
@@ -9,9 +8,10 @@ from pathlib import Path
 
 import numpy as np
 from delivery import read_poses, validate_mesh
+from med_assets import mesh_topology
+from med_assets.ultrasound import mesh_measurement
 
 HERE = Path(__file__).resolve().parent
-CAMPAIGN = HERE.parents[1] / "records/campaigns/ultrasound-refinement"
 LIMIT_MM = 1.5
 LIMIT_PX = 1.0
 PROTECTED = {
@@ -23,17 +23,6 @@ PROTECTED = {
 }
 
 
-def campaign_metrics(wave):
-    spec = importlib.util.spec_from_file_location(
-        "geometry_metrics", CAMPAIGN / wave / "measure.py"
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot import {wave} geometry metrics")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 def unpack(path, scale):
     raw = path.read_bytes()
     validate_mesh(raw, path)
@@ -43,18 +32,18 @@ def unpack(path, scale):
     return (vertices, faces), dict(sha256=sha256(raw).hexdigest(), bytes=len(raw), triangles=f)
 
 
-def protected_cuts(metrics, baseline, part, reference, candidate, scale):
+def protected_cuts(baseline, part, reference, candidate, scale):
     comparisons = []
     for sweep, frame in PROTECTED[part]:
         pose = read_poses(baseline / sweep / "sweep.js")[frame]
         anchor = np.asarray(pose["contact"]) * scale
-        normal = metrics.unit_vector(np.cross(pose["width"], pose["beam"]))
-        original = metrics.cut(reference, anchor, normal)
-        final = metrics.cut(candidate, anchor, normal)
+        normal = mesh_measurement.unit_vector(np.cross(pose["width"], pose["beam"]))
+        original = mesh_measurement.cut(reference, anchor, normal)
+        final = mesh_measurement.cut(candidate, anchor, normal)
         if not len(original) or not len(final):
             raise ValueError(f"{sweep} frame {frame} lost the {part} teaching cut")
-        raw_to_final = metrics.compare(original, final)
-        final_to_raw = metrics.compare(final, original)
+        raw_to_final = mesh_measurement.compare(original, final)
+        final_to_raw = mesh_measurement.compare(final, original)
         comparisons.append(
             dict(
                 sweep=sweep,
@@ -66,7 +55,7 @@ def protected_cuts(metrics, baseline, part, reference, candidate, scale):
     return comparisons
 
 
-def check_port(metrics, silhouette, config, part, replay, baseline, include_silhouette):
+def check_port(config, part, replay, baseline, include_silhouette):
     scale = config["millimetresPerUnit"]
     with np.load(replay / f"{part}.npz", allow_pickle=False) as source:
         rv, rf = source["reference_vertices"], source["reference_faces"]
@@ -74,7 +63,7 @@ def check_port(metrics, silhouette, config, part, replay, baseline, include_silh
     candidate, identity = unpack(replay / f"{part}.mesh", scale)
     v, f = candidate
     final, reference = v[f], rv[rf]
-    topo = metrics.topology(v, f)
+    topo = mesh_topology.topology(v, f)
     result = dict(export=identity, topology=topo)
     failures = []
     if (
@@ -96,8 +85,8 @@ def check_port(metrics, silhouette, config, part, replay, baseline, include_silh
     if not 1500 <= len(f) <= 8000:
         failures.append("Triangle budget exceeded")
     print(f"{part}: {len(f)} triangles, {topo}", flush=True)
-    result["referenceToCandidate"] = metrics.compare(reference, final)
-    result["candidateToReference"] = metrics.compare(final, reference)
+    result["referenceToCandidate"] = mesh_measurement.compare(reference, final)
+    result["candidateToReference"] = mesh_measurement.compare(final, reference)
     if any(
         result[key]["maxMm"] > LIMIT_MM for key in ("referenceToCandidate", "candidateToReference")
     ):
@@ -107,9 +96,9 @@ def check_port(metrics, silhouette, config, part, replay, baseline, include_silh
     )
     if result["axisExtremaMaxMm"] > LIMIT_MM:
         failures.append("Scene-axis extrema shift exceeds 1.5 mm")
-    result["protectedCuts"] = protected_cuts(metrics, baseline, part, reference, final, scale)
+    result["protectedCuts"] = protected_cuts(baseline, part, reference, final, scale)
     if include_silhouette:
-        result["turningSilhouette"] = silhouette(fv[ff], final, 3)
+        result["turningSilhouette"] = mesh_measurement.silhouette(fv[ff], final, 3)
         if result["turningSilhouette"]["maximumDeparturePx"] > LIMIT_PX:
             failures.append("Turning silhouette exceeds one teaching pixel")
     result["failures"] = failures
@@ -131,13 +120,9 @@ def main():
     config = json.loads((HERE / "reference.json").read_bytes())
     if args.only == "calvarium":
         config["ports"] = {"calvarium": {"components": 1, "euler": -2}}
-    metrics = campaign_metrics("wave-1")
-    silhouette = campaign_metrics("wave-1b").silhouette
     result = {
         part: check_port(
-            metrics,
-            silhouette,
-            config,
+                                    config,
             part,
             args.replay,
             args.baseline_sweeps,

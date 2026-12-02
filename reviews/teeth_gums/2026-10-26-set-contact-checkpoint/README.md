@@ -20,13 +20,13 @@
 
 ## How to read the views
 
-| Files | Meaning |
+| Views | Meaning |
 |---|---|
-| `upper-occlusal-context.png` / `lower-occlusal-context.png` | Crown-facing upper/lower arch with shared gingiva; anterior at screen top. These are source-axis views, not a calibrated functional occlusal plane. |
-| `upper-occlusal-teeth.png` / `lower-occlusal-teeth.png` | Same crown-facing view, gingiva hidden; no tooth repositioning. |
-| `whole-front.png` / `whole-patient-left.png` | Native whole assembly; source-limited external context. |
-| `pair-35-36.png`, `pair-12-11.png`, `pair-17-16.png` | Local closeups centred on confirmed crossings. First FDI is blue, second orange. Cropped on purpose for local inspection. |
-| `triangle-witnesses.png` | Actual source triangle coordinates around those crossings; red point is a strict crossing witness, not a lesion marker. |
+| [Upper with gingiva](media/display/upper-occlusal-context.webp) / [Lower with gingiva](media/display/lower-occlusal-context.webp) | Crown-facing upper/lower arch with shared gingiva; anterior at screen top. These are source-axis views, not a calibrated functional occlusal plane. |
+| [Upper crowns](display/upper-occlusal-teeth.webp) / [Lower crowns](display/lower-occlusal-teeth.webp) | Same crown-facing view, gingiva hidden; no tooth repositioning. |
+| [Whole front](media/display/whole-front.webp) / [Whole patient left](media/display/whole-patient-left.webp) | Native whole assembly; source-limited external context. |
+| [35–36](media/display/pair-35-36.webp), [12–11](media/display/pair-12-11.webp), [17–16](media/display/pair-17-16.webp) | Local closeups centred on confirmed crossings. First FDI is blue, second orange. Cropped on purpose for local inspection. |
+| [Triangle witnesses](media/display/triangle-witnesses.webp) | Actual source triangle coordinates around those crossings; red point is a strict crossing witness, not a lesion marker. |
 
 Upper view: patient right is screen left. Lower view: patient right is screen right. These opposite display orientations follow the recorded opposite viewing directions; the source anatomy is not mirrored. Render receipts include camera axes, selected source IDs and source-to-screen object-centre projections.
 
@@ -47,4 +47,7 @@ Do not fix this result by arbitrarily spacing the teeth until crossings disappea
 
 Checked 2026-10-26. The exact mesh remains unchanged; this is a validation/presentation checkpoint, not repaired geometry.
 
-[Gallery assembly](../../../sites/anatomy-gallery/README.md#restore-and-build-locally) generates the upper and lower crown displays for the dental arch lesson and the eight contact-review WebPs. The [original upper](media/upper-occlusal-teeth.png) and [lower](media/lower-occlusal-teeth.png) crowns and the other [PNG evidence](media/) remain the fallback. The Gallery serves the established WebP download identities.
+The Gallery serves the established WebP displays and original PNG downloads.
+The [media check](media-check.json) identifies the original PNGs.
+Follow [Gallery recovery](../../../sites/anatomy-gallery/README.md#restore-original-review-pngs)
+to retrieve those exact bytes for technical review.

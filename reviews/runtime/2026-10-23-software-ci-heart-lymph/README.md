@@ -18,15 +18,26 @@ The requested four phases miss the early atrial peak. The isolated valve images
 are diagnostic, not a complete heart. Lymph key 7's identity conflict remains.
 Existing review gates are unchanged.
 
-`record.json` is the concise scope contract. `frame-results.json` retains actual
-morph/visibility evidence; source/browser/code bindings and an independent
-post-download PNG/weight recheck are separate JSON files. `images/` contains
-unmodified original canvas PNGs and actual displayed-canvas crops. Identical
-captures share one image file; `frame-results.json` retains every capture state,
-time and measurement with references to those exact bytes. Full browser
-screenshots, logs, profiles and ephemeral loopback/temporary paths are intentionally
-excluded. The original verified CI archive remains retained locally; this bundle
-does not depend on the three-day hosted artifact surviving.
+[The scope record](record.json) and [frame summary](frame-summary.json)
+retain all 14 capture states, sampled times, image identities and comparison
+results. The retained original canvas PNGs and display crops are under
+`images/`. Identical captures share one image. Separate provenance and
+independent recheck files bind the exact sources, browser and render results.
+
+The [manifest](MANIFEST.json) pins the original `frame-results.json` with the
+full visibility lists and all 2,552 morph evaluations. Restore it into a fresh
+directory with the collection command. Resolve its relative image entries
+against this review directory.
+
+```sh
+uv run python transport/tools/restore_collection.py rgc004-heart-lymph-frame-results \
+  --output .artifacts/heart-lymph-frame-results
+```
+
+Pass `--from-zip` with a verified local copy of the collection ZIP to restore
+offline. Full browser screenshots, logs, profiles and temporary paths were
+excluded from the public handoff. The original CI ZIP was recorded as local at
+closeout. The named collection recovers only the handoff frame evidence.
 
 This supplemental evidence remains bound to the exact sources and recorded test
-conditions. Every retained file is catalogued in MANIFEST.json.
+conditions. The manifest records the local files and recovered raw evidence.

@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import shutil
 
-from med_assets.ultrasound_review import (
+from med_assets.ultrasound import (
     RUBRIC_PATH, chapter_mesh_bindings, recipe_hashes, validate_reviews, worked_breast_recipe_hashes,
 )
+from med_assets.ultrasound.review_archives import ReviewArchives
 
 from delivery import validate_mesh
 
@@ -80,11 +81,14 @@ def write_asset_inventory(destination, grouped, families, evidence, tours):
                                 chapters=chapters, record=case))
     reviews = []
     source = HERE / 'development/asset-reviews'
+    archives = ReviewArchives.read(HERE.parents[1])
     for path in sorted(source.glob('*/reviews.json')):
-        document = validate_reviews(path)
+        document = validate_reviews(path, archives=archives)
         relative = path.parent.relative_to(source.parent)
-        shutil.copytree(path.parent, target / relative, dirs_exist_ok=True)
-        (target / relative / path.name).write_text(json.dumps(document, separators=(',', ':')) + '\n')
+        package = target / relative
+        shutil.copytree(path.parent, package, dirs_exist_ok=True)
+        archives.materialize(path.parent, package)
+        (package / path.name).write_text(json.dumps(document, separators=(',', ':')) + '\n')
         reviews.append((relative / path.name).as_posix())
     shutil.copyfile(RUBRIC, target / 'asset-rubric.md')
     sweep_hashes = {}

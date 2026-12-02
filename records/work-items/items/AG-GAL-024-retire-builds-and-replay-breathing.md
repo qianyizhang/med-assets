@@ -30,7 +30,7 @@ now replays the existing animation from exact Workshop meshes into fresh outputs
 
 The nine retired directories accounted for 879,353,856 allocated file-block bytes after excluding surviving hardlinks. Available volume space increased by 583,970,816 bytes (556.92 MiB) during deletion. The walkthrough and receipts occupy 24,690,688 allocated bytes, giving an estimated net gain of **533.37 MiB**. Concurrent activity and APFS block sharing affect this estimate.
 
-The [retirement receipt and archive](../../../.artifacts/AG-GAL-024-local-retirement/README.md) identify readers, symlinks and exact removals. Seven distinct HTML files and five draft overlays were read back from the 9,121,435-byte archive and verified against their hashes. The shared install, active builds, comparison evidence and independent backups were retained. Review the local receipts on 2026-12-21. [LFS and remote storage decisions](AG-GAL-017-local-and-remote-storage-cleanup.md#remote-inventory-and-recommendation)
+The [retirement receipt and archive](../../../.artifacts/AG-GAL-024-local-retirement/README.md) identify readers, symlinks and exact removals. Seven distinct HTML files and five draft overlays were read back from the 9,121,435-byte archive and verified against their hashes. The shared install, active builds, comparison evidence and independent backups were retained. Review the local receipts on 2026-12-21. [LFS and remote storage decisions](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-017-local-and-remote-storage-cleanup.md#remote-inventory-and-recommendation)
 
 ## Walkthrough and rebuilds
 

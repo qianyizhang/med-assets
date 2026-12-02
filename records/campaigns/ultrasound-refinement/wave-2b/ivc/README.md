@@ -14,6 +14,8 @@ The initial pass lost a 0.77 mm perimeter grazing loop in the +1.5 mm plane. The
 
 ## Builder checks
 
+Run this replay from the root of the [pinned historical checkout](../../historical-script-replay.md).
+
 | Gate | Abdominal sweep port | Full source extent |
 | --- | ---: | ---: |
 | Triangles · packed bytes | 6,000 · 108,032 | 5,798 · 104,396 |
@@ -29,4 +31,4 @@ The initial pass lost a 0.77 mm perimeter grazing loop in the +1.5 mm plane. The
 
 [Previous and r01](../../../../../experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/previous-vs-r01.webp) · [Matched surfaces](../../../../../experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/matched-surfaces.webp) · [Protected planes](../../../../../experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/protected-planes.webp) · [Live frame 12](../../../../../experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/live-frame-12.webp) · [Measurements and identities](../../../../../experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/measurements.json)
 
-Run [check_geometry.py](check_geometry.py) in the package replay environment. Its `freeze` command takes the source case, original staged IVC sweep directory, corresponding original compact study, and a fresh output directory. Its `evaluate` command takes that freeze directory, original staged IVC sweep directory, clean package replay directory, and a fresh output directory. The rendering commands take the verified report and render the exact packed captures. See `--help` for [Blender clay rendering](render_clay.py) and [plate composition](witnesses.py). [Browser capture](capture.mjs) takes the original study URL, disposable candidate study URL, capture directory and final measurement report. Both study URLs use loopback and the candidate uses the standalone path `sweeps/ivc/scenes/inferior_vena_cava.mesh`.
+Run `check_geometry.py` in the package replay environment. Its `freeze` command takes the source case, original staged IVC sweep directory, corresponding original compact study, and a fresh output directory. Its `evaluate` command takes that freeze directory, original staged IVC sweep directory, clean package replay directory, and a fresh output directory. The rendering commands take the verified report and render the exact packed captures. See `--help` for `render_clay.py` and `witnesses.py`. [Browser capture](capture.mjs) takes the original study URL, disposable candidate study URL, capture directory and final measurement report. Both study URLs use loopback and the candidate uses the standalone path `sweeps/ivc/scenes/inferior_vena_cava.mesh`.

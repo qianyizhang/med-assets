@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 from assetkit.ultrasound import standalone_mesh_slots
-from med_assets.ultrasound_publication import gallery_reference
+from med_assets.ultrasound import gallery_reference
 import numpy as np
 from gallery_reference_sources import mammary_reference, write_gallery_donors
 import build_abdomen

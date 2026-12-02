@@ -5,7 +5,7 @@ These exports support identifying the fat envelope relative to the right breast 
 Use Python 3.12 with the scientific dependency versions in [inputs.json](inputs.json), the exact HRA GLB and Blender, and the two verified original Discovery ZIPs. From the repository root:
 
 ```bash
-export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src:$PWD/lib"
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src"
 python models/breast_ultrasound/recipes/fat-envelope/rebuild.py \
   --blender "$BLENDER" --work "$FAT_EXPORT_REPLAY"
 ```

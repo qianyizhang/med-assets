@@ -7,9 +7,9 @@ from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
 
-# Blender executes --python scripts without adding their directory to sys.path.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from glb import decode
+# Blender executes --python scripts without adding the repo src/ directory to sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from med_assets.glb import decode
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = {

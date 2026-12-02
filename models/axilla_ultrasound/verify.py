@@ -4,23 +4,14 @@ import argparse
 import hashlib
 import json
 import struct
-from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import numpy as np
 from delivery import read_poses, validate_mesh
-from rebuild import OWNER, REPO
+from rebuild import OWNER
 
-
-def metrics(wave):
-    path = REPO / f"records/campaigns/ultrasound-refinement/{wave}/measure.py"
-    spec = spec_from_file_location(f"geometry_{wave}", path)
-    if spec is None or spec.loader is None:
-        raise ImportError(path)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
+from med_assets import mesh_topology
+from med_assets.ultrasound import mesh_measurement
 
 def unpack(path, scale):
     raw = path.read_bytes()
@@ -31,27 +22,27 @@ def unpack(path, scale):
     return vertices, faces
 
 
-def check_cuts(geometry, reference, mesh, poses, frame_indices, scale):
+def check_cuts(reference, mesh, poses, frame_indices, scale):
     results = []
     for i in frame_indices:
         pose = poses[i]
         contact = np.asarray(pose["contact"]) * scale
         normal = np.cross(pose["width"], pose["beam"])
-        original = geometry.cut(reference, contact, normal)
-        candidate = geometry.cut(mesh, contact, normal)
+        original = mesh_measurement.cut(reference, contact, normal)
+        candidate = mesh_measurement.cut(mesh, contact, normal)
         if not len(original) or not len(candidate):
             raise ValueError(f"Missing protected section at frame {i}")
         results.append(
             {
                 "frame": i,
-                "referenceToCandidate": geometry.compare(original, candidate),
-                "candidateToReference": geometry.compare(candidate, original),
+                "referenceToCandidate": mesh_measurement.compare(original, candidate),
+                "candidateToReference": mesh_measurement.compare(candidate, original),
             }
         )
     return results
 
 
-def disconnected_vertex_links(geometry, faces):
+def disconnected_vertex_links(faces):
     """A manifold vertex on a closed shell has one connected neighbor cycle."""
     corners = np.concatenate((faces, faces[:, [1, 2, 0]], faces[:, [2, 0, 1]]))
     order = np.argsort(corners[:, 0], kind="stable")
@@ -60,12 +51,12 @@ def disconnected_vertex_links(geometry, faces):
     separated = 0
     for fan in fan_groups:
         _, indices = np.unique(fan, return_inverse=True)
-        components, _ = geometry.connectivity(indices.reshape(-1, 2))
+        components, _ = mesh_topology.connectivity(indices.reshape(-1, 2))
         separated += components != 1
     return separated
 
 
-def check_port(geometry, turns, name, port, config, replay, repeat, baseline, poses, long_axis):
+def check_port(name, port, config, replay, repeat, baseline, poses, long_axis):
     report = {}
     file = replay / f"{name}.mesh"
     raw = file.read_bytes()
@@ -80,16 +71,16 @@ def check_port(geometry, turns, name, port, config, replay, repeat, baseline, po
         dense_points = dense["vertices"]
         reference = dense_points[dense["faces"]]
     final = points[faces]
-    topology = geometry.topology(points, faces)
-    topology["nonmanifoldVertices"] = disconnected_vertex_links(geometry, faces)
-    turning = turns.silhouette(reference, final, config["gates"]["turningPixelsPerMm"])
+    topology = mesh_topology.topology(points, faces)
+    topology["nonmanifoldVertices"] = disconnected_vertex_links(faces)
+    turning = mesh_measurement.silhouette(reference, final, config["gates"]["turningPixelsPerMm"])
     distances = {
-        "referenceToCandidate": geometry.compare(reference, final),
-        "candidateToReference": geometry.compare(final, reference),
+        "referenceToCandidate": mesh_measurement.compare(reference, final),
+        "candidateToReference": mesh_measurement.compare(final, reference),
     }
-    projections = geometry.dot(dense_points, long_axis)
+    projections = mesh_measurement.dot(dense_points, long_axis)
     old_poles = dense_points[[projections.argmin(), projections.argmax()]]
-    projections = geometry.dot(points, long_axis)
+    projections = mesh_measurement.dot(points, long_axis)
     new_poles = points[[projections.argmin(), projections.argmax()]]
     failures = []
     if (
@@ -131,28 +122,28 @@ def check_port(geometry, turns, name, port, config, replay, repeat, baseline, po
         globalDistance=distances,
         unchangedLongAxisEndpoints=np.array_equal(old_poles, new_poles),
         protectedSections=check_cuts(
-            geometry, reference, final, poses, config["protectedFrames"], scale
+            reference, final, poses, config["protectedFrames"], scale
         ),
         failures=failures,
     )
     return report, (points, faces)
 
 
-def nesting(geometry, node, hilum):
+def nesting(node, hilum):
     node_vertices, node_faces = node
     hilum_vertices, hilum_faces = hilum
     sections = np.concatenate((node_vertices, hilum_vertices))
     indices = np.concatenate((node_faces, hilum_faces + len(node_vertices)))
-    contacts = geometry.self_intersections(sections, indices)
+    contacts = mesh_topology.self_intersections(sections, indices)
     origin = hilum_vertices[0]
     # A single inner-shell vertex and pairwise disjoint closed surfaces
     # establish containment for a connected inner shell.
     a, b, c = (node_vertices[node_faces] - origin).transpose(1, 0, 2)
     la, lb, lc = (np.linalg.norm(rows, axis=1) for rows in (a, b, c))
     denominator = (
-        la * lb * lc + geometry.dot(a, b) * lc + geometry.dot(b, c) * la + geometry.dot(c, a) * lb
+        la * lb * lc + mesh_measurement.dot(a, b) * lc + mesh_measurement.dot(b, c) * la + mesh_measurement.dot(c, a) * lb
     )
-    solid_angle = np.arctan2(geometry.dot(a, np.cross(b, c)), denominator).sum() * 2
+    solid_angle = np.arctan2(mesh_measurement.dot(a, np.cross(b, c)), denominator).sum() * 2
     return {
         "intersectingNonincidentPairs": contacts,
         "hilumInteriorWinding": float(solid_angle / (4 * np.pi)),
@@ -172,13 +163,9 @@ def main():
             raise ValueError(f"Control acquisition differs: {path}")
     placement = json.loads((args.replay / "placement.json").read_bytes())
     poses = read_poses(args.baseline_axilla_sweep / "sweep.js")
-    reference_metrics = metrics("wave-1")
-    silhouette_metrics = metrics("wave-1b")
     outputs, meshes = {}, {}
     for name, port in config["ports"].items():
         outputs[name], meshes[name] = check_port(
-            reference_metrics,
-            silhouette_metrics,
             name,
             port,
             config,
@@ -188,7 +175,7 @@ def main():
             poses,
             np.asarray(placement["nodeLongAxisRas"]),
         )
-    enclosure = nesting(reference_metrics, meshes["axillary-node"], meshes["fatty-hilum"])
+    enclosure = nesting(meshes["axillary-node"], meshes["fatty-hilum"])
     with args.receipt.open("x") as stream:
         stream.write(json.dumps({"ports": outputs, "enclosure": enclosure}, indent=2) + "\n")
     if (

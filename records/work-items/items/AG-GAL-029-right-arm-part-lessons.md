@@ -14,7 +14,7 @@ tags: gallery, lessons
 
 # AG-GAL-029 — Right-arm part lessons
 
-**Owner** · Gallery teaching maintainer. Make the two relationships in the [shared right-arm replay](AG-GAL-028-reuse-z-atlas-components.md) available as linked practice stops in Use Cases. The learner can locate a relationship on an unlabeled reference image, switch the tissue layer in the same framing, then reveal a labeled answer. Interactive inspection uses the same native metre coordinates and named subsets as the reference images.
+**Owner** · Gallery teaching maintainer. Make the two relationships in the [shared right-arm replay](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-028-reuse-z-atlas-components.md) available as linked practice stops in Use Cases. The learner can locate a relationship on an unlabeled reference image, switch the tissue layer in the same framing, then reveal a labeled answer. Interactive inspection uses the same native metre coordinates and named subsets as the reference images.
 
 | Stop | Fixed evidence and learner action |
 | --- | --- |

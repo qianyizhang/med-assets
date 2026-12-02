@@ -22,6 +22,7 @@ LFS_HEADER = b"version https://git-lfs.github.com/spec/"
 BlobStatus = Literal[
     "verified",
     "pointer-match",
+    "recoverable",
     "hydrated",
     "pointer",
     "missing",
@@ -59,7 +60,7 @@ def safe_path(repo: Path, rel_path: str) -> Path:
 
 
 class BlobRef(AssetModel):
-    """Observational identity of a file on disk (hydrated bytes vs. Git LFS pointer)."""
+    """Observed file identity or a verified offline source recovery binding."""
 
     path: str
     status: BlobStatus

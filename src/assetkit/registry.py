@@ -11,10 +11,13 @@ from typing import Any, Literal
 
 from pydantic import Field, FiniteFloat, PositiveInt, model_validator
 
+from med_assets.artifacts import unique_keys
+
 from .blobs import inspect_mesh, normalize_path, safe_path, verify
 from .discovery import SKIP_DIRS, manifests
 from .errors import AssetKitError
 from .models import AssetModel
+from .recovery import record_recoveries
 from .vocab import ConceptGraph
 
 ASSET_KINDS = frozenset({"model", "assembly", "diagram", "rig", "generator", "detail"})
@@ -655,7 +658,9 @@ def _load_asset_records(
         manifests(repo, "asset.record.json") if record_paths is None else record_paths
     ):
         owner_dir = _rel(repo, record_path.parent)
-        doc = _read_json(record_path)
+        doc = json.loads(record_path.read_bytes(), object_pairs_hook=unique_keys)
+        if isinstance(doc, dict):
+            record_recoveries(repo, doc, record_path.relative_to(repo).as_posix())
         if not isinstance(doc, dict) or not doc.get("assetId"):
             if record_paths is not None:
                 raise AssetKitError(f"Missing assetId in package record: {record_path}")
@@ -869,6 +874,9 @@ def _project_directory_packages(
     *,
     inspect_glbs: bool,
 ) -> list[Asset]:
+    from .gallery import retained_delivery_glbs
+
+    delivery_only = retained_delivery_glbs(repo)
     kind_map = {
         "models": "model",
         "assemblies": "assembly",
@@ -888,7 +896,7 @@ def _project_directory_packages(
             owner_dir = _rel(repo, pkg)
             if owner_dir in manifest_dirs:
                 continue
-            files = sorted(
+            files = {
                 f
                 for f in pkg.rglob("*")
                 if f.suffix.lower() in MODEL_EXTS
@@ -896,11 +904,16 @@ def _project_directory_packages(
                 and f.is_file()
                 and not any(part in SKIP_DIRS for part in f.relative_to(repo).parts)
                 and f.relative_to(repo).as_posix() not in export_paths
+            }
+            files.update(
+                repo / path
+                for path in delivery_only
+                if path.startswith(owner_dir + "/") and path not in export_paths
             )
             if not files:
                 continue
             by_rev: dict[str, list[Path]] = {}
-            for f in files:
+            for f in sorted(files):
                 rel_in_pkg = f.relative_to(pkg).parts
                 if len(rel_in_pkg) >= 3 and rel_in_pkg[0] == "exports":
                     rev_id = rel_in_pkg[1]
@@ -918,9 +931,26 @@ def _project_directory_packages(
                     rel_path = _rel(repo, f)
                     eid = f.name if f.name not in seen_eids else f.relative_to(pkg).as_posix()
                     seen_eids.add(eid)
-                    chk = verify(repo, rel_path)
+                    remote = delivery_only.get(rel_path)
+                    chk = verify(repo, rel_path, *(remote or (None, None)))
+                    if remote and chk.status not in {"missing", "verified", "pointer-match"}:
+                        raise AssetKitError(
+                            f"Local delivery-only GLB differs from the public identity: {rel_path}"
+                        )
+                    digest, size = chk.sha256, chk.bytes
+                    storage = chk.status
+                    role = "editable-master" if f.suffix.lower() == ".blend" else "teaching-mesh"
+                    if remote is not None:
+                        role = "delivery-only"
+                        if chk.status == "missing":
+                            digest, size = remote
+                            storage = "delivery-only"
                     tris = None
-                    if inspect_glbs and f.suffix.lower() == ".glb" and chk.status == "hydrated":
+                    if (
+                        inspect_glbs
+                        and f.suffix.lower() == ".glb"
+                        and chk.status in {"hydrated", "verified"}
+                    ):
                         stats = inspect_mesh(repo, rel_path)
                         if stats is not None:
                             tris = stats.triangles
@@ -929,13 +959,11 @@ def _project_directory_packages(
                             id=eid,
                             path=rel_path,
                             format=f.suffix.lower().lstrip("."),
-                            role="editable-master"
-                            if f.suffix.lower() == ".blend"
-                            else "teaching-mesh",
-                            sha256=chk.sha256,
-                            bytes=chk.bytes,
+                            role=role,
+                            sha256=digest,
+                            bytes=size,
                             triangles=tris,
-                            storage_status=chk.status,
+                            storage_status=storage,
                         )
                     )
                 revisions.append(Revision(id=rev_id, status="provisional", exports=tuple(exports)))

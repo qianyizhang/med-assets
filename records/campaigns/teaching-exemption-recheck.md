@@ -42,4 +42,4 @@ The [lymph-node entry](../../models/lymph_node/README.md), [earlier tissue editi
 
 ## Approved queue
 
-[AG-GAL-026](../work-items/items/AG-GAL-026-consolidate-overlapping-lessons.md) follows this round. It consolidates the bilingual ovary/tubal-end lesson while preserving both discovery routes and source-scale transitions. [AG-GAL-027](../work-items/items/AG-GAL-027-merge-reusable-organ-assets.md) depends on those lesson requirements and investigates a shared cardiac model first.
+[AG-GAL-026](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-026-consolidate-overlapping-lessons.md) follows this round. It consolidates the bilingual ovary/tubal-end lesson while preserving both discovery routes and source-scale transitions. [AG-GAL-027](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/AG-GAL-027-merge-reusable-organ-assets.md) depends on those lesson requirements and investigates a shared cardiac model first.

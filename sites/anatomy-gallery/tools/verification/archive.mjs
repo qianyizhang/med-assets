@@ -4,6 +4,16 @@ import { readFile } from 'node:fs/promises';
 import { readCaptions } from '../../app/src/content/gallery/archive-captions.js';
 
 const repo = new URL('../../../../', import.meta.url);
+const image26 = 'experiments/dental-image26/';
+const image26Page = '/#/archive/dental-image26';
+const retiredTreatments = '/#/archive/dental-video-treatments';
+const retiredAssets = {
+  'comparison.mp4': 'fbb9a10b148b402d228de6073a97ceefaaf53724a881ce79c9113d1456636a9f',
+  'hyperframes.mp4': '101901f76e91e0e73efdfcead0dd43ef5b647a59e44332b216e86609ee0f2013',
+  'manimgl.mp4': 'd56277636ff853be73f3dfce6d2865c6cec28c6d155767dab2f800e539844c52',
+  'remotion.mp4': '1ac075f29da07a749f44a054e977c1d56019328090f00096c88a3df91cad9cd2',
+  'storyboard.jpg': 'd56f4cdaa135011f59adeb6d005e113d10291c9e080a69f2cc5bf52e5da10265',
+};
 
 async function checkKidney(page, dest, dir, delivery) {
   const kidneyPath = dest + '/#/archive/kidney-outline-trial';
@@ -65,39 +75,26 @@ async function checkKidney(page, dest, dir, delivery) {
 }
 
 async function checkFilms(page, dest, dir) {
-  const treatments = 'experiments/dental-video-treatments/';
-  const image26 = 'experiments/dental-image26/';
-  const manifest = JSON.parse(await readFile(new URL(treatments + 'results/manifest.json', repo), 'utf8'));
   const collections = JSON.parse(await readFile(new URL('transport/collection-archives.json', repo), 'utf8'));
   const members = await readFile(new URL(collections['teaching-media'].checksumList.path, repo), 'utf8');
   const paths = new Map(members.trim().split('\n').map((entry) => entry.split('  ').reverse()));
-  const treatmentIds = manifest.artifacts.filter(({ file }) => file.endsWith('.mp4')).map(({ file, sha256 }) => ({
-    file, sha256, owner: treatments, id: file.split('/').at(-1).replace('.mp4', ''),
-  }));
   const image26Ids = [...paths].filter(([path]) => path.startsWith(image26) && path.endsWith('.mp4')).map(([path, sha256]) => ({
-    file: path.slice(image26.length), sha256, owner: image26,
+    file: path.slice(image26.length), sha256,
     id: path.includes('/films/') ? path.split('/').at(-1).replace('.mp4', '') : 'combined',
   }));
-  assert.equal(treatmentIds.length, 4);
   assert.equal(image26Ids.length, 6);
   const video = page.locator('video');
   const metadata = () => page.waitForFunction(() => {
     const player = document.querySelector('video');
     return player?.readyState >= 1 && Number.isFinite(player.duration) && player.videoWidth > 0;
   });
-  for (const [link, collection] of [
-    [/One script, three dental video treatments/, 'dental-video-treatments'],
-    [/Dental Image 2.6 stories/, 'dental-image26'],
-  ]) {
-    await page.getByRole('link', { name: link }).click();
-    await metadata();
-    assert.equal(new URL(page.url()).hash, '#/archive/' + collection);
-    await page.getByRole('link', { name: '← Experiments & Archive' }).click();
-  }
-  for (const { file, sha256, owner, id } of [...treatmentIds, ...image26Ids]) {
+  await page.getByRole('link', { name: /Dental Image 2.6 stories/ }).click();
+  await metadata();
+  assert.equal(new URL(page.url()).hash, image26Page.slice(1));
+  for (const { file, sha256, id } of image26Ids) {
     const name = file.split('/').at(-1);
     const route = '/assets/' + sha256 + '/' + name;
-    await page.goto(dest + '/#/archive/' + owner.split('/')[1] + '/' + id);
+    await page.goto(dest + image26Page + '/' + id);
     await metadata();
     assert.equal(await video.getAttribute('src'), route);
     const range = await page.request.get(dest + route, { headers: { range: 'bytes=0-31' } });
@@ -117,12 +114,12 @@ async function checkFilms(page, dest, dir) {
     });
     assert.ok(seek > 5, name);
     await page.waitForFunction(() => document.querySelector('video').textTracks[0].cues?.length > 0);
-    const srt = owner === image26 ? owner + file.replace('.mp4', '.srt') : owner + 'audio/narration.srt';
+    const srt = image26 + file.replace('.mp4', '.srt');
     const expected = readCaptions(await readFile(new URL(srt, repo), 'utf8'));
     const actual = await video.evaluate((player) => [...player.textTracks[0].cues].map(({ startTime, endTime, text }) =>
       ({ start: Math.round(startTime * 1000), end: Math.round(endTime * 1000), text })));
     assert.deepEqual(actual, expected, name);
-    if (['comparison', 'hyperframes', 'combined', '05-implant'].includes(id)) {
+    if (['combined', '05-implant'].includes(id)) {
       await page.screenshot({ path: dir + 'film-' + id + '.png', fullPage: true });
     }
   }
@@ -136,10 +133,33 @@ async function checkFilms(page, dest, dir) {
   await page.unroute('**' + url);
   await page.getByRole('button', { name: 'Retry video' }).press('Enter');
   await metadata();
-  console.log('PASS ten exact archive films, native playback, seek/range, timed captions, discovery, unavailable media and retry.');
+  console.log('PASS six exact Image 2.6 films, native playback, seek/range, timed captions, discovery, unavailable media and retry.');
+}
+
+async function checkRetiredTreatments(page, dest) {
+  await page.getByRole('link', { name: '← Experiments & Archive' }).click();
+  await page.getByRole('heading', { name: 'Experiments & Archive', exact: true }).waitFor();
+  assert.equal(await page.locator('a[href^="' + retiredTreatments.slice(1) + '"]').count(), 0);
+  assert.ok(await page.getByRole('link', { name: /Dental shot studies/ }).isVisible());
+  for (const suffix of ['', '/hyperframes', '/remotion', '/manimgl', '/comparison']) {
+    await page.goto(dest + retiredTreatments + suffix);
+    await page.getByRole('heading', { name: 'View unavailable', exact: true }).waitFor();
+    assert.equal(await page.locator('video').count(), 0);
+  }
+  const index = await (await page.request.get(dest + '/assets/index.json')).json();
+  for (const [name, sha256] of Object.entries(retiredAssets)) {
+    assert.ok(!index.assets.some((asset) => asset.name === name && asset.sha256 === sha256), name);
+    const url = dest + '/assets/' + sha256 + '/' + name;
+    for (const method of ['GET', 'HEAD']) {
+      const response = await page.request.fetch(url, { method });
+      assert.equal(response.status(), 404, method + ' ' + url);
+    }
+  }
+  console.log('PASS retired dental treatment bookmarks and exact download addresses are unavailable.');
 }
 
 export async function checkArchive(page, dest, dir, delivery) {
   await checkKidney(page, dest, dir, delivery);
   await checkFilms(page, dest, dir);
+  await checkRetiredTreatments(page, dest);
 }

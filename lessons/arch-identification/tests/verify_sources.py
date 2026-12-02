@@ -1,7 +1,6 @@
 """Check actual retained bytes and crown-ray identities; no render or anatomy claim.
 
-Run from any directory: python3 .../verify_sources.py [--output receipt.json]
-Requires Node for reading the same locator constants used by the UI; otherwise stdlib.
+Run with uv from the repository root. Requires Node to load the UI locator constants.
 """
 import argparse
 import hashlib
@@ -10,6 +9,8 @@ import math
 from pathlib import Path
 import struct
 import subprocess
+
+from med_assets.derivatives import verified_review_source
 
 ROOT = Path(__file__).resolve().parents[3]
 CHECKPOINT = ROOT / "reviews/teeth_gums/2026-10-26-set-contact-checkpoint"
@@ -106,12 +107,14 @@ def verify():
     for arch in ["upper", "lower"]:
         filename = arch + "-occlusal-teeth.png"
         view = next(v for v in bindings["views"] if v["file"] == filename)
-        image = CHECKPOINT / "media" / filename
-        assert sha(image) == identities["media/" + filename]["sha256"]
+        original = CHECKPOINT / "media" / filename
+        relative = original.relative_to(ROOT).as_posix()
+        claim = {**identities["media/" + filename], "path": relative}
+        image = verified_review_source(ROOT, claim)
         assert struct.unpack_from(">II", image.read_bytes(), 16) == (1100, 1000)
         assert view["screen_right_blender"] == ([1.0, 0.0, 0.0] if arch == "upper" else [-1.0, 0.0, 0.0])
         assert view["glb_sha256"] == result["model"]["sha256"] and not view["gingiva_visible"]
-        result["images"].append({"file": str(image.relative_to(ROOT)), "sha256": sha(image), "bytes": image.stat().st_size})
+        result["images"].append({"file": relative, "sha256": sha(image), "bytes": image.stat().st_size})
         center_receipt = {p["source_id"]: p["pixel"] for p in view["object_center_label_projections"]}
         meshes = {}
         for fdi in locators[arch]:

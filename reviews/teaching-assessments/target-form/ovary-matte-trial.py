@@ -5,8 +5,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "tools"))
-from glb import decode, encode
+sys.path.insert(0, str(ROOT / "src"))
+from med_assets.glb import decode, encode
 
 CONTROL = ROOT / "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb"
 CONTROL_SHA = "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1"

@@ -12,8 +12,8 @@ from mathutils import Vector
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3]))
-from tools.glb import decode, encode
+sys.path.insert(0, str(HERE.parents[3] / 'src'))
+from med_assets.glb import decode, encode
 
 R13 = 'c9e2eb595d677203b52aa870a9f0203f059a8f686a65056983fcc59ccd607587'
 WITNESSES = HERE.parent / 'authored-central-fairing-r13' / 'terminal-witnesses.json'

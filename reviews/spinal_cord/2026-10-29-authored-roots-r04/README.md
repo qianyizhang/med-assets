@@ -4,14 +4,16 @@
 The dorsal ganglion and separate ventral root now converge into a readable mixed
 nerve. Original r03 and its review remain unchanged. Related issue: #131.
 
-![Matched whole-model projections and pair locators](comparison-whole.svg)
-![Matched pair detail projections](comparison-pair.svg)
-![Matched descending-root projections](comparison-lower.svg)
+![Matched whole-model projections and pair locators](display/comparison-whole.webp)
+![Matched pair detail projections](display/comparison-pair.webp)
+![Matched descending-root projections](display/comparison-lower.webp)
 
-These are **orthographic SVG silhouettes of exact imported GLB geometry, not
-screenshots or Cycles renders**. Camera, scale and mesh hashes are bound in
-[projection-bindings.json](projection-bindings.json). Flat fills and object-average
-depth ordering omit surface shading and do not reproduce all raster occlusion.
+These views display the orthographic silhouettes of the exact imported GLB
+geometry. Flat fills and object-average depth ordering omit surface shading and
+some raster occlusion. Camera, scale and mesh hashes are recorded with the
+[projection bindings](projection-bindings.json). Download the exact vector
+plates for the [whole model](comparison-whole.svg), [root pair](comparison-pair.svg)
+and [descending roots](comparison-lower.svg).
 The same-executor reviewer also inspected the exported SVG previews: labels and
 same-pair locators were clear and unclipped. This is a separate presentation pass.
 

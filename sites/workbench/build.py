@@ -13,7 +13,7 @@ from pathlib import Path
 
 from med_assets.artifacts import verify_bytes
 from med_assets.copy_tree import copy_tree
-from med_assets.ultrasound_review import RUBRIC_PATH
+from med_assets.ultrasound import RUBRIC_PATH
 from survey_chapter_assets import (
     apply_release_dispositions,
     check_release_files,

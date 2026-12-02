@@ -20,6 +20,8 @@ The lead authorized one local Wave 5C–5E canonical seal over Wave 5B on `codex
 | Installed Gallery and Workbench | The Gallery manifest and browser, Workbench and repository gates are recorded alongside the installed package. [Strict packed Gallery](../../../.artifacts/wave-5-combined-closeout/strict-packed/receipt.json) · [Workbench build](../../../.artifacts/wave-5-combined-closeout/workbench-build.log) · [Workbench playback](../../../.artifacts/wave-5-combined-closeout/workbench-check.log) · [Workbench assets](../../../.artifacts/wave-5-combined-closeout/workbench-check-assets.log) · [Repository gates](delivery.json) |
 | Installed review | The independent Astra High receipt binds its verdict to the exact local commit, reconstructed package and live playback evidence. [Independent review](../../../.artifacts/wave-5-combined-closeout/independent-review.json) |
 
+The delivery record describes the original Wave 5 seal. Its exact decision and Worked receipt resolve at `23465228`. The [retained package](../../../.artifacts/wave-5-combined-closeout/replay-a/worked-package/) contains the original receipt, catalog shards and ZIPs. In the relocated checkout, verify those ZIPs against the current [Worked receipt and restore procedure](../../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs).
+
 ## Replay
 
 Run from the repository root with the local runtime dependencies. Use a fresh scratch destination.
