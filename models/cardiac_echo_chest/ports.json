@@ -1,0 +1,43 @@
+{
+  "record": "models/cardiac_echo_chest/asset.record.json",
+  "assets": {
+    "skin": {
+      "ref": "anatomy:bp3d:cardiac-echo-chest@r01:skin",
+      "path": "models/cardiac_echo_chest/exports/r01/skin.mesh",
+      "sha256": "3d5ce4dd891963e0d9617f22c15a403e4bb02202453b53ab5f896a91cb87e456",
+      "bytes": 1290068,
+      "triangles": 71081,
+      "nativeConsumer": "experiments/ultrasound-sweep/cardiac/torso/skin.raw",
+      "role": "contact-surface"
+    },
+    "bones": {
+      "ref": "anatomy:bp3d:cardiac-echo-chest@r01:bones",
+      "path": "models/cardiac_echo_chest/exports/r01/bones.mesh",
+      "sha256": "9783da139653fa7d1e8adefdc90c41aca4c05247706b1ecfe13e31693698c931",
+      "bytes": 900800,
+      "triangles": 50892,
+      "nativeConsumer": "experiments/ultrasound-sweep/cardiac/torso/bones.raw",
+      "role": "bone-obstacle"
+    },
+    "cartilage": {
+      "ref": "anatomy:bp3d:cardiac-echo-chest@r01:cartilage",
+      "path": "models/cardiac_echo_chest/exports/r01/cartilage.mesh",
+      "sha256": "25d9ee41ab3f8b18436f4ec6bffbdb0613f381aace6b66cd82d8cf1c91e23dae",
+      "bytes": 124820,
+      "triangles": 7014,
+      "nativeConsumer": "experiments/ultrasound-sweep/cardiac/torso/cartilage.raw",
+      "role": "cartilage-obstacle"
+    }
+  },
+  "frame": {
+    "convention": "packed-mesh-mm",
+    "units": "mm",
+    "axes": [
+      "right-handed",
+      "+X atlas left",
+      "+Y superior",
+      "+Z anterior"
+    ],
+    "evidence": "models/cardiac_echo_chest/README.md"
+  }
+}

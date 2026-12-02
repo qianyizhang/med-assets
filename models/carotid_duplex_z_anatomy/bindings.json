@@ -1,0 +1,38 @@
+{
+  "carotid-survey/data/scenes/left-cca.mesh": {
+    "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+    "asset": "anatomy:z-anatomy:duplex-arteries",
+    "revision": "r01",
+    "export": "left-cca"
+  },
+  "carotid-survey/data/scenes/left-subclavian.mesh": {
+    "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+    "asset": "anatomy:z-anatomy:duplex-arteries",
+    "revision": "r01",
+    "export": "left-subclavian"
+  },
+  "carotid-survey/data/scenes/left-vertebral.mesh": {
+    "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+    "asset": "anatomy:z-anatomy:duplex-arteries",
+    "revision": "r01",
+    "export": "left-vertebral"
+  },
+  "carotid-survey/data/scenes/right-cca.mesh": {
+    "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+    "asset": "anatomy:z-anatomy:duplex-arteries",
+    "revision": "r01",
+    "export": "right-cca"
+  },
+  "carotid-survey/data/scenes/right-subclavian.mesh": {
+    "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+    "asset": "anatomy:z-anatomy:duplex-arteries",
+    "revision": "r01",
+    "export": "right-subclavian"
+  },
+  "carotid-survey/data/scenes/right-vertebral.mesh": {
+    "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+    "asset": "anatomy:z-anatomy:duplex-arteries",
+    "revision": "r01",
+    "export": "right-vertebral"
+  }
+}

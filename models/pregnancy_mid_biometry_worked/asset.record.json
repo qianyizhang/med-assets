@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-mid-biometry-worked",
+  "title": "Twenty-week worked biometry and side-isolated limb landmarks",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_mid_biometry_worked",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+      "title": "Cavum",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cavum.mesh",
+      "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+      "bytes": 36032
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+      "title": "Falx",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/falx.mesh",
+      "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+      "bytes": 36032
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+      "title": "Thalami",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/thalami-r01/thalami.mesh",
+      "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+      "bytes": 36056
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@r04:stomach",
+      "title": "Stomach",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/stomach.mesh",
+      "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+      "bytes": 107168
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+      "title": "Umbilical vein",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-vein.mesh",
+      "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+      "bytes": 118400
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@r04:hands",
+      "title": "Hands",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/hands.mesh",
+      "sha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+      "bytes": 365840
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
+      "title": "Feet",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/feet-q12-r01/feet.mesh",
+      "sha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+      "bytes": 234272
+    },
+    {
+      "sourceId": "source:authored:gestational-mid-fields",
+      "title": "Gestational_anatomy",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    {
+      "sourceId": "source:authored:mid-worked-local-calibration",
+      "title": "Playable model",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+      "bytes": 12659
+    },
+    {
+      "sourceId": "source:authored:mid-worked-frames",
+      "title": "Playable chapters",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+      "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+      "bytes": 24502
+    },
+    {
+      "sourceId": "source:authored:mid-worked-volume",
+      "title": "Playable volume mid",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-mid.js",
+      "sha256": "c47a8b7f420118409d88869c4605547aaa893632ca70beb2fc4f6fe7d6cdc779",
+      "bytes": 254558
+    }
+  ],
+  "parts": [
+    {
+      "partId": "normal-head",
+      "label": "Normal head",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-femur",
+      "label": "Normal femur",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-cavum",
+      "label": "Normal cavum",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-falx",
+      "label": "Normal falx",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-thalami",
+      "label": "Normal thalami",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-abdomen",
+      "label": "Normal abdomen",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-stomach",
+      "label": "Normal stomach",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "normal-umbilical-vein",
+      "label": "Normal umbilical vein",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "abnormal-head",
+      "label": "Abnormal head",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "abnormal-femur",
+      "label": "Abnormal femur",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "abnormal-cavum",
+      "label": "Abnormal cavum",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "abnormal-falx",
+      "label": "Abnormal falx",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "abnormal-thalami",
+      "label": "Abnormal thalami",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-head",
+      "label": "Limited head",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-femur",
+      "label": "Limited femur",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-cavum",
+      "label": "Limited cavum",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-falx",
+      "label": "Limited falx",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-thalami",
+      "label": "Limited thalami",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-abdomen",
+      "label": "Limited abdomen",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-stomach",
+      "label": "Limited stomach",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "limited-umbilical-vein",
+      "label": "Limited umbilical vein",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "right-forearm",
+      "label": "Right forearm",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "left-forearm",
+      "label": "Left forearm",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "right-lower-leg",
+      "label": "Right lower leg",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "left-lower-leg",
+      "label": "Left lower leg",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "right-hand",
+      "label": "Right hand",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "left-hand",
+      "label": "Left hand",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "right-foot",
+      "label": "Right foot",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "left-foot",
+      "label": "Left foot",
+      "registration": "synthetic"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "sourceIds": [
+        "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+        "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+        "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+        "anatomy:authored:pregnancy-mid@r04:stomach",
+        "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+        "anatomy:authored:pregnancy-mid@r04:hands",
+        "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
+        "source:authored:gestational-mid-fields",
+        "source:authored:mid-worked-local-calibration",
+        "source:authored:mid-worked-frames",
+        "source:authored:mid-worked-volume"
+      ],
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_biometry_worked/README.md"
+      },
+      "partIds": [
+        "normal-head",
+        "normal-femur",
+        "normal-cavum",
+        "normal-falx",
+        "normal-thalami",
+        "normal-abdomen",
+        "normal-stomach",
+        "normal-umbilical-vein",
+        "abnormal-head",
+        "abnormal-femur",
+        "abnormal-cavum",
+        "abnormal-falx",
+        "abnormal-thalami",
+        "limited-head",
+        "limited-femur",
+        "limited-cavum",
+        "limited-falx",
+        "limited-thalami",
+        "limited-abdomen",
+        "limited-stomach",
+        "limited-umbilical-vein",
+        "right-forearm",
+        "left-forearm",
+        "right-lower-leg",
+        "left-lower-leg",
+        "right-hand",
+        "left-hand",
+        "right-foot",
+        "left-foot"
+      ],
+      "exports": [
+        {
+          "id": "normal-head",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-head.mesh",
+          "sha256": "e17a2a576fd88b404cd5ecc0f2e550f2693cc1d01e2e4e21fd405ffa16a9bb8b",
+          "bytes": 159008,
+          "format": "mesh",
+          "triangles": 8832,
+          "partIds": [
+            "normal-head"
+          ]
+        },
+        {
+          "id": "normal-femur",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-femur.mesh",
+          "sha256": "8a7b751beca3be2040324fe0613e42837e904e3d7458f9aa23bc3e32f451f526",
+          "bytes": 6944,
+          "format": "mesh",
+          "triangles": 384,
+          "partIds": [
+            "normal-femur"
+          ]
+        },
+        {
+          "id": "normal-cavum",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-cavum.mesh",
+          "sha256": "df6e00faf3dc4f0ed45c3e0ec99382f7ec134a1f80ccfe25e3960d648d84d7fa",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "normal-cavum"
+          ]
+        },
+        {
+          "id": "normal-falx",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-falx.mesh",
+          "sha256": "a821654aeb1eb5f6cdb6b7edadfbfc2047db9a02ebd8c9d07f7f3dc0d1326a29",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "normal-falx"
+          ]
+        },
+        {
+          "id": "normal-thalami",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-thalami.mesh",
+          "sha256": "282666a71bc5b3aba5ae125b34c2fbce0dcffdde322192f545476d96c0619598",
+          "bytes": 36056,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "normal-thalami"
+          ]
+        },
+        {
+          "id": "normal-abdomen",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-abdomen.mesh",
+          "sha256": "b4186d8a4988c30bd50d8ae5ed4d704a9b9ddc122abad598b297db6d63bb1bb8",
+          "bytes": 172832,
+          "format": "mesh",
+          "triangles": 9600,
+          "partIds": [
+            "normal-abdomen"
+          ]
+        },
+        {
+          "id": "normal-stomach",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-stomach.mesh",
+          "sha256": "5cdd9a3112548dde2a16702062a6b27513ca9f6416e5766ee44a379f5f91cf9f",
+          "bytes": 107168,
+          "format": "mesh",
+          "triangles": 5952,
+          "partIds": [
+            "normal-stomach"
+          ]
+        },
+        {
+          "id": "normal-umbilical-vein",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-umbilical-vein.mesh",
+          "sha256": "bb92290326d3eaf13bd831d3d1082d27a0feb198f2a49cd8b7443689a34eca63",
+          "bytes": 118400,
+          "format": "mesh",
+          "triangles": 6576,
+          "partIds": [
+            "normal-umbilical-vein"
+          ]
+        },
+        {
+          "id": "abnormal-head",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-head.mesh",
+          "sha256": "c3029cf2127199ef65224a6939f421f2346e2ac684a991b91b49534cbda10c92",
+          "bytes": 159008,
+          "format": "mesh",
+          "triangles": 8832,
+          "partIds": [
+            "abnormal-head"
+          ]
+        },
+        {
+          "id": "abnormal-femur",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-femur.mesh",
+          "sha256": "bd499fb53d05e070df4b2fff9822fbc27e64af6d4d9246ab3ac8b71760867de3",
+          "bytes": 6944,
+          "format": "mesh",
+          "triangles": 384,
+          "partIds": [
+            "abnormal-femur"
+          ]
+        },
+        {
+          "id": "abnormal-cavum",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-cavum.mesh",
+          "sha256": "23459d88906df4079c8ea28ed91c99d33f44bec0bce43dba7017bc1ee22f63d5",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "abnormal-cavum"
+          ]
+        },
+        {
+          "id": "abnormal-falx",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-falx.mesh",
+          "sha256": "ac719010222acafb3b06d34275cb4ee2e30d2f79a93c7e0af39b6a76c8000bd1",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "abnormal-falx"
+          ]
+        },
+        {
+          "id": "abnormal-thalami",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-thalami.mesh",
+          "sha256": "61dd7fad821f3a3bdb5dbb70646f0808c1602734230a5fdc9e25d3f9ee965cc3",
+          "bytes": 36056,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "abnormal-thalami"
+          ]
+        },
+        {
+          "id": "limited-head",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-head.mesh",
+          "sha256": "3d0a2cda42c542148b6b6343f076d856288291e2aafbb1685a884070ca51d806",
+          "bytes": 159008,
+          "format": "mesh",
+          "triangles": 8832,
+          "partIds": [
+            "limited-head"
+          ]
+        },
+        {
+          "id": "limited-femur",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-femur.mesh",
+          "sha256": "cd12e9975dcb722fec35e3e6e405a2301ade46fc3b734984270c371197669f32",
+          "bytes": 6944,
+          "format": "mesh",
+          "triangles": 384,
+          "partIds": [
+            "limited-femur"
+          ]
+        },
+        {
+          "id": "limited-cavum",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-cavum.mesh",
+          "sha256": "dc369dadeaa83d68132412202c89d84ebfd14909f687a6d917b2dae3193827fb",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "limited-cavum"
+          ]
+        },
+        {
+          "id": "limited-falx",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-falx.mesh",
+          "sha256": "c857844e10ff1945e9d54ab3064e6df6cc675e63cb755ac34881ddcfbcbc5963",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "limited-falx"
+          ]
+        },
+        {
+          "id": "limited-thalami",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-thalami.mesh",
+          "sha256": "a5a037e7b247a2536b1cf614796168ca8594ef380b7ee3ba6731a192e377d0aa",
+          "bytes": 36056,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "limited-thalami"
+          ]
+        },
+        {
+          "id": "limited-abdomen",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-abdomen.mesh",
+          "sha256": "7aa1fb73c00f98ddfebdbe6ca2b035638c1809cbf2bd43f8601ff27fe9f0555f",
+          "bytes": 172832,
+          "format": "mesh",
+          "triangles": 9600,
+          "partIds": [
+            "limited-abdomen"
+          ]
+        },
+        {
+          "id": "limited-stomach",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-stomach.mesh",
+          "sha256": "ec16c6a5ee1a70d6f2cee68dd1e6180a09577f0cfa156eece44bcf755e38858c",
+          "bytes": 107168,
+          "format": "mesh",
+          "triangles": 5952,
+          "partIds": [
+            "limited-stomach"
+          ]
+        },
+        {
+          "id": "limited-umbilical-vein",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-umbilical-vein.mesh",
+          "sha256": "e6e410b007b51a448a33d5ab507eb38eacba3e6c9545790481eb3083bcb4f375",
+          "bytes": 118400,
+          "format": "mesh",
+          "triangles": 6576,
+          "partIds": [
+            "limited-umbilical-vein"
+          ]
+        },
+        {
+          "id": "right-forearm",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-forearm.mesh",
+          "sha256": "8e41961af80aeded1c6c18a2d05497eb7a276da5e147923a90cae5bae656b1de",
+          "bytes": 62120,
+          "format": "mesh",
+          "triangles": 3448,
+          "partIds": [
+            "right-forearm"
+          ]
+        },
+        {
+          "id": "left-forearm",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-forearm.mesh",
+          "sha256": "e111234c26ba6bdfb7616b91dbf4a172c77a686e2205db84315f72fecba977bc",
+          "bytes": 74216,
+          "format": "mesh",
+          "triangles": 4120,
+          "partIds": [
+            "left-forearm"
+          ]
+        },
+        {
+          "id": "right-lower-leg",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-lower-leg.mesh",
+          "sha256": "3814c599921cc8d659c57908b0bd628994a609963c3ba762d312ac1980dca8d6",
+          "bytes": 98552,
+          "format": "mesh",
+          "triangles": 5472,
+          "partIds": [
+            "right-lower-leg"
+          ]
+        },
+        {
+          "id": "left-lower-leg",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-lower-leg.mesh",
+          "sha256": "3355234704c8d12b4408f4106ee028ab96edc24d7d60d184b577e3dcb5675757",
+          "bytes": 94520,
+          "format": "mesh",
+          "triangles": 5248,
+          "partIds": [
+            "left-lower-leg"
+          ]
+        },
+        {
+          "id": "right-hand",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-hand.mesh",
+          "sha256": "4c2772aa02a7ff040fa6839f31bb26b6588dd2ff7553d6addb461980d19db1cd",
+          "bytes": 180944,
+          "format": "mesh",
+          "triangles": 10040,
+          "partIds": [
+            "right-hand"
+          ]
+        },
+        {
+          "id": "left-hand",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-hand.mesh",
+          "sha256": "cb417bd21250c3bb3405c81cfa4cce90d797f528f63ae536e484b1e8def09141",
+          "bytes": 184904,
+          "format": "mesh",
+          "triangles": 10260,
+          "partIds": [
+            "left-hand"
+          ]
+        },
+        {
+          "id": "right-foot",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-foot.mesh",
+          "sha256": "4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990",
+          "bytes": 127088,
+          "format": "mesh",
+          "triangles": 7052,
+          "partIds": [
+            "right-foot"
+          ]
+        },
+        {
+          "id": "left-foot",
+          "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-foot.mesh",
+          "sha256": "abda6e9c455b63c55a49a9ad0d1f203b28e55dbefbd6127679cab053e5301bf6",
+          "bytes": 107156,
+          "format": "mesh",
+          "triangles": 5946,
+          "partIds": [
+            "left-foot"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-head.mesh",
+      "sha256": "e17a2a576fd88b404cd5ecc0f2e550f2693cc1d01e2e4e21fd405ffa16a9bb8b",
+      "bytes": 159008,
+      "triangles": 8832
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-femur.mesh",
+      "sha256": "8a7b751beca3be2040324fe0613e42837e904e3d7458f9aa23bc3e32f451f526",
+      "bytes": 6944,
+      "triangles": 384
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-cavum.mesh",
+      "sha256": "df6e00faf3dc4f0ed45c3e0ec99382f7ec134a1f80ccfe25e3960d648d84d7fa",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-falx.mesh",
+      "sha256": "a821654aeb1eb5f6cdb6b7edadfbfc2047db9a02ebd8c9d07f7f3dc0d1326a29",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-thalami.mesh",
+      "sha256": "282666a71bc5b3aba5ae125b34c2fbce0dcffdde322192f545476d96c0619598",
+      "bytes": 36056,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-abdomen.mesh",
+      "sha256": "b4186d8a4988c30bd50d8ae5ed4d704a9b9ddc122abad598b297db6d63bb1bb8",
+      "bytes": 172832,
+      "triangles": 9600
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-stomach.mesh",
+      "sha256": "5cdd9a3112548dde2a16702062a6b27513ca9f6416e5766ee44a379f5f91cf9f",
+      "bytes": 107168,
+      "triangles": 5952
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/normal-umbilical-vein.mesh",
+      "sha256": "bb92290326d3eaf13bd831d3d1082d27a0feb198f2a49cd8b7443689a34eca63",
+      "bytes": 118400,
+      "triangles": 6576
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-head.mesh",
+      "sha256": "c3029cf2127199ef65224a6939f421f2346e2ac684a991b91b49534cbda10c92",
+      "bytes": 159008,
+      "triangles": 8832
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-femur.mesh",
+      "sha256": "bd499fb53d05e070df4b2fff9822fbc27e64af6d4d9246ab3ac8b71760867de3",
+      "bytes": 6944,
+      "triangles": 384
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-cavum.mesh",
+      "sha256": "23459d88906df4079c8ea28ed91c99d33f44bec0bce43dba7017bc1ee22f63d5",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-falx.mesh",
+      "sha256": "ac719010222acafb3b06d34275cb4ee2e30d2f79a93c7e0af39b6a76c8000bd1",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/abnormal-thalami.mesh",
+      "sha256": "61dd7fad821f3a3bdb5dbb70646f0808c1602734230a5fdc9e25d3f9ee965cc3",
+      "bytes": 36056,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-head.mesh",
+      "sha256": "3d0a2cda42c542148b6b6343f076d856288291e2aafbb1685a884070ca51d806",
+      "bytes": 159008,
+      "triangles": 8832
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-femur.mesh",
+      "sha256": "cd12e9975dcb722fec35e3e6e405a2301ade46fc3b734984270c371197669f32",
+      "bytes": 6944,
+      "triangles": 384
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-cavum.mesh",
+      "sha256": "dc369dadeaa83d68132412202c89d84ebfd14909f687a6d917b2dae3193827fb",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-falx.mesh",
+      "sha256": "c857844e10ff1945e9d54ab3064e6df6cc675e63cb755ac34881ddcfbcbc5963",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-thalami.mesh",
+      "sha256": "a5a037e7b247a2536b1cf614796168ca8594ef380b7ee3ba6731a192e377d0aa",
+      "bytes": 36056,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-abdomen.mesh",
+      "sha256": "7aa1fb73c00f98ddfebdbe6ca2b035638c1809cbf2bd43f8601ff27fe9f0555f",
+      "bytes": 172832,
+      "triangles": 9600
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-stomach.mesh",
+      "sha256": "ec16c6a5ee1a70d6f2cee68dd1e6180a09577f0cfa156eece44bcf755e38858c",
+      "bytes": 107168,
+      "triangles": 5952
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/limited-umbilical-vein.mesh",
+      "sha256": "e6e410b007b51a448a33d5ab507eb38eacba3e6c9545790481eb3083bcb4f375",
+      "bytes": 118400,
+      "triangles": 6576
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-forearm.mesh",
+      "sha256": "8e41961af80aeded1c6c18a2d05497eb7a276da5e147923a90cae5bae656b1de",
+      "bytes": 62120,
+      "triangles": 3448
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-forearm.mesh",
+      "sha256": "e111234c26ba6bdfb7616b91dbf4a172c77a686e2205db84315f72fecba977bc",
+      "bytes": 74216,
+      "triangles": 4120
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-lower-leg.mesh",
+      "sha256": "3814c599921cc8d659c57908b0bd628994a609963c3ba762d312ac1980dca8d6",
+      "bytes": 98552,
+      "triangles": 5472
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-lower-leg.mesh",
+      "sha256": "3355234704c8d12b4408f4106ee028ab96edc24d7d60d184b577e3dcb5675757",
+      "bytes": 94520,
+      "triangles": 5248
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-hand.mesh",
+      "sha256": "4c2772aa02a7ff040fa6839f31bb26b6588dd2ff7553d6addb461980d19db1cd",
+      "bytes": 180944,
+      "triangles": 10040
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-hand.mesh",
+      "sha256": "cb417bd21250c3bb3405c81cfa4cce90d797f528f63ae536e484b1e8def09141",
+      "bytes": 184904,
+      "triangles": 10260
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/right-foot.mesh",
+      "sha256": "4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990",
+      "bytes": 127088,
+      "triangles": 7052
+    },
+    {
+      "path": "models/pregnancy_mid_biometry_worked/exports/r01/left-foot.mesh",
+      "sha256": "abda6e9c455b63c55a49a9ad0d1f203b28e55dbefbd6127679cab053e5301bf6",
+      "bytes": 107156,
+      "triangles": 5946
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "The local biometry surfaces model the saved sections. Clinical measurement and coverage remain outside the static asset qualification.",
+    "The axial abdominal contour in the abnormal visit is interrupted by the authored omphalocele and has no fitted circumference surface."
+  ]
+}

@@ -32,11 +32,13 @@ The server binds to loopback on port 8874. The build stages a candidate, runs th
 
 ## Worked coverage
 
-The normal Workbench build from the canonical Wave 5B seal opens the registered frame and the retained ordinary frame from Coverage. The [closeout ledger](../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) records their use and hold scopes.
+Coverage opens each canonical Worked visit at its registered frame and labels held chapters as ordinary playback at their saved frames. The standalone scope rows link to any duplex and cardiac indexes included in the canonical release. The [Wave 5B closeout ledger](../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) records the inherited use and hold scopes.
 
 ### Opt-in Worked coverage
 
 From a historical batch checkout, build with `--worked-overlay "$OVERLAY/overlay-receipt.json"` to show its separate candidate and verification in Coverage. Serve the assembled overlay with `python3.12 -m http.server 8875 --bind 127.0.0.1 --directory "$OVERLAY"` to open its saved playback and evidence. The ordinary case links use that checkout's sealed Gallery player.
+
+For a verified additive Wave 5 overlay, pass its `overlay-receipt.json` to the same build option and serve its root on loopback port 8877. The named overlay routes keep the canonical Worked routes available on their original URLs.
 
 The matching Wave 5A checkout can rebuild its verified release. The previous built player stays available to its pinned subframes while Workbench retains that build.
 

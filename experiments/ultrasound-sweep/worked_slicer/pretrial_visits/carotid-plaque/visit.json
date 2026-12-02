@@ -1,0 +1,195 @@
+{
+  "version": 2,
+  "baselineManifest": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "owner": "vascular",
+  "familyTitle": "Carotid Doppler pretrial",
+  "standaloneSweep": "carotid-right",
+  "record": {
+    "id": "carotid-plaque",
+    "family": "carotid",
+    "title": "Right ICA Doppler pretrial",
+    "indication": "Technical pretrial of an authored directional Doppler teaching station.",
+    "kind": "abnormal",
+    "summary": "Place the modeled PW gate within the registered lumen and use Overlay to view signed color.",
+    "views": [
+      {
+        "title": "Right proximal ICA · color and spectral gates",
+        "image": "carotid-plaque-right-color.svg",
+        "caption": "Original schematic comparison. The replay shows the pilot registered gate and simulated trace.",
+        "measurement": ""
+      }
+    ],
+    "impression": "One scoped modeled waveform. A clinical stenosis grade, a bilateral interpretation and an ICA/CCA ratio are outside this pilot.",
+    "limitations": "The saved plane and direction share the governed s1127 voxel frame. The probe surface and waveform are illustrative. The authored lumen has no acquired velocity or patient-specific diagnostic claim.",
+    "sources": [
+      {
+        "title": "IAC vascular testing standards, extracranial cerebrovascular documentation",
+        "url": "https://intersocietal.org/wp-content/uploads/2026/08/IACVascularTestingStandardsAug2026.pdf#page=24"
+      },
+      {
+        "title": "IAC modified SRU criteria for ICA stenosis",
+        "url": "https://intersocietal.org/wp-content/uploads/2023/11/IAC-Updated-Recommendations-for-Carotid-Stenosis-Interpretation-Criteria_11.1.23.pdf"
+      },
+      {
+        "title": "Li et al., Figure 1A–B: acquired right proximal ICA plaque and Doppler. Separate patient.",
+        "url": "https://cdn.amegroups.cn/journals/amepc/files/journals/2/articles/61527/public/61527-PB6-2943-R2.pdf#page=3"
+      }
+    ],
+    "workedSlicer": {
+      "mediaRoot": "wave5c-doppler-right/",
+      "runtimeSource": "wave5c-carotid-doppler",
+      "coordinates": {
+        "voxelMm": 1.5,
+        "rasMmFromVoxel": [
+          [1.5, 0.0, 0.0, -191.59765625],
+          [0.0, 1.5, 0.0, -35.09765625],
+          [0.0, 0.0, 1.5, -311.0],
+          [0.0, 0.0, 0.0, 1.0]
+        ]
+      },
+      "material": {
+        "mode": "authored-background"
+      },
+      "parts": [
+        {
+          "id": "carotid-bifurcation",
+          "label": "Exterior vessel wall",
+          "color": "#b97a57",
+          "file": "carotid-bifurcation.mesh",
+          "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+          "bytes": 86432,
+          "ref": {
+            "record": "models/carotid_bifurcation_s1127/asset.record.json",
+            "asset": "anatomy:authored:s1127-carotid-plaque",
+            "revision": "r01",
+            "export": "carotid-bifurcation"
+          },
+          "tissue": "wall",
+          "displayOnly": false,
+          "opacity": 0.3
+        },
+        {
+          "id": "vessel-lumen",
+          "label": "Residual vessel lumen",
+          "color": "#5692ca",
+          "file": "vessel-lumen.mesh",
+          "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+          "bytes": 78332,
+          "ref": {
+            "record": "models/carotid_bifurcation_s1127/asset.record.json",
+            "asset": "anatomy:authored:s1127-carotid-plaque",
+            "revision": "r01",
+            "export": "vessel-lumen"
+          },
+          "tissue": "lumen",
+          "displayOnly": false,
+          "opacity": 0.75
+        },
+        {
+          "id": "carotid-plaque",
+          "label": "Eccentric plaque",
+          "color": "#ddba74",
+          "file": "carotid-plaque.mesh",
+          "sha256": "f56fd39411addd5257785537d56decdc93b29618579628fc0196bb0a0b6e271a",
+          "bytes": 34232,
+          "ref": {
+            "record": "models/carotid_bifurcation_s1127/asset.record.json",
+            "asset": "anatomy:authored:s1127-carotid-plaque",
+            "revision": "r01",
+            "export": "carotid-plaque"
+          },
+          "tissue": "wall",
+          "displayOnly": false,
+          "opacity": 0.88
+        }
+      ],
+      "chapters": [
+        {
+          "id": "right-jet",
+          "title": "Proximal right ICA · plaque-window gate",
+          "viewImage": "carotid-plaque-right-color.svg",
+          "observation": "Doppler color is signed with respect to the probe. The gate, spectrum and values describe the modeled acquisition.",
+          "measurement": "Modeled PW sample",
+          "acquisition": "runtime-slicer",
+          "frames": 25,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "pose": {
+            "contact": [149.36077382601695, 125.09361075181661, 410.35246468163274],
+            "width": [0.24381711243983023, -0.8294153689776173, 0.5026165152332606],
+            "beam": [-0.3620013167303936, -0.5586323886991543, -0.7462472117078482],
+            "fieldWidthMm": 22,
+            "fieldDepthMm": 38
+          },
+          "marks": [],
+          "exceptions": [],
+          "requiredParts": ["carotid-bifurcation", "vessel-lumen", "carotid-plaque"],
+          "doppler": {
+            "lumen": "vessel-lumen",
+            "plaque": "carotid-plaque",
+            "gateVoxel": [144.77542381409864, 118.01760049496066, 400.9],
+            "centerlineVoxel": [
+              [144.52770024741025, 118.27089379735163, 400.4],
+              [145.01279595169024, 117.77514454880848, 401.4]
+            ],
+            "lengthMm": 1.2,
+            "frequencyMHz": 5,
+            "prfHz": 18000,
+            "colorHalfSizeMm": [7, 6],
+            "station": {
+              "waveform": [
+                [0, 67],
+                [0.175, 207],
+                [0.27, 128.34],
+                [0.62, 78.66],
+                [1, 67]
+              ],
+              "side": "right",
+              "segment": "ica-prox",
+              "physiologicalDirection": "cranial"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "media": {},
+  "evidence": {
+    "dopplerGeometry": {
+      "path": "doppler-geometry.json",
+      "sha256": "758bcebd6cc9a88cf7ebe302906b19c5d2689cef867ec2b1969fdb3c5d2a1dc3",
+      "bytes": 2474
+    }
+  },
+  "modules": {
+    "wave5c-duplex.js": {
+      "source": "experiments/ultrasound-sweep/carotid-survey/duplex.js",
+      "sha256": "7259ef2f5a88d5e67030d1871e4f637f742c6eaa19f0fcf541df4bd7d2e82676",
+      "bytes": 8870
+    },
+    "wave5c-doppler.js": {
+      "source": "experiments/ultrasound-sweep/worked_slicer/pretrial_visits/carotid-normal/wave5c-doppler.js",
+      "sha256": "b8c476185eb81d3bc33090506a633a6ff1e93359a3ee82ffe2a5dc49f27e12bb",
+      "bytes": 9542
+    }
+  },
+  "approvedExceptions": {},
+  "proposedExceptions": {
+    "authored-pw-envelope": {
+      "category": "signal-measurement",
+      "chapters": ["right-jet"],
+      "part": "Illustrative directional color and PW signal",
+      "evidence": "dopplerGeometry"
+    },
+    "authored-pulsatility": {
+      "category": "procedural-motion",
+      "chapters": ["right-jet"],
+      "part": "Illustrative arterial pulsatility",
+      "evidence": "dopplerGeometry"
+    }
+  },
+  "verification": {
+    "dopplerGeometry": "dopplerGeometry"
+  }
+}

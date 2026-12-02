@@ -1,0 +1,281 @@
+{
+  "version": 2,
+  "owner": "vascular",
+  "familyTitle": "Abdominal aortic aneurysm",
+  "standaloneSweep": "aortic-screening",
+  "baselineManifest": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "record": {
+    "id": "aaa-indeterminate",
+    "family": "aaa",
+    "title": "AAA screening · indeterminate",
+    "indication": "One-time AAA screening in an asymptomatic 68-year-old man with a smoking history",
+    "kind": "limited",
+    "summary": "Two separately registered approaches obscure the same distal aortic target behind a native gas barrier.",
+    "views": [
+      {
+        "title": "Anterior window · distal aorta obscured",
+        "image": "aaa-indeterminate-anterior.svg",
+        "caption": "Bowel gas interrupts the distal window. The defining landmarks for a wall-to-wall measurement cannot be resolved."
+      },
+      {
+        "title": "Repeat from a left lateral window",
+        "image": "aaa-indeterminate-retry.svg",
+        "caption": "The repeat uses a lateral approach after repositioning. The infrarenal end and split remain obscured, so no maximum for the complete aorta is saved."
+      }
+    ],
+    "impression": "Indeterminate modeled screen. Both distal attempts remain obscured, so the distal wall-to-wall diameter and complete maximum are withheld. The ordinary tour preserves the separate visible proximal and mid stations.",
+    "limitations": "The original distal poses did not reproduce their modeled shadows against the native gas mask. This pilot re-registers the anterior and lateral windows against the same distal target.",
+    "sources": [
+      {
+        "title": "AIUM adult abdominal aorta practice parameter, 2025 revision",
+        "url": "https://doi.org/10.1002/jum.70167"
+      }
+    ],
+    "workedSlicer": {
+      "coordinates": {
+        "rasMmFromVoxel": [
+          [1.5, 0.0, 0.0, -215.611328125],
+          [0.0, 1.5, 0.0, -37.111328125],
+          [0.0, 0.0, 1.5, 41.20000076293945],
+          [0.0, 0.0, 0.0, 1.0]
+        ],
+        "shape": [265, 265, 401],
+        "voxelMm": 1.5
+      },
+      "runtimeSource": "s1233-registered-aaa",
+      "mediaRoot": "wave5c-aaa-indeterminate/",
+      "material": {
+        "bytes": 28160225,
+        "file": "s1233-material.raw",
+        "offsetHu": -1024,
+        "origin": [0, 0, 0],
+        "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6",
+        "shape": [265, 265, 401],
+        "stepHu": 8
+      },
+      "parts": [
+        {
+          "id": "aorta",
+          "label": "Distal aortic boundary",
+          "ref": {
+            "asset": "anatomy:s1233:aorta",
+            "record": "models/aorta/asset.record.json",
+            "revision": "ultrasound-r01",
+            "export": "aorta-screening"
+          },
+          "file": "aorta.mesh",
+          "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+          "bytes": 89852,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#c96351",
+          "opacity": 0.75
+        },
+        {
+          "id": "ivc",
+          "label": "Inferior vena cava",
+          "ref": {
+            "asset": "anatomy:s1233:ivc",
+            "record": "models/ivc_s1233/asset.record.json",
+            "revision": "screening-r01",
+            "export": "screening"
+          },
+          "file": "ivc.mesh",
+          "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+          "bytes": 108032,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#789dc4",
+          "opacity": 0.75
+        },
+        {
+          "id": "vertebrae",
+          "label": "Thoracolumbar vertebrae",
+          "ref": {
+            "asset": "anatomy:s1233:screening-vertebrae",
+            "record": "models/thoracolumbar_vertebrae_s1233/asset.record.json",
+            "revision": "r01",
+            "export": "vertebrae"
+          },
+          "file": "vertebrae.mesh",
+          "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+          "bytes": 1666616,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#c5b58d",
+          "opacity": 0.75
+        },
+        {
+          "id": "torso",
+          "label": "Fitted screening torso",
+          "ref": {
+            "asset": "anatomy:bp3d:skin",
+            "record": "models/skin/asset.record.json",
+            "revision": "s1233-aortic-screening-fit-r01",
+            "export": "torso"
+          },
+          "file": "torso.mesh",
+          "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+          "bytes": 2636024,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#d7aa8e",
+          "opacity": 0.34
+        }
+      ],
+      "chapters": [
+        {
+          "id": "anterior-distal-attempt",
+          "title": "Anterior distal attempt",
+          "observation": "Bowel gas interrupts the distal aortic window. No distal AP measurement is available.",
+          "viewImage": "aaa-indeterminate-anterior.svg",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "parts": ["aorta", "ivc", "vertebrae", "torso"],
+          "requiredParts": ["aorta"],
+          "marks": [],
+          "exceptions": [],
+          "stepMm": 0,
+          "pose": {
+            "contact": [136.6438456771477, 221.8365697616469, 160.0],
+            "width": [-0.9975640502598242, 0.0697564737441253, 0.0],
+            "beam": [-0.0697564737441253, -0.9975640502598242, -0.0],
+            "fieldWidthMm": 172,
+            "fieldDepthMm": 218
+          },
+          "poseTimeline": {
+            "fields": ["contact"],
+            "rows": [
+              [[136.64196049466057, 221.80961039606555, 159.7]],
+              [[136.6420951505525, 221.81153606503563, 159.72142857142856]],
+              [[136.64222980644445, 221.81346173400573, 159.74285714285713]],
+              [[136.6423644623364, 221.81538740297583, 159.7642857142857]],
+              [[136.64249911822833, 221.81731307194593, 159.78571428571428]],
+              [[136.64263377412027, 221.81923874091603, 159.80714285714285]],
+              [[136.6427684300122, 221.82116440988614, 159.82857142857142]],
+              [[136.64290308590412, 221.8230900788562, 159.85]],
+              [[136.64303774179606, 221.8250157478263, 159.87142857142857]],
+              [[136.643172397688, 221.82694141679642, 159.89285714285714]],
+              [[136.64330705357995, 221.8288670857665, 159.9142857142857]],
+              [[136.6434417094719, 221.8307927547366, 159.93571428571428]],
+              [[136.64357636536383, 221.8327184237067, 159.95714285714286]],
+              [[136.64371102125577, 221.8346440926768, 159.97857142857143]],
+              [[136.6438456771477, 221.8365697616469, 160.0]],
+              [[136.63328467952192, 221.83629729520024, 160.02142857142857]],
+              [[136.63341933541386, 221.8382229641703, 160.04285714285714]],
+              [[136.6335539913058, 221.84014863314042, 160.06428571428572]],
+              [[136.63368864719774, 221.84207430211052, 160.0857142857143]],
+              [[136.63384589931246, 221.84432311212146, 160.10714285714286]],
+              [[136.63415525352195, 221.84874708342636, 160.12857142857143]],
+              [[136.63446460773142, 221.85317105473123, 160.15]],
+              [[136.6347739619409, 221.8575950260361, 160.17142857142858]],
+              [[136.63508331615037, 221.862018997341, 160.19285714285715]],
+              [[136.63539267035986, 221.86644296864586, 160.21428571428572]],
+              [[136.63570202456935, 221.87086693995076, 160.2357142857143]],
+              [[136.63601137877882, 221.87529091125563, 160.25714285714287]],
+              [[136.6352423920701, 221.87959082501348, 160.27857142857144]],
+              [[136.62960339188788, 221.88333046890182, 160.3]]
+            ]
+          },
+          "shadow": {
+            "file": "s1233-bowel-gas.raw",
+            "origin": [34, 71, 34],
+            "shape": [204, 135, 219]
+          },
+          "measurement": "Distal AP diameter withheld"
+        },
+        {
+          "id": "lateral-distal-repeat",
+          "title": "Repeat from the left lateral window",
+          "observation": "Bowel gas interrupts the distal aortic window. No distal AP measurement is available.",
+          "viewImage": "aaa-indeterminate-retry.svg",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "parts": ["aorta", "ivc", "vertebrae", "torso"],
+          "requiredParts": ["aorta"],
+          "marks": [],
+          "exceptions": [],
+          "stepMm": 0,
+          "pose": {
+            "contact": [73.161216199265, 212.29290685213908, 228.0387266243066],
+            "width": [-0.7880107536067219, -0.6156614753256583, 0.0],
+            "beam": [0.49808059632040996, -0.6375140914180475, -0.5877852522924731],
+            "fieldWidthMm": 172,
+            "fieldDepthMm": 218
+          },
+          "poseTimeline": {
+            "fields": ["contact"],
+            "rows": [
+              [[73.18462928103219, 212.26293947404736, 227.7110968305039]],
+              [[73.18295691804882, 212.2650800010539, 227.73449895863266]],
+              [[73.18128455506545, 212.26722052806042, 227.75790108676142]],
+              [[73.17961219208209, 212.26936105506698, 227.78130321489016]],
+              [[73.1779398290987, 212.27150158207357, 227.80470534301895]],
+              [[73.17626746611533, 212.2736421090801, 227.82810747114775]],
+              [[73.17459510313196, 212.27578263608666, 227.85150959927648]],
+              [[73.17292274014859, 212.27792316309322, 227.87491172740528]],
+              [[73.17125037716522, 212.28006369009978, 227.898313855534]],
+              [[73.16957801418185, 212.2822042171063, 227.9217159836628]],
+              [[73.16790565119848, 212.28434474411287, 227.94511811179154]],
+              [[73.16623328821511, 212.28648527111943, 227.96852023992034]],
+              [[73.16456092523175, 212.28862579812596, 227.99192236804907]],
+              [[73.16288856224837, 212.29076632513255, 228.01532449617787]],
+              [[73.161216199265, 212.29290685213908, 228.0387266243066]],
+              [[73.23192991382878, 212.3531542608394, 227.97670589282626]],
+              [[73.23025755084541, 212.35529478784593, 228.000108020955]],
+              [[73.22858518786204, 212.35743531485252, 228.0235101490838]],
+              [[73.22691282487867, 212.35957584185905, 228.04691227721253]],
+              [[73.22524046189531, 212.3617163688656, 228.07031440534132]],
+              [[73.22356809891194, 212.36385689587217, 228.09371653347006]],
+              [[73.22189573592856, 212.3659974228787, 228.11711866159885]],
+              [[73.22022337294521, 212.36813794988524, 228.1405207897276]],
+              [[73.21855100996183, 212.37027847689183, 228.16392291785638]],
+              [[73.21687864697844, 212.37241900389836, 228.18732504598515]],
+              [[73.21520628399509, 212.37455953090495, 228.2107271741139]],
+              [[73.21353392101173, 212.37670005791148, 228.23412930224265]],
+              [[73.21920640041104, 212.3847365514057, 228.2488637768534]],
+              [[73.2580497265811, 212.41940046462338, 228.22445331250861]]
+            ]
+          },
+          "shadow": {
+            "file": "s1233-bowel-gas.raw",
+            "origin": [34, 71, 34],
+            "shape": [204, 135, 219]
+          },
+          "measurement": "Distal AP diameter withheld"
+        }
+      ]
+    }
+  },
+  "approvedExceptions": {},
+  "media": {
+    "s1233-material.raw": {
+      "path": "aaa/s1233-material.raw",
+      "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6",
+      "bytes": 28160225
+    },
+    "s1233-bowel-gas.raw": {
+      "path": "aaa/s1233-bowel-gas.raw",
+      "sha256": "93b1d7a1501352fb55141f15c1e4889f2980f65c54e1c22f25c215b829ca68fb",
+      "bytes": 6031260
+    }
+  },
+  "evidence": {
+    "native-acquisition": {
+      "path": "aaa/indeterminate-reference.json",
+      "sha256": "d21354de7c4bb5788078c66ccc24b9bd8e970bd997f78f88ab62e01c27ec4f03",
+      "bytes": 97855
+    }
+  },
+  "proposedExceptions": [
+    {
+      "chapters": ["anterior-distal-attempt", "lateral-distal-repeat"],
+      "category": "acoustic-phenomenon",
+      "evidence": "native-acquisition",
+      "scope": "The two separately registered gas-limited distal attempts."
+    }
+  ]
+}

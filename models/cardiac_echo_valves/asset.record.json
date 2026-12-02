@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:cardiac-echo-valves",
+  "title": "Registered echo-frame valve hinges and moving leaflets",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/cardiac_echo_valves",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:authored:echo-valve-heart-geometry",
+      "title": "Heart geometry",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-geometry.js",
+      "bytes": 13571,
+      "sha256": "fa2c0be77e3d6eff9b651de1dd5875cad6f806a7df0f4442137d11fdec03c89e"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-heart-vessels",
+      "title": "Heart vessels",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-vessels.js",
+      "bytes": 6083,
+      "sha256": "d7a4b22c64feec8c04077e511d8b4885721e3eb2c8f8a12aaa5277fd8961f450"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-heart-poses",
+      "title": "Heart poses",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-poses.js",
+      "bytes": 5380,
+      "sha256": "f9145662ea2111d66ced865e526a40d1b70bf9d4f83e608166946e1aaad64ebd"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-heart-slice",
+      "title": "Heart slice",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-slice.js",
+      "bytes": 4323,
+      "sha256": "60288db3458e852c39d0b10c88a38a4e51ce3f1af0c8489538faeeaa89aabe19"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-worked-sample",
+      "title": "Worked sample",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/echo/playable.js",
+      "bytes": 16230,
+      "sha256": "c6d09ef1e7c2b26bd2b4ab3aa486b31b78574510ff357617e4b115e810408bee"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-worked-signals",
+      "title": "Worked signals",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/echo/playable-signals.js",
+      "bytes": 421,
+      "sha256": "0b1b802b1741c480998773cdd5425f580e97cac694505b2851bfbeb61f52eb3d"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-measure-protocol",
+      "title": "Measure protocol",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cardiac/measure/protocol.js",
+      "bytes": 9181,
+      "sha256": "f2afd26979a01dbf18ea619070ecb05a633b4914f5f24563e7f7ef4d6bb1a9d9"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-measure-calculations",
+      "title": "Measure calculations",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cardiac/measure/calculations.js",
+      "bytes": 6660,
+      "sha256": "6d97650734a283399beebf5d2ae5f37470c71a6d73779b214071775ff20ef61f"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-valve-phase-evaluator",
+      "title": "Valve phase evaluator",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/cardiac_echo_valves/valve-geometry.mjs",
+      "bytes": 9312,
+      "sha256": "abf494cfc7b7c2df5618d1bf65415c91216cb41fac43faa8797094ce5339cfdd"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-flow-corridor-evaluator",
+      "title": "Flow corridor evaluator",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/cardiac_echo_valves/flow-corridor.mjs",
+      "bytes": 2355,
+      "sha256": "4fbd0767a692f805b2ad359a1cda1b6fb50e3c3c5c2614dd0f0714631f94ccfe"
+    },
+    {
+      "sourceId": "source:authored:echo-valve-as-clock",
+      "title": "AS fitted shared clock",
+      "sourceType": "authored echo-frame model recipe",
+      "subject": "illustrative echo heart",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/cardiac_echo_valves/as-clock.mjs",
+      "bytes": 633,
+      "sha256": "b0f98d3acf2ec45b3afa739c410a16ec4b6ff99f0d0b91793043d0d0bcd9c8cd"
+    }
+  ],
+  "parts": [
+    {
+      "partId": "mitral-hinge",
+      "label": "Mitral hinge",
+      "registration": "native"
+    },
+    {
+      "partId": "mitral-sheet-a",
+      "label": "Mitral sheet A",
+      "registration": "native"
+    },
+    {
+      "partId": "mitral-sheet-b",
+      "label": "Mitral sheet B",
+      "registration": "native"
+    },
+    {
+      "partId": "tricuspid-hinge",
+      "label": "Tricuspid hinge",
+      "registration": "native"
+    },
+    {
+      "partId": "tricuspid-sheet-a",
+      "label": "Tricuspid sheet A",
+      "registration": "native"
+    },
+    {
+      "partId": "tricuspid-sheet-b",
+      "label": "Tricuspid sheet B",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-hinge",
+      "label": "Aortic hinge",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-cusp-a",
+      "label": "Aortic cusp A",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-cusp-b",
+      "label": "Aortic cusp B",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-cusp-c",
+      "label": "Aortic cusp C",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-hinge",
+      "label": "Pulmonary hinge",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-cusp-a",
+      "label": "Pulmonary cusp A",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-cusp-b",
+      "label": "Pulmonary cusp B",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-cusp-c",
+      "label": "Pulmonary cusp C",
+      "registration": "native"
+    },
+    {
+      "partId": "as-aortic-cusp-a",
+      "label": "Restricted aortic cusp A",
+      "registration": "native"
+    },
+    {
+      "partId": "as-calcific-a",
+      "label": "Calcific deposit A",
+      "registration": "native"
+    },
+    {
+      "partId": "as-aortic-cusp-b",
+      "label": "Restricted aortic cusp B",
+      "registration": "native"
+    },
+    {
+      "partId": "as-calcific-b",
+      "label": "Calcific deposit B",
+      "registration": "native"
+    },
+    {
+      "partId": "as-aortic-cusp-c",
+      "label": "Restricted aortic cusp C",
+      "registration": "native"
+    },
+    {
+      "partId": "as-calcific-c",
+      "label": "Calcific deposit C",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.mjs",
+      "recipeEvidence": {
+        "path": "models/cardiac_echo_valves/rebuild.mjs",
+        "sha256": "144f182c9df181f225b35b41cf7a60f8c7c667d6e6034cdaccbc855a60573e66",
+        "bytes": 7005
+      },
+      "sourceIds": [
+        "source:authored:echo-valve-heart-geometry",
+        "source:authored:echo-valve-heart-vessels",
+        "source:authored:echo-valve-heart-poses",
+        "source:authored:echo-valve-heart-slice",
+        "source:authored:echo-valve-worked-sample",
+        "source:authored:echo-valve-worked-signals",
+        "source:authored:echo-valve-measure-protocol",
+        "source:authored:echo-valve-measure-calculations",
+        "source:authored:echo-valve-valve-phase-evaluator",
+        "source:authored:echo-valve-flow-corridor-evaluator",
+        "source:authored:echo-valve-as-clock"
+      ],
+      "partIds": [
+        "mitral-hinge",
+        "mitral-sheet-a",
+        "mitral-sheet-b",
+        "tricuspid-hinge",
+        "tricuspid-sheet-a",
+        "tricuspid-sheet-b",
+        "aortic-hinge",
+        "aortic-cusp-a",
+        "aortic-cusp-b",
+        "aortic-cusp-c",
+        "pulmonary-hinge",
+        "pulmonary-cusp-a",
+        "pulmonary-cusp-b",
+        "pulmonary-cusp-c",
+        "as-aortic-cusp-a",
+        "as-calcific-a",
+        "as-aortic-cusp-b",
+        "as-calcific-b",
+        "as-aortic-cusp-c",
+        "as-calcific-c"
+      ],
+      "frame": {
+        "convention": "packed-mesh-mm",
+        "units": "mm",
+        "axes": [
+          "left-handed",
+          "+X patient left",
+          "+Y apex to base",
+          "+Z posterior"
+        ],
+        "evidence": "models/cardiac_echo_valves/README.md"
+      },
+      "exports": [
+        {
+          "id": "mitral-hinge",
+          "path": "models/cardiac_echo_valves/exports/r01/mitral-hinge.mesh",
+          "format": "mesh",
+          "partIds": [
+            "mitral-hinge"
+          ],
+          "sha256": "1807ba001129091dda076b1b0f82430e29cefd0d41b432e4567a697c03ecbb32",
+          "bytes": 15848,
+          "triangles": 880
+        },
+        {
+          "id": "mitral-sheet-a",
+          "path": "models/cardiac_echo_valves/exports/r01/mitral-sheet-a.mesh",
+          "format": "mesh",
+          "partIds": [
+            "mitral-sheet-a"
+          ],
+          "sha256": "363c66b1845141634a26f36714240ced430edca3637bb2499b88e6cf8953772d",
+          "bytes": 10544,
+          "triangles": 584
+        },
+        {
+          "id": "mitral-sheet-b",
+          "path": "models/cardiac_echo_valves/exports/r01/mitral-sheet-b.mesh",
+          "format": "mesh",
+          "partIds": [
+            "mitral-sheet-b"
+          ],
+          "sha256": "c85f91a9413a39d19f7f1e19177bd223e6e28297e9208835b77b69fd776ef1aa",
+          "bytes": 10544,
+          "triangles": 584
+        },
+        {
+          "id": "tricuspid-hinge",
+          "path": "models/cardiac_echo_valves/exports/r01/tricuspid-hinge.mesh",
+          "format": "mesh",
+          "partIds": [
+            "tricuspid-hinge"
+          ],
+          "sha256": "fb89fae7a2bb311b2570aa76b82a4ecbc5fc926a8f4450dcbc20964bed01cf75",
+          "bytes": 15848,
+          "triangles": 880
+        },
+        {
+          "id": "tricuspid-sheet-a",
+          "path": "models/cardiac_echo_valves/exports/r01/tricuspid-sheet-a.mesh",
+          "format": "mesh",
+          "partIds": [
+            "tricuspid-sheet-a"
+          ],
+          "sha256": "db2b560d17682a20e06cbe8721aba53a13d92ab89ef12b910fbdc2a54491b9e7",
+          "bytes": 10544,
+          "triangles": 584
+        },
+        {
+          "id": "tricuspid-sheet-b",
+          "path": "models/cardiac_echo_valves/exports/r01/tricuspid-sheet-b.mesh",
+          "format": "mesh",
+          "partIds": [
+            "tricuspid-sheet-b"
+          ],
+          "sha256": "81f9a9ba3b875821d57afc1693ed516855dbcc49f37510dff42bbf327c689390",
+          "bytes": 10544,
+          "triangles": 584
+        },
+        {
+          "id": "aortic-hinge",
+          "path": "models/cardiac_echo_valves/exports/r01/aortic-hinge.mesh",
+          "format": "mesh",
+          "partIds": [
+            "aortic-hinge"
+          ],
+          "sha256": "5c2d51b5eed038c6126908c41a36155ae56f82aa509a9da3ffc4a935974a0c04",
+          "bytes": 19448,
+          "triangles": 1080
+        },
+        {
+          "id": "aortic-cusp-a",
+          "path": "models/cardiac_echo_valves/exports/r01/aortic-cusp-a.mesh",
+          "format": "mesh",
+          "partIds": [
+            "aortic-cusp-a"
+          ],
+          "sha256": "84d71d296369daa8f03622ca99bfcbc26bfef93490638c6df82abf4a962b6244",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "aortic-cusp-b",
+          "path": "models/cardiac_echo_valves/exports/r01/aortic-cusp-b.mesh",
+          "format": "mesh",
+          "partIds": [
+            "aortic-cusp-b"
+          ],
+          "sha256": "fbec56d9d39398ed063ede0e9f8ee731070ac276ced5b767a21f629e1bb70485",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "aortic-cusp-c",
+          "path": "models/cardiac_echo_valves/exports/r01/aortic-cusp-c.mesh",
+          "format": "mesh",
+          "partIds": [
+            "aortic-cusp-c"
+          ],
+          "sha256": "114e2f3c0231d2f27451fc86ca27782e93bc801cd54b20d03aaa2e396bdad0d9",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "pulmonary-hinge",
+          "path": "models/cardiac_echo_valves/exports/r01/pulmonary-hinge.mesh",
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-hinge"
+          ],
+          "sha256": "6a884592ab50b1411b71a423d5e945245773e6635613fb5aa8b3fb3eda798b17",
+          "bytes": 19448,
+          "triangles": 1080
+        },
+        {
+          "id": "pulmonary-cusp-a",
+          "path": "models/cardiac_echo_valves/exports/r01/pulmonary-cusp-a.mesh",
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-cusp-a"
+          ],
+          "sha256": "3b082df22581df2caf5b1694ba2cae69e73b8164a3684c4a2819979fb66da0c6",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "pulmonary-cusp-b",
+          "path": "models/cardiac_echo_valves/exports/r01/pulmonary-cusp-b.mesh",
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-cusp-b"
+          ],
+          "sha256": "3620436b6cd065a581b518e2a43af7fea05dd7d92feb10000c818764575ee68f",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "pulmonary-cusp-c",
+          "path": "models/cardiac_echo_valves/exports/r01/pulmonary-cusp-c.mesh",
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-cusp-c"
+          ],
+          "sha256": "b3c454ae0aa7ba80455eb6c4e6480f485e64941d4920677e79d20b7e2a16059e",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "as-aortic-cusp-a",
+          "path": "models/cardiac_echo_valves/exports/r01/as-aortic-cusp-a.mesh",
+          "format": "mesh",
+          "partIds": [
+            "as-aortic-cusp-a"
+          ],
+          "sha256": "796cd8ec82c83de4c7463c5f6c426d6cdac6a7b182be6733c63452229ea80479",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "as-calcific-a",
+          "path": "models/cardiac_echo_valves/exports/r01/as-calcific-a.mesh",
+          "format": "mesh",
+          "partIds": [
+            "as-calcific-a"
+          ],
+          "sha256": "117cee2a64237f920b42bf9a350cf39edf3f21d50f1ef2a0d632948a09b77e88",
+          "bytes": 3920,
+          "triangles": 216
+        },
+        {
+          "id": "as-aortic-cusp-b",
+          "path": "models/cardiac_echo_valves/exports/r01/as-aortic-cusp-b.mesh",
+          "format": "mesh",
+          "partIds": [
+            "as-aortic-cusp-b"
+          ],
+          "sha256": "eeb173dc7c9e09aab206d3c63e52790ba877ccb8dbef9d4132465b20d0ca26f7",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "as-calcific-b",
+          "path": "models/cardiac_echo_valves/exports/r01/as-calcific-b.mesh",
+          "format": "mesh",
+          "partIds": [
+            "as-calcific-b"
+          ],
+          "sha256": "75f6864e9cafc8abcc461c25a8be4232e9094d784fe7d6b8d516d209171c12b2",
+          "bytes": 3920,
+          "triangles": 216
+        },
+        {
+          "id": "as-aortic-cusp-c",
+          "path": "models/cardiac_echo_valves/exports/r01/as-aortic-cusp-c.mesh",
+          "format": "mesh",
+          "partIds": [
+            "as-aortic-cusp-c"
+          ],
+          "sha256": "b2317d8336c7ffb4886e42e6f0eaa005efde0396908a7fd779652004cc50b610",
+          "bytes": 9536,
+          "triangles": 528
+        },
+        {
+          "id": "as-calcific-c",
+          "path": "models/cardiac_echo_valves/exports/r01/as-calcific-c.mesh",
+          "format": "mesh",
+          "partIds": [
+            "as-calcific-c"
+          ],
+          "sha256": "0564f94ae46a69c208a72df8e919e01776c83882cf91443b843684e7f362513c",
+          "bytes": 3920,
+          "triangles": 216
+        }
+      ],
+      "qualifications": []
+    }
+  ]
+}

@@ -136,6 +136,9 @@ export async function checkWorkedExams({ browser, base, capture, builtApp }) {
       const chapterPanel = page.locator('.chapter:not([hidden])');
       if (chapter) {
         assert.equal(await chapterPanel.getAttribute('id'), chapter);
+        // The historical 3D companions stay on the ordinary case routes.
+        const ordinary = url(path.posix.join(path.posix.dirname(visit.route), visit.id + '.html')) + '?chapter=' + chapter;
+        if (ordinary !== route) await page.goto(ordinary, { waitUntil: 'domcontentloaded' });
         await chapterPanel.locator('.pathology-exemplar summary').click();
         const viewer = chapterPanel.frameLocator('.pathology-exemplar iframe');
         await viewer.locator('canvas').waitFor();
@@ -143,7 +146,7 @@ export async function checkWorkedExams({ browser, base, capture, builtApp }) {
         await part.uncheck();
         await part.check();
         if (capture) await chapterPanel.screenshot({ path: path.join(capture, `worked-${visit.id}.png`) });
-        missing ??= { route, chapter };
+        missing ??= { route: ordinary, chapter };
       }
       const book = await page.request.get(url('cases/' + visit.id + '.html'));
       assert.equal(book.status(), 200, visit.id);

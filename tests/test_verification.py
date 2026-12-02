@@ -58,6 +58,10 @@ class VerificationTests(unittest.TestCase):
             'schemaVersion': 1, 'maxBytes': 15728640, 'disallowedExtensions': ['.zip'],
             'exemptZipPaths': {}, 'exemptLargePaths': {},
         }).encode())
+        self.track('transport/repo-hygiene.json', json.dumps({
+            'schemaVersion': 1, 'legacyText': {}, 'legacySvg': {},
+            'legacyRecordsPython': [], 'legacyReviewPng': {}, 'legacyJpeg': {},
+        }).encode())
 
     def assert_retirement(self, name, data, check):
         path = self.track(name, data)

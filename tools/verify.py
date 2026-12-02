@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'transport/tools'))
 sys.path.insert(0, str(ROOT / 'lib'))
 from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_payload
+from med_assets.repo_hygiene import validate_repo_hygiene
 
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
@@ -50,7 +51,7 @@ def selected_files(root, *patterns):
     return sorted(files)
 
 
-def index_pointers(root):
+def index_entries(root):
     entries = {}
     for row in git(root, 'ls-files', '--stage', '-z').split(b'\0'):
         if row:
@@ -58,6 +59,12 @@ def index_pointers(root):
             mode, oid, stage = metadata.split()
             require(stage == b'0', 'Unmerged index entry: ' + name.decode())
             entries[name] = (mode, oid)
+    return entries
+
+
+def index_pointers(root, entries=None):
+    if entries is None:
+        entries = index_entries(root)
     names = b'\0'.join(entries) + b'\0'
     attrs = git(root, 'check-attr', '--cached', '-z', '--stdin', 'filter', data=names).split(b'\0')[:-1]
     selected = [attrs[i] for i in range(0, len(attrs), 3) if attrs[i+2] == b'lfs']
@@ -171,8 +178,10 @@ def check_teaching(root):
 def offline(root):
     suites = selected_files(root, 'tests/test_*.py')
     require(suites, 'No offline test suites found; full checkout required')
-    pointers = index_pointers(root)
+    entries = index_entries(root)
+    pointers = index_pointers(root, entries)
     validate_lfs_policy(root, pointers)
+    validate_repo_hygiene(root, git, entries, pointers)
     command = [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata']
     metadata = 'Wave 5A metadata'
     if (root / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').is_file():
@@ -185,7 +194,7 @@ def offline(root):
     check_recipe_dependencies(root)
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
           f'maintained register and scorecard; maintained recipe graph; {metadata}; '
-          f'{len(pointers)} LFS pointer identities.',
+          f'{len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '
           'Dental, replay, visual/anatomy/runtime and remote transport have separate checks.', flush=True)

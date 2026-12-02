@@ -1,12 +1,14 @@
-"""Failure paths for the Wave 5B canonical inventory gate."""
+"""Failure paths for the canonical Worked inventory gate."""
 
 import importlib
+import json
 import sys
 import unittest
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import patch
 
 STUDY = Path(__file__).resolve().parents[1] / "experiments/ultrasound-sweep"
 sys.path.insert(0, str(STUDY))
@@ -84,6 +86,55 @@ class WorkedInventoryTests(unittest.TestCase):
                     SimpleNamespace(read=lambda _: altered), root, alias,
                     [row | {"afterSha256": sha256(altered).hexdigest()}], decision,
                 )
+
+    def test_combined_standalone_routes_require_exact_reviewed_aliases_and_legacy_files(self):
+        survey = inventory.survey
+        prefix = survey.PLAYER_PREFIX
+        paths = ("abdomen-tours.js", "wave5c/carotid-survey/index.html", "wave5e/cardiac/index.html")
+        contents = {path: path.encode() for path in paths}
+        claims = {path: {"sha256": sha256(body).hexdigest(), "bytes": len(body)} for path, body in contents.items()}
+        approved = {
+            prefix + route: claims[path]
+            for path in paths[1:]
+            for route in (path, path.removesuffix("index.html"))
+        }
+        standalone_files = {path: [claim["sha256"], claim["bytes"]] for path, claim in claims.items()}
+        routes = {prefix + paths[0]: claims[paths[0]], **approved}
+        legacy_pin = survey.fingerprint({paths[0]: standalone_files[paths[0]]})
+        decision = {
+            "standaloneRoutesSha256": survey.fingerprint(approved),
+            "standaloneReleaseFilesSha256": {
+                path.split("/", 1)[0]: survey.fingerprint({path: standalone_files[path]}) for path in paths[1:]
+            },
+        }
+        worked = {"objects": {}, "registeredAcquisitions": {"waves": {inventory.COMBINED_WAVE: {}}},
+                  "standaloneRoutes": approved}
+        duplex_alias = prefix + paths[1].removesuffix("index.html")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            player = root / "player"
+            for path, body in contents.items():
+                target = player / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(body)
+            approval = root / "decision.json"
+            approval.write_text(json.dumps(decision))
+            manifest = root / "manifest.json"
+            with patch.object(inventory, "COMBINED_DECISION", approval):
+                for actual, expected, error in (
+                    (routes, legacy_pin, ""),
+                    (routes | {prefix + "wave5c/unreviewed/": claims[paths[1]]}, legacy_pin, "Combined standalone release routes"),
+                    (routes | {duplex_alias: claims[paths[2]]}, legacy_pin, "Combined standalone release claims"),
+                    (routes, "0" * 64, "Standalone render inputs differ"),
+                ):
+                    raw = json.dumps({"version": 1, "routes": actual}).encode()
+                    manifest.write_bytes(raw)
+                    digest = sha256(raw).hexdigest()
+                    if error:
+                        with self.assertRaisesRegex(ValueError, error):
+                            survey.check_release_files(player, manifest, digest, worked, expected)
+                    else:
+                        self.assertEqual(survey.check_release_files(player, manifest, digest, worked, expected), 3)
 
 
 if __name__ == "__main__":

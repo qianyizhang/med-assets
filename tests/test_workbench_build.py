@@ -14,7 +14,7 @@ REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / "experiments/ultrasound-sweep"
 with patch.object(sys, "path", [str(REPO), str(STUDY), *sys.path]):
     from sites.workbench import build
-    from sites.workbench.ultrasound.snapshot import project_worked_acquisition_frames
+    from sites.workbench.ultrasound.snapshot import project_worked_acquisitions
 
 
 class WorkbenchBuildTests(unittest.TestCase):
@@ -38,17 +38,96 @@ class WorkbenchBuildTests(unittest.TestCase):
         self.commands = []
 
     def test_saved_playback_frames_do_not_replace_review_frames(self):
-        cases = [{"id": "visit", "url": "tours/abdomen/visit.html", "chapters": [
-            {"id": "registered", "evidenceFrame": 18}, {"id": "held", "evidenceFrame": 35},
-        ]}]
-        visit = {"id": "visit", "route": "/ultrasound-player/worked/tours/abdomen/visit.html",
-                 "chapters": [{"id": "registered", "frame": 12}], "heldChapters": {"held": {}}}
-        self.assertEqual(project_worked_acquisition_frames(cases, None), {})
-        self.assertEqual(project_worked_acquisition_frames(cases, {"visits": [visit]}),
-                         {"visit": {"registered": 12}})
+        ordinary = "tours/abdomen/visit.html"
+        cases = [
+            {
+                "id": "visit",
+                "url": ordinary,
+                "chapters": [
+                    {"id": "registered", "evidenceFrame": 18},
+                    {"id": "held", "evidenceFrame": 35},
+                ],
+            }
+        ]
+        route = f"/ultrasound-player/worked/{ordinary}"
+        visit = {
+            "id": "visit",
+            "route": route,
+            "chapters": [{"id": "registered", "frame": 12}],
+            "heldChapters": {"held": {}},
+        }
+        legacy_catalog = {
+            "visits": [{"id": "visit", "route": ordinary}],
+            "registeredAcquisitions": {"visits": [visit]},
+        }
+        legacy = project_worked_acquisitions(cases, legacy_catalog, {route})
+        self.assertEqual(
+            legacy,
+            {
+                "visits": {
+                    "visit": {
+                        "registered": {
+                            "url": f"worked/{ordinary}?chapter=registered&frame=12#exam",
+                            "held": False,
+                        },
+                        "held": {
+                            "url": f"worked/{ordinary}?chapter=held&frame=35#exam",
+                            "held": True,
+                        },
+                    }
+                },
+                "standalone": {},
+            },
+        )
+
+        promoted = "tours/abdomen/wave5e-visit.html"
+        visit["route"] = f"/ultrasound-player/worked/{promoted}"
+        visit["heldChapters"]["held"]["route"] = route + "?chapter=held&frame=21"
+        duplex = "/ultrasound-player/wave5c/carotid-survey/"
+        cardiac = "/ultrasound-player/wave5e/cardiac/"
+        waves = {
+            "5C-5E": {
+                "standalone": {
+                    "duplex": {"receipt": {"route": duplex}},
+                    "cardiac": {"receipt": {"route": cardiac}},
+                }
+            }
+        }
+        catalog = {
+            "visits": [{"id": "visit", "route": promoted}],
+            "registeredAcquisitions": {"visits": [visit], "waves": waves},
+        }
+        routes = {route, visit["route"], duplex, cardiac}
+        combined = project_worked_acquisitions(cases, catalog, routes)
+        self.assertEqual(
+            combined,
+            {
+                "visits": {
+                    "visit": {
+                        "registered": {
+                            "url": f"worked/{promoted}?chapter=registered&frame=12#exam",
+                            "held": False,
+                        },
+                        "held": {
+                            "url": f"worked/{ordinary}?chapter=held&frame=21#exam",
+                            "held": True,
+                        },
+                    }
+                },
+                "standalone": {"duplex": "wave5c/carotid-survey/", "cardiac": "wave5e/cardiac/"},
+            },
+        )
         self.assertEqual([chapter["evidenceFrame"] for chapter in cases[0]["chapters"]], [18, 35])
+        with self.assertRaisesRegex(ValueError, "Invalid canonical standalone playback: cardiac"):
+            project_worked_acquisitions(cases, catalog, routes - {cardiac})
+        with self.assertRaisesRegex(ValueError, "Invalid canonical Worked playback"):
+            project_worked_acquisitions(cases, catalog, routes - {route})
+        visit["heldChapters"]["held"]["route"] = route + "?chapter=registered&frame=21"
+        with self.assertRaisesRegex(ValueError, "Invalid ordinary Worked playback: visit/held"):
+            project_worked_acquisitions(cases, catalog, routes)
+        visit["heldChapters"] = {}
         with self.assertRaisesRegex(ValueError, "Canonical Worked chapters differ"):
-            project_worked_acquisition_frames(cases, {"visits": [{**visit, "heldChapters": {}}]})
+            project_worked_acquisitions(cases, catalog, routes)
 
     def make_build(self, name):
         directory = self.output / name

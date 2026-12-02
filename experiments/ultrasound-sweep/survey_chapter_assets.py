@@ -12,6 +12,7 @@ from hashlib import sha256
 from html import unescape
 from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
 from med_assets.artifacts import (
@@ -24,6 +25,7 @@ from med_assets.artifacts import (
     verify_payload,
 )
 from med_assets.ultrasound_review import RUBRIC_PATH, validate_reviews
+from med_assets.ultrasound_worked_catalog import load_catalog
 
 from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry
@@ -36,6 +38,7 @@ ROOT = STUDY.parents[1]
 CAMPAIGN = ROOT / "records/campaigns/ultrasound-refinement"
 STUDY_PATH = STUDY.relative_to(ROOT).as_posix()
 PLAYER_PREFIX = "/ultrasound-player/"
+COMBINED_STANDALONE_NAMESPACES = ("wave5c", "wave5e")
 AXES = ("fidelity", "form", "readability", "economy")
 PANCREAS_SCOPE = ("pancreas", "pancreas")
 PANCREAS_QUALITY_LOCK = "pancreasQualityExceptionSha256"
@@ -260,25 +263,36 @@ def pregnancy_source(visit, part, sweeps, player, references):
     return "", "", ""
 
 
-def inventory(player, *, registry=None):
-    standalone = standalone_sweeps(player)
-    worked_catalog_path = STUDY / "gallery-worked/catalog.json"
+def worked_scenes(player, worked_package):
     scene_reader = (
         "survey_chapter_packed.mjs"
         if isinstance(player, PackedPlayer)
         else "survey_chapter_scenes.mjs"
     )
-    scenes = json.loads(
-        subprocess.check_output(
-            [
-                "node",
-                str(STUDY / scene_reader),
-                str(player.directory) if isinstance(player, PackedPlayer) else str(player),
-                str(worked_catalog_path),
-                *([player.digest] if isinstance(player, PackedPlayer) else []),
-            ]
-        )
-    )
+    command = [
+        "node",
+        str(STUDY / scene_reader),
+        str(player.directory) if isinstance(player, PackedPlayer) else str(player),
+        str(worked_package / "catalog.json"),
+        *([player.digest] if isinstance(player, PackedPlayer) else []),
+    ]
+    worked = load_catalog(worked_package)
+    if worked.get("registeredAcquisitions", {}).get("waves"):
+        from worked_slicer.inventory import COMBINED_DECISION, predecessor_metadata
+
+        # Historical requirement rows describe ordinary scene parts at the preserved routes.
+        legacy = predecessor_metadata(worked, read_json(COMBINED_DECISION))
+        with TemporaryDirectory(prefix="worked-survey-") as temp:
+            catalog_path = Path(temp) / "catalog.json"
+            catalog_path.write_text(json.dumps(legacy))
+            command[3] = str(catalog_path)
+            return json.loads(subprocess.check_output(command))
+    return json.loads(subprocess.check_output(command))
+
+
+def inventory(player, *, registry=None, worked_package=None):
+    standalone = standalone_sweeps(player)
+    scenes = worked_scenes(player, worked_package or STUDY / "gallery-worked")
     if registry is None:
         registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
     references = {
@@ -1038,7 +1052,9 @@ def check_review_bindings(worked, receipt, references, pinned, lock, quality, *,
     return needing_review
 
 
-def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None, canonical_worked=False):
+def metadata_gate(
+    lock, exceptions, *, hydrated=False, load_budgets=None, canonical_worked=False, worked_package=None
+):
     if lock["version"] != 1:
         raise ValueError("Unsupported Wave 5 metadata version")
     survey_path = CAMPAIGN / "wave-5-survey.json"
@@ -1059,7 +1075,11 @@ def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None, canoni
     catalog, discovery_receipt = checked_catalog(
         "gallery-discovery", source_inputs=discovery_inputs(STUDY)
     )
-    worked, worked_receipt = checked_catalog("gallery-worked", source_inputs=worked_sources(ROOT))
+    worked_package = worked_package or STUDY / "gallery-worked"
+    worked_receipt = read_json(worked_package / "receipt.json")
+    if worked_sources(ROOT, package=worked_package) != worked_receipt["inputs"]:
+        raise ValueError("Source inputs differ from the gallery-worked receipt")
+    worked = load_catalog(worked_package, worked_receipt)
     if not canonical_worked:
         worked_inputs = worked_receipt["inputs"].copy()
         worked_inputs.pop(f"{STUDY_PATH}/gallery-discovery/receipt.json")
@@ -1075,12 +1095,26 @@ def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None, canoni
         for asset, rev, exp in registry.iter_exports()
     }
     if canonical_worked:
-        from worked_slicer.inventory import DECISION, checked_catalog_scope
+        from worked_slicer.inventory import (
+            COMBINED_DECISION,
+            DECISION,
+            checked_catalog_scope,
+            checked_combined_scope,
+        )
 
-        decision = read_json(DECISION)
-        if decision["baselineWorkedCatalogSha256"] != lock["outOfWave"]["gallery-worked/catalog.json"]:
+        legacy = read_json(DECISION)
+        if legacy["baselineWorkedCatalogSha256"] != lock["outOfWave"]["gallery-worked/catalog.json"]:
             raise ValueError("Canonical Worked approval differs from the historical Wave 5A catalog pin")
-        checked_catalog_scope(worked, registry, decision)
+        decision = worked_receipt.get("closeoutDecision")
+        if decision is None:
+            checked_catalog_scope(worked, registry, legacy)
+            approved_standalone_routes(worked)
+        elif decision == COMBINED_DECISION.relative_to(ROOT).as_posix():
+            combined = read_json(COMBINED_DECISION)
+            checked_combined_scope(worked, registry, legacy, combined)
+            approved_standalone_routes(worked, combined)
+        else:
+            raise ValueError(f"Unsupported canonical Worked closeout decision: {decision}")
     graph = DeliveryGraph.load(ROOT, include_legacy_adapters=False, registry=registry)
     if load_budgets is not None:
         load_budgets.validate_consumers(graph.consumers)
@@ -1110,6 +1144,39 @@ def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None, canoni
     if quality:
         results["approvedQualityExceptions"] = [quality]
     return registry, worked, pinned, results
+
+
+def standalone_namespace(url):
+    wave, slash, _ = url.removeprefix(PLAYER_PREFIX).partition("/")
+    return wave if url.startswith(PLAYER_PREFIX) and slash and wave in COMBINED_STANDALONE_NAMESPACES else None
+
+
+def approved_standalone_routes(worked, decision=None):
+    waves = worked.get("registeredAcquisitions", {}).get("waves", {})
+    approved = worked.get("standaloneRoutes", {})
+    if not waves:
+        if approved:
+            raise ValueError("Standalone additions require the combined canonical Worked approval")
+        return {}
+    from worked_slicer.inventory import COMBINED_DECISION, COMBINED_WAVE
+
+    if waves.keys() != {COMBINED_WAVE}:
+        raise ValueError("Unsupported canonical Worked waves for standalone additions")
+    decision = decision or read_json(COMBINED_DECISION)
+    if any(standalone_namespace(url) is None for url in approved):
+        raise ValueError("Combined standalone route is outside its approved Wave 5C and Wave 5E namespaces")
+    if fingerprint(approved) != decision["standaloneRoutesSha256"]:
+        raise ValueError("Combined standalone route claims differ from the closeout decision")
+    pins = decision["standaloneReleaseFilesSha256"]
+    check_membership("Combined standalone namespace pins", COMBINED_STANDALONE_NAMESPACES, pins)
+    for wave in COMBINED_STANDALONE_NAMESPACES:
+        files = {
+            source_path(url.removeprefix(PLAYER_PREFIX)): [claim["sha256"], claim["bytes"]]
+            for url, claim in approved.items() if standalone_namespace(url) == wave and not url.endswith("/")
+        }
+        if fingerprint(files) != pins[wave]:
+            raise ValueError(f"Combined standalone files differ from the approved {wave} checkpoint")
+    return approved
 
 
 def check_release_files(
@@ -1157,10 +1224,16 @@ def check_release_files(
     for path, expected in worked_files.items():
         if expected != (routes[path]["sha256"], routes[path]["bytes"]):
             raise ValueError(f"Release file differs from its worked catalog binding: {path}")
+    approved = approved_standalone_routes(worked)
+    wave_routes = {url: claim for url, claim in release["routes"].items()
+                   if standalone_namespace(url) is not None and not claim.get("localOnly")}
+    check_membership("Combined standalone release routes", approved, wave_routes)
+    if wave_routes != approved:
+        raise ValueError("Combined standalone release claims differ from the approved catalog")
     standalone_files = {
         path: [claim["sha256"], claim["bytes"]]
         for path, claim in routes.items()
-        if not path.startswith("worked/")
+        if not path.startswith("worked/") and PLAYER_PREFIX + path not in approved
     }
     if fingerprint(standalone_files) != standalone_files_sha:
         raise ValueError("Standalone render inputs differ from the reviewed release checkpoint")
@@ -1170,6 +1243,7 @@ def check_release_files(
             for url, claim in release["routes"].items()
             if (url == PLAYER_PREFIX.rstrip("/") or url.startswith(PLAYER_PREFIX))
             and not url.startswith(PLAYER_PREFIX + "worked/")
+            and url not in approved
         }
         load_budgets.verify_release(standalone_sweeps(player), standalone_routes)
     return len(routes)
@@ -1676,7 +1750,8 @@ def gate_cli(mode):
         )
         parser.add_argument("--baseline", type=Path, required=True, help="Retained survey CSV")
     if not hydrated:
-        parser.add_argument("--canonical-worked", action="store_true", help="Validate the canonical Wave 5B Worked catalog")
+        parser.add_argument("--canonical-worked", action="store_true", help="Validate the canonical Worked catalog")
+        parser.add_argument("--worked-package", type=Path, help="Validate a selected canonical Worked package")
     args = parser.parse_args(sys.argv[2:])
     try:
         lock = read_json(CAMPAIGN / "wave-5-metadata.json")
@@ -1684,6 +1759,7 @@ def gate_cli(mode):
         registry, worked, pinned, results = metadata_gate(
             lock, args.exceptions, hydrated=hydrated, load_budgets=load_budgets,
             canonical_worked=getattr(args, "canonical_worked", False),
+            worked_package=getattr(args, "worked_package", None),
         )
         if hydrated:
             player = args.player.resolve()

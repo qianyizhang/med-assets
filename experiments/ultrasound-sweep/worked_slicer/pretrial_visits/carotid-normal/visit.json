@@ -1,0 +1,174 @@
+{
+  "version": 2,
+  "baselineManifest": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "owner": "vascular",
+  "familyTitle": "Carotid Doppler pretrial",
+  "standaloneSweep": "carotid-right",
+  "record": {
+    "id": "carotid-normal",
+    "family": "carotid",
+    "title": "Right CCA Doppler pretrial",
+    "indication": "Technical pretrial of an authored directional Doppler teaching station.",
+    "kind": "normal",
+    "summary": "Place the modeled PW gate within the registered lumen and use Overlay to view signed color.",
+    "views": [
+      {
+        "title": "Right carotid spectral record",
+        "image": "carotid-normal-right-spectra.svg",
+        "caption": "Original schematic comparison. The replay shows the pilot registered gate and simulated trace.",
+        "measurement": "",
+        "referenceIds": ["carotid-cca-spectral", "carotid-ica"]
+      }
+    ],
+    "impression": "One scoped modeled waveform. A clinical stenosis grade, a bilateral interpretation and an ICA/CCA ratio are outside this pilot.",
+    "limitations": "The saved plane and direction share the governed s1127 voxel frame. The probe surface and waveform are illustrative. The authored lumen has no acquired velocity or patient-specific diagnostic claim.",
+    "sources": [
+      {
+        "title": "IAC vascular testing standards, extracranial cerebrovascular documentation",
+        "url": "https://intersocietal.org/wp-content/uploads/2026/08/IACVascularTestingStandardsAug2026.pdf#page=24"
+      },
+      {
+        "title": "IAC modified SRU criteria for ICA stenosis",
+        "url": "https://intersocietal.org/wp-content/uploads/2023/11/IAC-Updated-Recommendations-for-Carotid-Stenosis-Interpretation-Criteria_11.1.23.pdf"
+      }
+    ],
+    "workedSlicer": {
+      "mediaRoot": "wave5c-doppler-right/",
+      "runtimeSource": "wave5c-carotid-doppler",
+      "coordinates": {
+        "voxelMm": 1.5,
+        "rasMmFromVoxel": [
+          [1.5, 0.0, 0.0, -191.59765625],
+          [0.0, 1.5, 0.0, -35.09765625],
+          [0.0, 0.0, 1.5, -311.0],
+          [0.0, 0.0, 0.0, 1.0]
+        ]
+      },
+      "material": {
+        "mode": "authored-background"
+      },
+      "parts": [
+        {
+          "id": "carotid-bifurcation",
+          "label": "Exterior vessel wall",
+          "color": "#b97a57",
+          "file": "carotid-bifurcation.mesh",
+          "sha256": "4c29948e8ac6509abe598bc845b88aeff6aa1ec30198079ffdba37452c66dcac",
+          "bytes": 86432,
+          "ref": {
+            "record": "models/carotid_bifurcation_s1127/asset.record.json",
+            "asset": "anatomy:authored:s1127-carotid-plaque",
+            "revision": "r01",
+            "export": "carotid-bifurcation"
+          },
+          "tissue": "wall",
+          "displayOnly": false,
+          "opacity": 0.3
+        },
+        {
+          "id": "vessel-lumen",
+          "label": "Residual vessel lumen",
+          "color": "#5692ca",
+          "file": "vessel-lumen.mesh",
+          "sha256": "7ea3de27c0c5f8c83394ea41415635585112fa2e0d838b3a4aff20fa7c7cdff6",
+          "bytes": 78332,
+          "ref": {
+            "record": "models/carotid_bifurcation_s1127/asset.record.json",
+            "asset": "anatomy:authored:s1127-carotid-plaque",
+            "revision": "r01",
+            "export": "vessel-lumen"
+          },
+          "tissue": "lumen",
+          "displayOnly": false,
+          "opacity": 0.75
+        }
+      ],
+      "chapters": [
+        {
+          "id": "right-distal-cca",
+          "title": "Distal right CCA · patent trunk gate",
+          "viewImage": "carotid-normal-right-spectra.svg",
+          "observation": "Doppler color is signed with respect to the probe. The gate, spectrum and values describe the modeled acquisition.",
+          "measurement": "Modeled PW sample",
+          "acquisition": "runtime-slicer",
+          "frames": 25,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "pose": {
+            "contact": [145.89926098660595, 131.47713716287197, 382.7569363690672],
+            "width": [-0.2564841638396061, 0.4317487416719517, 0.8647594450274506],
+            "beam": [-0.12276880482442921, -0.9019939157581309, 0.4139260761262752],
+            "fieldWidthMm": 22,
+            "fieldDepthMm": 38
+          },
+          "marks": [],
+          "exceptions": [],
+          "requiredParts": ["carotid-bifurcation", "vessel-lumen"],
+          "doppler": {
+            "lumen": "vessel-lumen",
+            "gateVoxel": [144.34418945882985, 120.05188089660231, 388.0],
+            "centerlineVoxel": [
+              [144.5365056482688, 120.13899995275558, 387.4],
+              [144.18059048784198, 119.99812916466652, 388.6]
+            ],
+            "lengthMm": 1.2,
+            "frequencyMHz": 5,
+            "prfHz": 18000,
+            "colorHalfSizeMm": [7, 6],
+            "station": {
+              "waveform": [
+                [0, 16],
+                [0.175, 72],
+                [0.27, 44.64],
+                [0.62, 27.36],
+                [1, 16]
+              ],
+              "side": "right",
+              "segment": "cca-dist",
+              "physiologicalDirection": "cranial"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "media": {},
+  "evidence": {
+    "dopplerGeometry": {
+      "path": "doppler-geometry.json",
+      "sha256": "758bcebd6cc9a88cf7ebe302906b19c5d2689cef867ec2b1969fdb3c5d2a1dc3",
+      "bytes": 2474
+    }
+  },
+  "modules": {
+    "wave5c-duplex.js": {
+      "source": "experiments/ultrasound-sweep/carotid-survey/duplex.js",
+      "sha256": "7259ef2f5a88d5e67030d1871e4f637f742c6eaa19f0fcf541df4bd7d2e82676",
+      "bytes": 8870
+    },
+    "wave5c-doppler.js": {
+      "source": "experiments/ultrasound-sweep/worked_slicer/pretrial_visits/carotid-normal/wave5c-doppler.js",
+      "sha256": "b8c476185eb81d3bc33090506a633a6ff1e93359a3ee82ffe2a5dc49f27e12bb",
+      "bytes": 9542
+    }
+  },
+  "approvedExceptions": {},
+  "proposedExceptions": {
+    "authored-pw-envelope": {
+      "category": "signal-measurement",
+      "chapters": ["right-distal-cca"],
+      "part": "Illustrative directional color and PW signal",
+      "evidence": "dopplerGeometry"
+    },
+    "authored-pulsatility": {
+      "category": "procedural-motion",
+      "chapters": ["right-distal-cca"],
+      "part": "Illustrative arterial pulsatility",
+      "evidence": "dopplerGeometry"
+    }
+  },
+  "verification": {
+    "dopplerGeometry": "dopplerGeometry"
+  }
+}

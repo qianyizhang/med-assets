@@ -57,6 +57,7 @@ FrameConvention = Literal[
     "glb-y-up-m",
     "voxel-index",
     "authored-sweep",
+    "packed-mesh-mm",
     "blender-z-up-m",
     "blender-z-up-bu",
     "tool-probe-m",
@@ -97,6 +98,18 @@ class CoordinateFrame(AssetModel):
                 )
         elif self.blender_to_glb is not None:
             raise ValueError("The Blender-to-GLB transform belongs to a blender-z-up-bu frame")
+        if self.convention == "packed-mesh-mm" and (
+            self.units != "mm"
+            or len(self.axes) != 4
+            or self.axes[0] not in {"right-handed", "left-handed"}
+            or any(
+                not axis.startswith(f"+{name} ") or not axis[3:].strip()
+                for axis, name in zip(self.axes[1:], "XYZ", strict=True)
+            )
+        ):
+            raise ValueError(
+                "A packed millimetre mesh needs a handedness and three positive axis directions"
+            )
         if self.convention == "authored-sweep":
             if self.units != "scene-unit" or self.axes != AUTHORED_SWEEP_AXES:
                 raise ValueError(
@@ -142,8 +155,16 @@ class CoordinateFrame(AssetModel):
 def scoped_whole_packed_export(
     path: str, frame: CoordinateFrame | None, part_ids: Sequence[str]
 ) -> bool:
-    """A fitted voxel mesh or a native authored torso carries a whole part without nodes."""
-    if not path.endswith(".mesh") or frame is None:
+    """Select an anonymous packed mesh by its explicitly declared whole part."""
+    if frame is None:
+        return False
+    if frame.convention == "packed-mesh-mm":
+        if not path.endswith(".mesh") or len(part_ids) != 1:
+            raise AssetKitError(
+                f"A packed millimetre export needs a .mesh file and exactly one whole part: {path}"
+            )
+        return True
+    if not path.endswith(".mesh"):
         return False
     if frame.convention == "authored-sweep" and "torso" in part_ids:
         if len(part_ids) != 1:

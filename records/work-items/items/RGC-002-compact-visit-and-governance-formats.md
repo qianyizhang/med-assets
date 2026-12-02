@@ -18,7 +18,9 @@ depends_on: none
 
 ## Intent
 
-Eliminate whitespace and field-repetition inflation in high-churn JSON formats before Wave 5B Batch 3 and later campaigns expand them further, and clarify which governance ledgers are authored sources versus compact generated artifacts.
+Reduce whitespace and field repetition in high-churn declarations. Distinguish authored governance inputs from generated indexes.
+
+The Wave 5C decision approved compact authoring for new declarations. Version 2 runtime and CT tables expand to the existing player representation. Fixture playback bytes match and the representative runtime declaration fell from 4,115 to 637 lines. Existing Wave 5B fingerprints are preserved. Reformatting old declarations and repository-wide index serializers are separate work. [Wave 5C Phase 0 evidence](../../campaigns/ultrasound-refinement/wave-5c/pretrial.md#phase-0)
 
 ## Scope
 
@@ -32,6 +34,6 @@ Eliminate whitespace and field-repetition inflation in high-churn JSON formats b
 
 ## Acceptance
 
-- [ ] Compacted `visit.json` schema reduces total `visit.json` LOC by at least 75% and produces byte-identical assembled overlay outputs (`routes.json` and `overlay-receipt.json`) for existing visits.
+- [ ] A separate legacy conversion evaluates whether compacted `visit.json` files reduce LOC by at least 75%, preserve served acquisition bytes, and reconcile their changed source fingerprints with the historical receipts.
 - [ ] Updated serializers for generated governance ledgers preserve exact parsed semantics and pass all AssetKit, teaching-review, and Gallery offline checks.
 - [ ] `uv run assetkit validate`, `uv run assetkit review check`, `uv run python tools/verify.py offline`, and `uv run pytest src/assetkit/tests -q` pass.

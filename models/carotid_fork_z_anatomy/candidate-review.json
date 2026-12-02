@@ -1,0 +1,103 @@
+{
+  "task": "Identify the ipsilateral ICA and ECA in the saved transverse fork and trace the daughters to the CCA in long axis.",
+  "reviewedBy": "Wave 5C fork implementation agent",
+  "date": "2026-12-02",
+  "status": "candidate-review",
+  "rubric": "docs/guides/asset-quality.md",
+  "reference": "C0 standalone bilateral duplex exact scenes and saved cut planes",
+  "toleranceMm": 0.5,
+  "exports": [
+    {
+      "export": "anatomy:authored:z-anatomy-carotid-fork@r01:left-ica",
+      "sha256": "da958b3aba6ceb0b96b3383e891a543d24e7c4004ebfa2c3be9e1af342b91fee",
+      "bytes": 52304,
+      "triangles": 2904,
+      "stageRoute": "carotid-survey/data/scenes/left-ica.mesh",
+      "savedCuts": 8,
+      "maxContourP95Mm": 0.0,
+      "maxNearEndpointErrorMm": 0.0,
+      "maxFarEndpointErrorMm": 0.0,
+      "axialDriftMm": 0.0,
+      "distantDriftMm": 0.0,
+      "ccaControlSha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+      "scores": {
+        "fidelity": 3,
+        "formAndSurface": 3,
+        "teachingReadability": 3,
+        "meshEconomy": 3
+      }
+    },
+    {
+      "export": "anatomy:authored:z-anatomy-carotid-fork@r01:left-eca",
+      "sha256": "7834506c26b1a58a99b6744f42150e886a335036206545ecfde0c98fb7b939e3",
+      "bytes": 31568,
+      "triangles": 1752,
+      "stageRoute": "carotid-survey/data/scenes/left-eca.mesh",
+      "savedCuts": 4,
+      "maxContourP95Mm": 0.0,
+      "maxNearEndpointErrorMm": 0.0,
+      "maxFarEndpointErrorMm": 0.0,
+      "axialDriftMm": 0.0,
+      "distantDriftMm": 0.0,
+      "ccaControlSha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+      "scores": {
+        "fidelity": 3,
+        "formAndSurface": 3,
+        "teachingReadability": 3,
+        "meshEconomy": 3
+      }
+    },
+    {
+      "export": "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica",
+      "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
+      "bytes": 52304,
+      "triangles": 2904,
+      "stageRoute": "carotid-survey/data/scenes/right-ica.mesh",
+      "savedCuts": 8,
+      "maxContourP95Mm": 0.0,
+      "maxNearEndpointErrorMm": 0.0,
+      "maxFarEndpointErrorMm": 0.0,
+      "axialDriftMm": 0.0,
+      "distantDriftMm": 0.0,
+      "ccaControlSha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+      "scores": {
+        "fidelity": 3,
+        "formAndSurface": 3,
+        "teachingReadability": 3,
+        "meshEconomy": 3
+      }
+    },
+    {
+      "export": "anatomy:authored:z-anatomy-carotid-fork@r01:right-eca",
+      "sha256": "1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db",
+      "bytes": 31568,
+      "triangles": 1752,
+      "stageRoute": "carotid-survey/data/scenes/right-eca.mesh",
+      "savedCuts": 4,
+      "maxContourP95Mm": 0.0,
+      "maxNearEndpointErrorMm": 0.0,
+      "maxFarEndpointErrorMm": 0.0,
+      "axialDriftMm": 0.0,
+      "distantDriftMm": 0.0,
+      "ccaControlSha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+      "scores": {
+        "fidelity": 3,
+        "formAndSurface": 3,
+        "teachingReadability": 3,
+        "meshEconomy": 3
+      }
+    }
+  ],
+  "axisObservations": {
+    "fidelity": "Exact C0 branch bytes, checked native caps and protected CCA, axial and distant geometry.",
+    "formAndSurface": "The daughter silhouette and local split are legible in matched lateral and oblique shaded mesh views. The seam at the source tube ends is visible and disclosed.",
+    "teachingReadability": "The named daughter is identifiable in the saved transverse view and traceable to the visible CCA region in the separate long-axis view.",
+    "meshEconomy": "One independently addressable, closed shell at the same byte and triangle counts as its capped donor. The correction adds neither vertices nor faces."
+  },
+  "localEvidence": {
+    "geometrySha256": "8fe9e32b347e19553effd8f4da118eea04530b8318583f4867b75efc4b9a68a4",
+    "chromiumVisibilitySha256": "835e6308bbdf5f76a27d27ae5d078eee97597c5741a8639a4510b57afb25302a",
+    "lateralCloseUpSha256": "7889373f2d3ef3178b890e72df6404f32f8ef6c6a5bd7edadad17cc1c3f59851",
+    "obliqueCloseUpSha256": "5da844cbe432ee4059b725c0486eb83e0d2315a54f295f198d679f7825be86b3"
+  }
+}

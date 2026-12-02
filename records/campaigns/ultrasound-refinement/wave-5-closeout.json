@@ -1,0 +1,1288 @@
+{
+  "approvedOn": "2026-12-02",
+  "authority": "reseal",
+  "baselineManifestSha256": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "baselineWorkedCatalogSha256": "548c4eb9d4a735b5dd6710d41bbaf40d7f8b3c1803ce44ce537169ab883913dd",
+  "baselineWorkedMetadataSha256": "d9603aefca2cfca8e3a44f7769c94251c85ae6df8f09c77a42a8530062ad02e8",
+  "baselineWorkedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "decision": "wave-5-combined-lead-authorization-2026-12-02",
+  "expected": {
+    "cardiacViews": 17,
+    "catalogVisits": 32,
+    "duplexStations": 18,
+    "ordinaryChapters": 22,
+    "playerRoutes": 9901,
+    "registeredChapters": 388
+  },
+  "independentReviewSha256": "476a1b27a21a48b2277a210cc4974227ab99e1fabdd4b3fb89097132d68f6b9c",
+  "independentWaveReviews": {
+    "5C": "65f78b38578d095e859d8b151eb416ac67d1a07c3a80a2b2647e1bf28eb06971",
+    "5D": "d0565b51898d6aad8b6b1e5509287a5b303d9e6b0a2629c60126b7e52a436ca3",
+    "5E": "476a1b27a21a48b2277a210cc4974227ab99e1fabdd4b3fb89097132d68f6b9c"
+  },
+  "overlayReceiptSha256": "1005a93a03f2c4ce188d15844b2a8d308f209bafa227f3234bf239928390c811",
+  "overlayRoutesSha256": "c989ce9d8d4d5cf1c29c6c0e8d1bddc5951fb38529e6f41152e8e747f87f3201",
+  "overlayVerificationSha256": "172a9f1d319508abc59a1327d36ce4f4709e552f2b514e8e3e58cc394e4f4ccf",
+  "pageEdits": [
+    {
+      "replace": [
+        [
+          "href=\"aaa-positive.html\"",
+          "href=\"wave5c-aaa-positive.html\""
+        ],
+        [
+          "href=\"aaa-indeterminate.html\"",
+          "href=\"wave5c-aaa-indeterminate.html\""
+        ],
+        [
+          "href=\"aaa-negative.html\"",
+          "href=\"wave5c-aaa-negative.html\""
+        ],
+        [
+          "href=\"carotid-normal.html\"",
+          "href=\"wave5c-carotid-normal.html\""
+        ],
+        [
+          "href=\"carotid-limited.html\"",
+          "href=\"wave5c-carotid-limited.html\""
+        ],
+        [
+          "href=\"carotid-plaque.html\"",
+          "href=\"wave5c-carotid-plaque.html\""
+        ],
+        [
+          "href=\"pregnancy-early-abnormal.html\"",
+          "href=\"wave5d-pregnancy-early-abnormal.html\""
+        ],
+        [
+          "href=\"pregnancy-early-limited.html\"",
+          "href=\"wave5d-pregnancy-early-limited.html\""
+        ],
+        [
+          "href=\"pregnancy-early-normal.html\"",
+          "href=\"wave5d-pregnancy-early-normal.html\""
+        ],
+        [
+          "href=\"pregnancy-first-abnormal.html\"",
+          "href=\"wave5d-pregnancy-first-abnormal.html\""
+        ],
+        [
+          "href=\"pregnancy-first-limited.html\"",
+          "href=\"wave5d-pregnancy-first-limited.html\""
+        ],
+        [
+          "href=\"pregnancy-first-normal.html\"",
+          "href=\"wave5d-pregnancy-first-normal.html\""
+        ],
+        [
+          "href=\"pregnancy-mid-abnormal.html\"",
+          "href=\"wave5d-pregnancy-mid-abnormal.html\""
+        ],
+        [
+          "href=\"pregnancy-mid-limited.html\"",
+          "href=\"wave5d-pregnancy-mid-limited.html\""
+        ],
+        [
+          "href=\"pregnancy-mid-normal.html\"",
+          "href=\"wave5d-pregnancy-mid-normal.html\""
+        ],
+        [
+          "href=\"pregnancy-late-abnormal.html\"",
+          "href=\"../tours/pregnancy-late/wave5d-pregnancy-late-abnormal.html\""
+        ],
+        [
+          "href=\"pregnancy-late-limited.html\"",
+          "href=\"wave5d-pregnancy-late-limited.html\""
+        ],
+        [
+          "href=\"pregnancy-late-normal.html\"",
+          "href=\"wave5d-pregnancy-late-normal.html\""
+        ],
+        [
+          "href=\"echo-normal.html\"",
+          "href=\"../tours/echo/wave5e-echo-normal.html\""
+        ],
+        [
+          "href=\"echo-aortic-stenosis.html\"",
+          "href=\"../tours/echo/wave5e-echo-aortic-stenosis.html\""
+        ],
+        [
+          "href=\"echo-limited.html\"",
+          "href=\"../tours/echo/wave5e-echo-limited.html\""
+        ]
+      ],
+      "route": "/ultrasound-player/worked/cases/index.html",
+      "sha256": "d373ebb5677aa55996f9512dcbd1dd72c9eaf27f78e850057d0279d69e6699f5"
+    },
+    {
+      "route": "/ultrasound-player/worked/cases/pregnancy/wave5d-late-growth.js",
+      "sha256": "e0ff0131f2575756acf84c13c7171558d9201d143f529b85cd8c632b01acc835",
+      "source": "experiments/ultrasound-sweep/worked_slicer/late-growth.js",
+      "sourceSha256": "6f004074d0304358e0c51ecee463203831f191ff308ee89f771758c8146d9d7a"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values.",
+          "Registered vascular geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/cases/wave5c-carotid-limited.html",
+      "sha256": "8608ae01d3cf0e78ff8e54e3c8fe95b407b7f6a576c97c56e45267a6e988cbc3"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation.",
+          "Registered vascular and plaque geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/cases/wave5c-carotid-plaque.html",
+      "sha256": "960bb0d73740bd1f07c76b9415dd2cd1a9f21020387de3f22aa5e0feea9b05c3"
+    },
+    {
+      "replace": [
+        [
+          "href=\"aaa-positive.html\"",
+          "href=\"wave5c-aaa-positive.html\""
+        ],
+        [
+          "href=\"aaa-indeterminate.html\"",
+          "href=\"wave5c-aaa-indeterminate.html\""
+        ],
+        [
+          "href=\"aaa-negative.html\"",
+          "href=\"wave5c-aaa-negative.html\""
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/aaa/index.html",
+      "sha256": "b69af8b3522b2a2bb360908326a1957bf279a17045125e228523e9e4dda375fe"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values.",
+          "Registered vascular geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-limited-sweep.html",
+      "sha256": "0f8613a489e66d18e0cf23955e716200aca514a9e5d22414b15e664710c05dfb"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values.",
+          "Registered vascular geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-limited.html",
+      "sha256": "c18f30cc19fdc49ee4ec5901f6a3dc01c6fb9dbb095ff9405ba3bc8de4b2e7cf"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation.",
+          "Registered vascular and plaque geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-plaque-sweep.html",
+      "sha256": "ca0155a14d24f9e11ba9e677b26ec6bb5c72ac895f567965052daf5a96370a13"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation.",
+          "Registered vascular and plaque geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-plaque.html",
+      "sha256": "84beaee45c170472c9313d46191a9efcc5799de0499a2fec3a616945239e9740"
+    },
+    {
+      "replace": [
+        [
+          "\"id\": \"bones\", \"label\": \"bones\"",
+          "\"id\": \"bones\", \"label\": \"Bones\""
+        ],
+        [
+          "\"id\": \"cartilage\", \"label\": \"cartilage\"",
+          "\"id\": \"cartilage\", \"label\": \"Cartilage\""
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-normal-sweep.html",
+      "sha256": "7700fc74b44ff7387eb62e2a5b9576db3f7b48503ff862bb2ddc84addf7281c0"
+    },
+    {
+      "replace": [
+        [
+          "data-held-evidence=\"rv-inflow-section\">Ordinary acquisition. At the saved pose, none of the 85 RV interior or 16 tricuspid target rays reaches the intended structure through the cage.",
+          "data-held-evidence=\"rv-inflow-section\">Ordinary acquisition. The cage blocks the saved rays to the right ventricular interior and tricuspid targets."
+        ],
+        [
+          "data-held-evidence=\"a4c-doppler-mitral\">Ordinary acquisition. At both filling peaks only 15 of 27 finite gate rays are clear. At early filling, seven finite gate points leave the LV lumen.",
+          "data-held-evidence=\"a4c-doppler-mitral\">Ordinary acquisition. The cage blocks part of the Doppler gate at both filling peaks. Part of the gate also leaves the LV lumen at early filling."
+        ],
+        [
+          "data-held-evidence=\"rv-inflow-doppler-tricuspid\">Ordinary acquisition. All 27 finite gate points leave the RV lumen at the early filling peak. The physical beam projects approximately 16 and 12 cm/s at the two prescribed peak instants.",
+          "data-held-evidence=\"rv-inflow-doppler-tricuspid\">Ordinary acquisition. The saved Doppler gate lies outside the RV lumen at the early filling peak."
+        ],
+        [
+          "data-held-evidence=\"a5c-doppler-lvot\">Ordinary acquisition. The peak finite gate lies inside visible LVOT blood, but the frozen beam projects the prescribed value of 1.02 m/s to about 0.88 m/s.",
+          "data-held-evidence=\"a5c-doppler-lvot\">Ordinary acquisition. The gate lies in the LV outflow tract at the peak. The saved beam angle does not support the ordinary peak measurement."
+        ],
+        [
+          "data-held-evidence=\"a5c-doppler-aortic\">Ordinary acquisition. The frozen beam projects the prescribed peak to about 1.24 m/s. The original 1.31 m/s and mean gradient require a complete qualified envelope.",
+          "data-held-evidence=\"a5c-doppler-aortic\">Ordinary acquisition. The saved beam does not support the ordinary peak or mean gradient. Both require a complete qualified envelope."
+        ],
+        [
+          "data-held-evidence=\"rv-outflow-doppler-pulmonary\">Ordinary acquisition. The frozen beam projects the prescribed peak to about 0.66 m/s. The original entry reports 0.96 m/s.",
+          "data-held-evidence=\"rv-outflow-doppler-pulmonary\">Ordinary acquisition. The saved beam does not support the ordinary pulmonary peak measurement."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-normal.html",
+      "sha256": "7861528e558765a66e792efcd27456c2665eff2febabc5a90e46bc9bd89828ba"
+    },
+    {
+      "replace": [
+        [
+          "href=\"../tours/carotid/carotid-normal.html\"",
+          "href=\"../tours/carotid/wave5c-carotid-normal.html\""
+        ],
+        [
+          "href=\"../tours/carotid/carotid-limited.html\"",
+          "href=\"../tours/carotid/wave5c-carotid-limited.html\""
+        ],
+        [
+          "href=\"../tours/carotid/carotid-plaque.html\"",
+          "href=\"../tours/carotid/wave5c-carotid-plaque.html\""
+        ],
+        [
+          "</main>",
+          "<p><a href=\"../../wave5c/carotid-survey/\">Bilateral carotid duplex stations</a></p><p><a href=\"../../wave5e/cardiac/\">Standalone adult echocardiography</a></p></main>"
+        ],
+        [
+          "href=\"../tours/pregnancy-early/pregnancy-early-abnormal.html\"",
+          "href=\"../tours/pregnancy-early/wave5d-pregnancy-early-abnormal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-early/pregnancy-early-limited.html\"",
+          "href=\"../tours/pregnancy-early/wave5d-pregnancy-early-limited.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-early/pregnancy-early-normal.html\"",
+          "href=\"../tours/pregnancy-early/wave5d-pregnancy-early-normal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-first/pregnancy-first-abnormal.html\"",
+          "href=\"../tours/pregnancy-first/wave5d-pregnancy-first-abnormal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-first/pregnancy-first-limited.html\"",
+          "href=\"../tours/pregnancy-first/wave5d-pregnancy-first-limited.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-first/pregnancy-first-normal.html\"",
+          "href=\"../tours/pregnancy-first/wave5d-pregnancy-first-normal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-mid/pregnancy-mid-abnormal.html\"",
+          "href=\"../tours/pregnancy-mid/wave5d-pregnancy-mid-abnormal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-mid/pregnancy-mid-limited.html\"",
+          "href=\"../tours/pregnancy-mid/wave5d-pregnancy-mid-limited.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-mid/pregnancy-mid-normal.html\"",
+          "href=\"../tours/pregnancy-mid/wave5d-pregnancy-mid-normal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-late/pregnancy-late-abnormal.html\"",
+          "href=\"../tours/pregnancy-late/wave5d-pregnancy-late-abnormal.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-late/pregnancy-late-limited.html\"",
+          "href=\"../tours/pregnancy-late/wave5d-pregnancy-late-limited.html\""
+        ],
+        [
+          "href=\"../tours/pregnancy-late/pregnancy-late-normal.html\"",
+          "href=\"../tours/pregnancy-late/wave5d-pregnancy-late-normal.html\""
+        ],
+        [
+          "href=\"../tours/echo/echo-normal.html\"",
+          "href=\"../tours/echo/wave5e-echo-normal.html\""
+        ],
+        [
+          "href=\"../tours/echo/echo-aortic-stenosis.html\"",
+          "href=\"../tours/echo/wave5e-echo-aortic-stenosis.html\""
+        ],
+        [
+          "href=\"../tours/echo/echo-limited.html\"",
+          "href=\"../tours/echo/wave5e-echo-limited.html\""
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/index.html",
+      "sha256": "c437f7b3ac2aca3109a338f43717427db7ec616e61b4b0c49c0e9f64847e748e"
+    }
+  ],
+  "recipeInputs": [
+    "experiments/ultrasound-sweep/carotid-survey/duplex.js",
+    "experiments/ultrasound-sweep/worked_slicer/cardiac_overlay.py",
+    "experiments/ultrasound-sweep/worked_slicer/carotid_runtime.py",
+    "experiments/ultrasound-sweep/worked_slicer/compact.py",
+    "experiments/ultrasound-sweep/worked_slicer/compose_overnight.py",
+    "experiments/ultrasound-sweep/worked_slicer/duplex_overlay.py",
+    "experiments/ultrasound-sweep/worked_slicer/late-growth.js",
+    "experiments/ultrasound-sweep/worked_slicer/pregnancy-biometry.js",
+    "experiments/ultrasound-sweep/worked_slicer/pregnancy-nuchal.js",
+    "experiments/ultrasound-sweep/worked_slicer/pregnancy-scan.js",
+    "experiments/ultrasound-sweep/worked_slicer/pregnancy_runtime.py",
+    "experiments/ultrasound-sweep/worked_slicer/pretrial.py",
+    "experiments/ultrasound-sweep/worked_slicer/pretrial_visits/carotid-normal/wave5c-doppler.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/verify-windows.mjs",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-ratios.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-abnormal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-abnormal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/wave5e-as-signal.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/wave5e-normal-physics.js",
+    "lib/med_assets/ultrasound_worked_catalog.py"
+  ],
+  "routeNamespace": "wave5e-",
+  "schemaVersion": 2,
+  "standalone": {
+    "cardiac": {
+      "exceptions": [
+        {
+          "category": "procedural-motion",
+          "scope": "Modeled heart-cycle contraction, valve motion and vessel dynamics within the independently verified named windows.",
+          "views": [
+            "a2c",
+            "a3c",
+            "a4c",
+            "a5c",
+            "plax",
+            "psax-apical",
+            "psax-av",
+            "psax-mv",
+            "psax-papillary",
+            "rv-focused",
+            "rv-inflow",
+            "rv-outflow",
+            "subcostal-4c",
+            "subcostal-aorta",
+            "subcostal-ivc",
+            "subcostal-sax",
+            "suprasternal-arch"
+          ]
+        },
+        {
+          "category": "procedural-motion",
+          "scope": "The separately authorized six-second respiratory width exercise at the selected transverse IVC plane.",
+          "views": [
+            "subcostal-ivc"
+          ]
+        },
+        {
+          "category": "signal-measurement",
+          "scope": "Biplane contour exercise at the verified ED and ES phases. Show 58% as geometric practice and withhold acquired EF.",
+          "views": [
+            "a2c",
+            "a4c"
+          ]
+        },
+        {
+          "category": "signal-measurement",
+          "scope": "Only the named acquired signals and measurements qualified in the standalone batch-2 report. The three obstructed spectral traces stay withheld."
+        }
+      ],
+      "receipt": {
+        "dispatchSha256": "4864aedbf4b9c42f6122e150da0aba738fc03e4a9845d3b6bbe073558ef72de9",
+        "governedMeshesSha256": "4bd6d6dec20d6f8c034fc5a853d08301d2c8ce05f96b5f392401023e2e496dc6",
+        "navigationRoute": "/ultrasound-player/wave5e/",
+        "route": "/ultrasound-player/wave5e/cardiac/",
+        "views": [
+          "a2c",
+          "a3c",
+          "a4c",
+          "a5c",
+          "plax",
+          "psax-apical",
+          "psax-av",
+          "psax-mv",
+          "psax-papillary",
+          "rv-focused",
+          "rv-inflow",
+          "rv-outflow",
+          "subcostal-4c",
+          "subcostal-aorta",
+          "subcostal-ivc",
+          "subcostal-sax",
+          "suprasternal-arch"
+        ]
+      }
+    },
+    "duplex": {
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "mode": "directional color",
+          "stations": [
+            "right-cca-prox",
+            "right-cca-dist",
+            "right-bulb",
+            "right-ica-prox",
+            "right-ica-mid",
+            "right-ica-dist",
+            "right-eca",
+            "right-vertebral",
+            "right-subclavian",
+            "left-cca-prox",
+            "left-cca-dist",
+            "left-bulb",
+            "left-ica-prox",
+            "left-ica-mid",
+            "left-ica-dist",
+            "left-eca",
+            "left-vertebral",
+            "left-subclavian"
+          ]
+        },
+        {
+          "category": "signal-measurement",
+          "mode": "centered pulsed-wave Doppler",
+          "stations": [
+            "right-cca-prox",
+            "right-cca-dist",
+            "right-ica-prox",
+            "right-ica-mid",
+            "right-ica-dist",
+            "right-eca",
+            "right-vertebral",
+            "right-subclavian",
+            "left-cca-prox",
+            "left-cca-dist",
+            "left-ica-prox",
+            "left-ica-mid",
+            "left-ica-dist",
+            "left-eca",
+            "left-vertebral",
+            "left-subclavian"
+          ]
+        },
+        {
+          "category": "procedural-motion",
+          "mode": "flow phase and pulsatility",
+          "stations": [
+            "right-cca-prox",
+            "right-cca-dist",
+            "right-bulb",
+            "right-ica-prox",
+            "right-ica-mid",
+            "right-ica-dist",
+            "right-eca",
+            "right-vertebral",
+            "right-subclavian",
+            "left-cca-prox",
+            "left-cca-dist",
+            "left-bulb",
+            "left-ica-prox",
+            "left-ica-mid",
+            "left-ica-dist",
+            "left-eca",
+            "left-vertebral",
+            "left-subclavian"
+          ]
+        }
+      ],
+      "receipt": {
+        "governedMeshesSha256": "291a81a4df59588496405794d26a8e6f9d94713ac5b018c044b09517140f3c33",
+        "predecessorSha256": "e65d30050c56f4b24903fe67e4579f99dcd0f6ba37f11783dc2956a84d36d6bb",
+        "route": "/ultrasound-player/wave5c/carotid-survey/",
+        "stageSha256": "84492dc695075beac2e6f5ebaa9be6a45e6d983e7bbc8288acedc3eb08edf3c5",
+        "stations": [
+          "right-cca-prox",
+          "right-cca-dist",
+          "right-bulb",
+          "right-ica-prox",
+          "right-ica-mid",
+          "right-ica-dist",
+          "right-eca",
+          "right-vertebral",
+          "right-subclavian",
+          "left-cca-prox",
+          "left-cca-dist",
+          "left-bulb",
+          "left-ica-prox",
+          "left-ica-mid",
+          "left-ica-dist",
+          "left-eca",
+          "left-vertebral",
+          "left-subclavian"
+        ],
+        "trackedSectionRoutes": [
+          "/ultrasound-player/wave5c/carotid-survey/data/scenes/left-stitched.mesh",
+          "/ultrasound-player/wave5c/carotid-survey/data/scenes/right-stitched.mesh"
+        ]
+      }
+    }
+  },
+  "standaloneReleaseFilesSha256": {
+    "wave5c": "f6f80c3c2f150ae24b35efbeda988a34c73f12eee67cbc4a316ec9740710655a",
+    "wave5e": "967fa493a9989e4a81e2da26daded7f2697bbc2322a3b9a1dddce06e6c588a14"
+  },
+  "standaloneRoutesSha256": "f9c076bc6bb92551f0ddab86b96ba42f9a86e11350477f0f7919ebeb77a8a79d",
+  "taskLimits": [
+    "Keep both bulb stations color only.",
+    "Keep arbitrary off-center PW containment and the recorded subclavian and temporal-bone localization claims held.",
+    "Keep the two limited distal left ICA attempts and left ratio unquantified.",
+    "Keep the Wave 5B portal and hepatic-vein Doppler holds.",
+    "Keep the two pregnancy ordinary saved frames. Label fluid rulers as selected intervals within their eligible saved planes.",
+    "Keep all ten echo-normal ordinary holds and both unsupported normal M-mode traces withheld.",
+    "Keep acquired biplane EF and three obstructed standalone spectra withheld. The standalone 58% value is geometric practice."
+  ],
+  "verificationControls": {
+    "controls": 28,
+    "heldControls": 14
+  },
+  "visitOrder": [
+    "aaa-positive",
+    "aaa-indeterminate",
+    "aaa-negative",
+    "carotid-normal",
+    "carotid-limited",
+    "carotid-plaque",
+    "pregnancy-early-abnormal",
+    "pregnancy-early-limited",
+    "pregnancy-early-normal",
+    "pregnancy-first-abnormal",
+    "pregnancy-first-limited",
+    "pregnancy-first-normal",
+    "pregnancy-mid-abnormal",
+    "pregnancy-mid-limited",
+    "pregnancy-mid-normal",
+    "pregnancy-late-abnormal",
+    "pregnancy-late-limited",
+    "pregnancy-late-normal",
+    "echo-normal",
+    "echo-aortic-stenosis",
+    "echo-limited"
+  ],
+  "visits": {
+    "aaa-indeterminate": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "anterior-distal-attempt",
+            "lateral-distal-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "native-acquisition",
+          "scope": "The two separately registered gas-limited distal attempts."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-indeterminate.html",
+      "sha256": "f73f68f9134797a8a33b76ff40e36f8eebf26cd1d2e8c35e2c97746f5fa515fa"
+    },
+    "aaa-negative": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/visit.json",
+      "exceptions": [],
+      "originalPlayback": {
+        "iliac-bifurcation": {
+          "evidence": "nativeContinuity",
+          "reason": "The native s1233 labels show separate arterial segments. Continuous bifurcation is unverified.",
+          "reopen": "Obtain independently verified continuous s1233 junction labels or same-case source-traced geometry with bilateral joins. Pass contour, contact and saved-frame playback checks at the split.",
+          "route": "/ultrasound-player/worked/tours/aaa/aaa-negative.html?chapter=iliac-bifurcation&frame=14"
+        }
+      },
+      "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-negative.html",
+      "sha256": "18fc21dfeda45ac6efcac13519668c5ecffba1108ba3d0eb5ea347adff8b026b"
+    },
+    "aaa-positive": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "sac-long-axis"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "authored-reference",
+          "scope": "Illustrative color direction within the lumen at the frame 7 steering probe."
+        }
+      ],
+      "originalPlayback": {
+        "iliac-bifurcation": {
+          "evidence": "native-accuracy",
+          "reason": "The native s1233 labels leave a gap between the aorta and both common iliacs.",
+          "reopen": "Replay a governed, independently reviewed continuous aorta-to-bilateral-iliac junction in the s1233 frame.",
+          "route": "/ultrasound-player/worked/tours/aaa/aaa-positive.html?chapter=iliac-bifurcation&frame=14"
+        }
+      },
+      "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-positive.html",
+      "sha256": "92e2a71f670a30f02221831452a1d80b4f168d90a089e4987f9a9e00a340d3da"
+    },
+    "carotid-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "left-distal-ica",
+            "left-distal-ica-retry"
+          ],
+          "decision": "proposed",
+          "evidence": "limitedWindows",
+          "scope": "Source-registered mandibular surface occlusion with the distal left ICA signal withheld."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Authored color and eligible centered PW at the saved native left and right gates."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Illustrative signed flow phase and waveform pulsatility at qualified gates."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-limited.html",
+      "sha256": "ae824427d245d4d76ca09461a06fa51ed73f72d719237fb77dfaff36e36f5c33"
+    },
+    "carotid-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "normalSignal",
+          "scope": "Authored directional in-lumen color; centered PW at 12 qualified saved atlas stations."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "normalSignal",
+          "scope": "Authored arterial flow phase and pulsatility in these saved color and PW chapters."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-normal.html",
+      "sha256": "26f3f25d9b80a3041f5bfb01888b016f45049d9beae07a519be724a9976603c8"
+    },
+    "carotid-plaque": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-before",
+            "right-jet",
+            "right-beyond",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Signed color and authored PW envelopes in the active visible arterial lumen. Color-only chapters withhold spectral measurements."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-before",
+            "right-jet",
+            "right-beyond",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Illustrative directional flow and waveform phase bound to the saved registered section."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-plaque.html",
+      "sha256": "24ba1a3e7356b27481d768b761c00e4cc60dd602cf98926968093dcd8f95123f"
+    },
+    "echo-aortic-stenosis": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-aortic-stenosis/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "a5c-doppler-lvot",
+            "a5c-doppler-aortic",
+            "right-parasternal-doppler-aortic"
+          ],
+          "decision": "Proposed for Wave 5E-3 review",
+          "evidence": "accuracy",
+          "scope": "Registered modeled finite proximal PW and two complete signed CW windows through one patent eccentric jet."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-aortic-stenosis.html",
+      "sha256": "5713f68e7deb648ee879a37485d682c9e5f8195bb3ace6008a1db92d0e86c647"
+    },
+    "echo-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "psax-av-section",
+            "plax-section",
+            "a5c-doppler-aortic",
+            "right-parasternal-doppler-aortic"
+          ],
+          "decision": "proposed",
+          "evidence": "authoredAccuracy",
+          "part": "aortic-cusp-a",
+          "scope": "Registered eccentric restricted anatomy from loaded exact cusp and calcific surfaces in the shared mechanical clock."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "a5c-doppler-aortic",
+            "right-parasternal-doppler-aortic"
+          ],
+          "decision": "proposed",
+          "evidence": "interruptedSignal",
+          "part": "aorta-lumen",
+          "scope": "Separately registered two-window shoulder return around the original source gap. Withhold all derived findings."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-limited.html",
+      "sha256": "f57de9c76a03d59a6d3e2171f7995b3f50c68f500fde1fd3096ae3f7f1838ca2"
+    },
+    "echo-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "a4c-color-mitral",
+            "a5c-color-aortic",
+            "rv-outflow-color-pulmonary"
+          ],
+          "decision": "Proposed for lead review",
+          "evidence": "normal-physics",
+          "scope": "Signed modeled color within acquired blood and the qualified fan in the three named saved acquisitions."
+        }
+      ],
+      "originalPlayback": {
+        "a2c-section": {
+          "evidence": "apical-contact-proof",
+          "evidenceFrame": 27,
+          "reason": "Both frozen apical planes have bone or cartilage ahead of required ED and ES contour and disk tips. Nearby same-plane exact skin segments remain obstructed. The LA volume and RA area lack separate qualified contours.",
+          "reopen": "Qualify two distinct cage-clear LV planes with bases, apices and all disk ends acquired at ED and ES. Independently qualify each atrial result.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=a2c-section&frame=27"
+        },
+        "a4c-doppler-mitral": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 38,
+          "reason": "At both filling peaks only 15 of 27 finite gate rays are clear. At early filling, seven finite gate points leave the LV lumen.",
+          "reopen": "Verify a cage-clear finite PW gate and a complete signed, unaliased filling envelope for the original acquisition.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=a4c-doppler-mitral&frame=38"
+        },
+        "a5c-doppler-aortic": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 38,
+          "reason": "The frozen beam projects the prescribed peak to about 1.24 m/s. The original 1.31 m/s and mean gradient require a complete qualified envelope.",
+          "reopen": "Prove the original peak and mean gradient from a complete signed synchronized CW trace through an open and visible aperture.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=a5c-doppler-aortic&frame=38"
+        },
+        "a5c-doppler-lvot": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 38,
+          "reason": "The peak finite gate lies inside visible LVOT blood, but the frozen beam projects the prescribed value of 1.02 m/s to about 0.88 m/s.",
+          "reopen": "Support the original peak with a finite cage-clear LVOT gate, complete signed envelope and measured Nyquist qualification.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=a5c-doppler-lvot&frame=38"
+        },
+        "rv-focused-doppler-tr": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 38,
+          "reason": "The TR envelope is a separate prescribed example. The registered geometry has no independently governed backward jet for the reported peak or gradient.",
+          "reopen": "Govern a backward jet through the tricuspid valve and prove the finite unobstructed path and complete signed envelope before computing the gradient.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=rv-focused-doppler-tr&frame=38"
+        },
+        "rv-inflow-color-tricuspid": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 30,
+          "reason": "Both candidate directional color cells at the saved filling phase are behind a cage obstacle.",
+          "reopen": "Acquire visible forward color inside the correct blood pool through the open junction with unobstructed rays at the saved pose.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=rv-inflow-color-tricuspid&frame=30"
+        },
+        "rv-inflow-doppler-tricuspid": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 38,
+          "reason": "All 27 finite gate points leave the RV lumen at the early filling peak. The physical beam projects approximately 16 and 12 cm/s at the two prescribed peak instants.",
+          "reopen": "Verify a finite PW gate completely inside the moving RV blood pool at both filling peaks with the original readout supported by the acquired beam.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=rv-inflow-doppler-tricuspid&frame=38"
+        },
+        "rv-inflow-section": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 27,
+          "reason": "At the saved pose, none of the 85 RV interior or 16 tricuspid target rays reaches the intended structure through the cage.",
+          "reopen": "Show the acquired RV inlet and tricuspid tissue together on unobstructed rays at the saved acquisition, or independently review a separately named replacement.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=rv-inflow-section&frame=27"
+        },
+        "rv-outflow-doppler-pulmonary": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 38,
+          "reason": "The frozen beam projects the prescribed peak to about 0.66 m/s. The original entry reports 0.96 m/s.",
+          "reopen": "Prove the original peak from a complete acquired signed CW return through the moving pulmonary aperture and finite unobstructed blood path.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=rv-outflow-doppler-pulmonary&frame=38"
+        },
+        "subcostal-4c-section": {
+          "evidence": "normal-physics",
+          "evidenceFrame": 27,
+          "reason": "The ordinary pericardial example uses an expanded chamber hull and a diagram. The registered data have no apposed layers for a no-effusion survey.",
+          "reopen": "Govern apposed tissue layers and show the complete pericardial relationship in an acquired subcostal and separate parasternal sweep.",
+          "route": "/ultrasound-player/worked/tours/echo/echo-normal.html?chapter=subcostal-4c-section&frame=27"
+        }
+      },
+      "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-normal.html",
+      "sha256": "ea0375df9d78f33d923fcc06af628227c76b67830bd19bd84283ae83835845c8"
+    },
+    "pregnancy-early-abnormal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal/visit.json",
+      "exceptions": [],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-abnormal.html",
+      "sha256": "29b17b5039fa22bd731c2f85d7a0244afdb9022c22992711159dc57e47a48603"
+    },
+    "pregnancy-early-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "right-adnexa",
+            "right-adnexal-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "acoustic-window",
+          "scope": "The exact localized bowel-shadow mask at both saved right adnexal approaches."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-limited.html",
+      "sha256": "0be7429e3ee1f15cc8a5525678191d2f9af56963718414f00921b927db1034a0"
+    },
+    "pregnancy-early-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "embryonic-mmode"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "normal-accuracy",
+          "scope": "Authored depth motion of the registered embryonic cardiac interface at the M-line, frame 38."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "embryonic-mmode"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "normal-accuracy",
+          "scope": "Rate from three modeled cycles in 1.25 seconds at the verified embryonic cardiac interface, frame 38."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-normal.html",
+      "sha256": "0cdfbf4b8a71ab3dd60ba149667daf0b1d1fc8156065860394592064deb0416a"
+    },
+    "pregnancy-first-abnormal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/visit.json",
+      "exceptions": [
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "first-mmode"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "first-abnormal-accuracy",
+          "scope": "Authored signed motion of the registered cardiac wall at the frozen first-trimester M-line, frame 38."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "first-mmode"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "first-abnormal-accuracy",
+          "scope": "Three modeled cardiac cycles in 1.20 seconds at the registered interface, frame 38."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-abnormal.html",
+      "sha256": "116ed59c02c58183203778b35d301ab7a7c0f215d60b371a960a5603323375fd"
+    },
+    "pregnancy-first-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "nt-initial",
+            "nt-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "failed-nt-window",
+          "scope": "Two source-preserved, opposite oblique NT shadow windows."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "first-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "authoredAccuracy",
+          "scope": "Three modeled cycles in 1.20 seconds at the registered cardiac interface."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "first-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "authoredAccuracy",
+          "scope": "Signed harmonic translation of the visible fetal cardiac interface."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-limited.html",
+      "sha256": "95fb0f1ff264bc9d9fc936584db7fbe1e94e8aa95e5829e04ec221b7755ac1a4"
+    },
+    "pregnancy-first-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "first-mmode"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "normal-accuracy",
+          "scope": "Authored fetal cardiac depth motion along the registered M-line at saved frame 38."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "first-mmode"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "normal-accuracy",
+          "scope": "Fetal heart rate from three modeled cycles at the registered interface over 1.20 seconds."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-normal.html",
+      "sha256": "ba90210007a9f8d320b00a319b67796eae918cdd7e54ebd0585042b976e3dfe2"
+    },
+    "pregnancy-late-abnormal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "ua",
+            "ua-repeat"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "accuracy",
+          "scope": "Four complete modeled pulses with true 0 cm/s EDV at two separately registered free-loop gates, frames 42."
+        }
+      ],
+      "originalPlayback": {
+        "fluid": {
+          "evidence": "fluid-audit",
+          "reason": "The native surveyed section contains an uninterrupted fluid interval longer than the original 17 mm, so the low-fluid finding cannot be reproduced.",
+          "reopen": "Qualify coherent same-case reduced fluid and the survey maximum, with visible tissue boundaries and matched saved B-mode and 3D tips.",
+          "route": "/ultrasound-player/worked/tours/pregnancy-late/pregnancy-late-abnormal.html?chapter=fluid&frame=8"
+        }
+      },
+      "route": "/ultrasound-player/worked/tours/pregnancy-late/wave5d-pregnancy-late-abnormal.html",
+      "sha256": "a2a7958147fbc3134ab2873f240feaed43c8e114152917a37d23c2bfbc9b644e"
+    },
+    "pregnancy-late-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "fluid",
+            "fluid-repeat",
+            "ac-initial",
+            "ac-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "shadow",
+          "scope": "Both original and repeat abdominal and maternal-vertical fluid limitations."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "ua",
+            "ua-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "authoredAccuracy",
+          "scope": "Separate valid free-loop gates with interrupted model traces, withheld PSV, EDV and classification."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-late/wave5d-pregnancy-late-limited.html",
+      "sha256": "303bef00d8ad72feafe77508996ec27b6b7605b803da71686a9e681579d4ff43"
+    },
+    "pregnancy-late-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "ua"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "normal-accuracy",
+          "scope": "Stage-specific finite registered arterial spectral sample at node 6, frame 42, four complete modeled cycles."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-late/wave5d-pregnancy-late-normal.html",
+      "sha256": "ee96e03556b6b44f1592f6e533faadfcafaf2a72e76af163b70a98bb742091d4"
+    },
+    "pregnancy-mid-abnormal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-abnormal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "mid-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-abnormal-accuracy",
+          "scope": "Three complete modeled cycles from the acquired ventricular interface."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "mid-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-abnormal-accuracy",
+          "scope": "Signed depth motion on the governed left ventricular interface."
+        }
+      ],
+      "originalPlayback": {
+        "biometry-abdomen": {
+          "evidence": "bio-abnormal-ac",
+          "frame": 8,
+          "reason": "The saved AC ellipse crosses the modeled omphalocele membrane and space on the anterior arc. The skin perimeter is incomplete.",
+          "reopen": "Find and verify a closed abdominal skin contour in a clinically consistent measurement plane while preserving the modeled omphalocele.",
+          "route": "/ultrasound-player/worked/tours/pregnancy-mid/pregnancy-mid-abnormal.html?chapter=biometry-abdomen&frame=8"
+        }
+      },
+      "route": "/ultrasound-player/worked/tours/pregnancy-mid/wave5d-pregnancy-mid-abnormal.html",
+      "sha256": "f3b62b813d163b7b7318a8a9026eef85ba1ff7e1cca832cf4c713727040e8cfd"
+    },
+    "pregnancy-mid-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "mid-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-limited-accuracy",
+          "scope": "Three complete modeled cycles from the acquired ventricular interface."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "mid-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-limited-accuracy",
+          "scope": "Signed depth motion on the governed left ventricular interface."
+        },
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "lvot",
+            "rvot",
+            "3vv",
+            "3vt",
+            "lvot-repeat",
+            "rvot-repeat",
+            "3vv-repeat",
+            "3vt-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-limited-shadow",
+          "scope": "Four exact outflow and three-vessel windows and their distinct lateral repeat masks."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-mid/wave5d-pregnancy-mid-limited.html",
+      "sha256": "1526cfd0a4007f483a187f8abd8447128ea8e3ebbdc61507279a92dae6f70cce"
+    },
+    "pregnancy-mid-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-mid-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "mid-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-normal-accuracy",
+          "scope": "Three complete modeled cycles from the acquired ventricular interface."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "mid-mmode"
+          ],
+          "decision": "proposed",
+          "evidence": "thorax-normal-accuracy",
+          "scope": "Signed depth motion on the governed left ventricular interface."
+        }
+      ],
+      "originalPlayback": {},
+      "route": "/ultrasound-player/worked/tours/pregnancy-mid/wave5d-pregnancy-mid-normal.html",
+      "sha256": "4543b61812a937068a1e0852025c341f9457071e49871991ad1a6b8499624546"
+    }
+  },
+  "wave": "5C-5E"
+}

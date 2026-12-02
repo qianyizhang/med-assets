@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from med_assets.ultrasound_review import AXES
 from worked_slicer.schema import ACCURACY_FILES
@@ -19,6 +19,9 @@ TORSO_STAGES = {
     "Third trimester": "32 weeks",
 }
 WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8875"
+ADDITIVE_WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8877"
+ADDITIVE_ACCURACY_FILES = (("authoredAccuracy", "authored-accuracy.json"),)
+PLAYER_PREFIX = "/ultrasound-player/"
 
 
 def project_worked_overlay(path, manifest_sha256):
@@ -35,30 +38,83 @@ def project_worked_overlay(path, manifest_sha256):
     if proof is not None and (proof["status"] != "passed" or proof["overlayReceiptSha256"] != receipt_sha256):
         raise ValueError("Worked overlay verification belongs to a different receipt")
 
+    namespace = receipt.get("routeNamespace", "")
+    if namespace and (not re.fullmatch(r"wave5[c-e]-", namespace) or proof is None):
+        raise ValueError("Additive Worked overlays require a verified wave namespace")
+    origin = ADDITIVE_WORKED_OVERLAY_ORIGIN if namespace else WORKED_OVERLAY_ORIGIN
+    receipt_routes = receipt["addedRoutes"] if namespace else receipt["replacedRoutes"]
+    index = json.loads(routes) if namespace else None
+    duplex = None
+    if "duplex" in receipt:
+        route = receipt["duplex"]["route"]
+        report = "verification/duplex-verification.json"
+        if (
+            proof is None
+            or index is None
+            or route != "/ultrasound-player/wave5c/carotid-survey/"
+            or route not in receipt_routes
+            or route not in index
+        ):
+            raise ValueError("Invalid opt-in bilateral duplex route")
+        checked = proof["duplex"]
+        if (checked["route"] != route or checked["stations"] != len(set(receipt["duplex"]["stations"]))
+                or sha256((path.parent / report).read_bytes()).hexdigest() != checked["reportSha256"]):
+            raise ValueError("Opt-in duplex verification differs from the overlay receipt")
+        duplex = dict(url=origin + route, stations=checked["stations"], evidence=f"{origin}/{report}")
+
+    cardiac = None
+    if "cardiac" in receipt:
+        route = receipt["cardiac"]["route"]
+        report = "verification/cardiac-verification.json"
+        if (
+            proof is None
+            or index is None
+            or namespace != "wave5e-"
+            or route != "/ultrasound-player/wave5e/cardiac/"
+            or route not in receipt_routes
+            or route not in index
+        ):
+            raise ValueError("Invalid opt-in standalone cardiac route")
+        checked = proof["cardiac"]
+        views = receipt["cardiac"]["views"]
+        if (
+            checked["route"] != route
+            or len(views) != 17
+            or len(set(views)) != 17
+            or checked["views"] != 17
+            or sha256((path.parent / report).read_bytes()).hexdigest() != checked["reportSha256"]
+        ):
+            raise ValueError("Opt-in cardiac verification differs from the overlay receipt")
+        cardiac = dict(url=origin + route, views=checked["views"], evidence=f"{origin}/{report}")
+
     visits = []
     for visit in receipt["visits"]:
         route = visit["route"]
         key = visit["id"]
+        visit_namespace = visit.get("routeNamespace", namespace)
         if not (
             re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)
             and re.fullmatch(r"/ultrasound-player/worked/tours/[a-z0-9-]+/[a-z0-9-]+\.html", route)
-            and route.endswith(f"/{key}.html")
-            and route in receipt["replacedRoutes"]
+            and (visit_namespace == namespace or re.fullmatch(r"wave5[c-e]-", visit_namespace)
+                 and visit_namespace < namespace)
+            and route.endswith(f"/{visit_namespace}{key}.html")
+            and route in receipt_routes
+            and (index is None or route in index)
         ):
             raise ValueError("Invalid opt-in Worked route")
         links = {}
         if proof:
             evidence = proof["visits"][key]
-            for name, file in ACCURACY_FILES:
+            for name, file in ACCURACY_FILES + ADDITIVE_ACCURACY_FILES:
                 if name not in evidence:
                     continue
                 relative = f"verification/{key}/{file}"
                 if sha256((path.parent / relative).read_bytes()).hexdigest() != evidence[name]:
                     raise ValueError(f"Worked overlay accuracy receipt changed: {key}/{file}")
-                links[name] = f"{WORKED_OVERLAY_ORIGIN}/{relative}"
+                links[name] = f"{origin}/{relative}"
             if not links:
                 raise ValueError(f"Missing Worked overlay accuracy receipt: {key}")
-        chapters = [dict(chapter, url=(f"{WORKED_OVERLAY_ORIGIN}{route}?" + urlencode({
+        chapters = [dict(chapter, url=(f"{origin}{route}?" + urlencode({
             "chapter": chapter["id"], "frame": chapter["frame"],
         }) + "#exam")) for chapter in visit["chapters"]]
         held = visit.get("heldChapters", {})
@@ -66,34 +122,82 @@ def project_worked_overlay(path, manifest_sha256):
                            heldChapters=held))
     return dict(
         status="Verified" if proof else "Assembled",
+        wave=namespace[4:6].upper() if namespace else "5B",
         controlChapters=proof["controls"] if proof else None,
         receiptSha256=receipt_sha256,
-        receiptUrl=f"{WORKED_OVERLAY_ORIGIN}/overlay-receipt.json",
-        verificationUrl=f"{WORKED_OVERLAY_ORIGIN}/verification/verification.json" if proof else None,
+        receiptUrl=f"{origin}/overlay-receipt.json",
+        verificationUrl=f"{origin}/verification/verification.json" if proof else None,
         visits=visits,
+        duplex=duplex,
+        cardiac=cardiac,
     )
 
 
-def project_worked_acquisition_frames(cases, registered):
-    """Project canonical playback frames independently of the historical review frames."""
-    if registered is None:
-        return {}
+def project_worked_acquisitions(cases, catalog, routes):
+    """Project exact playback links alongside the separate historical review frames."""
+    registered = catalog["registeredAcquisitions"]
     indexed = {case["id"]: case for case in cases}
-    result = {}
+    canonical = {
+        visit["id"]: PLAYER_PREFIX + "worked/" + visit["route"] for visit in catalog["visits"]
+    }
+    visits = {}
+
+    def saved_url(route, chapter, frame):
+        if route not in routes or type(frame) is not int or frame < 0:
+            raise ValueError(f"Invalid canonical Worked playback: {route}/{chapter}")
+        query = urlencode({"chapter": chapter, "frame": frame})
+        return f"{route.removeprefix(PLAYER_PREFIX)}?{query}#exam"
+
     for visit in registered["visits"]:
         key = visit["id"]
         case = indexed.get(key)
-        if case is None or visit["route"] != f"/ultrasound-player/worked/{case['url']}":
+        route = visit["route"]
+        if case is None or key in visits or route != canonical.get(key):
             raise ValueError(f"Canonical Worked route differs from Coverage: {key}")
         chapter_frames = {chapter["id"]: chapter["frame"] for chapter in visit["chapters"]}
         held = visit.get("heldChapters", {})
-        chapters = {chapter["id"] for chapter in case["chapters"]}
-        if (chapter_frames.keys() & held.keys()
-                or chapters != chapter_frames.keys() | held.keys()
-                or any(type(frame) is not int or frame < 0 for frame in chapter_frames.values())):
+        chapters = {chapter["id"]: chapter for chapter in case["chapters"]}
+        if (
+            len(chapter_frames) != len(visit["chapters"])
+            or chapter_frames.keys() & held.keys()
+            or chapters.keys() != chapter_frames.keys() | held.keys()
+        ):
             raise ValueError(f"Canonical Worked chapters differ from Coverage: {key}")
-        result[key] = chapter_frames
-    return result
+        links = {
+            chapter: dict(url=saved_url(route, chapter, frame), held=False)
+            for chapter, frame in chapter_frames.items()
+        }
+        ordinary = f"{PLAYER_PREFIX}worked/{case['url']}"
+        for chapter, hold in held.items():
+            # Wave 5B holds inherit the archived chapter frame. Later seals carry the exact ordinary URL.
+            frame = chapters[chapter]["evidenceFrame"]
+            if "route" in hold:
+                target = urlsplit(hold["route"])
+                query = parse_qs(target.query, keep_blank_values=True)
+                frames = query.get("frame", [])
+                if (
+                    target.path != ordinary
+                    or target.scheme
+                    or target.netloc
+                    or target.fragment
+                    or query.keys() != {"chapter", "frame"}
+                    or query["chapter"] != [chapter]
+                    or len(frames) != 1
+                    or not re.fullmatch(r"[0-9]+", frames[0])
+                ):
+                    raise ValueError(f"Invalid ordinary Worked playback: {key}/{chapter}")
+                frame = int(frames[0])
+            links[chapter] = dict(url=saved_url(ordinary, chapter, frame), held=True)
+        visits[key] = links
+
+    standalone = {}
+    for wave in registered.get("waves", {}).values():
+        for key, scope in wave["standalone"].items():
+            route = scope["receipt"]["route"]
+            if key in standalone or not route.startswith(PLAYER_PREFIX) or route not in routes:
+                raise ValueError(f"Invalid canonical standalone playback: {key}")
+            standalone[key] = route.removeprefix(PLAYER_PREFIX)
+    return dict(visits=visits, standalone=standalone)
 
 
 def export_key(pin):

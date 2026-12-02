@@ -1,0 +1,79 @@
+{
+  "donor-ovary": {
+    "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary",
+    "title": "right-ovary",
+    "sourceType": "governed export",
+    "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+    "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-ovary.mesh",
+    "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+    "bytes": 7412,
+    "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA"
+  },
+  "donor-tube": {
+    "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube",
+    "title": "right-uterine-tube",
+    "sourceType": "governed export",
+    "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+    "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-uterine-tube.mesh",
+    "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+    "bytes": 117008,
+    "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA"
+  },
+  "donor-sac": {
+    "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:tubal-gestational-sac",
+    "title": "tubal-gestational-sac",
+    "sourceType": "governed export",
+    "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+    "path": "models/ectopic_pregnancy_ultrasound/exports/r01/tubal-gestational-sac.mesh",
+    "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+    "bytes": 66296,
+    "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA"
+  },
+  "donor-yolk": {
+    "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:yolk-sac",
+    "title": "yolk-sac",
+    "sourceType": "governed export",
+    "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+    "path": "models/ectopic_pregnancy_ultrasound/exports/r01/yolk-sac.mesh",
+    "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+    "bytes": 34328,
+    "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA"
+  },
+  "early-uterus": {
+    "sourceId": "anatomy:authored:pregnancy-early@r01:uterus",
+    "title": "uterus",
+    "sourceType": "governed export",
+    "record": "models/pregnancy_early_ultrasound/asset.record.json",
+    "path": "models/pregnancy_early_ultrasound/exports/r01/uterus.mesh",
+    "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+    "bytes": 126056,
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+  },
+  "worked-sampler": {
+    "sourceId": "authored:pregnancy-early-abnormal:worked-sampler",
+    "title": "worked sampler",
+    "sourceType": "authored case recipe",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+    "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+    "bytes": 12659,
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+  },
+  "worked-chapters": {
+    "sourceId": "authored:pregnancy-early-abnormal:worked-chapters",
+    "title": "worked chapters",
+    "sourceType": "authored case recipe",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+    "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+    "bytes": 24502,
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+  },
+  "worked-acquisition": {
+    "sourceId": "authored:pregnancy-early-abnormal:worked-acquisition",
+    "title": "worked acquisition",
+    "sourceType": "authored case recipe",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable.js",
+    "sha256": "3577d5ece44c07456680ed92641789685013743dd60f54c0aed09b17386b3047",
+    "bytes": 24005,
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+  }
+}

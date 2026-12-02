@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-early-abnormal",
+  "title": "Worked early pregnancy · Right tubal ectopic fit",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_early_abnormal_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary",
+      "title": "right-ovary",
+      "sourceType": "governed export",
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-ovary.mesh",
+      "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+      "bytes": 7412,
+      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+      "url": "https://doi.org/10.48539/HBM952.XJJV.857"
+    },
+    {
+      "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube",
+      "title": "right-uterine-tube",
+      "sourceType": "governed export",
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-uterine-tube.mesh",
+      "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+      "bytes": 117008,
+      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+      "url": "https://doi.org/10.48539/HBM952.XJJV.857"
+    },
+    {
+      "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:tubal-gestational-sac",
+      "title": "tubal-gestational-sac",
+      "sourceType": "governed export",
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/tubal-gestational-sac.mesh",
+      "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+      "bytes": 66296,
+      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+      "url": "https://doi.org/10.48539/HBM952.XJJV.857"
+    },
+    {
+      "sourceId": "anatomy:authored:ectopic-pregnancy-ultrasound@r01:yolk-sac",
+      "title": "yolk-sac",
+      "sourceType": "governed export",
+      "record": "models/ectopic_pregnancy_ultrasound/asset.record.json",
+      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/yolk-sac.mesh",
+      "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+      "bytes": 34328,
+      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+      "url": "https://doi.org/10.48539/HBM952.XJJV.857"
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-early@r01:uterus",
+      "title": "uterus",
+      "sourceType": "governed export",
+      "record": "models/pregnancy_early_ultrasound/asset.record.json",
+      "path": "models/pregnancy_early_ultrasound/exports/r01/uterus.mesh",
+      "sha256": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+      "bytes": 126056,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    },
+    {
+      "sourceId": "authored:pregnancy-early-abnormal:worked-sampler",
+      "title": "worked sampler",
+      "sourceType": "authored case recipe",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+      "bytes": 12659,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    },
+    {
+      "sourceId": "authored:pregnancy-early-abnormal:worked-chapters",
+      "title": "worked chapters",
+      "sourceType": "authored case recipe",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+      "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+      "bytes": 24502,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    },
+    {
+      "sourceId": "authored:pregnancy-early-abnormal:worked-acquisition",
+      "title": "worked acquisition",
+      "sourceType": "authored case recipe",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable.js",
+      "sha256": "3577d5ece44c07456680ed92641789685013743dd60f54c0aed09b17386b3047",
+      "bytes": 24005,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  ],
+  "parts": [
+    {
+      "partId": "uterus",
+      "label": "Empty uterine cavity and cervix",
+      "registration": "native"
+    },
+    {
+      "partId": "right-ovary",
+      "label": "Right ovary",
+      "registration": "native"
+    },
+    {
+      "partId": "right-follicles",
+      "label": "Right ovarian follicles",
+      "registration": "native"
+    },
+    {
+      "partId": "left-ovary",
+      "label": "Left ovary",
+      "registration": "native"
+    },
+    {
+      "partId": "left-follicles",
+      "label": "Left ovarian follicles",
+      "registration": "native"
+    },
+    {
+      "partId": "right-tube",
+      "label": "Right tube and widened ampulla",
+      "registration": "native"
+    },
+    {
+      "partId": "tubal-wall",
+      "label": "Extraovarian gestational sac wall",
+      "registration": "native"
+    },
+    {
+      "partId": "tubal-fluid",
+      "label": "Tubal sac lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "ectopic-yolk",
+      "label": "Ectopic yolk-sac rim",
+      "registration": "native"
+    },
+    {
+      "partId": "pouch-fluid",
+      "label": "Posterior cul-de-sac fluid",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_early_abnormal_ultrasound/rebuild.py",
+        "sha256": "a13e531f0e2dc4f9780770893f555a020f0f19bd81b6163d9ab671926fb4e061",
+        "bytes": 7734
+      },
+      "sourceIds": [
+        "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-ovary",
+        "anatomy:authored:ectopic-pregnancy-ultrasound@r01:right-uterine-tube",
+        "anatomy:authored:ectopic-pregnancy-ultrasound@r01:tubal-gestational-sac",
+        "anatomy:authored:ectopic-pregnancy-ultrasound@r01:yolk-sac",
+        "anatomy:authored:pregnancy-early@r01:uterus",
+        "authored:pregnancy-early-abnormal:worked-sampler",
+        "authored:pregnancy-early-abnormal:worked-chapters",
+        "authored:pregnancy-early-abnormal:worked-acquisition"
+      ],
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_early_abnormal_ultrasound/README.md",
+        "case": "pregnancy-early-abnormal",
+        "millimetresPerUnit": 1.5
+      },
+      "partIds": [
+        "uterus",
+        "right-ovary",
+        "right-follicles",
+        "left-ovary",
+        "left-follicles",
+        "right-tube",
+        "tubal-wall",
+        "tubal-fluid",
+        "ectopic-yolk",
+        "pouch-fluid"
+      ],
+      "exports": [
+        {
+          "id": "uterus",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/uterus.mesh",
+          "format": "mesh",
+          "sha256": "ced5c11c7aefe43ab281624a649832229e99628ca65fdc95aa975ea758be9e9f",
+          "bytes": 98096,
+          "triangles": 5448,
+          "partIds": [
+            "uterus"
+          ]
+        },
+        {
+          "id": "right-ovary",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/right-ovary.mesh",
+          "format": "mesh",
+          "sha256": "bbf62dc958f8b4fa53caa5ec0b92d32857ab7dd007fd1c0103a963d25ae5006e",
+          "bytes": 29552,
+          "triangles": 1640,
+          "partIds": [
+            "right-ovary"
+          ]
+        },
+        {
+          "id": "right-follicles",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/right-follicles.mesh",
+          "format": "mesh",
+          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
+          "bytes": 46136,
+          "triangles": 2560,
+          "partIds": [
+            "right-follicles"
+          ]
+        },
+        {
+          "id": "left-ovary",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/left-ovary.mesh",
+          "format": "mesh",
+          "sha256": "a2ebd7e36e70bd07f039384aab129bb9d1bde13639ca0203ead629e54b0c6b83",
+          "bytes": 29552,
+          "triangles": 1640,
+          "partIds": [
+            "left-ovary"
+          ]
+        },
+        {
+          "id": "left-follicles",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/left-follicles.mesh",
+          "format": "mesh",
+          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+          "bytes": 46136,
+          "triangles": 2560,
+          "partIds": [
+            "left-follicles"
+          ]
+        },
+        {
+          "id": "right-tube",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/right-tube.mesh",
+          "format": "mesh",
+          "sha256": "cfbaa690a747fb01bda0639cffcb5b249900634c712e92ee58db7fded87953a9",
+          "bytes": 172808,
+          "triangles": 9600,
+          "partIds": [
+            "right-tube"
+          ]
+        },
+        {
+          "id": "tubal-wall",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/tubal-wall.mesh",
+          "format": "mesh",
+          "sha256": "ed030dba00199646d7ff9591460b8c9b1c54cd6be02da666289022068ce6f61b",
+          "bytes": 66296,
+          "triangles": 3680,
+          "partIds": [
+            "tubal-wall"
+          ]
+        },
+        {
+          "id": "tubal-fluid",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/tubal-fluid.mesh",
+          "format": "mesh",
+          "sha256": "05d15e5ccd3c86972c5169911faa580634cdd8ec93f381097369dec1ab5ea56f",
+          "bytes": 33152,
+          "triangles": 1840,
+          "partIds": [
+            "tubal-fluid"
+          ]
+        },
+        {
+          "id": "ectopic-yolk",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/ectopic-yolk.mesh",
+          "format": "mesh",
+          "sha256": "bfb99434430190d7d7582ddd8d0c567715c8dff1d05545bb75856fb60d091f1d",
+          "bytes": 34328,
+          "triangles": 1904,
+          "partIds": [
+            "ectopic-yolk"
+          ]
+        },
+        {
+          "id": "pouch-fluid",
+          "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/pouch-fluid.mesh",
+          "format": "mesh",
+          "sha256": "efaede9310eb25a1273fdc3e96c79d05bf3b42172774eed6234ead83d7ea7aea",
+          "bytes": 23072,
+          "triangles": 1280,
+          "partIds": [
+            "pouch-fluid"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/uterus.mesh",
+      "sha256": "ced5c11c7aefe43ab281624a649832229e99628ca65fdc95aa975ea758be9e9f",
+      "bytes": 98096,
+      "triangles": 5448
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/right-ovary.mesh",
+      "sha256": "bbf62dc958f8b4fa53caa5ec0b92d32857ab7dd007fd1c0103a963d25ae5006e",
+      "bytes": 29552,
+      "triangles": 1640
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/right-follicles.mesh",
+      "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
+      "bytes": 46136,
+      "triangles": 2560
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/left-ovary.mesh",
+      "sha256": "a2ebd7e36e70bd07f039384aab129bb9d1bde13639ca0203ead629e54b0c6b83",
+      "bytes": 29552,
+      "triangles": 1640
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/left-follicles.mesh",
+      "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+      "bytes": 46136,
+      "triangles": 2560
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/right-tube.mesh",
+      "sha256": "cfbaa690a747fb01bda0639cffcb5b249900634c712e92ee58db7fded87953a9",
+      "bytes": 172808,
+      "triangles": 9600
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/tubal-wall.mesh",
+      "sha256": "ed030dba00199646d7ff9591460b8c9b1c54cd6be02da666289022068ce6f61b",
+      "bytes": 66296,
+      "triangles": 3680
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/tubal-fluid.mesh",
+      "sha256": "05d15e5ccd3c86972c5169911faa580634cdd8ec93f381097369dec1ab5ea56f",
+      "bytes": 33152,
+      "triangles": 1840
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/ectopic-yolk.mesh",
+      "sha256": "bfb99434430190d7d7582ddd8d0c567715c8dff1d05545bb75856fb60d091f1d",
+      "bytes": 34328,
+      "triangles": 1904
+    },
+    {
+      "path": "models/pregnancy_early_abnormal_ultrasound/exports/r01/pouch-fluid.mesh",
+      "sha256": "efaede9310eb25a1273fdc3e96c79d05bf3b42172774eed6234ead83d7ea7aea",
+      "bytes": 23072,
+      "triangles": 1280
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "The worked case uses synthetic bilateral ovarian geometry. The donor right ovarian topology is fitted separately at each authored ovary's position.",
+    "The right tube is a locator port. The frozen acquisition has no distinct B-mode label for its isthmus or ampullary exterior.",
+    "The model is intended for the named worked exam. Hemodynamic status and clinical qualification are outside its scope."
+  ]
+}

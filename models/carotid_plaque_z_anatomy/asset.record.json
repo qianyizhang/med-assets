@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:z-anatomy-carotid-plaque",
+  "title": "Z-Anatomy proximal right ICA eccentric plaque and residual lumen",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/carotid_plaque_z_anatomy",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:z-anatomy:duplex-atlas",
+      "title": "Pinned native duplex atlas extraction manifest",
+      "sourceType": "atlas manifest",
+      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+      "path": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
+      "bytes": 3993,
+      "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25"
+    },
+    {
+      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
+      "title": "Native right ICA with terminal section caps",
+      "sourceType": "native artery",
+      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh",
+      "bytes": 52304,
+      "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63"
+    },
+    {
+      "sourceId": "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica",
+      "title": "Corrected right ICA fork wall and donor exterior",
+      "sourceType": "authored fork variant",
+      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+      "record": "models/carotid_fork_z_anatomy/asset.record.json",
+      "path": "models/carotid_fork_z_anatomy/exports/r01/right-ica.mesh",
+      "bytes": 52304,
+      "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f"
+    }
+  ],
+  "uses": [],
+  "unresolved": [
+    "The focal posterior deposit and lumen partition are modeled in the duplex atlas. They show the saved teaching narrowing and do not claim patient-specific plaque histology.",
+    "The native, unaffected ICA segment immediately beyond the deposit supplies the local reference diameter; the farther cervical PW station is a separate landmark."
+  ],
+  "parts": [
+    {
+      "partId": "residual-lumen",
+      "label": "Right ICA residual lumen",
+      "registration": "illustrative",
+      "sourcePath": "models/carotid_fork_z_anatomy/exports/r01/right-ica.mesh"
+    },
+    {
+      "partId": "posterior-plaque",
+      "label": "Eccentric posterior right ICA plaque",
+      "registration": "illustrative",
+      "sourcePath": "models/carotid_fork_z_anatomy/exports/r01/right-ica.mesh"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/carotid_plaque_z_anatomy/rebuild.py",
+        "bytes": 6737,
+        "sha256": "070712e48e5b6d1c44ce24f81ce6de53a5c35c1c55adf82d2c9e664c818c1e22"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "z-anatomy-duplex",
+        "sweep": "carotid-survey",
+        "millimetresPerUnit": 1.0,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
+      },
+      "sourceIds": [
+        "source:z-anatomy:duplex-atlas",
+        "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
+        "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica"
+      ],
+      "partIds": [
+        "residual-lumen",
+        "posterior-plaque"
+      ],
+      "exports": [
+        {
+          "id": "residual-lumen",
+          "format": "mesh",
+          "path": "models/carotid_plaque_z_anatomy/exports/r01/residual-lumen.mesh",
+          "bytes": 76244,
+          "sha256": "cc66b993f441509d32396bdc6c1ce930c21a97a767b6f8618accddcd252df93a",
+          "triangles": 4234,
+          "partIds": [
+            "residual-lumen"
+          ]
+        },
+        {
+          "id": "posterior-plaque",
+          "format": "mesh",
+          "path": "models/carotid_plaque_z_anatomy/exports/r01/posterior-plaque.mesh",
+          "bytes": 18932,
+          "sha256": "61557c5d4e3cb0a59551fb695fdb74f49a12ca2f06a9277c28bf68cc17e56d26",
+          "triangles": 1050,
+          "partIds": [
+            "posterior-plaque"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "models/carotid_plaque_z_anatomy/candidate-review.json",
+      "bytes": 2351,
+      "sha256": "e6d570f410c3bbb6eae2214c51b4e4064736c0bd483a90cd75b0a1db01cf2b32"
+    }
+  ]
+}

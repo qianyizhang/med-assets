@@ -683,6 +683,7 @@ async function verifyAssessments(browser, manifest) {
   await ready(fixture, right);
   await fixture.locator('#evidence').getByText('Below target · 12/16', { exact: true }).waitFor();
   assert.ok(await fixture.locator('#evidence').getByText('0/4', { exact: false }).count());
+  await fixture.locator('#evidence figcaption').getByText('Candidate', { exact: true }).scrollIntoViewIfNeeded();
   await fixture.getByText('Evidence image unavailable.', { exact: true }).waitFor();
   await fixture.goto(useURL(left));
   await ready(fixture, left);

@@ -1,0 +1,1752 @@
+{
+  "version": 2,
+  "owner": "pregnancy",
+  "familyTitle": "First trimester",
+  "standaloneSweep": "pregnancy-fetus",
+  "baselineManifest": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "record": {
+    "id": "pregnancy-first-abnormal",
+    "family": "pregnancy-first",
+    "title": "Increased nuchal translucency",
+    "indication": "Routine 11–14-week scan · dates, plurality and early anatomy",
+    "kind": "abnormal",
+    "summary": "Modeled teaching case. Routine first-trimester visit with one fetus.",
+    "views": [
+      {
+        "title": "Count fetuses and date by CRL",
+        "image": "views/first-abnormal-01.svg",
+        "caption": "Survey the uterus for fetal number and position, then align the fetal midsagittal plane in neutral posture. Measure crown to rump without including limbs.",
+        "measurement": "One fetus, CRL 62 mm. Using the BMUS curve, 8.052 × √(1.037 × 62) + 23.73 rounds to 88 days (12 wk 4 d).",
+        "referenceIds": ["pregnancy-fetus-12"]
+      },
+      {
+        "title": "Magnify the nuchal region",
+        "image": "views/first-abnormal-02.svg",
+        "caption": "Distinguish amnion from skin. In a neutral midsagittal profile, caliper the inner borders at the widest clear space.",
+        "measurement": "CRL 62 mm; NT 4.5 mm.",
+        "referenceIds": ["pregnancy-nuchal"]
+      },
+      {
+        "title": "Record cardiac activity and basic anatomy",
+        "image": "views/first-abnormal-03.svg",
+        "caption": "Use the cardiac motion line for a time sample. Rotate to axial head and abdominal planes to check the calvarium, midline and choroid plexuses, left-sided stomach and abdominal wall.",
+        "measurement": "3 cycles in 1.20 s × 60 = 150 bpm.",
+        "referenceIds": ["pregnancy-fetus-48"]
+      },
+      {
+        "title": "Survey fetal outline and maternal landmarks",
+        "image": "views/first-abnormal-04.svg",
+        "caption": "Confirm the facial profile, four limbs, longitudinal spine and abdominal wall. Save the placental location and cervix relationship.",
+        "referenceIds": ["pregnancy-fetus-12", "pregnancy-placenta-12"]
+      }
+    ],
+    "impression": "Single fetus dated by CRL to 12 wk 4 d with cardiac activity and increased NT of 4.5 mm. Refer for specialist counseling and assessment.",
+    "limitations": "An increased NT is a risk marker. No genetic diagnosis or complete structural assessment is encoded.",
+    "sources": [
+      {
+        "title": "ISUOG 11–14-week scan",
+        "url": "https://doi.org/10.1002/uog.26106"
+      },
+      {
+        "title": "Acquired comparison · Moroder, nuchal profile at 13 wk 3 d",
+        "url": "https://commons.wikimedia.org/wiki/File:Nuchal_translucency_Dr._Wolfgang_Moroder.jpg"
+      },
+      {
+        "title": "BMUS · fetal measurement and corrected CRL dating curve",
+        "url": "https://www.bmus.org/static/uploads/resources/Aug_2009_Fetal_Measurements_D3NApK5.pdf"
+      },
+      {
+        "title": "Acquired increased NT example · case report, Fig. 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671815/"
+      }
+    ],
+    "workedSlicer": {
+      "coordinates": {
+        "voxelMm": 1.5,
+        "rasMmFromVoxel": [
+          [1.5, 0.0, 0.0, 0.0],
+          [0.0, 1.5, 0.0, 0.0],
+          [0.0, 0.0, 1.5, 0.0],
+          [0.0, 0.0, 0.0, 1.0]
+        ]
+      },
+      "mediaRoot": "wave5d-pregnancy-first-abnormal/",
+      "runtimeSource": "first-trimester-increased-nt",
+      "material": {
+        "mode": "authored-background"
+      },
+      "parts": [
+        {
+          "id": "torso",
+          "label": "Maternal exterior",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "record": "models/pregnancy_first_ultrasound/asset.record.json",
+            "revision": "r03",
+            "export": "torso"
+          },
+          "file": "torso.mesh",
+          "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+          "bytes": 864032,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#bb8d76",
+          "opacity": 0.26
+        },
+        {
+          "id": "uterus",
+          "label": "Uterine wall and cervix",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "record": "models/pregnancy_first_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "uterus"
+          },
+          "file": "uterus.mesh",
+          "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+          "bytes": 144056,
+          "displayOnly": false,
+          "tissue": "muscle",
+          "color": "#bd7d8b",
+          "opacity": 0.37,
+          "tint": [189, 125, 139]
+        },
+        {
+          "id": "placenta",
+          "label": "Posterior placenta",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "record": "models/pregnancy_first_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "placenta"
+          },
+          "file": "placenta.mesh",
+          "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+          "bytes": 135032,
+          "displayOnly": false,
+          "tissue": "liver",
+          "color": "#e79e73",
+          "opacity": 0.62,
+          "tint": [231, 158, 115]
+        },
+        {
+          "id": "amniotic-fluid",
+          "label": "Amniotic fluid",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "record": "models/pregnancy_first_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "amniotic-fluid"
+          },
+          "file": "amniotic-fluid.mesh",
+          "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+          "bytes": 99032,
+          "displayOnly": false,
+          "tissue": "fluid",
+          "color": "#8abbe3",
+          "opacity": 0.13,
+          "tint": [138, 187, 227]
+        },
+        {
+          "id": "maternal-bladder",
+          "label": "Maternal bladder",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "record": "models/pregnancy_first_ultrasound/asset.record.json",
+            "revision": "maternal-context-r01",
+            "export": "maternal-bladder"
+          },
+          "file": "maternal-bladder.mesh",
+          "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+          "bytes": 179132,
+          "displayOnly": false,
+          "tissue": "fluid",
+          "color": "#679ccb",
+          "opacity": 0.53,
+          "tint": [103, 156, 203]
+        },
+        {
+          "id": "fetus",
+          "label": "Fetal surface",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "fetus"
+          },
+          "file": "fetus.mesh",
+          "sha256": "f3c03dbf8d2babdeccfbb47a318fb2418c3d57f94c64c48896565cf89dc07f64",
+          "bytes": 144032,
+          "displayOnly": false,
+          "tissue": "gland",
+          "color": "#e3a6a1",
+          "opacity": 0.62,
+          "tint": [227, 166, 161]
+        },
+        {
+          "id": "cord",
+          "label": "Umbilical cord",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "record": "models/pregnancy_first_ultrasound/asset.record.json",
+            "revision": "r02",
+            "export": "umbilical-cord"
+          },
+          "file": "cord.mesh",
+          "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+          "bytes": 120776,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#b695d4",
+          "opacity": 0.82,
+          "tint": [182, 149, 212]
+        },
+        {
+          "id": "calvarium",
+          "label": "Calvarium",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "calvarium"
+          },
+          "file": "calvarium.mesh",
+          "sha256": "90573b58947ddf05e8d4f3219676fa4a1409fd9d5bd718abb57c7fabad505a1d",
+          "bytes": 144032,
+          "displayOnly": false,
+          "tissue": "bone",
+          "color": "#efdfbd",
+          "opacity": 0.83,
+          "tint": [239, 223, 189]
+        },
+        {
+          "id": "falx",
+          "label": "Falx",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "falx"
+          },
+          "file": "falx.mesh",
+          "sha256": "f57f4610541045d971418c24be32f3bde8ebf6e7ee6eb5527c88e2a73dd87c04",
+          "bytes": 36032,
+          "displayOnly": false,
+          "tissue": "bone",
+          "color": "#dcccac",
+          "opacity": 0.86,
+          "tint": [220, 204, 172]
+        },
+        {
+          "id": "choroid-plexus",
+          "label": "Choroid plexuses",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "choroid-plexus"
+          },
+          "file": "choroid-plexus.mesh",
+          "sha256": "cb4ef2e8cc0d2f80bb639305e3c87eb7bf2adeace3ce40dc938ac5ced4650383",
+          "bytes": 36056,
+          "displayOnly": false,
+          "tissue": "nodule",
+          "color": "#eab78f",
+          "opacity": 0.89,
+          "tint": [234, 183, 143]
+        },
+        {
+          "id": "nasal-bone",
+          "label": "Nasal bone",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "nasal-bone"
+          },
+          "file": "nasal-bone.mesh",
+          "sha256": "29995676e260a67eb4c96443d9174e688317d56dda680fde2e3fb1d3f52559ab",
+          "bytes": 36032,
+          "displayOnly": false,
+          "tissue": "bone",
+          "color": "#f0e1ad",
+          "opacity": 0.9,
+          "tint": [240, 225, 173]
+        },
+        {
+          "id": "fetal-bladder",
+          "label": "Fetal bladder",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "fetal-bladder"
+          },
+          "file": "fetal-bladder.mesh",
+          "sha256": "b6143f59566f77d1000f21cbc98e8cf773da719be906bdf6a70f8d806eb7d1cf",
+          "bytes": 26096,
+          "displayOnly": false,
+          "tissue": "fluid",
+          "color": "#77b9dc",
+          "opacity": 0.78,
+          "tint": [119, 185, 220]
+        },
+        {
+          "id": "spinal-echoes",
+          "label": "Spinal echoes",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "spinal-echoes"
+          },
+          "file": "spinal-echoes.mesh",
+          "sha256": "953851f14708deedc2f0a92ad4ddf5dade0d7d849e399bf004fc955de9a7de92",
+          "bytes": 36236,
+          "displayOnly": false,
+          "tissue": "bone",
+          "color": "#dbdeeb",
+          "opacity": 0.91,
+          "tint": [219, 222, 235]
+        },
+        {
+          "id": "stomach",
+          "label": "Fetal stomach",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "stomach"
+          },
+          "file": "stomach.mesh",
+          "sha256": "f0dae913712f34cc8e1140df4a5d4746a3a148d5fd092fa3da2ef7cb53d0de74",
+          "bytes": 23072,
+          "displayOnly": false,
+          "tissue": "fluid",
+          "color": "#81c7d8",
+          "opacity": 0.81,
+          "tint": [129, 199, 216]
+        },
+        {
+          "id": "heart-interface",
+          "label": "Modeled cardiac interface",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "heart-interface"
+          },
+          "file": "heart-interface.mesh",
+          "sha256": "50d51ac55cec17401793a2bd8ae64017f14920f1743709b4772b95e46856ea02",
+          "bytes": 23072,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#ef8b7a",
+          "opacity": 0.82,
+          "tint": [239, 139, 122]
+        },
+        {
+          "id": "nuchal-fluid",
+          "label": "Nuchal translucency",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "nuchal-fluid"
+          },
+          "file": "nuchal-fluid.mesh",
+          "sha256": "dd81edf3fdd02af3dea3c7a2da123afb4c37e5d423efd7e2782636fe4f65637e",
+          "bytes": 62240,
+          "displayOnly": false,
+          "tissue": "fluid",
+          "color": "#6ab5df",
+          "opacity": 0.82,
+          "tint": [106, 181, 223]
+        },
+        {
+          "id": "posterior-skin",
+          "label": "Posterior fetal skin",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "posterior-skin"
+          },
+          "file": "posterior-skin.mesh",
+          "sha256": "3059876b1039562f74bf815f272f895cb3010014fa5db12ceed80151c7724612",
+          "bytes": 124448,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#f2b391",
+          "opacity": 0.88,
+          "tint": [242, 179, 145]
+        },
+        {
+          "id": "amnion",
+          "label": "Separate amnion",
+          "ref": {
+            "asset": "anatomy:authored:nuchal-translucency",
+            "record": "models/nuchal_translucency_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "amnion-window"
+          },
+          "file": "amnion.mesh",
+          "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+          "bytes": 62240,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#89d3ae",
+          "opacity": 0.66,
+          "tint": [137, 211, 174]
+        },
+        {
+          "id": "cervical-canal",
+          "label": "Cervical canal and internal os",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-limited",
+            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "cervical-canal"
+          },
+          "file": "cervical-canal.mesh",
+          "sha256": "43af54e204224a7f5630a81585f43787f812146ced81fa9c99148c202105a408",
+          "bytes": 21632,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#e3bd9b",
+          "opacity": 0.78,
+          "tint": [227, 189, 155]
+        },
+        {
+          "id": "right-arm",
+          "label": "Right arm",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "right-arm"
+          },
+          "file": "right-arm.mesh",
+          "sha256": "7e391dba69594d3d8e168bae525e40d5ead6d19f4cb10f3c8236cd4e59630d6a",
+          "bytes": 144392,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#e7ab70",
+          "opacity": 0.83,
+          "tint": [231, 171, 112]
+        },
+        {
+          "id": "left-arm",
+          "label": "Left arm",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "left-arm"
+          },
+          "file": "left-arm.mesh",
+          "sha256": "71dea5646b679f2ed4903a85849c3b111e74d0eec32d2c4b5d19acf234072d32",
+          "bytes": 139712,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#e7ab70",
+          "opacity": 0.83,
+          "tint": [231, 171, 112]
+        },
+        {
+          "id": "right-leg",
+          "label": "Right leg",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "right-leg"
+          },
+          "file": "right-leg.mesh",
+          "sha256": "b79256c63cc72c01d2d262d4815c5be99efb672ea06e6825bdac826219cbadce",
+          "bytes": 169448,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#e7ab70",
+          "opacity": 0.83,
+          "tint": [231, 171, 112]
+        },
+        {
+          "id": "left-leg",
+          "label": "Left leg",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "record": "models/pregnancy_first_abnormal_ultrasound/asset.record.json",
+            "revision": "r01",
+            "export": "left-leg"
+          },
+          "file": "left-leg.mesh",
+          "sha256": "6adb71c9296037a7b8d76b2d35c89f0695f0e780f97f2959aa1081761c0b5877",
+          "bytes": 171320,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#e7ab70",
+          "opacity": 0.83,
+          "tint": [231, 171, 112]
+        }
+      ],
+      "chapters": [
+        {
+          "id": "plurality",
+          "title": "Fetal number and uterine contents",
+          "viewImage": "views/first-abnormal-01.svg",
+          "observation": "Sweep through the whole sac before magnification. This modeled pregnancy has one fetus in the visualized cavity.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 26.28, 6.666666666666667],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 113,
+            "fieldDepthMm": 76.84
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-5.427212174348479, 25.331385091612574, 11.353333333333333], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[-4.696660745457577, 25.544241855275192, 10.7675], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-3.9860185724773203, 25.733244892965143, 10.181666666666667], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-3.2930984360524143, 25.896580365414774, 9.595833333333333], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-2.6154332086587413, 26.032619938151843, 9.01], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-1.9503038461643272, 26.139963369863548, 8.424166666666666], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-1.2947766091795394, 26.217477011720863, 7.838333333333334], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.6457485818751549, 26.264326232138426, 7.2525], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 26.28, 6.666666666666667], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[0.6457485818751549, 26.264326232138426, 7.2525], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[1.2947766091795394, 26.217477011720863, 7.838333333333334], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.9503038461643272, 26.139963369863548, 8.424166666666666], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[2.6154332086587413, 26.032619938151843, 9.01], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[3.2930984360524143, 25.896580365414774, 9.595833333333333], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[3.9860185724773203, 25.733244892965143, 10.181666666666667], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[4.696660745457577, 25.544241855275192, 10.7675], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[5.427212174348479, 25.331385091612574, 11.353333333333333], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 55.74295615438746, 6.666666666666667],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 124.78321340479864,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[3.190737753773995, 56.10977769204998, 11.353333333333333], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[2.7822170589377038, 56.07027370994981, 10.7675], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[2.375971835272724, 56.02843731082248, 10.181666666666667], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[1.9722654768397943, 55.98437415337025, 9.595833333333333], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[1.5715554018178366, 55.93968144155597, 9.01], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[1.173769042628087, 55.893038501219856, 8.424166666666666], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.7790508106429975, 55.84358300918567, 7.838333333333334], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.3877868905619217, 55.793911158912046, 7.2525], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 55.74295615438746, 6.666666666666667], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-0.3877869148416823, 55.79391185261949, 7.2525], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-0.7790507095326703, 55.843581564752434, 7.838333333333334], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-1.1737689947128105, 55.893038044883895, 8.424166666666666], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-1.5715550491477484, 55.939678922483914, 9.01], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-1.9722650976443157, 55.98437198653894, 9.595833333333333], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-2.375972488599555, 56.02844042190264, 10.181666666666667], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-2.7822170589377038, 56.07027370994981, 10.7675], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-3.190737865334144, 56.109778090479075, 11.353333333333333], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "maternal-bladder"],
+          "requiredParts": ["fetus", "amniotic-fluid"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "crl",
+          "title": "Neutral midsagittal crown–rump length",
+          "viewImage": "views/first-abnormal-01.svg",
+          "observation": "The neutral midsagittal profile excludes limb tips. Measure the longitudinal crown-to-rump span in the saved plane.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 21.680000000000003, 10.431746031746032],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 88,
+            "fieldDepthMm": 59.84
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[2.044884914371687, 20.941255646565548, 11.698412698412698], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[1.8298866171067842, 21.10702020587803, 11.540079365079364], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[1.5993837665663346, 21.254208412220642, 11.381746031746031], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[1.355079684018179, 21.381407718199114, 11.223412698412696], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[1.0988956723129568, 21.48735004033064, 11.065079365079365], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[0.8329492171463647, 21.570944925203474, 10.906746031746032], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.5595250005209488, 21.631309531251645, 10.748412698412698], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.28103945246300616, 21.667793879895413, 10.590079365079365], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 21.680000000000003, 10.431746031746032], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-0.28103945246300616, 21.667793879895413, 10.590079365079365], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-0.5595250005209488, 21.631309531251645, 10.748412698412698], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.8329492171463647, 21.570944925203474, 10.906746031746032], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-1.0988956723129568, 21.48735004033064, 11.065079365079365], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-1.355079684018179, 21.381407718199114, 11.223412698412696], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-1.5993837665663346, 21.254208412220642, 11.381746031746031], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-1.8298866171067842, 21.10702020587803, 11.540079365079364], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-2.044884914371687, 20.941255646565548, 11.698412698412698], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 56.06558072150187, 10.431746031746032],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 114.08941647100862,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[11.796391017243524, 55.7680631568221, 11.698412698412698], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[10.34141462742385, 55.84795086023339, 11.540079365079364], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[8.878369505308422, 55.91604526337343, 11.381746031746031], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[7.408392230251823, 55.97176512524849, 11.223412698412696], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[5.932791480201511, 56.0151772395346, 11.065079365079365], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[4.452865574322813, 56.046338803074406, 10.906746031746032], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[2.969894835076896, 56.06516431062232, 10.748412698412698], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.4851722056774408, 56.07158682887925, 10.590079365079365], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 56.06558072150187, 10.431746031746032], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-1.485172296868134, 56.07158943432762, 10.590079365079365], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-2.969894835076896, 56.06516431062232, 10.748412698412698], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-4.4528666288852365, 56.04634884652606, 10.906746031746032], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-5.932791876610168, 56.01518007102501, 11.065079365079365], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-7.408392954894228, 55.97176926606223, 11.223412698412696], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-8.878369505308422, 55.91604526337343, 11.381746031746031], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-10.34141877193841, 55.84796777661935, 11.540079365079364], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-11.796395662758313, 55.76807974794634, 11.698412698412698], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "nasal-bone"],
+          "requiredParts": ["fetus"],
+          "marks": [
+            {
+              "id": "crl",
+              "label": "CRL",
+              "part": "fetus",
+              "axis": "width",
+              "atMm": 29.92,
+              "outer": true,
+              "lineMm": {
+                "point": [-1.7763568394002505e-15, 29.92],
+                "direction": [-1.0, 0.0]
+              }
+            }
+          ],
+          "exceptions": [],
+          "measurement": "CRL 62.0 mm · 88 days (12 wk 4 d)",
+          "dating": {
+            "mark": "crl",
+            "formula": "bmus"
+          }
+        },
+        {
+          "id": "nt",
+          "title": "Magnified midsagittal nuchal translucency",
+          "viewImage": "views/first-abnormal-02.svg",
+          "observation": "Follow the posterior fetal skin along the subcutaneous fluid and distinguish the separate amnion before placing the inner-border calipers.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 1.8000000000000007, 14.105820105820106],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 40,
+            "fieldDepthMm": 27.200000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-0.2220220086189304, 1.464207112075248, 15.119153439153438], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[-0.17580911343631023, 1.5395546390354677, 14.992486772486771], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-0.13664374246984767, 1.6064583691912009, 14.865820105820106], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-0.10375165877961567, 1.6642762355450518, 14.739153439153439], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-0.07625954288805008, 1.7124318365139277, 14.612486772486774], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-0.0532049012971069, 1.7504295114561235, 14.485820105820105], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-0.03354924218744756, 1.7778679687507488, 14.359153439153438], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.01619418827439112, 1.7944517635888246, 14.232486772486773], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 1.8000000000000007, 14.105820105820106], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[0.01619418827439112, 1.7944517635888246, 14.232486772486773], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.03354924218744756, 1.7778679687507488, 14.359153439153438], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.0532049012971069, 1.7504295114561235, 14.485820105820105], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.07625954288805008, 1.7124318365139277, 14.612486772486774], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[0.10375165877961567, 1.6642762355450518, 14.739153439153439], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[0.13664374246984767, 1.6064583691912009, 14.865820105820106], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[0.17580911343631023, 1.5395546390354677, 14.992486772486771], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[0.2220220086189304, 1.464207112075248, 15.119153439153438], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 56.34633818300617, 14.105820105820106],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 111.79111266979592,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[14.983501232403329, 55.76964725858331, 15.119153439153438], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[13.145099932127808, 55.91061196786859, 14.992486772486771], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[11.292647166011811, 56.0316531714848, 14.865820105820106], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[9.428611404504956, 56.134922311456876, 14.739153439153439], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[7.554341491126145, 56.216724936615314, 14.612486772486774], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[5.672346748027157, 56.27949283835387, 14.485820105820105], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[3.7845499743682414, 56.32214249097486, 14.359153439153438], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.893025170937795, 56.34357631250842, 14.232486772486773], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 56.34633818300617, 14.105820105820106], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-1.8930252872925244, 56.343579636929256, 14.232486772486773], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-3.7845503621869163, 56.32214803124165, 14.359153439153438], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-5.672348270170402, 56.2795073349562, 14.485820105820105], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-7.554344862874565, 56.2167490205326, 14.612486772486774], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-9.428612774158095, 56.134930138046236, 14.739153439153439], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-11.292647166011811, 56.031653171484805, 14.865820105820106], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-13.145099932127808, 55.91061196786859, 14.992486772486771], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-14.983508263920099, 55.7696723711432, 15.119153439153438], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "nuchal-fluid", "posterior-skin", "amnion"],
+          "requiredParts": ["fetus", "nuchal-fluid", "posterior-skin", "amnion"],
+          "marks": [
+            {
+              "id": "nt",
+              "label": "NT",
+              "part": "nuchal-fluid",
+              "axis": "depth",
+              "atMm": 0.0,
+              "outer": false,
+              "lineMm": {
+                "point": [0.0, 15.850000000000001],
+                "direction": [0.0, 1.0]
+              }
+            }
+          ],
+          "exceptions": [],
+          "measurement": "NT 4.5 mm",
+          "nuchal": {
+            "mark": "nt",
+            "skin": "posterior-skin",
+            "amnion": "amnion",
+            "minimumGapMm": 0.4,
+            "expectedGapMm": 3.09558
+          }
+        },
+        {
+          "id": "first-mmode",
+          "title": "Fetal cardiac activity",
+          "viewImage": "views/first-abnormal-03.svg",
+          "observation": "The M-line intersects the moving cardiac interface. Measure between like phases across the complete trace.",
+          "acquisition": "runtime-slicer",
+          "frames": 39,
+          "evidenceFrame": 38,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 8.696666666666667, 7.676190476190475],
+            "width": [1, 0, 0],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 37,
+            "fieldDepthMm": 28.490000000000002
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 8.629020376164137, 9.878041364384112], [1, 0, 0], [0.0, -0.9928768384869221, 0.11914522061843065]],
+              [[1.14, 8.641761948982111, 9.656480185700408], [1, 0, 0], [0.0, -0.9942185274463436, 0.1073756009642051]],
+              [[1.0133333333333334, 8.653206195792103, 9.4353493480611], [1, 0, 0], [0.0, -0.9954236078405162, 0.09556066635268956]],
+              [[0.8866666666666667, 8.663338694950742, 9.214603359147945], [1, 0, 0], [0.0, -0.9964905610688741, 0.08370520712978542]],
+              [[0.7600000000000001, 8.672146599609494, 8.994195921018592], [1, 0, 0], [0.0, -0.997418034356914, 0.07181409847369781]],
+              [[0.6333333333333333, 8.679618682440013, 8.774080021910741], [1, 0, 0], [0.0, -0.9982048454657787, 0.05989229072794672]],
+              [[0.5066666666666667, 8.685745375039344, 8.55420803152192], [1, 0, 0], [0.0, -0.9988499868416297, 0.047944799368398225]],
+              [[0.38000000000000006, 8.690518801746409, 8.334531799327605], [1, 0, 0], [0.0, -0.999352629176526, 0.03597669465035494]],
+              [[0.25333333333333324, 8.693932807637097, 8.115002755473851], [1, 0, 0], [0.0, -0.9997121243563105, 0.023993090984551445]],
+              [[0.12666666666666662, 8.695982980503887, 7.895572013757762], [1, 0, 0], [0.0, -0.999928007775067, 0.0119991360933008]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 8.696666666666667, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 55.83242937802576, 7.676190476190475],
+              "width": [1, 0, 0],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 99.32736811269501,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 55.517541775142085, 4.251418796506758], [1, 0, 0], [0.0, -0.9928768384869221, 0.11914522061843065]],
+              [[1.14, 55.54968736973861, 4.590424240258706], [1, 0, 0], [0.0, -0.9942185274463436, 0.1073756009642051]],
+              [[1.0133333333333334, 55.58144173861594, 4.93023873595001], [1, 0, 0], [0.0, -0.9954236078405162, 0.09556066635268956]],
+              [[0.8866666666666667, 55.61313055349732, 5.270820843030033], [1, 0, 0], [0.0, -0.9964905610688741, 0.08370520712978542]],
+              [[0.7600000000000001, 55.64488860556569, 5.6121584965897435], [1, 0, 0], [0.0, -0.997418034356914, 0.07181409847369781]],
+              [[0.6333333333333333, 55.676716121984676, 5.954254175538061], [1, 0, 0], [0.0, -0.9982048454657787, 0.05989229072794672]],
+              [[0.5066666666666667, 55.7079734492452, 6.297141083960038], [1, 0, 0], [0.0, -0.9988499868416297, 0.047944799368398225]],
+              [[0.38000000000000006, 55.73920128707323, 6.640779229855838], [1, 0, 0], [0.0, -0.999352629176526, 0.03597669465035494]],
+              [[0.25333333333333324, 55.770497841254404, 6.985165194667036], [1, 0, 0], [0.0, -0.9997121243563105, 0.023993090984551445]],
+              [[0.12666666666666662, 55.80186153647265, 7.330301471086137], [1, 0, 0], [0.0, -0.999928007775067, 0.0119991360933008]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.0, 55.83242937802576, 7.676190476190475], [1, 0, 0], [0.0, -1.0, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "heart-interface"],
+          "requiredParts": ["fetus", "heart-interface"],
+          "marks": [],
+          "exceptions": [],
+          "mmode": {
+            "part": "heart-interface",
+            "lateralMm": 0,
+            "depthMm": 9.860697206061323,
+            "cycles": 3,
+            "seconds": 1.2,
+            "amplitudeMm": 4.4,
+            "motionScaleMm": 8.8
+          },
+          "measurement": "150 bpm · 3 cycles in 1.20 s"
+        },
+        {
+          "id": "axial-head",
+          "title": "Calvarium, midline and choroid plexuses",
+          "viewImage": "views/first-abnormal-03.svg",
+          "observation": "Rotate the beam through the calvarium and bright paired choroid plexuses.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 8.840000000000002, 22.306878306878303],
+            "width": [1, 0, 0],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 39,
+            "fieldDepthMm": 26.520000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 8.512601934273366, 23.256683098615095], [1, 0, 0], [0.0, -0.9629640197141817, 0.2696299255199709]],
+              [[1.1083333333333334, 8.586065773059582, 23.11995885914537], [1, 0, 0], [0.0, -0.9712744087171471, 0.23796223013570106]],
+              [[0.9500000000000001, 8.65129690996142, 22.990105955786404], [1, 0, 0], [0.0, -0.9786534966019705, 0.20551723428641383]],
+              [[0.7916666666666666, 8.707669329656426, 22.866369507521764], [1, 0, 0], [0.0, -0.9850304671557042, 0.17238033175224826]],
+              [[0.6333333333333333, 8.75462104060108, 22.747898027860817], [1, 0, 0], [0.0, -0.9903417466743302, 0.13864784453440623]],
+              [[0.47500000000000003, 8.791668773669722, 22.633753085642983], [1, 0, 0], [0.0, -0.9945326667047194, 0.10442593000399555]],
+              [[0.31666666666666665, 8.81842126953198, 22.5229221513444], [1, 0, 0], [0.0, -0.9975589671416266, 0.06982912769991387]],
+              [[0.15833333333333333, 8.834590469499103, 22.4143343071125], [1, 0, 0], [0.0, -0.999388062160532, 0.034978582175618625]],
+              [[0.0, 8.840000000000002, 22.306878306878303], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.15833333333333333, 8.834590469499103, 22.199422306644106], [1, 0, 0], [0.0, -0.999388062160532, -0.034978582175618625]],
+              [[0.31666666666666665, 8.81842126953198, 22.090834462412207], [1, 0, 0], [0.0, -0.9975589671416266, -0.06982912769991387]],
+              [[0.47500000000000003, 8.791668773669722, 21.980003528113624], [1, 0, 0], [0.0, -0.9945326667047194, -0.10442593000399555]],
+              [[0.6333333333333333, 8.75462104060108, 21.86585858589579], [1, 0, 0], [0.0, -0.9903417466743302, -0.13864784453440623]],
+              [[0.7916666666666666, 8.707669329656426, 21.747387106234843], [1, 0, 0], [0.0, -0.9850304671557042, -0.17238033175224826]],
+              [[0.9500000000000001, 8.65129690996142, 21.623650657970202], [1, 0, 0], [0.0, -0.9786534966019705, -0.20551723428641383]],
+              [[1.1083333333333334, 8.586065773059582, 21.493797754611236], [1, 0, 0], [0.0, -0.9712744087171471, -0.23796223013570106]],
+              [[1.2666666666666666, 8.512601934273366, 21.35707351514151], [1, 0, 0], [0.0, -0.9629640197141817, -0.2696299255199709]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 56.80762838301518, 22.306878306878303],
+              "width": [1, 0, 0],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 102.36639070431916,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 56.02201269978559, 9.954048084271669], [1, 0, 0], [0.0, -0.9629640197141817, 0.2696299255199709]],
+              [[1.1083333333333334, 56.14465300422598, 11.4681049875096], [1, 0, 0], [0.0, -0.9712744087171471, 0.23796223013570106]],
+              [[0.9500000000000001, 56.2616144290678, 12.991939276774067], [1, 0, 0], [0.0, -0.9786534966019705, 0.20551723428641383]],
+              [[0.7916666666666666, 56.372193480658154, 14.525077781096456], [1, 0, 0], [0.0, -0.9850304671557042, 0.17238033175224826]],
+              [[0.6333333333333333, 56.47552928716552, 16.066970873341795], [1, 0, 0], [0.0, -0.9903417466743302, 0.13864784453440623]],
+              [[0.47500000000000003, 56.57073626428704, 17.616950999128164], [1, 0, 0], [0.0, -0.9945326667047194, 0.10442593000399555]],
+              [[0.31666666666666665, 56.65692466066699, 19.174226913964947], [1, 0, 0], [0.0, -0.9975589671416266, 0.06982912769991387]],
+              [[0.15833333333333333, 56.73509484921873, 20.737816653822314], [1, 0, 0], [0.0, -0.999388062160532, 0.034978582175618625]],
+              [[0.0, 56.80762838301518, 22.306878306878303], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.15833333333333333, 56.87403777788807, 23.880802962437716], [1, 0, 0], [0.0, -0.999388062160532, -0.034978582175618625]],
+              [[0.31666666666666665, 56.9355775373148, 25.459035401157006], [1, 0, 0], [0.0, -0.9975589671416266, -0.06982912769991387]],
+              [[0.47500000000000003, 56.99232064154359, 27.041071974240385], [1, 0, 0], [0.0, -0.9945326667047194, -0.10442593000399555]],
+              [[0.6333333333333333, 57.04432856939684, 28.626417639927194], [1, 0, 0], [0.0, -0.9903417466743302, -0.13864784453440623]],
+              [[0.7916666666666666, 57.09111845780325, 30.21449070366054], [1, 0, 0], [0.0, -0.9850304671557042, -0.17238033175224826]],
+              [[0.9500000000000001, 57.1332454506975, 31.804859851524782], [1, 0, 0], [0.0, -0.9786534966019705, -0.20551723428641383]],
+              [[1.1083333333333334, 57.170895363942655, 33.39708100437759], [1, 0, 0], [0.0, -0.9712744087171471, -0.23796223013570106]],
+              [[1.2666666666666666, 57.204165449902376, 34.990711299517635], [1, 0, 0], [0.0, -0.9629640197141817, -0.2696299255199709]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "calvarium", "falx", "choroid-plexus"],
+          "requiredParts": ["calvarium", "falx", "choroid-plexus"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "first-abdomen",
+          "title": "Stomach and intact abdominal wall",
+          "viewImage": "views/first-abnormal-03.svg",
+          "observation": "Trace the stomach region and outer abdominal contour across an axial sweep.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 11.066666666666668, -1.9682539682539681],
+            "width": [1, 0, 0],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 40,
+            "fieldDepthMm": 27.200000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 10.730873778741914, -1.079565292968371], [1, 0, 0], [0.0, -0.9629640197141817, 0.2696299255199709]],
+              [[1.1083333333333334, 10.806221305702133, -1.2091115214843244], [1, 0, 0], [0.0, -0.9712744087171471, 0.23796223013570106]],
+              [[0.9500000000000001, 10.873125035857868, -1.3316102257841205], [1, 0, 0], [0.0, -0.9786534966019705, 0.20551723428641383]],
+              [[0.7916666666666666, 10.930942902211719, -1.4478356428076857], [1, 0, 0], [0.0, -0.9850304671557042, 0.17238033175224826]],
+              [[0.6333333333333333, 10.979098503180595, -1.5586610920325847], [1, 0, 0], [0.0, -0.9903417466743302, 0.13864784453440623]],
+              [[0.47500000000000003, 11.01709617812279, -1.6650490669568612], [1, 0, 0], [0.0, -0.9945326667047194, 0.10442593000399555]],
+              [[0.31666666666666665, 11.044534635417415, -1.768038059399854], [1, 0, 0], [0.0, -0.9975589671416266, 0.06982912769991387]],
+              [[0.15833333333333333, 11.06111843025549, -1.8687264466462434], [1, 0, 0], [0.0, -0.999388062160532, 0.034978582175618625]],
+              [[0.0, 11.066666666666668, -1.9682539682539681], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.15833333333333333, 11.06111843025549, -2.0677814898616926], [1, 0, 0], [0.0, -0.999388062160532, -0.034978582175618625]],
+              [[0.31666666666666665, 11.044534635417415, -2.1684698771080826], [1, 0, 0], [0.0, -0.9975589671416266, -0.06982912769991387]],
+              [[0.47500000000000003, 11.01709617812279, -2.271458869551075], [1, 0, 0], [0.0, -0.9945326667047194, -0.10442593000399555]],
+              [[0.6333333333333333, 10.979098503180595, -2.3778468444753518], [1, 0, 0], [0.0, -0.9903417466743302, -0.13864784453440623]],
+              [[0.7916666666666666, 10.930942902211719, -2.4886722937002506], [1, 0, 0], [0.0, -0.9850304671557042, -0.17238033175224826]],
+              [[0.9500000000000001, 10.873125035857868, -2.604897710723816], [1, 0, 0], [0.0, -0.9786534966019705, -0.20551723428641383]],
+              [[1.1083333333333334, 10.806221305702133, -2.727396415023612], [1, 0, 0], [0.0, -0.9712744087171471, -0.23796223013570106]],
+              [[1.2666666666666666, 10.730873778741914, -2.8569426435395653], [1, 0, 0], [0.0, -0.9629640197141817, -0.2696299255199709]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 54.927403586297224, -1.9682539682539681],
+              "width": [1, 0, 0],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 97.73221656680249,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 52.592944620526076, -12.800945128667939], [1, 0, 0], [0.0, -0.9629640197141817, 0.2696299255199709]],
+              [[1.1083333333333334, 53.04482890058758, -11.557570382231262], [1, 0, 0], [0.0, -0.9712744087171471, 0.23796223013570106]],
+              [[0.9500000000000001, 53.46804992005534, -10.276544451465591], [1, 0, 0], [0.0, -0.9786534966019705, 0.20551723428641383]],
+              [[0.7916666666666666, 53.85221424219396, -8.959058127304582], [1, 0, 0], [0.0, -0.9850304671557042, 0.17238033175224826]],
+              [[0.6333333333333333, 54.185364741027286, -7.607538365331121], [1, 0, 0], [0.0, -0.9903417466743302, 0.13864784453440623]],
+              [[0.47500000000000003, 54.45446999480168, -6.225973317708145], [1, 0, 0], [0.0, -0.9945326667047194, 0.10442593000399555]],
+              [[0.31666666666666665, 54.64604955453862, -4.820144103738339], [1, 0, 0], [0.0, -0.9975589671416266, 0.06982912769991387]],
+              [[0.15833333333333333, 54.78827457624937, -3.3991769117560295], [1, 0, 0], [0.0, -0.999388062160532, 0.034978582175618625]],
+              [[0.0, 54.927403586297224, -1.9682539682539681], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.15833333333333333, 55.06634237376003, -0.5275986518390332], [1, 0, 0], [0.0, -0.999388062160532, -0.034978582175618625]],
+              [[0.31666666666666665, 55.205631608285046, 0.9228069109926512], [1, 0, 0], [0.0, -0.9975589671416266, -0.06982912769991387]],
+              [[0.47500000000000003, 55.34463435216796, 2.3829326387236676], [1, 0, 0], [0.0, -0.9945326667047194, -0.10442593000399555]],
+              [[0.6333333333333333, 55.48267861030919, 3.8526543705226532], [1, 0, 0], [0.0, -0.9903417466743302, -0.13864784453440623]],
+              [[0.7916666666666666, 55.61907282620995, 5.33175044299944], [1, 0, 0], [0.0, -0.9850304671557042, -0.17238033175224826]],
+              [[0.9500000000000001, 55.75307257646471, 6.819891272803623], [1, 0, 0], [0.0, -0.9786534966019705, -0.20551723428641383]],
+              [[1.1083333333333334, 55.88393495640474, 8.316643429398527], [1, 0, 0], [0.0, -0.9712744087171471, -0.23796223013570106]],
+              [[1.2666666666666666, 56.010864968421465, 9.821454889570711], [1, 0, 0], [0.0, -0.9629640197141817, -0.2696299255199709]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "stomach"],
+          "requiredParts": ["fetus", "stomach"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "first-bladder",
+          "title": "Fetal pelvis and bladder",
+          "viewImage": "views/first-abnormal-03.svg",
+          "observation": "The fetal bladder lies within the lower abdominal wall.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 10.6, -3.3460317460317452],
+            "width": [1, 0, 0],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 35,
+            "fieldDepthMm": 23.8
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 10.306181223065842, -2.151762488490181], [1, 0, 0], [0.0, -0.9629640197141817, 0.2696299255199709]],
+              [[1.1083333333333334, 10.372110309156033, -2.3171987717749736], [1, 0, 0], [0.0, -0.9712744087171471, 0.23796223013570106]],
+              [[0.9500000000000001, 10.4306510730423, -2.4764684713706284], [1, 0, 0], [0.0, -0.9786534966019705, 0.20551723428641383]],
+              [[0.7916666666666666, 10.48124170610192, -2.6302490445995814], [1, 0, 0], [0.0, -0.9850304671557042, 0.17238033175224826]],
+              [[0.6333333333333333, 10.523377856949686, -2.7793046460047015], [1, 0, 0], [0.0, -0.9903417466743302, 0.13864784453440623]],
+              [[0.47500000000000003, 10.556625822524108, -2.9244774573967764], [1, 0, 0], [0.0, -0.9945326667047194, 0.10442593000399555]],
+              [[0.31666666666666665, 10.580634472656905, -3.0666761591177285], [1, 0, 0], [0.0, -0.9975589671416266, 0.06982912769991387]],
+              [[0.15833333333333333, 10.595145293140222, -3.206861831291653], [1, 0, 0], [0.0, -0.999388062160532, 0.034978582175618625]],
+              [[0.0, 10.6, -3.3460317460317452], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.15833333333333333, 10.595145293140222, -3.4852016607718377], [1, 0, 0], [0.0, -0.999388062160532, -0.034978582175618625]],
+              [[0.31666666666666665, 10.580634472656905, -3.625387332945762], [1, 0, 0], [0.0, -0.9975589671416266, -0.06982912769991387]],
+              [[0.47500000000000003, 10.556625822524108, -3.767586034666714], [1, 0, 0], [0.0, -0.9945326667047194, -0.10442593000399555]],
+              [[0.6333333333333333, 10.523377856949686, -3.9127588460587894], [1, 0, 0], [0.0, -0.9903417466743302, -0.13864784453440623]],
+              [[0.7916666666666666, 10.48124170610192, -4.0618144474639095], [1, 0, 0], [0.0, -0.9850304671557042, -0.17238033175224826]],
+              [[0.9500000000000001, 10.4306510730423, -4.215595020692863], [1, 0, 0], [0.0, -0.9786534966019705, -0.20551723428641383]],
+              [[1.1083333333333334, 10.372110309156033, -4.374864720288517], [1, 0, 0], [0.0, -0.9712744087171471, -0.23796223013570106]],
+              [[1.2666666666666666, 10.306181223065842, -4.540301003573311], [1, 0, 0], [0.0, -0.9629640197141817, -0.2696299255199709]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 54.793991331066984, -3.3460317460317452],
+              "width": [1, 0, 0],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 94.78186656284294,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[1.2666666666666666, 52.17364258693443, -13.874651670373387], [1, 0, 0], [0.0, -0.9629640197141817, 0.2696299255199709]],
+              [[1.1083333333333334, 52.64329983679579, -12.673640206046718], [1, 0, 0], [0.0, -0.9712744087171471, 0.23796223013570106]],
+              [[0.9500000000000001, 53.08955254887805, -11.434837781296139], [1, 0, 0], [0.0, -0.9786534966019705, 0.20551723428641383]],
+              [[0.7916666666666666, 53.506482122598605, -10.159666117486504], [1, 0, 0], [0.0, -0.9850304671557042, 0.17238033175224826]],
+              [[0.6333333333333333, 53.88368824936947, -8.849748100943472], [1, 0, 0], [0.0, -0.9903417466743302, 0.13864784453440623]],
+              [[0.47500000000000003, 54.209444043446524, -7.50802337059363], [1, 0, 0], [0.0, -0.9945326667047194, 0.10442593000399555]],
+              [[0.31666666666666665, 54.47106703356564, -6.139006438381341], [1, 0, 0], [0.0, -0.9975589671416266, 0.06982912769991387]],
+              [[0.15833333333333333, 54.65565289613108, -4.748979597396333], [1, 0, 0], [0.0, -0.999388062160532, 0.034978582175618625]],
+              [[0.0, 54.793991331066984, -3.3460317460317452], [1, 0, 0], [0.0, -1.0, 0.0]],
+              [[0.15833333333333333, 54.930179320375686, -1.933475469818596], [1, 0, 0], [0.0, -0.999388062160532, -0.034978582175618625]],
+              [[0.31666666666666665, 55.06731991880116, -0.5113193517156639], [1, 0, 0], [0.0, -0.9975589671416266, -0.06982912769991387]],
+              [[0.47500000000000003, 55.20481217840563, 0.9204735327008468], [1, 0, 0], [0.0, -0.9945326667047194, -0.10442593000399555]],
+              [[0.6333333333333333, 55.34204030888227, 2.361853897211773], [1, 0, 0], [0.0, -0.9903417466743302, -0.13864784453440623]],
+              [[0.7916666666666666, 55.47834783165133, 3.8126791245072376], [1, 0, 0], [0.0, -0.9850304671557042, -0.17238033175224826]],
+              [[0.9500000000000001, 55.61306465952392, 5.272711832468278], [1, 0, 0], [0.0, -0.9786534966019705, -0.20551723428641383]],
+              [[1.1083333333333334, 55.745470219184575, 6.741608457668477], [1, 0, 0], [0.0, -0.9712744087171471, -0.23796223013570106]],
+              [[1.2666666666666666, 55.87483692451311, 8.218922592831925], [1, 0, 0], [0.0, -0.9629640197141817, -0.2696299255199709]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "fetal-bladder"],
+          "requiredParts": ["fetus", "fetal-bladder"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "first-cord",
+          "title": "Fetal abdominal cord insertion",
+          "viewImage": "views/first-abnormal-03.svg",
+          "observation": "Follow the cord into the anterior wall in an oblique-to-longitudinal sweep.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 17.32, 1.312169312169312],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 47,
+            "fieldDepthMm": 31.96
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-0.4608758601272432, 16.925443356688415, 2.5788359788359787], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[-0.38157570828766474, 17.013976700866674, 2.4205026455026455], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-0.3105563974020713, 17.09258858379966, 2.2621693121693123], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-0.24690819906604844, 17.160524576765436, 2.103835978835979], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-0.189604962893459, 17.217107407903864, 1.9455026455026454], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-0.13751575902410065, 17.261754675960944, 1.7871693121693122], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-0.08942035957025096, 17.293994863282126, 1.6288359788359787], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.04402817122240954, 17.31348082221687, 1.4705026455026455], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 17.32, 1.312169312169312], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[0.04402817122240954, 17.31348082221687, 1.4705026455026455], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.08942035957025096, 17.293994863282126, 1.6288359788359787], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.13751575902410065, 17.261754675960944, 1.7871693121693122], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.189604962893459, 17.217107407903864, 1.9455026455026454], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[0.24690819906604844, 17.160524576765436, 2.103835978835979], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[0.3105563974020713, 17.09258858379966, 2.2621693121693123], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[0.38157570828766474, 17.013976700866674, 2.4205026455026455], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[0.4608758601272432, 16.925443356688415, 2.5788359788359787], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 55.2441560039078, 1.312169312169312],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 91.37472281495509,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[10.219106488798621, 55.06823745999507, 2.5788359788359787], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[8.95491754079717, 55.12211241141703, 2.4205026455026455], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[7.685089984620178, 55.16709516485799, 2.2621693121693123], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[6.410536278409935, 55.20306444805676, 2.103835978835979], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[5.132180264310295, 55.22985903078782, 1.9455026455026454], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[3.8509705182090594, 55.2473382686577, 1.7871693121693122], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[2.5678898509178265, 55.25556929882608, 1.6288359788359787], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.2839078364374388, 55.254509612498246, 1.4705026455026455], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 55.2441560039078, 1.312169312169312], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-1.2839078314888244, 55.25450947110926, 1.4705026455026455], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-2.567889969517318, 55.255570993104534, 1.6288359788359787], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-3.8509709650213524, 55.24734252401287, 1.7871693121693122], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-5.132180503541201, 55.229860739580005, 1.9455026455026454], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-6.4105371053161155, 55.203069173234944, 2.103835978835979], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-7.685092951554794, 55.167109293118074, 2.2621693121693123], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-8.95492383105835, 55.12213808595246, 2.4205026455026455], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-10.219115664796796, 55.068270231417124, 2.5788359788359787], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "cord"],
+          "requiredParts": ["fetus", "cord"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "first-profile",
+          "title": "Face and sagittal profile",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "Follow the nose, jaw and vault through the longitudinal plane.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 18.933333333333334, 20.33862433862434],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 60,
+            "fieldDepthMm": 40.800000000000004
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[0.33363365373827136, 18.429644001446206, 21.605291005291004], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[0.3196196631788683, 18.542665291886536, 21.446957671957673], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[0.29503438629522866, 18.643020887120134, 21.288624338624338], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[0.2610391784972433, 18.729747686650914, 21.130291005291003], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[0.21894401900125823, 18.801981088104224, 20.97195767195767], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[0.17019264805433978, 18.85897760051752, 20.813624338624336], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.11634280338549541, 18.900135286459456, 20.655291005291005], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.05904205092174671, 18.925010978716568, 20.49695767195767], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 18.933333333333334, 20.33862433862434], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-0.05904205092174671, 18.925010978716568, 20.49695767195767], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-0.11634280338549541, 18.900135286459456, 20.655291005291005], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.17019264805433978, 18.85897760051752, 20.813624338624336], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-0.21894401900125823, 18.801981088104224, 20.97195767195767], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-0.2610391784972433, 18.729747686650914, 21.130291005291003], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-0.29503438629522866, 18.643020887120134, 21.288624338624338], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-0.3196196631788683, 18.542665291886536, 21.446957671957673], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-0.33363365373827136, 18.429644001446206, 21.605291005291004], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 56.71622995424662, 20.33862433862434],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 99.98772698645149,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[10.972802667832342, 56.426676194639306, 21.605291005291004], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[9.619238343769434, 56.50029255960313, 21.446957671957673], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[8.25833863789867, 56.563517323327, 21.288624338624338], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[6.89116490210602, 56.61618039298677, 21.130291005291003], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[5.518805707497951, 56.65813600593774, 20.97195767195767], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[4.142375376552491, 56.6892893004999, 20.813624338624336], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[2.7629994382007976, 56.70951578382091, 20.655291005291005], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.3818092576080756, 56.7183597411831, 20.49695767195767], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 56.71622995424662, 20.33862433862434], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-1.3818093061302774, 56.71836112753172, 20.49695767195767], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-2.7629994632262327, 56.70951614132713, 20.655291005291005], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-4.1423766134076, 56.68930108007236, 20.813624338624336], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-5.518808886558286, 56.65815871351156, 20.97195767195767], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-6.891170257719959, 56.616210996495, 21.130291005291003], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-8.258347700229816, 56.56356047728483, 21.288624338624338], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-9.619251978561637, 56.500348211816195, 21.446957671957673], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-10.972821933107129, 56.426744999192124, 21.605291005291004], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "nasal-bone", "calvarium"],
+          "requiredParts": ["fetus", "nasal-bone", "calvarium"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "first-spine",
+          "title": "Longitudinal spine",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "The paramedian plane separates the spinal echoes from the fetal outline.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 6.253333333333335, 4.592592592592593],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 57,
+            "fieldDepthMm": 38.760000000000005
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[0.15028530438469132, 5.774828468040563, 5.859259259259258], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[0.1578053466865915, 5.882198693958874, 5.700925925925926], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[0.155282666980467, 5.977536509430794, 5.542592592592592], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[0.14382055290571452, 6.059926968985034, 5.3842592592592595], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[0.12466348471786197, 6.128548700365681, 5.225925925925925], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[0.09918301565162284, 6.182695387158309, 5.067592592592592], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.06885899654955392, 6.221795188803152, 4.909259259259259], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.03525661504232606, 6.245427096447408, 4.750925925925926], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 6.253333333333335, 4.592592592592593], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-0.03525661504232606, 6.245427096447408, 4.750925925925926], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-0.06885899654955392, 6.221795188803152, 4.909259259259259], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.09918301565162284, 6.182695387158309, 5.067592592592592], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-0.12466348471786197, 6.128548700365681, 5.225925925925925], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-0.14382055290571452, 6.059926968985034, 5.3842592592592595], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-0.155282666980467, 5.977536509430794, 5.542592592592592], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-0.1578053466865915, 5.882198693958874, 5.700925925925926], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-0.15028530438469132, 5.774828468040563, 5.859259259259258], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 55.5541952065615, 4.592592592592593],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 115.61521543020996,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[13.965258234970854, 55.11401750584829, 5.859259259259258], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[12.247693369013477, 55.228680417742076, 5.700925925925926], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[10.51860477436309, 55.326689401729, 5.542592592592592], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[8.779548794322055, 55.406945491364105, 5.3842592592592595], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[7.032626874084133, 55.47114433869618, 5.225925925925925], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[5.27946368018164, 55.51870171601559, 5.067592592592592], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[3.521628056417892, 55.54706747263655, 4.909259259259259], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.7612301120190723, 55.558955581497294, 4.750925925925926], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 55.5541952065615, 4.592592592592593], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-1.761230162623322, 55.558957027333, 4.750925925925926], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-3.5216285901415176, 55.54707509725978, 4.909259259259259], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-5.279463889976035, 55.51870371405746, 5.067592592592592], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-7.0326300802348705, 55.47116723977288, 5.225925925925925], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-8.77955511695051, 55.40698162066956, 5.3842592592592595], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-10.518607235753212, 55.32670112263434, 5.542592592592592], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-12.2476993400826, 55.228704789452784, 5.700925925925926], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-13.965262645897248, 55.11403325915683, 5.859259259259258], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "spinal-echoes"],
+          "requiredParts": ["fetus", "spinal-echoes"],
+          "marks": [],
+          "exceptions": []
+        },
+        {
+          "id": "limb-0",
+          "title": "Right arm",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "Follow the right arm from its proximal segment through the elbow toward the wrist and hand.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [7.666666666666667, 12.613333333333335, 8.201058201058201],
+            "width": [0.921399232148865, 0, -0.3886173632192492],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 38,
+            "fieldDepthMm": 25.840000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[7.995385326092088, 12.294330089804818, 7.350730232672208], [0.921399232148865, 0, -0.3886173632192492], [0.10478287070057364, -0.9629640197141817, 0.24843680633845686]],
+              [[7.947480257763421, 12.365910240417028, 7.440862524246717], [0.921399232148865, 0, -0.3886173632192492], [0.09247625442110831, -0.9712744087171471, 0.21925821612746646]],
+              [[7.902177040198954, 12.429468784064975, 7.537163720052476], [0.921399232148865, 0, -0.3886173632192492], [0.07986756568449883, -0.9786534966019705, 0.1893634218648601]],
+              [[7.859189835576495, 12.484395757101133, 7.638956107833636], [0.921399232148865, 0, -0.3886173632192492], [0.06698998999641814, -0.9850304671557042, 0.15883110531408814]],
+              [[7.818196226139052, 12.530143578021566, 7.745475245488948], [0.921399232148865, 0, -0.3886173632192492], [0.053880959758993346, -0.9903417466743302, 0.1277500174930971]],
+              [[7.778840872285567, 12.56624136921665, 7.855878634286872], [0.921399232148865, 0, -0.3886173632192492], [0.040581729569870634, -0.9945326667047194, 0.09621797172211262]],
+              [[7.740740376861112, 12.592307903646544, 7.969257251940721], [0.921399232148865, -3.460977917943512e-18, -0.3886173632192492], [0.027136811482640764, -0.9975589671416266, 0.06434050464432568]],
+              [[7.703489233805704, 12.608062508742718, 8.084649656663116], [0.921399232148865, 0, -0.3886173632192492], [0.01359328437423674, -0.999388062160532, 0.032229238758270974]],
+              [[7.666666666666667, 12.613333333333335, 8.201058201058201], [0.921399232148865, 0, -0.3886173632192492], [0.0, -1.0, 0.0]],
+              [[7.775732311284533, 12.608062508742718, 8.25593566294357], [0.921399232148865, 0, -0.3886173632192492], [-0.01359328437423674, -0.999388062160532, -0.032229238758270974]],
+              [[7.88436937998603, 12.592307903646544, 8.30979698515625], [0.921399232148865, 3.460977917943512e-18, -0.3886173632192492], [-0.027136811482640764, -0.9975589671416266, -0.06434050464432568]],
+              [[7.9921570963184765, 12.56624136921665, 8.361644520300386], [0.921399232148865, 0, -0.3886173632192492], [-0.040581729569870634, -0.9945326667047194, -0.09621797172211262]],
+              [[8.098689954221895, 12.530143578021566, 8.410516826588594], [0.921399232148865, 0, -0.3886173632192492], [-0.053880959758993346, -0.9903417466743302, -0.1277500174930971]],
+              [[8.203584556541356, 12.484395757101133, 8.455504881734193], [0.921399232148865, 0, -0.3886173632192492], [-0.06698998999641814, -0.9850304671557042, -0.15883110531408814]],
+              [[8.3064855636758, 12.429468784064975, 8.495766187005637], [0.921399232148865, 0, -0.3886173632192492], [-0.07986756568449883, -0.9786534966019705, -0.1893634218648601]],
+              [[8.407070557868236, 12.365910240417028, 8.530536300301682], [0.921399232148865, 0, -0.3886173632192492], [-0.09247625442110831, -0.9712744087171471, -0.21925821612746646]],
+              [[8.505053701296474, 12.294330089804818, 8.559137509366478], [0.921399232148865, 0, -0.3886173632192492], [-0.10478287070057364, -0.9629640197141817, -0.24843680633845686]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [7.666666666666667, 55.70995222404026, 8.201058201058201],
+              "width": [0.921399232148865, 0, -0.3886173632192492],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 94.20715886056432,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[3.37714926033186, 54.73633550671817, -3.5989585038883334], [0.921399232148865, 0, -0.3886173632192492], [0.10478287070057364, -0.9629640197141817, 0.24843680633845686]],
+              [[3.9009610872331115, 54.86633955951708, -2.153303896204179], [0.921399232148865, 0, -0.3886173632192492], [0.09247625442110831, -0.9712744087171471, 0.21925821612746646]],
+              [[4.428495874577758, 54.99405917417116, -0.6988222694042338], [0.921399232148865, 0, -0.3886173632192492], [0.07986756568449883, -0.9786534966019705, 0.1893634218648601]],
+              [[4.959544389436571, 55.12120027893849, 0.7639902919857521], [0.921399232148865, 0, -0.3886173632192492], [0.06698998999641814, -0.9850304671557042, 0.15883110531408814]],
+              [[5.494146065670004, 55.24660418994507, 2.2352272843768515], [0.921399232148865, 0, -0.3886173632192492], [0.053880959758993346, -0.9903417466743302, 0.1277500174930971]],
+              [[6.032323729094937, 55.36797432326191, 3.7149428270445726], [0.921399232148865, 0, -0.3886173632192492], [0.040581729569870634, -0.9945326667047194, 0.09621797172211262]],
+              [[6.573855513740274, 55.487415885387435, 5.202610882928412], [0.921399232148865, -3.460977917943512e-18, -0.3886173632192492], [0.027136811482640764, -0.9975589671416266, 0.06434050464432568]],
+              [[7.118719446417142, 55.60075864742665, 6.698179354306366], [0.921399232148865, 0, -0.3886173632192492], [0.01359328437423674, -0.999388062160532, 0.032229238758270974]],
+              [[7.666666666666667, 55.70995222404026, 8.201058201058201], [0.921399232148865, 0, -0.3886173632192492], [0.0, -1.0, 0.0]],
+              [[8.363224067180603, 55.80087973347826, 9.648859664826185], [0.921399232148865, 0, -0.3886173632192492], [-0.01359328437423674, -0.999388062160532, -0.032229238758270974]],
+              [[9.06205790803463, 55.88456250055177, 11.102058495206967], [0.921399232148865, 3.460977917943512e-18, -0.3886173632192492], [-0.027136811482640764, -0.9975589671416266, -0.06434050464432568]],
+              [[9.762813034422594, 55.95954152187073, 12.559812631611758], [0.921399232148865, 0, -0.3886173632192492], [-0.040581729569870634, -0.9945326667047194, -0.09621797172211262]],
+              [[10.465153550940368, 56.02617078871382, 14.021325676872712], [0.921399232148865, 0, -0.3886173632192492], [-0.053880959758993346, -0.9903417466743302, -0.1277500174930971]],
+              [[11.168536358822761, 56.08147435125463, 15.485309961336874], [0.921399232148865, 0, -0.3886173632192492], [-0.06698998999641814, -0.9850304671557042, -0.15883110531408814]],
+              [[11.872668420966662, 56.127524345148395, 16.951070703485588], [0.921399232148865, 0, -0.3886173632192492], [-0.07986756568449883, -0.9786534966019705, -0.1893634218648601]],
+              [[12.576821266992697, 56.160635490214055, 18.41688072354839], [0.921399232148865, 0, -0.3886173632192492], [-0.09247625442110831, -0.9712744087171471, -0.21925821612746646]],
+              [[13.2808584793312, 56.18440616500953, 19.882416579868167], [0.921399232148865, 0, -0.3886173632192492], [-0.10478287070057364, -0.9629640197141817, -0.24843680633845686]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "right-arm"],
+          "requiredParts": ["fetus", "right-arm"],
+          "marks": [],
+          "exceptions": [],
+          "measurement": "Follow the right arm from its proximal segment through the elbow toward the wrist and hand."
+        },
+        {
+          "id": "limb-1",
+          "title": "Left arm",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "Follow the left arm from its proximal segment through the elbow toward the wrist and hand.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [-7.0, 13.280000000000001, 8.529100529100528],
+            "width": [-0.9304999414821288, 0, -0.36629204045645714],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 38,
+            "fieldDepthMm": 25.840000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-7.829511081499171, 12.960996756471486, 8.90728696003634], [-0.9304999414821288, -1.336381033215347e-17, -0.36629204045645714], [0.09876329558683271, -0.9629640197141817, -0.25089062991816363]],
+              [[-7.732245909970637, 13.032576907083694, 8.876331961028571], [-0.9304999414821288, 0, -0.36629204045645714], [0.08716367082797498, -0.9712744087171471, -0.22142384121622669]],
+              [[-7.632528359018067, 13.096135450731643, 8.839147127193607], [-0.9304999414821288, 0, -0.36629204045645714], [0.07527932709573827, -0.9786534966019705, -0.191233774477077]],
+              [[-7.530627845628552, 13.151062423767799, 8.796416864587384], [-0.9304999414821288, -1.367004380741921e-17, -0.36629204045645714], [0.06314154345209202, -0.9850304671557042, -0.16039988860813692]],
+              [[-7.426848265276836, 13.196810244688232, 8.748913165746528], [-0.9304999414821288, 0, -0.36629204045645714], [0.05078560187939731, -0.9903417466743302, -0.12901181122588828]],
+              [[-7.321524543984872, 13.232908035883318, 8.697486850807467], [-0.9304999414821288, 6.900956658233977e-18, -0.36629204045645714], [0.038250386977726696, -0.9945326667047194, -0.09716832175793473]],
+              [[-7.2150180534757915, 13.258974570313212, 8.643055920518469], [-0.9304999414821288, -3.460977917943512e-18, -0.36629204045645714], [0.025577853668495965, -0.9975589671416266, -0.06497599923851795]],
+              [[-7.10771100426355, 13.274729175409384, 8.586591312878701], [-0.9304999414821288, -1.7336619330408434e-18, -0.36629204045645714], [0.012812376237381207, -0.999388062160532, -0.03254756866754096]],
+              [[-7.0, 13.280000000000001, 8.529100529100528], [-0.9304999414821288, 0, -0.36629204045645714], [0.0, -1.0, 0.0]],
+              [[-7.039618153137787, 13.274729175409384, 8.413613505583417], [-0.9304999414821288, 1.7336619330408434e-18, -0.36629204045645714], [-0.012812376237381207, -0.999388062160532, 0.03254756866754096]],
+              [[-7.079640261326883, 13.258974570313212, 8.29915265820471], [-0.9304999414821288, 3.460977917943512e-18, -0.36629204045645714], [-0.025577853668495965, -0.9975589671416266, 0.06497599923851795]],
+              [[-7.120462928219138, 13.232908035883318, 8.186725488176773], [-0.9304999414821288, -6.900956658233977e-18, -0.36629204045645714], [-0.038250386977726696, -0.9945326667047194, 0.09716832175793473]],
+              [[-7.162468364328512, 13.196810244688232, 8.077302933498773], [-0.9304999414821288, 0, -0.36629204045645714], [-0.05078560187939731, -0.9903417466743302, 0.12901181122588828]],
+              [[-7.206017941378133, 13.151062423767799, 7.971802994918979], [-0.9304999414821288, 1.367004380741921e-17, -0.36629204045645714], [-0.06314154345209202, -0.9850304671557042, 0.16039988860813692]],
+              [[-7.251446585389957, 13.096135450731643, 7.871076492573816], [-0.9304999414821288, 0, -0.36629204045645714], [-0.07527932709573827, -0.9786534966019705, 0.191233774477077]],
+              [[-7.299058191838721, 13.032576907083694, 7.775895418999913], [-0.9304999414821288, 0, -0.36629204045645714], [-0.08716367082797498, -0.9712744087171471, 0.22142384121622669]],
+              [[-7.349122177711525, 12.960996756471486, 7.686944180253204], [-0.9304999414821288, 1.336381033215347e-17, -0.36629204045645714], [-0.09876329558683271, -0.9629640197141817, 0.25089062991816363]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [-7.0, 55.76629773310433, 8.529100529100528],
+              "width": [-0.9304999414821288, 0, -0.36629204045645714],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 93.30753210606747,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-12.271721625436287, 56.27353403450772, 20.19193471277981], [-0.9304999414821288, -1.336381033215347e-17, -0.36629204045645714], [0.09876329558683271, -0.9629640197141817, -0.25089062991816363]],
+              [[-11.610192638368401, 56.24496550754484, 18.727567601716434], [-0.9304999414821288, 0, -0.36629204045645714], [0.08716367082797498, -0.9712744087171471, -0.22142384121622669]],
+              [[-10.948614280267401, 56.20623230024176, 17.2630750723028], [-0.9304999414821288, 0, -0.36629204045645714], [0.07527932709573827, -0.9786534966019705, -0.191233774477077]],
+              [[-10.287298090520407, 56.156095729301995, 15.79924853507878], [-0.9304999414821288, -1.367004380741921e-17, -0.36629204045645714], [0.06314154345209202, -0.9850304671557042, -0.16039988860813692]],
+              [[-9.626756063870822, 56.0959873964291, 14.337388621852218], [-0.9304999414821288, 0, -0.36629204045645714], [0.05078560187939731, -0.9903417466743302, -0.12901181122588828]],
+              [[-8.967375491251401, 56.02600533282341, 12.878479176524856], [-0.9304999414821288, 6.900956658233977e-18, -0.36629204045645714], [0.038250386977726696, -0.9945326667047194, -0.09716832175793473]],
+              [[-8.309569590241109, 55.94745479427153, 11.423569905043266], [-0.9304999414821288, -3.460977917943512e-18, -0.36629204045645714], [0.025577853668495965, -0.9975589671416266, -0.06497599923851795]],
+              [[-7.653671087476499, 55.86058362349227, 9.973506040395467], [-0.9304999414821288, -1.7336619330408434e-18, -0.36629204045645714], [0.012812376237381207, -0.999388062160532, -0.03254756866754096]],
+              [[-7.0, 55.76629773310433, 8.529100529100528], [-0.9304999414821288, 0, -0.36629204045645714], [0.0, -1.0, 0.0]],
+              [[-6.496288804892859, 55.65538163183689, 7.033381693509608], [-0.9304999414821288, 1.7336619330408434e-18, -0.36629204045645714], [-0.012812376237381207, -0.999388062160532, 0.03254756866754096]],
+              [[-5.995575185428595, 55.53847352449561, 5.545277667011477], [-0.9304999414821288, 3.460977917943512e-18, -0.36629204045645714], [-0.025577853668495965, -0.9975589671416266, 0.06497599923851795]],
+              [[-5.4979645265394135, 55.41882534663631, 4.0650561613290845], [-0.9304999414821288, -6.900956658233977e-18, -0.36629204045645714], [-0.038250386977726696, -0.9945326667047194, 0.09716832175793473]],
+              [[-5.003651581928177, 55.294694367619826, 2.593211913691471], [-0.9304999414821288, 0, -0.36629204045645714], [-0.05078560187939731, -0.9903417466743302, 0.12901181122588828]],
+              [[-4.512683315127879, 55.16803762037302, 1.1298642266219665], [-0.9304999414821288, 1.367004380741921e-17, -0.36629204045645714], [-0.06314154345209202, -0.9850304671557042, 0.16039988860813692]],
+              [[-4.025010813530719, 55.04075386736566, -0.3251111536815028], [-0.9304999414821288, 0, -0.36629204045645714], [-0.07527932709573827, -0.9786534966019705, 0.191233774477077]],
+              [[-3.5409034096833203, 54.91011062304535, -1.7710300356690443], [-0.9304999414821288, 0, -0.36629204045645714], [-0.08716367082797498, -0.9712744087171471, 0.22142384121622669]],
+              [[-3.0600953854303428, 54.77995850755699, -3.208567429170761], [-0.9304999414821288, 1.336381033215347e-17, -0.36629204045645714], [-0.09876329558683271, -0.9629640197141817, 0.25089062991816363]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "left-arm"],
+          "requiredParts": ["fetus", "left-arm"],
+          "marks": [],
+          "exceptions": [],
+          "measurement": "Follow the left arm from its proximal segment through the elbow toward the wrist and hand."
+        },
+        {
+          "id": "limb-2",
+          "title": "Right leg",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "Follow the right leg from its proximal segment through the knee toward the ankle and foot.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [6.0, 13.613333333333335, -8.201058201058201],
+            "width": [0.4847715820840022, 0, -0.8746407909557921],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 38,
+            "fieldDepthMm": 25.840000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[5.733480013124833, 13.294330089804818, -9.072884277446121], [0.4847715820840022, 1.336381033215347e-17, -0.8746407909557921], [0.23582933132213865, -0.9629640197141817, 0.13070892557150796]],
+              [[5.751456316194922, 13.365910240417028, -8.972407523497862], [0.4847715820840022, 0, -0.8746407909557921], [0.2081314731834938, -0.9712744087171471, 0.11535732677912122]],
+              [[5.775288468811975, 13.429468784064975, -8.868685152058765], [0.4847715820840022, 0, -0.8746407909557921], [0.17975375635131582, -0.9786534966019705, 0.09962891481055337]],
+              [[5.804333150726943, 13.484395757101133, -8.76207372479179], [0.4847715820840022, 0, -0.8746407909557921], [0.15077086970900824, -0.9850304671557042, 0.08356508614370253]],
+              [[5.837864713143144, 13.530143578021566, -8.652975434138503], [0.4847715820840022, -6.871876308783346e-18, -0.8746407909557921], [0.12126706040788876, -0.9903417466743302, 0.06721253494748089]],
+              [[5.875083411789883, 13.56624136921665, -8.541833540119901], [0.4847715820840022, 0, -0.8746407909557921], [0.09133517801498885, -0.9945326667047194, 0.05062272329863019]],
+              [[5.915126354726202, 13.592307903646544, -8.42912630249212], [0.4847715820840022, -3.460977917943512e-18, -0.8746407909557921], [0.06107540348320568, -0.9975589671416266, 0.03385117671063307]],
+              [[5.957080890653914, 13.608062508742718, -8.315359560244476], [0.4847715820840022, -1.7336619330408434e-18, -0.8746407909557921], [0.030593694780595242, -0.999388062160532, 0.01695662262032992]],
+              [[6.0, 13.613333333333335, -8.201058201058201], [0.4847715820840022, 0, -0.8746407909557921], [0.0, -1.0, 0.0]],
+              [[6.119674609842719, 13.608062508742718, -8.225241633773258], [0.4847715820840022, 1.7336619330408434e-18, -0.8746407909557921], [-0.030593694780595242, -0.999388062160532, -0.01695662262032992]],
+              [[6.238384646267065, 13.592307903646544, -8.24995968342695], [0.4847715820840022, 3.460977917943512e-18, -0.8746407909557921], [-0.06107540348320568, -0.9975589671416266, -0.03385117671063307]],
+              [[6.355183089700019, 13.56624136921665, -8.2757372377005], [0.4847715820840022, 0, -0.8746407909557921], [-0.09133517801498885, -0.9945326667047194, -0.05062272329863019]],
+              [[6.46915728884339, 13.530143578021566, -8.303080135583235], [0.4847715820840022, 6.871876308783346e-18, -0.8746407909557921], [-0.12126706040788876, -0.9903417466743302, -0.06721253494748089]],
+              [[6.5794443517562256, 13.484395757101133, -8.33246663683128], [0.4847715820840022, 0, -0.8746407909557921], [-0.15077086970900824, -0.9850304671557042, -0.08356508614370253]],
+              [[6.685244534167828, 13.429468784064975, -8.364340001465637], [0.4847715820840022, 0, -0.8746407909557921], [-0.17975375635131582, -0.9786534966019705, -0.09962891481055337]],
+              [[6.785832187281514, 13.365910240417028, -8.399102421927873], [0.4847715820840022, 0, -0.8746407909557921], [-0.2081314731834938, -0.9712744087171471, -0.11535732677912122]],
+              [[6.880563990848235, 13.294330089804818, -8.43711045988095], [0.4847715820840022, -1.336381033215347e-17, -0.8746407909557921], [-0.23582933132213865, -0.9629640197141817, -0.13070892557150796]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [6.0, 53.94474750247357, -8.201058201058201],
+              "width": [0.4847715820840022, 0, -0.8746407909557921],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 89.29478415739491,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-3.732981824614793, 51.948818454903666, -14.319691571677176], [0.4847715820840022, 1.336381033215347e-17, -0.8746407909557921], [0.23582933132213865, -0.9629640197141817, 0.13070892557150796]],
+              [[-2.5845654431881946, 52.267112838738036, -13.592665917994665], [0.4847715820840022, 0, -0.8746407909557921], [0.2081314731834938, -0.9712744087171471, 0.11535732677912122]],
+              [[-1.4140264575198458, 52.57106077993021, -12.853378762254408], [0.4847715820840022, 0, -0.8746407909557921], [0.17975375635131582, -0.9786534966019705, 0.09962891481055337]],
+              [[-0.2214694389383518, 52.85273760816242, -12.101888063345283], [0.4847715820840022, 0, -0.8746407909557921], [0.15077086970900824, -0.9850304671557042, 0.08356508614370253]],
+              [[0.9896779442138125, 53.12343244636878, -11.340093613984964], [0.4847715820840022, -6.871876308783346e-18, -0.8746407909557921], [0.12126706040788876, -0.9903417466743302, 0.06721253494748089]],
+              [[2.2203350798721058, 53.36215225122444, -10.56748584138811], [0.4847715820840022, 0, -0.8746407909557921], [0.09133517801498885, -0.9945326667047194, 0.05062272329863019]],
+              [[3.4665162524781246, 53.58603410478105, -9.786273837169206], [0.4847715820840022, -3.460977917943512e-18, -0.8746407909557921], [0.06107540348320568, -0.9975589671416266, 0.03385117671063307]],
+              [[4.727323062519491, 53.77991169531206, -8.996955541233936], [0.4847715820840022, -1.7336619330408434e-18, -0.8746407909557921], [0.030593694780595242, -0.999388062160532, 0.01695662262032992]],
+              [[6.0, 53.94474750247357, -8.201058201058201], [0.4847715820840022, 0, -0.8746407909557921], [0.0, -1.0, 0.0]],
+              [[7.357700467194385, 54.04999903705241, -7.539063079405326], [0.4847715820840022, 1.7336619330408434e-18, -0.8746407909557921], [-0.030593694780595242, -0.999388062160532, -0.01695662262032992]],
+              [[8.719772349558772, 54.12139839183738, -6.874645091279931], [0.4847715820840022, 3.460977917943512e-18, -0.8746407909557921], [-0.06107540348320568, -0.9975589671416266, -0.03385117671063307]],
+              [[10.084282692651898, 54.17175014615926, -6.208875580932449], [0.4847715820840022, 0, -0.8746407909557921], [-0.09133517801498885, -0.9945326667047194, -0.05062272329863019]],
+              [[11.447349946752867, 54.185140866919994, -5.543905905832819], [0.4847715820840022, 6.871876308783346e-18, -0.8746407909557921], [-0.12126706040788876, -0.9903417466743302, -0.06721253494748089]],
+              [[12.80776859013485, 54.17587114600204, -4.880404229049575], [0.4847715820840022, 0, -0.8746407909557921], [-0.15077086970900824, -0.9850304671557042, -0.08356508614370253]],
+              [[14.16315473081748, 54.142292314292916, -4.219691827956005], [0.4847715820840022, 0, -0.8746407909557921], [-0.17975375635131582, -0.9786534966019705, -0.09962891481055337]],
+              [[15.512844999619157, 54.091726857768684, -3.5621363763800296], [0.4847715820840022, 0, -0.8746407909557921], [-0.2081314731834938, -0.9712744087171471, -0.11535732677912122]],
+              [[16.856896868867626, 54.03077943800534, -2.907706020157594], [0.4847715820840022, -1.336381033215347e-17, -0.8746407909557921], [-0.23582933132213865, -0.9629640197141817, -0.13070892557150796]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "right-leg"],
+          "requiredParts": ["fetus", "right-leg"],
+          "marks": [],
+          "exceptions": [],
+          "measurement": "Follow the right leg from its proximal segment through the knee toward the ankle and foot."
+        },
+        {
+          "id": "limb-3",
+          "title": "Left leg",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "Follow the left leg from its proximal segment through the knee toward the ankle and foot.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [-6.666666666666667, 12.946666666666667, -7.873015873015873],
+            "width": [-0.6307810751701913, 0, -0.7759608464395208],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 38,
+            "fieldDepthMm": 25.840000000000003
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-7.574994381406032, 12.627663423138152, -7.950825727856092], [-0.6307810751701913, -2.672762066430694e-17, -0.7759608464395208], [0.20922226523190157, -0.9629640197141817, -0.17007745431754584]],
+              [[-7.4750615486566545, 12.69924357375036, -7.930037401931883], [-0.6307810751701913, -1.347914014733702e-17, -0.7759608464395208], [0.18464937351673463, -0.9712744087171471, -0.150102071374894]],
+              [[-7.3699335431940085, 12.762802117398309, -7.913472248664909], [-0.6307810751701913, 0, -0.7759608464395208], [0.15947332707479497, -0.9786534966019705, -0.12963638200918823]],
+              [[-7.260181103691779, 12.817729090434467, -7.9006663127462415], [-0.6307810751701913, 0, -0.7759608464395208], [0.13376038813599994, -0.9850304671557042, -0.10873425100087741]],
+              [[-7.146448008784943, 12.8634769113549, -7.891096264446804], [-0.6307810751701913, -1.3743752617566693e-17, -0.7759608464395208], [0.10758529880193296, -0.9903417466743302, -0.0874564364454423]],
+              [[-7.02944377287946, 12.899574702549984, -7.884185337217233], [-0.6307810751701913, -6.900956658233977e-18, -0.7759608464395208], [0.08103043303613454, -0.9945326667047194, -0.06586990040356745]],
+              [[-6.909933933516925, 12.925641236979878, -7.879311223120491], [-0.6307810751701913, 6.921955835887024e-18, -0.7759608464395208], [0.05418466903615855, -0.9975589671416266, -0.04404689224874826]],
+              [[-6.788728173576497, 12.94139584207605, -7.875815728332231], [-0.6307810751701913, 0, -0.7759608464395208], [0.02714201023224736, -0.999388062160532, -0.022063827672665605]],
+              [[-6.666666666666667, 12.946666666666667, -7.873015873015873], [-0.6307810751701913, 0, -0.7759608464395208], [0.0, -1.0, 0.0]],
+              [[-6.644478829992117, 12.94139584207605, -7.993076485052438], [-0.6307810751701913, 0, -0.7759608464395208], [-0.02714201023224736, -0.999388062160532, 0.022063827672665605]],
+              [[-6.623146740286969, 12.925641236979878, -8.112441457617102], [-0.6307810751701913, -6.921955835887024e-18, -0.7759608464395208], [-0.05418466903615855, -0.9975589671416266, 0.04404689224874826]],
+              [[-6.603510571159716, 12.899574702549984, -8.230427810873284], [-0.6307810751701913, 6.900956658233977e-18, -0.7759608464395208], [-0.08103043303613454, -0.9945326667047194, 0.06586990040356745]],
+              [[-6.586380005489512, 12.8634769113549, -8.346377350996638], [-0.6307810751701913, 1.3743752617566693e-17, -0.7759608464395208], [-0.10758529880193296, -0.9903417466743302, 0.0874564364454423]],
+              [[-6.572520580817955, 12.817729090434467, -8.459667770050125], [-0.6307810751701913, 0, -0.7759608464395208], [-0.13376038813599994, -0.9850304671557042, 0.10873425100087741]],
+              [[-6.562641811551007, 12.762802117398309, -8.569722301484381], [-0.6307810751701913, 0, -0.7759608464395208], [-0.15947332707479497, -0.9786534966019705, 0.12963638200918823]],
+              [[-6.557387476323641, 12.69924357375036, -8.67601761557033], [-0.6307810751701913, 1.347914014733702e-17, -0.7759608464395208], [-0.18464937351673463, -0.9712744087171471, 0.150102071374894]],
+              [[-6.557328313809543, 12.627663423138152, -8.778089756999046], [-0.6307810751701913, 2.672762066430694e-17, -0.7759608464395208], [-0.20922226523190157, -0.9629640197141817, 0.17007745431754584]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [-6.666666666666667, 53.999630928800514, -7.873015873015873],
+              "width": [-0.6307810751701913, 0, -0.7759608464395208],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 90.71522203366915,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[-16.623888322277253, 54.27599981606622, -0.5949506533414207], [-0.6307810751701913, -2.672762066430694e-17, -0.7759608464395208], [0.20922226523190157, -0.9629640197141817, -0.17007745431754584]],
+              [[-15.38415540756142, 54.30187842157421, -1.5007094908221992], [-0.6307810751701913, -1.347914014733702e-17, -0.7759608464395208], [0.18464937351673463, -0.9712744087171471, -0.150102071374894]],
+              [[-14.141535230927309, 54.31866472373769, -2.4088153928300935], [-0.6307810751701913, 0, -0.7759608464395208], [0.15947332707479497, -0.9786534966019705, -0.12963638200918823]],
+              [[-12.896780490828165, 54.32644631870184, -3.318656488364402], [-0.6307810751701913, 0, -0.7759608464395208], [0.13376038813599994, -0.9850304671557042, -0.10873425100087741]],
+              [[-11.650655010937884, 54.32550080838522, -4.229611862696669], [-0.6307810751701913, -1.3743752617566693e-17, -0.7759608464395208], [0.10758529880193296, -0.9903417466743302, -0.0874564364454423]],
+              [[-10.402669967815076, 54.301101478934214, -5.142078881979248], [-0.6307810751701913, -6.900956658233977e-18, -0.7759608464395208], [0.08103043303613454, -0.9945326667047194, -0.06586990040356745]],
+              [[-9.15463816565456, 54.25144196957043, -6.0545839118344125], [-0.6307810751701913, 6.921955835887024e-18, -0.7759608464395208], [0.05418466903615855, -0.9975589671416266, -0.04404689224874826]],
+              [[-7.907722954664652, 54.14357712011483, -6.966181261125087], [-0.6307810751701913, 0, -0.7759608464395208], [0.02714201023224736, -0.999388062160532, -0.022063827672665605]],
+              [[-6.666666666666667, 53.999630928800514, -7.873015873015873], [-0.6307810751701913, 0, -0.7759608464395208], [0.0, -1.0, 0.0]],
+              [[-5.53520299602187, 53.78571859588266, -8.894810388795994], [-0.6307810751701913, 0, -0.7759608464395208], [-0.02714201023224736, -0.999388062160532, 0.022063827672665605]],
+              [[-4.417574933149921, 53.53100015162219, -9.905357894386574], [-0.6307810751701913, -6.921955835887024e-18, -0.7759608464395208], [-0.05418466903615855, -0.9975589671416266, 0.04404689224874826]],
+              [[-3.317055170043075, 53.23611409412794, -10.901998007910038], [-0.6307810751701913, 6.900956658233977e-18, -0.7759608464395208], [-0.08103043303613454, -0.9945326667047194, 0.06586990040356745]],
+              [[-2.2353089451433052, 52.91585731827693, -11.88337705166517], [-0.6307810751701913, 1.3743752617566693e-17, -0.7759608464395208], [-0.10758529880193296, -0.9903417466743302, 0.0874564364454423]],
+              [[-1.1737830095963986, 52.57479817447796, -12.848318956978618], [-0.6307810751701913, 0, -0.7759608464395208], [-0.13376038813599994, -0.9850304671557042, 0.10873425100087741]],
+              [[-0.1346145966399077, 52.21022210616487, -13.795086360057278], [-0.6307810751701913, 0, -0.7759608464395208], [-0.15947332707479497, -0.9786534966019705, 0.12963638200918823]],
+              [[0.8809232796495401, 51.82551161227952, -14.722644423651758], [-0.6307810751701913, 1.347914014733702e-17, -0.7759608464395208], [-0.18464937351673463, -0.9712744087171471, 0.150102071374894]],
+              [[1.8731054155400766, 51.4294818765916, -15.63121653053487], [-0.6307810751701913, 2.672762066430694e-17, -0.7759608464395208], [-0.20922226523190157, -0.9629640197141817, 0.17007745431754584]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "left-leg"],
+          "requiredParts": ["fetus", "left-leg"],
+          "marks": [],
+          "exceptions": [],
+          "measurement": "Follow the left leg from its proximal segment through the knee toward the ankle and foot."
+        },
+        {
+          "id": "first-placenta",
+          "title": "Posterior placenta and internal os",
+          "viewImage": "views/first-abnormal-04.svg",
+          "observation": "Track the posterior placental band and its relation to the lower uterine segment and internal os.",
+          "acquisition": "runtime-slicer",
+          "frames": 17,
+          "evidenceFrame": 8,
+          "stepMm": 0,
+          "pose": {
+            "contact": [0.0, 14.693333333333333, -16.0],
+            "width": [0, 0, 1],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 106,
+            "fieldDepthMm": 72.08
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[0.8116416771598338, 13.803482180332736, -13.846666666666666], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[0.7591058493937778, 14.00315312677732, -14.115833333333333], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[0.6878940824549028, 14.180448011690013, -14.385], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[0.6000581042340182, 14.333665357527721, -14.654166666666667], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[0.497912211346667, 14.461277700095238, -14.923333333333334], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[0.38400701156266653, 14.561971538692058, -15.1925], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[0.2610945082032637, 14.634683450522814, -15.461666666666666], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[0.1320854010728635, 14.678630506843712, -15.730833333333335], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 14.693333333333333, -16.0], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-0.1320854010728635, 14.678630506843712, -15.730833333333335], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-0.2610945082032637, 14.634683450522814, -15.461666666666666], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-0.38400701156266653, 14.561971538692058, -15.1925], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-0.497912211346667, 14.461277700095238, -14.923333333333334], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-0.6000581042340182, 14.333665357527721, -14.654166666666667], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-0.6878940824549028, 14.180448011690013, -14.385], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-0.7591058493937778, 14.00315312677732, -14.115833333333333], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-0.8116416771598338, 13.803482180332736, -13.846666666666666], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "probeTimeline": {
+            "base": {
+              "contact": [0.0, 51.28572061690278, -16.0],
+              "width": [0, 0, 1],
+              "beam": [0.0, -1.0, 0.0],
+              "probe": "curved",
+              "fieldWidthMm": 26,
+              "fieldDepthMm": 131.14632287461924,
+              "sectorHalfAngleDeg": 39.69267315066882
+            },
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[11.428583426397617, 51.72113128475339, -13.846666666666666], [0, 0, 1], [-0.2696299255199709, -0.9629640197141817, 0.0]],
+              [[10.000980403355696, 51.72509008172392, -14.115833333333333], [0, 0, 1], [-0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[8.568597092588574, 51.70760520280273, -14.385], [0, 0, 1], [-0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[7.1347894111851495, 51.674987111534186, -14.654166666666667], [0, 0, 1], [-0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[5.701204529654223, 51.62765140229207, -14.923333333333334], [0, 0, 1], [-0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[4.269322319600162, 51.56497447238249, -15.1925], [0, 0, 1], [-0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[2.8407609943262013, 51.48706182370763, -15.461666666666666], [0, 0, 1], [-0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[1.417078185660885, 51.39271006650147, -15.730833333333335], [0, 0, 1], [-0.034978582175618625, -0.999388062160532, 0.0]],
+              [[0.0, 51.28572061690278, -16.0], [0, 0, 1], [0.0, -1.0, 0.0]],
+              [[-1.4170686655083766, 51.39243806214409, -15.730833333333335], [0, 0, 1], [0.034978582175618625, -0.999388062160532, 0.0]],
+              [[-2.8407211746752505, 51.48649297155119, -15.461666666666666], [0, 0, 1], [0.06982912769991387, -0.9975589671416266, 0.0]],
+              [[-4.2693801517764465, 51.56552525501377, -15.1925], [0, 0, 1], [0.10442593000399555, -0.9945326667047194, 0.0]],
+              [[-5.701204630931717, 51.62765212570273, -14.923333333333334], [0, 0, 1], [0.13864784453440623, -0.9903417466743302, 0.0]],
+              [[-7.1342277360456245, 51.67177753930832, -14.654166666666667], [0, 0, 1], [0.17238033175224826, -0.9850304671557042, 0.0]],
+              [[-8.567898334399763, 51.704277782856, -14.385], [0, 0, 1], [0.20551723428641383, -0.9786534966019705, 0.0]],
+              [[-10.000681750988193, 51.723871092468805, -14.115833333333333], [0, 0, 1], [0.23796223013570106, -0.9712744087171471, 0.0]],
+              [[-11.429007168774596, 51.722644650385455, -13.846666666666666], [0, 0, 1], [0.2696299255199709, -0.9629640197141817, 0.0]]
+            ]
+          },
+          "parts": ["torso", "uterus", "amniotic-fluid", "placenta", "fetus", "cervical-canal"],
+          "requiredParts": ["placenta", "uterus", "cervical-canal"],
+          "marks": [],
+          "exceptions": []
+        }
+      ],
+      "reportRequires": {
+        "chapters": ["plurality", "crl", "nt", "first-mmode"],
+        "unavailable": "The registered first-trimester impression requires fetal number, dating, nuchal translucency and cardiac evidence."
+      }
+    }
+  },
+  "approvedExceptions": {},
+  "proposedExceptions": [
+    {
+      "category": "procedural-motion",
+      "chapters": ["first-mmode"],
+      "evidence": "first-abnormal-accuracy",
+      "decision": "Proposed for morning lead approval",
+      "scope": "Authored signed motion of the registered cardiac wall at the frozen first-trimester M-line, frame 38."
+    },
+    {
+      "category": "signal-measurement",
+      "chapters": ["first-mmode"],
+      "evidence": "first-abnormal-accuracy",
+      "decision": "Proposed for morning lead approval",
+      "scope": "Three modeled cardiac cycles in 1.20 seconds at the registered interface, frame 38."
+    }
+  ],
+  "heldChapters": {},
+  "modules": {},
+  "media": {},
+  "evidence": {
+    "first-abnormal-accuracy": {
+      "bundle": "batch",
+      "path": "abnormal/accuracy.json",
+      "sha256": "7071c842cfb9dd01b7ecf6dad968372d8d3156993f118665b4e7025f630175f3",
+      "bytes": 52264
+    }
+  },
+  "verification": {
+    "accuracy": "first-abnormal-accuracy",
+    "missingMesh": [
+      {
+        "part": "amnion",
+        "affected": "nt",
+        "healthy": "crl"
+      },
+      {
+        "part": "heart-interface",
+        "affected": "first-mmode",
+        "healthy": "axial-head"
+      }
+    ]
+  }
+}

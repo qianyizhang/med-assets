@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-late-free-loop-artery",
+  "title": "Modeled 32-week free-loop umbilical arterial lumen",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_late_free_loop_artery",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r01:cord",
+      "title": "cord",
+      "sourceType": "governed exact port",
+      "subject": "authored stage anatomy",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/cord.mesh",
+      "bytes": 90032,
+      "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9"
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+      "title": "umbilical-arteries",
+      "sourceType": "governed exact port",
+      "subject": "authored stage anatomy",
+      "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-arteries.mesh",
+      "bytes": 217280,
+      "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59"
+    },
+    {
+      "sourceId": "source:authored:late-ua-gestation",
+      "title": "gestation",
+      "sourceType": "retained authored field",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "bytes": 28489,
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+    },
+    {
+      "sourceId": "source:authored:late-ua-primitives",
+      "title": "primitives",
+      "sourceType": "retained authored field",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    {
+      "sourceId": "source:authored:late-ua-frozen-volume",
+      "title": "frozen-volume",
+      "sourceType": "retained authored field",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-late.js",
+      "bytes": 307652,
+      "sha256": "1ae47f5251a79d2530874a9ce47eca04153ab584e39238be2507c9d324a48ad1"
+    }
+  ],
+  "parts": [
+    {
+      "partId": "artery",
+      "label": "Selected umbilical arterial lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "opposite-artery",
+      "label": "Opposite arterial lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "vein",
+      "label": "Separate umbilical venous lumen",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_free_loop_artery/rebuild.py",
+        "sha256": "0774e248c2e22c50afd3baac030e4ff9b8d138ae264e9dbeada036c552cee890",
+        "bytes": 4082
+      },
+      "sourceIds": [
+        "anatomy:authored:pregnancy-late@r01:cord",
+        "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+        "source:authored:late-ua-gestation",
+        "source:authored:late-ua-primitives",
+        "source:authored:late-ua-frozen-volume"
+      ],
+      "partIds": [
+        "artery",
+        "opposite-artery",
+        "vein"
+      ],
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_free_loop_artery/README.md"
+      },
+      "exports": [
+        {
+          "id": "artery",
+          "path": "models/pregnancy_late_free_loop_artery/exports/r01/artery.mesh",
+          "format": "mesh",
+          "partIds": [
+            "artery"
+          ],
+          "sha256": "905a557f6d082d989c7156ce1cc7e0bf6126fbbe54dd8c8a99818f3c0a900685",
+          "bytes": 70016,
+          "triangles": 3888
+        },
+        {
+          "id": "opposite-artery",
+          "path": "models/pregnancy_late_free_loop_artery/exports/r01/opposite-artery.mesh",
+          "format": "mesh",
+          "partIds": [
+            "opposite-artery"
+          ],
+          "sha256": "a3c2c5052eee5d6ad0730a9648d1d7b0ee717178021c21f6f00d2ffb56fea3c6",
+          "bytes": 70016,
+          "triangles": 3888
+        },
+        {
+          "id": "vein",
+          "path": "models/pregnancy_late_free_loop_artery/exports/r01/vein.mesh",
+          "format": "mesh",
+          "partIds": [
+            "vein"
+          ],
+          "sha256": "74e692335117372415c24f27a6e1e0acbd2911bed7caa0f6d9001ae644dde73a",
+          "bytes": 70016,
+          "triangles": 3888
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/pregnancy_late_free_loop_artery/exports/r01/artery.mesh",
+      "sha256": "905a557f6d082d989c7156ce1cc7e0bf6126fbbe54dd8c8a99818f3c0a900685",
+      "bytes": 70016,
+      "triangles": 3888
+    },
+    {
+      "path": "models/pregnancy_late_free_loop_artery/exports/r01/opposite-artery.mesh",
+      "sha256": "a3c2c5052eee5d6ad0730a9648d1d7b0ee717178021c21f6f00d2ffb56fea3c6",
+      "bytes": 70016,
+      "triangles": 3888
+    },
+    {
+      "path": "models/pregnancy_late_free_loop_artery/exports/r01/vein.mesh",
+      "sha256": "74e692335117372415c24f27a6e1e0acbd2911bed7caa0f6d9001ae644dde73a",
+      "bytes": 70016,
+      "triangles": 3888
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Schematic free-loop arterial and venous lumen fits supply the modeled PW acquisition. The worked cases supply the waveform behavior. Clinical flow and patient-specific anatomy fall outside this modeled scope."
+  ]
+}

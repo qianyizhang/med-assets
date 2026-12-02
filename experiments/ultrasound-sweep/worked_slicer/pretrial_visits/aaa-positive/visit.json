@@ -1,0 +1,378 @@
+{
+  "version": 2,
+  "owner": "vascular",
+  "familyTitle": "Abdominal aortic aneurysm",
+  "standaloneSweep": "aortic-screening",
+  "baselineManifest": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "record": {
+    "id": "aaa-positive",
+    "family": "aaa",
+    "title": "AAA screening · positive with diagnostic views",
+    "indication": "One-time AAA screening in an asymptomatic 68-year-old man with a smoking history",
+    "kind": "abnormal",
+    "summary": "Compare the registered transverse and longitudinal views of one authored sac. Measure its exterior and distinguish the residual channel from the mural thrombus.",
+    "views": [
+      {
+        "title": "Largest sac section · transverse",
+        "image": "aaa-positive-sac.svg",
+        "caption": "The existing schematic is historical. Read the registered outer-wall measurements beside it.",
+        "measurement": "40.7 mm AP × 43.9 mm transverse",
+        "illustration": {
+          "file": "aaa-transverse-cutaway.webp",
+          "sha256": "ea6dc59a629232ffcde37226f1cb28754f71526a0272710a1b36241ecf6c80cb",
+          "title": "Inside the aneurysm sac",
+          "alt": "Cross-section of the modeled aneurysm with a thin outer wall, an open anterior lumen and a posterior crescent of mural thrombus.",
+          "caption": "AI-generated anatomical illustration, anterior at the top. The crescent of thrombus sits behind the open lumen. Replay the transverse scan and turn on Tissue overlay to see why both calipers reach the outer wall. In the separate acquired image below, the thrombus lies above the lumen on screen."
+        }
+      },
+      {
+        "title": "Long axis · extent and lumen",
+        "image": "aaa-positive-long.svg",
+        "caption": "The existing schematic is historical. Read the registered outer-wall measurements beside it.",
+        "measurement": "40.7 mm AP outer wall"
+      }
+    ],
+    "impression": "Positive modeled screen. Infrarenal sac measures 40.7 mm AP and 43.9 mm transverse on its external wall, including the mural thrombus. The anterior residual channel remains patent.",
+    "limitations": "The lesion is an authored teaching variant in the s1233 frame. Native material supplies background context. The ordinary AAA visit retains its original 43 × 46 mm schematic exercise and all other stations.",
+    "sources": [
+      {
+        "title": "AIUM adult abdominal aorta practice parameter, 2025 revision",
+        "url": "https://doi.org/10.1002/jum.70167"
+      },
+      {
+        "title": "Acquired comparison: AAA with mural thrombus, Mikael Häggström, CC0. Separate patient.",
+        "url": "https://commons.wikimedia.org/w/index.php?title=File:Ultrasonography_of_abdominal_aortic_aneurysm_with_mural_thrombus.jpg&oldid=1264972910"
+      }
+    ],
+    "workedSlicer": {
+      "coordinates": {
+        "rasMmFromVoxel": [
+          [1.5, 0.0, 0.0, -215.611328125],
+          [0.0, 1.5, 0.0, -37.111328125],
+          [0.0, 0.0, 1.5, 41.20000076293945],
+          [0.0, 0.0, 0.0, 1.0]
+        ],
+        "shape": [265, 265, 401],
+        "voxelMm": 1.5
+      },
+      "runtimeSource": "s1233-registered-aaa",
+      "mediaRoot": "wave5c-aaa-positive/",
+      "material": {
+        "bytes": 28160225,
+        "file": "s1233-material.raw",
+        "offsetHu": -1024,
+        "origin": [0, 0, 0],
+        "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6",
+        "shape": [265, 265, 401],
+        "stepHu": 8
+      },
+      "parts": [
+        {
+          "id": "aaa-outer-wall",
+          "label": "Aneurysm wall",
+          "ref": {
+            "asset": "anatomy:authored:s1233-aaa-thrombus",
+            "record": "models/aaa_thrombus_s1233/asset.record.json",
+            "revision": "r01",
+            "export": "aaa-outer-wall"
+          },
+          "file": "aaa-outer-wall.mesh",
+          "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+          "bytes": 138248,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#c96351",
+          "opacity": 0.75
+        },
+        {
+          "id": "mural-thrombus",
+          "label": "Posterior mural thrombus",
+          "ref": {
+            "asset": "anatomy:authored:s1233-aaa-thrombus",
+            "record": "models/aaa_thrombus_s1233/asset.record.json",
+            "revision": "r01",
+            "export": "mural-thrombus"
+          },
+          "file": "mural-thrombus.mesh",
+          "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+          "bytes": 53888,
+          "displayOnly": false,
+          "tissue": "nodule",
+          "color": "#dbae65",
+          "opacity": 0.75,
+          "tint": [219, 174, 101]
+        },
+        {
+          "id": "aaa-lumen",
+          "label": "Residual patent lumen",
+          "ref": {
+            "asset": "anatomy:authored:s1233-aaa-thrombus",
+            "record": "models/aaa_thrombus_s1233/asset.record.json",
+            "revision": "r01",
+            "export": "aaa-lumen"
+          },
+          "file": "aaa-lumen.mesh",
+          "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+          "bytes": 69152,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#789dc4",
+          "opacity": 0.75
+        },
+        {
+          "id": "ivc",
+          "label": "Inferior vena cava",
+          "ref": {
+            "asset": "anatomy:s1233:ivc",
+            "record": "models/ivc_s1233/asset.record.json",
+            "revision": "screening-r01",
+            "export": "screening"
+          },
+          "file": "ivc.mesh",
+          "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+          "bytes": 108032,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#789dc4",
+          "opacity": 0.75
+        },
+        {
+          "id": "vertebrae",
+          "label": "Thoracolumbar vertebrae",
+          "ref": {
+            "asset": "anatomy:s1233:screening-vertebrae",
+            "record": "models/thoracolumbar_vertebrae_s1233/asset.record.json",
+            "revision": "r01",
+            "export": "vertebrae"
+          },
+          "file": "vertebrae.mesh",
+          "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+          "bytes": 1666616,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#c5b58d",
+          "opacity": 0.75
+        },
+        {
+          "id": "torso",
+          "label": "Fitted screening torso",
+          "ref": {
+            "asset": "anatomy:bp3d:skin",
+            "record": "models/skin/asset.record.json",
+            "revision": "s1233-aortic-screening-fit-r01",
+            "export": "torso"
+          },
+          "file": "torso.mesh",
+          "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+          "bytes": 2636024,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#d7aa8e",
+          "opacity": 0.34
+        }
+      ],
+      "chapters": [
+        {
+          "id": "sac-maximum",
+          "title": "Maximum sac in transverse",
+          "observation": "Measure the external wall across the residual channel and posterior mural thrombus.",
+          "viewImage": "aaa-positive-sac.svg",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "parts": ["aaa-outer-wall", "mural-thrombus", "aaa-lumen", "ivc", "vertebrae", "torso"],
+          "requiredParts": ["aaa-outer-wall", "mural-thrombus", "aaa-lumen"],
+          "marks": [
+            {
+              "id": "ap",
+              "label": "AP outer wall",
+              "axis": "depth",
+              "atMm": -2.550064649678223,
+              "part": "aaa-outer-wall"
+            },
+            {
+              "id": "transverse",
+              "label": "Transverse outer wall",
+              "axis": "width",
+              "atMm": 122.89576877569381,
+              "part": "aaa-outer-wall"
+            }
+          ],
+          "exceptions": [],
+          "stepMm": 0,
+          "pose": {
+            "contact": [134.69966862888828, 223.007575496279, 199.5466199015745],
+            "width": [-0.9983706330771499, -3.469446951953613e-18, 0.05706206278369941],
+            "beam": [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696],
+            "fieldWidthMm": 172,
+            "fieldDepthMm": 218
+          },
+          "poseTimeline": {
+            "fields": ["contact"],
+            "rows": [
+              [[136.17898874389482, 224.99996187347995, 225.42913601987988]],
+              [[136.07185052851133, 224.9997468528223, 223.5546218032343]],
+              [[135.9646860279037, 224.99807146769317, 221.67964769441897]],
+              [[135.85745002583454, 224.99242357719268, 219.8034225800154]],
+              [[135.74979331184906, 224.9634016141687, 217.91983659567865]],
+              [[135.641242174028, 224.88468691180125, 216.02060157155375]],
+              [[135.53140002344463, 224.734245631784, 214.09877869893552]],
+              [[135.4187515666948, 224.427890527346, 212.12785606498156]],
+              [[135.3066664813456, 224.15283542527112, 210.16679030325517]],
+              [[135.1953124867363, 223.86242163755657, 208.2185158688876]],
+              [[135.09326344290048, 223.52920681300125, 206.433042937678]],
+              [[134.99147722639646, 223.2105942492236, 204.6521684923422]],
+              [[134.89289701427992, 223.07010209551882, 202.9273870179543]],
+              [[134.7959318417548, 223.01933892516712, 201.23086263804723]],
+              [[134.69966862888828, 223.007575496279, 199.5466199015745]],
+              [[134.6734623322247, 223.00699558009825, 199.08810866461127]],
+              [[134.6472560355611, 223.00641566391752, 198.629597427648]],
+              [[134.62107255423837, 223.00710333111303, 198.171485372999]],
+              [[134.59490048058603, 223.00842478999667, 197.71357290950706]],
+              [[134.56872993039514, 223.00983088992973, 197.25568710083772]],
+              [[134.54256242712714, 223.01140627196165, 196.79785460181347]],
+              [[134.5163949238591, 223.01298165399356, 196.34002210278922]],
+              [[134.49021466392233, 223.01384829617513, 195.88196641023083]],
+              [[134.46403440398555, 223.01471493835666, 195.42391071767244]],
+              [[134.4378541440488, 223.0155815805382, 194.96585502511402]],
+              [[134.41167388411202, 223.0164482227197, 194.5077993325556]],
+              [[134.38548367808866, 223.01676227644256, 194.04956962103805]],
+              [[134.35927357989212, 223.0159711532481, 193.59099187160228]],
+              [[134.33306348169555, 223.01518003005367, 193.1324141221665]]
+            ]
+          },
+          "measurement": "40.7 mm AP × 43.9 mm transverse"
+        },
+        {
+          "id": "sac-long-axis",
+          "title": "Registered fore-to-aft diameter in long axis",
+          "observation": "The shared AP beam crosses the exact same outer-wall endpoints after rotating to long axis.",
+          "viewImage": "aaa-positive-long.svg",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "parts": ["aaa-outer-wall", "mural-thrombus", "aaa-lumen", "ivc", "vertebrae", "torso"],
+          "requiredParts": ["aaa-outer-wall", "mural-thrombus", "aaa-lumen"],
+          "marks": [
+            {
+              "id": "ap-long",
+              "label": "AP outer wall",
+              "axis": "depth",
+              "atMm": 0,
+              "part": "aaa-outer-wall"
+            }
+          ],
+          "exceptions": [],
+          "stepMm": 0,
+          "pose": {
+            "contact": [136.39694173467956, 223.007575496279, 199.44961193547954],
+            "width": [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201],
+            "beam": [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696],
+            "fieldWidthMm": 172,
+            "fieldDepthMm": 218
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam"],
+            "rows": [
+              [[137.8762618496861, 224.99996187347995, 225.3321280537849], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[137.76912363430262, 224.9997468528223, 223.45761383713935], [-0.0550060033047015, 0.26601817429277086, -0.9623973558496429], [-0.01517954576309918, -0.9639680134454364, -0.26558473307870123]],
+              [[137.66195913369498, 224.99807146769317, 221.582639728324], [-0.0555205571231836, 0.23086642085499415, -0.971400104724277], [-0.013173714201475645, -0.9729854550411351, -0.23049025474525622]],
+              [[137.55472313162582, 224.99242357719268, 219.70641461392043], [-0.055961992587497435, 0.19541062557037164, -0.9791235584949599], [-0.01115053338489852, -0.9807215136898936, -0.19509222996069386]],
+              [[137.44706641764034, 224.9634016141687, 217.82282862958368], [-0.0563297283447839, 0.1596974823038657, -0.9855575456818386], [-0.009112667761621908, -0.987166001311738, -0.15943727650853734]],
+              [[137.3385152798193, 224.88468691180125, 215.9235936054588], [-0.056623280101751744, 0.12377402383744257, -0.9906935929810018], [-0.00706280111920325, -0.9923104307741042, -0.12357235053709381]],
+              [[137.22867312923591, 224.734245631784, 214.00177073284055], [-0.05684226126247245, 0.08768755992977906, -0.9945249364234818], [-0.005003633050062453, -0.9961480270690503, -0.087544684720084]],
+              [[137.11602467248608, 224.427890527346, 212.0308480988866], [-0.05698638343751164, 0.05148561501120147, -0.9970465302831314], [-0.002937875396226553, -0.9986737362356729, -0.051401726053099644]],
+              [[137.00393958713687, 224.15283542527112, 210.0697823371602], [-0.05684226126247245, 0.08768755992977906, -0.9945249364234818], [-0.005003633050062453, -0.9961480270690503, -0.087544684720084]],
+              [[136.89258559252758, 223.86242163755657, 208.12150790279264], [-0.056623280101751744, 0.12377402383744257, -0.9906935929810018], [-0.00706280111920325, -0.9923104307741042, -0.12357235053709381]],
+              [[136.79053654869176, 223.52920681300125, 206.33603497158305], [-0.0563297283447839, 0.1596974823038657, -0.9855575456818386], [-0.009112667761621908, -0.987166001311738, -0.15943727650853734]],
+              [[136.68875033218774, 223.2105942492236, 204.55516052624725], [-0.055961992587497435, 0.19541062557037164, -0.9791235584949599], [-0.01115053338489852, -0.9807215136898936, -0.19509222996069386]],
+              [[136.5901701200712, 223.07010209551882, 202.83037905185932], [-0.0555205571231836, 0.23086642085499415, -0.971400104724277], [-0.013173714201475645, -0.9729854550411351, -0.23049025474525622]],
+              [[136.49320494754608, 223.01933892516712, 201.13385467195226], [-0.0550060033047015, 0.26601817429277086, -0.9623973558496429], [-0.01517954576309918, -0.9639680134454364, -0.26558473307870123]],
+              [[136.39694173467956, 223.007575496279, 199.44961193547954], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.37073543801597, 223.00699558009825, 198.9911006985163], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.34452914135238, 223.00641566391752, 198.53258946155304], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.31834566002965, 223.00710333111303, 198.07447740690404], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.29217358637732, 223.00842478999667, 197.6165649434121], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.26600303618642, 223.00983088992973, 197.15867913474275], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.23983553291842, 223.01140627196165, 196.7008466357185], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.2136680296504, 223.01298165399356, 196.24301413669426], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.1874877697136, 223.01384829617513, 195.78495844413587], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.16130750977683, 223.01471493835666, 195.32690275157748], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.13512724984008, 223.0155815805382, 194.86884705901906], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.1089469899033, 223.0164482227197, 194.41079136646064], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.08275678387994, 223.01676227644256, 193.95256165494308], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.0565466856834, 223.0159711532481, 193.49398390550732], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]],
+              [[136.03033658748683, 223.01518003005367, 193.03540615607153], [-0.05441900877885958, 0.30081959242969714, -0.9521271681314201], [-0.017165386469790243, -0.9536810645128857, -0.30032944693604696]]
+            ]
+          },
+          "measurement": "40.7 mm AP outer wall",
+          "colorProbe": {
+            "frame": 7,
+            "lumen": "aaa-lumen",
+            "colorOnly": true,
+            "plaque": "mural-thrombus",
+            "gateVoxel": [135.64609940396704, 142.76122387217106, 186.3127063192898],
+            "centerlineVoxel": [
+              [135.89047934594737, 138.60923589187718, 190.58843252833165],
+              [135.38941168923637, 146.22941193692031, 181.82164056111333]
+            ],
+            "lengthMm": 1.4,
+            "frequencyMHz": 3,
+            "prfHz": 12000,
+            "colorHalfSizeMm": [12, 16],
+            "station": {
+              "waveform": [
+                [0, 28],
+                [0.19, 83],
+                [0.36, 35],
+                [1, 28]
+              ],
+              "segment": "infrarenal AAA",
+              "physiologicalDirection": "caudal"
+            }
+          }
+        }
+      ],
+      "reportSummary": {
+        "requires": ["sac-maximum", "sac-long-axis"],
+        "unavailable": "The recorded maximum is unavailable while a required sac shell is missing."
+      }
+    }
+  },
+  "approvedExceptions": {},
+  "media": {
+    "s1233-material.raw": {
+      "path": "aaa/s1233-material.raw",
+      "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6",
+      "bytes": 28160225
+    }
+  },
+  "evidence": {
+    "native-acquisition": {
+      "path": "aaa/positive-reference.json",
+      "sha256": "368792d3b039629e1c79007bfec7e6f6f877e055a3ca1407adfcb9487f8f8d95",
+      "bytes": 4191
+    }
+  },
+  "modules": {
+    "wave5c-duplex.js": {
+      "source": "experiments/ultrasound-sweep/carotid-survey/duplex.js",
+      "sha256": "7259ef2f5a88d5e67030d1871e4f637f742c6eaa19f0fcf541df4bd7d2e82676",
+      "bytes": 8870
+    },
+    "wave5c-doppler.js": {
+      "source": "experiments/ultrasound-sweep/worked_slicer/pretrial_visits/carotid-normal/wave5c-doppler.js",
+      "sha256": "b8c476185eb81d3bc33090506a633a6ff1e93359a3ee82ffe2a5dc49f27e12bb",
+      "bytes": 9542
+    }
+  },
+  "proposedExceptions": [
+    {
+      "chapters": ["sac-long-axis"],
+      "category": "signal-measurement",
+      "evidence": "native-acquisition",
+      "scope": "Illustrative color direction within the lumen at the frame 7 steering probe."
+    }
+  ]
+}

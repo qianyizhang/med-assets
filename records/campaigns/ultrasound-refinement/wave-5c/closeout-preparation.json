@@ -1,0 +1,476 @@
+{
+  "approvedOn": "2026-12-02",
+  "authority": "prepare",
+  "baselineManifestSha256": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "baselineWorkedCatalogSha256": "548c4eb9d4a735b5dd6710d41bbaf40d7f8b3c1803ce44ce537169ab883913dd",
+  "baselineWorkedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "decision": "wave-5c-lead-scope-approval-2026-12-02",
+  "independentReviewSha256": "65f78b38578d095e859d8b151eb416ac67d1a07c3a80a2b2647e1bf28eb06971",
+  "inventoryEvidence": {
+    "duplexBindingsSha256": "291a81a4df59588496405794d26a8e6f9d94713ac5b018c044b09517140f3c33",
+    "sectionWitnessesSha256": "ea884dd1e6f44a4eb50ae21ce1c27978b2222384de87ec67c9f02588b9b58b1c"
+  },
+  "overlayReceiptSha256": "5ea0503f1d0cb2ea72d71741d3d040f2c35f29011f792d5b1a9ef6ab21e7bf5a",
+  "overlayRoutesSha256": "2d9a74e89d68903596071d19f181e50b506a511a80d9f5bceb5eb9bdc5a7527d",
+  "overlayVerificationSha256": "74429bea81c0e7635973288820734dea979b8bea79aa6bd0c30776e315a4d49c",
+  "pageEdits": [
+    {
+      "replace": [
+        [
+          "href=\"aaa-positive.html\"",
+          "href=\"wave5c-aaa-positive.html\""
+        ],
+        [
+          "href=\"aaa-indeterminate.html\"",
+          "href=\"wave5c-aaa-indeterminate.html\""
+        ],
+        [
+          "href=\"aaa-negative.html\"",
+          "href=\"wave5c-aaa-negative.html\""
+        ],
+        [
+          "href=\"carotid-normal.html\"",
+          "href=\"wave5c-carotid-normal.html\""
+        ],
+        [
+          "href=\"carotid-limited.html\"",
+          "href=\"wave5c-carotid-limited.html\""
+        ],
+        [
+          "href=\"carotid-plaque.html\"",
+          "href=\"wave5c-carotid-plaque.html\""
+        ]
+      ],
+      "route": "/ultrasound-player/worked/cases/index.html",
+      "sha256": "d373ebb5677aa55996f9512dcbd1dd72c9eaf27f78e850057d0279d69e6699f5"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation.",
+          "Registered vascular and plaque geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/cases/wave5c-carotid-plaque.html",
+      "sha256": "960bb0d73740bd1f07c76b9415dd2cd1a9f21020387de3f22aa5e0feea9b05c3"
+    },
+    {
+      "replace": [
+        [
+          "href=\"aaa-positive.html\"",
+          "href=\"wave5c-aaa-positive.html\""
+        ],
+        [
+          "href=\"aaa-indeterminate.html\"",
+          "href=\"wave5c-aaa-indeterminate.html\""
+        ],
+        [
+          "href=\"aaa-negative.html\"",
+          "href=\"wave5c-aaa-negative.html\""
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/aaa/index.html",
+      "sha256": "b69af8b3522b2a2bb360908326a1957bf279a17045125e228523e9e4dda375fe"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation.",
+          "Registered vascular and plaque geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-plaque-sweep.html",
+      "sha256": "ca0155a14d24f9e11ba9e677b26ec6bb5c72ac895f567965052daf5a96370a13"
+    },
+    {
+      "replace": [
+        [
+          "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation.",
+          "Registered vascular and plaque geometry with modeled Doppler. The displayed velocity traces are teaching examples."
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-plaque.html",
+      "sha256": "84beaee45c170472c9313d46191a9efcc5799de0499a2fec3a616945239e9740"
+    },
+    {
+      "replace": [
+        [
+          "href=\"../tours/carotid/carotid-normal.html\"",
+          "href=\"../tours/carotid/wave5c-carotid-normal.html\""
+        ],
+        [
+          "href=\"../tours/carotid/carotid-limited.html\"",
+          "href=\"../tours/carotid/wave5c-carotid-limited.html\""
+        ],
+        [
+          "href=\"../tours/carotid/carotid-plaque.html\"",
+          "href=\"../tours/carotid/wave5c-carotid-plaque.html\""
+        ],
+        [
+          "</main>",
+          "<p><a href=\"../../wave5c/carotid-survey/\">Bilateral carotid duplex stations</a></p></main>"
+        ]
+      ],
+      "route": "/ultrasound-player/worked/tours/index.html",
+      "sha256": "c437f7b3ac2aca3109a338f43717427db7ec616e61b4b0c49c0e9f64847e748e"
+    }
+  ],
+  "recipeInputs": [
+    "experiments/ultrasound-sweep/carotid-survey/duplex.js",
+    "experiments/ultrasound-sweep/worked_slicer/carotid_runtime.py",
+    "experiments/ultrasound-sweep/worked_slicer/compact.py",
+    "experiments/ultrasound-sweep/worked_slicer/duplex_overlay.py",
+    "experiments/ultrasound-sweep/worked_slicer/pretrial.py",
+    "experiments/ultrasound-sweep/worked_slicer/pretrial_visits/carotid-normal/wave5c-doppler.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/verify-windows.mjs",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/acquisition.js",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/visit.json",
+    "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-ratios.js"
+  ],
+  "routeNamespace": "wave5c-",
+  "schemaVersion": 2,
+  "standalone": {
+    "duplex": {
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "mode": "directional color",
+          "stations": [
+            "right-cca-prox",
+            "right-cca-dist",
+            "right-bulb",
+            "right-ica-prox",
+            "right-ica-mid",
+            "right-ica-dist",
+            "right-eca",
+            "right-vertebral",
+            "right-subclavian",
+            "left-cca-prox",
+            "left-cca-dist",
+            "left-bulb",
+            "left-ica-prox",
+            "left-ica-mid",
+            "left-ica-dist",
+            "left-eca",
+            "left-vertebral",
+            "left-subclavian"
+          ]
+        },
+        {
+          "category": "signal-measurement",
+          "mode": "centered pulsed-wave Doppler",
+          "stations": [
+            "right-cca-prox",
+            "right-cca-dist",
+            "right-ica-prox",
+            "right-ica-mid",
+            "right-ica-dist",
+            "right-eca",
+            "right-vertebral",
+            "right-subclavian",
+            "left-cca-prox",
+            "left-cca-dist",
+            "left-ica-prox",
+            "left-ica-mid",
+            "left-ica-dist",
+            "left-eca",
+            "left-vertebral",
+            "left-subclavian"
+          ]
+        },
+        {
+          "category": "procedural-motion",
+          "mode": "flow phase and pulsatility",
+          "stations": [
+            "right-cca-prox",
+            "right-cca-dist",
+            "right-bulb",
+            "right-ica-prox",
+            "right-ica-mid",
+            "right-ica-dist",
+            "right-eca",
+            "right-vertebral",
+            "right-subclavian",
+            "left-cca-prox",
+            "left-cca-dist",
+            "left-bulb",
+            "left-ica-prox",
+            "left-ica-mid",
+            "left-ica-dist",
+            "left-eca",
+            "left-vertebral",
+            "left-subclavian"
+          ]
+        }
+      ],
+      "receipt": {
+        "governedMeshesSha256": "291a81a4df59588496405794d26a8e6f9d94713ac5b018c044b09517140f3c33",
+        "predecessorSha256": "e65d30050c56f4b24903fe67e4579f99dcd0f6ba37f11783dc2956a84d36d6bb",
+        "route": "/ultrasound-player/wave5c/carotid-survey/",
+        "stageSha256": "84492dc695075beac2e6f5ebaa9be6a45e6d983e7bbc8288acedc3eb08edf3c5",
+        "stations": [
+          "right-cca-prox",
+          "right-cca-dist",
+          "right-bulb",
+          "right-ica-prox",
+          "right-ica-mid",
+          "right-ica-dist",
+          "right-eca",
+          "right-vertebral",
+          "right-subclavian",
+          "left-cca-prox",
+          "left-cca-dist",
+          "left-bulb",
+          "left-ica-prox",
+          "left-ica-mid",
+          "left-ica-dist",
+          "left-eca",
+          "left-vertebral",
+          "left-subclavian"
+        ],
+        "trackedSectionRoutes": [
+          "/ultrasound-player/wave5c/carotid-survey/data/scenes/left-stitched.mesh",
+          "/ultrasound-player/wave5c/carotid-survey/data/scenes/right-stitched.mesh"
+        ]
+      }
+    }
+  },
+  "taskLimits": [
+    "Keep both bulb stations color only.",
+    "Keep arbitrary off-center PW containment and the recorded subclavian and temporal-bone localization claims held.",
+    "Keep the two limited distal left ICA attempts and left ratio unquantified.",
+    "Keep the Wave 5B portal and hepatic-vein Doppler holds."
+  ],
+  "verificationControls": {
+    "controls": 3,
+    "heldControls": 2
+  },
+  "visits": {
+    "aaa-indeterminate": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "anterior-distal-attempt",
+            "lateral-distal-repeat"
+          ],
+          "decision": "proposed",
+          "evidence": "native-acquisition",
+          "scope": "The two separately registered gas-limited distal attempts."
+        }
+      ],
+      "originalPlayback": {},
+      "sha256": "f73f68f9134797a8a33b76ff40e36f8eebf26cd1d2e8c35e2c97746f5fa515fa"
+    },
+    "aaa-negative": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/visit.json",
+      "exceptions": [],
+      "originalPlayback": {
+        "iliac-bifurcation": {
+          "evidence": "nativeContinuity",
+          "reason": "The native s1233 labels show separate arterial segments. Continuous bifurcation is unverified.",
+          "reopen": "Obtain independently verified continuous s1233 junction labels or same-case source-traced geometry with bilateral joins. Pass contour, contact and saved-frame playback checks at the split.",
+          "route": "/ultrasound-player/worked/tours/aaa/aaa-negative.html?chapter=iliac-bifurcation&frame=14"
+        }
+      },
+      "sha256": "18fc21dfeda45ac6efcac13519668c5ecffba1108ba3d0eb5ea347adff8b026b"
+    },
+    "aaa-positive": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "sac-long-axis"
+          ],
+          "decision": "Proposed for morning lead approval",
+          "evidence": "authored-reference",
+          "scope": "Illustrative color direction within the lumen at the frame 7 steering probe."
+        }
+      ],
+      "originalPlayback": {
+        "iliac-bifurcation": {
+          "evidence": "native-accuracy",
+          "reason": "The native s1233 labels leave a gap between the aorta and both common iliacs.",
+          "reopen": "Replay a governed, independently reviewed continuous aorta-to-bilateral-iliac junction in the s1233 frame.",
+          "route": "/ultrasound-player/worked/tours/aaa/aaa-positive.html?chapter=iliac-bifurcation&frame=14"
+        }
+      },
+      "sha256": "92e2a71f670a30f02221831452a1d80b4f168d90a089e4987f9a9e00a340d3da"
+    },
+    "carotid-limited": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-limited/visit.json",
+      "exceptions": [
+        {
+          "category": "acoustic-phenomenon",
+          "chapters": [
+            "left-distal-ica",
+            "left-distal-ica-retry"
+          ],
+          "decision": "proposed",
+          "evidence": "limitedWindows",
+          "scope": "Source-registered mandibular surface occlusion with the distal left ICA signal withheld."
+        },
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Authored color and eligible centered PW at the saved native left and right gates."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Illustrative signed flow phase and waveform pulsatility at qualified gates."
+        }
+      ],
+      "originalPlayback": {},
+      "sha256": "ae824427d245d4d76ca09461a06fa51ed73f72d719237fb77dfaff36e36f5c33"
+    },
+    "carotid-normal": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-normal/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "normalSignal",
+          "scope": "Authored directional in-lumen color; centered PW at 12 qualified saved atlas stations."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-proximal-ica",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "normalSignal",
+          "scope": "Authored arterial flow phase and pulsatility in these saved color and PW chapters."
+        }
+      ],
+      "originalPlayback": {},
+      "sha256": "26f3f25d9b80a3041f5bfb01888b016f45049d9beae07a519be724a9976603c8"
+    },
+    "carotid-plaque": {
+      "declaration": "experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/carotid-plaque/visit.json",
+      "exceptions": [
+        {
+          "category": "signal-measurement",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-before",
+            "right-jet",
+            "right-beyond",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Signed color and authored PW envelopes in the active visible arterial lumen. Color-only chapters withhold spectral measurements."
+        },
+        {
+          "category": "procedural-motion",
+          "chapters": [
+            "right-color",
+            "right-proximal-cca",
+            "right-distal-cca",
+            "right-before",
+            "right-jet",
+            "right-beyond",
+            "right-distal-ica",
+            "right-eca",
+            "right-vertebral",
+            "left-color",
+            "left-proximal-cca",
+            "left-distal-cca",
+            "left-proximal-ica",
+            "left-distal-ica",
+            "left-eca",
+            "left-vertebral"
+          ],
+          "decision": "proposed",
+          "evidence": "accuracy",
+          "scope": "Illustrative directional flow and waveform phase bound to the saved registered section."
+        }
+      ],
+      "originalPlayback": {},
+      "sha256": "24ba1a3e7356b27481d768b761c00e4cc60dd602cf98926968093dcd8f95123f"
+    }
+  },
+  "wave": "5C"
+}

@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes, verify_payload
 from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
+from med_assets.ultrasound_worked_catalog import load_catalog
 from ultrasound_library import worked_library
 
 from assetkit.delivery import DeliveryGraph
@@ -305,11 +306,8 @@ def worked_geometry_readers(repo):
     package = repo / STUDY / 'gallery-worked'
     if not (package / 'catalog.json').exists() and not (package / 'receipt.json').exists():
         return {}
-    receipt = read(repo_file(package, 'receipt.json'))
-    catalog_path = repo_file(package, 'catalog.json')
-    verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **receipt['catalog']))
     return {
-        digest: item['bytes'] for digest, item in read(catalog_path)['objects'].items()
+        digest: item['bytes'] for digest, item in load_catalog(package)['objects'].items()
         if item.get('standalone') == f'geometry/{digest}.mesh' and item.get('paths')
     }
 

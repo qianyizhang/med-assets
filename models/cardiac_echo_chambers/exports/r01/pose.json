@@ -1,0 +1,321 @@
+{
+  "parts": {
+    "lv-wall": {
+      "vertices": 1233,
+      "lateralTriangleCount": 2420,
+      "capTriangleCount": 42,
+      "indicesSha256": "b8d2347599f9ecc55c91f7ab3d02e0e2f04dc96675a4e002f1b56882808149cf",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "lv-lumen": {
+      "vertices": 1101,
+      "lateralTriangleCount": 2156,
+      "capTriangleCount": 42,
+      "indicesSha256": "e1a2b4383ce03245721a2bc5e683c26c31b7cf42519c719edb30bfad341ab674",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "la-wall": {
+      "vertices": 837,
+      "lateralTriangleCount": 1628,
+      "capTriangleCount": 42,
+      "indicesSha256": "31e133684ddc4cfefb2d180f60e5026a8261279e94cebe924401433ca349e82f",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "la-lumen": {
+      "vertices": 837,
+      "lateralTriangleCount": 1628,
+      "capTriangleCount": 42,
+      "indicesSha256": "31e133684ddc4cfefb2d180f60e5026a8261279e94cebe924401433ca349e82f",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "rv-wall": {
+      "vertices": 1101,
+      "lateralTriangleCount": 2156,
+      "capTriangleCount": 42,
+      "indicesSha256": "81bf7044ae2306c4369468e2217e88e264bb7fe68f025d80f14e442ce9782b94",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "rv-lumen": {
+      "vertices": 969,
+      "lateralTriangleCount": 1892,
+      "capTriangleCount": 42,
+      "indicesSha256": "3ab3a80bccfb7afdaeaf68e9eeea5a2ea81a0ef4232b483678ccc5e039d50a5d",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "ra-wall": {
+      "vertices": 969,
+      "lateralTriangleCount": 1892,
+      "capTriangleCount": 42,
+      "indicesSha256": "48dc1ee50714b754c15200a5c6789ce5707cb621ebef7261d99fa649e221b2bd",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "ra-lumen": {
+      "vertices": 837,
+      "lateralTriangleCount": 1628,
+      "capTriangleCount": 42,
+      "indicesSha256": "29adfa07c265f2b90f9fe883c631b62ec63acbde03691519f98a37514677acf5",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "lvot-wall": {
+      "vertices": 1232,
+      "lateralTriangleCount": 2408,
+      "capTriangleCount": 52,
+      "indicesSha256": "c548458503c24b80a05e543832f0ccc3260a03c61828083289ca38275a0d8bbe",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "lvot-lumen": {
+      "vertices": 1232,
+      "lateralTriangleCount": 2408,
+      "capTriangleCount": 52,
+      "indicesSha256": "c548458503c24b80a05e543832f0ccc3260a03c61828083289ca38275a0d8bbe",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "rvot-wall": {
+      "vertices": 1456,
+      "lateralTriangleCount": 2856,
+      "capTriangleCount": 52,
+      "indicesSha256": "baeb67f2c87ea65da96b8186668f8eb18e031ea4e7c672c5003ea9a2ab111f74",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "rvot-lumen": {
+      "vertices": 1456,
+      "lateralTriangleCount": 2856,
+      "capTriangleCount": 52,
+      "indicesSha256": "baeb67f2c87ea65da96b8186668f8eb18e031ea4e7c672c5003ea9a2ab111f74",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "aorta-wall": {
+      "vertices": 448,
+      "lateralTriangleCount": 840,
+      "capTriangleCount": 52,
+      "indicesSha256": "8c86fd315cfe40b99d92f73268fd053e467af8020db6fe52803b69623bb5a0fe",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "aorta-lumen": {
+      "vertices": 448,
+      "lateralTriangleCount": 840,
+      "capTriangleCount": 52,
+      "indicesSha256": "8c86fd315cfe40b99d92f73268fd053e467af8020db6fe52803b69623bb5a0fe",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "aortic-arch-wall": {
+      "vertices": 840,
+      "lateralTriangleCount": 1624,
+      "capTriangleCount": 52,
+      "indicesSha256": "caa7f22cccbab4118a5674049a6887268aad525bd9ea55db44a7cc790957c7a4",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "aortic-arch-lumen": {
+      "vertices": 840,
+      "lateralTriangleCount": 1624,
+      "capTriangleCount": 52,
+      "indicesSha256": "caa7f22cccbab4118a5674049a6887268aad525bd9ea55db44a7cc790957c7a4",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "descending-aorta-wall": {
+      "vertices": 1120,
+      "lateralTriangleCount": 2184,
+      "capTriangleCount": 52,
+      "indicesSha256": "fdb2346d7ea8d05e02bf2a13b7c8fee4e5cbc8274c9a80699e0bcf39960b7e02",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "descending-aorta-lumen": {
+      "vertices": 1120,
+      "lateralTriangleCount": 2184,
+      "capTriangleCount": 52,
+      "indicesSha256": "fdb2346d7ea8d05e02bf2a13b7c8fee4e5cbc8274c9a80699e0bcf39960b7e02",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "pulmonary-artery-wall": {
+      "vertices": 672,
+      "lateralTriangleCount": 1288,
+      "capTriangleCount": 52,
+      "indicesSha256": "9d267857373d882b795d88cf2972fe0e766414e4d6b8d89967d76284b8eaed70",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "pulmonary-artery-lumen": {
+      "vertices": 672,
+      "lateralTriangleCount": 1288,
+      "capTriangleCount": 52,
+      "indicesSha256": "9d267857373d882b795d88cf2972fe0e766414e4d6b8d89967d76284b8eaed70",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "right-pulmonary-artery-wall": {
+      "vertices": 392,
+      "lateralTriangleCount": 728,
+      "capTriangleCount": 52,
+      "indicesSha256": "3d7617c402a79008479aec9865737d4ec68bc34f006479e2ecceec3a4a3caf96",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "right-pulmonary-artery-lumen": {
+      "vertices": 392,
+      "lateralTriangleCount": 728,
+      "capTriangleCount": 52,
+      "indicesSha256": "3d7617c402a79008479aec9865737d4ec68bc34f006479e2ecceec3a4a3caf96",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "ivc-wall": {
+      "vertices": 616,
+      "lateralTriangleCount": 1176,
+      "capTriangleCount": 52,
+      "indicesSha256": "eadd11645d809807455b605cf1ea62dd51cea4d8a1f1212112fc6cb67218db97",
+      "portableReference": {
+        "phase": 0,
+        "ivcProfile": "native-static"
+      }
+    },
+    "ivc-lumen": {
+      "vertices": 616,
+      "lateralTriangleCount": 1176,
+      "capTriangleCount": 52,
+      "indicesSha256": "eadd11645d809807455b605cf1ea62dd51cea4d8a1f1212112fc6cb67218db97",
+      "portableReference": {
+        "phase": 0,
+        "ivcProfile": "native-static"
+      }
+    },
+    "svc-wall": {
+      "vertices": 504,
+      "lateralTriangleCount": 952,
+      "capTriangleCount": 52,
+      "indicesSha256": "a2e49e37229f58dba88d2a3c896472c8c1d31539c543a9fcea8a3a1506e6a181",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "svc-lumen": {
+      "vertices": 504,
+      "lateralTriangleCount": 952,
+      "capTriangleCount": 52,
+      "indicesSha256": "a2e49e37229f58dba88d2a3c896472c8c1d31539c543a9fcea8a3a1506e6a181",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "brachiocephalic-wall": {
+      "vertices": 392,
+      "lateralTriangleCount": 728,
+      "capTriangleCount": 52,
+      "indicesSha256": "3d7617c402a79008479aec9865737d4ec68bc34f006479e2ecceec3a4a3caf96",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "brachiocephalic-lumen": {
+      "vertices": 392,
+      "lateralTriangleCount": 728,
+      "capTriangleCount": 52,
+      "indicesSha256": "3d7617c402a79008479aec9865737d4ec68bc34f006479e2ecceec3a4a3caf96",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "left-common-carotid-wall": {
+      "vertices": 252,
+      "lateralTriangleCount": 448,
+      "capTriangleCount": 52,
+      "indicesSha256": "bbb5a776233e76ed30f017a26a4a1fdea4aba7d0fa5b9b75b758bf4fb647abb3",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "left-common-carotid-lumen": {
+      "vertices": 252,
+      "lateralTriangleCount": 448,
+      "capTriangleCount": 52,
+      "indicesSha256": "bbb5a776233e76ed30f017a26a4a1fdea4aba7d0fa5b9b75b758bf4fb647abb3",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "left-subclavian-wall": {
+      "vertices": 308,
+      "lateralTriangleCount": 560,
+      "capTriangleCount": 52,
+      "indicesSha256": "e2211f1c3ef678f4bd11b71bfaa66171c7f70c0c5f5788c4ce96823a9a722af1",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "left-subclavian-lumen": {
+      "vertices": 308,
+      "lateralTriangleCount": 560,
+      "capTriangleCount": 52,
+      "indicesSha256": "e2211f1c3ef678f4bd11b71bfaa66171c7f70c0c5f5788c4ce96823a9a722af1",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "left-anterior-papillary": {
+      "vertices": 706,
+      "lateralTriangleCount": 1408,
+      "capTriangleCount": 0,
+      "indicesSha256": "150dcb2252cc3ad5ecfa299beae21d91257f37ab9c82180299cba585138d3a3d",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "left-posterior-papillary": {
+      "vertices": 706,
+      "lateralTriangleCount": 1408,
+      "capTriangleCount": 0,
+      "indicesSha256": "150dcb2252cc3ad5ecfa299beae21d91257f37ab9c82180299cba585138d3a3d",
+      "portableReference": {
+        "phase": 0
+      }
+    },
+    "right-papillary": {
+      "vertices": 706,
+      "lateralTriangleCount": 1408,
+      "capTriangleCount": 0,
+      "indicesSha256": "150dcb2252cc3ad5ecfa299beae21d91257f37ab9c82180299cba585138d3a3d",
+      "portableReference": {
+        "phase": 0
+      }
+    }
+  }
+}

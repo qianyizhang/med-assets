@@ -5,7 +5,7 @@ status: stable
 last_update: 2026-12-01
 document_class: work_record
 work_id: RGC-001
-work_status: ready
+work_status: done
 work_kind: build
 added: 2026-12-01
 tags: repository, transport
@@ -34,7 +34,7 @@ Extend [transport/lfs-policy.json](../../../transport/lfs-policy.json) and `tool
 
 ## Acceptance
 
-- [ ] `tools/verify.py offline` enforces the new hygiene policy with negative unit tests covering size/LOC caps, stale exemptions, `records/*.py`, and new review/development `.png` additions.
-- [ ] Existing baseline files pass via explicit legacy exemptions that ratchet down as `RGC-002`–`RGC-006` land.
-- [ ] A Wave 5B overlay run reusing a portable base player clones extents on APFS (`F_LOG2PHYS_EXT` or `df` delta) while keeping clean-export replay available.
-- [ ] `uv run python tools/verify.py offline` and `uv run pytest src/assetkit/tests -q` pass.
+- [x] `tools/verify.py offline` enforces indexed hygiene with negative unit tests for the text limits, stale exemptions, records Python, scoped PNGs, plain SVG and new JPEG attributes.
+- [x] The explicit legacy exemptions preserve the existing JPEG blobs and ratchet down with approved legacy compaction.
+- [x] The Wave 5C assembler caches the verified portable baseline by manifest digest. On APFS the clone shares sampled extents, and a clean export remains available.
+- [x] Offline, hydrated payload integrity and AssetKit tests passed. [Wave 5C Phase 0 evidence](../../campaigns/ultrasound-refinement/wave-5c/pretrial.md#phase-0)

@@ -12,13 +12,14 @@ from med_assets.ultrasound_review import (
     review_images,
     validate_reviews,
 )
+from med_assets.ultrasound_worked_catalog import load_catalog
 
 from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry, RecordExportRef
 
 REVIEW_ROOT = 'experiments/ultrasound-sweep/development/asset-reviews'
 AUDIT = 'records/campaigns/ultrasound-refinement/wave-0/audit-summary.json'
-WORKED_CATALOG = 'experiments/ultrasound-sweep/gallery-worked/catalog.json'
+WORKED_PACKAGE = 'experiments/ultrasound-sweep/gallery-worked'
 MIN_QUALIFIED_SCORE = 3
 
 
@@ -28,13 +29,6 @@ def read_json(path):
 
 def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
-
-
-def read_frozen_catalog(repo, relative):
-    path = repo_file(repo, relative)
-    receipt = read_json(repo_file(path.parent, 'receipt.json'))
-    raw = verify_bytes(path.read_bytes(), {'path': relative, **receipt['catalog']})
-    return json.loads(raw, object_pairs_hook=unique_keys)
 
 
 def chapter_pin(delivery, review, ref, digest):
@@ -170,7 +164,7 @@ def prepare_ultrasound_progress(repo, destination):
                 and pin.sha256 in (None, digest)}
     population = read_json(repo_file(repo, AUDIT))['summary']['population']
     rubric_hash = sha256(repo_file(repo, RUBRIC_PATH).read_bytes()).hexdigest()
-    worked = read_frozen_catalog(repo, WORKED_CATALOG)
+    worked = load_catalog(repo / WORKED_PACKAGE)
 
     destination.mkdir(parents=True, exist_ok=True)
     adopted = qualified = triangles_saved = bytes_saved = 0

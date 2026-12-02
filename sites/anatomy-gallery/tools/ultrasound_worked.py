@@ -1,6 +1,7 @@
 """Freeze and restore the distributable worked-exam layer over the standalone player."""
 
 import argparse
+import json
 import mimetypes
 import os
 import re
@@ -8,10 +9,12 @@ from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
+from typing import cast
 from zipfile import ZipFile
 
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
+from med_assets.ultrasound_worked_catalog import load_catalog, write_catalog
 from ultrasound_discovery import (
     encoded,
     identity,
@@ -27,8 +30,14 @@ STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = f'{STUDY}/gallery-worked'
 PREFIX = '/ultrasound-player/'
 ARCHIVES = ('exams.zip', 'aaa-acquisitions.zip')
+STANDALONE_ARCHIVE = 'standalone-additions.zip'
 WORKED_COLLECTION = 'ultrasound-gallery-worked'
 CLOSEOUT = 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json'
+WAVE_5B_RECEIPT = '1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1'
+FREEZER_SOURCES = (
+    'sites/anatomy-gallery/tools/ultrasound_worked.py',
+    f'{STUDY}/worked_slicer/canonical.py',
+)
 EXCLUDED = {'development', 'exams'}
 MEDIA_TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -38,7 +47,14 @@ MEDIA_TYPES = {
 }
 
 
-def inputs(repo):
+def installed_wave_5b_receipt(package):
+    receipt = package / 'receipt.json'
+    if receipt.is_file() and identity(receipt)['sha256'] == WAVE_5B_RECEIPT:
+        return read(receipt)
+    return None
+
+
+def inputs(repo, *, decision=None, package=None):
     study = repo / STUDY
     sources = [
         repo / 'lib/med_assets/ultrasound_publication.py',
@@ -67,8 +83,22 @@ def inputs(repo):
             slicer / 'worked-slicer-report.js', study / 'mesh-slicer.js', study / 'mesh-bmode.js',
             *slicer.glob('visits/*/visit.json'), *slicer.glob('visits/*/acquisition.js'),
         ))
-    return {p.relative_to(repo).as_posix(): identity(p)['sha256'] for p in sorted(sources) if p.is_file()
+    package = package if package is not None else repo / PACKAGE
+    installed = package / 'receipt.json'
+    if decision is None and installed.is_file():
+        decision = read(installed).get('closeoutDecision')
+    if decision is not None:
+        decision_source = repo_file(repo, relative_path(decision))
+        sources.append(decision_source)
+        sources.extend(repo_file(repo, relative_path(path)) for path in read(decision_source)['recipeInputs'])
+    pins = {p.relative_to(repo).as_posix(): identity(p)['sha256'] for p in sorted(set(sources)) if p.is_file()
             and not p.name.startswith('verify-')}
+    historical = installed_wave_5b_receipt(package) if decision is None else None
+    if historical is not None:
+        # These producer scripts describe the historical seal. Its exact receipt pins
+        # their old bytes. Playback sources still have to match the current checkout.
+        pins.update({path: historical['inputs'][path] for path in FREEZER_SOURCES})
+    return pins
 
 
 def relative_path(value):
@@ -133,7 +163,50 @@ def freeze(repo, assembled, standalone, destination):
     freeze_playback(repo, assembled, standalone, destination, dict(visits=rows, chapterMeshBindings=chapter_bindings))
 
 
-def freeze_playback(repo, assembled, standalone, destination, metadata):
+def standalone_files(routes, decision):
+    namespaces = set(decision['standaloneReleaseFilesSha256'])
+    fingerprint = sha256(json.dumps(routes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if fingerprint != decision['standaloneRoutesSha256']:
+        raise ValueError('Standalone additions differ from the approved route index.')
+    files = {}
+    for url, claim in routes.items():
+        name = url.removeprefix(PREFIX)
+        if not url.startswith(PREFIX) or name.split('/')[0] not in namespaces:
+            raise ValueError(f'Standalone addition outside its approved namespace: {url}')
+        if not name.endswith('/'):
+            files[relative_path(name)] = claim
+    for url, claim in routes.items():
+        if url.endswith('/') and files.get(url.removeprefix(PREFIX) + 'index.html') != claim:
+            raise ValueError(f'Standalone directory does not match its index: {url}')
+    return files
+
+
+def archive_standalone(repo, standalone, staged, decision, routes):
+    document = read(repo_file(repo, relative_path(decision)))
+    with ZipFile(staged / STANDALONE_ARCHIVE, 'x') as archive:
+        for name, claim in sorted(standalone_files(routes, document).items()):
+            raw = verify_bytes(repo_file(standalone, name).read_bytes(), dict(path=name, **claim))
+            member(archive, name, raw)
+
+
+def restore_standalone(standalone, routes, archive, declarations, decision):
+    files = standalone_files(declarations, decision)
+    if set(archive.namelist()) != files.keys() or len(archive.namelist()) != len(files):
+        raise ValueError('Standalone archive member set differs from its approved route index.')
+    if routes.keys() & declarations.keys():
+        raise ValueError('Standalone additions overlap the existing player.')
+    for name, claim in files.items():
+        if archive.getinfo(name).file_size != claim['bytes']:
+            raise ValueError(f'Standalone archive member size differs: {name}')
+        raw = verify_bytes(archive.read(name), dict(path=name, **claim))
+        target = standalone / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('xb') as stream:
+            stream.write(raw)
+        routes[PREFIX + name] = claim
+
+
+def freeze_playback(repo, assembled, standalone, destination, metadata, *, decision=None, historical_package=None):
     if destination.exists() or destination.is_symlink():
         raise ValueError('Choose a fresh worked-exam package directory.')
     existing = {}
@@ -141,8 +214,19 @@ def freeze_playback(repo, assembled, standalone, destination, metadata):
         relative = path.relative_to(standalone)
         if relative.parts[0] != 'worked' and path.is_file():
             existing[identity(path)['sha256']] = relative.as_posix()
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
-    native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
+    package = historical_package if historical_package is not None else repo / PACKAGE
+    historical = installed_wave_5b_receipt(package) if decision is None else None
+    if historical_package is not None and historical is None:
+        raise ValueError('Legacy replay requires the exact Wave 5B package.')
+    if historical is None:
+        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+        native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
+    else:
+        # Later AssetKit exports must not change the archive layout of the old seal.
+        catalog_path = repo_file(package, 'catalog.json')
+        verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **historical['catalog']))
+        native = {digest: row['native'] for digest, row in read(catalog_path)['objects'].items()
+                  if 'native' in row}
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as temporary, ExitStack() as stack:
         staged = Path(temporary) / 'pkg'
@@ -167,25 +251,43 @@ def freeze_playback(repo, assembled, standalone, destination, metadata):
                     member(archives[archive], relative, raw)
                     backing = {'archive': archive, 'entry': relative}
                 objects[digest] = dict(bytes=len(raw), paths=[], **backing)
-            objects[digest]['paths'].append(relative)
+            cast(list[str], objects[digest]['paths']).append(relative)
         stack.close()
         catalog = {'visits': metadata['visits'], 'objects': objects, **metadata}
-        (staged / 'catalog.json').write_bytes(encoded(catalog))
-        (staged / 'receipt.json').write_bytes(encoded(dict(
-            version=1, inputs=inputs(repo), catalog=identity(staged / 'catalog.json'),
-            archives={name: identity(staged / name) for name in ARCHIVES},
-        )))
+        archive_names = ARCHIVES
+        if 'standaloneRoutes' in metadata:
+            if decision is None:
+                raise ValueError('Standalone additions require an explicit closeout decision.')
+            archive_standalone(repo, standalone, staged, decision, metadata['standaloneRoutes'])
+            write_catalog(staged, catalog)
+            archive_names = (*ARCHIVES, STANDALONE_ARCHIVE)
+        else:
+            (staged / 'catalog.json').write_bytes(encoded(catalog))
+        receipt = dict(
+            version=1, inputs=inputs(repo, decision=decision, package=historical_package),
+            catalog=identity(staged / 'catalog.json'),
+            archives={name: identity(staged / name) for name in archive_names},
+        )
+        if decision is not None:
+            receipt['closeoutDecision'] = decision
+        (staged / 'receipt.json').write_bytes(encoded(receipt))
         staged.rename(destination)
 
 
-def prepare_worked(repo, standalone, route_index, visit_catalog):
-    package = repo / PACKAGE
+def prepare_worked(repo, standalone, route_index, visit_catalog, *, package=None):
+    package = package if package is not None else repo / PACKAGE
     receipt = read(package / 'receipt.json')
-    if (receipt['version'] != 1 or receipt['inputs'] != inputs(repo)
-            or receipt['archives'].keys() != set(ARCHIVES)):
+    decision = receipt.get('closeoutDecision')
+    if receipt['version'] != 1 or receipt['inputs'] != inputs(repo, decision=decision, package=package):
         raise ValueError('Worked-exam inputs changed. Rebuild and freeze the portable exams.')
-    verify_bytes(repo_file(package, 'catalog.json').read_bytes(), dict(path='catalog.json', **receipt['catalog']))
-    catalog = read(package / 'catalog.json')
+    catalog = load_catalog(package, receipt)
+    archive_names = set(ARCHIVES)
+    if 'standaloneRoutes' in catalog:
+        if decision is None:
+            raise ValueError('Standalone additions require an explicit closeout decision.')
+        archive_names.add(STANDALONE_ARCHIVE)
+    if receipt['archives'].keys() != archive_names:
+        raise ValueError('Worked archive set differs from its catalog scope.')
     routes = read(route_index)
     archives = {}
     try:
@@ -194,6 +296,10 @@ def prepare_worked(repo, standalone, route_index, visit_catalog):
                 raise ValueError(f'Missing canonical Worked pack {name}. Rebuild with gallery-worked/README.md.')
             path = verified_playback_pack(package, name, claim, (WORKED_COLLECTION,))
             archives[name] = ZipFile(path)
+        if STANDALONE_ARCHIVE in archives:
+            document = read(repo_file(repo, relative_path(decision)))
+            with archives.pop(STANDALONE_ARCHIVE) as archive:
+                restore_standalone(standalone, routes, archive, catalog['standaloneRoutes'], document)
         remaining = {name: set(archive.namelist()) for name, archive in archives.items()}
         if any(len(remaining[name]) != len(archive.namelist()) for name, archive in archives.items()):
             raise ValueError('Duplicate worked archive member.')

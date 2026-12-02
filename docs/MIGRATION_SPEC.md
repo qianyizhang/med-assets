@@ -21,10 +21,12 @@ The [design](../src/assetkit/DESIGN.md#decisions) owns the architecture. The [la
 
 **Coordinates.** Declare the convention of the stored coordinates for every revision and export, with units and axes where known. Preserve source/subject identity separately. Compatibility for placement requires the expected frame or an evidenced source-to-target transform for that use.
 
-| Proposed controlled convention | Evidence required by the consumer |
+| Controlled convention | Evidence required by the consumer |
 | --- | --- |
 | `glb-y-up-m` | The file uses a right-handed, Y-up convention in metres. Establish patient axes, origin, scale, and placement from package evidence before combining different sources. |
 | `voxel-index` | Vertices are voxel indices. Bind case, grid shape, and the complete `rasMmFromVoxel` affine. Applying the affine once yields RAS millimetres. The s1233 handoff checks all three fields. Use the same rule for s1127 or s0189 with their own grids. |
+| `authored-sweep` | Use `scene-unit`, right-handed RAS axes, a case ID and explicit `millimetresPerUnit`. Name the sweep when the placement is tied to a particular acquisition. Keep the source and license separate from the placement convention. |
+| `packed-mesh-mm` | A packed `.mesh` stores one whole part in millimetres. Declare handedness and the three positive axis directions in X, Y, Z order. Cite the source frame and verify the placement transform for each use. |
 | `blender-z-up-m` | Use for metre-valued Blender authoring coordinates. |
 | `blender-z-up-bu` | Stored coordinates are Blender units (`BU`). Record the conversion to GLB world metres in `blenderToGlb`. For the standard export, its three axes give GLB X, Y and Z as `(+X, +Z, −Y)` of the scene, multiplied once by `metresPerUnit`. The resulting GLB declares its own `glb-y-up-m` frame. |
 | `tool-probe-m` | A probe's owner defines its footprint origin, beam and marker axes, dimensions, and placement transform. |

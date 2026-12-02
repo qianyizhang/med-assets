@@ -46,7 +46,7 @@ class RecordExport:
         return (
             self.path.endswith(".mesh")
             and self.frame is not None
-            and self.frame.convention in {"voxel-index", "authored-sweep"}
+            and self.frame.convention in {"voxel-index", "authored-sweep", "packed-mesh-mm"}
         )
 
 
@@ -148,7 +148,7 @@ def _frame(raw: object, unresolved: tuple[str, ...], context: str) -> Coordinate
     expected_units = {"blender-z-up-bu": "BU", "authored-sweep": "scene-unit"}.get(
         frame.convention, "m"
     )
-    if frame.convention != "voxel-index" and (
+    if frame.convention not in {"voxel-index", "packed-mesh-mm"} and (
         frame.units != expected_units
         or not frame.axes
         or any(not axis.strip() for axis in frame.axes)

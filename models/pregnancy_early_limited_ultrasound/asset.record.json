@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-early-limited",
+  "title": "Limited early pregnancy pelvic anatomy",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_early_limited_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:authored:pregnancy-early-limited",
+      "title": "Worked seven-week no-visible-gestation case and native pelvic fields",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-7-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_early_limited_ultrasound/rebuild.py",
+      "bytes": 4510,
+      "sha256": "7cff03ba30938723e5f12c6cbedf496e5448bf95435bb3e655f811ba010042bc",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_early_pregnancy.py",
+          "bytes": 14044,
+          "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+          "bytes": 12659,
+          "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+          "bytes": 24502,
+          "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/cases/pregnancy/cases.json",
+          "bytes": 39299,
+          "sha256": "e4efe163b4fa7facafc3c8215a55c9f7f62c56c0b20bc773adee05926a29ce8e"
+        }
+      ],
+      "limitations": [
+        "The original Worked sampler gives the two ovaries and included follicles continuous shapes and landmarks.",
+        "The cavity and canal are schematic additions in the same maternal frame. The model records a pregnancy of unknown location and its acquisition limits."
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "uterus",
+      "label": "Uterus and cervix with gestational structures absent",
+      "registration": "native"
+    },
+    {
+      "partId": "empty-cavity",
+      "label": "Empty endometrial cavity",
+      "registration": "native"
+    },
+    {
+      "partId": "vaginal-canal",
+      "label": "Modeled vaginal contact canal",
+      "registration": "native"
+    },
+    {
+      "partId": "left-ovary",
+      "label": "Left ovary",
+      "registration": "native"
+    },
+    {
+      "partId": "right-ovary",
+      "label": "Right ovary",
+      "registration": "native"
+    },
+    {
+      "partId": "left-follicles",
+      "label": "Left ovarian follicles",
+      "registration": "native"
+    },
+    {
+      "partId": "right-follicles",
+      "label": "Right ovarian follicles",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-7-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_early_limited_ultrasound/README.md"
+      },
+      "sourceIds": [
+        "source:authored:pregnancy-early-limited"
+      ],
+      "partIds": [
+        "uterus",
+        "empty-cavity",
+        "vaginal-canal",
+        "left-ovary",
+        "right-ovary",
+        "left-follicles",
+        "right-follicles"
+      ],
+      "exports": [
+        {
+          "id": "empty-cavity",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/empty-cavity.mesh",
+          "bytes": 23072,
+          "sha256": "d68b9ff7cc94b9d0c7c8c09288eacfc1ba509125a690f5f0ab292aee58e427a6",
+          "format": "mesh",
+          "triangles": 1280,
+          "partIds": [
+            "empty-cavity"
+          ]
+        },
+        {
+          "id": "left-follicles",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/left-follicles.mesh",
+          "bytes": 46136,
+          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+          "format": "mesh",
+          "triangles": 2560,
+          "partIds": [
+            "left-follicles"
+          ]
+        },
+        {
+          "id": "left-ovary",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/left-ovary.mesh",
+          "bytes": 23072,
+          "sha256": "bb2065a812870ba0b63988dc746a1446be564be8e0a6df8d58e2cee3b3fc6d6d",
+          "format": "mesh",
+          "triangles": 1280,
+          "partIds": [
+            "left-ovary"
+          ]
+        },
+        {
+          "id": "right-follicles",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/right-follicles.mesh",
+          "bytes": 46136,
+          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
+          "format": "mesh",
+          "triangles": 2560,
+          "partIds": [
+            "right-follicles"
+          ]
+        },
+        {
+          "id": "right-ovary",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/right-ovary.mesh",
+          "bytes": 23072,
+          "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
+          "format": "mesh",
+          "triangles": 1280,
+          "partIds": [
+            "right-ovary"
+          ]
+        },
+        {
+          "id": "uterus",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/uterus.mesh",
+          "bytes": 153056,
+          "sha256": "b7484e5011aa5bac4c344456b45bbbbce9c9801b766627714a352ec53452f113",
+          "format": "mesh",
+          "triangles": 8500,
+          "partIds": [
+            "uterus"
+          ]
+        },
+        {
+          "id": "vaginal-canal",
+          "path": "models/pregnancy_early_limited_ultrasound/exports/r01/vaginal-canal.mesh",
+          "bytes": 23072,
+          "sha256": "20c296ae8497a5f1f6c6e03f42db2c37bf03ffb6df61d7a54ad99ca80eb75a72",
+          "format": "mesh",
+          "triangles": 1280,
+          "partIds": [
+            "vaginal-canal"
+          ]
+        }
+      ]
+    }
+  ]
+}

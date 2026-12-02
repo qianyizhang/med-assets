@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-late-abnormal",
+  "title": "Calibrated 32-week worked biometry",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_late_abnormal_worked",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+      "title": "falx",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
+      "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "bytes": 36032
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:cavum",
+      "title": "cavum",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+      "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+      "bytes": 47984
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:thalami",
+      "title": "thalami",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+      "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+      "bytes": 159464
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:stomach",
+      "title": "stomach",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+      "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+      "bytes": 107168
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+      "title": "umbilical-vein",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+      "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "bytes": 118400
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+      "title": "femur",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/femur.mesh",
+      "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+      "bytes": 90056
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r02:calvarium",
+      "title": "calvarium",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh",
+      "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+      "bytes": 143984
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r03:fetus",
+      "title": "fetus",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+      "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+      "bytes": 144032
+    },
+    {
+      "sourceId": "source:authored:late-abnormal-volume",
+      "title": "volume",
+      "sourceType": "retained authored source",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-late.js",
+      "sha256": "1ae47f5251a79d2530874a9ce47eca04153ab584e39238be2507c9d324a48ad1",
+      "bytes": 307652
+    },
+    {
+      "sourceId": "source:authored:late-abnormal-chapters",
+      "title": "chapters",
+      "sourceType": "retained authored source",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+      "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+      "bytes": 24502
+    },
+    {
+      "sourceId": "source:authored:late-abnormal-sampler",
+      "title": "sampler",
+      "sourceType": "retained authored source",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+      "bytes": 12659
+    },
+    {
+      "sourceId": "source:authored:late-abnormal-gestation",
+      "title": "gestation",
+      "sourceType": "retained authored source",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    {
+      "sourceId": "source:authored:late-abnormal-primitives",
+      "title": "primitives",
+      "sourceType": "retained authored source",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    }
+  ],
+  "parts": [
+    {
+      "partId": "head",
+      "label": "Calvarial outer contour",
+      "registration": "native"
+    },
+    {
+      "partId": "abdomen",
+      "label": "Outer abdominal skin",
+      "registration": "native"
+    },
+    {
+      "partId": "femur",
+      "label": "Ossified right femoral shaft",
+      "registration": "native"
+    },
+    {
+      "partId": "falx",
+      "label": "Fitted falx",
+      "registration": "native"
+    },
+    {
+      "partId": "cavum",
+      "label": "Fitted cavum",
+      "registration": "native"
+    },
+    {
+      "partId": "thalami",
+      "label": "Fitted thalami",
+      "registration": "native"
+    },
+    {
+      "partId": "stomach",
+      "label": "Fitted stomach",
+      "registration": "native"
+    },
+    {
+      "partId": "umbilical-vein",
+      "label": "Fitted umbilical vein and portal sinus",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_abnormal_worked/rebuild.py",
+        "sha256": "1f4781648d214d3a18cb4e975666afd09192917234851e7276a2ff03d6fa8550",
+        "bytes": 5526
+      },
+      "sourceIds": [
+        "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+        "anatomy:authored:pregnancy-late@r05:cavum",
+        "anatomy:authored:pregnancy-late@r05:thalami",
+        "anatomy:authored:pregnancy-late@r05:stomach",
+        "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+        "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+        "anatomy:authored:pregnancy-late@r02:calvarium",
+        "anatomy:authored:pregnancy-late@r03:fetus",
+        "source:authored:late-abnormal-volume",
+        "source:authored:late-abnormal-chapters",
+        "source:authored:late-abnormal-sampler",
+        "source:authored:late-abnormal-gestation",
+        "source:authored:late-abnormal-primitives"
+      ],
+      "partIds": [
+        "head",
+        "abdomen",
+        "femur",
+        "falx",
+        "cavum",
+        "thalami",
+        "stomach",
+        "umbilical-vein"
+      ],
+      "exports": [
+        {
+          "id": "head",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/head.mesh",
+          "format": "mesh",
+          "partIds": [
+            "head"
+          ],
+          "sha256": "63924c42d74ca11582fe187ebf8683f5e739a487ca15f7ee134c9264aea2cf5a",
+          "bytes": 159008,
+          "triangles": 8832
+        },
+        {
+          "id": "abdomen",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/abdomen.mesh",
+          "format": "mesh",
+          "partIds": [
+            "abdomen"
+          ],
+          "sha256": "c80b3a6b7293d0a77bf07dd4bfc9499cfe9709461888b5f8b30cd3409c4bcf53",
+          "bytes": 172832,
+          "triangles": 9600
+        },
+        {
+          "id": "femur",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/femur.mesh",
+          "format": "mesh",
+          "partIds": [
+            "femur"
+          ],
+          "sha256": "d767cacf32896aacd55d86a65f2fc994a75643ae7fe979dde38543354a3b254f",
+          "bytes": 6944,
+          "triangles": 384
+        },
+        {
+          "id": "falx",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/falx.mesh",
+          "format": "mesh",
+          "partIds": [
+            "falx"
+          ],
+          "sha256": "494b3cf3b3a8b6766381945a30d91dafdde32cd3ec29084bf78c5a960a131d43",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        {
+          "id": "cavum",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/cavum.mesh",
+          "format": "mesh",
+          "partIds": [
+            "cavum"
+          ],
+          "sha256": "7eced8571d3bf598e4558b11b4e461f61b87fd0090c55292397bf88269e060e1",
+          "bytes": 47984,
+          "triangles": 2664
+        },
+        {
+          "id": "thalami",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/thalami.mesh",
+          "format": "mesh",
+          "partIds": [
+            "thalami"
+          ],
+          "sha256": "3ddde8115bca27bdf888ee4ca8e22e1ddeaede9b7b7913c38571a8e36120cf5f",
+          "bytes": 159464,
+          "triangles": 8856
+        },
+        {
+          "id": "stomach",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/stomach.mesh",
+          "format": "mesh",
+          "partIds": [
+            "stomach"
+          ],
+          "sha256": "d6ca561957858ad8e59de842bac743432051a9b4b3395a84348ed695d1e6db10",
+          "bytes": 107168,
+          "triangles": 5952
+        },
+        {
+          "id": "umbilical-vein",
+          "path": "models/pregnancy_late_abnormal_worked/exports/r01/umbilical-vein.mesh",
+          "format": "mesh",
+          "partIds": [
+            "umbilical-vein"
+          ],
+          "sha256": "2c22d1eb9ac7d4cbf36726e297ef32215eab6a02c787ce48128bbafdc1dd8e4b",
+          "bytes": 118400,
+          "triangles": 6576
+        }
+      ],
+      "qualifications": [],
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_abnormal_worked/README.md"
+      }
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/head.mesh",
+      "sha256": "63924c42d74ca11582fe187ebf8683f5e739a487ca15f7ee134c9264aea2cf5a",
+      "bytes": 159008,
+      "triangles": 8832
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/abdomen.mesh",
+      "sha256": "c80b3a6b7293d0a77bf07dd4bfc9499cfe9709461888b5f8b30cd3409c4bcf53",
+      "bytes": 172832,
+      "triangles": 9600
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/femur.mesh",
+      "sha256": "d767cacf32896aacd55d86a65f2fc994a75643ae7fe979dde38543354a3b254f",
+      "bytes": 6944,
+      "triangles": 384
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/falx.mesh",
+      "sha256": "494b3cf3b3a8b6766381945a30d91dafdde32cd3ec29084bf78c5a960a131d43",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/cavum.mesh",
+      "sha256": "7eced8571d3bf598e4558b11b4e461f61b87fd0090c55292397bf88269e060e1",
+      "bytes": 47984,
+      "triangles": 2664
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/thalami.mesh",
+      "sha256": "3ddde8115bca27bdf888ee4ca8e22e1ddeaede9b7b7913c38571a8e36120cf5f",
+      "bytes": 159464,
+      "triangles": 8856
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/stomach.mesh",
+      "sha256": "d6ca561957858ad8e59de842bac743432051a9b4b3395a84348ed695d1e6db10",
+      "bytes": 107168,
+      "triangles": 5952
+    },
+    {
+      "path": "models/pregnancy_late_abnormal_worked/exports/r01/umbilical-vein.mesh",
+      "sha256": "2c22d1eb9ac7d4cbf36726e297ef32215eab6a02c787ce48128bbafdc1dd8e4b",
+      "bytes": 118400,
+      "triangles": 6576
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "The fitted axes and endpoints encode the selected worked measurements. The calibration supplies no broader physiological or patient-specific claims."
+  ]
+}

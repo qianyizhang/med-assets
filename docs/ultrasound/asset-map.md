@@ -68,19 +68,19 @@ uv run python "$survey" gate-release "$RELEASE" "$RELEASE/manifest.json" --packe
 
 Add `--require-closed` to check whether the wave can close. The hydrated gate requires current task reviews for all pinned standalone uses. Use the same `--packed` input with `preview-lock`. The legacy portable-export inputs remain available for replay. Standalone cardiac and carotid duplex need their own runtime witnesses when those waves change them.
 
-For the canonical Wave 5B release, add `--canonical-worked` to the declaration gate. Use the [Wave 5B closeout decision and receipt](../../records/campaigns/ultrasound-refinement/wave-5b/README.md) to select the packed manifest, retained Wave 5A Worked package and accepted cumulative overlay. Run the hydrated gate with those exact inputs and a fresh output directory.
+Add `--canonical-worked` to verify the active Worked catalog. For the [combined Wave 5 closeout](../../records/campaigns/ultrasound-refinement/wave-5-closeout.md), pass the sealed combined release, the retained Wave 5B Worked package and the accepted cumulative Wave 5C–5E overlay to the hydrated gate. Use a fresh evidence directory.
 
 ```sh
 uv run python "$survey" gate-metadata --canonical-worked --require-closed
 uv run python "$survey" gate-worked-release "$RELEASE" \
   --manifest-sha256 "$MANIFEST_SHA256" \
   --baseline .artifacts/ultrasound-asset-governance/chapter-asset-inventory.csv \
-  --baseline-worked .artifacts/wave-5b-closeout/rollback-worked \
-  --approved-overlay .artifacts/wave-5b-bundles/batch-3/candidate-final \
+  --baseline-worked .artifacts/wave-5b-closeout/worked-final \
+  --approved-overlay .artifacts/wave-5e-bundles/wave-gate/cumulative \
   --output "$FRESH_INVENTORY"
 ```
 
-The Wave 5B gate verifies the packed routes, hydrated registered mesh identities, historical standalone closure and approved drawer changes. Its CSV accounts for every baseline Worked gap in scope by visit, chapter, role and part. A pose-only binding receives orientation credit. Rows in original-playback holds, task holds and legacy uses without an equivalent active binding retain their stated limits.
+The combined gate verifies packed routes, approved page changes and both standalone namespaces against the exact decision. The historical row ledgers retain each unresolved use and hold. For an explicit Wave 5B rollback replay, select the retained Wave 5B package with `--worked-package` and use its original Wave 5A predecessor and overlay pins. [Wave 5B closeout](../../records/campaigns/ultrasound-refinement/wave-5b/README.md)
 
 ## Asset classes and where they live
 

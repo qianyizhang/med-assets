@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "wave": "5C-5E",
+  "status": "installed-locally",
+  "branchAtCloseout": "codex/ultrasound-anatomy-wave-5",
+  "entryCommit": "ecd3a05a42fa49dc089aaea3affbf3bbc7133311",
+  "decision": {
+    "path": "wave-5-closeout.json",
+    "sha256": "3ebcbf3ff5405653d86d89914e57aca8d8e52efdfe0c1d6e28d80e6a0a2f5fe2"
+  },
+  "scope": {
+    "cardiacViews": 17,
+    "catalogVisits": 32,
+    "duplexStations": 18,
+    "ordinaryChapters": 22,
+    "playerRoutes": 9901,
+    "registeredChapters": 388
+  },
+  "inputs": {
+    "signedOverlayReceiptSha256": "1005a93a03f2c4ce188d15844b2a8d308f209bafa227f3234bf239928390c811",
+    "signedOverlayRoutesSha256": "c989ce9d8d4d5cf1c29c6c0e8d1bddc5951fb38529e6f41152e8e747f87f3201",
+    "independentOverlayReviewSha256": "476a1b27a21a48b2277a210cc4974227ab99e1fabdd4b3fb89097132d68f6b9c"
+  },
+  "localGallery": {
+    "url": "http://127.0.0.1:8858/",
+    "manifest": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/packed-final/release/manifest.json",
+      "sha256": "dd1d51c05bde2f507e9b6fff9cd0601fad1d1c3e92054d55738edd7a4c702c01"
+    },
+    "manifestRebuild": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/packed-sharded/release/manifest.json",
+      "sha256": "dd1d51c05bde2f507e9b6fff9cd0601fad1d1c3e92054d55738edd7a4c702c01"
+    }
+  },
+  "workedPackage": {
+    "receipt": {
+      "path": "../../../experiments/ultrasound-sweep/gallery-worked/receipt.json",
+      "sha256": "9cbfe1f4413938564af70ee34cf290befc50e8593a30e3a10ee463be5734b406"
+    },
+    "catalog": {
+      "sha256": "b61e6487af581861734e10b14bfa062a4a471895447f46ed5a843022dd8424b4",
+      "bytes": 137701
+    },
+    "archives": {
+      "exams.zip": {
+        "sha256": "345ef9c5446947b59df8229ad8ebe18c0130831118302cc2792a88d194601a02",
+        "bytes": 19688542
+      },
+      "aaa-acquisitions.zip": {
+        "sha256": "a3681c30615d7cbdd419ce2f5dafe877b3305590d693053605b1c82e06e9503b",
+        "bytes": 25213764
+      },
+      "standalone-additions.zip": {
+        "sha256": "c6636ee85c607ccb416df74649b659e2bbaf918871d2c7fb3dfef7e59bd7a196",
+        "bytes": 30755796
+      }
+    },
+    "canonicalRoutesSha256": "efbceaf8984c54bf071507843def56d5c3af42b6ce1cbc7cd03d726a09e57a30"
+  },
+  "historicalRows": {
+    "5C": 2037,
+    "5D": 2160,
+    "5E": 1480
+  },
+  "rollback": {
+    "wave": "5B",
+    "routes": 8171,
+    "packedManifestSha256": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+    "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+    "retainedWorked": "../../../.artifacts/wave-5-combined-closeout/package-5b-backup",
+    "packedRelease": "../../../.artifacts/wave-5b-closeout/packed/release",
+    "verifiedExport": "../../../.artifacts/wave-5-combined-closeout/rollback.log",
+    "legacyPackageReplay": "../../../.artifacts/wave-5-combined-closeout/rollback-worked-after-sharding.log"
+  },
+  "evidence": {
+    "preparation": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/replay-a/preparation.json",
+      "sha256": "89109a5ef8b1863aa56312bdb4e016e9bec7de412c4db24818405e205321b5b6"
+    },
+    "restoredRoutes": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/restored/verification.json",
+      "sha256": "ae5ad0bed264cae5f7277ea79a5626bf43fc31fd7949bad997c152e0e8dcf492"
+    },
+    "strictPackedGallery": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/strict-packed/receipt.json",
+      "sha256": "2bf3fbc06077f00024a5b83e70428e52916ba9a2a8036ef876292302b56f037b"
+    },
+    "browser": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/browser/receipt.json",
+      "sha256": "4b536993d6c201f2d84a32df79df1348cfac8761d9b391a08c39932e37a888c9"
+    },
+    "historicalReconciliation": {
+      "path": "../../../.artifacts/wave-5-combined-closeout/historical/receipt.json",
+      "sha256": "b5e8dfc71307c133e230fe550c261c4f768cba0bff70aff0af49b99fab2a1a74"
+    },
+    "wave5cHistoricalReconciliation": {
+      "path": "../../../.artifacts/wave-5c-closeout-preparation/inventory-final/receipt.json",
+      "sha256": "775f7e36f735e8ebcc50f9011faeda1bb5b60882af06a1fb071316f89b7a67eb"
+    },
+    "workbench": {
+      "url": "http://127.0.0.1:8874/",
+      "build": "../../../.artifacts/wave-5-combined-closeout/workbench-build.log",
+      "check": "../../../.artifacts/wave-5-combined-closeout/workbench-check.log",
+      "checkAssets": "../../../.artifacts/wave-5-combined-closeout/workbench-check-assets.log"
+    },
+    "repository": {
+      "offline": "../../../.artifacts/wave-5-combined-closeout/offline-final.log",
+      "payloadIntegrity": "../../../.artifacts/wave-5-combined-closeout/payload-integrity-final.log",
+      "assetKit": "../../../.artifacts/wave-5-combined-closeout/assetkit-final.log"
+    },
+    "independentFinalReview": {
+      "reviewer": "Astra High",
+      "receipt": "../../../.artifacts/wave-5-combined-closeout/independent-review.json",
+      "binds": [
+        "exact local commit",
+        "installed package",
+        "live Gallery",
+        "live Workbench",
+        "historical ledgers",
+        "Wave 5B rollback"
+      ]
+    },
+    "galleryBrowserSuite": "../../../.artifacts/wave-5-combined-closeout/gallery-browser-suite.log"
+  }
+}

@@ -236,16 +236,29 @@ async function installManifest(project, manifest) {
   await writeFile(join(project, 'src/content/assets/packed-release.json'), JSON.stringify(delivery) + '\n');
 }
 
+async function readWorkedCatalogFile(packageRoot, name, identity) {
+  const raw = await readFile(join(packageRoot, name));
+  if (raw.length !== identity.bytes || sha256(raw) !== identity.sha256) {
+    throw Error('Worked-exam ownership catalog differs from its receipt: ' + name);
+  }
+  return JSON.parse(raw);
+}
+
 async function bindWorkedModelOwnership(repo, playerFiles) {
   const packageRoot = join(repo, 'experiments/ultrasound-sweep/gallery-worked');
   const receipt = await readJson(join(packageRoot, 'receipt.json'));
-  const raw = await readFile(join(packageRoot, 'catalog.json'));
-  if (raw.length !== receipt.catalog.bytes || sha256(raw) !== receipt.catalog.sha256) {
-    throw Error('Worked-exam ownership catalog differs from its receipt.');
+  const catalog = await readWorkedCatalogFile(packageRoot, 'catalog.json', receipt.catalog);
+  const objects = new Map(Object.entries(catalog.objects ?? {}));
+  for (const [name, identity] of Object.entries(catalog.catalogShards?.objects ?? {})) {
+    if (!/^catalog-objects-[0-9]+\.json$/u.test(name)) throw Error('Invalid Worked catalog shard: ' + name);
+    const entries = await readWorkedCatalogFile(packageRoot, name, identity);
+    for (const [digest, claim] of Object.entries(entries)) {
+      if (objects.has(digest)) throw Error('Duplicate Worked catalog object: ' + digest);
+      objects.set(digest, claim);
+    }
   }
-  const { objects } = JSON.parse(raw);
   for (const file of Object.values(playerFiles)) {
-    if (objects[file.sha256]?.native) file.packOwner = 'independent';
+    if (objects.get(file.sha256)?.native) file.packOwner = 'independent';
   }
 }
 

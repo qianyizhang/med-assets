@@ -1,0 +1,30 @@
+# Wave 5C · Worked vascular and bilateral duplex
+
+The overnight run starts at `98604621f11d64d9227444699da8c86293b886d5`. The Wave 5B packed manifest is pinned at `18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0`. The canonical Worked receipt is pinned at `1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1`. [Wave 5B delivery](../wave-5b/delivery.json) · [Vascular pretrial](pretrial.md)
+
+The overnight run qualified opt-in playback. The morning lead approved the independently reviewed exceptions at their recorded scopes and first authorized local preparation. The later combined authorization covers Wave 5C–5E. The two AAA bifurcation chapters stay on ordinary playback. [5C preparation](closeout-preparation.md) · [Combined closeout](../wave-5-closeout.md)
+
+## Astra High technical decisions before dispatch
+
+| Decision | Evidence and conditions |
+| --- | --- |
+| **AAA · proceed on s1233** | The authored positive sac measures 40.659 mm AP and 43.873 mm transverse at frame 14, compared with 43 mm AP and 46 mm transverse in the original schematic. The long-axis saved view uses the same AP chord. The separate frame 7 example supports patent-channel color only, with no PW measurement. For both limited distal attempts keep full shadow and withhold distal measurements. The two acoustic uses and the color signal use remain proposals. [Positive reference](../../../../.artifacts/wave-5c-pretrial/aaa/positive-reference.json) · [Limited reference](../../../../.artifacts/wave-5c-pretrial/aaa/indeterminate-reference.json) · [Color evidence](../../../../.artifacts/wave-5c-pretrial/aaa/color-browser.json) |
+| **Carotid · freeze native bilateral Z-Anatomy RAS millimetres** | Use the sealed skin for probe contact and the replayable daughter-branch adjustment for source anatomy. The maximum adjustment is 3.364 mm per daughter, with a 0.65 mm target clearance where the daughter walls separate. All 279 scan-center and 18 Doppler first contacts agree with the separately displayed skin. s1127 has bilateral subclavian and CCA masks and separately traced IJVs. ICA, ECA, vertebral and cross-subject transform evidence is missing. The s1127 plaque stays a comparison. Qualify a right proximal ICA variant in the atlas frame through registered short- and long-axis cuts, eccentric attachment, residual-lumen continuity, native cut and separate endpoint errors within 0.5 mm, and saved ipsilateral velocity and report checks. [Source audit](../../../../.artifacts/wave-5c-pretrial/independent/source-audit.json) · [Skin audit](../../../../.artifacts/wave-5c-pretrial/duplex/skin-ray-audit.json) |
+| **Doppler · retain the scoped pilot contract** | Bind color to visible in-lumen pixels and PW to a fully visible in-plane sample gate. Withhold PW for aliased PRF, insonation over 60°, partial lumen or shadow coverage, and unavailable anatomy. Compute the ratio from qualified ipsilateral samples in the same visit, selecting the strongest accepted ICA jet. The pretrial verified missing-mesh preemption and same-pose visibility transitions. Astra reproduced stale values when the decorator received changed active section geometry at the same pose and when shadow fell between its three visibility samples. Require decisive negatives for both before generalized reuse, plus out-of-plane, polarity, aliasing, mixed side, mixed visit and retry checks. Proposed pilot signal and motion scopes apply to `carotid-normal/right-distal-cca` and `carotid-plaque/right-jet` only. [Pilot browser receipt](../../../../.artifacts/wave-5c-pretrial/doppler-browser-final/browser-review.json) · [Visibility replay](../../../../.artifacts/wave-5c-pretrial/independent/doppler-transition-final.json) |
+| **Tracked sections · verify within their observed slab** | On a 0.35 mm comparison grid the sampled CCA/ICA/ECA tracked reconstruction achieved 0.9746 right and 0.9765 left corrected-source IoU. The raw atlas comparison was 0.8253 and 0.8305, with about 59% and 60% upper terminal recall. The tracked reconstruction has no source-anatomy qualification outside its observed sections. Preserve separate evidence for CCA/ICA/ECA source variants, vertebral and subclavian anatomy, and plaque. [Reconstruction comparison](../../../../.artifacts/wave-5c-pretrial/duplex/reconstruction-comparison/source-vs-stitch.json) |
+
+The consult reproduced the maintained duplex spectral suite and cold visibility replay. It checked the retained candidate route index `18b84eefd27f7f313e38bb845ca0fa30a2adb88c24b8d115f493c1979c5fe47a` and independent source audit `851f9cb1a624f8a1489e3dc7c4fce484094ca542aa8cc4719b88fadf77827603`. This supports dispatch. Each new batch requires its own independent acceptance.
+
+## Batch 5C-1 · AAA
+
+The three visit slices run independently. New declarations live at `worked_slicer/visits/wave-5c/` so they stay outside the Wave 5B canonical input glob. The Wave 5C assembler adds named routes beside the frozen player. Held chapters retain their ordinary case acquisition at the original saved address. Start with the manifest-keyed portable base and keep verification receipts and screenshots in `.artifacts/wave-5c-bundles/`.
+
+Astra High accepted the repaired batch with 18 registered chapters and two ordinary bifurcation holds. The gate authorizes 5C-2 under the pinned bilateral frame and the standalone scope above. [Batch 5C-1](batch-1.md)
+
+## Batch 5C-2 · Bilateral carotid duplex
+
+Astra High accepted the 18 saved stations and 41 governed exports within the scoped source, orientation and acquisition tasks. Held landmark uses and manual PW offsets remain in the batch record. Worked carotid may advance on the same frame with full geometry and visibility checks for each active gate and ipsilateral same-visit ratios. [Batch 5C-2](batch-2.md)
+
+## Batch 5C-3 · Worked carotid
+
+All 70 saved chapters passed with replayable atlas-local right ICA plaque, directional Doppler, same-visit ratios and registered left distal shadow attempts. The cumulative 5C gate authorizes the 5D pre-dispatch review. [Batch 5C-3](batch-3.md) · [Wave gate](gate.md)

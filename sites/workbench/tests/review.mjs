@@ -138,19 +138,58 @@ try {
   await verifyUse(jugular[0]);
   assert.ok(await queue.locator('details').first().evaluate(detail => detail.open));
   assert.equal(await page.locator('#review-next').isDisabled(), true);
-  await page.locator('#panels a[href*="coverage"]').click();
+  await page.locator('#panels').getByRole('link', {name: 'Coverage', exact: true}).click();
   await page.locator('#route-coverage details').first().waitFor();
   assert.equal(await page.locator('#route-coverage details').count(), Object.keys(manifest.sweepHashes).length);
   await page.locator('#coverage > summary').click();
   assert.match(await page.locator('#coverage-content').textContent(), /companion parts/);
-  const optIn = page.locator('#worked-overlay-coverage').filter({has: page.getByRole('heading', {name: 'Opt-in Wave 5B'})});
+  if (manifest.workedAcquisitions) {
+    const study = new URL('../', page.url());
+    const {visits, standalone} = manifest.workedAcquisitions;
+    const expected = Object.values(visits).flatMap(Object.values);
+    const links = await page.locator('#coverage-content a').evaluateAll(items =>
+      items.filter(link => new URL(link.href).searchParams.has('chapter'))
+        .map(link => [link.href, link.textContent.endsWith(' · Ordinary playback')]));
+    const rendered = new Map(links);
+    for (const {url, held} of expected) assert.equal(rendered.get(new URL(url, study).href), held, url);
+    assert.equal(links.filter(([, held]) => held).length, expected.filter(({held}) => held).length);
+    for (const [surface, label] of [['duplex', 'Carotid duplex'], ['cardiac', 'Standalone cardiac']]) {
+      const link = page.locator('#route-coverage').getByRole('link', {name: label, exact: true});
+      if (standalone[surface]) {
+        const href = new URL(standalone[surface], study).href;
+        assert.equal(await link.getAttribute('href'), href);
+        const tab = await browser.newPage();
+        try {
+          await tab.goto(page.url());
+          await tab.locator('#route-coverage').getByRole('link', {name: label, exact: true}).press('Enter');
+          await tab.waitForURL(href);
+        } finally {
+          await tab.close();
+        }
+      } else assert.equal(await link.count(), 0);
+    }
+  }
+  const optIn = page.locator('#worked-overlay-coverage');
   if (manifest.workedOverlay) {
     await optIn.waitFor();
-    const {visits, receiptUrl, status, verificationUrl} = manifest.workedOverlay;
+    const {visits, receiptUrl, status, verificationUrl, wave = '5B'} = manifest.workedOverlay;
+    await optIn.getByRole('heading', {name: `Opt-in Wave ${wave}`, exact: true}).waitFor();
     assert.match(await optIn.innerText(), new RegExp(status));
     assert.equal(await optIn.getByRole('link', {name: 'Assembly receipt'}).getAttribute('href'), receiptUrl);
     if (verificationUrl) {
       assert.equal(await optIn.getByRole('link', {name: 'Verification and timing'}).getAttribute('href'), verificationUrl);
+    }
+    if (manifest.workedOverlay.duplex) {
+      const {stations, url, evidence} = manifest.workedOverlay.duplex;
+      assert.equal(await optIn.getByRole('link', {name: `Bilateral carotid duplex (${stations} stations)`})
+        .getAttribute('href'), url);
+      assert.equal(await optIn.getByRole('link', {name: 'Duplex verification'}).getAttribute('href'), evidence);
+    }
+    if (manifest.workedOverlay.cardiac) {
+      const {views, url, evidence} = manifest.workedOverlay.cardiac;
+      assert.equal(await optIn.getByRole('link', {name: `Standalone cardiac (${views} views)`})
+        .getAttribute('href'), url);
+      assert.equal(await optIn.getByRole('link', {name: 'Cardiac verification'}).getAttribute('href'), evidence);
     }
     for (const visit of visits) {
       const entry = optIn.locator('details').filter({has: page.locator('summary').filter({hasText: visit.title})});

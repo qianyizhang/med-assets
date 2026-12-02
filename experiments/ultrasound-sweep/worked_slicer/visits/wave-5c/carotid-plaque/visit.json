@@ -1,0 +1,1433 @@
+{
+  "version": 2,
+  "baselineManifest": "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0",
+  "workedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
+  "owner": "vascular",
+  "familyTitle": "Vascular",
+  "standaloneSweep": "carotid-right",
+  "record": {
+    "id": "carotid-plaque",
+    "family": "carotid",
+    "title": "Bilateral carotid duplex · right ICA stenosis",
+    "indication": "Assess the extracranial carotids after transient right monocular visual loss",
+    "kind": "abnormal",
+    "summary": "Localize eccentric proximal right ICA plaque. Compare the spectra before, at and downstream of the narrowing, then integrate both sides.",
+    "views": [
+      {
+        "title": "Right carotid grayscale · longitudinal",
+        "image": "carotid-plaque-right-gray.svg",
+        "caption": "Follow the narrowing from the bifurcation into the proximal right ICA. As in Li et al. Figure 1A, look for eccentric plaque along the wall and a residual flow channel."
+      },
+      {
+        "title": "Right proximal ICA · transverse plaque",
+        "image": "carotid-plaque-right-short.svg",
+        "caption": "The asymmetric plaque occupies one side of the vessel. Estimate diameter reduction from the residual lumen relative to the unaffected distal ICA shown at the same scale.",
+        "measurement": "2.7 mm residual / 6.1 mm distal reference · about 56% reduction"
+      },
+      {
+        "title": "Right proximal ICA · color and spectral gates",
+        "image": "carotid-plaque-right-color.svg",
+        "caption": "The narrowed color channel localizes the jet. As in Li et al. Figure 1B, place the gate in the narrowed flow stream for spectral confirmation. The numbered gates are before (1), at (2) and just beyond (3) the narrowing."
+      },
+      {
+        "title": "Right ICA · prejet, jet and postjet spectra",
+        "image": "carotid-plaque-right-triplet.svg",
+        "caption": "The sample at the narrowing gives the highest PSV. The immediately downstream spectrum has lower PSV with persistent broadening.",
+        "measurement": "Before 94/27 · jet 207/67 · just beyond 122/39 cm/s PSV/EDV"
+      },
+      {
+        "title": "Right carotid spectral record",
+        "image": "carotid-plaque-right-spectra.svg",
+        "caption": "Compare the jet with the right distal CCA reference and the more distant distal ICA. The antegrade vertebral artery has a separate window.",
+        "measurement": "Right ICA/CCA PSV ratio 207/72 = 2.88",
+        "referenceIds": ["carotid-cca-spectral"]
+      },
+      {
+        "title": "Left carotid long-axis grayscale",
+        "image": "carotid-plaque-left-gray.svg",
+        "caption": "Identify the CCA, bulb and bifurcation, then trace the ICA toward the distal window."
+      },
+      {
+        "title": "Left carotid transverse sweep",
+        "image": "carotid-plaque-left-short.svg",
+        "caption": "Trace the common trunk into both branches and inspect the proximal ICA lumen in cross-section.",
+        "referenceIds": ["carotid-bifurcation"]
+      },
+      {
+        "title": "Left carotid color survey",
+        "image": "carotid-plaque-left-color.svg",
+        "caption": "Follow color fill through the CCA, bifurcation and visible ICA. The schematic color denotes a flowing channel."
+      },
+      {
+        "title": "Left carotid spectral record",
+        "image": "carotid-plaque-left-spectra.svg",
+        "caption": "Review separate angle-corrected pulsed-wave (PW) Doppler samples from the CCA, ICA, ECA and vertebral artery. The vertebral sample is antegrade, with positive velocities on this display.",
+        "measurement": "Each available panel saves angle, PSV and EDV."
+      }
+    ],
+    "impression": "Right proximal ICA stenosis in the 50–69% category by modified IAC criteria. The paired short-axis sections show about 56% diameter reduction. The jet reaches 207 cm/s PSV, 67 cm/s EDV and an ICA/CCA PSV ratio of 2.88. No plaque or Doppler evidence of left ICA stenosis. Vertebral flow is antegrade bilaterally.",
+    "limitations": "Original teaching schematics with authored flow and spectra. The velocity traces are scaled to the displayed values. No acquired pixels, scanner measurements or sonographer validation. The cited Li et al. panels show an independently acquired higher-grade lesion in another patient. They supply no case velocities or stenosis grade.",
+    "sources": [
+      {
+        "title": "IAC vascular testing standards, extracranial cerebrovascular documentation",
+        "url": "https://intersocietal.org/wp-content/uploads/2026/08/IACVascularTestingStandardsAug2026.pdf#page=24"
+      },
+      {
+        "title": "IAC modified SRU criteria for ICA stenosis",
+        "url": "https://intersocietal.org/wp-content/uploads/2023/11/IAC-Updated-Recommendations-for-Carotid-Stenosis-Interpretation-Criteria_11.1.23.pdf"
+      },
+      {
+        "title": "Li et al., Figure 1A–B: acquired right proximal ICA plaque and Doppler. Separate patient.",
+        "url": "https://cdn.amegroups.cn/journals/amepc/files/journals/2/articles/61527/public/61527-PB6-2943-R2.pdf#page=3"
+      }
+    ],
+    "workedSlicer": {
+      "mediaRoot": "wave5c-carotid-plaque/",
+      "runtimeSource": "wave5c-z-anatomy-right-ica-plaque",
+      "coordinates": {
+        "voxelMm": 1,
+        "rasMmFromVoxel": [
+          [1, 0, 0, 0],
+          [0, 1, 0, 0],
+          [0, 0, 1, 0],
+          [0, 0, 0, 1]
+        ]
+      },
+      "material": {
+        "mode": "authored-background"
+      },
+      "parts": [
+        {
+          "id": "right-cca",
+          "label": "Right common carotid artery",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "export": "right-cca",
+            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "right-cca.mesh",
+          "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+          "bytes": 16016,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#b95452",
+          "opacity": 0.82,
+          "tint": [185, 84, 82]
+        },
+        {
+          "id": "right-ica-wall",
+          "label": "Right ICA outer wall",
+          "ref": {
+            "asset": "anatomy:authored:z-anatomy-carotid-fork",
+            "export": "right-ica",
+            "record": "models/carotid_fork_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "right-ica-wall.mesh",
+          "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
+          "bytes": 52304,
+          "displayOnly": false,
+          "tissue": "wall",
+          "color": "#b97a57",
+          "opacity": 0.3,
+          "tint": [185, 122, 87]
+        },
+        {
+          "id": "residual-lumen",
+          "label": "Right ICA residual lumen",
+          "tissue": "lumen",
+          "displayOnly": false,
+          "ref": {
+            "record": "models/carotid_plaque_z_anatomy/asset.record.json",
+            "asset": "anatomy:authored:z-anatomy-carotid-plaque",
+            "revision": "r01",
+            "export": "residual-lumen"
+          },
+          "file": "residual-lumen.mesh",
+          "color": "#5692ca",
+          "opacity": 0.68,
+          "tint": [105, 158, 219],
+          "bytes": 76244,
+          "sha256": "cc66b993f441509d32396bdc6c1ce930c21a97a767b6f8618accddcd252df93a"
+        },
+        {
+          "id": "posterior-plaque",
+          "label": "Eccentric posterior plaque",
+          "tissue": "wall",
+          "displayOnly": false,
+          "ref": {
+            "record": "models/carotid_plaque_z_anatomy/asset.record.json",
+            "asset": "anatomy:authored:z-anatomy-carotid-plaque",
+            "revision": "r01",
+            "export": "posterior-plaque"
+          },
+          "file": "posterior-plaque.mesh",
+          "color": "#ddba74",
+          "opacity": 0.88,
+          "tint": [240, 205, 133],
+          "bytes": 18932,
+          "sha256": "61557c5d4e3cb0a59551fb695fdb74f49a12ca2f06a9277c28bf68cc17e56d26"
+        },
+        {
+          "id": "right-eca",
+          "label": "Right external carotid artery",
+          "ref": {
+            "asset": "anatomy:authored:z-anatomy-carotid-fork",
+            "export": "right-eca",
+            "record": "models/carotid_fork_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "right-eca.mesh",
+          "sha256": "1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db",
+          "bytes": 31568,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#c99352",
+          "opacity": 0.82,
+          "tint": [201, 147, 82]
+        },
+        {
+          "id": "right-jugular",
+          "label": "Right internal jugular vein",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-neck",
+            "export": "right-jugular",
+            "record": "models/duplex_neck_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "right-jugular.mesh",
+          "sha256": "ce7eb40fd715f99be7d5250beafec8eaa33f4acc445e571c52127633c563c291",
+          "bytes": 62360,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#769aca",
+          "opacity": 0.58
+        },
+        {
+          "id": "skin-display",
+          "label": "Neck skin",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-neck",
+            "export": "skin-display",
+            "record": "models/duplex_neck_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "skin-display.mesh",
+          "sha256": "9e49f67e9cfc534053181f71a65bc1b816c9158fdd568b3f4f5818ef477267f3",
+          "bytes": 159896,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#d1a88d",
+          "opacity": 0.26,
+          "skin": true
+        },
+        {
+          "id": "right-ica",
+          "label": "Right internal carotid artery",
+          "ref": {
+            "asset": "anatomy:authored:z-anatomy-carotid-fork",
+            "export": "right-ica",
+            "record": "models/carotid_fork_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "right-ica.mesh",
+          "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
+          "bytes": 52304,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#dc785e",
+          "opacity": 0.82,
+          "tint": [220, 120, 94]
+        },
+        {
+          "id": "right-vertebral",
+          "label": "Right vertebral artery",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "export": "right-vertebral",
+            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "right-vertebral.mesh",
+          "sha256": "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228",
+          "bytes": 88592,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#bd605d",
+          "opacity": 0.82,
+          "tint": [189, 96, 93]
+        },
+        {
+          "id": "left-cca",
+          "label": "Left common carotid artery",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "export": "left-cca",
+            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "left-cca.mesh",
+          "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+          "bytes": 21200,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#b95452",
+          "opacity": 0.82,
+          "tint": [185, 84, 82]
+        },
+        {
+          "id": "left-ica",
+          "label": "Left internal carotid artery",
+          "ref": {
+            "asset": "anatomy:authored:z-anatomy-carotid-fork",
+            "export": "left-ica",
+            "record": "models/carotid_fork_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "left-ica.mesh",
+          "sha256": "da958b3aba6ceb0b96b3383e891a543d24e7c4004ebfa2c3be9e1af342b91fee",
+          "bytes": 52304,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#dc785e",
+          "opacity": 0.82,
+          "tint": [220, 120, 94]
+        },
+        {
+          "id": "left-eca",
+          "label": "Left external carotid artery",
+          "ref": {
+            "asset": "anatomy:authored:z-anatomy-carotid-fork",
+            "export": "left-eca",
+            "record": "models/carotid_fork_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "left-eca.mesh",
+          "sha256": "7834506c26b1a58a99b6744f42150e886a335036206545ecfde0c98fb7b939e3",
+          "bytes": 31568,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#c99352",
+          "opacity": 0.82,
+          "tint": [201, 147, 82]
+        },
+        {
+          "id": "left-jugular",
+          "label": "Left internal jugular vein",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-neck",
+            "export": "left-jugular",
+            "record": "models/duplex_neck_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "left-jugular.mesh",
+          "sha256": "69cabe00273fd7243b7dce2941019990371b550567312f6322e0bfe7bb2eef0e",
+          "bytes": 62360,
+          "displayOnly": true,
+          "tissue": null,
+          "color": "#769aca",
+          "opacity": 0.58
+        },
+        {
+          "id": "left-vertebral",
+          "label": "Left vertebral artery",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "export": "left-vertebral",
+            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
+            "revision": "r01"
+          },
+          "file": "left-vertebral.mesh",
+          "sha256": "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
+          "bytes": 88592,
+          "displayOnly": false,
+          "tissue": "lumen",
+          "color": "#bd605d",
+          "opacity": 0.82,
+          "tint": [189, 96, 93]
+        }
+      ],
+      "chapters": [
+        {
+          "id": "right-transverse",
+          "title": "Right · transverse CCA to ICA and ECA",
+          "viewImage": "carotid-plaque-right-short.svg",
+          "observation": "Locate the focal posterior plaque and measure the remaining right ICA AP flow channel.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-cca", "right-ica-wall", "residual-lumen", "posterior-plaque", "right-eca", "right-jugular", "skin-display"],
+          "requiredParts": ["right-ica-wall", "residual-lumen", "posterior-plaque", "right-eca"],
+          "marks": [
+            {
+              "id": "residual-ap",
+              "label": "Residual lumen",
+              "part": "residual-lumen",
+              "axis": "depth",
+              "atMm": 0.0
+            }
+          ],
+          "exceptions": [],
+          "pose": {
+            "contact": [33.9962089302085, 31.346787564017603, 1496.112],
+            "width": [-1.0, 0.0, 0.0],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 28.0,
+            "fieldDepthMm": 41.25711909444355
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam", "fieldDepthMm"],
+            "rows": [
+              [[28.816436767578125, 33.75224204862961, 1475.3420632102273], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 46.05],
+              [[29.488590240478516, 33.22669948887403, 1476.6395263671875], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 46.05],
+              [[29.488590240478516, 33.0246675217619, 1477.9369895241477], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.75],
+              [[30.0810604095459, 32.564234339161956, 1479.234452681108], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.75],
+              [[30.58073616027832, 31.84750893331428, 1481.8293789950285], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.3],
+              [[30.974498748779297, 31.417550672117844, 1483.1268421519887], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.0],
+              [[30.974498748779297, 31.25732262442403, 1484.4243053089488], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 44.85],
+              [[31.24923324584961, 30.97752508093153, 1485.721768465909], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 44.699999999999996],
+              [[31.309193848427682, 30.906406960524247, 1487.0192316228693], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 44.4],
+              [[31.46315899961826, 30.797437301272044, 1488.3166947798295], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 44.4],
+              [[31.689784826908543, 31.38449013575947, 1489.6141579367898], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.0],
+              [[31.98542499965832, 32.196247208690025, 1492.2090842507102], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.6],
+              [[32.184265180057125, 32.464740213219876, 1493.5065474076705], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 45.75],
+              [[32.33558364309714, 33.02767828444653, 1494.8040105646307], [1.0, -0.0, 0.0], [-0.0, -1.0, -0.0], 46.199999999999996],
+              [[33.9962089302085, 31.346787564017603, 1496.112], [-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], 41.25711909444355],
+              [[37.96896254394464, 25.982084477722218, 1497.3989368785512], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 39.15],
+              [[38.16974110575678, 26.426231010827472, 1498.6964000355113], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 39.449999999999996],
+              [[38.38783631303525, 26.841772689333393, 1499.9938631924715], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 39.75],
+              [[38.578215607855455, 27.465156201241644, 1501.2913263494318], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 40.199999999999996],
+              [[38.84114007274924, 28.230623620885083, 1502.588789506392], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 40.8],
+              [[39.78769815582094, 32.3650928956617, 1503.8862526633523], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 45.0],
+              [[41.381702539021916, 39.63994747958479, 1505.1837158203125], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 52.199999999999996],
+              [[43.27222555064359, 47.914993877420564, 1507.778642134233], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 60.3],
+              [[43.88577006203209, 50.48016117525473, 1509.0761052911932], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 62.699999999999996],
+              [[44.276098297222354, 51.96643310794663, 1510.3735684481535], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 64.05],
+              [[44.64381378798704, 53.503471484262754, 1511.6710316051137], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 65.55],
+              [[44.982070276724635, 54.63264531672702, 1512.9684947620738], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 66.75],
+              [[45.229954522798984, 55.551754348613755, 1514.265957919034], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 67.5],
+              [[45.44117618467128, 56.320982433471535, 1515.5634210759943], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 68.25]
+            ]
+          }
+        },
+        {
+          "id": "right-distal-lumen",
+          "title": "Right · unaffected ICA just distal to plaque",
+          "viewImage": "carotid-plaque-right-short.svg",
+          "observation": "Measure the unaffected diameter just beyond the modeled lesion. The farther cervical spectral gate has its own window.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica", "right-jugular", "skin-display"],
+          "requiredParts": ["right-ica"],
+          "marks": [
+            {
+              "id": "distal-reference-ap",
+              "label": "Distal reference lumen",
+              "part": "right-ica",
+              "axis": "depth",
+              "atMm": 0.0
+            }
+          ],
+          "exceptions": [],
+          "pose": {
+            "contact": [34.231664154976855, 65.79550044475496, 1501.7],
+            "width": [-1.0, 0.0, 0.0],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 28.0,
+            "fieldDepthMm": 76.82250954686573
+          }
+        },
+        {
+          "id": "right-cca-gray",
+          "title": "Right · CCA long-axis grayscale",
+          "viewImage": "carotid-plaque-right-gray.svg",
+          "observation": "Follow the common carotid lumen in long axis.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-cca", "right-jugular", "skin-display"],
+          "requiredParts": ["right-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [27.655493695512813, 35.76177177499129, 1464.9632416813317],
+            "width": [-0.2825286394389181, 0.27160638352219263, -0.9200040979945628],
+            "beam": [-0.13467506187424652, -0.9608099092872333, -0.24229516281722668],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 44.25
+          }
+        },
+        {
+          "id": "right-bifurcation-gray",
+          "title": "Right · bifurcation long-axis grayscale",
+          "viewImage": "carotid-plaque-right-gray.svg",
+          "observation": "Follow the common trunk into both daughters and inspect the proximal ICA wall.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-cca", "right-eca", "right-ica-wall", "residual-lumen", "posterior-plaque", "right-jugular", "skin-display"],
+          "requiredParts": ["right-cca", "right-eca", "right-ica-wall", "residual-lumen"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [24.392510012081004, 36.32134654659965, 1482.9874903649256],
+            "width": [-0.1361953187030735, -0.00033195038251961333, -0.9906819494531591],
+            "beam": [0.1705180568922657, -0.9850834594496758, -0.023112122194748303],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 50.55
+          }
+        },
+        {
+          "id": "right-ica-gray",
+          "title": "Right · ICA long-axis grayscale",
+          "viewImage": "carotid-plaque-right-gray.svg",
+          "observation": "Confirm the posterior deposit, continuous residual lumen, and unaffected local diameter in the same long-axis cut.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica-wall", "residual-lumen", "posterior-plaque", "skin-display"],
+          "requiredParts": ["right-ica-wall", "residual-lumen", "posterior-plaque"],
+          "marks": [
+            {
+              "id": "residual-ap",
+              "label": "Residual lumen",
+              "part": "residual-lumen",
+              "axis": "depth",
+              "atMm": -2.7964791775940236
+            },
+            {
+              "id": "distal-reference-ap",
+              "label": "Distal reference lumen",
+              "part": "residual-lumen",
+              "axis": "depth",
+              "atMm": 2.79647917759425
+            }
+          ],
+          "exceptions": [],
+          "pose": {
+            "contact": [34.11393654259268, 60.825362484587004, 1498.906],
+            "width": [0.04209851206024676, 0.0, 0.9991134646687098],
+            "beam": [0.0, -1.0, 0.0],
+            "fieldWidthMm": 34.0,
+            "fieldDepthMm": 71.29403280085536
+          }
+        },
+        {
+          "id": "right-color",
+          "title": "Right · long-axis color Doppler",
+          "viewImage": "carotid-plaque-right-color.svg",
+          "observation": "Inspect direction in the narrowed flow channel. This acquisition displays color without a PW measurement.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica-wall", "residual-lumen", "posterior-plaque", "skin-display"],
+          "requiredParts": ["right-ica-wall", "residual-lumen", "posterior-plaque"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [45.056454000992176, 20.29333846624428, 1508.5506607433538],
+            "width": [-0.2944401036761137, -0.36462690793917324, 0.8833754826538469],
+            "beam": [-0.41030195508877976, -0.7865927203287667, -0.46143710077985206],
+            "fieldWidthMm": 28.0,
+            "fieldDepthMm": 38.0
+          },
+          "doppler": {
+            "lumen": "residual-lumen",
+            "plaque": "posterior-plaque",
+            "gateVoxel": [33.996210225494615, -0.9103314918612729, 1496.112],
+            "centerlineVoxel": [
+              [34.02093836659358, -0.9456455156015826, 1495.5620000000001],
+              [33.985212491863294, -0.8265209457306342, 1496.662]
+            ],
+            "lengthMm": 1.2,
+            "colorOnly": true,
+            "frequencyMHz": 5,
+            "prfHz": 18000,
+            "colorHalfSizeMm": [12, 7],
+            "station": {
+              "side": "right",
+              "segment": "ica-color",
+              "waveform": [
+                [0, 67],
+                [0.175, 207],
+                [0.27, 128.34],
+                [0.62, 78.66],
+                [1, 67]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-proximal-cca",
+          "title": "Right · Proximal CCA · PW Doppler",
+          "viewImage": "carotid-plaque-right-spectra.svg",
+          "observation": "The centered gate samples the right Proximal CCA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-cca", "skin-display"],
+          "requiredParts": ["right-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [17.241756582978738, 53.699140103142526, 1416.556226810478],
+            "width": [-0.1377088746772572, -0.3088502391547408, -0.941088622611698],
+            "beam": [0.019080917706363568, -0.950791754994504, 0.3092425540153779],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 55.44782297610043
+          },
+          "doppler": {
+            "lumen": "right-cca",
+            "gateVoxel": [18.0517, 13.3401, 1429.6829],
+            "centerlineVoxel": [
+              [17.922900157349748, 13.548023724424347, 1428.7132720685981],
+              [18.180499842650253, 13.132176275575652, 1430.652527931402]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "right",
+              "segment": "cca-prox",
+              "waveform": [
+                [0, 17],
+                [0.175, 87],
+                [0.27, 53.94],
+                [0.62, 33.06],
+                [1, 17]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-distal-cca",
+          "title": "Right · Distal CCA · PW Doppler",
+          "viewImage": "carotid-plaque-right-spectra.svg",
+          "observation": "The centered gate samples the right Distal CCA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-cca", "right-jugular", "skin-display"],
+          "requiredParts": ["right-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [25.115452983854173, 37.58246053001329, 1456.8039244821537],
+            "width": [-0.3120145099878805, -0.24518692668337852, -0.9178945018576931],
+            "beam": [0.024632294880120403, -0.9678889814116624, 0.25016828278347625],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 47.87482673971738
+          },
+          "doppler": {
+            "lumen": "right-cca",
+            "gateVoxel": [25.9745, 3.8275, 1465.5285],
+            "centerlineVoxel": [
+              [25.69197136056108, 4.099106383522193, 1464.6084959020054],
+              [26.257028639438918, 3.5558936164778077, 1466.4485040979944]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "right",
+              "segment": "cca-dist",
+              "waveform": [
+                [0, 16],
+                [0.175, 72],
+                [0.27, 44.64],
+                [0.62, 27.36],
+                [1, 16]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-before",
+          "title": "Right · Before the stenosis · PW Doppler",
+          "viewImage": "carotid-plaque-right-triplet.svg",
+          "observation": "Read the modeled waveform from the centered longitudinal gate at the named plaque landmark.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica-wall", "residual-lumen", "posterior-plaque", "right-jugular", "skin-display"],
+          "requiredParts": ["right-ica-wall", "residual-lumen"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [53.97935793254712, 7.194182516149688, 1500.8602792199051],
+            "width": [-0.08397209456880703, -0.6935816103145303, 0.7154671461131046],
+            "beam": [-0.8408547308135745, -0.3359619122893003, -0.4243735561499416],
+            "fieldWidthMm": 28.0,
+            "fieldDepthMm": 38.0
+          },
+          "doppler": {
+            "lumen": "residual-lumen",
+            "plaque": "posterior-plaque",
+            "gateVoxel": [32.75798628984887, -1.2847762590296559, 1490.15],
+            "centerlineVoxel": [
+              [32.48739242947752, -1.0299623924108061, 1489.6000000000001],
+              [33.017995455187055, -1.542754829106863, 1490.7]
+            ],
+            "lengthMm": 1.2,
+            "colorOnly": false,
+            "frequencyMHz": 5,
+            "prfHz": 18000,
+            "colorHalfSizeMm": [12, 7],
+            "station": {
+              "side": "right",
+              "segment": "ica-before",
+              "waveform": [
+                [0, 27],
+                [0.175, 94],
+                [0.27, 58.28],
+                [0.62, 35.72],
+                [1, 27]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-jet",
+          "title": "Right · At the proximal ICA stenosis · PW Doppler",
+          "viewImage": "carotid-plaque-right-triplet.svg",
+          "observation": "Read the modeled waveform from the centered longitudinal gate at the named plaque landmark.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica-wall", "residual-lumen", "posterior-plaque", "skin-display"],
+          "requiredParts": ["right-ica-wall", "residual-lumen", "posterior-plaque"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [45.056454000992176, 20.29333846624428, 1508.5506607433538],
+            "width": [-0.2944401036761137, -0.36462690793917324, 0.8833754826538469],
+            "beam": [-0.41030195508877976, -0.7865927203287667, -0.46143710077985206],
+            "fieldWidthMm": 28.0,
+            "fieldDepthMm": 38.0
+          },
+          "doppler": {
+            "lumen": "residual-lumen",
+            "plaque": "posterior-plaque",
+            "gateVoxel": [33.996210225494615, -0.9103314918612729, 1496.112],
+            "centerlineVoxel": [
+              [34.02093836659358, -0.9456455156015826, 1495.5620000000001],
+              [33.985212491863294, -0.8265209457306342, 1496.662]
+            ],
+            "lengthMm": 1.2,
+            "colorOnly": false,
+            "frequencyMHz": 5,
+            "prfHz": 18000,
+            "colorHalfSizeMm": [12, 7],
+            "station": {
+              "side": "right",
+              "segment": "ica-jet",
+              "waveform": [
+                [0, 67],
+                [0.175, 207],
+                [0.27, 128.34],
+                [0.62, 78.66],
+                [1, 67]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-beyond",
+          "title": "Right · Just beyond the stenosis · PW Doppler",
+          "viewImage": "carotid-plaque-right-triplet.svg",
+          "observation": "Read the modeled waveform from the centered longitudinal gate at the named plaque landmark.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica-wall", "residual-lumen", "posterior-plaque", "skin-display"],
+          "requiredParts": ["right-ica-wall", "residual-lumen"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [49.9977317847283, 12.25763839061328, 1510.4097985106114],
+            "width": [-0.33214931983091334, -0.1661080813122099, 0.9284852904912592],
+            "beam": [-0.6928464502818572, -0.6249840796753547, -0.3596647000807557],
+            "fieldWidthMm": 28.0,
+            "fieldDepthMm": 38.0
+          },
+          "doppler": {
+            "lumen": "residual-lumen",
+            "plaque": "posterior-plaque",
+            "gateVoxel": [34.27895974003523, -1.9215239273616413, 1502.25],
+            "centerlineVoxel": [
+              [34.231668011608285, -2.0270083019000804, 1501.7],
+              [34.32780515082242, -1.8129416221427763, 1502.8]
+            ],
+            "lengthMm": 2.8,
+            "colorOnly": false,
+            "frequencyMHz": 5,
+            "prfHz": 18000,
+            "colorHalfSizeMm": [12, 7],
+            "station": {
+              "side": "right",
+              "segment": "ica-beyond",
+              "waveform": [
+                [0, 39],
+                [0.175, 122],
+                [0.27, 75.64],
+                [0.62, 46.36],
+                [1, 39]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-distal-ica",
+          "title": "Right · Distal ICA · PW Doppler",
+          "viewImage": "carotid-plaque-right-spectra.svg",
+          "observation": "The centered gate samples the right Distal ICA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-ica", "skin-display"],
+          "requiredParts": ["right-ica"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [56.15565759745914, 3.4784924727967255, 1539.635425687778],
+            "width": [-0.29344194938585205, 0.16137847072014186, -0.9422572958214012],
+            "beam": [-0.9559693368204535, -0.05345476710458539, 0.28855712594364524],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 43.06640118087539
+          },
+          "doppler": {
+            "lumen": "right-ica",
+            "gateVoxel": [27.4131, 1.8713, 1548.3113],
+            "centerlineVoxel": [
+              [27.63695648570605, 2.0377852388198185, 1547.3510026819456],
+              [27.18924351429395, 1.7048147611801812, 1549.2715973180545]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 1.6,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "right",
+              "segment": "ica-dist",
+              "waveform": [
+                [0, 28],
+                [0.175, 79],
+                [0.27, 48.98],
+                [0.62, 30.02],
+                [1, 28]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-eca",
+          "title": "Right · ECA · PW Doppler",
+          "viewImage": "carotid-plaque-right-spectra.svg",
+          "observation": "The centered gate samples the right ECA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-eca", "right-jugular", "skin-display"],
+          "requiredParts": ["right-eca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [38.96053438539287, 26.20253299360502, 1486.9010030577967],
+            "width": [-0.25088823570565905, -0.5184137970531316, -0.8174975401855691],
+            "beam": [-0.2549361229520704, -0.7793099173007967, 0.57243656942127],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 40.44740252721432
+          },
+          "doppler": {
+            "lumen": "right-eca",
+            "gateVoxel": [31.9632, 4.8125, 1502.6129],
+            "centerlineVoxel": [
+              [31.873392475844277, 4.753195440730035, 1501.6187080779575],
+              [32.053007524155724, 4.871804559269965, 1503.6070919220426]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "right",
+              "segment": "eca",
+              "waveform": [
+                [0, 9],
+                [0.175, 94],
+                [0.27, 58.28],
+                [0.62, 35.72],
+                [1, 9]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "right-vertebral",
+          "title": "Right · Vertebral · PW Doppler",
+          "viewImage": "carotid-plaque-right-spectra.svg",
+          "observation": "The centered gate samples the right Vertebral. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["right-vertebral", "skin-display"],
+          "requiredParts": ["right-vertebral"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [64.68482260565737, 7.477986483146097, 1446.4169151392448],
+            "width": [-0.1233468623384848, -0.5170520899874617, -0.8470198863018795],
+            "beam": [-0.809622370955075, -0.44113397477905686, 0.3871852692764967],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 66.8511831809013
+          },
+          "doppler": {
+            "lumen": "right-vertebral",
+            "gateVoxel": [21.0857, -16.2776, 1467.2673],
+            "centerlineVoxel": [
+              [21.383689669215308, -16.50481325761945, 1466.3401666263137],
+              [20.78771033078469, -16.05038674238055, 1468.1944333736863]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 1.3,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "right",
+              "segment": "vertebral",
+              "waveform": [
+                [0, 13],
+                [0.175, 44],
+                [0.27, 27.28],
+                [0.62, 16.72],
+                [1, 13]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-transverse",
+          "title": "Left · transverse CCA to ICA and ECA",
+          "viewImage": "carotid-plaque-left-short.svg",
+          "observation": "Follow the CCA into the fork. The saved plane shows the two daughter lumens.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-cca", "left-ica", "left-eca", "left-jugular", "skin-display"],
+          "requiredParts": ["left-ica", "left-eca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-32.519045048898484, 33.95031030707566, 1496.1121826171875],
+            "width": [1.0, 0.0, 0.0],
+            "beam": [0.0, -1.0, -0.0],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 46.8
+          },
+          "poseTimeline": {
+            "fields": ["contact", "width", "beam", "fieldDepthMm"],
+            "rows": [
+              [[-20.062276827404474, 39.72282810661305, 1475.622641509434], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 54.3],
+              [[-19.99395586527921, 40.0442529621361, 1476.9150943396226], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 54.6],
+              [[-20.876766765506424, 39.41265057441906, 1478.2075471698113], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 54.0],
+              [[-21.722233208980562, 38.55609509306041, 1479.5], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 53.1],
+              [[-22.416181941960218, 37.929499365582735, 1482.0849056603774], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 52.5],
+              [[-22.963512537974896, 37.427582668362184, 1483.377358490566], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 52.05],
+              [[-22.48659971533874, 39.6712810933326, 1484.6698113207547], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 54.3],
+              [[-22.564162465341, 40.732113175344914, 1485.9622641509434], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 55.35],
+              [[-22.100929527582654, 43.366074011347294, 1487.254716981132], [0.9781476007338057, -0.20791169081775934, 0.0], [-0.20791169081775934, -0.9781476007338057, -0.0], 57.75],
+              [[-31.653719420292497, 30.764293976832118, 1488.5471698113208], [1.0, 0.0, 0.0], [0.0, -1.0, -0.0], 44.55],
+              [[-31.689781140136702, 31.522514773031286, 1489.8396226415093], [1.0, 0.0, 0.0], [0.0, -1.0, -0.0], 45.15],
+              [[-32.08146217130342, 32.16541244474495, 1492.4245283018868], [1.0, 0.0, 0.0], [0.0, -1.0, -0.0], 45.449999999999996],
+              [[-32.184265783357496, 32.54688032721638, 1493.7169811320755], [1.0, 0.0, 0.0], [0.0, -1.0, -0.0], 45.75],
+              [[-32.41027059551704, 33.09170502542237, 1495.0094339622642], [1.0, 0.0, 0.0], [0.0, -1.0, -0.0], 46.199999999999996],
+              [[-32.519045048898484, 33.95031030707566, 1496.1121826171875], [1.0, 0.0, 0.0], [0.0, -1.0, -0.0], 46.8],
+              [[-38.02574412043597, 26.005128025633663, 1497.5943396226414], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 39.15],
+              [[-38.19184048961929, 26.50356916630362, 1498.8867924528302], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 39.6],
+              [[-38.40527508677043, 26.92381368796622, 1500.1792452830189], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 39.75],
+              [[-38.60645360858, 27.598005832354758, 1501.4716981132076], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 40.35],
+              [[-38.855814852174376, 28.29966295417614, 1502.7641509433963], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 40.949999999999996],
+              [[-39.95308609812405, 33.081017802791585, 1504.0566037735848], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 45.6],
+              [[-42.722324458548634, 45.48537395599215, 1506.6415094339623], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 57.9],
+              [[-43.355941408070265, 48.388649868085366, 1507.933962264151], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 60.75],
+              [[-43.92515329176936, 50.66544610498463, 1509.2264150943397], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 63.0],
+              [[-44.31416890127726, 52.14554153964492, 1510.5188679245284], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 64.35],
+              [[-44.680571851032795, 53.676403227834626, 1511.811320754717], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 65.85],
+              [[-45.004190408579504, 54.73671345856832, 1513.1037735849056], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 66.75],
+              [[-45.25125568253911, 55.65196746904417, 1514.3962264150944], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 67.64999999999999],
+              [[-45.52512403143942, 56.26338776064001, 1515.688679245283], [0.9781476007338057, 0.20791169081775934, 0.0], [0.20791169081775934, -0.9781476007338057, -0.0], 68.25]
+            ]
+          }
+        },
+        {
+          "id": "left-cca-gray",
+          "title": "Left · CCA long-axis grayscale",
+          "viewImage": "carotid-plaque-left-gray.svg",
+          "observation": "Follow the common carotid lumen in long axis.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-cca", "left-jugular", "skin-display"],
+          "requiredParts": ["left-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-22.068314087128744, 38.4609108773201, 1453.659967948648],
+            "width": [0.35134841056804744, 0.09236720725525832, -0.9316773011162024],
+            "beam": [0.09302854475273518, -0.993641071924858, -0.06342799102295393],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 50.25
+          }
+        },
+        {
+          "id": "left-bifurcation-gray",
+          "title": "Left · bifurcation long-axis grayscale",
+          "viewImage": "carotid-plaque-left-gray.svg",
+          "observation": "Follow the common trunk to the two separately modeled daughter branches.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-cca", "left-ica", "left-eca", "left-jugular", "skin-display"],
+          "requiredParts": ["left-cca", "left-ica", "left-eca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-27.05371823815682, 74.03617959362909, 1498.36770098537],
+            "width": [0.18188022615843036, -0.023398069863879805, -0.9830422746043038],
+            "beam": [-0.0885145078068058, -0.9960479105853507, 0.007330874864302612],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 87.75
+          }
+        },
+        {
+          "id": "left-ica-gray",
+          "title": "Left · ICA long-axis grayscale",
+          "viewImage": "carotid-plaque-left-gray.svg",
+          "observation": "Follow the proximal ICA lumen in its own long-axis plane.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-ica", "skin-display"],
+          "requiredParts": ["left-ica"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-43.06818987725644, 21.050273435206506, 1497.5811358919907],
+            "width": [-0.026489419598449453, -0.16258324363167095, -0.986339190917375],
+            "beam": [0.33591490953764386, -0.930757651273365, 0.14440002820777353],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 38.1
+          }
+        },
+        {
+          "id": "left-color",
+          "title": "Left · long-axis color Doppler",
+          "viewImage": "carotid-plaque-left-color.svg",
+          "observation": "Inspect signed color in the visible bulb lumen at the saved acquisition.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-cca", "left-jugular", "skin-display"],
+          "requiredParts": ["left-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-28.834927900654783, 75.8734490962105, 1508.7470469666478],
+            "width": [0.20118525103443388, 0.3186814555459136, -0.9262648782380501],
+            "beam": [-0.020969728799740694, -0.9439814827346644, -0.3293314906414653],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 93.61010781246353
+          },
+          "doppler": {
+            "lumen": "left-cca",
+            "gateVoxel": [-30.5253, -0.221, 1482.1996],
+            "centerlineVoxel": [
+              [-30.34341977384157, -0.2443980698638798, 1481.2165577253957],
+              [-30.70718022615843, -0.1976019301361202, 1483.1826422746042]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": true,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "bulb",
+              "waveform": [
+                [0, 17],
+                [0.175, 76],
+                [0.27, 47.12],
+                [0.62, 28.88],
+                [1, 17]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-proximal-cca",
+          "title": "Left · Proximal CCA · PW Doppler",
+          "viewImage": "carotid-plaque-left-spectra.svg",
+          "observation": "The centered gate samples the left Proximal CCA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-cca", "skin-display"],
+          "requiredParts": ["left-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-10.48704258275665, 40.634410724132294, 1442.9140468012383],
+            "width": [0.2052664881995034, 0.49118730031340097, -0.8465227137136228],
+            "beam": [-0.1579384197914347, -0.8369795670426172, -0.5239471919067202],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 54.501981759088295
+          },
+          "doppler": {
+            "lumen": "left-cca",
+            "gateVoxel": [-17.0418, 5.8981, 1421.1692],
+            "centerlineVoxel": [
+              [-16.943003216569327, 5.904990896566393, 1420.1741162290903],
+              [-17.14059678343067, 5.891209103433607, 1422.1642837709098]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "cca-prox",
+              "waveform": [
+                [0, 19],
+                [0.175, 91],
+                [0.27, 56.42],
+                [0.62, 34.58],
+                [1, 19]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-distal-cca",
+          "title": "Left · Distal CCA · PW Doppler",
+          "viewImage": "carotid-plaque-left-spectra.svg",
+          "observation": "The centered gate samples the left Distal CCA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-cca", "left-jugular", "skin-display"],
+          "requiredParts": ["left-cca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-18.332161845517366, 41.1684309174166, 1443.4422433853358],
+            "width": [0.3507909215075817, -0.4168281880027526, -0.8385702064074322],
+            "beam": [-0.09510912225105747, -0.9067020141581568, 0.4109083990212116],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 57.32948233244532
+          },
+          "doppler": {
+            "lumen": "left-cca",
+            "gateVoxel": [-22.5483, 0.9748, 1461.6576],
+            "centerlineVoxel": [
+              [-22.196951589431954, 1.0671672072552583, 1460.7259226988838],
+              [-22.899648410568048, 0.8824327927447417, 1462.5892773011162]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "cca-dist",
+              "waveform": [
+                [0, 17],
+                [0.175, 76],
+                [0.27, 47.12],
+                [0.62, 28.88],
+                [1, 17]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-proximal-ica",
+          "title": "Left · Proximal ICA · PW Doppler",
+          "viewImage": "carotid-plaque-left-spectra.svg",
+          "observation": "The centered gate samples the left Proximal ICA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-ica", "skin-display"],
+          "requiredParts": ["left-ica"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-43.86313909484973, 21.45511445805475, 1489.8119523302078],
+            "width": [0.14501694446505925, -0.6061800448513839, -0.7819947819787497],
+            "beam": [0.3041555549687759, -0.7247681489536361, 0.6182236881938087],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 43.47335136062618
+          },
+          "doppler": {
+            "lumen": "left-ica",
+            "gateVoxel": [-34.5945, -0.631, 1508.6513],
+            "centerlineVoxel": [
+              [-34.620989419598445, -0.793583243631671, 1507.6649608090827],
+              [-34.56801058040155, -0.468416756368329, 1509.6376391909173]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "ica-prox",
+              "waveform": [
+                [0, 29],
+                [0.175, 92],
+                [0.27, 57.04],
+                [0.62, 34.96],
+                [1, 29]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-distal-ica",
+          "title": "Left · Distal ICA · PW Doppler",
+          "viewImage": "carotid-plaque-left-spectra.svg",
+          "observation": "The centered gate samples the left Distal ICA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-ica", "skin-display"],
+          "requiredParts": ["left-ica"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-56.1556576064346, 3.478492797036388, 1539.63542566668],
+            "width": [0.29344195193938916, 0.16137855912856944, -0.9422572798846333],
+            "beam": [0.9559693361015141, -0.053454777831811705, 0.28855712633823816],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 43.06640121287579
+          },
+          "doppler": {
+            "lumen": "left-ica",
+            "gateVoxel": [-27.4131, 1.8713, 1548.3113],
+            "centerlineVoxel": [
+              [-27.636956483135155, 2.037785320747376, 1547.35100269555],
+              [-27.189243516864845, 1.7048146792526238, 1549.27159730445]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 1.6,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "ica-dist",
+              "waveform": [
+                [0, 27],
+                [0.175, 86],
+                [0.27, 53.32],
+                [0.62, 32.68],
+                [1, 27]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-eca",
+          "title": "Left · ECA · PW Doppler",
+          "viewImage": "carotid-plaque-left-spectra.svg",
+          "observation": "The centered gate samples the left ECA. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-eca", "left-jugular", "skin-display"],
+          "requiredParts": ["left-eca"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-38.9605355688613, 26.202531349624735, 1486.9010082149048],
+            "width": [0.2508881016650867, -0.5184137308307295, -0.817497623317067],
+            "beam": [0.2549362025869294, -0.779309969033843, 0.5724364635267628],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 40.44739859563609
+          },
+          "doppler": {
+            "lumen": "left-eca",
+            "gateVoxel": [-31.9632, 4.8125, 1502.6129],
+            "centerlineVoxel": [
+              [-31.87339263174425, 4.753195523946841, 1501.6187080589107],
+              [-32.053007368255756, 4.871804476053159, 1503.6070919410895]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 2,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "eca",
+              "waveform": [
+                [0, 10],
+                [0.175, 103],
+                [0.27, 63.86],
+                [0.62, 39.14],
+                [1, 10]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        },
+        {
+          "id": "left-vertebral",
+          "title": "Left · Vertebral · PW Doppler",
+          "viewImage": "carotid-plaque-left-spectra.svg",
+          "observation": "The centered gate samples the left Vertebral. Read the modeled angle, PSV and EDV at the saved frame.",
+          "acquisition": "runtime-slicer",
+          "frames": 29,
+          "evidenceFrame": 14,
+          "stepMm": 0,
+          "parts": ["left-vertebral", "skin-display"],
+          "requiredParts": ["left-vertebral"],
+          "marks": [],
+          "exceptions": [],
+          "pose": {
+            "contact": [-64.68482260565737, 7.477986483146097, 1446.4169151392448],
+            "width": [0.1233468623384848, -0.5170520899874617, -0.8470198863018795],
+            "beam": [0.809622370955075, -0.44113397477905686, 0.3871852692764967],
+            "fieldWidthMm": 42.0,
+            "fieldDepthMm": 66.8511831809013
+          },
+          "doppler": {
+            "lumen": "left-vertebral",
+            "gateVoxel": [-21.0857, -16.2776, 1467.2673],
+            "centerlineVoxel": [
+              [-21.383689669215308, -16.50481325761945, 1466.3401666263137],
+              [-20.78771033078469, -16.05038674238055, 1468.1944333736863]
+            ],
+            "prfHz": 18000,
+            "frequencyMHz": 5,
+            "lengthMm": 1.3,
+            "colorOnly": false,
+            "colorHalfSizeMm": [10, 7],
+            "station": {
+              "side": "left",
+              "segment": "vertebral",
+              "waveform": [
+                [0, 14],
+                [0.175, 49],
+                [0.27, 30.38],
+                [0.62, 18.62],
+                [1, 14]
+              ],
+              "physiologicalDirection": "cranial"
+            }
+          }
+        }
+      ],
+      "dopplerRatios": {
+        "right": {
+          "cca": "right-distal-cca",
+          "ica": ["right-before", "right-jet", "right-beyond", "right-distal-ica"]
+        },
+        "left": {
+          "cca": "left-distal-cca",
+          "ica": ["left-proximal-ica", "left-distal-ica"]
+        }
+      },
+      "reportSummary": {
+        "requires": ["right-transverse", "right-distal-lumen", "right-ica-gray"],
+        "unavailable": "The modeled stenosis estimate is unavailable while a required right ICA section is missing."
+      }
+    }
+  },
+  "media": {},
+  "modules": {},
+  "approvedExceptions": {},
+  "evidence": {
+    "accuracy": {
+      "path": "carotid-plaque/accuracy.json",
+      "sha256": "961c3db15c6865e11530d64a84ade94b177c73de16b6d54a9b9c5b14bd4b8ce7",
+      "bytes": 34714
+    }
+  },
+  "proposedExceptions": [
+    {
+      "category": "signal-measurement",
+      "chapters": ["right-color", "right-proximal-cca", "right-distal-cca", "right-before", "right-jet", "right-beyond", "right-distal-ica", "right-eca", "right-vertebral", "left-color", "left-proximal-cca", "left-distal-cca", "left-proximal-ica", "left-distal-ica", "left-eca", "left-vertebral"],
+      "decision": "proposed",
+      "evidence": "accuracy",
+      "scope": "Signed color and authored PW envelopes in the active visible arterial lumen. Color-only chapters withhold spectral measurements."
+    },
+    {
+      "category": "procedural-motion",
+      "chapters": ["right-color", "right-proximal-cca", "right-distal-cca", "right-before", "right-jet", "right-beyond", "right-distal-ica", "right-eca", "right-vertebral", "left-color", "left-proximal-cca", "left-distal-cca", "left-proximal-ica", "left-distal-ica", "left-eca", "left-vertebral"],
+      "decision": "proposed",
+      "evidence": "accuracy",
+      "scope": "Illustrative directional flow and waveform phase bound to the saved registered section."
+    }
+  ],
+  "verification": {
+    "accuracy": "accuracy",
+    "missingMesh": [
+      {
+        "affected": "right-jet",
+        "healthy": "right-distal-lumen",
+        "part": "posterior-plaque"
+      }
+    ]
+  }
+}

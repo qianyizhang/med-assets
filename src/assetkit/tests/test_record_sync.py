@@ -152,6 +152,46 @@ def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> No
         check_port(tmp, packed_pin)
 
 
+def test_native_millimetre_mesh_has_explicit_frame_and_whole_part(package) -> None:
+    repo, record, _ = package
+    path = f"{OWNER}/lumen.mesh"
+    raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
+    (repo / path).write_bytes(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    identity = dict(path=path, sha256=digest, bytes=len(raw))
+    frame = {
+        "convention": "packed-mesh-mm",
+        "units": "mm",
+        "axes": ["left-handed", "+X patient left", "+Y apex to base", "+Z posterior"],
+        "evidence": FRAME["evidence"],
+    }
+    revision = record["revisions"][0]
+    revision["frame"] = frame
+    export = dict(id="teaching", format="mesh", partIds=["capsule"], triangles=1, **identity)
+    revision["exports"] = [export]
+    record["exports"] = [identity]
+    manifest = repo / RECORD
+    manifest.write_text(json.dumps(record))
+    pin = PortExpectation(
+        ref=REF, record=RECORD, path=path, sha256=digest, bytes=len(raw), triangles=1
+    )
+    checked = check_port(repo, pin)
+    assert checked.mesh is not None and checked.mesh.triangles == 1
+    assert checked.export.parts[0].selectors == ()
+    assert checked.export.frame is not None and checked.export.frame.axes == tuple(frame["axes"])
+
+    revision["frame"] = frame | {"units": "m"}
+    manifest.write_text(json.dumps(record))
+    with pytest.raises(AssetKitError, match="Invalid coordinate frame"):
+        check_port(repo, pin)
+
+    revision["frame"] = frame
+    export["partIds"] = []
+    manifest.write_text(json.dumps(record))
+    with pytest.raises(AssetKitError, match="exactly one whole part"):
+        check_port(repo, pin)
+
+
 def test_sync_applies_reviewed_token_once_even_with_concurrent_writers(package) -> None:
     tmp, _, raw = package
     manifest = tmp / RECORD

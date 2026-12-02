@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 1,
+  "status": "agent-reviewed-candidate",
+  "reviewer": "Codex Wave 5C-2 cervical context lane",
+  "reviewedOn": "2026-12-02",
+  "asset": "anatomy:z-anatomy:duplex-neck",
+  "revision": "r01",
+  "rubric": {
+    "path": "docs/guides/asset-quality.md",
+    "sha256": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+    "bytes": 13065
+  },
+  "ownerRecord": {
+    "path": "models/duplex_neck_z_anatomy/asset.record.json",
+    "sha256": "ae137a1d921a78ebd6577510e52184b6d609c08bfa2a4c808f038237b225a349",
+    "bytes": 19657
+  },
+  "source": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
+  "evidenceRoot": ".artifacts/wave-5c-bundles/batch-2/neck",
+  "evidence": [
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/bindings.json",
+      "sha256": "8e6578b404e043efa164badd8c2acade496b65fdfafe9b2b7ccdf0655af26bda",
+      "bytes": 7786
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/scene-map.json",
+      "sha256": "9264cfceb649de813241afddc5b17ba8316c5a99bde4fd913b824e209b14467f",
+      "bytes": 15890
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/ports.json",
+      "sha256": "64ef33e48ffd0a82ab9dc0d1d4bead4b0a55562c6594856bb7ebf0386e7584f7",
+      "bytes": 71790
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/topology.json",
+      "sha256": "42af07e61cada7d67adc92583f6735394fddcef6891181638e21da1d3123f1ed",
+      "bytes": 23390
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/skin-rays.json",
+      "sha256": "a2d4dd6b5119b49bd51f8eac459a318e84da2bccfa6132abe496c011ede998e3",
+      "bytes": 119524
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/negative-replay.json",
+      "sha256": "38bb84f391344d9e5376d5d8a2df7adaf5388a38644b95e902618254a595461a",
+      "bytes": 132
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/saved-section-intersections.json",
+      "sha256": "ea884dd1e6f44a4eb50ae21ce1c27978b2222384de87ec67c9f02588b9b58b1c",
+      "bytes": 37851
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/subclavian-context-probes.json",
+      "sha256": "40ac79a865472669d9dad48e87fba1e91d359e0c9f5de65150d83b1eb97b391e",
+      "bytes": 399
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/saved-section-witnesses.json",
+      "sha256": "3dfb5f35ef6ac9028ccc3429d7719ef4a6a6ab90d25a3c7b549f30d88ffa16cd",
+      "bytes": 988
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/c0-visibility-preflight.webp",
+      "sha256": "f3146186ad4b34d8a3d660dff17e3df7df643507379823fc706ad495b335e2af",
+      "bytes": 58906
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/saved-left-cca-visibility.webp",
+      "sha256": "7933d3b5c71b05bb4fe251ff0b257a706b0bc0731791dac2d77c2736c4de7865",
+      "bytes": 60424
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/form-vessels-and-muscle.webp",
+      "sha256": "9bf6defea220c7464b1e99395b443638e025f50c5ba9be0d87ff26f147a0c03b",
+      "bytes": 42366
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/form-bone.webp",
+      "sha256": "6cb2be557e546ec96208f06cce9584c4663cb035e6f8ab20b4a73d2a5e9e3e99",
+      "bytes": 55818
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/form-airway-and-skin.webp",
+      "sha256": "a8971f844a73a85607302eef8b3156c6961fef3447546e10b9810d412b607ae7",
+      "bytes": 34374
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/saved-section-diagnostics.webp",
+      "sha256": "ff443eaa5a3c409f2c01a8f799131912c8b91cdae3eb96896f74f9b665bfa3de",
+      "bytes": 121538
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/economy.json",
+      "sha256": "2d4055cfe5dc1dc2f079d603b294bd9fdd2af5d9185fcdb198984fe85e6b16bb",
+      "bytes": 1481
+    },
+    {
+      "path": ".artifacts/wave-5c-bundles/batch-2/neck/economy-comparison.webp",
+      "sha256": "b67911f17901e119e638de689aeec7dbfd0040c4a49a7ba10c0e14262d9c8e4d",
+      "bytes": 68636
+    }
+  ],
+  "exports": [
+    {
+      "exportId": "c3",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/c3.mesh",
+        "sha256": "cce257138d6790459d183621c532178661d5e1c61ef40e79b3f394a3bd28eefb",
+        "bytes": 43880
+      },
+      "task": "Locate the c3 vertebra by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 22 saved fields, including left-tracked-078 with 285 section pixels.",
+        "economy": "One independently addressable packed part uses 2,440 triangles and 43,880 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "c4",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/c4.mesh",
+        "sha256": "089ca1529d12be6a35da6fd212f8dabb3ef665c2fcb290524a5cc2abd8f1309c",
+        "bytes": 34952
+      },
+      "task": "Locate the c4 vertebra by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 27 saved fields, including left-tracked-064 with 2,178 section pixels.",
+        "economy": "One independently addressable packed part uses 1,940 triangles and 34,952 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "c5",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/c5.mesh",
+        "sha256": "6329a3835c8cac845222f552ec9dccc4b8f3bb00ae8a7904d7c3208c7b2aca2b",
+        "bytes": 42008
+      },
+      "task": "Locate the c5 vertebra by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 36 saved fields, including left-tracked-054 with 3,221 section pixels.",
+        "economy": "One independently addressable packed part uses 2,336 triangles and 42,008 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "c6",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/c6.mesh",
+        "sha256": "157bcbc676ada121d7d93f98bdd18615834cf582ae5f2cfa8a5f401ed401c33e",
+        "bytes": 41432
+      },
+      "task": "Locate the c6 vertebra by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 39 saved fields, including right-vertebral/transverse with 14,081 section pixels.",
+        "economy": "One independently addressable packed part uses 2,304 triangles and 41,432 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "c7",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/c7.mesh",
+        "sha256": "32ed9d1f0e4057288b23e87789c2f92c29d866a706bc1e0fb06d4ada1b4c49b5",
+        "bytes": 38912
+      },
+      "task": "Locate the c7 vertebra by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 13 saved fields, including left-tracked-030 with 2,454 section pixels.",
+        "economy": "One independently addressable packed part uses 2,164 triangles and 38,912 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "left-clavicle",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-clavicle.mesh",
+        "sha256": "f944713bd29a8b25782265c689373ef91ef7cd337a3665e0b35db95e37837a25",
+        "bytes": 28076
+      },
+      "task": "Locate the left clavicle by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 5 saved fields, including left-tracked-000 with 10,540 section pixels. Its section evidence is limited to tracked frames.",
+        "economy": "One independently addressable packed part uses 1,550 triangles and 28,076 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "left-first-rib",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-first-rib.mesh",
+        "sha256": "992beed85eb96077c5bdef8183dc20723e0676dd22cdf72e4468c7c73fff1d10",
+        "bytes": 57812
+      },
+      "task": "Locate the left first rib by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 3 saved fields, including left-subclavian/transverse with 3,078 section pixels.",
+        "economy": "One independently addressable packed part uses 3,210 triangles and 57,812 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "left-jugular",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-jugular.mesh",
+        "sha256": "69cabe00273fd7243b7dce2941019990371b550567312f6322e0bfe7bb2eef0e",
+        "bytes": 62360
+      },
+      "task": "Locate the left internal jugular vein by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles. The source contributes 24 open indexed edges and 0 multi-face edges.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 138 saved fields, including left-bulb/longitudinal with 3,455 section pixels.",
+        "economy": "One independently addressable packed part uses 3,456 triangles and 62,360 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "left-omohyoid",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-omohyoid.mesh",
+        "sha256": "0c212962fa0877b61a7eb6dbb793fcd6a98f7222d1899742f11c6c7d4599a7f4",
+        "bytes": 48740
+      },
+      "task": "Locate the left omohyoid by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 51 saved fields, including left-cca-dist/longitudinal with 1,672 section pixels.",
+        "economy": "One independently addressable packed part uses 2,706 triangles and 48,740 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "left-scalene",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-scalene.mesh",
+        "sha256": "e866e583737a5b08fc57b76d4df298bcd8b4acc9dcb6214a4be04607f20cb272",
+        "bytes": 25040
+      },
+      "task": "Locate the left anterior scalene by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles. The source contributes 12 open indexed edges and 0 multi-face edges.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 58 saved fields, including left-tracked-032 with 2,853 section pixels.",
+        "economy": "One independently addressable packed part uses 1,386 triangles and 25,040 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "left-scm",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-scm.mesh",
+        "sha256": "fe4956cc50e2d85693a3fd1219a49cb05716d20e8728626d007f25ecb2634838",
+        "bytes": 89096
+      },
+      "task": "Locate the left sternocleidomastoid by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 142 saved fields, including left-bulb/longitudinal with 34,259 section pixels.",
+        "economy": "One independently addressable packed part uses 4,952 triangles and 89,096 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "left-sternohyoid",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-sternohyoid.mesh",
+        "sha256": "5a95619925815bbb6f3eaca60961a8a7bf92fdaf26b35f77e44dc04ba2e053f0",
+        "bytes": 25100
+      },
+      "task": "Locate the left sternohyoid by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 75 saved fields, including left-cca-prox/longitudinal with 4,546 section pixels.",
+        "economy": "One independently addressable packed part uses 1,394 triangles and 25,100 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "left-temporal-bone",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/left-temporal-bone.mesh",
+        "sha256": "4616933b43ffb9e0f512dec962cd64589c316fb1f8611e8a21a955c42c5555d3",
+        "bytes": 253748
+      },
+      "task": "Locate the left temporal bone by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 7 saved fields, including left-tracked-111 with 67 section pixels. Its section evidence is limited to tracked frames.",
+        "economy": "One independently addressable packed part uses 14,094 triangles and 253,748 bytes. An 8,000-triangle trial changed 1 pixels at left-tracked-111; the exact sampled context is retained."
+      },
+      "formWitness": "form-bone.webp",
+      "additionalWitness": "economy-comparison.webp"
+    },
+    {
+      "exportId": "mandible",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/mandible.mesh",
+        "sha256": "ca5165147a7c130768133d1928731d857f94ba22a39886882059ada04baa028a",
+        "bytes": 338720
+      },
+      "task": "Locate the mandible by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles. The source contributes 6 open indexed edges and 64 multi-face edges.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 107 saved fields, including left-tracked-081 with 11,289 section pixels.",
+        "economy": "One independently addressable packed part uses 18,838 triangles and 338,720 bytes. An 8,000-triangle trial changed 15 pixels at left-tracked-081; the exact sampled context is retained."
+      },
+      "formWitness": "form-bone.webp",
+      "additionalWitness": "economy-comparison.webp"
+    },
+    {
+      "exportId": "right-clavicle",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-clavicle.mesh",
+        "sha256": "d00fee509842010866a7f5af55f78086cc033d2ff79dbed5a829216c51e548c1",
+        "bytes": 28076
+      },
+      "task": "Locate the right clavicle by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 1 saved fields, including right-cca-prox/longitudinal with 2,870 section pixels.",
+        "economy": "One independently addressable packed part uses 1,550 triangles and 28,076 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "right-first-rib",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-first-rib.mesh",
+        "sha256": "c20c896c0d4166d7b4f36367301c5521ba99fe6bd552f8387a6f2120659c041b",
+        "bytes": 57812
+      },
+      "task": "Locate the right first rib by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 1 saved fields, including right-vertebral/longitudinal with 1,875 section pixels.",
+        "economy": "One independently addressable packed part uses 3,210 triangles and 57,812 bytes."
+      },
+      "formWitness": "form-bone.webp"
+    },
+    {
+      "exportId": "right-jugular",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-jugular.mesh",
+        "sha256": "ce7eb40fd715f99be7d5250beafec8eaa33f4acc445e571c52127633c563c291",
+        "bytes": 62360
+      },
+      "task": "Locate the right internal jugular vein by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles. The source contributes 24 open indexed edges and 0 multi-face edges.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 132 saved fields, including right-bulb/longitudinal with 11,063 section pixels.",
+        "economy": "One independently addressable packed part uses 3,456 triangles and 62,360 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "right-omohyoid",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-omohyoid.mesh",
+        "sha256": "6c69220d204f5eabfe49f35b68d19b3d89944454da50e7c8dff508ac8b49303f",
+        "bytes": 48740
+      },
+      "task": "Locate the right omohyoid by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 51 saved fields, including right-cca-dist/longitudinal with 1,576 section pixels.",
+        "economy": "One independently addressable packed part uses 2,706 triangles and 48,740 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "right-scalene",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-scalene.mesh",
+        "sha256": "a320cd87dc7c24df1b6f2e823528543b8c1504882bc59af8ed2671d1818738a6",
+        "bytes": 25040
+      },
+      "task": "Locate the right anterior scalene by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles. The source contributes 12 open indexed edges and 0 multi-face edges.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 56 saved fields, including right-tracked-025 with 2,860 section pixels.",
+        "economy": "One independently addressable packed part uses 1,386 triangles and 25,040 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "right-scm",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-scm.mesh",
+        "sha256": "d82d3a90df9b53d004aaffd5655bd30a3dffdd1a6949df9c058168a3db2cd5b6",
+        "bytes": 89096
+      },
+      "task": "Locate the right sternocleidomastoid by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 136 saved fields, including right-bulb/longitudinal with 31,182 section pixels.",
+        "economy": "One independently addressable packed part uses 4,952 triangles and 89,096 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "right-sternohyoid",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-sternohyoid.mesh",
+        "sha256": "9b86cd1720564dcb9fb2e0dba5c225a9dd979c9c6b9dd7ff47515a4ee417f475",
+        "bytes": 25100
+      },
+      "task": "Locate the right sternohyoid by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 69 saved fields, including right-cca-prox/longitudinal with 4,346 section pixels.",
+        "economy": "One independently addressable packed part uses 1,394 triangles and 25,100 bytes."
+      },
+      "formWitness": "form-vessels-and-muscle.webp"
+    },
+    {
+      "exportId": "right-temporal-bone",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/right-temporal-bone.mesh",
+        "sha256": "0b48caaa5feff94cbd37bde6113de9848a326c554bb25bc412df27bf85730e7a",
+        "bytes": 253748
+      },
+      "task": "Locate the right temporal bone by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 7 saved fields, including right-tracked-104 with 67 section pixels. Its section evidence is limited to tracked frames.",
+        "economy": "One independently addressable packed part uses 14,094 triangles and 253,748 bytes. An 8,000-triangle trial changed 1 pixels at right-tracked-104; the exact sampled context is retained."
+      },
+      "formWitness": "form-bone.webp",
+      "additionalWitness": "economy-comparison.webp"
+    },
+    {
+      "exportId": "skin-contact",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/skin-contact.mesh",
+        "sha256": "7cc7d2a5788a24212e97defe119f88f5c2788f481c698a93715a8cf9d6f3c2f8",
+        "bytes": 390932
+      },
+      "task": "Seat the probe on the frozen duplex contact surface for all saved scan centers and Doppler gates.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Matches the byte-exact native packed source. Independent first hits agree with the display exterior across all 297 rays.",
+        "form": "The anterior and oblique patch envelopes cover the contact window. Sealed regional patches have no open indexed edges and retain 820 multi-face seam edges.",
+        "readability": "The saved left proximal CCA contact lands on the neck exterior in both registered views. The opaque shell and exposed diagnostics preserve the same anatomy frame.",
+        "economy": "The 22,272 triangles preserve the sealed acquisition surface. The separately loaded visual exterior uses 8,649 triangles."
+      },
+      "formWitness": "form-airway-and-skin.webp",
+      "additionalWitness": "skin-rays.json"
+    },
+    {
+      "exportId": "skin-display",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/skin-display.mesh",
+        "sha256": "9e49f67e9cfc534053181f71a65bc1b816c9158fdd568b3f4f5818ef477267f3",
+        "bytes": 159896
+      },
+      "task": "Orient the saved probe using the surface of the neck and shoulders.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The pinned outer-face recipe retains exterior vertex positions, reindexes the selected faces, and corrects mirrored patch winding. Its first hits match the sealed surface on all 297 saved rays.",
+        "form": "The anterior and oblique views show the facial, shoulder and neck envelope. The port is deliberately open at regional margins and retains one multi-face edge.",
+        "readability": "The saved CCA view and neutral anterior/oblique diagnostic show the registered exterior and keep the contact visible.",
+        "economy": "The visual-only port uses 61% fewer triangles than the sealed body while preserving every tested first hit."
+      },
+      "formWitness": "form-airway-and-skin.webp",
+      "additionalWitness": "saved-left-cca-visibility.webp"
+    },
+    {
+      "exportId": "thyroid",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/thyroid.mesh",
+        "sha256": "b8b16c60702371fe4679223229a5e76c5d9ef0056b77e22d57dfb12337851b11",
+        "bytes": 46832
+      },
+      "task": "Locate the thyroid gland by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 53 saved fields, including left-tracked-041 with 6,083 section pixels.",
+        "economy": "One independently addressable packed part uses 2,600 triangles and 46,832 bytes."
+      },
+      "formWitness": "form-airway-and-skin.webp"
+    },
+    {
+      "exportId": "thyroid-cartilage",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/thyroid-cartilage.mesh",
+        "sha256": "7e40aea64fe2b28d85499eaf31b780571e0d8b04c165d58f51b15d3dd5ae9eba",
+        "bytes": 80828
+      },
+      "task": "Locate the thyroid cartilage by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 67 saved fields, including left-tracked-058 with 3,711 section pixels.",
+        "economy": "One independently addressable packed part uses 4,488 triangles and 80,828 bytes."
+      },
+      "formWitness": "form-airway-and-skin.webp"
+    },
+    {
+      "exportId": "trachea",
+      "export": {
+        "path": "models/duplex_neck_z_anatomy/exports/r01/trachea.mesh",
+        "sha256": "423c33eacfcbec0e4a15e02c6c4893052e3f8d5ffb3dfa11ec9f000f36a1fea0",
+        "bytes": 85880
+      },
+      "task": "Locate the trachea by isolating its native surface and matching an intersecting saved Duplex section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Pinned atlas extraction, packed source replay, staged route and native AssetKit export are byte-identical in the native RAS frame.",
+        "form": "The native outline remains distinct in anterior and oblique grayscale views. The port has 0 degenerate triangles. The source contributes 42 open indexed edges and 0 multi-face edges.",
+        "readability": "The target is identifiable in the isolated view pair. The exact surface intersects 72 saved fields, including left-tracked-024 with 8,684 section pixels.",
+        "economy": "One independently addressable packed part uses 4,756 triangles and 85,880 bytes."
+      },
+      "formWitness": "form-airway-and-skin.webp"
+    }
+  ],
+  "heldTasks": [
+    {
+      "scope": "Identify right clavicle, first rib or anterior scalene in the saved right subclavian ultrasound views",
+      "status": "held",
+      "reason": "Both saved transverse and longitudinal sections have zero pixels from each target.",
+      "reopen": "Qualify a separately pinned scan pose that samples the intended landmark, preserves the artery and gate, and repeats contact and browser checks."
+    },
+    {
+      "scope": "Identify the left clavicle in the saved left subclavian ultrasound views",
+      "status": "held",
+      "reason": "Neither saved orthogonal view intersects the clavicle. Both intersect the left first rib and anterior scalene. The clavicle occurs in the left tracking stack.",
+      "reopen": "Specify and verify a separately pinned scan extending to the clavicle without losing the current vascular action."
+    },
+    {
+      "scope": "Use temporal bones as visible landmarks in the named duplex stations",
+      "status": "held",
+      "reason": "Both temporal bones have positive tracked-frame sections and zero positive named station views.",
+      "reopen": "Pin a positive tracked view for that learning action or qualify a separate named acquisition."
+    }
+  ]
+}

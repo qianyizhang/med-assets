@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:cardiac-echo-chambers",
+  "title": "Registered echo chamber walls, lumens and major vessels",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/cardiac_echo_chambers",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-0",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cardiac/heart-geometry.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-geometry.js",
+      "sha256": "fa2c0be77e3d6eff9b651de1dd5875cad6f806a7df0f4442137d11fdec03c89e",
+      "bytes": 13571
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-1",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cardiac/heart-vessels.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-vessels.js",
+      "sha256": "d7a4b22c64feec8c04077e511d8b4885721e3eb2c8f8a12aaa5277fd8961f450",
+      "bytes": 6083
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-2",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cardiac/heart-poses.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-poses.js",
+      "sha256": "f9145662ea2111d66ced865e526a40d1b70bf9d4f83e608166946e1aaad64ebd",
+      "bytes": 5380
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-3",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cardiac/heart-slice.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cardiac/heart-slice.js",
+      "sha256": "60288db3458e852c39d0b10c88a38a4e51ce3f1af0c8489538faeeaa89aabe19",
+      "bytes": 4323
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-4",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cardiac/measure/calculations.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cardiac/measure/calculations.js",
+      "sha256": "6d97650734a283399beebf5d2ae5f37470c71a6d73779b214071775ff20ef61f",
+      "bytes": 6660
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-5",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cardiac/measure/sections.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cardiac/measure/sections.js",
+      "sha256": "f8274438fff6058874b5cb63bdde305e7cd1326302226d8db4230b7b50075a5b",
+      "bytes": 19510
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-6",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "cases/echo/playable.js",
+      "sourceType": "frozen authored source",
+      "path": "experiments/ultrasound-sweep/cases/echo/playable.js",
+      "sha256": "c6d09ef1e7c2b26bd2b4ab3aa486b31b78574510ff357617e4b115e810408bee",
+      "bytes": 16230
+    },
+    {
+      "sourceId": "source:authored:cardiac-echo-chambers-7",
+      "subject": "project-authored echo heart model",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "title": "Portable mesh motion interface",
+      "sourceType": "registered authored export adapter",
+      "path": "models/cardiac_echo_chambers/motion.mjs",
+      "sha256": "3408e5b680291c04a3d6765e440a8f38ee78ce5247131b4bc7d8cb10bfa122e5",
+      "bytes": 8134
+    }
+  ],
+  "parts": [
+    {
+      "partId": "lv-wall",
+      "label": "lv wall",
+      "registration": "native"
+    },
+    {
+      "partId": "lv-lumen",
+      "label": "lv lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "la-wall",
+      "label": "la wall",
+      "registration": "native"
+    },
+    {
+      "partId": "la-lumen",
+      "label": "la lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "rv-wall",
+      "label": "rv wall",
+      "registration": "native"
+    },
+    {
+      "partId": "rv-lumen",
+      "label": "rv lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "ra-wall",
+      "label": "ra wall",
+      "registration": "native"
+    },
+    {
+      "partId": "ra-lumen",
+      "label": "ra lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "lvot-wall",
+      "label": "lvot wall",
+      "registration": "native"
+    },
+    {
+      "partId": "lvot-lumen",
+      "label": "lvot lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "rvot-wall",
+      "label": "rvot wall",
+      "registration": "native"
+    },
+    {
+      "partId": "rvot-lumen",
+      "label": "rvot lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "aorta-wall",
+      "label": "aorta wall",
+      "registration": "native"
+    },
+    {
+      "partId": "aorta-lumen",
+      "label": "aorta lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-arch-wall",
+      "label": "aortic arch wall",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-arch-lumen",
+      "label": "aortic arch lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "descending-aorta-wall",
+      "label": "descending aorta wall",
+      "registration": "native"
+    },
+    {
+      "partId": "descending-aorta-lumen",
+      "label": "descending aorta lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-artery-wall",
+      "label": "pulmonary artery wall",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-artery-lumen",
+      "label": "pulmonary artery lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "right-pulmonary-artery-wall",
+      "label": "right pulmonary artery wall",
+      "registration": "native"
+    },
+    {
+      "partId": "right-pulmonary-artery-lumen",
+      "label": "right pulmonary artery lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "ivc-wall",
+      "label": "ivc wall",
+      "registration": "native"
+    },
+    {
+      "partId": "ivc-lumen",
+      "label": "ivc lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "svc-wall",
+      "label": "svc wall",
+      "registration": "native"
+    },
+    {
+      "partId": "svc-lumen",
+      "label": "svc lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "brachiocephalic-wall",
+      "label": "brachiocephalic wall",
+      "registration": "native"
+    },
+    {
+      "partId": "brachiocephalic-lumen",
+      "label": "brachiocephalic lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "left-common-carotid-wall",
+      "label": "left common carotid wall",
+      "registration": "native"
+    },
+    {
+      "partId": "left-common-carotid-lumen",
+      "label": "left common carotid lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "left-subclavian-wall",
+      "label": "left subclavian wall",
+      "registration": "native"
+    },
+    {
+      "partId": "left-subclavian-lumen",
+      "label": "left subclavian lumen",
+      "registration": "native"
+    },
+    {
+      "partId": "left-anterior-papillary",
+      "label": "left anterior papillary",
+      "registration": "native"
+    },
+    {
+      "partId": "left-posterior-papillary",
+      "label": "left posterior papillary",
+      "registration": "native"
+    },
+    {
+      "partId": "right-papillary",
+      "label": "right papillary",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.mjs",
+      "recipeEvidence": {
+        "path": "models/cardiac_echo_chambers/rebuild.mjs",
+        "sha256": "86c6f489ef0bc978ed6aab1f12888c594aa5892e1bf1d575bdab01560ce88305",
+        "bytes": 5287
+      },
+      "sourceIds": [
+        "source:authored:cardiac-echo-chambers-0",
+        "source:authored:cardiac-echo-chambers-1",
+        "source:authored:cardiac-echo-chambers-2",
+        "source:authored:cardiac-echo-chambers-3",
+        "source:authored:cardiac-echo-chambers-4",
+        "source:authored:cardiac-echo-chambers-5",
+        "source:authored:cardiac-echo-chambers-6",
+        "source:authored:cardiac-echo-chambers-7"
+      ],
+      "partIds": [
+        "lv-wall",
+        "lv-lumen",
+        "la-wall",
+        "la-lumen",
+        "rv-wall",
+        "rv-lumen",
+        "ra-wall",
+        "ra-lumen",
+        "lvot-wall",
+        "lvot-lumen",
+        "rvot-wall",
+        "rvot-lumen",
+        "aorta-wall",
+        "aorta-lumen",
+        "aortic-arch-wall",
+        "aortic-arch-lumen",
+        "descending-aorta-wall",
+        "descending-aorta-lumen",
+        "pulmonary-artery-wall",
+        "pulmonary-artery-lumen",
+        "right-pulmonary-artery-wall",
+        "right-pulmonary-artery-lumen",
+        "ivc-wall",
+        "ivc-lumen",
+        "svc-wall",
+        "svc-lumen",
+        "brachiocephalic-wall",
+        "brachiocephalic-lumen",
+        "left-common-carotid-wall",
+        "left-common-carotid-lumen",
+        "left-subclavian-wall",
+        "left-subclavian-lumen",
+        "left-anterior-papillary",
+        "left-posterior-papillary",
+        "right-papillary"
+      ],
+      "frame": {
+        "convention": "packed-mesh-mm",
+        "units": "mm",
+        "axes": [
+          "left-handed",
+          "+X patient left",
+          "+Y apex to base",
+          "+Z posterior"
+        ],
+        "evidence": "models/cardiac_echo_chambers/README.md"
+      },
+      "exports": [
+        {
+          "id": "lv-wall",
+          "format": "mesh",
+          "partIds": [
+            "lv-wall"
+          ],
+          "triangles": 2462,
+          "path": "models/cardiac_echo_chambers/exports/r01/lv-wall.mesh",
+          "sha256": "d1cef39ad0d7e65dfa4ad61da0a189d09499bc17dd8099dc8ce1feb57f6bce2b",
+          "bytes": 44348
+        },
+        {
+          "id": "lv-lumen",
+          "format": "mesh",
+          "partIds": [
+            "lv-lumen"
+          ],
+          "triangles": 2198,
+          "path": "models/cardiac_echo_chambers/exports/r01/lv-lumen.mesh",
+          "sha256": "817f404cd017b1b3e03ab8db8432a9879eeccb5442e7ac9c1366fa80c202f92e",
+          "bytes": 39596
+        },
+        {
+          "id": "la-wall",
+          "format": "mesh",
+          "partIds": [
+            "la-wall"
+          ],
+          "triangles": 1670,
+          "path": "models/cardiac_echo_chambers/exports/r01/la-wall.mesh",
+          "sha256": "f50d89d4a8e34983575ac0744675e91cb08ef124e6f0cb635a9a7fe4ac6840ef",
+          "bytes": 30092
+        },
+        {
+          "id": "la-lumen",
+          "format": "mesh",
+          "partIds": [
+            "la-lumen"
+          ],
+          "triangles": 1670,
+          "path": "models/cardiac_echo_chambers/exports/r01/la-lumen.mesh",
+          "sha256": "fa069ef8d2067eb3fb8e7efed3a1291247741ed1e7a4157bb2addb45c2553cae",
+          "bytes": 30092
+        },
+        {
+          "id": "rv-wall",
+          "format": "mesh",
+          "partIds": [
+            "rv-wall"
+          ],
+          "triangles": 2198,
+          "path": "models/cardiac_echo_chambers/exports/r01/rv-wall.mesh",
+          "sha256": "0bcb2f9fabf10dd5b32bb10f4e1f80983a3c69e55b7021c26292f12e74d874bd",
+          "bytes": 39596
+        },
+        {
+          "id": "rv-lumen",
+          "format": "mesh",
+          "partIds": [
+            "rv-lumen"
+          ],
+          "triangles": 1934,
+          "path": "models/cardiac_echo_chambers/exports/r01/rv-lumen.mesh",
+          "sha256": "117f3eb1c1a50b20c458be37374b330ec819c0d0fb5b46ac99be3b318bd304e2",
+          "bytes": 34844
+        },
+        {
+          "id": "ra-wall",
+          "format": "mesh",
+          "partIds": [
+            "ra-wall"
+          ],
+          "triangles": 1934,
+          "path": "models/cardiac_echo_chambers/exports/r01/ra-wall.mesh",
+          "sha256": "3a316c10baf6de49aa0896d4d93fdb12863b73b2ac78ebda22cdd16720d83980",
+          "bytes": 34844
+        },
+        {
+          "id": "ra-lumen",
+          "format": "mesh",
+          "partIds": [
+            "ra-lumen"
+          ],
+          "triangles": 1670,
+          "path": "models/cardiac_echo_chambers/exports/r01/ra-lumen.mesh",
+          "sha256": "d8a3fdaa124660b354ca757b5fba45aeca5c63746d2613892f22e2970e32a034",
+          "bytes": 30092
+        },
+        {
+          "id": "lvot-wall",
+          "format": "mesh",
+          "partIds": [
+            "lvot-wall"
+          ],
+          "triangles": 2460,
+          "path": "models/cardiac_echo_chambers/exports/r01/lvot-wall.mesh",
+          "sha256": "e6a3cb43048cc908267bb3f52dd00b19d0f04815d170a85c1b4a4c85dfc3c0cb",
+          "bytes": 44312
+        },
+        {
+          "id": "lvot-lumen",
+          "format": "mesh",
+          "partIds": [
+            "lvot-lumen"
+          ],
+          "triangles": 2460,
+          "path": "models/cardiac_echo_chambers/exports/r01/lvot-lumen.mesh",
+          "sha256": "94146e6798a01f242962ea8ba4c121da65254b012b25ace692fa1f5bbb1992f3",
+          "bytes": 44312
+        },
+        {
+          "id": "rvot-wall",
+          "format": "mesh",
+          "partIds": [
+            "rvot-wall"
+          ],
+          "triangles": 2908,
+          "path": "models/cardiac_echo_chambers/exports/r01/rvot-wall.mesh",
+          "sha256": "763752bf946434120948548ca97bf1361410e4f48e5670cc08f1b53d9e878ac6",
+          "bytes": 52376
+        },
+        {
+          "id": "rvot-lumen",
+          "format": "mesh",
+          "partIds": [
+            "rvot-lumen"
+          ],
+          "triangles": 2908,
+          "path": "models/cardiac_echo_chambers/exports/r01/rvot-lumen.mesh",
+          "sha256": "be4bd8ddd7ecab24b1a7b224fab232b08b477518258dfd731cb01d695fdfb66d",
+          "bytes": 52376
+        },
+        {
+          "id": "aorta-wall",
+          "format": "mesh",
+          "partIds": [
+            "aorta-wall"
+          ],
+          "triangles": 892,
+          "path": "models/cardiac_echo_chambers/exports/r01/aorta-wall.mesh",
+          "sha256": "6a405d3aa43decfdfc914e154ecf1fae9f57b06ae4863fcd42ad3c7b33a204b6",
+          "bytes": 16088
+        },
+        {
+          "id": "aorta-lumen",
+          "format": "mesh",
+          "partIds": [
+            "aorta-lumen"
+          ],
+          "triangles": 892,
+          "path": "models/cardiac_echo_chambers/exports/r01/aorta-lumen.mesh",
+          "sha256": "51ab0a74b981a677667d7f5e4f85107a9ad642d16b174311c960969c30b71f37",
+          "bytes": 16088
+        },
+        {
+          "id": "aortic-arch-wall",
+          "format": "mesh",
+          "partIds": [
+            "aortic-arch-wall"
+          ],
+          "triangles": 1676,
+          "path": "models/cardiac_echo_chambers/exports/r01/aortic-arch-wall.mesh",
+          "sha256": "58963101df98e6f5555a9494a9009fc0d829a07e5450982ec17cab95bd5b30e1",
+          "bytes": 30200
+        },
+        {
+          "id": "aortic-arch-lumen",
+          "format": "mesh",
+          "partIds": [
+            "aortic-arch-lumen"
+          ],
+          "triangles": 1676,
+          "path": "models/cardiac_echo_chambers/exports/r01/aortic-arch-lumen.mesh",
+          "sha256": "72609aa598aad1894374ea00d41bd3511466ecf987b08d2737975f324b3f0010",
+          "bytes": 30200
+        },
+        {
+          "id": "descending-aorta-wall",
+          "format": "mesh",
+          "partIds": [
+            "descending-aorta-wall"
+          ],
+          "triangles": 2236,
+          "path": "models/cardiac_echo_chambers/exports/r01/descending-aorta-wall.mesh",
+          "sha256": "8d390299a7f27df2c702bbfdfb21fe88153931a3d68c8bce3cd1ab9ea18459a6",
+          "bytes": 40280
+        },
+        {
+          "id": "descending-aorta-lumen",
+          "format": "mesh",
+          "partIds": [
+            "descending-aorta-lumen"
+          ],
+          "triangles": 2236,
+          "path": "models/cardiac_echo_chambers/exports/r01/descending-aorta-lumen.mesh",
+          "sha256": "dcb0654f350b194afc71228e37cf77119fc87fa70ef2d407c43953129379c701",
+          "bytes": 40280
+        },
+        {
+          "id": "pulmonary-artery-wall",
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-artery-wall"
+          ],
+          "triangles": 1340,
+          "path": "models/cardiac_echo_chambers/exports/r01/pulmonary-artery-wall.mesh",
+          "sha256": "8a6b9b2d77ebcfc207c35d234bdfa924534affeee37c1faa9b2f7c47413e164e",
+          "bytes": 24152
+        },
+        {
+          "id": "pulmonary-artery-lumen",
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-artery-lumen"
+          ],
+          "triangles": 1340,
+          "path": "models/cardiac_echo_chambers/exports/r01/pulmonary-artery-lumen.mesh",
+          "sha256": "9b984ababc3740265cbda16628b2128fcf76509c2da0423faad3b6278622a6ec",
+          "bytes": 24152
+        },
+        {
+          "id": "right-pulmonary-artery-wall",
+          "format": "mesh",
+          "partIds": [
+            "right-pulmonary-artery-wall"
+          ],
+          "triangles": 780,
+          "path": "models/cardiac_echo_chambers/exports/r01/right-pulmonary-artery-wall.mesh",
+          "sha256": "8acbb3d10806626604a66a2ba73ae8ece1d30abba176c79ffa69648a108e9454",
+          "bytes": 14072
+        },
+        {
+          "id": "right-pulmonary-artery-lumen",
+          "format": "mesh",
+          "partIds": [
+            "right-pulmonary-artery-lumen"
+          ],
+          "triangles": 780,
+          "path": "models/cardiac_echo_chambers/exports/r01/right-pulmonary-artery-lumen.mesh",
+          "sha256": "1f453a751efc7b88a56732c5a5d893624d4aa369ad553b98a64d1101b29f7dd0",
+          "bytes": 14072
+        },
+        {
+          "id": "ivc-wall",
+          "format": "mesh",
+          "partIds": [
+            "ivc-wall"
+          ],
+          "triangles": 1228,
+          "path": "models/cardiac_echo_chambers/exports/r01/ivc-wall.mesh",
+          "sha256": "8d96a6f21f0aee9242333f1e0b96748033646151077ca5bb0fcac0a1c562b54a",
+          "bytes": 22136
+        },
+        {
+          "id": "ivc-lumen",
+          "format": "mesh",
+          "partIds": [
+            "ivc-lumen"
+          ],
+          "triangles": 1228,
+          "path": "models/cardiac_echo_chambers/exports/r01/ivc-lumen.mesh",
+          "sha256": "892f3da9e3fbfc3effbae0ad9a03dc65897e3bc65a42bb5d1dae3f444d0a67c9",
+          "bytes": 22136
+        },
+        {
+          "id": "svc-wall",
+          "format": "mesh",
+          "partIds": [
+            "svc-wall"
+          ],
+          "triangles": 1004,
+          "path": "models/cardiac_echo_chambers/exports/r01/svc-wall.mesh",
+          "sha256": "0777a36ccd20c52f75739993c692d99a8428f1b158de4b73d29340785469cb6e",
+          "bytes": 18104
+        },
+        {
+          "id": "svc-lumen",
+          "format": "mesh",
+          "partIds": [
+            "svc-lumen"
+          ],
+          "triangles": 1004,
+          "path": "models/cardiac_echo_chambers/exports/r01/svc-lumen.mesh",
+          "sha256": "1f1854f793b6ed6316de9f1871af3fd73be137d001be6514d6d93081760d8501",
+          "bytes": 18104
+        },
+        {
+          "id": "brachiocephalic-wall",
+          "format": "mesh",
+          "partIds": [
+            "brachiocephalic-wall"
+          ],
+          "triangles": 780,
+          "path": "models/cardiac_echo_chambers/exports/r01/brachiocephalic-wall.mesh",
+          "sha256": "64a9a7d7aaa098ba2860c9ed16af0ef869c09e86c1b0e0366b0e016ec37fb615",
+          "bytes": 14072
+        },
+        {
+          "id": "brachiocephalic-lumen",
+          "format": "mesh",
+          "partIds": [
+            "brachiocephalic-lumen"
+          ],
+          "triangles": 780,
+          "path": "models/cardiac_echo_chambers/exports/r01/brachiocephalic-lumen.mesh",
+          "sha256": "8b520748d24d33a5b96d15dc79323cba4c89a66d2c4b216a5e773ceb67ea1109",
+          "bytes": 14072
+        },
+        {
+          "id": "left-common-carotid-wall",
+          "format": "mesh",
+          "partIds": [
+            "left-common-carotid-wall"
+          ],
+          "triangles": 500,
+          "path": "models/cardiac_echo_chambers/exports/r01/left-common-carotid-wall.mesh",
+          "sha256": "9d26214d11795374abddc2ccc954649c0fcb89263ec15bd1460df27e9a5c1154",
+          "bytes": 9032
+        },
+        {
+          "id": "left-common-carotid-lumen",
+          "format": "mesh",
+          "partIds": [
+            "left-common-carotid-lumen"
+          ],
+          "triangles": 500,
+          "path": "models/cardiac_echo_chambers/exports/r01/left-common-carotid-lumen.mesh",
+          "sha256": "8cfc080db70abf4fc8baecd2cf2f142ce3a39e563945ce3155c66681ba679b80",
+          "bytes": 9032
+        },
+        {
+          "id": "left-subclavian-wall",
+          "format": "mesh",
+          "partIds": [
+            "left-subclavian-wall"
+          ],
+          "triangles": 612,
+          "path": "models/cardiac_echo_chambers/exports/r01/left-subclavian-wall.mesh",
+          "sha256": "f632d00f82b6c91ba1a5286be9b07da4e82c59820efdab40ef56b5dac4cf9e8e",
+          "bytes": 11048
+        },
+        {
+          "id": "left-subclavian-lumen",
+          "format": "mesh",
+          "partIds": [
+            "left-subclavian-lumen"
+          ],
+          "triangles": 612,
+          "path": "models/cardiac_echo_chambers/exports/r01/left-subclavian-lumen.mesh",
+          "sha256": "25b3cd57f7fd3482792558a2f826d8daea1749e2fcbbd4c40365d4e3c5320678",
+          "bytes": 11048
+        },
+        {
+          "id": "left-anterior-papillary",
+          "format": "mesh",
+          "partIds": [
+            "left-anterior-papillary"
+          ],
+          "triangles": 1408,
+          "path": "models/cardiac_echo_chambers/exports/r01/left-anterior-papillary.mesh",
+          "sha256": "dce84ddc962e8db7f47c15afd0dacbc6f926966ebc349f6d71b5de79a50ce94f",
+          "bytes": 25376
+        },
+        {
+          "id": "left-posterior-papillary",
+          "format": "mesh",
+          "partIds": [
+            "left-posterior-papillary"
+          ],
+          "triangles": 1408,
+          "path": "models/cardiac_echo_chambers/exports/r01/left-posterior-papillary.mesh",
+          "sha256": "aa4f630ad6cc79a2475dc0a9f1b4c56a336ebd7ad759e26400193e17f888fd94",
+          "bytes": 25376
+        },
+        {
+          "id": "right-papillary",
+          "format": "mesh",
+          "partIds": [
+            "right-papillary"
+          ],
+          "triangles": 1408,
+          "path": "models/cardiac_echo_chambers/exports/r01/right-papillary.mesh",
+          "sha256": "b23dda1aeb569c5a511ced5ba0f13dcb6153860d299fbd57f8a7e7ae415b825a",
+          "bytes": 25376
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/lv-wall.mesh",
+      "sha256": "d1cef39ad0d7e65dfa4ad61da0a189d09499bc17dd8099dc8ce1feb57f6bce2b",
+      "bytes": 44348,
+      "triangles": 2462
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/lv-lumen.mesh",
+      "sha256": "817f404cd017b1b3e03ab8db8432a9879eeccb5442e7ac9c1366fa80c202f92e",
+      "bytes": 39596,
+      "triangles": 2198
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/la-wall.mesh",
+      "sha256": "f50d89d4a8e34983575ac0744675e91cb08ef124e6f0cb635a9a7fe4ac6840ef",
+      "bytes": 30092,
+      "triangles": 1670
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/la-lumen.mesh",
+      "sha256": "fa069ef8d2067eb3fb8e7efed3a1291247741ed1e7a4157bb2addb45c2553cae",
+      "bytes": 30092,
+      "triangles": 1670
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/rv-wall.mesh",
+      "sha256": "0bcb2f9fabf10dd5b32bb10f4e1f80983a3c69e55b7021c26292f12e74d874bd",
+      "bytes": 39596,
+      "triangles": 2198
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/rv-lumen.mesh",
+      "sha256": "117f3eb1c1a50b20c458be37374b330ec819c0d0fb5b46ac99be3b318bd304e2",
+      "bytes": 34844,
+      "triangles": 1934
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/ra-wall.mesh",
+      "sha256": "3a316c10baf6de49aa0896d4d93fdb12863b73b2ac78ebda22cdd16720d83980",
+      "bytes": 34844,
+      "triangles": 1934
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/ra-lumen.mesh",
+      "sha256": "d8a3fdaa124660b354ca757b5fba45aeca5c63746d2613892f22e2970e32a034",
+      "bytes": 30092,
+      "triangles": 1670
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/lvot-wall.mesh",
+      "sha256": "e6a3cb43048cc908267bb3f52dd00b19d0f04815d170a85c1b4a4c85dfc3c0cb",
+      "bytes": 44312,
+      "triangles": 2460
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/lvot-lumen.mesh",
+      "sha256": "94146e6798a01f242962ea8ba4c121da65254b012b25ace692fa1f5bbb1992f3",
+      "bytes": 44312,
+      "triangles": 2460
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/rvot-wall.mesh",
+      "sha256": "763752bf946434120948548ca97bf1361410e4f48e5670cc08f1b53d9e878ac6",
+      "bytes": 52376,
+      "triangles": 2908
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/rvot-lumen.mesh",
+      "sha256": "be4bd8ddd7ecab24b1a7b224fab232b08b477518258dfd731cb01d695fdfb66d",
+      "bytes": 52376,
+      "triangles": 2908
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/aorta-wall.mesh",
+      "sha256": "6a405d3aa43decfdfc914e154ecf1fae9f57b06ae4863fcd42ad3c7b33a204b6",
+      "bytes": 16088,
+      "triangles": 892
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/aorta-lumen.mesh",
+      "sha256": "51ab0a74b981a677667d7f5e4f85107a9ad642d16b174311c960969c30b71f37",
+      "bytes": 16088,
+      "triangles": 892
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/aortic-arch-wall.mesh",
+      "sha256": "58963101df98e6f5555a9494a9009fc0d829a07e5450982ec17cab95bd5b30e1",
+      "bytes": 30200,
+      "triangles": 1676
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/aortic-arch-lumen.mesh",
+      "sha256": "72609aa598aad1894374ea00d41bd3511466ecf987b08d2737975f324b3f0010",
+      "bytes": 30200,
+      "triangles": 1676
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/descending-aorta-wall.mesh",
+      "sha256": "8d390299a7f27df2c702bbfdfb21fe88153931a3d68c8bce3cd1ab9ea18459a6",
+      "bytes": 40280,
+      "triangles": 2236
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/descending-aorta-lumen.mesh",
+      "sha256": "dcb0654f350b194afc71228e37cf77119fc87fa70ef2d407c43953129379c701",
+      "bytes": 40280,
+      "triangles": 2236
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/pulmonary-artery-wall.mesh",
+      "sha256": "8a6b9b2d77ebcfc207c35d234bdfa924534affeee37c1faa9b2f7c47413e164e",
+      "bytes": 24152,
+      "triangles": 1340
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/pulmonary-artery-lumen.mesh",
+      "sha256": "9b984ababc3740265cbda16628b2128fcf76509c2da0423faad3b6278622a6ec",
+      "bytes": 24152,
+      "triangles": 1340
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/right-pulmonary-artery-wall.mesh",
+      "sha256": "8acbb3d10806626604a66a2ba73ae8ece1d30abba176c79ffa69648a108e9454",
+      "bytes": 14072,
+      "triangles": 780
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/right-pulmonary-artery-lumen.mesh",
+      "sha256": "1f453a751efc7b88a56732c5a5d893624d4aa369ad553b98a64d1101b29f7dd0",
+      "bytes": 14072,
+      "triangles": 780
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/ivc-wall.mesh",
+      "sha256": "8d96a6f21f0aee9242333f1e0b96748033646151077ca5bb0fcac0a1c562b54a",
+      "bytes": 22136,
+      "triangles": 1228
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/ivc-lumen.mesh",
+      "sha256": "892f3da9e3fbfc3effbae0ad9a03dc65897e3bc65a42bb5d1dae3f444d0a67c9",
+      "bytes": 22136,
+      "triangles": 1228
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/svc-wall.mesh",
+      "sha256": "0777a36ccd20c52f75739993c692d99a8428f1b158de4b73d29340785469cb6e",
+      "bytes": 18104,
+      "triangles": 1004
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/svc-lumen.mesh",
+      "sha256": "1f1854f793b6ed6316de9f1871af3fd73be137d001be6514d6d93081760d8501",
+      "bytes": 18104,
+      "triangles": 1004
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/brachiocephalic-wall.mesh",
+      "sha256": "64a9a7d7aaa098ba2860c9ed16af0ef869c09e86c1b0e0366b0e016ec37fb615",
+      "bytes": 14072,
+      "triangles": 780
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/brachiocephalic-lumen.mesh",
+      "sha256": "8b520748d24d33a5b96d15dc79323cba4c89a66d2c4b216a5e773ceb67ea1109",
+      "bytes": 14072,
+      "triangles": 780
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/left-common-carotid-wall.mesh",
+      "sha256": "9d26214d11795374abddc2ccc954649c0fcb89263ec15bd1460df27e9a5c1154",
+      "bytes": 9032,
+      "triangles": 500
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/left-common-carotid-lumen.mesh",
+      "sha256": "8cfc080db70abf4fc8baecd2cf2f142ce3a39e563945ce3155c66681ba679b80",
+      "bytes": 9032,
+      "triangles": 500
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/left-subclavian-wall.mesh",
+      "sha256": "f632d00f82b6c91ba1a5286be9b07da4e82c59820efdab40ef56b5dac4cf9e8e",
+      "bytes": 11048,
+      "triangles": 612
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/left-subclavian-lumen.mesh",
+      "sha256": "25b3cd57f7fd3482792558a2f826d8daea1749e2fcbbd4c40365d4e3c5320678",
+      "bytes": 11048,
+      "triangles": 612
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/left-anterior-papillary.mesh",
+      "sha256": "dce84ddc962e8db7f47c15afd0dacbc6f926966ebc349f6d71b5de79a50ce94f",
+      "bytes": 25376,
+      "triangles": 1408
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/left-posterior-papillary.mesh",
+      "sha256": "aa4f630ad6cc79a2475dc0a9f1b4c56a336ebd7ad759e26400193e17f888fd94",
+      "bytes": 25376,
+      "triangles": 1408
+    },
+    {
+      "path": "models/cardiac_echo_chambers/exports/r01/right-papillary.mesh",
+      "sha256": "b23dda1aeb569c5a511ced5ba0f13dcb6153860d299fbd57f8a7e7ae415b825a",
+      "bytes": 25376,
+      "triangles": 1408
+    }
+  ],
+  "artifacts": [],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Echo-normal subcostal-4c frame 27 holds the pericardial assertion on ordinary playback. No two apposed pericardial layers exist in the source anatomy."
+  ]
+}

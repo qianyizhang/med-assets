@@ -1,0 +1,53 @@
+{
+  "status": "candidate-review",
+  "reviewedBy": "Wave 5C plaque implementation agent",
+  "date": "2026-12-02",
+  "rubric": "docs/guides/asset-quality.md",
+  "task": "Identify the colored posterior deposit beside a patent right ICA channel in transverse view and trace the channel to the unaffected reference in long axis.",
+  "exports": [
+    {
+      "export": "anatomy:authored:z-anatomy-carotid-plaque@r01:residual-lumen",
+      "sha256": "cc66b993f441509d32396bdc6c1ce930c21a97a767b6f8618accddcd252df93a",
+      "bytes": 76244,
+      "triangles": 4234,
+      "scores": {
+        "fidelity": 3,
+        "formAndSurface": 3,
+        "teachingReadability": 3,
+        "meshEconomy": 3
+      }
+    },
+    {
+      "export": "anatomy:authored:z-anatomy-carotid-plaque@r01:posterior-plaque",
+      "sha256": "61557c5d4e3cb0a59551fb695fdb74f49a12ca2f06a9277c28bf68cc17e56d26",
+      "bytes": 18932,
+      "triangles": 1050,
+      "scores": {
+        "fidelity": 3,
+        "formAndSurface": 3,
+        "teachingReadability": 3,
+        "meshEconomy": 3
+      }
+    }
+  ],
+  "observations": {
+    "fidelity": "Both retained teaching calipers match the modeled dimensions. The plaque and residual lumen share their interface and together recover the governed donor envelope. The local placement is authored.",
+    "formAndSurface": "In transverse and longitudinal sections, the crescent stays attached to the posterior wall and blends into the unchanged vessel. Each surviving visible boundary serves the named teaching task.",
+    "teachingReadability": "Grayscale and tissue overlay expose the eccentric boundary and both retained caliper anchors. Matched transverse and long-axis views distinguish the narrowing from the separate unaffected reference.",
+    "meshEconomy": "The lumen and plaque use independent closed shells. The model keeps their shared interface and limits added tessellation to the attachment slab."
+  },
+  "evidenceIdentities": {
+    "accuracy": {
+      "bytes": 34714,
+      "sha256": "961c3db15c6865e11530d64a84ade94b177c73de16b6d54a9b9c5b14bd4b8ce7"
+    },
+    "partition": {
+      "bytes": 10296,
+      "sha256": "c13fa1e4719337647ae0896e24317c51096b72865f9f602dfbb6268e85590a19"
+    },
+    "registeredCuts": {
+      "bytes": 28282,
+      "sha256": "1bec8da01b5782e0bc321a0d55bc1b0c1da086212d3a117218a1dec8dab42143"
+    }
+  }
+}

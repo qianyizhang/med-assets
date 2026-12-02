@@ -5,6 +5,7 @@ from pathlib import Path
 
 from med_assets.artifacts import repo_file
 from med_assets.ultrasound_review import RUBRIC_PATH, validate_reviews
+from med_assets.ultrasound_worked_catalog import load_catalog
 from ultrasound_progress import REVIEW_ROOT
 from ultrasound_progress import read_json as read
 
@@ -12,7 +13,7 @@ from assetkit.registry import RecordExportRef
 
 
 def worked_library(repo, registry, study, selections):
-    catalog = read(study / 'gallery-worked/catalog.json')
+    catalog = load_catalog(study / 'gallery-worked')
     visits = {visit['id']: visit for visit in catalog['visits']}
     bindings = catalog['chapterMeshBindings']
     consumers = {}

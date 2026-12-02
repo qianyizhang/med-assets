@@ -1,0 +1,22 @@
+{
+  "mitral-hinge": 0,
+  "mitral-sheet-a": 0,
+  "mitral-sheet-b": 0,
+  "tricuspid-hinge": 0,
+  "tricuspid-sheet-a": 0,
+  "tricuspid-sheet-b": 0,
+  "aortic-hinge": 0,
+  "aortic-cusp-a": 0,
+  "aortic-cusp-b": 0,
+  "aortic-cusp-c": 0,
+  "pulmonary-hinge": 0,
+  "pulmonary-cusp-a": 0,
+  "pulmonary-cusp-b": 0,
+  "pulmonary-cusp-c": 0,
+  "as-aortic-cusp-a": 0.2,
+  "as-calcific-a": 0.2,
+  "as-aortic-cusp-b": 0.2,
+  "as-calcific-b": 0.2,
+  "as-aortic-cusp-c": 0.2,
+  "as-calcific-c": 0.2
+}

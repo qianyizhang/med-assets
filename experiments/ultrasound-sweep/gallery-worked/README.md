@@ -1,12 +1,12 @@
 # Offline worked-exam playback
 
-Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery candidate. The 32 visits include 410 named chapters, their modeled acquisitions, available 3D companions, worked case pages and reports. The packed Gallery serves the worked routes under `/ultrasound-player/worked/` through both the Worker and the local preview. [Restore the release or export the portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to use the same visits without replaying the study assembly. Noncommercial comparisons appear as source and rights citations. The external standalone cardiac reference player and its panel images have separate delivery scope.
+Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery candidate. The 32 visits include 388 registered chapters and 22 chapters on ordinary playback. The packed Gallery serves the worked routes under `/ultrasound-player/worked/` through both the Worker and the local preview. The Worked index links the 18 standalone duplex stations and 17 standalone cardiac views. [Restore the release or export the portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to use the same visits without replaying the study assembly. Noncommercial comparisons appear as source and rights citations.
 
-[Catalog](catalog.json) lists the visits, groups same-byte routes by SHA-256, and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. Files already in the standalone player or governed model packages reuse their exact bytes.
+[Catalog](catalog.json) lists the visits and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The catalog pins the compact `catalog-objects-*.json` and `catalog-standalone-routes-*.json` files, which declare the media backings and standalone route claims. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the Worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. `standalone-additions.zip` holds the duplex and cardiac namespaces and their supporting resources. The Gallery reader restores those files before resolving the Worked aliases that reuse them.
 
 ## Restore the playback packs
 
-For the canonical Wave 5B local seal, use the `worked-final` package in the [closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md). Match its receipt and catalog against the tracked files and verify both archive identities against the receipt before copying the ZIPs into this directory. The Gallery build verifies each ZIP and its entries again.
+For the combined local seal, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its receipt, catalog and catalog shards against the tracked files and verify the three archive identities against the receipt before copying the ZIPs into this directory. The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
 
 The earlier Wave 5A context uses the pinned archival collection through its pre-closeout source revision. From that checkout, restore the [Object Library collection](../../../transport/collection-archives.json).
 
@@ -18,13 +18,18 @@ The ordinary [Gallery build](../../../sites/anatomy-gallery/README.md#restore-an
 
 ## Rebuild the canonical local packs
 
-Use the retained Batch 3 candidate including its verification directory, the pinned Wave 5A packed release, and the retained Wave 5A Worked receipt and catalog. The [canonical freezer](../worked_slicer/canonical.py) verifies those inputs, applies the exact [approved scopes and drawer retirements](../../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json), and writes a fresh package. Compare the result to the tracked catalog and receipt before installing its ZIPs.
+Use the [combined replay procedure](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md#replay) with the signed cumulative Wave 5C–5E overlay and the retained Wave 5B packed release and Worked package. Compare the result to the tracked catalog and receipt before installing its ZIPs.
+
+For a Wave 5B rollback replay, use the retained Wave 5B Batch 3 candidate with its verification directory, the pinned Wave 5A packed release, and the retained Wave 5A and Wave 5B Worked packages. The [canonical freezer](../worked_slicer/canonical.py) checks the [approved scopes and drawer retirements](../../../records/campaigns/ultrasound-refinement/wave-5b/closeout.json) and reproduces the frozen Wave 5B package.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools"
 uv run python -m worked_slicer.canonical "$ACCEPTED_OVERLAY" "$WAVE_5A_RELEASE" \
-  "$WAVE_5A_WORKED_PACKAGE" "$FRESH_OUTPUT"
+  "$WAVE_5A_WORKED_PACKAGE" "$FRESH_OUTPUT" \
+  --legacy-wave-5b-package "$WAVE_5B_WORKED_PACKAGE"
 ```
+
+For the historical 5C-only rehearsal, use the [preparation procedure](../../../records/campaigns/ultrasound-refinement/wave-5c/closeout-preparation.md#replay) from its tested source revision.
 
 ## Rebuild the historical source packs
 

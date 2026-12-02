@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-late-normal-worked",
+  "title": "Normal 32-week worked biometry surfaces",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_late_normal_worked",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:cavum",
+      "title": "Cavum",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+      "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+      "bytes": 47984
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+      "title": "Falx",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
+      "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "bytes": 36032
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:thalami",
+      "title": "Thalami",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+      "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+      "bytes": 159464
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:stomach",
+      "title": "Stomach",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+      "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+      "bytes": 107168
+    },
+    {
+      "sourceId": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+      "title": "Umbilical vein",
+      "sourceType": "governed exact export",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+      "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "bytes": 118400
+    },
+    {
+      "sourceId": "source:authored:late-native-fields",
+      "title": "Gestational_anatomy",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    {
+      "sourceId": "source:authored:late-worked-model",
+      "title": "Playable model",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+      "bytes": 12659
+    },
+    {
+      "sourceId": "source:authored:late-worked-chapters",
+      "title": "Playable chapters",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+      "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+      "bytes": 24502
+    },
+    {
+      "sourceId": "source:authored:late-worked-volume",
+      "title": "Playable volume late",
+      "sourceType": "retained authored fields",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-late.js",
+      "sha256": "1ae47f5251a79d2530874a9ce47eca04153ab584e39238be2507c9d324a48ad1",
+      "bytes": 307652
+    }
+  ],
+  "parts": [
+    {
+      "partId": "head",
+      "label": "Head",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "abdomen",
+      "label": "Abdomen",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "femur",
+      "label": "Femur",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "cavum",
+      "label": "Cavum",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "falx",
+      "label": "Falx",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "thalami",
+      "label": "Thalami",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "stomach",
+      "label": "Stomach",
+      "registration": "synthetic"
+    },
+    {
+      "partId": "umbilical-vein",
+      "label": "Umbilical vein",
+      "registration": "synthetic"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "sourceIds": [
+        "anatomy:authored:pregnancy-late@r05:cavum",
+        "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+        "anatomy:authored:pregnancy-late@r05:thalami",
+        "anatomy:authored:pregnancy-late@r05:stomach",
+        "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+        "source:authored:late-native-fields",
+        "source:authored:late-worked-model",
+        "source:authored:late-worked-chapters",
+        "source:authored:late-worked-volume"
+      ],
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_late_normal_worked/README.md"
+      },
+      "partIds": [
+        "head",
+        "abdomen",
+        "femur",
+        "cavum",
+        "falx",
+        "thalami",
+        "stomach",
+        "umbilical-vein"
+      ],
+      "exports": [
+        {
+          "id": "head",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/head.mesh",
+          "sha256": "87cd15290907fd4b03330dcbbd33d62e53c4af2b307bcc5c8a1b61c89fd319bd",
+          "bytes": 145184,
+          "format": "mesh",
+          "triangles": 8064,
+          "partIds": [
+            "head"
+          ]
+        },
+        {
+          "id": "abdomen",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/abdomen.mesh",
+          "sha256": "11604b7ad109779331ba58e13001d5e6c22725312fdf3579659b45a316c5b7cf",
+          "bytes": 159008,
+          "format": "mesh",
+          "triangles": 8832,
+          "partIds": [
+            "abdomen"
+          ]
+        },
+        {
+          "id": "femur",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/femur.mesh",
+          "sha256": "257137f18fb155b3ebb2393d6683e097c38a17c09643c0477a4687c3f752d1d9",
+          "bytes": 6944,
+          "format": "mesh",
+          "triangles": 384,
+          "partIds": [
+            "femur"
+          ]
+        },
+        {
+          "id": "cavum",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/cavum.mesh",
+          "sha256": "94f55f01f69b9bd866a6dba83b873ca9724949884ea7d92853fb7deb2db1f699",
+          "bytes": 47984,
+          "format": "mesh",
+          "triangles": 2664,
+          "partIds": [
+            "cavum"
+          ]
+        },
+        {
+          "id": "falx",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/falx.mesh",
+          "sha256": "6ceb64b18e4d84a94c0caeaee7839b9a319ab7320f7266c8f3ed61fb2f8d5d09",
+          "bytes": 36032,
+          "format": "mesh",
+          "triangles": 2000,
+          "partIds": [
+            "falx"
+          ]
+        },
+        {
+          "id": "thalami",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/thalami.mesh",
+          "sha256": "d4d35297045ad0d4ac1097990f2d20563c68d3c89d8c69be774c844e6c1437f4",
+          "bytes": 159464,
+          "format": "mesh",
+          "triangles": 8856,
+          "partIds": [
+            "thalami"
+          ]
+        },
+        {
+          "id": "stomach",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/stomach.mesh",
+          "sha256": "522a167b81b92db68ddc7fa4d6db50d3f6ae2b84fe14802291542987838dbad9",
+          "bytes": 107168,
+          "format": "mesh",
+          "triangles": 5952,
+          "partIds": [
+            "stomach"
+          ]
+        },
+        {
+          "id": "umbilical-vein",
+          "path": "models/pregnancy_late_normal_worked/exports/r01/umbilical-vein.mesh",
+          "sha256": "c8ce11fabeb43bf45039f8aec72653e422066961684734cba599fcfaf7c5acb7",
+          "bytes": 118400,
+          "format": "mesh",
+          "triangles": 6576,
+          "partIds": [
+            "umbilical-vein"
+          ]
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/head.mesh",
+      "sha256": "87cd15290907fd4b03330dcbbd33d62e53c4af2b307bcc5c8a1b61c89fd319bd",
+      "bytes": 145184,
+      "triangles": 8064
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/abdomen.mesh",
+      "sha256": "11604b7ad109779331ba58e13001d5e6c22725312fdf3579659b45a316c5b7cf",
+      "bytes": 159008,
+      "triangles": 8832
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/femur.mesh",
+      "sha256": "257137f18fb155b3ebb2393d6683e097c38a17c09643c0477a4687c3f752d1d9",
+      "bytes": 6944,
+      "triangles": 384
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/cavum.mesh",
+      "sha256": "94f55f01f69b9bd866a6dba83b873ca9724949884ea7d92853fb7deb2db1f699",
+      "bytes": 47984,
+      "triangles": 2664
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/falx.mesh",
+      "sha256": "6ceb64b18e4d84a94c0caeaee7839b9a319ab7320f7266c8f3ed61fb2f8d5d09",
+      "bytes": 36032,
+      "triangles": 2000
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/thalami.mesh",
+      "sha256": "d4d35297045ad0d4ac1097990f2d20563c68d3c89d8c69be774c844e6c1437f4",
+      "bytes": 159464,
+      "triangles": 8856
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/stomach.mesh",
+      "sha256": "522a167b81b92db68ddc7fa4d6db50d3f6ae2b84fe14802291542987838dbad9",
+      "bytes": 107168,
+      "triangles": 5952
+    },
+    {
+      "path": "models/pregnancy_late_normal_worked/exports/r01/umbilical-vein.mesh",
+      "sha256": "c8ce11fabeb43bf45039f8aec72653e422066961684734cba599fcfaf7c5acb7",
+      "bytes": 118400,
+      "triangles": 6576
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "Local fitted outlines and sampled dimensions support the worked synthetic case. Clinical biometry and whole-organ fidelity remain outside the export scope."
+  ]
+}

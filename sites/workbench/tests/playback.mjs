@@ -93,20 +93,31 @@ try {
 
     const review = new URL('development/', entry);
     await page.goto(review.href);
+    const manifest = await (await page.request.get(new URL('asset-inventory.json', page.url()).href)).json();
+    const registered = manifest.workedAcquisitions?.visits['aaa-negative']?.['mid-aorta'];
     await page.getByRole('link', {name: 'Worked tours', exact: true}).click();
     assert.match(new URL(page.url()).pathname, /\/worked\/tours\/index\.html$/);
     await page.getByRole('link', {name: 'AAA screening', exact: true}).click();
     await page.getByRole('link', {name: 'Negative screen', exact: true}).click();
     const saved = page.locator('#reportEvidence a').filter({hasText: 'Mid aorta at the renal level'});
     await saved.click();
+    if (registered) assert.equal(page.url(), new URL(registered.url, base).href);
     await page.locator('#mid-aorta').waitFor();
+    const standalone = page.locator('#openSweep[href*="chapter=mid-aorta"]');
+    await standalone.waitFor();
     const iframe = page.locator('#player iframe');
     const acquisition = iframe.contentFrame();
-    await acquisition.locator('#scanCanvas').waitFor();
+    await acquisition.locator(registered ? '#scan' : '#scanCanvas').waitFor();
     assert.equal(await acquisition.locator('#position').inputValue(), '14');
-    assert.match(await iframe.getAttribute('src'), /chapter=mid-aorta/);
     const frameURL = new URL(await iframe.getAttribute('src'), page.url());
-    assert.match(frameURL.pathname, /\/worked\/tours\/aaa\/sweep\.html$/);
+    // The registered player keeps its iframe mounted when seeking between chapters.
+    if (!registered) assert.equal(frameURL.searchParams.get('chapter'), 'mid-aorta');
+    const standaloneURL = new URL(await standalone.getAttribute('href'), page.url());
+    assert.equal(standaloneURL.searchParams.get('frame'), '14');
+    const sweepPath = registered ? registered.url.split('?')[0].replace(/\.html$/, '-sweep.html')
+      : 'worked/tours/aaa/sweep.html';
+    assert.equal(frameURL.pathname, new URL(sweepPath, base).pathname);
+    assert.equal(standaloneURL.pathname, frameURL.pathname);
     const start = await page.locator('#tourPosition').inputValue();
     await page.locator('#playTour').click();
     await page.waitForFunction(frame => document.querySelector('#tourPosition').value !== frame, start);

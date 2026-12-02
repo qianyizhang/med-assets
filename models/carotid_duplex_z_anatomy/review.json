@@ -1,0 +1,349 @@
+{
+  "reviewer": "Codex \u00b7 asset builder assessment",
+  "reviewedOn": "2026-12-02",
+  "baseCommit": "9ae04d4e",
+  "rubric": "docs/guides/asset-quality.md",
+  "status": "candidate for independent batch review",
+  "sourceProof": {
+    "path": ".artifacts/wave-5c-bundles/batch-2/arteries/native-source-proof.json",
+    "sha256": "cf85374cd23855f75ff7ac1eb9696950a76ff522e7d946c5b5ac4f582f4911dd",
+    "bytes": 12331
+  },
+  "savedViewPreflight": {
+    "path": ".artifacts/wave-5c-bundles/batch-2/arteries/saved-preflight/preflight.json",
+    "sha256": "d0cc56ace3536b3110e9d34d7028121a8370bf18574f194abd85f7f1e6bfa634",
+    "bytes": 13784
+  },
+  "exports": [
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:left-cca",
+      "meshSha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+      "sourceMember": "left-cca.npz",
+      "sourceSha256": "28929b924e8fdf4b51d283620b93a2497396bf9ca07b28c4a97c459b5c9b9b73",
+      "triangles": 1176,
+      "bytes": 21200,
+      "scope": "saved atlas section orientation",
+      "scene": {
+        "path": "scenes/left-cca.mesh",
+        "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+        "bytes": 21200,
+        "sameBytes": true
+      },
+      "task": "Use the named distal station to distinguish the CCA lumen from the neighboring circular lumen in transverse and long axis.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The ordinary scene matches byte for byte.",
+        "form": "The main trunk reads as one tapering, lightly curved tube in the anterior and oblique views. Flat termini are section caps.",
+        "readability": "The saved target remains visible in transverse and long axis (2296 and 10781 target pixels). The 32% and 0% skin settings preserve the exact transverse acquisition and selected target mask.",
+        "economy": "One selectable component, 1176 triangles and 21200 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/left-cca.webp",
+        "sha256": "1500d90566902113c446985fdd6798368ffc9c5c1aaff940a2aea88ba74642a6",
+        "bytes": 37526
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:left-eca",
+      "meshSha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
+      "sourceMember": "left-eca.npz",
+      "sourceSha256": "c2b7135c83182768974a4fd877918818519c364bd341de9ede6fd7fb47b8073d",
+      "triangles": 1752,
+      "bytes": 31568,
+      "scope": "raw fork donor inspection",
+      "scene": {
+        "path": "scenes/left-eca.mesh",
+        "sha256": "7834506c26b1a58a99b6744f42150e886a335036206545ecfde0c98fb7b939e3",
+        "bytes": 31568,
+        "sameBytes": false
+      },
+      "task": "Select the exact side and artery as an isolated donor and trace its raw profile before fork separation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The raw donor digest differs from the authored served daughter.",
+        "form": "The proximal donor tube shows its modest curve and the source end rings in both views. Flat termini are section caps.",
+        "readability": "The independently named and selectable left or right export allows an isolated two-view inspection of the unshifted donor.",
+        "economy": "One selectable component, 1752 triangles and 31568 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/left-eca.webp",
+        "sha256": "87fcf37c20be1583eb5109474f602f74a3fb144c3c25a3c9c008763755ccd33a",
+        "bytes": 9664
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:left-ica",
+      "meshSha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
+      "sourceMember": "left-ica.npz",
+      "sourceSha256": "4d9d0dc955bcdf1f6ed4dc1a10854d29c00af3edf85614ef936c566818685267",
+      "triangles": 2904,
+      "bytes": 52304,
+      "scope": "raw fork donor inspection",
+      "scene": {
+        "path": "scenes/left-ica.mesh",
+        "sha256": "da958b3aba6ceb0b96b3383e891a543d24e7c4004ebfa2c3be9e1af342b91fee",
+        "bytes": 52304,
+        "sameBytes": false
+      },
+      "task": "Select the exact side and artery as an isolated donor and trace its raw profile before fork separation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The raw donor digest differs from the authored served daughter.",
+        "form": "The long donor retains the narrow superior curve and its taper in the anterior and oblique views. Flat termini are section caps.",
+        "readability": "The independently named and selectable left or right export allows an isolated two-view inspection of the unshifted donor.",
+        "economy": "One selectable component, 2904 triangles and 52304 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/left-ica.webp",
+        "sha256": "e04d7456758d88b5980c776287f5356a1984e23e3e9d1747a8478eaaa7817d9f",
+        "bytes": 9418
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:left-subclavian",
+      "meshSha256": "1aff9df63cf8afa18726fd4231a43dbc9a9373e419fa548e44ac52c0cca3c2b6",
+      "sourceMember": "left-subclavian.npz",
+      "sourceSha256": "015a3bac92ae20ac4b8b8d6ec32c8bda5e87368d60c447cb25974ca83c540a25",
+      "triangles": 1176,
+      "bytes": 21200,
+      "scope": "saved atlas section orientation",
+      "scene": {
+        "path": "scenes/left-subclavian.mesh",
+        "sha256": "1aff9df63cf8afa18726fd4231a43dbc9a9373e419fa548e44ac52c0cca3c2b6",
+        "bytes": 21200,
+        "sameBytes": true
+      },
+      "task": "Follow the wide curving subclavian lumen in the named transverse and long-axis views.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The ordinary scene matches byte for byte.",
+        "form": "The laterally sweeping arc remains distinct from the more upright common carotid and vertebral courses. Flat termini are section caps.",
+        "readability": "The saved target remains visible in transverse and long axis (5288 and 5920 target pixels). The 32% and 0% skin settings preserve the exact transverse acquisition and selected target mask.",
+        "economy": "One selectable component, 1176 triangles and 21200 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/left-subclavian.webp",
+        "sha256": "9d6ec7e70fba89cff3a474c6bd31a295f62955caeafaabfb26307f78fe7c3d13",
+        "bytes": 45400
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:left-vertebral",
+      "meshSha256": "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
+      "sourceMember": "left-vertebral.npz",
+      "sourceSha256": "bbd3baaabe9e46f3867e26f72ac79c13b3d6a7aeef5eaca0dcbc2a50a8757061",
+      "triangles": 4920,
+      "bytes": 88592,
+      "scope": "saved atlas section orientation",
+      "scene": {
+        "path": "scenes/left-vertebral.mesh",
+        "sha256": "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
+        "bytes": 88592,
+        "sameBytes": true
+      },
+      "task": "Locate the small vertebral lumen at the edge of the bony boundary in transverse and trace the visible segment in long axis.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The ordinary scene matches byte for byte.",
+        "form": "The slender course and upper bends remain legible in the two neutral projections. Flat termini are section caps.",
+        "readability": "The saved target remains visible in transverse and long axis (260 and 1253 target pixels). The 32% and 0% skin settings preserve the exact transverse acquisition and selected target mask.",
+        "economy": "One selectable component, 4920 triangles and 88592 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/left-vertebral.webp",
+        "sha256": "d7ced35dc2c4abd3fc095b747af7553b6f97eb825557efee2e5115dfe0eca1c2",
+        "bytes": 43546
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:right-cca",
+      "meshSha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+      "sourceMember": "right-cca.npz",
+      "sourceSha256": "f8ee8619d294a56e3c9accc791e1a79993980139097147de959fd60250192743",
+      "triangles": 888,
+      "bytes": 16016,
+      "scope": "saved atlas section orientation",
+      "scene": {
+        "path": "scenes/right-cca.mesh",
+        "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+        "bytes": 16016,
+        "sameBytes": true
+      },
+      "task": "Use the named distal station to distinguish the CCA lumen from the neighboring circular lumen in transverse and long axis.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The ordinary scene matches byte for byte.",
+        "form": "The main trunk reads as one tapering, lightly curved tube in the anterior and oblique views. Flat termini are section caps.",
+        "readability": "The saved target remains visible in transverse and long axis (2323 and 14645 target pixels). The 32% and 0% skin settings preserve the exact transverse acquisition and selected target mask.",
+        "economy": "One selectable component, 888 triangles and 16016 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/right-cca.webp",
+        "sha256": "ffe55bc2a8b0e12b11f6c07c99334a9086c8df18f88a21258b42422f7ecc7f22",
+        "bytes": 34658
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:right-eca",
+      "meshSha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
+      "sourceMember": "right-eca.npz",
+      "sourceSha256": "0b05484dd086ecaeab505fafa366bb036bf960dbf333310911c1b132d3537e4c",
+      "triangles": 1752,
+      "bytes": 31568,
+      "scope": "raw fork donor inspection",
+      "scene": {
+        "path": "scenes/right-eca.mesh",
+        "sha256": "1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db",
+        "bytes": 31568,
+        "sameBytes": false
+      },
+      "task": "Select the exact side and artery as an isolated donor and trace its raw profile before fork separation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The raw donor digest differs from the authored served daughter.",
+        "form": "The proximal donor tube shows its modest curve and the source end rings in both views. Flat termini are section caps.",
+        "readability": "The independently named and selectable left or right export allows an isolated two-view inspection of the unshifted donor.",
+        "economy": "One selectable component, 1752 triangles and 31568 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/right-eca.webp",
+        "sha256": "789ad15f76c8a80d789982fe74fabda9f04afb7dc295942f2163a02f0e31c56f",
+        "bytes": 9704
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
+      "meshSha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
+      "sourceMember": "right-ica.npz",
+      "sourceSha256": "f0f5e1034baf99ca1137a91a63f1b97fd90bdfc66bfcf3ac8ca3bcb8a3cd48a3",
+      "triangles": 2904,
+      "bytes": 52304,
+      "scope": "raw fork donor inspection",
+      "scene": {
+        "path": "scenes/right-ica.mesh",
+        "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
+        "bytes": 52304,
+        "sameBytes": false
+      },
+      "task": "Select the exact side and artery as an isolated donor and trace its raw profile before fork separation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The raw donor digest differs from the authored served daughter.",
+        "form": "The long donor retains the narrow superior curve and its taper in the anterior and oblique views. Flat termini are section caps.",
+        "readability": "The independently named and selectable left or right export allows an isolated two-view inspection of the unshifted donor.",
+        "economy": "One selectable component, 2904 triangles and 52304 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/right-ica.webp",
+        "sha256": "5d1e5dabe6d869abda3b9e5033205ffaf9ac5446d63d0967aa290efe51da4178",
+        "bytes": 9230
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:right-subclavian",
+      "meshSha256": "fd7cef5aa3b735b2d3e526a4c22cc850b9481ff89abe84cf7e9201e49acd8dac",
+      "sourceMember": "right-subclavian.npz",
+      "sourceSha256": "c841f8cb60578e0806dd842780e8954ed25af84b0f1125d192dd5f3ce1ab7a54",
+      "triangles": 888,
+      "bytes": 16016,
+      "scope": "saved atlas section orientation",
+      "scene": {
+        "path": "scenes/right-subclavian.mesh",
+        "sha256": "fd7cef5aa3b735b2d3e526a4c22cc850b9481ff89abe84cf7e9201e49acd8dac",
+        "bytes": 16016,
+        "sameBytes": true
+      },
+      "task": "Follow the wide curving subclavian lumen in the named transverse and long-axis views.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The ordinary scene matches byte for byte.",
+        "form": "The laterally sweeping arc remains distinct from the more upright common carotid and vertebral courses. Flat termini are section caps.",
+        "readability": "The saved target remains visible in transverse and long axis (6315 and 7238 target pixels). The 32% and 0% skin settings preserve the exact transverse acquisition and selected target mask.",
+        "economy": "One selectable component, 888 triangles and 16016 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/right-subclavian.webp",
+        "sha256": "134adbbb3f860e61182a9f51300e9f78ba81dd61de8ca4e5fffcdbf02f2a43a6",
+        "bytes": 46830
+      }
+    },
+    {
+      "export": "anatomy:z-anatomy:duplex-arteries@r01:right-vertebral",
+      "meshSha256": "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228",
+      "sourceMember": "right-vertebral.npz",
+      "sourceSha256": "5a6667823c024f166bfb3313db53a3171bcd3732455aaf0bd477b765cc4ab2d5",
+      "triangles": 4920,
+      "bytes": 88592,
+      "scope": "saved atlas section orientation",
+      "scene": {
+        "path": "scenes/right-vertebral.mesh",
+        "sha256": "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228",
+        "bytes": 88592,
+        "sameBytes": true
+      },
+      "task": "Locate the small vertebral lumen at the edge of the bony boundary in transverse and trace the visible segment in long axis.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All source vertices and faces remain in atlas coordinates. The only topology addition is the 24 triangles that close the two source end rings. The ordinary scene matches byte for byte.",
+        "form": "The slender course and upper bends remain legible in the two neutral projections. Flat termini are section caps.",
+        "readability": "The saved target remains visible in transverse and long axis (260 and 1253 target pixels). The 32% and 0% skin settings preserve the exact transverse acquisition and selected target mask.",
+        "economy": "One selectable component, 4920 triangles and 88592 bytes preserve the required native course and section caps."
+      },
+      "comparison": {
+        "path": ".artifacts/wave-5c-bundles/batch-2/arteries/views/right-vertebral.webp",
+        "sha256": "2266dc5e195b855617c65831a94f679c3acaa80c6045b8e79102d31f1d26bd4a",
+        "bytes": 43102
+      }
+    }
+  ]
+}

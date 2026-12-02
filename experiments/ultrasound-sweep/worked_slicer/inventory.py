@@ -1,4 +1,4 @@
-"""Reconcile the frozen Wave 5B Worked gap rows against a hydrated canonical seal."""
+"""Validate the canonical Worked seals and reconcile the frozen Wave 5B gap rows."""
 
 import argparse
 import csv
@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import survey_chapter_assets as survey
 
@@ -18,6 +19,8 @@ from .schema import load_visit, mesh_bytes, visit_data
 
 PACKAGE = Path(__file__).resolve().parent
 DECISION = survey.CAMPAIGN / "wave-5b/closeout.json"
+COMBINED_DECISION = survey.CAMPAIGN / "wave-5-closeout.json"
+COMBINED_WAVE = "5C-5E"
 SCOPE = PACKAGE / "inventory_scope.json"
 EXPECTED_CHAPTERS = 86
 EXPECTED_REGISTERED = 78
@@ -50,8 +53,9 @@ def receipt_inputs(decision, path):
         decision["baselineManifestSha256"], decision["overlayRoutesSha256"], decision["baselineWorkedReceiptSha256"],
     ):
         raise ValueError("Accepted overlay does not match the closeout decision")
-    if (verification["status"], verification["overlayReceiptSha256"], verification["controls"],
-            verification["heldControls"]) != ("passed", decision["overlayReceiptSha256"], 324, 8):
+    controls = decision.get("verificationControls", {"controls": 324, "heldControls": 8})
+    if (verification["status"] != "passed" or verification["overlayReceiptSha256"] != decision["overlayReceiptSha256"]
+            or any(verification[key] != value for key, value in controls.items())):
         raise ValueError("Accepted overlay verification does not cover the saved and control dispositions")
     return receipt, routes
 
@@ -126,6 +130,79 @@ def checked_catalog_scope(catalog, registry, decision, *, overlay_receipt=None):
             or sum(len(c["exceptions"]) for v in scope["visits"] for c in v["chapters"]) != EXPECTED_EXCEPTION_USES):
         raise ValueError("Canonical Worked chapter or approved exception-use count differs")
     return checked
+
+
+def predecessor_metadata(catalog, decision):
+    """Recover the metadata of the Wave 5B seal from the additive catalog."""
+    scope = catalog["registeredAcquisitions"]
+    promoted = decision["visits"]
+    visits = [
+        dict(visit, route=Path(visit["route"]).with_name(f"{visit['id']}.html").as_posix())
+        if visit["id"] in promoted else visit
+        for visit in catalog["visits"]
+    ]
+    legacy_scope = {key: value for key, value in scope.items() if key not in {"waves", "visits"}}
+    legacy_scope["visits"] = [visit for visit in scope["visits"] if visit["id"] not in promoted]
+    legacy = dict(visits=visits, chapterMeshBindings=catalog["chapterMeshBindings"],
+                  registeredAcquisitions=legacy_scope)
+    if survey.fingerprint(legacy) != decision["baselineWorkedMetadataSha256"]:
+        raise ValueError("The retained Wave 5B catalog metadata changed")
+    return legacy
+
+
+def combined_receipt(decision):
+    """Project the independently approved overlay metadata from the tracked inputs."""
+    from .compact import load_visit as load_compact
+
+    sources = decision["visits"]
+    order = decision["visitOrder"]
+    if len(order) != len(sources) or set(order) != sources.keys():
+        raise ValueError("Combined decision must order each approved visit exactly once")
+    visits = []
+    for name in order:
+        source = sources[name]
+        declaration, digest = load_compact(survey.repo_file(survey.ROOT, source["declaration"]))
+        visit = declared_visit(declaration, digest)
+        route = source["route"]
+        directory, _, filename = visit["route"].rpartition("/")
+        tag, separator, suffix = route.removeprefix(directory + "/").partition(filename)
+        if not separator or suffix or tag not in {"wave5c-", "wave5d-", "wave5e-"}:
+            raise ValueError(f"Combined Worked visit has an invalid registered route: {route}")
+        holds = declaration.get("heldChapters", {})
+        approved = source["originalPlayback"]
+        if holds != {key: {field: value for field, value in row.items() if field != "route"}
+                     for key, row in approved.items()}:
+            raise ValueError(f"Combined ordinary-playback decision differs from its declaration: {name}")
+        for chapter, row in approved.items():
+            if not re.fullmatch(re.escape(f"{visit['route']}?chapter={chapter}&frame=") + r"[0-9]+", row["route"]):
+                raise ValueError(f"Invalid combined ordinary-playback route: {name}/{chapter}")
+        visits.append(dict(visit, route=route, routeNamespace=tag, heldChapters=approved,
+                           proposedExceptions=declaration.get("proposedExceptions", [])))
+    return {"visits": visits, **{key: scope["receipt"] for key, scope in decision["standalone"].items()}}
+
+
+def checked_combined_scope(catalog, registry, legacy_decision, decision, *, overlay_receipt=None):
+    from .canonical import wave_catalog, wave_visits
+
+    if decision["schemaVersion"] != 2 or decision["wave"] != COMBINED_WAVE or decision["authority"] != "reseal":
+        raise ValueError("Combined canonical Worked catalog requires the Wave 5C–5E reseal decision")
+    legacy = predecessor_metadata(catalog, decision)
+    checked_catalog_scope(legacy, registry, legacy_decision)
+    projected = combined_receipt(decision)
+    if overlay_receipt is not None and any(overlay_receipt[key] != rows for key, rows in projected.items()):
+        raise ValueError("Combined closeout decisions differ from the accepted cumulative overlay")
+    expected = wave_catalog(legacy, decision, projected, wave_visits(survey.ROOT, decision, projected))
+    if any(catalog[key] != expected[key] for key in ("visits", "chapterMeshBindings", "registeredAcquisitions")):
+        raise ValueError("Combined Worked catalog differs from the exact approved visits and dispositions")
+    scope = catalog["registeredAcquisitions"]
+    visits = scope["visits"]
+    if (len(visits), sum(len(visit["chapters"]) for visit in visits),
+            sum(len(visit.get("heldChapters", {})) for visit in visits)) != (32, 388, 22):
+        raise ValueError("Expected 32 combined visits, 388 registered chapters and 22 ordinary-playback holds")
+    standalone = scope["waves"][COMBINED_WAVE]["standalone"]
+    if (len(standalone["duplex"]["receipt"]["stations"]), len(standalone["cardiac"]["receipt"]["views"])) != (18, 17):
+        raise ValueError("Expected 18 standalone duplex stations and 17 standalone cardiac views")
+    return scope
 
 
 def check_routes(old, new, retired):
@@ -273,7 +350,7 @@ def reconcile(baseline, checked, scenes, scope):
     return result
 
 
-def gate(release, digest, baseline_path, baseline_worked, approved_overlay, output):
+def gate(release, digest, baseline_path, baseline_worked, approved_overlay, output, *, worked_package=None):
     manifest = release / "manifest.json"
     player = survey.PackedPlayer(release, manifest, digest)
     decision = survey.read_json(DECISION)
@@ -282,6 +359,7 @@ def gate(release, digest, baseline_path, baseline_worked, approved_overlay, outp
     budgets = SweepLoadBudgets.read(survey.ROOT, required=True)
     registry, worked, _, metadata = survey.metadata_gate(
         lock, None, hydrated=True, load_budgets=budgets, canonical_worked=True,
+        worked_package=worked_package,
     )
     old_worked = checked_json(baseline_worked / "catalog.json", decision["baselineWorkedCatalogSha256"])
     old_receipt = checked_json(baseline_worked / "receipt.json", decision["baselineWorkedReceiptSha256"])
@@ -342,6 +420,75 @@ def gate(release, digest, baseline_path, baseline_worked, approved_overlay, outp
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
+def checked_combined_routes(player, overlay, routes, edits):
+    from .canonical import edit_wave_pages
+    from .overlay import file_route
+
+    with TemporaryDirectory(prefix="worked-closeout-edits-") as temporary:
+        scratch = Path(temporary)
+        for edit in edits:
+            relative = file_route(edit["route"])
+            source = survey.repo_file(overlay / "ultrasound-player", relative)
+            raw = survey.verify_bytes(source.read_bytes(), {"path": relative, **routes[edit["route"]]})
+            target = scratch / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        transitions = edit_wave_pages(scratch, routes, edits)
+    actual = {url: claim for url, claim in player.release["routes"].items()
+              if url.startswith(survey.PLAYER_PREFIX) and not claim.get("localOnly")}
+    survey.check_membership("Combined canonical player routes", routes, actual)
+    for url, expected in routes.items():
+        if any(expected[key] != actual[url][key] for key in ("sha256", "bytes")):
+            raise ValueError(f"Combined canonical route differs from the approved overlay and edits: {url}")
+    return transitions
+
+
+def combined_gate(release, digest, baseline_path, baseline_worked, approved_overlay, output, *, worked_package):
+    manifest = release / "manifest.json"
+    player = survey.PackedPlayer(release, manifest, digest)
+    decision = survey.read_json(COMBINED_DECISION)
+    accepted, routes = receipt_inputs(decision, approved_overlay)
+    lock = survey.read_json(survey.CAMPAIGN / "wave-5-metadata.json")
+    budgets = SweepLoadBudgets.read(survey.ROOT, required=True)
+    registry, worked, _, metadata = survey.metadata_gate(
+        lock, None, hydrated=True, load_budgets=budgets, canonical_worked=True, worked_package=worked_package,
+    )
+    legacy = checked_json(baseline_worked / "catalog.json", decision["baselineWorkedCatalogSha256"])
+    checked_json(baseline_worked / "receipt.json", decision["baselineWorkedReceiptSha256"])
+    if any(legacy[key] != value for key, value in predecessor_metadata(worked, decision).items()):
+        raise ValueError("Combined catalog differs from the retained Wave 5B seal")
+    scope = checked_combined_scope(worked, registry, survey.read_json(DECISION), decision, overlay_receipt=accepted)
+    files = survey.check_release_files(
+        player, manifest, digest, worked, lock["standaloneReleaseFilesSha256"], load_budgets=budgets,
+    )
+    if any(metadata[field] for field in ("structuralGaps", "pendingExceptions", "pinnedUsesNeedingTaskReview")):
+        raise ValueError("A previously closed Wave 5A standalone slot drifted")
+    transitions = checked_combined_routes(player, approved_overlay, routes, decision["pageEdits"])
+    baseline = survey.retained_inventory(baseline_path)
+    visits = scope["visits"]
+    standalone = scope["waves"][COMBINED_WAVE]["standalone"]
+    report = {
+        "schemaVersion": 2,
+        "wave": COMBINED_WAVE,
+        "galleryManifestSha256": digest,
+        "baselineManifestSha256": decision["baselineManifestSha256"],
+        "baselineInventorySha256": sha256(baseline_path.read_bytes()).hexdigest(),
+        "baselineInventoryRows": len(baseline),
+        "verifiedPlayerFiles": files,
+        "verifiedPlayerRoutes": len(routes),
+        "registeredVisits": len(visits),
+        "registeredChapters": sum(len(visit["chapters"]) for visit in visits),
+        "heldChapters": sum(len(visit.get("heldChapters", {})) for visit in visits),
+        "approvedExceptionUses": sum(len(chapter["exceptions"]) for visit in visits for chapter in visit["chapters"]),
+        "standaloneDuplexStations": len(standalone["duplex"]["receipt"]["stations"]),
+        "standaloneCardiacViews": len(standalone["cardiac"]["receipt"]["views"]),
+        "pageEdits": transitions,
+    }
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "receipt.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+
 def cli(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("release", type=Path)
@@ -349,10 +496,14 @@ def cli(argv):
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--baseline-worked", required=True, type=Path)
     parser.add_argument("--approved-overlay", required=True, type=Path)
+    parser.add_argument("--worked-package", type=Path, help="Verify a selected canonical Worked package")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
-        gate(args.release.resolve(), args.manifest_sha256, args.baseline, args.baseline_worked,
-             args.approved_overlay, args.output)
+        package = args.worked_package or survey.STUDY / "gallery-worked"
+        decision = survey.read_json(package / "receipt.json").get("closeoutDecision")
+        validate = combined_gate if decision == COMBINED_DECISION.relative_to(survey.ROOT).as_posix() else gate
+        validate(args.release.resolve(), args.manifest_sha256, args.baseline, args.baseline_worked,
+                 args.approved_overlay, args.output, worked_package=package)
     except (ValueError, KeyError, OSError, TypeError, csv.Error, subprocess.CalledProcessError) as exc:
-        parser.exit(1, f"Wave 5B gate failed: {exc}\n")
+        parser.exit(1, f"Canonical Worked gate failed: {exc}\n")

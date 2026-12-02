@@ -1103,7 +1103,7 @@ function scopeLink(tour) {
 const partStates = {
   ready: 'Meets the wave gate', pending: 'Assessment needed', below: 'Below target', gap: 'Structural gap',
 };
-function activeWaveCoverage(coverage) {
+function activeWaveCoverage(coverage, standalone = {}) {
   const target = $('route-coverage');
   const bands = Object.entries(coverage.bands);
   const total = bands.reduce((sum, [, sweeps]) => sum + sweeps.length, 0);
@@ -1164,6 +1164,12 @@ function activeWaveCoverage(coverage) {
       row.dataset.surface = surface;
       const title = make('th', labels[surface]);
       title.scope = 'row';
+      const route = standalone[surface === 'carotid-duplex' ? 'duplex' : surface];
+      if (route) {
+        const link = make('a', labels[surface]);
+        link.href = studyURL(route);
+        title.replaceChildren(link);
+      }
       row.append(title);
       for (const value of [scope.wave, scope.total + ' ' + scope.unit, scope.gaps]) row.insertCell().textContent = value;
     }
@@ -1233,7 +1239,7 @@ async function showFreshness(build) {
 function workedOverlayCoverage(overlay) {
   const panel = make('section');
   panel.id = 'worked-overlay-coverage';
-  panel.append(make('h3', 'Opt-in Wave 5B'));
+  panel.append(make('h3', `Opt-in Wave ${overlay.wave ?? '5B'}`));
   const status = overlay.controlChapters === null ? overlay.status
     : overlay.status + ' · ' + overlay.controlChapters + ' control chapters checked';
   const evidence = make('p', status + ' · ');
@@ -1246,6 +1252,24 @@ function workedOverlayCoverage(overlay) {
     evidence.append(' · ', timing);
   }
   panel.append(evidence);
+  if (overlay.duplex) {
+    const row = make('p');
+    const exam = make('a', `Bilateral carotid duplex (${overlay.duplex.stations} stations)`);
+    exam.href = overlay.duplex.url;
+    const checks = make('a', 'Duplex verification');
+    checks.href = overlay.duplex.evidence;
+    row.append(exam, ' · ', checks);
+    panel.append(row);
+  }
+  if (overlay.cardiac) {
+    const row = make('p');
+    const exam = make('a', `Standalone cardiac (${overlay.cardiac.views} views)`);
+    exam.href = overlay.cardiac.url;
+    const checks = make('a', 'Cardiac verification');
+    checks.href = overlay.cardiac.evidence;
+    row.append(exam, ' · ', checks);
+    panel.append(row);
+  }
   for (const visit of overlay.visits) {
     const entry = make('details');
     entry.open = overlay.visits.length === 1;
@@ -1265,7 +1289,9 @@ function workedOverlayCoverage(overlay) {
       entry.append(make('p', `${held} ${held === 1 ? 'chapter retains' : 'chapters retain'} ordinary playback pending review.`));
     }
     for (const [name, label] of [
-      ['ctAccuracy', 'CT accuracy'], ['nodeAccuracy', 'Authored node accuracy'],
+      ['ctAccuracy', overlay.wave === '5B' || !overlay.wave ? 'CT accuracy' : 'Acquisition accuracy'],
+      ['authoredAccuracy', 'Authored anatomy accuracy'],
+      ['nodeAccuracy', 'Authored node accuracy'],
       ['noduleAccuracy', 'Nodule and gland accuracy'], ['shadowAccuracy', 'Shadow visibility'],
       ['abdomenAccuracy', 'Abdomen accuracy'],
       ['breastAccuracy', 'Breast and axilla accuracy'],
@@ -1286,7 +1312,7 @@ function workedOverlayCoverage(overlay) {
 function coverageView(manifest) {
   const panel = $('coverage');
   const content = $('coverage-content');
-  if (manifest.coverage) activeWaveCoverage(manifest.coverage);
+  if (manifest.coverage) activeWaveCoverage(manifest.coverage, manifest.workedAcquisitions?.standalone);
   const cases = manifest.cases ?? [];
   const sweepFiles = manifest.sweepHashes ?? {};
   const sweeps = Object.keys(sweepFiles).sort(byText);
@@ -1316,9 +1342,10 @@ function coverageView(manifest) {
       const list = make('ul');
       for (const chapter of entry.chapters) {
         const item = make('li');
-        const link = make('a', chapter.title);
-        const frame = manifest.workedAcquisitionFrames?.[entry.id]?.[chapter.id] ?? chapter.evidenceFrame;
-        link.href = acquisitionURL({ ...chapter, url: new URL(workedURL(entry.url)), chapter: chapter.id, frame });
+        const saved = manifest.workedAcquisitions?.visits[entry.id]?.[chapter.id];
+        const link = make('a', chapter.title + (saved?.held ? ' · Ordinary playback' : ''));
+        link.href = saved ? studyURL(saved.url) : acquisitionURL({ url: workedURL(entry.url),
+          chapter: chapter.id, frame: chapter.evidenceFrame });
         item.append(link);
         const facts = manifest.workedCoverage?.[entry.id]?.[chapter.id];
         if (facts) item.append(' · ' + (facts.fullyPinned ? 'Fully pinned primary anatomy' :

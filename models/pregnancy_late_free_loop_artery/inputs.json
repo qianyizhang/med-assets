@@ -1,0 +1,54 @@
+{
+  "native-cord": {
+    "sourceId": "anatomy:authored:pregnancy-late@r01:cord",
+    "title": "cord",
+    "sourceType": "governed exact port",
+    "subject": "authored stage anatomy",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "models/pregnancy_late_ultrasound/exports/r01/cord.mesh",
+    "bytes": 90032,
+    "sha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9"
+  },
+  "original-pelvic-arteries": {
+    "sourceId": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+    "title": "umbilical-arteries",
+    "sourceType": "governed exact port",
+    "subject": "authored stage anatomy",
+    "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-arteries.mesh",
+    "bytes": 217280,
+    "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59"
+  },
+  "gestation": {
+    "sourceId": "source:authored:late-ua-gestation",
+    "title": "gestation",
+    "sourceType": "retained authored field",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+    "bytes": 28489,
+    "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+  },
+  "primitives": {
+    "sourceId": "source:authored:late-ua-primitives",
+    "title": "primitives",
+    "sourceType": "retained authored field",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+    "bytes": 9634,
+    "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+  },
+  "frozen-volume": {
+    "sourceId": "source:authored:late-ua-frozen-volume",
+    "title": "frozen-volume",
+    "sourceType": "retained authored field",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-late.js",
+    "bytes": 307652,
+    "sha256": "1ae47f5251a79d2530874a9ce47eca04153ab584e39238be2507c9d324a48ad1"
+  }
+}

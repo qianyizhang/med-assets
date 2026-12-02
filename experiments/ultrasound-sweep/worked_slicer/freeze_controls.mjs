@@ -40,7 +40,9 @@ try {
   const controls = [];
   for (const route of request.tours) {
     await page.goto(origin + route);
-    const links = await page.locator('#reportEvidence li a').evaluateAll(items => items.map(link => link.href));
+    const requested = request.chapters?.[route];
+    const links = requested ? requested.map(({id, frame}) => `${origin}${route}?chapter=${id}&frame=${frame}#exam`)
+      : await page.locator('#reportEvidence li a').evaluateAll(items => items.map(link => link.href));
     assert.ok(links.length, route);
     const seen = new Set();
     for (const [index, link] of links.entries()) {

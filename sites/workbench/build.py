@@ -25,6 +25,7 @@ from survey_chapter_assets import (
     scene_path,
     standalone_sweeps,
 )
+
 from assetkit.sweep_loads import SweepLoadBudgets
 from assetkit.ultrasound import read_gallery_references
 from sites.workbench.checkpoint import (
@@ -37,7 +38,7 @@ from sites.workbench.ultrasound.snapshot import (
     project_assets,
     project_coverage,
     project_review,
-    project_worked_acquisition_frames,
+    project_worked_acquisitions,
     project_worked_overlay,
 )
 
@@ -300,8 +301,8 @@ def assemble(player, release, release_identity):
     manifest["reviewSnapshot"] = review
     manifest["coverage"] = project_coverage(rows, manifest["cases"], gate, WAVES)
     if canonical_worked:
-        manifest["workedAcquisitionFrames"] = project_worked_acquisition_frames(
-            manifest["cases"], catalog["registeredAcquisitions"]
+        manifest["workedAcquisitions"] = project_worked_acquisitions(
+            manifest["cases"], catalog, routes
         )
     manifest["declaredAssets"], catalog_inputs = project_assets(
         rows, manifest["cases"], review, registry, REPO, target

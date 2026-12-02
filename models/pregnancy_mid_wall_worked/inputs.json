@@ -1,0 +1,94 @@
+{
+  "gestational-field": {
+    "sourceId": "source:authored:mid-wall-gestational-field",
+    "title": "gestational field",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+    "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+    "bytes": 28489
+  },
+  "gestational-primitives": {
+    "sourceId": "source:authored:mid-wall-gestational-primitives",
+    "title": "gestational primitives",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+    "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+    "bytes": 9634
+  },
+  "worked-omphalocele": {
+    "sourceId": "source:authored:mid-wall-worked-omphalocele",
+    "title": "worked omphalocele",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-omphalocele-model.js",
+    "sha256": "683f022fee32a7faa1bd3d2a298f37f6144fa0ac8c82c3054c3c673e43a484c0",
+    "bytes": 3632
+  },
+  "worked-ownership": {
+    "sourceId": "source:authored:mid-wall-worked-ownership",
+    "title": "worked ownership",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+    "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+    "bytes": 12659
+  },
+  "worked-chapters": {
+    "sourceId": "source:authored:mid-wall-worked-chapters",
+    "title": "worked chapters",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+    "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+    "bytes": 24502
+  },
+  "mid-coordinates": {
+    "sourceId": "source:authored:mid-wall-mid-coordinates",
+    "title": "mid coordinates",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-mid.js",
+    "sha256": "c47a8b7f420118409d88869c4605547aaa893632ca70beb2fc4f6fe7d6cdc779",
+    "bytes": 254558
+  },
+  "cord-source-ledger": {
+    "sourceId": "source:authored:mid-wall-cord-source-ledger",
+    "title": "cord source ledger",
+    "sourceType": "exact authored teaching input",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/inputs.json",
+    "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e",
+    "bytes": 4666
+  },
+  "native-cord": {
+    "sourceId": "anatomy:authored:pregnancy-mid@r05:cord",
+    "title": "cord",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+    "path": "models/pregnancy_mid_ultrasound/exports/r05/cord.mesh",
+    "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+    "bytes": 125168
+  },
+  "native-fetus": {
+    "sourceId": "anatomy:authored:pregnancy-mid@r01:fetus",
+    "title": "fetus",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-20-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+    "path": "models/pregnancy_mid_ultrasound/exports/r01/fetus.mesh",
+    "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+    "bytes": 144032
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "falx": {
+    "sourceId": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+    "title": "falx",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
+    "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+    "bytes": 36032
+  },
+  "cavum": {
+    "sourceId": "anatomy:authored:pregnancy-late@r05:cavum",
+    "title": "cavum",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+    "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+    "bytes": 47984
+  },
+  "thalami": {
+    "sourceId": "anatomy:authored:pregnancy-late@r05:thalami",
+    "title": "thalami",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+    "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+    "bytes": 159464
+  },
+  "stomach": {
+    "sourceId": "anatomy:authored:pregnancy-late@r05:stomach",
+    "title": "stomach",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+    "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+    "bytes": 107168
+  },
+  "umbilical-vein": {
+    "sourceId": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+    "title": "umbilical-vein",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+    "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+    "bytes": 118400
+  },
+  "femur": {
+    "sourceId": "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+    "title": "femur",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/femur.mesh",
+    "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+    "bytes": 90056
+  },
+  "calvarium": {
+    "sourceId": "anatomy:authored:pregnancy-late@r02:calvarium",
+    "title": "calvarium",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/r02/calvarium.mesh",
+    "sha256": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+    "bytes": 143984
+  },
+  "fetus": {
+    "sourceId": "anatomy:authored:pregnancy-late@r03:fetus",
+    "title": "fetus",
+    "sourceType": "governed exact export",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "record": "models/pregnancy_late_ultrasound/asset.record.json",
+    "path": "models/pregnancy_late_ultrasound/exports/r03/fetus.mesh",
+    "sha256": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+    "bytes": 144032
+  },
+  "volume": {
+    "sourceId": "source:authored:late-abnormal-volume",
+    "title": "volume",
+    "sourceType": "retained authored source",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-late.js",
+    "sha256": "1ae47f5251a79d2530874a9ce47eca04153ab584e39238be2507c9d324a48ad1",
+    "bytes": 307652
+  },
+  "chapters": {
+    "sourceId": "source:authored:late-abnormal-chapters",
+    "title": "chapters",
+    "sourceType": "retained authored source",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
+    "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+    "bytes": 24502
+  },
+  "sampler": {
+    "sourceId": "source:authored:late-abnormal-sampler",
+    "title": "sampler",
+    "sourceType": "retained authored source",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
+    "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+    "bytes": 12659
+  },
+  "gestation": {
+    "sourceId": "source:authored:late-abnormal-gestation",
+    "title": "gestation",
+    "sourceType": "retained authored source",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+    "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+    "bytes": 28489
+  },
+  "primitives": {
+    "sourceId": "source:authored:late-abnormal-primitives",
+    "title": "primitives",
+    "sourceType": "retained authored source",
+    "subject": "authored-pregnancy-32-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+    "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+    "bytes": 9634
+  }
+}
