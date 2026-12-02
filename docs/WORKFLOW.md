@@ -51,7 +51,7 @@ result and record the environment used for any scientific dependencies.
 | Record | Ownership and use |
 | --- | --- |
 | [AssetKit package declarations](../src/assetkit/README.md) | Package owners maintain exact revisions, exports, provenance and recipe inputs in their `asset.record.json` files. |
-| [Library admission](../sites/anatomy-gallery/library-admission.json) | Gallery owners author retained-file dispositions. The Library compiler and AssetKit derive the admission rows from declared package exports and compiled readers, while carrying those dispositions into the proposed ledger. |
+| [Library admission](../sites/anatomy-gallery/library-admission.json) | Gallery owns the issued delivery aliases, retained entry IDs and dispositions. Repository-side preparation resolves governed export refs and their pins. The isolated compiler checks its readers against those bindings. The admission plan carries retained dispositions into the proposed ledger. |
 | [Public delivery index](../sites/anatomy-gallery/app/src/content/assets/delivery-index.json) | The source index authorizes the published asset routes. Gallery assembly copies its exact bytes to the generated `r2-trial.json` used by the Worker. |
 | [Accepted assessments](../reviews/teaching-assessments/current-assessments.json) and [maintained selections](gallery/maintained-selections.json) | The promotion workflow records the accepted review, attribution and selection. It generates the [teaching register](gallery/maintained-models.md) and [scorecard](../records/campaigns/teaching-asset-review/current-coverage.md) from those records. |
 

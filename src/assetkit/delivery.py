@@ -303,9 +303,7 @@ class DeliveryGraph:
         from .gallery import ADMISSION, CANDIDATE_READER
 
         root = repo.resolve()
-        consumers = _load_native_consumers(root)
-        existing_ids = {c.id for c in consumers}
-        consumers.extend(_load_ultrasound_sweep_consumers(root, existing_ids, registry))
+        consumers = _native_and_sweep_consumers(root, registry)
         if (root / EXTERIOR_ATLAS_CONFIG).is_file():
             atlas = read_exterior_atlas(root)
             consumers.append(
@@ -999,17 +997,21 @@ def _body_systems_consumers(repo: Path, registry: AssetRegistry | None) -> Itera
 def _gallery_consumers(repo: Path, registry: AssetRegistry | None) -> Iterable[Consumer]:
     from .gallery import ADMISSION, read_library_admission
 
+    if registry is None:
+        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     pins_by_route: dict[str, list[Pin]] = {}
     for row in read_library_admission(repo, registry).paths.values():
         if row.ref is None:
             continue
+        asset = registry.get(row.ref.asset)
+        assert asset is not None  # The admission already resolved this exact ref.
         pin = Pin(
             asset_id=row.ref.asset,
             revision_id=row.ref.revision,
             export_id=row.ref.export,
             sha256=row.sha256,
             stage="catalog",
-            record=row.ref.record,
+            record=asset.source_manifest,
         )
         for route in sorted({reader.route for reader in row.readers}):
             pins_by_route.setdefault(route, []).append(pin)
@@ -1077,6 +1079,17 @@ def _load_native_consumers(repo: Path) -> list[Consumer]:
                 )
             )
     return consumers
+
+
+def _native_and_sweep_consumers(repo: Path, registry: AssetRegistry | None) -> list[Consumer]:
+    consumers = _load_native_consumers(repo)
+    consumers.extend(_load_ultrasound_sweep_consumers(repo, {c.id for c in consumers}, registry))
+    return consumers
+
+
+def ultrasound_sweep_consumers(repo: Path, registry: AssetRegistry) -> list[Consumer]:
+    """Read the sweep declarations independently of the Gallery admission they help compile."""
+    return [c for c in _native_and_sweep_consumers(repo, registry) if c.kind == "ultrasound-sweep"]
 
 
 def _load_ultrasound_sweep_consumers(

@@ -13,9 +13,9 @@ from med_assets.artifacts import repo_file, unique_keys, verify_bytes, verify_pa
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog
 from ultrasound_library import worked_library
 
-from assetkit.delivery import DeliveryGraph
+from assetkit.delivery import ultrasound_sweep_consumers
 from assetkit.package_records import record_assets
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = 'gallery-discovery'
@@ -218,7 +218,7 @@ def native_library_entry(repo, asset, revision, export):
                 sha256=export.sha256, bytes=export.bytes, sources=sources, status=rev['status'])
 
 
-def discovery_metadata(repo):
+def discovery_metadata(repo, registry, admission):
     study = repo / STUDY
     package = study / PACKAGE
     receipt = read(package / 'receipt.json')
@@ -226,9 +226,7 @@ def discovery_metadata(repo):
     catalog = read(package / 'catalog.json')
     if inputs(study) != receipt['inputs']:
         raise ValueError('Sweep or reference declarations changed. Refresh the Gallery discovery package.')
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
-    graph = DeliveryGraph.load(repo, include_legacy_adapters=False, registry=registry)
-    consumers = {c.id.rsplit(':', 1)[-1]: c for c in graph.consumers if c.kind == 'ultrasound-sweep'}
+    consumers = {c.id.rsplit(':', 1)[-1]: c for c in ultrasound_sweep_consumers(repo, registry)}
     tours, refs = catalog['tours'], catalog['references']
     if set(consumers) != set(receipt['packs']) or len(tours) != len(consumers) or {t['id'] for t in tours} != set(consumers):
         raise ValueError('Gallery sweep coverage differs from the native catalog.')
@@ -256,24 +254,25 @@ def discovery_metadata(repo):
             group += ' · ' + tour['pregnancyStage']['age']
         links.append(dict(id=slug, title=tour['title'], group=group, stops=stops, exports=uses,
                           note=tour['sourceNote'], landmarks=tour['landmarks']))
-    admission = read(repo / 'sites/anatomy-gallery/library-admission.json')['paths']
-    families = {row['ref']['asset']: row['readers'][0]['family'] for row in admission.values() if row.get('ref')}
+    native = [(path, row, ExportRef.model_validate(row['ref'])) for path, row in admission.items() if row.get('ref')]
+    families = {ref.asset: row['readers'][0]['family'] for _, row, ref in native}
+    aliases = {ref.key: path for path, _, ref in native}
     active = {digest for tour in tours for digest in tour['meshSha256'].values()}
     already_archived = catalog.get('retainedGeometry', {})
     worked_readers = worked_geometry_readers(repo)
     # Prior Library revisions stay discoverable while an exact Worked alias retains them.
-    for path, row in admission.items():
+    for path, row, ref in native:
         digest = row['sha256']
-        if not row.get('ref') or digest in active or digest in already_archived or digest not in worked_readers:
+        if digest in active or digest in already_archived or digest not in worked_readers:
             continue
-        ref = RecordExportRef.model_validate(row['ref'])
-        asset, _, export = registry.require_record_export(ref)
-        if export.format != 'mesh' or (export.path, export.sha256, export.bytes) != (path, digest, worked_readers[digest]):
+        asset, _, export = registry.resolve_export(ref.asset, ref.revision, ref.export)
+        if export.format != 'mesh' or (export.sha256, export.bytes) != (digest, worked_readers[digest]):
             raise ValueError(f'Retained native Library revision differs from its Worked reader: {path}')
-        key = f'{ref.asset}@{ref.revision}:{ref.export}'
-        assets[key] = native_library_entry(repo, asset, ref.revision, export) | {'group': 'Ultrasound'}
+        assets[ref.key] = native_library_entry(repo, asset, ref.revision, export) | {'group': 'Ultrasound'}
     declarations = read(repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json')
     worked = worked_library(repo, registry, study, declarations['workedAnatomy'])
+    for key, entry in (*assets.items(), *worked.items()):
+        entry['path'] = aliases.get(key, entry['path'])
     return dict(tours=links, assets=assets, workedAssets=worked, references=refs, heldTours=catalog['heldTours'], families=families)
 
 

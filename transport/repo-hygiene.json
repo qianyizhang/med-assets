@@ -139,7 +139,7 @@
     },
     "sites/anatomy-gallery/app/src/content/gallery/library-packages.json": {
       "maxBytes": 250000,
-      "maxLines": 3641
+      "maxLines": 3458
     },
     "sources/datasets/bp3d-4.0-body-studies/external-source-map.json": {
       "maxBytes": 250000,

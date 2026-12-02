@@ -32,10 +32,12 @@ class UltrasoundProgressTests(unittest.TestCase):
             folder = repo / "development/asset-reviews/fixture"
             folder.mkdir(parents=True)
             ref = RecordExportRef(
-                record="owner.json", asset="fixture:case:part", revision="r01", export="mesh"
+                record="asset.record.json", asset="fixture:case:part", revision="r01", export="mesh"
             )
             key = f"{ref.asset}@{ref.revision}:{ref.export}"
-            (repo / ref.record).write_text(json.dumps({"sources": [{"sourceId": "fixture"}]}))
+            source_url = "https://example.invalid/fixture"
+            owner = {"assetId": ref.asset, "sources": [{"sourceId": "fixture", "url": source_url}]}
+            other = {"assetId": "fixture:case:other", "sources": [{"sourceId": "fixture"}]}
             mesh_path = repo / "fixture.mesh"
             mesh_path.write_bytes(b"synthetic packed mesh")
             identity = dict(
@@ -94,6 +96,10 @@ class UltrasoundProgressTests(unittest.TestCase):
                 ("rubric-mismatch", [4, 4, 4, 4], {}, False, False),
             ):
                 with self.subTest(name=name):
+                    document = owner if name == "all-threes" else {
+                        "schemaVersion": 2, "assets": [other, owner]
+                    }
+                    (repo / ref.record).write_text(json.dumps(document))
                     scores = dict(zip(AXES, values, strict=True))
                     record = dict(
                         **SELECTOR,
@@ -160,3 +166,4 @@ class UltrasoundProgressTests(unittest.TestCase):
                     self.assertIs(output["exemplar"], exemplar)
                     self.assertEqual(output["scores"], scores)
                     self.assertEqual(output["scope"], record["note"])
+                    self.assertEqual(output["sourceUrl"], source_url)

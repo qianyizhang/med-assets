@@ -71,7 +71,7 @@ def plan_gallery_admission(site):
     with tempfile.TemporaryDirectory(prefix='gallery-admission-') as temporary:
         teaching = Path(temporary) / 'teaching-inputs'
         index = site / 'app/src/content/assets/delivery-index.json'
-        prepare_library_inputs(site.parents[1], index, teaching)
+        prepare_library_inputs(site.parents[1], index, teaching, planning=True)
         compile_library(site, site / 'app', 'candidate', plan_inputs=teaching)
 
 

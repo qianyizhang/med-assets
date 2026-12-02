@@ -123,9 +123,10 @@ def test_gallery_compiler_gate_rejects_false_claims(
     if mutation == "remove":
         del paths[LIVER]
     elif mutation == "ref":
-        paths[LIVER]["ref"] = paths[TERMINAL]["ref"]
+        paths[LIVER]["ref"] = paths.pop(TERMINAL)["ref"]
     elif mutation == "historical":
         paths[LIVER]["disposition"] = paths[LIVER_SOURCE]["disposition"]
+        paths[LIVER]["entryId"] = "incorrect-retained-liver"
         del paths[LIVER]["ref"]
     elif mutation == "replay":
         paths[LIVER_SOURCE]["disposition"]["evidence"] = "models/diaphragm/asset.record.json"
@@ -188,7 +189,7 @@ def test_native_catalog_checks_payloads_without_blocking_unrelated_exports(
 
     admission = gate.LibraryAdmission.model_validate(
         {
-            "schemaVersion": 1,
+            "schemaVersion": 2,
             "paths": {
                 broken_path: {
                     "sha256": digest,
@@ -255,6 +256,7 @@ def _stage_compiler_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> P
                 if selection.shared_owner:
                     maintained.update(label=selection.label, sharedOwner=selection.shared_owner)
                 row["maintained"] = maintained
+                row["assessmentSha256"] = accepted.sha256
             campaign.append(row)
         return campaign
 
@@ -267,6 +269,19 @@ def _stage_compiler_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> P
         content / "assets/delivery-index.json",
         content / "gallery/teaching-inputs",
     )
+    stale = _read(REPO / gate.ADMISSION)
+    stale["paths"][ADIPOSE]["sha256"] = "0" * 64
+    read_document = gate._document
+    with monkeypatch.context() as planning:
+        planning.setattr(
+            gate,
+            "_document",
+            lambda repo, name: stale if name == gate.ADMISSION else read_document(repo, name),
+        )
+        # Planning must reach the compiler before checking the proposed pins.
+        runtime.prepare_library_inputs(
+            REPO, content / "assets/delivery-index.json", tmp_path / "plan-inputs", planning=True
+        )
     return project
 
 
@@ -317,7 +332,7 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
     assert "Compiled Gallery Library reader routes or roles differ" in result.stderr
     assert compiled.read_bytes() == previous
 
-    result = compile_candidate(str(content / "teaching-inputs"))
+    result = compile_candidate(str(tmp_path / "plan-inputs"))
     assert result.returncode == 0, result.stderr
     plan = json.loads(result.stdout)
     prior_paths = json.loads(before)["paths"]
@@ -331,18 +346,48 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
     packages = content / "library-packages.json"
     original_packages = _read(packages)
     adipose_ref = prior_paths[ADIPOSE]["ref"]
+    projection = content / "teaching-inputs/assetkit-exports.json"
+    original_projection = projection.read_bytes()
+    staged = json.loads(original_projection)
+    staged["selections"][LIVER]["assessmentSha256"] = "0" * 64
+    projection.write_text(json.dumps(staged))
+    result = compile_candidate()
+    assert result.returncode != 0
+    assert "Gallery assessments differ from the prepared bindings" in result.stderr
+    assert compiled.read_bytes() == previous
+
+    # Distinct declared exports may share the locator and the bytes. The explicit
+    # media selection must still match the identity admitted for this alias.
+    staged = json.loads(original_projection)
+    (admitted_key,) = staged["byPath"][ADIPOSE]
+    sibling = {**adipose_ref, "export": "sibling"}
+    sibling_key = f"{sibling['asset']}@{sibling['revision']}:{sibling['export']}"
+    staged["byRef"][sibling_key] = {**staged["byRef"][admitted_key], "ref": sibling}
+    staged["byPath"][ADIPOSE].append(sibling_key)
+    projection.write_text(json.dumps(staged))
+    declarations = deepcopy(original_packages)
+    next(row for row in declarations["packages"] if row["id"] == "adipose-context")["media"][0] = {
+        "ref": sibling
+    }
+    packages.write_text(json.dumps(declarations))
+    result = compile_candidate()
+    assert result.returncode != 0
+    assert "Gallery media ref differs from the admitted export" in result.stderr
+    assert compiled.read_bytes() == previous
+    projection.write_bytes(original_projection)
+    packages.write_text(json.dumps(original_packages))
     cases = [
         (
             {"ref": {**adipose_ref, "export": "unknown"}},
             "Unknown or unverified Gallery native export",
         ),
-        ({"ref": adipose_ref, "bytes": None}, "Gallery media ref cannot include"),
+        ({"ref": adipose_ref, "bytes": None}, "Gallery media requires a ref or entry ID"),
         (
             {
                 "path": ADIPOSE,
                 **{field: prior_paths[ADIPOSE][field] for field in ("sha256", "bytes")},
             },
-            "Gallery native media requires an AssetKit export ref",
+            "Gallery media requires a ref or entry ID",
         ),
         (
             {"ref": prior_paths[LIVER]["ref"]},
@@ -361,11 +406,12 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
 
     declarations = deepcopy(original_packages)
     row = next(item for item in declarations["packages"] if item["id"] == "liver")
-    next(item for item in row["media"] if item.get("path") == LIVER_SOURCE)["bytes"] += 1
+    retained_id = prior_paths[LIVER_SOURCE]["entryId"]
+    next(item for item in row["media"] if item.get("entryId") == retained_id)["entryId"] += "-wrong"
     packages.write_text(json.dumps(declarations))
     result = compile_candidate(str(content / "teaching-inputs"))
     assert result.returncode != 0
-    assert LIVER_SOURCE in result.stderr
+    assert "Unknown retained Gallery entry" in result.stderr
     assert compiled.read_bytes() == previous
 
     packages.write_text(json.dumps(original_packages))

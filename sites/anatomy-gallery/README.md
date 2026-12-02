@@ -140,10 +140,10 @@ missing or corrupt pack, run its restore command and retry the same route.
 
 The [Library package declarations](app/src/content/gallery/library-packages.json)
 record the Survey source revision and date for the catalogued families. Native
-3D media entries name the package record, asset, revision and export. The build
-resolves their byte counts and SHA-256 values through AssetKit. Retained
-non-native media entries carry their file identities directly. Entries marked
-`deliveryOnly` have no archived Survey source link.
+3D media entries select an asset, revision and export. Retained media entries
+select a Gallery entry ID. [Candidate Library admission](#candidate-library-admission)
+binds each selection to its file identity. The `deliveryOnly` flag omits the
+archived Survey source link.
 
 The v10 rehearsal uses the frozen publication source and a catalog adapter so its
 selection is independent of preview hostname. Retain the adapter while v10
@@ -206,17 +206,18 @@ GLB bodies are in the ignored private recovery ZIP
 
 ## Candidate Library admission
 
-The candidate compiler checks each listed 3D file and its family, revision and
-recommendation routes against [Library admission](library-admission.json).
-Package records own native exports. Candidate assembly and admission planning
-stage their verified identities in `teaching-inputs/assetkit-exports.json`.
-The compiler checks the native files it uses against AssetKit and any matching
-public or local delivery entries. The maintained register and accepted
-assessment store still own selection and review evidence. The admission records
-why retained history, replay sources, frozen deliveries, external dental tools and
-unavailable originals keep their routes. AssetKit `impact` uses the native
-admissions to find candidate Library readers. The catalog pins carry zero
-runtime bundle weight.
+Repository-side preparation resolves [Library admission](library-admission.json)
+against package declarations and accepted teaching evidence. Each governed row
+pins an asset, revision and export ID with the SHA-256 and size. Each retained
+row supplies a stable Gallery entry ID, disposition and evidence. The ledger's
+path keys are issued delivery aliases. Keep an alias when its package moves.
+
+The isolated Node compiler checks its routes, available downloads and
+maintained assessment bindings against the generated
+`teaching-inputs/assetkit-exports.json` and delivery indexes. The projection
+binds the accepted assessment digest without changing the signed review.
+AssetKit `impact` traces the governed refs to their Library routes. Those pins
+carry zero runtime bundle weight.
 
 After updating a package, selection or Library route, use the current compiler
 to plan the admission refresh. Run from the repository root with Node 24, uv
@@ -231,10 +232,11 @@ uv run --offline python sites/anatomy-gallery/tools/framework.py --plan-library-
 Review the native refs, identities and reader changes, then put the reviewed
 JSON in `library-admission.json` and run the normal candidate bootstrap. The plan
 derives routes and byte pins from the compiler and package records. For a newly
-listed file retained outside native scope, add its path with a `disposition`
-containing its kind, owning evidence path and reason before rerunning the plan.
-Remove its disposition when retiring the last route or admitting a native export
-for the file. The planner writes only its proposal to standard output.
+listed file retained outside native scope, give its delivery alias a unique
+`entryId` and a `disposition` with its kind, owning evidence path and reason.
+Use that ID in the Library package's media list. Remove the retained identity
+when retiring its last route or admitting a governed export for the file. The
+planner writes only its proposal to standard output.
 
 ## Publish
 

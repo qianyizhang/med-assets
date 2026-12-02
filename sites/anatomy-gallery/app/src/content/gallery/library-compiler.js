@@ -12,38 +12,47 @@ import declarations from './library-packages.json' with { type: 'json' };
 import recommendations from './library-recommendations.json' with { type: 'json' };
 
 const { sourceRoot: surveySource, indexedDate } = declarations.survey;
-const refFields = ['record', 'asset', 'revision', 'export'];
+const refFields = ['asset', 'revision', 'export'];
 
-function resolveMediaEntry(entry, assetkitExports) {
-  const { deliveryOnly, ...declaration } = entry;
-  let file = declaration;
-  if (Object.hasOwn(entry, 'ref')) {
-    if (['path', 'bytes', 'sha256'].some(field => Object.hasOwn(entry, field))) {
-      throw Error('Gallery media ref cannot include a path, byte count or SHA-256.');
-    }
-    const { ref } = entry;
-    if (!ref || Object.keys(ref).length !== refFields.length
-      || !refFields.every(field => Object.hasOwn(ref, field) && typeof ref[field] === 'string' && ref[field])) {
-      throw Error('Gallery media requires an exact AssetKit export ref.');
-    }
-    const key = `${ref.record}#${ref.asset}@${ref.revision}:${ref.export}`;
-    const asset = Object.hasOwn(assetkitExports.byRef, key) && assetkitExports.byRef[key];
-    if (!asset || !refFields.every(field => ref[field] === asset.ref[field])) {
-      throw Error('Unknown or unverified Gallery native export: ' + key);
-    }
-    const { path, bytes, sha256 } = asset;
-    file = { path, bytes, sha256 };
-  } else if (Object.hasOwn(assetkitExports.byPath, file.path)) {
-    throw Error('Gallery native media requires an AssetKit export ref: ' + file.path);
+export function resolveExport(ref, assetkitExports) {
+  if (!ref || Object.keys(ref).length !== refFields.length
+    || !refFields.every(field => Object.hasOwn(ref, field) && typeof ref[field] === 'string' && ref[field].trim())) {
+    throw Error('Gallery media requires an exact AssetKit export ref.');
   }
+  const key = `${ref.asset}@${ref.revision}:${ref.export}`;
+  const asset = Object.hasOwn(assetkitExports.byRef, key) && assetkitExports.byRef[key];
+  if (!asset?.ref || Object.keys(asset.ref).length !== refFields.length
+    || !refFields.every(field => ref[field] === asset.ref[field])
+    || !Array.isArray(assetkitExports.byPath[asset.path]) || !assetkitExports.byPath[asset.path].includes(key)) {
+    throw Error('Unknown or unverified Gallery native export: ' + key);
+  }
+  return asset;
+}
+
+function resolveMediaEntry(entry, assetkitExports, retained) {
+  const { deliveryOnly, ...declaration } = entry;
+  const { ref, entryId } = declaration;
+  if (Object.keys(declaration).length !== 1 || Boolean(ref) === Boolean(entryId)) {
+    throw Error('Gallery media requires a ref or entry ID without a path, byte count or SHA-256.');
+  }
+  const asset = ref ? resolveExport(ref, assetkitExports) : retained.get(entryId);
+  if (!asset) throw Error('Unknown retained Gallery entry: ' + entryId);
+  const admission = assetkitExports.admission[asset.path];
+  if (ref && admission && !refFields.every(field => ref[field] === admission.ref?.[field])) {
+    throw Error('Gallery media ref differs from the admitted export: ' + asset.path);
+  }
+  const { path, bytes, sha256 } = asset;
+  const file = { path, bytes, sha256 };
   return deliveryOnly ? file : { ...file, url: file.url ?? surveySource + file.path };
 }
 
 function surveyPackages(assetkitExports) {
+  const retained = new Map(Object.entries(assetkitExports.admission).flatMap(([path, row]) =>
+    row.entryId ? [[row.entryId, { path, ...row }]] : []));
   return declarations.packages.map(({ media, ...row }) => ({
     ...row,
     ...(row.evidence && { evidence: { ...row.evidence, url: row.evidence.url ?? surveySource + row.evidence.path } }),
-    media: (media ?? []).map(entry => resolveMediaEntry(entry, assetkitExports)),
+    media: (media ?? []).map(entry => resolveMediaEntry(entry, assetkitExports, retained)),
     indexedDate: row.indexedDate ?? indexedDate,
   }));
 }

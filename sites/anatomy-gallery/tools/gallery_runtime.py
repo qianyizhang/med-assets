@@ -340,15 +340,25 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
         shutil.copyfile(repo / original, teaching / name)
 
 
-def prepare_library_inputs(repo, index, teaching):
-    from assetkit.gallery import export_native_catalog
+def prepare_library_inputs(repo, index, teaching, *, planning=False):
+    from assetkit.gallery import prepare_library_bindings
+    from assetkit.registry import AssetRegistry
     from ultrasound_discovery import discovery_metadata, encoded
 
     teaching.mkdir()
+    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    bindings = prepare_library_bindings(repo, registry=registry, planning=planning)
+    discovery = discovery_metadata(repo, registry, bindings['admission'])
+    (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery))
+    accepted_pins = prepare_teaching_assessments(repo, index, teaching)
+    digest = hashlib.sha256((teaching / 'teaching-assessments.json').read_bytes())
+    if not planning:
+        # Bind the accepted identities in campaign order to the exact staged review bytes.
+        for pin in accepted_pins:
+            digest.update(bytes.fromhex(pin))
+    bindings['reviewBindingSha256'] = digest.hexdigest()
     (teaching / 'assetkit-exports.json').write_text(
-        json.dumps(export_native_catalog(repo), sort_keys=True, indent=2) + '\n', encoding='utf-8')
-    (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery_metadata(repo)))
-    prepare_teaching_assessments(repo, index, teaching)
+        json.dumps(bindings, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     prepare_image26_films(repo, teaching)
 
 
@@ -384,8 +394,10 @@ def prepare_teaching_assessments(repo, index, teaching):
                 views.append(view)
             assessments[route] = {**assessment, **metadata, 'views': views}
     campaign = prepare_campaign_reviews(repo, index)
+    accepted_pins = [row.pop('assessmentSha256') for row in campaign if row.get('maintained')]
     output = {'assessments': list(assessments.values()), 'campaign': campaign}
     (teaching / 'teaching-assessments.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    return accepted_pins
 
 
 def prepare_campaign_reviews(repo, index):
@@ -470,7 +482,7 @@ def prepare_campaign_reviews(repo, index):
                           'familyId': selection.family_id, 'taskId': selection.task_id}
             if selection.shared_owner:
                 maintained.update(label=selection.label, sharedOwner=selection.shared_owner)
-            row = {**row, 'maintained': maintained}
+            row = {**row, 'maintained': maintained, 'assessmentSha256': accepted.sha256}
         refinement = row.get('refinement')
         candidate = refinement.get('candidate') if refinement else None
         if candidate and candidate.get('download'):

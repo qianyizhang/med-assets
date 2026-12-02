@@ -286,10 +286,11 @@ def test_delivery_only_legacy_path_stays_visible_and_out_of_upload_plans(tmp_pat
     public_index(tmp_path, delivery_only=True)
     disposition = {"kind": "delivery-only", "evidence": evidence, "reason": "Historical review"}
     admission = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "paths": {
             SOURCE: {
                 **CLAIM,
+                "entryId": "historical-study",
                 "readers": [
                     {"family": "study", "route": "library/study/old", "role": "listed-revision"}
                 ],

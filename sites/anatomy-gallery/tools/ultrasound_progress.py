@@ -15,6 +15,7 @@ from med_assets.ultrasound import (
 )
 
 from assetkit.delivery import DeliveryGraph
+from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
 
 REVIEW_ROOT = 'experiments/ultrasound-sweep/development/asset-reviews'
@@ -116,7 +117,9 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
             if not (destination / file).exists():
                 (destination / file).write_bytes(repo_file(folder, file).read_bytes())
 
-    owner = read_json(repo_file(repo, ref.record))
+    path = repo_file(repo, ref.record)
+    _, declarations = record_assets(read_json(path), path)
+    owner, = (row for row in declarations if row['assetId'] == ref.asset)
     source, = (row for row in owner['sources'] if row['sourceId'] == card['sourceId'])
     scores = review['scores']
     case, chapter, part = (review[key] for key in ('case', 'chapter', 'part'))

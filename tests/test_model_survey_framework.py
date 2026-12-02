@@ -2,6 +2,8 @@
 import hashlib
 import importlib.util
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -96,6 +98,114 @@ class FrameworkTests(unittest.TestCase):
         self.assertEqual((generated / index.name).read_bytes(), payload)
         self.assertEqual((generated / 'r2-trial.json').read_bytes(), payload)
         self.assertFalse(index.with_name('r2-trial.json').exists())
+
+    def test_isolated_library_compiler_requires_bindings_for_the_issued_alias(self):
+        from assetkit.gallery import ADMISSION, DELIVERY_INDEX, prepare_library_bindings
+
+        node = shutil.which('node')
+        if node is None:
+            self.skipTest('Gallery compiler requires Node 24')
+        repo = self.site.parents[1]
+        alias = 'models/issued/mesh.glb'
+        owner = repo / 'models/current'
+        owner.mkdir(parents=True)
+        payload = b'fixture mesh'
+        (owner / 'mesh.glb').write_bytes(payload)
+        pin = dict(bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest())
+        ref = dict(asset='anatomy:test:mesh', revision='r01', export='mesh')
+        (owner / 'asset.record.json').write_text(json.dumps({
+            'schemaVersion': 2, 'assets': [{'assetId': ref['asset'], 'revisions': [{
+                'revisionId': ref['revision'], 'exports': [{'id': ref['export'], 'localPath': 'mesh.glb', **pin}],
+            }]}],
+        }))
+        reader = dict(family='fixture', route='library/fixture', role='family-media')
+        for relative, data in (
+            (ADMISSION, {'schemaVersion': 2, 'paths': {alias: {**pin, 'readers': [reader], 'ref': ref}}}),
+            (DELIVERY_INDEX, {'assets': []}),
+        ):
+            target = repo / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(data))
+        with patch('assetkit.gallery.CurrentTeaching') as current:
+            current.return_value.selected.return_value = []
+            bindings = prepare_library_bindings(repo)
+        self.assertFalse((repo / alias).exists())
+        self.assertEqual(bindings['byPath'][alias], ['anatomy:test:mesh@r01:mesh'])
+
+        content = self.output / 'src/content'
+        assets, gallery = content / 'assets', content / 'gallery'
+        teaching = gallery / 'teaching-inputs'
+        assets.mkdir(parents=True)
+        teaching.mkdir(parents=True)
+        (self.output / 'package.json').write_text('{"type":"module"}')
+        review = b'{"assessments":[],"campaign":[]}'
+        (teaching / 'teaching-assessments.json').write_bytes(review)
+        bindings['reviewBindingSha256'] = hashlib.sha256(review).hexdigest()
+        projection = teaching / 'assetkit-exports.json'
+        for file, data in (
+            (assets / 'delivery-index.json', {'assets': []}),
+            (assets / 'local-delivery.json', {'assets': [], 'receipts': []}),
+            (teaching / 'image26-media.json', []),
+            (teaching / 'ultrasound-discovery.json', {'tours': []}),
+        ):
+            file.write_text(json.dumps(data))
+        (gallery / 'catalog.js').write_text('export const studies = {lessons: []};')
+        (gallery / 'sweep-library.js').write_text('export function addSweepRevisions() {}\nexport const sweepLesson = null;')
+        (gallery / 'library-compiler.js').write_text('''
+export function resolveExport(ref, catalog) {
+  return catalog.byRef[`${ref.asset}@${ref.revision}:${ref.export}`];
+}
+export function libraryRows(_review, {assetkitExports}) {
+  const media = [resolveExport(%s, assetkitExports)];
+  return [{id: 'fixture', path: 'library/fixture', history: [], media}];
+}
+''' % json.dumps(ref))
+        # Only Node is on PATH. An isolated Python launcher has no AssetKit or Pydantic.
+        launcher = '''
+import importlib.util, sys
+from pathlib import Path
+assert importlib.util.find_spec('assetkit') is None
+assert importlib.util.find_spec('pydantic') is None
+sys.path.insert(0, str(Path(sys.argv[1]) / 'tools'))
+from framework import compile_library
+compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
+'''
+        bin_path = repo / 'compiler-bin'
+        bin_path.mkdir()
+        (bin_path / 'node').symlink_to(node)
+        environment = {**os.environ, 'PATH': str(bin_path)}
+
+        def compile_isolated():
+            return subprocess.run(
+                [sys.executable, '-I', '-S', '-c', launcher, str(recipe.parents[1]), str(self.output)],
+                env=environment, capture_output=True, text=True,
+            )
+
+        projection.write_text(json.dumps(bindings))
+        result = compile_isolated()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        compiled = gallery / 'selected-library.json'
+        previous = compiled.read_bytes()
+        self.assertEqual(json.loads(previous)['rows'][0]['media'][0]['path'], alias)
+
+        valid = bindings.pop('admission')
+        projection.write_text(json.dumps(bindings))
+        result = compile_isolated()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Missing Gallery bindings', result.stderr)
+        bindings['admission'] = valid
+        valid['models/unread.glb'] = {**valid[alias], 'readers': []}
+        projection.write_text(json.dumps(bindings))
+        result = compile_isolated()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Compiled Gallery Library reader routes or roles differ', result.stderr)
+        del valid['models/unread.glb']
+        valid[alias]['bytes'] += 1
+        projection.write_text(json.dumps(bindings))
+        result = compile_isolated()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Compiled Gallery Library identity or availability differs', result.stderr)
+        self.assertEqual(compiled.read_bytes(), previous)
 
     def test_wrong_or_unavailable_dependency_leaves_no_output(self):
         for key, value in [('tree', '0'*40), ('runtimeManifestSha256', '0'*64), ('commit', '0'*40)]:
