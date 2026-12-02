@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 from med_assets.artifacts import repo_file
 from med_assets.ultrasound import AXES
+from med_assets.ultrasound.player import PLAYER_PREFIX
 from survey_chapter_assets import WAVES, fully_pinned_worked_chapters, scene_path
 from worked_slicer.schema import ACCURACY_FILES
 
@@ -27,7 +28,6 @@ TORSO_STAGES = {
 WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8875"
 ADDITIVE_WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8877"
 ADDITIVE_ACCURACY_FILES = (("authoredAccuracy", "authored-accuracy.json"),)
-PLAYER_PREFIX = "/ultrasound-player/"
 
 
 @dataclass(frozen=True)

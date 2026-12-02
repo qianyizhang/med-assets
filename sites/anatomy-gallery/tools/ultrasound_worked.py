@@ -1,7 +1,6 @@
 """Freeze and restore the distributable worked-exam layer over the standalone player."""
 
 import argparse
-import json
 import mimetypes
 import os
 import re
@@ -15,12 +14,12 @@ from zipfile import ZipFile
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog, write_catalog
 from med_assets.ultrasound.catalog import verify_worked_files
+from med_assets.ultrasound.player import PLAYER_PREFIX, read_player_declaration, verify_standalone_routes
 from ultrasound_discovery import (
     encoded,
     identity,
     member,
     read,
-    script_data,
     verified_playback_pack,
 )
 
@@ -28,7 +27,6 @@ from assetkit.registry import AssetRegistry
 
 STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = f'{STUDY}/gallery-worked'
-PREFIX = '/ultrasound-player/'
 ARCHIVES = ('exams.zip', 'aaa-acquisitions.zip')
 STANDALONE_ARCHIVE = 'standalone-additions.zip'
 WORKED_COLLECTION = 'ultrasound-gallery-worked'
@@ -132,7 +130,7 @@ def media_type(name):
 
 
 def verify_curated_study(repo, assembled):
-    refs = script_data(assembled / 'references.js', 'abdomenReferences')
+    refs = read_player_declaration(assembled / 'references.js', 'abdomenReferences')
     restricted = [row for row in refs.values() if row['license'] not in GALLERY_MEDIA_LICENSES]
     if not restricted or any('path' in row or 'poster' in row for row in restricted):
         raise ValueError('Build the citation-only Gallery worked selection before freezing.')
@@ -178,21 +176,11 @@ def freeze(repo, assembled, standalone, destination):
 
 
 def standalone_files(routes, decision):
-    namespaces = set(decision['standaloneReleaseFilesSha256'])
-    fingerprint = sha256(json.dumps(routes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    if fingerprint != decision['standaloneRoutesSha256']:
-        raise ValueError('Standalone additions differ from the approved route index.')
-    files = {}
-    for url, claim in routes.items():
-        name = url.removeprefix(PREFIX)
-        if not url.startswith(PREFIX) or name.split('/')[0] not in namespaces:
-            raise ValueError(f'Standalone addition outside its approved namespace: {url}')
-        if not name.endswith('/'):
-            files[relative_path(name)] = claim
-    for url, claim in routes.items():
-        if url.endswith('/') and files.get(url.removeprefix(PREFIX) + 'index.html') != claim:
-            raise ValueError(f'Standalone directory does not match its index: {url}')
-    return files
+    return verify_standalone_routes(
+        routes,
+        routes_sha256=decision['standaloneRoutesSha256'],
+        namespace_files_sha256=decision['standaloneReleaseFilesSha256'],
+    )
 
 
 def archive_standalone(repo, standalone, staged, decision, routes):
@@ -217,7 +205,7 @@ def restore_standalone(standalone, routes, archive, declarations, decision):
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('xb') as stream:
             stream.write(raw)
-        routes[PREFIX + name] = claim
+        routes[PLAYER_PREFIX + name] = claim
 
 
 def freeze_playback(repo, assembled, standalone, destination, metadata, *, decision=None, historical_package=None):
@@ -336,7 +324,7 @@ def prepare_worked(repo, standalone, route_index, visit_catalog, *, package=None
             verify_bytes(raw, claim)
             for name in item['paths']:
                 relative = 'worked/' + relative_path(name)
-                url = PREFIX + relative
+                url = PLAYER_PREFIX + relative
                 if url in routes:
                     raise ValueError(f'Duplicate worked-exam route: {url}')
                 target = standalone / relative
@@ -351,11 +339,11 @@ def prepare_worked(repo, standalone, route_index, visit_catalog, *, package=None
         if any(remaining.values()):
             raise ValueError('Worked archive contains undeclared files.')
         verify_worked_files(catalog, {
-            url.removeprefix(PREFIX): claim for url, claim in routes.items()
-            if url.startswith(PREFIX + 'worked/') and not url.endswith('/')
+            url.removeprefix(PLAYER_PREFIX): claim for url, claim in routes.items()
+            if url.startswith(PLAYER_PREFIX + 'worked/') and not url.endswith('/')
         })
         for visit in catalog['visits']:
-            if PREFIX + 'worked/' + relative_path(visit['route']) not in routes:
+            if PLAYER_PREFIX + 'worked/' + relative_path(visit['route']) not in routes:
                 raise ValueError(f"Worked-exam route missing from delivery: {visit['id']}")
     finally:
         for archive in archives.values():

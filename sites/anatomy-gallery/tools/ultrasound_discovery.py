@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from med_assets.artifacts import repo_file, unique_keys, verify_bytes, verify_payload
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog
+from med_assets.ultrasound.player import PLAYER_PREFIX, read_player_declaration
 from ultrasound_library import worked_library
 
 from assetkit.delivery import ultrasound_sweep_consumers
@@ -40,14 +41,6 @@ def read(path):
 
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n').encode()
-
-
-def script_data(path, variable):
-    prefix = f'const {variable} = '
-    raw = path.read_text().strip()
-    if not raw.startswith(prefix) or not raw.endswith(';'):
-        raise ValueError(f'Unexpected assembled data declaration: {path}')
-    return json.loads(raw[len(prefix):-1], object_pairs_hook=unique_keys)
 
 
 def identity(path):
@@ -125,8 +118,8 @@ def refresh_retained_geometry(repo, study, tours, inventory):
 def freeze_into(repo, assembled, destination):
     """Snapshot generated playback data. Player code and governed files keep their owners."""
     study = repo / STUDY
-    tours = script_data(assembled / 'abdomen-tours.js', 'abdomenTours')
-    refs = script_data(assembled / 'references.js', 'abdomenReferences')
+    tours = read_player_declaration(assembled / 'abdomen-tours.js', 'abdomenTours')
+    refs = read_player_declaration(assembled / 'references.js', 'abdomenReferences')
     inventory = read(assembled / 'development/asset-inventory.json')
     retained, previous_packs = refresh_retained_geometry(repo, study, tours, inventory)
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
@@ -137,7 +130,7 @@ def freeze_into(repo, assembled, destination):
         if not re.fullmatch('[a-z0-9-]+', slug) or slug in packs:
             raise ValueError(f'Invalid sweep ID: {slug}')
         root = assembled if slug == 'gallbladder' else assembled / 'sweeps' / slug
-        poses = script_data(root / 'sweep.js', 'sweep')
+        poses = read_player_declaration(root / 'sweep.js', 'sweep')
         if len(poses) != 49:
             raise ValueError(f'Unexpected pose count: {slug}')
         hashes = inventory['sweepHashes'][slug]
@@ -444,7 +437,7 @@ def prepare_discovery(repo, viewer, public, route_index):
              '.txt': 'text/plain', '': 'text/plain'}
     routes = {}
     for file in sorted(p for p in public.rglob('*') if p.is_file()):
-        url = '/ultrasound-player/' + file.relative_to(public).as_posix()
+        url = PLAYER_PREFIX + file.relative_to(public).as_posix()
         geometry = file.parent == public / 'geometry'
         row = dict(**identity(file), mediaType=types[file.suffix], name=file.name,
                    immutable=geometry, inline=True)

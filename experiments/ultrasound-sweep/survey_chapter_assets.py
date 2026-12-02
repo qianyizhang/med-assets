@@ -15,6 +15,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
+from assetkit.delivery import DeliveryGraph
+from assetkit.registry import AssetRegistry, ExportRef
+from assetkit.sweep_loads import SweepLoadBudgets
+from assetkit.ultrasound import check_sweep_mesh_fit, check_variant_sources, standalone_mesh_slots
+from assetkit.ultrasound_reviews import load_ultrasound_reviews
 from med_assets.artifacts import (
     HEX64,
     declared_identity,
@@ -26,19 +31,21 @@ from med_assets.artifacts import (
 )
 from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
 from med_assets.ultrasound.catalog import verify_worked_files
+from med_assets.ultrasound.player import (
+    PLAYER_PREFIX,
+    file_claims_sha256,
+    fingerprint,
+    parse_player_declaration,
+    standalone_namespace,
+    verify_player_directory,
+    verify_standalone_routes,
+)
 from med_assets.ultrasound.review_archives import ReviewArchives
-
-from assetkit.delivery import DeliveryGraph
-from assetkit.registry import AssetRegistry
-from assetkit.sweep_loads import SweepLoadBudgets
-from assetkit.ultrasound import check_sweep_mesh_fit, standalone_mesh_slots
-from assetkit.ultrasound_reviews import load_ultrasound_reviews
 
 STUDY = Path(__file__).resolve().parent
 ROOT = STUDY.parents[1]
 CAMPAIGN = ROOT / "records/campaigns/ultrasound-refinement"
 STUDY_PATH = STUDY.relative_to(ROOT).as_posix()
-PLAYER_PREFIX = "/ultrasound-player/"
 COMBINED_STANDALONE_NAMESPACES = ("wave5c", "wave5e")
 AXES = ("fidelity", "form", "readability", "economy")
 PANCREAS_SCOPE = ("pancreas", "pancreas")
@@ -188,11 +195,8 @@ def scene_path(config, part):
 
 def standalone_sweeps(player):
     catalog = read_json(STUDY / "gallery-discovery/catalog.json")["tours"]
-    declaration = player_bytes(player, "abdomen-tours.js").decode().strip()
-    prefix = "const abdomenTours = "
-    if not declaration.startswith(prefix) or not declaration.endswith(";"):
-        raise ValueError("Invalid standalone abdomenTours declaration")
-    delivered = json.loads(declaration[len(prefix) : -1], object_pairs_hook=unique_keys)
+    name = "abdomen-tours.js"
+    delivered = parse_player_declaration(player_bytes(player, name), "abdomenTours", source=name)
     if delivered != catalog:
         raise ValueError(
             "Delivered standalone sweep catalog differs from gallery-discovery/catalog.json"
@@ -679,10 +683,6 @@ def index_rows(rows, key, label):
     return indexed
 
 
-def fingerprint(value):
-    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-
-
 def require_digest(path, expected):
     digest, _ = declared_identity(path.parent, path.name)
     if digest != expected:
@@ -713,16 +713,9 @@ def check_export(asset, revision, export, digest, *, hydrated):
     if not asset.source_manifest:
         raise ValueError(f"Missing AssetKit owner record: {ref}")
     if export.variant != "normal":
-        owner = read_json(repo_file(ROOT, asset.source_manifest))
-        (declared,) = (row for row in owner["revisions"] if row["revisionId"] == revision.id)
-        source_ids = declared.get("sourceIds", [])
-        if (
-            not isinstance(source_ids, list)
-            or not source_ids
-            or len(set(source_ids)) != len(source_ids)
-            or set(source_ids) - {row["sourceId"] for row in owner["sources"]}
-        ):
-            raise ValueError(f"AssetKit variant lacks declared revision sourceIds: {ref}")
+        check_variant_sources(
+            ROOT, asset.source_manifest, ExportRef(asset=asset.id, revision=revision.id, export=export.id)
+        )
 
 
 def approved_exceptions(path, proposals):
@@ -1148,11 +1141,6 @@ def metadata_gate(
     return registry, worked, pinned, results
 
 
-def standalone_namespace(url):
-    wave, slash, _ = url.removeprefix(PLAYER_PREFIX).partition("/")
-    return wave if url.startswith(PLAYER_PREFIX) and slash and wave in COMBINED_STANDALONE_NAMESPACES else None
-
-
 def approved_standalone_routes(worked, decision=None):
     waves = worked.get("registeredAcquisitions", {}).get("waves", {})
     approved = worked.get("standaloneRoutes", {})
@@ -1165,19 +1153,11 @@ def approved_standalone_routes(worked, decision=None):
     if waves.keys() != {COMBINED_WAVE}:
         raise ValueError("Unsupported canonical Worked waves for standalone additions")
     decision = decision or read_json(COMBINED_DECISION)
-    if any(standalone_namespace(url) is None for url in approved):
-        raise ValueError("Combined standalone route is outside its approved Wave 5C and Wave 5E namespaces")
-    if fingerprint(approved) != decision["standaloneRoutesSha256"]:
-        raise ValueError("Combined standalone route claims differ from the closeout decision")
     pins = decision["standaloneReleaseFilesSha256"]
     check_membership("Combined standalone namespace pins", COMBINED_STANDALONE_NAMESPACES, pins)
-    for wave in COMBINED_STANDALONE_NAMESPACES:
-        files = {
-            source_path(url.removeprefix(PLAYER_PREFIX)): [claim["sha256"], claim["bytes"]]
-            for url, claim in approved.items() if standalone_namespace(url) == wave and not url.endswith("/")
-        }
-        if fingerprint(files) != pins[wave]:
-            raise ValueError(f"Combined standalone files differ from the approved {wave} checkpoint")
+    verify_standalone_routes(
+        approved, routes_sha256=decision["standaloneRoutesSha256"], namespace_files_sha256=pins
+    )
     return approved
 
 
@@ -1202,30 +1182,22 @@ def check_release_files(
             raise ValueError("Packed player differs from the independently pinned SHA-256")
         player.verify()
     else:
-        check_membership(
-            "Portable player files",
-            routes,
-            {
-                path.relative_to(player).as_posix()
-                for path in player.rglob("*")
-                if not path.is_dir()
-            },
-        )
-        for path, claim in routes.items():
-            verify_payload(repo_file(player, path), {"path": path, **claim})
+        verify_player_directory(player, routes)
     verify_worked_files(worked, routes)
     approved = approved_standalone_routes(worked)
-    wave_routes = {url: claim for url, claim in release["routes"].items()
-                   if standalone_namespace(url) is not None and not claim.get("localOnly")}
+    wave_routes = {
+        url: claim for url, claim in release["routes"].items()
+        if standalone_namespace(url, COMBINED_STANDALONE_NAMESPACES) is not None and not claim.get("localOnly")
+    }
     check_membership("Combined standalone release routes", approved, wave_routes)
     if wave_routes != approved:
         raise ValueError("Combined standalone release claims differ from the approved catalog")
     standalone_files = {
-        path: [claim["sha256"], claim["bytes"]]
+        path: claim
         for path, claim in routes.items()
         if not path.startswith("worked/") and PLAYER_PREFIX + path not in approved
     }
-    if fingerprint(standalone_files) != standalone_files_sha:
+    if file_claims_sha256(standalone_files) != standalone_files_sha:
         raise ValueError("Standalone render inputs differ from the reviewed release checkpoint")
     if load_budgets is not None:
         standalone_routes = {

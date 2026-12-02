@@ -14,6 +14,7 @@ from pathlib import Path
 from med_assets.artifacts import verify_bytes
 from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound import RUBRIC_PATH
+from med_assets.ultrasound.player import read_player_declaration
 from survey_chapter_assets import (
     apply_release_dispositions,
     check_release_files,
@@ -45,14 +46,6 @@ PLAYER_CACHE = ".player-cache"
 
 class InvalidPortablePlayer(ValueError):
     """The materialized player failed its release preflight."""
-
-
-def declaration(path):
-    prefix = "const abdomenTours = "
-    raw = path.read_text().strip()
-    if not raw.startswith(prefix) or not raw.endswith(";"):
-        raise ValueError(f"Invalid player declaration: {path}")
-    return json.loads(raw[len(prefix) : -1])
 
 
 def local_references(player):
@@ -185,7 +178,7 @@ def assemble(player, release, release_identity):
     except (OSError, ValueError) as error:
         raise InvalidPortablePlayer(str(error)) from error
     tours = standalone_sweeps(player)
-    worked_tours = declaration(worked / "abdomen-tours.js")
+    worked_tours = read_player_declaration(worked / "abdomen-tours.js", "abdomenTours")
     grouped = load_cases(ROOT)
     evidence = evidence_index(ROOT, grouped, FAMILIES)
     configure(worked, worked_tours, evidence)

@@ -9,9 +9,12 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
+from med_assets.artifacts import repo_file, unique_keys
+
 from .blobs import HEX64, safe_path
 from .errors import AssetKitError
 from .models import AssetModel
+from .package_records import record_assets
 from .registry import Asset, Export, ExportRef, RecordExportRef, VoxelGrid
 
 EXTERIOR_ATLAS_CONFIG = "experiments/ultrasound-sweep/exterior-atlas.json"
@@ -39,6 +42,34 @@ def standalone_mesh_slots(parts: Iterable[str | Mapping[str, str]]) -> tuple[str
     if len(set(names)) != len(names):
         raise AssetKitError("Duplicate standalone part")
     return (TORSO_SLOT, *names)
+
+
+def check_variant_sources(repo: Path, owner_path: str, ref: ExportRef) -> None:
+    """Require source IDs on the exact AssetKit revision behind an ultrasound variant."""
+    owner = repo_file(repo, owner_path)
+    _, assets = record_assets(json.loads(owner.read_bytes(), object_pairs_hook=unique_keys), owner)
+    revisions = [
+        (asset, revision)
+        for asset in assets
+        if asset["assetId"] == ref.asset
+        for revision in asset.get("revisions", [])
+        if revision["revisionId"] == ref.revision
+    ]
+    identity = f"{ref.asset}@{ref.revision}:{ref.export}"
+    if len(revisions) != 1:
+        raise AssetKitError(
+            f"AssetKit owner must declare one matching variant revision: {identity}"
+        )
+    asset, revision = revisions[0]
+    source_ids = revision.get("sourceIds", [])
+    if (
+        not isinstance(source_ids, list)
+        or not source_ids
+        or any(not isinstance(source_id, str) for source_id in source_ids)
+        or len(set(source_ids)) != len(source_ids)
+        or set(source_ids) - {row["sourceId"] for row in asset.get("sources", [])}
+    ):
+        raise AssetKitError(f"AssetKit variant lacks declared revision sourceIds: {identity}")
 
 
 def read_s1233_voxel_grid(repo: Path) -> VoxelGrid:

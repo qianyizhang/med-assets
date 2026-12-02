@@ -395,7 +395,10 @@
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/acquisition.js",
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/visit.json",
     "experiments/ultrasound-sweep/worked_slicer/visits/wave-5e/echo-normal/wave5e-normal-physics.js",
-    "src/med_assets/ultrasound/catalog.py"
+    "sites/anatomy-gallery/tools/ultrasound_discovery.py",
+    "src/med_assets/artifacts.py",
+    "src/med_assets/ultrasound/catalog.py",
+    "src/med_assets/ultrasound/player.py"
   ],
   "routeNamespace": "wave5e-",
   "schemaVersion": 2,

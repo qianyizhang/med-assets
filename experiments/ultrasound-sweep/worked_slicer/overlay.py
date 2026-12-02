@@ -13,9 +13,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
+from ultrasound_worked import inputs as worked_inputs
+
 from med_assets.artifacts import repo_file, source_path, unique_keys, verify_payload
 from med_assets.copy_tree import copy_tree
-from ultrasound_worked import inputs as worked_inputs
+from med_assets.ultrasound.player import read_player_declaration
 
 from .compact import load_visit
 from .schema import bundle_bytes, mesh_bytes, part_registry, player_record, visit_data, visit_parts
@@ -107,7 +109,6 @@ def render_pages(player, declaration, record):
     from case_library import FAMILIES, ROOT, case_page, link, load_cases
     from exam_sweep import sweep_page
     from exam_tours import evidence_index, evidence_url, exam_page
-    from ultrasound_discovery import script_data
 
     visit, family = record['id'], record['family']
     owner, title = declaration['owner'], declaration['familyTitle']
@@ -177,7 +178,7 @@ def render_pages(player, declaration, record):
     for view in reading['views']:
         view['image'] = images.get(view['image'], view['image'])
     linked = [dict(chapter, viewImage=images.get(chapter['viewImage'], chapter['viewImage'])) for chapter in timeline]
-    refs = script_data(player / 'worked/references.js', 'abdomenReferences')
+    refs = read_player_declaration(player / 'worked/references.js', 'abdomenReferences')
     reading_link = link('../index.html?sweep=' + declaration['standaloneSweep'],
                         'Open the anatomy sweep and acquired comparisons')
     reading_html = case_page(reading, related, owner, reading_link, None, refs, linked)

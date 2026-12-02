@@ -215,21 +215,29 @@ class ChapterSurveyTests(unittest.TestCase):
                 storage_status="pointer-match",
             )
             with patch.object(survey, "ROOT", root):
-                for sources in ([], ["missing"], ["donor"]):
-                    package = {
-                        "revisions": [{"revisionId": revision.id, "sourceIds": sources}],
-                        "sources": [{"sourceId": "donor"}],
-                    }
-                    path.write_text(json.dumps(package))
-                    if sources == ["donor"]:
-                        survey.check_export(asset, revision, export, export.sha256, hydrated=False)
-                    else:
-                        with self.assertRaisesRegex(
-                            ValueError, "variant lacks declared revision sourceIds"
-                        ):
-                            survey.check_export(
-                                asset, revision, export, export.sha256, hydrated=False
-                            )
+                for version in (1, 2):
+                    for source_fields in ({}, {"sourceIds": ["missing"]}, {"sourceIds": ["donor"]}):
+                        declared = {
+                            "assetId": asset.id,
+                            "revisions": [
+                                {"revisionId": "r00", "sourceIds": ["donor"]},
+                                {"revisionId": revision.id, **source_fields},
+                            ],
+                            "sources": [{"sourceId": "donor"}],
+                        }
+                        sibling = {
+                            "assetId": "anatomy:test:sibling",
+                            "revisions": [{"revisionId": revision.id, "sourceIds": ["missing"]}],
+                            "sources": [{"sourceId": "missing"}],
+                        }
+                        package = declared if version == 1 else {"assets": [sibling, declared]}
+                        path.write_text(json.dumps({"schemaVersion": version, **package}))
+                        with self.subTest(version=version, source_fields=source_fields):
+                            if source_fields == {"sourceIds": ["donor"]}:
+                                survey.check_export(asset, revision, export, export.sha256, hydrated=False)
+                            else:
+                                with self.assertRaisesRegex(ValueError, "variant lacks declared revision sourceIds"):
+                                    survey.check_export(asset, revision, export, export.sha256, hydrated=False)
 
     def test_exception_approval_requires_exact_scope_and_reason(self):
         scope = "pregnancy-late-presentation", "fluid_span"

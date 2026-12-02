@@ -5,20 +5,38 @@ import json
 import sys
 import unittest
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
+from zipfile import ZipFile
+
+from med_assets.ultrasound.player import parse_player_declaration
 
 STUDY = Path(__file__).resolve().parents[1] / "experiments/ultrasound-sweep"
-sys.path.insert(0, str(STUDY))
+GALLERY_TOOLS = STUDY.parents[1] / "sites/anatomy-gallery/tools"
+sys.path[:0] = [str(GALLERY_TOOLS), str(STUDY)]
 try:
     inventory = importlib.import_module("worked_slicer.inventory")
+    gallery = importlib.import_module("ultrasound_worked")
 finally:
-    sys.path.pop(0)
+    del sys.path[:2]
 
 
 class WorkedInventoryTests(unittest.TestCase):
+    def test_player_declaration_requires_one_json_value_with_unique_keys(self):
+        def parse(raw):
+            return parse_player_declaration(raw, "abdomenTours", source="abdomen-tours.js")
+
+        self.assertEqual(parse(b'const abdomenTours = [{"id":"test"}];\n'), [{"id": "test"}])
+        with self.assertRaisesRegex(ValueError, "Invalid player declaration"):
+            parse(b"let abdomenTours = [];")
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            parse(b'const abdomenTours = [{"id":"test","id":"other"}];')
+        with self.assertRaises(ValueError):
+            parse(b"const abdomenTours = []; run();")
+
     def test_original_playback_and_task_holds_cannot_inherit_a_mesh(self):
         scope = inventory.survey.read_json(inventory.SCOPE)
         row = {
@@ -135,6 +153,43 @@ class WorkedInventoryTests(unittest.TestCase):
                             survey.check_release_files(player, manifest, digest, worked, expected)
                     else:
                         self.assertEqual(survey.check_release_files(player, manifest, digest, worked, expected), 3)
+
+                raw = json.dumps({"version": 1, "routes": routes}).encode()
+                manifest.write_bytes(raw)
+                digest = sha256(raw).hexdigest()
+                archive_bytes = BytesIO()
+                with ZipFile(archive_bytes, "w") as archive:
+                    for path in paths[1:]:
+                        archive.writestr(path, contents[path])
+                with ZipFile(archive_bytes) as archive:
+                    restored = root / "gallery-restored"
+                    restore_routes = {}
+                    gallery.restore_standalone(restored, restore_routes, archive, approved, decision)
+                    self.assertEqual(restore_routes, {prefix + path: claims[path] for path in paths[1:]})
+                    for path in paths[1:]:
+                        self.assertEqual((restored / path).read_bytes(), contents[path])
+
+                    changed_pin = {**claims[paths[1]], "sha256": "0" * 64}
+                    for changed, error in (
+                        (approved | {duplex_alias: changed_pin, prefix + paths[1]: changed_pin},
+                         "files differ from the approved wave5c checkpoint"),
+                        (approved | {prefix + "other/index.html": changed_pin},
+                         "outside its approved namespace"),
+                        (approved | {duplex_alias: {**claims[paths[1]], "inline": False}},
+                         "directory does not match its index"),
+                    ):
+                        # A new route digest still has to satisfy the independent checks.
+                        resealed = decision | {"standaloneRoutesSha256": survey.fingerprint(changed)}
+                        approval.write_text(json.dumps(resealed))
+                        with self.subTest(error=error):
+                            target = root / "rejected"
+                            with self.assertRaisesRegex(ValueError, error):
+                                gallery.restore_standalone(target, {}, archive, changed, resealed)
+                            self.assertFalse(target.exists())
+                            with self.assertRaisesRegex(ValueError, error):
+                                survey.check_release_files(
+                                    player, manifest, digest, worked | {"standaloneRoutes": changed}, legacy_pin
+                                )
 
 
 if __name__ == "__main__":
