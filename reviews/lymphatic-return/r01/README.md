@@ -1,6 +1,6 @@
 # Lymphatic return · 19 November 2026
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Source, portable export, placements and replay](../../../assemblies/lymphatic-return/r01/README.md). GLB SHA-256 `e46b62ae432daccaf0b216c15179c98473e7817c296793fd774f1351cddf4507`. Editable BLEND `8a6faacea87110f11520470f21214d2a5bf863f1f6cb4017dd88f21d67013587`. [Per-image hashes, source identity, cameras and visible meshes](renders.json).
 

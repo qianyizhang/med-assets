@@ -175,7 +175,7 @@ same copies supply historical image routes in an offline source build.
 For a historical render audit, use the PNG identity and original path in the
 display binding to materialize a verified copy into that review's scratch tree.
 
-A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../body-systems-survey/README.md#restore-the-media). To restore only this study, from the repository root:
+A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../../lessons/body-systems/README.md#restore-the-media). To restore only this study, from the repository root:
 
 ```sh
 uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26 \

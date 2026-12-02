@@ -4,6 +4,8 @@
 
 Move the shared browser player to `packages/ultrasound-runtime/` and keep authored visits with the lesson. Gallery owns release composition and Workbench owns its local display and staging.
 
-Develop this independently of package relocation. Verify installed imports and delivered playback before retiring each old entry point. Keep historical receipts pinned to their producer revisions. Reseal the current Worked receipt following the established [compaction precedent](../../records/campaigns/repository-compaction.md). Preserve the Body Systems teaching-media restore when folding its maintained exporter into the lesson and shared library.
+Develop this independently of package relocation. Verify installed imports and delivered playback before retiring each old entry point. Keep historical receipts pinned to their producer revisions. Reseal the current Worked receipt following the established [compaction precedent](../../records/campaigns/repository-compaction.md).
+
+The [Body Systems lesson](../../lessons/body-systems/README.md) owns the maintained render and export workflow and the teaching-media checksum list. Fresh export verifies the scene bindings and reconstructs the approved WebPs. Original receipts retain their historical identities, and the dated viewer remains in Git.
 
 Promote repeated recipe code when maintained callers can share an interface and their outputs verify. Co-located asset-specific recipes and historical replay retain their owners. The [architecture spec](../architecture/location-independent-packages-spec.md) defines the proposed interfaces and acceptance checks.

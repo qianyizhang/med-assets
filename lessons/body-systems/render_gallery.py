@@ -11,28 +11,12 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gallery_plan import (
-    GALLERY_VIEWS, REPO, WORKSHOP_ASSEMBLIES, core_scenes, load, render_plan, workshop_scenes,
+    GALLERY_VIEWS, REPO, core_scenes, load, render_plan, workshop_scenes,
 )
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from render_teaching import configure_scene, render_pair, sha256
-
-
-def material(group):
-    name = "Gallery · " + group["label"]
-    stored = bpy.data.materials.get(name)
-    if stored is not None:
-        return stored
-    result = bpy.data.materials.new(name)
-    result.use_nodes = True
-    rgb = [int(group["color"][i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    linear = [channel / 12.92 if channel < 0.04045 else ((channel + .055) / 1.055) ** 2.4
-              for channel in rgb]
-    shader = result.node_tree.nodes["Principled BSDF"]
-    shader.inputs["Base Color"].default_value = (*linear, 1)
-    shader.inputs["Roughness"].default_value = 0.78
-    shader.inputs["Alpha"].default_value = group["alpha"]
-    return result
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from med_assets.body_systems_material import material
+from med_assets.rendering import configure_scene, render_pair, sha256
 
 
 def import_source(source):
@@ -108,14 +92,14 @@ def render_scene(job, root):
     (folder / "renders.json").write_text(json.dumps(record, indent=2) + "\n")
 
 
-def workshop_comparisons(folder):
+def workshop_comparisons(folder, workshop, baseline):
     original, updated = (
         {scene["id"]: scene for scene in workshop_scenes(path)}
-        for path in (WORKSHOP_ASSEMBLIES, folder)
+        for path in (workshop, folder)
     )
     for key, after in updated.items():
         before = original[key]
-        receipt = json.loads((GALLERY_VIEWS / key / "renders.json").read_text())
+        receipt = json.loads((baseline / key / "renders.json").read_text())
         if receipt["inputs"] != [{k: s[k] for k in ("path", "sha256")} for s in before["inputs"]]:
             raise ValueError(f"Baseline render poses are stale for {key}")
         if key == "digestive-s1233":
@@ -132,12 +116,12 @@ def workshop_comparisons(folder):
             }
 
 
-def regional_comparisons():
+def regional_comparisons(baseline):
     base = {scene["id"]: scene for scene in core_scenes()}
     refinements = {item["id"]: item for item in load("regional-views.json")}
     for item in refinements.values():
         job = base[item["scene"]]
-        receipt = json.loads((GALLERY_VIEWS / job["id"] / "renders.json").read_text())
+        receipt = json.loads((baseline / job["id"] / "renders.json").read_text())
         names = [view["id"] for view in job["views"]]
         original = job["views"][names.index(item["view"])]
         captures = {view["id"]: view for view in receipt["views"]}
@@ -176,7 +160,9 @@ def regional_comparisons():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=GALLERY_VIEWS)
+    parser.add_argument("--output", type=Path, required=True, help="Fresh or sharded render directory")
+    parser.add_argument("--workshop", type=Path, help="Verified Workshop assembly directory")
+    parser.add_argument("--baseline", type=Path, default=GALLERY_VIEWS, help="Verified renders for comparisons")
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--index", type=int, default=0)
     parser.add_argument("--stride", type=int, default=1)
@@ -184,14 +170,16 @@ def main():
     comparison.add_argument("--compare-workshop", type=Path, metavar="ASSEMBLY_FOLDER")
     comparison.add_argument("--compare-regions", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    if (args.compare_workshop or args.compare_regions) and args.output == GALLERY_VIEWS:
+    if (args.compare_workshop or args.compare_regions) and args.output.resolve() == args.baseline.resolve():
         parser.error("Comparisons require a separate --output")
     if args.compare_workshop:
-        jobs = workshop_comparisons(args.compare_workshop.resolve())
+        if args.workshop is None:
+            parser.error("--compare-workshop requires --workshop")
+        jobs = workshop_comparisons(args.compare_workshop.resolve(), args.workshop.resolve(), args.baseline)
     elif args.compare_regions:
-        jobs = regional_comparisons()
+        jobs = regional_comparisons(args.baseline)
     else:
-        jobs = render_plan()
+        jobs = render_plan(args.workshop.resolve() if args.workshop else None)
     plan = list(jobs)
     if args.only:
         jobs = [job for job in plan if job["id"] in args.only]

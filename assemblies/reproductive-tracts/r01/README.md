@@ -1,6 +1,6 @@
 # Two adult reproductive tracts
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 Use [female.glb](female.glb) to follow each ovary's relationship to the fimbriae, infundibulum, ampulla, isthmus and uterine horn. Continue from the uterine body through the lower uterine segment, cervix and vagina. Select named structures to inspect the pickup space and the tubal ends. The [breast exterior](../../../models/breasts_hra/exports/source-candidate-02/README.md) is a separate regional study.
 

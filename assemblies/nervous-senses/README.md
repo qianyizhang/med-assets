@@ -1,6 +1,6 @@
 # Nervous system and the five special senses
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../lessons/body-systems/README.md#restore-the-media).
 
 Open [the portable teaching scene](nervous-senses.glb) or [the editable Blender source](nervous-senses.blend). Use the named mesh prefixes to isolate the central pathway and each local section. The inset positions are independent teaching stations. Only the central group uses an approximate head-to-thigh frame.
 

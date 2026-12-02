@@ -1,6 +1,6 @@
 # One Breath airway review
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 | Stage or isolated region | Isometric | Straight |
 | --- | --- | --- |

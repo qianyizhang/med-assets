@@ -1,6 +1,6 @@
 # Bilateral urinary junctions and a renal filtration inset
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 Open the [GLB](urinary-junctions.glb) or [editable Blender scene](urinary-junctions.blend). Each Workshop kidney section exposes the collecting system and single ureter origin. Follow the left or right proximal, middle and distal ureter into its corner of the trigone. The lower trigone corner leads to the bladder neck and outlet. Teal arrowheads are separately selectable flow cues. The enlarged lateral inset traces blood through a glomerular tuft and shows filtrate entering capsular space and the proximal tubule. Select the named segments and use Local View, or inspect the [seven matched pairs](../../../reviews/urinary-junctions/r01/README.md).
 

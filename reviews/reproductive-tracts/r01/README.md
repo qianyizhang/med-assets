@@ -1,6 +1,6 @@
 # Reproductive tracts · 19 November 2026
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Assembly, sources and replay](../../../assemblies/reproductive-tracts/r01/README.md). Two fresh builds produced identical female and male GLBs. A clean reimport of each supplied every screenshot and [bilateral measurements](contacts.json).
 

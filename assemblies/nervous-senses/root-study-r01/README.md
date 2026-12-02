@@ -21,7 +21,7 @@ patient-specific level.
 ## Replay
 
 Restore the original `nervous-senses.glb` from the
-[teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+[teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 From the repository root, use a fresh output location and Blender 5.2.3
 with auto-execution disabled.
 

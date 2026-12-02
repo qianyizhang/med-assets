@@ -52,19 +52,26 @@ and scikit-image 0.25.2. Get command-specific approval for headless Blender
 on macOS before its first invocation.
 
 ```sh
-gallery=.artifacts/body-systems-survey-2026-11-19
-prepared=.artifacts/s1233-mesh-prep-new
+replay=.artifacts/body-systems-replay
+WORKSHOP="$replay/workshop"
+prepared="$replay/workshop-prepared"
 python3.12 assemblies/workshop-s1233/prepare.py \
   --masks "$S1233_MASK_DIR" --output "$prepared"
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   -P assemblies/workshop-s1233/build.py -- \
-  --prepared "$prepared" --output "$gallery/workshop-s1233-r01"
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-  -P sites/body-systems-survey/render_gallery.py -- \
-  --only digestive-s1233 cardiovascular-s1233
-python3.12 sites/body-systems-survey/report.py
-node sites/body-systems-survey/verify-browser.mjs --local-only --with-s1233
+  --prepared "$prepared" --output "$WORKSHOP"
 ```
+
+To preview just the two Workshop scenes, write them to a separate render directory.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P lessons/body-systems/render_gallery.py -- \
+  --workshop "$WORKSHOP" --output "$replay/workshop-preview" \
+  --only digestive-s1233 cardiovascular-s1233
+```
+
+Use the same `WORKSHOP` directory in the [full Body Systems lesson replay](../../lessons/body-systems/README.md#rebuild-and-verify-the-display) to render and verify the issued plates. The [dated report and viewer instructions](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/sites/body-systems-survey/README.md#open-or-rebuild-the-survey) remain in the original checkout.
 
 ## Smoothed teaching overviews
 
@@ -85,12 +92,12 @@ part. The original contour remains the fidelity reference.
 Replay both derivatives into a fresh local bundle.
 
 ```sh
-round=.artifacts/body-systems-refinement-2026-11-19/same-case
+refined="$replay/workshop-refined"
 python3.12 assemblies/workshop-s1233/prepare.py \
-  --masks "$S1233_MASK_DIR" --output "$round/prepared" --smooth-overview
+  --masks "$S1233_MASK_DIR" --output "$refined/prepared" --smooth-overview
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   -P assemblies/workshop-s1233/build.py -- \
-  --prepared "$round/prepared" --output "$round/assemblies"
+  --prepared "$refined/prepared" --output "$refined/assemblies"
 ```
 
 The exporter binds the editable `.blend` and each portable GLB by hash. Its

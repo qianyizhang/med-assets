@@ -1,6 +1,6 @@
 # Right knee · tibiofemoral flexion
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Open the two-pose GLB](knee-motion.glb) or [edit the Blender source](knee-motion.blend). Look at the right knee from its lateral side. The left panel retains the source pose. The right panel keeps the femur fixed and rotates the tibia and fibula 20° further into flexion. The tibial shaft moves posteriorly and the fibular head stays lateral. Select the pose's named hinge in Blender to inspect the change. The two labeled endpoints are the measured scope.
 

@@ -1,6 +1,6 @@
 # Urinary junctions · 19 November 2026
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Assembly, exact inputs, coordinates and replay](../../../assemblies/urinary-junctions/r01/README.md). GLB SHA-256 `637ebe6bec902bf933c1c9ba2ab77a7cec0ef3bf58bbea6047c26665a40e5ead`. Editable BLEND `69979f136547d119d688a64f7913dc492f7b6c5a86794c6074e65f5cae17e238`. The [render receipt](renders.json) binds all 14 images, visible parts, matched scales and camera axes to this export.
 

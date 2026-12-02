@@ -1,6 +1,6 @@
 # From the nasal cavity to an alveolar cluster
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../body-systems/README.md#restore-the-media).
 
 [The route GLB](airway-route.glb) combines inspectable nasal, pharyngeal, laryngeal, tracheal, lobar and terminal sections. [The editable scene](airway-route.blend) retains the curves and individual landmarks. The **Follow the air** stage in [One Breath](../README.md) presents this route over the actual paired breathing lung models. Its upper, branch and terminal views isolate junctions. **Open gas exchange** leads into the existing O₂/CO₂ diagram.
 

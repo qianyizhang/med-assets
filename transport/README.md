@@ -84,7 +84,7 @@ When a selected ultrasound review image matches its package's committed
 the `ultrasound-review` role in the plan and catalog. Workbench uses that
 role to discover witnesses after restore. General recovery files remain in
 separate chunks when a plan selects both.
-AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins its checksum list and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction. A resumable failure leaves the
+AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction. A resumable failure leaves the
 tracked sources in place. Reuse the same reviewed plan after the reported
 provider wait or after resolving the failure. Retirement is a separate change
 that also verifies any migrated readers.

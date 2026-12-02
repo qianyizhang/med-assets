@@ -10,9 +10,8 @@ SOURCE = Path(__file__).resolve().parent
 REPO = Path(os.environ.get("MED_ASSETS_REPO", SOURCE.parents[1])).resolve()
 GALLERY = REPO / ".artifacts/body-systems-survey-2026-11-19"
 GALLERY_VIEWS = GALLERY / "presentation-r01"
-REFINEMENT = REPO / ".artifacts/body-systems-refinement-2026-11-19"
 WORKSHOP_ASSEMBLIES = GALLERY / "workshop-s1233-r01"
-WORKSHOP_CONFIG = SOURCE.parents[1] / "assemblies/workshop-s1233/inputs.json"
+WORKSHOP_CONFIG = REPO / "assemblies/workshop-s1233/inputs.json"
 
 # Hue and lightness both change between sequential entries. Legends identify every role.
 PALETTE = (
@@ -122,36 +121,6 @@ DETAIL_RULES = {
                           ("Nail plate", "nail plate"), ("Nail bed", "nail bed"),
                           ("Nail matrix", "matrix"), ("Nail fold", "nail fold"), ("Digit tissue", "digit tissue")),
 }
-
-# An anatomical assembly only groups assets with a documented common frame.
-# The local protocols also support editorial views, clearly marked at the system level.
-ASSEMBLIES = {
-    "skeletal": ("Native frame", "Whole-body skeleton",
-                 "BodyParts3D skeleton and translucent envelope share the source frame.", "skeleton"),
-    "muscular": ("Native frame", "Whole-body muscle atlas",
-                 "Z-Anatomy positions and dimensions are retained. Plantarflexion is a separate regional pose.", "muscles"),
-    "respiratory": ("Shared thoracic frame", "Lungs, lobar bronchi and diaphragm",
-                    "The Workshop lung lobes and illustrative lobar tree share coordinates with the breathing diaphragm. The upper airway and enlarged alveoli are under Asset detail.", "thorax"),
-    "urinary": ("Shared regional frame", "Bilateral urinary tract",
-                "Workshop kidney and bladder sections keep their placement. The ureters are authored. The enlarged filtration inset is in Asset detail.", "urinary-overview"),
-    "cardiovascular": ("Partial assembly", "Heart and proximal vessels",
-                       "Workshop placements preserve the heart, aorta and pulmonary venous region. The exploded circulation loop traces the full route in Asset detail.", "cardio-context"),
-    "digestive": ("Partial assembly", "Upper abdomen and bowel",
-                  "The Workshop upper abdomen and native BodyParts3D bowel are two separate frames. The ordered food and accessory routes are in Asset detail.", "upper-digestive", "bowel-context"),
-    "nervous": ("Illustrative placement", "Brain, cord and right sciatic pathway",
-                "The central pathway stages independent source groups with authored bridges. Regional sensory insets have separate scales.", "nervous-central"),
-    "endocrine": ("Illustrative placement", "Head-to-pelvis gland locator",
-                  "The source groups retain their individual sizes. Their positions mix atlas sources and use a schematic outline. The alternate gonads, islet and signal route are in Asset detail.", "endocrine-overview"),
-    "lymphatic": ("Illustrative placement", "Lymphatic return and organ landmarks",
-                  "The source duct anchors the route. The node is 2.4× source size. The organ locators and terminal bridge are editorial.", "lymphatic-overview"),
-    "reproductive": ("Shared regional frames", "Female and male reproductive tracts",
-                     "Each tract keeps its own source frame. Male duct and vesicle geometry includes authored segments. The breast remains a regional source view.", "reproductive-female", "reproductive-male"),
-    "integumentary": ("Body locator", "External body envelope",
-                      "The envelope gives body context. The skin block and nail are independent local samples with illustrative dimensions.", "skin"),
-}
-TITLES = {"upper-digestive": "Upper abdomen", "bowel-context": "Small and large bowel",
-          "reproductive-female": "Female pelvis", "reproductive-male": "Male pelvis"}
-
 
 def baseline_jobs():
     return {job["id"]: job for job in load("jobs.json")}
@@ -277,8 +246,8 @@ def core_scenes():
     yield from teaching_scenes()
 
 
-def render_plan():
+def render_plan(workshop=None):
     yield from original_scenes()
-    if (WORKSHOP_ASSEMBLIES / "assemblies.json").is_file():
-        yield from workshop_scenes()
+    if workshop is not None:
+        yield from workshop_scenes(workshop)
     yield from teaching_scenes()

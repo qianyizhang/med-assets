@@ -1,6 +1,6 @@
 # Right calf, Achilles tendon and heel in plantarflexion
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Animated GLB](calf-plantarflexion.glb) · [Editable Blender rig](calf-plantarflexion.blend) · [Two poses, sampled deformations and attachment evidence](../../../reviews/muscle/plantarflexion-r01/README.md).
 
