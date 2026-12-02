@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 import pytest
 
-from assetkit import AssetKitError, Workspace
+from assetkit import AssetKitError, Review, Workspace
 from assetkit import gallery as gate
 from med_assets.teaching import CurrentTeaching
 
@@ -69,9 +69,33 @@ def test_gallery_admission_indexes_exact_catalog_routes_without_runtime_weight()
     assert readers == {f"gallery:candidate:{LIVER_ROUTE}"}
     assert workspace.impact(LIVER_SOURCE).status == "unknown-target"
     reader_id = "gallery:candidate:library/terminal-airspaces-r02"
-    readers = workspace.impact(TERMINAL).consumers
+    terminal = admission.paths[TERMINAL]
+    assert terminal.ref
+    export = workspace.registry.require_export(terminal.ref)
+    assert (
+        export.local_path == REPO / "lessons/one-breath/terminal-airspaces/terminal-airspaces.glb"
+    )
+    assert not (REPO / TERMINAL).exists()
+    impact = workspace.impact(terminal.ref.key)
+    (selection,) = impact.selections
+    (review,) = impact.reviews
+    assert isinstance(review, Review)
+    assert review.id == selection.review_id == current.selections[TERMINAL].assessment_sha256
+    assert (
+        review.export_path
+        == selection.export_path
+        == export.local_path.relative_to(REPO).as_posix()
+    )
+    assert review.evidence
+    issued_readme = str(Path(TERMINAL).with_name("README.md"))
+    assert any(
+        source.get("path") == issued_readme
+        and source.get("checkoutPath") == current.retained_files[issued_readme]
+        for source in review.evidence.sources
+    )
+    readers = impact.consumers
     assert [(r.consumer_id, r.pins[0].record) for r in readers] == [
-        (reader_id, "lessons/one-breath/terminal-study-r02/asset.record.json")
+        (reader_id, "lessons/one-breath/terminal-airspaces/asset.record.json")
     ]
     catalog = [row for row in workspace.delivery.consumers if row.owner_path == gate.ADMISSION]
     assert len(catalog) == len(

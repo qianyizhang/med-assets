@@ -130,7 +130,7 @@ Each selection serves the learner task recorded in the scorecard. Look in the ow
 | Nasal / sinus airspace | [nasal_airspace.glb](../../models/nose_sinuses/exports/index-pack-r02/nasal_airspace.glb) |
 | Pharynx / larynx | [pharynx_larynx.glb](../../models/pharynx_larynx/exports/teaching-economy-r01/pharynx_larynx.glb) |
 | Right lung · s1233 | [lung_right.glb](../../models/lung_right/exports/metadata-cleanup-r01/lung_right.glb) |
-| Terminal airspace study | [terminal-airspaces.glb](../../lessons/one-breath/terminal-study-r02/terminal-airspaces.glb) |
+| Terminal airspace study | [terminal-airspaces.glb](../../lessons/one-breath/terminal-airspaces/terminal-airspaces.glb) |
 | Trachea / Y-airway | [trachea-open.glb](../../models/trachea/exports/teaching-economy-r02/trachea-open.glb)<br>[trachea-cutaway.glb](../../models/trachea/exports/open-airway-r06/trachea-cutaway.glb) |
 
 ## Skin

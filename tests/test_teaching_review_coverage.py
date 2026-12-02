@@ -32,7 +32,7 @@ class TeachingReviewCoverage(unittest.TestCase):
     def fixture(self, repo):
         """Mirror the assessed inputs as pointers so the gate works without hydration."""
         documents = [
-            coverage.REGISTER, coverage.PILOT, SELECTIONS,
+            coverage.REGISTER, coverage.PILOT, SELECTIONS, ASSESSMENTS,
             *(family["owner"] for family in coverage.read_json(ROOT / SELECTIONS)["families"].values() if "owner" in family),
             DISPLAY_DERIVATIVES,
             *(path.relative_to(ROOT).as_posix()
@@ -45,6 +45,7 @@ class TeachingReviewCoverage(unittest.TestCase):
         ]
         raw_register = (ROOT / coverage.REGISTER).read_text()
         inputs = set(register_rows(raw_register))
+        inputs.update(row["path"] for row in coverage.read_json(ROOT / ASSESSMENTS).get("retainedFiles", {}).values())
         for assessment in (*coverage.read_json(ROOT / coverage.PILOT)["assessments"], *coverage.historical(ROOT)):
             inputs.add(assessment["export"]["path"])
             inputs.update(claim["path"] for claim in assessment["views"])
@@ -315,6 +316,44 @@ class TeachingReviewCoverage(unittest.TestCase):
             records["assessments"].append(records["assessments"][0])
             (repo / ASSESSMENTS).write_text(json.dumps(records))
             self.assertIn("Duplicate assessment", self.run_report(repo).stderr)
+
+    def test_relocated_checkout_preserves_signed_export_and_source_paths(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp).resolve()
+            model = "lessons/issued/cutaway.glb"
+            model_destination = "lessons/current/cutaway.glb"
+            source = "lessons/issued/README.md"
+            source_destination = "reviews/fixture/retained/README.md"
+            view = "reviews/fixture/portrait.webp"
+            claims = {}
+            for relative, raw in ((model, b"exact model"), (source, b"source evidence"), (view, b"portrait")):
+                path = repo / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                claims[relative] = {"path": relative, "sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
+            row = {"export": claims[model], "task": "Trace the opening.",
+                   "axes": [{"score": 3, "observation": "Both boundaries visible."}] * 4,
+                   "sources": [{"path": source}], "views": [claims[view]]}
+            install_assessments(repo, [("opening", row)], selected_task="opening")
+            _, original = next(CurrentTeaching(repo).selected())
+            ledger = repo / ASSESSMENTS
+            catalog = json.loads(ledger.read_bytes())
+            catalog["retainedFiles"] = {}
+            for relative, destination in ((model, model_destination), (source, source_destination)):
+                target = repo / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                (repo / relative).rename(target)
+                catalog["retainedFiles"][relative] = {**claims[relative], "path": destination}
+            ledger.write_text(encode_ledger(catalog, "assessments"))
+
+            current = CurrentTeaching(repo)
+            selection, relocated = next(current.selected())
+            self.assertEqual(original, relocated)
+            self.assertEqual(selection.checkout_path, model_destination)
+            self.assertIn(model_destination, render_register(current.selections))
+            (repo / source_destination).write_bytes(b"changed historical evidence")
+            with self.assertRaisesRegex(ValueError, "Retained assessment file differs"):
+                CurrentTeaching(repo)
 
     def test_generated_witnesses_bind_source_and_derivative_without_cache(self):
         accepted = "reviews/teaching-assessments/refinement-risk/accepted.json"

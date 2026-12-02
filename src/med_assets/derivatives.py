@@ -73,8 +73,9 @@ def verified_review_source(repo: Path, claim) -> Path:
 
 
 class AssessmentIdentities:
-    def __init__(self, repo: Path):
+    def __init__(self, repo: Path, *, checkout_paths=None):
         self.repo = repo.resolve()
+        self.checkout_paths = {} if checkout_paths is None else checkout_paths
         self.displays = display_derivatives(self.repo)
         self.retained_sources = {
             binding['source']['path']: binding
@@ -100,7 +101,7 @@ class AssessmentIdentities:
                 raise ValueError(f"Display source identity mismatch for {source['path']}")
             digest, size = claim_identity(binding['output'])
         else:
-            digest, size = declared_identity(self.repo, path)
+            digest, size = declared_identity(self.repo, self.checkout_paths.get(path, path))
         if digest != claim.get('sha256') or (claim.get('bytes') is not None and size != claim['bytes']):
             raise ValueError(f'Identity mismatch for {path}')
         return digest, size

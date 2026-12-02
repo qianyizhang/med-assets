@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { PACK_LIMIT, sealRelease } from './pack_gallery.mjs';
+import { createPayloadReader } from './gallery_payloads.mjs';
 import { sha256, checkManifest, packFile } from '../../../transport/tools/gallery_release_files.mjs';
 import { memberSlice } from '../app/src/content/shared/packed-release.mjs';
 
@@ -14,6 +15,20 @@ const declaration = (bytes, name) => ({ sha256: sha256(bytes), bytes: bytes.leng
     : name.endsWith('.glb') ? 'model/gltf-binary' : 'text/html', inline: true });
 const player = '/ultrasound-player/';
 const frameUrl = n => player + 'sweeps/fixed/media/scan-' + String(n).padStart(2, '0') + '.webp';
+
+test('package moves preserve the issued claim while the packer reads exact current bytes', async t => {
+  const root = await mkdtemp(join(await realpath(tmpdir()), 'gallery-relocated-fixture-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const raw = Buffer.from('verified GLB payload');
+  const issued = 'lessons/issued/cutaway.glb';
+  const local = 'lessons/current/cutaway.glb';
+  await mkdir(dirname(join(root, local)), { recursive: true });
+  await writeFile(join(root, local), raw);
+  const claim = { ...declaration(raw, 'cutaway.glb'), path: issued };
+  const read = await createPayloadReader(root, undefined, { [issued]: local });
+  assert.deepEqual(await read([claim]), raw);
+  assert.equal(await read([{ ...claim, sha256: '0'.repeat(64) }]), null);
+});
 
 async function build(t, files, overrides = {}) {
   const directory = await mkdtemp(join(await realpath(tmpdir()), 'gallery-pack-fixture-'));

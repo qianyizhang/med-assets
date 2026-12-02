@@ -8,7 +8,7 @@ import { readRetainedProjection } from '../../../reviews/trachea/2026-10-29-open
 
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export async function createPayloadReader(repo, previewSnapshotSha256) {
+export async function createPayloadReader(repo, previewSnapshotSha256, checkoutPaths = {}) {
   async function repoFile(relative) {
     if (/[\\:\x00-\x1f\x7f]/u.test(relative) || relative.split('/').some(part => ['', '.', '..'].includes(part))) {
       throw Error('Unsafe Gallery source path: ' + relative);
@@ -46,7 +46,8 @@ export async function createPayloadReader(repo, previewSnapshotSha256) {
   async function trackedPayload(asset) {
     for (const p of [...(asset.paths ?? [asset.path]), ...(asset.historicalPaths ?? [])]) {
       if (!p) continue;
-      const bytes = await repoFile(p);
+      const relative = Object.hasOwn(checkoutPaths, p) ? checkoutPaths[p] : p;
+      const bytes = await repoFile(relative);
       if (bytes?.length === asset.bytes && sha256(bytes) === asset.sha256) return bytes;
       const projection = await readRetainedProjection(p, asset);
       if (projection) return projection;

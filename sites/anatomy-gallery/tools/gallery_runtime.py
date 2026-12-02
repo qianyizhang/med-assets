@@ -414,16 +414,18 @@ def prepare_campaign_reviews(repo, index):
     evidence = {}
 
     def local_file(relative):
-        path = (root / relative).resolve(strict=True)
-        if path != root / relative or not path.is_relative_to(root) or not path.is_file():
-            raise ValueError(f'Invalid assessment evidence path: {relative}')
         if relative not in evidence:
+            path = repo_file(root, current.retained_files.get(relative, relative))
             raw = path.read_bytes()
             digest = hashlib.sha256(raw).hexdigest()
-            kind = mimetypes.guess_type(path.name)[0]
+            retained = current.retained_file_claims.get(relative)
+            if retained is not None and (digest, len(raw)) != claim_identity(retained):
+                raise ValueError(f'Retained assessment payload differs from its pin: {relative}')
+            name = Path(relative).name
+            kind = mimetypes.guess_type(name)[0]
             media_type = kind if kind in ('image/webp', 'image/png', 'image/jpeg', 'application/json') else 'text/plain'
             evidence[relative] = {'path': relative, 'bytes': len(raw), 'sha256': digest,
-                                  'mediaType': media_type, 'url': f'/review-evidence/{digest}/{quote(path.name)}'}
+                                  'mediaType': media_type, 'url': f'/review-evidence/{digest}/{quote(name)}'}
         return evidence[relative]
 
     for accepted in gallery:
@@ -431,9 +433,10 @@ def prepare_campaign_reviews(repo, index):
         export = row['export']
         path = export['path']
         if (row.get('route') or row.get('target') or path in current.selections) and path not in deliveries:
-            source = (root / path).resolve(strict=True)
-            if source != root / path or not source.is_relative_to(root) or path.split('/')[0] not in ('models', 'body', 'heart', 'assemblies', 'lessons'):
-                raise ValueError(f'Invalid maintained teaching export: {path}')
+            checkout_path = current.retained_files.get(path, path)
+            if checkout_path.split('/')[0] not in ('models', 'body', 'heart', 'assemblies', 'lessons'):
+                raise ValueError(f'Invalid maintained teaching export: {checkout_path}')
+            source = repo_file(root, checkout_path)
             with source.open('rb') as stream:
                 actual = hashlib.file_digest(stream, 'sha256').hexdigest()
             check_delivery_identity({path: {'sha256': actual, 'bytes': source.stat().st_size}}, export)

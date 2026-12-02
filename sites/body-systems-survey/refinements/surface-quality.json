@@ -48,7 +48,7 @@
     },
     "after": {
       "receipt": "reviews/body-systems/2026-11-20-surface-quality/views/airspaces/renders.json",
-      "model": "lessons/one-breath/terminal-study-r02/terminal-airspaces.glb",
+      "model": "lessons/one-breath/terminal-airspaces/terminal-airspaces.glb",
       "view": "updated"
     }
   },

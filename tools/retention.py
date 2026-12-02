@@ -74,22 +74,30 @@ def explain(root, paths):
     with locked_store(root):
         check_promotion_journal(root)
         current = CurrentTeaching(root)
+
+        def add_checkout_reference(path, reason, owner):
+            add(path, reason, owner)
+            if path in current.retained_files:
+                add(current.retained_files[path], reason, owner)
+
+        for issued, checkout in current.retained_files.items():
+            add(checkout, f'Retained assessment file for {issued}', ASSESSMENTS)
         maintained = {(selection.path, selection.task_id): selection for selection, _ in current.selected()}
         for path, task in current.entries:
             accepted = current.resolve(path, task)
             owner = accepted.owner.relative_to(root)
-            add(path, f'Accepted teaching task {task}', owner)
+            add_checkout_reference(path, f'Accepted teaching task {task}', owner)
             add(str(owner), f'Accepted review for {path} · {task}', ASSESSMENTS)
             base = current.entries[path, task]['base']['path']
             add(base, f'Pinned base review for {path} · {task}', ASSESSMENTS)
             if (selection := maintained.get((path, task))) is not None:
-                add(path, f'Maintained selection · {selection.family} · {task}', SELECTIONS)
+                add_checkout_reference(path, f'Maintained selection · {selection.family} · {task}', SELECTIONS)
                 add(selection.shared_owner, f'Shared family provenance · {selection.family}', SELECTIONS)
             for fields, reason in ((('sources', 'views'), 'Teaching provenance or evidence'),
                                    (('target', 'refinement'), 'Teaching comparison or refinement')):
                 for field in fields:
                     for reference in values(accepted.row.get(field)):
-                        add(reference.split('#', 1)[0], f'{reason} · {path} · {task}', owner)
+                        add_checkout_reference(reference.split('#', 1)[0], f'{reason} · {path} · {task}', owner)
 
         for output, record in current.identities.displays.items():
             master = record['source']['path']
@@ -100,7 +108,7 @@ def explain(root, paths):
         for asset in catalog['assets']:
             route = f"/assets/{asset['sha256']}/{asset['name']}"
             for path in current_paths(asset):
-                add(path, f'{reason} {route}', owner)
+                add_checkout_reference(path, f'{reason} {route}', owner)
             for path in asset.get('historicalPaths', []):
                 add(path, f'{reason} historical source for {route}', owner)
         for receipt in catalog.get('receipts', []):

@@ -92,8 +92,10 @@ Run `uv run assetkit migration-preview PATH_TO_MAPPING.json` to inspect the
 exact record inputs, v2 writes and replaced records. Unmapped fields or ambiguous
 ownership block the entire preview. Set each group’s `resultSha256` to the SHA-256 of its reviewed v2 JSON (sorted keys, compact separators, ASCII escapes) before applying it. Repeat previews check the full installed declaration against this digest. The
 [representative mapping](../../docs/architecture/location-independent-packages-slice-2.json)
-also shows how to bind a formerly path-based source to an exact export. If the
-source specifies a byte pin, provide both SHA-256 and size.
+records the reviewed Slice 2 locations at commit `d443bfd9` and shows how to
+bind a formerly path-based source to an exact export. Use that checkout to
+repeat the preview. If the source specifies a byte pin, provide both SHA-256
+and size.
 
 ### Historical source recovery
 

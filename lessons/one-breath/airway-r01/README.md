@@ -17,7 +17,7 @@ Restore the local Blender scene and GLB files from the [body-systems teaching ba
 
 The Body Systems teaching archive uses the complete portable. Interactive One Breath instead stages `airway-context.glb` from the same portable through [its preparation command](../README.md#open-locally). The context preserves 27 authored objects, including the route guides, and shares the pinned V7 cutaway from the trachea package. The generated companion removes the portable's 19 V7 wall and band meshes and their payloads. It retains source transforms, geometry and materials for every displayed context object. [Source attribution and rights](../licenses/ATTRIBUTION.md). The sequence was screened against [OpenStax 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) and [22.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-2-the-lungs).
 
-The [terminal airspace cutaway](../terminal-study-r02/README.md) is a standalone gallery detail. Select its airway regions to follow the open duct into the illustrated recesses.
+The [terminal airspace cutaway](../terminal-airspaces/README.md) is a standalone gallery detail. Select its airway regions to follow the open duct into the illustrated recesses.
 
 ## Replay
 

@@ -681,17 +681,36 @@ def _load_current_teaching(
     if native_exports is not None and not native_exports:
         return [], []
     current = CurrentTeaching(repo)
-    paths = {path for path, _, _ in native_exports} if native_exports is not None else None
+
+    def evidence_files(claims: Iterable[dict[str, Any]]) -> Iterable[dict[str, Any]]:
+        for claim in claims:
+            issued, separator, anchor = claim.get("path", "").partition("#")
+            if issued in current.retained_files:
+                yield {**claim, "checkoutPath": current.retained_files[issued] + separator + anchor}
+            else:
+                yield claim
+
+    native_paths = {path for path, _, _ in native_exports} if native_exports is not None else None
+    issued_paths = (
+        {
+            path
+            for path, _ in current.entries
+            if current.retained_files.get(path, path) in native_paths
+        }
+        if native_paths is not None
+        else None
+    )
     reviews = []
     for path, task_id in current.entries:
-        if paths is not None and path not in paths:
+        if issued_paths is not None and path not in issued_paths:
             continue
+        checkout_path = current.retained_files.get(path, path)
         assessment = current.resolve(path, task_id)
         row = assessment.row
         claim = row["export"]
         if (
             native_exports is not None
-            and (path, claim["sha256"], claim["bytes"]) not in native_exports
+            and (checkout_path, claim["sha256"], claim["bytes"]) not in native_exports
         ):
             continue
         scores = {f"axis{i}": axis["score"] for i, axis in enumerate(row["axes"], 1)}
@@ -699,7 +718,7 @@ def _load_current_teaching(
         reviews.append(
             Review(
                 id=assessment.sha256,
-                export_path=path,
+                export_path=checkout_path,
                 task_id=task_id,
                 task=row["task"],
                 status="blocked"
@@ -716,8 +735,8 @@ def _load_current_teaching(
                 axes=tuple(row["axes"]),
                 score_total=sum(ratings) if len(ratings) == 4 else None,
                 evidence=ReviewEvidence(
-                    sources=tuple(row["sources"]),
-                    views=tuple(row["views"]),
+                    sources=tuple(evidence_files(row["sources"])),
+                    views=tuple(evidence_files(row["views"])),
                     teaching_view=row.get("teachingView"),
                 ),
                 decision=row.get("decision"),
@@ -730,14 +749,14 @@ def _load_current_teaching(
         Selection(
             id=f"selection:{selection.collection_id}:{selection.family_id}:{selection.path}",
             kind="teaching-default",
-            export_path=selection.path,
+            export_path=selection.checkout_path or selection.path,
             owner_path=SELECTIONS,
             collection_id=selection.collection_id,
             family_id=selection.family_id,
             task_id=selection.task_id,
             review_id=assessment.sha256,
         )
-        for selection, assessment in current.selected(paths=paths)
+        for selection, assessment in current.selected(paths=issued_paths)
         if assessment.sha256 in reviewed
     ]
     return reviews, selections

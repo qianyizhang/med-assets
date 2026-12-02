@@ -17,6 +17,11 @@ Codex inspected the ten starting files in the [maintained register](../../../doc
 
 ## Evidence and limits
 
+The [retained terminal-airspace README](retained/terminal-airspaces/README.md)
+preserves the source text used by this assessment, including its issued paths.
+Use the [current package instructions](../../../lessons/one-breath/terminal-airspaces/README.md)
+to replay the same export.
+
 Blender 5.2.3 LTS Release Candidate `fab76e95306d` loaded each hydrated GLB in a fresh scene and captured palette-front and neutral oblique/reverse views. Each JPEG shows the three views in that order, assembled from 640 × 640 source PNGs. Here “front” identifies the camera in the import coordinate frame. It carries no anatomical orientation claim for exports without a recognized native frame. The [render receipts](renders.json) record cameras, scales, visible objects, triangle counts and raw capture hashes. The [GLB component receipt](mesh-components.json) counts per-node vertex-connected components by exact positional welding across encoded primitives. The inspection preserves encoded transforms and does not infer anatomical connection between separate nodes.
 
 The [motion sample](motion.json) comes from the exact delivered .blend. It records evaluated Blender world-space bounds, with +Z superior and the coordinates in metres. It compares frames 1, 49 and 121 rather than assuming identical endpoints. The [candidate view receipt](motion-compare.json) binds the rendered frames to the same assembly. The candidate is reviewed as a supplement alongside the [existing phase renders](../../../body/breathing/README.md#files-and-attribution). The review captures and assembly trajectory checks establish scoped local evidence without a specialist or browser-motion acceptance.

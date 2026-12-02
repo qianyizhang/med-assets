@@ -23,6 +23,8 @@ class RetentionTest(unittest.TestCase):
             'sources/fonts/dejavu/LICENSE.txt',
             'heart/Cardiac_Atlas/exports/anatomy_details.json',
             'heart/Cardiac_Atlas/exports/anatomy_details.json.gz',
+            'lessons/one-breath/terminal-airspaces/terminal-airspaces.glb',
+            'reviews/teaching-assessments/2026-11-22-respiratory/retained/terminal-airspaces/README.md',
             'unknown/retention-fixture.file',
         )
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -58,6 +60,8 @@ class RetentionTest(unittest.TestCase):
                      'License or attribution record',
                      'Cardiac recovery backing path · heart/Cardiac_Atlas/exports/anatomy_details.json.gz',
                      'Cardiac recovery backing for heart/Cardiac_Atlas/exports/anatomy_details.json',
+                     'Accepted teaching task terminal-airspace-study',
+                     'Retained assessment file for lessons/one-breath/terminal-study-r02/README.md',
                      'unknown/retention-fixture.file\n  No reference found',
                      'An empty result does not establish that a path can be deleted.'):
             with self.subTest(text=text):

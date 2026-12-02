@@ -330,9 +330,11 @@ def _check_compiled_files(admission: LibraryAdmission, compiled: CompiledLibrary
             raise AssetKitError(f"Compiled Gallery Library reader routes or roles differ: {path}")
 
 
-def _selection_bindings(repo: Path, admission: LibraryAdmission) -> dict[str, SelectionBinding]:
+def _selection_bindings(
+    current: CurrentTeaching, admission: LibraryAdmission, registry: AssetRegistry
+) -> dict[str, SelectionBinding]:
     expected: dict[str, SelectionBinding] = {}
-    for selection, assessment in CurrentTeaching(repo).selected():
+    for selection, assessment in current.selected():
         path = selection.path
         declared = admission.paths.get(path)
         if declared is None or declared.ref is None:
@@ -344,6 +346,13 @@ def _selection_bindings(repo: Path, admission: LibraryAdmission) -> dict[str, Se
             assessment.row["export"]["bytes"],
         ):
             raise AssetKitError(f"Gallery admission differs from the maintained assessment: {path}")
+        if selection.checkout_path:
+            ref = declared.ref
+            export = registry.resolve_export(ref.asset, ref.revision, ref.export)
+            if export is None or export[2].path != selection.checkout_path:
+                raise AssetKitError(
+                    f"Retained teaching export differs from its package ref: {path}"
+                )
         expected[path] = SelectionBinding(
             path=path,
             sha256=declared.sha256,
@@ -358,9 +367,9 @@ def _selection_bindings(repo: Path, admission: LibraryAdmission) -> dict[str, Se
 
 
 def _check_compiled_selections(
-    repo: Path, admission: LibraryAdmission, compiled: CompiledLibrary
+    repo: Path, admission: LibraryAdmission, compiled: CompiledLibrary, registry: AssetRegistry
 ) -> None:
-    expected = _selection_bindings(repo, admission)
+    expected = _selection_bindings(CurrentTeaching(repo), admission, registry)
     seen: set[str] = set()
     for item in compiled.selections:
         binding = expected.get(item.path)
@@ -382,10 +391,11 @@ def _check_compiled_selections(
 
 def check_compiled_library(repo: Path, compiled: CompiledLibrary) -> None:
     """Validate the real compiler's observations before writing the candidate read models."""
-    admission = read_library_admission(repo, verify_storage=True)
+    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    admission = read_library_admission(repo, registry, verify_storage=True)
     _check_compiled_files(admission, compiled)
     _check_dispositions(repo, admission)
-    _check_compiled_selections(repo, admission, compiled)
+    _check_compiled_selections(repo, admission, compiled, registry)
 
 
 def prepare_library_bindings(
@@ -396,16 +406,28 @@ def prepare_library_bindings(
         registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     if planning:
         admission = LibraryAdmission.model_validate(_document(repo, ADMISSION))
+        checkout_paths = {}
+        selections = {}
     else:
         admission = read_library_admission(repo, registry, verify_storage=True)
         _check_dispositions(repo, admission)
+        current = CurrentTeaching(repo)
+        checkout_paths = dict(current.retained_files)
+        selections = _selection_bindings(current, admission, registry)
+        for alias, row in admission.paths.items():
+            if ref := row.ref:
+                resolved = registry.resolve_export(ref.asset, ref.revision, ref.export)
+                assert resolved is not None  # Admission has already bound the ref.
+                path = resolved[2].path
+                if alias in checkout_paths and checkout_paths[alias] != path:
+                    raise AssetKitError(f"Conflicting Gallery checkout paths for {alias}")
+                if path and path != alias:
+                    checkout_paths[alias] = path
     return {
         **export_native_catalog(repo, registry=registry, admission=admission),
         "admission": {path: row.to_dict() for path, row in admission.paths.items()},
-        "selections": {
-            path: row.to_dict()
-            for path, row in ({} if planning else _selection_bindings(repo, admission)).items()
-        },
+        "selections": {path: row.to_dict() for path, row in selections.items()},
+        "checkoutPaths": checkout_paths,
     }
 
 
@@ -473,7 +495,7 @@ def plan_library_admission(repo: Path, compiled: CompiledLibrary) -> LibraryAdmi
     _check_compiled_files(admission, compiled)
     _bind_admission(registry, admission, verify_storage=True)
     _check_dispositions(repo, admission)
-    _check_compiled_selections(repo, admission, compiled)
+    _check_compiled_selections(repo, admission, compiled, registry)
     return admission
 
 

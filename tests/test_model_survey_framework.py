@@ -347,6 +347,26 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
         self.assertEqual(result[0]['views'][0]['url'], '/review-evidence/' + view['sha256'] + '/plate.jpg')
         self.assertEqual(result[0]['maintained']['taskId'], 'first-fork')
         self.assertEqual(result[0]['maintained']['familyId'], 'fixture-family')
+        # A pointer can validate in the offline register, but Gallery serves hydrated evidence.
+        from med_assets.teaching import ASSESSMENTS
+        retained = 'reviews/retained/README.md'
+        source = 'models/issued/README.md'
+        raw = b'issued source'
+        digest = hashlib.sha256(raw).hexdigest()
+        row['sources'] = [{'path': source, 'label': 'Control description'}]
+        install_assessments(repo, [('first-fork', row)], selected_task='first-fork')
+        ledger = repo / ASSESSMENTS
+        catalog = json.loads(ledger.read_bytes())
+        catalog['retainedFiles'] = {source: {'path': retained, 'sha256': digest, 'bytes': len(raw)}}
+        ledger.write_text(json.dumps(catalog))
+        (repo / retained).parent.mkdir()
+        (repo / retained).write_text(f'version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {len(raw)}\n')
+        with self.assertRaisesRegex(ValueError, 'Retained assessment payload differs'):
+            runtime.prepare_campaign_reviews(repo, index)
+        (repo / retained).write_bytes(raw)
+        result = runtime.prepare_campaign_reviews(repo, index)
+        self.assertEqual(result[0]['sources'][0]['url'], f'/review-evidence/{digest}/README.md')
+        row['sources'] = [{'path': view['path'], 'label': 'Control view'}]
         row['export']['sha256'] = 'b'*64
         install_assessments(repo, [('first-fork', row)], selected_task='first-fork')
         with self.assertRaisesRegex(ValueError, 'Identity mismatch'):

@@ -19,4 +19,11 @@ A package review records the task, exact export, four axis observations, attribu
 
 Promotion regenerates the [Teaching register](../gallery/maintained-models.md) and [scorecard](../../records/campaigns/teaching-asset-review/current-coverage.md) from the accepted state. Run `uv run assetkit review check` to validate every accepted export and task as well as the two views. When the review should appear in the Library, declare its exact revision route in the owner review and its package in the [Library release inputs](../gallery/asset-library.md#making-a-release-selection).
 
+When an approved package move changes a signed assessment's file paths, keep
+the original assessment and its selection pin. The accepted catalog's
+`retainedFiles` binds each affected issued path to a checked file with its
+exact size and SHA-256. Use the issued export path to refer to the previous
+selection in a promotion. The generated register and scorecard link to the
+current checkout file.
+
 If interrupted during a write, run `uv run assetkit review recover`. The command checks the saved result and finishes applying it under the same lock. If a target file has other edits, preserve those edits and reconcile them with the local ignored promotion journal before retrying recovery.

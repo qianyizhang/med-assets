@@ -17,7 +17,7 @@
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "337175c5be7a93bc333fcf22923aab782567c9c146475a536dfd8c5d913ded4c"
+              "sha256": "d136a846702a2aaa197541ceb51185445bec4766fc735ff138501e1e62b3003d"
             },
             {
               "path": "build.py",

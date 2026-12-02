@@ -1,6 +1,6 @@
 # Location-independent packages and export resolution
 
-**Slices 1–3 implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The optional physical move remains subject to an agreed package mapping. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
+**Slices 1–4 implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The terminal-airspace package now has a stable directory for its revisions. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
 
 The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../experiments/ultrasound-sweep/worked_slicer/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
@@ -147,12 +147,32 @@ combines the marrow lineages at their existing assembly root, keeps the
 hypothalamus–pituitary bundle's source pins on its two exact exports, and binds
 the terminal-airspace comparison input to its issued teaching-archive member.
 Run `uv run assetkit migration-preview docs/architecture/location-independent-packages-slice-2.json`
-to inspect the input hashes, proposed records and replacements. The preview
+at Slice 2 commit `d443bfd9` to check the reviewed destinations. The terminal
+package's old directory and record digest belong to that checkout. The preview
 withholds writes on unmapped fields or ambiguous ownership. A repeat preview
 compares each entire destination record with its reviewed result digest. The
 live marrow and stalk README pins follow their restore and verification
 instructions. The mapping retains both original digests and the issued reviews
 retain their original evidence.
+
+## Terminal airspace package move
+
+The approved mapping moves `lessons/one-breath/terminal-study-r02/` to
+the [terminal-airspace package](../../lessons/one-breath/terminal-airspaces/).
+The revision ID and export pin remain the same. The package's new directory
+can hold a subsequent revision under the same ownership.
+
+The accepted teaching assessment retains its signed paths and binds the
+relocated GLB and archived README through exact file pins. The generated
+register and scorecard link to the current file. The Gallery packer reads the
+verified checkout files through its prepared bindings and retains the issued
+aliases. The original comparison input retains its teaching-media archive
+member. Both checkout paths are covered by the existing GLB LFS rule.
+
+The fresh Blender replay reproduced the GLB and clean-import coordinate
+metrics. A historical Git pointer restored the exact payload from the issued
+Gallery pack at the new path. The candidate manifest, HTML and every pack
+matched the Slice 3 release.
 
 **Runtime consolidation is independently deliverable.** The proposed Python home is the existing `med_assets.ultrasound`; JS shared between hosts goes under `packages/ultrasound-runtime/`; maintained visit data belongs to `lessons/ultrasound-anatomy/`. Workbench and Gallery’s repository-side preparation use the registry. Check installed Python imports and actual browser build inputs, including dynamic loads. Preserve historical Worked receipts at their pinned commits. Reseal the current receipt against the new producer locations and compare every route and member digest. For Body Systems, move the teaching-media checksum list with its [transport locator](../../transport/collection-archives.json) and prove archive restore before retiring the survey harness. Shared runners earn promotion through maintained callers. Frozen recipes retain their historical replay.
 

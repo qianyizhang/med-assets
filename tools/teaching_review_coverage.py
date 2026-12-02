@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from med_assets.artifacts import declared_identity, unique_keys
 from med_assets.derivatives import AssessmentIdentities
-from med_assets.teaching import CurrentTeaching, REGISTER, link, render_scorecard, selections as current_selections, table
+from med_assets.teaching import (
+    ASSESSMENTS, REGISTER, CurrentTeaching, link, render_scorecard,
+    retained_assessment_files, selections as current_selections, table,
+)
 from teaching_assessments import campaign_rows, register_rows
 
 GALLERY = "sites/anatomy-gallery/app/src/content/gallery/"
@@ -251,10 +254,11 @@ def select(identities, items):
 
 def assessment_row(repo, identities, item):
     export = item["export"]
+    path = identities.checkout_paths.get(export["path"], export["path"])
     state, reason = rate(identities, item)
     scores = " / ".join("—" if axis["score"] is None else str(axis["score"]) for axis in item["axes"])
     return (
-        link(Path(export["path"]).name, export["path"]) if (repo / export["path"]).is_file() else f"`{export['path']}`",
+        link(Path(export["path"]).name, path) if (repo / path).is_file() else f"`{export['path']}`",
         f"`{export.get('sha256', 'missing')}`",
         link(item["source_label"], item["source"]),
         item.get("evaluator") or "Missing", item.get("date") or "Missing", item.get("task") or "Missing",
@@ -269,7 +273,9 @@ def current_scorecard(repo):
 def historical_report(repo, baseline):
     selections = current_selections(repo)
     maintained = {path: (item.collection, item.label) for path, item in selections.items()}
-    identities = AssessmentIdentities(repo)
+    catalog = repo / ASSESSMENTS
+    checkout_paths = retained_assessment_files(repo, read_json(catalog)) if catalog.is_file() else {}
+    identities = AssessmentIdentities(repo, checkout_paths=checkout_paths)
     assessments = defaultdict(list)
     for item in records(repo):
         assessments[item["export"]["path"]].append(item)
@@ -287,10 +293,11 @@ def historical_report(repo, baseline):
         if not items and path in GAPS:
             gap, evidence = GAPS[path]
             reason = f"{gap} {link('Existing evidence', evidence)}."
-        digest, size = declared_identity(repo, path)
+        checkout = checkout_paths.get(path, path)
+        digest, size = declared_identity(repo, checkout)
         counts[collection][state] += 1
         sources = ", ".join(link(item["source_label"], item["source"]) for item in items) or "—"
-        rows.append((collection, label, link(path, path), f"`{digest}` · {size:,}", state, sources, reason))
+        rows.append((collection, label, link(checkout, checkout), f"`{digest}` · {size:,}", state, sources, reason))
 
     summary = [
         (collection, *(count[state] for state in STATES), count.total())
@@ -322,9 +329,10 @@ def historical_report(repo, baseline):
     pinned = register_rows(subprocess.check_output(
         ["git", "-C", str(repo), "show", f"{commit}:{REGISTER}"], text=True,
     ))
-    added = maintained.keys() - pinned.keys()
-    removed = pinned.keys() - maintained.keys()
-    moved = [path for path in maintained.keys() & pinned.keys() if maintained[path] != pinned[path]]
+    registered = {checkout_paths.get(path, path): label for path, label in maintained.items()}
+    added = registered.keys() - pinned.keys()
+    removed = pinned.keys() - registered.keys()
+    moved = [path for path in registered.keys() & pinned.keys() if registered[path] != pinned[path]]
     lines += [
         "## Register changes", "",
         f"The baseline at `{commit}` has {len(pinned)} starting files in "

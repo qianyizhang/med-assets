@@ -211,6 +211,8 @@ against package declarations and accepted teaching evidence. Each governed row
 pins an asset, revision and export ID with the SHA-256 and size. Each retained
 row supplies a stable Gallery entry ID, disposition and evidence. The ledger's
 path keys are issued delivery aliases. Keep an alias when its package moves.
+The packer reads the current files from the prepared bindings while retaining
+the public names and identities in the release.
 
 The isolated Node compiler checks its routes, available downloads and
 maintained assessment bindings against the generated

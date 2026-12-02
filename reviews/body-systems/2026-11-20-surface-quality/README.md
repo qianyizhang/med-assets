@@ -30,7 +30,7 @@ Follow air through the bronchiole into a shared duct and its recesses.
 | Teaching readability | 2 → 4 | In the straight view I could follow the channel from left to right and identify the dark recesses on either side of a septum in grayscale. The oblique angle confirms that the recesses have depth. Some mouths on the far wall overlap. |
 | Mesh economy | 2 → 4 | The original uses 6,734 triangles for eleven disconnected parts. The final uses 8,396 for four selectable regions sharing a continuous tissue shell. It uses 40.0% fewer triangles than a finer trial of the same design, with 99.89% and 99.86% silhouette overlap in the two views. |
 
-[Updated GLB](../../../lessons/one-breath/terminal-study-r02/terminal-airspaces.glb) · [Sources and replay](../../../lessons/one-breath/terminal-study-r02/README.md) · [Per-part measurements](views/airspaces/metrics.json) · [Views and model hashes](views/airspaces/renders.json) · [Labeled grayscale section](views/airspaces/teaching-labels.png) · [Sampling trial](views/airspaces/sampling-comparison.json)
+[Updated GLB](../../../lessons/one-breath/terminal-airspaces/terminal-airspaces.glb) · [Sources and replay](../../../lessons/one-breath/terminal-airspaces/README.md) · [Per-part measurements](views/airspaces/metrics.json) · [Views and model hashes](views/airspaces/renders.json) · [Labeled grayscale section](views/airspaces/teaching-labels.png) · [Sampling trial](views/airspaces/sampling-comparison.json)
 
 ## Adrenals in their scan frame
 

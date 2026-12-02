@@ -9,7 +9,7 @@ import re
 import os
 from typing import NamedTuple
 
-from .artifacts import HEX64, repo_file, source_path, unique_keys
+from .artifacts import HEX64, claim_identity, declared_identity, repo_file, source_path, unique_keys
 from .derivatives import AssessmentIdentities
 
 REGISTER = "docs/gallery/maintained-models.md"
@@ -34,6 +34,7 @@ class Selection(NamedTuple):
     family: str
     label: str
     shared_owner: str | None
+    checkout_path: str | None = None
 
 
 class AcceptedAssessment(NamedTuple):
@@ -105,6 +106,21 @@ def exact_export(relative):
     require(relative.startswith(EXPORT_OWNERS) and Path(relative).suffix in (".blend", ".glb"),
             f"Teaching export has no asset owner: {relative}")
     return relative
+
+
+def retained_assessment_files(repo, catalog):
+    """Verify the checkout locations of exact files named by issued assessments."""
+    claims = catalog.get("retainedFiles", {})
+    paths = {}
+    for alias, claim in claims.items():
+        source_path(alias)
+        path = source_path(claim["path"])
+        require(alias != path and path not in claims,
+                f"Retained assessment file must name a direct replacement: {alias}")
+        require(declared_identity(repo, path) == claim_identity(claim),
+                f"Retained assessment file differs from its pinned bytes: {alias}")
+        paths[alias] = path
+    return paths
 
 
 def selections(repo, register=None):
@@ -182,7 +198,8 @@ def validate_assessment(repo, identities, row):
     for source in row["sources"]:
         if "path" in source:
             try:
-                repo_file(repo, source["path"].split("#", 1)[0])
+                evidence = source["path"].split("#", 1)[0]
+                repo_file(repo, identities.checkout_paths.get(evidence, evidence))
             except ValueError as error:
                 raise ValueError(f"Missing or linked assessment source: {source['path']}") from error
         else:
@@ -212,14 +229,19 @@ class CurrentTeaching:
                 check_promotion_journal(self.repo)
                 register = document(repo_file(self.repo, SELECTIONS))
                 catalog = document(repo_file(self.repo, ASSESSMENTS))
-        self.selections = selections(self.repo, register)
+        self.retained_file_claims = catalog.get("retainedFiles", {})
+        self.retained_files = retained_assessment_files(self.repo, catalog)
+        self.selections = {
+            path: selection._replace(checkout_path=self.retained_files.get(path))
+            for path, selection in selections(self.repo, register).items()
+        }
         self.memberships = {(collection["id"], family["id"])
                             for collection in register["collections"] for family in collection["families"]}
         self.attributions = catalog["attributions"]
         self.entries = {}
         self.base = {}
         self.resolved = {}
-        self.identities = AssessmentIdentities(self.repo)
+        self.identities = AssessmentIdentities(self.repo, checkout_paths=self.retained_files)
         self.tasks = {}
         for entry in catalog["assessments"]:
             path, task_id = exact_export(entry["path"]), valid_id(entry["taskId"])
@@ -357,7 +379,8 @@ def render_register(current):
             shared_label = markdown_label(selection.label)
             label = f"{shared_label} · [{label}](../../{selection.shared_owner})"
         exports = row.setdefault((selection.family_id, label), [])
-        exports.append(f"[{Path(selection.path).name}](../../{selection.path})")
+        path = selection.checkout_path or selection.path
+        exports.append(f"[{Path(path).name}](../../{path})")
     for collection, rows in groups.items():
         lines.extend([f"## {markdown_label(collection)}", "", REGISTER_TABLE_HEADER, "| --- | --- |"])
         lines.extend(f"| {label} | {'<br>'.join(exports)} |" for (_, label), exports in rows.items())
@@ -406,7 +429,7 @@ def render_scorecard(current):
             label += f" · {Path(selection.path).stem}"
         if selection.shared_owner:
             label = f"{selection.family} · {label}"
-        rows.append((markdown_label(collection), link(markdown_label(label), selection.path),
+        rows.append((markdown_label(collection), link(markdown_label(label), selection.checkout_path or selection.path),
                      *("—" if score is None else score for score in scores),
                      target, link("Evidence", assessment.owner.relative_to(current.repo).as_posix())))
 

@@ -269,7 +269,8 @@ async function build(project, player, site, cache) {
   const publicIndex = await readJson(join(assets, 'delivery-index.json'));
   const playerFiles = player ? await readJson(join(assets, 'ultrasound-player.json')) : {};
   if (player) await bindWorkedModelOwnership(repo, playerFiles);
-  const read = await createPayloadReader(repo, release.previewSnapshotSha256);
+  const bindings = await readJson(join(project, 'src/content/gallery/teaching-inputs/assetkit-exports.json'));
+  const read = await createPayloadReader(repo, release.previewSnapshotSha256, bindings.checkoutPaths);
   const recovery = {
     framework: await readJson(join(site, 'framework.lock.json')),
     sourceSeedSha256: release.previewSnapshotSha256,
