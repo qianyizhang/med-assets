@@ -9,3 +9,5 @@ The runtime move is independent of asset-package relocation. Verify installed im
 The [Body Systems lesson](../../lessons/body-systems/README.md) owns the maintained render and export workflow and the teaching-media checksum list. Fresh export verifies the scene bindings and reconstructs the approved WebPs. Original receipts retain their historical identities, and the dated viewer remains in Git.
 
 Promote repeated recipe code when maintained callers can share an interface and their outputs verify. Co-located asset-specific recipes and historical replay retain their owners. The [architecture spec](../architecture/location-independent-packages-spec.md) defines the proposed interfaces and acceptance checks.
+
+The [local closeout](../../records/campaigns/runtime-consolidation-handoff.md) records the five reviewed commits, release identities, recovery checks and frozen-source exceptions.
