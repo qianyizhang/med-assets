@@ -1176,6 +1176,23 @@ def approved_standalone_routes(repo, worked, decision=None):
     return approved
 
 
+def wave5_routes(routes):
+    """Project the exact local RGC-007 extension back onto its Wave 5 checkpoint."""
+    if "scene-native.js" not in routes:
+        return routes
+    entries = {
+        path: claim
+        for path, claim in routes.items()
+        if path.startswith("exteriors/")
+        or path in {"scene.js", "scene-native.js", "exterior-binding.js", "exterior-uses.js"}
+    }
+    if fingerprint(entries) != "7c64bc2775626ac6129edef7322152d894a93932beb4d33a4c780f1ef7364b6e":
+        raise ValueError("Exterior pilot route identities differ from the reviewed pilot")
+    baseline = {path: claim for path, claim in routes.items() if path not in entries}
+    baseline["scene.js"] = {**entries["scene-native.js"], "name": "scene.js"}
+    return baseline
+
+
 def check_release_files(
     repo, player, manifest, expected_digest, worked, standalone_files_sha, *, load_budgets=None
 ):
@@ -1214,7 +1231,7 @@ def check_release_files(
         for path, claim in routes.items()
         if not path.startswith("worked/") and PLAYER_PREFIX + path not in approved
     }
-    if file_claims_sha256(standalone_files) != standalone_files_sha:
+    if file_claims_sha256(wave5_routes(standalone_files)) != standalone_files_sha:
         raise ValueError("Standalone render inputs differ from the reviewed release checkpoint")
     if load_budgets is not None:
         standalone_routes = {
@@ -1224,7 +1241,9 @@ def check_release_files(
             and not url.startswith(PLAYER_PREFIX + "worked/")
             and url not in approved
         }
-        load_budgets.verify_release(standalone_sweeps(repo, player), standalone_routes)
+        load_budgets.verify_release(
+            standalone_sweeps(repo, player), wave5_routes(standalone_routes)
+        )
     return len(routes)
 
 

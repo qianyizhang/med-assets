@@ -152,7 +152,7 @@ def verified_framework_revision(site, source):
     return commit
 
 
-def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline=True, use_pack_cache=True):
+def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline=True, use_pack_cache=True, exterior_pilot=None):
     """Create a fresh full project; never overwrite an existing destination."""
     if output.exists() or output.is_symlink():
         raise ValueError('Output already exists; choose a fresh build directory.')
@@ -208,6 +208,9 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
                 prepare_worked(site.parents[1], player, routes,
                                gallery / 'teaching-inputs/ultrasound-worked.json')
                 prepare_fetal_exterior_control(site.parents[1], player, routes)
+                if exterior_pilot:
+                    from exterior_pilot import prepare_exterior_pilot
+                    prepare_exterior_pilot(site.parents[1], player, routes, exterior_pilot)
             # The protected Worker at the pinned framework revision still imports this filename.
             index = gallery.parent / 'assets/delivery-index.json'
             shutil.copyfile(index, index.with_name('r2-trial.json'))

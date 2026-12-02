@@ -1,0 +1,68 @@
+{
+  "breast": {
+    "torso": {
+      "base": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+      "field": "c034adaede26dd64b619257901258ed5226392b2369fd87863f54d9f2806d25b",
+      "result": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
+      "bytes": 1277825,
+      "vertices": 75145,
+      "faces": 149800
+    },
+    "breast_fat": {
+      "base": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+      "field": "6405ab774380eb9bc6c5da387dc8ded086e3515476a228008f228faae927380d",
+      "result": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
+      "bytes": 530914,
+      "vertices": 47362,
+      "faces": 95142
+    },
+    "areola": {
+      "base": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+      "field": "c2c47a8d0ac5dbc9ba7edbedda8b040643b77c6aed890e3bbe648d8313417db1",
+      "result": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+      "bytes": 364716,
+      "vertices": 123215,
+      "faces": 60432
+    },
+    "nipple": {
+      "base": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+      "field": "f023b5435048142115832f5abc9b5d9281e47a89962a13f4189a2fe41febe2cb",
+      "result": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+      "bytes": 101170,
+      "vertices": 5824,
+      "faces": 10000
+    },
+    "mammary_lobes": {
+      "base": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+      "field": "b59b9e6745366db23e6f67bce6f2da11597b965b73d7ef038c3f4e8bb72bd074",
+      "result": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+      "bytes": 888073,
+      "vertices": 74635,
+      "faces": 149790
+    },
+    "lactiferous_ducts": {
+      "base": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
+      "field": "ac7ec5c9283391e30b2d634f4725280084bdda9c85a101417e289f22604730a3",
+      "result": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+      "bytes": 71024,
+      "vertices": 6086,
+      "faces": 12000
+    }
+  },
+  "axilla": {
+    "torso": {
+      "base": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+      "field": "5f2247e7206a3b333a1e99a1552d01915600a675dc244e540ca88248d0c557e8",
+      "result": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
+      "bytes": 1107668,
+      "vertices": 75143,
+      "faces": 149800
+    }
+  },
+  "breast-subareolar": {
+    "torso": {
+      "base": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+      "result": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6"
+    }
+  }
+}

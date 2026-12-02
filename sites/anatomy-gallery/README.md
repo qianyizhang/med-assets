@@ -307,3 +307,7 @@ with proposed corrections; no anatomy/clinical/WebGL acceptance is implied.
 Exercise the two bilingual ovary entries and image recovery with `node sites/anatomy-gallery/tools/verify_gallery.mjs --ovary` using the browser settings above. The [shared Cardiac Atlas](../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/) is exercised by the `refinement-scenes` case through both ordinary Library lessons.
 
 Run `node sites/anatomy-gallery/tools/verify_gallery.mjs --case layer-lessons` with the browser settings above to exercise the six right-arm, salivary and pelvic tasks. It checks landmark marking, camera retention, exact-byte rejection, retry and usable answers with WebGL unavailable. Hydrate the [right-arm plates](../../lessons/right-arm-parts/plates/), [salivary plates](../../lessons/salivary-practice/plates/) and [pelvic plates](app/src/content/gallery/part-images/) before assembly.
+
+### Local breast and axilla exterior pilot
+
+The candidate bootstrap accepts `--exterior-pilot FIELDS` for the three RGC-007 routes. Build the fields from the hydrated native exports using the [pilot recipe](../../models/breast_ultrasound/recipes/exterior-bindings/README.md). The ordinary candidate selection and the issued Worked player keep their existing routes. The [pilot record](../../records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md#local-pilot) gives the packed manifest for Workbench and rollback.

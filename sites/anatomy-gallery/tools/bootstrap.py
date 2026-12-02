@@ -141,7 +141,9 @@ def install_dependencies(project, cache, *, offline):
 
 
 def bootstrap(site, output, *, selection, source=None, seed_input=None,
-              viewer_inputs=None, backup=None, offline=False, clean_build=False):
+              viewer_inputs=None, backup=None, offline=False, clean_build=False, exterior_pilot=None):
+    if exterior_pilot and selection != 'candidate':
+        raise ValueError('The exterior pilot requires candidate selection.')
     if present(output):
         raise ValueError('Output already exists; choose a fresh build directory.')
     if selection == 'published' and source is None:
@@ -185,7 +187,7 @@ def bootstrap(site, output, *, selection, source=None, seed_input=None,
                 reference = json.loads((site / 'snapshot-reference.json').read_text())
                 read_seed(site, reference, seed)
                 restore_viewer(site, inputs)
-            prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build)
+            prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build, exterior_pilot=exterior_pilot)
 
         dependency_cache = None if clean_build else build_cache(site) / 'npm'
         install_dependencies(project, dependency_cache, offline=offline)
@@ -211,13 +213,14 @@ if __name__ == '__main__':
     parser.add_argument('--backup', type=Path, help='Frozen ZIP from framework.lock.json for missing framework or seed')
     parser.add_argument('--offline', action='store_true', help='Use verified local inputs and populated npm and uv caches')
     parser.add_argument('--clean-build', action='store_true', help='Run an independent seal and npm ci.')
+    parser.add_argument('--exterior-pilot', type=Path, metavar='FIELDS', help='Build RGC-007 using the replayed exterior fields')
     args = parser.parse_args()
     if args.selection == 'published' and args.viewer_inputs is not None:
         parser.error('--viewer-inputs applies to the candidate build.')
     try:
         result = bootstrap(SITE, args.output, selection=args.selection, source=args.source,
                            seed_input=args.seed, viewer_inputs=args.viewer_inputs, backup=args.backup,
-                           offline=args.offline, clean_build=args.clean_build)
+                           offline=args.offline, clean_build=args.clean_build, exterior_pilot=args.exterior_pilot)
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         parser.exit(1, f'Gallery bootstrap failed: {error}\n')
     print(f'Built Anatomy Gallery {args.selection}: {result}')
