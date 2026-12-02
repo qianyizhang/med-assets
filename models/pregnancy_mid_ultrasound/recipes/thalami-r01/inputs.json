@@ -1,0 +1,114 @@
+{
+  "baseCommit": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+  "sceneUnitMm": 1.5,
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    }
+  },
+  "stock": {
+    "sha256": "71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b",
+    "bytes": 159464,
+    "triangles": 8856
+  },
+  "rejectedTrial": {
+    "sha256": "31ced905ba6aa2e350923c9adf2f98808910c11d80fe271996925e9ba67c2d8d",
+    "bytes": 36056,
+    "triangles": 2000
+  },
+  "independentFailureMap": {
+    "sha256": "9f371b725ac827bcfb7fa1306c4b1ac28041249bcdd8784648b903b8e2fe2cc5",
+    "bytes": 8641
+  },
+  "projectedPaddingPxAtTeachingScale": 3,
+  "protectedFaces": {
+    "path": "protected-faces.txt",
+    "identity": {
+      "sha256": "0266e31b495f8dc152ad8cd50abbf13b105596234f36fe1d30d62ebc5d950d6f",
+      "bytes": 3475
+    },
+    "count": 695,
+    "perShell": [
+      343,
+      352
+    ],
+    "viewGuards": [
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 30,
+        "supportBoundsAt12PxPerMm": [
+          [
+            742.0,
+            1025.0
+          ],
+          [
+            772.0,
+            1050.0
+          ]
+        ],
+        "faceCount": 476
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 0,
+        "supportBoundsAt12PxPerMm": [
+          [
+            -770.0,
+            1479.0
+          ],
+          [
+            -741.0,
+            1503.0
+          ]
+        ],
+        "faceCount": 462
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 0,
+        "supportBoundsAt12PxPerMm": [
+          [
+            741.0,
+            1479.0
+          ],
+          [
+            770.0,
+            1503.0
+          ]
+        ],
+        "faceCount": 462
+      }
+    ]
+  },
+  "targetTriangles": 2000,
+  "quadricArguments": {
+    "targetfacenum": 1305,
+    "selected": true,
+    "qualitythr": 0.3,
+    "preservenormal": true,
+    "preservetopology": true,
+    "autoclean": true
+  },
+  "candidate": {
+    "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+    "bytes": 36056,
+    "triangles": 2000
+  }
+}

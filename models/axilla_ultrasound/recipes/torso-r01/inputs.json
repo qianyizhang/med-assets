@@ -1,0 +1,49 @@
+{
+  "base": "295c998765ef93ea9ba98256e20751e7fbd76a01",
+  "verifiedGalleryManifest": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+  "candidate": {
+    "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
+    "bytes": 2699324,
+    "triangles": 149800,
+    "vertices": 75143
+  },
+  "stock": {
+    "sha256": "7926871418f3bcb2f23c5ed37de8507fa77666c08d5458a93e80303334a1c343",
+    "bytes": 3360860,
+    "triangles": 186552,
+    "vertices": 93519
+  },
+  "nativeFrame": {
+    "sweep": "axilla",
+    "case": "hra-right-axilla-teaching",
+    "millimetresPerUnit": 1.5
+  },
+  "gates": {
+    "twoCleanReplaysByteIdentical": true,
+    "hardBudget": true,
+    "nativeBounds": true,
+    "stockTopology": true,
+    "noAddedDetectedSelfIntersections": true,
+    "exactCropAndProbeTriangles": true,
+    "noNewTrianglesInProtectedRegions": true,
+    "aperture": true,
+    "surface": true,
+    "turningOutlines": true,
+    "axillaApproachClearance": true
+  },
+  "savedPose": {
+    "sha256": "f8dae986ba0a6f37b6d485c993fa2cc9a08a69b41e040bdea7677fb235f2482f",
+    "bytes": 1118447
+  },
+  "acceptedTask": {
+    "task": "Locate the probe in the articulated axillary fold and follow the long-to-cross-axis turn.",
+    "quotedReviewSha256": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+    "taskScores": [
+      4,
+      3,
+      3,
+      3
+    ],
+    "reviewEvidence": "experiments/ultrasound-sweep/development/asset-reviews/breast-axilla-wave-5a/reviews.json"
+  }
+}

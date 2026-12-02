@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "stage": "late",
+  "mmPerUnit": 1.5,
+  "commit": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+  "galleryManifestSha256": "9a77efdd33fd7219c0dca06f0fcc658b68e9824a958f469448c3c28aa6f47c3a",
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    "models/pregnancy_mid_ultrasound/rebuild.py": {
+      "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+      "bytes": 4609
+    }
+  },
+  "exports": [
+    {
+      "slot": "falx",
+      "sweep": "pregnancy-late-biometry",
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
+      "stock": {
+        "sha256": "e179356c76931892712b1c2648d5ac01ca23649fea38a7f60319c98530ce7c24",
+        "bytes": 1250672,
+        "vertices": 34742,
+        "triangles": 69480
+      },
+      "sampling": {
+        "boundsMm": [
+          [
+            -2.0,
+            -29.0,
+            86.0
+          ],
+          [
+            2.0,
+            25.0,
+            138.0
+          ]
+        ],
+        "pitchMm": 0.32
+      },
+      "targetTriangles": 2000,
+      "candidate": {
+        "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+        "bytes": 36032,
+        "vertices": 1002,
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "femur",
+      "sweep": "pregnancy-late-biometry",
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/femur.mesh",
+      "stock": {
+        "sha256": "a6597a946979b96c1ff176e3a49ba2151c8f3799b8d0d24ec627aa4399f6aec5",
+        "bytes": 197768,
+        "vertices": 5496,
+        "triangles": 10984
+      },
+      "sampling": {
+        "boundsMm": [
+          [
+            -43.9,
+            -9.899999999999999,
+            -88.9
+          ],
+          [
+            40.9,
+            33.9,
+            -18.1
+          ]
+        ],
+        "pitchMm": 0.9075
+      },
+      "targetTriangles": 5000,
+      "candidate": {
+        "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+        "bytes": 90056,
+        "vertices": 2504,
+        "triangles": 5000
+      }
+    }
+  ],
+  "scope": [
+    "pregnancy-late-biometry"
+  ],
+  "intendedTasks": {
+    "falx": "Locate the thin modeled midline falx in the oblique head view and head section at frame 12.",
+    "femur": "Distinguish the paired modeled femoral shafts in the sagittal scene and locate the long diaphysis in the full frame-48 section."
+  }
+}

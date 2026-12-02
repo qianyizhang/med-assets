@@ -1,0 +1,162 @@
+{
+  "base": "237d5ba73cbbc2d8c11dac140b29902805212478",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "pythonPackages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "point-cloud-utils": "0.34.0",
+    "pymeshlab": "2025.7.post1",
+    "scikit-image": "0.26.0"
+  },
+  "donor": {
+    "ref": {
+      "record": "models/breasts_hra/asset.record.json",
+      "asset": "anatomy:hra:breasts",
+      "revision": "teaching-economy-r01",
+      "export": "reference"
+    },
+    "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+    "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+    "bytes": 32567624,
+    "parts": [
+      "VH_F_main_lactiferous_ducts_R",
+      "VH_F_main_lactiferous_ducts_L"
+    ]
+  },
+  "skin": {
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+    "bytes": 12246132
+  },
+  "sourceFiles": [
+    {
+      "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+      "bytes": 14018
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_layers.py",
+      "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+      "bytes": 6324
+    },
+    {
+      "path": "experiments/ultrasound-sweep/breast_nipple.py",
+      "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+      "bytes": 4901
+    },
+    {
+      "path": "experiments/ultrasound-sweep/build_breast.py",
+      "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+      "bytes": 39983
+    },
+    {
+      "path": "experiments/ultrasound-sweep/delivery.py",
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    {
+      "path": "experiments/ultrasound-sweep/display_body.py",
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    {
+      "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+      "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+      "bytes": 10089
+    },
+    {
+      "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+      "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+      "bytes": 6027
+    },
+    {
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    {
+      "path": "models/breast_ultrasound/rebuild.py",
+      "sha256": "bd9b29f7814caf6a5acf7faf96730caa9030c4caa85a18d8a80360e63470edb7",
+      "bytes": 9753
+    },
+    {
+      "path": "models/breast_ultrasound/reference.json",
+      "sha256": "090285a1bdfd69d6565978128311e588fb5ff334d292b259cafbdf7a27a39279",
+      "bytes": 4659
+    },
+    {
+      "path": "models/breast_ultrasound/verify.py",
+      "sha256": "61d6a5710868ffbf7f0ce894b845ea7199ba297d6581e13a0ca05383ca0c8fe0",
+      "bytes": 7142
+    }
+  ],
+  "routes": {
+    "breast": {
+      "archive": {
+        "path": "experiments/ultrasound-sweep/gallery-discovery/breast.zip",
+        "sha256": "dabaf5cd5c90f3b7e93f02ca4110a8935aaeb26d77d4ff9fa1b5b9a326c5b60a",
+        "bytes": 16189905
+      },
+      "stock": {
+        "sha256": "292aef0d6c04d385a41405bba03a3232c213c2e76f3a78d38402ace983076816",
+        "bytes": 1268072
+      },
+      "poses": {
+        "sha256": "e55ed449805a961492caa6ebf45e4bc68b71e6b6dfea038d5726fd34073ca2af",
+        "bytes": 1119069
+      },
+      "papilla": {
+        "member": "geometry/fed6d3e014f8930ea1eb24c83654f1e9c9215cfc0fcf7ac4b3fd24bf22c5df08.mesh",
+        "sha256": "fed6d3e014f8930ea1eb24c83654f1e9c9215cfc0fcf7ac4b3fd24bf22c5df08",
+        "bytes": 3691916
+      },
+      "frames": [
+        12,
+        48
+      ],
+      "denseConnectivityAndCoordinatesSha256": "d66c0bb5cf6497f1e2c2932d01f70da20233e0e7fb9b8f7d4a4fe15c6c726bf1",
+      "caseReference": "lactiferous-ducts-survey",
+      "candidate": {
+        "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+        "bytes": 217040,
+        "triangles": 12000
+      }
+    },
+    "breast-subareolar": {
+      "archive": {
+        "path": "experiments/ultrasound-sweep/gallery-discovery/breast-subareolar.zip",
+        "sha256": "da66b7469104f1941c96f2a6e6b87473c74cecdd115f721a1d532337670440fb",
+        "bytes": 16070661
+      },
+      "stock": {
+        "sha256": "6a1f37e9e606db9254645f8e8589701a2d08a3ee734f0e4190fbd11a4630829b",
+        "bytes": 1268072
+      },
+      "poses": {
+        "sha256": "55c6fd17756350ac635a35a1c0921f9a98d916f26d2f0335665a51d1c0dc7750",
+        "bytes": 1502438
+      },
+      "papilla": {
+        "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
+        "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+        "bytes": 144056
+      },
+      "frames": [
+        12,
+        48
+      ],
+      "denseConnectivityAndCoordinatesSha256": "e3dc72c1bf79b2f04d1614f8593465e47bedf7e8f59fb0d84c27b5e13fd2849d",
+      "caseReference": "lactiferous-ducts-focused",
+      "candidate": {
+        "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
+        "bytes": 217064,
+        "triangles": 12000
+      }
+    }
+  }
+}

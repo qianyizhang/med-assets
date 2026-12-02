@@ -189,13 +189,19 @@ def test_owned_selection_round_trip_and_s1233_placement_rejection() -> None:
     assert not native.impact(SOURCE).selections
 
     s1233 = ws.impact("anatomy:s1233:liver-window@r01:liver")
-    assert not s1233.consumers
+    assert gallery.consumer_id not in {consumer.consumer_id for consumer in s1233.consumers}
     current = ws.impact("anatomy:s1233:liver-window@r02:liver")
-    (sweep,) = (
-        item for item in current.consumers if item.consumer_id.startswith("ultrasound:sweep:")
-    )
-    assert sweep.consumer_id == "ultrasound:sweep:abdomen-tracks:liver"
-    assert sweep.owner_path == "experiments/ultrasound-sweep/abdomen-tracks.json"
+    sweeps = {
+        item.consumer_id: item.owner_path
+        for item in current.consumers
+        if item.consumer_id.startswith("ultrasound:sweep:")
+    }
+    assert sweeps == {
+        "ultrasound:sweep:abdomen-tracks:liver": "experiments/ultrasound-sweep/abdomen-tracks.json",
+        "ultrasound:sweep:abdomen-tracks:gallbladder": "experiments/ultrasound-sweep/abdomen-tracks.json",
+        "ultrasound:sweep:abdomen-tracks:ivc": "experiments/ultrasound-sweep/abdomen-tracks.json",
+        "ultrasound:sweep:abdomen-tracks:portal-vein": "experiments/ultrasound-sweep/abdomen-tracks.json",
+    }
     (sweep_review,) = s1233.reviews
     assert isinstance(sweep_review, UltrasoundReview)
     assert (

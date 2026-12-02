@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "priorReviewedManifest": "ed3274f75cc9a0f33dbe24d1a7ca0ef9cd15c25306b84d1589c94a7e4b43f6a1",
+  "stagingPredecessorManifest": "5d370f9b82052f51a0d46768533ee8f381223225660e26332945be516371e646",
+  "independentVerdictSha256": "26854e1a4271eb772430b27f3a68411254017f19fe4af97a4c7b6c810eeacbcb",
+  "frame48": {
+    "geometry": {
+      "standalone": "geometry/c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05.mesh",
+      "worked": "worked/sweeps/pregnancy-early/scenes/cardiac_region.mesh",
+      "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+      "bytes": 116384,
+      "triangles": 6464,
+      "vertices": 3234,
+      "components": 1,
+      "Euler": 2,
+      "degenerateAndBoundaryFaces": 0,
+      "outwardWinding": true,
+      "boundsRASmm": [
+        [
+          2.7005497813224792,
+          -8.929405689239502,
+          0.5308377295732498
+        ],
+        [
+          4.499448180198669,
+          -7.070583343505859,
+          2.7691624760627747
+        ]
+      ],
+      "medianEdgeMm": 0.07713735514195481,
+      "sampledMaxRadialDepartureFromAuthoredEllipsoidMm": 0.002391615655937909,
+      "softTriangleWarning": false,
+      "hardLimits": {
+        "bytes": 4000000,
+        "triangles": 150000
+      },
+      "referenceScope": "Static analytic source, radial test at exact triangle centers and unique edge midpoints"
+    },
+    "cardiacLabelControl": {
+      "full": {
+        "grayscaleSha256": "8a8966c007ff372cf5e4acd2148ec77991881e3ad21a697a78b88651c55d3371",
+        "byteEqualWithStaticScopeDisabled": true,
+        "originalCardiacOverlaySamples": 20,
+        "removedCardiacOverlaySamples": 0,
+        "otherVisibleLabelChange": "Embryonic orange label fills the original region in this control"
+      },
+      "magnified": {
+        "grayscaleSha256": "29bc508d7fd06658ebf7c82cdbba92f5b3e8a86845e164829b2a257caaa50db8",
+        "byteEqualWithStaticScopeDisabled": true,
+        "originalCardiacOverlaySamples": 452,
+        "removedCardiacOverlaySamples": 0,
+        "otherVisibleLabelChange": "Embryonic orange label fills the original region in this control"
+      }
+    },
+    "embeddedClearanceFieldMm": 0.336
+  },
+  "frame12": {
+    "geometryAndComparison": {
+      "mesh": {
+        "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+        "bytes": 261896,
+        "triangles": 14548,
+        "vertices": 7276,
+        "components": 1,
+        "Euler": 2,
+        "degenerateAndBoundaryFaces": 0,
+        "outwardWinding": true,
+        "boundsRASmm": [
+          [
+            -41.97170448303223,
+            16.011845111846924,
+            -65.98381233215332
+          ],
+          [
+            41.971784591674805,
+            61.9881534576416,
+            -4.016119480133057
+          ]
+        ],
+        "medianEdgeMm": 1.6426353737050747,
+        "sampledMaxRadialDepartureFromAuthoredEllipsoidMm": 0.04268068667591398,
+        "softTriangleWarning": false,
+        "hardLimits": {
+          "bytes": 4000000,
+          "triangles": 150000
+        },
+        "referenceScope": "Static analytic source, radial test at exact triangle centers and unique edge midpoints"
+      },
+      "turn": {
+        "views": 24,
+        "pixelsPerMm": 3,
+        "supersample": 4,
+        "maximumDeparturePx": 0.5
+      },
+      "boundsDeltaMm": 0.02670764923095703,
+      "minimumUterineFieldClearanceMm": [
+        10.700731403105625,
+        10.711054957233943
+      ],
+      "cutMaxSampledBidirectionalMm": 0.04989102230170838,
+      "sections": {
+        "full": {
+          "analyticPixels": 10401,
+          "stockPixels": 10394,
+          "lightPixels": 10381,
+          "changedPixels": 13,
+          "dice": [
+            0.9996633806203414,
+            0.9990376287171591
+          ]
+        },
+        "detail": {
+          "analyticPixels": 0,
+          "stockPixels": 0,
+          "lightPixels": 0,
+          "changedPixels": 0,
+          "dice": [
+            null,
+            null
+          ]
+        }
+      },
+      "passed": {
+        "radial": true,
+        "extrema": true,
+        "clearance": true,
+        "turn": true,
+        "full": true,
+        "section": true,
+        "crop": true,
+        "soft": true
+      }
+    },
+    "originalDenseSHA256": "36f06087165bf5e96b4188ea4da166b6675a370fa5a1fdfc9b2a648d7cc44fef",
+    "originalEconomy": 2,
+    "bytesSaved": 791496
+  },
+  "exactScope": [
+    {
+      "slot": "cardiac_region",
+      "path": "exports/r01/cardiac-region.mesh",
+      "identity": {
+        "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+        "bytes": 116384,
+        "triangles": 6464
+      },
+      "lowerMm": [
+        2,
+        -10,
+        -0.1
+      ],
+      "upperMm": [
+        5,
+        -6,
+        3.4
+      ],
+      "sourcePitchMm": 0.075,
+      "exportPitchMm": 0.075
+    },
+    {
+      "slot": "maternal_bladder",
+      "path": "exports/r02/maternal-bladder.mesh",
+      "identity": {
+        "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+        "bytes": 261896,
+        "triangles": 14548
+      },
+      "lowerMm": [
+        -44,
+        14,
+        -71
+      ],
+      "upperMm": [
+        44,
+        65,
+        -2
+      ],
+      "sourcePitchMm": 0.8,
+      "exportPitchMm": 1.6
+    }
+  ],
+  "witnesses": {
+    "cardiac-location.webp": {
+      "label": "Frame 48 \u00b7 two 3D views and magnified section",
+      "reviewedCapture": {
+        "sha256": "b261a07472c3572e7ecd07ed32d95de68533a3ba368a77c7b94ded0caaa87b7a",
+        "bytes": 396396
+      },
+      "losslessWebp": {
+        "sha256": "4cb192536a14dae48ea1407feec177504aaab2ee7e24f39db4e4ee0c8fdd272f",
+        "bytes": 261230
+      }
+    },
+    "bladder-comparison.webp": {
+      "label": "Frame 12 \u00b7 stock and lighter at matched scale",
+      "reviewedCapture": {
+        "sha256": "ecc1bc2940ec6efff82c3f09481fb64f39f386cd5d2c05c207dae83c44525e3c",
+        "bytes": 183391
+      },
+      "losslessWebp": {
+        "sha256": "c8730543cda90869e61e1a38b490025a842a108f4d0837495b8e04d35fbe4906",
+        "bytes": 136160
+      }
+    },
+    "bladder-full.webp": {
+      "label": "Frame 12 \u00b7 sagittal 3D and full section",
+      "priorPreparedWitness": {
+        "label": "Frame 12 \u00b7 lighter display with full field",
+        "reviewedCapture": {
+          "sha256": "5fd42cc9d0f5532db37c0402e3ae4ccb715c4fc69d9e2503c2cafc8cbd849606",
+          "bytes": 51580
+        },
+        "losslessWebp": {
+          "sha256": "9f35dcbfe09830db708aa2e5bb41c9172d50b3bbebdc6996e10caa538352bde1",
+          "bytes": 36000
+        }
+      },
+      "productionReplay": {
+        "priorOfficialManifest": {
+          "sha256": "66f21e64436f736fa005c1b10258441b4d98ed7255fc438d59cac21ae93af158",
+          "bytes": 4338583
+        },
+        "testedManifest": {
+          "sha256": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef",
+          "bytes": 4339256
+        },
+        "browserVersion": "158.0.8127.88",
+        "viewportPx": [
+          1440,
+          1040
+        ],
+        "frame": 12,
+        "cameraPreset": "sagittal",
+        "magnification3d": 1,
+        "torsoOpacityPercent": 32,
+        "sectionOverlay": "full",
+        "sectionSource": {
+          "path": "/ultrasound-player/sweeps/pregnancy-early/media/section-12.webp",
+          "sha256": "f2825d9cc06c101af3fed0b1d55f0f4324a3594afd5a3a0fec14285190400d73",
+          "bytes": 24716
+        },
+        "sceneMesh": {
+          "path": "/ultrasound-player/geometry/384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9.mesh",
+          "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+          "bytes": 261896
+        },
+        "panels": {
+          "scene": {
+            "placementPx": [
+              18,
+              98
+            ],
+            "sizePx": [
+              979,
+              456
+            ],
+            "capture": {
+              "path": "candidate-12-sagittal-32-full-0-0-scene.png",
+              "sha256": "5fd42cc9d0f5532db37c0402e3ae4ccb715c4fc69d9e2503c2cafc8cbd849606",
+              "bytes": 51580
+            }
+          },
+          "section": {
+            "placementPx": [
+              1015,
+              98
+            ],
+            "sizePx": [
+              617,
+              391
+            ],
+            "capture": {
+              "path": "candidate-12-sagittal-32-full-0-0-section.png",
+              "sha256": "08a151f6bff577d75bed913c756a7a05cc1f020c32c3d220f2bb9f21c01291d4",
+              "bytes": 134457
+            }
+          }
+        }
+      },
+      "sizePx": [
+        1650,
+        592
+      ],
+      "losslessWebp": {
+        "sha256": "3a7c441a17888e7f2219740e6b340140c17be1ac40fa44c746c21db8290fff8e",
+        "bytes": 131570
+      }
+    },
+    "bladder-magnified.webp": {
+      "label": "Frame 12 \u00b7 sagittal 3D and magnified section",
+      "priorPreparedWitness": {
+        "label": "Frame 12 \u00b7 lighter display with magnified section",
+        "reviewedCapture": {
+          "sha256": "85b39f510ecd92b8b1ea22fb5002e67961912e5edd3c4dfe221c732eb101e22f",
+          "bytes": 51581
+        },
+        "losslessWebp": {
+          "sha256": "d6ee819c211f022e502b573ebfe05e38ea1c0ee22f82e1106b8e1b400e20035d",
+          "bytes": 36000
+        }
+      },
+      "productionReplay": {
+        "priorOfficialManifest": {
+          "sha256": "66f21e64436f736fa005c1b10258441b4d98ed7255fc438d59cac21ae93af158",
+          "bytes": 4338583
+        },
+        "testedManifest": {
+          "sha256": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef",
+          "bytes": 4339256
+        },
+        "browserVersion": "158.0.8127.88",
+        "viewportPx": [
+          1440,
+          1040
+        ],
+        "frame": 12,
+        "cameraPreset": "sagittal",
+        "magnification3d": 1,
+        "torsoOpacityPercent": 32,
+        "sectionOverlay": "magnified",
+        "sectionSource": {
+          "path": "/ultrasound-player/sweeps/pregnancy-early/media/detail-section-12.webp",
+          "sha256": "6c4f325e3105b1ca666c39d9c2836c21a7e6810d8824b265a5f8763960e506ee",
+          "bytes": 33718
+        },
+        "sceneMesh": {
+          "path": "/ultrasound-player/geometry/384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9.mesh",
+          "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+          "bytes": 261896
+        },
+        "panels": {
+          "scene": {
+            "placementPx": [
+              18,
+              98
+            ],
+            "sizePx": [
+              979,
+              456
+            ],
+            "capture": {
+              "path": "candidate-12-sagittal-32-magnified-0-0-scene.png",
+              "sha256": "222516660bc8f62e5448dc0b8928da26f9bb11710a22fa7aa206aab3bd647d8e",
+              "bytes": 54974
+            }
+          },
+          "section": {
+            "placementPx": [
+              1015,
+              98
+            ],
+            "sizePx": [
+              617,
+              391
+            ],
+            "capture": {
+              "path": "candidate-12-sagittal-32-magnified-0-0-section.png",
+              "sha256": "e785c06c7f5279f08c5e011e4cde10ec16ef0931018d4e5a6efbd3a509c4107b",
+              "bytes": 246766
+            }
+          }
+        }
+      },
+      "sizePx": [
+        1650,
+        592
+      ],
+      "losslessWebp": {
+        "sha256": "89b226a071e459e00a8b70e1f1c8571e1d4baf2c6b555e39f113fcc58fde74a2",
+        "bytes": 213078
+      }
+    }
+  }
+}

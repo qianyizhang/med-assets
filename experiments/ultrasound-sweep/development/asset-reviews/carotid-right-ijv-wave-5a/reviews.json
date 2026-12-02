@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "carotid-right",
+      "part": "internal_jugular_vein_right",
+      "baseline": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+      "revision": "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right",
+      "meshSha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Distinguish the right jugular neighbor from the right common carotid next to the thyroid in the transverse window, then find its edge in the artery-centered longitudinal view.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The pinned s1127 contrast source yields a single 34-slice 6-connected trace with no source CCA overlap. Contrast is +100.5 HU relative to the local shell and the inferior seed slice is 3.0 mm from the source brachiocephalic label. The 371 ≤ z < 407 display reproduces the served bytes exactly.",
+        "form": "The isolated views show the gently bent trace, the wider inferior region and the superior display cap under broad neutral light. The cap marks the historical crop and the case-specific surface supplies static neighbor context.",
+        "readability": "The blue transverse region sits beside the red round carotid and beige thyroid in full-field and detail frame 12. At frame 48 the artery remains central and the separate blue region sits at the upper margin. Both full and magnified source labels have zero vein/artery overlap at the saved stops.",
+        "economy": "One selectable closed component and one display material carry 2,964 triangles and 53,384 bytes. The neutral pair preserves the curved external outline and small visible terminal boundaries at the teaching scale."
+      },
+      "note": "Static orientation of the reviewed contrast trace only. The longitudinal view is artery centered. The superior cap is the existing display boundary. Full regional continuity, flow, compressibility, patency, clinical diagnosis and vessel caliber are beyond this assessment.",
+      "comparison": {
+        "label": "Transverse detail",
+        "candidate": "asset-reviews/carotid-right-ijv-wave-5a/12-detail-section.webp",
+        "candidateLabel": "Exact full-context neighbor at native detail scale",
+        "views": [
+          {
+            "label": "Transverse full field",
+            "candidate": "asset-reviews/carotid-right-ijv-wave-5a/12-section.webp",
+            "candidateLabel": "Exact matched retained and candidate frames"
+          },
+          {
+            "label": "Transverse 3D",
+            "candidate": "asset-reviews/carotid-right-ijv-wave-5a/12-scene.webp",
+            "candidateLabel": "Exact matched retained and candidate frames"
+          },
+          {
+            "label": "Longitudinal artery-centered detail",
+            "candidate": "asset-reviews/carotid-right-ijv-wave-5a/48-detail-section.webp",
+            "candidateLabel": "Exact matched retained and candidate frames"
+          },
+          {
+            "label": "Longitudinal 3D",
+            "candidate": "asset-reviews/carotid-right-ijv-wave-5a/48-scene.webp",
+            "candidateLabel": "Exact matched retained and candidate frames"
+          },
+          {
+            "label": "Isolated neutral surface",
+            "candidate": "asset-reviews/carotid-right-ijv-wave-5a/neutral.webp",
+            "candidateLabel": "Exact matched retained and candidate frames"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Trace, source sections and route proof",
+          "href": "asset-reviews/carotid-right-ijv-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "12-scene.webp": "03ecf06e7e30496f232dbf48cac7db1107aede9d90a89644c4bce4bba8b64202",
+    "12-section.webp": "8c66281c6af5993ca408cdf7bedad012c112ad729d2ffb4632a32a79c97531cb",
+    "12-detail-section.webp": "684d884e2d7b3495d2b9fa6587aca564f6a2a7e998d13c51324039bc012cc2d2",
+    "48-scene.webp": "0f14e3ceefe888126adb47cb4eb5ccd77bfa22c13551be4ed613e82fa4d918d8",
+    "48-detail-section.webp": "bef57d8c8f4efd7f38b2f43e2e0cfc4b82538943b9d4390fc188bfb2420e0407",
+    "neutral.webp": "dd609acb31b9276a3028cf7aeeec0708b80a8131afda8e5dc1d68404aefc2eba"
+  },
+  "measurementsSha256": "f9302d3f8310f100db64fa9109ab8ad7c0e34b35c160c4c887fd589e23440013"
+}

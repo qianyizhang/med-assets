@@ -1,0 +1,1709 @@
+{
+  "verifiedManifest": "ed3274f75cc9a0f33dbe24d1a7ca0ef9cd15c25306b84d1589c94a7e4b43f6a1",
+  "astraVerdict": {
+    "sha256": "65fdaad6cec362100243bb80ad663a768182cb99e808e54f241581580231451f",
+    "bytes": 9484
+  },
+  "frozenExactInputs": {
+    "sha256": "d1104de63ae3ace891825b3c30521f2b7ffde579870c5809fd98b1a611b09960",
+    "bytes": 25643
+  },
+  "ordinaryBrowserReceipt": {
+    "sha256": "ea5ef167b355260612d969d475d7f0c791a87369d61353909c6f5c71f0ef84f6",
+    "bytes": 17440
+  },
+  "currentRowReadback": {
+    "sha256": "e2953350a918a0769a4b7c169259a8c50711af73f4f03943acf657ff7b2b7bc3",
+    "bytes": 963
+  },
+  "carotidTorsoComparison": {
+    "sha256": "a532e8b348952a58b74cc31d18521c7626bed63f34aeb4dd7088531cd22e3641",
+    "bytes": 8744
+  },
+  "scopeMeasurements": {
+    "liver": {
+      "case": "s1233",
+      "owner": "models/liver_s1233/asset.record.json",
+      "ownerClaim": {
+        "sha256": "d7e126aafee0763c0cd8def3153ec67fd1dd22470e5458d8c1661a25548caf07",
+        "bytes": 4548
+      },
+      "poseScript": {
+        "path": "sweeps/liver/sweep.js",
+        "sha256": "e0df7debf2f6d090b1eef146fa1c326963f9b9d111ad2f2b8b1646c0f9792e2a",
+        "bytes": 10975
+      },
+      "sourceClaims": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver",
+          "title": "TotalSegmentator v2.0.1 s1233 liver mask",
+          "sourceType": "external segmentation",
+          "sha256": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
+        }
+      ],
+      "scopeRef": "anatomy:s1233:liver-window@r02:liver",
+      "scopePart": "liver",
+      "export": {
+        "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+        "bytes": 216032,
+        "triangles": 12000
+      },
+      "frameEvidence": {
+        "sourceMasks": {
+          "liver": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
+          "gallbladder": "c5dd1e8886ed87d29dac8225acbac49dfc308c0ead9116690c818e49b1addcc7",
+          "inferior_vena_cava": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
+          "portal_vein_and_splenic_vein": "b1437b7058628669a6bc9e3b2e142dd019f1a2eeee88307e141f8f7d37e17e60"
+        },
+        "mesh": {
+          "exportSha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "triangles": 12000,
+          "vertices": 6002,
+          "closedBoundaryEdges": 0,
+          "nonmanifoldEdges": 0,
+          "duplicateFaces": 0,
+          "facesWithoutArea": 0,
+          "inconsistentWindingEdges": 0,
+          "components": 1,
+          "euler": 2,
+          "boundsVoxel": [
+            [
+              109.06800079345703,
+              82.56300354003906,
+              171.47900390625
+            ],
+            [
+              242.18499755859375,
+              204.36500549316406,
+              268.49700927734375
+            ]
+          ],
+          "medianAndP95EdgeMm": [
+            4.273,
+            8.374
+          ],
+          "bytes": 216032,
+          "sourceStorage": "indexed packed native voxel exterior"
+        },
+        "frames": {
+          "12": {
+            "sourcePlane": {
+              "liver": {
+                "samples": 70748,
+                "connected2D": 1,
+                "largestSamples": 70748,
+                "centerLateralDepthMm": [
+                  -6.568,
+                  103.939
+                ],
+                "centerSourceVoxel": [
+                  179.849,
+                  156.386,
+                  216.483
+                ]
+              },
+              "gallbladder": {
+                "samples": 1028,
+                "connected2D": 1,
+                "largestSamples": 1028,
+                "centerLateralDepthMm": [
+                  -37.465,
+                  42.68
+                ],
+                "centerSourceVoxel": [
+                  211.473,
+                  184.818,
+                  199.639
+                ]
+              },
+              "inferior_vena_cava": {
+                "samples": 1130,
+                "connected2D": 1,
+                "largestSamples": 1130,
+                "centerLateralDepthMm": [
+                  10.483,
+                  156.787
+                ],
+                "centerSourceVoxel": [
+                  157.763,
+                  129.174,
+                  228.408
+                ]
+              },
+              "portal_vein_and_splenic_vein": {
+                "samples": 1207,
+                "connected2D": 2,
+                "largestSamples": 721,
+                "centerLateralDepthMm": [
+                  10.677,
+                  115.114
+                ],
+                "centerSourceVoxel": [
+                  167.8,
+                  154.444,
+                  222.705
+                ]
+              }
+            }
+          },
+          "48": {
+            "sourcePlane": {
+              "liver": {
+                "samples": 27044,
+                "connected2D": 2,
+                "largestSamples": 26913,
+                "centerLateralDepthMm": [
+                  -44.898,
+                  98.404
+                ],
+                "centerSourceVoxel": [
+                  169.593,
+                  164.616,
+                  236.631
+                ]
+              },
+              "gallbladder": {
+                "samples": 0
+              },
+              "inferior_vena_cava": {
+                "samples": 4723,
+                "connected2D": 1,
+                "largestSamples": 4723,
+                "centerLateralDepthMm": [
+                  -27.563,
+                  147.02
+                ],
+                "centerSourceVoxel": [
+                  160.647,
+                  132.519,
+                  228.045
+                ]
+              },
+              "portal_vein_and_splenic_vein": {
+                "samples": 1050,
+                "connected2D": 3,
+                "largestSamples": 424,
+                "centerLateralDepthMm": [
+                  -1.088,
+                  116.053
+                ],
+                "centerSourceVoxel": [
+                  165.246,
+                  150.927,
+                  208.609
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verifiedPlayer": {
+        "observed": {
+          "portal_vein_and_splenic_vein": {
+            "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+            "bytes": 108008
+          },
+          "liver": {
+            "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+            "bytes": 216032
+          },
+          "torso": {
+            "sha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+            "bytes": 2625188
+          },
+          "inferior_vena_cava": {
+            "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+            "bytes": 108032
+          },
+          "gallbladder": {
+            "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+            "bytes": 34952
+          }
+        },
+        "frames": {
+          "12": {
+            "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+            "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+          },
+          "48": {
+            "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+            "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+          }
+        }
+      },
+      "missingTargetControl": {
+        "missingExactSlot": "liver",
+        "originalScanStillDecoded": true
+      },
+      "priorGeometryMeasurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/liver-wave-2a/measurements.json",
+        "sha256": "7111b9fa341bc7310bbe102d89b25e8c45080f8a1489458d704eb81a0f535513",
+        "bytes": 16641
+      },
+      "historicalReviewRetained": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/liver-wave-2a/reviews.json",
+        "sha256": "0b53af647681642ebf1afa688d6c0dd52fca4c90b710f78a9ffb8295c39a8db4",
+        "bytes": 3984
+      }
+    },
+    "aorta": {
+      "case": "s1233",
+      "owner": "models/ivc_s1233/asset.record.json",
+      "ownerClaim": {
+        "sha256": "28771cf3172c3906c4036da748f9c06b9cffba68e3cb7d3d88ddd295f3cc9bf5",
+        "bytes": 6585
+      },
+      "poseScript": {
+        "path": "sweeps/aorta/sweep.js",
+        "sha256": "4d35f7cbe7b928289210d0a7e9dd406192ab3c7d33880fc66817a907ff6b0f91",
+        "bytes": 11137
+      },
+      "sourceClaims": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava",
+          "title": "TotalSegmentator v2.0.1 s1233 inferior vena cava mask",
+          "sourceType": "external segmentation",
+          "sha256": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
+        }
+      ],
+      "scopeRef": "anatomy:s1233:ivc@r01:abdominal",
+      "scopePart": "inferior_vena_cava",
+      "export": {
+        "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+        "bytes": 108032,
+        "triangles": 6000
+      },
+      "frameEvidence": {
+        "sourceMasks": {
+          "inferior_vena_cava": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
+          "aorta": "c2751ba8bb12ed2091db7e0446f3f333acf47db5d35e8f75c96fab4c6564ab2e"
+        },
+        "mesh": {
+          "exportSha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+          "triangles": 6000,
+          "vertices": 3002,
+          "closedBoundaryEdges": 0,
+          "nonmanifoldEdges": 0,
+          "duplicateFaces": 0,
+          "facesWithoutArea": 0,
+          "inconsistentWindingEdges": 0,
+          "components": 1,
+          "euler": 2,
+          "boundsVoxel": [
+            [
+              132.53900146484375,
+              123.47200012207031,
+              139.47900390625
+            ],
+            [
+              170.46800231933594,
+              146.47799682617188,
+              270.5
+            ]
+          ],
+          "medianAndP95EdgeMm": [
+            2.274,
+            5.564
+          ],
+          "bytes": 108032,
+          "sourceStorage": "indexed packed native voxel exterior"
+        },
+        "frames": {
+          "12": {
+            "sourcePlane": {
+              "inferior_vena_cava": {
+                "samples": 214,
+                "connected2D": 1,
+                "largestSamples": 214,
+                "centerLateralDepthMm": [
+                  38.733,
+                  133.248
+                ],
+                "centerSourceVoxel": [
+                  133.568,
+                  133.068,
+                  144.444
+                ]
+              },
+              "aorta": {
+                "samples": 7077,
+                "connected2D": 1,
+                "largestSamples": 7077,
+                "centerLateralDepthMm": [
+                  -24.724,
+                  135.679
+                ],
+                "centerSourceVoxel": [
+                  133.859,
+                  133.551,
+                  186.776
+                ]
+              }
+            }
+          },
+          "48": {
+            "sourcePlane": {
+              "inferior_vena_cava": {
+                "samples": 1214,
+                "connected2D": 1,
+                "largestSamples": 1214,
+                "centerLateralDepthMm": [
+                  -22.232,
+                  131.81
+                ],
+                "centerSourceVoxel": [
+                  150.734,
+                  135.331,
+                  177.404
+                ]
+              },
+              "aorta": {
+                "samples": 1203,
+                "connected2D": 1,
+                "largestSamples": 1203,
+                "centerLateralDepthMm": [
+                  0.158,
+                  128.005
+                ],
+                "centerSourceVoxel": [
+                  135.875,
+                  138.221,
+                  177.086
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verifiedPlayer": {
+        "observed": {
+          "aorta": {
+            "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+            "bytes": 104252
+          },
+          "inferior_vena_cava": {
+            "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+            "bytes": 108032
+          },
+          "torso": {
+            "sha256": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
+            "bytes": 2628176
+          }
+        },
+        "frames": {
+          "12": {
+            "scan": "f0a3935adc8717b9882ecf2e799aef820e9e15f629a44c96d61bb05b6d3e2659",
+            "section": "54e37a3e1beaf1f3ef92510f46e174f1ef24884aabeb8de20a65d243187233b2"
+          },
+          "48": {
+            "scan": "8a429f15a530875d6bcf67650268bb95dedbbbf1c65dc3ce7ebce7454bb7f2cc",
+            "section": "5d6e4dea5878cdb40fedda9198739d4a8ea74fca6d35cd7f2155d21393d4e7c5"
+          }
+        }
+      },
+      "missingTargetControl": {
+        "missingExactSlot": "inferior_vena_cava",
+        "originalScanStillDecoded": true
+      },
+      "priorGeometryMeasurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/measurements.json",
+        "sha256": "f40f73f0365c5c05e1e5b8c386b7f710eb6a780e74bf863c7caf13efddc27349",
+        "bytes": 45708
+      },
+      "historicalReviewRetained": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-wave-2b/reviews.json",
+        "sha256": "5262ea419d4b4f77c8b30b184206f24babaf090717381fadd208fa944edca6b0",
+        "bytes": 6704
+      }
+    },
+    "ivc": {
+      "case": "s1233",
+      "owner": "models/aorta/asset.record.json",
+      "ownerClaim": {
+        "sha256": "688ce15ea494b55cbc338a2a4b0115c50be7c1217cd656ad3aa6f537b893ff82",
+        "bytes": 7237
+      },
+      "poseScript": {
+        "path": "sweeps/ivc/sweep.js",
+        "sha256": "58adae8e21ca938b363eda50acf728020537c0ab9c2f35619c10eb63feab9bc5",
+        "bytes": 11024
+      },
+      "sourceClaims": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:aorta",
+          "title": "TotalSegmentator v2.0.1 s1233 aortic label",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "sha256": "c2751ba8bb12ed2091db7e0446f3f333acf47db5d35e8f75c96fab4c6564ab2e",
+          "bytes": 39071,
+          "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+          "url": "https://zenodo.org/records/10047263",
+          "evidence": [
+            {
+              "path": "records/campaigns/ultrasound-refinement/wave-2b/aorta/frozen.json",
+              "sha256": "66ef51a17a2f99fba65ef7a2d27dd300c37da5935ac7ba1f7f03ed8ab5c5995e"
+            }
+          ]
+        }
+      ],
+      "scopeRef": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+      "scopePart": "aorta",
+      "export": {
+        "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+        "bytes": 104252,
+        "triangles": 5790
+      },
+      "frameEvidence": {
+        "sourceMasks": {
+          "aorta": "c2751ba8bb12ed2091db7e0446f3f333acf47db5d35e8f75c96fab4c6564ab2e",
+          "inferior_vena_cava": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
+          "liver": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980"
+        },
+        "mesh": {
+          "exportSha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+          "triangles": 5790,
+          "vertices": 2897,
+          "closedBoundaryEdges": 0,
+          "nonmanifoldEdges": 0,
+          "duplicateFaces": 0,
+          "facesWithoutArea": 0,
+          "inconsistentWindingEdges": 0,
+          "components": 1,
+          "euler": 2,
+          "boundsVoxel": [
+            [
+              121.56400299072266,
+              98.7040023803711,
+              146.56900024414062
+            ],
+            [
+              144.4290008544922,
+              146.5019989013672,
+              270.5
+            ]
+          ],
+          "medianAndP95EdgeMm": [
+            2.578,
+            5.12
+          ],
+          "bytes": 104252,
+          "sourceStorage": "indexed packed native voxel exterior"
+        },
+        "frames": {
+          "12": {
+            "sourcePlane": {
+              "aorta": {
+                "samples": 0
+              },
+              "inferior_vena_cava": {
+                "samples": 9639,
+                "connected2D": 3,
+                "largestSamples": 9356,
+                "centerLateralDepthMm": [
+                  24.408,
+                  139.912
+                ],
+                "centerSourceVoxel": [
+                  152.301,
+                  134.356,
+                  189.492
+                ]
+              },
+              "liver": {
+                "samples": 29168,
+                "connected2D": 2,
+                "largestSamples": 28991,
+                "centerLateralDepthMm": [
+                  -49.08,
+                  95.893
+                ],
+                "centerSourceVoxel": [
+                  166.726,
+                  167.287,
+                  233.864
+                ]
+              }
+            }
+          },
+          "48": {
+            "sourcePlane": {
+              "aorta": {
+                "samples": 1411,
+                "connected2D": 1,
+                "largestSamples": 1411,
+                "centerLateralDepthMm": [
+                  24.562,
+                  150.07
+                ],
+                "centerSourceVoxel": [
+                  136.389,
+                  130.401,
+                  196.461
+                ]
+              },
+              "inferior_vena_cava": {
+                "samples": 1301,
+                "connected2D": 1,
+                "largestSamples": 1301,
+                "centerLateralDepthMm": [
+                  -0.051,
+                  136.937
+                ],
+                "centerSourceVoxel": [
+                  153.86,
+                  136.766,
+                  196.075
+                ]
+              },
+              "liver": {
+                "samples": 18197,
+                "connected2D": 2,
+                "largestSamples": 17349,
+                "centerLateralDepthMm": [
+                  -71.027,
+                  117.498
+                ],
+                "centerSourceVoxel": [
+                  202.524,
+                  142.973,
+                  195.699
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verifiedPlayer": {
+        "observed": {
+          "inferior_vena_cava": {
+            "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+            "bytes": 108032
+          },
+          "aorta": {
+            "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+            "bytes": 104252
+          },
+          "torso": {
+            "sha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+            "bytes": 2624720
+          },
+          "liver": {
+            "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+            "bytes": 216032
+          }
+        },
+        "frames": {
+          "12": {
+            "scan": "aa7ff265e0fc27f326e98923ec1701ca9dda5dac886dffd2e894da62b5d71550",
+            "section": "53e827c1c68796bf103e9b09433f73b7be3d2f965368ff50235a43c093c2a988"
+          },
+          "48": {
+            "scan": "c0ea9b9a939bb1962d5558dbe10cce5c733760d34556293fad4417dde4f76231",
+            "section": "2a3ecb5d8ac851cbb895b32ec4fe9e7101ca955a5c08fc978d9ae3710c10ec3f"
+          }
+        }
+      },
+      "missingTargetControl": {
+        "missingExactSlot": "aorta",
+        "originalScanStillDecoded": true
+      },
+      "priorGeometryMeasurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aorta-wave-2b/measurements.json",
+        "sha256": "a3fc2b5f7847a23497e3660a4e074c62517f6d311c98f6a5f49ee6197d133518",
+        "bytes": 55630
+      },
+      "historicalReviewRetained": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/aorta-wave-2b/reviews.json",
+        "sha256": "eed60e23ddcea9e932a94e166429876ecb867dc9854bb43515a78bc87f5b98c8",
+        "bytes": 12618
+      }
+    },
+    "thyroid-left": {
+      "case": "s1127",
+      "owner": "models/trachea_s1127/asset.record.json",
+      "ownerClaim": {
+        "sha256": "392c48be2cee67d627571d1c2e758622be6ccfa97dbd8c5375dd5101b30cff0a",
+        "bytes": 5496
+      },
+      "poseScript": {
+        "path": "sweeps/thyroid-left/sweep.js",
+        "sha256": "64301dafa210f98ad1fc31fc55a0877f1415604aea406879231c0a70fec1f858",
+        "bytes": 11070
+      },
+      "sourceClaims": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:trachea",
+          "title": "TotalSegmentator v2.0.1 s1127 trachea mask",
+          "sourceType": "external segmentation",
+          "sha256": "f7f88b8117b623a0b8c8eb7dba46498627da5afa115002ba879a664e02a624fe",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
+        }
+      ],
+      "scopeRef": "anatomy:s1127:trachea@r01:thyroid",
+      "scopePart": "trachea",
+      "export": {
+        "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+        "bytes": 52232,
+        "triangles": 2900
+      },
+      "frameEvidence": {
+        "sourceMasks": {
+          "trachea": "f7f88b8117b623a0b8c8eb7dba46498627da5afa115002ba879a664e02a624fe",
+          "thyroid_gland": "90e46bd16d3395fab1bad27506a05211ca7e17660380e69ff90e456a61ca5fc0",
+          "common_carotid_artery_left": "1afcd7bef5e969daa5b4f09788dfabbd05d4a8fd260a140b90370e957e70fb10"
+        },
+        "mesh": {
+          "exportSha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+          "triangles": 2900,
+          "vertices": 1452,
+          "closedBoundaryEdges": 0,
+          "nonmanifoldEdges": 0,
+          "duplicateFaces": 0,
+          "facesWithoutArea": 0,
+          "inconsistentWindingEdges": 0,
+          "components": 1,
+          "euler": 2,
+          "boundsVoxel": [
+            [
+              121.48600006103516,
+              99.10900115966797,
+              343.5
+            ],
+            [
+              139.45399475097656,
+              137.5240020751953,
+              389.52801513671875
+            ]
+          ],
+          "medianAndP95EdgeMm": [
+            2.013,
+            4.349
+          ],
+          "bytes": 52232,
+          "sourceStorage": "indexed packed native voxel exterior"
+        },
+        "frames": {
+          "0": {
+            "sourcePlane": {
+              "trachea": {
+                "samples": 7263,
+                "connected2D": 1,
+                "largestSamples": 7263,
+                "centerLateralDepthMm": [
+                  7.453,
+                  65.103
+                ],
+                "centerSourceVoxel": [
+                  128.875,
+                  122.731,
+                  379.683
+                ]
+              },
+              "thyroid_gland": {
+                "samples": 10157,
+                "connected2D": 1,
+                "largestSamples": 10157,
+                "centerLateralDepthMm": [
+                  3.901,
+                  48.695
+                ],
+                "centerSourceVoxel": [
+                  132.082,
+                  133.133,
+                  382.283
+                ]
+              },
+              "common_carotid_artery_left": {
+                "samples": 160,
+                "connected2D": 1,
+                "largestSamples": 160,
+                "centerLateralDepthMm": [
+                  20.768,
+                  76.472
+                ],
+                "centerSourceVoxel": [
+                  119.438,
+                  116.066,
+                  378.017
+                ]
+              }
+            },
+            "midline": {
+              "isthmusSamples": 611,
+              "airColumnSamples": 7263,
+              "isthmusPrecedesAirColumnRows": true
+            }
+          },
+          "12": {
+            "sourcePlane": {
+              "trachea": {
+                "samples": 4897,
+                "connected2D": 1,
+                "largestSamples": 4897,
+                "centerLateralDepthMm": [
+                  -14.233,
+                  60.612
+                ],
+                "centerSourceVoxel": [
+                  129.678,
+                  125.658,
+                  382.395
+                ]
+              },
+              "thyroid_gland": {
+                "samples": 6851,
+                "connected2D": 1,
+                "largestSamples": 6851,
+                "centerLateralDepthMm": [
+                  -6.777,
+                  50.319
+                ],
+                "centerSourceVoxel": [
+                  126.352,
+                  133.42,
+                  381.699
+                ]
+              },
+              "common_carotid_artery_left": {
+                "samples": 588,
+                "connected2D": 1,
+                "largestSamples": 588,
+                "centerLateralDepthMm": [
+                  -1.538,
+                  75.85
+                ],
+                "centerSourceVoxel": [
+                  119.173,
+                  117.661,
+                  383.112
+                ]
+              }
+            }
+          },
+          "48": {
+            "sourcePlane": {
+              "trachea": {
+                "samples": 6008,
+                "connected2D": 1,
+                "largestSamples": 6008,
+                "centerLateralDepthMm": [
+                  8.882,
+                  68.944
+                ],
+                "centerSourceVoxel": [
+                  127.212,
+                  120.771,
+                  377.47
+                ]
+              },
+              "thyroid_gland": {
+                "samples": 9615,
+                "connected2D": 1,
+                "largestSamples": 9615,
+                "centerLateralDepthMm": [
+                  -7.816,
+                  50.833
+                ],
+                "centerSourceVoxel": [
+                  124.026,
+                  133.141,
+                  387.791
+                ]
+              },
+              "common_carotid_artery_left": {
+                "samples": 1676,
+                "connected2D": 1,
+                "largestSamples": 1676,
+                "centerLateralDepthMm": [
+                  -16.605,
+                  69.715
+                ],
+                "centerSourceVoxel": [
+                  121.703,
+                  120.723,
+                  393.551
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verifiedPlayer": {
+        "observed": {
+          "trachea": {
+            "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+            "bytes": 52232
+          },
+          "torso": {
+            "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
+            "bytes": 2082536
+          },
+          "common_carotid_artery_right": {
+            "sha256": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
+            "bytes": 34232
+          },
+          "thyroid_gland": {
+            "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "bytes": 106232
+          },
+          "common_carotid_artery_left": {
+            "sha256": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
+            "bytes": 34232
+          }
+        },
+        "frames": {
+          "0": {
+            "scan": "779fd1cc68901a35ea4ba202e6e817ec0ccdc9b4547b24ebfb8c3e472e3dcee1",
+            "section": "3809bf96a342d618c224bc6cc816587845671bba11992ef1a2a52d543cf9cd54"
+          },
+          "12": {
+            "scan": "289e2e19322318e0884bd7803b0f14f77657f2eaeff7fdf6e75deaa98241350e",
+            "section": "55a87314f74337cd5967472fb36aea7220fffe3667dc7bdfa4a6b783a135eecf"
+          },
+          "48": {
+            "scan": "b97420edd8b75c564b05b637acceabb3f576e5489e6106766ea7019c553d2134",
+            "section": "6e2fd166752ba59c8205a822ea4577b371971282c7b52e90f216c85a7788ace9"
+          }
+        }
+      },
+      "missingTargetControl": {
+        "missingExactSlot": "trachea",
+        "originalScanStillDecoded": true
+      },
+      "priorGeometryMeasurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/trachea-wave-2b/measurements.json",
+        "sha256": "861c881e0d016b474a3b739b7b0de1df0518fd8c25cc49ebda917b69c3eba67d",
+        "bytes": 134568
+      },
+      "historicalReviewRetained": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/trachea-wave-2b/reviews.json",
+        "sha256": "25a7bdbabf482d4ac3738efbdfd8004e5f441632cd542ce7a217055782c98043",
+        "bytes": 13125
+      }
+    },
+    "carotid-right": {
+      "case": "s1127",
+      "owner": "models/thyroid_s1127/asset.record.json",
+      "ownerClaim": {
+        "sha256": "ba021ae0a431bca316e0ab1afd240094c7e849a45b0c830cf3e0279d0624d37f",
+        "bytes": 6865
+      },
+      "poseScript": {
+        "path": "sweeps/carotid-right/sweep.js",
+        "sha256": "8b931db6612c2c7370d7abd468695e8357df50f5bec09f1a3f1e3577cc29d9ef",
+        "bytes": 648815
+      },
+      "sourceClaims": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:thyroid",
+          "title": "TotalSegmentator v2.0.1 s1127 thyroid label",
+          "sourceType": "external segmentation",
+          "sha256": "90e46bd16d3395fab1bad27506a05211ca7e17660380e69ff90e456a61ca5fc0",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
+        }
+      ],
+      "scopeRef": "anatomy:s1127:thyroid@r04:thyroid",
+      "scopePart": "thyroid_gland",
+      "export": {
+        "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+        "bytes": 106232,
+        "triangles": 5900
+      },
+      "frameEvidence": {
+        "sourceMasks": {
+          "thyroid_gland": "90e46bd16d3395fab1bad27506a05211ca7e17660380e69ff90e456a61ca5fc0",
+          "common_carotid_artery_right": "b96238f9bac2dab4a3467d5036816972dfc49529f2ba526fe8659a443c5281e2",
+          "trachea": "f7f88b8117b623a0b8c8eb7dba46498627da5afa115002ba879a664e02a624fe"
+        },
+        "mesh": {
+          "exportSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+          "triangles": 5900,
+          "vertices": 2952,
+          "closedBoundaryEdges": 0,
+          "nonmanifoldEdges": 0,
+          "duplicateFaces": 0,
+          "facesWithoutArea": 0,
+          "inconsistentWindingEdges": 0,
+          "components": 1,
+          "euler": 2,
+          "boundsVoxel": [
+            [
+              117.10900115966797,
+              116.21499633789062,
+              371.93798828125
+            ],
+            [
+              148.53900146484375,
+              140.3159942626953,
+              398.31298828125
+            ]
+          ],
+          "medianAndP95EdgeMm": [
+            1.348,
+            2.883
+          ],
+          "bytes": 106232,
+          "sourceStorage": "indexed packed native voxel exterior"
+        },
+        "frames": {
+          "12": {
+            "displayDeformedFull": {
+              "thyroid_gland": {
+                "samples": 3776,
+                "connected2D": 1,
+                "largestSamples": 3776,
+                "centerLateralDepthMm": [
+                  3.47,
+                  41.29
+                ],
+                "nominalSceneVoxelCenter": [
+                  143.256,
+                  130.528,
+                  393.879
+                ]
+              },
+              "common_carotid_artery_right": {
+                "samples": 1299,
+                "connected2D": 1,
+                "largestSamples": 1299,
+                "centerLateralDepthMm": [
+                  -0.043,
+                  56.954
+                ],
+                "nominalSceneVoxelCenter": [
+                  142.465,
+                  119.856,
+                  394.001
+                ]
+              },
+              "internal_jugular_vein_right": {
+                "samples": 2384,
+                "connected2D": 1,
+                "largestSamples": 2384,
+                "centerLateralDepthMm": [
+                  -6.484,
+                  41.526
+                ],
+                "nominalSceneVoxelCenter": [
+                  149.561,
+                  128.451,
+                  393.903
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "displayDeformedDetail": {
+              "thyroid_gland": {
+                "samples": 20867,
+                "connected2D": 1,
+                "largestSamples": 20867,
+                "centerLateralDepthMm": [
+                  3.686,
+                  43.684
+                ],
+                "nominalSceneVoxelCenter": [
+                  142.655,
+                  129.043,
+                  393.896
+                ]
+              },
+              "common_carotid_artery_right": {
+                "samples": 8868,
+                "connected2D": 1,
+                "largestSamples": 8868,
+                "centerLateralDepthMm": [
+                  -0.039,
+                  56.975
+                ],
+                "nominalSceneVoxelCenter": [
+                  142.458,
+                  119.844,
+                  394.001
+                ]
+              },
+              "internal_jugular_vein_right": {
+                "samples": 16272,
+                "connected2D": 1,
+                "largestSamples": 16272,
+                "centerLateralDepthMm": [
+                  -6.485,
+                  41.56
+                ],
+                "nominalSceneVoxelCenter": [
+                  149.554,
+                  128.429,
+                  393.903
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "sourcePlane": {
+              "thyroid_gland": {
+                "samples": 3776,
+                "connected2D": 1,
+                "largestSamples": 3776,
+                "centerLateralDepthMm": [
+                  3.47,
+                  41.29
+                ],
+                "centerSourceVoxel": [
+                  143.256,
+                  130.528,
+                  393.879
+                ]
+              },
+              "common_carotid_artery_right": {
+                "samples": 1299,
+                "connected2D": 1,
+                "largestSamples": 1299,
+                "centerLateralDepthMm": [
+                  -0.043,
+                  56.954
+                ],
+                "centerSourceVoxel": [
+                  142.465,
+                  119.856,
+                  394.001
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            }
+          },
+          "48": {
+            "displayDeformedFull": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_right": {
+                "samples": 4454,
+                "connected2D": 1,
+                "largestSamples": 4454,
+                "centerLateralDepthMm": [
+                  -0.124,
+                  55.734
+                ],
+                "nominalSceneVoxelCenter": [
+                  144.134,
+                  120.096,
+                  389.123
+                ]
+              },
+              "internal_jugular_vein_right": {
+                "samples": 7603,
+                "connected2D": 1,
+                "largestSamples": 7603,
+                "centerLateralDepthMm": [
+                  -0.58,
+                  40.259
+                ],
+                "nominalSceneVoxelCenter": [
+                  149.284,
+                  128.473,
+                  392.257
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "displayDeformedDetail": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_right": {
+                "samples": 85215,
+                "connected2D": 1,
+                "largestSamples": 85215,
+                "centerLateralDepthMm": [
+                  -2.026,
+                  55.666
+                ],
+                "nominalSceneVoxelCenter": [
+                  143.886,
+                  119.892,
+                  390.35
+                ]
+              },
+              "internal_jugular_vein_right": {
+                "samples": 10823,
+                "connected2D": 1,
+                "largestSamples": 10823,
+                "centerLateralDepthMm": [
+                  5.458,
+                  48.193
+                ],
+                "nominalSceneVoxelCenter": [
+                  147.472,
+                  124.916,
+                  386.943
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "sourcePlane": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_right": {
+                "samples": 4454,
+                "connected2D": 1,
+                "largestSamples": 4454,
+                "centerLateralDepthMm": [
+                  -0.124,
+                  55.734
+                ],
+                "centerSourceVoxel": [
+                  144.134,
+                  120.096,
+                  389.123
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            }
+          }
+        }
+      },
+      "verifiedPlayer": {
+        "observed": {
+          "thyroid_gland": {
+            "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "bytes": 106232
+          },
+          "trachea": {
+            "sha256": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+            "bytes": 36032
+          },
+          "torso": {
+            "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+            "bytes": 2204540
+          },
+          "common_carotid_artery_right": {
+            "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+            "bytes": 29732
+          },
+          "internal_jugular_vein_right": {
+            "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+            "bytes": 53384
+          }
+        },
+        "frames": {
+          "12": {
+            "scan": "255d24d28ea92cbfdaa8e7645133fedde131ef418f65ed51e9d66e7a0e6357b5",
+            "section": "87a3fccd9c10da913df9265510a23d490d310380d4cdde6db8a16841246fcc9f",
+            "detailSection": "0a399a61d46fac05fd5851f9a7629431c7879dc2fef62172db450ab39900b20c",
+            "detailScan": "558294df65fadde334a9417d51d96b8c4cb2bae31fd533f70475ad158fb09802"
+          },
+          "48": {
+            "scan": "a40b052601ca7cd8c1ec9ff1fae51b0e1cdca3d3bba57ada37728f4186d45eb1",
+            "section": "73728fd4765b58688089e70403e03afe46887b989ce87053e459ff87d6036bb8",
+            "detailSection": "af76fdfdcdbf2016e448adba9aa8763d403f7f3aea2c3c90b272445eb66327bd",
+            "detailScan": "639d8f6e79a9bb20921abab4cf94596eebd266f841fd9ebe5cf24a78a75c127e"
+          }
+        }
+      },
+      "missingTargetControl": {
+        "missingExactSlot": "thyroid_gland",
+        "originalScanStillDecoded": true
+      },
+      "priorGeometryMeasurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-r04/measurements.json",
+        "sha256": "48e6f1e534112e918de99b4f803a30eef701e98b57cfa18d546f85effa844936",
+        "bytes": 61459
+      },
+      "historicalReviewRetained": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-r04/reviews.json",
+        "sha256": "34d247e76bc6055d9ac31a37dfc15cd4f2f2dfe437feb8a4a05ab59b1994d538",
+        "bytes": 16667
+      }
+    },
+    "carotid-left": {
+      "case": "s1127",
+      "owner": "models/thyroid_s1127/asset.record.json",
+      "ownerClaim": {
+        "sha256": "ba021ae0a431bca316e0ab1afd240094c7e849a45b0c830cf3e0279d0624d37f",
+        "bytes": 6865
+      },
+      "poseScript": {
+        "path": "sweeps/carotid-left/sweep.js",
+        "sha256": "0af078623abb5fa4437885ca4eb3fc30edd50a1356e655a68d732676fdabd2a4",
+        "bytes": 648873
+      },
+      "sourceClaims": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:thyroid",
+          "title": "TotalSegmentator v2.0.1 s1127 thyroid label",
+          "sourceType": "external segmentation",
+          "sha256": "90e46bd16d3395fab1bad27506a05211ca7e17660380e69ff90e456a61ca5fc0",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
+        }
+      ],
+      "scopeRef": "anatomy:s1127:thyroid@r04:thyroid",
+      "scopePart": "thyroid_gland",
+      "export": {
+        "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+        "bytes": 106232,
+        "triangles": 5900
+      },
+      "frameEvidence": {
+        "sourceMasks": {
+          "thyroid_gland": "90e46bd16d3395fab1bad27506a05211ca7e17660380e69ff90e456a61ca5fc0",
+          "common_carotid_artery_left": "1afcd7bef5e969daa5b4f09788dfabbd05d4a8fd260a140b90370e957e70fb10",
+          "trachea": "f7f88b8117b623a0b8c8eb7dba46498627da5afa115002ba879a664e02a624fe"
+        },
+        "mesh": {
+          "exportSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+          "triangles": 5900,
+          "vertices": 2952,
+          "closedBoundaryEdges": 0,
+          "nonmanifoldEdges": 0,
+          "duplicateFaces": 0,
+          "facesWithoutArea": 0,
+          "inconsistentWindingEdges": 0,
+          "components": 1,
+          "euler": 2,
+          "boundsVoxel": [
+            [
+              117.10900115966797,
+              116.21499633789062,
+              371.93798828125
+            ],
+            [
+              148.53900146484375,
+              140.3159942626953,
+              398.31298828125
+            ]
+          ],
+          "medianAndP95EdgeMm": [
+            1.348,
+            2.883
+          ],
+          "bytes": 106232,
+          "sourceStorage": "indexed packed native voxel exterior"
+        },
+        "frames": {
+          "12": {
+            "displayDeformedFull": {
+              "thyroid_gland": {
+                "samples": 932,
+                "connected2D": 1,
+                "largestSamples": 932,
+                "centerLateralDepthMm": [
+                  -5.271,
+                  37.332
+                ],
+                "nominalSceneVoxelCenter": [
+                  119.745,
+                  136.58,
+                  396.48
+                ]
+              },
+              "common_carotid_artery_left": {
+                "samples": 972,
+                "connected2D": 1,
+                "largestSamples": 972,
+                "centerLateralDepthMm": [
+                  -0.163,
+                  58.113
+                ],
+                "nominalSceneVoxelCenter": [
+                  121.959,
+                  122.926,
+                  399.972
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "displayDeformedDetail": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_left": {
+                "samples": 15820,
+                "connected2D": 1,
+                "largestSamples": 15820,
+                "centerLateralDepthMm": [
+                  -0.158,
+                  58.111
+                ],
+                "nominalSceneVoxelCenter": [
+                  121.956,
+                  122.926,
+                  399.972
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "sourcePlane": {
+              "thyroid_gland": {
+                "samples": 932,
+                "connected2D": 1,
+                "largestSamples": 932,
+                "centerLateralDepthMm": [
+                  -5.271,
+                  37.332
+                ],
+                "centerSourceVoxel": [
+                  119.745,
+                  136.58,
+                  396.48
+                ]
+              },
+              "common_carotid_artery_left": {
+                "samples": 972,
+                "connected2D": 1,
+                "largestSamples": 972,
+                "centerLateralDepthMm": [
+                  -0.163,
+                  58.113
+                ],
+                "centerSourceVoxel": [
+                  121.959,
+                  122.926,
+                  399.972
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            }
+          },
+          "48": {
+            "displayDeformedFull": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_left": {
+                "samples": 4525,
+                "connected2D": 1,
+                "largestSamples": 4525,
+                "centerLateralDepthMm": [
+                  -0.006,
+                  54.867
+                ],
+                "nominalSceneVoxelCenter": [
+                  121.626,
+                  122.164,
+                  398.005
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "displayDeformedDetail": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_left": {
+                "samples": 79516,
+                "connected2D": 1,
+                "largestSamples": 79516,
+                "centerLateralDepthMm": [
+                  0.018,
+                  54.841
+                ],
+                "nominalSceneVoxelCenter": [
+                  121.616,
+                  122.177,
+                  397.989
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            },
+            "sourcePlane": {
+              "thyroid_gland": {
+                "samples": 0
+              },
+              "common_carotid_artery_left": {
+                "samples": 4525,
+                "connected2D": 1,
+                "largestSamples": 4525,
+                "centerLateralDepthMm": [
+                  -0.006,
+                  54.867
+                ],
+                "centerSourceVoxel": [
+                  121.626,
+                  122.164,
+                  398.005
+                ]
+              },
+              "trachea": {
+                "samples": 0
+              }
+            }
+          }
+        }
+      },
+      "verifiedPlayer": {
+        "observed": {
+          "thyroid_gland": {
+            "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "bytes": 106232
+          },
+          "trachea": {
+            "sha256": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+            "bytes": 36032
+          },
+          "torso": {
+            "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+            "bytes": 2204540
+          },
+          "common_carotid_artery_left": {
+            "sha256": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
+            "bytes": 29732
+          }
+        },
+        "frames": {
+          "12": {
+            "scan": "a361598a31470962ecdc0ff160f81740cdc535f99f562581fa7eeb262c55eef2",
+            "section": "1948157258bd8b05880fafba8ba14d693a5745cdb4c34d8f5052c9ba74114324",
+            "detailSection": "24039f17d865c1bd7f738e06323038a04500c69dc80e4e25ed046296a9368791",
+            "detailScan": "954bb3512280aa7510c77b06ec1ea271aaab6cbe30066225b9442335e14ae90b"
+          },
+          "48": {
+            "scan": "5b1bb23e939631de73bc47ba0bde55a16a4119b0a06b7e54b649a8a2f56c7c9b",
+            "section": "6c5d1dec9de32c9df32deb13b1abb3a8b701ca383072e7d7e150469718f4151c",
+            "detailSection": "b3b3fadc5d07337bf3e200e48ce190873e938c60013e808df0739e2606b75ebf",
+            "detailScan": "5988688c2efb4799b352a08d149af996a34ef8491a8b81bc602243c666713fec"
+          }
+        }
+      },
+      "missingTargetControl": {
+        "missingExactSlot": "thyroid_gland",
+        "originalScanStillDecoded": true
+      },
+      "priorGeometryMeasurements": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-r04/measurements.json",
+        "sha256": "48e6f1e534112e918de99b4f803a30eef701e98b57cfa18d546f85effa844936",
+        "bytes": 61459
+      },
+      "historicalReviewRetained": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/thyroid-r04/reviews.json",
+        "sha256": "34d247e76bc6055d9ac31a37dfc15cd4f2f2dfe437feb8a4a05ab59b1994d538",
+        "bytes": 16667
+      }
+    }
+  },
+  "captureSources": {
+    "liver-view-1.webp": [
+      {
+        "file": "captures/liver-candidate-12-oblique-0.png",
+        "sha256": "c74533f6e9b893fc14136c2bd376b45ff20fd35017ef337276749d12a0a97b71",
+        "bytes": 81087,
+        "label": "12 \u00b7 oblique, torso hidden"
+      },
+      {
+        "file": "captures/liver-candidate-48-axial-0.png",
+        "sha256": "b022a574612f6ff01628edd21e486dea17e2cfaf5e1317535f49ff5f8b6908c2",
+        "bytes": 57048,
+        "label": "48 \u00b7 axial, torso hidden"
+      }
+    ],
+    "liver-view-2.webp": [
+      {
+        "file": "captures/liver-candidate-12-overlay.png",
+        "sha256": "0fb932bf36f21d1314b4c5ac0e760f0a27c263e7470e40ba2deac5716104cd86",
+        "bytes": 156650,
+        "label": "12 \u00b7 oblique portal field"
+      },
+      {
+        "file": "captures/liver-candidate-48-overlay.png",
+        "sha256": "d816756667628c0418cf406f1b91afd91852c0d93c4152b89996b4bc21e96ea5",
+        "bytes": 147422,
+        "label": "48 \u00b7 hepatic and deeper IVC regions"
+      }
+    ],
+    "aorta-view-1.webp": [
+      {
+        "file": "captures/aorta-candidate-12-oblique-32.png",
+        "sha256": "903e92a59d5df0e6f5a84783c07f1f37de3da89c59ca78d913d586337955e727",
+        "bytes": 116739,
+        "label": "12 \u00b7 oblique, torso 32%"
+      },
+      {
+        "file": "captures/aorta-candidate-48-axial-0.png",
+        "sha256": "c268b5c38520696f883b3cff2af50fc3a9bebeb36da9f1f528b50443e390f159",
+        "bytes": 27805,
+        "label": "48 \u00b7 axial, torso hidden"
+      }
+    ],
+    "aorta-view-2.webp": [
+      {
+        "file": "captures/aorta-candidate-12-overlay.png",
+        "sha256": "a6bff3774af1df17c47c0b47326ed00268e941cffaa99ea6d7070ca61aaeb0af",
+        "bytes": 125268,
+        "label": "12 \u00b7 longitudinal, small IVC fragment"
+      },
+      {
+        "file": "captures/aorta-candidate-48-overlay.png",
+        "sha256": "150d36490bd499d2f38387f3d8a49fe5fbce6f8ea1a0824e794dbfdeac7516fa",
+        "bytes": 123403,
+        "label": "48 \u00b7 both vessel regions"
+      }
+    ],
+    "ivc-view-1.webp": [
+      {
+        "file": "captures/ivc-candidate-12-oblique-32.png",
+        "sha256": "f7f3dd09b90a11120ede19af962b52f982b1d51b04a99995c38b4576c3bad90d",
+        "bytes": 136759,
+        "label": "12 \u00b7 oblique, torso 32%"
+      },
+      {
+        "file": "captures/ivc-candidate-48-axial-0.png",
+        "sha256": "1c2ff5a2b363a73bf3ef12a979c7059bb602902d0619840a22457f821d163b25",
+        "bytes": 66982,
+        "label": "48 \u00b7 axial, torso hidden"
+      }
+    ],
+    "ivc-view-2.webp": [
+      {
+        "file": "captures/ivc-candidate-12-overlay.png",
+        "sha256": "04a99a9f71637d1fb983374d163e7dd7988e753285612853e6e6711456313190",
+        "bytes": 145358,
+        "label": "12 \u00b7 IVC field"
+      },
+      {
+        "file": "captures/ivc-candidate-48-overlay.png",
+        "sha256": "38a65621bac805726f9f74b74aa2dfbc8880b80031c8a2720b43f08d48b6fc1e",
+        "bytes": 141146,
+        "label": "48 \u00b7 separate aortic and IVC regions"
+      }
+    ],
+    "thyroid-left-view-1.webp": [
+      {
+        "file": "captures/thyroid-left-candidate-0-axial-0.png",
+        "sha256": "94751902ac146a71392fdcddf4e3c6eda7e558983263bd66f9d54dae47b2b8d2",
+        "bytes": 30635,
+        "label": "0 \u00b7 axial, torso hidden"
+      },
+      {
+        "file": "captures/thyroid-left-candidate-12-oblique-32.png",
+        "sha256": "aaf481f1b2d7cf0b46f02a5485000e2148c44d2035923990e00b0b2017d073a2",
+        "bytes": 92990,
+        "label": "12 \u00b7 oblique, torso 32%"
+      }
+    ],
+    "thyroid-left-view-2.webp": [
+      {
+        "file": "captures/thyroid-left-candidate-0-overlay.png",
+        "sha256": "d0f12bf3c7ee79570eebbee225f60d3c2b8c6a459a5d1b70e669a9084b3c38e4",
+        "bytes": 83446,
+        "label": "0 \u00b7 air column behind isthmus"
+      },
+      {
+        "file": "captures/thyroid-left-candidate-48-overlay.png",
+        "sha256": "0f96243b4f54177026fc8b8a68ae7f09cecec15a194989e2be709eb98425d834",
+        "bytes": 82352,
+        "label": "48 \u00b7 air column beside left lobe"
+      }
+    ],
+    "carotid-right-view-1.webp": [
+      {
+        "file": "captures/carotid-right-candidate-12-axial-0.png",
+        "sha256": "7b94e1f6dbb0aaad01404fd4bf7ba82abd8e532befa592442760ee6b036e1150",
+        "bytes": 28460,
+        "label": "12 \u00b7 axial, torso hidden"
+      },
+      {
+        "file": "captures/carotid-right-candidate-48-coronal-32.png",
+        "sha256": "606d4c1c729e54851cc96596c87d43f0b48543bdb79df87766e70c16105b93c7",
+        "bytes": 93290,
+        "label": "48 \u00b7 coronal, current torso 32%"
+      }
+    ],
+    "carotid-right-view-2.webp": [
+      {
+        "file": "captures/carotid-right-candidate-12-overlay.png",
+        "sha256": "5971156eb9f5bbb7d824b2e58d9726641eff7817163f2823295e5b62ef906489",
+        "bytes": 65152,
+        "label": "12 \u00b7 full field, thyroid beside artery"
+      },
+      {
+        "file": "captures/carotid-right-candidate-12-overlay-detail.png",
+        "sha256": "8dd78cf7e7a013404c08e1f4953e9de9f6cb5801203ca64c3c9c1bdd791abf9f",
+        "bytes": 127081,
+        "label": "12 \u00b7 magnified field retains thyroid"
+      }
+    ],
+    "carotid-right-view-3.webp": [
+      {
+        "file": "captures/carotid-right-candidate-48-overlay.png",
+        "sha256": "cc37cc16d8032bc86f24b1e7fe093c525e1f7a8d4f408e9cc829c2b769e93ec6",
+        "bytes": 54026,
+        "label": "48 \u00b7 artery-centered field"
+      },
+      {
+        "file": "captures/carotid-right-candidate-48-axial-0.png",
+        "sha256": "eeb8842f1e516ac88b4974ac13877ef8470c54a360a054f3cb41de8b9b180951",
+        "bytes": 28470,
+        "label": "48 \u00b7 adjacent lobe in axial 3D"
+      }
+    ],
+    "carotid-left-view-1.webp": [
+      {
+        "file": "captures/carotid-left-candidate-12-axial-0.png",
+        "sha256": "0321b3357d60dfca6c48b15ec1ec38ecbcd82db8cf922bc0e4e2d7aa4326746d",
+        "bytes": 26993,
+        "label": "12 \u00b7 axial, torso hidden"
+      },
+      {
+        "file": "captures/carotid-left-candidate-48-coronal-32.png",
+        "sha256": "9d3ea6a3ac1e85f7facd88e2bacbd3ab4d09777bf3ab01fc86e21a367e3a23d5",
+        "bytes": 89205,
+        "label": "48 \u00b7 coronal, current torso 32%"
+      }
+    ],
+    "carotid-left-view-2.webp": [
+      {
+        "file": "captures/carotid-left-candidate-12-overlay.png",
+        "sha256": "391c6fe6fd8fef8b5634c5680d0969b5a26a638455ab02d2bc7135f1c3b093e5",
+        "bytes": 60828,
+        "label": "12 \u00b7 full field includes thyroid"
+      },
+      {
+        "file": "captures/carotid-left-candidate-12-overlay-detail.png",
+        "sha256": "8b67e0ad78af1e58e1661813c04a05e9930e7b8624dd83916bff1cd229deacaa",
+        "bytes": 154748,
+        "label": "12 \u00b7 magnified field excludes thyroid"
+      }
+    ],
+    "carotid-left-view-3.webp": [
+      {
+        "file": "captures/carotid-left-candidate-48-overlay.png",
+        "sha256": "9485587ac5f20ca995b585da1037fe9b42d518e5e0ebb7c5e06b1993a24a8756",
+        "bytes": 54030,
+        "label": "48 \u00b7 artery-centered field"
+      },
+      {
+        "file": "captures/carotid-left-candidate-48-axial-0.png",
+        "sha256": "2692b8c80c6a8355009a16d0c17acd42b3d89590f3b014a7a42906545cc6421f",
+        "bytes": 25314,
+        "label": "48 \u00b7 adjacent lobe in axial 3D"
+      }
+    ]
+  }
+}

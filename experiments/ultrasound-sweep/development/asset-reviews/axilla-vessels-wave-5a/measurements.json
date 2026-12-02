@@ -1,0 +1,301 @@
+{
+  "base": "7ef55d166f851e38889afd211012854aa0eaf2b7",
+  "baselineRelease": {
+    "sha256": "08ca867e88e4751089baf1f426455a064eacae2f4310851277546f0df0ae9502",
+    "bytes": 4336037
+  },
+  "independentReviewIndex": {
+    "sha256": "8693a606f4a8429d5999053ae07fcd6d01cdd935184bba5913efd3704846ebc3",
+    "bytes": 7447
+  },
+  "sourcePlacement": {
+    "sha256": "e9ac8fb52920ef29effe0ca2da4e8a6ab2e5e79779bc4e2fd63f3bc8e286f1b6",
+    "bytes": 18365
+  },
+  "HRAFemaleSkin": {
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+    "bytes": 12246132
+  },
+  "parts": {
+    "axillary_artery": {
+      "ref": {
+        "asset": "anatomy:authored:axilla-ultrasound",
+        "revision": "vessels-r01",
+        "export": "axillary-artery",
+        "registration": "native"
+      },
+      "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-artery.mesh",
+      "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+      "bytes": 46112,
+      "triangles": 2560,
+      "standalone": "geometry/cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db.mesh",
+      "worked": "worked/sweeps/axilla/scenes/axillary_artery.mesh"
+    },
+    "axillary_vein": {
+      "ref": {
+        "asset": "anatomy:authored:axilla-ultrasound",
+        "revision": "vessels-r01",
+        "export": "axillary-vein",
+        "registration": "native"
+      },
+      "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-vein.mesh",
+      "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+      "bytes": 46112,
+      "triangles": 2560,
+      "standalone": "geometry/f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994.mesh",
+      "worked": "worked/sweeps/axilla/scenes/axillary_vein.mesh"
+    }
+  },
+  "topologyAndTessellation": {
+    "axillary_artery": {
+      "components": 1,
+      "euler": 2,
+      "radialMetric": "Absolute radial discrepancy at the same axial coordinate against the analytic authored centerline, ellipse and taper. The midpoint/centroid samples do not estimate nearest surface distance.",
+      "angularRingChordUpperBoundMm": 0.011251731874082932,
+      "central80PercentLengthMaxRadialMm": 0.027355650978018016,
+      "maxRadialMm": 0.5628703988924286,
+      "worstNormalizedAxialCoordinate": 0.9696968750849442,
+      "savedPlaneCuts": {
+        "12": {
+          "segments": 50,
+          "depthMinMaxMm": [
+            28.285239734693626,
+            30.34075417549728
+          ],
+          "maxSectionVertexRadialDiscrepancyMm": 0.012988774231690233,
+          "axialSourceInterval": [
+            -0.28743109703337694,
+            0.28743450675769583
+          ]
+        },
+        "48": {
+          "segments": 80,
+          "depthMinMaxMm": [
+            28.063428245335395,
+            33.86342764015581
+          ],
+          "maxSectionVertexRadialDiscrepancyMm": 0.015192446442026275,
+          "axialSourceInterval": [
+            -5.874177819568095e-16,
+            -4.666988535254573e-16
+          ]
+        }
+      }
+    },
+    "axillary_vein": {
+      "components": 1,
+      "euler": 2,
+      "radialMetric": "Absolute radial discrepancy at the same axial coordinate against the analytic authored centerline, ellipse and taper. The midpoint/centroid samples do not estimate nearest surface distance.",
+      "angularRingChordUpperBoundMm": 0.013871998200924163,
+      "central80PercentLengthMaxRadialMm": 0.032890382311580466,
+      "maxRadialMm": 0.6932991663421337,
+      "worstNormalizedAxialCoordinate": -0.9696970626444733,
+      "savedPlaneCuts": {
+        "12": {
+          "segments": 120,
+          "depthMinMaxMm": [
+            21.271002417540796,
+            27.713202256712115
+          ],
+          "maxSectionVertexRadialDiscrepancyMm": 0.04485252272616198,
+          "axialSourceInterval": [
+            -0.8464720454844415,
+            0.20443331274736135
+          ]
+        },
+        "48": {
+          "segments": 80,
+          "depthMinMaxMm": [
+            22.463425588314447,
+            27.863428785786976
+          ],
+          "maxSectionVertexRadialDiscrepancyMm": 0.01786565671880086,
+          "axialSourceInterval": [
+            -6.132732019501939e-16,
+            -5.077169100448087e-16
+          ]
+        }
+      }
+    }
+  },
+  "poseAndRaster": {
+    "poses": 49,
+    "rasterFiles": 98,
+    "verification": "a21d2fa36bf98101c89b03fe0023a501a5edd28030cf8d2f7cebf3428519d733",
+    "poseScript": "f8dae986ba0a6f37b6d485c993fa2cc9a08a69b41e040bdea7677fb235f2482f",
+    "comparison": "All 107 producer files have identical SHA-256 in the matched retained and pinned builds.",
+    "savedFrames": {
+      "12": {
+        "imagingDepthMm": 21.5,
+        "vesselPixels": [
+          0,
+          0
+        ],
+        "vesselCentersLateralDepthMm": {
+          "axillary_vein": null,
+          "axillary_artery": null
+        },
+        "axillary_vein": {
+          "largestSectionPixels": 0,
+          "imageBounds": null,
+          "meanGray": null
+        },
+        "axillary_artery": {
+          "largestSectionPixels": 0,
+          "imageBounds": null,
+          "meanGray": null
+        }
+      },
+      "48": {
+        "imagingDepthMm": 49.0,
+        "vesselPixels": [
+          1733,
+          1555
+        ],
+        "vesselCentersLateralDepthMm": {
+          "axillary_vein": [
+            -3.38,
+            25.23
+          ],
+          "axillary_artery": [
+            3.4,
+            30.96
+          ]
+        },
+        "axillary_vein": {
+          "largestSectionPixels": 1733,
+          "imageBounds": [
+            196,
+            162,
+            257,
+            197
+          ],
+          "meanGray": 11.0
+        },
+        "axillary_artery": {
+          "largestSectionPixels": 1555,
+          "imageBounds": [
+            248,
+            199,
+            297,
+            238
+          ],
+          "meanGray": 10.3
+        }
+      }
+    }
+  },
+  "rendered": {
+    "browser": "158.0.8127.18",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "modes": {
+      "stock": {
+        "meshes": {
+          "axillary_artery": {
+            "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+            "bytes": 46112
+          },
+          "axillary_vein": {
+            "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+            "bytes": 46112
+          }
+        },
+        "frames": {
+          "12": {
+            "media": {
+              "scan": "f4dd78abad6d10bbebf630bb549f1c33d17faffb4d2165260d835a2ce7505408",
+              "section": "5e03db9e0b660fe2e63b8c8a80948d5a74b19899d5aa149257cb61fa3d26b141"
+            },
+            "views": {
+              "oblique-32": "52b8f7212a040d9fec90d613ba4c5fb01f0f74187cf7b409309a5d7a9a182321",
+              "coronal-0": "70b539716475ef9c325357890ce7241f2eb112941eee49bb21d046bc522f74bf",
+              "axial-0": "be6194a3d0b9ffa846658f9d8d26a3ab5d3a8f94d16bb2063344dd4c4a49df0f"
+            }
+          },
+          "48": {
+            "media": {
+              "scan": "ab49013431b08902196b8a55d665323898b74d3ad833bbfa7a641e569b094cc5",
+              "section": "9ccfd27278a63c9083d57ee992f4d34295ee41218462595bca9c9019455dc81c"
+            },
+            "views": {
+              "oblique-32": "6cf773af8bf0e052a1d20c6e7cef36c2792e6e356af0f67d60a3f75a3a2e31db",
+              "coronal-0": "34d6a263ab571d290c731bb4f0e9e957fae9a9a666566d8137dc1ebc6d9a5acb",
+              "axial-0": "427b288b7be7112a56bb070b3905e65492ed11593fd6957b1e6b37106667b3b2"
+            }
+          }
+        }
+      },
+      "candidate": {
+        "meshes": {
+          "axillary_artery": {
+            "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+            "bytes": 46112
+          },
+          "axillary_vein": {
+            "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+            "bytes": 46112
+          }
+        },
+        "frames": {
+          "12": {
+            "media": {
+              "scan": "f4dd78abad6d10bbebf630bb549f1c33d17faffb4d2165260d835a2ce7505408",
+              "section": "5e03db9e0b660fe2e63b8c8a80948d5a74b19899d5aa149257cb61fa3d26b141"
+            },
+            "views": {
+              "oblique-32": "52b8f7212a040d9fec90d613ba4c5fb01f0f74187cf7b409309a5d7a9a182321",
+              "coronal-0": "70b539716475ef9c325357890ce7241f2eb112941eee49bb21d046bc522f74bf",
+              "axial-0": "be6194a3d0b9ffa846658f9d8d26a3ab5d3a8f94d16bb2063344dd4c4a49df0f"
+            }
+          },
+          "48": {
+            "media": {
+              "scan": "ab49013431b08902196b8a55d665323898b74d3ad833bbfa7a641e569b094cc5",
+              "section": "9ccfd27278a63c9083d57ee992f4d34295ee41218462595bca9c9019455dc81c"
+            },
+            "views": {
+              "oblique-32": "6cf773af8bf0e052a1d20c6e7cef36c2792e6e356af0f67d60a3f75a3a2e31db",
+              "coronal-0": "34d6a263ab571d290c731bb4f0e9e957fae9a9a666566d8137dc1ebc6d9a5acb",
+              "axial-0": "427b288b7be7112a56bb070b3905e65492ed11593fd6957b1e6b37106667b3b2"
+            }
+          }
+        }
+      }
+    }
+  },
+  "imageConversion": {
+    "frame-12.webp": {
+      "original": {
+        "sha256": "3d79fca65f9b327c0e13cae13c7d9a2601865a2d7b47780eee9779082d55e825",
+        "bytes": 130532
+      },
+      "losslessWebp": {
+        "sha256": "9a3611d31c67d3cbccdebb9436f754410bb331fef007cc961798dfd222e1dbea",
+        "bytes": 98102
+      }
+    },
+    "frame-48.webp": {
+      "original": {
+        "sha256": "92ae04648ebe1f732a24b81d420023e851351951a48935029ca43690a3e73b86",
+        "bytes": 81893
+      },
+      "losslessWebp": {
+        "sha256": "2ea907c55f303520db2c591a887099149574a2117aa4168f382a44aedf35f1d1",
+        "bytes": 61058
+      }
+    },
+    "neutral-surfaces.webp": {
+      "original": {
+        "sha256": "4ae33dc640be5b20670bebe27a43ba1ed7647f23ccc3f42d408929026e7d3061",
+        "bytes": 184409
+      },
+      "losslessWebp": {
+        "sha256": "1a84c4a18cae852d59ae1aefe2d9b20b047eee8e9b0b8ee3fea9af5c6e466c04",
+        "bytes": 89280
+      }
+    }
+  }
+}

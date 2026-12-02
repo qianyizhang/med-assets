@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "liver",
+      "part": "torso",
+      "meshSha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+      "baseline": "db428d6850a0ec4958e61cbeb0753bf1297233836b467ae0340748eea373c851",
+      "revision": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso",
+      "reviewer": "Codex Astra · independent agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the external probe contact and relate its field to the liver in the oblique and sagittal views at frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 343 incoming rays preserve the retained probe contact through all 49 poses. The maximum center error stays at 0.174 mm. Probe poses and tissue images retain the pinned s1233 acquisition.",
+        "form": "The torso outline and subcostal contact patch read in matched oblique and sagittal views. The reduced exterior shows additional shading bands on the arm and a 1–2 px silhouette shift.",
+        "readability": "The opaque oblique preset shows the skin contact at frames 12 and 48. The sagittal preset confirms the approach and partly hides the contact face. The 35% opacity view reveals the field and liver.",
+        "economy": "The fitted envelope decreases from 203,382 to 145,326 triangles and from 3,670,196 to 2,625,188 bytes with the 30 mm contact patch and protected landmarks retained. Both soft recommendations remain exceeded."
+      },
+      "note": "Exterior probe seating and liver orientation at the two saved stops. The displayed skin derives from a BodyParts3D fit to the local s1233 contact region. Broader skin morphology, section tracing and clinical measurements remain outside this assessment.",
+      "comparison": {
+        "label": "Oblique portal view · frame 12",
+        "candidate": "asset-reviews/liver-torso-wave-5a/frame-12.webp",
+        "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
+        "views": [
+          {
+            "label": "Hepatic parenchyma and IVC · frame 48",
+            "candidate": "asset-reviews/liver-torso-wave-5a/frame-48.webp",
+            "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Fitted source, reduction and protected contact measurements",
+          "href": "asset-reviews/liver-torso-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "frame-12.webp": "75045403b705db9e446e878e74ade5873bb7ce24e2c512576206125fcf349965",
+    "frame-48.webp": "d1008e7e47721f3efa536e0ecc44224a39689e7e5212c0a5fd01dbee8b5912c0"
+  },
+  "measurementsSha256": "3cd8541e3368aac7c9f15156f8af2710a3e8971d561c9051e4d0aaebba1c01e3"
+}

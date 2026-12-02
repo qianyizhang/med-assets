@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "axilla",
+      "part": "axillary_artery",
+      "meshSha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+      "baseline": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+      "revision": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery",
+      "reviewer": "Codex · Astra independent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the red axillary artery deeper than the blue vein and the node, in front of the deep muscle, in the 3D view.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored artery placement reproduces byte for byte in the HRA female-skin frame. The frame 48 modeled section shows its red profile deeper than the vein.",
+        "form": "The 3D views and neutral surfaces show the curved, closed arterial segment. The sampled frame 48 radial discrepancy is below 0.016 mm against the authored construction. The worst sampled 0.563 mm occurs near the finite cap.",
+        "readability": "The axial or coronal frame 48 view separates the artery from the vein and the deep muscle. The frame 12 long-axis view shows the vessels behind the shallow field, outside its overlay.",
+        "economy": "The exact separate vessel uses 2,560 triangles and 46,112 bytes. The pin reuses the previously served payload and keeps the reviewed shape and saved section."
+      },
+      "note": "Static 3D orientation of authored local vessel segments. The labeled modeled frame 48 overlay supports the relative position. The acquired reference and simulated scan provide no independent vessel identification, flow, Doppler or clinical measurement evidence.",
+      "comparison": {
+        "label": "Node short axis · frame 48",
+        "candidate": "asset-reviews/axilla-vessels-wave-5a/frame-48.webp",
+        "candidateLabel": "Matched axial 3D views and identical modeled short-axis overlay",
+        "views": [
+          {
+            "label": "Node long axis · frame 12",
+            "candidate": "asset-reviews/axilla-vessels-wave-5a/frame-12.webp",
+            "candidateLabel": "Matched oblique 3D context and identical shallow overlay"
+          },
+          {
+            "label": "Neutral vessel surfaces",
+            "candidate": "asset-reviews/axilla-vessels-wave-5a/neutral-surfaces.webp",
+            "candidateLabel": "Matched native geometry in front and rear views"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source, tessellation checks and exact saved-view evidence",
+          "href": "asset-reviews/axilla-vessels-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "axilla",
+      "part": "axillary_vein",
+      "meshSha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+      "baseline": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+      "revision": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein",
+      "reviewer": "Codex · Astra independent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the blue axillary vein below the node and shallower than the red artery in the 3D view.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored vein placement reproduces byte for byte in the HRA female-skin frame. The frame 48 modeled section shows its blue profile between the node and the artery in depth.",
+        "form": "The 3D views and neutral surfaces show the broader curved, closed venous segment. The sampled frame 48 radial discrepancy is below 0.018 mm against the authored construction. The worst sampled 0.693 mm occurs near the finite cap.",
+        "readability": "The axial or coronal frame 48 view shows the blue vein below the node and before the artery in depth. The frame 12 long-axis view shows both vessels behind the shallow field, outside its overlay.",
+        "economy": "The exact separate vessel uses 2,560 triangles and 46,112 bytes. The pin reuses the previously served payload and keeps the reviewed shape and saved section."
+      },
+      "note": "Static 3D orientation of authored local vessel segments. The labeled modeled frame 48 overlay supports the relative position. The acquired reference and simulated scan provide no independent vessel identification, flow, Doppler or clinical measurement evidence.",
+      "comparison": {
+        "label": "Node short axis · frame 48",
+        "candidate": "asset-reviews/axilla-vessels-wave-5a/frame-48.webp",
+        "candidateLabel": "Matched axial 3D views and identical modeled short-axis overlay",
+        "views": [
+          {
+            "label": "Node long axis · frame 12",
+            "candidate": "asset-reviews/axilla-vessels-wave-5a/frame-12.webp",
+            "candidateLabel": "Matched oblique 3D context and identical shallow overlay"
+          },
+          {
+            "label": "Neutral vessel surfaces",
+            "candidate": "asset-reviews/axilla-vessels-wave-5a/neutral-surfaces.webp",
+            "candidateLabel": "Matched native geometry in front and rear views"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source, tessellation checks and exact saved-view evidence",
+          "href": "asset-reviews/axilla-vessels-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "frame-12.webp": "9a3611d31c67d3cbccdebb9436f754410bb331fef007cc961798dfd222e1dbea",
+    "frame-48.webp": "2ea907c55f303520db2c591a887099149574a2117aa4168f382a44aedf35f1d1",
+    "neutral-surfaces.webp": "1a84c4a18cae852d59ae1aefe2d9b20b047eee8e9b0b8ee3fea9af5c6e466c04"
+  },
+  "measurementsSha256": "fb6269a7b6560e6dad66ab1f802322acf1046cd89b7cc8565da46574d8dd6742"
+}

@@ -188,12 +188,14 @@ def build(case, output, track):
     frames_and_targets = list(frame_path(shell, ct, line))
     frames = [row[0] for row in frames_and_targets]
     source = abdomen.exterior_inputs(case, [track])
-    mesh, contact_receipt = abdomen.fit_exterior(track, frames, shell, (vertices, faces[:, ::-1]), source)
+    governed = scene_assets(track)
+    mesh, contact_receipt = abdomen.fit_exterior(
+        track, frames, shell, (vertices, faces[:, ::-1]), source, governed_mesh=governed.get('torso'),
+    )
     media, scenes = output / 'media', output / 'scenes'
     media.mkdir()
     scenes.mkdir()
     (scenes / 'torso.mesh').write_bytes(mesh)
-    governed = scene_assets(track)
     for name, mask in masks.items():
         raw = governed.get(name)
         (scenes / f'{name}.mesh').write_bytes(abdomen.mesh_from_mask(mask, (117, 237)) if raw is None else raw)

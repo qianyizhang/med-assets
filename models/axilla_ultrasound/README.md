@@ -49,3 +49,27 @@ python models/axilla_ultrasound/verify.py \
   .artifacts/us-wave3a/axilla/replay-one .artifacts/us-wave3a/axilla/replay-two \
   "$BASELINE_AXILLA" .artifacts/us-wave3a/axilla/geometry-check.json
 ```
+
+## Authored vessel context
+
+The standalone right axilla uses two distinct authored vessel segments from the existing modeled field. The HRA female skin sets the placement and 1.5 mm scene frame. The separate HRA lymph-node source supplies the adapted node cortex. The artery and vein each use 2,560 triangles and 46,112 bytes. Their finite ends close the local teaching surfaces.
+
+At frame 12, the vessels are visible behind the shallow 3D field, and the long-axis overlay shows the node alone. At frame 48, identify the blue vein below the node and the red artery deeper than the vein and in front of the deep muscular plane. Use the axial or coronal 3D view to see the relationship. The short-axis overlay shows the two authored sections. The assessment covers static orientation in this modeled scene. Flow, Doppler, disease assessment and clinical measurements require separate evidence. [Exact task reviews](../../experiments/ultrasound-sweep/development/asset-reviews/axilla-vessels-wave-5a/reviews.json)
+
+Replay the two display exports with the pinned HRA female skin and the study's Python environment. Set `PYTHONPATH` to include `experiments/ultrasound-sweep` and choose a fresh output directory.
+
+```sh
+python models/axilla_ultrasound/rebuild_vessels.py "$HRA_SKIN" FRESH_DIRECTORY
+```
+
+The new AssetKit pins reuse the previously served mesh bytes. The anatomy builder keeps the existing vessel sampling, probe poses and raster output.
+
+## Authored posterior tissue context
+
+The existing deep muscular plane is an authored oval in the right axillary fold. The v1.3 HRA skin defines its placement. The default shallow frame 12 omits it from the section. Frame 48 reaches the plane under the node and vessels. The original pose, node and vessel sources keep their roles.
+
+Replay with the pinned HRA skin and study Python using `python models/axilla_ultrasound/rebuild_muscle.py HRA_SKIN FRESH_DIR`. These exports support static orientation in the authored model.
+
+## Wave 5A standalone torso
+
+The articulated right axilla uses a 149,800-face reduction of its native HRA-derived exterior. The exact mesh preserves all 49 saved apertures and the modeled housing and cable clearances. Its assessment covers locating the probe in the fold and following the turn from the long-axis to cross-axis window at frames 12 and 48. [Signed task evidence](../../experiments/ultrasound-sweep/development/asset-reviews/breast-axilla-wave-5a/reviews.json)

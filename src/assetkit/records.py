@@ -17,7 +17,13 @@ from .blobs import HEX64, BlobRef, MeshStats, inspect_mesh_bytes, read_verified,
 from .delivery import ImpactResult
 from .errors import AssetKitError
 from .models import AssetModel
-from .registry import MANIFEST_VERSION, CoordinateFrame, ExportRef, VoxelGrid
+from .registry import (
+    MANIFEST_VERSION,
+    CoordinateFrame,
+    ExportRef,
+    VoxelGrid,
+    scoped_whole_packed_export,
+)
 from .workspace import ShowAssetResult, ShowExportView, Workspace
 
 _SEGMENT = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -370,25 +376,25 @@ def load_record(repo: Path, path: str, *, strict: bool) -> AssetRecord:
             if export_path in seen_paths:
                 raise AssetKitError(f"Duplicate export path in {context}: {export_path}")
             seen_paths.add(export_path)
-            frame = None
-            selectors: tuple[str, ...] = ()
-            if strict:
-                part_ids = _unique_text(row.get("partIds", []), f"{context} partIds")
-                if set(part_ids) - parts.keys():
-                    raise AssetKitError(f"Unknown part declaration for {export_path}")
-                selectors = tuple(
-                    selector
-                    for part_id in part_ids
-                    for selector in _unique_text(
-                        parts[part_id].get("selectors", []), f"{part_id} selectors"
-                    )
-                )
             if "frame" in row:
                 frame = _frame(row["frame"], unresolved, export_path)
                 if frame.evidence:
                     dependencies.append((source_path(frame.evidence), {}))
             else:
                 frame = rev_frame
+            selectors: tuple[str, ...] = ()
+            if strict:
+                part_ids = _unique_text(row.get("partIds", []), f"{context} partIds")
+                if set(part_ids) - parts.keys():
+                    raise AssetKitError(f"Unknown part declaration for {export_path}")
+                if not scoped_whole_packed_export(export_path, frame, part_ids):
+                    selectors = tuple(
+                        selector
+                        for part_id in part_ids
+                        for selector in _unique_text(
+                            parts[part_id].get("selectors", []), f"{part_id} selectors"
+                        )
+                    )
             if frame is not None:
                 _check_voxel_grid(row, frame, export_path)
             exports.append(

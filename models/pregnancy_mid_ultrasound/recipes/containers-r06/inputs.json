@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "base": "237d5ba73cbbc2d8c11dac140b29902805212478",
+  "officialSeal": "6e73a5aee68a056d29ba03a53bb9a7677319710fbff8f76d69b30115c57c6bff",
+  "millimetresPerSceneUnit": 1.5,
+  "case": "authored-pregnancy-20-weeks",
+  "environment": {
+    "Python": "3.12",
+    "NumPy": "2.2.6",
+    "SciPy": "1.16.1",
+    "scikit-image": "0.25.2",
+    "Pillow": "11.3.0",
+    "PyMeshLab": "2025.7.post1"
+  },
+  "stockOrigin": "Exact packed authored standalone fields in maternal RAS with no re-registration.",
+  "reduction": {
+    "name": "Owner's topology-preserving quadric error reduction, no fairing or refit",
+    "targetTriangles": 9950,
+    "qualityThreshold": 0.3,
+    "passes": 0
+  },
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "bytes": 28489,
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "bytes": 1475,
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "bytes": 3982,
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    },
+    "experiments/ultrasound-sweep/build_gestational.py": {
+      "bytes": 19648,
+      "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+    },
+    "models/pregnancy_mid_ultrasound/rebuild.py": {
+      "bytes": 4609,
+      "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4"
+    }
+  },
+  "exports": [
+    {
+      "role": "uterus",
+      "export": "uterus",
+      "stock": {
+        "identity": {
+          "bytes": 1759664,
+          "sha256": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+          "triangles": 97756
+        },
+        "pitchMm": 1.9,
+        "boundsRasMm": [
+          [
+            -135.09059368082475,
+            -49.999999999999986,
+            -20.713522500669526
+          ],
+          [
+            163.9395454973131,
+            134.0,
+            236.48883444932952
+          ]
+        ],
+        "recovery": [
+          {
+            "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-brain.zip",
+            "identity": {
+              "bytes": 4915390,
+              "sha256": "5af780003fa7d556d875a39739f5484073054e5e12f4fa9c455186c2d9610481"
+            },
+            "member": "geometry/9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281.mesh"
+          }
+        ],
+        "workedAlias": [
+          "sweeps/pregnancy-mid-brain/scenes/uterus.mesh"
+        ]
+      },
+      "display": {
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+        "identity": {
+          "bytes": 179156,
+          "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+          "triangles": 9950
+        }
+      },
+      "standaloneUses": [
+        {
+          "sweep": "pregnancy-mid-placenta",
+          "frame": 12
+        },
+        {
+          "sweep": "pregnancy-mid-spine-limbs",
+          "frame": 10
+        },
+        {
+          "sweep": "pregnancy-mid-abdomen",
+          "frame": 48
+        },
+        {
+          "sweep": "pregnancy-mid-heart",
+          "frame": 8
+        },
+        {
+          "sweep": "pregnancy-mid-brain",
+          "frame": 48
+        }
+      ]
+    },
+    {
+      "role": "amniotic_cavity",
+      "export": "amniotic-cavity",
+      "stock": {
+        "identity": {
+          "bytes": 785120,
+          "sha256": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+          "triangles": 43616
+        },
+        "pitchMm": 1.9,
+        "boundsRasMm": [
+          [
+            -135.09059368082475,
+            -49.999999999999986,
+            -20.713522500669526
+          ],
+          [
+            163.9395454973131,
+            134.0,
+            236.48883444932952
+          ]
+        ],
+        "recovery": [
+          {
+            "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-brain.zip",
+            "identity": {
+              "bytes": 4915390,
+              "sha256": "5af780003fa7d556d875a39739f5484073054e5e12f4fa9c455186c2d9610481"
+            },
+            "member": "geometry/37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532.mesh"
+          }
+        ],
+        "workedAlias": [
+          "sweeps/pregnancy-mid-brain/scenes/amniotic_cavity.mesh"
+        ]
+      },
+      "display": {
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+        "identity": {
+          "bytes": 179132,
+          "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+          "triangles": 9950
+        }
+      },
+      "standaloneUses": [
+        {
+          "sweep": "pregnancy-mid-placenta",
+          "frame": 12
+        },
+        {
+          "sweep": "pregnancy-mid-spine-limbs",
+          "frame": 10
+        },
+        {
+          "sweep": "pregnancy-mid-abdomen",
+          "frame": 48
+        },
+        {
+          "sweep": "pregnancy-mid-heart",
+          "frame": 8
+        },
+        {
+          "sweep": "pregnancy-mid-brain",
+          "frame": 48
+        }
+      ]
+    },
+    {
+      "role": "maternal_bladder",
+      "export": "maternal-bladder",
+      "stock": {
+        "identity": {
+          "bytes": 242600,
+          "sha256": "5de60746e1703702f152b9194a3eb323ff2e0bea0699f15517c9a895653922e6",
+          "triangles": 13476
+        },
+        "pitchMm": 1.45,
+        "boundsRasMm": [
+          [
+            -37,
+            29,
+            -38
+          ],
+          [
+            37,
+            79,
+            34
+          ]
+        ],
+        "recovery": [
+          {
+            "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-placenta.zip",
+            "identity": {
+              "bytes": 1739184,
+              "sha256": "d15dd3795c3efa669006216ca034805406b06e087289467cb5b178b28bc7e2dd"
+            },
+            "member": "geometry/5de60746e1703702f152b9194a3eb323ff2e0bea0699f15517c9a895653922e6.mesh"
+          }
+        ],
+        "workedAlias": [
+          "sweeps/pregnancy-mid-placenta/scenes/maternal_bladder.mesh"
+        ]
+      },
+      "display": {
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/maternal-bladder.mesh",
+        "identity": {
+          "bytes": 179132,
+          "sha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+          "triangles": 9950
+        }
+      },
+      "standaloneUses": [
+        {
+          "sweep": "pregnancy-mid-placenta",
+          "frame": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "umbilical_cord",
+      "revision": "anatomy:authored:pregnancy-first@r02:umbilical-cord",
+      "meshSha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+      "task": "Locate the modeled cord loop outside the fetal abdomen at frame 12 in the sagittal and oblique 3D views, and identify its section in the magnified fetal profile.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The fetal end of the authored centerline lies inside both the exact cord and fetal exterior in the same maternal RAS frame. The source replay reproduces the served mesh at 1.5 mm per scene unit.",
+        "form": "One closed outward tubular shell has a smooth bend and rounded ends in the neutral and reverse views. The magnified section is consistent with the modeled exterior.",
+        "readability": "The lavender loop projects beyond the fetal abdomen in both named views. Hiding the cord changes 908 sagittal and 1,134 oblique pixels at the fixed contrast threshold. Its label contributes 644 pixels in the magnified section.",
+        "economy": "One shared exterior uses 6,708 triangles and 120,776 bytes. The existing geometry URL serves the fetal and placental routes. Its silhouette remains readable at the saved fetal detail scale."
+      },
+      "note": "Static exterior orientation at frame 12. The frame-48 fetal route has no cord section in either field. The model supplies no vascular tracing, flow, patency, clinical measurement or diagnostic assessment.",
+      "baseline": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 12 · two 3D views and magnified section",
+        "candidate": "asset-reviews/pregnancy-first-cord-wave-5a/pregnancy-fetus-cord.webp",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Neutral and reverse exterior",
+            "candidate": "asset-reviews/pregnancy-first-cord-wave-5a/neutral-reverse.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact replay and saved-view evidence",
+          "href": "asset-reviews/pregnancy-first-cord-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "umbilical_cord",
+      "revision": "anatomy:authored:pregnancy-first@r02:umbilical-cord",
+      "meshSha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+      "task": "Locate the modeled cord segment beside the posterior placental disc at frame 48 in axial and oblique 3D views, and identify the cord in the full saved section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The placental end of the authored centerline lies inside both the exact cord and posterior placental exterior in the same maternal RAS frame. The source replay reproduces the served mesh at 1.5 mm per scene unit.",
+        "form": "The single outward shell has no open or misoriented edges, degenerate triangles or detected nonincident intersections. Its exterior remains distinct beside the disc in the axial view.",
+        "readability": "The axial view places the cord between the fetal exterior and posterior disc. The oblique view shows its relative course. Hiding the cord changes 1,229 and 919 pixels respectively. Its label contributes 423 pixels in the full frame-48 section.",
+        "economy": "The shared 6,708-triangle, 120,776-byte exterior shows the placental-side course at the saved detail scale. The new native binding reuses the original geometry URL."
+      },
+      "note": "Static exterior orientation at frame 48. The full saved section shows one part of the modeled course. Vascular tracing, flow, patency, clinical measurement and diagnosis are outside this task.",
+      "baseline": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 48 · two 3D views and full section",
+        "candidate": "asset-reviews/pregnancy-first-cord-wave-5a/pregnancy-placenta-cord.webp",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Neutral and reverse exterior",
+            "candidate": "asset-reviews/pregnancy-first-cord-wave-5a/neutral-reverse.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact replay and saved-view evidence",
+          "href": "asset-reviews/pregnancy-first-cord-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "neutral-reverse.webp": "7464c91a997c3c2544d43c8e47b9fbdb41a6f34a7495326f58a24d370f33ded5",
+    "pregnancy-fetus-cord.webp": "6e5975da34983f778c3d682ccdb50482b864252ed04ebddc4b5a069e5b48665f",
+    "pregnancy-placenta-cord.webp": "0a1b23dc59b26d2992f259e4e1848544b1022d284ff0dfe92ce84c183f3993bd"
+  },
+  "measurementsSha256": "6230dd6feddd85043069ce279d3904b345345595f420958264d0536942230189"
+}

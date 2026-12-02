@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "cd4e49114723c90b5992c414e7a8c9918e1654d2",
+  "modelCase": "authored-pregnancy-7-weeks",
+  "stagePose": "pregnancy-early",
+  "millimetresPerUnit": 1.5,
+  "sources": {
+    "experiments/ultrasound-sweep/build_early_pregnancy.py": {
+      "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552",
+      "bytes": 14044
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    }
+  },
+  "portableManifestSha256": "5d370f9b82052f51a0d46768533ee8f381223225660e26332945be516371e646",
+  "exports": [
+    {
+      "slot": "cardiac_region",
+      "path": "exports/r01/cardiac-region.mesh",
+      "identity": {
+        "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+        "bytes": 116384,
+        "triangles": 6464
+      },
+      "lowerMm": [
+        2,
+        -10,
+        -0.1
+      ],
+      "upperMm": [
+        5,
+        -6,
+        3.4
+      ],
+      "sourcePitchMm": 0.075,
+      "exportPitchMm": 0.075
+    },
+    {
+      "slot": "maternal_bladder",
+      "path": "exports/r02/maternal-bladder.mesh",
+      "identity": {
+        "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+        "bytes": 261896,
+        "triangles": 14548
+      },
+      "lowerMm": [
+        -44,
+        14,
+        -71
+      ],
+      "upperMm": [
+        44,
+        65,
+        -2
+      ],
+      "sourcePitchMm": 0.8,
+      "exportPitchMm": 1.6
+    }
+  ],
+  "retainedStandalonePredecessor": {
+    "slot": "maternal_bladder",
+    "sha256": "36f06087165bf5e96b4188ea4da166b6675a370fa5a1fdfc9b2a648d7cc44fef",
+    "bytes": 1053392,
+    "triangles": 58520,
+    "extractionPitchMm": 0.8,
+    "workedAlias": "worked/sweeps/pregnancy-early/scenes/maternal_bladder.mesh"
+  }
+}

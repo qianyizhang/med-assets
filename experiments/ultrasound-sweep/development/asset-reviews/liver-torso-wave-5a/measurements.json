@@ -1,0 +1,359 @@
+{
+  "candidate": {
+    "sha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+    "bytes": 2625188,
+    "triangles": 145326
+  },
+  "frozenInputs": {
+    "path": "models/skin/recipes/s1233-liver-fit-r01/inputs.json",
+    "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
+  },
+  "independentAssessment": {
+    "verdict": "Pass for the two saved liver sweep views and external probe seating; eligible for a fitted-variant registration.",
+    "candidateSha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+    "sourceCommit": "540868cd96fed4cfa5bb2ee20dca8b1e2a216704",
+    "task": "Locate the external probe contact and relate its field to the liver in the oblique and sagittal views at frames 12 and 48.",
+    "reviewType": "Independent agent assessment of the scratch candidate",
+    "scores": {
+      "fidelity": 4,
+      "form": 3,
+      "readability": 3,
+      "economy": 3
+    },
+    "checks": {
+      "originalReplay": "byte exact",
+      "sourceInputs": "FJ2810 skin, registered skeleton, s1233 CT and right ribs 6–10; original poses reproduced",
+      "cases": 49,
+      "rays": 343,
+      "worstCenterContactMm": 0.17352927340380975,
+      "maxApertureChangeMm": 1.3322676295501878e-15,
+      "orientedFacesTouchingContactRegionRechecked": 452,
+      "candidateTriangles": 145326,
+      "candidateBytes": 2625188,
+      "readerProbes": [
+        "Exact reduced geometry loads",
+        "One-byte corruption rejected at expected digest",
+        "Reduced bytes rejected at legacy digest",
+        "Raw atlas in case voxel grid rejected",
+        "Skeleton bytes presented as skin rejected",
+        "Wrong route, shifted and unconformed exteriors failed center contact bound"
+      ]
+    },
+    "observations": [
+      "Opaque oblique shows the probe on the right subcostal exterior. Sagittal confirms its skin approach but partly hides the contact face. The 35% view exposes the field through the liver at both stops.",
+      "Extra arm shading bands and 2 px maximum sagittal silhouette displacement remain. Inspecting these two frames supports contact orientation; broader patient external morphology and diagnostic use require separate evidence.",
+      "Soft 50,000 triangle and 1,500,000 byte thresholds remain exceeded. The legacy mesh is retained for a worked reader."
+    ],
+    "limits": [
+      "Candidate observed through a locally substituted exact response; ordinary registry integration and full release not exercised.",
+      "This review reran original fit, decoded reduced geometry and inspected recorded browser views. It did not rerun Blender contraction or launch Chrome."
+    ]
+  },
+  "contact": {
+    "controlSha256": "db428d6850a0ec4958e61cbeb0753bf1297233836b467ae0340748eea373c851",
+    "candidateSha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+    "cases": 49,
+    "raysPerCase": 7,
+    "totalProbeRays": 343,
+    "maxFirstRayContactMm": 0.17352927340380975,
+    "maxContactChangeMm": 2.671474153004283e-16,
+    "maxRelativeContactChangeMmAcrossAperture": 1.3322676295501878e-15,
+    "contactFrames": {
+      "12": [
+        -0.037012985842675886,
+        -0.037012985842675886
+      ],
+      "48": [
+        -0.037964810170174605,
+        -0.037964810170174605
+      ]
+    },
+    "controlTopology": {
+      "components": 100,
+      "euler": 20,
+      "openEdges": 1512,
+      "nonmanifoldEdges": 0,
+      "misorientedTwoFaceEdges": 0,
+      "degenerateTriangles": 0,
+      "duplicateFaces": 0,
+      "componentSizesVertices": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        8,
+        47178,
+        54949
+      ]
+    },
+    "candidateTopology": {
+      "components": 100,
+      "euler": 20,
+      "openEdges": 1512,
+      "nonmanifoldEdges": 0,
+      "misorientedTwoFaceEdges": 0,
+      "degenerateTriangles": 0,
+      "duplicateFaces": 0,
+      "componentSizesVertices": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        8,
+        33693,
+        39406
+      ]
+    },
+    "boundsEqual": true,
+    "gates": {
+      "budget": true,
+      "centerContact": true,
+      "apertureChange": true,
+      "topologyAndWinding": true,
+      "nativeBounds": true
+    }
+  },
+  "browser": {
+    "browser": "158.0.8127.18",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "liver": {
+        "baseline": {
+          "sha256": "db428d6850a0ec4958e61cbeb0753bf1297233836b467ae0340748eea373c851",
+          "bytes": 3670196,
+          "frames": {
+            "12": {
+              "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+              "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+            },
+            "48": {
+              "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+              "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+          "bytes": 2625188,
+          "frames": {
+            "12": {
+              "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+              "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+            },
+            "48": {
+              "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+              "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+            }
+          }
+        }
+      }
+    }
+  },
+  "silhouette": {
+    "12/oblique": {
+      "symmetricMaxNearestForegroundPx": 1.0,
+      "changedForegroundPixels": 129
+    },
+    "12/sagittal": {
+      "symmetricMaxNearestForegroundPx": 2.0,
+      "changedForegroundPixels": 104
+    },
+    "48/oblique": {
+      "symmetricMaxNearestForegroundPx": 1.0,
+      "changedForegroundPixels": 129
+    },
+    "48/sagittal": {
+      "symmetricMaxNearestForegroundPx": 2.0,
+      "changedForegroundPixels": 104
+    }
+  }
+}

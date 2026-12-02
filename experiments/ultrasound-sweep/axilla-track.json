@@ -1,6 +1,12 @@
 {
   "id": "axilla",
   "sceneAssets": {
+    "axillary_muscle": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "muscle-r01",
+      "export": "axillary-muscle",
+      "registration": "native"
+    },
     "axillary_node": {
       "asset": "anatomy:authored:axilla-ultrasound",
       "revision": "r02",
@@ -12,9 +18,30 @@
       "revision": "r02",
       "export": "fatty-hilum",
       "registration": "native"
+    },
+    "axillary_artery": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "vessels-r01",
+      "export": "axillary-artery",
+      "registration": "native"
+    },
+    "axillary_vein": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "vessels-r01",
+      "export": "axillary-vein",
+      "registration": "native"
+    },
+    "torso": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "torso-r01",
+      "export": "torso",
+      "registration": "native"
     }
   },
-  "rasterSceneAssets": ["axillary_node", "fatty_hilum"],
+  "rasterSceneAssets": [
+    "axillary_node",
+    "fatty_hilum"
+  ],
   "title": "Right axilla",
   "routeLabel": "Axillary nodes",
   "organ": "axillary_node",
@@ -28,18 +55,59 @@
   "fieldWidthMm": 32,
   "sectorDepthMm": 49,
   "voxelMm": 1.5,
-  "focus": [104.2698, -27.6034, 349.8719],
-  "focusRadius": 34,
-  "keyframeLabels": ["Node long axis", "Node short axis"],
-  "phaseLabels": ["Find the long-axis hilum", "Rotate through the center to the short axis"],
-  "parts": [
-    {"id": "axillary_muscle", "label": "Deep muscular plane", "color": "#b28c82", "opacity": 0.34},
-    {"id": "axillary_artery", "label": "Axillary artery", "color": "#ce7779", "opacity": 0.82},
-    {"id": "axillary_vein", "label": "Axillary vein", "color": "#658dac", "opacity": 0.82},
-    {"id": "axillary_node", "label": "Lymph node cortex", "color": "#ab80ad", "opacity": 0.46},
-    {"id": "fatty_hilum", "label": "Fatty hilum", "color": "#efd59d", "opacity": 0.88}
+  "focus": [
+    104.2698,
+    -27.6034,
+    349.8719
   ],
-  "overlayParts": ["axillary_muscle", "axillary_artery", "axillary_vein", "axillary_node", "fatty_hilum"],
+  "focusRadius": 34,
+  "keyframeLabels": [
+    "Node long axis",
+    "Node short axis"
+  ],
+  "phaseLabels": [
+    "Find the long-axis hilum",
+    "Rotate through the center to the short axis"
+  ],
+  "parts": [
+    {
+      "id": "axillary_muscle",
+      "label": "Deep muscular plane",
+      "color": "#b28c82",
+      "opacity": 0.34
+    },
+    {
+      "id": "axillary_artery",
+      "label": "Axillary artery",
+      "color": "#ce7779",
+      "opacity": 0.82
+    },
+    {
+      "id": "axillary_vein",
+      "label": "Axillary vein",
+      "color": "#658dac",
+      "opacity": 0.82
+    },
+    {
+      "id": "axillary_node",
+      "label": "Lymph node cortex",
+      "color": "#ab80ad",
+      "opacity": 0.46
+    },
+    {
+      "id": "fatty_hilum",
+      "label": "Fatty hilum",
+      "color": "#efd59d",
+      "opacity": 0.88
+    }
+  ],
+  "overlayParts": [
+    "axillary_muscle",
+    "axillary_artery",
+    "axillary_vein",
+    "axillary_node",
+    "fatty_hilum"
+  ],
   "anatomySource": {
     "label": "Kristen Browne and Heidi Schlehlein · HRA female skin v1.3",
     "shortLabel": "HRA female exterior",

@@ -172,12 +172,17 @@ def offline(root):
     require(suites, 'No offline test suites found; full checkout required')
     pointers = index_pointers(root)
     validate_lfs_policy(root, pointers)
+    subprocess.run(
+        [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata'],
+        cwd=root, check=True,
+    )
     count = sum(run_suite(path) for path in suites)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
-          f'maintained register and scorecard; maintained recipe graph; {len(pointers)} LFS pointer identities.',
+          f'maintained register and scorecard; maintained recipe graph; Wave 5A metadata; '
+          f'{len(pointers)} LFS pointer identities.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '
           'Dental, replay, visual/anatomy/runtime and remote transport have separate checks.', flush=True)

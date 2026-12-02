@@ -14,7 +14,7 @@ from med_assets.ultrasound_publication import GALLERY_MEDIA_LICENSES
 from ultrasound_library import worked_library
 
 from assetkit.delivery import DeliveryGraph
-from assetkit.registry import AssetRegistry
+from assetkit.registry import AssetRegistry, RecordExportRef
 
 STUDY = 'experiments/ultrasound-sweep'
 PACKAGE = 'gallery-discovery'
@@ -100,12 +100,34 @@ def freeze(repo, assembled, destination):
         stage.rename(destination)
 
 
+def refresh_retained_geometry(repo, study, tours, inventory):
+    package = study / PACKAGE
+    catalog_path = repo_file(package, 'catalog.json', exists=False)
+    if not catalog_path.is_file() and not (package / 'receipt.json').exists():
+        return {}, {}
+    receipt = read(repo_file(package, 'receipt.json'))
+    verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **receipt['catalog']))
+    catalog = read(catalog_path)
+    sweep_ids = {tour['id'] for tour in tours}
+    current = {digest for slug in sweep_ids for digest in inventory['sweepHashes'][slug].values()}
+    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    native = [exp for _, _, exp in registry.iter_exports() if exp.format == 'mesh']
+    backing = retained_worked_geometry(
+        repo, catalog, receipt['packs'], current, native=native, refreshing=True,
+    )
+    retained = {digest: claim for digest, claim in backing.items() if claim[0] is not None}
+    if missing := {owner for owner, _ in retained.values()} - sweep_ids:
+        raise ValueError(f'Missing owning sweeps for retained discovery geometry: {sorted(missing)}')
+    return retained, receipt['packs']
+
+
 def freeze_into(repo, assembled, destination):
     """Snapshot generated playback data. Player code and governed files keep their owners."""
     study = repo / STUDY
     tours = script_data(assembled / 'abdomen-tours.js', 'abdomenTours')
     refs = script_data(assembled / 'references.js', 'abdomenReferences')
     inventory = read(assembled / 'development/asset-inventory.json')
+    retained, previous_packs = refresh_retained_geometry(repo, study, tours, inventory)
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
     packs, context = {}, set()
@@ -133,6 +155,24 @@ def freeze_into(repo, assembled, destination):
                 if digest not in native and digest not in context:
                     member(archive, f'geometry/{digest}.mesh', raw)
                     context.add(digest)
+            retained_here = [(digest, size) for digest, (owner, size) in retained.items() if owner == slug]
+            if retained_here:
+                package = study / PACKAGE
+                path = verified_playback_pack(package, f'{slug}.zip', previous_packs[slug], DISCOVERY_COLLECTIONS)
+                with ZipFile(path) as previous:
+                    for digest, size in retained_here:
+                        name, raw = retained_geometry_member(previous, slug, digest, size)
+                        member(archive, name, raw)
+        if retained_here:
+            # A former slot can move in ZIP order while every delivered member stays identical.
+            fresh = destination / f'{slug}.zip'
+            with ZipFile(path) as previous, ZipFile(fresh) as rebuilt:
+                names = set(previous.namelist())
+                unchanged = (len(names) == len(previous.infolist()) == len(rebuilt.infolist())
+                             and names == set(rebuilt.namelist())
+                             and all(previous.read(name) == rebuilt.read(name) for name in names))
+            if unchanged:
+                shutil.copyfile(path, fresh)
         packs[slug] = identity(destination / f'{slug}.zip')
         tour['meshPaths'] = {slot: f'geometry/{digest}.mesh' for slot, digest in hashes.items()}
         tour['meshSha256'] = hashes
@@ -159,9 +199,20 @@ def freeze_into(repo, assembled, destination):
                      {**claim, 'path': relative})
         ref.update(path=f'references/{key}.webp', ownerPath=relative, **claim)
     held = [{k: row[k] for k in ('id', 'title', 'url')} for row in inventory['teachingTours']]
-    (destination / 'catalog.json').write_bytes(encoded(dict(tours=tours, references=refs, heldTours=held)))
+    catalog = dict(tours=tours, references=refs, heldTours=held)
+    if retained:
+        catalog['retainedGeometry'] = {digest: owner for digest, (owner, _) in retained.items()}
+    (destination / 'catalog.json').write_bytes(encoded(catalog))
     (destination / 'receipt.json').write_text(json.dumps(dict(inputs=inputs(study), packs=packs,
         catalog=identity(destination / 'catalog.json')), indent=2) + '\n')
+
+
+def native_library_entry(repo, asset, revision, export):
+    owner = read(repo_file(repo, asset.source_manifest))
+    rev = next(row for row in owner['revisions'] if row['revisionId'] == revision)
+    sources = [row for row in owner['sources'] if row['sourceId'] in rev['sourceIds']]
+    return dict(asset=asset.id, title=asset.title, revision=revision, port=export.id, path=export.path,
+                sha256=export.sha256, bytes=export.bytes, sources=sources, status=rev['status'])
 
 
 def discovery_metadata(repo):
@@ -194,11 +245,7 @@ def discovery_metadata(repo):
             uses.append(key)
             if key in assets:
                 continue
-            owner = read(repo_file(repo, asset.source_manifest))
-            revision = next(r for r in owner['revisions'] if r['revisionId'] == rid)
-            sources = [s for s in owner['sources'] if s['sourceId'] in revision['sourceIds']]
-            assets[key] = dict(asset=aid, title=asset.title, revision=rid, port=eid, path=export.path,
-                sha256=export.sha256, bytes=export.bytes, sources=sources, status=revision['status'])
+            assets[key] = native_library_entry(repo, asset, rid, export)
         stops = [dict(id=f'frame-{k["frame"]}', frame=k['frame'], label=k['label'], reference=k['referenceId'])
                  for k in tour['keyframes']]
         group = tour.get('bodyRegion', 'Abdomen')
@@ -206,18 +253,122 @@ def discovery_metadata(repo):
             group += ' · ' + tour['pregnancyStage']['age']
         links.append(dict(id=slug, title=tour['title'], group=group, stops=stops, exports=uses,
                           note=tour['sourceNote'], landmarks=tour['landmarks']))
-    families = {row['ref']['asset']: row['readers'][0]['family'] for row in
-                read(repo / 'sites/anatomy-gallery/library-admission.json')['paths'].values() if row.get('ref')}
+    admission = read(repo / 'sites/anatomy-gallery/library-admission.json')['paths']
+    families = {row['ref']['asset']: row['readers'][0]['family'] for row in admission.values() if row.get('ref')}
+    active = {digest for tour in tours for digest in tour['meshSha256'].values()}
+    already_archived = catalog.get('retainedGeometry', {})
+    worked_readers = worked_geometry_readers(repo)
+    # Prior Library revisions stay discoverable while an exact Worked alias retains them.
+    for path, row in admission.items():
+        digest = row['sha256']
+        if not row.get('ref') or digest in active or digest in already_archived or digest not in worked_readers:
+            continue
+        ref = RecordExportRef.model_validate(row['ref'])
+        asset, _, export = registry.require_record_export(ref)
+        if export.format != 'mesh' or (export.path, export.sha256, export.bytes) != (path, digest, worked_readers[digest]):
+            raise ValueError(f'Retained native Library revision differs from its Worked reader: {path}')
+        key = f'{ref.asset}@{ref.revision}:{ref.export}'
+        assets[key] = native_library_entry(repo, asset, ref.revision, export) | {'group': 'Ultrasound'}
     declarations = read(repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json')
     worked = worked_library(repo, registry, study, declarations['workedAnatomy'])
     return dict(tours=links, assets=assets, workedAssets=worked, references=refs, heldTours=catalog['heldTours'], families=families)
+
+
+def previous_geometry_owner(package, tours, packs, digest, size):
+    """Locate the one verified prior sweep pack that supplied a former active slot."""
+    name = f'geometry/{digest}.mesh'
+    owners = []
+    for tour in tours:
+        if digest not in tour['meshSha256'].values():
+            continue
+        slug = tour['id']
+        if slug not in packs:
+            raise ValueError(f'Missing prior sweep pack claim for {slug}')
+        path = verified_playback_pack(package, f'{slug}.zip', packs[slug], DISCOVERY_COLLECTIONS)
+        with ZipFile(path) as archive:
+            if name in archive.namelist():
+                retained_geometry_member(archive, slug, digest, size)
+                owners.append(slug)
+    if len(owners) != 1:
+        raise ValueError(f'Expected one prior owning sweep pack for {digest}, found {owners}')
+    return owners[0]
+
+
+def native_geometry_bytes(repo, export):
+    return verify_bytes(
+        repo_file(repo, export.path).read_bytes(),
+        dict(path=export.path, sha256=export.sha256, bytes=export.bytes),
+    )
+
+
+def worked_geometry_readers(repo):
+    package = repo / STUDY / 'gallery-worked'
+    if not (package / 'catalog.json').exists() and not (package / 'receipt.json').exists():
+        return {}
+    receipt = read(repo_file(package, 'receipt.json'))
+    catalog_path = repo_file(package, 'catalog.json')
+    verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **receipt['catalog']))
+    return {
+        digest: item['bytes'] for digest, item in read(catalog_path)['objects'].items()
+        if item.get('standalone') == f'geometry/{digest}.mesh' and item.get('paths')
+    }
+
+
+def retained_worked_geometry(repo, catalog, packs, current_digests, *, native=(), refreshing=False):
+    """Resolve missing exact Worked readers from archived or native geometry."""
+    retained = catalog.get('retainedGeometry', {})
+    if not isinstance(retained, dict):
+        raise ValueError('Invalid retained discovery geometry declaration.')
+    readers = worked_geometry_readers(repo)
+    members = {}
+    for digest, owner in retained.items():
+        if (not re.fullmatch('[a-f0-9]{64}', digest) or not isinstance(owner, str)
+                or owner not in packs):
+            raise ValueError(f'Invalid retained discovery geometry owner: {digest}')
+        if digest in current_digests or digest not in readers:
+            if refreshing:
+                continue
+            raise ValueError(f'Retained discovery geometry already active or missing exact worked reader: {digest}')
+        members[digest] = (owner, readers[digest])
+    missing = readers.keys() - current_digests - members.keys()
+    for digest in sorted(missing):
+        exports = [export for export in native if export.sha256 == digest]
+        if not exports:
+            continue
+        if len({(export.path, export.bytes) for export in exports}) != 1:
+            raise ValueError(f'Conflicting native geometry backing for Worked reader: {digest}')
+        export = exports[0]
+        if export.bytes != readers[digest]:
+            raise ValueError(f'Native geometry size differs for Worked reader: {digest}')
+        native_geometry_bytes(repo, export)
+        members[digest] = (None, readers[digest])
+    missing -= members.keys()
+    if missing and not refreshing:
+        raise ValueError(f'Missing retained discovery geometry for worked readers: {sorted(missing)}')
+    for digest in sorted(missing):
+        owner = previous_geometry_owner(repo / STUDY / PACKAGE, catalog['tours'], packs, digest, readers[digest])
+        members[digest] = (owner, readers[digest])
+    return members
+
+
+def retained_geometry_member(archive, slug, digest, size):
+    name = f'geometry/{digest}.mesh'
+    if archive.namelist().count(name) > 1:
+        raise ValueError(f'Duplicate retained discovery geometry in {slug}: {digest}')
+    try:
+        raw = archive.read(name)
+    except KeyError as error:
+        raise ValueError(f'Retained discovery geometry missing from {slug}: {digest}') from error
+    return name, verify_bytes(raw, dict(path=name, sha256=digest, bytes=size))
 
 
 def prepare_discovery(repo, viewer, public, route_index):
     study = repo / STUDY
     package = study / PACKAGE
     receipt = read(package / 'receipt.json')
-    catalog = read(package / 'catalog.json')
+    catalog_path = repo_file(package, 'catalog.json')
+    verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **receipt['catalog']))
+    catalog = read(catalog_path)
     tours, refs = catalog['tours'], catalog['references']
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     public.mkdir(parents=True)
@@ -233,11 +384,19 @@ def prepare_discovery(repo, viewer, public, route_index):
         target = public / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(verify_bytes(repo_file(viewer, name).read_bytes(), item))
-    native = {exp.sha256: exp for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
+    native_exports = [exp for _, _, exp in registry.iter_exports() if exp.format == 'mesh']
+    native = {exp.sha256: exp for exp in native_exports}
     mesh_uses = {}
     for tour in tours:
         for digest in tour['meshSha256'].values():
             mesh_uses.setdefault(digest, set()).add(tour['id'])
+    sweep_packs = receipt['packs'].keys() & {tour['id'] for tour in tours}
+    retained = retained_worked_geometry(repo, catalog, sweep_packs, mesh_uses, native=native_exports)
+    for digest, (owner, _) in retained.items():
+        if owner is None:
+            (public / 'geometry' / f'{digest}.mesh').write_bytes(
+                native_geometry_bytes(repo, native[digest]),
+            )
     used_meshes = set()
     for tour in tours:
         slug = tour['id']
@@ -256,6 +415,10 @@ def prepare_discovery(repo, viewer, public, route_index):
             (root / 'media').mkdir()
             for name in media_names(tour, len(poses)):
                 (root / name).write_bytes(archive.read(name))
+            for digest, (owner, size) in retained.items():
+                if owner == slug:
+                    name, raw = retained_geometry_member(archive, slug, digest, size)
+                    (public / name).write_bytes(raw)
             for digest in tour['meshSha256'].values():
                 if not re.fullmatch('[a-f0-9]{64}', digest):
                     raise ValueError(f'Invalid mesh identity: {slug}/{digest}')
@@ -263,8 +426,7 @@ def prepare_discovery(repo, viewer, public, route_index):
                     continue
                 used_meshes.add(digest)
                 if digest in native:
-                    exp = native[digest]
-                    raw = verify_bytes(repo_file(repo, exp.path).read_bytes(), dict(path=exp.path, sha256=digest, bytes=exp.bytes))
+                    raw = native_geometry_bytes(repo, native[digest])
                 else:
                     raw = archive.read(f'geometry/{digest}.mesh')
                 if sha256(raw).hexdigest() != digest:
@@ -288,15 +450,53 @@ def prepare_discovery(repo, viewer, public, route_index):
         row = dict(**identity(file), mediaType=types[file.suffix], name=file.name,
                    immutable=geometry, inline=True)
         if geometry:
-            owners = mesh_uses[file.stem]
-            row['packOwner'] = ('independent' if file.stem in native else
-                                f'player/sweeps/{next(iter(owners))}' if len(owners) == 1
-                                else 'player/shared-geometry')
+            if file.stem in retained:
+                owner = retained[file.stem][0]
+                row['packOwner'] = 'independent' if owner is None else f'player/sweeps/{owner}'
+            else:
+                owners = mesh_uses[file.stem]
+                row['packOwner'] = ('independent' if file.stem in native else
+                                    f'player/sweeps/{next(iter(owners))}' if len(owners) == 1
+                                    else 'player/shared-geometry')
         elif file.parent == public / 'scenes':
             row['packOwner'] = 'player/shared-geometry'
         elif file == public / 'sweep.js':
             row['packOwner'] = 'player/sweeps/gallbladder'
         routes[url] = row
+    route_index.write_bytes(encoded(routes))
+
+
+def prepare_fetal_exterior_control(repo, public, route_index):
+    """Extend the standalone renderer after the frozen Worked aliases are bound."""
+    renderer = public / 'scene.js'
+    source = renderer.read_text()
+    edits = (
+        ('    sector.scale.z = (imagingDepth - pressed) / dimensions.sectorDepthMm;\n',
+         '    sector.scale.z = (imagingDepth - pressed) / dimensions.sectorDepthMm;\n'
+         '    cavityBoundary?.update();\n'),
+        ('  setFrame(0);\n  return {',
+         '  const detachFetalExteriorControl = mountFetalExteriorControl(canvas, config,\n'
+         '    internal.children.find((mesh) => mesh.isMesh && mesh.geometry === meshes.fetus), view.invalidate);\n'
+         '  const cavityBoundary = mountCavityBoundaryControl(canvas, config, meshes.amniotic_cavity,\n'
+         '    sector, internal, view.invalidate);\n'
+         '  setFrame(0);\n'
+         '  return {'),
+        ('    dispose() {\n      view.dispose();',
+         '    dispose() {\n      detachFetalExteriorControl?.();\n'
+         '      cavityBoundary?.dispose();\n      view.dispose();'),
+    )
+    for original, replacement in edits:
+        if source.count(original) != 1:
+            raise ValueError('Standalone visibility controls no longer match the sweep renderer.')
+        source = source.replace(original, replacement, 1)
+    controls = [repo_file(repo / STUDY / PACKAGE, name).read_text()
+                for name in ('fetal-exterior-control.js', 'cavity-boundary-control.js')]
+    # Worked uses a hard link to the verified renderer. Replace only the standalone path.
+    standalone = renderer.with_name('scene.standalone.js')
+    standalone.write_text('\n'.join([source, *controls]))
+    standalone.replace(renderer)
+    routes = read(route_index)
+    routes['/ultrasound-player/scene.js'].update(identity(renderer))
     route_index.write_bytes(encoded(routes))
 
 

@@ -1,0 +1,37 @@
+# Ultrasound Workbench
+
+Open the [local Workbench](http://127.0.0.1:8874/development/) to see which sweeps reuse a mesh and what the saved assessment supports for the selected sweep. The [pregnancy torso comparison](http://127.0.0.1:8874/development/assets.html?panel=review&batch=asset-reviews%2Fpregnancy-torsos-wave-5a%2Freviews.json&compare=1#sweep/pregnancy-early//torso/1) has three shapes and eleven separate teaching uses. The [right internal jugular vein review](http://127.0.0.1:8874/development/assets.html?panel=review#sweep/carotid-right//internal_jugular_vein_right/1) opens directly to its saved evidence.
+
+- **Review** groups teaching uses by verified mesh digest and physical scale. Expand a group or step through one use at a time. Each use retains its exact export, task, frame and witness. Compare keeps one physical scale across the shapes. The centered overlay aligns bounding-box centers. Read any recorded substitution evidence before drawing conclusions about reuse across stages.
+- **Assets** opens a governed owner, revision, export and its declared uses. Follow the links to the recipe, exact acquisition and saved comparison where supplied. Case-local models and unmet geometry requirements stay visible in the same inventory.
+- **Coverage** follows the verified Wave 5 checkpoint. Standalone sweeps meet the gate, need task assessment, or have structural gaps. Approved exceptions name the part, reason and approver. Worked, duplex and standalone cardiac have their own wave denominators.
+- **Motion**, **B-mode** and **Worked tours** open the standalone playback, matched acquisitions and frozen case visits. Duplex and standalone cardiac counts also cover routes outside the packed player.
+
+Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
+
+## Build and serve
+
+Use the [hydrated ultrasound replay environment](../../experiments/ultrasound-sweep/README.md#replay) with Python 3.12, Node 24, ffmpeg and Playwright. Set `WORKBENCH_PYTHON` to the interpreter with those Python dependencies if needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations.
+
+From the repository root, select a packed release with its independently recorded manifest SHA-256 and the matching committed Wave 5 checkout. The builder verifies the release, current pins and reviews, and every Worked route.
+
+```sh
+sites/workbench/workbench build "$GALLERY_RELEASE" --manifest-sha256 "$MANIFEST_SHA256"
+sites/workbench/workbench serve
+sites/workbench/workbench check
+sites/workbench/workbench check-assets
+```
+
+`check` exercises the refresh browser gates. `check-assets` runs the full regional Assets regression against the served build. Both accept a base URL and the optional `WORKBENCH_SCREENSHOT_DIR` environment variable.
+
+For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers local build code, study inputs such as illustrations, and the specific asset records and recipe paths the builder reads. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
+
+The server binds to loopback on port 8874. The build stages a candidate, runs the browser checks, then atomically replaces the `current` link under `.artifacts/ultrasound-development/`. A failed refresh leaves the last verified build available. A top-level reload follows the current build. Imports and subframes in flight retain their original build paths. Keep the last verified build and its source receipt while it serves as a recovery point.
+
+## Source boundaries
+
+The [snapshot](ultrasound/snapshot.py) projects verified delivery inputs. [AssetKit](../../src/assetkit/README.md) resolves exports, lesson declarations own the use and placement, and the [campaign](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) owns wave scope and exceptions. The packed player and public selections are Gallery inputs to this local build.
+
+The experiment assembler still reads frontend files through compatibility links at its original paths. Its source bytes are part of the frozen Worked input receipt. The links point to the single maintained frontend here. Worked packaging excludes Development files, and its replay continues to verify the frozen routes.
+
+Use the [render comparison helper](ultrasound/compare_renders.py) and [Motion capture](ultrasound/capture_motion.mjs) for a renderer review. [Renderer comparison procedure](../../experiments/ultrasound-sweep/README.md#review-a-renderer-change)

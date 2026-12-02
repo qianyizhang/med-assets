@@ -1,0 +1,71 @@
+{
+  "export": {
+    "path": "models/axilla_ultrasound/exports/muscle-r01/axillary-muscle.mesh",
+    "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+    "bytes": 71456,
+    "triangles": 3968
+  },
+  "sourceCommit": "cc94976aa8cb0543448f261288cfd94fb52e4647",
+  "officialManifest": {
+    "sha256": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef",
+    "bytes": 4339256
+  },
+  "skin": {
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+    "bytes": 12246132
+  },
+  "sources": {
+    "experiments/ultrasound-sweep/breast_anatomy.py": {
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+      "bytes": 14018
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/gallery_reference_sources.py": {
+      "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+      "bytes": 6027
+    },
+    "experiments/ultrasound-sweep/gallery-reference-assets.json": {
+      "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+      "bytes": 10089
+    },
+    "experiments/ultrasound-sweep/build_study.py": {
+      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+      "bytes": 8947
+    },
+    "experiments/ultrasound-sweep/display_body.py": {
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    "experiments/ultrasound-sweep/axilla_anatomy.py": {
+      "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
+      "bytes": 7767
+    },
+    "experiments/ultrasound-sweep/build_axilla.py": {
+      "sha256": "0eeafcd8076b0a17d233ee22cc51f827785382e7cab3c685260d43ac1e82b76d",
+      "bytes": 19741
+    },
+    "experiments/ultrasound-sweep/breast_compression.py": {
+      "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+      "bytes": 3001
+    },
+    "experiments/ultrasound-sweep/build_abdomen.py": {
+      "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+      "bytes": 22560
+    },
+    "experiments/ultrasound-sweep/fit_abdomen.py": {
+      "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+      "bytes": 6168
+    }
+  },
+  "authoredCase": "hra-right-axilla-teaching",
+  "scopes": [
+    "axilla"
+  ]
+}

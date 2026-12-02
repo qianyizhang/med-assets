@@ -87,6 +87,30 @@
     {
       "id": "pregnancy-mid-brain",
       "sceneAssets": {
+        "ventricles": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "ventricles", "registration": "native"},
+        "choroid": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "choroid", "registration": "native"},
+        "falx": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "falx", "registration": "native"},
+        "cavum": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "cavum", "registration": "native"},
+        "cerebellum": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "cerebellum", "registration": "native"},
+        "cisterna_magna": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "cisterna-magna", "registration": "native"},
+        "orbits": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "orbits", "registration": "native"},
+        "nares": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "nares", "registration": "native"},
+        "upper_lip": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "upper-lip", "registration": "native"},
+        "nasal_bone": {"asset": "anatomy:authored:pregnancy-mid", "revision": "neuro-face-r01", "export": "nasal-bone", "registration": "native"},
+        "thalami": {"asset": "anatomy:authored:pregnancy-mid", "revision": "thalami-r01", "export": "thalami", "registration": "native"},
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "uterus",
+            "registration": "native"
+          },
+          "amniotic_cavity": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "amniotic-cavity",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-mid", "revision": "torso-fit-r01", "export": "torso", "registration": "native"},
         "calvarium": {
           "asset": "anatomy:authored:pregnancy-mid",
           "revision": "r01",
@@ -140,6 +164,29 @@
     {
       "id": "pregnancy-mid-heart",
       "sceneAssets": {
+        "aortic_outflow": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "aortic-outflow", "registration": "native"},
+        "diaphragm": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "diaphragm", "registration": "native"},
+        "left_atrium": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "left-atrium", "registration": "native"},
+        "left_ventricle": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "left-ventricle", "registration": "native"},
+        "lungs": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "lungs", "registration": "native"},
+        "pulmonary_outflow": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "pulmonary-outflow", "registration": "native"},
+        "right_atrium": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "right-atrium", "registration": "native"},
+        "right_ventricle": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "right-ventricle", "registration": "native"},
+        "superior_vena_cava": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "superior-vena-cava", "registration": "native"},
+        "trachea": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "trachea", "registration": "native"},
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "uterus",
+            "registration": "native"
+          },
+          "amniotic_cavity": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "amniotic-cavity",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-mid", "revision": "torso-fit-r01", "export": "torso", "registration": "native"},
         "heart": {
           "asset": "anatomy:authored:pregnancy-mid",
           "revision": "r02",
@@ -200,6 +247,56 @@
     {
       "id": "pregnancy-mid-abdomen",
       "sceneAssets": {
+        "fetal_bladder": {"asset": "anatomy:authored:pregnancy-mid", "revision": "fetal-tail-r01", "export": "fetal-bladder", "registration": "native"},
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "uterus",
+            "registration": "native"
+          },
+          "amniotic_cavity": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "amniotic-cavity",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-mid", "revision": "torso-fit-r01", "export": "torso", "registration": "native"},
+        "cord": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r05",
+          "export": "cord",
+          "registration": "native"
+        },
+        "kidneys": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "kidneys",
+          "registration": "native"
+        },
+        "renal_pelves": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "renal-pelves",
+          "registration": "native"
+        },
+        "stomach": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "stomach",
+          "registration": "native"
+        },
+        "umbilical_arteries": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-arteries",
+          "registration": "native"
+        },
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-vein",
+          "registration": "native"
+        },
         "spine": {
           "asset": "anatomy:authored:pregnancy-mid",
           "revision": "r01",
@@ -251,6 +348,26 @@
     {
       "id": "pregnancy-mid-spine-limbs",
       "sceneAssets": {
+        "feet": {"asset": "anatomy:authored:pregnancy-mid", "revision": "feet-q12-r01", "export": "feet", "registration": "native"},
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "uterus",
+            "registration": "native"
+          },
+          "amniotic_cavity": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "amniotic-cavity",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-mid", "revision": "torso-fit-r01", "export": "torso", "registration": "native"},
+        "hands": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "hands",
+          "registration": "native"
+        },
         "femur": {
           "asset": "anatomy:authored:pregnancy-mid",
           "revision": "r01",
@@ -308,6 +425,25 @@
     {
       "id": "pregnancy-late-presentation",
       "sceneAssets": {
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-late",
+            "revision": "maternal-context-r01",
+            "export": "uterus",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-late", "revision": "r06", "export": "torso", "registration": "native"},
+        "cervical_canal": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "cervical-canal",
+          "registration": "native"
+        },
+        "maternal_bladder": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "maternal-bladder",
+          "registration": "native"
+        },
         "fetus": {
           "asset": "anatomy:authored:pregnancy-late",
           "revision": "r03",
@@ -379,6 +515,45 @@
     {
       "id": "pregnancy-late-biometry",
       "sceneAssets": {
+        "falx": {"asset": "anatomy:authored:pregnancy-late", "revision": "fetal-tail-r01", "export": "falx", "registration": "native"},
+        "femur": {"asset": "anatomy:authored:pregnancy-late", "revision": "fetal-tail-r01", "export": "femur", "registration": "native"},
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-late",
+            "revision": "maternal-context-r01",
+            "export": "uterus",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-late", "revision": "r06", "export": "torso", "registration": "native"},
+        "cavum": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "cavum",
+          "registration": "native"
+        },
+        "spine": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "spine",
+          "registration": "native"
+        },
+        "stomach": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "stomach",
+          "registration": "native"
+        },
+        "thalami": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "thalami",
+          "registration": "native"
+        },
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "umbilical-vein",
+          "registration": "native"
+        },
         "fetus": {
           "asset": "anatomy:authored:pregnancy-late",
           "revision": "r03",
@@ -435,6 +610,19 @@
     {
       "id": "pregnancy-late-cord",
       "sceneAssets": {
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-late",
+            "revision": "maternal-context-r01",
+            "export": "uterus",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-late", "revision": "r06", "export": "torso", "registration": "native"},
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-late",
+          "revision": "r05",
+          "export": "umbilical-vein",
+          "registration": "native"
+        },
         "fetus": {
           "asset": "anatomy:authored:pregnancy-late",
           "revision": "r03",
@@ -489,6 +677,37 @@
     {
       "id": "pregnancy-mid-placenta",
       "sceneAssets": {
+          "uterus": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "uterus",
+            "registration": "native"
+          },
+          "maternal_bladder": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "maternal-bladder",
+            "registration": "native"
+          },
+          "amniotic_cavity": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r06",
+            "export": "amniotic-cavity",
+            "registration": "native"
+          },
+        "torso": {"asset": "anatomy:authored:pregnancy-mid", "revision": "torso-fit-r01", "export": "torso", "registration": "native"},
+        "cord": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r05",
+          "export": "cord",
+          "registration": "native"
+        },
+        "cervical_canal": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r03",
+          "export": "cervical-canal",
+          "registration": "native"
+        },
         "fetus": {
           "asset": "anatomy:authored:pregnancy-mid",
           "revision": "r01",

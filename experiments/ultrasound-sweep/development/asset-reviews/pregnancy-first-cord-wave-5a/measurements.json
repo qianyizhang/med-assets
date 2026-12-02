@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "productionBase": "a71eac22893139e7effe3a4a7bc64aa550f7384e",
+  "priorProductionManifest": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef",
+  "priorRawInventorySha256": "750611c89990c99c7db209e02add952deaadc4e17437c76f898370bafda8f5b3",
+  "independent": {
+    "verdict": {
+      "sha256": "dfd37aa5d0c8c22919f7338cf1ffbb3e23a5e7dfad78a5ac6d6d78588ff1ab50",
+      "bytes": 5863
+    },
+    "decisions": {
+      "sha256": "139bad89b7c9d8d461736afc0b9152263b277b5c58629e6550cf69b56eb0d176",
+      "bytes": 3493
+    },
+    "exactReadback": {
+      "sha256": "965a60c7be2ba9cbceade5f542e7c572f3d753a310754b8bef99c8283fe3d204",
+      "bytes": 13246
+    },
+    "browserReceipt": {
+      "sha256": "e67819c70451eddc5db366854cebaff44e631025eb3f3f7ff040dae26b055311",
+      "bytes": 2656
+    }
+  },
+  "geometry": {
+    "bytes": 120776,
+    "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+    "triangles": 6708,
+    "vertices": 3356,
+    "topology": {
+      "components": 1,
+      "euler": 2,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0,
+      "misorientedSharedEdges": 0,
+      "degenerateTriangles": 0,
+      "signedVolumeMm3": 552.0334094293224,
+      "intersectingNonincidentPairs": 0
+    },
+    "componentBoundsRASmm": [
+      [
+        [
+          -2.3950220346450806,
+          -19.74501371383667,
+          -0.11665122583508492
+        ],
+        [
+          19.94510793685913,
+          19.922621726989746,
+          10.865391254425049
+        ]
+      ]
+    ],
+    "sourceBoundsMm": [
+      [
+        -5,
+        -33,
+        -2
+      ],
+      [
+        28,
+        22,
+        13
+      ]
+    ],
+    "pitchMm": 0.53,
+    "sourceAbsoluteFieldResidualMm": {
+      "p95": 0.036201189436844805,
+      "max": 0.05708129403222828
+    },
+    "roleRestrictions": {
+      "sourceStartAndEndRASmm": [
+        [
+          0.0,
+          10.0,
+          2.0
+        ],
+        [
+          13.0,
+          -18.0,
+          9.0
+        ]
+      ],
+      "authoredInsertionsMm": [
+        -0.37357324421068244,
+        -3.1674450460772032
+      ],
+      "mainLengthMm": 56.247273431562206
+    },
+    "economy": {
+      "exportHardTriangle": 150000,
+      "exportHardBytes": 4000000,
+      "exportSoftTriangle": 50000,
+      "staticOrganReviewTriangle": 10000,
+      "belowFormalSoftTriangle": true,
+      "overStaticOrganReviewGuidance": false
+    }
+  },
+  "frame": {
+    "convention": "authored-sweep",
+    "units": "scene-unit",
+    "case": "authored-pregnancy-12-weeks",
+    "millimetresPerUnit": 1.5,
+    "axes": [
+      "right-handed",
+      "+X right",
+      "+Y anterior",
+      "+Z superior"
+    ],
+    "evidence": "models/pregnancy_first_ultrasound/reference.json"
+  },
+  "endpoints": {
+    "fetus": {
+      "ras": [
+        0.0,
+        10.0,
+        2.0
+      ],
+      "winding": {
+        "cord": 1.0,
+        "fetus": 1.0
+      }
+    },
+    "placenta": {
+      "ras": [
+        13.0,
+        -18.0,
+        9.0
+      ],
+      "winding": {
+        "cord": 1.0,
+        "placenta": 1.0
+      }
+    }
+  },
+  "workedRetention": {
+    "bytes": 120776,
+    "paths": [
+      "sweeps/pregnancy-placenta/scenes/umbilical_cord.mesh"
+    ],
+    "standalone": "geometry/570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a.mesh"
+  },
+  "savedViews": {
+    "pregnancy-fetus": {
+      "frame": 12,
+      "overlay": "magnified",
+      "cameraPresets": [
+        "sagittal",
+        "oblique"
+      ],
+      "sceneMagnification": 1.8106393599999995,
+      "torsoOpacityPercent": 0,
+      "viewportPx": {
+        "width": 1440,
+        "height": 1050
+      },
+      "panels": {
+        "sagittal": {
+          "sourceFile": "pregnancy-fetus-umbilical_cord-12-sagittal-original.png",
+          "sha256": "4d86ed4c01f09c51a6cfadca6249747ff6d9256625ac738ca17f612f277bd2d4",
+          "bytes": 91738,
+          "placementPx": [
+            18,
+            84
+          ],
+          "sizePx": [
+            979,
+            456
+          ]
+        },
+        "oblique": {
+          "sourceFile": "pregnancy-fetus-umbilical_cord-12-oblique-original.png",
+          "sha256": "37fb87d86ecb4dcbb23b7e3dac6edc894e39d0e60de5e610091045a61aa1a734",
+          "bytes": 95810,
+          "placementPx": [
+            18,
+            586
+          ],
+          "sizePx": [
+            979,
+            456
+          ]
+        },
+        "section": {
+          "sourceFile": "pregnancy-fetus-12-original-section.png",
+          "sha256": "a84a5ae09bb68674717d240faa13c734ec1c6e9a43ac7cff5f35b22da8aa5d1c",
+          "bytes": 184618,
+          "placementPx": [
+            1015,
+            84
+          ],
+          "sizePx": [
+            617,
+            391
+          ]
+        }
+      },
+      "sizePx": [
+        1650,
+        1060
+      ],
+      "opacityControl": {
+        "sagittal": {
+          "stockOriginalSame": true,
+          "stockHiddenSame": true,
+          "differentPixels": 914,
+          "atLeast8": 908,
+          "sha256": "4d86ed4c01f09c51a6cfadca6249747ff6d9256625ac738ca17f612f277bd2d4"
+        },
+        "oblique": {
+          "stockOriginalSame": true,
+          "stockHiddenSame": true,
+          "differentPixels": 1144,
+          "atLeast8": 1134,
+          "sha256": "37fb87d86ecb4dcbb23b7e3dac6edc894e39d0e60de5e610091045a61aa1a734"
+        }
+      },
+      "savedSections": {
+        "0": {
+          "full": {
+            "analyticPixels": 163,
+            "meshPixels": 161,
+            "dice": 0.9938271604938271,
+            "visibleOverlayPixels": 126,
+            "paletteIncludesRole": true
+          },
+          "magnified": {
+            "analyticPixels": 1407,
+            "meshPixels": 1379,
+            "dice": 0.9899497487437185,
+            "visibleOverlayPixels": 1085,
+            "paletteIncludesRole": true
+          }
+        },
+        "12": {
+          "full": {
+            "analyticPixels": 160,
+            "meshPixels": 155,
+            "dice": 0.9841269841269841,
+            "visibleOverlayPixels": 123,
+            "paletteIncludesRole": true
+          },
+          "magnified": {
+            "analyticPixels": 837,
+            "meshPixels": 820,
+            "dice": 0.9897404948702474,
+            "visibleOverlayPixels": 644,
+            "paletteIncludesRole": true
+          }
+        },
+        "48": {
+          "full": {
+            "analyticPixels": 0,
+            "meshPixels": 0,
+            "dice": null,
+            "visibleOverlayPixels": 0,
+            "paletteIncludesRole": true
+          },
+          "magnified": {
+            "analyticPixels": 0,
+            "meshPixels": 0,
+            "dice": null,
+            "visibleOverlayPixels": 0,
+            "paletteIncludesRole": true
+          }
+        }
+      },
+      "publishedWitness": {
+        "sha256": "6e5975da34983f778c3d682ccdb50482b864252ed04ebddc4b5a069e5b48665f",
+        "bytes": 275846
+      }
+    },
+    "pregnancy-placenta": {
+      "frame": 48,
+      "overlay": "full",
+      "cameraPresets": [
+        "axial",
+        "oblique"
+      ],
+      "sceneMagnification": 1.8106393599999995,
+      "torsoOpacityPercent": 0,
+      "viewportPx": {
+        "width": 1440,
+        "height": 1050
+      },
+      "panels": {
+        "axial": {
+          "sourceFile": "pregnancy-placenta-umbilical_cord-48-axial-original.png",
+          "sha256": "450fbfc952a7a8a0e376a4de9ca9c21d55d7bff46479f23c4c67e235d86d9fbf",
+          "bytes": 61462,
+          "placementPx": [
+            18,
+            84
+          ],
+          "sizePx": [
+            979,
+            456
+          ]
+        },
+        "oblique": {
+          "sourceFile": "pregnancy-placenta-umbilical_cord-48-oblique-original.png",
+          "sha256": "8e818535074d442e9c079e413a3650b8c03b9e30a83fb707336a06d21a822b8d",
+          "bytes": 90392,
+          "placementPx": [
+            18,
+            586
+          ],
+          "sizePx": [
+            979,
+            456
+          ]
+        },
+        "section": {
+          "sourceFile": "pregnancy-placenta-48-original-section.png",
+          "sha256": "4aad988b997a67eeadee47856e7d2e4d9996c76bd41933f3f5ab97c31e20a1f2",
+          "bytes": 119840,
+          "placementPx": [
+            1015,
+            84
+          ],
+          "sizePx": [
+            617,
+            391
+          ]
+        }
+      },
+      "sizePx": [
+        1650,
+        1060
+      ],
+      "opacityControl": {
+        "axial": {
+          "stockOriginalSame": true,
+          "stockHiddenSame": true,
+          "differentPixels": 1231,
+          "atLeast8": 1229,
+          "sha256": "450fbfc952a7a8a0e376a4de9ca9c21d55d7bff46479f23c4c67e235d86d9fbf"
+        },
+        "oblique": {
+          "stockOriginalSame": true,
+          "stockHiddenSame": true,
+          "differentPixels": 923,
+          "atLeast8": 919,
+          "sha256": "8e818535074d442e9c079e413a3650b8c03b9e30a83fb707336a06d21a822b8d"
+        }
+      },
+      "savedSections": {
+        "12": {
+          "full": {
+            "analyticPixels": 141,
+            "meshPixels": 139,
+            "dice": 0.9928571428571429,
+            "visibleOverlayPixels": 109,
+            "paletteIncludesRole": true
+          }
+        },
+        "48": {
+          "full": {
+            "analyticPixels": 623,
+            "meshPixels": 616,
+            "dice": 0.9943502824858758,
+            "visibleOverlayPixels": 423,
+            "paletteIncludesRole": true
+          }
+        }
+      },
+      "publishedWitness": {
+        "sha256": "0a1b23dc59b26d2992f259e4e1848544b1022d284ff0dfe92ce84c183f3993bd",
+        "bytes": 186756
+      }
+    }
+  },
+  "neutral": {
+    "source": {
+      "sha256": "2df098606822e977f5a6b57f588bc3b7455036110aec92993a514f7679f926b0",
+      "bytes": 30502
+    },
+    "publishedWitness": {
+      "sha256": "7464c91a997c3c2544d43c8e47b9fbdb41a6f34a7495326f58a24d370f33ded5",
+      "bytes": 14244
+    }
+  }
+}

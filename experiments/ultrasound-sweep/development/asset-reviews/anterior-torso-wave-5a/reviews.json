@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "portal-vein",
+      "part": "torso",
+      "meshSha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+      "baseline": "396d9ef11022ce4f380bbab9fbbbd9104d482ea7890ab0a7f1bee8075bf014d6",
+      "revision": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate external probe contact and compare field orientation relative to the portal vein and liver at frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 686 protected beam and anterior-axis first hits agree with the retained torso to numerical rounding. Maximum center errors are 0.034 mm and 0.034 mm, below the 1 mm contact limit. All 99 saved pose and raster files match.",
+        "form": "The contact patch and torso profile remain visible at both saved views. Shading changes appear on the arm and upper chest, and the outline differs by at most 1.0 px.",
+        "readability": "Opaque oblique shows external probe seating at both saved stops. Oblique 35% opacity shows the portal vein where it emerges from the liver. The frame 48 field is edge-on in that view, and the sagittal view shows the sector.",
+        "economy": "The envelope drops from 203,382 to 145,298 triangles and from 3,670,196 to 2,624,684 bytes. Both hard limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The fitted atlas is evidence for exterior contact and field orientation in these saved 3D views. The assessment scope ends before section tracing, clinical measurement, tissue deformation or general body morphology.",
+      "comparison": {
+        "label": "Main portal vein long axis \u00b7 frame 12",
+        "candidate": "asset-reviews/anterior-torso-wave-5a/portal-vein-frame-12.webp",
+        "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
+        "views": [
+          {
+            "label": "Main portal vein short axis \u00b7 frame 48",
+            "candidate": "asset-reviews/anterior-torso-wave-5a/portal-vein-frame-48.webp",
+            "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Protected contact and matched view measurements",
+          "href": "asset-reviews/anterior-torso-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pancreas",
+      "part": "torso",
+      "meshSha256": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
+      "baseline": "af0221953c3abea7fd33142b2c5fa4740cb8fcddce4d0ec7bf02a129b1cf6528",
+      "revision": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate external probe contact and compare field orientation relative to the pancreatic body and head at frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 686 protected beam and anterior-axis first hits agree with the retained torso to numerical rounding. Maximum center errors are 0.346 mm and 0.335 mm, below the 1 mm contact limit. All 99 saved pose and raster files match.",
+        "form": "The contact patch and torso profile remain visible at both saved views. Shading changes appear on the arm and upper chest, and the outline differs by at most 1.0 px.",
+        "readability": "Opaque oblique shows external probe seating at both saved stops. Sagittal 35% shows the field relative to the existing pancreas and adjacent vessels. The separate pancreas form decision keeps its previous scope.",
+        "economy": "The envelope drops from 203,382 to 145,358 triangles and from 3,670,196 to 2,625,764 bytes. Both hard limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The fitted atlas is evidence for exterior contact and field orientation in these saved 3D views. The assessment scope ends before section tracing, clinical measurement, tissue deformation or general body morphology.",
+      "comparison": {
+        "label": "Pancreatic body and portal venous landmark \u00b7 frame 12",
+        "candidate": "asset-reviews/anterior-torso-wave-5a/pancreas-frame-12.webp",
+        "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
+        "views": [
+          {
+            "label": "Oblique pancreatic head \u00b7 frame 48",
+            "candidate": "asset-reviews/anterior-torso-wave-5a/pancreas-frame-48.webp",
+            "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Protected contact and matched view measurements",
+          "href": "asset-reviews/anterior-torso-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "aorta",
+      "part": "torso",
+      "meshSha256": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
+      "baseline": "a87b6fcd232295e3107a446576e44127004abbb2b2a8961289dbf35f7616ce94",
+      "revision": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate external probe contact and distinguish the long and transverse field directions relative to the aorta at frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 686 protected beam and anterior-axis first hits agree with the retained torso to numerical rounding. Maximum center errors are 0.418 mm and 0.418 mm, below the 1 mm contact limit. All 99 saved pose and raster files match.",
+        "form": "The contact patch and torso profile remain visible at both saved views. Shading changes appear on the arm and upper chest, and the outline differs by at most 1.4 px. The 1.4 px sagittal outline change exceeds the 1 px aspiration away from probe contact.",
+        "readability": "Opaque oblique shows external probe seating at both saved stops. Oblique 35% shows the aorta and the transverse approach. The frame 48 plane is nearly edge-on sagittally.",
+        "economy": "The envelope drops from 203,382 to 145,492 triangles and from 3,670,196 to 2,628,176 bytes. Both hard limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The fitted atlas is evidence for exterior contact and field orientation in these saved 3D views. The assessment scope ends before section tracing, clinical measurement, tissue deformation or general body morphology.",
+      "comparison": {
+        "label": "Aortic long axis \u00b7 frame 12",
+        "candidate": "asset-reviews/anterior-torso-wave-5a/aorta-frame-12.webp",
+        "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
+        "views": [
+          {
+            "label": "Aortic transverse view \u00b7 frame 48",
+            "candidate": "asset-reviews/anterior-torso-wave-5a/aorta-frame-48.webp",
+            "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Protected contact and matched view measurements",
+          "href": "asset-reviews/anterior-torso-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "portal-vein-frame-12.webp": "9be7c66e991a410e159473133d70fadd65c80e7eb6cf5220c684d5fdc64f3c34",
+    "portal-vein-frame-48.webp": "d64901d96eb60158e2ae4b271593f2fc5bd6d619394fabbc08a8e6685c576af4",
+    "pancreas-frame-12.webp": "3f635ee3eef92954db46a94546456596a83c7f61bc5e381cdc65adaa547f41e2",
+    "pancreas-frame-48.webp": "dfc633b42ad6021b8fcfd19f98c320c7b2714205dda73b7497d834c1acdd68bc",
+    "aorta-frame-12.webp": "55a055f2635a572c1febb894d54594e80f727f2445596825f742ec4cd534c79b",
+    "aorta-frame-48.webp": "64485935a49057793632368f99e0fcf7a43a0832b7eaca099f6fc2f7f4d2f617"
+  },
+  "measurementsSha256": "a68ba0fe55c56366a30f688da9cba63aa00bcfa84e746ff1b756e734ad0063cc"
+}

@@ -1,0 +1,2965 @@
+{
+  "metadata": {
+    "baseCommit": "1867d1324a024c5fbf59c8631f0f99cec819d1eb",
+    "manifest": "6ad2b207f7b959c826a01f291f84b49cbea679a8b2274713dbd44c50ee562540",
+    "portDelta": {
+      "pancreas/aorta": {
+        "pin": {
+          "asset": "anatomy:s1233:aorta",
+          "revision": "ultrasound-r01",
+          "export": "aorta-abdomen",
+          "registration": "native"
+        },
+        "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+        "bytes": 104252,
+        "path": "geometry/071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a.mesh"
+      },
+      "liver/inferior_vena_cava": {
+        "pin": {
+          "asset": "anatomy:s1233:ivc",
+          "revision": "r01",
+          "export": "abdominal",
+          "registration": "native"
+        },
+        "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+        "bytes": 108032,
+        "path": "geometry/0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0.mesh"
+      },
+      "pancreas/inferior_vena_cava": {
+        "pin": {
+          "asset": "anatomy:s1233:ivc",
+          "revision": "r01",
+          "export": "abdominal",
+          "registration": "native"
+        },
+        "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+        "bytes": 108032,
+        "path": "geometry/0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0.mesh"
+      },
+      "liver/portal_vein_and_splenic_vein": {
+        "pin": {
+          "asset": "anatomy:s1233:portal-splenic-vein",
+          "revision": "r02",
+          "export": "portal-splenic-vein",
+          "registration": "native"
+        },
+        "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+        "bytes": 108008,
+        "path": "geometry/592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5.mesh"
+      },
+      "pancreas/portal_vein_and_splenic_vein": {
+        "pin": {
+          "asset": "anatomy:s1233:portal-splenic-vein",
+          "revision": "r02",
+          "export": "portal-splenic-vein",
+          "registration": "native"
+        },
+        "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+        "bytes": 108008,
+        "path": "geometry/592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5.mesh"
+      }
+    },
+    "retained": {
+      "c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4": "pancreas",
+      "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131": "liver",
+      "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77": "liver"
+    },
+    "documents": {
+      "experiments/ultrasound-sweep/abdomen-tracks.json": {
+        "sha256": "1285dddec1f4680f8fb75e0cda40840e3a86438724df82d9fdea0d2bb5ce7c73",
+        "bytes": 12276
+      },
+      "experiments/ultrasound-sweep/gallery-discovery/catalog.json": {
+        "sha256": "347be26cf53626a3c816aa59007c2a7a2d32d8b1e6f35f554fad342c46fd9de9",
+        "bytes": 222552
+      },
+      "experiments/ultrasound-sweep/gallery-discovery/receipt.json": {
+        "sha256": "7a98aa50441db188f5799ac292a6f588c285590dec184dad522b3ea8bf4cf0a2",
+        "bytes": 6621
+      },
+      "experiments/ultrasound-sweep/gallery-worked/receipt.json": {
+        "sha256": "cc1bd798534982fbe5ed018d3145873eb5a21f226213a975e639f1703748b8b0",
+        "bytes": 10899
+      }
+    }
+  },
+  "frozenGeometryScope": {
+    "baseCommit": "540868cd96fed4cfa5bb2ee20dca8b1e2a216704",
+    "releaseManifestSha256": "17bb6dee3e3e90fc01ec5583bdff9baa63341ff174737a42a5bf67833eadfa24",
+    "subject": "s1233 native voxel-index frame, with 1.5 mm spacing and the pinned RAS affine",
+    "rawLabels": {
+      "aorta": "c2751ba8bb12ed2091db7e0446f3f333acf47db5d35e8f75c96fab4c6564ab2e",
+      "inferior_vena_cava": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
+      "portal_vein_and_splenic_vein": "b1437b7058628669a6bc9e3b2e142dd019f1a2eeee88307e141f8f7d37e17e60"
+    },
+    "limits": {
+      "rawBidirectionalP95MaxMm": [
+        1.5,
+        3.0
+      ],
+      "boundsChangeMaxMm": 1.5,
+      "maxVolumeErrorPercent": 3,
+      "silhouettePxAt3PxPerMm": 1,
+      "samplingMm": 0.5,
+      "topology": "Closed outward connected shell; euler per port. No self-intersections, degeneracies, inverted shared edges or invalid incidence.",
+      "context": "The exact task must succeed in two matched native views. Neighboring trunks stay separately identifiable, with no new aorta-IVC or portal-IVC surface intersections. Orient laterality using RAS axes.",
+      "planes": "Measure saved full planes and adjacent offsets, and inspect scan field and unchanged source-derived overlay. Any excessive section error remains explicit and precludes contour tracing. Adjacency and same-case orientation remain the exact use.",
+      "exclusions": "No hepatic vein junction, separate portal branch taxonomy, flow, patency, wall or lumen measurement, or clinical caliper. Preserve the already distinct worked acquisitions."
+    },
+    "packets": {
+      "existing-aorta-ivc": {
+        "slots": {
+          "pancreas/aorta": {
+            "sha256": "c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4",
+            "bounds": [
+              140,
+              271
+            ],
+            "bytes": 329792,
+            "counts": [
+              9162,
+              18320
+            ],
+            "replaySha256": "c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4",
+            "replayedExact": true,
+            "frames": [
+              12,
+              48
+            ],
+            "worked": {
+              "bytes": 329792,
+              "paths": [
+                "sweeps/pancreas/scenes/aorta.mesh"
+              ],
+              "standalone": "geometry/c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4.mesh"
+            },
+            "archiveOwners": [
+              "pancreas"
+            ],
+            "port": {
+              "ref": "ultrasound-r01:aorta-abdomen",
+              "path": "models/aorta/exports/ultrasound-r01/aorta-abdomen.mesh",
+              "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+              "bytes": 104252,
+              "triangles": 5790,
+              "partIds": [
+                "aorta-exterior"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "task": "Orient the left-sided abdominal aortic trunk and separate it from the caval trunk behind the pancreas.",
+            "euler": 2
+          },
+          "liver/inferior_vena_cava": {
+            "sha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+            "bounds": [
+              140,
+              271
+            ],
+            "bytes": 314600,
+            "counts": [
+              8740,
+              17476
+            ],
+            "replaySha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+            "replayedExact": true,
+            "frames": [
+              12,
+              48
+            ],
+            "worked": {
+              "bytes": 314600,
+              "paths": [
+                "sweeps/liver/scenes/inferior_vena_cava.mesh"
+              ],
+              "standalone": "geometry/87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131.mesh"
+            },
+            "archiveOwners": [
+              "liver"
+            ],
+            "port": {
+              "ref": "r01:abdominal",
+              "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
+              "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+              "bytes": 108032,
+              "triangles": 6000,
+              "partIds": [
+                "inferior-vena-cava"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "task": "Locate the caval trunk deep to the liver and distinguish it from the portal-splenic course.",
+            "euler": 2
+          },
+          "pancreas/inferior_vena_cava": {
+            "sha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+            "bounds": [
+              140,
+              271
+            ],
+            "bytes": 314600,
+            "counts": [
+              8740,
+              17476
+            ],
+            "replaySha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+            "replayedExact": true,
+            "frames": [
+              12,
+              48
+            ],
+            "worked": {
+              "bytes": 314600,
+              "paths": [
+                "sweeps/liver/scenes/inferior_vena_cava.mesh"
+              ],
+              "standalone": "geometry/87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131.mesh"
+            },
+            "archiveOwners": [
+              "liver"
+            ],
+            "port": {
+              "ref": "r01:abdominal",
+              "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
+              "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+              "bytes": 108032,
+              "triangles": 6000,
+              "partIds": [
+                "inferior-vena-cava"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "task": "Locate the right-sided caval trunk behind the pancreas and distinguish it from the adjacent aorta.",
+            "euler": 2
+          }
+        }
+      },
+      "portal-splenic": {
+        "slots": {
+          "liver/portal_vein_and_splenic_vein": {
+            "sha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+            "bounds": null,
+            "bytes": 203720,
+            "counts": [
+              5660,
+              11316
+            ],
+            "replaySha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+            "replayedExact": true,
+            "frames": [
+              12,
+              48
+            ],
+            "worked": {
+              "bytes": 203720,
+              "paths": [
+                "sweeps/liver/scenes/portal_vein_and_splenic_vein.mesh"
+              ],
+              "standalone": "geometry/5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77.mesh"
+            },
+            "archiveOwners": [
+              "liver"
+            ],
+            "port": {
+              "ref": "r02:portal-splenic-vein",
+              "path": "models/portal_vein_s1233/exports/r02/portal_vein_and_splenic_vein.mesh",
+              "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+              "bytes": 108008,
+              "triangles": 6000,
+              "partIds": [
+                "portal-splenic-vein"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "task": "Locate the combined vein course and visible source join beside the liver and distinguish it from the cava.",
+            "euler": 0
+          },
+          "pancreas/portal_vein_and_splenic_vein": {
+            "sha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+            "bounds": null,
+            "bytes": 203720,
+            "counts": [
+              5660,
+              11316
+            ],
+            "replaySha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+            "replayedExact": true,
+            "frames": [
+              12,
+              48
+            ],
+            "worked": {
+              "bytes": 203720,
+              "paths": [
+                "sweeps/liver/scenes/portal_vein_and_splenic_vein.mesh"
+              ],
+              "standalone": "geometry/5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77.mesh"
+            },
+            "archiveOwners": [
+              "liver"
+            ],
+            "port": {
+              "ref": "r02:portal-splenic-vein",
+              "path": "models/portal_vein_s1233/exports/r02/portal_vein_and_splenic_vein.mesh",
+              "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+              "bytes": 108008,
+              "triangles": 6000,
+              "partIds": [
+                "portal-splenic-vein"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              }
+            },
+            "task": "Follow the visible combined vein course behind the pancreatic body and distinguish it from the aorta and cava.",
+            "euler": 0
+          }
+        },
+        "joinRoisRasMm": {
+          "posteriorSaddle": {
+            "rasXAtMost": -92
+          },
+          "junction1": {
+            "center": [
+              1,
+              204,
+              342
+            ],
+            "radius": 8
+          },
+          "junction2": {
+            "center": [
+              36,
+              199,
+              359
+            ],
+            "radius": 8
+          }
+        }
+      },
+      "screening-ivc": {
+        "slots": {
+          "aortic-screening/inferior_vena_cava": {
+            "sha256": "5ca56e8adb292c3f3548fa09a46d5fc214ece60fc12c60b2f113504294773286",
+            "bounds": [
+              117,
+              237
+            ],
+            "bytes": 217184,
+            "counts": [
+              6034,
+              12064
+            ],
+            "replaySha256": "5ca56e8adb292c3f3548fa09a46d5fc214ece60fc12c60b2f113504294773286",
+            "replayedExact": true,
+            "frames": [
+              12,
+              30,
+              48
+            ],
+            "worked": {
+              "bytes": 217184,
+              "paths": [
+                "sweeps/aortic-screening/scenes/inferior_vena_cava.mesh"
+              ],
+              "standalone": "geometry/5ca56e8adb292c3f3548fa09a46d5fc214ece60fc12c60b2f113504294773286.mesh"
+            },
+            "archiveOwners": [
+              "aortic-screening"
+            ],
+            "port": {
+              "ref": "screening-r01:screening"
+            },
+            "task": "Distinguish the caval exterior from the aorta across proximal, middle and near-bifurcation stops.",
+            "euler": 2
+          }
+        },
+        "variant": {
+          "case": "s1233",
+          "parent": "anatomy:s1233:ivc@r01:ivc",
+          "cutVoxelZ": 236.5,
+          "nominalTriangleMaximum": 6000,
+          "capToleranceMm": 0.05
+        }
+      }
+    }
+  },
+  "existingAortaIvc": {
+    "packet": "existing-aorta-ivc",
+    "freezeSha256": "8d30e5c53f38f227f6c8f888f9ce8b6360ebd89e5b280710e30fbd80ecc83a20",
+    "results": {
+      "pancreas/aorta": {
+        "baseline": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.43922594721907815,
+              "maxMm": 1.6409644293550876,
+              "maxLocationRasMm": [
+                -29.611328125,
+                158.638671875,
+                261.700000763
+              ],
+              "samples": 212980
+            },
+            "meshToSource": {
+              "p95Mm": 0.3699504698478884,
+              "maxMm": 1.0146528377693875,
+              "maxLocationRasMm": [
+                -25.711328125,
+                113.296102142,
+                445.900000763
+              ],
+              "samples": 207346
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 168,
+                "outputSegments": 172,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.46625820862513084,
+                    "maxMm": 0.6446870786748683,
+                    "maxLocationRasMm": [
+                      -7.861328125,
+                      155.415745631,
+                      366.172927007
+                    ],
+                    "samples": 278
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.38301101123398323,
+                    "maxMm": 0.6076479240010687,
+                    "maxLocationRasMm": [
+                      -8.494069322,
+                      155.120657753,
+                      366.557692005
+                    ],
+                    "samples": 275
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 178,
+                "outputSegments": 175,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.4693670966572795,
+                    "maxMm": 0.5920892403794286,
+                    "maxLocationRasMm": [
+                      -25.861328125,
+                      136.888671875,
+                      377.099133416
+                    ],
+                    "samples": 287
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4202734559217537,
+                    "maxMm": 0.5245862041078229,
+                    "maxLocationRasMm": [
+                      -26.344383554,
+                      136.702314491,
+                      377.386358147
+                    ],
+                    "samples": 270
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 188,
+                "outputSegments": 171,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5416582316905695,
+                    "maxMm": 0.8214502710262717,
+                    "maxLocationRasMm": [
+                      -13.074870557,
+                      130.138671875,
+                      369.736458331
+                    ],
+                    "samples": 302
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.45248173437030653,
+                    "maxMm": 0.6972801304963601,
+                    "maxLocationRasMm": [
+                      -26.743379474,
+                      138.80758502,
+                      375.529167397
+                    ],
+                    "samples": 282
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 0,
+                "outputSegments": 0,
+                "metrics": {}
+              },
+              "0": {
+                "sourceSegments": 0,
+                "outputSegments": 0,
+                "metrics": {}
+              },
+              "1.5": {
+                "sourceSegments": 0,
+                "outputSegments": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "protectedJoins": {},
+          "boundsMovementMm": 1.3129005432128906,
+          "volumeDeltaPercent": -1.5097969414222923,
+          "meanPositionRasMm": [
+            -14.271292046307737,
+            147.75064066179297,
+            362.10013189109696
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 77360.76123634801,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 18320,
+          "sha256": "c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4"
+        },
+        "candidate": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.416473894008798,
+              "maxMm": 1.086577870147431,
+              "maxLocationRasMm": [
+                -0.361328125,
+                153.388671875,
+                347.200000763
+              ],
+              "samples": 212980
+            },
+            "meshToSource": {
+              "p95Mm": 0.3627292418307624,
+              "maxMm": 1.066295215394944,
+              "maxLocationRasMm": [
+                -14.303340149,
+                112.697589874,
+                446.797409821
+              ],
+              "samples": 263872
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 168,
+                "outputSegments": 105,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.42503861583586444,
+                    "maxMm": 0.6093764367101375,
+                    "maxLocationRasMm": [
+                      -8.611328125,
+                      155.839143107,
+                      366.499529531
+                    ],
+                    "samples": 278
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.34467260151147083,
+                    "maxMm": 0.5420320564244245,
+                    "maxLocationRasMm": [
+                      -8.603336344,
+                      155.206751376,
+                      366.601187237
+                    ],
+                    "samples": 235
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 178,
+                "outputSegments": 109,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5250482953939728,
+                    "maxMm": 0.7125466735039201,
+                    "maxLocationRasMm": [
+                      -25.861328125,
+                      136.888671875,
+                      377.099133416
+                    ],
+                    "samples": 287
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.44912159763940346,
+                    "maxMm": 0.6403549650658282,
+                    "maxLocationRasMm": [
+                      -26.44083475,
+                      136.64957615,
+                      377.446308263
+                    ],
+                    "samples": 238
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 188,
+                "outputSegments": 106,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5041310919511,
+                    "maxMm": 0.6807904404169683,
+                    "maxLocationRasMm": [
+                      -27.361328125,
+                      138.388671875,
+                      375.926826761
+                    ],
+                    "samples": 302
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.40474385650416606,
+                    "maxMm": 0.5913502020850021,
+                    "maxLocationRasMm": [
+                      -26.782892838,
+                      138.564845457,
+                      375.590755972
+                    ],
+                    "samples": 235
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 0,
+                "outputSegments": 0,
+                "metrics": {}
+              },
+              "0": {
+                "sourceSegments": 0,
+                "outputSegments": 0,
+                "metrics": {}
+              },
+              "1.5": {
+                "sourceSegments": 0,
+                "outputSegments": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "protectedJoins": {},
+          "boundsMovementMm": 0.30612945556640625,
+          "volumeDeltaPercent": 0.19911406977866086,
+          "meanPositionRasMm": [
+            -14.794440163140631,
+            149.27266803329306,
+            356.59810715459076
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 78703.05369393447,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 5790,
+          "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a"
+        },
+        "separatedVessels": {
+          "inferior_vena_cava": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 1.8619847431046563,
+            "candidateSampledClearanceMm": 1.267937848867962
+          },
+          "portal_vein_and_splenic_vein": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 20.945697213587366,
+            "candidateSampledClearanceMm": 21.05163147569979
+          }
+        }
+      },
+      "liver/inferior_vena_cava": {
+        "baseline": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.5454584223994909,
+              "maxMm": 1.7345951524585184,
+              "maxLocationRasMm": [
+                -14.611328125,
+                163.888671875,
+                250.450000763
+              ],
+              "samples": 199619
+            },
+            "meshToSource": {
+              "p95Mm": 0.46707121317540573,
+              "maxMm": 1.2826995850605272,
+              "maxLocationRasMm": [
+                38.643606567,
+                165.988671875,
+                352.232700348
+              ],
+              "samples": 200290
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 121,
+                "outputSegments": 109,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.7914167459762806,
+                    "maxMm": 1.2154995937303006,
+                    "maxLocationRasMm": [
+                      30.821113386,
+                      154.888671875,
+                      380.517559252
+                    ],
+                    "samples": 201
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6086642381314942,
+                    "maxMm": 0.7721637148530593,
+                    "maxLocationRasMm": [
+                      28.888671875,
+                      154.593545855,
+                      381.515052935
+                    ],
+                    "samples": 178
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 116,
+                "outputSegments": 119,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5025067445972297,
+                    "maxMm": 0.7380206033212721,
+                    "maxLocationRasMm": [
+                      29.638671875,
+                      159.388671875,
+                      379.33879675
+                    ],
+                    "samples": 191
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4940725021610239,
+                    "maxMm": 0.6504496572594634,
+                    "maxLocationRasMm": [
+                      30.217482539,
+                      159.735212893,
+                      379.034340684
+                    ],
+                    "samples": 188
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 125,
+                "outputSegments": 126,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5984801255670178,
+                    "maxMm": 0.8384066875707,
+                    "maxLocationRasMm": [
+                      31.138671875,
+                      162.388671875,
+                      376.817449972
+                    ],
+                    "samples": 205
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5010794767815864,
+                    "maxMm": 0.8029819614122297,
+                    "maxLocationRasMm": [
+                      30.221939006,
+                      162.236021477,
+                      377.290930423
+                    ],
+                    "samples": 199
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 442,
+                "outputSegments": 428,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.7218131591682884,
+                    "maxMm": 1.4285847674114394,
+                    "maxLocationRasMm": [
+                      26.139098373,
+                      165.388671875,
+                      443.699574265
+                    ],
+                    "samples": 791
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5511255043212608,
+                    "maxMm": 1.2707983059715247,
+                    "maxLocationRasMm": [
+                      26.241199533,
+                      165.883234247,
+                      442.194563135
+                    ],
+                    "samples": 737
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 421,
+                "outputSegments": 408,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6829279750550816,
+                    "maxMm": 1.1362547222921098,
+                    "maxLocationRasMm": [
+                      26.066354278,
+                      168.388671875,
+                      331.627683166
+                    ],
+                    "samples": 744
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6067981428364801,
+                    "maxMm": 1.0301161963624441,
+                    "maxLocationRasMm": [
+                      26.21734742,
+                      168.846342526,
+                      332.823447376
+                    ],
+                    "samples": 705
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 395,
+                "outputSegments": 359,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 1.3284702115546054,
+                    "maxMm": 3.3789152954677775,
+                    "maxLocationRasMm": [
+                      26.638671875,
+                      157.937769872,
+                      417.24085456
+                    ],
+                    "samples": 703
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6540985391266241,
+                    "maxMm": 1.1141391764521646,
+                    "maxLocationRasMm": [
+                      25.432845846,
+                      155.808558618,
+                      388.619887506
+                    ],
+                    "samples": 604
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {},
+          "boundsMovementMm": 0.7684249877929688,
+          "volumeDeltaPercent": -2.0630502755280777,
+          "meanPositionRasMm": [
+            12.839672112192115,
+            164.78454186725398,
+            356.9567192775979
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 60251.8367479376,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 17476,
+          "sha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131"
+        },
+        "candidate": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.4228562306274269,
+              "maxMm": 0.9582767500894029,
+              "maxLocationRasMm": [
+                9.388671875,
+                161.638671875,
+                332.200000763
+              ],
+              "samples": 199619
+            },
+            "meshToSource": {
+              "p95Mm": 0.33582688220689394,
+              "maxMm": 0.8276595469101816,
+              "maxLocationRasMm": [
+                -2.503479004,
+                164.371910095,
+                446.722171783
+              ],
+              "samples": 245632
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 121,
+                "outputSegments": 75,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.7782440946548356,
+                    "maxMm": 0.9922755793274591,
+                    "maxLocationRasMm": [
+                      28.499845527,
+                      155.249845527,
+                      381.700000763
+                    ],
+                    "samples": 201
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4562219478879964,
+                    "maxMm": 0.8860570167769992,
+                    "maxLocationRasMm": [
+                      29.201360981,
+                      154.597241598,
+                      381.354618175
+                    ],
+                    "samples": 164
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 116,
+                "outputSegments": 76,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.49829924069377385,
+                    "maxMm": 0.7393320575671231,
+                    "maxLocationRasMm": [
+                      29.638671875,
+                      159.388671875,
+                      379.33879675
+                    ],
+                    "samples": 191
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4672097500890919,
+                    "maxMm": 0.6713449494513327,
+                    "maxLocationRasMm": [
+                      30.236076473,
+                      159.69174956,
+                      379.025762302
+                    ],
+                    "samples": 162
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 125,
+                "outputSegments": 87,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5223954083442478,
+                    "maxMm": 0.5984822707542918,
+                    "maxLocationRasMm": [
+                      27.388671875,
+                      163.138671875,
+                      378.724013517
+                    ],
+                    "samples": 205
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4564552104544264,
+                    "maxMm": 0.5369415153784421,
+                    "maxLocationRasMm": [
+                      19.593209892,
+                      149.10183338,
+                      383.030747154
+                    ],
+                    "samples": 177
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 442,
+                "outputSegments": 260,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5531622389301554,
+                    "maxMm": 1.997162554977474,
+                    "maxLocationRasMm": [
+                      25.193849839,
+                      162.333493911,
+                      438.589644835
+                    ],
+                    "samples": 791
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4208449770594166,
+                    "maxMm": 0.7783211110999141,
+                    "maxLocationRasMm": [
+                      21.646611412,
+                      155.06406298,
+                      366.966725059
+                    ],
+                    "samples": 647
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 421,
+                "outputSegments": 243,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6385991684098103,
+                    "maxMm": 1.070367086829686,
+                    "maxLocationRasMm": [
+                      25.714852133,
+                      166.888671875,
+                      334.27618102
+                    ],
+                    "samples": 744
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5453849239211949,
+                    "maxMm": 0.8909870753240484,
+                    "maxLocationRasMm": [
+                      25.664410243,
+                      166.788983378,
+                      333.211660696
+                    ],
+                    "samples": 615
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 395,
+                "outputSegments": 226,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 1.0123333437424755,
+                    "maxMm": 2.9244151679678128,
+                    "maxLocationRasMm": [
+                      26.638671875,
+                      157.937769872,
+                      417.24085456
+                    ],
+                    "samples": 703
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6354074875844611,
+                    "maxMm": 1.185025584333294,
+                    "maxLocationRasMm": [
+                      25.45156248,
+                      155.860522682,
+                      388.827702556
+                    ],
+                    "samples": 540
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {},
+          "boundsMovementMm": 0.05907440185546875,
+          "volumeDeltaPercent": 0.44866043122242516,
+          "meanPositionRasMm": [
+            13.53153071190658,
+            165.19901613518843,
+            361.588958371726
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 61797.06746920176,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 6000,
+          "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0"
+        },
+        "separatedVessels": {
+          "portal_vein_and_splenic_vein": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 8.159281201173233,
+            "candidateSampledClearanceMm": 7.61962636353228
+          }
+        }
+      },
+      "pancreas/inferior_vena_cava": {
+        "baseline": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.5454584223994909,
+              "maxMm": 1.7345951524585184,
+              "maxLocationRasMm": [
+                -14.611328125,
+                163.888671875,
+                250.450000763
+              ],
+              "samples": 199619
+            },
+            "meshToSource": {
+              "p95Mm": 0.46707121317540573,
+              "maxMm": 1.2826995850605272,
+              "maxLocationRasMm": [
+                38.643606567,
+                165.988671875,
+                352.232700348
+              ],
+              "samples": 200290
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 138,
+                "outputSegments": 140,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5517244101421646,
+                    "maxMm": 0.7650025124328733,
+                    "maxLocationRasMm": [
+                      24.388671875,
+                      175.138671875,
+                      345.777843133
+                    ],
+                    "samples": 223
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5211971570628718,
+                    "maxMm": 0.7581643878696248,
+                    "maxLocationRasMm": [
+                      24.053319058,
+                      174.388671875,
+                      346.08116686
+                    ],
+                    "samples": 212
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 135,
+                "outputSegments": 132,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.48899846185578105,
+                    "maxMm": 0.7088457005386206,
+                    "maxLocationRasMm": [
+                      5.638671875,
+                      162.388671875,
+                      356.134184436
+                    ],
+                    "samples": 218
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4651097584193375,
+                    "maxMm": 0.6111031511768162,
+                    "maxLocationRasMm": [
+                      6.180248139,
+                      162.76131408,
+                      355.78475046
+                    ],
+                    "samples": 208
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 130,
+                "outputSegments": 131,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.49806527477442525,
+                    "maxMm": 0.8623369991098137,
+                    "maxLocationRasMm": [
+                      29.635863737,
+                      165.388671875,
+                      341.197192625
+                    ],
+                    "samples": 214
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.41108788356217396,
+                    "maxMm": 0.7526017712029394,
+                    "maxLocationRasMm": [
+                      28.927981814,
+                      165.774546983,
+                      341.507755651
+                    ],
+                    "samples": 212
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 535,
+                "outputSegments": 509,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.639645731724668,
+                    "maxMm": 1.1134244896639445,
+                    "maxLocationRasMm": [
+                      -12.129109932,
+                      168.388671875,
+                      250.96778257
+                    ],
+                    "samples": 956
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5504255252429143,
+                    "maxMm": 1.0600044611066894,
+                    "maxLocationRasMm": [
+                      -12.351630266,
+                      164.628974016,
+                      251.467984641
+                    ],
+                    "samples": 905
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 502,
+                "outputSegments": 499,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5932760275361896,
+                    "maxMm": 1.1230105962900314,
+                    "maxLocationRasMm": [
+                      -11.101752916,
+                      164.398247084,
+                      250.450000763
+                    ],
+                    "samples": 921
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5478474539479293,
+                    "maxMm": 0.9561584633525109,
+                    "maxLocationRasMm": [
+                      -10.484432578,
+                      167.964899586,
+                      251.368255295
+                    ],
+                    "samples": 887
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 505,
+                "outputSegments": 489,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5707190719544164,
+                    "maxMm": 2.0857604602273905,
+                    "maxLocationRasMm": [
+                      -9.198910305,
+                      167.801089695,
+                      250.450000763
+                    ],
+                    "samples": 914
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5060945921108899,
+                    "maxMm": 0.8386243682840901,
+                    "maxLocationRasMm": [
+                      -8.680453615,
+                      166.559728779,
+                      252.644621052
+                    ],
+                    "samples": 883
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {},
+          "boundsMovementMm": 0.7684249877929688,
+          "volumeDeltaPercent": -2.0630502755280777,
+          "meanPositionRasMm": [
+            12.839672112192115,
+            164.78454186725398,
+            356.9567192775979
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 60251.8367479376,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 17476,
+          "sha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131"
+        },
+        "candidate": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.4228562306274269,
+              "maxMm": 0.9582767500894029,
+              "maxLocationRasMm": [
+                9.388671875,
+                161.638671875,
+                332.200000763
+              ],
+              "samples": 199619
+            },
+            "meshToSource": {
+              "p95Mm": 0.33582688220689394,
+              "maxMm": 0.8276595469101816,
+              "maxLocationRasMm": [
+                -2.503479004,
+                164.371910095,
+                446.722171783
+              ],
+              "samples": 245632
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 138,
+                "outputSegments": 84,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.3213514417012298,
+                    "maxMm": 0.41517288217936177,
+                    "maxLocationRasMm": [
+                      14.636526173,
+                      170.638671875,
+                      351.700000763
+                    ],
+                    "samples": 223
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.3089731688396113,
+                    "maxMm": 0.3924866333754711,
+                    "maxLocationRasMm": [
+                      14.577517475,
+                      171.062707261,
+                      351.66027108
+                    ],
+                    "samples": 178
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 135,
+                "outputSegments": 89,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.2664781487708498,
+                    "maxMm": 0.3871380958669797,
+                    "maxLocationRasMm": [
+                      27.408229698,
+                      164.638671875,
+                      344.219558586
+                    ],
+                    "samples": 218
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.2241847494109493,
+                    "maxMm": 0.32846071601040167,
+                    "maxLocationRasMm": [
+                      11.512894926,
+                      171.097770414,
+                      351.562516556
+                    ],
+                    "samples": 186
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 130,
+                "outputSegments": 85,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.27728299751720287,
+                    "maxMm": 0.49165407215559304,
+                    "maxLocationRasMm": [
+                      29.635863737,
+                      165.388671875,
+                      341.197192625
+                    ],
+                    "samples": 214
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.2354814883111887,
+                    "maxMm": 0.3954804896804748,
+                    "maxLocationRasMm": [
+                      29.205292234,
+                      165.500364261,
+                      341.406692746
+                    ],
+                    "samples": 186
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 535,
+                "outputSegments": 298,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.48584226261735997,
+                    "maxMm": 0.7910544952851443,
+                    "maxLocationRasMm": [
+                      23.155642987,
+                      166.138671875,
+                      372.700000763
+                    ],
+                    "samples": 956
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.43592856890941084,
+                    "maxMm": 0.7121791216674561,
+                    "maxLocationRasMm": [
+                      23.29119845,
+                      166.901976068,
+                      372.908318443
+                    ],
+                    "samples": 791
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 502,
+                "outputSegments": 295,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.47552763617868765,
+                    "maxMm": 0.6803191433013761,
+                    "maxLocationRasMm": [
+                      -3.987372693,
+                      172.262627307,
+                      272.200000763
+                    ],
+                    "samples": 921
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4371970712199895,
+                    "maxMm": 0.6626397315284633,
+                    "maxLocationRasMm": [
+                      27.417072062,
+                      157.761217265,
+                      384.744356864
+                    ],
+                    "samples": 782
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 505,
+                "outputSegments": 282,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.465516594010339,
+                    "maxMm": 0.7249907745565698,
+                    "maxLocationRasMm": [
+                      24.098302521,
+                      154.888671875,
+                      368.950000763
+                    ],
+                    "samples": 914
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.4202014495865397,
+                    "maxMm": 0.7035925391852451,
+                    "maxLocationRasMm": [
+                      23.84495597,
+                      154.751193316,
+                      368.127572074
+                    ],
+                    "samples": 765
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {},
+          "boundsMovementMm": 0.05907440185546875,
+          "volumeDeltaPercent": 0.44866043122242516,
+          "meanPositionRasMm": [
+            13.53153071190658,
+            165.19901613518843,
+            361.588958371726
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 61797.06746920176,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 6000,
+          "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0"
+        },
+        "separatedVessels": {
+          "aorta": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 1.8619847431046563,
+            "candidateSampledClearanceMm": 1.267937848867962
+          },
+          "portal_vein_and_splenic_vein": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 8.159281201173233,
+            "candidateSampledClearanceMm": 7.61962636353228
+          }
+        }
+      }
+    },
+    "failures": []
+  },
+  "portalSplenic": {
+    "packet": "portal-splenic",
+    "freezeSha256": "8d30e5c53f38f227f6c8f888f9ce8b6360ebd89e5b280710e30fbd80ecc83a20",
+    "results": {
+      "liver/portal_vein_and_splenic_vein": {
+        "baseline": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.7090040027396489,
+              "maxMm": 1.7227744745122313,
+              "maxLocationRasMm": [
+                71.638671875,
+                183.388671875,
+                365.200000763
+              ],
+              "samples": 132598
+            },
+            "meshToSource": {
+              "p95Mm": 0.5899314879394524,
+              "maxMm": 1.3499999999999943,
+              "maxLocationRasMm": [
+                70.288671875,
+                172.008900452,
+                361.300000763
+              ],
+              "samples": 131539
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 244,
+                "outputSegments": 201,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 5.29353187324272,
+                    "maxMm": 8.580678183714108,
+                    "maxLocationRasMm": [
+                      27.524728279,
+                      212.024728279,
+                      380.950000763
+                    ],
+                    "samples": 412
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.890166067587323,
+                    "maxMm": 1.391338257373507,
+                    "maxLocationRasMm": [
+                      37.029236359,
+                      221.747600567,
+                      375.861817436
+                    ],
+                    "samples": 322
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 193,
+                "outputSegments": 191,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 1.0767685635359663,
+                    "maxMm": 1.7567748857008498,
+                    "maxLocationRasMm": [
+                      66.888671875,
+                      172.388671875,
+                      359.950000763
+                    ],
+                    "samples": 330
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7409897474056668,
+                    "maxMm": 1.2255652401512296,
+                    "maxLocationRasMm": [
+                      55.728251226,
+                      185.239447308,
+                      365.390347121
+                    ],
+                    "samples": 303
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 196,
+                "outputSegments": 180,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.8442708103587953,
+                    "maxMm": 1.720474062345443,
+                    "maxLocationRasMm": [
+                      52.350058714,
+                      186.388671875,
+                      365.411387602
+                    ],
+                    "samples": 320
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7041708913543846,
+                    "maxMm": 0.9360535236718897,
+                    "maxLocationRasMm": [
+                      53.871291474,
+                      185.902655591,
+                      364.641969265
+                    ],
+                    "samples": 298
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 220,
+                "outputSegments": 206,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 1.1166986639417695,
+                    "maxMm": 1.4213666370786635,
+                    "maxLocationRasMm": [
+                      35.128005522,
+                      202.888671875,
+                      386.710667116
+                    ],
+                    "samples": 390
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7714989680269954,
+                    "maxMm": 1.3075845382944484,
+                    "maxLocationRasMm": [
+                      35.235918025,
+                      203.403774773,
+                      385.215103661
+                    ],
+                    "samples": 344
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 188,
+                "outputSegments": 193,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.9156577646855509,
+                    "maxMm": 1.6499856850178671,
+                    "maxLocationRasMm": [
+                      42.431712772,
+                      224.595630978,
+                      378.700000763
+                    ],
+                    "samples": 334
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6919801747016487,
+                    "maxMm": 1.4192328727557324,
+                    "maxLocationRasMm": [
+                      42.023450209,
+                      223.045992249,
+                      379.368918998
+                    ],
+                    "samples": 311
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 183,
+                "outputSegments": 161,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 1.3571415710768935,
+                    "maxMm": 2.1548348714671097,
+                    "maxLocationRasMm": [
+                      43.138671875,
+                      221.487192022,
+                      378.700000763
+                    ],
+                    "samples": 323
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7347874698117061,
+                    "maxMm": 1.38681255330267,
+                    "maxLocationRasMm": [
+                      41.170824022,
+                      213.976588677,
+                      382.439973611
+                    ],
+                    "samples": 269
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {
+            "posteriorSaddle": {
+              "sourceToMesh": {
+                "p95Mm": 0.7326249184157038,
+                "maxMm": 1.5222066058876509,
+                "maxLocationRasMm": [
+                  -97.861328125,
+                  142.888671875,
+                  386.200000763
+                ],
+                "samples": 15285
+              },
+              "meshToSource": {
+                "p95Mm": 0.5701938035354175,
+                "maxMm": 1.123416137999996,
+                "maxLocationRasMm": [
+                  -104.237911987,
+                  140.412037659,
+                  385.600000763
+                ],
+                "samples": 15465
+              }
+            },
+            "junction1": {
+              "sourceToMesh": {
+                "p95Mm": 0.6082486460885651,
+                "maxMm": 0.8384889571885451,
+                "maxLocationRasMm": [
+                  4.888671875,
+                  199.138671875,
+                  341.200000763
+                ],
+                "samples": 2285
+              },
+              "meshToSource": {
+                "p95Mm": 0.5346563812347331,
+                "maxMm": 0.7339216173247323,
+                "maxLocationRasMm": [
+                  -2.574529648,
+                  199.513671875,
+                  336.448877335
+                ],
+                "samples": 2294
+              }
+            },
+            "junction2": {
+              "sourceToMesh": {
+                "p95Mm": 0.4568681287589083,
+                "maxMm": 0.7768975113484616,
+                "maxLocationRasMm": [
+                  30.388671875,
+                  193.138671875,
+                  359.200000763
+                ],
+                "samples": 1478
+              },
+              "meshToSource": {
+                "p95Mm": 0.40005606725807036,
+                "maxMm": 0.5916595459999883,
+                "maxLocationRasMm": [
+                  31.054974365,
+                  192.547012329,
+                  358.900000763
+                ],
+                "samples": 1464
+              }
+            }
+          },
+          "boundsMovementMm": 1.504486083984375,
+          "volumeDeltaPercent": -8.756843984575191,
+          "meanPositionRasMm": [
+            -9.843243933903455,
+            184.49491297853288,
+            364.50369735151634
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 18256.81457364009,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 11316,
+          "sha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77"
+        },
+        "candidate": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.46486415520591146,
+              "maxMm": 0.9907506812402052,
+              "maxLocationRasMm": [
+                18.388671875,
+                191.638671875,
+                344.200000763
+              ],
+              "samples": 132598
+            },
+            "meshToSource": {
+              "p95Mm": 0.40444564806057315,
+              "maxMm": 0.8560775292848983,
+              "maxLocationRasMm": [
+                18.601591492,
+                192.791384888,
+                344.082863617
+              ],
+              "samples": 136241
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 244,
+                "outputSegments": 149,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 4.259158482248804,
+                    "maxMm": 7.547797272818287,
+                    "maxLocationRasMm": [
+                      27.524728279,
+                      212.024728279,
+                      380.950000763
+                    ],
+                    "samples": 412
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5085407175423104,
+                    "maxMm": 0.9927547818000303,
+                    "maxLocationRasMm": [
+                      28.937363799,
+                      203.522736939,
+                      380.412767752
+                    ],
+                    "samples": 309
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 193,
+                "outputSegments": 131,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6546845954470073,
+                    "maxMm": 0.9556669763002608,
+                    "maxLocationRasMm": [
+                      66.724002777,
+                      176.224002777,
+                      359.950000763
+                    ],
+                    "samples": 330
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.545775728650527,
+                    "maxMm": 0.8922723033201297,
+                    "maxLocationRasMm": [
+                      59.886442037,
+                      178.349835369,
+                      363.409635932
+                    ],
+                    "samples": 264
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 196,
+                "outputSegments": 137,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.7005007906099895,
+                    "maxMm": 1.1114330015827374,
+                    "maxLocationRasMm": [
+                      33.240890615,
+                      198.240890615,
+                      374.950000763
+                    ],
+                    "samples": 320
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6085928295366484,
+                    "maxMm": 0.8300611437879629,
+                    "maxLocationRasMm": [
+                      33.946461666,
+                      199.022784925,
+                      374.570953833
+                    ],
+                    "samples": 272
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 220,
+                "outputSegments": 164,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6847026340799006,
+                    "maxMm": 0.9413119635857716,
+                    "maxLocationRasMm": [
+                      34.663338307,
+                      201.388671875,
+                      384.175334331
+                    ],
+                    "samples": 390
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5187316822345223,
+                    "maxMm": 0.895198766156952,
+                    "maxLocationRasMm": [
+                      34.462412063,
+                      200.560832102,
+                      385.319363905
+                    ],
+                    "samples": 324
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 188,
+                "outputSegments": 147,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.650396189057188,
+                    "maxMm": 1.1192456520683072,
+                    "maxLocationRasMm": [
+                      35.638671875,
+                      199.461748798,
+                      381.700000763
+                    ],
+                    "samples": 334
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6011050344029465,
+                    "maxMm": 0.9458378472267621,
+                    "maxLocationRasMm": [
+                      35.899031843,
+                      200.35698056,
+                      382.436093043
+                    ],
+                    "samples": 293
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 183,
+                "outputSegments": 136,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.7397056839633988,
+                    "maxMm": 1.1091500607156544,
+                    "maxLocationRasMm": [
+                      43.138671875,
+                      221.487192022,
+                      378.700000763
+                    ],
+                    "samples": 323
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5719109386420209,
+                    "maxMm": 0.8694767708847106,
+                    "maxLocationRasMm": [
+                      42.868924254,
+                      220.43037132,
+                      379.553743505
+                    ],
+                    "samples": 268
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {
+            "posteriorSaddle": {
+              "sourceToMesh": {
+                "p95Mm": 0.1802476967862046,
+                "maxMm": 0.6663049521049837,
+                "maxLocationRasMm": [
+                  -93.361328125,
+                  162.388671875,
+                  377.200000763
+                ],
+                "samples": 15285
+              },
+              "meshToSource": {
+                "p95Mm": 0.14597105802703483,
+                "maxMm": 0.5712478203821872,
+                "maxLocationRasMm": [
+                  -93.975975037,
+                  162.663813273,
+                  377.393220266
+                ],
+                "samples": 16849
+              }
+            },
+            "junction1": {
+              "sourceToMesh": {
+                "p95Mm": 0.45326733456110974,
+                "maxMm": 0.7017814603542639,
+                "maxLocationRasMm": [
+                  4.888671875,
+                  199.138671875,
+                  341.200000763
+                ],
+                "samples": 2285
+              },
+              "meshToSource": {
+                "p95Mm": 0.4143104549999999,
+                "maxMm": 0.6122762756899395,
+                "maxLocationRasMm": [
+                  4.714126587,
+                  199.830016,
+                  341.403963906
+                ],
+                "samples": 2381
+              }
+            },
+            "junction2": {
+              "sourceToMesh": {
+                "p95Mm": 0.2786821983489181,
+                "maxMm": 0.4347782176574692,
+                "maxLocationRasMm": [
+                  37.888671875,
+                  193.138671875,
+                  357.700000763
+                ],
+                "samples": 1478
+              },
+              "meshToSource": {
+                "p95Mm": 0.24010553849424496,
+                "maxMm": 0.37373802240562554,
+                "maxLocationRasMm": [
+                  37.547073364,
+                  193.513408661,
+                  357.853809357
+                ],
+                "samples": 2321
+              }
+            }
+          },
+          "boundsMovementMm": 0.697174072265625,
+          "volumeDeltaPercent": 0.8697954263893193,
+          "meanPositionRasMm": [
+            -7.611589248657227,
+            185.65759963989257,
+            363.97370703125
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 0,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 20183.00584505512,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 6000,
+          "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5"
+        },
+        "separatedVessels": {
+          "inferior_vena_cava": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 7.61962636353228,
+            "candidateSampledClearanceMm": 7.505953274476781
+          }
+        }
+      },
+      "pancreas/portal_vein_and_splenic_vein": {
+        "baseline": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.7090040027396489,
+              "maxMm": 1.7227744745122313,
+              "maxLocationRasMm": [
+                71.638671875,
+                183.388671875,
+                365.200000763
+              ],
+              "samples": 132598
+            },
+            "meshToSource": {
+              "p95Mm": 0.5899314879394524,
+              "maxMm": 1.3499999999999943,
+              "maxLocationRasMm": [
+                70.288671875,
+                172.008900452,
+                361.300000763
+              ],
+              "samples": 131539
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 82,
+                "outputSegments": 75,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.8428118595155983,
+                    "maxMm": 1.1864729209425586,
+                    "maxLocationRasMm": [
+                      22.870209268,
+                      184.888671875,
+                      344.950000763
+                    ],
+                    "samples": 139
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6503636616660812,
+                    "maxMm": 0.9046896800349944,
+                    "maxLocationRasMm": [
+                      21.884331215,
+                      185.384331215,
+                      345.389518481
+                    ],
+                    "samples": 132
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 94,
+                "outputSegments": 87,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 1.0879087237617102,
+                    "maxMm": 1.2530989849549197,
+                    "maxLocationRasMm": [
+                      9.706634909,
+                      198.388671875,
+                      347.950000763
+                    ],
+                    "samples": 156
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7906796851744442,
+                    "maxMm": 1.050118789104594,
+                    "maxLocationRasMm": [
+                      10.888671875,
+                      197.694076523,
+                      347.439830454
+                    ],
+                    "samples": 138
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 103,
+                "outputSegments": 98,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.9384407355723579,
+                    "maxMm": 1.4695328635719767,
+                    "maxLocationRasMm": [
+                      22.107252292,
+                      189.388671875,
+                      341.16858118
+                    ],
+                    "samples": 166
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5861603414997907,
+                    "maxMm": 0.9648876866447393,
+                    "maxLocationRasMm": [
+                      20.808812878,
+                      189.388671875,
+                      341.85675407
+                    ],
+                    "samples": 156
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 201,
+                "outputSegments": 193,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.7540664579707546,
+                    "maxMm": 1.0214130822188856,
+                    "maxLocationRasMm": [
+                      33.257872887,
+                      217.888671875,
+                      389.950000763
+                    ],
+                    "samples": 354
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6977291720362612,
+                    "maxMm": 0.9263492344888177,
+                    "maxLocationRasMm": [
+                      32.955845798,
+                      217.544877249,
+                      389.029982465
+                    ],
+                    "samples": 327
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 196,
+                "outputSegments": 192,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.8144150848591971,
+                    "maxMm": 1.1003324604307525,
+                    "maxLocationRasMm": [
+                      19.789739714,
+                      196.138671875,
+                      345.700000763
+                    ],
+                    "samples": 360
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.6806959050708515,
+                    "maxMm": 0.9962176743231842,
+                    "maxLocationRasMm": [
+                      19.784651008,
+                      195.080119015,
+                      346.038191055
+                    ],
+                    "samples": 327
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 210,
+                "outputSegments": 208,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.8268807386591558,
+                    "maxMm": 1.1351365871893941,
+                    "maxLocationRasMm": [
+                      30.404835185,
+                      201.388671875,
+                      374.950000763
+                    ],
+                    "samples": 380
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7082405472741184,
+                    "maxMm": 1.00518729493752,
+                    "maxLocationRasMm": [
+                      30.67537527,
+                      201.028069035,
+                      375.998716897
+                    ],
+                    "samples": 356
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {
+            "posteriorSaddle": {
+              "sourceToMesh": {
+                "p95Mm": 0.7326249184157038,
+                "maxMm": 1.5222066058876509,
+                "maxLocationRasMm": [
+                  -97.861328125,
+                  142.888671875,
+                  386.200000763
+                ],
+                "samples": 15285
+              },
+              "meshToSource": {
+                "p95Mm": 0.5701938035354175,
+                "maxMm": 1.123416137999996,
+                "maxLocationRasMm": [
+                  -104.237911987,
+                  140.412037659,
+                  385.600000763
+                ],
+                "samples": 15465
+              }
+            },
+            "junction1": {
+              "sourceToMesh": {
+                "p95Mm": 0.6082486460885651,
+                "maxMm": 0.8384889571885451,
+                "maxLocationRasMm": [
+                  4.888671875,
+                  199.138671875,
+                  341.200000763
+                ],
+                "samples": 2285
+              },
+              "meshToSource": {
+                "p95Mm": 0.5346563812347331,
+                "maxMm": 0.7339216173247323,
+                "maxLocationRasMm": [
+                  -2.574529648,
+                  199.513671875,
+                  336.448877335
+                ],
+                "samples": 2294
+              }
+            },
+            "junction2": {
+              "sourceToMesh": {
+                "p95Mm": 0.4568681287589083,
+                "maxMm": 0.7768975113484616,
+                "maxLocationRasMm": [
+                  30.388671875,
+                  193.138671875,
+                  359.200000763
+                ],
+                "samples": 1478
+              },
+              "meshToSource": {
+                "p95Mm": 0.40005606725807036,
+                "maxMm": 0.5916595459999883,
+                "maxLocationRasMm": [
+                  31.054974365,
+                  192.547012329,
+                  358.900000763
+                ],
+                "samples": 1464
+              }
+            }
+          },
+          "boundsMovementMm": 1.504486083984375,
+          "volumeDeltaPercent": -8.756843984575191,
+          "meanPositionRasMm": [
+            -9.843243933903455,
+            184.49491297853288,
+            364.50369735151634
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 18256.81457364009,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 11316,
+          "sha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77"
+        },
+        "candidate": {
+          "global": {
+            "sourceToMesh": {
+              "p95Mm": 0.46486415520591146,
+              "maxMm": 0.9907506812402052,
+              "maxLocationRasMm": [
+                18.388671875,
+                191.638671875,
+                344.200000763
+              ],
+              "samples": 132598
+            },
+            "meshToSource": {
+              "p95Mm": 0.40444564806057315,
+              "maxMm": 0.8560775292848983,
+              "maxLocationRasMm": [
+                18.601591492,
+                192.791384888,
+                344.082863617
+              ],
+              "samples": 136241
+            }
+          },
+          "planeDiagnostics": {
+            "12": {
+              "-1.5": {
+                "sourceSegments": 82,
+                "outputSegments": 58,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.8144657961399294,
+                    "maxMm": 0.9523836867994847,
+                    "maxLocationRasMm": [
+                      21.794246889,
+                      188.294246889,
+                      344.950000763
+                    ],
+                    "samples": 139
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.7489383049962305,
+                    "maxMm": 0.8524131433562366,
+                    "maxLocationRasMm": [
+                      9.104668365,
+                      190.153654856,
+                      351.364121414
+                    ],
+                    "samples": 122
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 94,
+                "outputSegments": 65,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.925287248758951,
+                    "maxMm": 1.3039852872000128,
+                    "maxLocationRasMm": [
+                      10.654459322,
+                      195.388671875,
+                      347.950000763
+                    ],
+                    "samples": 156
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.8319170985292494,
+                    "maxMm": 0.9545317036178315,
+                    "maxLocationRasMm": [
+                      9.527846129,
+                      195.794089192,
+                      348.479219039
+                    ],
+                    "samples": 129
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 103,
+                "outputSegments": 65,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6309248784594066,
+                    "maxMm": 0.9622813038137698,
+                    "maxLocationRasMm": [
+                      7.529841557,
+                      195.029841557,
+                      347.950000763
+                    ],
+                    "samples": 166
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.553474975284043,
+                    "maxMm": 0.8120146573745655,
+                    "maxLocationRasMm": [
+                      6.664237064,
+                      195.038634257,
+                      348.407298816
+                    ],
+                    "samples": 134
+                  }
+                }
+              }
+            },
+            "48": {
+              "-1.5": {
+                "sourceSegments": 201,
+                "outputSegments": 140,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6831384551374856,
+                    "maxMm": 1.0183269203534464,
+                    "maxLocationRasMm": [
+                      17.70146822,
+                      193.07587553,
+                      344.950000763
+                    ],
+                    "samples": 354
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5601040651450276,
+                    "maxMm": 0.8156271363770858,
+                    "maxLocationRasMm": [
+                      17.42095458,
+                      193.520744331,
+                      343.838779125
+                    ],
+                    "samples": 307
+                  }
+                }
+              },
+              "0": {
+                "sourceSegments": 196,
+                "outputSegments": 147,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.5926886907120952,
+                    "maxMm": 0.8888340182232027,
+                    "maxLocationRasMm": [
+                      18.91128494,
+                      191.638671875,
+                      344.200000763
+                    ],
+                    "samples": 360
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5548177993378913,
+                    "maxMm": 0.8281573365089252,
+                    "maxLocationRasMm": [
+                      18.93193027,
+                      192.560775591,
+                      343.960989676
+                    ],
+                    "samples": 314
+                  }
+                }
+              },
+              "1.5": {
+                "sourceSegments": 210,
+                "outputSegments": 146,
+                "metrics": {
+                  "sourceToMesh": {
+                    "p95Mm": 0.6543094095328562,
+                    "maxMm": 1.2783209840082497,
+                    "maxLocationRasMm": [
+                      20.056138441,
+                      187.306138441,
+                      344.200000763
+                    ],
+                    "samples": 380
+                  },
+                  "meshToSource": {
+                    "p95Mm": 0.5237368448454298,
+                    "maxMm": 1.0430011024691421,
+                    "maxLocationRasMm": [
+                      19.835233648,
+                      186.096480972,
+                      343.849016128
+                    ],
+                    "samples": 330
+                  }
+                }
+              }
+            }
+          },
+          "protectedJoins": {
+            "posteriorSaddle": {
+              "sourceToMesh": {
+                "p95Mm": 0.1802476967862046,
+                "maxMm": 0.6663049521049837,
+                "maxLocationRasMm": [
+                  -93.361328125,
+                  162.388671875,
+                  377.200000763
+                ],
+                "samples": 15285
+              },
+              "meshToSource": {
+                "p95Mm": 0.14597105802703483,
+                "maxMm": 0.5712478203821872,
+                "maxLocationRasMm": [
+                  -93.975975037,
+                  162.663813273,
+                  377.393220266
+                ],
+                "samples": 16849
+              }
+            },
+            "junction1": {
+              "sourceToMesh": {
+                "p95Mm": 0.45326733456110974,
+                "maxMm": 0.7017814603542639,
+                "maxLocationRasMm": [
+                  4.888671875,
+                  199.138671875,
+                  341.200000763
+                ],
+                "samples": 2285
+              },
+              "meshToSource": {
+                "p95Mm": 0.4143104549999999,
+                "maxMm": 0.6122762756899395,
+                "maxLocationRasMm": [
+                  4.714126587,
+                  199.830016,
+                  341.403963906
+                ],
+                "samples": 2381
+              }
+            },
+            "junction2": {
+              "sourceToMesh": {
+                "p95Mm": 0.2786821983489181,
+                "maxMm": 0.4347782176574692,
+                "maxLocationRasMm": [
+                  37.888671875,
+                  193.138671875,
+                  357.700000763
+                ],
+                "samples": 1478
+              },
+              "meshToSource": {
+                "p95Mm": 0.24010553849424496,
+                "maxMm": 0.37373802240562554,
+                "maxLocationRasMm": [
+                  37.547073364,
+                  193.513408661,
+                  357.853809357
+                ],
+                "samples": 2321
+              }
+            }
+          },
+          "boundsMovementMm": 0.697174072265625,
+          "volumeDeltaPercent": 0.8697954263893193,
+          "meanPositionRasMm": [
+            -7.611589248657227,
+            185.65759963989257,
+            363.97370703125
+          ],
+          "topology": {
+            "components": 1,
+            "euler": 0,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 20183.00584505512,
+            "intersectingNonincidentPairs": 0
+          },
+          "triangles": 6000,
+          "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5"
+        },
+        "separatedVessels": {
+          "aorta": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 21.05163147569979,
+            "candidateSampledClearanceMm": 20.8450239877992
+          },
+          "inferior_vena_cava": {
+            "baselineIntersections": 0,
+            "candidateIntersections": 0,
+            "baselineSampledClearanceMm": 7.61962636353228,
+            "candidateSampledClearanceMm": 7.505953274476781
+          }
+        }
+      }
+    },
+    "failures": []
+  },
+  "liverGrazing": {
+    "baseline": {
+      "sectionMaxMm": 8.580678183714108,
+      "nearestSurfaceMm": 0.7540422113635992,
+      "RAS": [
+        27.524728279,
+        212.024728279,
+        380.950000763
+      ],
+      "direction": "sourceToMesh"
+    },
+    "candidate": {
+      "sectionMaxMm": 7.547797272818287,
+      "nearestSurfaceMm": 0.42514894351300797,
+      "RAS": [
+        27.524728279,
+        212.024728279,
+        380.950000763
+      ],
+      "direction": "sourceToMesh"
+    }
+  },
+  "integratedBrowser": {
+    "chrome": "158.0.8127.88",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "pancreas": {
+        "baseline": {
+          "meshes": {
+            "aorta": {
+              "sha256": "c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4",
+              "bytes": 329792
+            },
+            "inferior_vena_cava": {
+              "sha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+              "bytes": 314600
+            },
+            "portal_vein_and_splenic_vein": {
+              "sha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+              "bytes": 203720
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "ef076091d9e5d6d9ad34221b768ad5d9ca66b432c3ab76f0f7aac9f3c141538e",
+              "section": "3881743e5689c306142c5a64c32baf2ec3db14c9b3b8c411cd70f3118615a9cb"
+            },
+            "48": {
+              "scan": "ff56553d4b30a5b6ff9278ac3dafd2d37185d794b4d3d13f5bcfac117f892530",
+              "section": "8852ca9a7616dab9677486b5a38c42ef8901f18226044bf2491cea36e347ae1c"
+            }
+          }
+        },
+        "candidate": {
+          "meshes": {
+            "aorta": {
+              "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+              "bytes": 104252
+            },
+            "inferior_vena_cava": {
+              "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+              "bytes": 108032
+            },
+            "portal_vein_and_splenic_vein": {
+              "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+              "bytes": 108008
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "ef076091d9e5d6d9ad34221b768ad5d9ca66b432c3ab76f0f7aac9f3c141538e",
+              "section": "3881743e5689c306142c5a64c32baf2ec3db14c9b3b8c411cd70f3118615a9cb"
+            },
+            "48": {
+              "scan": "ff56553d4b30a5b6ff9278ac3dafd2d37185d794b4d3d13f5bcfac117f892530",
+              "section": "8852ca9a7616dab9677486b5a38c42ef8901f18226044bf2491cea36e347ae1c"
+            }
+          }
+        }
+      },
+      "liver": {
+        "baseline": {
+          "meshes": {
+            "inferior_vena_cava": {
+              "sha256": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+              "bytes": 314600
+            },
+            "portal_vein_and_splenic_vein": {
+              "sha256": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+              "bytes": 203720
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+              "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+            },
+            "48": {
+              "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+              "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+            }
+          }
+        },
+        "candidate": {
+          "meshes": {
+            "inferior_vena_cava": {
+              "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+              "bytes": 108032
+            },
+            "portal_vein_and_splenic_vein": {
+              "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+              "bytes": 108008
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+              "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+            },
+            "48": {
+              "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+              "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "mammary_lobes",
+      "meshSha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+      "baseline": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+      "revision": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled lobe mass relative to the upper sector at frame 12 and within the fat mantle above the deeper layers at frame 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The source HRA lobe assembly keeps its native placement in the published survey supine fit. Both saved display cuts match the stock fits within numerical roundoff.",
+        "form": "The individual glandular clusters and intervening gaps remain visible. Full projected masks preserve the reverse-oblique openings and the affected surviving face normal angles stay below 25 degrees.",
+        "readability": "Frame 12 oblique with 65% skin shows the lobe mass relative to the upper sector. Frame 48 axial with hidden skin shows its relation to the surrounding fat mantle and deeper layers.",
+        "economy": "The bilateral display falls from 5,466,164 bytes to 2,693,108 bytes. It uses 149,790 faces, leaving 210 below the hard cap. The high bilateral triangle cost remains."
+      },
+      "note": "Static orientation in the named saved 3D views. Diagnostic or lesion interpretation, duct tracing, measurements and clinical pressure mechanics require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique, 65% skin, ordinary contact",
+        "candidate": "asset-reviews/breast-lobes-wave-5a/breast-12-oblique-65.webp",
+        "candidateLabel": "Retained stock left and accepted lobe display right",
+        "views": [
+          {
+            "label": "Frame 48 axial, 0% skin, ordinary contact",
+            "candidate": "asset-reviews/breast-lobes-wave-5a/breast-48-axial-0.webp",
+            "candidateLabel": "Retained stock left and accepted lobe display right"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, projected masks, and four saved cut comparisons",
+          "href": "asset-reviews/breast-lobes-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "mammary_lobes",
+      "meshSha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+      "baseline": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+      "revision": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled lobules deep to the papilla at frame 48, and follow their orientation in the across-nipple view at frame 12.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Both native HRA sides retain their authored placement. The sampled cuts at frames 12 and 48 agree with stock within numerical roundoff.",
+        "form": "Separate clusters remain legible around the teal ducts. The 24 full masks and indexed topology match the held control, including its inherited source seams.",
+        "readability": "Frame 48 axial exposes the lobules behind the papilla along the modeled field. Frame 12 oblique keeps the relationship legible despite partial probe occlusion.",
+        "economy": "The bilateral display falls from 5,466,164 bytes to 2,694,152 bytes. It uses 149,848 faces, leaving 152 below the hard cap. The high bilateral triangle cost remains."
+      },
+      "note": "Static orientation in the named saved 3D views. Diagnostic or lesion interpretation, duct tracing, measurements and clinical pressure mechanics require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique, 65% skin, ordinary contact",
+        "candidate": "asset-reviews/breast-lobes-wave-5a/breast-subareolar-12-oblique-65.webp",
+        "candidateLabel": "Retained stock left and accepted lobe display right",
+        "views": [
+          {
+            "label": "Frame 48 axial, 0% skin, ordinary contact",
+            "candidate": "asset-reviews/breast-lobes-wave-5a/breast-subareolar-48-axial-0.webp",
+            "candidateLabel": "Retained stock left and accepted lobe display right"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, projected masks, and four saved cut comparisons",
+          "href": "asset-reviews/breast-lobes-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "breast-12-oblique-65.webp": "f66f2120a1d31d83eab5c3fabe7f1aae3e27fa35a03bbe1384234d6dbf2c9263",
+    "breast-48-axial-0.webp": "180277d494310a044612a99da716989767a0d794ac862910c31eb9ea314a6875",
+    "breast-subareolar-12-oblique-65.webp": "226f19a7d76de87b45688399be587ea334b8c1e3178f3deb909fb7c59a7d0e4d",
+    "breast-subareolar-48-axial-0.webp": "f929023f1da52ae027470d1ec0ede330406787c4869809c326ceb084b99e2277"
+  },
+  "measurementsSha256": "25d420c7212e4884e7fa82bee6d143e13ddf6776d61d4f7e326adccbc647bdad"
+}

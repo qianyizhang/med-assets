@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "scope": "Authored bilateral level III teaching placement on the s1127 CT frame",
+  "voxelGrid": {
+    "case": "s1127",
+    "shape": [
+      275,
+      275,
+      409
+    ],
+    "rasMmFromVoxel": [
+      [
+        1.5,
+        0.0,
+        0.0,
+        -191.59765625
+      ],
+      [
+        0.0,
+        1.5,
+        0.0,
+        -35.09765625
+      ],
+      [
+        0.0,
+        0.0,
+        1.5,
+        -311.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "millimetresPerUnit": 1.5,
+  "contrastCt": {
+    "path": "ct.nii.gz",
+    "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
+    "bytes": 35459438
+  },
+  "donor": {
+    "assetId": "anatomy:hra:lymph-node",
+    "record": "models/lymph_node/asset.record.json",
+    "path": "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb",
+    "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
+    "bytes": 7413900,
+    "license": "CC-BY-4.0",
+    "capsule": "Yao_capsule_of_lymph_node",
+    "paracortex": "Yao_paracortex",
+    "medulla": "Yao_medulla_of_lymph_node",
+    "hilarGuide": "The source-named efferent vessel identifies the +Y side of the capsule. Only the side and the adjacent indentation guide placement.",
+    "sourceVersion": "HRA v1.2"
+  },
+  "repositoryInputs": [
+    {
+      "path": "models/axilla_ultrasound/rebuild_atlas.py",
+      "sha256": "183a4037197a2e567f80c4e4e8b56eeca034364bd82a27fce1d274d4902d0dc4",
+      "bytes": 8431
+    },
+    {
+      "path": "models/axilla_ultrasound/atlas_reference.json",
+      "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
+      "bytes": 3601
+    },
+    {
+      "path": "experiments/ultrasound-sweep/display_body.py",
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    {
+      "path": "experiments/ultrasound-sweep/build_study.py",
+      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+      "bytes": 8947
+    },
+    {
+      "path": "experiments/ultrasound-sweep/build_abdomen.py",
+      "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+      "bytes": 22560
+    },
+    {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    }
+  ],
+  "sourceOrientation": {
+    "longAxisSource": [
+      0.92588319,
+      -0.11916122,
+      0.35852605
+    ],
+    "hilarDirectionSource": [
+      0,
+      1,
+      0
+    ]
+  },
+  "sides": {
+    "right": {
+      "anchorVoxel": [
+        160,
+        129.5,
+        402
+      ],
+      "spanMm": [
+        13.5,
+        6.0,
+        5.5
+      ],
+      "hilarDirectionRas": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "left": {
+      "anchorVoxel": [
+        108.5,
+        133.5,
+        402
+      ],
+      "spanMm": [
+        14.0,
+        6.2,
+        5.4
+      ],
+      "hilarDirectionRas": [
+        0,
+        -1,
+        0
+      ]
+    }
+  },
+  "acousticEnvelope": {
+    "pitchMm": 0.12,
+    "smoothingGridSigma": 0.7
+  },
+  "modeledHilum": {
+    "axisScale": [
+      0.76,
+      0.62,
+      0.62
+    ],
+    "offsetMm": [
+      -0.1,
+      0,
+      0.2
+    ]
+  },
+  "triangleTargets": {
+    "cortex": 1600,
+    "fatty-hilum": 750
+  },
+  "chapters": {
+    "thyroid-node": {
+      "frame": 12,
+      "targetVoxel": [
+        160,
+        129.5,
+        402
+      ],
+      "contact": [
+        160.0,
+        152.2786280810833,
+        402.0
+      ],
+      "width": [
+        -1,
+        0,
+        0
+      ],
+      "beam": [
+        0,
+        -1,
+        0
+      ],
+      "fieldWidthMm": 44,
+      "fieldDepthMm": 55,
+      "expectedSectionParts": [
+        "right-cortex",
+        "right-fatty-hilum"
+      ],
+      "caliper": {
+        "part": "right-cortex",
+        "axis": "depth",
+        "lateralMm": 0
+      }
+    },
+    "thyroid-node-left": {
+      "frame": 12,
+      "targetVoxel": [
+        108.5,
+        133.5,
+        402
+      ],
+      "contact": [
+        108.5,
+        156.51356943976134,
+        402.0
+      ],
+      "width": [
+        0,
+        0,
+        -1
+      ],
+      "beam": [
+        0,
+        -1,
+        0
+      ],
+      "fieldWidthMm": 44,
+      "fieldDepthMm": 55,
+      "expectedSectionParts": [
+        "left-cortex",
+        "left-fatty-hilum"
+      ]
+    },
+    "thyroid-node-central": {
+      "frame": 12,
+      "targetVoxel": [
+        131.5,
+        136,
+        383
+      ],
+      "contact": [
+        131.5,
+        166.88710218667984,
+        383
+      ],
+      "width": [
+        -1,
+        0,
+        0
+      ],
+      "beam": [
+        0,
+        -1,
+        0
+      ],
+      "fieldWidthMm": 44,
+      "fieldDepthMm": 62,
+      "expectedSectionParts": []
+    }
+  },
+  "levelRegistration": {
+    "reference": "Gr\u00e9goire et al., Radiother Oncol 2014, Table 3, doi:10.1016/j.radonc.2013.10.010",
+    "source": "Pinned native s1127 contrast CT, axial review of the cricoid ring, intervening thyroid cartilage and hyoid body. These are regional teaching landmarks with native 1.5 mm slice uncertainty.",
+    "caudalCricoidTransitionZ": [
+      394,
+      396
+    ],
+    "superiorHyoidTransitionZ": [
+      407,
+      408
+    ],
+    "protectedShellZVoxel": [
+      397,
+      407
+    ],
+    "scope": "Authored mid-jugular node placement. These coordinates neither trace patient nodes nor delimit a clinical nodal volume."
+  }
+}

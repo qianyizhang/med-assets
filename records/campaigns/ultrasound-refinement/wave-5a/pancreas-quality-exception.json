@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": {
+    "surface": "sweep",
+    "unit": "pancreas",
+    "chapter": "",
+    "role": "primary-3d",
+    "part": "pancreas"
+  },
+  "exportRef": "anatomy:s1233:pancreas@r02:pancreas",
+  "meshSha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+  "reviewPackage": "adult-standalone-final-wave-5a",
+  "reviewId": "ultrasound:sweep:pancreas:pancreas",
+  "task": "Locate the head, uncinate region, body and tail of the exact s1233 r02 exterior by rotating at the saved standalone sweep stops.",
+  "scores": {"fidelity": 3, "form": 2, "readability": 3, "economy": 4},
+  "ratingStatus": "below-target",
+  "reason": "Approved for static exterior orientation under the donor-limited quality exception.",
+  "excluded": ["Exact contour tracing", "Calipers", "Internal anatomy", "Section coverage", "Clinical use"],
+  "rawSavedChapterErrorMm": 10.184,
+  "rawFailureCount": 7,
+  "reopenOnlyOn": ["Higher-resolution approved donor input", "Alternate approved donor"],
+  "decision": {
+    "authorization": "Explicit user authorization relayed by the Wave 5 lead for this exact standalone use.",
+    "review": "Astra High independent Wave 5A adult standalone round 1, 2026-12-01",
+    "reviewSha256": "689fa22025be3a892c76d6a9ceb4954a5887c6915fe90e69854a53ba7b816d52",
+    "indexSha256": "080240664da5c0e773a5b598ccc7b8a5d4610260b62df58cd5e9b747c59dc4a1",
+    "priorEvidence": "records/campaigns/ultrasound-refinement/wave-2a/pancreas/orientation-r02/README.md"
+  }
+}

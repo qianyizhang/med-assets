@@ -24,6 +24,7 @@ from .build import BuildResult, plan_build, run_build, sync_manifest
 from .errors import AssetKitError
 from .records import PortExpectation, check_port
 from .registry import ExportRef
+from .ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID
 
 app = typer.Typer(
     name="assetkit",
@@ -199,11 +200,14 @@ def show(
     target: Annotated[
         str,
         typer.Argument(
-            help="Asset ID, exact export key or path, consumer ID, or workbench review ID"
+            help=(
+                "Asset ID, exact export key or path, consumer ID, "
+                f"or a supported review ID ({LIVER_REVIEW_ID} or {ECHO_REVIEW_ID})"
+            )
         ),
     ],
 ) -> None:
-    """Inspect an asset, its exact export, a consumer, or a task-scoped review."""
+    """Inspect an asset, an exact export, a consumer, or a supported review."""
     _run(lambda: _state(ctx).load(review_target=target).show(target))
 
 

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "base": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+  "B3ReleaseManifest": "9a77efdd33fd7219c0dca06f0fcc658b68e9824a958f469448c3c28aa6f47c3a",
+  "scopePatch": "8116beeca97ce26c7892adcc449c404cf8269f8263bd4973df5c7d528ae832c8",
+  "candidateProgram": "99ee4d39064858578ce960902b9ce02c4dd09c93c11cbdf4b68677961c95a979",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "fetal_bladder",
+      "revision": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder",
+      "baseline": "529150548465fb7a5ad6f2cd2533f35fbd31c29ef4823293b5b2c6f29af282e6",
+      "meshSha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+      "task": "Locate the modeled fetal bladder between the paired umbilical arteries at frame 36.",
+      "frame": 36,
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · independent agent assessment",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The unaltered nonzero triangles and signed volume survive the preparatory index weld. In the final packed cut, the left and right arterial centers lie at −6.26 and +6.25 mm along the frame-36 width axis, on opposite sides of the bladder centered at −0.005 mm. The cut shifts by at most 0.0145 mm.",
+        "form": "The rounded, closed authored ellipsoid keeps its profile under oblique and reverse neutral light. Small flat facets become visible in the enlarged diagnostic. There is no newly modeled internal or fine anatomical detail.",
+        "readability": "The magnified overlay directly shows one rounded central bladder between two arterial profiles. Oblique shows the paired course with the fetal exterior hidden. The axial projection partly superimposes vessels and bladder.",
+        "economy": "4,744 to 2,000 triangles and 85,424 to 36,032 bytes for the single shell. The 24-view worst boundary shift is 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored acquisition frame. Clinical assessment and measurement are outside this review.",
+      "evidence": [
+        "fetal_bladder-views.png",
+        "fetal_bladder-neutral.png",
+        "geometry-ledger.json",
+        "relationships.json",
+        "scope-ledger.json",
+        "views-ledger.json"
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "falx",
+      "revision": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+      "baseline": "e179356c76931892712b1c2648d5ac01ca23649fea38a7f60319c98530ce7c24",
+      "meshSha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "task": "Locate the thin modeled midline falx in the oblique head view and head section at frame 12.",
+      "frame": 12,
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · independent agent assessment",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed frame-12 profile is centered within 0.001 mm of the cavum center along the width axis and falls between thalamic centers at ±8.94 mm. The saved cut differs by at most 0.0814 mm, preserving the authored midline.",
+        "form": "The single thin, rounded sheet preserves both faces and its narrow border in the neutral comparison. This authored landmark approximates dural form.",
+        "readability": "The oblique view shows the broad face in relation to the cavum and calvarium. The axial view shows it edge-on and the full head overlay separates the midline from the paired thalami. The contextual toggle helps isolate the face.",
+        "economy": "69,480 to 2,000 triangles and 1,250,672 to 36,032 bytes. The 24-view worst boundary shift is 0.50 px. The sheet keeps its single closed outline across all three section offsets."
+      },
+      "note": "Static orientation in the authored acquisition frame. Clinical assessment and measurement are outside this review.",
+      "evidence": [
+        "falx-views.png",
+        "falx-neutral.png",
+        "geometry-ledger.json",
+        "relationships.json",
+        "scope-ledger.json",
+        "views-ledger.json"
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "femur",
+      "revision": "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+      "baseline": "a6597a946979b96c1ff176e3a49ba2151c8f3799b8d0d24ec627aa4399f6aec5",
+      "meshSha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+      "task": "Distinguish the paired modeled femoral shafts in the sagittal scene and locate the long diaphysis in the full frame-48 section.",
+      "frame": 48,
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · independent agent assessment",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Two closed shafts preserve their ends within 0.0083 mm along the stock long axes. The saved cut crosses a single long diaphysis. The second shaft stays 36.85 mm clear of that plane.",
+        "form": "Both separate, slightly tapered shafts retain rounded ends in two neutral views. End contours support static shaft orientation within the authored representation.",
+        "readability": "The sagittal view separates the two shafts next to the segmented spine. Oblique superimposes one shaft on the spine. The current full frame-48 overlay shows the single long section; the saved task has no magnifier or caliper declaration.",
+        "economy": "10,984 to 5,000 triangles and 197,768 to 90,056 bytes for two shafts. Worst turning boundary difference is 0.56 px and saved cut difference is 0.0317 mm."
+      },
+      "note": "Static orientation in the authored acquisition frame. Clinical assessment and measurement are outside this review.",
+      "evidence": [
+        "femur-views.png",
+        "femur-neutral.png",
+        "geometry-ledger.json",
+        "relationships.json",
+        "scope-ledger.json",
+        "views-ledger.json"
+      ]
+    }
+  ],
+  "feet": {
+    "disposition": "hold stock; one final bounded bilateral protected-contour R2 is plausible, untested",
+    "geometryTrial": {
+      "sweep": "pregnancy-mid-spine-limbs",
+      "stock": {
+        "sha256": "fc435b6ab554ef74ca65a29286fc5f27c7826e038a817d88f69f4318e0d659e7",
+        "bytes": 566336,
+        "vertices": 15746,
+        "triangles": 31448
+      },
+      "trial": {
+        "sha256": "619161bb2ed1d500cafb26dc7650cecf50a67f6ff22f98181c9d5fb953d48b56",
+        "bytes": 144272,
+        "vertices": 4022,
+        "triangles": 8000
+      },
+      "failed": [
+        "turningSilhouetteAtMostOnePixel"
+      ],
+      "task": "Locate the modeled foot bones in the flexed limb at frame 48."
+    },
+    "evidence": "geometry-ledger.json",
+    "reconsiderWhen": "8,000 or fewer triangles, max <= 1.00 px across the original 24 views, preserved paired anatomy, all shells and Euler, saved and flanking cuts, zero adverse topology, independent actual saved task review and exact-byte identity."
+  },
+  "Q9": "Same browser cardinalities and declining bytes for both tails meet these two scope conditions. The native 12-export cap still fails. Final Q9 authorization and integration remain with the lead."
+}

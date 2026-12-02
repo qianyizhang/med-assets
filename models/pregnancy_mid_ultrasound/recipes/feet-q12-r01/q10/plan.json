@@ -1,0 +1,417 @@
+{
+  "stage": "mid",
+  "slot": "feet",
+  "sweep": "pregnancy-mid-spine-limbs",
+  "mmPerUnit": 1.5,
+  "stock": {
+    "sha256": "fc435b6ab554ef74ca65a29286fc5f27c7826e038a817d88f69f4318e0d659e7",
+    "bytes": 566336,
+    "vertices": 15746,
+    "triangles": 31448
+  },
+  "r1Trial": {
+    "sha256": "619161bb2ed1d500cafb26dc7650cecf50a67f6ff22f98181c9d5fb953d48b56",
+    "bytes": 144272,
+    "vertices": 4022,
+    "triangles": 8000
+  },
+  "r2Trial": {
+    "sha256": "ce4dfbabefafaba6aa25e873e63453e530238e959bac042c63822e600222918f",
+    "bytes": 144272,
+    "vertices": 4022,
+    "triangles": 8000
+  },
+  "r2IndependentIndexSha256": "321c35c54c492cd88dbc62640fd54853f195f05996703e7cb5b988afa2989ad4",
+  "targetTriangles": 13000,
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    }
+  },
+  "sampling": {
+    "boundsMm": [
+      [
+        -39.0,
+        8.0,
+        -35.0
+      ],
+      [
+        38.0,
+        51.0,
+        20.0
+      ]
+    ],
+    "pitchMm": 0.3
+  },
+  "protectedProjection": {
+    "historicalMarginMm": 0.65,
+    "isolatedGapMarginMm": 0.16,
+    "isolatedMaximumAreaSupersamplePixels": 8,
+    "maximumPx": 1,
+    "pixelsPerMm": 3,
+    "views": [
+      {
+        "azimuthDeg": 0,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          2.4748737341529163,
+          0.5
+        ],
+        "priorSamples": [
+          8,
+          0
+        ],
+        "isolatedStockHoleSamples": 20
+      },
+      {
+        "azimuthDeg": 0,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          1.4577379737113252,
+          0.7071067811865476
+        ],
+        "priorSamples": [
+          8,
+          0
+        ],
+        "isolatedStockHoleSamples": 10
+      },
+      {
+        "azimuthDeg": 30,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          0.7071067811865476,
+          0.5590169943749475
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 10
+      },
+      {
+        "azimuthDeg": 30,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          0.5590169943749475,
+          0.5
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 2
+      },
+      {
+        "azimuthDeg": 60,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          1.25,
+          0.5
+        ],
+        "priorSamples": [
+          4,
+          0
+        ],
+        "isolatedStockHoleSamples": 5
+      },
+      {
+        "azimuthDeg": 60,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          1.0307764064044151,
+          0.5
+        ],
+        "priorSamples": [
+          2,
+          0
+        ],
+        "isolatedStockHoleSamples": 2
+      },
+      {
+        "azimuthDeg": 90,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          1.346291201783626,
+          0.5
+        ],
+        "priorSamples": [
+          6,
+          0
+        ],
+        "isolatedStockHoleSamples": 5
+      },
+      {
+        "azimuthDeg": 90,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          0.5590169943749475,
+          0.7905694150420949
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 14
+      },
+      {
+        "azimuthDeg": 120,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          0.3535533905932738,
+          0.7071067811865476
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 3
+      },
+      {
+        "azimuthDeg": 120,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          1.25,
+          0.5
+        ],
+        "priorSamples": [
+          4,
+          0
+        ],
+        "isolatedStockHoleSamples": 24
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          0.5590169943749475,
+          2.8284271247461903
+        ],
+        "priorSamples": [
+          0,
+          8
+        ],
+        "isolatedStockHoleSamples": 8
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          0.3535533905932738,
+          4.0697051490249265
+        ],
+        "priorSamples": [
+          0,
+          16
+        ],
+        "isolatedStockHoleSamples": 11
+      },
+      {
+        "azimuthDeg": 180,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          2.4748737341529163,
+          0.5
+        ],
+        "priorSamples": [
+          8,
+          0
+        ],
+        "isolatedStockHoleSamples": 20
+      },
+      {
+        "azimuthDeg": 180,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          0.5,
+          0.5
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 0
+      },
+      {
+        "azimuthDeg": 210,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          0.7071067811865476,
+          0.5590169943749475
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 10
+      },
+      {
+        "azimuthDeg": 210,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          0.9013878188659973,
+          0.7071067811865476
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 12
+      },
+      {
+        "azimuthDeg": 240,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          1.25,
+          0.5
+        ],
+        "priorSamples": [
+          4,
+          0
+        ],
+        "isolatedStockHoleSamples": 5
+      },
+      {
+        "azimuthDeg": 240,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          2.2638462845343543,
+          1.118033988749895
+        ],
+        "priorSamples": [
+          30,
+          4
+        ],
+        "isolatedStockHoleSamples": 20
+      },
+      {
+        "azimuthDeg": 270,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          1.346291201783626,
+          0.5
+        ],
+        "priorSamples": [
+          6,
+          0
+        ],
+        "isolatedStockHoleSamples": 4
+      },
+      {
+        "azimuthDeg": 270,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          2.0,
+          0.75
+        ],
+        "priorSamples": [
+          16,
+          0
+        ],
+        "isolatedStockHoleSamples": 0
+      },
+      {
+        "azimuthDeg": 300,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          0.3535533905932738,
+          0.5590169943749475
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 4
+      },
+      {
+        "azimuthDeg": 300,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          1.118033988749895,
+          0.5
+        ],
+        "priorSamples": [
+          4,
+          0
+        ],
+        "isolatedStockHoleSamples": 4
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 0,
+        "priorMaximumPx": [
+          0.5590169943749475,
+          2.8284271247461903
+        ],
+        "priorSamples": [
+          0,
+          8
+        ],
+        "isolatedStockHoleSamples": 7
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 30,
+        "priorMaximumPx": [
+          0.5590169943749475,
+          0.5
+        ],
+        "priorSamples": [
+          0,
+          0
+        ],
+        "isolatedStockHoleSamples": 1
+      }
+    ]
+  },
+  "guardFaces": {
+    "name": "guard-faces.txt",
+    "sha256": "186e821687a55cab7f394bbccca70a47ddb7fc795a050e08df030c93588530f9",
+    "bytes": 49108,
+    "count": 8629,
+    "historicalDirectCount": 5449,
+    "historicalRingCount": 6698,
+    "extraDirectIsolatedGapCount": 1931,
+    "perStockShell": [
+      46,
+      2617,
+      0,
+      347,
+      385,
+      192,
+      46,
+      263,
+      2897,
+      489,
+      112,
+      466,
+      363,
+      406
+    ]
+  },
+  "quadric": {
+    "targetfacenum": 4371,
+    "selected": true,
+    "qualitythr": 0.3,
+    "preservenormal": true,
+    "preservetopology": true,
+    "autoclean": true
+  }
+}

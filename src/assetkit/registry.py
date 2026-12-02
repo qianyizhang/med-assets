@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+import re
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -73,7 +74,7 @@ class BlenderToGlb(AssetModel):
 
 
 class CoordinateFrame(AssetModel):
-    """Convention of stored coordinates, with independent documentation of placement."""
+    """Stored coordinates and placement. A sweep scope leaves the case affine unchanged."""
 
     convention: FrameConvention
     units: str | None = None
@@ -83,6 +84,8 @@ class CoordinateFrame(AssetModel):
     blender_to_glb: BlenderToGlb | None = None
     case: str | None = None
     sweep: str | None = None
+    sweeps: tuple[str, ...] | None = Field(default=None, min_length=2)
+    slot: str | None = Field(default=None, pattern=r"^[a-z0-9][a-z0-9_-]*$")
     millimetres_per_unit: float | None = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
 
     @model_validator(mode="after")
@@ -103,11 +106,56 @@ class CoordinateFrame(AssetModel):
                 raise ValueError("An authored sweep frame needs a case and millimetres per unit")
             if self.sweep is not None and not self.sweep.strip():
                 raise ValueError("An authored sweep placement needs a non-empty route")
-        elif (
-            self.case is not None or self.sweep is not None or self.millimetres_per_unit is not None
+        else:
+            if self.case is not None or self.millimetres_per_unit is not None:
+                raise ValueError("Case and scale belong to an authored sweep frame")
+            if self.sweep is not None and (
+                self.convention != "voxel-index" or not self.sweep.strip()
+            ):
+                raise ValueError("A voxel-index sweep fit needs an exact non-empty route")
+        if self.sweeps is not None and (
+            self.convention != "voxel-index"
+            or self.sweep is not None
+            or len(set(self.sweeps)) != len(self.sweeps)
+            or any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) for name in self.sweeps)
         ):
-            raise ValueError("Case, route and scale belong to an authored sweep frame")
+            raise ValueError("A voxel sweep list needs distinct route IDs and no singular route")
+        if self.slot is not None and not self.voxel_sweep_scope:
+            raise ValueError("An exact voxel slot needs a scoped voxel-index sweep frame")
         return self
+
+    @property
+    def voxel_sweep_scope(self) -> tuple[str, ...]:
+        if self.convention != "voxel-index":
+            return ()
+        return self.sweeps or ((self.sweep,) if self.sweep is not None else ())
+
+    def require_voxel_sweep(self, sweep: str | None) -> None:
+        allowed = self.voxel_sweep_scope
+        if allowed and sweep not in allowed:
+            expected = repr(self.sweep) if self.sweep is not None else repr(allowed)
+            raise AssetKitError(
+                f"Voxel placement requires an export scoped to that sweep: expected {expected}, got {sweep!r}"
+            )
+
+
+def scoped_whole_packed_export(
+    path: str, frame: CoordinateFrame | None, part_ids: Sequence[str]
+) -> bool:
+    """A fitted voxel mesh or a native authored torso carries a whole part without nodes."""
+    if not path.endswith(".mesh") or frame is None:
+        return False
+    if frame.convention == "authored-sweep" and "torso" in part_ids:
+        if len(part_ids) != 1:
+            raise AssetKitError(
+                f"An authored torso mesh must declare one whole authored torso part: {path}"
+            )
+        return True
+    if not frame.voxel_sweep_scope:
+        return False
+    if len(part_ids) != 1:
+        raise AssetKitError(f"Route-fitted packed mesh must declare exactly one whole part: {path}")
+    return True
 
 
 class SpatialFrame(AssetModel):
@@ -347,7 +395,9 @@ class AssetRegistry:
             raise AssetKitError(f"Package export {key} is outside its declared record {ref.record}")
         return resolved
 
-    def require_voxel_export(self, ref: ExportRef, grid: VoxelGrid) -> Export:
+    def require_voxel_export(
+        self, ref: ExportRef, grid: VoxelGrid, *, sweep: str | None = None
+    ) -> Export:
         """Resolve a pinned export that can be placed directly on the requested grid."""
         key = f"{ref.asset}@{ref.revision}:{ref.export}"
         resolved = self.resolve_export(ref.asset, ref.revision, ref.export)
@@ -356,6 +406,8 @@ class AssetRegistry:
         export = resolved[2]
         if export.frame is not None and export.frame.convention != "voxel-index":
             raise AssetKitError(f"Incompatible coordinate convention for voxel placement: {key}")
+        if export.frame is not None:
+            export.frame.require_voxel_sweep(sweep)
         if export.voxel_grid is None:
             raise AssetKitError(f"Missing voxel grid for {key}")
         if export.voxel_grid != grid:
@@ -685,13 +737,23 @@ def _load_asset_records(
                         tris = tris if tris is not None else stats.triangles
                         node_tris = stats.node_triangles
 
+                raw_frame = exp_row.get("frame", rev_frame)
+                frame = (
+                    CoordinateFrame.model_validate(raw_frame)
+                    if isinstance(raw_frame, dict)
+                    else None
+                )
+                part_ids = exp_row.get("partIds", [])
+                whole_packed = scoped_whole_packed_export(exp_path, frame, part_ids)
                 exp_parts: list[Part] = []
-                for pid in exp_row.get("partIds", []):
+                for pid in part_ids:
                     prow = parts_by_id.get(str(pid))
                     if prow is None:
                         continue
-                    selectors = tuple(
-                        str(s) for s in prow.get("selectors", []) if isinstance(s, str)
+                    selectors = (
+                        ()
+                        if whole_packed
+                        else tuple(str(s) for s in prow.get("selectors", []) if isinstance(s, str))
                     )
                     part_tris = None
                     if node_tris:
@@ -745,9 +807,7 @@ def _load_asset_records(
                         voxel_grid=VoxelGrid.model_validate(exp_row["voxelGrid"])
                         if "voxelGrid" in exp_row
                         else None,
-                        frame=CoordinateFrame.model_validate(frame)
-                        if isinstance(frame := exp_row.get("frame", rev_frame), dict)
-                        else None,
+                        frame=frame,
                     )
                 )
 

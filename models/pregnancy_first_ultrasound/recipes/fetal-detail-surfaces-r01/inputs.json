@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "base": "8832851b1d7518b893e8241d3b02352a065de883",
+  "frame": {
+    "case": "authored-pregnancy-12-weeks",
+    "sceneMillimetresPerUnit": 1.5,
+    "axes": "native maternal RAS",
+    "viewport": [
+      1440,
+      1050
+    ],
+    "zoom": 1.8106393599999995,
+    "torsoOpacity": 0,
+    "useRealHideFetalExterior": true,
+    "fetalSection": "labeled magnified",
+    "placentalSection": "unlabeled diagnostic, section only where it intersects"
+  },
+  "methods": {
+    "candidateCountPerRole": 1,
+    "exactRepeats": 2,
+    "blender": "fab76e95306d",
+    "targetTrianglesEach": 2000,
+    "smoothing": false,
+    "reduction": "Existing quadric collapse per stock connected component. Allocate an even face budget proportional to source component faces, minimum 8 per component with capped full source count, and distribute remainders in descending quota-fraction order. Preserve components with at most 8 faces without reduction. All packed output is in original scene units.",
+    "spine": "Keep both eight-face sampled components exactly rather than interpreting their anatomical intent.",
+    "turning": "Existing Wave 1B 12 azimuths × 2 elevations, ≤1 CSS px at max 3.324 CSS px/mm, and earlier B2 matched camera evidence.",
+    "namedCuts": "Account for loop count, empty controls, raw departures and Dice. Fetal named magnified Dice ≥0.95 against authored mask. Protect an originally visible structure rather than qualifying the unlabelled placental section; record placental qualitative cut and ≤0.50 mm maximum in-plane if both have contour.",
+    "topology": "Expected stock component count, outward component signed volumes, Euler sum twice component count, no detected open/nonmanifold/misorientation/degenerate/nonincident intersection faults.",
+    "policy": "One fixed comparison per role. No retries or tuning. Main-review judgment for hold or exact qualified use."
+  },
+  "inputs": {
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/build_pregnancy.py": {
+      "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de",
+      "bytes": 13062
+    },
+    "experiments/ultrasound-sweep/verify_pregnancy.py": {
+      "sha256": "45ab65302240e5633e43397194053e86976fbd9a4cd67f6b995a9c4748bdaaba",
+      "bytes": 4536
+    },
+    "experiments/ultrasound-sweep/scene_assets.py": {
+      "sha256": "9701c357b281bf5e4f8a2a6254368545f2e93b92a7567f65627c1392ed16610d",
+      "bytes": 3587
+    },
+    "experiments/ultrasound-sweep/assemble_tours.py": {
+      "sha256": "5d1e2e3625bbdcdd75bcde9c2b6e60ebad81e9c765f6c6ce2d66e3ead40cae04",
+      "bytes": 29681
+    },
+    "experiments/ultrasound-sweep/scene.js": {
+      "sha256": "8bafa2b0f59664911cb95b3fcc78b66acd39b7af779a1441d47dd776759888b8",
+      "bytes": 44222
+    },
+    "experiments/ultrasound-sweep/gallery-discovery/fetal-exterior-control.js": {
+      "sha256": "b46759b3f4443b9fd2b3710737586aadd1907267f0be8ef2868a1ed17e1eb52e",
+      "bytes": 1399
+    },
+    "models/pregnancy_first_ultrasound/retopology.py": {
+      "sha256": "0278b20fd0f232119214651bde722c3f80b25f97bce695db55943868ca89e0ad",
+      "bytes": 2089
+    },
+    "records/campaigns/ultrasound-refinement/wave-1/measure.py": {
+      "sha256": "dbe542387aa2bc24f63c9d35e716123f6c7c1c2c953b808720b0fe6f7b6cdad7",
+      "bytes": 17992
+    },
+    "records/campaigns/ultrasound-refinement/wave-1b/measure.py": {
+      "sha256": "bfb260be15dbf0b28d3d66c0bbdcb8fabe9a108b8df1cc5a3539ca4abc9547d6",
+      "bytes": 14058
+    }
+  },
+  "roles": {
+    "nasal_bone": {
+      "stock": {
+        "sha256": "e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a",
+        "bytes": 38192,
+        "triangles": 2120
+      },
+      "fieldPitchMm": 0.12,
+      "expectedComponents": 1,
+      "shapeDepartureMaxMm": 0.18,
+      "fetalTask": {
+        "frame": 0,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the short curved anterior nasal echo near the facial profile"
+      },
+      "placentaTask": {
+        "frame": 12,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the short curved anterior nasal echo near the facial profile in the placental view using restored fetal context and distinguishing the posterior disc as applicable"
+      },
+      "expectedTrial": {
+        "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "archiveMember": "geometry/e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a.mesh",
+      "archive": {
+        "sha256": "6a4c5887df1e160b48715ad05abbcb94da7f7eb92be87361913b30a63a12e701",
+        "bytes": 2965896
+      },
+      "archivePath": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip"
+    },
+    "falx": {
+      "stock": {
+        "sha256": "c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c",
+        "bytes": 294584,
+        "triangles": 16364
+      },
+      "fieldPitchMm": 0.28,
+      "expectedComponents": 1,
+      "shapeDepartureMaxMm": 0.35,
+      "fetalTask": {
+        "frame": 48,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "action": "Locate the thin modeled plate between the paired plexuses"
+      },
+      "placentaTask": {
+        "frame": 12,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the thin modeled plate between the paired plexuses in the placental view using restored fetal context and distinguishing the posterior disc as applicable"
+      },
+      "expectedTrial": {
+        "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "archiveMember": "geometry/c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c.mesh",
+      "archive": {
+        "sha256": "6a4c5887df1e160b48715ad05abbcb94da7f7eb92be87361913b30a63a12e701",
+        "bytes": 2965896
+      },
+      "archivePath": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip"
+    },
+    "nuchal_space": {
+      "stock": {
+        "sha256": "01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b",
+        "bytes": 486536,
+        "triangles": 27028
+      },
+      "fieldPitchMm": 0.18,
+      "expectedComponents": 1,
+      "shapeDepartureMaxMm": 0.27,
+      "fetalTask": {
+        "frame": 0,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the thin curved posterior neck patch below the calvarium"
+      },
+      "placentaTask": {
+        "frame": 12,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the thin curved posterior neck patch below the calvarium in the placental view using restored fetal context and distinguishing the posterior disc as applicable"
+      },
+      "expectedTrial": {
+        "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+        "bytes": 35996,
+        "triangles": 1998
+      },
+      "archiveMember": "geometry/01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b.mesh",
+      "archive": {
+        "sha256": "6a4c5887df1e160b48715ad05abbcb94da7f7eb92be87361913b30a63a12e701",
+        "bytes": 2965896
+      },
+      "archivePath": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip"
+    },
+    "spinal_echoes": {
+      "stock": {
+        "sha256": "38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6",
+        "bytes": 396056,
+        "triangles": 21988
+      },
+      "fieldPitchMm": 0.15,
+      "expectedComponents": 11,
+      "shapeDepartureMaxMm": 0.22499999999999998,
+      "fetalTask": {
+        "frame": 12,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc"
+      },
+      "placentaTask": {
+        "frame": 12,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "action": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc in the placental view using restored fetal context and distinguishing the posterior disc as applicable"
+      },
+      "expectedTrial": {
+        "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+        "bytes": 36236,
+        "triangles": 1998
+      },
+      "archiveMember": "geometry/38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6.mesh",
+      "archive": {
+        "sha256": "6a4c5887df1e160b48715ad05abbcb94da7f7eb92be87361913b30a63a12e701",
+        "bytes": 2965896
+      },
+      "archivePath": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip"
+    }
+  },
+  "frozenComparisonSha256": "a83c74c1fe1552a40d755c47e0b4c5e292336b2999c8e051139da2269c093200"
+}

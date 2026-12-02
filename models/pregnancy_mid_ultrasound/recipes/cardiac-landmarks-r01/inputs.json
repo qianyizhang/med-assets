@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "stage": "authored-pregnancy-20-weeks",
+  "sweep": "pregnancy-mid-heart",
+  "scaleMmPerUnit": 1.5,
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    "models/pregnancy_mid_ultrasound/rebuild.py": {
+      "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+      "bytes": 4609
+    }
+  },
+  "exports": [
+    {
+      "slot": "aortic_outflow",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/aortic-outflow.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -13.1,
+            -16.2,
+            35.6
+          ],
+          [
+            1.9,
+            9.2,
+            67.75
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "stock": {
+        "sha256": "30f89f51c7ddc6f60f1115aa0e5484c3595b8a93ca7a85ab4a3c74ab65ad0a32",
+        "bytes": 219632,
+        "triangles": 12200
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "diaphragm",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/diaphragm.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -27,
+            -25,
+            28
+          ],
+          [
+            27,
+            31,
+            42
+          ]
+        ],
+        "pitchMm": 0.46
+      },
+      "stock": {
+        "sha256": "9517047a3fc669fe0cbf919383c43678e56e14d2d18362adad8eb06b3f0a1600",
+        "bytes": 784760,
+        "triangles": 43596
+      },
+      "targetTriangles": 10000,
+      "identity": {
+        "bytes": 180032,
+        "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+        "triangles": 10000
+      }
+    },
+    {
+      "slot": "left_atrium",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/left-atrium.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -13.2,
+            -10.5,
+            35.7
+          ],
+          [
+            -1.7999999999999998,
+            0.09999999999999964,
+            48.7
+          ]
+        ],
+        "pitchMm": 0.38
+      },
+      "stock": {
+        "sha256": "028aa1ab12a6ec411b74bd514ea5fc4f1403352d74ee1b24c2652a5b17338338",
+        "bytes": 109472,
+        "triangles": 6080
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "left_ventricle",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/left-ventricle.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -21.3,
+            -5.550000000000001,
+            33.650000000000006
+          ],
+          [
+            2.0,
+            17.75,
+            53.05
+          ]
+        ],
+        "pitchMm": 0.38
+      },
+      "stock": {
+        "sha256": "af882cb0efb94e339f23b5ccbade6afbac7f70bd92429849cb0d62562ba0c76b",
+        "bytes": 212000,
+        "triangles": 11776
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "lungs",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/lungs.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -25,
+            -21,
+            29
+          ],
+          [
+            25,
+            12,
+            64
+          ]
+        ],
+        "pitchMm": 0.67
+      },
+      "stock": {
+        "sha256": "e075d1179e3835829d30f828480b351e77e2bc35179847c21d3614495cc2f701",
+        "bytes": 412544,
+        "triangles": 22916
+      },
+      "targetTriangles": 10000,
+      "identity": {
+        "bytes": 180056,
+        "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+        "triangles": 10000
+      }
+    },
+    {
+      "slot": "pulmonary_outflow",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/pulmonary-outflow.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -13.3,
+            -10.5,
+            43.1
+          ],
+          [
+            6.0,
+            14.600000000000001,
+            68.14999999999999
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "stock": {
+        "sha256": "c23431f82e62e65640d538eaac347147269f7486e0a86246bcc1c5330770955c",
+        "bytes": 164984,
+        "triangles": 9164
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "right_atrium",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/right-atrium.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -2.6500000000000004,
+            -9.55,
+            34.7
+          ],
+          [
+            9.25,
+            1.1499999999999995,
+            49.3
+          ]
+        ],
+        "pitchMm": 0.38
+      },
+      "stock": {
+        "sha256": "c727f33b49f4c22e64eaf9d70d7dd469e2d51a0684ef8a3472b07d23177c8e69",
+        "bytes": 125744,
+        "triangles": 6984
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "right_ventricle",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/right-ventricle.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -10.15,
+            -3.9000000000000004,
+            34.7
+          ],
+          [
+            11.65,
+            17.9,
+            52.3
+          ]
+        ],
+        "pitchMm": 0.38
+      },
+      "stock": {
+        "sha256": "dc04829a7604bf5bd2755abc419c90d4540eca35333107f667c273fa5fc983f5",
+        "bytes": 173984,
+        "triangles": 9664
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "superior_vena_cava",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/superior-vena-cava.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            2.2500000000000004,
+            -6.25,
+            39.85
+          ],
+          [
+            10.85,
+            6.05,
+            72.15
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "stock": {
+        "sha256": "d00d7918363001738da3fa2cbb320115ed94a9070fbde064ff4b18ce5cde2fea",
+        "bytes": 96440,
+        "triangles": 5356
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "trachea",
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/trachea.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -3.15,
+            -12.1,
+            52.8
+          ],
+          [
+            3.0,
+            -5.4,
+            79.0
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "stock": {
+        "sha256": "3446b7e03ead4a11f0fcba70c6a1b45bbbbae2f2d127144f429b5b8a686d9422",
+        "bytes": 57272,
+        "triangles": 3180
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+        "triangles": 2000
+      }
+    }
+  ]
+}

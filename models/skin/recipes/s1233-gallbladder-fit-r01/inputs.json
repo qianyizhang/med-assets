@@ -1,0 +1,264 @@
+{
+  "case": "s1233",
+  "caseCtSha256": "5352376d8fd9c0ab582a7fca1443f28762a66b9782d59c645b976771587c0cfc",
+  "voxelGrid": {
+    "case": "s1233",
+    "shape": [
+      265,
+      265,
+      401
+    ],
+    "rasMmFromVoxel": [
+      [
+        1.5,
+        0.0,
+        0.0,
+        -215.611328125
+      ],
+      [
+        0.0,
+        1.5,
+        0.0,
+        -37.111328125
+      ],
+      [
+        0.0,
+        0.0,
+        1.5,
+        41.20000076293945
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "registeredDonors": [
+    {
+      "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
+      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+      "bytes": 4901132
+    },
+    {
+      "path": "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb",
+      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+      "bytes": 11048256
+    }
+  ],
+  "registrationMaskSha256": {
+    "rib_right_6": "ccd2618fba7e03a27cb13ba3a8831845506fb793d0fa9482b171860ada3db245",
+    "rib_right_7": "5e49c1e34e589ad4fbad36007f5de92c096bd447120226701da4a72e42e6d146",
+    "rib_right_8": "fa9b541b26c497791b10cf5157474ba8db97735d93b4cfe0f962a615e32b5679",
+    "rib_right_9": "42770e3afda885c96082860e4e3144da3a94a60365840f722140a7303e90a9da",
+    "rib_right_10": "1a957a8e6e4c5b68c7e52d5d1cc2d192dc269ba2688bf9c21ed4d20179f47a15"
+  },
+  "rasterMaskSha256": {
+    "liver": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
+    "gallbladder": "c5dd1e8886ed87d29dac8225acbac49dfc308c0ead9116690c818e49b1addcc7",
+    "portal_vein_and_splenic_vein": "b1437b7058628669a6bc9e3b2e142dd019f1a2eeee88307e141f8f7d37e17e60"
+  },
+  "tools": {
+    "python": "3.12",
+    "numpy": "2.2.6",
+    "scipy": "1.16.1",
+    "scikitImage": "0.25.2",
+    "pillow": "11.3.0",
+    "blenderCommit": "fab76e95306d"
+  },
+  "budget": {
+    "hardTriangles": 150000,
+    "hardBytes": 4000000,
+    "softTriangles": 50000,
+    "softBytes": 1500000
+  },
+  "contact": {
+    "existingCenterContactLimitMm": 1.0,
+    "maximumContactChangeMm": 0.05,
+    "probeRayOffsetsMm": [
+      -18,
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18
+    ],
+    "protectionRadiusMm": 30
+  },
+  "baseCommit": "f303a405138bf1c99ffd063f53aff1e3ab4bfd62",
+  "sourceReleaseSha256": "c585980c2c22253c9d44b69e7cddc5fb11e77d096cca82fc98a217162b389f6d",
+  "legacy": {
+    "sha256": "8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b",
+    "bytes": 3670196
+  },
+  "legacyGeometryRoute": "geometry/8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b.mesh",
+  "retainedPack": {
+    "path": "experiments/ultrasound-sweep/gallery-discovery/gallbladder.zip",
+    "member": "geometry/8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b.mesh",
+    "sha256": "d08df78e8eb502e9fcdad4452a790ea92b227d9be8002586c0c3a17cafab2ee3",
+    "bytes": 5361765
+  },
+  "retainedWorkedAlias": "worked/scenes/torso.mesh",
+  "candidate": {
+    "sha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
+    "bytes": 2625944,
+    "triangles": 145368
+  },
+  "acquisitionFiles": {
+    "media/scan-00.webp": "b4645cdbcf79e80dc609b0b5c719a61b16ce53accfd74ef89ea900c28c9f86ce",
+    "media/scan-01.webp": "6cd3af68c0db55aab0b5a72d304dc2950ae10b29ad1bd5a92c996f3e15341adc",
+    "media/scan-02.webp": "f3c55125c30e64025619c02295043044cc92419cbb1c098385457bf474dbd130",
+    "media/scan-03.webp": "0009810e60cb904ade2d87d5232c5cb1579a38b6f0b5f0be93b19bc3aa3dfe4a",
+    "media/scan-04.webp": "8a282b8ec7eae1c0b75473f34e3ba0243e78f3542a1eb2d688c682e968424509",
+    "media/scan-05.webp": "041c7ba7c67985b63a1c20a69f7804cccebc88015688c24d160d051266355524",
+    "media/scan-06.webp": "4d050f6eeb1c7b1f0d233a1bfc1773e6e9bc47812204a38669f10aff38b6152e",
+    "media/scan-07.webp": "45a8b3cb1bb7a91e49fa32cb735e132325fef94b356aaddd7ac298bb49711f24",
+    "media/scan-08.webp": "67d9722055f9b5df428d65274eef7678a4cad73b343dce78f9583c3310fd111a",
+    "media/scan-09.webp": "7eee3e55a69b942f6bd5ffda4eb56f8f99f815874025b4b52a21e328cbfcf408",
+    "media/scan-10.webp": "a2f140fddc6888ad9e3ba1d2995c142957a9abb091b2d03dac1f6204fac6765b",
+    "media/scan-11.webp": "8963e8e7857b54bc4e5dd164521bb67b12682827aec336f12dceb4ee098c4803",
+    "media/scan-12.webp": "9b12096e622a8d4fd31fe4ced5497c1173e71295ce1913772e2d324683136581",
+    "media/scan-13.webp": "c737b4b39bed7231c0a470d20ac1a005306d2dd186ffaad744d516f0c1a8fb17",
+    "media/scan-14.webp": "660f93906afaec2b0d9a5c043d74e63881ab74b3f60773961e9478febe2845da",
+    "media/scan-15.webp": "08d4eddd5231e6ce8cc38971befeb08529e546dfef5bb97efc584ab32e9216ab",
+    "media/scan-16.webp": "5c2e438c87bf5883e8f3ceb9746ec4a6da5b108e37d3b24d05843f3443a8164e",
+    "media/scan-17.webp": "71cba36b0252f69a157295b5ae6496008eebea7f00a08a7986c1e8780e724c0e",
+    "media/scan-18.webp": "3950c0276e59a577b1663788f86629df44c319786678391d4458279cd4a02ec4",
+    "media/scan-19.webp": "b868dda2ed22633626b0633a2e551715fcf86f1aa6e38571437f2eec895a8fc6",
+    "media/scan-20.webp": "5914a81da2b3d988a7fc2fc26f474cc8f46ac04019315dbf1ec8a3306d16edc0",
+    "media/scan-21.webp": "3abe09a9f08be70a7ae54da0dbda8408bc57aab9a84c7c62716c198eec765ba4",
+    "media/scan-22.webp": "6e3d79733ac7134a926d5a1aed03442dddcd3b9c5c3a7ace715f17bfd40b51b3",
+    "media/scan-23.webp": "0d5f7050803f600783f403e6bafba647db58d5b8a9add4d5cf3049c4f3561950",
+    "media/scan-24.webp": "e23e52b412f556181be7ef135737128f4d775e5434335b340b8b7f0c17034272",
+    "media/scan-25.webp": "0b50341d014956ff3173d1501d8f0ccbdbb5609d6c4253de54f849770c740b83",
+    "media/scan-26.webp": "54dc1fc8d5bb313f85f439c8b239b3e4775cee211c8ab762cb232e29eafebf20",
+    "media/scan-27.webp": "2cf2036f0c20382f47beb1225da9170ba0ffbe7382faf74c1e001b79c0592832",
+    "media/scan-28.webp": "d784ac8d41cb49a560794070acb481210af0a804d63f1109348bac5472189ae2",
+    "media/scan-29.webp": "c295c04783ad4a860cc4300b20aa4e55131e5f2194b0c3ea0693fc50270224ef",
+    "media/scan-30.webp": "8ad760d164bff3c97ebe068cb767e74921b4ba7fff927e676fcfb8d05908bca6",
+    "media/scan-31.webp": "d995c27608fc759f01c6c5a5b0bf89ef47911248e6965c0ae4e3f8a4b2da33d4",
+    "media/scan-32.webp": "e208a00edc6d54466c72b38e2b1367414102987c554e2427e128efd7ab618924",
+    "media/scan-33.webp": "fa4e8f0acb330576efc303c41c39a064293cafddc1fc97c28dd84b6e8dc64af7",
+    "media/scan-34.webp": "8cc9a2a24fd6db0db6cb8b22cb0582a3dd7d909e60ec3f3efc0e29acd4263ab2",
+    "media/scan-35.webp": "d888f86aa02d43ff151613397c4b11ae31c99f76bc78dd6b00c4f37d602e6cea",
+    "media/scan-36.webp": "e19565a374b1a4f020dd0994a1fa7b0fe8d26358cd58acdde1bcd23016109db7",
+    "media/scan-37.webp": "98104f28864c309078b584727d39185da512f55f70813e1160254ca8b4214081",
+    "media/scan-38.webp": "1d471affbd2716614caa61f3774605d718ffdc001dbe36f09baf9d03d8a504fb",
+    "media/scan-39.webp": "cf903f06728c81378afebae45abd1f477cc7e6ce40acfdfc6af363370cbcca31",
+    "media/scan-40.webp": "016eb9d3e05f55f7bf8fc0a9789cf71cfa173e20d1a6afca8b33094f81934df0",
+    "media/scan-41.webp": "da5b434e0638502c9f596f5968ba3599460867ea9eecf036cb37a6e8761ed65d",
+    "media/scan-42.webp": "fb9271d3f08b3cb7b2ca9f1cec3c2866812ff59ba819482021cf5225d87965dd",
+    "media/scan-43.webp": "50fb9cf157522cc3230e323c2efcb5a071b22521488a96275aa94321429235e2",
+    "media/scan-44.webp": "6f18c9a5115b9ccb110dfb96369ae5152fa9c18aae5c89f7b3fd339f02261cfd",
+    "media/scan-45.webp": "873933b6d4ce0ee8aa9d4c8ced97829a2e89033bf6fb915787cd19b05b7c2fb5",
+    "media/scan-46.webp": "f4be9ba963afd58d617e14e9b32964fd20fbfc5ef6642c5f90fb27cd12d09154",
+    "media/scan-47.webp": "9d7b8581cdd2801e4f1fd4ee4521524087f0414a0dc6e9b12651c8bb530a7a47",
+    "media/scan-48.webp": "003a82298e5e7ac6a001f9c93f1723fbd4e35a94d3f2595d3c9ed8cabd1dc9db",
+    "media/section-00.webp": "fb7cec7629fbf477142dc915f9a2dc56380b3cb394211f4518003547913283c9",
+    "media/section-01.webp": "999804d8a1f4a1e3c53dd775a2df46b2ddd4ac6d625c5e0aee4a205abcb17772",
+    "media/section-02.webp": "4ffc0e529fec8641b093b052ca6255a8ac244959622a73c52edc4a3619d66133",
+    "media/section-03.webp": "e7d10b3b7bc00996b0e71b2d6e1414ead77a1e1c168362862f482011303a2a84",
+    "media/section-04.webp": "0ca74f3d9df8a4c7ff54f5c81bb8cd700774e716b2c68923c74de409550ecf95",
+    "media/section-05.webp": "351c3513f2d8b81c6785ed5a0a7f3f8e4bcad6d413471cb9e1db119d8fc2ff4a",
+    "media/section-06.webp": "6eb8e1704ebfc4a92820c44c7ac0733f8428b0e2373d1988ebe78ffe1deeac23",
+    "media/section-07.webp": "64213c9cda1d857094a476b4d33485ee7074e3ad14517ff092ac0a4be52c189a",
+    "media/section-08.webp": "0c8db251a27f29148e620b1b47afd56798a10e7cb650649df88c8e80f84fb2bc",
+    "media/section-09.webp": "b271d3c6ce606a97969f94d1d2559d6c6dd76cb1a8ba86a097294e56f287f0d8",
+    "media/section-10.webp": "a06ebcd3fcc160f2a033b496f44f8ec022854c6a0c2f8806f2fd09715ba8d8b2",
+    "media/section-11.webp": "7c22a2225f03feb100e702c41a12eda08c2e8b3e732fb3418531edacf8f7b23a",
+    "media/section-12.webp": "5c50fdd76d3ae9e98e3c5a78c0c181fd4ce9175684f44285d447f812b0e9d4ab",
+    "media/section-13.webp": "00ff054d386bd48857c21938a5634462e67c7a0ed43ea0517aa8536dfc9a5b6e",
+    "media/section-14.webp": "79b215524e3da06e26f4a345b5cdc59b6f8913038bac362629192f52da79960d",
+    "media/section-15.webp": "c9d1ea89cc36a1254cf3c275e1caa5ce16c945c01b66141963839b8371434075",
+    "media/section-16.webp": "5fcf96181673b6c86e3367bf18e37ffc13175fac2b39d0ac8d39c9632139a607",
+    "media/section-17.webp": "25b23fad6c328ec8cc47d08909f9d879e00dc5fa1e28c91a781a5161e95f8a4c",
+    "media/section-18.webp": "88cb8b9e41ffe1991117f2249abe49b1ee7ae60dc4a43b60ec0348d288686709",
+    "media/section-19.webp": "7b6c9678f371dad2e0a60a2f73f19710da7314fc2837aed40a10cd6fa108bed4",
+    "media/section-20.webp": "af77869834061704e01c4f86d6cfb8592e096456d6e4edc974d257ba5d7b6729",
+    "media/section-21.webp": "b227e1cd151b5191bc88a8b0f6e6a8c78bbcb5ae1a1e391b070e3313ff016d0c",
+    "media/section-22.webp": "348a9a6bb1a87188442c1059ed6391becd902f77ac097962b5daa281ad11223b",
+    "media/section-23.webp": "1691c2d333002d8a5bb968c6d954f0d6d4ab13c88ce14e46bea0eff34356c9b4",
+    "media/section-24.webp": "25709f499d5ee9f2dfcfc29d492192bacd6555c58298411c866b33d68a13101b",
+    "media/section-25.webp": "657108371afbffe12e0fa51641e86ee773e32caf3a1c17ce3154f489b905d6a7",
+    "media/section-26.webp": "c0528907fd3bf28767f74d9a8fab1469a95f14b88cb25ad9d620fdf720632785",
+    "media/section-27.webp": "8d19d109840557bda5f71324a16d69b42502e3de19fc6c23bfa4ee23b946809e",
+    "media/section-28.webp": "bb196a9427f342b493cc8f71f63218fd41b731ebebc00233cde8adab8aeacef6",
+    "media/section-29.webp": "7389ade31715ff16f057692b426e681a1036c70d8936b481cfad59392b95740d",
+    "media/section-30.webp": "89421c1a27023ceee785169f3eee7090d69ed50ee060d8c81ba25f85199c148a",
+    "media/section-31.webp": "a4c1ebc8ddd4032dcfb82e63dd82bfb47f7111dbbbd61844234e5744428ab4f3",
+    "media/section-32.webp": "d5e02bf347397f69c82bba87845dd07c27ce2ce0f24904c2a5b6d651cdf57631",
+    "media/section-33.webp": "8789a35581c11f2cda48d45d6daffca67294af80509c1ba766d907ef6603df6c",
+    "media/section-34.webp": "4c8d7b442039f4f460a1a4a69959ec8c6d5fe14464733e79bcec67b772c8673c",
+    "media/section-35.webp": "bc155503749a08ebc54f567e405afa3c38d2b7d56869d27ad349beb2ce5d5d76",
+    "media/section-36.webp": "3ef661bcb7ac5f98bda83f13fe2509745e5688386a655d206cbd57998f42a0b2",
+    "media/section-37.webp": "836116dacbb6e7a842e7666120de75ba87d12723b0ce70068cc67aea7930c9cf",
+    "media/section-38.webp": "10a0225f5ec2a4df66a12949d2edc7b01a8aa7394ab3bf35ceab3721225e3840",
+    "media/section-39.webp": "f3138aa317c322d8f09aef96bce3b72e875d3f53238f328e8f5d1c0c27b4350f",
+    "media/section-40.webp": "db27fb98b426ee3930d96c914d032bfcd232ad19ddefd37de5448d900ebb10c5",
+    "media/section-41.webp": "2cb622548f167c094f5831be7caad76408477cc31af9a6ceb551f91c4bea134e",
+    "media/section-42.webp": "b3af37769b56b8f8000105be11f85e6feef1f6509cf2d4a0bd0e0461fa426147",
+    "media/section-43.webp": "ce2c1d332186cad7d1cbbcd4a9d3b800091eca1f652e9f84e103e6ec75714ebd",
+    "media/section-44.webp": "cbe4ca63c14baba4c3c1eed2b0a96eac7d401587075d6135b5481d14284baa37",
+    "media/section-45.webp": "62cdfae10d42f38eb959b2c112c70fc97a6aa67573575a4548cca47b6cabc451",
+    "media/section-46.webp": "a1981d76441c716cf279c2e74bc6def68e74d48933cebe451b8a7b09bec4b258",
+    "media/section-47.webp": "5180a5cef2d0f3e0b125aa478efe91d1317551e0bf038e6c6a4c77c8173d12c6",
+    "media/section-48.webp": "ed8184fffd3b7ca47ab7e66311419ae50832072fed3cc870c547d7ef9a1b9b3d",
+    "sweep.js": "29691fc5d42e686fc9960dadcac4dd4454750b21e2a9a6abe31d8d1360b61a76"
+  },
+  "savedStops": {
+    "12": "Long axis",
+    "48": "Short axis"
+  },
+  "recipeSources": {
+    "models/skin/recipes/s1233-gallbladder-fit-r01/rebuild.py": {
+      "sha256": "5da2d411659c9c8c1d3979c2ff559916f1d39f9f733aca5e6ebc481167ed9e51",
+      "bytes": 5985
+    },
+    "models/skin/recipes/s1233-gallbladder-fit-r01/reduce.py": {
+      "sha256": "d1f02a4add75081dc4bb103fd413d665ca8935791a3119fee3e4fd3ff667f52d",
+      "bytes": 1080
+    },
+    "models/skin/recipes/s1233-liver-fit-r01/rebuild.py": {
+      "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
+      "bytes": 4859
+    },
+    "models/skin/recipes/s1233-liver-fit-r01/reduce.py": {
+      "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+      "bytes": 2963
+    },
+    "models/skin/recipes/navigation-trial/build.py": {
+      "sha256": "32218e25d3fe39a2cb1d59c5236ad783a38d75f5fca1caddb6fcc8d5cc966094",
+      "bytes": 6995
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/build_study.py": {
+      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+      "bytes": 8947
+    },
+    "experiments/ultrasound-sweep/display_body.py": {
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    "experiments/ultrasound-sweep/fit_abdomen.py": {
+      "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+      "bytes": 6168
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/research/rib-pins.json": {
+      "sha256": "6a5ec618acf66606769a8a375435f076ee282272a2432d6edfc2ae3955527ad5",
+      "bytes": 429
+    }
+  }
+}

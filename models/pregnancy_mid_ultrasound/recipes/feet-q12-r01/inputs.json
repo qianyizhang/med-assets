@@ -1,0 +1,46 @@
+{
+  "stage": "authored-pregnancy-20-weeks",
+  "sweep": "pregnancy-mid-spine-limbs",
+  "slot": "feet",
+  "mmPerUnit": 1.5,
+  "stock": {
+    "sha256": "fc435b6ab554ef74ca65a29286fc5f27c7826e038a817d88f69f4318e0d659e7",
+    "bytes": 566336,
+    "vertices": 15746,
+    "triangles": 31448
+  },
+  "recipeFiles": {
+    "rebuild.py": {
+      "sha256": "1bda0e9a93a12363575cd75ea59f7ed30faae11c1fbea54b48ced7cb27cb4ecf",
+      "bytes": 1522
+    },
+    "repair_feet.py": {
+      "sha256": "64e11fdf58d89e87a8423dda3db62e38a5dec3c541fb3b3b051d02793632daf9",
+      "bytes": 2693
+    },
+    "repair-plan.json": {
+      "sha256": "da8f557c38d8224e5b717ece967d286e11277b92b6d4b3194dbde0270f1c71ac",
+      "bytes": 10982
+    },
+    "q10_rebuild.py": {
+      "sha256": "8710a102810957c64c2c9eeb6f598fc655a8524ebecba84cb1ee76c7094ebda8",
+      "bytes": 4105
+    },
+    "q10/plan.json": {
+      "sha256": "cd68fc279bc096b2d2be0b23d98334814044db9389a938f363e50154bc7c3550",
+      "bytes": 8801
+    },
+    "q10/guard-faces.txt": {
+      "sha256": "186e821687a55cab7f394bbccca70a47ddb7fc795a050e08df030c93588530f9",
+      "bytes": 49108
+    }
+  },
+  "output": {
+    "sha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+    "bytes": 234272
+  },
+  "preparedAgainst": {
+    "commit": "27d8d857b071864e2c6acde41e2e66a6e125410b",
+    "galleryManifestSha256": "a4727974c9488375771af95489f22f356db658e793721b8a99848a0ff0d60b64"
+  }
+}

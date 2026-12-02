@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-abdomen",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Place the posterior placental plate beyond the fetal-side cord insertion window.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.782 mm and 0.56 px. Sagittal separates the curved plate behind the cord loop from the vein entering the fetus.",
+        "form": "Two clay views show the broad disc and curved, hooked rim. A single closed outward shell retains the authored rim opening. No open edges or intersecting nonincident faces.",
+        "readability": "Sagittal separates the curved plate behind the cord loop from the vein entering the fetus. The oblique view shows the wide face above the loop. The same-angle omission leaves the uterine contour, cord and fetal window. The plate's surface centre is 110 mm along the saved beam, against 84 mm for the cord. The detail cut misses the disc.",
+        "economy": "One 144,008-byte mesh, 8,000 triangles versus 10,784 previously. Current consumer uses 13 meshes against soft 5 and effective hard 13. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/abdomen-48-placenta.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-abdomen-placenta-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-abdomen",
+      "part": "spine",
+      "revision": "anatomy:authored:pregnancy-mid@r01:spine",
+      "meshSha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "task": "Locate the segmented posterior spine behind the stomach and umbilical vein at the abdominal circumference stop.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.754 mm and 0.79 px. Oblique gives the vertebral arc relative to the abdominal landmarks.",
+        "form": "The alternate clay views show 31 separate components arranged along the curved chain. Rounded, repeated components support a dorsal reference. Individual vertebral morphology exceeds this task.",
+        "readability": "Oblique gives the vertebral arc relative to the abdominal landmarks. Axial foreshortens the central chain against the plate. In the magnified section the small bony focus lies posterior to the much larger stomach and vein profiles; the exact geometry occupies 46 full-sector and 595 detail pixels. The shallow intersection limits the action to this stop.",
+        "economy": "One 144,752-byte mesh, 8,000 triangles versus 23,044 previously. Current consumer uses 13 meshes against soft 5 and effective hard 13. One shared 31-segment chain gives the whole dorsal arc, about 258 triangles per segment. The small-landmark 2,000-triangle guidance is exceeded; no task-specific lighter trial."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/abdomen-10-spine.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-abdomen-spine-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-brain",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "task": "Orient the saved profile window at the head end of the flexed fetal body.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.937 mm and 1.00 px. Oblique separates the head end from the trunk and extremities.",
+        "form": "The matched clay views and fetal exterior control preserve a distinct head, flexed trunk and limbs on one closed outward shell. Facial and digit detail are schematic.",
+        "readability": "Oblique separates the head end from the trunk and extremities. Sagittal places the gold head envelope and brain landmarks in the near end of the outlined window. Keyboard removal of the exterior preserves the modeled internal landmarks, and restoration returns the head-to-trunk silhouette.",
+        "economy": "One 144,032-byte mesh, 8,000 triangles versus 71,152 previously. Current consumer uses 17 meshes against soft 5 and effective hard 17. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/brain-48-fetus.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-brain-fetus-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-brain",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Locate the posterior placental plate beyond the fetal calvarium at the saved midsagittal profile window.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.782 mm and 0.56 px. Sagittal shows the bright broad crescent beyond the rounded vault, alongside the rear of the profile box.",
+        "form": "Two clay views show the broad disc and curved, hooked rim. A single closed outward shell retains the authored rim opening. No open edges or intersecting nonincident faces.",
+        "readability": "Sagittal shows the bright broad crescent beyond the rounded vault, alongside the rear of the profile box. The translucent uterine outline surrounds both. In oblique the disc reads face-on above the vault with slight overlap. Omission takes away the crescent while preserving vault, profile and wall. The disc and calvarium surface centres are at 93 and 72 mm along the saved beam.",
+        "economy": "One 144,008-byte mesh, 8,000 triangles versus 10,784 previously. Current consumer uses 17 meshes against soft 5 and effective hard 17. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/brain-48-placenta.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-brain-placenta-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-heart",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "task": "Locate the four-chamber window within the fetal thorax relative to the head and trunk.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.937 mm and 1.00 px. Axial shows the head at one end of an elongated body and the boxed cardiac cluster toward the thorax.",
+        "form": "The matched clay views and fetal exterior control preserve a distinct head, flexed trunk and limbs on one closed outward shell. Facial and digit detail are schematic.",
+        "readability": "Axial shows the head at one end of an elongated body and the boxed cardiac cluster toward the thorax. Sagittal confirms the colored chambers are inside the fetal outline. Toggling the exterior leaves the chamber cluster and the outer maternal contour. Confine the action to gross thoracic orientation.",
+        "economy": "One 144,032-byte mesh, 8,000 triangles versus 71,152 previously. Current consumer uses 17 meshes against soft 5 and effective hard 17. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/heart-8-fetus.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-heart-fetus-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-heart",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Distinguish the posterior placental plate from the intrathoracic chamber cluster at the four-chamber stop.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.782 mm and 0.56 px. Sagittal exposes a broad plate on the far side of the chambers inside the separate outer wall.",
+        "form": "Two clay views show the broad disc and curved, hooked rim. A single closed outward shell retains the authored rim opening. No open edges or intersecting nonincident faces.",
+        "readability": "Sagittal exposes a broad plate on the far side of the chambers inside the separate outer wall. The oblique opening partly overlaps the chambers; sagittal separates them. Omission removes the plate and leaves the cardiac structures and wall. The plate and heart surface centres are at 111 and 85 mm along the beam. Chamber boundaries belong to separate exports.",
+        "economy": "One 144,008-byte mesh, 8,000 triangles versus 10,784 previously. Current consumer uses 17 meshes against soft 5 and effective hard 17. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/heart-8-placenta.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-heart-placenta-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-heart",
+      "part": "spine",
+      "revision": "anatomy:authored:pregnancy-mid@r01:spine",
+      "meshSha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "task": "Use the posterior segmented vertebral chain to orient the four-chamber window in 3D.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.754 mm and 0.79 px. Axial displays the segmented chain behind the cardiac cluster.",
+        "form": "The alternate clay views show 31 separate components arranged along the curved chain. Rounded, repeated components support a dorsal reference. Individual vertebral morphology exceeds this task.",
+        "readability": "Axial displays the segmented chain behind the cardiac cluster. Sagittal separates its arc from the broader red placental sheet. Omission removes the segmented reference while preserving chambers and plate. Spine and heart surface centres lie at 103 and 85 mm along the beam. The exact F8 section misses the spine. F22 has 48 full-sector pixels and zero detail pixels.",
+        "economy": "One 144,752-byte mesh, 8,000 triangles versus 23,044 previously. Current consumer uses 17 meshes against soft 5 and effective hard 17. One shared 31-segment chain gives the whole dorsal arc, about 258 triangles per segment. The small-landmark 2,000-triangle guidance is exceeded; no task-specific lighter trial."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/heart-8-spine.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-heart-spine-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "task": "Relate the saved hand window to the flexed arm, then locate the foot window at the end of the leg.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.937 mm and 1.00 px. F36 oblique and axial retain the hand near the bent forearm in the outlined window.",
+        "form": "The matched clay views and fetal exterior control preserve a distinct head, flexed trunk and limbs on one closed outward shell. Facial and digit detail are schematic.",
+        "readability": "F36 oblique and axial retain the hand near the bent forearm in the outlined window. At F48 sagittal the foot window is at the end of the lower limb below the trunk. Keyboard removal leaves the small skeletal markers at both stops and removes their limb surface context.",
+        "economy": "One 144,032-byte mesh, 8,000 triangles versus 71,152 previously. Current consumer uses 9 meshes against soft 5 and effective hard 12. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/spine-limbs-36-fetus.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Signed exact saved view and omission comparison",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/spine-limbs-48-fetus.webp",
+            "candidateLabel": "Verified saved teaching view"
+          },
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-spine-limbs-fetus-neutral-2.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Distinguish the posterior placental plate from the segmented fetal spine aligned with the saved sagittal spine window.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "baseline": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact native replay of retained authored fields, with bounded continuous surface distance and 24-view turning-silhouette deviation of 0.782 mm and 0.56 px. Sagittal shows the broad continuous plate one layer deeper than the narrow gold vertebral arc; the enclosing maternal outline remains visible.",
+        "form": "Two clay views show the broad disc and curved, hooked rim. A single closed outward shell retains the authored rim opening. No open edges or intersecting nonincident faces.",
+        "readability": "Sagittal shows the broad continuous plate one layer deeper than the narrow gold vertebral arc; the enclosing maternal outline remains visible. The two project onto each other in oblique, where the plate spreads across more of the chain. The omission restores clear sight of the arc at the same coordinates. The plate and chain surface centres are at 111 and 104 mm along the beam.",
+        "economy": "One 144,008-byte mesh, 8,000 triangles versus 10,784 previously. Current consumer uses 9 meshes against soft 5 and effective hard 12. Broad exact context stays under the 10,000-triangle lighter-trial threshold. No additional bytes or loads arise from this assessment."
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion.",
+      "comparison": {
+        "label": "Signed exact saved view and omission comparison",
+        "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/spine-limbs-10-placenta.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral view",
+            "candidate": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/pregnancy-mid-spine-limbs-placenta-neutral-1.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-mid-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "abdomen-48-placenta.webp": "474b57f4cec9cbe380c2eac579910d451c47c9ef6e90f553874d0cb75aed60d9",
+    "pregnancy-mid-abdomen-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "abdomen-10-spine.webp": "69d7023d5b727f30c6722b97fdb56b16c7f0d0d329bf4911e746990f4e88ba6e",
+    "pregnancy-mid-abdomen-spine-neutral-1.webp": "899c0bc24eb9faa162594a216ca8b026e4ba503b2193d93d0691647778bfc2fe",
+    "brain-48-fetus.webp": "8eac52f8aaaa423abdd53f3dcf38f99a7aa9620452e6d69d4c730dfb63859f20",
+    "pregnancy-mid-brain-fetus-neutral-1.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "brain-48-placenta.webp": "bafff63abf46c6809bb6963ab6b937dce6fdbed4d83a04a4d1a7695abeace6eb",
+    "pregnancy-mid-brain-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "heart-8-fetus.webp": "16035c070ebe220ba6b6e12b5736cb3f2ac6b82576f5635b8948163a3bdc82f0",
+    "pregnancy-mid-heart-fetus-neutral-1.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "heart-8-placenta.webp": "2de521197b06f59c4b1d1a58387ffa88ab99944cc146a75dd3498aa692bcabfb",
+    "pregnancy-mid-heart-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "heart-8-spine.webp": "f8611afbd12e1bc30b85c638e5319eb821408d152a1ddba47398ae3a03587eac",
+    "pregnancy-mid-heart-spine-neutral-1.webp": "899c0bc24eb9faa162594a216ca8b026e4ba503b2193d93d0691647778bfc2fe",
+    "spine-limbs-36-fetus.webp": "63ef200fdd19f1031390943766fe5bdb4e3597ff619e4cfdfa65f78d5c4e6971",
+    "spine-limbs-48-fetus.webp": "ef4a47e523ecdda93dabc90280cc9cb1c7bd045c2b9979e633ce16c680438a13",
+    "pregnancy-mid-spine-limbs-fetus-neutral-2.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "spine-limbs-10-placenta.webp": "8e370f52a1c348e949b818958b8fb91bbc2038b5be81526b26c8da895889da0f",
+    "pregnancy-mid-spine-limbs-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62"
+  },
+  "measurementsSha256": "e25e62093f2def7d4654ce075f8b42bd7a62576b5e1609555b26badb78966db9"
+}

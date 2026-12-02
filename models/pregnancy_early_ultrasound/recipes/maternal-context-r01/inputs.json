@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "base": "651edeec",
+  "stockSeal": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a",
+  "case": "authored-pregnancy-7-weeks",
+  "millimetresPerSceneUnit": 1.5,
+  "role": "gestational_rim",
+  "sources": {
+    "experiments/ultrasound-sweep/build_abdomen.py": {
+      "bytes": 22560,
+      "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
+    },
+    "experiments/ultrasound-sweep/build_early_pregnancy.py": {
+      "bytes": 14044,
+      "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552"
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "bytes": 3982,
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "bytes": 1475,
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    }
+  },
+  "environment": {
+    "Python": "3.12",
+    "NumPy": "2.2.6",
+    "SciPy": "1.16.1",
+    "scikit-image": "0.25.2",
+    "Pillow": "11.3.0",
+    "PyMeshLab": "2025.7.post1"
+  },
+  "reduction": {
+    "targetTriangles": 9950,
+    "qualityThreshold": 0.3,
+    "method": "Quadric edge collapse with topology and normal preservation and no smoothing or refit."
+  },
+  "stock": {
+    "boundsRasMm": [
+      [
+        -13,
+        -24,
+        -18
+      ],
+      [
+        20,
+        8,
+        18
+      ]
+    ],
+    "pitchMm": 0.25,
+    "identity": {
+      "bytes": 4063016,
+      "sha256": "6ec6c4d429ead6735c69b94b74e421007027486814f5fed2c9a0103a242d351f",
+      "triangles": 225720
+    },
+    "recoveryArchives": [
+      {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-early.zip",
+        "identity": {
+          "bytes": 5744718,
+          "sha256": "8846a723ffaa3521ad636e0560eba03b11a99c13de15d6d1f8ca450ad8517317"
+        },
+        "member": "geometry/6ec6c4d429ead6735c69b94b74e421007027486814f5fed2c9a0103a242d351f.mesh"
+      }
+    ],
+    "workedAliases": [
+      "sweeps/pregnancy-early/scenes/gestational_rim.mesh"
+    ]
+  },
+  "display": {
+    "identity": {
+      "bytes": 179156,
+      "sha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+      "triangles": 9950
+    },
+    "path": "models/pregnancy_early_ultrasound/exports/maternal-context-r01/gestational-rim.mesh"
+  },
+  "standaloneUses": [
+    {
+      "sweep": "pregnancy-early",
+      "frame": 12
+    }
+  ]
+}

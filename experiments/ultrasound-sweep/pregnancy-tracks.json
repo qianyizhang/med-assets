@@ -46,6 +46,26 @@
     {
       "id": "pregnancy-placenta",
       "sceneAssets": {
+        "calvarium": {"asset": "anatomy:authored:pregnancy-first", "revision": "calvarium-r01", "export": "calvarium", "registration": "native"},
+        "choroid_plexus": {"asset": "anatomy:authored:pregnancy-first", "revision": "choroid-plexus-r01", "export": "choroid-plexus", "registration": "native"},
+        "falx": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "falx", "registration": "native"},
+        "fetal_bladder": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-landmarks-r01", "export": "fetal-bladder", "registration": "native"},
+        "nasal_bone": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "nasal-bone", "registration": "native"},
+        "nuchal_space": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "nuchal-space", "registration": "native"},
+        "spinal_echoes": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "spinal-echoes", "registration": "native"},
+        "maternal_bladder": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "maternal-context-r01",
+          "export": "maternal-bladder",
+          "registration": "native"
+        },
+        "torso": {"asset": "anatomy:authored:pregnancy-first", "revision": "r03", "export": "torso", "registration": "native"},
+        "umbilical_cord": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r02",
+          "export": "umbilical-cord",
+          "registration": "native"
+        },
         "placenta": {
           "asset": "anatomy:authored:pregnancy-first",
           "revision": "r01",
@@ -90,6 +110,26 @@
     {
       "id": "pregnancy-fetus",
       "sceneAssets": {
+        "calvarium": {"asset": "anatomy:authored:pregnancy-first", "revision": "calvarium-r01", "export": "calvarium", "registration": "native"},
+        "choroid_plexus": {"asset": "anatomy:authored:pregnancy-first", "revision": "choroid-plexus-r01", "export": "choroid-plexus", "registration": "native"},
+        "falx": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "falx", "registration": "native"},
+        "fetal_bladder": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-landmarks-r01", "export": "fetal-bladder", "registration": "native"},
+        "nasal_bone": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "nasal-bone", "registration": "native"},
+        "nuchal_space": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "nuchal-space", "registration": "native"},
+        "spinal_echoes": {"asset": "anatomy:authored:pregnancy-first", "revision": "fetal-detail-surfaces-r01", "export": "spinal-echoes", "registration": "native"},
+        "maternal_bladder": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "maternal-context-r01",
+          "export": "maternal-bladder",
+          "registration": "native"
+        },
+        "torso": {"asset": "anatomy:authored:pregnancy-first", "revision": "r03", "export": "torso", "registration": "native"},
+        "umbilical_cord": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "r02",
+          "export": "umbilical-cord",
+          "registration": "native"
+        },
         "placenta": {
           "asset": "anatomy:authored:pregnancy-first",
           "revision": "r01",

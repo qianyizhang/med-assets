@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-early@r02:torso",
+      "meshSha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "baseline": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+      "task": "Locate the transabdominal approach to the intrauterine sac and track relocation to the yolk sac, embryo and cardiac-region planes.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Stage-correct native coordinates and separate held and matched pose controls. All 49 saved frames have zero observed skin and first-boundary drift, including the independently tested filled aperture.",
+        "form": "Recognizable curved maternal wall and seated transducer from two angles; the opaque exterior retains the intentional model truncation. The usual translucent body makes the internal location visible. No independent patient or anatomical-stage shape reference supports an additional point.",
+        "readability": "At 12 the sagittal sector is edge-on. The matched oblique view shows the probe seated on the anterior surface and its sector reaching the highlighted intrauterine window. Sagittal 29 and 48 plus the magnified sections distinguish the embryo/yolk and cardiac-region windows.",
+        "economy": "Single closed 48,000-triangle, 864,032-byte display. Measured worst stock sample 0.753 mm at [-26.0, -73.33, -79.0] RAS mm. Protected cap and aperture hold and the five orthographic views move at most 1.42 pixels at 2 px/mm."
+      },
+      "note": "Static external probe orientation on the six named authored sweeps. Clinical shape validation, diagnostic interpretation, dating, fluid or biometry measurements, and flow remain outside these ratings.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-early.webp",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-first@r03:torso",
+      "meshSha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "baseline": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+      "task": "Follow the external probe over the fetal nuchal and midsagittal profiles and rotate to the axial head view.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Stage-correct native coordinates and separate held and matched pose controls. All 49 saved frames have zero observed skin and first-boundary drift, including the independently tested filled aperture.",
+        "form": "Recognizable curved maternal wall and seated transducer from two angles; the opaque exterior retains the intentional model truncation. The usual translucent body makes the internal location visible. No independent patient or anatomical-stage shape reference supports an additional point.",
+        "readability": "Sagittal 0 and 12 show the probe against the maternal skin and the fan crossing the fetal profile. At axial 48 the probe is above the transverse maternal outline and the bilateral head structures orient the section.",
+        "economy": "Single closed 48,000-triangle, 864,032-byte display. Measured worst stock sample 0.753 mm at [-26.0, -73.33, -79.0] RAS mm. Protected cap and aperture hold and the five orthographic views move at most 1.42 pixels at 2 px/mm."
+      },
+      "note": "Static external probe orientation on the six named authored sweeps. Clinical shape validation, diagnostic interpretation, dating, fluid or biometry measurements, and flow remain outside these ratings.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-fetus.webp",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-first@r03:torso",
+      "meshSha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "baseline": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+      "task": "Follow the probe from the posterior placental window to the transverse placental view, with the posterior uterine wall in context.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Stage-correct native coordinates and separate held and matched pose controls. All 49 saved frames have zero observed skin and first-boundary drift, including the independently tested filled aperture.",
+        "form": "Recognizable curved maternal wall and seated transducer from two angles; the opaque exterior retains the intentional model truncation. The usual translucent body makes the internal location visible. No independent patient or anatomical-stage shape reference supports an additional point.",
+        "readability": "Sagittal 12 locates the maternal approach, with the posterior disc behind the fetal body. At axial 48 the scan shows the curved posterior disc below the fetus while the sector crosses the transverse maternal outline.",
+        "economy": "Single closed 48,000-triangle, 864,032-byte display. Measured worst stock sample 0.753 mm at [-26.0, -73.33, -79.0] RAS mm. Protected cap and aperture hold and the five orthographic views move at most 1.42 pixels at 2 px/mm."
+      },
+      "note": "Static external probe orientation on the six named authored sweeps. Clinical shape validation, diagnostic interpretation, dating, fluid or biometry measurements, and flow remain outside these ratings.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-placenta.webp",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-late@r06:torso",
+      "meshSha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+      "baseline": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd",
+      "task": "Relate probe relocation to the head, abdominal and femoral planes in the same maternal exterior.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Stage-correct native coordinates and separate held and matched pose controls. All 49 saved frames have zero observed skin and first-boundary drift, including the independently tested filled aperture.",
+        "form": "Recognizable curved maternal wall and seated transducer from two angles; the opaque exterior retains the intentional model truncation. The usual translucent body makes the internal location visible. No independent patient or anatomical-stage shape reference supports an additional point.",
+        "readability": "In axial 12 and 30 the probe meets the same curved maternal exterior at different positions. The full overlays identify head then abdomen. Sagittal 48 brings the lateral upper segment of the fetus into the beam and the section shows the elongated femoral shaft.",
+        "economy": "Single closed 48,000-triangle, 864,032-byte display. Measured worst stock sample 1.039 mm at [44.0, 59.58, -128.0] RAS mm. Protected cap and aperture hold and the five orthographic views move at most 1.42 pixels at 2 px/mm."
+      },
+      "note": "Static external probe orientation on the six named authored sweeps. Clinical shape validation, diagnostic interpretation, dating, fluid or biometry measurements, and flow remain outside these ratings.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-late-biometry.webp",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-cord",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-late@r06:torso",
+      "meshSha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+      "baseline": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd",
+      "task": "Find the external approach to the fetal cord insertion and relocate the beam to the free-loop window.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Stage-correct native coordinates and separate held and matched pose controls. All 49 saved frames have zero observed skin and first-boundary drift, including the independently tested filled aperture.",
+        "form": "Recognizable curved maternal wall and seated transducer from two angles; the opaque exterior retains the intentional model truncation. The usual translucent body makes the internal location visible. No independent patient or anatomical-stage shape reference supports an additional point.",
+        "readability": "At sagittal 12 the surface-seated probe projects a sector through the elongated cord segment at the insertion view. At axial 48 it crosses the loop as a small circular section. The paired overlays disambiguate the target at this display size.",
+        "economy": "Single closed 48,000-triangle, 864,032-byte display. Measured worst stock sample 1.039 mm at [44.0, 59.58, -128.0] RAS mm. Protected cap and aperture hold and the five orthographic views move at most 1.42 pixels at 2 px/mm."
+      },
+      "note": "Static external probe orientation on the six named authored sweeps. Clinical shape validation, diagnostic interpretation, dating, fluid or biometry measurements, and flow remain outside these ratings.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-late-cord.webp",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-late@r06:torso",
+      "meshSha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+      "baseline": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd",
+      "task": "Relate the cephalic, anterior placental and vertical fluid-pocket windows to the maternal surface.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Stage-correct native coordinates and separate held and matched pose controls. All 49 saved frames have zero observed skin and first-boundary drift, including the independently tested filled aperture.",
+        "form": "Recognizable curved maternal wall and seated transducer from two angles; the opaque exterior retains the intentional model truncation. The usual translucent body makes the internal location visible. No independent patient or anatomical-stage shape reference supports an additional point.",
+        "readability": "Sagittal 12 seats the probe low beside the presenting head. At 30 the probe is farther up the maternal wall with the section crossing anterior placenta. Coronal 48 and its oblique alternate orient the pocket in the lateral window and the magnified overlay shows the fixed span.",
+        "economy": "Single closed 48,000-triangle, 864,032-byte display. Measured worst stock sample 1.039 mm at [44.0, 59.58, -128.0] RAS mm. Protected cap and aperture hold and the five orthographic views move at most 1.42 pixels at 2 px/mm."
+      },
+      "note": "Static external probe orientation on the six named authored sweeps. Clinical shape validation, diagnostic interpretation, dating, fluid or biometry measurements, and flow remain outside these ratings.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-late-presentation.webp",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "meshSha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "baseline": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "task": "Relate the external probe to the abdominal circumference plane and fetal cord insertion.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Directed cap and probe contact geometry were tested directly against the authored reference at native 1.5 mm per scene unit. The saved depth arrangement and all original pose/scan inputs are preserved.",
+        "form": "Curved maternal outline and seated lens remain legible in two angles, including the opaque exterior overview. Intentional planar truncations remain recognizable. Specialist anatomy of maternal contours has no independent reference here.",
+        "readability": "The thin edge-on fan widens as the probe rotates on the maternal wall. The magnified sections distinguish the round abdominal plane from the projecting cord insertion.",
+        "economy": "The reduced shell retains exact cap-rim support and 48,000 of the original 124,464 triangles. Worst sampled change is 0.860 mm on the lower posterior surface, with at most 1 pixel silhouette displacement at 2 px/mm."
+      },
+      "note": "Static maternal surface and probe orientation in the named modeled windows. No clinical measurements, diagnostic interpretation, vessel identity qualification or specialist anatomy validation.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-mid-abdomen.png",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "meshSha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "baseline": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "task": "Relate the maternal approach to the transthalamic head plane and midsagittal profile.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Directed cap and probe contact geometry were tested directly against the authored reference at native 1.5 mm per scene unit. The saved depth arrangement and all original pose/scan inputs are preserved.",
+        "form": "Curved maternal outline and seated lens remain legible in two angles, including the opaque exterior overview. Intentional planar truncations remain recognizable. Specialist anatomy of maternal contours has no independent reference here.",
+        "readability": "The transverse beam crosses the paired thalami. The side view at 48 shows the probe turn to the profile, with the highlighted section confirming the change of plane.",
+        "economy": "The reduced shell retains exact cap-rim support and 48,000 of the original 124,464 triangles. Worst sampled change is 0.860 mm on the lower posterior surface, with at most 1 pixel silhouette displacement at 2 px/mm."
+      },
+      "note": "Static maternal surface and probe orientation in the named modeled windows. No clinical measurements, diagnostic interpretation, vessel identity qualification or specialist anatomy validation.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-mid-brain.png",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "meshSha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "baseline": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "task": "Orient the maternal probe and beam between the four-chamber and three-vessels-and-trachea planes.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Directed cap and probe contact geometry were tested directly against the authored reference at native 1.5 mm per scene unit. The saved depth arrangement and all original pose/scan inputs are preserved.",
+        "form": "Curved maternal outline and seated lens remain legible in two angles, including the opaque exterior overview. Intentional planar truncations remain recognizable. Specialist anatomy of maternal contours has no independent reference here.",
+        "readability": "Both external windows are close. The small shift at the maternal surface remains legible with the sector and oblique alternate, and the magnified overlays distinguish the chamber and vessel planes.",
+        "economy": "The reduced shell retains exact cap-rim support and 48,000 of the original 124,464 triangles. Worst sampled change is 0.860 mm on the lower posterior surface, with at most 1 pixel silhouette displacement at 2 px/mm."
+      },
+      "note": "Static maternal surface and probe orientation in the named modeled windows. No clinical measurements, diagnostic interpretation, vessel identity qualification or specialist anatomy validation.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-mid-heart.png",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "meshSha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "baseline": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "task": "Follow the external probe from the posterior placental edge and cervix to the placental cord insertion.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Directed cap and probe contact geometry were tested directly against the authored reference at native 1.5 mm per scene unit. The saved depth arrangement and all original pose/scan inputs are preserved.",
+        "form": "Curved maternal outline and seated lens remain legible in two angles, including the opaque exterior overview. Intentional planar truncations remain recognizable. Specialist anatomy of maternal contours has no independent reference here.",
+        "readability": "The lateral view shows the change in angulation on the lower abdominal wall. The full overlays distinguish the cervical canal near the disc edge at 12 from the cord on the placental face at 48.",
+        "economy": "The reduced shell retains exact cap-rim support and 48,000 of the original 124,464 triangles. Worst sampled change is 0.860 mm on the lower posterior surface, with at most 1 pixel silhouette displacement at 2 px/mm."
+      },
+      "note": "Static maternal surface and probe orientation in the named modeled windows. No clinical measurements, diagnostic interpretation, vessel identity qualification or specialist anatomy validation.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-mid-placenta.png",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "torso",
+      "revision": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "meshSha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "baseline": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "task": "Relate the external approach to the sagittal spine and femur length planes.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Directed cap and probe contact geometry were tested directly against the authored reference at native 1.5 mm per scene unit. The saved depth arrangement and all original pose/scan inputs are preserved.",
+        "form": "Curved maternal outline and seated lens remain legible in two angles, including the opaque exterior overview. Intentional planar truncations remain recognizable. Specialist anatomy of maternal contours has no independent reference here.",
+        "readability": "The nearly edge-on sagittal sector follows the spinal axis; the oblique alternate supplies orientation. At 24 the probe sits on the lateral convexity, with a single long shaft in the magnified section.",
+        "economy": "The reduced shell retains exact cap-rim support and 48,000 of the original 124,464 triangles. Worst sampled change is 0.860 mm on the lower posterior surface, with at most 1 pixel silhouette displacement at 2 px/mm."
+      },
+      "note": "Static maternal surface and probe orientation in the named modeled windows. No clinical measurements, diagnostic interpretation, vessel identity qualification or specialist anatomy validation.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Matched torso display, probe and authored section",
+        "candidate": "asset-reviews/pregnancy-torsos-wave-5a/pregnancy-mid-spine-limbs.png",
+        "candidateLabel": "Independently reviewed saved views"
+      },
+      "links": [
+        {
+          "label": "Exact source, views and independent decisions",
+          "href": "asset-reviews/pregnancy-torsos-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "pregnancy-early.webp": "8ad0d4287f1276de2d0642bf5395a644b3df31b878fb751d7c31928b333898bf",
+    "pregnancy-fetus.webp": "e61cec61272b7c4c140b2ef829b60f360a35f9d91334500694c7fae3e7251f0c",
+    "pregnancy-placenta.webp": "6d43cb9bdc0e58dc7523679230ff82d825f094f7321a2c2f1951ea5a66ceba68",
+    "pregnancy-late-biometry.webp": "e3d12bca974b7a69a7c4a8373664f1496b99d8f581d4341e020bececaeeebe8a",
+    "pregnancy-late-cord.webp": "b8b35f0df092945d7bbbde3bff459583da1f858c55d45f46d304db77e97f3a12",
+    "pregnancy-late-presentation.webp": "a8cb7fc76e2d2ae1aa5c60b087fc37bae709472422e40d8a3b96c8b2e5b508dd",
+    "pregnancy-mid-abdomen.png": "4d397307e4e241ff1a66cf5e08db41997b86b98be73e63c93d6f42803fb0411f",
+    "pregnancy-mid-brain.png": "d50918827e8e1657b53ec2a7f2f40737b1ac60d8963540e786c9355b91965d2f",
+    "pregnancy-mid-heart.png": "7650cbd313562fb572f2301f873bb0bb9ded09b65a6a346061121d0a6ede46dc",
+    "pregnancy-mid-placenta.png": "c93b46a337d8643695a6d6a0ab730e0829b4d49a40076492a5417b444768819b",
+    "pregnancy-mid-spine-limbs.png": "2862c94ac60188e6a21a813658b2a5f0cce36ab3612ba4399cf6ba0134251a06"
+  },
+  "measurementsSha256": "311a00a229efce1c1c309610db105ba43b78602ca9e32995ac4e3cc7f448d205"
+}

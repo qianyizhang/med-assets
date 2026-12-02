@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "thyroid-left",
+      "part": "torso",
+      "baseline": "8757b666833f9df2f44611af5f5b1b78122481165dfe3b91d7263c195e9c0e60",
+      "revision": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+      "meshSha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the left thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 833 aperture rays on this side agree with the original packed display to below 4.5e-15 mm. The maximum center error is 0.06453 mm against 0.5 mm. Native topology and 67,781 protected oriented faces are retained. The 49 poses and 98 scans and overlays retain their exact bytes.",
+        "form": "The left jaw transition and visible probe seat remain intelligible in the three matched opaque oblique frames.",
+        "readability": "Opaque oblique shows probe seating below the chin. At 35 percent opacity the axial comparison makes the rectangular field and central thyroid landmarks visible at all three saved stops.",
+        "economy": "One shared bilateral mesh falls from 262,680 to 114,544 triangles and from 4,748,984 to 2,082,536 bytes. Both hard caps pass. Both soft comparison triggers remain exceeded."
+      },
+      "note": "Static orientation at the named thyroid sweep stops. Coarser shading remains away from the task area, on the cheeks, lips and posterior shoulder. Clinical interpretation, facial anatomy and metrics are outside this assessment.",
+      "comparison": {
+        "label": "Opaque probe seating \u00b7 frames 0, 12, 48",
+        "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-left-opaque-oblique.webp",
+        "candidateLabel": "Original and exact revised body",
+        "views": [
+          {
+            "label": "Axial field with exterior at 35 percent opacity",
+            "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-left-translucent-axial.webp",
+            "candidateLabel": "Original and exact revised body"
+          },
+          {
+            "label": "Under-chin shading comparison",
+            "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-left-jaw.webp",
+            "candidateLabel": "Original and audited reduction views"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact packed geometry and named-view evidence",
+          "href": "asset-reviews/thyroid-torso-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "thyroid-right",
+      "part": "torso",
+      "baseline": "8757b666833f9df2f44611af5f5b1b78122481165dfe3b91d7263c195e9c0e60",
+      "revision": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+      "meshSha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the right thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 833 aperture rays on this side agree with the original packed display to below 4.5e-15 mm. The maximum center error is 0.06453 mm against 0.5 mm. Native topology and 67,781 protected oriented faces are retained. The 49 poses and 98 scans and overlays retain their exact bytes.",
+        "form": "The original submental shading remains clear at the right probe approach. The saved comparison differs by at most one 8-bit channel step per pixel in the reviewed right crop.",
+        "readability": "Opaque oblique shows probe seating below the chin. At 35 percent opacity the axial comparison makes the rectangular field and central thyroid landmarks visible at all three saved stops.",
+        "economy": "One shared bilateral mesh falls from 262,680 to 114,544 triangles and from 4,748,984 to 2,082,536 bytes. Both hard caps pass. Both soft comparison triggers remain exceeded."
+      },
+      "note": "Static orientation at the named thyroid sweep stops. Coarser shading remains away from the task area, on the cheeks, lips and posterior shoulder. Clinical interpretation, facial anatomy and metrics are outside this assessment.",
+      "comparison": {
+        "label": "Opaque probe seating \u00b7 frames 0, 12, 48",
+        "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-right-opaque-oblique.webp",
+        "candidateLabel": "Original and exact revised body",
+        "views": [
+          {
+            "label": "Axial field with exterior at 35 percent opacity",
+            "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-right-translucent-axial.webp",
+            "candidateLabel": "Original and exact revised body"
+          },
+          {
+            "label": "Under-chin shading comparison",
+            "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-right-jaw.webp",
+            "candidateLabel": "Original and audited reduction views"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact packed geometry and named-view evidence",
+          "href": "asset-reviews/thyroid-torso-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "thyroid-left-opaque-oblique.webp": "a9f865b9582c55f316713b2c5a0edb180f54fa9aca7134ad2347d823c6a2e8fb",
+    "thyroid-left-translucent-axial.webp": "c73ee2bcca2b5a2c2d431023e9e60f2356e66d15319baebcdfeca89161e7c10a",
+    "thyroid-left-jaw.webp": "f03450e63538ee31360f7a4e56cae82a488fc758ddccf135269a44717fe5cd34",
+    "thyroid-right-opaque-oblique.webp": "acb26831844f891afd0ec9efaefffdb19065bc7c3c5c221b3b2b6690dd818b17",
+    "thyroid-right-translucent-axial.webp": "2d7e0398e9b12a61f91ce9859aaad936a7fa4bbc98ba7fe5ca2d8729aac08dbd",
+    "thyroid-right-jaw.webp": "d3064a3207d65c262addb6d55fd1f13c65316b998155ff60e81ceddde4e7ed36"
+  },
+  "measurementsSha256": "99ca1fd85a8a9448b908e0f91602a61821677514a46e2e247cb7d004c52a279f"
+}

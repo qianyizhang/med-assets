@@ -94,6 +94,64 @@ def _pin(tmp: Path, record: dict, raw: bytes) -> PortExpectation:
     )
 
 
+def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> None:
+    tmp, record, glb = package
+    record["parts"][0]["partId"] = "skin"
+    record["revisions"][0]["exports"][0]["partIds"] = ["skin"]
+    glb_pin = _pin(tmp, record, glb)
+    path = f"{OWNER}/torso.mesh"
+    raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
+    (tmp / path).write_bytes(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    part_ids = ["skin"]
+    torso = dict(
+        id="torso",
+        path=path,
+        format="mesh",
+        partIds=part_ids,
+        triangles=1,
+        sha256=digest,
+        bytes=len(raw),
+        voxelGrid=dict(
+            case="s1233",
+            shape=[8, 8, 8],
+            rasMmFromVoxel=[[1.5, 0, 0, 0], [0, 1.5, 0, 0], [0, 0, 1.5, 0], [0, 0, 0, 1]],
+        ),
+    )
+    record["revisions"].append(
+        dict(
+            revisionId="liver-fit-r01",
+            status="provisional",
+            frame=dict(convention="voxel-index", units="voxel", sweep="liver"),
+            recipe="recipe.py",
+            sourceIds=["source:example"],
+            exports=[torso],
+        )
+    )
+    (tmp / RECORD).write_text(json.dumps(record))
+    packed_pin = PortExpectation(
+        ref=ExportRef(asset=ASSET, revision="liver-fit-r01", export="torso"),
+        record=RECORD,
+        path=path,
+        sha256=digest,
+        bytes=len(raw),
+        triangles=1,
+    )
+    packed = check_port(tmp, packed_pin)
+    assert packed.mesh is not None and packed.mesh.triangles == 1
+    assert [(part.id, part.selectors) for part in packed.export.parts] == [("skin", ())]
+    with pytest.raises(AssetKitError, match="Missing required selectors"):
+        check_port(tmp, packed_pin.model_copy(update={"selectors": ("Capsule",)}))
+    assert check_port(tmp, glb_pin).export.parts[0].selectors == ("Capsule",)
+    with pytest.raises(AssetKitError, match="Missing required selectors"):
+        check_port(tmp, glb_pin.model_copy(update={"selectors": ("wrong",)}))
+    record["parts"].append(dict(partId="context"))
+    part_ids.append("context")
+    (tmp / RECORD).write_text(json.dumps(record))
+    with pytest.raises(AssetKitError, match="declare exactly one whole part"):
+        check_port(tmp, packed_pin)
+
+
 def test_sync_applies_reviewed_token_once_even_with_concurrent_writers(package) -> None:
     tmp, _, raw = package
     manifest = tmp / RECORD

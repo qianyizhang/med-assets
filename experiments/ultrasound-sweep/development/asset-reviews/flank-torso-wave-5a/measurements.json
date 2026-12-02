@@ -1,0 +1,1085 @@
+{
+  "base": "4cde4dbe4468d325a66f32fbe3139f5c9e0734c2",
+  "sourceManifestSha256": "89c933f99331bace87049a9677d9b2f01f1937af26201bd235faedad01261d54",
+  "independentReviewSha256": "0771fa5ba6a180da0d07be8cd2bf5c505b155f96a4662af792a40f008e9de487",
+  "assessmentSourceSha256": "1c3fad1ec843263543f1da7578ff7dda73f8d428daa2c0f1b6afc285ac4a2054",
+  "scope": "Static exterior probe seating and field orientation at the two saved stops per route",
+  "taskEvidence": {
+    "spleen": {
+      "independentAssessment": {
+        "poseFilesAndRasters": 99,
+        "rays": {
+          "authoredRayCount": 343,
+          "maxCenterMm": 0.06056071153609599,
+          "maxApertureChangeMm": 7.105427357601002e-15,
+          "centeredFixedAxisWithin1mm": 0,
+          "fixedAxisOffsetsWithin1mm": 0,
+          "maxLocalFixedAxisChangeMm": null,
+          "baselineFixedAxisCenterRangeMm": [
+            -176.88303438090242,
+            -170.38627784548336
+          ],
+          "worstFixedAxis": {
+            "frame": 0,
+            "offsetMm": 18,
+            "beforeMm": -160.81703062308355,
+            "afterMm": -160.26819756892385
+          },
+          "beamDirectionAtFrame12": [
+            0.3419292279739561,
+            0.9148106537899704,
+            0.21495550881403694
+          ]
+        },
+        "workedAlias": "worked/sweeps/spleen/scenes/torso.mesh",
+        "sha256": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
+        "agentAssessment": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "task": "Identify the external flank probe seat and orient the field relative to this sweep target in the saved oblique and sagittal views at frames 12 and 48."
+      },
+      "protectedContacts": {
+        "legacy": {
+          "sha256": "eb0cbc8338566dd811753e6dbe6135de45c8cbc311969410591da160e8963e37",
+          "bytes": 3670196,
+          "triangles": 203382
+        },
+        "candidate": {
+          "sha256": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
+          "bytes": 2620652,
+          "triangles": 145074
+        },
+        "rays": {
+          "first": 343,
+          "fixedLateralAxis": 343
+        },
+        "maxCenterFirstHitMm": 0.06056071153609599,
+        "maxCenterFixedAxisMm": 176.81185915265885,
+        "fixedAxisIsLocalContact": false,
+        "maxFirstHitDeltaMm": 7.105427357601002e-15,
+        "maxFixedAxisDeltaMm": 0.5488330541597009,
+        "followingLandmarkMask": {
+          "rib_right_6": "ccd2618fba7e03a27cb13ba3a8831845506fb793d0fa9482b171860ada3db245",
+          "rib_right_7": "5e49c1e34e589ad4fbad36007f5de92c096bd447120226701da4a72e42e6d146",
+          "rib_right_8": "fa9b541b26c497791b10cf5157474ba8db97735d93b4cfe0f962a615e32b5679",
+          "rib_right_9": "42770e3afda885c96082860e4e3144da3a94a60365840f722140a7303e90a9da",
+          "rib_right_10": "1a957a8e6e4c5b68c7e52d5d1cc2d192dc269ba2688bf9c21ed4d20179f47a15"
+        },
+        "savedCenterContactsMm": {
+          "first": {
+            "12": [
+              0.06010118927524112,
+              0.06010118927524129
+            ],
+            "48": [
+              0.06010118927523286,
+              0.060101189275233
+            ]
+          },
+          "fixedLateralAxis": {
+            "12": [
+              -176.88303438090236,
+              -176.81185915265877
+            ],
+            "48": [
+              -176.88303438090236,
+              -176.81185915265883
+            ]
+          }
+        },
+        "originalTopology": {
+          "components": 100,
+          "euler": 20,
+          "openEdges": 1512,
+          "nonmanifoldEdges": 0,
+          "misorientedTwoFaceEdges": 0,
+          "degenerateTriangles": 0,
+          "duplicateFaces": 0,
+          "componentSizesVertices": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            8,
+            47178,
+            54949
+          ]
+        },
+        "candidateTopology": {
+          "components": 100,
+          "euler": 20,
+          "openEdges": 1512,
+          "nonmanifoldEdges": 0,
+          "misorientedTwoFaceEdges": 0,
+          "degenerateTriangles": 0,
+          "duplicateFaces": 0,
+          "componentSizesVertices": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            8,
+            33629,
+            39344
+          ]
+        },
+        "gates": {
+          "hardBudget": true,
+          "centerContact": true,
+          "aperture": true,
+          "fixedAxisWhenLocal": true,
+          "nativeBounds": true,
+          "topologyAndWinding": true
+        },
+        "softWarnings": true
+      },
+      "opaqueOutline": {
+        "12/oblique": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 91
+        },
+        "12/sagittal": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 89
+        },
+        "48/oblique": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 91
+        },
+        "48/sagittal": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 89
+        }
+      }
+    },
+    "kidney-left": {
+      "independentAssessment": {
+        "poseFilesAndRasters": 99,
+        "rays": {
+          "authoredRayCount": 343,
+          "maxCenterMm": 0.13219030043227314,
+          "maxApertureChangeMm": 8.881784197001252e-16,
+          "centeredFixedAxisWithin1mm": 49,
+          "fixedAxisOffsetsWithin1mm": 223,
+          "maxLocalFixedAxisChangeMm": 2.220446049250313e-16,
+          "baselineFixedAxisCenterRangeMm": [
+            -0.13487978302883896,
+            0.11845020048673503
+          ],
+          "worstFixedAxis": {
+            "frame": 39,
+            "offsetMm": -18,
+            "beforeMm": 2.69316352442591,
+            "afterMm": 2.693163524425909
+          },
+          "beamDirectionAtFrame12": [
+            0.9862829084439753,
+            -0.13083344703848648,
+            0.10064111310652807
+          ]
+        },
+        "workedAlias": "worked/sweeps/kidney-left/scenes/torso.mesh",
+        "sha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
+        "silhouettePeakAtFrame48": [
+          {
+            "maxPx": 2.23606797749979,
+            "pixelXY": [
+              [
+                711,
+                212
+              ],
+              [
+                712,
+                214
+              ]
+            ]
+          },
+          {
+            "maxPx": 1.0,
+            "pixelXY": [
+              [
+                611,
+                267
+              ],
+              [
+                612,
+                271
+              ],
+              [
+                612,
+                272
+              ],
+              [
+                612,
+                273
+              ],
+              [
+                613,
+                275
+              ],
+              [
+                613,
+                276
+              ],
+              [
+                613,
+                277
+              ],
+              [
+                614,
+                279
+              ],
+              [
+                614,
+                280
+              ],
+              [
+                614,
+                281
+              ],
+              [
+                615,
+                282
+              ],
+              [
+                615,
+                283
+              ]
+            ]
+          }
+        ],
+        "agentAssessment": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "task": "Identify the external flank probe seat and orient the field relative to this sweep target in the saved oblique and sagittal views at frames 12 and 48."
+      },
+      "protectedContacts": {
+        "legacy": {
+          "sha256": "0946cdd997ad471e534f248ce962ab64932aff2010d61d0dd069a1a086a9a204",
+          "bytes": 3670196,
+          "triangles": 203382
+        },
+        "candidate": {
+          "sha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
+          "bytes": 2621804,
+          "triangles": 145138
+        },
+        "rays": {
+          "first": 343,
+          "fixedLateralAxis": 343
+        },
+        "maxCenterFirstHitMm": 0.13219030043227314,
+        "maxCenterFixedAxisMm": 0.13487978302883888,
+        "fixedAxisIsLocalContact": true,
+        "maxFirstHitDeltaMm": 8.881784197001252e-16,
+        "maxFixedAxisDeltaMm": 8.881784197001252e-16,
+        "followingLandmarkMask": {
+          "rib_right_6": "ccd2618fba7e03a27cb13ba3a8831845506fb793d0fa9482b171860ada3db245",
+          "rib_right_7": "5e49c1e34e589ad4fbad36007f5de92c096bd447120226701da4a72e42e6d146",
+          "rib_right_8": "fa9b541b26c497791b10cf5157474ba8db97735d93b4cfe0f962a615e32b5679",
+          "rib_right_9": "42770e3afda885c96082860e4e3144da3a94a60365840f722140a7303e90a9da",
+          "rib_right_10": "1a957a8e6e4c5b68c7e52d5d1cc2d192dc269ba2688bf9c21ed4d20179f47a15"
+        },
+        "savedCenterContactsMm": {
+          "first": {
+            "12": [
+              0.05725517196363241,
+              0.05725517196363245
+            ],
+            "48": [
+              0.05224321706779731,
+              0.05224321706779729
+            ]
+          },
+          "fixedLateralAxis": {
+            "12": [
+              0.05781681017006557,
+              0.057816810170065625
+            ],
+            "48": [
+              0.052777871097859974,
+              0.05277787109785995
+            ]
+          }
+        },
+        "originalTopology": {
+          "components": 100,
+          "euler": 20,
+          "openEdges": 1512,
+          "nonmanifoldEdges": 0,
+          "misorientedTwoFaceEdges": 0,
+          "degenerateTriangles": 0,
+          "duplicateFaces": 0,
+          "componentSizesVertices": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            8,
+            47178,
+            54949
+          ]
+        },
+        "candidateTopology": {
+          "components": 100,
+          "euler": 20,
+          "openEdges": 1512,
+          "nonmanifoldEdges": 0,
+          "misorientedTwoFaceEdges": 0,
+          "degenerateTriangles": 0,
+          "duplicateFaces": 0,
+          "componentSizesVertices": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            8,
+            33638,
+            39367
+          ]
+        },
+        "gates": {
+          "hardBudget": true,
+          "centerContact": true,
+          "aperture": true,
+          "fixedAxisWhenLocal": true,
+          "nativeBounds": true,
+          "topologyAndWinding": true
+        },
+        "softWarnings": true
+      },
+      "opaqueOutline": {
+        "12/oblique": {
+          "symmetricMaxNearestForegroundPx": 2.23606797749979,
+          "changedForegroundPixels": 251
+        },
+        "12/sagittal": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 83
+        },
+        "48/oblique": {
+          "symmetricMaxNearestForegroundPx": 2.23606797749979,
+          "changedForegroundPixels": 251
+        },
+        "48/sagittal": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 83
+        }
+      }
+    },
+    "kidney-right": {
+      "independentAssessment": {
+        "poseFilesAndRasters": 99,
+        "rays": {
+          "authoredRayCount": 343,
+          "maxCenterMm": 2.65041711237891e-07,
+          "maxApertureChangeMm": 1.7763568394002505e-15,
+          "centeredFixedAxisWithin1mm": 49,
+          "fixedAxisOffsetsWithin1mm": 141,
+          "maxLocalFixedAxisChangeMm": 3.3306690738754696e-16,
+          "baselineFixedAxisCenterRangeMm": [
+            2.227125150966458e-08,
+            2.60825558484612e-07
+          ],
+          "worstFixedAxis": {
+            "frame": 24,
+            "offsetMm": 18,
+            "beforeMm": -2.780198379648947,
+            "afterMm": -2.7801983796489456
+          },
+          "beamDirectionAtFrame12": [
+            -0.9840924934660762,
+            -0.13054288178631612,
+            0.12050112164890729
+          ]
+        },
+        "workedAlias": "worked/sweeps/kidney-right/scenes/torso.mesh",
+        "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+        "agentAssessment": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "task": "Identify the external flank probe seat and orient the field relative to this sweep target in the saved oblique and sagittal views at frames 12 and 48."
+      },
+      "protectedContacts": {
+        "legacy": {
+          "sha256": "dd936b67047d91846d5b3fd5a19c7b2cdeaf0025580de53b4d313ff14a5370a3",
+          "bytes": 3670196,
+          "triangles": 203382
+        },
+        "candidate": {
+          "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+          "bytes": 2622308,
+          "triangles": 145166
+        },
+        "rays": {
+          "first": 343,
+          "fixedLateralAxis": 343
+        },
+        "maxCenterFirstHitMm": 2.65041711237891e-07,
+        "maxCenterFixedAxisMm": 2.60825558484612e-07,
+        "fixedAxisIsLocalContact": true,
+        "maxFirstHitDeltaMm": 1.7763568394002505e-15,
+        "maxFixedAxisDeltaMm": 1.3322676295501878e-15,
+        "followingLandmarkMask": {
+          "rib_right_6": "ccd2618fba7e03a27cb13ba3a8831845506fb793d0fa9482b171860ada3db245",
+          "rib_right_7": "5e49c1e34e589ad4fbad36007f5de92c096bd447120226701da4a72e42e6d146",
+          "rib_right_8": "fa9b541b26c497791b10cf5157474ba8db97735d93b4cfe0f962a615e32b5679",
+          "rib_right_9": "42770e3afda885c96082860e4e3144da3a94a60365840f722140a7303e90a9da",
+          "rib_right_10": "1a957a8e6e4c5b68c7e52d5d1cc2d192dc269ba2688bf9c21ed4d20179f47a15"
+        },
+        "savedCenterContactsMm": {
+          "first": {
+            "12": [
+              2.065035613624628e-07,
+              2.065035613624628e-07
+            ],
+            "48": [
+              2.065035613624628e-07,
+              2.065035613624628e-07
+            ]
+          },
+          "fixedLateralAxis": {
+            "12": [
+              2.0321860461081087e-07,
+              2.0321860461081087e-07
+            ],
+            "48": [
+              2.0321860461081087e-07,
+              2.0321860461081087e-07
+            ]
+          }
+        },
+        "originalTopology": {
+          "components": 100,
+          "euler": 20,
+          "openEdges": 1512,
+          "nonmanifoldEdges": 0,
+          "misorientedTwoFaceEdges": 0,
+          "degenerateTriangles": 0,
+          "duplicateFaces": 0,
+          "componentSizesVertices": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            8,
+            47178,
+            54949
+          ]
+        },
+        "candidateTopology": {
+          "components": 100,
+          "euler": 20,
+          "openEdges": 1512,
+          "nonmanifoldEdges": 0,
+          "misorientedTwoFaceEdges": 0,
+          "degenerateTriangles": 0,
+          "duplicateFaces": 0,
+          "componentSizesVertices": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            8,
+            33652,
+            39367
+          ]
+        },
+        "gates": {
+          "hardBudget": true,
+          "centerContact": true,
+          "aperture": true,
+          "fixedAxisWhenLocal": true,
+          "nativeBounds": true,
+          "topologyAndWinding": true
+        },
+        "softWarnings": true
+      },
+      "opaqueOutline": {
+        "12/oblique": {
+          "symmetricMaxNearestForegroundPx": 1.4142135623730951,
+          "changedForegroundPixels": 244
+        },
+        "12/sagittal": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 95
+        },
+        "48/oblique": {
+          "symmetricMaxNearestForegroundPx": 1.4142135623730951,
+          "changedForegroundPixels": 244
+        },
+        "48/sagittal": {
+          "symmetricMaxNearestForegroundPx": 1.0,
+          "changedForegroundPixels": 95
+        }
+      }
+    }
+  }
+}

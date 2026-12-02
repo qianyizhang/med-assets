@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "gallbladder",
+      "part": "ribs",
+      "baseline": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
+      "revision": "anatomy:s1233:ribs@r01:gallbladder-right-6-10",
+      "meshSha256": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Find the right costal arc relative to the probe, liver and gallbladder at the saved long- and short-axis stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Repeated extraction reproduces the named TotalSegmentator s1233 masks' exact served mesh. The native 1.5 mm case frame, probe trajectory and organ neighbors retain their placement.",
+        "form": "Ribs 6–10 sweep around the lateral liver in the broad-light exterior. The opposing angle leaves five separate curved rib silhouettes with visible cut ends.",
+        "readability": "Frame 12 shows five pale arcs beside the lateral liver, with the green gallbladder inside the imaged window. Frame 48 shows the near rib edge beside the short axis and probe.",
+        "economy": "The set is 228,920 bytes exactly as served. Its five independent rib shells each use 1,840–2,936 triangles, one selectable set and one material. Their curved outlines and terminal ends are legible in the isolated view pair."
+      },
+      "note": "Static 3D costal context at the reviewed stops. The raw source contours and grayscale rendering retain their existing purpose. The evidence supplies no acoustic shadow calibration or individual-rib pathology assessment.",
+      "links": [
+        {
+          "label": "Fixed economy comparison",
+          "href": "asset-reviews/regional-ribs-wave-5a/measurements.json"
+        }
+      ],
+      "comparison": {
+        "label": "Saved frame 12",
+        "candidate": "asset-reviews/regional-ribs-wave-5a/gallbladder-12.webp",
+        "candidateLabel": "Matched oblique orientation",
+        "views": [
+          {
+            "label": "Saved frame 48",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/gallbladder-48.webp",
+            "candidateLabel": "Matched axial orientation"
+          },
+          {
+            "label": "Isolated costal set",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/gallbladder-neutral.webp",
+            "candidateLabel": "Neutral light, matched 320 mm horizontal field"
+          }
+        ]
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "spleen",
+      "part": "ribs",
+      "baseline": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
+      "revision": "anatomy:s1233:ribs@r01:spleen-left-7-12",
+      "meshSha256": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Find the posterior left costal arc around the probe and splenic window, with the left kidney as a same-side landmark.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Repeated extraction reproduces the named TotalSegmentator s1233 masks' exact served mesh. The native 1.5 mm case frame, probe trajectory and organ neighbors retain their placement.",
+        "form": "The six long left arcs curve around the splenic window and can be followed in both neutral angles; small distal remnants are retained from the traced masks.",
+        "readability": "At frame 12 the probe sits above the purple spleen against the costal context. At frame 48 the posterior arc sits lateral to the spleen and red kidney, whose depths separate in the axial view.",
+        "economy": "The one material and one selectable region place six curved ribs and their traced remnants. Reducing its three largest shells would save 246,780 bytes, but the 24-view turning outline differs by 4.26 pixels at 3 px/mm. Preserving the denser exact silhouette keeps the reflected curve legible."
+      },
+      "note": "Static 3D costal context at the reviewed stops. The raw source contours and grayscale rendering retain their existing purpose. The evidence supplies no acoustic shadow calibration or individual-rib pathology assessment. Two small traced islands are retained. Their role in individual-rib morphology is unresolved.",
+      "links": [
+        {
+          "label": "Fixed economy comparison",
+          "href": "asset-reviews/regional-ribs-wave-5a/measurements.json"
+        }
+      ],
+      "comparison": {
+        "label": "Saved frame 12",
+        "candidate": "asset-reviews/regional-ribs-wave-5a/spleen-12.webp",
+        "candidateLabel": "Matched oblique orientation",
+        "views": [
+          {
+            "label": "Saved frame 48",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/spleen-48.webp",
+            "candidateLabel": "Matched axial orientation"
+          },
+          {
+            "label": "Isolated costal set",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/spleen-neutral.webp",
+            "candidateLabel": "Neutral light, matched 320 mm horizontal field"
+          }
+        ]
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "kidney-right",
+      "part": "ribs",
+      "baseline": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+      "revision": "anatomy:s1233:ribs@r01:kidney-right-9-12",
+      "meshSha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Relate the lower right costal arc to the probe, kidney and liver at the saved lateral and axial stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Repeated extraction reproduces the named TotalSegmentator s1233 masks' exact served mesh. The native 1.5 mm case frame, probe trajectory and organ neighbors retain their placement.",
+        "form": "Four lower arcs stay distinct along the outer curve in neutral light. Their tips and narrowing inferior segments remain identifiable in the reverse view.",
+        "readability": "Frame 12 shows the lower right arcs lateral to the liver and near the approach to the red kidney. The axial stop shows the curve lateral to the probe and kidney even where the liver overlaps in projection.",
+        "economy": "The complete four-arc right set is 23,960 triangles and 431,384 bytes. Reducing only its largest shell saved 72,720 bytes across the full set. The lighter fixture retained the saved cut loops and narrowing profile, with 0.50 px maximum outline departure in the current native-RAS comparison. All 441 sampled probe-neighborhood distances agreed; both bodies had zero shallow intercepts. The retained cost is appropriate for locating the arcs lateral to the kidney and liver in these views."
+      },
+      "note": "Static 3D costal context at frames 12 and 48. The ribs are outside the sampled frame-48 cuts. No acoustic shadow calibration or individual-rib pathology is assessed. The 103.3 mm displayed outer chord crosses the hilar recess; continuous-tissue measurement remains held.",
+      "links": [
+        {
+          "label": "Fixed economy comparison",
+          "href": "asset-reviews/regional-ribs-wave-5a/measurements.json"
+        }
+      ],
+      "comparison": {
+        "label": "Saved frame 12",
+        "candidate": "asset-reviews/regional-ribs-wave-5a/kidney-right-12.webp",
+        "candidateLabel": "Matched oblique orientation",
+        "views": [
+          {
+            "label": "Saved frame 48",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/kidney-right-48.webp",
+            "candidateLabel": "Matched axial orientation"
+          },
+          {
+            "label": "Isolated costal set",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/kidney-right-neutral.webp",
+            "candidateLabel": "Neutral light, matched 320 mm horizontal field"
+          }
+        ]
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "kidney-left",
+      "part": "ribs",
+      "baseline": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+      "revision": "anatomy:s1233:ribs@r01:kidney-left-9-12",
+      "meshSha256": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Relate the lower left costal arc to the probe, kidney and adjacent spleen at the saved lateral and axial stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Repeated extraction reproduces the named TotalSegmentator s1233 masks' exact served mesh. The native 1.5 mm case frame, probe trajectory and organ neighbors retain their placement.",
+        "form": "The four visible long arcs define the lower left exterior in both directions. The neutral comparison shows a small separate mask remnant that stays outside the named arc-location task.",
+        "readability": "Frame 12 places the arc lateral to the purple spleen and red kidney. At frame 48 the lower arcs wrap outside both structures and the lateral probe location remains visible.",
+        "economy": "The complete four-arc left set is 24,756 triangles and 445,760 bytes. Reducing only the largest shell saved 76,752 bytes across the full set. The checked lighter fixture kept the six adjacent-plane loop counts, stayed within 0.073 mm on the sampled contours and 0.79 px over 24 turns, and preserved all 182 shallow hits in 441 probe-neighborhood samples. The retained set is an appropriate cost for identifying the lateral arcs relative to the probe, kidney and spleen at the saved detail scale."
+      },
+      "note": "Static 3D costal context at frames 12 and 48. Two small traced remnants are retained; their individual morphology is unresolved. The ribs are outside the sampled frame-48 cuts. This task establishes neither acoustic shadow calibration nor rib pathology.",
+      "links": [
+        {
+          "label": "Fixed economy comparison",
+          "href": "asset-reviews/regional-ribs-wave-5a/measurements.json"
+        }
+      ],
+      "comparison": {
+        "label": "Saved frame 12",
+        "candidate": "asset-reviews/regional-ribs-wave-5a/kidney-left-12.webp",
+        "candidateLabel": "Matched oblique orientation",
+        "views": [
+          {
+            "label": "Saved frame 48",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/kidney-left-48.webp",
+            "candidateLabel": "Matched axial orientation"
+          },
+          {
+            "label": "Isolated costal set",
+            "candidate": "asset-reviews/regional-ribs-wave-5a/kidney-left-neutral.webp",
+            "candidateLabel": "Neutral light, matched 320 mm horizontal field"
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceSha256": {
+    "gallbladder-12.webp": "88cb648dc5b90489c926afa917599aa04c7d1ece6c5116bc0b178d194f56ef91",
+    "gallbladder-48.webp": "55346bf3d9d7eb1feb78dc3f63d584e75185404c31d1d19940410a0ac16e8338",
+    "gallbladder-neutral.webp": "5c13852c6ca07f42ac9d41e45d640ca31ad19f7866a6983b3879f4d74420efe3",
+    "spleen-12.webp": "5b314b7658e8b59678f1d57ae5196ec13a28f1dae609a094706f3aefe3e7c685",
+    "spleen-48.webp": "6203fe87c1c57a34bd5e758e2e7a09bc86b68b8dd42033f120ed52a7a14560f9",
+    "spleen-neutral.webp": "ec88a872b248b72b85f5c6ab65b27af16883a9f1f30e2eb2048eae83eb5481de",
+    "kidney-right-12.webp": "4c81d61bec1e7eca8ecc4091bf91acf749eee00971d6c5d8b6a623e08a057ac8",
+    "kidney-right-48.webp": "0d0e107471aa11edffc9593238010689a10fb882d615701891d5734fbbbe386c",
+    "kidney-right-neutral.webp": "a87b6fb8ffd72f1db5ce73ddec885e42b180be282a1315ebeb8ae3a6c5b5986a",
+    "kidney-left-12.webp": "a42f420b4a69c294098e3ba2ae52c3e5633d19aef539c6c639a6d792d5021c72",
+    "kidney-left-48.webp": "0a5627a9aa3640102d0f13536007fb4211ea3db0e6de18abc65dd44b42564e33",
+    "kidney-left-neutral.webp": "4e371e236bbe236305009f381dd0dd679fb4779d952642951d77860b1de2208d"
+  },
+  "measurementsSha256": "d91c674666caf2ab803ad8b246737e5463786d49b5bfdbcac6481fd3528ddafb"
+}

@@ -48,6 +48,18 @@
         0.6
       ],
       "sceneAssets": {
+        "torso": {
+          "asset": "anatomy:bp3d:skin",
+          "revision": "s1127-carotid-fit-r01",
+          "export": "torso",
+          "registration": "native"
+        },
+        "internal_jugular_vein_right": {
+          "asset": "anatomy:s1127:internal-jugular-right",
+          "revision": "r01",
+          "export": "internal-jugular-vein-right",
+          "registration": "native"
+        },
         "common_carotid_artery_right": {
           "asset": "anatomy:s1127:carotid-right",
           "revision": "r01",
@@ -89,6 +101,12 @@
         0.6
       ],
       "sceneAssets": {
+        "torso": {
+          "asset": "anatomy:bp3d:skin",
+          "revision": "s1127-carotid-fit-r01",
+          "export": "torso",
+          "registration": "native"
+        },
         "common_carotid_artery_left": {
           "asset": "anatomy:s1127:carotid-left",
           "revision": "r01",

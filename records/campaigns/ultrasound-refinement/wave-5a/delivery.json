@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "wave": "5A",
+  "status": "closed",
+  "branchAtCloseout": "codex/ultrasound-anatomy-wave-5",
+  "qualifiedCandidateCommit": "3843f65b3b2809156bde9b8e0ce7ac1a43acbc29",
+  "galleryManifestSha256": "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49",
+  "baselineSurveyReceipt": "../wave-5-survey.json",
+  "baselineSurveyReceiptSha256": "46dd65d3bed2abde3c54b7139a95f1bb75069ce7391e2ab7dded023f6453ff05",
+  "waveCloseInventory": {
+    "before": {
+      "rawInventorySha256": "73a99e566ba18111b72a0144f94e02200ad9474ee706fab302af527af3aa1af9",
+      "pinnedStandalone": 72,
+      "structuralGaps": 141,
+      "proposedProceduralExceptions": 7,
+      "pinnedUsesNeedingTaskReview": 27
+    },
+    "after": {
+      "rawInventorySha256": "2c2254c8d6adff592e909398354bd29745aa8e605f5a65e9cdec57daac323ed4",
+      "adjudicatedInventorySha256": "0370b6ad9c9008207b98c489c0a8da2a6e5fcba5a5f41453778d6fe5733c4296",
+      "pinnedStandalone": 215,
+      "structuralGaps": 0,
+      "approvedProceduralExceptions": 5,
+      "approvedQualityExceptionsWithinPins": 1,
+      "pinnedUsesNeedingTaskReview": 0
+    },
+    "inventoryRows": 8971,
+    "adjudicatedRowsChanged": 175,
+    "rawRowsChanged": 170
+  },
+  "standaloneSlotsClosed": 220,
+  "portablePlayerFilesVerified": 8008,
+  "workedRoutesRetained": 4794,
+  "strictGateReceiptSha256": "57edbdfe8ee2c014309dab25db2a1cf0711715a2e77323748c448a4cda312ba6"
+}

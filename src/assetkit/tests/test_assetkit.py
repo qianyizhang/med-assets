@@ -733,12 +733,19 @@ def test_liver_sweep_indexes_the_governed_export_and_checks_its_grid() -> None:
         ws.registry.require_voxel_export(ref, VoxelGrid.model_validate(wrong_origin))
 
     impact = ws.impact(f"{ref.asset}@{ref.revision}:{ref.export}")
-    assert not impact.consumers  # The original revision remains replayable.
+    assert {use.consumer_id for use in impact.consumers} == {
+        "gallery:candidate:library/anatomy-s1233-liver-window/r01",
+    }
     assert not impact.adoptions
 
     native_ws = Workspace.load(repo, include_legacy_adapters=False)
     native_impact = native_ws.impact(f"{ref.asset}@{ref.revision}:{ref.export}")
-    assert not native_impact.consumers
+    assert native_impact.consumers == impact.consumers
+    renal = native_ws.impact("anatomy:s1233:liver-window@right-renal-r01:liver")
+    assert {use.consumer_id for use in renal.consumers} == {
+        "gallery:candidate:library/anatomy-s1233-liver-window/right-renal-r01",
+        "ultrasound:sweep:abdomen-tracks:kidney-right",
+    }
     current = native_ws.impact("anatomy:s1233:liver-window@r02:liver")
     assert {use.owner_path for use in current.consumers} == {
         "sites/anatomy-gallery/library-admission.json",
@@ -892,6 +899,9 @@ def test_native_sweep_ports_are_indexed(
     study = Path("experiments/ultrasound-sweep")
     doc = json.loads((Path(__file__).resolve().parents[3] / study / manifest).read_text())
     track = next(s for s in doc.get("sweeps", doc.get("tracks", [doc])) if s["id"] == sweep_id)
+    for key in ("sweeps", "tracks"):
+        if key in doc:
+            doc[key] = [track]
     track["sceneAssets"] = {
         part: {
             "asset": "anatomy:fixture:part",
@@ -908,6 +918,7 @@ def test_native_sweep_ports_are_indexed(
     assert consumer is not None
     consumer.validate_invariants()
     assert consumer.owner_path == (study / manifest).as_posix()
+    assert sum(r.id == "part:torso" for r in consumer.requirements) == 1
     assert consumer.pins[0].requirement_id == f"part:{part}"
     assert consumer.pins[0].registration == "native"
     defaults = doc.get("common", doc.get("shared", {}))
@@ -1009,6 +1020,265 @@ def test_standalone_sweeps_have_the_same_native_pins_in_both_modes() -> None:
     assert all(c.pins and all(p.registration == "native" for p in c.pins) for c in native.values())
 
 
+def test_authored_torso_pin_uses_its_native_scene_frame(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    study = Path("experiments/ultrasound-sweep")
+    spec = importlib.util.spec_from_file_location(
+        "scene_assets", Path(__file__).resolve().parents[3] / study / "scene_assets.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "HERE", tmp_path / study)
+
+    owner = tmp_path / "models/modeled"
+    owner.mkdir(parents=True)
+    payload = owner / "torso.mesh"
+    raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
+    payload.write_bytes(raw)
+    case, sweep = "authored-pregnancy-20-weeks", "pregnancy-mid-placenta"
+    frame = dict(
+        convention="authored-sweep",
+        units="scene-unit",
+        axes=AUTHORED_SWEEP_AXES,
+        case=case,
+        sweep=sweep,
+        millimetresPerUnit=1.5,
+    )
+    pin = dict(
+        asset="anatomy:authored:example", revision="r01", export="torso", registration="native"
+    )
+    export = dict(
+        id="torso",
+        path="models/modeled/torso.mesh",
+        partIds=["torso"],
+        sha256=hashlib.sha256(raw).hexdigest(),
+        bytes=len(raw),
+    )
+    record = dict(
+        schemaVersion=1,
+        assetId=pin["asset"],
+        title="Example",
+        owner="models/modeled",
+        parts=[
+            dict(partId="torso", label="Torso", selectors=["torso-node"]),
+            dict(partId="placenta", label="Placenta"),
+        ],
+        revisions=[dict(revisionId=pin["revision"], frame=frame, exports=[export])],
+    )
+    record_path = owner / "asset.record.json"
+    record_path.write_text(json.dumps(record))
+    track = dict(
+        id=sweep,
+        case=case,
+        exterior="authored-gravid-abdomen",
+        voxelMm=1.5,
+        parts=[dict(id="placenta")],
+        sceneAssets={"torso": pin},
+    )
+    manifest = tmp_path / study / "gestational-tracks.json"
+    manifest.parent.mkdir(parents=True)
+
+    def graph(config):
+        # The reader sees the merged track. DeliveryGraph must also use inherited stage scale.
+        defaults = {key: config[key] for key in ("case", "exterior", "voxelMm")}
+        local = {key: val for key, val in config.items() if key not in defaults}
+        manifest.write_text(
+            json.dumps(dict(stages={"mid": defaults}, tracks=[local | {"pregnancyStage": "mid"}]))
+        )
+        return DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+
+    consumer = graph(track).get(f"ultrasound:sweep:gestational-tracks:{sweep}")
+    assert consumer is not None
+    assert consumer.pins[0].requirement_id == "part:torso"
+    assert module.scene_assets(track) == {"torso": raw}
+    for change, error in (
+        ({"case": "authored-pregnancy-32-weeks"}, "exact native"),
+        ({"case": "unknown-case"}, "exact native"),
+        ({"id": "pregnancy-mid-heart"}, "exact native"),
+        ({"exterior": "fitted-atlas"}, "authored-gravid-abdomen"),
+        ({"voxelMm": 1.0}, "track scale"),
+        ({"sceneAssets": {"placenta": pin}}, "belongs in the torso slot"),
+        (
+            {"sceneAssets": {"torso": pin | {"registration": "illustrative"}}},
+            "native",
+        ),
+    ):
+        config = track | change
+        with pytest.raises(AssetKitError, match=error):
+            graph(config)
+        with pytest.raises(ValueError, match=error):
+            module.scene_assets(config)
+
+    resolved = AssetRegistry.load(tmp_path, include_legacy_adapters=False).resolve_export(
+        pin["asset"], pin["revision"], pin["export"]
+    )
+    assert resolved is not None and resolved[2].parts[0].selectors == ()
+    for invalid_parts in (["placenta"], ["torso", "undeclared"]):
+        export["partIds"] = invalid_parts
+        record_path.write_text(json.dumps(record))
+        with pytest.raises(AssetKitError, match="whole authored torso part"):
+            graph(track)
+        with pytest.raises(AssetKitError, match="whole authored torso part"):
+            module.scene_assets(track)
+    export["partIds"] = ["torso"]
+    record_path.write_text(json.dumps(record))
+
+    frame["millimetresPerUnit"] = 1.0
+    record_path.write_text(json.dumps(record))
+    for read in (graph, module.scene_assets):
+        with pytest.raises(AssetKitError, match="track scale"):
+            read(track | {"voxelMm": True})
+    frame["millimetresPerUnit"] = 1.5
+    record_path.write_text(json.dumps(record))
+
+    staged = tmp_path / "staged"
+    staged.mkdir()
+    (staged / "torso.mesh").write_bytes(raw)
+    assert module.scene_assets(track, staged) == {"torso": raw}
+    (staged / "torso.mesh").write_bytes(raw[:-1] + b"x")
+    with pytest.raises(AssetKitError, match="size or SHA-256 mismatch"):
+        module.scene_assets(track, staged)
+    payload.write_bytes(raw[:-1] + b"x")
+    with pytest.raises(AssetKitError, match="exact packed mesh identity"):
+        graph(track)
+    with pytest.raises(AssetKitError, match="exact packed mesh identity"):
+        module.scene_assets(track)
+
+
+def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = Path(__file__).resolve().parents[3]
+    study = Path("experiments/ultrasound-sweep")
+    relative = study / "scene_assets.py"
+    spec = importlib.util.spec_from_file_location("scene_assets", repo / relative)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "HERE", (tmp_path / study))
+
+    case_path = Path("assemblies/workshop-s1233/inputs.json")
+    case_doc = json.loads((repo / case_path).read_bytes())
+    grid = {field: case_doc[field] for field in ("case", "shape", "rasMmFromVoxel")}
+    for path in (study / "exterior-atlas.json", case_path):
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((repo / path).read_bytes())
+    owner = tmp_path / "models/skin"
+    owner.mkdir(parents=True)
+    raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
+    (owner / "torso.mesh").write_bytes(raw)
+    frame = dict(convention="voxel-index", units="voxel", sweep="liver")
+    affine: list[list[float]] = grid["rasMmFromVoxel"]
+    digest = hashlib.sha256(raw).hexdigest()
+    export = dict(
+        id="torso",
+        variant="fitted",
+        format="mesh",
+        path="models/skin/torso.mesh",
+        partIds=["skin"],
+        voxelGrid=grid | {"case": "s1233"},
+        sha256=digest,
+        bytes=len(raw),
+        triangles=1,
+    )
+    identity = dict(
+        asset="anatomy:bp3d:skin", revision="liver-fit-r01", export="torso", registration="native"
+    )
+    record = dict(
+        schemaVersion=1,
+        assetId=identity["asset"],
+        title="Skin",
+        kind="model",
+        owner="models/skin",
+        parts=[dict(partId="skin", label="Skin", selectors=["FJ2810 skin"])],
+        revisions=[
+            dict(
+                revisionId=identity["revision"],
+                status="provisional",
+                frame=frame,
+                exports=[export],
+            )
+        ],
+    )
+    record_file = owner / "asset.record.json"
+    record_file.write_text(json.dumps(record))
+    track = dict(
+        id="liver",
+        title="Liver",
+        case="s1233",
+        exterior="fitted-atlas",
+        parts=[dict(id="liver")],
+        sceneAssets={"torso": identity},
+    )
+    manifest = tmp_path / study / "fixture-tracks.json"
+    manifest.write_text(json.dumps({"sweeps": [track]}))
+    graph = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    consumer = graph.get("ultrasound:sweep:fixture-tracks:liver")
+    assert consumer is not None
+    assert [requirement.id for requirement in consumer.requirements] == ["part:torso", "part:liver"]
+    assert consumer.pins[0].requirement_id == "part:torso"
+    assert module.scene_assets(track) == {"torso": raw}
+
+    registry = AssetRegistry.load(tmp_path, include_legacy_adapters=False)
+    fitted_ref = ExportRef(
+        asset=identity["asset"], revision=identity["revision"], export=identity["export"]
+    )
+    case_grid = VoxelGrid.model_validate(grid)
+    assert registry.require_voxel_export(fitted_ref, case_grid, sweep="liver").sha256 == digest
+    for other_sweep in (None, "kidney-right"):
+        with pytest.raises(AssetKitError, match="scoped to that sweep"):
+            registry.require_voxel_export(fitted_ref, case_grid, sweep=other_sweep)
+
+    wrong_route = track | {"id": "kidney-right"}
+    manifest.write_text(json.dumps({"sweeps": [wrong_route]}))
+    with pytest.raises(AssetKitError, match="scoped to that sweep"):
+        DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    with pytest.raises(AssetKitError, match="scoped to that sweep"):
+        module.scene_assets(wrong_route)
+    with pytest.raises(AssetKitError, match="Duplicate implicit torso"):
+        module.scene_assets(track | {"parts": [dict(id="torso")]})
+
+    assert module.scene_assets(track | {"sceneAssets": {}}) == {}
+    with pytest.raises(ValueError, match="outside authored raster parts"):
+        module.scene_assets(track | {"rasterSceneAssets": ["torso"]})
+    with pytest.raises(AssetKitError, match="Duplicate implicit torso"):
+        module.scene_assets(track | {"sceneAssets": {}, "parts": [dict(id="torso")]})
+    for route, reason in (
+        ("liver", "belongs in the torso slot"),
+        ("kidney-right", "scoped to that sweep"),
+    ):
+        mislabeled = track | {"id": route, "sceneAssets": {"liver": identity}}
+        manifest.write_text(json.dumps({"sweeps": [mislabeled]}))
+        with pytest.raises(AssetKitError, match=reason):
+            module.scene_assets(mislabeled)
+        with pytest.raises(AssetKitError, match=reason):
+            DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+
+    staged = tmp_path / "staged"
+    staged.mkdir()
+    (staged / "torso.mesh").write_bytes(raw)
+    assert module.scene_assets(track, staged) == {"torso": raw}
+    (staged / "torso.mesh").write_bytes(raw[:-1] + b"x")
+    with pytest.raises(AssetKitError, match="size or SHA-256 mismatch"):
+        module.scene_assets(track, staged)
+
+    frame["units"] = "mm"
+    record_file.write_text(json.dumps(record))
+    with pytest.raises(AssetKitError, match="exact native s1233 voxel coordinates"):
+        module.scene_assets(track)
+    frame["units"] = "voxel"
+    affine[0][3] += 1.5
+    record_file.write_text(json.dumps(record))
+    with pytest.raises(AssetKitError, match="exact native s1233 voxel coordinates"):
+        module.scene_assets(track)
+    record_file.unlink()
+    with pytest.raises(ValueError, match="Missing AssetKit torso export"):
+        module.scene_assets(track)
+
+
 def test_legacy_sweeps_and_reviewed_stops_are_not_projected(tmp_path: Path) -> None:
     path = tmp_path / "experiments/ultrasound-sweep/test-tracks.json"
     path.parent.mkdir(parents=True)
@@ -1020,6 +1290,87 @@ def test_legacy_sweeps_and_reviewed_stops_are_not_projected(tmp_path: Path) -> N
     )
     for legacy in (False, True):
         assert not Workspace.load(tmp_path, include_legacy_adapters=legacy).delivery.consumers
+
+
+def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = Path(__file__).resolve().parents[3]
+    study = Path("experiments/ultrasound-sweep")
+    spec = importlib.util.spec_from_file_location("scene_assets", repo / study / "scene_assets.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "HERE", tmp_path / study)
+    (tmp_path / study).mkdir(parents=True)
+    case_path = Path("assemblies/workshop-s1233/inputs.json")
+    (tmp_path / case_path).parent.mkdir(parents=True)
+    case = (repo / case_path).read_bytes()
+    (tmp_path / case_path).write_bytes(case)
+    grid = {key: json.loads(case)[key] for key in ("case", "shape", "rasMmFromVoxel")}
+    frame = dict(convention="voxel-index", units="voxel", sweep="aortic-screening")
+    owner = Path("models/iliac")
+    (tmp_path / owner).mkdir(parents=True)
+    sides = ("left", "right")
+    slots = [f"iliac_artery_{side}" for side in sides]
+    content, ports, refs = {}, [], {}
+    for index, (side, slot) in enumerate(zip(sides, slots, strict=True)):
+        part = slot.replace("_", "-")
+        path = owner / f"{side}.mesh"
+        raw = struct.pack("<2I9f3I", 3, 1, index, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
+        (tmp_path / path).write_bytes(raw)
+        content[slot] = raw
+        ports.append(
+            dict(
+                id=side,
+                path=str(path),
+                partIds=[part],
+                format="mesh",
+                voxelGrid=grid,
+                frame=frame | {"slot": slot},
+                sha256=hashlib.sha256(raw).hexdigest(),
+                bytes=len(raw),
+            )
+        )
+        refs[slot] = dict(
+            asset="anatomy:test:iliac", revision="r01", export=side, registration="native"
+        )
+    record = tmp_path / owner / "asset.record.json"
+    doc = dict(
+        schemaVersion=1,
+        assetId="anatomy:test:iliac",
+        title="Iliac",
+        kind="model",
+        owner=str(owner),
+        parts=[dict(partId=slot.replace("_", "-"), label=slot) for slot in slots],
+        revisions=[dict(revisionId="r01", frame=frame, exports=ports)],
+    )
+    record.write_text(json.dumps(doc))
+    track = dict(
+        id="aortic-screening", title="Screening", case="s1233", parts=slots, sceneAssets=refs
+    )
+    track_path = tmp_path / study / "fixture-tracks.json"
+    track_path.write_text(json.dumps(dict(sweeps=[track])))
+    assert module.scene_assets(track) == content
+    assert DeliveryGraph.load(tmp_path, include_legacy_adapters=False).get(
+        "ultrasound:sweep:fixture-tracks:aortic-screening"
+    )
+    a, b = slots
+    swapped = track | {"sceneAssets": {a: refs[b], b: refs[a]}}
+    track_path.write_text(json.dumps(dict(sweeps=[swapped])))
+    for port in ports:
+        (tmp_path / port["path"]).write_text(
+            f"version https://git-lfs.github.com/spec/v1\noid sha256:{port['sha256']}\nsize {port['bytes']}\n"
+        )
+    with pytest.raises(AssetKitError, match="requires the exact slot 'iliac_artery_right'"):
+        DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    with pytest.raises(AssetKitError, match="requires the exact slot 'iliac_artery_right'"):
+        module.scene_assets(swapped)
+    for slot, port in zip(slots, ports, strict=True):
+        (tmp_path / port["path"]).write_bytes(content[slot])
+        del port["frame"]["slot"]
+    record.write_text(json.dumps(doc))
+    assert module.scene_assets(swapped) == {a: content[b], b: content[a]}
 
 
 def test_legacy_workshop_manifest_does_not_register_an_asset(tmp_path: Path) -> None:

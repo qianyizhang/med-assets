@@ -9,11 +9,14 @@ const quoted = value => "'" + value.replaceAll("'", "'\\''") + "'";
 // A changed inode or file timestamp invalidates the verification cache.
 const stamp = stat => [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].join(':');
 
-export async function packedPreview(directory, verify = verifyPack) {
+export async function packedPreview(directory, verify = verifyPack, expectedDigest) {
   const raw = await readFile(join(directory, 'manifest.json'));
+  const manifestSha256 = sha256(raw);
+  if (expectedDigest && manifestSha256 !== expectedDigest) {
+    throw Error('Gallery preview manifest differs from its pinned SHA-256.');
+  }
   const release = JSON.parse(raw);
   const slices = checkManifest(release);
-  const manifestSha256 = sha256(raw);
   if (!release.recovery.html) throw Error('The selected Gallery release has no built HTML.');
   const restore = 'node transport/tools/gallery_release.mjs restore ' + quoted(directory)
     + ' --manifest-sha256 ' + manifestSha256;

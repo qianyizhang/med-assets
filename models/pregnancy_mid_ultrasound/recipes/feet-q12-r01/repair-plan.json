@@ -1,0 +1,479 @@
+{
+  "Q10": {
+    "sha256": "24bb975a345e18d9a62d949f973ee298a0e30cbd5758efe7d8ce979bd1f8fffd",
+    "bytes": 234272
+  },
+  "stock": {
+    "sha256": "fc435b6ab554ef74ca65a29286fc5f27c7826e038a817d88f69f4318e0d659e7",
+    "bytes": 566336
+  },
+  "guard": {
+    "sha256": "186e821687a55cab7f394bbccca70a47ddb7fc795a050e08df030c93588530f9",
+    "bytes": 49108
+  },
+  "independentLedger": {
+    "sha256": "a5db5e104bf5aa9c872e8ecbc9e8629c3796a4a25822cd00490da8ed53d370fb",
+    "bytes": 21833
+  },
+  "rounding": "little-endian IEEE754 float32 packed scene-unit positions",
+  "method": {
+    "candidateVerticesPerNeighborhood": 3,
+    "fractionsPerStockRestoration": 32,
+    "fractionsPerGuardedCorner": 128,
+    "patchRadiusMm": 0.55,
+    "normalAlignmentMin": 0.72,
+    "adjacentFractionStepsAlsoClear": true,
+    "sweptAabbPadMm": 5.1e-05
+  },
+  "connectivity": {
+    "sha256": "e7a1dd6226a42d177eb4af9c60dc76f07deed7cde74ef45aeb63b5dfbb4cacc9",
+    "bytes": 156000
+  },
+  "moves": {
+    "2733": {
+      "beforeHex": "da16c8c15719234222439142",
+      "afterHex": "db1bc8c1d60b234216449142",
+      "deltaMm": 0.02031063002326484
+    },
+    "4404": {
+      "beforeHex": "39e75fc1a4dc21422fce4f42",
+      "afterHex": "d7e75fc18adc2142afce4f42",
+      "deltaMm": 0.0007808077061253591
+    },
+    "4218": {
+      "beforeHex": "c3d8a8c113e62b42bd824942",
+      "afterHex": "87eda8c116e72b428b964942",
+      "deltaMm": 0.03278934262831028
+    }
+  },
+  "localProof": [
+    {
+      "originalCrossings": [
+        [
+          5426,
+          5429
+        ]
+      ],
+      "localSweptPairs": 5,
+      "stockSupport": {
+        "2733": {
+          "sourceFace": 14070,
+          "sourcePatchFaces": [
+            13728,
+            13729,
+            13730,
+            13731,
+            13732,
+            13733,
+            13734,
+            13736,
+            13874,
+            13875,
+            13876,
+            13877,
+            13878,
+            13879,
+            13880,
+            13881,
+            13882,
+            13898,
+            13899,
+            13900,
+            13901,
+            13902,
+            13903,
+            13904,
+            13905,
+            13906,
+            13907,
+            14066,
+            14067,
+            14068,
+            14069,
+            14070,
+            14071,
+            14072,
+            14073,
+            14075,
+            14076,
+            14102,
+            14103,
+            14286,
+            14287,
+            14288,
+            14289,
+            14290,
+            14291,
+            14292,
+            14293,
+            14294,
+            14295,
+            14322,
+            14323,
+            14325,
+            14513
+          ],
+          "sourceShell": 1,
+          "referenceTrialFace": 5426,
+          "stockSupportNormalDot": 0.9948393730952605,
+          "targetRasMm": [
+            -37.51386149480037,
+            61.17763823033048,
+            108.94448764460093
+          ],
+          "targetDistanceMm": 0.015934743607037297,
+          "lineSearchDirection": "outward from the matched stock sheet",
+          "outwardTravelLimitMm": 0.05
+        }
+      },
+      "changedVertices": [
+        2733
+      ],
+      "fractionNumerators": [
+        52
+      ],
+      "fractionDenominator": 128,
+      "totalSquaredDisplacementMm2": 0.00041252169194194716
+    },
+    {
+      "originalCrossings": [
+        [
+          8994,
+          8997
+        ]
+      ],
+      "localSweptPairs": 8,
+      "stockSupport": {
+        "4404": {
+          "sourceFace": 21161,
+          "sourcePatchFaces": [
+            21160,
+            21161,
+            21162,
+            21163,
+            21169,
+            21171,
+            21172,
+            21173,
+            21174,
+            21175,
+            21192,
+            21193,
+            21745,
+            21746,
+            21753,
+            21754,
+            21755,
+            21756,
+            21757,
+            21758,
+            21759,
+            21760,
+            21761,
+            21776,
+            21777,
+            21778,
+            21779,
+            21780,
+            21781,
+            21782,
+            21783,
+            21784,
+            21785,
+            21786,
+            21787,
+            21789,
+            21810,
+            21811,
+            21812,
+            21813,
+            21814,
+            21815,
+            21816,
+            21817,
+            21818,
+            21819,
+            21820,
+            21821,
+            21845,
+            21846,
+            21847,
+            21849
+          ],
+          "sourceShell": 11,
+          "referenceTrialFace": 8997,
+          "stockSupportNormalDot": 0.998835763683417,
+          "targetRasMm": [
+            -20.99059335186981,
+            60.698420365304685,
+            77.92594718662438
+          ],
+          "targetDistanceMm": 0.0011502531118846625,
+          "lineSearchDirection": "outward from the matched stock sheet",
+          "outwardTravelLimitMm": 0.05
+        }
+      },
+      "changedVertices": [
+        4404
+      ],
+      "fractionNumerators": [
+        2
+      ],
+      "fractionDenominator": 128,
+      "totalSquaredDisplacementMm2": 6.096606739447452e-07
+    },
+    {
+      "originalCrossings": [
+        [
+          8320,
+          8531
+        ],
+        [
+          8346,
+          8531
+        ]
+      ],
+      "localSweptPairs": 82,
+      "stockSupport": {
+        "4217": {
+          "sourceFace": 20236,
+          "sourcePatchFaces": [
+            20178,
+            20179,
+            20181,
+            20182,
+            20184,
+            20208,
+            20209,
+            20210,
+            20211,
+            20213,
+            20214,
+            20236,
+            20237
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8531,
+          "stockSupportNormalDot": 0.942875639492869,
+          "targetRasMm": [
+            -32.08785622981741,
+            64.92014949045422,
+            75.47237075038863
+          ],
+          "targetDistanceMm": 0.031659036665182695
+        },
+        "4298": {
+          "sourceFace": 20181,
+          "sourcePatchFaces": [
+            20178,
+            20179,
+            20181,
+            20182,
+            20183,
+            20184,
+            20186,
+            20209,
+            20210,
+            20211,
+            20213,
+            20214
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8531,
+          "stockSupportNormalDot": 0.7343603935504839,
+          "targetRasMm": [
+            -31.771336555480957,
+            64.29999732971191,
+            75.56914329528809
+          ],
+          "targetDistanceMm": 0.29992075532727064
+        },
+        "4304": {
+          "sourceFace": 20211,
+          "sourcePatchFaces": [
+            20178,
+            20179,
+            20181,
+            20182,
+            20183,
+            20184,
+            20186,
+            20208,
+            20209,
+            20210,
+            20211,
+            20212,
+            20213,
+            20214,
+            20215,
+            20216,
+            20236,
+            20237,
+            20240,
+            20241
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8531,
+          "stockSupportNormalDot": 0.9318406667096156,
+          "targetRasMm": [
+            -31.785068950979937,
+            64.66530562407009,
+            75.47170946810245
+          ],
+          "targetDistanceMm": 0.015057881039446426
+        },
+        "4218": {
+          "sourceFace": 19644,
+          "sourcePatchFaces": [
+            19557,
+            19558,
+            19559,
+            19560,
+            19602,
+            19603,
+            19604,
+            19605,
+            19606,
+            19607,
+            19640,
+            19641,
+            19644,
+            19672
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8320,
+          "stockSupportNormalDot": 0.8394949093664369,
+          "targetRasMm": [
+            -31.69619827201995,
+            64.46566774307325,
+            75.63792174603901
+          ],
+          "targetDistanceMm": 0.0807112500208861
+        },
+        "4206": {
+          "sourceFace": 19604,
+          "sourcePatchFaces": [
+            19199,
+            19200,
+            19201,
+            19202,
+            19203,
+            19204,
+            19553,
+            19554,
+            19555,
+            19556,
+            19557,
+            19558,
+            19559,
+            19560,
+            19599,
+            19600,
+            19601,
+            19602,
+            19603,
+            19604,
+            19605,
+            19606,
+            19607,
+            19640,
+            19641,
+            19644,
+            19672
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8320,
+          "stockSupportNormalDot": 0.9996527791108609,
+          "targetRasMm": [
+            -32.05308113266767,
+            64.25837481830172,
+            75.4904153097254
+          ],
+          "targetDistanceMm": 0.007698383146381628
+        },
+        "4067": {
+          "sourceFace": 19557,
+          "sourcePatchFaces": [
+            18812,
+            18813,
+            18816,
+            19153,
+            19154,
+            19155,
+            19156,
+            19157,
+            19158,
+            19159,
+            19160,
+            19197,
+            19199,
+            19200,
+            19201,
+            19202,
+            19203,
+            19204,
+            19205,
+            19206,
+            19207,
+            19209,
+            19242,
+            19553,
+            19554,
+            19555,
+            19556,
+            19557,
+            19558,
+            19559,
+            19560,
+            19600,
+            19601,
+            19602,
+            19603,
+            19604,
+            19605,
+            19606,
+            19607,
+            19640,
+            19641,
+            19644
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8320,
+          "stockSupportNormalDot": 0.9454741411893661,
+          "targetRasMm": [
+            -31.962231397544983,
+            63.90033857062933,
+            75.76183712328758
+          ],
+          "targetDistanceMm": 0.014134213489701654
+        },
+        "4219": {
+          "sourceFace": 19672,
+          "sourcePatchFaces": [
+            19642,
+            19643,
+            19644,
+            19672
+          ],
+          "sourceShell": 8,
+          "referenceTrialFace": 8346,
+          "stockSupportNormalDot": 0.8340167693546063,
+          "targetRasMm": [
+            -31.640743308273073,
+            64.66576792842685,
+            75.69103458296
+          ],
+          "targetDistanceMm": 0.05396895595592525
+        }
+      },
+      "changedVertices": [
+        4218
+      ],
+      "fractionNumerators": [
+        13
+      ],
+      "fractionDenominator": 32,
+      "totalSquaredDisplacementMm2": 0.0010751409899967255
+    }
+  ]
+}

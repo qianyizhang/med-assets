@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "preparedIdentitySha256": "0644f20e5d8c7874d7504774b607f85f962a9c9049484579783c3747b20b1635",
+  "independentIndexSha256": "9fb4adf578d2f2f24be3c226baf86034461b50fda69bb59916a051a2337b2f28",
+  "independentDecisionsSha256": "03b14f2e86af4116f94716d02d12b484a10cf9d2cdd778b9bd0b2a1470d67532",
+  "testBase": "6770d9601643e7d25d9076ddcd2eb7cf7bc0b1cd",
+  "predecessorManifestSha256": "2d3ce501b5fd3c24f3bce2d60a445a99e0aeefde87b77cc9f55ea5dd51a88a92",
+  "slot": "cervical_canal",
+  "route": "pregnancy-mid-placenta",
+  "body": {
+    "slot": "cervical_canal",
+    "path": "models/pregnancy_mid_ultrasound/exports/r03/cervical-canal.mesh",
+    "identity": {
+      "sha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+      "bytes": 79016,
+      "triangles": 4388
+    },
+    "namedReaders": [
+      "pregnancy-mid-placenta"
+    ],
+    "sampling": {
+      "boundsMm": [
+        [
+          -3.0,
+          4.0,
+          28.0
+        ],
+        [
+          3.0,
+          26.72118329164909,
+          61.361936295425785
+        ]
+      ],
+      "pitchMm": 0.51
+    },
+    "recovery": {
+      "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-placenta.zip",
+      "member": "geometry/50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74.mesh",
+      "workedAlias": "worked/sweeps/pregnancy-mid-placenta/scenes/cervical_canal.mesh"
+    }
+  },
+  "meshChecks": {
+    "sha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+    "triangles": 4388,
+    "sourceAndTopology": {
+      "components": 1,
+      "euler": 2,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0,
+      "misorientedSharedEdges": 0,
+      "degenerateTriangles": 0,
+      "signedVolumeMm3": 298.1231142387587,
+      "intersectingNonincidentPairs": 0
+    },
+    "strict": {
+      "path": "models/pregnancy_mid_ultrasound/exports/r03/cervical-canal.mesh",
+      "status": "verified",
+      "sha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+      "bytes": 79016
+    }
+  },
+  "ownerSourceClaim": {
+    "previous": {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236",
+      "bytes": 4880
+    },
+    "current": {
+      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    },
+    "meshBytesSyntaxTreeMatched": true
+  },
+  "savedFrames": {
+    "12": {
+      "analyticPixels": 334,
+      "meshPixels": 333,
+      "dice": 0.998501,
+      "visibleOverlayPixels": 334,
+      "paletteIncludesRole": true
+    },
+    "48": {
+      "analyticPixels": 0,
+      "meshPixels": 0,
+      "dice": null,
+      "visibleOverlayPixels": 0,
+      "paletteIncludesRole": true
+    }
+  },
+  "savedViewSettings": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "torsoOpacity": 0,
+    "sceneZoom": 1.8106393599999995,
+    "overlay": "full"
+  },
+  "visiblePixelsAtLeastEight": {
+    "sagittal": 552,
+    "oblique": 511
+  },
+  "frame12SourceCaptures": [
+    {
+      "file": "pregnancy-mid-placenta-12-sagittal.png",
+      "bytes": 86914,
+      "sha256": "60473eb1af6ad94f7d6c129bf11145ea8e7c1b98bab57a89c6930c4a78a4ac4d"
+    },
+    {
+      "file": "pregnancy-mid-placenta-12-oblique.png",
+      "bytes": 106844,
+      "sha256": "ea823f4ddc95c7c45d858f4c6426c001723019a5dd6b3efce53bb4e53e2e7575"
+    },
+    {
+      "file": "pregnancy-mid-placenta-12-full-overlay.png",
+      "bytes": 117637,
+      "sha256": "cebfc624630517842fe83aa9556da10341e880083323c32e9b089a4cf767db79"
+    }
+  ],
+  "frame48SourceCapture": {
+    "file": "pregnancy-mid-placenta-48-full-overlay.png",
+    "bytes": 110570,
+    "sha256": "eb0aa9c6c09532cafeefbfbcd476d2616a172a5816cc783e24e2d78c9a74b9f7"
+  },
+  "neutralDerivation": {
+    "source": {
+      "sha256": "cd4c0fe691cb2d1175c1fe4e9b19023646d7e85bca1217bebffed35229b9cac2",
+      "bytes": 52699
+    },
+    "crop": [
+      0,
+      240,
+      840,
+      480
+    ]
+  }
+}

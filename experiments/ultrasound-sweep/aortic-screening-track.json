@@ -36,10 +36,35 @@
   ],
   "overlayParts": ["aorta", "inferior_vena_cava", "vertebrae"],
   "sceneAssets": {
+    "torso": {"asset": "anatomy:bp3d:skin", "revision": "s1233-aortic-screening-fit-r01", "export": "torso", "registration": "native"},
+    "vertebrae": {
+      "asset": "anatomy:s1233:screening-vertebrae",
+      "revision": "r01",
+      "export": "vertebrae",
+      "registration": "native"
+    },
+    "iliac_artery_left": {
+      "asset": "anatomy:s1233:iliac-arteries",
+      "revision": "r01",
+      "export": "iliac-artery-left",
+      "registration": "native"
+    },
+    "iliac_artery_right": {
+      "asset": "anatomy:s1233:iliac-arteries",
+      "revision": "r01",
+      "export": "iliac-artery-right",
+      "registration": "native"
+    },
     "aorta": {
       "asset": "anatomy:s1233:aorta",
       "revision": "ultrasound-r01",
       "export": "aorta-screening",
+      "registration": "native"
+    },
+    "inferior_vena_cava": {
+      "asset": "anatomy:s1233:ivc",
+      "revision": "screening-r01",
+      "export": "screening",
       "registration": "native"
     }
   }

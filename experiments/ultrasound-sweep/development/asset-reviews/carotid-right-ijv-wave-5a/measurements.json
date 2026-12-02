@@ -1,0 +1,51 @@
+{
+  "port": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+  "exactTraceU1COrder": "a99cc7f48d40c15d566018f1d0cc96f630abcae9454be598ce86aa897ad8d83a",
+  "packedCroppedLevelFieldF4LECOrder": "901dadb8d1311a795ffaf6a9e69cca48412bbcdae7c0744ea437d73a25ab007d",
+  "nativeTraceSlices": [
+    375,
+    408
+  ],
+  "displayWindow": [
+    371,
+    407
+  ],
+  "sourceContrastDifferenceHu": 100.5,
+  "inferiorProximityMm": 3.0,
+  "nativeSamplePixels": {
+    "12": {
+      "full": {
+        "veinPixels": 2352,
+        "ccaPixels": 1233,
+        "veinCcaOverlapPixels": 0,
+        "rasterPitchMm": 0.22619047619047628
+      },
+      "detail": {
+        "veinPixels": 16039,
+        "ccaPixels": 8445,
+        "veinCcaOverlapPixels": 0,
+        "rasterPitchMm": 0.08654421714285832
+      }
+    },
+    "48": {
+      "full": {
+        "veinPixels": 7540,
+        "ccaPixels": 4295,
+        "veinCcaOverlapPixels": 0,
+        "rasterPitchMm": 0.22619047619047628
+      },
+      "detail": {
+        "veinPixels": 10988,
+        "ccaPixels": 82078,
+        "veinCcaOverlapPixels": 0,
+        "rasterPitchMm": 0.04800000000000182
+      }
+    }
+  },
+  "browserReceiptSha256": "3c309c1be7002658d7682bf251d4e30b0a9b9b237bc765f5881fcc002be3846e",
+  "mergedWorkedRoutes": {
+    "worked/cases/carotid-normal.html": "588c9a4f8a944a9ecf0e22453fd0d62ac0b32f67c51454e90885c8c1540d614e",
+    "worked/tours/carotid/carotid-normal.html": "28df55fd6297381be25a24269c8dae306e6cc37099fbb4aa96cb59bbc96fe9ce",
+    "worked/tours/carotid/carotid-normal-sweep.html": "958e1d1dd786322dd9f8942ba29bfac29c694f28ee210e6b18c58765fe290aa8"
+  }
+}

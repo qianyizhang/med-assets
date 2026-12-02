@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "pectoralis",
+      "meshSha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+      "task": "Locate the pink pectoral layer between the retromammary band and the gray chest-wall backing at survey frames 12 and 48.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The bilateral authored layer replays in the HRA case frame. The saved sections yield 4,757 and 4,874 pectoral pixels.",
+        "form": "Two closed outward shells have a tapered lateral edge and a modeled gap at the sternum. They are distinct from the gray posterior backing.",
+        "readability": "Both sagittal survey views and saved sections show the posterior order. Suppressing pectoralis changes 3,668 and 1,750 scene pixels.",
+        "economy": "The retained bilateral layer uses 21,160 triangles and 380,936 bytes. One exact 9,760-triangle comparison saved 205,200 bytes and kept the survey depth order and both saved cuts within 0.110 mm. It exceeded the frozen 1 px turning limit on both individual tapers at 3 px/mm. Retaining the source outline is an appropriate cost for this regional layer."
+      },
+      "note": "Static regional orientation in the authored model at survey frames 12 and 48. The lighter comparison still supports the saved depth-order task. Minimum useful density, runtime performance, pathology and clinical measurements were not established.",
+      "baseline": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+      "revision": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved frames 12 and 48",
+        "candidate": "asset-reviews/breast-pectoralis-wave-5a/breast-pectoralis.webp",
+        "candidateLabel": "Intact pectoralis, hidden-role control and original section"
+      },
+      "links": [
+        {
+          "label": "Exact saved source and taper comparison",
+          "href": "asset-reviews/breast-pectoralis-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "pectoralis",
+      "meshSha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+      "task": "Locate the pink tapered pectoral layer immediately anterior to the gray chest-wall backing in the sagittal overview at frames 12 and 48.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The focused route preserves both authored pectoral shells in the same fixed HRA frame and reuses their exact source bytes.",
+        "form": "The two outward tapered shells remain separated at the sternum and form an intelligible posterior layer in the sagittal overview.",
+        "readability": "The torso-hidden sagittal overview after three zoom-out keypresses exposes the pectoral layer. Hiding it changes 4,729 scene pixels at either stop. Both focused sections contain zero pectoralis pixels.",
+        "economy": "The same 21,160-triangle, 380,936-byte bilateral layer supplies the tapered posterior silhouette in the sagittal overview. One 53.9% smaller comparison retained the visible depth order and 9 mm sternal separation. Each isolated side crossed the frozen 1 px turning-outline limit at the lateral taper. The retained stock is a proportionate cost for preserving that exterior during rotation."
+      },
+      "note": "Static 3D overview after three zoom-out steps from Sagittal. Both 26 mm saved sections contain zero pectoralis pixels. The lower-density comparison still supports this overview action. Pressure-dependent pectoral morphology, minimum useful density, runtime performance and clinical measurements were not established.",
+      "baseline": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+      "revision": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved frames 12 and 48",
+        "candidate": "asset-reviews/breast-pectoralis-wave-5a/breast-subareolar-pectoralis.webp",
+        "candidateLabel": "Intact pectoralis, hidden-role control and original section"
+      },
+      "links": [
+        {
+          "label": "Exact saved source and taper comparison",
+          "href": "asset-reviews/breast-pectoralis-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "breast-pectoralis.webp": "abde9a4c1d1cb6ee672920d9dd9768330bae016fc540c03ff3a6762d4f6f85f4",
+    "breast-subareolar-pectoralis.webp": "866f90a984d16f40ade0b9ac835cfe5b6119787b98135229f775321fc7ed3652"
+  },
+  "measurementsSha256": "e3648c84f8289320e0eceb644b35bf7b81e3c0c347f9651a488fa945de5773a8"
+}

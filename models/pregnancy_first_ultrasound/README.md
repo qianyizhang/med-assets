@@ -8,12 +8,15 @@ Two standalone sweeps share the same modeled singleton at about 12 weeks. Locate
 | `placenta` | Identify the posterior disc and the cavity-facing rim | Posterior placenta, frames 12 and 48 |
 | `uterus` | Follow the anteverted wall to the cervix | Posterior placenta, frames 12 and 48 |
 | `amniotic-fluid` | Locate the modeled cavity around the fetus at the placental plane | Posterior placenta, frames 12 and 48 |
+| `umbilical-cord` | Locate the authored loop outside the fetal abdomen and orient it toward the posterior placental disc | Fetal profile frame 12 and posterior placenta frame 48 |
 
 The [authored fields](../../experiments/ultrasound-sweep/pregnancy_anatomy.py) define the 3D surfaces and the original acquisitions. Positive XYZ axes point right, anterior and superior in the maternal frame. The output preserves the origin and stores 1.5 mm per scene unit. The cavity port retains the study slot `amniotic_fluid`. Its surface represents the whole cavity boundary. The uterine wall has a closed outer shell and a separate inward-wound cavity surface. The fetus, placenta and cavity each have one closed outer shell.
 
 The model covers gross exterior orientation and placement of authored landmarks. The original worked chapters retain their own acquisitions and measurements. Clinical dating, nuchal translucency, measurements, pathology and patient-specific fidelity require separate evidence. The fields are project-authored teaching geometry with no separately declared public reuse license. [Acquisition and teaching references](../../experiments/ultrasound-sweep/pregnancy-tracks.json) · [Exact inputs](reference.json) · [Package record](asset.record.json)
 
-## Replay and measure
+The [r02 cord recipe](recipes/shared-context-r02/README.md) replays the exact shared cord.
+
+## Replay and measure r01
 
 Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay) and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. Run from the repository root with `experiments/ultrasound-sweep` on `PYTHONPATH`. Use fresh scratch output and report paths.
 
@@ -24,7 +27,7 @@ python models/pregnancy_first_ultrasound/verify.py "$REPLAY" "$BASELINE_SWEEPS" 
 
 The recipe samples the zero surfaces and fairs the denser fields before quadric collapse. The verifier reimports the packed meshes and checks the 3D departure against the unfaired zero surfaces and the turning silhouettes against the dense faired surfaces. The saved cuts compare the exact original probe planes. Supply the two original standalone sweeps as `BASELINE_SWEEPS`.
 
-## Geometry qualification
+## r01 geometry qualification
 
 Both clean replays reproduced all four SHA-256 digests. The [geometry receipt](geometry.json) records the exact exports, previous identities and gate results.
 

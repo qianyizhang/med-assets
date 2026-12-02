@@ -1,0 +1,343 @@
+{
+  "independentVerdict": {
+    "sha256": "4d5bac102e5b7bda05557c7fca9df87e23793dbd8849420146a2cc9fd01e5d19",
+    "bytes": 5694
+  },
+  "pairedCaptureSources": {
+    "thyroid-left-opaque-oblique.webp": {
+      "source": "browser/pair-thyroid-left-oblique-100.png",
+      "sha256": "17e456356354c4d9da4408bde8bfb7c3fb3a5db8feb7828478aab9b01a4abb76",
+      "bytes": 614531
+    },
+    "thyroid-left-translucent-axial.webp": {
+      "source": "browser/pair-thyroid-left-axial-35.png",
+      "sha256": "c239aad4baabdb2928e18457799659a3e1bb59da428b741ec86176f1a9e5287e",
+      "bytes": 529870
+    },
+    "thyroid-left-jaw.webp": {
+      "source": "thyroid-left-jaw-comparison.png",
+      "sha256": "69d8a59aa09088bd7a045e5b8099fefd080755f4d23fbb5ec00a9aa56a1546b1",
+      "bytes": 133727
+    },
+    "thyroid-right-opaque-oblique.webp": {
+      "source": "browser/pair-thyroid-right-oblique-100.png",
+      "sha256": "4252701d3f9551e50cc6e216c8642694c7c84e83fd0bfdd355ff64ec7e6c82a2",
+      "bytes": 606383
+    },
+    "thyroid-right-translucent-axial.webp": {
+      "source": "browser/pair-thyroid-right-axial-35.png",
+      "sha256": "9b9d4a99f2758932e05a556463556b3f8279041dfaae4da1a9b1dd8a33ff20de",
+      "bytes": 527229
+    },
+    "thyroid-right-jaw.webp": {
+      "source": "thyroid-right-jaw-comparison.png",
+      "sha256": "93b4864b6f95db0ca4c9d7e4cd798bc53c51106707a6c009b04e9c10d26048b1",
+      "bytes": 61261
+    }
+  },
+  "packedGeometry": {
+    "original": {
+      "sha256": "8757b666833f9df2f44611af5f5b1b78122481165dfe3b91d7263c195e9c0e60",
+      "bytes": 4748984,
+      "triangles": 262680,
+      "vertices": 133068
+    },
+    "candidate": {
+      "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
+      "bytes": 2082536,
+      "triangles": 114544,
+      "vertices": 59000
+    },
+    "baselineTopology": {
+      "components": 91,
+      "boundaryEdges": 3380,
+      "euler": 38,
+      "nonmanifold": 0,
+      "opposedWindingEdgeErrors": 0,
+      "duplicateFaces": 0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -93.19572448730469,
+          9.34006118774414,
+          188.34271240234375
+        ],
+        [
+          350.5085144042969,
+          222.44610595703125,
+          545.675537109375
+        ]
+      ]
+    },
+    "reducedTopology": {
+      "components": 91,
+      "boundaryEdges": 3380,
+      "euler": 38,
+      "nonmanifold": 0,
+      "opposedWindingEdgeErrors": 0,
+      "duplicateFaces": 0,
+      "degenerateFaces": 0,
+      "bounds": [
+        [
+          -93.19572448730469,
+          9.34006118774414,
+          188.34271240234375
+        ],
+        [
+          350.5085144042969,
+          222.44610595703125,
+          545.675537109375
+        ]
+      ]
+    },
+    "lockedFacesExact": 67781,
+    "bothApertures": {
+      "thyroid-right": {
+        "poses": 49,
+        "rays": 833,
+        "oldCenterMm": 0.0645222595773571,
+        "maximumFittedCenterMm": 0.06452225957735716,
+        "maximumAbsoluteApertureDeltaMm": 3.552713678800501e-15,
+        "worstDelta": {
+          "frame": 22,
+          "apertureIndex": 1
+        },
+        "apertureProfile": {
+          "lateralMm": [
+            -22.0,
+            -19.25,
+            -16.5,
+            -13.75,
+            -11.0,
+            -8.25,
+            -5.5,
+            -2.75,
+            0.0,
+            2.75,
+            5.5,
+            8.25,
+            11.0,
+            13.75,
+            16.5,
+            19.25,
+            22.0
+          ],
+          "minSignedFirstHitMm": [
+            0.653,
+            2.954,
+            2.343,
+            1.734,
+            1.126,
+            0.51,
+            0.134,
+            0.02,
+            -0.006,
+            -0.765,
+            -1.223,
+            -1.318,
+            -1.25,
+            -1.084,
+            -0.966,
+            -1.089,
+            -1.549
+          ],
+          "maxSignedFirstHitMm": [
+            7.653,
+            6.288,
+            5.088,
+            3.899,
+            3.112,
+            2.466,
+            1.751,
+            0.935,
+            0.065,
+            0.17,
+            0.287,
+            0.461,
+            0.673,
+            0.914,
+            1.215,
+            1.534,
+            1.953
+          ]
+        }
+      },
+      "thyroid-left": {
+        "poses": 49,
+        "rays": 833,
+        "oldCenterMm": 0.0645222595773571,
+        "maximumFittedCenterMm": 0.06452225957735716,
+        "maximumAbsoluteApertureDeltaMm": 4.440892098500626e-15,
+        "worstDelta": {
+          "frame": 6,
+          "apertureIndex": 16
+        },
+        "apertureProfile": {
+          "lateralMm": [
+            -22.0,
+            -19.25,
+            -16.5,
+            -13.75,
+            -11.0,
+            -8.25,
+            -5.5,
+            -2.75,
+            0.0,
+            2.75,
+            5.5,
+            8.25,
+            11.0,
+            13.75,
+            16.5,
+            19.25,
+            22.0
+          ],
+          "minSignedFirstHitMm": [
+            -2.178,
+            -2.149,
+            -2.18,
+            -2.253,
+            -2.211,
+            -1.759,
+            -1.23,
+            -0.59,
+            -0.016,
+            -0.204,
+            -0.33,
+            -0.426,
+            -0.596,
+            -0.955,
+            -1.744,
+            -2.743,
+            -3.672
+          ],
+          "maxSignedFirstHitMm": [
+            8.111,
+            8.064,
+            6.738,
+            5.22,
+            3.693,
+            2.53,
+            1.402,
+            0.484,
+            0.065,
+            0.655,
+            1.347,
+            2.174,
+            3.177,
+            4.369,
+            5.507,
+            6.592,
+            7.79
+          ]
+        }
+      }
+    },
+    "triangleReductionPercent": 56.39409167047358,
+    "byteReductionPercent": 56.14775707814555,
+    "hardLimitsPassed": true,
+    "softLimitsExceeded": true,
+    "topologyPassed": true,
+    "rejectionReasons": [],
+    "exactZeroAreaTriangles": []
+  },
+  "protectedSourceMesh": {
+    "originalFacesExact": 54277,
+    "totalFacesExact": 67781,
+    "nativeSlabVertexCount": 6648,
+    "maxNormalAngleDifferenceDeg": 1.7075472925031877e-06,
+    "rays": 1666,
+    "archivedSourceAndCandidateRasterIdentitiesMatch": true
+  },
+  "viewDiagnostics": {
+    "thyroid-right": {
+      "roi": [
+        295,
+        151,
+        523,
+        213
+      ],
+      "firstAndFinalVersusStock": {
+        "0": [
+          {
+            "meanRGB8": 1.22069,
+            "maxChannelRGB8": 22.0
+          },
+          {
+            "meanRGB8": 0.00014,
+            "maxChannelRGB8": 1.0
+          }
+        ],
+        "12": [
+          {
+            "meanRGB8": 1.22069,
+            "maxChannelRGB8": 22.0
+          },
+          {
+            "meanRGB8": 0.00014,
+            "maxChannelRGB8": 1.0
+          }
+        ],
+        "48": [
+          {
+            "meanRGB8": 1.22069,
+            "maxChannelRGB8": 22.0
+          },
+          {
+            "meanRGB8": 0.00014,
+            "maxChannelRGB8": 1.0
+          }
+        ]
+      }
+    },
+    "thyroid-left": {
+      "roi": [
+        414,
+        119,
+        710,
+        221
+      ],
+      "firstAndFinalVersusStock": {
+        "0": [
+          {
+            "meanRGB8": 0.90078,
+            "maxChannelRGB8": 22.0
+          },
+          {
+            "meanRGB8": 0.25165,
+            "maxChannelRGB8": 23.0
+          }
+        ],
+        "12": [
+          {
+            "meanRGB8": 0.90982,
+            "maxChannelRGB8": 22.0
+          },
+          {
+            "meanRGB8": 0.25945,
+            "maxChannelRGB8": 23.0
+          }
+        ],
+        "48": [
+          {
+            "meanRGB8": 0.90982,
+            "maxChannelRGB8": 22.0
+          },
+          {
+            "meanRGB8": 0.25945,
+            "maxChannelRGB8": 23.0
+          }
+        ]
+      }
+    }
+  },
+  "frames": [
+    0,
+    12,
+    48
+  ],
+  "scope": [
+    "thyroid-left",
+    "thyroid-right"
+  ]
+}

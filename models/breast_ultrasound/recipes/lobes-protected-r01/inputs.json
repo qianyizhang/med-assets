@@ -1,0 +1,191 @@
+{
+  "sourceStudyCommit": "7ef55d166f851e38889afd211012854aa0eaf2b7",
+  "provisionalAreolaManifestSha256": "5d370f9b82052f51a0d46768533ee8f381223225660e26332945be516371e646",
+  "independentReviewSha256": "ea439314c32daa537a909b4cc4f68e52922a1662ead5b1cab84338cd268afbb3",
+  "frozenStudySha256": "cf14d9b95425c6ed65e8f996a4c709621a133566bb5b5d20d8a0e18e5f31c6af",
+  "projectedHoleGuardPlanSha256": "7b961b274c19cb42c535eaebd7775f1673c01b80486e819641e22b0b736c63c1",
+  "donor": {
+    "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+    "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+    "bytes": 32567624
+  },
+  "nodes": [
+    "VH_F_mammary_lobes_R",
+    "VH_F_mammary_lobes_L"
+  ],
+  "blenderCommit": "fab76e95306d",
+  "versions": {
+    "python": "3.12",
+    "numpy": "2.2.6",
+    "scipy": "1.16.1",
+    "pillow": "11.3.0"
+  },
+  "sources": {
+    "experiments/ultrasound-sweep/breast_anatomy.py": {
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+      "bytes": 14018
+    },
+    "experiments/ultrasound-sweep/breast_layers.py": {
+      "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+      "bytes": 6324
+    },
+    "experiments/ultrasound-sweep/build_breast.py": {
+      "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+      "bytes": 39983
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    "experiments/ultrasound-sweep/display_body.py": {
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    "experiments/ultrasound-sweep/gallery-reference-assets.json": {
+      "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+      "bytes": 10089
+    },
+    "experiments/ultrasound-sweep/gallery_reference_sources.py": {
+      "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+      "bytes": 6027
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "lib/med_assets/triangle_geometry.py": {
+      "sha256": "8eb51df1814ef76580821386ea5bf976d4b59cd2791814cf91d81af1b2520184",
+      "bytes": 975
+    },
+    "models/breast_ultrasound/recipes/lobes-protected-r01/held.py": {
+      "sha256": "10d41a1ce3c62cc25beb3f3d662e60f4b775dd37c6be730f34a59e12f2d349b7",
+      "bytes": 4221
+    },
+    "models/breast_ultrasound/recipes/lobes-protected-r01/verify.py": {
+      "sha256": "dab78cdb479d43714c25c7ce2b0541348d779f78548ce43c6f81d8bc85a27dfb",
+      "bytes": 6851
+    },
+    "models/skin/recipes/navigation-trial/build.py": {
+      "sha256": "32218e25d3fe39a2cb1d59c5236ad783a38d75f5fca1caddb6fcc8d5cc966094",
+      "bytes": 6995
+    }
+  },
+  "heldReducer": "models/skin/recipes/navigation-trial/build.py",
+  "limits": {
+    "triangles": 150000,
+    "bytes": 4000000,
+    "outlinePx": 1.0,
+    "cutMm": 0.1
+  },
+  "routes": {
+    "breast": {
+      "revision": "lobes-survey-r01",
+      "placement": "supine",
+      "archive": {
+        "path": "experiments/ultrasound-sweep/gallery-discovery/breast.zip",
+        "sha256": "dabaf5cd5c90f3b7e93f02ca4110a8935aaeb26d77d4ff9fa1b5b9a326c5b60a",
+        "bytes": 16189905
+      },
+      "stock": {
+        "sha256": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+        "bytes": 5466164
+      },
+      "poses": {
+        "sha256": "e55ed449805a961492caa6ebf45e4bc68b71e6b6dfea038d5726fd34073ca2af",
+        "bytes": 1119069
+      },
+      "frames": [
+        12,
+        48
+      ],
+      "fieldWidthMm": 38,
+      "sectorDepthMm": 76,
+      "held": {
+        "sha256": "226f4a4c113bf23e55ec77b4bdea32383a5abd501927f558e9cf79d997062a3c",
+        "bytes": 2720108,
+        "triangles": 151290
+      },
+      "heldContractions": 109,
+      "stars": {
+        "path": "breast-stars.json",
+        "sha256": "6032f3223a1613904eb27c9e301554aa126335f4333d5305827d21234d3d2c26",
+        "bytes": 10295
+      },
+      "candidate": {
+        "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+        "bytes": 2693108,
+        "triangles": 149790
+      },
+      "stockOutlineDeparturePx": 0.25,
+      "cutCounts": {
+        "12": [
+          16920,
+          16920
+        ],
+        "48": [
+          18900,
+          18900
+        ]
+      },
+      "torso": {
+        "path": "geometry/7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada.mesh",
+        "sha256": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
+        "bytes": 5660132
+      }
+    },
+    "breast-subareolar": {
+      "revision": "lobes-focused-r01",
+      "placement": "native",
+      "archive": {
+        "path": "experiments/ultrasound-sweep/gallery-discovery/breast-subareolar.zip",
+        "sha256": "da66b7469104f1941c96f2a6e6b87473c74cecdd115f721a1d532337670440fb",
+        "bytes": 16070661
+      },
+      "stock": {
+        "sha256": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+        "bytes": 5466164
+      },
+      "poses": {
+        "sha256": "55c6fd17756350ac635a35a1c0921f9a98d916f26d2f0335665a51d1c0dc7750",
+        "bytes": 1502438
+      },
+      "frames": [
+        12,
+        48
+      ],
+      "fieldWidthMm": 32,
+      "sectorDepthMm": 26,
+      "held": {
+        "sha256": "5707da852cea6b332bc3849cfedfb9230705c69093e5b67a6e8140f0e9dc50e4",
+        "bytes": 2721152,
+        "triangles": 151348
+      },
+      "heldContractions": 80,
+      "stars": {
+        "path": "breast-subareolar-stars.json",
+        "sha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
+        "bytes": 10295
+      },
+      "candidate": {
+        "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+        "bytes": 2694152,
+        "triangles": 149848
+      },
+      "stockOutlineDeparturePx": 0.25,
+      "cutCounts": {
+        "12": [
+          2703,
+          2703
+        ],
+        "48": [
+          5881,
+          5881
+        ]
+      }
+    }
+  }
+}

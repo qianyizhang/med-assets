@@ -1,0 +1,52 @@
+{
+  "reviewer": "Astra High, independent agent reviewer",
+  "date": "2026-12-01",
+  "round": 2,
+  "signed": true,
+  "verdict": "accept-for-exact-static-standalone-task",
+  "surface": "sweep",
+  "case": "kidney-right",
+  "part": "liver",
+  "task": "Distinguish the inferior hepatic exterior from the right renal upper pole and preserve the smaller hepatic sector context at the saved long-axis stop. The F48 short-axis stop confirms the second protected saved sector.",
+  "exportRef": "anatomy:s1233:liver-window@right-renal-r01:liver",
+  "meshSha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+  "baseCommit": "27d8d857b071864e2c6acde41e2e66a6e125410b",
+  "stockSha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+  "seal": "a4727974c9488375771af95489f22f356db658e793721b8a99848a0ff0d60b64",
+  "reviewWorktreeAtTest": "5f69ce07db36c6a7da3d972899d6708607303995",
+  "rubric": "docs/guides/asset-quality.md",
+  "rubricSha256": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "scores": {
+    "fidelity": 4,
+    "form": 3,
+    "readability": 3,
+    "economy": 4
+  },
+  "scoresEvidence": {
+    "fidelity": "Native F12/F48 bidirectional p95 0.00 mm. Component counts and positions match 2/2 and 6/6. Worst local kidney band p95/max 0.55/1.04 mm.",
+    "form": "Broad faces are smoother. Native voxel steps remain localized near preserved contours, with a recognizable lower margin at teaching zoom in two views and the neutral-light comparison.",
+    "readability": "F48 coronal and F12 torso-hidden orbit distinguish inferior liver from upper renal pole. The source overlay establishes the small F12 field. Default and reverse projection still overlap the pole.",
+    "economy": "42,000 triangles, 756,032 B, 66% below stock. Maximum dense-to-packed outline departure 0.50 px in 24 views at 3 px/mm."
+  },
+  "limits": [
+    "Exact saved sectors are constraint inputs. Agreement there demonstrates their preservation. Adjacent F11/F13/F47 are diagnostic controls only.",
+    "Source-to-export whole-liver maximum 7.65 mm outside the renal band, 59.74 mm from the closest F48 contour. Exclude generic liver coverage, wider tracing, continuous-tissue renal calipers and clinical interpretation.",
+    "Retained native sampling relief at the protected bands.",
+    "Prospective one-slot test on B5. Recheck old r01 digest route and portal Worked alias on integrated seal."
+  ],
+  "earlierDispositions": "Right kidney r01 static 4/3/3/4 accepted; pancreas r02 static 3/2/3/4 exact authorized exception. Unchanged.",
+  "evidence": {
+    "component-check.json": "1e755fdb83f939ad0e68494b1b587a2610774f0fc03496e6abc355b6a5b27559",
+    "verification.json": "47bd3c11cb65476ae8323f3c0488224b762c29cb380ef8cb829b48debe5547be",
+    "frozen.json": "89ab0e524fe5e77fe7cb2a0d37393a7cc9519af4620af62b8df2937d29bed31c",
+    "browser/browser.json": "0fda5be0555fe6ebddb007d6987b9e780a83be6a62dd5c42df6b730aa4c9427c",
+    "native.json": "d4995b13451fd4c0d35eee4571d39532c2d550f3350d99e36f0c0692c40d0881",
+    "delta.json": "b6a3bf03afebc38f7b70f278e5794c052e8520d948b4029345044a425e98354e",
+    "clay/right-inferior-Q11.png": "92ad7b894c9ea9df06b33df850901684a51ca12b6006e6e8c4fa1ae63598b8c4",
+    "clay/right-inferior-half-label.png": "fb59cdc517ba664e99fb42eba3008937a2fd266d8ec7871ad3822351306a3901",
+    "clay/right-inferior-r01.png": "b7a4609c2d6b558fa6c663f145d8f46ffbff7842a776366bd856588e7622099e",
+    "clay/anterior-Q11.png": "53e84e094e5f08a892bd8851b2d1804a2e5676770b01ff2d16917692af02f76c"
+  },
+  "workerIndexSha256": "b46643831afb4a044fb897f2cf940a74debd767add0e43588d852e7b7f10e1e6",
+  "workerEvidenceSha256": "2722159936ffa21924502a302718ea5e4e3d3d4b301f8849fe46e51554432c0b"
+}

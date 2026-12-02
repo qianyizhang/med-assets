@@ -16,7 +16,7 @@ from build_abdomen import (
 )
 from build_study import body_surface, fine_scatter, material_at, volume
 from scene_assets import scene_assets
-from delivery import sha256, sweep_files, write_manifest
+from delivery import decode_mesh, sha256, sweep_files, write_manifest
 from display_neck import fitted_neck
 from fit_abdomen import outer_contact_offsets
 from geometry import FRAME_COUNT, KEYFRAMES, RASTER_SIZE, VOXEL_MM
@@ -166,6 +166,9 @@ def build_one(track, out, ct, frames, case_body, display_body, display_receipt, 
     sweep_id = track['id']
     side = sweep_id.removeprefix('thyroid-')
     names = ('torso', *masks)
+    governed = scene_assets(track)
+    if 'torso' in governed:
+        display_body = decode_mesh(governed['torso'], f'{sweep_id}/torso')
     contacts, beams, widths = (np.array([frame[key] for frame in frames]) for key in ('contact', 'beam', 'width'))
     case_offsets, case_profile = aperture_profile(case_body, contacts, beams, widths, track['fieldWidthMm'])
     display_offsets, display_profile = aperture_profile(display_body, contacts, beams, widths, track['fieldWidthMm'])
@@ -186,7 +189,7 @@ def build_one(track, out, ct, frames, case_body, display_body, display_receipt, 
     media.mkdir()
     scenes = out / 'scenes'
     scenes.mkdir()
-    for name, raw in (meshes | scene_assets(track)).items():
+    for name, raw in (meshes | governed).items():
         (scenes / f'{name}.mesh').write_bytes(raw)
     for i, frame in enumerate(frames):
         gray, labels, xyz = sample(frame, ct, masks, grid)

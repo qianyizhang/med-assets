@@ -1,0 +1,849 @@
+{
+  "signedBy": "Independent Astra High reviewer",
+  "signedDate": "2026-12-01",
+  "round": 1,
+  "base": "8832851b1d7518b893e8241d3b02352a065de883",
+  "seal": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a",
+  "combinedDeclaration": {
+    "sha256": "afceb5304adb125418f363fe1a612d85fbd8872a40d99b590b4cea258b946b5e",
+    "bytes": 126137
+  },
+  "rubric": [
+    "fidelity",
+    "form",
+    "readability",
+    "economy"
+  ],
+  "state": {
+    "case": "authored-pregnancy-12-weeks",
+    "sceneMillimetresPerUnit": 1.5,
+    "axes": "native maternal RAS",
+    "viewport": [
+      1440,
+      1050
+    ],
+    "zoom": 1.8106393599999995,
+    "torsoOpacity": 0,
+    "useRealHideFetalExterior": true,
+    "fetalSection": "labeled magnified",
+    "placentalSection": "unlabeled diagnostic, section only where it intersects"
+  },
+  "rows": [
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "calvarium",
+      "frame": 48,
+      "decision": "retain-prior",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "calvarium-r01",
+        "export": "calvarium",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "namedTask": "Locate the vault rim surrounding both plexuses",
+      "witnesses": {
+        "axial": {
+          "b2": {
+            "file": "pregnancy-fetus-48-axial-opt-in.png",
+            "sha256": "0d82d99f71d8fc5425d055e389c6823a93a61ad9106703b0236ff01406a0977f",
+            "bytes": 65147
+          },
+          "combined": {
+            "file": "pregnancy-fetus-48-axial-opt-in.png",
+            "sha256": "9d1d7e47b639394485a0d26f104a95bd2a7c21c4bde75218cc1cf1ce804b2b7b",
+            "bytes": 65718
+          },
+          "restored": {
+            "file": "pregnancy-fetus-48-axial-restored.png",
+            "sha256": "2c324d90e9f3811c8142caf97d0b72f4b241cbb1a0e8173267b158e5c2e4e2e8",
+            "bytes": 64956
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-fetus-48-oblique-opt-in.png",
+            "sha256": "e848c0728a577e2adf90ee01412340e5f16349d6e1bec3a4d7b483782d741382",
+            "bytes": 95202
+          },
+          "combined": {
+            "file": "pregnancy-fetus-48-oblique-opt-in.png",
+            "sha256": "f54ef727307f48c3cb60e9ef6e0f4341ff09b6eec1cb3171828b4a6ecbb1d491",
+            "bytes": 94919
+          },
+          "restored": {
+            "file": "pregnancy-fetus-48-oblique-restored.png",
+            "sha256": "596b0646062a19cc8f458b26e7eb63019ed72cf26caafe3145fda601c53804fb",
+            "bytes": 98494
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-fetus-48-magnified-overlay.png",
+        "sha256": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c",
+        "bytes": 203698
+      }
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "fetal_bladder",
+      "frame": 12,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-landmarks-r01",
+        "export": "fetal-bladder",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+        "bytes": 26096,
+        "triangles": 1448
+      },
+      "namedTask": "Locate the small fetal bladder in the lower abdomen below the cord",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-fetus-12-sagittal-opt-in.png",
+            "sha256": "69fa1503d8b0c5fbad6270a0aca90aa945f3699ece6d4a628ae4c0be0ac24661",
+            "bytes": 88979
+          },
+          "combined": {
+            "file": "pregnancy-fetus-12-sagittal-opt-in.png",
+            "sha256": "191213b90dc49c6413f16163ca980fe6620525e15512b00a349100799435e7d0",
+            "bytes": 88867
+          },
+          "restored": {
+            "file": "pregnancy-fetus-12-sagittal-restored.png",
+            "sha256": "4d86ed4c01f09c51a6cfadca6249747ff6d9256625ac738ca17f612f277bd2d4",
+            "bytes": 91738
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-fetus-12-oblique-opt-in.png",
+            "sha256": "6c2a90857c192297522e7568195f8c13ef35db3b9136935527c633ac30479512",
+            "bytes": 93627
+          },
+          "combined": {
+            "file": "pregnancy-fetus-12-oblique-opt-in.png",
+            "sha256": "75a78af04b67ce09dc7076aa72fe27b8688bb7091778d6a8938ae461092a5a8d",
+            "bytes": 93290
+          },
+          "restored": {
+            "file": "pregnancy-fetus-12-oblique-restored.png",
+            "sha256": "37fb87d86ecb4dcbb23b7e3dac6edc894e39d0e60de5e610091045a61aa1a734",
+            "bytes": 95810
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-fetus-12-magnified-overlay.png",
+        "sha256": "a84a5ae09bb68674717d240faa13c734ec1c6e9a43ac7cff5f35b22da8aa5d1c",
+        "bytes": 184618
+      }
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "nasal_bone",
+      "frame": 0,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "nasal-bone",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "namedTask": "Locate the short curved anterior nasal echo near the facial profile",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-fetus-0-sagittal-opt-in.png",
+            "sha256": "bb11d567e691a8a808d568edaa0a699cac638a86f6340fb70f17e20cac4fc803",
+            "bytes": 91666
+          },
+          "combined": {
+            "file": "pregnancy-fetus-0-sagittal-opt-in.png",
+            "sha256": "e40622f779c55c9ee9f9fe72c10ce4542f75faeb614df539ecb07bbf87c4dc44",
+            "bytes": 91549
+          },
+          "restored": {
+            "file": "pregnancy-fetus-0-sagittal-restored.png",
+            "sha256": "a9ca538a98ff0d7dc14051efb8308607f0031d8d63383f93288d112a700c0bc6",
+            "bytes": 94540
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-fetus-0-oblique-opt-in.png",
+            "sha256": "99f696ee8612402612e6ea8918e8f298383b4ba1919fee8fbaff6f5d540ace4f",
+            "bytes": 95471
+          },
+          "combined": {
+            "file": "pregnancy-fetus-0-oblique-opt-in.png",
+            "sha256": "f6934fb3e9fac3964b3f182ff4b59b1504a7902ab60be49f7d77c05b44bcb164",
+            "bytes": 95262
+          },
+          "restored": {
+            "file": "pregnancy-fetus-0-oblique-restored.png",
+            "sha256": "4c2501944492694b56fda3ba436ee10812a865b408997c18c5693f44bbc1987a",
+            "bytes": 97571
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-fetus-0-magnified-overlay.png",
+        "sha256": "46836e21fd1b872bbd9e14d4995660710011ac72ff88cec0e175d80413da9a4f",
+        "bytes": 175601
+      }
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "falx",
+      "frame": 48,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "falx",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "namedTask": "Locate the thin modeled plate between the paired plexuses",
+      "witnesses": {
+        "axial": {
+          "b2": {
+            "file": "pregnancy-fetus-48-axial-opt-in.png",
+            "sha256": "0d82d99f71d8fc5425d055e389c6823a93a61ad9106703b0236ff01406a0977f",
+            "bytes": 65147
+          },
+          "combined": {
+            "file": "pregnancy-fetus-48-axial-opt-in.png",
+            "sha256": "9d1d7e47b639394485a0d26f104a95bd2a7c21c4bde75218cc1cf1ce804b2b7b",
+            "bytes": 65718
+          },
+          "restored": {
+            "file": "pregnancy-fetus-48-axial-restored.png",
+            "sha256": "2c324d90e9f3811c8142caf97d0b72f4b241cbb1a0e8173267b158e5c2e4e2e8",
+            "bytes": 64956
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-fetus-48-oblique-opt-in.png",
+            "sha256": "e848c0728a577e2adf90ee01412340e5f16349d6e1bec3a4d7b483782d741382",
+            "bytes": 95202
+          },
+          "combined": {
+            "file": "pregnancy-fetus-48-oblique-opt-in.png",
+            "sha256": "f54ef727307f48c3cb60e9ef6e0f4341ff09b6eec1cb3171828b4a6ecbb1d491",
+            "bytes": 94919
+          },
+          "restored": {
+            "file": "pregnancy-fetus-48-oblique-restored.png",
+            "sha256": "596b0646062a19cc8f458b26e7eb63019ed72cf26caafe3145fda601c53804fb",
+            "bytes": 98494
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-fetus-48-magnified-overlay.png",
+        "sha256": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c",
+        "bytes": 203698
+      }
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "nuchal_space",
+      "frame": 0,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "nuchal-space",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+        "bytes": 35996,
+        "triangles": 1998
+      },
+      "namedTask": "Locate the thin curved posterior neck patch below the calvarium",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-fetus-0-sagittal-opt-in.png",
+            "sha256": "bb11d567e691a8a808d568edaa0a699cac638a86f6340fb70f17e20cac4fc803",
+            "bytes": 91666
+          },
+          "combined": {
+            "file": "pregnancy-fetus-0-sagittal-opt-in.png",
+            "sha256": "e40622f779c55c9ee9f9fe72c10ce4542f75faeb614df539ecb07bbf87c4dc44",
+            "bytes": 91549
+          },
+          "restored": {
+            "file": "pregnancy-fetus-0-sagittal-restored.png",
+            "sha256": "a9ca538a98ff0d7dc14051efb8308607f0031d8d63383f93288d112a700c0bc6",
+            "bytes": 94540
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-fetus-0-oblique-opt-in.png",
+            "sha256": "99f696ee8612402612e6ea8918e8f298383b4ba1919fee8fbaff6f5d540ace4f",
+            "bytes": 95471
+          },
+          "combined": {
+            "file": "pregnancy-fetus-0-oblique-opt-in.png",
+            "sha256": "f6934fb3e9fac3964b3f182ff4b59b1504a7902ab60be49f7d77c05b44bcb164",
+            "bytes": 95262
+          },
+          "restored": {
+            "file": "pregnancy-fetus-0-oblique-restored.png",
+            "sha256": "4c2501944492694b56fda3ba436ee10812a865b408997c18c5693f44bbc1987a",
+            "bytes": 97571
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-fetus-0-magnified-overlay.png",
+        "sha256": "46836e21fd1b872bbd9e14d4995660710011ac72ff88cec0e175d80413da9a4f",
+        "bytes": 175601
+      }
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "spinal_echoes",
+      "frame": 12,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "spinal-echoes",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+        "bytes": 36236,
+        "triangles": 1998
+      },
+      "namedTask": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-fetus-12-sagittal-opt-in.png",
+            "sha256": "69fa1503d8b0c5fbad6270a0aca90aa945f3699ece6d4a628ae4c0be0ac24661",
+            "bytes": 88979
+          },
+          "combined": {
+            "file": "pregnancy-fetus-12-sagittal-opt-in.png",
+            "sha256": "191213b90dc49c6413f16163ca980fe6620525e15512b00a349100799435e7d0",
+            "bytes": 88867
+          },
+          "restored": {
+            "file": "pregnancy-fetus-12-sagittal-restored.png",
+            "sha256": "4d86ed4c01f09c51a6cfadca6249747ff6d9256625ac738ca17f612f277bd2d4",
+            "bytes": 91738
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-fetus-12-oblique-opt-in.png",
+            "sha256": "6c2a90857c192297522e7568195f8c13ef35db3b9136935527c633ac30479512",
+            "bytes": 93627
+          },
+          "combined": {
+            "file": "pregnancy-fetus-12-oblique-opt-in.png",
+            "sha256": "75a78af04b67ce09dc7076aa72fe27b8688bb7091778d6a8938ae461092a5a8d",
+            "bytes": 93290
+          },
+          "restored": {
+            "file": "pregnancy-fetus-12-oblique-restored.png",
+            "sha256": "37fb87d86ecb4dcbb23b7e3dac6edc894e39d0e60de5e610091045a61aa1a734",
+            "bytes": 95810
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-fetus-12-magnified-overlay.png",
+        "sha256": "a84a5ae09bb68674717d240faa13c734ec1c6e9a43ac7cff5f35b22da8aa5d1c",
+        "bytes": 184618
+      }
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "choroid_plexus",
+      "frame": 48,
+      "decision": "hold-topology",
+      "scores": null,
+      "trialIdentity": {
+        "sha256": "cb8eeff034c458d6f8bab1b2c0f69b909d858ddb9c3fdc3c0961c683fe172af6",
+        "bytes": 36056,
+        "triangles": 2000
+      },
+      "retainedRawIdentity": {
+        "sha256": "22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee",
+        "bytes": 225776,
+        "triangles": 12540
+      },
+      "reason": "2 degenerate faces and 10 flagged nonincident pairs after excluding degenerates. Trial task scoring unrun."
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "calvarium",
+      "frame": 12,
+      "decision": "retain-prior",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "calvarium-r01",
+        "export": "calvarium",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "namedTask": "Orient the vault anterior and superior to the posterior disc",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "0762e4258608dfec1bc76c2ab4767141bfd46ae2c10c7948110a621e3f6873de",
+            "bytes": 83433
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+            "bytes": 83427
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-sagittal-restored.png",
+            "sha256": "e1c65e7f51c726b5eff73cfdec9e8a703a901a22067f317621522a485eb829f6",
+            "bytes": 85663
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "2e8c31a6f14f1e43973d6f7f1b5ab3f104e22827bf7f31f759c997127e9dce36",
+            "bytes": 84952
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+            "bytes": 84681
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-oblique-restored.png",
+            "sha256": "42b9f6083cf9e0b8a600e432eeffbdf075d7a49aa2285f1bd2f3fbe00be4d427",
+            "bytes": 86922
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-placenta-12-full-overlay.png",
+        "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+        "bytes": 120001
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "fetal_bladder",
+      "frame": 12,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-landmarks-r01",
+        "export": "fetal-bladder",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+        "bytes": 26096,
+        "triangles": 1448
+      },
+      "namedTask": "Locate the fetal bladder separate from maternal bladder and anterior to the disc",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "0762e4258608dfec1bc76c2ab4767141bfd46ae2c10c7948110a621e3f6873de",
+            "bytes": 83433
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+            "bytes": 83427
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-sagittal-restored.png",
+            "sha256": "e1c65e7f51c726b5eff73cfdec9e8a703a901a22067f317621522a485eb829f6",
+            "bytes": 85663
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "2e8c31a6f14f1e43973d6f7f1b5ab3f104e22827bf7f31f759c997127e9dce36",
+            "bytes": 84952
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+            "bytes": 84681
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-oblique-restored.png",
+            "sha256": "42b9f6083cf9e0b8a600e432eeffbdf075d7a49aa2285f1bd2f3fbe00be4d427",
+            "bytes": 86922
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-placenta-12-full-overlay.png",
+        "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+        "bytes": 120001
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "nasal_bone",
+      "frame": 12,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "nasal-bone",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "namedTask": "Locate the short curved anterior nasal echo near the facial profile in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "0762e4258608dfec1bc76c2ab4767141bfd46ae2c10c7948110a621e3f6873de",
+            "bytes": 83433
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+            "bytes": 83427
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-sagittal-restored.png",
+            "sha256": "e1c65e7f51c726b5eff73cfdec9e8a703a901a22067f317621522a485eb829f6",
+            "bytes": 85663
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "2e8c31a6f14f1e43973d6f7f1b5ab3f104e22827bf7f31f759c997127e9dce36",
+            "bytes": 84952
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+            "bytes": 84681
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-oblique-restored.png",
+            "sha256": "42b9f6083cf9e0b8a600e432eeffbdf075d7a49aa2285f1bd2f3fbe00be4d427",
+            "bytes": 86922
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-placenta-12-full-overlay.png",
+        "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+        "bytes": 120001
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "falx",
+      "frame": 12,
+      "decision": "hold-readability",
+      "scores": [
+        4,
+        3,
+        2,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "falx",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "namedTask": "Locate the thin modeled plate between the paired plexuses in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "0762e4258608dfec1bc76c2ab4767141bfd46ae2c10c7948110a621e3f6873de",
+            "bytes": 83433
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+            "bytes": 83427
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-sagittal-restored.png",
+            "sha256": "e1c65e7f51c726b5eff73cfdec9e8a703a901a22067f317621522a485eb829f6",
+            "bytes": 85663
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "2e8c31a6f14f1e43973d6f7f1b5ab3f104e22827bf7f31f759c997127e9dce36",
+            "bytes": 84952
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+            "bytes": 84681
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-oblique-restored.png",
+            "sha256": "42b9f6083cf9e0b8a600e432eeffbdf075d7a49aa2285f1bd2f3fbe00be4d427",
+            "bytes": 86922
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-placenta-12-full-overlay.png",
+        "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+        "bytes": 120001
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "nuchal_space",
+      "frame": 12,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "nuchal-space",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+        "bytes": 35996,
+        "triangles": 1998
+      },
+      "namedTask": "Locate the thin curved posterior neck patch below the calvarium in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "0762e4258608dfec1bc76c2ab4767141bfd46ae2c10c7948110a621e3f6873de",
+            "bytes": 83433
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+            "bytes": 83427
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-sagittal-restored.png",
+            "sha256": "e1c65e7f51c726b5eff73cfdec9e8a703a901a22067f317621522a485eb829f6",
+            "bytes": 85663
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "2e8c31a6f14f1e43973d6f7f1b5ab3f104e22827bf7f31f759c997127e9dce36",
+            "bytes": 84952
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+            "bytes": 84681
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-oblique-restored.png",
+            "sha256": "42b9f6083cf9e0b8a600e432eeffbdf075d7a49aa2285f1bd2f3fbe00be4d427",
+            "bytes": 86922
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-placenta-12-full-overlay.png",
+        "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+        "bytes": 120001
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "spinal_echoes",
+      "frame": 12,
+      "decision": "adopt-for-task",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "registration": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "fetal-detail-surfaces-r01",
+        "export": "spinal-echoes",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+        "bytes": 36236,
+        "triangles": 1998
+      },
+      "namedTask": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "witnesses": {
+        "sagittal": {
+          "b2": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "0762e4258608dfec1bc76c2ab4767141bfd46ae2c10c7948110a621e3f6873de",
+            "bytes": 83433
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-sagittal-opt-in.png",
+            "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+            "bytes": 83427
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-sagittal-restored.png",
+            "sha256": "e1c65e7f51c726b5eff73cfdec9e8a703a901a22067f317621522a485eb829f6",
+            "bytes": 85663
+          }
+        },
+        "oblique": {
+          "b2": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "2e8c31a6f14f1e43973d6f7f1b5ab3f104e22827bf7f31f759c997127e9dce36",
+            "bytes": 84952
+          },
+          "combined": {
+            "file": "pregnancy-placenta-12-oblique-opt-in.png",
+            "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+            "bytes": 84681
+          },
+          "restored": {
+            "file": "pregnancy-placenta-12-oblique-restored.png",
+            "sha256": "42b9f6083cf9e0b8a600e432eeffbdf075d7a49aa2285f1bd2f3fbe00be4d427",
+            "bytes": 86922
+          }
+        }
+      },
+      "section": {
+        "file": "pregnancy-placenta-12-full-overlay.png",
+        "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+        "bytes": 120001
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "choroid_plexus",
+      "frame": 12,
+      "decision": "hold-topology",
+      "scores": null,
+      "trialIdentity": {
+        "sha256": "cb8eeff034c458d6f8bab1b2c0f69b909d858ddb9c3fdc3c0961c683fe172af6",
+        "bytes": 36056,
+        "triangles": 2000
+      },
+      "retainedRawIdentity": {
+        "sha256": "22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee",
+        "bytes": 225776,
+        "triangles": 12540
+      },
+      "reason": "2 degenerate faces and 10 flagged nonincident pairs after excluding degenerates. Trial task scoring unrun."
+    }
+  ]
+}

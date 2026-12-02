@@ -113,14 +113,11 @@ def freeze(repo, assembled, standalone, destination):
     verify_curated_study(repo, assembled)
     inventory = read(assembled / 'development/asset-inventory.json')
     rows = visits(assembled, inventory)
-    chapter_bindings = {}
-    for case in inventory['cases']:
-        for chapter in case['chapters']:
-            if 'pathology' in chapter:
-                parts = inventory['chapterMeshBindings'][case['id']][chapter['id']]
-                chapter_bindings.setdefault(case['id'], {})[chapter['id']] = {
-                    key: parts[key]['chapterSha256'] for key in chapter['pathology']['parts']
-                }
+    chapter_bindings = {
+        case: {chapter: {part: binding['chapterSha256'] for part, binding in parts.items()}
+               for chapter, parts in chapters.items()}
+        for case, chapters in inventory['chapterMeshBindings'].items()
+    }
     if destination.exists() or destination.is_symlink():
         raise ValueError('Choose a fresh worked-exam package directory.')
     existing = {}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultrasound Workbench</title>
+  <link rel="stylesheet" href="assets.css">
+  <script defer src="../abdomen-tours.js"></script>
+  <script type="module" src="assets.js"></script>
+</head>
+<body data-panel="review">
+  <header class="top"><nav aria-label="Breadcrumbs"><ol><li><a href="../index.html">Ultrasound anatomy</a></li><li><a href="assets.html" aria-current="page">Workbench</a></li></ol></nav></header>
+  <main>
+    <header class="intro"><h1>Ultrasound Workbench</h1><p id="build-identity"></p><p id="build-freshness" role="status" hidden></p>
+      <nav id="panels" aria-label="Qualification views"><a href="?panel=review">Review</a><a href="?panel=assets">Assets</a><a href="?panel=coverage">Coverage</a><a href="index.html?view=motion">Motion</a><a href="index.html?view=bmode">B-mode</a><a href="../tours/index.html" id="worked-tours-link">Worked tours</a></nav></header>
+    <section id="review-queue" class="review-queue" aria-labelledby="review-queue-title">
+      <header class="queue-header">
+        <div>
+          <h2 id="review-queue-title">Standalone sweep review queue</h2>
+          <p>Each item is one part in one sweep. Qualified scores here are agent assessments.</p>
+        </div>
+
+      </header>
+      <div id="queue-filters" role="group" aria-label="Review queue filter" hidden>
+        <button type="button" data-queue="ready" aria-pressed="true">Ready for human review <span></span></button>
+        <button type="button" data-queue="pending" aria-pressed="false">Assessment needed <span></span></button>
+        <button type="button" data-queue="below" aria-pressed="false">Below target <span></span></button>
+
+      </div>
+      <p id="queue-status" role="status">Loading sweep review queue…</p>
+      <label>Batch <select id="review-batch"><option value="">All batches</option></select></label>
+      <label>Find a sweep or part <input type="search" id="review-search"></label>
+      <nav aria-label="Review batch navigation"><button id="review-prev" disabled>Previous</button> <button id="review-next" disabled>Next</button></nav>
+      <div id="queue-items"></div>
+    </section>
+    <search id="browse-inventory" aria-label="Browse full inventory">
+      <form id="filters" action="assets.html">
+        <label>Body region <select id="region" name="region"><option value="">All body regions</option></select></label>
+        <label>Find a part or acquisition <input id="query" name="q" type="search" placeholder="e.g. thyroid or aortic wall"></label>
+        <label>Assessment <select id="assessment" name="assessment"><option value="">All assessments</option><option value="assessed">Assessed</option><option value="qualified">Qualified · 3+ each</option><option value="below">Below target</option><option value="exemplar">Exemplars · all 4s</option><option value="unrated">Unrated</option></select></label>
+        <label>Availability <select id="availability" name="availability"><option value="">All assets and requirements</option><option value="gaps">Rebuilds and missing parts</option><option value="geometry">Geometry available</option></select></label>
+        <label>Ownership <select id="ownership"><option value="">All geometry</option><option value="governed">AssetKit governed</option><option value="local">Case-local or unpinned</option></select></label>
+        <label>Geometry use <select id="reuse" name="reuse"><option value="">All bindings</option><option value="repeated">Repeated bindings</option></select></label>
+        <button id="clear" type="reset">Clear filters</button>
+        <details id="tour-options"><summary>Filter by tour or sweep</summary><fieldset id="tours">
+          <legend>Tours and standalone sweeps</legend>
+          <div class="tour-toolbar"><label class="tour-choice"><input id="all-tours" type="checkbox" aria-describedby="tour-count" checked> Select all tours and sweeps</label><span id="tour-count"></span></div>
+          <div id="tour-choices"></div>
+        </fieldset></details>
+      </form>
+    </search>
+    <section id="route-coverage" aria-label="Route coverage"></section>
+    <details id="coverage"><summary>Study coverage</summary><div id="coverage-content">Loading coverage…</div></details>
+    <details id="coverage-bindings">
+      <summary>Browse geometry bindings</summary>
+      <div class="binding-table-scroll">
+        <table>
+          <caption>Geometry bindings in the current filters</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">Source and revision</th><th scope="col">Binding kind</th><th scope="col">Acquisitions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav id="binding-pagination" aria-label="Binding pages" hidden><button id="binding-previous" type="button">Previous</button><span id="binding-page"></span><button id="binding-next" type="button">Next</button></nav>
+    </details>
+    <p id="binding-filter" hidden></p>
+    <p id="inventory-status" role="status">Loading inventory…</p>
+    <div class="workspace">
+      <section id="inventory-catalog" aria-label="Inventory results" class="catalog">
+        <section id="asset-shelf" aria-labelledby="asset-shelf-title">
+          <h2 id="asset-shelf-title" class="catalog-heading">Assets</h2>
+          <details id="requirement-shelf" hidden>
+            <summary>Geometry requirements</summary>
+            <ul id="requirement-rows" class="specimen-shelf"></ul>
+          </details>
+          <ul id="rows" class="specimen-shelf"></ul>
+        </section>
+        <p id="empty" hidden>No assets match these filters.</p>
+        <nav id="pagination" aria-label="Inventory pages" hidden><button id="previous" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></nav>
+      </section>
+      <aside id="inspector" aria-labelledby="selection">
+        <header class="selection-heading">
+          <div id="workspace-mode" class="controls" role="group" aria-label="View mode">
+            <button type="button" data-mode="asset" aria-pressed="true">Asset</button>
+            <button type="button" data-mode="scene" aria-pressed="false">Scene</button>
+          </div>
+          <h2 id="selection" tabindex="-1">Select an asset</h2>
+          <p id="selection-context">Choose an asset from the shelf.</p>
+          <nav id="review-actions" class="link-row" aria-label="Selected review actions" hidden><a id="review-player">Open acquisition</a><a id="review-scene">Inspect scene</a><a id="review-download" download>Download mesh</a></nav>
+          <details id="compare-variants" hidden>
+            <summary>Compare variants</summary>
+            <p id="compare-scope"></p>
+            <label>Arrangement <select id="compare-layout"><option value="beside">Side by side</option><option value="center">Centered overlay</option></select></label>
+            <button type="button" id="compare-reset">Reset camera</button>
+            <p id="compare-alignment"></p>
+            <div class="compare-stage"><canvas id="compare-mesh" tabindex="0" aria-label="Geometry comparison, drag or use arrow keys to orbit and plus or minus to zoom"></canvas><div id="compare-labels" aria-hidden="true"></div></div>
+            <p id="compare-placement" role="status"></p>
+            <p id="compare-substitution"></p>
+            <p id="compare-status" role="status"></p>
+            <fieldset><legend>Visible geometry</legend><div id="compare-layers"></div></fieldset>
+            <details id="compare-evidence"><summary>Compare task evidence</summary><div id="compare-witnesses"></div></details>
+          </details>
+          <label id="acquisition-field" hidden>Acquisition <select id="acquisition"></select></label>
+        </header>
+        <button id="review-display" type="button" aria-pressed="false">Show 3D view</button>
+        <div id="preview" hidden>
+          <div class="controls" id="views" aria-label="Mesh view"></div>
+          <div class="viewport-layout">
+            <figure class="live-geometry">
+              <figcaption id="context-caption" hidden>Live source mesh</figcaption>
+              <canvas id="mesh" tabindex="0" aria-label="Anatomy viewport" aria-describedby="mesh-help"></canvas>
+            </figure>
+            <figure id="requirement-art" hidden>
+              <figcaption><strong>AI context illustration</strong></figcaption>
+              <img id="requirement-art-image" alt="" aria-describedby="requirement-art-caption">
+              <p id="requirement-art-error" hidden>Context illustration unavailable.</p>
+              <p id="requirement-art-caption"></p>
+            </figure>
+            <fieldset id="visibility" hidden>
+              <legend id="visibility-title">Visible parts</legend>
+              <div id="visibility-list"></div>
+            </fieldset>
+          </div>
+          <p id="mesh-help">Drag or use arrow keys to orbit. Use + and − to zoom.</p>
+          <p id="mesh-status" role="status"></p>
+          <section id="geometry-checks" aria-labelledby="geometry-title" hidden>
+            <h3 id="geometry-title">Geometry checks</h3>
+            <p id="geometry-buffers"></p>
+            <button id="topology" type="button">Check topology</button>
+            <p id="geometry-topology" role="status"></p>
+          </section>
+          <div class="link-row"><a id="route">Open acquisition</a><a id="mesh-file" hidden>Open source mesh</a><button id="jump-assessment" type="button" hidden>Go to assessment</button></div>
+          <p id="acquisition-notes" hidden></p>
+          <p id="context-source" hidden></p>
+          <p id="donor-source" hidden></p>
+          <p id="composed-uses" hidden></p>
+        </div>
+        <section id="requirements" aria-labelledby="requirements-title" hidden>
+          <h3 id="requirements-title">Tour requirements</h3>
+          <ul></ul>
+        </section>
+        <section id="asset-detail" aria-labelledby="asset-title" hidden>
+          <h3 id="asset-title"></h3>
+          <p id="asset-summary"></p>
+          <p id="asset-source" hidden></p>
+          <section id="asset-revisions" aria-label="AssetKit revisions" hidden></section>
+          <details id="variants"><summary>Part variants and assessments</summary><div id="asset-parts"></div></details>
+          <nav aria-label="Asset navigation"><a id="back-to-assets" href="#">Clear selection</a></nav>
+        </section>
+        <details id="part-uses" hidden><summary>Acquisition uses</summary><ul></ul></details>
+        <details id="binding-provenance" hidden><summary>Geometry provenance and uses</summary><div></div></details>
+        <section id="evidence" aria-label="Assessment evidence" tabindex="-1" hidden></section>
+      </aside>
+    </div>
+    <details id="issues" hidden><summary>Unavailable inventory inputs</summary><ul></ul></details>
+  </main>
+</body>
+</html>

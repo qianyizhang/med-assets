@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "preparedAgainst": {
+    "commit": "cc94976aa8cb0543448f261288cfd94fb52e4647",
+    "galleryManifestSha256": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef"
+  },
+  "authoredFrame": {
+    "convention": "authored-sweep",
+    "units": "scene-unit",
+    "case": "authored-pregnancy-12-weeks",
+    "millimetresPerUnit": 1.5,
+    "axes": [
+      "right-handed",
+      "+X right",
+      "+Y anterior",
+      "+Z superior"
+    ],
+    "evidence": "models/pregnancy_first_ultrasound/reference.json"
+  },
+  "namedReaders": [
+    "pregnancy-placenta",
+    "pregnancy-fetus"
+  ],
+  "sources": {
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "bytes": 1475,
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    "experiments/ultrasound-sweep/build_pregnancy.py": {
+      "bytes": 13062,
+      "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de"
+    }
+  },
+  "stockRecovery": {
+    "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip",
+    "authoritativeMember": "geometry/570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a.mesh",
+    "workedAlias": "sweeps/pregnancy-placenta/scenes/umbilical_cord.mesh",
+    "bytes": 120776,
+    "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a"
+  },
+  "export": {
+    "slot": "umbilical_cord",
+    "path": "models/pregnancy_first_ultrasound/exports/r02/umbilical-cord.mesh",
+    "identity": {
+      "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+      "bytes": 120776,
+      "triangles": 6708
+    },
+    "fieldSampling": [
+      "cord",
+      [
+        -5,
+        -33,
+        -2
+      ],
+      [
+        28,
+        22,
+        13
+      ],
+      0.53
+    ]
+  }
+}

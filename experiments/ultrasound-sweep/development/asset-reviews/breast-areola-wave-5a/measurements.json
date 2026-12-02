@@ -1,0 +1,1067 @@
+{
+  "base": "7ef55d166f851e38889afd211012854aa0eaf2b7",
+  "priorProductionManifest": "08ca867e88e4751089baf1f426455a064eacae2f4310851277546f0df0ae9502",
+  "independentReviewSha256": "93ad891619ed9f3257f245ee78696e1afcaa69c187bb393e0476a9024e9678ff",
+  "scope": "Saved areola orientation and described modeled surface seating",
+  "exactExports": {
+    "breast": {
+      "ref": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "areola-survey-r01",
+        "export": "areola",
+        "registration": "native"
+      },
+      "port": {
+        "path": "models/breast_ultrasound/exports/areola-survey-r01/areola.mesh",
+        "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+        "bytes": 2203772,
+        "triangles": 60432,
+        "variant": "fitted"
+      },
+      "oldStock": {
+        "sha256": "67e044bed45ce28f98e3da934d301db674439215423f8351a1486dfeae1b6699",
+        "bytes": 10883060
+      },
+      "workedAlias": "worked/sweeps/breast/scenes/areola.mesh"
+    },
+    "breast-subareolar": {
+      "ref": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "areola-focused-r01",
+        "export": "areola",
+        "registration": "native"
+      },
+      "port": {
+        "path": "models/breast_ultrasound/exports/areola-focused-r01/areola.mesh",
+        "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+        "bytes": 2923556,
+        "triangles": 95395,
+        "variant": "derived"
+      },
+      "oldStock": {
+        "sha256": "fc64779c14776276716c3e85389a8362788cf0abf0d9f3bfa59960b112022614",
+        "bytes": 10883060
+      },
+      "workedAlias": "worked/sweeps/breast-subareolar/scenes/areola.mesh"
+    }
+  },
+  "allPoseSampling": {
+    "breast": {
+      "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+      "triangles": 60432,
+      "bytes": 2203772,
+      "selectedEdges": [
+        2172,
+        546
+      ],
+      "originalNativeFaces": 56812,
+      "maxDelta": {
+        "frame": 41,
+        "pressureMm": 0,
+        "maxDeltaMm": 0.02336589675366496
+      },
+      "allFrames": [
+        {
+          "frame": 0,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 1,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 2,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 3,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 4,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 5,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 6,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 7,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 8,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 9,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 10,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 11,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 12,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 13,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 14,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 15,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 16,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 17,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 18,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 19,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 20,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 21,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 22,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 23,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 24,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 25,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 26,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0013712869179947494
+        },
+        {
+          "frame": 27,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.002414048056939762
+        },
+        {
+          "frame": 28,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0015533662911961232
+        },
+        {
+          "frame": 29,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0027915903675946874
+        },
+        {
+          "frame": 30,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.001088797908619989
+        },
+        {
+          "frame": 31,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0009336735566663548
+        },
+        {
+          "frame": 32,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.00016226632606043508
+        },
+        {
+          "frame": 33,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 34,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 35,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 36,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 37,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0
+        },
+        {
+          "frame": 38,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0037955958400944477
+        },
+        {
+          "frame": 39,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.004606269428240495
+        },
+        {
+          "frame": 40,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.022548061030029487
+        },
+        {
+          "frame": 41,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02336589675366496
+        },
+        {
+          "frame": 42,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023096911207398096
+        },
+        {
+          "frame": 43,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02237007325708873
+        },
+        {
+          "frame": 44,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02219106083997391
+        },
+        {
+          "frame": 45,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02097090997620088
+        },
+        {
+          "frame": 46,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.01906079312763881
+        },
+        {
+          "frame": 47,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.012060810918997411
+        },
+        {
+          "frame": 48,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.0013637215699588562
+        }
+      ],
+      "comparisonPoints": 516412
+    },
+    "breast-subareolar": {
+      "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+      "triangles": 95395,
+      "bytes": 2923556,
+      "selectedEdges": [
+        17459,
+        10278
+      ],
+      "originalNativeFaces": 56812,
+      "maxDelta": {
+        "frame": 39,
+        "pressureMm": 0,
+        "maxDeltaMm": 0.054877809156498536
+      },
+      "allFrames": [
+        {
+          "frame": 0,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.021747420128610084
+        },
+        {
+          "frame": 0,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.021166372291197888
+        },
+        {
+          "frame": 1,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02226457459290776
+        },
+        {
+          "frame": 1,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02226708584301118
+        },
+        {
+          "frame": 2,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024212034130047133
+        },
+        {
+          "frame": 2,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.023705618483893964
+        },
+        {
+          "frame": 3,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02960024899881386
+        },
+        {
+          "frame": 3,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02874719559938299
+        },
+        {
+          "frame": 4,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.032850466329267025
+        },
+        {
+          "frame": 4,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.029305713057337535
+        },
+        {
+          "frame": 5,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.026428711677275007
+        },
+        {
+          "frame": 5,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02608189071127942
+        },
+        {
+          "frame": 6,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02307893159574803
+        },
+        {
+          "frame": 6,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.021656930378108896
+        },
+        {
+          "frame": 7,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02639285874864994
+        },
+        {
+          "frame": 7,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02637746660064355
+        },
+        {
+          "frame": 8,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023030951219765505
+        },
+        {
+          "frame": 8,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022636984451082753
+        },
+        {
+          "frame": 9,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.022628511881667812
+        },
+        {
+          "frame": 9,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02212631188429448
+        },
+        {
+          "frame": 10,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.022767019537332622
+        },
+        {
+          "frame": 10,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022262667108677192
+        },
+        {
+          "frame": 11,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023124783284797168
+        },
+        {
+          "frame": 11,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022611216824200753
+        },
+        {
+          "frame": 12,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02429817472808571
+        },
+        {
+          "frame": 12,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.023854214888949343
+        },
+        {
+          "frame": 13,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.025161821394784845
+        },
+        {
+          "frame": 13,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02392243933067384
+        },
+        {
+          "frame": 14,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024633812900033192
+        },
+        {
+          "frame": 14,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.023397407075015586
+        },
+        {
+          "frame": 15,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023635215955370548
+        },
+        {
+          "frame": 15,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022400428884544965
+        },
+        {
+          "frame": 16,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024482253874336557
+        },
+        {
+          "frame": 16,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02295944124823812
+        },
+        {
+          "frame": 17,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.022940100560613352
+        },
+        {
+          "frame": 17,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02159835203834959
+        },
+        {
+          "frame": 18,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02319924638806814
+        },
+        {
+          "frame": 18,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022497229345988856
+        },
+        {
+          "frame": 19,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023332774589598593
+        },
+        {
+          "frame": 19,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022315627368884705
+        },
+        {
+          "frame": 20,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.01862648064651129
+        },
+        {
+          "frame": 20,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.018484551654621484
+        },
+        {
+          "frame": 21,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.021475272891403385
+        },
+        {
+          "frame": 21,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.021225006977131144
+        },
+        {
+          "frame": 22,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.021816770470632463
+        },
+        {
+          "frame": 22,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.020999452072083535
+        },
+        {
+          "frame": 23,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.01909716157844965
+        },
+        {
+          "frame": 23,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.01909317673912092
+        },
+        {
+          "frame": 24,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.01668888164791582
+        },
+        {
+          "frame": 24,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.01612822997385166
+        },
+        {
+          "frame": 25,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023387856475941327
+        },
+        {
+          "frame": 25,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.022632179625656335
+        },
+        {
+          "frame": 26,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.027466928501263865
+        },
+        {
+          "frame": 26,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.027052382058434077
+        },
+        {
+          "frame": 27,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.037299128730647446
+        },
+        {
+          "frame": 27,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.036371642714955854
+        },
+        {
+          "frame": 28,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.020393124094131743
+        },
+        {
+          "frame": 28,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.019942833749965416
+        },
+        {
+          "frame": 29,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.021500749522846974
+        },
+        {
+          "frame": 29,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.021248822138120183
+        },
+        {
+          "frame": 30,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024798929691314697
+        },
+        {
+          "frame": 30,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02479875087738037
+        },
+        {
+          "frame": 31,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024453088705104875
+        },
+        {
+          "frame": 31,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.024387765720053523
+        },
+        {
+          "frame": 32,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024743745585714905
+        },
+        {
+          "frame": 32,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.024680040687115934
+        },
+        {
+          "frame": 33,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024622035752740246
+        },
+        {
+          "frame": 33,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.024556598378984162
+        },
+        {
+          "frame": 34,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.029258044561371932
+        },
+        {
+          "frame": 34,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.0275786283173467
+        },
+        {
+          "frame": 35,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.021573822346279137
+        },
+        {
+          "frame": 35,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02074717673917803
+        },
+        {
+          "frame": 36,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.021460791718856953
+        },
+        {
+          "frame": 36,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.019978767688584753
+        },
+        {
+          "frame": 37,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.024459239969250923
+        },
+        {
+          "frame": 37,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02401038579970205
+        },
+        {
+          "frame": 38,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.03462182792950941
+        },
+        {
+          "frame": 38,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.03380214993051034
+        },
+        {
+          "frame": 39,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.054877809156498536
+        },
+        {
+          "frame": 39,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.054276323809600235
+        },
+        {
+          "frame": 40,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.046036783705385
+        },
+        {
+          "frame": 40,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.044211863416917296
+        },
+        {
+          "frame": 41,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.03080016103573424
+        },
+        {
+          "frame": 41,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02967812323813135
+        },
+        {
+          "frame": 42,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02382238768537359
+        },
+        {
+          "frame": 42,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.023476155257667664
+        },
+        {
+          "frame": 43,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.020634674825971366
+        },
+        {
+          "frame": 43,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.020115092437498205
+        },
+        {
+          "frame": 44,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.025435236806656825
+        },
+        {
+          "frame": 44,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02490588129795679
+        },
+        {
+          "frame": 45,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.023764399485412646
+        },
+        {
+          "frame": 45,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.0229316463729905
+        },
+        {
+          "frame": 46,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02302470426094949
+        },
+        {
+          "frame": 46,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.02256338521251955
+        },
+        {
+          "frame": 47,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.02277169210602059
+        },
+        {
+          "frame": 47,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.021682119823955404
+        },
+        {
+          "frame": 48,
+          "pressureMm": 0,
+          "maxDeltaMm": 0.039414578680644574
+        },
+        {
+          "frame": 48,
+          "pressureMm": 3,
+          "maxDeltaMm": 0.037932931276859705
+        }
+      ],
+      "comparisonPoints": 553783
+    }
+  },
+  "orientationAndRaster": {
+    "breast": {
+      "nativePoseImageDiffs": {
+        "12-axial-0.png": {
+          "changedPixels": 0,
+          "over15": 0,
+          "maxChannelChange": 0
+        },
+        "12-coronal-100.png": {
+          "changedPixels": 832,
+          "over15": 0,
+          "maxChannelChange": 7
+        },
+        "12-oblique-65.png": {
+          "changedPixels": 503,
+          "over15": 0,
+          "maxChannelChange": 8
+        },
+        "48-axial-0.png": {
+          "changedPixels": 0,
+          "over15": 0,
+          "maxChannelChange": 0
+        },
+        "48-coronal-100.png": {
+          "changedPixels": 835,
+          "over15": 0,
+          "maxChannelChange": 7
+        },
+        "48-oblique-65.png": {
+          "changedPixels": 503,
+          "over15": 0,
+          "maxChannelChange": 8
+        }
+      },
+      "rawSilhouette": {
+        "views": 24,
+        "pixelsPerMm": 3,
+        "supersample": 4,
+        "maximumDeparturePx": 0.25
+      }
+    },
+    "breast-subareolar": {
+      "nativePoseImageDiffs": {
+        "12-axial-0.png": {
+          "changedPixels": 0,
+          "over15": 0,
+          "maxChannelChange": 0
+        },
+        "12-coronal-100.png": {
+          "changedPixels": 298,
+          "over15": 0,
+          "maxChannelChange": 8
+        },
+        "12-oblique-65-pressed.png": {
+          "changedPixels": 26,
+          "over15": 0,
+          "maxChannelChange": 2
+        },
+        "12-oblique-65.png": {
+          "changedPixels": 31,
+          "over15": 1,
+          "maxChannelChange": 20
+        },
+        "40-axial-0.png": {
+          "changedPixels": 0,
+          "over15": 0,
+          "maxChannelChange": 0
+        },
+        "40-coronal-100.png": {
+          "changedPixels": 734,
+          "over15": 13,
+          "maxChannelChange": 46
+        },
+        "40-oblique-65.png": {
+          "changedPixels": 166,
+          "over15": 2,
+          "maxChannelChange": 18
+        },
+        "48-axial-0.png": {
+          "changedPixels": 0,
+          "over15": 0,
+          "maxChannelChange": 0
+        },
+        "48-coronal-100.png": {
+          "changedPixels": 776,
+          "over15": 8,
+          "maxChannelChange": 58
+        },
+        "48-oblique-65-pressed.png": {
+          "changedPixels": 181,
+          "over15": 1,
+          "maxChannelChange": 26
+        },
+        "48-oblique-65.png": {
+          "changedPixels": 168,
+          "over15": 0,
+          "maxChannelChange": 8
+        }
+      },
+      "rawSilhouette": {
+        "views": 24,
+        "pixelsPerMm": 3,
+        "supersample": 4,
+        "maximumDeparturePx": 0.5
+      }
+    }
+  },
+  "exactBrowserReceipt": {
+    "browser": "158.0.8127.88",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "breast": {
+        "stock": {
+          "geometry": {
+            "areola": {
+              "sha256": "67e044bed45ce28f98e3da934d301db674439215423f8351a1486dfeae1b6699",
+              "bytes": 10883060
+            },
+            "mammary_lobes": {
+              "sha256": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+              "bytes": 5466164
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+              "section": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+            },
+            "48": {
+              "scan": "89ab76123f22b05085b175db864657426f5feb8d54eb28292f25cfa9d2dc7ac4",
+              "section": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+            }
+          }
+        },
+        "trial": {
+          "geometry": {
+            "areola": {
+              "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+              "bytes": 2203772
+            },
+            "mammary_lobes": {
+              "sha256": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+              "bytes": 5466164
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+              "section": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+            },
+            "48": {
+              "scan": "89ab76123f22b05085b175db864657426f5feb8d54eb28292f25cfa9d2dc7ac4",
+              "section": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+            }
+          }
+        }
+      },
+      "breast-subareolar": {
+        "stock": {
+          "geometry": {
+            "areola": {
+              "sha256": "fc64779c14776276716c3e85389a8362788cf0abf0d9f3bfa59960b112022614",
+              "bytes": 10883060
+            },
+            "mammary_lobes": {
+              "sha256": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+              "bytes": 5466164
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "eb5afabcb4757035505fa6da92f90a84822e18a9c27ee9b608817dba4bf8d469",
+              "section": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3",
+              "press-scan": "3912466c08edbf26f690c4bb039ccc959effd006ff1de57bb58a061ead8a5cc8",
+              "press-section": "922befcca0f3a5a2732bda4b3bf5a41e32ee24349a2bf82a3329604f9605b2cc"
+            },
+            "40": {
+              "scan": "de4f6399408ecd4a00e7375cb6b37a11a33b2daea3d93efd9a111da146eeac83",
+              "section": "3d1ed2b465e16143c2388af86bee74e54e26c88ccda61518c15b6bb64ab8aef7"
+            },
+            "48": {
+              "scan": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+              "section": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b",
+              "press-scan": "3dab8f774260d726f84480ff98ff5894e63a75506929046fd9bb0dd9d6884a6e",
+              "press-section": "9532ca870ec808dd21c8febc7dbd3648353f37bda511fb0bc47be7c4862dd12c"
+            }
+          }
+        },
+        "trial": {
+          "geometry": {
+            "areola": {
+              "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+              "bytes": 2923556
+            },
+            "mammary_lobes": {
+              "sha256": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+              "bytes": 5466164
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "eb5afabcb4757035505fa6da92f90a84822e18a9c27ee9b608817dba4bf8d469",
+              "section": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3",
+              "press-scan": "3912466c08edbf26f690c4bb039ccc959effd006ff1de57bb58a061ead8a5cc8",
+              "press-section": "922befcca0f3a5a2732bda4b3bf5a41e32ee24349a2bf82a3329604f9605b2cc"
+            },
+            "40": {
+              "scan": "de4f6399408ecd4a00e7375cb6b37a11a33b2daea3d93efd9a111da146eeac83",
+              "section": "3d1ed2b465e16143c2388af86bee74e54e26c88ccda61518c15b6bb64ab8aef7"
+            },
+            "48": {
+              "scan": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+              "section": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b",
+              "press-scan": "3dab8f774260d726f84480ff98ff5894e63a75506929046fd9bb0dd9d6884a6e",
+              "press-section": "9532ca870ec808dd21c8febc7dbd3648353f37bda511fb0bc47be7c4862dd12c"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sourceScreenshots": {
+    "12-oblique-65": {
+      "breast-stock-12-oblique-65.png": "36c280e78ba7d3d6fa2fd1650cd6ff7a0857587dc5157b51fc93b27580275eda",
+      "breast-trial-12-oblique-65.png": "6845bdfb9931589c2848605a21ef81cf9487072219035cd544bbdf4e558f2e60"
+    },
+    "12-coronal-100": {
+      "breast-stock-12-coronal-100.png": "f73b63d958d86547a8dc6b5ff094b368893ecf7c81d4d0755653854b7027f65d",
+      "breast-trial-12-coronal-100.png": "6c681a2574aad0fa451a30460ea633d827debb83e0eaae2c285fdf5468976ae2"
+    },
+    "focused-48-coronal-100": {
+      "breast-subareolar-stock-48-coronal-100.png": "47fc0d819fb2ed6ccbdaa13e13b61de942e83838d7e1760eab2513e02e8f94ff",
+      "breast-subareolar-trial-48-coronal-100.png": "b3872f14ee294aac74004be2a4da598c6ceb723547136bfc32c42f27d505f3e0"
+    },
+    "focused-12-oblique-65": {
+      "breast-subareolar-stock-12-oblique-65.png": "595e5e6b755b8d3def8af550e9c7dee08a97cf9fb170225a0abe72e595a92b62",
+      "breast-subareolar-trial-12-oblique-65.png": "1bdfee8ac35b9d5e9e0547dadc7e50451dfc49962dd60445bf6d2f130dd5bb19"
+    },
+    "focused-12-oblique-65-pressed": {
+      "breast-subareolar-stock-12-oblique-65-pressed.png": "d20ace1bf158fad671f394fbaaf8efc823d11d96d437b34fcc3f075304cafbd7",
+      "breast-subareolar-trial-12-oblique-65-pressed.png": "f85af20e56de367dd87701e73564a64bb96ab5ed2d0333f64729f8aeea221d83"
+    }
+  }
+}

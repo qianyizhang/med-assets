@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "productionBase": "8832851b1d7518b893e8241d3b02352a065de883",
+  "predecessorGallerySha256": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a",
+  "decisionSources": {
+    "ducts": {
+      "indexSha256": "9207c619906cf31fef122588dbac20f8853b058acd3523df4271fa062b89d501",
+      "reviewLedger": {
+        "sha256": "bfd4480d7c3b30b9565964a1a3667c92f06dc3d56db3f954d47c28095a6cdbd6",
+        "bytes": 7413
+      }
+    },
+    "r2": {
+      "indexSha256": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+      "reviewLedger": {
+        "sha256": "f66cff608fca9e7e84255f22ed1c218bc5ca499582c1e025c88c8cc9fd1b7376",
+        "bytes": 2103
+      }
+    },
+    "q5": {
+      "indexSha256": "0ab8deefbebc7dda48b0789fee2e5d40faec09397491d10012d0826ca15d63a7",
+      "reviewLedger": {
+        "sha256": "612a69c1acf86948e9e9beecf7dc448bc87ac1bb760d9c491d946ef53b0568d5",
+        "bytes": 2189
+      }
+    }
+  },
+  "sixSignedPorts": {
+    "breast/torso": {
+      "pin": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "torso-survey-r01",
+        "export": "torso",
+        "registration": "native"
+      },
+      "export": {
+        "path": "models/breast_ultrasound/exports/torso-survey-r01/torso.mesh",
+        "sha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
+        "bytes": 2699348,
+        "id": "torso",
+        "format": "mesh",
+        "variant": "fitted",
+        "partIds": [
+          "torso"
+        ],
+        "triangles": 149800
+      },
+      "record": "models/breast_ultrasound/asset.record.json",
+      "oldSha256": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
+      "internalSourceProof": "models/breast_ultrasound/recipes/torso-survey-r01/inputs.json",
+      "signedReview": "0ab8deefbebc7dda48b0789fee2e5d40faec09397491d10012d0826ca15d63a7",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      }
+    },
+    "breast/nipple": {
+      "pin": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "nipple-survey-r01",
+        "export": "nipple",
+        "registration": "native"
+      },
+      "export": {
+        "path": "models/breast_ultrasound/exports/nipple-survey-r01/nipple.mesh",
+        "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+        "bytes": 189896,
+        "id": "nipple",
+        "format": "mesh",
+        "variant": "fitted",
+        "partIds": [
+          "nipple"
+        ],
+        "triangles": 10000
+      },
+      "record": "models/breast_ultrasound/asset.record.json",
+      "oldSha256": "fed6d3e014f8930ea1eb24c83654f1e9c9215cfc0fcf7ac4b3fd24bf22c5df08",
+      "internalSourceProof": "models/breast_ultrasound/recipes/nipple-survey-r01/inputs.json",
+      "signedReview": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "breast/lactiferous_ducts": {
+      "pin": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "ducts-survey-r01",
+        "export": "lactiferous-ducts",
+        "registration": "native"
+      },
+      "export": {
+        "path": "models/breast_ultrasound/exports/ducts-survey-r01/lactiferous-ducts.mesh",
+        "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+        "bytes": 217040,
+        "id": "lactiferous-ducts",
+        "triangles": 12000,
+        "variant": "fitted",
+        "format": "mesh",
+        "partIds": [
+          "lactiferous-ducts"
+        ]
+      },
+      "record": "models/breast_ultrasound/asset.record.json",
+      "oldSha256": "292aef0d6c04d385a41405bba03a3232c213c2e76f3a78d38402ace983076816",
+      "internalSourceProof": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
+      "signedReview": "9207c619906cf31fef122588dbac20f8853b058acd3523df4271fa062b89d501",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "breast-subareolar/torso": {
+      "pin": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "torso-focused-r01",
+        "export": "torso",
+        "registration": "native"
+      },
+      "export": {
+        "path": "models/breast_ultrasound/exports/torso-focused-r01/torso.mesh",
+        "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+        "bytes": 2699348,
+        "id": "torso",
+        "format": "mesh",
+        "variant": "fitted",
+        "partIds": [
+          "torso"
+        ],
+        "triangles": 149800
+      },
+      "record": "models/breast_ultrasound/asset.record.json",
+      "oldSha256": "569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2",
+      "internalSourceProof": "models/breast_ultrasound/recipes/torso-focused-r01/inputs.json",
+      "signedReview": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      }
+    },
+    "breast-subareolar/lactiferous_ducts": {
+      "pin": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "ducts-focused-r01",
+        "export": "lactiferous-ducts",
+        "registration": "native"
+      },
+      "export": {
+        "path": "models/breast_ultrasound/exports/ducts-focused-r01/lactiferous-ducts.mesh",
+        "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
+        "bytes": 217064,
+        "id": "lactiferous-ducts",
+        "triangles": 12000,
+        "variant": "normal",
+        "format": "mesh",
+        "partIds": [
+          "lactiferous-ducts"
+        ]
+      },
+      "record": "models/breast_ultrasound/asset.record.json",
+      "oldSha256": "6a1f37e9e606db9254645f8e8589701a2d08a3ee734f0e4190fbd11a4630829b",
+      "internalSourceProof": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
+      "signedReview": "9207c619906cf31fef122588dbac20f8853b058acd3523df4271fa062b89d501",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "axilla/torso": {
+      "pin": {
+        "asset": "anatomy:authored:axilla-ultrasound",
+        "revision": "torso-r01",
+        "export": "torso",
+        "registration": "native"
+      },
+      "export": {
+        "path": "models/axilla_ultrasound/exports/torso-r01/torso.mesh",
+        "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
+        "bytes": 2699324,
+        "id": "torso",
+        "format": "mesh",
+        "variant": "fitted",
+        "partIds": [
+          "torso"
+        ],
+        "triangles": 149800
+      },
+      "record": "models/axilla_ultrasound/asset.record.json",
+      "oldSha256": "7926871418f3bcb2f23c5ed37de8507fa77666c08d5458a93e80303334a1c343",
+      "internalSourceProof": "models/axilla_ultrasound/recipes/torso-r01/inputs.json",
+      "signedReview": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      }
+    }
+  },
+  "duct": {
+    "capPerRoute": 12000,
+    "frozenTurningDirections": 24,
+    "largestFrozenOutlinePx": 0.9013878188659973,
+    "worstOffGridOutlinePx": 4.93,
+    "surveyCutsFrame12And48Pixels": [
+      199,
+      0
+    ],
+    "scope": "The saved static observations retain their exact limits. Off-grid free rotation and lumen claims remain open."
+  },
+  "surveyTorso": {
+    "savedApertureRays": 21021,
+    "maximumTorsoInducedDeltaMm": 0,
+    "measuredBidirectionalMaximumMm": 0.2045966990047549,
+    "maximumFrozenOutlinePx": 1,
+    "priorTerminalR2HeldSha256": "d02f71589b43048d1b07f7791a900721b3b90fed8651368213777b9fb8ed4999"
+  }
+}

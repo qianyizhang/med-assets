@@ -1,0 +1,289 @@
+{
+  "signedBy": "Independent Astra High reviewer",
+  "date": "2026-12-01",
+  "round": 1,
+  "scope": "Q8 sole authorized same-source corner repair, authored 12-week static 3D orientation",
+  "base": "8832851b1d7518b893e8241d3b02352a065de883",
+  "seal": {
+    "bytes": 4343290,
+    "sha256": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a"
+  },
+  "declaration": {
+    "bytes": 126425,
+    "sha256": "e3cfbef463c7c2c50173f77d6647de4620524a9ac58f6c3c18823ccd72e8ed80"
+  },
+  "newDecisions": [
+    {
+      "sweep": "pregnancy-fetus",
+      "frame": 48,
+      "part": "choroid_plexus",
+      "binding": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "choroid-plexus-r01",
+        "export": "choroid-plexus",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+        "bytes": 36056,
+        "triangles": 2000
+      },
+      "decision": "adopt-for-task",
+      "task": "Identify the bilateral modeled choroid plexuses inside the vault on opposite sides of the midline.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "cameraWitnesses": {
+        "axial": {
+          "file": "pregnancy-fetus-48-axial-candidate-opt-in.png",
+          "bytes": 65673,
+          "sha256": "70136d2f829f699b099120cc60fb008740a8adc10616f686a599342b35e94e73"
+        },
+        "oblique": {
+          "file": "pregnancy-fetus-48-oblique-candidate-opt-in.png",
+          "bytes": 94712,
+          "sha256": "dce64b0bd90999da9e355042aabade29815beb8f827448366f2421d850d073d5"
+        }
+      },
+      "section": {
+        "path": "/ultrasound-player/sweeps/pregnancy-fetus/media/detail-section-48.webp",
+        "bytes": 23956,
+        "sha256": "0142a9580e2269200d0e1bf6b428a14fc06defd924453671b5a43bea4a737ebe",
+        "screenshot": {
+          "file": "pregnancy-fetus-48-candidate-magnified-overlay.png",
+          "bytes": 203698,
+          "sha256": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c"
+        }
+      },
+      "acquired": {
+        "path": "/ultrasound-player/references/pregnancy-fetus-48.webp",
+        "bytes": 151282,
+        "sha256": "78d477e796e4ad00e90d696ecba4db74222e2f6b8dd58b6f7dd246b59b4ff058"
+      }
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "frame": 12,
+      "part": "choroid_plexus",
+      "binding": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "choroid-plexus-r01",
+        "export": "choroid-plexus",
+        "registration": "native"
+      },
+      "identity": {
+        "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+        "bytes": 36056,
+        "triangles": 2000
+      },
+      "decision": "adopt-for-task",
+      "task": "Identify the paired modeled plexuses in the fetal head relative to the posterior placental disc in the native 3D sweep.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "cameraWitnesses": {
+        "sagittal": {
+          "file": "pregnancy-placenta-12-sagittal-candidate-opt-in.png",
+          "bytes": 83274,
+          "sha256": "5c2227d1ed2b4a3c1a0ef6bf1bd8a956cd639a80f5e5fdeea98a574901f3e526"
+        },
+        "oblique": {
+          "file": "pregnancy-placenta-12-oblique-candidate-opt-in.png",
+          "bytes": 84607,
+          "sha256": "88f2da397ae2ac1e8ac6259515f436461f296699f0e24c122e5c8eed46a68fa7"
+        }
+      },
+      "section": {
+        "path": "/ultrasound-player/sweeps/pregnancy-placenta/media/section-12.webp",
+        "bytes": 17838,
+        "sha256": "8ad82b097af18ed6ab5cde7e10ffae6e73e5a788bcb54a441a356f860de2b4dc",
+        "screenshot": {
+          "file": "pregnancy-placenta-12-candidate-full-overlay.png",
+          "bytes": 120001,
+          "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2"
+        }
+      },
+      "acquired": {
+        "path": "/ultrasound-player/references/pregnancy-placenta-12.webp",
+        "bytes": 58998,
+        "sha256": "639bd82b8f75d1e8103e6b085d9d94cc2ac013844752326346a95d977c1f055e"
+      }
+    }
+  ],
+  "retainedTwelve": [
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "calvarium",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "fetal_bladder",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "nasal_bone",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "falx",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "nuchal_space",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "spinal_echoes",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "calvarium",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "fetal_bladder",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "nasal_bone",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "nuchal_space",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "spinal_echoes",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "falx",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261"
+    }
+  ],
+  "earlierDecisionDocuments": [
+    "275979dc53b54429b842fbbb6ce2174023bfc96cdc0951492d668fd68be5507d",
+    "6e7d5406bf6beff8586ca94e1d5a1d0fda6d56fe3c35e4e8f40c30523bbbf12b"
+  ],
+  "falxContext": {
+    "stock": {
+      "frame48-axial-max": {
+        "file": "frame48-axial-max-stock-falx-context.png",
+        "bytes": 97704,
+        "sha256": "2477d31db0f768eb6ea052a2a7bfdd5cfffe143e9140aea272ae29a3818ad0a4"
+      },
+      "frame48-axial-max-left2": {
+        "file": "frame48-axial-max-left2-stock-falx-context.png",
+        "bytes": 100101,
+        "sha256": "35e2279edb9cb4419b4ef237d4ea1563b997dbe5dadba4d3c2bc350a9daf4b98"
+      }
+    },
+    "candidate": {
+      "frame48-axial-max": {
+        "file": "frame48-axial-max-candidate-falx-context.png",
+        "bytes": 97378,
+        "sha256": "9e50ff5572dddff347af2ac64297cc29e7e7a4cc626ad54f19e7a8a31ec3963b"
+      },
+      "frame48-axial-max-left2": {
+        "file": "frame48-axial-max-left2-candidate-falx-context.png",
+        "bytes": 99620,
+        "sha256": "ab5d5c74ae7900843cf3e9a73a147676a62a84e9c9694f85c812f284f14359a1"
+      }
+    }
+  },
+  "supplementalAxial": {
+    "file": "pregnancy-placenta-48-axial-candidate-opt-in.png",
+    "bytes": 62313,
+    "sha256": "6216dc517070646af82f6b4077632ea10a962e2c7a1da8d099167350e8096f21"
+  },
+  "priorQ6ChoroidCandidateRemainsHeld": "cb8eeff034c458d6f8bab1b2c0f69b909d858ddb9c3fdc3c0961c683fe172af6"
+}

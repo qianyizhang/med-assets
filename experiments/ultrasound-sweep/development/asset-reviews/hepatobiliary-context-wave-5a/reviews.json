@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "gallbladder",
+      "part": "liver",
+      "meshSha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "baseline": "cb1b4117422c302fee164dece18080637bd6e60952b3934bdf6e7ccb47841172",
+      "revision": "anatomy:s1233:liver-window@r02:liver",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the liver beside the gallbladder under the right rib margin in the 3D view.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The liver remains in the registered s1233 frame. Its bounds move at most 0.52 mm from the prior exterior and the sampled distance to its source exterior is 0.89 mm p95. The liver remains adjacent to the gallbladder.",
+        "form": "The broad liver outline and its underside stay recognizable in the matched oblique, coronal and sagittal views. Local relief along the underside remains visible at the saved scale.",
+        "readability": "At Long axis frame 12, coronal shows the liver above and beside the green gallbladder under the rib margin. At Short axis frame 48, sagittal shows their depth relationship through the semitransparent exterior.",
+        "economy": "The same liver context is served in 216,032 bytes and 12,000 triangles, down from 554,192 bytes and 30,784 triangles. The lighter exterior keeps the broad silhouette and adjacency in both views and reuses the existing release mesh."
+      },
+      "note": "Same-subject 3D orientation. The simulated scan and overlay are source-mask acquisitions. Exact contour tracing, calipers and internal liver anatomy are outside this use.",
+      "comparison": {
+        "label": "Long axis · frame 12",
+        "candidate": "asset-reviews/hepatobiliary-context-wave-5a/gallbladder-frame-12.webp",
+        "candidateLabel": "Matched retained and candidate 3D context, oblique and coronal, and held source overlay",
+        "views": [
+          {
+            "label": "Short axis · frame 48",
+            "candidate": "asset-reviews/hepatobiliary-context-wave-5a/gallbladder-frame-48.webp",
+            "candidateLabel": "Matched retained and candidate 3D context, oblique and sagittal, and held source overlay"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Context measurements, saved views and served identities",
+          "href": "asset-reviews/hepatobiliary-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "liver",
+      "part": "gallbladder",
+      "meshSha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "baseline": "fa42a6ae9d275bbf221c911785b8743d56049d7d3be87d700ba4326b9e922031",
+      "revision": "anatomy:s1233:gallbladder@r01:gallbladder",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the gallbladder below the liver and distinguish its exterior from the vessels in 3D.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The gallbladder stays in its native s1233 frame beside the liver. Whole-exterior error is 0.74 mm p95 and 1.64 mm maximum against the source. The sampled closest liver clearance changes by less than 0.01 mm.",
+        "form": "The compact fundus and taper remain recognizable in the oblique and coronal views. Sagittal confirms the curved exterior under the liver.",
+        "readability": "At Oblique portal view frame 12, the green gallbladder is visible below the liver and separate from the vessels. Coronal shows the exterior where the probe overlaps it in projection. Sagittal at frame 48 confirms depth.",
+        "economy": "The context response drops from 149,936 bytes and 8,328 triangles to 34,952 bytes and 1,940 triangles. The compact silhouette still reads at the saved scale and the renderer reuses the existing release mesh."
+      },
+      "note": "Same-subject 3D orientation. The gallbladder is visible in the frame 12 source overlay. The frame 48 sector misses it and the overlay omits it. The 3D context does not qualify contour tracing, calipers, wall thickness or duct continuity.",
+      "comparison": {
+        "label": "Oblique portal view · frame 12",
+        "candidate": "asset-reviews/hepatobiliary-context-wave-5a/liver-frame-12.webp",
+        "candidateLabel": "Matched retained and candidate 3D context, oblique and coronal, and held source overlay",
+        "views": [
+          {
+            "label": "Hepatic parenchyma and IVC · frame 48",
+            "candidate": "asset-reviews/hepatobiliary-context-wave-5a/liver-frame-48.webp",
+            "candidateLabel": "Matched retained and candidate 3D context, oblique and sagittal, and held source overlay"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Context measurements, saved views and served identities",
+          "href": "asset-reviews/hepatobiliary-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "portal-vein",
+      "part": "gallbladder",
+      "meshSha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "baseline": "fa42a6ae9d275bbf221c911785b8743d56049d7d3be87d700ba4326b9e922031",
+      "revision": "anatomy:s1233:gallbladder@r01:gallbladder",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the gallbladder as a separate exterior from the portal vein in the 3D locator.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The gallbladder stays in the native s1233 frame under the liver and separate from the perivascular context. The sampled closest clearance to the portal-splenic mesh changes from 10.17 to 10.33 mm. Source exterior error is 0.74 mm p95.",
+        "form": "The gallbladder keeps its compact rounded body and tapered extension in the oblique and sagittal cameras. The lighter export preserves the outline that distinguishes it from the vessel.",
+        "readability": "At Main portal vein long axis frame 12, oblique exposes the green gallbladder separately from the portal vein under the liver. Sagittal at short-axis frame 48 confirms their positions from another direction.",
+        "economy": "The context response drops from 149,936 bytes and 8,328 triangles to 34,952 bytes and 1,940 triangles. The smaller exterior stays recognizable in both views and the renderer reuses the existing release mesh."
+      },
+      "note": "Same-subject 3D orientation. Neither saved portal vein scan sector intersects the gallbladder, and both overlays omit that tissue. This task does not qualify a gallbladder scan contour, a measurement or vascular continuity.",
+      "comparison": {
+        "label": "Main portal vein long axis · frame 12",
+        "candidate": "asset-reviews/hepatobiliary-context-wave-5a/portal-vein-frame-12.webp",
+        "candidateLabel": "Matched retained and candidate 3D context, oblique and coronal, and held source overlay",
+        "views": [
+          {
+            "label": "Main portal vein short axis · frame 48",
+            "candidate": "asset-reviews/hepatobiliary-context-wave-5a/portal-vein-frame-48.webp",
+            "candidateLabel": "Matched retained and candidate 3D context, oblique and sagittal, and held source overlay"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Context measurements, saved views and served identities",
+          "href": "asset-reviews/hepatobiliary-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "gallbladder-frame-12.webp": "11aa62be60012cca95940350476e4eb10341f1045178a1d7c85a33b93399e432",
+    "gallbladder-frame-48.webp": "3b94ecf9814d1f033d63d983fa422a05631025cb1dffb87d0e688d62243ff561",
+    "liver-frame-12.webp": "365a5e57f702d23cdbb57e407c5dd8c5bf91ee2f69239b3a10adc002bdc816a0",
+    "liver-frame-48.webp": "9a62d3156e6507eeb0c6f80498c5fb654f81e648b235840dd044a308308f3788",
+    "portal-vein-frame-12.webp": "30d3c9300d67826270bacd3552b33f60d5db629c8b9d8f121c7fa36804e66c3a",
+    "portal-vein-frame-48.webp": "fc2c35c19d44d71baf1159964503348a883d40ad4fdebf81468fbe41063c726b"
+  },
+  "measurementsSha256": "a08b0683790bcfb67e8a9614f150a30b1bebe7aad34d5391a303c344920e0a5b"
+}

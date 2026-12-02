@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "evidenceSha256": {
+    "roles-12.png": "7d910af7b9d229300dffcf1f432728fd50c2ebfe7158595628267541af62e65d",
+    "section-12.png": "bb0443c819b1ecb930fc01d4022c71f5b2e66cdab1e797e5e6a0a24bbec4d410",
+    "roles-20.png": "5e813971068b51c8946f13d94f97fb4e9ed30b16a11826873db3d015f943de14",
+    "section-20.png": "e0a834e16773629438d534ce603f1d1ed2e75836f7ca809840331927ecc6c1ab",
+    "roles-28.png": "0e031227932552001bcc03e044fa4f03b71f4b3f6d2a3d5bedc20f5befa03451",
+    "section-28.png": "7f704096dcf4e49b34a039cdc81f12d33e6f91830126ac300e62960c747ec4cd",
+    "roles-38.png": "7b7e43b40b346e2d5c12b4ea7ce6bd4a16f8093c05b2a10c5866de24d90f2ac1",
+    "section-38.png": "850e3581d4a8c3543281e19d7848c6d36a6b6ad39985c3c20ce3394d9e042c41",
+    "roles-48.png": "11505b0372a772a5d264f8ca0a8658ba93a82d95ee82c1a90e51c71c94da46c4",
+    "section-48.png": "008c997ee1b7979f428d0d14d6d18c57b714c8ac20db90df46bea022f18aab7b",
+    "thalami-frame20.png": "ca7ff8a74284570fe9ecfc78c26645846addd9846c768565ae86bf3be53d7cc3",
+    "thalami-section-20.png": "e0a834e16773629438d534ce603f1d1ed2e75836f7ca809840331927ecc6c1ab",
+    "thalami-neutral.png": "beaf692aa9a4b1a2e954fffc22da3f26611ec098727c5c946028e8ec19e54b4c"
+  },
+  "measurementsSha256": "72d544af346aff1167ff00d7603e8571b328a5d974e783308984cab16c869146",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "ventricles",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:ventricles",
+      "meshSha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+      "baseline": "a3e46d67c13b46a06e5ea04cf325007a0d3ce214446389755d871f5f858751d1",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate both modeled lateral ventricular spaces on either side of the midline at frame 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.099 mm maximum sampled departure and 2 expected 3D shells.",
+        "form": "The paired curved surfaces retain the broader posterior ends.",
+        "readability": "Two separate curved spaces flank the sheet in section. The oblique view reveals a broader posterior end on each side.",
+        "economy": "26,728 to 2,000 triangles and 481,160 to 36,056 bytes. Maximum turning outline departure is 0.90 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 12 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-12.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 12 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-12.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "choroid",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:choroid",
+      "meshSha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+      "baseline": "96103923d48e6ed216b2cd300cd418ca6f57f983583b39a3e4c4d56a07277e1d",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Distinguish the paired choroid profiles inside the modeled lateral ventricles at frame 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.103 mm maximum sampled departure and 2 expected 3D shells.",
+        "form": "The two short tapered surfaces retain distinct paired profiles.",
+        "readability": "Two short tapered profiles are nested inside the broader ventricular contours. Axial 3D separates them and oblique reveals one partly behind surrounding structures.",
+        "economy": "9,060 to 2,000 triangles and 163,136 to 36,056 bytes. Maximum turning outline departure is 0.50 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 12 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-12.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 12 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-12.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "falx",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+      "meshSha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+      "baseline": "c505ec4395e9b1167a39dd92aabb5930dc48a4cb78105e2aa43c90dc44e04a06",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Follow the modeled midline sheet separating the two ventricular profiles at frame 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.0409 mm maximum sampled departure and 1 expected 3D shells.",
+        "form": "The thin continuous midline sheet retains its face and edge.",
+        "readability": "The edge-on line in section runs between both ventricular profiles. The oblique view reveals the face of a thin continuous sheet.",
+        "economy": "69,480 to 2,000 triangles and 1,250,672 to 36,032 bytes. Maximum turning outline departure is 0.50 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 12 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-12.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 12 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-12.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "cavum",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+      "meshSha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+      "baseline": "530b977ec2c98512e1e33f7bc9742fd8a3514afd1c5272b3010255061b66364b",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled cavum on the midline next to the paired thalami in the frame-20 head section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.0088 mm maximum sampled departure and 1 expected 3D shells.",
+        "form": "The small rounded midline space stays distinct beside the thalami.",
+        "readability": "The small rounded midline space is visible immediately adjacent to the paired thalami in section. The axial and oblique omissions expose its small 3D footprint.",
+        "economy": "2,664 to 2,000 triangles and 47,984 to 36,032 bytes. Maximum turning outline departure is 0.25 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 20 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-20.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 20 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-20.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "cerebellum",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:cerebellum",
+      "meshSha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+      "baseline": "f017f7376bdae7b903df10ca21c30d6dc9de09a789b245e29c3511e7ade3f1d5",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled posterior cerebellar lobes and connecting vermis at frame 28.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.0389 mm maximum sampled departure and 1 expected 3D shells.",
+        "form": "Two lobes retain the narrow modeled bridge between them.",
+        "readability": "Two posterior lobes meet at the narrower modeled midline bridge. The section and oblique view support continuity of the schematic vermis.",
+        "economy": "9,264 to 2,000 triangles and 166,784 to 36,032 bytes. Maximum turning outline departure is 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 28 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-28.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 28 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-28.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "cisterna_magna",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:cisterna-magna",
+      "meshSha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+      "baseline": "40afa787103cdd447bced840cd7291c087bc82bc3557773b0ce6c2031a3f0f67",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled posterior fluid space beside the cerebellum at frame 28.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.0239 mm maximum sampled departure and 1 expected 3D shells.",
+        "form": "The modeled fluid crescent retains the concavity that faces the cerebellum.",
+        "readability": "The fluid-space crescent sits immediately behind the connected lobes in section. Its concave face follows the cerebellar boundary by construction.",
+        "economy": "7,872 to 2,000 triangles and 141,728 to 36,032 bytes. Maximum turning outline departure is 0.25 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 28 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-28.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 28 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-28.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "orbits",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:orbits",
+      "meshSha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+      "baseline": "09484e9e5e8ddcd9879c190275872ecb7c53299f6e10f77c41bfb313c10286cc",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the two orbital regions above the lower nose-and-lip section in the coronal 3D head view at frame 38.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Both modeled orbital regions remain paired in the original native frame and sit about 5.5 mm above the saved nose-and-lip cut.",
+        "form": "Two rounded orbital surfaces remain separately recognizable in coronal 3D.",
+        "readability": "The two rounded orbital regions separate in coronal 3D. The oblique view retains a partial near-side witness. Both are above and clear of the unchanged lower section.",
+        "economy": "11,392 to 2,000 triangles and 205,112 to 36,056 bytes. Maximum turning outline departure is 0.75 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off. The lower magnified section lies clear of the orbital pair.",
+      "comparison": {
+        "label": "Frame 38 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-38.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 38 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-38.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "nares",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:nares",
+      "meshSha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+      "baseline": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate both modeled nares above the continuous lip in the coronal face view and section at frame 38.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0 mm maximum sampled departure and 2 expected 3D shells.",
+        "form": "Two small separate rounded profiles define the paired nares.",
+        "readability": "The section resolves two separate purple profiles above the intact lip. Coronal omission independently removes two islands of 42 and 40 pixels. Oblique removes two of 55 pixels each.",
+        "economy": "Exact packed replay preserves 1,928 triangles in 34,760 bytes within the small-part budget."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 38 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-38.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 38 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-38.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "upper_lip",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:upper-lip",
+      "meshSha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+      "baseline": "25e8db3a47eea8fb04b9b2a090fb3c62e99dd2131ad9644b31f95cc811b8ad9e",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Follow the modeled upper-lip contour beneath both nares in the frame-38 coronal face view and section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0.0117 mm maximum sampled departure and 1 expected 3D shells.",
+        "form": "The modeled upper lip retains its continuous shallow midline dip.",
+        "readability": "The section shows a continuous pink band with a small midline dip below the paired nares. The coronal 3D contour stays continuous and the oblique view locates its depth.",
+        "economy": "4,408 to 2,000 triangles and 79,376 to 36,032 bytes. Maximum turning outline departure is 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off.",
+      "comparison": {
+        "label": "Frame 38 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-38.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 38 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-38.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "nasal_bone",
+      "revision": "anatomy:authored:pregnancy-mid@neuro-face-r01:nasal-bone",
+      "meshSha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+      "baseline": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the short modeled nasal bridge along the midsagittal profile at frame 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored cut retains its support with 0 mm maximum sampled departure and 1 expected 3D shells.",
+        "form": "The short tapered bridge remains a separate stroke on the face.",
+        "readability": "The short bridge projects above the forehead line on the magnified midsagittal section and forms a distinct 98-pixel oblique 3D sliver. Sagittal 3D alone leaves only a 28-pixel fragment.",
+        "economy": "Exact packed replay preserves 1,048 triangles in 18,896 bytes within the small-part budget."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off. The midsagittal section and oblique 3D provide the decisive views.",
+      "comparison": {
+        "label": "Frame 48 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/roles-48.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 48 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/section-48.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-1.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "thalami",
+      "revision": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+      "meshSha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+      "baseline": "71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate both modeled thalami flanking the midline at frame 20.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "All 695 guarded stock faces and the two closed shells survive. The largest sampled section departure is 0.064 mm.",
+        "form": "Two rounded, outward modeled lobes retain their separate silhouettes and facing contours.",
+        "readability": "Static orientation in the magnified section and axial/oblique 3D pair. Oblique confirms both lobes. Axial 3D superimposes them.",
+        "economy": "8,856 to 2,000 triangles, 159,464 to 36,056 bytes and 0.56 px maximum outline departure at 3 px/mm."
+      },
+      "note": "Static orientation to the authored 20-week model at the named saved stop. Use the actual Hide fetal exterior control with cavity boundary off. The magnified section and oblique 3D resolve both lobes. Axial 3D superimposes them.",
+      "comparison": {
+        "label": "Frame 20 saved camera pair",
+        "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/thalami-frame20.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 20 magnified anatomy section",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/thalami-section-20.png",
+            "candidateLabel": "Independently reviewed saved view"
+          },
+          {
+            "label": "Neutral pair",
+            "candidate": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/thalami-neutral.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/signed-round-2.json"
+        },
+        {
+          "label": "B4 input bindings and preserved witness hashes",
+          "href": "asset-reviews/pregnancy-mid-neuro-face-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ]
+}

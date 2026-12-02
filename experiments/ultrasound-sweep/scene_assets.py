@@ -2,18 +2,25 @@
 
 from pathlib import Path
 
+from assetkit.ultrasound import TORSO_SLOT, standalone_mesh_slots
+
 HERE = Path(__file__).resolve().parent
 
 
 def scene_assets(track, scene_directory=None):
     """Read exact governed meshes, or verify their staged copies before assembly."""
+    slots = standalone_mesh_slots(track.get('parts', ()))
+    if TORSO_SLOT in track.get('rasterSceneAssets', ()):
+        raise ValueError(f'{track["id"]}: the implicit torso is outside authored raster parts')
     references = track.get('sceneAssets', {})
     if not references:
         return {}
 
     from assetkit.blobs import read_verified
     from assetkit.registry import AssetRegistry, VoxelGrid
-    from assetkit.ultrasound import SweepSceneAssetRef
+    from assetkit.ultrasound import (
+        SweepSceneAssetRef, check_sweep_mesh_fit, read_s1233_voxel_grid,
+    )
 
     repo = HERE.parents[1]
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
@@ -24,10 +31,7 @@ def scene_assets(track, scene_directory=None):
 
         grid = VoxelGrid(case=case, shape=SHAPE, rasMmFromVoxel=AFFINE.tolist())
     elif case == 's1233':
-        from build_study import WORKSHOP
-
-        grid = VoxelGrid.model_validate({key: WORKSHOP[key] for key in ('case', 'shape', 'rasMmFromVoxel')})
-    slots = {entry['id'] for entry in track['parts']}
+        grid = read_s1233_voxel_grid(repo)
     meshes = {}
     for part, raw_ref in references.items():
         if part not in slots:
@@ -35,13 +39,17 @@ def scene_assets(track, scene_directory=None):
         ref = SweepSceneAssetRef.model_validate(raw_ref)
         if ref.registration != 'native':
             raise ValueError(f'{track["id"]}: Expected native registration for {part}')
+        resolved = registry.resolve_export(ref.asset, ref.revision, ref.export)
+        if resolved is None:
+            raise ValueError(f'{track["id"]}: Missing AssetKit {part} export: {raw_ref!r}')
+        asset, _, export = resolved
+        check_sweep_mesh_fit(
+            repo, asset, export, slot=part, case=case, sweep=track['id'], registration=ref.registration,
+            exterior=track.get('exterior'), scene_mm_per_unit=track.get('voxelMm'),
+        )
         if grid is not None:
-            export = registry.require_voxel_export(ref, grid)
-        else:
-            resolved = registry.resolve_export(ref.asset, ref.revision, ref.export)
-            if resolved is None:
-                raise ValueError(f'{track["id"]}: Unknown scene export for {part}: {raw_ref!r}')
-            export = resolved[2]
+            registry.require_voxel_export(ref, grid, sweep=track['id'])
+        elif part != TORSO_SLOT:
             frame = export.frame
             if (frame is None or frame.convention != 'authored-sweep' or frame.case != case
                     or frame.sweep not in (None, track['id'])

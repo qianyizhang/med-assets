@@ -51,6 +51,29 @@ test('a frame edit changes one owning pack and preserves the previous release', 
   assert.deepEqual(before.release.routes[player], before.release.routes[player + 'worked/']);
 });
 
+test('shared cache reuses exact packs without sharing mutable files between builds', async t => {
+  const cache = await mkdtemp(join(await realpath(tmpdir()), 'gallery-pack-cache-'));
+  t.after(() => rm(cache, { recursive: true, force: true }));
+  const url = frameUrl(0);
+  const original = Buffer.from('two independent pack members');
+  const files = [[url, original], [frameUrl(1), Buffer.from('sibling')]];
+  const [first, second] = await Promise.all([build(t, files, { cache }), build(t, files, { cache })]);
+  const warm = await build(t, files, { cache });
+  const cold = await build(t, files);
+  assert.deepEqual(first.release, second.release);
+  assert.deepEqual(warm.release, cold.release);
+  const digest = warm.release.members[warm.release.routes[url].sha256].pack;
+  const cached = join(cache, digest + '.pack');
+  const file = packFile(warm.directory, digest);
+  assert.notEqual((await stat(file)).ino, (await stat(cached)).ino);
+  await writeFile(file, 'negative test changed a build');
+  assert.deepEqual(await readFile(cached), await readFile(packFile(first.directory, digest)));
+  await writeFile(cached, 'corrupt cache');
+  const repaired = await build(t, files, { cache });
+  assert.deepEqual(repaired.release, cold.release);
+  assert.deepEqual(await readFile(cached), await readFile(packFile(cold.directory, digest)));
+});
+
 test('an overflowing frame-number window cannot shift later windows', async t => {
   const frame = (number, bytes) => [frameUrl(number), Buffer.alloc(bytes, number + 1)];
   const files = [

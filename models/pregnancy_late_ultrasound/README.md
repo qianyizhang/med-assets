@@ -12,6 +12,22 @@ One modeled singleton at about 32 weeks supplies the scene ports for the present
 
 The source is the project-authored [late gestation field](../../experiments/ultrasound-sweep/gestational_anatomy.py). Its maternal frame has right, anterior and superior positive axes. The recipe applies the same rigid fetal placement as the acquisition, then stores vertices at 1.5 mm per scene unit with the original model origin. [Reference pins](reference.json) identify the exact field code, shared shape primitives and scene scale. The field geometry is project-authored and has no separately declared public reuse license. Acquisition context and external references are credited in the [track declarations](../../experiments/ultrasound-sweep/gestational-tracks.json).
 
+## Late-trimester context ports
+
+The provisional r05 exports retain seven exact meshes already delivered in the standalone sweeps. The [replay and source ledger](recipes/late-context-r05/README.md) records their native frame and recovery inputs. The [scoped teaching reviews](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-context-wave-5a/reviews.json) record eight exact static orientation uses.
+
+| Port | Saved orientation task |
+| --- | --- |
+| `cavum`, `thalami` | Locate the midline cavum beside the paired thalami and recognize the two thalamic outlines in the oblique head view and full section at Biometry 12 |
+| `stomach`, `umbilical-vein` | Distinguish the rounded stomach from the curved venous profile in the full section at Biometry 30. Use oblique stomach context and the axial bend |
+| `spine` | Locate the posterior spinal landmark in the full section at Biometry 30 and its segmented course in the sagittal scene at Biometry 48 |
+| `umbilical-vein` | Locate the modeled fetal abdominal entry in the full section and sagittal context at Cord 12 |
+| `cervical-canal`, `maternal-bladder` | Locate the short canal and shallow bladder beside the presenting head at Presentation 12. Use the full section first for the canal |
+
+## Falx and femur display
+
+The [fetal display recipe](recipes/fetal-tail-r01/README.md) supplies the falx at Biometry frame 12 and the paired femoral shafts at frame 48. The [accepted orientation review](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-fetal-landmarks-wave-5a/reviews.json) uses sagittal 3D and the full frame-48 section to locate the shafts. The saved acquisition has no caliper or magnifier for this task.
+
 ## Replay and measure
 
 Use the pinned [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay) and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. From the repository root, add `experiments/ultrasound-sweep` to `PYTHONPATH`. Use a fresh scratch output directory.

@@ -1,0 +1,3312 @@
+{
+  "baselineRevision": "1a4b4f2",
+  "changedSweepRows": [
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:liver-window@right-renal-r01:liver",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "reason": "",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:kidney-right:liver",
+        "target_wave": ""
+      },
+      "part": "liver",
+      "unit": "kidney-right"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:liver-window@r02:liver",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "reason": "",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:ivc:liver",
+        "target_wave": ""
+      },
+      "part": "liver",
+      "unit": "ivc"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:liver-window@r02:liver",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "reason": "",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:portal-vein:liver",
+        "target_wave": ""
+      },
+      "part": "liver",
+      "unit": "portal-vein"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:spleen@r01:spleen",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:kidney-left:spleen",
+        "target_wave": ""
+      },
+      "part": "spleen",
+      "unit": "kidney-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:kidney-left@r01:kidney-left",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:spleen:kidney_left",
+        "target_wave": ""
+      },
+      "part": "kidney_left",
+      "unit": "spleen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:liver:gallbladder",
+        "target_wave": ""
+      },
+      "part": "gallbladder",
+      "unit": "liver"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:portal-vein:gallbladder",
+        "target_wave": ""
+      },
+      "part": "gallbladder",
+      "unit": "portal-vein"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:liver-window@r02:liver",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:gallbladder:liver",
+        "target_wave": ""
+      },
+      "part": "liver",
+      "unit": "gallbladder"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pancreas:aorta",
+        "target_wave": ""
+      },
+      "part": "aorta",
+      "unit": "pancreas"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ivc@r01:abdominal",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pancreas:inferior_vena_cava",
+        "target_wave": ""
+      },
+      "part": "inferior_vena_cava",
+      "unit": "pancreas"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pancreas:portal_vein_and_splenic_vein",
+        "target_wave": ""
+      },
+      "part": "portal_vein_and_splenic_vein",
+      "unit": "pancreas"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ivc@r01:abdominal",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:liver:inferior_vena_cava",
+        "target_wave": ""
+      },
+      "part": "inferior_vena_cava",
+      "unit": "liver"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:liver:portal_vein_and_splenic_vein",
+        "target_wave": ""
+      },
+      "part": "portal_vein_and_splenic_vein",
+      "unit": "liver"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ivc@screening-r01:screening",
+        "assetkit_relation": "variant",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:aortic-screening:inferior_vena_cava",
+        "target_wave": ""
+      },
+      "part": "inferior_vena_cava",
+      "unit": "aortic-screening"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:liver:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "liver"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:kidney-left:kidney_left",
+        "target_wave": ""
+      },
+      "part": "kidney_left",
+      "unit": "kidney-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ribs@r01:kidney-left-9-12",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:kidney-left:ribs",
+        "target_wave": ""
+      },
+      "part": "ribs",
+      "unit": "kidney-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ribs@r01:spleen-left-7-12",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:spleen:ribs",
+        "target_wave": ""
+      },
+      "part": "ribs",
+      "unit": "spleen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ribs@r01:kidney-right-9-12",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:kidney-right:ribs",
+        "target_wave": ""
+      },
+      "part": "ribs",
+      "unit": "kidney-right"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:ribs@r01:gallbladder-right-6-10",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:gallbladder:ribs",
+        "target_wave": ""
+      },
+      "part": "ribs",
+      "unit": "gallbladder"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:iliac-arteries@r01:iliac-artery-left",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:aortic-screening:iliac_artery_left",
+        "target_wave": ""
+      },
+      "part": "iliac_artery_left",
+      "unit": "aortic-screening"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:iliac-arteries@r01:iliac-artery-right",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:aortic-screening:iliac_artery_right",
+        "target_wave": ""
+      },
+      "part": "iliac_artery_right",
+      "unit": "aortic-screening"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1233:screening-vertebrae@r01:vertebrae",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:aortic-screening:vertebrae",
+        "target_wave": ""
+      },
+      "part": "vertebrae",
+      "unit": "aortic-screening"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:aorta:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "aorta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pancreas:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pancreas"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:portal-vein:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "portal-vein"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:carotid-right:internal_jugular_vein_right",
+        "target_wave": ""
+      },
+      "part": "internal_jugular_vein_right",
+      "unit": "carotid-right"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:kidney-left:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "kidney-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:spleen:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "spleen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:kidney-right:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "kidney-right"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:spleen:spleen",
+        "target_wave": ""
+      },
+      "part": "spleen",
+      "unit": "spleen"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:gallbladder:gallbladder",
+        "target_wave": ""
+      },
+      "part": "gallbladder",
+      "unit": "gallbladder"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:ivc:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "ivc"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:aortic-screening:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "aortic-screening"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:gallbladder:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "gallbladder"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:thyroid-left:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "thyroid-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:thyroid-right:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "thyroid-right"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:carotid-left:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "carotid-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:carotid-right:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "carotid-right"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@r03:breast-fat",
+        "assetkit_relation": "variant",
+        "economy": "4",
+        "exception_category": "",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "reason": "",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:breast_fat"
+      },
+      "part": "breast_fat",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "exception_category": "",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "reason": "",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:breast_fat"
+      },
+      "part": "breast_fat",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:liver:liver",
+        "target_wave": ""
+      },
+      "part": "liver",
+      "unit": "liver"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:aorta:inferior_vena_cava",
+        "target_wave": ""
+      },
+      "part": "inferior_vena_cava",
+      "unit": "aorta"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:ivc:aorta",
+        "target_wave": ""
+      },
+      "part": "aorta",
+      "unit": "ivc"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:thyroid-left:trachea",
+        "target_wave": ""
+      },
+      "part": "trachea",
+      "unit": "thyroid-left"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:carotid-right:thyroid_gland",
+        "target_wave": ""
+      },
+      "part": "thyroid_gland",
+      "unit": "carotid-right"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:carotid-left:thyroid_gland",
+        "target_wave": ""
+      },
+      "part": "thyroid_gland",
+      "unit": "carotid-left"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
+        "assetkit_relation": "variant",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:areola",
+        "target_wave": ""
+      },
+      "part": "areola",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
+        "assetkit_relation": "variant",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:areola",
+        "target_wave": ""
+      },
+      "part": "areola",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:axilla:axillary_artery",
+        "target_wave": ""
+      },
+      "part": "axillary_artery",
+      "unit": "axilla"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:axilla:axillary_vein",
+        "target_wave": ""
+      },
+      "part": "axillary_vein",
+      "unit": "axilla"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:mammary_lobes",
+        "target_wave": ""
+      },
+      "part": "mammary_lobes",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:mammary_lobes",
+        "target_wave": ""
+      },
+      "part": "mammary_lobes",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-early:cardiac_region",
+        "target_wave": ""
+      },
+      "part": "cardiac_region",
+      "unit": "pregnancy-early"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-early-context@r02:maternal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-early:maternal_bladder",
+        "target_wave": ""
+      },
+      "part": "maternal_bladder",
+      "unit": "pregnancy-early"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@r02:umbilical-cord",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:umbilical_cord",
+        "target_wave": ""
+      },
+      "part": "umbilical_cord",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@r02:umbilical-cord",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:umbilical_cord",
+        "target_wave": ""
+      },
+      "part": "umbilical_cord",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:chest_wall",
+        "target_wave": ""
+      },
+      "part": "chest_wall",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:axilla:axillary_muscle",
+        "target_wave": ""
+      },
+      "part": "axillary_muscle",
+      "unit": "axilla"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:chest_wall",
+        "target_wave": ""
+      },
+      "part": "chest_wall",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r03:cervical-canal",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-placenta:cervical_canal",
+        "target_wave": ""
+      },
+      "part": "cervical_canal",
+      "unit": "pregnancy-mid-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:pectoralis",
+        "target_wave": ""
+      },
+      "part": "pectoralis",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:pectoralis",
+        "target_wave": ""
+      },
+      "part": "pectoralis",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r04:kidneys",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:kidneys",
+        "target_wave": ""
+      },
+      "part": "kidneys",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r04:renal-pelves",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:renal_pelves",
+        "target_wave": ""
+      },
+      "part": "renal_pelves",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r04:stomach",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:stomach",
+        "target_wave": ""
+      },
+      "part": "stomach",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:umbilical_arteries",
+        "target_wave": ""
+      },
+      "part": "umbilical_arteries",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:umbilical_vein",
+        "target_wave": ""
+      },
+      "part": "umbilical_vein",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r04:hands",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:hands",
+        "target_wave": ""
+      },
+      "part": "hands",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r05:cord",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:cord",
+        "target_wave": ""
+      },
+      "part": "cord",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r05:cord",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-placenta:cord",
+        "target_wave": ""
+      },
+      "part": "cord",
+      "unit": "pregnancy-mid-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:cavum",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:cavum",
+        "target_wave": ""
+      },
+      "part": "cavum",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:spine",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:spine",
+        "target_wave": ""
+      },
+      "part": "spine",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:stomach",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:stomach",
+        "target_wave": ""
+      },
+      "part": "stomach",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:thalami",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:thalami",
+        "target_wave": ""
+      },
+      "part": "thalami",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:umbilical_vein",
+        "target_wave": ""
+      },
+      "part": "umbilical_vein",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-cord:umbilical_vein",
+        "target_wave": ""
+      },
+      "part": "umbilical_vein",
+      "unit": "pregnancy-late-cord"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:cervical-canal",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-presentation:cervical_canal",
+        "target_wave": ""
+      },
+      "part": "cervical_canal",
+      "unit": "pregnancy-late-presentation"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r05:maternal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-presentation:maternal_bladder",
+        "target_wave": ""
+      },
+      "part": "maternal_bladder",
+      "unit": "pregnancy-late-presentation"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@r03:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@r03:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-early@r02:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-early:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-early"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-placenta:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-mid-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r06:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r06:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-cord:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-late-cord"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@r06:torso",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-presentation:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "pregnancy-late-presentation"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts",
+        "assetkit_relation": "variant",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:lactiferous_ducts",
+        "target_wave": ""
+      },
+      "part": "lactiferous_ducts",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple",
+        "assetkit_relation": "variant",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:nipple",
+        "target_wave": ""
+      },
+      "part": "nipple",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "breast"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:axilla-ultrasound@torso-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:axilla:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "axilla"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:lactiferous_ducts",
+        "target_wave": ""
+      },
+      "part": "lactiferous_ducts",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
+        "assetkit_relation": "variant",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:breast-subareolar:torso",
+        "target_wave": ""
+      },
+      "part": "torso",
+      "unit": "breast-subareolar"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:maternal_bladder",
+        "target_wave": ""
+      },
+      "part": "maternal_bladder",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:maternal_bladder",
+        "target_wave": ""
+      },
+      "part": "maternal_bladder",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-early:gestational_rim",
+        "target_wave": ""
+      },
+      "part": "gestational_rim",
+      "unit": "pregnancy-early"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-placenta:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-mid-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:maternal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-placenta:maternal_bladder",
+        "target_wave": ""
+      },
+      "part": "maternal_bladder",
+      "unit": "pregnancy-mid-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-placenta:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-mid-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@r06:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-cord:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-late-cord"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-presentation:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-late-presentation"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:calvarium",
+        "target_wave": ""
+      },
+      "part": "calvarium",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:choroid_plexus",
+        "target_wave": ""
+      },
+      "part": "choroid_plexus",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:falx",
+        "target_wave": ""
+      },
+      "part": "falx",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:fetal_bladder",
+        "target_wave": ""
+      },
+      "part": "fetal_bladder",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:nasal_bone",
+        "target_wave": ""
+      },
+      "part": "nasal_bone",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:nuchal_space",
+        "target_wave": ""
+      },
+      "part": "nuchal_space",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:spinal_echoes",
+        "target_wave": ""
+      },
+      "part": "spinal_echoes",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:calvarium",
+        "target_wave": ""
+      },
+      "part": "calvarium",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:choroid_plexus",
+        "target_wave": ""
+      },
+      "part": "choroid_plexus",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:falx",
+        "target_wave": ""
+      },
+      "part": "falx",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:fetal_bladder",
+        "target_wave": ""
+      },
+      "part": "fetal_bladder",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:nasal_bone",
+        "target_wave": ""
+      },
+      "part": "nasal_bone",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:nuchal_space",
+        "target_wave": ""
+      },
+      "part": "nuchal_space",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:spinal_echoes",
+        "target_wave": ""
+      },
+      "part": "spinal_echoes",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:cavum",
+        "target_wave": ""
+      },
+      "part": "cavum",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:cerebellum",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:cerebellum",
+        "target_wave": ""
+      },
+      "part": "cerebellum",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:choroid",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:choroid",
+        "target_wave": ""
+      },
+      "part": "choroid",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:cisterna-magna",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:cisterna_magna",
+        "target_wave": ""
+      },
+      "part": "cisterna_magna",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:falx",
+        "target_wave": ""
+      },
+      "part": "falx",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:nares",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:nares",
+        "target_wave": ""
+      },
+      "part": "nares",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:nasal-bone",
+        "assetkit_relation": "canonical",
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:nasal_bone",
+        "target_wave": ""
+      },
+      "part": "nasal_bone",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:orbits",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:orbits",
+        "target_wave": ""
+      },
+      "part": "orbits",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:thalami",
+        "target_wave": ""
+      },
+      "part": "thalami",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:upper-lip",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:upper_lip",
+        "target_wave": ""
+      },
+      "part": "upper_lip",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:ventricles",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:ventricles",
+        "target_wave": ""
+      },
+      "part": "ventricles",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:fetal_bladder",
+        "target_wave": ""
+      },
+      "part": "fetal_bladder",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:aortic_outflow",
+        "target_wave": ""
+      },
+      "part": "aortic_outflow",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "3",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:diaphragm",
+        "target_wave": ""
+      },
+      "part": "diaphragm",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:left_atrium",
+        "target_wave": ""
+      },
+      "part": "left_atrium",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:left_ventricle",
+        "target_wave": ""
+      },
+      "part": "left_ventricle",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:lungs",
+        "target_wave": ""
+      },
+      "part": "lungs",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:pulmonary_outflow",
+        "target_wave": ""
+      },
+      "part": "pulmonary_outflow",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:right_atrium",
+        "target_wave": ""
+      },
+      "part": "right_atrium",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:right_ventricle",
+        "target_wave": ""
+      },
+      "part": "right_ventricle",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:superior_vena_cava",
+        "target_wave": ""
+      },
+      "part": "superior_vena_cava",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:trachea",
+        "target_wave": ""
+      },
+      "part": "trachea",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:feet",
+        "target_wave": ""
+      },
+      "part": "feet",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:falx",
+        "target_wave": ""
+      },
+      "part": "falx",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "assetkit_ref": "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+        "assetkit_relation": "canonical",
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "representation": "pinned sweep mesh",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:femur",
+        "target_wave": ""
+      },
+      "part": "femur",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "3",
+        "form": "2",
+        "rating_status": "below-target",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pancreas:pancreas"
+      },
+      "part": "pancreas",
+      "unit": "pancreas"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:amniotic_fluid",
+        "target_wave": ""
+      },
+      "part": "amniotic_fluid",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:placenta",
+        "target_wave": ""
+      },
+      "part": "placenta",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-fetus:uterus",
+        "target_wave": ""
+      },
+      "part": "uterus",
+      "unit": "pregnancy-fetus"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-placenta:fetus",
+        "target_wave": ""
+      },
+      "part": "fetus",
+      "unit": "pregnancy-placenta"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:placenta",
+        "target_wave": ""
+      },
+      "part": "placenta",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-abdomen:spine",
+        "target_wave": ""
+      },
+      "part": "spine",
+      "unit": "pregnancy-mid-abdomen"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:fetus",
+        "target_wave": ""
+      },
+      "part": "fetus",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-brain:placenta",
+        "target_wave": ""
+      },
+      "part": "placenta",
+      "unit": "pregnancy-mid-brain"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:fetus",
+        "target_wave": ""
+      },
+      "part": "fetus",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:placenta",
+        "target_wave": ""
+      },
+      "part": "placenta",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-heart:spine",
+        "target_wave": ""
+      },
+      "part": "spine",
+      "unit": "pregnancy-mid-heart"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:fetus",
+        "target_wave": ""
+      },
+      "part": "fetus",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "economy": "3",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-mid-spine-limbs:placenta",
+        "target_wave": ""
+      },
+      "part": "placenta",
+      "unit": "pregnancy-mid-spine-limbs"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:kidney-right:kidney_right",
+        "target_wave": ""
+      },
+      "part": "kidney_right",
+      "unit": "kidney-right"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-late-biometry:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-late-biometry"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-late-cord:amniotic_cavity",
+        "target_wave": ""
+      },
+      "part": "amniotic_cavity",
+      "unit": "pregnancy-late-cord"
+    },
+    {
+      "fields": {
+        "economy": "4",
+        "fidelity": "4",
+        "form": "3",
+        "rating_status": "qualified",
+        "readability": "3",
+        "review_id": "ultrasound:sweep:pregnancy-late-presentation:cord",
+        "target_wave": ""
+      },
+      "part": "cord",
+      "unit": "pregnancy-late-presentation"
+    }
+  ],
+  "discoveryReceiptSha256": "7971c851216a14821409aa1dafa54c685925a748c342647f747ee7f677c5ff62",
+  "exceptionDecisions": "records/campaigns/ultrasound-refinement/wave-5a/exceptions.json",
+  "exceptionDecisionsSha256": "2d88195977dc739caadb624fc127d4905b6592ea70c5cd7eb0abd822a2b7a1c0",
+  "outOfWave": {
+    "breast_anatomy.py": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+    "breast_layers.py": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+    "breast_nipple.py": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+    "build_breast.py": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+    "build_gestational.py": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23",
+    "cardiac/acquisition.json": "d2095f8558071b4873ac932b5a7be43dda21747a92bad4d9eca6d26a7574c55b",
+    "cardiac/torso/geometry.json": "bfc195decd01867c28b24e1f805e6b97de9a0233414fcd418a065bc7d9156c4d",
+    "carotid-survey/build_survey.py": "f2ee6c49287b950fcf80b6e4d09ffcde2e940de06dc24c319c8b74de3c545c62",
+    "carotid-survey/extract_atlas.py": "65171a05c798d71cd80104bfe09c1d0a44b8577ce4577c2d1dad6b462c7f4425",
+    "carotid-survey/protocol.json": "47ea6c1757e7a9df483f37a81e4598a0a9f82703b3e3562bca984269b0a992eb",
+    "carotid-survey/source-manifest.json": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25",
+    "gallery-worked/catalog.json": "2c50d5a85fd8ff6aaa0b439c2f3834cd3f2de58a7394155557bef210821845db",
+    "gestational_anatomy.py": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+    "probe-steering.js": "a1c0749387b0bb9f3333ef02cb035b7ea1e89e810cc7c1601cf030d2e6f963ae",
+    "study-picker.js": "5e388ee949dcc8270e210a4f7d6011b70556f656eba5e1a33271a89aa39de21d",
+    "survey_chapter_scenes.mjs": "902af2e7ed12432faf97208e32f671cbc5784f027bb85fd92d070a33b2830251"
+  },
+  "pancreasQualityExceptionSha256": "e167ceea04d0591ce62b5b4d9194c99bca2992336562e359ba47c352ce0ae68e",
+  "pinnedOwnerRecords": {
+    "models/aorta/asset.record.json": "688ce15ea494b55cbc338a2a4b0115c50be7c1217cd656ad3aa6f537b893ff82",
+    "models/axilla_ultrasound/asset.record.json": "93fd1579a78a00a6fe9c43b76f3218dbc3cc3fbeaea0ea2ce8a1979b3a12ba47",
+    "models/breast_ultrasound/asset.record.json": "1a18192617be4fbed10029bd6b59f251a0aa9778397b3f074fc880936b18b55a",
+    "models/carotid_left_s1127/asset.record.json": "8f6da1844bec254d9fb035a3e97ecc01080249a4cb374865749c6a9c862f2578",
+    "models/carotid_right_s1127/asset.record.json": "18dc413d801685e83791a8c36a220b0f7027e2e46ffa6c2d5abb5bb35c0f57e1",
+    "models/gallbladder_s1233/asset.record.json": "1b4ade18db2a966855ccd5ffe7325c8741309ec52cac0ce6f4e94e1b64ad053d",
+    "models/iliac_arteries_s1233/asset.record.json": "038bc8c411b5fa0ae0159c17f69c237249f3ec691c5e8dbd7f6440222e62e602",
+    "models/internal_jugular_right_s1127/asset.record.json": "60139c482881cbac26455f8acc836bcca14b25bb3055140eb87e801e3f10920a",
+    "models/ivc_s1233/asset.record.json": "28771cf3172c3906c4036da748f9c06b9cffba68e3cb7d3d88ddd295f3cc9bf5",
+    "models/kidney_left_s1233/asset.record.json": "119bdb01a5fe8466faf3403ba7c44bd9b033dc5fc6ec5d3cc1ab103d50985a45",
+    "models/kidney_right_s1233/asset.record.json": "38461b4aeb9e992407d759d93f495bff80e28cab89aac97c9fbdb724eb9aae85",
+    "models/liver_s1233/asset.record.json": "2f446b029d8381be756067a03b13b5fd3011b4b13dc5a0459a0c57685700bd83",
+    "models/pancreas_s1233/asset.record.json": "61bbcb51f3f1d59e2a565e13c9a2a507ce5397b4914ced870134806ee81d2be7",
+    "models/portal_vein_s1233/asset.record.json": "a046f7ec6c0b2ea35a0269ea8f0643482b2fdf7d6febb5eba8127b3b51f002c7",
+    "models/pregnancy_early_ultrasound/asset.record.json": "59b913a584c2524b88724f15fc89dc611e71b1e198afee2ccfe3e058522e1f57",
+    "models/pregnancy_early_ultrasound_context/asset.record.json": "e45b8c91cb081f2d6ad60fa370eb94c6a5daf73d9e6bd34ce8dc672415c9fac4",
+    "models/pregnancy_first_ultrasound/asset.record.json": "12382efd7865f44ab0385c8e3e63ab1d46b49b2ca338e57b96fec009bb076231",
+    "models/pregnancy_late_ultrasound/asset.record.json": "3535f6f08f8c575317d035aa789af292ae7f7f1bb357155ac9c1e72ea3475c73",
+    "models/pregnancy_mid_ultrasound/asset.record.json": "34a20e326daad340e4202deb0141b531d3ad62bfd5aa8ceb0c510d12823f49b0",
+    "models/ribs_s1233/asset.record.json": "40b38639fe997ec69a182003087667da2ad657a03b99d007b8bb2a5165ed28b1",
+    "models/skin/asset.record.json": "4f65cfe9c111951fdcc149fd51cec60684757d5990e569fa74eed62f9cfc9cb9",
+    "models/spleen_s1233/asset.record.json": "a33eb2aa3b36daf5ff7334130eff1a26dc7e8d1170163b90caf2927dd0e30e3b",
+    "models/thoracolumbar_vertebrae_s1233/asset.record.json": "cdb2757c9554980861861fb66eb0d36dc77e91dd02f598077be5bd636b83832d",
+    "models/thyroid_s1127/asset.record.json": "ba021ae0a431bca316e0ab1afd240094c7e849a45b0c830cf3e0279d0624d37f",
+    "models/trachea_s1127/asset.record.json": "392c48be2cee67d627571d1c2e758622be6ccfa97dbd8c5375dd5101b30cff0a"
+  },
+  "protectedExportDigests": {
+    "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+    "anatomy:authored:axilla-ultrasound@r02:axillary-node": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+    "anatomy:authored:axilla-ultrasound@r02:fatty-hilum": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+    "anatomy:authored:axilla-ultrasound@torso-r01:torso": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
+    "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+    "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+    "anatomy:authored:breast-ultrasound@areola-focused-r01:areola": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+    "anatomy:authored:breast-ultrasound@areola-survey-r01:areola": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+    "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
+    "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+    "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+    "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+    "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+    "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+    "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+    "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+    "anatomy:authored:breast-ultrasound@r02:nipple": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+    "anatomy:authored:breast-ultrasound@r03:breast-fat": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
+    "anatomy:authored:breast-ultrasound@r04:breast-fat": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+    "anatomy:authored:breast-ultrasound@torso-focused-r01:torso": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+    "anatomy:authored:breast-ultrasound@torso-survey-r01:torso": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
+    "anatomy:authored:pregnancy-early-context@r01:cardiac-region": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+    "anatomy:authored:pregnancy-early-context@r02:maternal-bladder": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+    "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+    "anatomy:authored:pregnancy-early@r01:amnion": "4a2b4cdb6c2f61f6009b36731b732bcea519a85df7c81d9f3207bd06a5a70754",
+    "anatomy:authored:pregnancy-early@r01:embryo": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
+    "anatomy:authored:pregnancy-early@r01:gestational-sac": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
+    "anatomy:authored:pregnancy-early@r01:uterus": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
+    "anatomy:authored:pregnancy-early@r01:yolk-sac": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
+    "anatomy:authored:pregnancy-early@r02:torso": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+    "anatomy:authored:pregnancy-first@calvarium-r01:calvarium": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+    "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+    "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+    "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+    "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+    "anatomy:authored:pregnancy-first@r01:amniotic-fluid": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+    "anatomy:authored:pregnancy-first@r01:fetus": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+    "anatomy:authored:pregnancy-first@r01:placenta": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+    "anatomy:authored:pregnancy-first@r01:uterus": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+    "anatomy:authored:pregnancy-first@r02:umbilical-cord": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+    "anatomy:authored:pregnancy-first@r03:torso": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+    "anatomy:authored:pregnancy-late@fetal-tail-r01:falx": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+    "anatomy:authored:pregnancy-late@fetal-tail-r01:femur": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+    "anatomy:authored:pregnancy-late@maternal-context-r01:uterus": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+    "anatomy:authored:pregnancy-late@r01:amniotic-cavity": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+    "anatomy:authored:pregnancy-late@r01:cord": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+    "anatomy:authored:pregnancy-late@r02:calvarium": "58b81a2b5a8c96323517c67546b2c71549f85974a91165ba460bc352107a849e",
+    "anatomy:authored:pregnancy-late@r03:fetus": "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c",
+    "anatomy:authored:pregnancy-late@r04:placenta": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
+    "anatomy:authored:pregnancy-late@r05:cavum": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+    "anatomy:authored:pregnancy-late@r05:cervical-canal": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+    "anatomy:authored:pregnancy-late@r05:maternal-bladder": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+    "anatomy:authored:pregnancy-late@r05:spine": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+    "anatomy:authored:pregnancy-late@r05:stomach": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+    "anatomy:authored:pregnancy-late@r05:thalami": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+    "anatomy:authored:pregnancy-late@r05:umbilical-vein": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+    "anatomy:authored:pregnancy-late@r06:torso": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+    "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+    "anatomy:authored:pregnancy-mid@feet-q12-r01:feet": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+    "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:cerebellum": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:choroid": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:cisterna-magna": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:falx": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:nares": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:nasal-bone": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:orbits": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:upper-lip": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+    "anatomy:authored:pregnancy-mid@neuro-face-r01:ventricles": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+    "anatomy:authored:pregnancy-mid@r01:calvarium": "c05a8a42458305a9ad791889b5441d6574ddb41b37522242cc9e608f3e7e9606",
+    "anatomy:authored:pregnancy-mid@r01:femur": "c2813bfc87e4963b50eaf29ea582bc62fca0adff0110c066b7f29ca5350da1c4",
+    "anatomy:authored:pregnancy-mid@r01:fetus": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+    "anatomy:authored:pregnancy-mid@r01:placenta": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+    "anatomy:authored:pregnancy-mid@r01:spine": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+    "anatomy:authored:pregnancy-mid@r02:heart": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
+    "anatomy:authored:pregnancy-mid@r03:cervical-canal": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+    "anatomy:authored:pregnancy-mid@r04:hands": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+    "anatomy:authored:pregnancy-mid@r04:kidneys": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2",
+    "anatomy:authored:pregnancy-mid@r04:renal-pelves": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+    "anatomy:authored:pregnancy-mid@r04:stomach": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+    "anatomy:authored:pregnancy-mid@r04:umbilical-arteries": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+    "anatomy:authored:pregnancy-mid@r04:umbilical-vein": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+    "anatomy:authored:pregnancy-mid@r05:cord": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+    "anatomy:authored:pregnancy-mid@r06:amniotic-cavity": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+    "anatomy:authored:pregnancy-mid@r06:maternal-bladder": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+    "anatomy:authored:pregnancy-mid@r06:uterus": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+    "anatomy:authored:pregnancy-mid@thalami-r01:thalami": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+    "anatomy:authored:pregnancy-mid@torso-fit-r01:torso": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+    "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+    "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
+    "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
+    "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+    "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
+    "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+    "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
+    "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+    "anatomy:bp3d:skin@s1233-liver-fit-r01:torso": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+    "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
+    "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+    "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
+    "anatomy:s1127:carotid-left@r01:carotid": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
+    "anatomy:s1127:carotid-left@r01:neck": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
+    "anatomy:s1127:carotid-right@r01:carotid": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
+    "anatomy:s1127:carotid-right@r01:neck": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+    "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+    "anatomy:s1127:thyroid@r04:thyroid": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+    "anatomy:s1127:trachea@r01:carotid": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+    "anatomy:s1127:trachea@r01:thyroid": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+    "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+    "anatomy:s1233:aorta@ultrasound-r01:aorta-screening": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+    "anatomy:s1233:gallbladder@r01:gallbladder": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+    "anatomy:s1233:iliac-arteries@r01:iliac-artery-left": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+    "anatomy:s1233:iliac-arteries@r01:iliac-artery-right": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+    "anatomy:s1233:ivc@r01:abdominal": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+    "anatomy:s1233:ivc@screening-r01:screening": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+    "anatomy:s1233:kidney-left@r01:kidney-left": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+    "anatomy:s1233:kidney-right@r01:kidney-right": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+    "anatomy:s1233:liver-window@r02:liver": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+    "anatomy:s1233:liver-window@right-renal-r01:liver": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+    "anatomy:s1233:pancreas@r02:pancreas": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+    "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+    "anatomy:s1233:ribs@r01:gallbladder-right-6-10": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
+    "anatomy:s1233:ribs@r01:kidney-left-9-12": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+    "anatomy:s1233:ribs@r01:kidney-right-9-12": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+    "anatomy:s1233:ribs@r01:spleen-left-7-12": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
+    "anatomy:s1233:screening-vertebrae@r01:vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+    "anatomy:s1233:spleen@r01:spleen": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03"
+  },
+  "protectedReviews": {
+    "aaa-thrombus-wave-4a": "f52781fc0cb39c5d06a8f3152e8bae161fc9fca7912df5207d09f7ebd3d6e925",
+    "adult-standalone-final-wave-5a": "3c1f93bbae1f670824db4ff5f4521521bfe02162047691773ecf3c371fc451cb",
+    "adult-standalone-orientation-wave-5a": "fe258a76590c99d8fa36cd45952e5583ee3d5d73568d8f0e6f32423bdfcb4ae7",
+    "anterior-torso-wave-5a": "5d4cc68009eb473ecf99db6e059835ee2279c17d190f75f3e8caf193b56021ea",
+    "aorta-wave-2b": "eed60e23ddcea9e932a94e166429876ecb867dc9854bb43515a78bc87f5b98c8",
+    "atrioventricular-leaflets-wave-4b": "ea99753cfd887edf00ccd395e9d29e30af159a3402a5bfa08cb0c5a676ddc50c",
+    "axilla-vessels-wave-5a": "a292f56964a10beb03635c21d2ad478b268a3167a89a0fd1ae99d771d407022b",
+    "axilla-wave-3a": "17c4d8c46a3f7d502c944be990466291ee91c2e3be7b23d23d7f4796043974e4",
+    "breast-areola-wave-5a": "e8efe81452079c5ebc96b8f70a53b270998471f06b65abb22e046a2aaf86197e",
+    "breast-axilla-wave-5a": "f831ce269b692d025ebae9759a5b4ac055856b1fb3f06ce574c8167df89595de",
+    "breast-fat-wave-5a": "34f105cca8f22c1abe293515c1447e74ad5a1bb88f723aeffc5f34c3e4d18f48",
+    "breast-lobes-wave-5a": "98cc4ead3fb13f7029874ea168ca10f860552e2eaec675c05c13542cce5135ae",
+    "breast-pectoralis-wave-5a": "663f6402933c3481290d28f2addc1857ffea3096a3d8ba0b7065faae3adae1ca",
+    "breast-wave-3a": "31fdca7b08f8c957b018676fe651d60b8b93aa08640bd368927f609bce2176d5",
+    "carotid-bifurcation-wave-4a": "a50d40d11551acd87618d338c740f5e314b7d79893be54911d5dc06bc53cb08d",
+    "carotid-left-wave-2b": "c788cf67a7d89a9a0352ed12a253b6d783e758d8379cc89c8dcff683c886eb41",
+    "carotid-right-ijv-wave-5a": "88f55cc3b53dc1d8230dcd44c07f30440fa9aaf9338fce09a2ead9b59642f079",
+    "carotid-right-wave-2b": "7759fd241685340e349db0ae7446e7345c721cdc4c4f0e44c9540aa4b13521b9",
+    "carotid-torso-wave-5a": "37481ec97510b183b7a9547093056c2e49e4f0a13b7ff2ed2a746f2b5bbc69c3",
+    "early-pregnancy-context-wave-5a": "999d5ed7df2042b8778c9309306a83fc026123a89fed408b331a1ed53812c004",
+    "echo": "247ad2002822449d2b26bdf1a30f4cd48ed9842ebe96dca64768a8189b821947",
+    "ectopic-pregnancy-wave-4b": "cb0b95429a73e0b066529b70dce8530b335c51e9ac7af6cf62d89d43047d5fb4",
+    "flank-torso-wave-5a": "f693837168f127bc0a1943ee5e4b0ccf83ea38c898c711e92285d8bdf852e375",
+    "gallbladder-torso-wave-5a": "dbdc0d6f0ddb46a4a7f010a692678acb78c46a60b1dd140f495bafeeded406bb",
+    "gallbladder-wave-2a": "b9efc7d02525384f71349a75eb996851891d737a0b994ed894564690b5dfe572",
+    "gallbladder-wave-4a": "7e38c6db9920a468da8ce7c981562acd53caa34a4ad7ebcdd0f0683befc9d0d3",
+    "hepatic-veins-wave-4a": "572d890558dcfce22cbff2317f6ac79a412b573a47447aed5eed5229664ed70e",
+    "hepatobiliary-context-wave-5a": "5c502e35ca4e39540740a208709a6f5c902160d99e2064106504dc4867742957",
+    "ivc-screening-torso-wave-5a": "3f1b5c9436bbe30e6a4b2c58dd65627621faa6208a1c1a6097112927620b7032",
+    "ivc-wave-2b": "5262ea419d4b4f77c8b30b184206f24babaf090717381fadd208fa944edca6b0",
+    "kidney-left-wave-2a": "7194fbd757a40c1116fdbd831c9b2a86c60590decf60744b1499d66c7165bb8e",
+    "kidney-wave-1b": "eefc585dd4fc42f4f54c28779c55a3e3fce1e7ac12b1b4b1e090a83bd460b7fd",
+    "left-context-wave-5a": "2d195df3a9648966f925816c572a4f62b362a36a8260a7af5a47bcd113790ead",
+    "left-kidney-standalone-wave-5a": "bde615aefe798f18807f339615b934276500157d9053c49d1b8e7b8f69d74025",
+    "liver-context-wave-5a": "4f680da1dc95743805a73fe15ab0e28608cd77c076f3c7f4748fbe3d237b0c3b",
+    "liver-torso-wave-5a": "0df394fc80555ee41f76431bedb6ae1a06dca2cd9b270469077b5112c9382a31",
+    "liver-wave-2a": "0b53af647681642ebf1afa688d6c0dd52fca4c90b710f78a9ffb8295c39a8db4",
+    "nuchal-translucency-wave-4b": "7754fde673a7f91ef8d40ef1184281f6b57c99c4a90f11d1ec5f74b8b141becb",
+    "organs": "7d68df0abdd2a25e6a8a31d14c811d9b4aad6296e21dcc53051f62f572a30320",
+    "originals": "7102ac5cf34fb593adf026c1b011713374d261eeeaa87dbbd324fb440ed83477",
+    "pancreas-r02": "667e95a4acacb54dda4eb5a9551f2d8e11d4009174a15dcafa363649d2a90e51",
+    "pancreas-wave-2a": "c2291c02dc6e472f3a93853ebb3828c23ac7d759804944f455595af7aeb942e0",
+    "portal-vein-wave-2b": "553c2b8627bdb4d1e08e49d37f5c8473cc815d87d5f1166d3e05788a1cb3b175",
+    "posterior-breast-axilla-wave-5a": "59c16241f9021047d315b79526cb5e552e829602d866e21a01c84b3f16024319",
+    "pregnancy": "69544b4d4aafed538cd3128e24c1fc3c346572186fbf70d3ee621b8e8b3c317a",
+    "pregnancy-early-wave-3a": "8d28b3b3370537fb69a1525471ec686fd66a2b25b82b5869f1e6482558465a9c",
+    "pregnancy-fetal-landmarks-wave-5a": "96018b461aac15cd3ec93baec1bee44bc9860eceade3214f213df57cd3df7ef4",
+    "pregnancy-first-cord-wave-5a": "f496be291d91163bb9b9d149da78b9c8ec6f9391f4bba198a66b61ebce2f82a0",
+    "pregnancy-first-fetal-landmarks-wave-5a": "3fb7ddfce6bf524baf20b93490bdd9ce6acb9ce827ce5b1bb1aa0c7cb7e0724e",
+    "pregnancy-first-late-standalone-final-wave-5a": "a15dbee914dcd9d16f58ee33b339a61ddeb25d36c3367d98a18eb8303a9e6c06",
+    "pregnancy-first-wave-3a": "f59ef614639baf717d1d6ca5ab94bdb577f3555f5c4073e7e22fc157edeb3da7",
+    "pregnancy-late-context-wave-5a": "6fedc56a0d4202d1d88a899fd9cc60e6599790950d37c6b5e44d21642bfade25",
+    "pregnancy-late-placenta-atlas": "fc798e8cdc95bfcd5eee5ab4e45a29214c07fd974b13612f40bdfe96a44e2493",
+    "pregnancy-late-wave-3a": "1c0c61ffb39472430f51a0cd1a26f8c413743509b4ebd689c3f89a07725788e2",
+    "pregnancy-maternal-context-wave-5a": "4889ba7c027f3bc5426164d336493085d9216b49d2f29e26b4a954db1537445d",
+    "pregnancy-mid-abdomen-limbs-wave-5a": "fbfbaa9c0ef6abf253cdbe40000ea8917f02d9122201fb5f1888c6aef4b5a164",
+    "pregnancy-mid-cervical-canal-wave-5a": "40b261b3d8e16a4f042520e01b2b2fca3b3e074809661c892a5220a4b5d3b86d",
+    "pregnancy-mid-cord-wave-5a": "bb7cf0742b604fe3aa1b9b872a78da5000d7d02a006c9b4983d55994e0a77366",
+    "pregnancy-mid-heart-atlas": "3e847504ac3fa5e984e11f2162432435804d6abc2739343821a8201fb09b0e56",
+    "pregnancy-mid-neuro-face-wave-5a": "5d9d0e6e1d7b6e968425da55ce5c8f5f8cf1f8fcbc753c7d1d33020538ac3f51",
+    "pregnancy-mid-standalone-final-wave-5a": "7c98264ed84f7d50d77ac9c87f90da022cf43dc105888587ca936c79626eebf1",
+    "pregnancy-mid-wave-3a": "7ebf22ae0ab1dfeccfa5d1055097c643ac54b6a41553d44a0ab516b1eab8af74",
+    "pregnancy-torsos-wave-5a": "ae2a9bf2486be6e9a74a4ed2df7534407aea4f286157cae61469bf6d1ecbe178",
+    "regional-ribs-wave-5a": "669a1e88acd8cb3c0c9d65b080a44561d714c029e1298c30397fe69748858498",
+    "renal-obstruction-wave-4a": "e4d6681b908824ad3ab8c95f05fdfe9028cb908a1aab45d8a9123184c2d2b81f",
+    "screening-context-wave-5a": "8c4dc4f6f74ddc511e13be399be82258fd107d4f41eb6be0c7c03df7802933ad",
+    "screening-ivc-context-wave-5a": "c2142dff7f5d56ca94e706248e802e2576cb33617614b84ce981a993f1f972f0",
+    "spleen-gallbladder-primary-wave-5a": "9a70bd4b6571035484f98e5dcaa35706e56376d661b5484dfb3d1538774ce805",
+    "spleen-wave-2a": "7b518b94023f5905004c81a1e0306570968a9af4e26f651d4510ff635048f394",
+    "thyroid-nodule-wave-4a": "43aa23bd8966baca71e42456e52f5e0df3210afd40b5caae581badb53eeb0ac6",
+    "thyroid-r04": "34d247e76bc6055d9ac31a37dfc15cd4f2f2dfe437feb8a4a05ab59b1994d538",
+    "thyroid-torso-wave-5a": "1034347383cbaffe2bdeb1c622df01096f4cdac38dff77fcb4f5a6dc7a36bfaf",
+    "thyroid-wave-2b": "bea56cb3146c6b4fde4849ed3d0aa6fb218f2f7b37ff2b7e7c033149c2771aac",
+    "trachea-wave-2b": "25a7bdbabf482d4ac3738efbdfd8004e5f441632cd542ce7a217055782c98043",
+    "vascular": "76efad69d3932c0b3d03d64f45c3e16f596cd20dcee2603eff1d48120ece57ab",
+    "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8"
+  },
+  "standaloneReleaseFilesSha256": "0a22a90eb3d77a467e3dca7a0bb6d0be308bb27e36a8fe6ed3081a1630ac0a12",
+  "structuralDecisions": [],
+  "surveyReceiptSha256": "46dd65d3bed2abde3c54b7139a95f1bb75069ce7391e2ab7dded023f6453ff05",
+  "sweeps": {
+    "aorta": {
+      "family": "Epigastrium",
+      "slots": {
+        "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+        "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
+        "torso": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "aortic-screening": {
+      "family": "Anterior abdominal midline",
+      "slots": {
+        "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
+        "iliac_artery_left": "anatomy:s1233:iliac-arteries@r01:iliac-artery-left",
+        "iliac_artery_right": "anatomy:s1233:iliac-arteries@r01:iliac-artery-right",
+        "inferior_vena_cava": "anatomy:s1233:ivc@screening-r01:screening",
+        "torso": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+        "vertebrae": "anatomy:s1233:screening-vertebrae@r01:vertebrae"
+      },
+      "track": "aortic-screening-track.json"
+    },
+    "axilla": {
+      "family": "Right anterior axillary fold",
+      "slots": {
+        "axillary_artery": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery",
+        "axillary_muscle": "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle",
+        "axillary_node": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
+        "axillary_vein": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein",
+        "fatty_hilum": "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
+        "torso": "anatomy:authored:axilla-ultrasound@torso-r01:torso"
+      },
+      "track": "axilla-track.json"
+    },
+    "breast": {
+      "family": "Medial and lateral right breast",
+      "slots": {
+        "areola": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
+        "breast_fat": "anatomy:authored:breast-ultrasound@r03:breast-fat",
+        "chest_wall": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
+        "deep_fat": "exception:diffuse-interface",
+        "fibroglandular_zone": "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone",
+        "lactiferous_ducts": "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts",
+        "mammary_lobes": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes",
+        "nipple": "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple",
+        "pectoralis": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
+        "retromammary_fat": "exception:diffuse-interface",
+        "torso": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso"
+      },
+      "track": "breast-track.json"
+    },
+    "breast-subareolar": {
+      "family": "Right nipple and adjacent ducts",
+      "slots": {
+        "areola": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
+        "breast_fat": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+        "chest_wall": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
+        "deep_fat": "exception:diffuse-interface",
+        "lactiferous_ducts": "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts",
+        "mammary_lobes": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes",
+        "nipple": "anatomy:authored:breast-ultrasound@r02:nipple",
+        "pectoralis": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
+        "retromammary_fat": "exception:diffuse-interface",
+        "torso": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso"
+      },
+      "track": "breast-track.json"
+    },
+    "carotid-left": {
+      "family": "Left anterior neck",
+      "slots": {
+        "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:neck",
+        "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
+        "torso": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "trachea": "anatomy:s1127:trachea@r01:carotid"
+      },
+      "track": "carotid-tracks.json"
+    },
+    "carotid-right": {
+      "family": "Right anterior neck",
+      "slots": {
+        "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:neck",
+        "internal_jugular_vein_right": "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right",
+        "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
+        "torso": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "trachea": "anatomy:s1127:trachea@r01:carotid"
+      },
+      "track": "carotid-tracks.json"
+    },
+    "gallbladder": {
+      "family": "Right upper abdomen",
+      "slots": {
+        "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "liver": "anatomy:s1233:liver-window@r02:liver",
+        "ribs": "anatomy:s1233:ribs@r01:gallbladder-right-6-10",
+        "torso": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "ivc": {
+      "family": "Right subcostal",
+      "slots": {
+        "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+        "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
+        "liver": "anatomy:s1233:liver-window@r02:liver",
+        "torso": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "kidney-left": {
+      "family": "Left flank",
+      "slots": {
+        "kidney_left": "anatomy:s1233:kidney-left@r01:kidney-left",
+        "ribs": "anatomy:s1233:ribs@r01:kidney-left-9-12",
+        "spleen": "anatomy:s1233:spleen@r01:spleen",
+        "torso": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "kidney-right": {
+      "family": "Right flank",
+      "slots": {
+        "kidney_right": "anatomy:s1233:kidney-right@r01:kidney-right",
+        "liver": "anatomy:s1233:liver-window@right-renal-r01:liver",
+        "ribs": "anatomy:s1233:ribs@r01:kidney-right-9-12",
+        "torso": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "liver": {
+      "family": "Right subcostal",
+      "slots": {
+        "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
+        "liver": "anatomy:s1233:liver-window@r02:liver",
+        "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+        "torso": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "pancreas": {
+      "family": "Epigastrium",
+      "slots": {
+        "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+        "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
+        "pancreas": "anatomy:s1233:pancreas@r02:pancreas",
+        "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+        "torso": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "portal-vein": {
+      "family": "Right subcostal",
+      "slots": {
+        "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "liver": "anatomy:s1233:liver-window@r02:liver",
+        "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+        "torso": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "pregnancy-early": {
+      "family": "Lower abdomen \u00b7 about 7 weeks",
+      "slots": {
+        "amnion": "anatomy:authored:pregnancy-early@r01:amnion",
+        "cardiac_region": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+        "embryo": "anatomy:authored:pregnancy-early@r01:embryo",
+        "gestational_rim": "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim",
+        "gestational_sac": "anatomy:authored:pregnancy-early@r01:gestational-sac",
+        "maternal_bladder": "anatomy:authored:pregnancy-early-context@r02:maternal-bladder",
+        "torso": "anatomy:authored:pregnancy-early@r02:torso",
+        "uterus": "anatomy:authored:pregnancy-early@r01:uterus",
+        "yolk_sac": "anatomy:authored:pregnancy-early@r01:yolk-sac"
+      },
+      "track": "early-pregnancy-track.json"
+    },
+    "pregnancy-fetus": {
+      "family": "Lower abdomen \u00b7 about 12 weeks",
+      "slots": {
+        "amniotic_fluid": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+        "calvarium": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+        "choroid_plexus": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+        "falx": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+        "fetal_bladder": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+        "fetus": "anatomy:authored:pregnancy-first@r01:fetus",
+        "maternal_bladder": "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder",
+        "nasal_bone": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+        "nuchal_space": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+        "placenta": "anatomy:authored:pregnancy-first@r01:placenta",
+        "spinal_echoes": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+        "torso": "anatomy:authored:pregnancy-first@r03:torso",
+        "umbilical_cord": "anatomy:authored:pregnancy-first@r02:umbilical-cord",
+        "uterus": "anatomy:authored:pregnancy-first@r01:uterus"
+      },
+      "track": "pregnancy-tracks.json"
+    },
+    "pregnancy-late-biometry": {
+      "family": "Third-trimester anatomy \u00b7 about 32 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+        "calvarium": "anatomy:authored:pregnancy-late@r02:calvarium",
+        "cavum": "anatomy:authored:pregnancy-late@r05:cavum",
+        "falx": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+        "femur": "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+        "fetus": "anatomy:authored:pregnancy-late@r03:fetus",
+        "placenta": "anatomy:authored:pregnancy-late@r04:placenta",
+        "spine": "anatomy:authored:pregnancy-late@r05:spine",
+        "stomach": "anatomy:authored:pregnancy-late@r05:stomach",
+        "thalami": "anatomy:authored:pregnancy-late@r05:thalami",
+        "torso": "anatomy:authored:pregnancy-late@r06:torso",
+        "umbilical_vein": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+        "uterus": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-late-cord": {
+      "family": "Third-trimester anatomy \u00b7 about 32 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+        "cord": "anatomy:authored:pregnancy-late@r01:cord",
+        "fetus": "anatomy:authored:pregnancy-late@r03:fetus",
+        "placenta": "anatomy:authored:pregnancy-late@r04:placenta",
+        "torso": "anatomy:authored:pregnancy-late@r06:torso",
+        "umbilical_vein": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+        "uterus": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-late-presentation": {
+      "family": "Third-trimester anatomy \u00b7 about 32 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+        "calvarium": "anatomy:authored:pregnancy-late@r02:calvarium",
+        "cervical_canal": "anatomy:authored:pregnancy-late@r05:cervical-canal",
+        "cord": "anatomy:authored:pregnancy-late@r01:cord",
+        "fetus": "anatomy:authored:pregnancy-late@r03:fetus",
+        "fluid_span": "exception:signal-measurement",
+        "maternal_bladder": "anatomy:authored:pregnancy-late@r05:maternal-bladder",
+        "placenta": "anatomy:authored:pregnancy-late@r04:placenta",
+        "torso": "anatomy:authored:pregnancy-late@r06:torso",
+        "uterus": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-mid-abdomen": {
+      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "cord": "anatomy:authored:pregnancy-mid@r05:cord",
+        "fetal_bladder": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder",
+        "fetus": "anatomy:authored:pregnancy-mid@r01:fetus",
+        "kidneys": "anatomy:authored:pregnancy-mid@r04:kidneys",
+        "placenta": "anatomy:authored:pregnancy-mid@r01:placenta",
+        "renal_pelves": "anatomy:authored:pregnancy-mid@r04:renal-pelves",
+        "spine": "anatomy:authored:pregnancy-mid@r01:spine",
+        "stomach": "anatomy:authored:pregnancy-mid@r04:stomach",
+        "torso": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "umbilical_arteries": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+        "umbilical_vein": "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+        "uterus": "anatomy:authored:pregnancy-mid@r06:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-mid-brain": {
+      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "calvarium": "anatomy:authored:pregnancy-mid@r01:calvarium",
+        "cavum": "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+        "cerebellum": "anatomy:authored:pregnancy-mid@neuro-face-r01:cerebellum",
+        "choroid": "anatomy:authored:pregnancy-mid@neuro-face-r01:choroid",
+        "cisterna_magna": "anatomy:authored:pregnancy-mid@neuro-face-r01:cisterna-magna",
+        "falx": "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+        "fetus": "anatomy:authored:pregnancy-mid@r01:fetus",
+        "nares": "anatomy:authored:pregnancy-mid@neuro-face-r01:nares",
+        "nasal_bone": "anatomy:authored:pregnancy-mid@neuro-face-r01:nasal-bone",
+        "orbits": "anatomy:authored:pregnancy-mid@neuro-face-r01:orbits",
+        "placenta": "anatomy:authored:pregnancy-mid@r01:placenta",
+        "thalami": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+        "torso": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "upper_lip": "anatomy:authored:pregnancy-mid@neuro-face-r01:upper-lip",
+        "uterus": "anatomy:authored:pregnancy-mid@r06:uterus",
+        "ventricles": "anatomy:authored:pregnancy-mid@neuro-face-r01:ventricles"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-mid-heart": {
+      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "aortic_outflow": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
+        "diaphragm": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm",
+        "fetus": "anatomy:authored:pregnancy-mid@r01:fetus",
+        "heart": "anatomy:authored:pregnancy-mid@r02:heart",
+        "left_atrium": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium",
+        "left_ventricle": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+        "lungs": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs",
+        "placenta": "anatomy:authored:pregnancy-mid@r01:placenta",
+        "pulmonary_outflow": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow",
+        "right_atrium": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+        "right_ventricle": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle",
+        "spine": "anatomy:authored:pregnancy-mid@r01:spine",
+        "superior_vena_cava": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava",
+        "torso": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "trachea": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+        "uterus": "anatomy:authored:pregnancy-mid@r06:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-mid-placenta": {
+      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "cervical_canal": "anatomy:authored:pregnancy-mid@r03:cervical-canal",
+        "cord": "anatomy:authored:pregnancy-mid@r05:cord",
+        "fetus": "anatomy:authored:pregnancy-mid@r01:fetus",
+        "maternal_bladder": "anatomy:authored:pregnancy-mid@r06:maternal-bladder",
+        "placenta": "anatomy:authored:pregnancy-mid@r01:placenta",
+        "torso": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "uterus": "anatomy:authored:pregnancy-mid@r06:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-mid-spine-limbs": {
+      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "slots": {
+        "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+        "feet": "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
+        "femur": "anatomy:authored:pregnancy-mid@r01:femur",
+        "fetus": "anatomy:authored:pregnancy-mid@r01:fetus",
+        "hands": "anatomy:authored:pregnancy-mid@r04:hands",
+        "placenta": "anatomy:authored:pregnancy-mid@r01:placenta",
+        "spine": "anatomy:authored:pregnancy-mid@r01:spine",
+        "torso": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+        "uterus": "anatomy:authored:pregnancy-mid@r06:uterus"
+      },
+      "track": "gestational-tracks.json"
+    },
+    "pregnancy-placenta": {
+      "family": "Lower abdomen \u00b7 about 12 weeks",
+      "slots": {
+        "amniotic_fluid": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+        "calvarium": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+        "choroid_plexus": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+        "falx": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+        "fetal_bladder": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+        "fetus": "anatomy:authored:pregnancy-first@r01:fetus",
+        "maternal_bladder": "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder",
+        "nasal_bone": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+        "nuchal_space": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+        "placenta": "anatomy:authored:pregnancy-first@r01:placenta",
+        "spinal_echoes": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+        "torso": "anatomy:authored:pregnancy-first@r03:torso",
+        "umbilical_cord": "anatomy:authored:pregnancy-first@r02:umbilical-cord",
+        "uterus": "anatomy:authored:pregnancy-first@r01:uterus"
+      },
+      "track": "pregnancy-tracks.json"
+    },
+    "spleen": {
+      "family": "Left posterolateral",
+      "slots": {
+        "kidney_left": "anatomy:s1233:kidney-left@r01:kidney-left",
+        "ribs": "anatomy:s1233:ribs@r01:spleen-left-7-12",
+        "spleen": "anatomy:s1233:spleen@r01:spleen",
+        "torso": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso"
+      },
+      "track": "abdomen-tracks.json"
+    },
+    "thyroid-left": {
+      "family": "Left anterior neck",
+      "slots": {
+        "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:carotid",
+        "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:carotid",
+        "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
+        "torso": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "trachea": "anatomy:s1127:trachea@r01:thyroid"
+      },
+      "track": "thyroid-tracks.json"
+    },
+    "thyroid-right": {
+      "family": "Right anterior neck",
+      "slots": {
+        "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:carotid",
+        "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:carotid",
+        "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
+        "torso": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "trachea": "anatomy:s1127:trachea@r01:thyroid"
+      },
+      "track": "thyroid-tracks.json"
+    }
+  },
+  "version": 1,
+  "workedInputsSha256": "391e7c1e6c4fd707c6c9a2d03f91dde682388d0a886cac1c0ad10458e5b377a8"
+}

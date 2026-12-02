@@ -1,0 +1,1412 @@
+{
+  "version": 1,
+  "independentIndexSha256": "72c6dedc4303826773904524f11cfbeb7299af9ea6c698d4210b76d8985a4a70",
+  "independentDecisionsSha256": "019881144ca65e3effc148e5907b03d9781b19c16520faaff853305d9c8232ec",
+  "preparedIdentitySha256": "3263f577467124c469b709ceb4267dbf1c324d27cb7f013e8932f06e375c344b",
+  "testBase": "b007d1c639141cf59df7fb5c2c22ddad1bf13db0",
+  "predecessorManifestSha256": "c196aa97f88e527b528ce3840801e5e2ce42992f804b5fe58676befe90931597",
+  "ports": [
+    {
+      "slot": "kidneys",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/kidneys.mesh",
+      "identity": {
+        "sha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2",
+        "bytes": 192080,
+        "triangles": 10668
+      },
+      "namedReaders": [
+        "pregnancy-mid-abdomen"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -18,
+            -15,
+            -6
+          ],
+          [
+            18,
+            -2,
+            18
+          ]
+        ],
+        "pitchMm": 0.53
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-abdomen.zip",
+        "member": "geometry/e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-mid-abdomen/scenes/kidneys.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "renal_pelves",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/renal-pelves.mesh",
+      "identity": {
+        "sha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+        "bytes": 45272,
+        "triangles": 2512
+      },
+      "namedReaders": [
+        "pregnancy-mid-abdomen"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -12,
+            -10,
+            2
+          ],
+          [
+            12,
+            -4,
+            10
+          ]
+        ],
+        "pitchMm": 0.31
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-abdomen.zip",
+        "member": "geometry/aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-mid-abdomen/scenes/renal_pelves.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "stomach",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/stomach.mesh",
+      "identity": {
+        "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+        "bytes": 107168,
+        "triangles": 5952
+      },
+      "namedReaders": [
+        "pregnancy-mid-abdomen"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -19,
+            -4,
+            8
+          ],
+          [
+            0,
+            10,
+            26
+          ]
+        ],
+        "pitchMm": 0.55
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-abdomen.zip",
+        "member": "geometry/95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-mid-abdomen/scenes/stomach.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "umbilical_arteries",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-arteries.mesh",
+      "identity": {
+        "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+        "bytes": 217280,
+        "triangles": 12068
+      },
+      "namedReaders": [
+        "pregnancy-mid-abdomen"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -11,
+            -3,
+            -24
+          ],
+          [
+            11,
+            25,
+            15
+          ]
+        ],
+        "pitchMm": 0.42
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-abdomen.zip",
+        "member": "geometry/47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-mid-abdomen/scenes/umbilical_arteries.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "umbilical_vein",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-vein.mesh",
+      "identity": {
+        "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+        "bytes": 118400,
+        "triangles": 6576
+      },
+      "namedReaders": [
+        "pregnancy-mid-abdomen"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -3.3,
+            -2.0999999999999996,
+            8.2
+          ],
+          [
+            15.2,
+            27.3,
+            20.6
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-abdomen.zip",
+        "member": "geometry/e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-mid-abdomen/scenes/umbilical_vein.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "hands",
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/hands.mesh",
+      "identity": {
+        "sha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+        "bytes": 365840,
+        "triangles": 20300
+      },
+      "namedReaders": [
+        "pregnancy-mid-spine-limbs"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -47,
+            9,
+            27
+          ],
+          [
+            46,
+            52,
+            73
+          ]
+        ],
+        "pitchMm": 0.3
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-spine-limbs.zip",
+        "member": "geometry/c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-mid-spine-limbs/scenes/hands.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    }
+  ],
+  "savedViews": {
+    "pregnancy-mid-abdomen-10": {
+      "id": "pregnancy-mid-abdomen",
+      "frame": 10,
+      "savedLabel": "Abdominal circumference plane",
+      "detail": {
+        "roi": [
+          180,
+          126,
+          320,
+          224
+        ],
+        "boundsMm": [
+          -36.4286,
+          58.6474,
+          35.9119,
+          109.2857
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/scan-10.webp",
+          "bytes": 16942,
+          "sha256": "be0f0db536a8282cc079d7d4607df5e479db78c20c837b673273e07fe9846861"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/section-10.webp",
+          "bytes": 14908,
+          "sha256": "5a0ae3ab7faef4017f249b5648c7029f11f555d7d14bae0e1217ff499e3eea50"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/detail-section-10.webp",
+          "bytes": 16166,
+          "sha256": "614d7e7fbe0841733a13aebadabcc78e2b2f46be164ce377554d577ba873483b"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-abdomen-10-full-overlay.png",
+          "bytes": 98249,
+          "sha256": "62eb049925921c3fe49a74eb086e4e6c37208e92f92efecdb92827454fc3a21c"
+        },
+        "detail": {
+          "file": "pregnancy-mid-abdomen-10-magnified-overlay.png",
+          "bytes": 111331,
+          "sha256": "c592fb521632bf192668f8e138c877adaf08132691353da13c9b71314610c60c"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-abdomen-10-oblique.png",
+          "bytes": 123609,
+          "sha256": "cebe3fc052a89934dc3d6e710ec0698e30d7b8bfff8a534b63049e2f802c537f"
+        },
+        "axial": {
+          "file": "pregnancy-mid-abdomen-10-axial.png",
+          "bytes": 106932,
+          "sha256": "2494965d0347ce5cb1bd5ee1189ed63e24b4cd2ff45a107c7dabae08430254c6"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "kidneys": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "kidneys",
+          "registration": "native"
+        },
+        "renal_pelves": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "renal-pelves",
+          "registration": "native"
+        },
+        "stomach": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "stomach",
+          "registration": "native"
+        },
+        "umbilical_arteries": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-arteries",
+          "registration": "native"
+        },
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-vein",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {
+        "stomach": {
+          "path": "/ultrasound-player/geometry/95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a.mesh",
+          "bytes": 107168,
+          "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a"
+        },
+        "umbilical_vein": {
+          "path": "/ultrasound-player/geometry/e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a.mesh",
+          "bytes": 118400,
+          "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a"
+        }
+      }
+    },
+    "pregnancy-mid-abdomen-24": {
+      "id": "pregnancy-mid-abdomen",
+      "frame": 24,
+      "savedLabel": "Kidneys",
+      "detail": {
+        "roi": [
+          185,
+          146,
+          315,
+          237
+        ],
+        "boundsMm": [
+          -33.845,
+          68.9818,
+          33.3283,
+          116.003
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/scan-24.webp",
+          "bytes": 16954,
+          "sha256": "5114401e44c0df9c7ff937a36eb3400ce8f03d6f1f73004d099871ba9e206559"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/section-24.webp",
+          "bytes": 15056,
+          "sha256": "9263e44cabc497668b508ad7e418a07ba86bc6a2808072dac63dd4220229fa07"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/detail-section-24.webp",
+          "bytes": 16690,
+          "sha256": "a1dbc4f87f1567c9a12960d7fe4a3a28dd3c2f63a775d51ecc9681d45fbc74f3"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-abdomen-24-full-overlay.png",
+          "bytes": 98604,
+          "sha256": "476941be2768b8b3d2023a0b80930c10b8b55d37302cd344306b83efe9ccf892"
+        },
+        "detail": {
+          "file": "pregnancy-mid-abdomen-24-magnified-overlay.png",
+          "bytes": 111871,
+          "sha256": "5efd6900219d2e3a51e384a26071c2baaa7459969d37ce3e2b6b3b9baaae9792"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-abdomen-24-oblique.png",
+          "bytes": 123594,
+          "sha256": "f3798ca222a429b1e144e9f91613296c7cf59d6c43be95a8657005096ee48d2c"
+        },
+        "axial": {
+          "file": "pregnancy-mid-abdomen-24-axial.png",
+          "bytes": 106895,
+          "sha256": "50e9f0bbb94cabd982e8ebc47f28ab848961d3a51ec3ed2f7cec593b6196a30f"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "kidneys": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "kidneys",
+          "registration": "native"
+        },
+        "renal_pelves": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "renal-pelves",
+          "registration": "native"
+        },
+        "stomach": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "stomach",
+          "registration": "native"
+        },
+        "umbilical_arteries": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-arteries",
+          "registration": "native"
+        },
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-vein",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {
+        "kidneys": {
+          "path": "/ultrasound-player/geometry/e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2.mesh",
+          "bytes": 192080,
+          "sha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2"
+        },
+        "renal_pelves": {
+          "path": "/ultrasound-player/geometry/aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82.mesh",
+          "bytes": 45272,
+          "sha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82"
+        }
+      }
+    },
+    "pregnancy-mid-abdomen-36": {
+      "id": "pregnancy-mid-abdomen",
+      "frame": 36,
+      "savedLabel": "Fetal bladder",
+      "detail": {
+        "roi": [
+          185,
+          112,
+          315,
+          203
+        ],
+        "boundsMm": [
+          -33.845,
+          51.4134,
+          33.3283,
+          98.4347
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/scan-36.webp",
+          "bytes": 17886,
+          "sha256": "729f84a4b9c45fd736657d57c6efef61731badf616120345ad0921425fb19fea"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/section-36.webp",
+          "bytes": 15936,
+          "sha256": "2d55238a7fbca5f2df20146fceb7c73cd9268f26fbd22652813880b26ffa564c"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/detail-section-36.webp",
+          "bytes": 16138,
+          "sha256": "3fbacb61a95efeb14fefad74b8470eabcfe5897a86d0d5d85fcc795c5e389bdb"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-abdomen-36-full-overlay.png",
+          "bytes": 99346,
+          "sha256": "2cfa64ebf623011c594aab332d2c619c15aae7e9b2e3dd7e5952bc76aed253df"
+        },
+        "detail": {
+          "file": "pregnancy-mid-abdomen-36-magnified-overlay.png",
+          "bytes": 107899,
+          "sha256": "0873de8f5974874eee0a18ab69e59c140ea05779ee46c4f891827a8a03d49f9b"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-abdomen-36-oblique.png",
+          "bytes": 124311,
+          "sha256": "124768c9c88d9c0d0444d0d5e68f868f21fb54b8ff3ee9084f2df9551bb71ff8"
+        },
+        "axial": {
+          "file": "pregnancy-mid-abdomen-36-axial.png",
+          "bytes": 107207,
+          "sha256": "ac8ddcddbfd22f7cd629c020a26256559d7b34074fc7ed7b6752c43ef726cc6e"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "kidneys": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "kidneys",
+          "registration": "native"
+        },
+        "renal_pelves": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "renal-pelves",
+          "registration": "native"
+        },
+        "stomach": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "stomach",
+          "registration": "native"
+        },
+        "umbilical_arteries": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-arteries",
+          "registration": "native"
+        },
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-vein",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {
+        "umbilical_arteries": {
+          "path": "/ultrasound-player/geometry/47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59.mesh",
+          "bytes": 217280,
+          "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59"
+        }
+      }
+    },
+    "pregnancy-mid-abdomen-48": {
+      "id": "pregnancy-mid-abdomen",
+      "frame": 48,
+      "savedLabel": "Fetal cord insertion",
+      "detail": {
+        "roi": [
+          190,
+          92,
+          310,
+          176
+        ],
+        "boundsMm": [
+          -31.2614,
+          41.079,
+          30.7447,
+          84.4833
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/scan-48.webp",
+          "bytes": 16822,
+          "sha256": "4c1f0b7e51e744bde1fac16b9c76a9780ae9303983e7800b406df5dbaf7fd49f"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/section-48.webp",
+          "bytes": 15354,
+          "sha256": "963e7493327857c009a768b363b7b433a938b778ec26f88108b3bbd59d5ecc3c"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-abdomen/media/detail-section-48.webp",
+          "bytes": 15378,
+          "sha256": "05a45b92b86c8328222eee9511154c303e40eca11b7db4efaebb6c25c1238d47"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-abdomen-48-full-overlay.png",
+          "bytes": 99986,
+          "sha256": "fbb8d49d0eb81256ba87cd397e7da5bdb4b3c5c22d4a50029865542ef6e140b8"
+        },
+        "detail": {
+          "file": "pregnancy-mid-abdomen-48-magnified-overlay.png",
+          "bytes": 105830,
+          "sha256": "a9c8d33723470f89049f1badaf8589eb70fdb400d51fcde5869b5773aeeb07a1"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-abdomen-48-oblique.png",
+          "bytes": 126054,
+          "sha256": "1061409f9451f2ed796075e156a57cc6c9f53ea9433ea31d354cc297d62240bf"
+        },
+        "axial": {
+          "file": "pregnancy-mid-abdomen-48-axial.png",
+          "bytes": 114934,
+          "sha256": "779039d0447bb91484cc38bf1ff92b4ff3e55f341b6bd0a8d90937f248d31691"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "kidneys": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "kidneys",
+          "registration": "native"
+        },
+        "renal_pelves": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "renal-pelves",
+          "registration": "native"
+        },
+        "stomach": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "stomach",
+          "registration": "native"
+        },
+        "umbilical_arteries": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-arteries",
+          "registration": "native"
+        },
+        "umbilical_vein": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "umbilical-vein",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {
+        "umbilical_arteries": {
+          "path": "/ultrasound-player/geometry/47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59.mesh",
+          "bytes": 217280,
+          "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59"
+        },
+        "umbilical_vein": {
+          "path": "/ultrasound-player/geometry/e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a.mesh",
+          "bytes": 118400,
+          "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a"
+        }
+      }
+    },
+    "pregnancy-mid-spine-limbs-10": {
+      "id": "pregnancy-mid-spine-limbs",
+      "frame": 10,
+      "savedLabel": "Sagittal spine",
+      "detail": {
+        "roi": [
+          125,
+          125,
+          375,
+          300
+        ],
+        "boundsMm": [
+          -63.3222,
+          56.7629,
+          62.8176,
+          145.0608
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/scan-10.webp",
+          "bytes": 16810,
+          "sha256": "0b7681d6259b0e9ff8f0bf466da7df2263ff33d007e56ad7b697e6e4254744ad"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/section-10.webp",
+          "bytes": 15288,
+          "sha256": "09a26f44575eb145e4263b5ff54232ab2bb547ab88eafff066f45b87644eabd6"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/detail-section-10.webp",
+          "bytes": 29876,
+          "sha256": "1b81208c61775a6dfd7eaa30f4e256a0910d0224b006601a150c1ed09afb10fa"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-spine-limbs-10-full-overlay.png",
+          "bytes": 97336,
+          "sha256": "6076a1fb122fe28fa09b80fa90c7cdfd8ef1a44fa33573027477dd94f0cc5f6c"
+        },
+        "detail": {
+          "file": "pregnancy-mid-spine-limbs-10-magnified-overlay.png",
+          "bytes": 171648,
+          "sha256": "704ab8e35bd020467319aa0a31b25904b549016b333a56028f33db8fbef31f67"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-spine-limbs-10-oblique.png",
+          "bytes": 149462,
+          "sha256": "8e51f979b52b639b94d71cc98d1670476328fa4a2714207cc87ec7f092ccd0ec"
+        },
+        "sagittal": {
+          "file": "pregnancy-mid-spine-limbs-10-sagittal.png",
+          "bytes": 107250,
+          "sha256": "77e061bb5c1205f369158ea415e327efa5224558d7305ff501212ccc8ab44e23"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "hands": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "hands",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 112.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {}
+    },
+    "pregnancy-mid-spine-limbs-24": {
+      "id": "pregnancy-mid-spine-limbs",
+      "frame": 24,
+      "savedLabel": "Femur length plane",
+      "detail": {
+        "roi": [
+          180,
+          92,
+          320,
+          190
+        ],
+        "boundsMm": [
+          -35.5714,
+          40.1125,
+          35.0669,
+          89.5593
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/scan-24.webp",
+          "bytes": 18498,
+          "sha256": "91cf6afdfd7171735bb90308389a32224f652612d295c17d3c76c7b9ef39282f"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/section-24.webp",
+          "bytes": 15858,
+          "sha256": "2e4fbe53fe932b7bfb086489526cca3bb372fe25585c3c6d71e84ada72169f27"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/detail-section-24.webp",
+          "bytes": 24708,
+          "sha256": "bad5963a7b68244693499cd61b8d375605622ee38b4d59d518acb7bd4e8504a6"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-spine-limbs-24-full-overlay.png",
+          "bytes": 101936,
+          "sha256": "cc589590d4cab7290ef5ba6fd5e9ab1c1fa4b7e67308dd3bd33dec2d0fcd77ba"
+        },
+        "detail": {
+          "file": "pregnancy-mid-spine-limbs-24-magnified-overlay.png",
+          "bytes": 155001,
+          "sha256": "149cc0a1fb5494a57e3b30090a009ea1dd17058249248995f75da3ac1437ae59"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-spine-limbs-24-oblique.png",
+          "bytes": 141006,
+          "sha256": "98b8c0af06147754ea53ed61901ef089af9535fc2071bdc81d706c9ef8f9a71e"
+        },
+        "sagittal": {
+          "file": "pregnancy-mid-spine-limbs-24-sagittal.png",
+          "bytes": 108507,
+          "sha256": "4f9cf154501974aa90a8586438071425c03331d199da59e072667822919a9f52"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "hands": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "hands",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 112.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {}
+    },
+    "pregnancy-mid-spine-limbs-36": {
+      "id": "pregnancy-mid-spine-limbs",
+      "frame": 36,
+      "savedLabel": "Hand",
+      "detail": {
+        "roi": [
+          200,
+          87,
+          300,
+          157
+        ],
+        "boundsMm": [
+          -25.4802,
+          37.5897,
+          24.9757,
+          72.9088
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/scan-36.webp",
+          "bytes": 16444,
+          "sha256": "033efc69993dd156f7cda151d3fbe87d285b4f847ee0ee1cb355b3e9a3a42d4e"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/section-36.webp",
+          "bytes": 14882,
+          "sha256": "545501ba6bf3e7407d634f1a26048e209f6d2cb7a57fd9f54e86cd140ce3a3b8"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/detail-section-36.webp",
+          "bytes": 13632,
+          "sha256": "b3b468a902722b96a6dd034259224b0838285a2f46b00a8431dee0352e35616c"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-spine-limbs-36-full-overlay.png",
+          "bytes": 93938,
+          "sha256": "dc90f502e7c07bc084f2763a82c6f51162b2ef176d8851283e0358c781a126bf"
+        },
+        "detail": {
+          "file": "pregnancy-mid-spine-limbs-36-magnified-overlay.png",
+          "bytes": 104205,
+          "sha256": "0545f35d4e60a7d70d60d07dd0e745aefe50a48c297d5347736ae508661b642f"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-spine-limbs-36-oblique.png",
+          "bytes": 154202,
+          "sha256": "026f31ceaefab8f786982946543234e067ba56444e745f1af7bbefe687a372e2"
+        },
+        "sagittal": {
+          "file": "pregnancy-mid-spine-limbs-36-sagittal.png",
+          "bytes": 114205,
+          "sha256": "f29de4c1e8d87d6a1cfeee2da3030d5b0cf5c462381decec8913f89455e8e22d"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "hands": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "hands",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 112.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {
+        "hands": {
+          "path": "/ultrasound-player/geometry/c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba.mesh",
+          "bytes": 365840,
+          "sha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba"
+        }
+      }
+    },
+    "pregnancy-mid-spine-limbs-48": {
+      "id": "pregnancy-mid-spine-limbs",
+      "frame": 48,
+      "savedLabel": "Foot",
+      "detail": {
+        "roi": [
+          185,
+          69,
+          315,
+          160
+        ],
+        "boundsMm": [
+          -33.0486,
+          28.5076,
+          32.5441,
+          74.4225
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/scan-48.webp",
+          "bytes": 16642,
+          "sha256": "c7f5574c8de7ed68848d2f35e505351a429d86b8880c706bc85ff2462f73ca3a"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/section-48.webp",
+          "bytes": 14258,
+          "sha256": "f82311f6ece07c1f843bf18b150af7124fc2899ce52026c673740fcfe5f8eb2d"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-mid-spine-limbs/media/detail-section-48.webp",
+          "bytes": 21060,
+          "sha256": "ea219874f30a53bb2aef89456f1802a6125f9e65e4638518e01eb902d0eea4fd"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-mid-spine-limbs-48-full-overlay.png",
+          "bytes": 94026,
+          "sha256": "3e803575aa9773a023c9ec758e74a89b649439aca4bb72222b08cdfa1c1d0bd8"
+        },
+        "detail": {
+          "file": "pregnancy-mid-spine-limbs-48-magnified-overlay.png",
+          "bytes": 136268,
+          "sha256": "3b52df07d630ac58d7fc8b06eaf75f2dcc16075901b32369166633847c6e7092"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-mid-spine-limbs-48-oblique.png",
+          "bytes": 143442,
+          "sha256": "d0e6330c22ff6c8e89bed22f889cfaea937a11cf20906ba468118f5e69909d42"
+        },
+        "sagittal": {
+          "file": "pregnancy-mid-spine-limbs-48-sagittal.png",
+          "bytes": 103903,
+          "sha256": "f6d3333b57679b278850d34acf56070365e2454759304270440fedc73f7e9583"
+        }
+      },
+      "hidden": {},
+      "exactPinBindings": {
+        "hands": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "r04",
+          "export": "hands",
+          "registration": "native"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 112.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshes": {}
+    }
+  },
+  "savedViewSettings": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "torsoOpacity": 0,
+    "zoom": 1.8106393599999995
+  },
+  "independentVisibility": {
+    "pregnancy-mid-abdomen-10/stomach": {
+      "cameras": {
+        "oblique": {
+          "1": 968,
+          "8": 850,
+          "16": 664,
+          "32": 617
+        },
+        "axial": {
+          "1": 836,
+          "8": 190,
+          "16": 36,
+          "32": 0
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 6756,
+          "rowCol": [
+            171.8,
+            321.8
+          ]
+        }
+      ],
+      "sectionMeshPixels": 6756,
+      "sectionGeometry": {},
+      "sourceComparison": {
+        "analyticPixels": 6781,
+        "meshPixels": 6756,
+        "dice": 0.998153,
+        "visibleOverlayPixels": 6781,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-abdomen-10/umbilical_vein": {
+      "cameras": {
+        "oblique": {
+          "1": 789,
+          "8": 580,
+          "16": 432,
+          "32": 357
+        },
+        "axial": {
+          "1": 772,
+          "8": 412,
+          "16": 241,
+          "32": 215
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 3630,
+          "rowCol": [
+            161.5,
+            216.7
+          ]
+        }
+      ],
+      "sectionMeshPixels": 3630,
+      "sectionGeometry": {},
+      "sourceComparison": {
+        "analyticPixels": 3671,
+        "meshPixels": 3630,
+        "dice": 0.994384,
+        "visibleOverlayPixels": 3671,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-abdomen-24/kidneys": {
+      "cameras": {
+        "oblique": {
+          "1": 1712,
+          "8": 1684,
+          "16": 1477,
+          "32": 1151
+        },
+        "axial": {
+          "1": 1225,
+          "8": 397,
+          "16": 214,
+          "32": 103
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 3911,
+          "rowCol": [
+            181.9,
+            171.0
+          ]
+        },
+        {
+          "area": 3902,
+          "rowCol": [
+            181.8,
+            331.8
+          ]
+        }
+      ],
+      "sectionMeshPixels": 7813,
+      "sectionGeometry": {},
+      "sourceComparison": {
+        "analyticPixels": 7838,
+        "meshPixels": 7813,
+        "dice": 0.998403,
+        "visibleOverlayPixels": 7061,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-abdomen-24/renal_pelves": {
+      "cameras": {
+        "oblique": {
+          "1": 152,
+          "8": 152,
+          "16": 151,
+          "32": 132
+        },
+        "axial": {
+          "1": 153,
+          "8": 90,
+          "16": 0,
+          "32": 0
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 384,
+          "rowCol": [
+            170.7,
+            185.2
+          ]
+        },
+        {
+          "area": 384,
+          "rowCol": [
+            170.7,
+            317.7
+          ]
+        }
+      ],
+      "sectionMeshPixels": 768,
+      "sectionGeometry": {
+        "insideKidneyPixels": 768
+      },
+      "sourceComparison": {
+        "analyticPixels": 777,
+        "meshPixels": 768,
+        "dice": 0.994175,
+        "visibleOverlayPixels": 777,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-abdomen-36/umbilical_arteries": {
+      "cameras": {
+        "oblique": {
+          "1": 905,
+          "8": 820,
+          "16": 749,
+          "32": 602
+        },
+        "axial": {
+          "1": 1184,
+          "8": 1113,
+          "16": 996,
+          "32": 569
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 576,
+          "rowCol": [
+            167.4,
+            204.8
+          ]
+        },
+        {
+          "area": 572,
+          "rowCol": [
+            167.5,
+            297.9
+          ]
+        }
+      ],
+      "sectionMeshPixels": 1148,
+      "sectionGeometry": {
+        "bladderRowCol": [
+          171.4,
+          251.4
+        ]
+      },
+      "sourceComparison": {
+        "analyticPixels": 1181,
+        "meshPixels": 1148,
+        "dice": 0.985831,
+        "visibleOverlayPixels": 1181,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-abdomen-48/umbilical_arteries": {
+      "cameras": {
+        "oblique": {
+          "1": 905,
+          "8": 819,
+          "16": 746,
+          "32": 587
+        },
+        "axial": {
+          "1": 1188,
+          "8": 1134,
+          "16": 1029,
+          "32": 563
+        }
+      },
+      "sectionComponents": [],
+      "sectionMeshPixels": 0,
+      "sectionGeometry": {
+        "bladderRowCol": [
+          311.8,
+          449.1
+        ]
+      },
+      "sourceComparison": {
+        "analyticPixels": 0,
+        "meshPixels": 0,
+        "dice": null,
+        "visibleOverlayPixels": 0,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-abdomen-48/umbilical_vein": {
+      "cameras": {
+        "oblique": {
+          "1": 797,
+          "8": 586,
+          "16": 434,
+          "32": 372
+        },
+        "axial": {
+          "1": 772,
+          "8": 422,
+          "16": 238,
+          "32": 200
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 5025,
+          "rowCol": [
+            232.1,
+            238.7
+          ]
+        }
+      ],
+      "sectionMeshPixels": 5025,
+      "sectionGeometry": {},
+      "sourceComparison": {
+        "analyticPixels": 5071,
+        "meshPixels": 5025,
+        "dice": 0.995444,
+        "visibleOverlayPixels": 5071,
+        "paletteIncludesRole": true
+      }
+    },
+    "pregnancy-mid-spine-limbs-36/hands": {
+      "cameras": {
+        "oblique": {
+          "1": 1603,
+          "8": 1532,
+          "16": 1371,
+          "32": 1042
+        },
+        "sagittal": {
+          "1": 1142,
+          "8": 1085,
+          "16": 962,
+          "32": 767
+        }
+      },
+      "sectionComponents": [
+        {
+          "area": 932,
+          "rowCol": [
+            157.3,
+            265.0
+          ]
+        },
+        {
+          "area": 610,
+          "rowCol": [
+            162.5,
+            232.6
+          ]
+        },
+        {
+          "area": 582,
+          "rowCol": [
+            164.6,
+            293.8
+          ]
+        },
+        {
+          "area": 490,
+          "rowCol": [
+            172.7,
+            203.7
+          ]
+        },
+        {
+          "area": 1912,
+          "rowCol": [
+            215.3,
+            314.4
+          ]
+        },
+        {
+          "area": 1249,
+          "rowCol": [
+            236.2,
+            263.7
+          ]
+        },
+        {
+          "area": 930,
+          "rowCol": [
+            236.0,
+            211.2
+          ]
+        },
+        {
+          "area": 918,
+          "rowCol": [
+            235.6,
+            236.0
+          ]
+        },
+        {
+          "area": 935,
+          "rowCol": [
+            236.5,
+            288.5
+          ]
+        }
+      ],
+      "sectionMeshPixels": 8558,
+      "sectionGeometry": {},
+      "sourceComparison": {
+        "analyticPixels": 8741,
+        "meshPixels": 8558,
+        "dice": 0.989075,
+        "visibleOverlayPixels": 8741,
+        "paletteIncludesRole": true
+      }
+    }
+  },
+  "sourceImages": {
+    "witnesses/pregnancy-mid-abdomen-10-stomach.webp": {
+      "sha256": "d1b90e546378d47a34f42efe0621fccc66fbefa670247ad0d4f3261656bd3439",
+      "bytes": 37866
+    },
+    "independent-r1/stomach-neutral.webp": {
+      "sha256": "b19a1eaf623b7f5f3fe9dd99bb612b733815a079d5df7392fb70867a5007793f",
+      "bytes": 14442
+    },
+    "witnesses/pregnancy-mid-abdomen-10-umbilical_vein.webp": {
+      "sha256": "bb4e864f15a06097a7d32b6476f260ae5283f0364a7f5a4c953be57f50019104",
+      "bytes": 37928
+    },
+    "witnesses/pregnancy-mid-abdomen-48-umbilical_vein.webp": {
+      "sha256": "8cca528425560307eb635d7e703fd82d6b23d239b0681f0777e143b23f3df399",
+      "bytes": 40376
+    },
+    "independent-r1/umbilical_vein-neutral.webp": {
+      "sha256": "21fa54270c8e804e4585682532b9312306e5c5c781a47c51eb250a9c450f84d0",
+      "bytes": 27546
+    },
+    "witnesses/pregnancy-mid-abdomen-24-kidneys.webp": {
+      "sha256": "b4a2f94440246e2f0c0553906b7980d757834103553a8ccb01649a12efbe4020",
+      "bytes": 38058
+    },
+    "independent-r1/kidneys-neutral.webp": {
+      "sha256": "bd80d819fb4b096dfac9211202bb8924e27d9527cb2af05358ccdee54afe7968",
+      "bytes": 19106
+    },
+    "witnesses/pregnancy-mid-abdomen-24-renal_pelves.webp": {
+      "sha256": "d5df64f6d0a817275b59e620f3d2a70cd746031435d32d3a5ccbe256ee809625",
+      "bytes": 37790
+    },
+    "independent-r1/renal_pelves-neutral.webp": {
+      "sha256": "9d2a67c0b999482a60d27f153a0ccd34a1ee8f1647c1c347956a76b73c258d50",
+      "bytes": 8090
+    },
+    "witnesses/pregnancy-mid-abdomen-36-umbilical_arteries.webp": {
+      "sha256": "174c6743cc44a564207aa25f211415e405c3a9d1196b5358f4b4a28a7fee0c3d",
+      "bytes": 38782
+    },
+    "witnesses/pregnancy-mid-abdomen-48-umbilical_arteries.webp": {
+      "sha256": "4125a357bed0a6c5deb31b4fa65650783561c42c1f4cbd77f4b79a3aaf26077a",
+      "bytes": 40288
+    },
+    "independent-r1/umbilical_arteries-neutral.webp": {
+      "sha256": "f219fd598af586fa4f7f6c7186e3c53489fae5acf9f4c694043cb711fbfa6161",
+      "bytes": 29726
+    },
+    "witnesses/pregnancy-mid-spine-limbs-36-hands.webp": {
+      "sha256": "c114d35eae134b730beb5c5f50bfaa48221d355cddbb16d86ce2fef6ed8f9174",
+      "bytes": 41980
+    },
+    "independent-r1/hands-neutral.webp": {
+      "sha256": "925b4942b4b1917939db9d361316de843b9961ea6cf8bbe207a85d46888902e2",
+      "bytes": 16912
+    }
+  }
+}

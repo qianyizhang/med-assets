@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "stage": "authored-pregnancy-20-weeks",
+  "sweep": "pregnancy-mid-brain",
+  "scaleMmPerUnit": 1.5,
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    "models/pregnancy_mid_ultrasound/rebuild.py": {
+      "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+      "bytes": 4609
+    }
+  },
+  "exports": [
+    {
+      "slot": "cavum",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cavum.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -4,
+            0,
+            102
+          ],
+          [
+            4,
+            12,
+            112
+          ]
+        ],
+        "pitchMm": 0.4
+      },
+      "stock": {
+        "sha256": "530b977ec2c98512e1e33f7bc9742fd8a3514afd1c5272b3010255061b66364b",
+        "bytes": 47984,
+        "triangles": 2664
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "cerebellum",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cerebellum.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -14,
+            -24,
+            92
+          ],
+          [
+            14,
+            -10,
+            105
+          ]
+        ],
+        "pitchMm": 0.48
+      },
+      "stock": {
+        "sha256": "f017f7376bdae7b903df10ca21c30d6dc9de09a789b245e29c3511e7ade3f1d5",
+        "bytes": 166784,
+        "triangles": 9264
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "choroid",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/choroid.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -17,
+            -22,
+            104
+          ],
+          [
+            17,
+            -0.5,
+            118
+          ]
+        ],
+        "pitchMm": 0.42
+      },
+      "stock": {
+        "sha256": "96103923d48e6ed216b2cd300cd418ca6f57f983583b39a3e4c4d56a07277e1d",
+        "bytes": 163136,
+        "triangles": 9060
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36056,
+        "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "cisterna_magna",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cisterna-magna.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -12,
+            -29,
+            91
+          ],
+          [
+            12,
+            -18,
+            103
+          ]
+        ],
+        "pitchMm": 0.42
+      },
+      "stock": {
+        "sha256": "40afa787103cdd447bced840cd7291c087bc82bc3557773b0ce6c2031a3f0f67",
+        "bytes": 141728,
+        "triangles": 7872
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "falx",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/falx.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -2,
+            -29,
+            86
+          ],
+          [
+            2,
+            25,
+            138
+          ]
+        ],
+        "pitchMm": 0.32
+      },
+      "stock": {
+        "sha256": "c505ec4395e9b1167a39dd92aabb5930dc48a4cb78105e2aa43c90dc44e04a06",
+        "bytes": 1250672,
+        "triangles": 69480
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "nares",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nares.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -6,
+            29,
+            94
+          ],
+          [
+            6,
+            36,
+            99
+          ]
+        ],
+        "pitchMm": 0.32
+      },
+      "stock": {
+        "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+        "bytes": 34760,
+        "triangles": 1928
+      },
+      "targetTriangles": null,
+      "identity": {
+        "bytes": 34760,
+        "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+        "triangles": 1928
+      }
+    },
+    {
+      "slot": "nasal_bone",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nasal-bone.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -3,
+            25,
+            98
+          ],
+          [
+            3,
+            34,
+            110
+          ]
+        ],
+        "pitchMm": 0.38
+      },
+      "stock": {
+        "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+        "bytes": 18896,
+        "triangles": 1048
+      },
+      "targetTriangles": null,
+      "identity": {
+        "bytes": 18896,
+        "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+        "triangles": 1048
+      }
+    },
+    {
+      "slot": "orbits",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/orbits.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -17,
+            14,
+            94
+          ],
+          [
+            17,
+            30,
+            110
+          ]
+        ],
+        "pitchMm": 0.5
+      },
+      "stock": {
+        "sha256": "09484e9e5e8ddcd9879c190275872ecb7c53299f6e10f77c41bfb313c10286cc",
+        "bytes": 205112,
+        "triangles": 11392
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36056,
+        "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "upper_lip",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/upper-lip.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -10,
+            23,
+            89
+          ],
+          [
+            10,
+            33,
+            96
+          ]
+        ],
+        "pitchMm": 0.34
+      },
+      "stock": {
+        "sha256": "25e8db3a47eea8fb04b9b2a090fb3c62e99dd2131ad9644b31f95cc811b8ad9e",
+        "bytes": 79376,
+        "triangles": 4408
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36032,
+        "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+        "triangles": 2000
+      }
+    },
+    {
+      "slot": "ventricles",
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/ventricles.mesh",
+      "sampling": {
+        "boundsMm": [
+          [
+            -20,
+            -26,
+            101
+          ],
+          [
+            20,
+            17,
+            120
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "stock": {
+        "sha256": "a3e46d67c13b46a06e5ea04cf325007a0d3ce214446389755d871f5f858751d1",
+        "bytes": 481160,
+        "triangles": 26728
+      },
+      "targetTriangles": 2000,
+      "identity": {
+        "bytes": 36056,
+        "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+        "triangles": 2000
+      }
+    }
+  ]
+}

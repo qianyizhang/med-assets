@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pancreas",
+      "part": "aorta",
+      "baseline": "c96c7710d56f90d03edc96a12a958c07d453a382cc1cc3caf84bb058025ad0e4",
+      "revision": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+      "meshSha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Orient the left-sided abdominal aortic trunk and separate it from the caval trunk behind the pancreas.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The abdominal aortic crop stays on the source grid and separate from the cava. Whole-source p95/max are 0.42/1.09 mm. The frame-48 plane misses the source label and the packed mesh.",
+        "form": "The tapering arterial trunk and its display cap read as distinct forms at the saved size. Surface ridges are shallower than the retained mesh.",
+        "readability": "The oblique camera shows the red aortic trunk beside the cava. Axial confirms the two structures behind the pancreas at frame 12.",
+        "economy": "The context request falls from 329,792 bytes and 18,320 triangles to 104,252 bytes and 5,790 triangles. The exact port retains its 0.50 px turning-mask deviation at 3 px/mm."
+      },
+      "note": "The aortic display cap is a crop boundary. The task covers exterior orientation only.",
+      "comparison": {
+        "label": "Pancreatic body and portal venous landmark",
+        "candidate": "asset-reviews/vessel-context-wave-5a/pancreas-frame-12.webp",
+        "candidateLabel": "Same saved frame with retained and governed vessel context",
+        "views": [
+          {
+            "label": "Oblique pancreatic head",
+            "candidate": "asset-reviews/vessel-context-wave-5a/pancreas-frame-48.webp",
+            "candidateLabel": "Second saved frame with the same context comparison"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source geometry, saved positions and exact served meshes",
+          "href": "asset-reviews/vessel-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "liver",
+      "part": "inferior_vena_cava",
+      "baseline": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+      "revision": "anatomy:s1233:ivc@r01:abdominal",
+      "meshSha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the caval trunk deep to the liver and distinguish it from the portal-splenic course.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The abdominal cava is in the source voxel frame. Whole-source p95/max are 0.42/0.96 mm and it stays separate from the portal-splenic exterior.",
+        "form": "The tall caval body and superior flare are recognizable at both angles. Some contour bands remain near the flare.",
+        "readability": "The oblique view places the caval trunk deep to the liver. The axial view separates its cross-profile from the transverse portal-splenic course. The governed gallbladder is present in both versions.",
+        "economy": "The context request falls from 314,600 bytes and 17,476 triangles to 108,032 bytes and 6,000 triangles. The exact port retains its 0.90 px turning-mask deviation at 3 px/mm."
+      },
+      "note": "The caval cap is a display boundary. The native label does not establish hepatic tributaries, junction anatomy, patency or calipers.",
+      "comparison": {
+        "label": "Oblique portal view",
+        "candidate": "asset-reviews/vessel-context-wave-5a/liver-frame-12.webp",
+        "candidateLabel": "Same saved frame with retained and governed vessel context",
+        "views": [
+          {
+            "label": "Hepatic parenchyma and IVC",
+            "candidate": "asset-reviews/vessel-context-wave-5a/liver-frame-48.webp",
+            "candidateLabel": "Second saved frame with the same context comparison"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source geometry, saved positions and exact served meshes",
+          "href": "asset-reviews/vessel-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pancreas",
+      "part": "inferior_vena_cava",
+      "baseline": "87f643b1f05200d4d66d469e6791b13df3f26f08a35864035f1a10f10c8ef131",
+      "revision": "anatomy:s1233:ivc@r01:abdominal",
+      "meshSha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the right-sided caval trunk behind the pancreas and distinguish it from the adjacent aorta.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The caval trunk remains right of the aorta in the same native grid. Whole-source p95/max are 0.42/0.96 mm with zero artery–cava intersections.",
+        "form": "The IVC retains the broad mid-trunk and irregular superior flare. Some source relief persists, and the display cap remains visible.",
+        "readability": "The gray-blue caval trunk is separate from the red aorta in oblique. The axial view confirms the structures separately behind the pancreas at the saved frame.",
+        "economy": "The context request falls from 314,600 bytes and 17,476 triangles to 108,032 bytes and 6,000 triangles. The exact port retains its 0.90 px turning-mask deviation at 3 px/mm."
+      },
+      "note": "This is exterior orientation. The source does not establish flow, patency, caliber, or a clinical caliper.",
+      "comparison": {
+        "label": "Pancreatic body and portal venous landmark",
+        "candidate": "asset-reviews/vessel-context-wave-5a/pancreas-frame-12.webp",
+        "candidateLabel": "Same saved frame with retained and governed vessel context",
+        "views": [
+          {
+            "label": "Oblique pancreatic head",
+            "candidate": "asset-reviews/vessel-context-wave-5a/pancreas-frame-48.webp",
+            "candidateLabel": "Second saved frame with the same context comparison"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source geometry, saved positions and exact served meshes",
+          "href": "asset-reviews/vessel-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "liver",
+      "part": "portal_vein_and_splenic_vein",
+      "baseline": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+      "revision": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+      "meshSha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the combined vein course and visible source join beside the liver and distinguish it from the cava.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The single combined source surface stays separate from the cava. Whole-source p95/max are 0.47/0.99 mm and the largest error across the two junction windows and posterior saddle rounds to 0.70 mm.",
+        "form": "The curve and visible junction of the combined source read at the intended scale. R02 softens the main relief while retaining small variations at the endpoints.",
+        "readability": "The axial view exposes the portal-splenic course beside the liver and distinguishes it from the cava, where the oblique projection overlaps. The governed gallbladder is visible in both versions.",
+        "economy": "The context request falls from 203,720 bytes and 11,316 triangles to 108,008 bytes and 6,000 triangles. The exact port retains its 0.56 px turning-mask deviation at 3 px/mm."
+      },
+      "note": "The combined source provides no separate branch taxonomy, flow, patency, or hepatic venous junction evidence. The adjacent frame-12 plane retains a 7.55 mm grazing cut miss. Exact contour tracing remains outside the task.",
+      "comparison": {
+        "label": "Oblique portal view",
+        "candidate": "asset-reviews/vessel-context-wave-5a/liver-frame-12.webp",
+        "candidateLabel": "Same saved frame with retained and governed vessel context",
+        "views": [
+          {
+            "label": "Hepatic parenchyma and IVC",
+            "candidate": "asset-reviews/vessel-context-wave-5a/liver-frame-48.webp",
+            "candidateLabel": "Second saved frame with the same context comparison"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source geometry, saved positions and exact served meshes",
+          "href": "asset-reviews/vessel-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pancreas",
+      "part": "portal_vein_and_splenic_vein",
+      "baseline": "5a511af3ac51d413b92bd58c49f68cc7bfaf6c1b897468a8786b5a5c7c116c77",
+      "revision": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
+      "meshSha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-30",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Follow the visible combined vein course behind the pancreatic body and distinguish it from the aorta and cava.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The single combined source surface has p95/max 0.47/0.99 mm and a maximum junction/saddle error of approximately 0.70 mm. The aorta and cava remain separate.",
+        "form": "The broad course and curved branch region remain distinct from the pancreatic body. Some minor source relief is visible at the ends.",
+        "readability": "The axial camera separates the blue portal-splenic course from the yellow pancreas and the deeper red aorta and gray-blue cava where shapes overlap in the oblique projection.",
+        "economy": "The context request falls from 203,720 bytes and 11,316 triangles to 108,008 bytes and 6,000 triangles. The exact port retains its 0.56 px turning-mask deviation at 3 px/mm."
+      },
+      "note": "The combined source provides no separate branch taxonomy, flow, patency, or clinical measurement evidence.",
+      "comparison": {
+        "label": "Pancreatic body and portal venous landmark",
+        "candidate": "asset-reviews/vessel-context-wave-5a/pancreas-frame-12.webp",
+        "candidateLabel": "Same saved frame with retained and governed vessel context",
+        "views": [
+          {
+            "label": "Oblique pancreatic head",
+            "candidate": "asset-reviews/vessel-context-wave-5a/pancreas-frame-48.webp",
+            "candidateLabel": "Second saved frame with the same context comparison"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source geometry, saved positions and exact served meshes",
+          "href": "asset-reviews/vessel-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "liver-frame-12.webp": "d18ce669709a09c1ab639383626deee85e149d4e57bfb0121e677e938d74253d",
+    "liver-frame-48.webp": "9f09e8e0ec7bf98863620c43564d42194d65870b0d72bdbbd0bafed9d32df908",
+    "pancreas-frame-12.webp": "c3036c006150b49e1a438e6c1b8075b83fb4bc7b422e565b23d15807dea417e0",
+    "pancreas-frame-48.webp": "ffa36f2645bb4ebb2f18ab0902dd9d2cb5fae3b8660805f481caf23249353abe"
+  },
+  "measurementsSha256": "fa08845154db0147ea49493adeb61cfeca2b076176bf7ff07a81875b17eb785d"
+}

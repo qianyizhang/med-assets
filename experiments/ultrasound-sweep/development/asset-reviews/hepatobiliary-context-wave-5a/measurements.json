@@ -1,0 +1,367 @@
+{
+  "sourceSubject": "s1233",
+  "baselineGalleryManifestSha256": "b4caba7573bc421f8f038081bd0668504ba25653c6b4c5393eb40f54312595ed",
+  "isolatedCandidateDeclarationSha256": "97723101063a01a7212a84fa738bfbf5fe82b74c8cee22eb715aaa572c76bef5",
+  "criteria": {
+    "surfaceP95Mm": 1.5,
+    "maximumGallbladderDeviationMm": 3.0,
+    "relativeVolumePercent": 3.0,
+    "orderedBoundsShiftMm": 3.0,
+    "pairedClearanceShiftMm": 1.5,
+    "contextToFrozenSectorCutP95Mm": 3.0,
+    "samplePitchMm": 0.5,
+    "minimumSectorContextLengthMm": 10.0
+  },
+  "testMethod": "Whole exterior samples at 0.5 mm to target triangles in both directions. Exact saved-plane triangle intersections sampled within the sector. Paired distance is the closest sampled distance between the actual released primary mesh and candidate context. Chrome verified exact requested payloads and equal scan and overlay bytes.",
+  "limits": "Saved sectors and source overlays establish the viewer state. This review assesses 3D context and does not qualify section contours, calipers, wall thickness or patency.",
+  "uses": {
+    "gallbladder": {
+      "part": "liver",
+      "releasedSha256": "cb1b4117422c302fee164dece18080637bd6e60952b3934bdf6e7ccb47841172",
+      "releasedBytes": 554192,
+      "releasedTriangles": 30784,
+      "savedFiles": {
+        "sweep.js": "29691fc5d42e686fc9960dadcac4dd4454750b21e2a9a6abe31d8d1360b61a76",
+        "media/scan-12.webp": "9b12096e622a8d4fd31fe4ced5497c1173e71295ce1913772e2d324683136581",
+        "media/section-12.webp": "5c50fdd76d3ae9e98e3c5a78c0c181fd4ce9175684f44285d447f812b0e9d4ab",
+        "media/scan-48.webp": "003a82298e5e7ac6a001f9c93f1723fbd4e35a94d3f2595d3c9ed8cabd1dc9db",
+        "media/section-48.webp": "ed8184fffd3b7ca47ab7e66311419ae50832072fed3cc870c547d7ef9a1b9b3d"
+      },
+      "releasedSourceContour": {
+        "forward": {
+          "p95Mm": 0.9235547158961734,
+          "maxMm": 7.078542724025941,
+          "maxLocationRasMm": [
+            18.388671875,
+            189.388671875,
+            395.950000763
+          ],
+          "samples": 1432816
+        },
+        "reverse": {
+          "p95Mm": 0.7165680306157531,
+          "maxMm": 2.0070470169999908,
+          "maxLocationRasMm": [
+            44.055338542,
+            243.631624858,
+            429.86666743
+          ],
+          "samples": 1146886
+        }
+      },
+      "releasedSampledClearanceMm": 0.006525439632354511,
+      "candidate": {
+        "ref": "anatomy:s1233:liver-window@r02:liver",
+        "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+        "bytes": 216032,
+        "triangles": 12000,
+        "maxNativeBoundShiftMm": 0.5193557739257812,
+        "relativeVolumePct": -0.3728207281785134,
+        "sampledClearanceMm": 0.004459692709632174,
+        "sourceExterior": {
+          "forward": {
+            "p95Mm": 0.889432543840348,
+            "maxMm": 2.94683416325065,
+            "maxLocationRasMm": [
+              13.138671875,
+              187.888671875,
+              391.825000763
+            ],
+            "samples": 1432816
+          },
+          "reverse": {
+            "p95Mm": 0.7295682309673313,
+            "maxMm": 1.7373189879367013,
+            "maxLocationRasMm": [
+              -50.877426147,
+              227.618167877,
+              420.995727539
+            ],
+            "samples": 1164492
+          }
+        },
+        "sectorCuts": {
+          "12": {
+            "releasedLengthMm": 142.1632294506024,
+            "choiceLengthMm": 140.5914243413965,
+            "p95Mm": 0.4388216310681876
+          },
+          "48": {
+            "releasedLengthMm": 210.58929303981287,
+            "choiceLengthMm": 208.19288988802796,
+            "p95Mm": 0.4489398641987455
+          }
+        },
+        "gates": {
+          "sourceExteriorP95": true,
+          "gallbladderSourceMaximum": true,
+          "relativeVolume": true,
+          "nativeExtent": true,
+          "pairedClearance": true,
+          "savedContext": true
+        }
+      },
+      "browser": {
+        "baseline": {
+          "sha256": "cb1b4117422c302fee164dece18080637bd6e60952b3934bdf6e7ccb47841172",
+          "bytes": 554192,
+          "frames": {
+            "12": {
+              "scan": "9b12096e622a8d4fd31fe4ced5497c1173e71295ce1913772e2d324683136581",
+              "section": "5c50fdd76d3ae9e98e3c5a78c0c181fd4ce9175684f44285d447f812b0e9d4ab"
+            },
+            "48": {
+              "scan": "003a82298e5e7ac6a001f9c93f1723fbd4e35a94d3f2595d3c9ed8cabd1dc9db",
+              "section": "ed8184fffd3b7ca47ab7e66311419ae50832072fed3cc870c547d7ef9a1b9b3d"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "bytes": 216032,
+          "frames": {
+            "12": {
+              "scan": "9b12096e622a8d4fd31fe4ced5497c1173e71295ce1913772e2d324683136581",
+              "section": "5c50fdd76d3ae9e98e3c5a78c0c181fd4ce9175684f44285d447f812b0e9d4ab"
+            },
+            "48": {
+              "scan": "003a82298e5e7ac6a001f9c93f1723fbd4e35a94d3f2595d3c9ed8cabd1dc9db",
+              "section": "ed8184fffd3b7ca47ab7e66311419ae50832072fed3cc870c547d7ef9a1b9b3d"
+            }
+          }
+        }
+      }
+    },
+    "liver": {
+      "part": "gallbladder",
+      "releasedSha256": "fa42a6ae9d275bbf221c911785b8743d56049d7d3be87d700ba4326b9e922031",
+      "releasedBytes": 149936,
+      "releasedTriangles": 8328,
+      "savedFiles": {
+        "sweeps/liver/sweep.js": "e0df7debf2f6d090b1eef146fa1c326963f9b9d111ad2f2b8b1646c0f9792e2a",
+        "sweeps/liver/media/scan-12.webp": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+        "sweeps/liver/media/section-12.webp": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67",
+        "sweeps/liver/media/scan-48.webp": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+        "sweeps/liver/media/section-48.webp": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+      },
+      "releasedSourceContour": {
+        "forward": {
+          "p95Mm": 0.6502983704296748,
+          "maxMm": 2.1461236916971784,
+          "maxLocationRasMm": [
+            73.888671875,
+            204.388671875,
+            350.950000763
+          ],
+          "samples": 96278
+        },
+        "reverse": {
+          "p95Mm": 0.5725444795151375,
+          "maxMm": 0.9818425582598524,
+          "maxLocationRasMm": [
+            107.738070679,
+            240.388671875,
+            343.900000763
+          ],
+          "samples": 96376
+        }
+      },
+      "releasedSampledClearanceMm": 0.005857047270373364,
+      "candidate": {
+        "ref": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+        "bytes": 34952,
+        "triangles": 1940,
+        "maxNativeBoundShiftMm": 0.30324554443359375,
+        "relativeVolumePct": 2.339855643334454,
+        "sampledClearanceMm": 0.004459692709632174,
+        "sourceExterior": {
+          "forward": {
+            "p95Mm": 0.7372776462428393,
+            "maxMm": 1.6423247898401767,
+            "maxLocationRasMm": [
+              70.888671875,
+              204.388671875,
+              350.950000763
+            ],
+            "samples": 96278
+          },
+          "reverse": {
+            "p95Mm": 0.6204867141092892,
+            "maxMm": 1.1464414838582255,
+            "maxLocationRasMm": [
+              74.35036087,
+              235.409833908,
+              336.290376663
+            ],
+            "samples": 88076
+          }
+        },
+        "sectorCuts": {
+          "12": {
+            "releasedLengthMm": 59.885105124815766,
+            "choiceLengthMm": 60.6801184912006,
+            "p95Mm": 0.32516246299463814
+          },
+          "48": {
+            "releasedLengthMm": 0.0,
+            "choiceLengthMm": 0.0
+          }
+        },
+        "gates": {
+          "sourceExteriorP95": true,
+          "gallbladderSourceMaximum": true,
+          "relativeVolume": true,
+          "nativeExtent": true,
+          "pairedClearance": true,
+          "savedContext": true
+        }
+      },
+      "browser": {
+        "baseline": {
+          "sha256": "fa42a6ae9d275bbf221c911785b8743d56049d7d3be87d700ba4326b9e922031",
+          "bytes": 149936,
+          "frames": {
+            "12": {
+              "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+              "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+            },
+            "48": {
+              "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+              "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+          "bytes": 34952,
+          "frames": {
+            "12": {
+              "scan": "6dba6ac3fe610604bff0ef13288b1be01b99046cdb1094fe6a013a4623e6ff47",
+              "section": "9ffcae93a3abab3ec9a7777b0a393b690c67c227db50e745b392c7dc53f48d67"
+            },
+            "48": {
+              "scan": "9fd4ee1116d5fd250b42d6d533247d36ea3e362c5930ffbb34754d19c6723573",
+              "section": "0fa5bfbee6d7d508610b164fc2ddf4f7e4af71bccb8397fb48cf1df6448f1ba6"
+            }
+          }
+        }
+      }
+    },
+    "portal-vein": {
+      "part": "gallbladder",
+      "releasedSha256": "fa42a6ae9d275bbf221c911785b8743d56049d7d3be87d700ba4326b9e922031",
+      "releasedBytes": 149936,
+      "releasedTriangles": 8328,
+      "savedFiles": {
+        "sweeps/portal-vein/sweep.js": "a2f9f8300505cf4861e99c0d113ca8db0a1586502ff2c92a87ffd685cee079b8",
+        "sweeps/portal-vein/media/scan-12.webp": "c1f3e37fb465b3d9ae6f0fe111fb075b5f0db9c61a834f45d1b30f49167cd704",
+        "sweeps/portal-vein/media/section-12.webp": "34d59e095f43cc44c092173f79e2162fa079dea9b6d327acd199f7ac5e5e60d9",
+        "sweeps/portal-vein/media/scan-48.webp": "51a2a3962a2e47e83d36e40e936007d4debabdd21fcd879ce7435957934fbb1c",
+        "sweeps/portal-vein/media/section-48.webp": "8b681e9e85e05611be4c3c9ce3d5d7701b2f748d221f02f5689eb633cf548859"
+      },
+      "releasedSourceContour": {
+        "forward": {
+          "p95Mm": 0.6502983704296748,
+          "maxMm": 2.1461236916971784,
+          "maxLocationRasMm": [
+            73.888671875,
+            204.388671875,
+            350.950000763
+          ],
+          "samples": 96278
+        },
+        "reverse": {
+          "p95Mm": 0.5725444795151375,
+          "maxMm": 0.9818425582598524,
+          "maxLocationRasMm": [
+            107.738070679,
+            240.388671875,
+            343.900000763
+          ],
+          "samples": 96376
+        }
+      },
+      "releasedSampledClearanceMm": 10.169467524585865,
+      "candidate": {
+        "ref": "anatomy:s1233:gallbladder@r01:gallbladder",
+        "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+        "bytes": 34952,
+        "triangles": 1940,
+        "maxNativeBoundShiftMm": 0.30324554443359375,
+        "relativeVolumePct": 2.339855643334454,
+        "sampledClearanceMm": 10.325813038400794,
+        "sourceExterior": {
+          "forward": {
+            "p95Mm": 0.7372776462428393,
+            "maxMm": 1.6423247898401767,
+            "maxLocationRasMm": [
+              70.888671875,
+              204.388671875,
+              350.950000763
+            ],
+            "samples": 96278
+          },
+          "reverse": {
+            "p95Mm": 0.6204867141092892,
+            "maxMm": 1.1464414838582255,
+            "maxLocationRasMm": [
+              74.35036087,
+              235.409833908,
+              336.290376663
+            ],
+            "samples": 88076
+          }
+        },
+        "sectorCuts": {
+          "12": {
+            "releasedLengthMm": 0.0,
+            "choiceLengthMm": 0.0
+          },
+          "48": {
+            "releasedLengthMm": 0.0,
+            "choiceLengthMm": 0.0
+          }
+        },
+        "gates": {
+          "sourceExteriorP95": true,
+          "gallbladderSourceMaximum": true,
+          "relativeVolume": true,
+          "nativeExtent": true,
+          "pairedClearance": true,
+          "savedContext": true
+        }
+      },
+      "browser": {
+        "baseline": {
+          "sha256": "fa42a6ae9d275bbf221c911785b8743d56049d7d3be87d700ba4326b9e922031",
+          "bytes": 149936,
+          "frames": {
+            "12": {
+              "scan": "c1f3e37fb465b3d9ae6f0fe111fb075b5f0db9c61a834f45d1b30f49167cd704",
+              "section": "34d59e095f43cc44c092173f79e2162fa079dea9b6d327acd199f7ac5e5e60d9"
+            },
+            "48": {
+              "scan": "51a2a3962a2e47e83d36e40e936007d4debabdd21fcd879ce7435957934fbb1c",
+              "section": "8b681e9e85e05611be4c3c9ce3d5d7701b2f748d221f02f5689eb633cf548859"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+          "bytes": 34952,
+          "frames": {
+            "12": {
+              "scan": "c1f3e37fb465b3d9ae6f0fe111fb075b5f0db9c61a834f45d1b30f49167cd704",
+              "section": "34d59e095f43cc44c092173f79e2162fa079dea9b6d327acd199f7ac5e5e60d9"
+            },
+            "48": {
+              "scan": "51a2a3962a2e47e83d36e40e936007d4debabdd21fcd879ce7435957934fbb1c",
+              "section": "8b681e9e85e05611be4c3c9ce3d5d7701b2f748d221f02f5689eb633cf548859"
+            }
+          }
+        }
+      }
+    }
+  }
+}

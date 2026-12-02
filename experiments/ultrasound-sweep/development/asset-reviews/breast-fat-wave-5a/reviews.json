@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "breast_fat",
+      "meshSha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
+      "baseline": "dd992ddce62b0f9a1943120bfb8b0ae389a13b6a2b0e182a759f26fafa95e1f0",
+      "revision": "anatomy:authored:breast-ultrasound@r03:breast-fat",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the fat envelope around the modeled glandular mantle above the deeper layers at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact HRA-derived placement and the turning outlines and cuts in both saved fields match the retained geometry.",
+        "form": "The outer curve is continuous in the isolated view. The rear surface loses shallow ridging and gains mild uneven shading.",
+        "readability": "The amber fat envelope encloses the modeled glandular region above the posterior layers.",
+        "economy": "The mesh uses 95,142 triangles and 1,710,056 bytes, passing both hard limits while preserving the measured outlines and cuts."
+      },
+      "note": "The assessment covers locating the fat envelope in the named static orientation task. Fine surface traces, papillary openings, density assessment and measurements require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique at 32% skin and frame 48 axial at 0% skin",
+        "candidate": "asset-reviews/breast-fat-wave-5a/breast-saved.webp",
+        "candidateLabel": "Matched retained and reduced envelopes",
+        "views": [
+          {
+            "label": "Frame 12 axial at 0% skin and frame 48 oblique at 32% skin",
+            "candidate": "asset-reviews/breast-fat-wave-5a/breast-reverse.webp",
+            "candidateLabel": "Matched retained and reduced envelopes"
+          },
+          {
+            "label": "Matched isolated envelope from front and rear",
+            "candidate": "asset-reviews/breast-fat-wave-5a/breast-clay.webp",
+            "candidateLabel": "Matched retained and reduced envelopes"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, turning outline and saved-field measurements",
+          "href": "asset-reviews/breast-fat-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "breast_fat",
+      "meshSha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+      "baseline": "1a13805171d4743dc65964d9682687915134bcf5ce8bbd18a7eed85a6ff94cfc",
+      "revision": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the fat envelope around the modeled lobules behind the papilla at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact HRA-derived placement and the turning outlines and cuts in both saved fields match the retained geometry.",
+        "form": "The outer curve is continuous in the isolated view. The rear surface loses shallow ridging and gains mild uneven shading.",
+        "readability": "The envelope surrounds the lobules behind the modeled papilla. The duct overlay helps orient the viewer.",
+        "economy": "The mesh uses 104,204 triangles and 1,873,172 bytes, passing both hard limits while preserving the measured outlines and cuts."
+      },
+      "note": "The assessment covers locating the fat envelope in the named static orientation task. Fine surface traces, papillary openings, density assessment and measurements require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique at 32% skin and frame 48 axial at 0% skin",
+        "candidate": "asset-reviews/breast-fat-wave-5a/breast-subareolar-saved.webp",
+        "candidateLabel": "Matched retained and reduced envelopes",
+        "views": [
+          {
+            "label": "Frame 12 axial at 0% skin and frame 48 oblique at 32% skin",
+            "candidate": "asset-reviews/breast-fat-wave-5a/breast-subareolar-reverse.webp",
+            "candidateLabel": "Matched retained and reduced envelopes"
+          },
+          {
+            "label": "Matched isolated envelope from front and rear",
+            "candidate": "asset-reviews/breast-fat-wave-5a/breast-subareolar-clay.webp",
+            "candidateLabel": "Matched retained and reduced envelopes"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, turning outline and saved-field measurements",
+          "href": "asset-reviews/breast-fat-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "breast-saved.webp": "055da6ee62ecf81b2e3d407ed8b7065f41779a2863e4081f3c6aac98d35a91ef",
+    "breast-reverse.webp": "635e83cbc3d64e51313c2431e012f4e99993c1c5ca8b724c007a1ee86e0d0abf",
+    "breast-clay.webp": "996f6059a53e9c8d3e3ac418a1588e6a89aa76250eb6a9dd1c42230472f0ee62",
+    "breast-subareolar-saved.webp": "7e43f1f91f1d13bfb90990ae0042690233fb510f4480e4fd32551fa2cd73a455",
+    "breast-subareolar-reverse.webp": "0d494b826d0aa7e4553865ce830f26c64b83db155b2551bc1c091cafa121724a",
+    "breast-subareolar-clay.webp": "cc700f16c7ca48f2e703830e745208aa917e8cf22a9a399b46d71cc65c337996"
+  },
+  "measurementsSha256": "c9449122c2421dd86b91be70a22c21b584761cb6f3dd9cb01778bddadccb5def"
+}

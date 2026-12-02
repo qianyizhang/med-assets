@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "chest_wall",
+      "revision": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
+      "meshSha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+      "task": "Locate the modeled gray chest-wall backing deep to the pectoral layer at survey frames 12 and 48.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The source-defined regional backing replays exactly in the HRA breast frame. Reimport into the saved contact-adjusted planes yields 3,513 chest-wall pixels at frame 12 and 802 at the lower edge of frame 48.",
+        "form": "One closed outward shell has a broad curved surface and a thin rounded rim. It stays distinct from the adjacent pectoral layer in sagittal orientation.",
+        "readability": "The sagittal preset at 12 and the three-step zoomed-out sagittal overview at 48 show the gray backing behind the pink layer. Hiding only the backing changes 9,295 and 4,798 scene pixels respectively at the matched contrast threshold.",
+        "economy": "The single regional backing uses 5,184 triangles and 93,344 bytes. The broad surface and tapered rim support the sagittal outline and the narrow frame-48 section. The native port reuses the served geometry."
+      },
+      "note": "Static modeled posterior depth order at the two stated stops. Frame 48 contains only a lower-edge chest-wall sample. Individual chest-wall anatomy, pathology and clinical measurements are outside this task.",
+      "baseline": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved frames 12 and 48",
+        "candidate": "asset-reviews/posterior-breast-axilla-wave-5a/breast-context.webp",
+        "candidateLabel": "Matched intact view, target hidden in 3D, and original section"
+      },
+      "links": [
+        {
+          "label": "Exact source section and visibility checks",
+          "href": "asset-reviews/posterior-breast-axilla-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "chest_wall",
+      "revision": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
+      "meshSha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+      "task": "Locate the gray chest-wall backing behind the pectoral layer and beyond the shallow papillary field in the sagittal overview at frames 12 and 48.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The focused placement preserves the exact authored backing in the shared HRA breast frame. Its mesh is byte-identical to the surveyed backing.",
+        "form": "The single outward shell shows a continuous posterior backing and a thin rim in the neutral and sagittal views.",
+        "readability": "At zero torso opacity, three zoom-out keypresses from Sagittal expose the backing behind the pectoralis at both saved stops. Hiding the backing changes 11,569 scene pixels at either stop. Both focused sections contain zero backing pixels.",
+        "economy": "The same 5,184-triangle, 93,344-byte exterior gives a continuous regional outline in the overview. Both breast routes consume the existing shared geometry."
+      },
+      "note": "Static 3D overview only. Neither saved shallow section samples the chest wall. The controlled pressure images supply no separate posterior-layer, clinical measurement or pathology claim.",
+      "baseline": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved frames 12 and 48",
+        "candidate": "asset-reviews/posterior-breast-axilla-wave-5a/breast-subareolar-context.webp",
+        "candidateLabel": "Matched intact view, target hidden in 3D, and original section"
+      },
+      "links": [
+        {
+          "label": "Exact source section and visibility checks",
+          "href": "asset-reviews/posterior-breast-axilla-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "axilla",
+      "part": "axillary_muscle",
+      "revision": "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle",
+      "meshSha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+      "task": "Locate the broad modeled muscle deep to the axillary vein and artery in axial 3D at frame 12, then locate its section beneath the artery at frame 48.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored right axillary registration and original skin frame replay exactly. The saved 21.5 mm field at frame 12 excludes the muscle. The 49 mm field at frame 48 yields an 11,000-pixel muscle section.",
+        "form": "One closed outward curved shell forms a recognizable deep plane beneath the vessels. Its broad outline persists in the reverse neutral view.",
+        "readability": "At frame 12 the zero-torso axial view separates the muscle from the vein and artery. At 48 the brown section appears beneath the artery. Hiding just the muscle changes 5,689 and 5,608 scene pixels respectively.",
+        "economy": "The single 3,968-triangle, 71,456-byte exterior supplies the deep surface, curved boundary and section at the saved regional scale. It reuses the existing axillary geometry."
+      },
+      "note": "Right axillary modeled context only. Frame 12 supports 3D placement. Frame 48 supplies the muscle section. Named muscle identification, pathology, flow and clinical measurements are outside this task.",
+      "baseline": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved frames 12 and 48",
+        "candidate": "asset-reviews/posterior-breast-axilla-wave-5a/axilla-context.webp",
+        "candidateLabel": "Matched intact view, target hidden in 3D, and original section"
+      },
+      "links": [
+        {
+          "label": "Exact source section and visibility checks",
+          "href": "asset-reviews/posterior-breast-axilla-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "breast-context.webp": "e06924ef11c41d83f50bfaac421a536e7093ff070121accd7a1e50f1936c8177",
+    "breast-subareolar-context.webp": "738322aec29cc8f137a04e3bb8cb30b1829fdeba673dc8145951d817e1e7444b",
+    "axilla-context.webp": "c621947a81256817b381a7a4f05b31d1f6dd62f4a10140fd0e818888be774d4f"
+  },
+  "measurementsSha256": "f916530e9cd1ef2ff2a28df0af6dc38776863dd3a8cb0fc162a0e047f612b43f"
+}

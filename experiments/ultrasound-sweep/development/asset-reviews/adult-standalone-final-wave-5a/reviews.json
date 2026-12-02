@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "kidney-right",
+      "part": "kidney_right",
+      "task": "Locate both poles and the medial hilar recess in the F12 standalone 3D view and relate their orientation to the registered source-label overlay.",
+      "revision": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "meshSha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "baseline": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The released F12 pose and section are exact. The CT-protected planes on the identical export bound p95/max at 1.21/2.36 mm.",
+        "form": "Both poles and the medial opening survive the neutral reverse and the F12 enlargement. Mild uneven inferior relief remains.",
+        "readability": "Hide torso and orbit oblique eight left keypresses. Both ends and indentation are distinguishable, while the default overlaps the upper pole.",
+        "economy": "4,800 triangles, 86,432 B and 0.71 px worst silhouette departure in 24 directions at 3 px/mm."
+      },
+      "note": "Merged B7 view preserves the kidney poles and recess with the fitted liver neighbor. Default oblique projection still partly obscures the upper pole. Held uses include Continuous-tissue renal caliper (103.3 mm chord includes about 63 mm outside labeled tissue), Clinical assessment.",
+      "comparison": {
+        "label": "F12 matched torso-hidden oblique orbit",
+        "candidate": "asset-reviews/adult-standalone-final-wave-5a/kidney-12-medial.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "F12 registered source-label overlay",
+            "candidate": "asset-reviews/adult-standalone-final-wave-5a/kidney-12-source-overlay.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/adult-standalone-final-wave-5a/adult-signed-round-1.json"
+        },
+        {
+          "label": "Exact browser readback through the B6 player with the B7 descriptor",
+          "href": "asset-reviews/adult-standalone-final-wave-5a/merged-native-browser.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pancreas",
+      "part": "pancreas",
+      "task": "Locate the head, uncinate region, body and tail of the exact s1233 r02 exterior by rotating at the saved standalone sweep stops.",
+      "revision": "anatomy:s1233:pancreas@r02:pancreas",
+      "meshSha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+      "baseline": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Filled exterior p95/max 0.66/2.44 mm. Head, uncinate, body and tail persist. Uncertain features occur on a 1.5 mm source grid.",
+        "form": "The interrupted inner border, broad head and corrugated relief remain visible. Replayed native projections include two donor projections and a notch.",
+        "readability": "F12 axial shows body and tail beside veins. At F48, coronal plus ten left and coronal plus fifteen left/four down expose different portions of the head and inferior return. Matched reverse confirms the hook. Several orientations have vascular overlap.",
+        "economy": "5,800 triangles, 104,432 B and worst 0.79 px silhouette shift over the measured 24 views."
+      },
+      "note": "Approved for the exact donor-limited exterior task. Raw 3/2/3/4 remain below-target. The raw saved-cut error is 10.184 mm with seven retained failures. Reopen only on a higher-resolution or alternate approved donor. Held uses include Exact contour tracing, Calipers, Internal anatomy, Section coverage, Clinical use.",
+      "comparison": {
+        "label": "F12 axial at fitted scale 1.56×, torso 0%, overlay on",
+        "candidate": "asset-reviews/adult-standalone-final-wave-5a/pancreas-12-axial.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "F48 coronal plus ten left keys, torso 0%, overlay on",
+            "candidate": "asset-reviews/adult-standalone-final-wave-5a/pancreas-48-coronal-orbit.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/adult-standalone-final-wave-5a/adult-signed-round-1.json"
+        },
+        {
+          "label": "Exact browser readback through the B6 player with the B7 descriptor",
+          "href": "asset-reviews/adult-standalone-final-wave-5a/merged-native-browser.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "kidney-right",
+      "part": "liver",
+      "task": "Distinguish the inferior hepatic exterior from the right renal upper pole and preserve the smaller hepatic sector context at the saved long-axis stop. The F48 short-axis stop confirms the second protected saved sector.",
+      "revision": "anatomy:s1233:liver-window@right-renal-r01:liver",
+      "meshSha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+      "baseline": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Native F12/F48 bidirectional p95 0.00 mm. Component counts and positions match 2/2 and 6/6. Worst local kidney band p95/max 0.55/1.04 mm.",
+        "form": "Broad faces are smoother. Native voxel steps remain localized near preserved contours, with a recognizable lower margin at teaching zoom in two views and the neutral-light comparison.",
+        "readability": "F48 coronal and F12 torso-hidden orbit distinguish inferior liver from upper renal pole. The source overlay establishes the small F12 field. Default and reverse projection still overlap the pole.",
+        "economy": "42,000 triangles, 756,032 B, 66% below stock. Maximum dense-to-packed outline departure 0.50 px in 24 views at 3 px/mm."
+      },
+      "note": "Exact saved sectors are constraint inputs. Agreement there demonstrates their preservation. Adjacent F11/F13/F47 are diagnostic controls only. Source-to-export whole-liver maximum 7.65 mm outside the renal band, 59.74 mm from the closest F48 contour. Exclude generic liver coverage, wider tracing, continuous-tissue renal calipers and clinical interpretation. Retained native sampling relief at the protected bands. Prospective one-slot test on B5. Recheck old r01 digest route and portal Worked alias on integrated seal.",
+      "comparison": {
+        "label": "F48 matched coronal 3D",
+        "candidate": "asset-reviews/adult-standalone-final-wave-5a/renal-liver-48-coronal.webp",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "F12 matched reverse 3D",
+            "candidate": "asset-reviews/adult-standalone-final-wave-5a/renal-liver-12-reverse.webp",
+            "candidateLabel": "Verified saved teaching view"
+          },
+          {
+            "label": "Matched native contours at both saved stops",
+            "candidate": "asset-reviews/adult-standalone-final-wave-5a/renal-liver-saved-cuts.webp",
+            "candidateLabel": "Verified saved teaching view"
+          },
+          {
+            "label": "Independently inspected right inferior neutral view",
+            "candidate": "asset-reviews/adult-standalone-final-wave-5a/renal-liver-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/adult-standalone-final-wave-5a/liver-signed-round-2.json"
+        },
+        {
+          "label": "Exact browser readback through the B6 player with the B7 descriptor",
+          "href": "asset-reviews/adult-standalone-final-wave-5a/merged-native-browser.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "kidney-12-medial.webp": "6bb5c4fe57a6ae867140d9a900a7fc29a247e43fd58b70942089aa4463debe53",
+    "kidney-12-source-overlay.webp": "d570f33f2e5a25ddbcdff91a95213f15dde6776b32e1fd77f3d255a4d8e9367a",
+    "pancreas-12-axial.webp": "2cc2d8695a0e4c300d2cba1c2b5e895ddc72674a62638f1c3c1cb58e29cc9b13",
+    "pancreas-48-coronal-orbit.webp": "51f6bd2ea2f19c656bb915f94ecbbc4895dbc584982247bf0a77055bcda5d35e",
+    "renal-liver-48-coronal.webp": "3b65a7c079ec5d0d91789832b87949824c8a05c58aed4da02e1ae3486226f655",
+    "renal-liver-12-reverse.webp": "42b9c6dcb6700faaddfeccf82d1eb126b1f0bb71046b78f5153513b2074fe280",
+    "renal-liver-saved-cuts.webp": "e6296faec7d5e762f2a7e3239c63dbad8ea4bffb37e809f0c0705808d8b0682d",
+    "renal-liver-neutral.webp": "ec6df151e76d6bdba5224601ec9993e614f96c1cee56fd28b8b0e3deb631fbae"
+  },
+  "measurementsSha256": "821956fefd7716a1fb0bbafead8f30d668b0ada20f9ba02a2868b0ac47800a19"
+}

@@ -1,6 +1,25 @@
 {
   "id": "pregnancy-early",
   "sceneAssets": {
+    "gestational_rim": {
+      "asset": "anatomy:authored:pregnancy-early",
+      "revision": "maternal-context-r01",
+      "export": "gestational-rim",
+      "registration": "native"
+    },
+    "torso": {"asset": "anatomy:authored:pregnancy-early", "revision": "r02", "export": "torso", "registration": "native"},
+    "cardiac_region": {
+      "asset": "anatomy:authored:pregnancy-early-context",
+      "revision": "r01",
+      "export": "cardiac-region",
+      "registration": "native"
+    },
+    "maternal_bladder": {
+      "asset": "anatomy:authored:pregnancy-early-context",
+      "revision": "r02",
+      "export": "maternal-bladder",
+      "registration": "native"
+    },
     "uterus": {
       "asset": "anatomy:authored:pregnancy-early",
       "revision": "r01",

@@ -15,8 +15,10 @@ async function exists(file) {
   catch (error) { if (error.code === 'ENOENT') return false; throw error; }
 }
 const packedDirectory = await exists(path.join(project, 'manifest.json')) ? project : path.join(project, 'release');
+const manifestPin = process.env.MODEL_SURVEY_MANIFEST_SHA256;
 const packed = await exists(path.join(packedDirectory, 'manifest.json'))
-  ? await (await import('./packed_gallery_preview.mjs')).packedPreview(packedDirectory) : null;
+  ? await (await import('./packed_gallery_preview.mjs')).packedPreview(packedDirectory, undefined, manifestPin) : null;
+if (manifestPin && !packed) throw Error('Pinned Gallery preview requires a packed release.');
 const html = packed ? null : await readFile(path.join(project, 'dist/index.html'));
 const content = path.join(packedDirectory === project && path.basename(project) === 'release'
   ? path.dirname(project) : project, 'src/content');

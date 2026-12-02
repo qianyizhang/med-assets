@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import zipfile
 
+from assetkit.ultrasound import standalone_mesh_slots
 from med_assets.ultrasound_publication import gallery_reference
 import numpy as np
 from gallery_reference_sources import mammary_reference, write_gallery_donors
@@ -226,8 +227,8 @@ def configured_tours(output, refs, files, landmark_refs, tracks):
             raise ValueError(f'Invalid or repeated sweep ID: {slug}')
         root = './' if slug == 'gallbladder' else f'sweeps/{slug}/'
         parts = {part['id']: part for part in tour['parts']}
-        mesh_names = ['torso', *parts]
-        if (len(parts) != len(tour['parts']) or tour['organ'] not in parts or 'torso' in parts
+        mesh_names = standalone_mesh_slots(tour['parts'])
+        if (tour['organ'] not in parts
                 or any(not re.fullmatch(r'[a-z0-9][a-z0-9_]*', part) for part in parts)):
             raise ValueError(f'Invalid or repeated scene part: {slug}')
         if slug == 'gallbladder':

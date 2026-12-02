@@ -1,0 +1,251 @@
+{
+  "reviewer": "Astra High, independent agent review",
+  "date": "2026-12-01",
+  "round": 1,
+  "signed": true,
+  "base": "075fd4a8b4c746f5ea2b7674b66e225391dca6a5",
+  "browserSeals": {
+    "b3": "9a77efdd33fd7219c0dca06f0fcc658b68e9824a958f469448c3c28aa6f47c3a",
+    "b4": "668251db1f70fb08e23f770b466ffc0843b6bbfe081506c3baa28dfca0a5cafc"
+  },
+  "b5Readback": {
+    "commit": "27d8d857b071864e2c6acde41e2e66a6e125410b",
+    "manifestSha256": "a4727974c9488375771af95489f22f356db658e793721b8a99848a0ff0d60b64",
+    "method": "Scoped portable bytes and complete adult declarations plus inventory. Direct browser pair is B3/B4."
+  },
+  "rubric": "docs/guides/asset-quality.md",
+  "rubricSha256": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "axisOrder": [
+    "fidelity",
+    "form",
+    "readability",
+    "economy"
+  ],
+  "verdicts": [
+    {
+      "decision": "accept",
+      "task": "Locate both poles and the medial hilar recess in the F12 standalone 3D view and relate their orientation to the registered source-label overlay.",
+      "observations": {
+        "fidelity": "The released F12 pose and section are exact. The CT-protected planes on the identical export bound p95/max at 1.21/2.36 mm.",
+        "form": "Both poles and the medial opening survive the neutral reverse and the F12 enlargement. Mild uneven inferior relief remains.",
+        "readability": "Hide torso and orbit oblique eight left keypresses. Both ends and indentation are distinguishable, while the default overlaps the upper pole.",
+        "economy": "4,800 triangles, 86,432 B and 0.71 px worst silhouette departure in 24 directions at 3 px/mm."
+      },
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "excluded": [
+        "Continuous-tissue renal caliper (103.3 mm chord includes about 63 mm outside labeled tissue)",
+        "Clinical assessment"
+      ],
+      "case": "kidney-right",
+      "part": "kidney_right",
+      "ref": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208"
+    },
+    {
+      "decision": "hold-existing-pin-and-leave-formal-task-unrated",
+      "task": "Distinguish inferior hepatic exterior from the upper right renal pole in static 3D. The original role additionally requires the smaller hepatic sector at its saved long-axis stop.",
+      "diagnosticScoresForStaticObservationOnly": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "observations": {
+        "fidelity": "The broad craniocaudal relationship is visible, and the exact label, registration and upper-pole protected band are recorded. The actual sector criterion fails.",
+        "form": "Several concentric flat steps on the oblique inferior edge under the ribs read at teaching zoom. They compete with the broad contour.",
+        "readability": "The coronal F48 overview and hidden-torso F12 oblique orbit separate the inferior liver from the upper pole. The projected area overstates the sparse F12 overlay.",
+        "economy": "123,204 triangles and 2,217,704 B exceed the frozen 50,000-triangle target. Current triangles visibly resolve terraces yet miss the clinically unqualified teaching-plane fragments."
+      },
+      "existingAcquisitionOutcome": "Failed F12 and F48 for both r01 and r02. Neither static scores nor another liver sweep supplies a sector waiver.",
+      "case": "kidney-right",
+      "part": "liver",
+      "ref": "anatomy:s1233:liver-window@r01:liver",
+      "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089"
+    },
+    {
+      "decision": "accept-authorized-donor-limited-exterior-exception",
+      "rawRatingStatus": "below-target",
+      "scores": [
+        3,
+        2,
+        3,
+        4
+      ],
+      "task": "Locate the head, uncinate region, body and tail of the exact s1233 r02 exterior by rotating at the saved standalone sweep stops.",
+      "observations": {
+        "fidelity": "Filled exterior p95/max 0.66/2.44 mm. Head, uncinate, body and tail persist. Uncertain features occur on a 1.5 mm source grid.",
+        "form": "The interrupted inner border, broad head and corrugated relief remain visible. Replayed native projections include two donor projections and a notch.",
+        "readability": "F12 axial shows body and tail beside veins. At F48, coronal plus ten left and coronal plus fifteen left/four down expose different portions of the head and inferior return. Matched reverse confirms the hook. Several orientations have vascular overlap.",
+        "economy": "5,800 triangles, 104,432 B and worst 0.79 px silhouette shift over the measured 24 views."
+      },
+      "reopenOnly": [
+        "Higher-resolution approved donor input",
+        "Alternate approved donor"
+      ],
+      "excluded": [
+        "Exact contour tracing",
+        "Calipers",
+        "Internal anatomy",
+        "Section coverage",
+        "Clinical use"
+      ],
+      "rawSavedChapterErrorMm": 10.184,
+      "rawFailureCount": 7,
+      "failedFairingSha256": "50cb3e5ead29875566af01b3f690354ea3b280cb1f0df7351fff20d7fd35c5fa",
+      "case": "pancreas",
+      "part": "pancreas",
+      "ref": "anatomy:s1233:pancreas@r02:pancreas",
+      "sha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96"
+    }
+  ],
+  "liverNextFit": {
+    "disposition": "One bounded same-donor candidate. This review did not generate it. Keep r01 in place until independent measurements and visuals justify a change.",
+    "inputs": {
+      "case": "s1233",
+      "sourceMaskSha256": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
+      "affineAndGrid": "Same s1233 native affine and 265 x 265 x 401 grid, 1.5 mm RAS, validated by owning package.",
+      "fixedKidney": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "fixedPosesSha256": "df87ada1caf46010f1b6d5b77951389d2347935e3cd292513094c1fe370d7aa0",
+      "references": {
+        "r01": {
+          "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+          "bytes": 2217704,
+          "triangles": 123204
+        },
+        "r02": {
+          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "bytes": 216032,
+          "triangles": 12000
+        }
+      },
+      "frozenCheckSha256": "834efbd73d6d235a262ce3395d5e585c53311ccd17a4c52e1e88fb416880b780"
+    },
+    "proposedMethod": "First diagnose source contour fragments per connected component at the unchanged saved slices. Localize the source-to-export miss at F12/F48 in donor coordinates. Preserve these native half-label bands with correspondences during surface extraction and constrained simplification. Ease smoothing inside the constrained bands, smooth and decimate elsewhere. Orbit the inferior edge at the same teaching zoom for shelves. Compare exact CANDIDATE against both baselines, leaving archived r01 Worked readers untouched.",
+    "constraints": {
+      "maxGlobalP95Mm": 1.5,
+      "maxGlobalAbsoluteVolumeErrorPct": 3,
+      "maxNativeBoundShiftMm": 3,
+      "protectedLiverBandMm": 12,
+      "maxProtectedP95Mm": 1.5,
+      "maxProtectedPointMm": 3.0,
+      "fixedNeighborBoundaryBandMm": 3,
+      "maxNeighborCloseFractionChangePoints": 10,
+      "maxNeighborClearanceP10ChangeMm": 1.5,
+      "deepIntersectionDistanceMm": 1.5,
+      "maxDeepOverlapGrowthPoints": 2,
+      "signJitterMm": 1e-06,
+      "scanContourSampleMm": 0.5,
+      "substantialSourceContourMm": 10,
+      "maxSavedContourP95Mm": 3,
+      "maxGrazingContourLengthDifferenceMm": 10,
+      "maxEconomyTriangles": 50000
+    },
+    "criteria": "Require bidirectional p95 ≤3 mm at both saved substantial contours. Show which donor fragments and endpoints each contour follows, with native label, r01 and candidate overlaid at fixed scale. Carry the published upper-pole relationship, global geometry, topology checks, unchanged poses, silhouettes and workload limits forward. Keep F11/13/47 as diagnostics; document closed outward shell, components/topology relative to source and known channels, and no new defects. Require a readable inferior edge in the matched views plus a justified ≤50,000-triangle result. No tracing, caliper, organ-channel or clinical upgrade.",
+    "stop": "If the bounded fit cannot meet both saved guards, protect the landmarks/geometry and earn target static scores together, retain the current held use and present the failed candidate for a separate decision. No repeated fairing or automatic acceptance."
+  },
+  "workedReference": {
+    "abd-right-kidney": {
+      "source": "experiments/ultrasound-sweep/development/asset-reviews/kidney-wave-1b/reviews.json",
+      "review": {
+        "sha256": "eefc585dd4fc42f4f54c28779c55a3e3fce1e7ac12b1b4b1e090a83bd460b7fd",
+        "bytes": 3924
+      },
+      "measurements": {
+        "sha256": "6c8fb2b7fb5ff27fb0cc48059fe9f1262a3a6f2c4588f8b1c9487a2cdf7d64da",
+        "bytes": 9571
+      },
+      "witnesses": {
+        "matched-surfaces.webp": {
+          "sha256": "0e7e1c633b3b8a043a1b441ba776b1db45987576197d1bd4598ae539924e5667",
+          "bytes": 36204
+        },
+        "protected-planes.webp": {
+          "sha256": "483166c7f6dc02c6fb5459a45b49ee66e1307750ceeae772d45738fa5885d957",
+          "bytes": 65982
+        },
+        "live-frame-12.webp": {
+          "sha256": "80852a6fd6931c812ccc98f42dac988d0aa91bd9ae38ac6a8424bd32cd0c9800",
+          "bytes": 80234
+        },
+        "previous-vs-r01.webp": {
+          "sha256": "f74546c53a72557990ca10d29984dea5019fdc30ddb5d431bd531e5a3118e751",
+          "bytes": 42424
+        }
+      },
+      "chapterSha256": "1d8480ae4a7e43df0d8697721567466a3d92b51f7c99a6841201b8a2f4a4a3ec",
+      "meshSha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "task": "Locate both poles and the medial hilar recess in 3D, then relate them to the saved s1233 long-axis scan."
+    },
+    "abd-pancreas": {
+      "source": "experiments/ultrasound-sweep/development/asset-reviews/pancreas-r02/reviews.json",
+      "review": {
+        "sha256": "667e95a4acacb54dda4eb5a9551f2d8e11d4009174a15dcafa363649d2a90e51",
+        "bytes": 4091
+      },
+      "measurements": {
+        "sha256": "47d2d63f04dcf0a3aee45fac9bb1ffac5289437843af08a480df4b060e3c0e85",
+        "bytes": 21517
+      },
+      "witnesses": {
+        "previous-vs-r02.webp": {
+          "sha256": "efa2dc4357f816743b710a1e76a3e56f6b0c169b1139fbc36e830f9d21826a63",
+          "bytes": 41408
+        },
+        "protected-planes.webp": {
+          "sha256": "757b577c74f64293655fd0eb9d50f0be36cb8bd4c1581b94c1ee35948a82d68e",
+          "bytes": 56794
+        },
+        "live-frame-12.webp": {
+          "sha256": "921b0e86bdf84bffc869fa91b405bfed7fb413d9b587c7594c0ac6a7eb91870e",
+          "bytes": 70978
+        },
+        "matched-surfaces.webp": {
+          "sha256": "dd88b7c87dba3dc52b1be14b4951bfc6c08360be562501989221e908d26166b7",
+          "bytes": 42148
+        }
+      },
+      "chapterSha256": "5d5ba3444a78a97862cf02214349374e4e16cc19015f90170953a9e68a700e13",
+      "meshSha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+      "scores": {
+        "fidelity": 3,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "task": "Locate the head, uncinate region, body and tail in the 3D exterior."
+    }
+  },
+  "receiptSha256": {
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/bindings.json": "e9da380d11fb180fbc455461e430fd1e80082f3ab50063ead5f058d23e45901a",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/b5-bindings.json": "5d1177d2464fc838e688ef1bf7d17a5b41f24274483029e540945d3b728607c6",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/player-inputs.json": "6091b7d40c23925c1b340c0446c691dc25e833f2f48383a9cbcb03c48ef83896",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/browser/browser.json": "7d52fcf0782c546d3ea9ffe6d1046b1e295568aa40d091e33888cc82f23a61a7",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/orbits/browser.json": "7ccacb8401f8d959e2d6524d569be5c8ed514bb4493c8081dc252313a0407cf0",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/liver-sector.json": "8abf9d14c81793e74c13ad0d227d1f7f1d10fab5d473df264ed79dc1c9cd1ac4",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/pancreas-entry.json": "aa61e94d56074b6109a99cf133b5ad52fee2e50db399c022d541e99e9f481959",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/pancreas-held.log": "cd33e1351a1eee11cf3e4dcf22b6a77583f43ae97aaf80bc6397b76175966719",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/profiles.json": "1f7370adde1615cc6c36e87044f123344218295c7838db4ab30fbd19749cc56a",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/independent-r1/native-r02-reverse.png": "bb22565aa567e45929212ed8b25cc3319820c71d197e3e1e5a1687145061a88a",
+    ".artifacts/ultrasound-wave5-liver-context-review/frozen.json": "834efbd73d6d235a262ce3395d5e585c53311ccd17a4c52e1e88fb416880b780",
+    ".artifacts/ultrasound-wave5-liver-context-review/sector-report.json": "ff1199851bcae90d69795ec9d4b33b48310a10e355e3a559b084d3d87c7b86c8",
+    ".artifacts/ultrasound-wave5-liver-context-review/protected-results.json": "6d9552dc2c2210731ba16fa7acc6a2a120d25d52c26aa2b73cc105437c93ba6a",
+    ".artifacts/ultrasound-wave5-pancreas-fairing-round2/README.md": "726dc0a3129247fb443e2d06e886427332956bf8511c367a296249e93087408b",
+    ".artifacts/ultrasound-wave5-pancreas-astra-polish/README.md": "c74bc00fef9155be70e5603ab6839ecd53effe0a411a22d162a133ee9304d3fe",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/INDEX.md": "9d3e08649e083e74ad23927f4839a41fbde2695dadeb4d3435f8a6244a47db38",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/EVIDENCE.sha256": "4298fe66b73a2695f6e1dc7a16b9506e8affb075c26cd923efb1168bf1c7c02a",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/proposed-pack/reviews.proposed.json": "aba0afd686c619a181ff1c92f079918df8d2e0738203690aa15a9f29a82b134c",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/pancreas-quality-exception.proposal.json": "c51525e5f5ee790808411cf1aac34539e53fe2ea39c62b3046b17ea7321c2429",
+    ".artifacts/ultrasound-wave5-b7-task-reviews/adult-prep/proposed-pack/measurements.json": "28f60c1f6ae1535ed9178a8ad984a4d1da9d577ecddd92d52c798e5dcaeabdc1"
+  }
+}

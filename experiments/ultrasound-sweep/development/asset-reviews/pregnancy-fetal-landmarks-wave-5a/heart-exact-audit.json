@@ -1,0 +1,463 @@
+{
+  "commit": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+  "candidate": {
+    "descriptor": {
+      "sha256": "ddce176ede7a0918f83c84b9ad4234119b4498439bb5ac7fc08a09d2de942fc7",
+      "bytes": 128835
+    },
+    "sha256": "9bcdac7143825ff99d95acc49f7c7e46b73908dfd47d582326646bfc107cc6ae",
+    "bytes": 12846
+  },
+  "rows": {
+    "aortic_outflow": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
+      "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+      "before": {
+        "route": "/ultrasound-player/geometry/30f89f51c7ddc6f60f1115aa0e5484c3595b8a93ca7a85ab4a3c74ab65ad0a32.mesh",
+        "sha256": "30f89f51c7ddc6f60f1115aa0e5484c3595b8a93ca7a85ab4a3c74ab65ad0a32",
+        "bytes": 219632,
+        "triangles": 12200,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8.mesh",
+        "bytes": 36032,
+        "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "aortic-outflow",
+          "registration": "native"
+        }
+      }
+    },
+    "diaphragm": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm",
+      "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+      "before": {
+        "route": "/ultrasound-player/geometry/9517047a3fc669fe0cbf919383c43678e56e14d2d18362adad8eb06b3f0a1600.mesh",
+        "sha256": "9517047a3fc669fe0cbf919383c43678e56e14d2d18362adad8eb06b3f0a1600",
+        "bytes": 784760,
+        "triangles": 43596,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec.mesh",
+        "bytes": 180032,
+        "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+        "triangles": 10000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "diaphragm",
+          "registration": "native"
+        }
+      }
+    },
+    "left_atrium": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium",
+      "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+      "before": {
+        "route": "/ultrasound-player/geometry/028aa1ab12a6ec411b74bd514ea5fc4f1403352d74ee1b24c2652a5b17338338.mesh",
+        "sha256": "028aa1ab12a6ec411b74bd514ea5fc4f1403352d74ee1b24c2652a5b17338338",
+        "bytes": 109472,
+        "triangles": 6080,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b.mesh",
+        "bytes": 36032,
+        "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "left-atrium",
+          "registration": "native"
+        }
+      }
+    },
+    "left_ventricle": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+      "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+      "before": {
+        "route": "/ultrasound-player/geometry/af882cb0efb94e339f23b5ccbade6afbac7f70bd92429849cb0d62562ba0c76b.mesh",
+        "sha256": "af882cb0efb94e339f23b5ccbade6afbac7f70bd92429849cb0d62562ba0c76b",
+        "bytes": 212000,
+        "triangles": 11776,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21.mesh",
+        "bytes": 36032,
+        "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "left-ventricle",
+          "registration": "native"
+        }
+      }
+    },
+    "lungs": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs",
+      "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+      "before": {
+        "route": "/ultrasound-player/geometry/e075d1179e3835829d30f828480b351e77e2bc35179847c21d3614495cc2f701.mesh",
+        "sha256": "e075d1179e3835829d30f828480b351e77e2bc35179847c21d3614495cc2f701",
+        "bytes": 412544,
+        "triangles": 22916,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa.mesh",
+        "bytes": 180056,
+        "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+        "triangles": 10000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "lungs",
+          "registration": "native"
+        }
+      }
+    },
+    "pulmonary_outflow": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow",
+      "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+      "before": {
+        "route": "/ultrasound-player/geometry/c23431f82e62e65640d538eaac347147269f7486e0a86246bcc1c5330770955c.mesh",
+        "sha256": "c23431f82e62e65640d538eaac347147269f7486e0a86246bcc1c5330770955c",
+        "bytes": 164984,
+        "triangles": 9164,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116.mesh",
+        "bytes": 36032,
+        "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "pulmonary-outflow",
+          "registration": "native"
+        }
+      }
+    },
+    "right_atrium": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+      "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+      "before": {
+        "route": "/ultrasound-player/geometry/c727f33b49f4c22e64eaf9d70d7dd469e2d51a0684ef8a3472b07d23177c8e69.mesh",
+        "sha256": "c727f33b49f4c22e64eaf9d70d7dd469e2d51a0684ef8a3472b07d23177c8e69",
+        "bytes": 125744,
+        "triangles": 6984,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7.mesh",
+        "bytes": 36032,
+        "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "right-atrium",
+          "registration": "native"
+        }
+      }
+    },
+    "right_ventricle": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle",
+      "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+      "before": {
+        "route": "/ultrasound-player/geometry/dc04829a7604bf5bd2755abc419c90d4540eca35333107f667c273fa5fc983f5.mesh",
+        "sha256": "dc04829a7604bf5bd2755abc419c90d4540eca35333107f667c273fa5fc983f5",
+        "bytes": 173984,
+        "triangles": 9664,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a.mesh",
+        "bytes": 36032,
+        "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "right-ventricle",
+          "registration": "native"
+        }
+      }
+    },
+    "superior_vena_cava": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava",
+      "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+      "before": {
+        "route": "/ultrasound-player/geometry/d00d7918363001738da3fa2cbb320115ed94a9070fbde064ff4b18ce5cde2fea.mesh",
+        "sha256": "d00d7918363001738da3fa2cbb320115ed94a9070fbde064ff4b18ce5cde2fea",
+        "bytes": 96440,
+        "triangles": 5356,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4.mesh",
+        "bytes": 36032,
+        "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "superior-vena-cava",
+          "registration": "native"
+        }
+      }
+    },
+    "trachea": {
+      "ref": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+      "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+      "before": {
+        "route": "/ultrasound-player/geometry/3446b7e03ead4a11f0fcba70c6a1b45bbbbae2f2d127144f429b5b8a686d9422.mesh",
+        "sha256": "3446b7e03ead4a11f0fcba70c6a1b45bbbbae2f2d127144f429b5b8a686d9422",
+        "bytes": 57272,
+        "triangles": 3180,
+        "binding": null
+      },
+      "after": {
+        "route": "/ultrasound-player/geometry/a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab.mesh",
+        "bytes": 36032,
+        "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+        "triangles": 2000,
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "cardiac-landmarks-r01",
+          "export": "trachea",
+          "registration": "native"
+        }
+      }
+    }
+  },
+  "browser": {
+    "browser-candidate": {
+      "pregnancy-mid-heart-8": {
+        "roiMm": [
+          -25.6337,
+          69.2872,
+          25.1261,
+          104.8191
+        ],
+        "browser-stock": {
+          "requested": 17,
+          "bytes": 4074976
+        },
+        "browser-candidate": {
+          "requested": 17,
+          "bytes": 2366488
+        }
+      },
+      "pregnancy-mid-heart-22": {
+        "roiMm": [
+          -25.6337,
+          62.1809,
+          25.1261,
+          97.7128
+        ],
+        "browser-stock": {
+          "requested": 17,
+          "bytes": 4074976
+        },
+        "browser-candidate": {
+          "requested": 17,
+          "bytes": 2366488
+        }
+      },
+      "pregnancy-mid-heart-35": {
+        "roiMm": [
+          -25.6337,
+          63.7036,
+          25.1261,
+          99.2356
+        ],
+        "browser-stock": {
+          "requested": 17,
+          "bytes": 4074976
+        },
+        "browser-candidate": {
+          "requested": 17,
+          "bytes": 2366488
+        }
+      },
+      "pregnancy-mid-heart-42": {
+        "roiMm": [
+          -25.6337,
+          60.1505,
+          25.1261,
+          95.6824
+        ],
+        "browser-stock": {
+          "requested": 17,
+          "bytes": 4074976
+        },
+        "browser-candidate": {
+          "requested": 17,
+          "bytes": 2366488
+        }
+      },
+      "pregnancy-mid-heart-48": {
+        "roiMm": [
+          -25.6337,
+          61.6733,
+          25.1261,
+          97.2052
+        ],
+        "browser-stock": {
+          "requested": 17,
+          "bytes": 4074976
+        },
+        "browser-candidate": {
+          "requested": 17,
+          "bytes": 2366488
+        }
+      }
+    },
+    "extra-candidate": {
+      "pregnancy-mid-heart-8": {
+        "roiMm": [
+          -25.6337,
+          69.2872,
+          25.1261,
+          104.8191
+        ],
+        "extra-stock": {
+          "requested": 17,
+          "bytes": 4074976
+        },
+        "extra-candidate": {
+          "requested": 17,
+          "bytes": 2366488
+        }
+      }
+    }
+  },
+  "frame8Omission": {
+    "axial": {
+      "browser-stock": {
+        "default": {
+          "left_atrium": 126,
+          "left_ventricle": 512,
+          "heart": 640
+        },
+        "optIn": {
+          "left_atrium": 121,
+          "left_ventricle": 526,
+          "heart": 649
+        }
+      },
+      "browser-candidate": {
+        "default": {
+          "left_atrium": 124,
+          "left_ventricle": 509,
+          "heart": 641
+        },
+        "optIn": {
+          "left_atrium": 122,
+          "left_ventricle": 526,
+          "heart": 650
+        }
+      }
+    },
+    "oblique": {
+      "browser-stock": {
+        "default": {
+          "left_atrium": 119,
+          "left_ventricle": 120,
+          "heart": 407
+        },
+        "optIn": {
+          "left_atrium": 118,
+          "left_ventricle": 133,
+          "heart": 409
+        }
+      },
+      "browser-candidate": {
+        "default": {
+          "left_atrium": 119,
+          "left_ventricle": 120,
+          "heart": 411
+        },
+        "optIn": {
+          "left_atrium": 118,
+          "left_ventricle": 137,
+          "heart": 412
+        }
+      }
+    },
+    "sagittal": {
+      "extra-stock": {
+        "default": {
+          "left_atrium": 300,
+          "left_ventricle": 205,
+          "heart": 1226
+        },
+        "optIn": {
+          "left_atrium": 298,
+          "left_ventricle": 253,
+          "heart": 1244
+        }
+      },
+      "extra-candidate": {
+        "default": {
+          "left_atrium": 303,
+          "left_ventricle": 205,
+          "heart": 1226
+        },
+        "optIn": {
+          "left_atrium": 295,
+          "left_ventricle": 250,
+          "heart": 1242
+        }
+      }
+    },
+    "coronal": {
+      "extra-stock": {
+        "default": {
+          "left_atrium": 0,
+          "left_ventricle": 0,
+          "heart": 1
+        },
+        "optIn": {
+          "left_atrium": 0,
+          "left_ventricle": 0,
+          "heart": 2
+        }
+      },
+      "extra-candidate": {
+        "default": {
+          "left_atrium": 0,
+          "left_ventricle": 0,
+          "heart": 1
+        },
+        "optIn": {
+          "left_atrium": 0,
+          "left_ventricle": 0,
+          "heart": 2
+        }
+      }
+    }
+  },
+  "nativeHard": [
+    {
+      "action": "merge-bundle",
+      "target": "ultrasound:sweep:gestational-tracks:pregnancy-mid-heart",
+      "severity": "hard",
+      "reason": "Consumer loads 17 exports (hard cap 12)",
+      "metrics": {
+        "loads": 17,
+        "hardCap": 12
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "base": "2385bdb24e60b27900568c62a9cda4442c829a6e",
+  "b6Seal": "fbf8b4f4f1669305b05a290ffd9bf3550db67ab00e0c955aeaa2a520e56a6b04",
+  "independentSources": {
+    "adult-signed-round-1.json": {
+      "sha256": "689fa22025be3a892c76d6a9ceb4954a5887c6915fe90e69854a53ba7b816d52",
+      "bytes": 14638
+    },
+    "liver-signed-round-2.json": {
+      "sha256": "570ef652b0aa96da98a70073ed70d885b4a8b81853a91fca03f1ddce5a8b4108",
+      "bytes": 3742
+    },
+    "merged-native-browser.json": {
+      "sha256": "44b564af1edee0e5e92d7773dfd338c74e416902cd2264732bf3b5bb3a8a03c6",
+      "bytes": 21742
+    }
+  },
+  "evidenceSha256": {
+    "kidney-12-medial.webp": "6bb5c4fe57a6ae867140d9a900a7fc29a247e43fd58b70942089aa4463debe53",
+    "kidney-12-source-overlay.webp": "d570f33f2e5a25ddbcdff91a95213f15dde6776b32e1fd77f3d255a4d8e9367a",
+    "pancreas-12-axial.webp": "2cc2d8695a0e4c300d2cba1c2b5e895ddc72674a62638f1c3c1cb58e29cc9b13",
+    "pancreas-48-coronal-orbit.webp": "51f6bd2ea2f19c656bb915f94ecbbc4895dbc584982247bf0a77055bcda5d35e",
+    "renal-liver-48-coronal.webp": "3b65a7c079ec5d0d91789832b87949824c8a05c58aed4da02e1ae3486226f655",
+    "renal-liver-12-reverse.webp": "42b9c6dcb6700faaddfeccf82d1eb126b1f0bb71046b78f5153513b2074fe280",
+    "renal-liver-saved-cuts.webp": "e6296faec7d5e762f2a7e3239c63dbad8ea4bffb37e809f0c0705808d8b0682d",
+    "renal-liver-neutral.webp": "ec6df151e76d6bdba5224601ec9993e614f96c1cee56fd28b8b0e3deb631fbae"
+  },
+  "decisions": [
+    {
+      "case": "kidney-right",
+      "part": "kidney_right",
+      "revision": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "meshSha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "task": "Locate both poles and the medial hilar recess in the F12 standalone 3D view and relate their orientation to the registered source-label overlay.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Merged B7 view preserves the kidney poles and recess with the fitted liver neighbor. Default oblique projection still partly obscures the upper pole. Held uses include Continuous-tissue renal caliper (103.3 mm chord includes about 63 mm outside labeled tissue), Clinical assessment."
+    },
+    {
+      "case": "pancreas",
+      "part": "pancreas",
+      "revision": "anatomy:s1233:pancreas@r02:pancreas",
+      "meshSha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+      "task": "Locate the head, uncinate region, body and tail of the exact s1233 r02 exterior by rotating at the saved standalone sweep stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Approved for the exact donor-limited exterior task. Raw 3/2/3/4 remain below-target. The raw saved-cut error is 10.184 mm with seven retained failures. Reopen only on a higher-resolution or alternate approved donor. Held uses include Exact contour tracing, Calipers, Internal anatomy, Section coverage, Clinical use."
+    },
+    {
+      "case": "kidney-right",
+      "part": "liver",
+      "revision": "anatomy:s1233:liver-window@right-renal-r01:liver",
+      "meshSha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+      "task": "Distinguish the inferior hepatic exterior from the right renal upper pole and preserve the smaller hepatic sector context at the saved long-axis stop. The F48 short-axis stop confirms the second protected saved sector.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Exact saved sectors are constraint inputs. Agreement there demonstrates their preservation. Adjacent F11/F13/F47 are diagnostic controls only. Source-to-export whole-liver maximum 7.65 mm outside the renal band, 59.74 mm from the closest F48 contour. Exclude generic liver coverage, wider tracing, continuous-tissue renal calipers and clinical interpretation. Retained native sampling relief at the protected bands. Prospective one-slot test on B5. Recheck old r01 digest route and portal Worked alias on integrated seal."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "carotid-right",
+      "part": "torso",
+      "meshSha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+      "baseline": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
+      "revision": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the right anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The regional fit preserves all 49 authored poses, 102 full and magnified rasters, and packed lens contact at both saved views.",
+        "form": "The chin silhouette, nearby neck crease and rotating probe seat remain distinct. Mild angular shading remains behind the chin.",
+        "readability": "The right common carotid, thyroid and traced right IJV are distinct in the axial field and sections.",
+        "economy": "The shared mesh falls from 454,926 to 121,322 triangles and from 8,209,412 to 2,204,540 bytes. Both hard export limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The assessment covers static exterior probe placement and saved field orientation. Facial form, tissue pressure and vessel measurements remain outside the assessment.",
+      "comparison": {
+        "label": "Opaque oblique \u00b7 retained and reduced at frames 12 and 48",
+        "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-right-oblique-100-pair.webp",
+        "views": [
+          {
+            "label": "Translucent axial \u00b7 saved rectangular field",
+            "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-right-axial-35-pair.webp"
+          },
+          {
+            "label": "Magnified field \u00b7 same saved transverse and longitudinal views",
+            "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-right-magnified-axial-35-pair.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact lens and same-view evidence",
+          "href": "asset-reviews/carotid-torso-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "carotid-left",
+      "part": "torso",
+      "meshSha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+      "baseline": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
+      "revision": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the left anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The regional fit preserves all 49 authored poses, 102 full and magnified rasters, and packed lens contact at both saved views.",
+        "form": "The jaw-to-neck transition and lateral approach remain distinct. Subtle jaw and arm shading changes remain visible.",
+        "readability": "The left common carotid remains distinct beside the thyroid. The magnified rectangle changes orientation with the two stops.",
+        "economy": "The shared mesh falls from 454,926 to 121,322 triangles and from 8,209,412 to 2,204,540 bytes. Both hard export limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The assessment covers static exterior probe placement and saved field orientation. Facial form, tissue pressure and vessel measurements remain outside the assessment.",
+      "comparison": {
+        "label": "Opaque oblique \u00b7 retained and reduced at frames 12 and 48",
+        "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-left-oblique-100-pair.webp",
+        "views": [
+          {
+            "label": "Translucent axial \u00b7 saved rectangular field",
+            "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-left-axial-35-pair.webp"
+          },
+          {
+            "label": "Magnified field \u00b7 same saved transverse and longitudinal views",
+            "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-left-magnified-axial-35-pair.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact lens and same-view evidence",
+          "href": "asset-reviews/carotid-torso-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "carotid-right-oblique-100-pair.webp": "bb333d335bcd26e2ebaead1ff4d3f4c210c6f1e33f3ce3d2d01e985cbcb88e4a",
+    "carotid-right-axial-35-pair.webp": "11100988c926f257ca89b299b5d2d62d0072281d59b435716c6919b54d7da37c",
+    "carotid-right-magnified-axial-35-pair.webp": "9294b93a3ac94dcbbe94e10fca8054a6d0b9b65da6d7495cbd104ea75938d265",
+    "carotid-left-oblique-100-pair.webp": "5a4afcb82d52c3fa0ef0a356f22dcfdeb381af63f958087eb4bf03fe48c27d40",
+    "carotid-left-axial-35-pair.webp": "804f196c363d03641e041226a927c7d12ce3df5166bc904ecc8d9f361b2585fe",
+    "carotid-left-magnified-axial-35-pair.webp": "266c1458d7f6423b075c34aa806845b0a6cd2f1f81610b8186a3b4547adc9735"
+  },
+  "measurementsSha256": "16a5285489cc71afbad2c65a2895dcf33c451e0849ffa5ad21ecd165459b0ad6"
+}

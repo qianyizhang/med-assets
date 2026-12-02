@@ -1,0 +1,1172 @@
+{
+  "version": 1,
+  "independentAssessmentSha256": "0ce49cac9e0fe2b828123821e6622cdc30fff518513bfc187eba9b05c3a8a7eb",
+  "independentGeometry": {
+    "sha256": "6d9552dc2c2210731ba16fa7acc6a2a120d25d52c26aa2b73cc105437c93ba6a",
+    "bytes": 36522
+  },
+  "source": "TotalSegmentator v2.0.1, s1233 native 1.5 mm RAS voxel-index grid",
+  "compressedLiverMask": {
+    "sha256": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
+    "bytes": 174360
+  },
+  "ownerRecordSha256": "d7e126aafee0763c0cd8def3153ec67fd1dd22470e5458d8c1661a25548caf07",
+  "exports": {
+    "r01": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+    "r02": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1"
+  },
+  "baselineAndReviewedTaskAffectedViewer": {
+    "clearPriorWitness": "ivc",
+    "refreshedTorsoWitness": "portal-vein",
+    "forwardTorsoBaselineManifestSha256": "89c933f99331bace87049a9677d9b2f01f1937af26201bd235faedad01261d54"
+  },
+  "uses": {
+    "ivc": {
+      "use": "ultrasound:sweep:ivc:liver",
+      "torso": "2a67fc803f740fc91dce1133446352db2a557d225b8af046bd288c369846abc9",
+      "acceptedGeometry": {
+        "r01": {
+          "primaryExact": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+          "pairEvidence": {
+            "inferior_vena_cava": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 0.681349722965364,
+                  "maxMm": 2.826998607748697,
+                  "maxLocationRasMm": [
+                    15.638671875,
+                    148.888671875,
+                    401.700000763
+                  ],
+                  "samples": 127275
+                },
+                "exportToReference": {
+                  "p95Mm": 0.5611553189545901,
+                  "maxMm": 1.3110626219999997,
+                  "maxLocationRasMm": [
+                    10.327609253,
+                    176.766497803,
+                    412.600000763
+                  ],
+                  "samples": 123896
+                }
+              },
+              "sourcePair": {
+                "closePct": 27.835135487232932,
+                "clearanceP10Mm": 0.17372396856837122,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 245632
+              },
+              "r01Pair": {
+                "closePct": 26.466828426263678,
+                "clearanceP10Mm": 0.1739132978783172,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 245632
+              },
+              "exportPair": {
+                "closePct": 26.466828426263678,
+                "clearanceP10Mm": 0.1739132978783172,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 245632
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 1.3683070609692543,
+                "clearanceP10AbsMm": 0.00018932930994597363,
+                "deepOverlapGrowthPercentagePoints": 0.0
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            },
+            "aorta": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 0.7943116147930096,
+                  "maxMm": 1.1346810421365092,
+                  "maxLocationRasMm": [
+                    7.138671875,
+                    148.888671875,
+                    404.200000763
+                  ],
+                  "samples": 1573
+                },
+                "exportToReference": {
+                  "p95Mm": 0.4925248956707341,
+                  "maxMm": 0.7088568527923224,
+                  "maxLocationRasMm": [
+                    6.354870605,
+                    150.67494812,
+                    397.900000763
+                  ],
+                  "samples": 897
+                }
+              },
+              "sourcePair": {
+                "closePct": 0.0,
+                "clearanceP10Mm": 20.98438231430634,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 263872
+              },
+              "r01Pair": {
+                "closePct": 0.0,
+                "clearanceP10Mm": 21.698165449530105,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 263872
+              },
+              "exportPair": {
+                "closePct": 0.0,
+                "clearanceP10Mm": 21.698165449530105,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 263872
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 0.0,
+                "clearanceP10AbsMm": 0.713783135223764,
+                "deepOverlapGrowthPercentagePoints": 0.0
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            }
+          },
+          "cuts": {
+            "11": {
+              "sourceLengthMm": 503.0887452702376,
+              "exportLengthMm": 426.50760156665837,
+              "sourceToExport": {
+                "p95Mm": 0.9984140120171063,
+                "maxMm": 2.757519601289559
+              },
+              "exportToSource": {
+                "p95Mm": 0.6875665645048027,
+                "maxMm": 1.3787685982791962
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "12": {
+              "sourceLengthMm": 504.770390236645,
+              "exportLengthMm": 438.4322455564049,
+              "sourceToExport": {
+                "p95Mm": 0.865653017923732,
+                "maxMm": 3.3551523240855468
+              },
+              "exportToSource": {
+                "p95Mm": 0.6727227783852235,
+                "maxMm": 1.2625918268391036
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "13": {
+              "sourceLengthMm": 459.18913510138225,
+              "exportLengthMm": 406.5205193482011,
+              "sourceToExport": {
+                "p95Mm": 0.782831888474537,
+                "maxMm": 1.8183879285335458
+              },
+              "exportToSource": {
+                "p95Mm": 0.6386597676922033,
+                "maxMm": 1.0855870134921861
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "47": {
+              "sourceLengthMm": 263.6495835746951,
+              "exportLengthMm": 241.37525913802887,
+              "sourceToExport": {
+                "p95Mm": 0.8847159900897762,
+                "maxMm": 1.241510323916422
+              },
+              "exportToSource": {
+                "p95Mm": 0.7678645891314563,
+                "maxMm": 1.2286911533868958
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "48": {
+              "sourceLengthMm": 225.39722772953678,
+              "exportLengthMm": 205.98270766398818,
+              "sourceToExport": {
+                "p95Mm": 1.1568305341514782,
+                "maxMm": 1.6937580084325867
+              },
+              "exportToSource": {
+                "p95Mm": 0.8608137847845718,
+                "maxMm": 1.611145978225334
+              },
+              "passed": true,
+              "regime": "substantial"
+            }
+          },
+          "savedSectorPassed": true,
+          "geometryPassed": true,
+          "economyTriangleThresholdPassed": false
+        },
+        "r02": {
+          "primaryExact": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+          "pairEvidence": {
+            "inferior_vena_cava": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 1.0367364484516854,
+                  "maxMm": 2.7847959345849764,
+                  "maxLocationRasMm": [
+                    15.688671875,
+                    148.738671875,
+                    401.800000763
+                  ],
+                  "samples": 127275
+                },
+                "exportToReference": {
+                  "p95Mm": 0.7791972440605264,
+                  "maxMm": 1.5678787229394402,
+                  "maxLocationRasMm": [
+                    9.44644165,
+                    168.614822388,
+                    412.38212204
+                  ],
+                  "samples": 108761
+                }
+              },
+              "sourcePair": {
+                "closePct": 27.835135487232932,
+                "clearanceP10Mm": 0.17372396856837122,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 245632
+              },
+              "r01Pair": {
+                "closePct": 26.466828426263678,
+                "clearanceP10Mm": 0.1739132978783172,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 245632
+              },
+              "exportPair": {
+                "closePct": 25.944095231891612,
+                "clearanceP10Mm": 0.21237441461593914,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 245632
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 1.89104025534132,
+                "clearanceP10AbsMm": 0.03865044604756793,
+                "deepOverlapGrowthPercentagePoints": 0.0
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            },
+            "aorta": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 0.8693134079581051,
+                  "maxMm": 1.1836191912885792,
+                  "maxLocationRasMm": [
+                    7.888671875,
+                    150.388671875,
+                    383.950000763
+                  ],
+                  "samples": 1573
+                },
+                "exportToReference": {
+                  "p95Mm": 0.43781575263712436,
+                  "maxMm": 0.722160062081606,
+                  "maxLocationRasMm": [
+                    6.428029378,
+                    150.620602926,
+                    397.931265513
+                  ],
+                  "samples": 1133
+                }
+              },
+              "sourcePair": {
+                "closePct": 0.0,
+                "clearanceP10Mm": 20.98438231430634,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 263872
+              },
+              "r01Pair": {
+                "closePct": 0.0,
+                "clearanceP10Mm": 21.698165449530105,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 263872
+              },
+              "exportPair": {
+                "closePct": 0.0,
+                "clearanceP10Mm": 21.827653433740867,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 263872
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 0.0,
+                "clearanceP10AbsMm": 0.8432711194345259,
+                "deepOverlapGrowthPercentagePoints": 0.0
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            }
+          },
+          "cuts": {
+            "11": {
+              "sourceLengthMm": 503.0887452702376,
+              "exportLengthMm": 406.5916251725059,
+              "sourceToExport": {
+                "p95Mm": 1.826708151183319,
+                "maxMm": 12.811185108016154
+              },
+              "exportToSource": {
+                "p95Mm": 1.0023477943311891,
+                "maxMm": 1.4324048988514584
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "12": {
+              "sourceLengthMm": 504.770390236645,
+              "exportLengthMm": 433.1262334952862,
+              "sourceToExport": {
+                "p95Mm": 1.235915873220108,
+                "maxMm": 2.70507949677136
+              },
+              "exportToSource": {
+                "p95Mm": 1.0118212579191972,
+                "maxMm": 1.7346244811670777
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "13": {
+              "sourceLengthMm": 459.18913510138225,
+              "exportLengthMm": 392.988913959661,
+              "sourceToExport": {
+                "p95Mm": 1.1129442122244524,
+                "maxMm": 2.1817399712169188
+              },
+              "exportToSource": {
+                "p95Mm": 0.8865868211020851,
+                "maxMm": 1.4511436042870118
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "47": {
+              "sourceLengthMm": 263.6495835746951,
+              "exportLengthMm": 235.462097292024,
+              "sourceToExport": {
+                "p95Mm": 1.5027644580985047,
+                "maxMm": 1.9943714359252076
+              },
+              "exportToSource": {
+                "p95Mm": 1.320859828179952,
+                "maxMm": 1.8714453192099028
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "48": {
+              "sourceLengthMm": 225.39722772953678,
+              "exportLengthMm": 202.42135364635004,
+              "sourceToExport": {
+                "p95Mm": 1.7477678592969401,
+                "maxMm": 2.159328827899933
+              },
+              "exportToSource": {
+                "p95Mm": 1.277640109814418,
+                "maxMm": 2.007273792109247
+              },
+              "passed": true,
+              "regime": "substantial"
+            }
+          },
+          "savedSectorPassed": true,
+          "geometryPassed": true,
+          "economyTriangleThresholdPassed": true
+        }
+      },
+      "live": {
+        "r01": {
+          "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+          "bytes": 2217704,
+          "frames": {
+            "12": {
+              "scan": "aa7ff265e0fc27f326e98923ec1701ca9dda5dac886dffd2e894da62b5d71550",
+              "section": "53e827c1c68796bf103e9b09433f73b7be3d2f965368ff50235a43c093c2a988"
+            },
+            "48": {
+              "scan": "c0ea9b9a939bb1962d5558dbe10cce5c733760d34556293fad4417dde4f76231",
+              "section": "2a3ecb5d8ac851cbb895b32ec4fe9e7101ca955a5c08fc978d9ae3710c10ec3f"
+            }
+          },
+          "cameras": [
+            "oblique",
+            "coronal"
+          ]
+        },
+        "r02": {
+          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "bytes": 216032,
+          "frames": {
+            "12": {
+              "scan": "aa7ff265e0fc27f326e98923ec1701ca9dda5dac886dffd2e894da62b5d71550",
+              "section": "53e827c1c68796bf103e9b09433f73b7be3d2f965368ff50235a43c093c2a988"
+            },
+            "48": {
+              "scan": "c0ea9b9a939bb1962d5558dbe10cce5c733760d34556293fad4417dde4f76231",
+              "section": "2a3ecb5d8ac851cbb895b32ec4fe9e7101ca955a5c08fc978d9ae3710c10ec3f"
+            }
+          },
+          "cameras": [
+            "oblique",
+            "coronal"
+          ]
+        }
+      },
+      "negative": {
+        "sha256": "b552b0c31ce7988f601b4584ae8175d7f124895a015f693f354db11344375af4",
+        "length": 216032,
+        "diagnostic": "Ultrasound sweep 3D view unavailable. Error: Unexpected mesh identity: liver\n    at loadMesh (http://127.0.0.1:50633/corrupt/scene.js:27:42)\n    at async Promise.all (index 0)\n    at async createSweepScene (http://127.0.0.1:50633/corrupt/scene.js:802:22)\n    at async startScene (http://127.0.0.1:50633/corrupt/study.js:304:19)",
+        "scanStillDecodes": true
+      },
+      "captureManifestSha256": "cc016661cdd32600d9c5ebf78b07e6cb6ac76eb38715bf5e3c63c078a4536a8b",
+      "witnesses": [
+        {
+          "file": "ivc-frame-12.webp",
+          "render": {
+            "sha256": "1c06f64c38e2608354d11a6b069f5a13d6c386e542a96cbe4a5ad7fd929e1572",
+            "bytes": 435046
+          },
+          "captures": {
+            "ivc-12-oblique-r01.png": {
+              "sha256": "c75ab85ef7c912ae40773c351a2892ea899f2f7ff43168235306d4dc30de6b58",
+              "bytes": 143900
+            },
+            "ivc-12-oblique-r02.png": {
+              "sha256": "24c2c8f8570d600365033d9f3213966940761f280ec40b2513266d16d4dab58f",
+              "bytes": 134170
+            },
+            "ivc-12-coronal-r01.png": {
+              "sha256": "1002abd79b77c98315292b7f482a301a18fc55e9a5b20eef061baec13c441db4",
+              "bytes": 145045
+            },
+            "ivc-12-coronal-r02.png": {
+              "sha256": "009bf0998129cede685a34425bf3ead5712517c808d332271e5effbc412ea8b2",
+              "bytes": 133669
+            },
+            "ivc-12-overlay-r02.png": {
+              "sha256": "04a99a9f71637d1fb983374d163e7dd7988e753285612853e6e6711456313190",
+              "bytes": 145358
+            }
+          },
+          "compositeStoredAtFullPanelResolution": true,
+          "changesFromPriorTorso": {}
+        },
+        {
+          "file": "ivc-frame-48.webp",
+          "render": {
+            "sha256": "631d0b2ed94c7f11a94c1844e3c12997b114147b425f4336f5517c4f56f3cfcd",
+            "bytes": 413148
+          },
+          "captures": {
+            "ivc-48-oblique-r01.png": {
+              "sha256": "2819f0b9fdfdc116718bd2b3ebc0bcf046d2543a05e5c8cdbc42b58309f3dca9",
+              "bytes": 136761
+            },
+            "ivc-48-oblique-r02.png": {
+              "sha256": "3896698e2eaa104dad5f7b39cc596710de2ffa389415db73347fb0f7b9911d25",
+              "bytes": 126658
+            },
+            "ivc-48-coronal-r01.png": {
+              "sha256": "56c9653c64f106235a50ec789d55c055247ef5e7a7f7a852eda08f98464a42f3",
+              "bytes": 142333
+            },
+            "ivc-48-coronal-r02.png": {
+              "sha256": "a7d109c4d171b0635cd2bfdadf533fd62c5429eef9c2190c74240980c0765a46",
+              "bytes": 131147
+            },
+            "ivc-48-overlay-r02.png": {
+              "sha256": "38a65621bac805726f9f74b74aa2dfbc8880b80031c8a2720b43f08d48b6fc1e",
+              "bytes": 141146
+            }
+          },
+          "compositeStoredAtFullPanelResolution": true,
+          "changesFromPriorTorso": {}
+        }
+      ]
+    },
+    "portal-vein": {
+      "use": "ultrasound:sweep:portal-vein:liver",
+      "torso": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+      "acceptedGeometry": {
+        "r01": {
+          "primaryExact": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+          "pairEvidence": {
+            "portal_vein_and_splenic_vein": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 0.7773345026469538,
+                  "maxMm": 2.171484413756898,
+                  "maxLocationRasMm": [
+                    40.888671875,
+                    222.388671875,
+                    365.950000763
+                  ],
+                  "samples": 90478
+                },
+                "exportToReference": {
+                  "p95Mm": 0.6083651242447425,
+                  "maxMm": 1.3797363279394403,
+                  "maxLocationRasMm": [
+                    41.629553223,
+                    232.413815308,
+                    370.570264435
+                  ],
+                  "samples": 87444
+                }
+              },
+              "sourcePair": {
+                "closePct": 31.987434032339753,
+                "clearanceP10Mm": 0.1831103228476703,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 136241
+              },
+              "r01Pair": {
+                "closePct": 31.11985378850713,
+                "clearanceP10Mm": 0.2349080507627298,
+                "deepInsidePct": 0.0014679868761973268,
+                "parityDisagreements": 0,
+                "points": 136241
+              },
+              "exportPair": {
+                "closePct": 31.11985378850713,
+                "clearanceP10Mm": 0.2349080507627298,
+                "deepInsidePct": 0.0014679868761973268,
+                "parityDisagreements": 0,
+                "points": 136241
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 0.8675802438326237,
+                "clearanceP10AbsMm": 0.051797727915059516,
+                "deepOverlapGrowthPercentagePoints": 0.0014679868761973268
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            },
+            "gallbladder": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 0.6241675092832634,
+                  "maxMm": 1.3101570863445995,
+                  "maxLocationRasMm": [
+                    105.388671875,
+                    229.138671875,
+                    326.200000763
+                  ],
+                  "samples": 93023
+                },
+                "exportToReference": {
+                  "p95Mm": 0.5511449154381284,
+                  "maxMm": 1.0821409034520366,
+                  "maxLocationRasMm": [
+                    65.80582428,
+                    185.263671875,
+                    352.105379105
+                  ],
+                  "samples": 94150
+                }
+              },
+              "sourcePair": {
+                "closePct": 47.04346246423543,
+                "clearanceP10Mm": 0.18735161223992103,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 88076
+              },
+              "r01Pair": {
+                "closePct": 45.65943049184795,
+                "clearanceP10Mm": 0.14606651787055563,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 88076
+              },
+              "exportPair": {
+                "closePct": 45.65943049184795,
+                "clearanceP10Mm": 0.14606651787055563,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 88076
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 1.3840319723874828,
+                "clearanceP10AbsMm": 0.041285094369365394,
+                "deepOverlapGrowthPercentagePoints": 0.0
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            }
+          },
+          "cuts": {
+            "11": {
+              "sourceLengthMm": 410.4016380461259,
+              "exportLengthMm": 377.0330512790756,
+              "sourceToExport": {
+                "p95Mm": 0.8776343385332922,
+                "maxMm": 3.119933691969508
+              },
+              "exportToSource": {
+                "p95Mm": 0.6964856607195893,
+                "maxMm": 1.5299459635346293
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "12": {
+              "sourceLengthMm": 436.913200241942,
+              "exportLengthMm": 388.1241246213827,
+              "sourceToExport": {
+                "p95Mm": 0.923177035764004,
+                "maxMm": 2.309413472801975
+              },
+              "exportToSource": {
+                "p95Mm": 0.6226982022246803,
+                "maxMm": 1.4016616718380366
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "13": {
+              "sourceLengthMm": 446.1801646078897,
+              "exportLengthMm": 385.2970227201863,
+              "sourceToExport": {
+                "p95Mm": 1.3365020013052733,
+                "maxMm": 5.020585145702701
+              },
+              "exportToSource": {
+                "p95Mm": 0.7703576239751904,
+                "maxMm": 1.3156428162361045
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "47": {
+              "sourceLengthMm": 381.41128064051,
+              "exportLengthMm": 335.4589100271374,
+              "sourceToExport": {
+                "p95Mm": 0.7361982035890642,
+                "maxMm": 5.88503173223635
+              },
+              "exportToSource": {
+                "p95Mm": 0.6402769950659527,
+                "maxMm": 1.1878263601719161
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "48": {
+              "sourceLengthMm": 371.9109393027349,
+              "exportLengthMm": 329.889496588732,
+              "sourceToExport": {
+                "p95Mm": 0.6664319345974927,
+                "maxMm": 4.722742792335517
+              },
+              "exportToSource": {
+                "p95Mm": 0.6031485430221255,
+                "maxMm": 1.1398755388835524
+              },
+              "passed": true,
+              "regime": "substantial"
+            }
+          },
+          "savedSectorPassed": true,
+          "geometryPassed": true,
+          "economyTriangleThresholdPassed": false
+        },
+        "r02": {
+          "primaryExact": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+          "pairEvidence": {
+            "portal_vein_and_splenic_vein": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 1.1235588903290177,
+                  "maxMm": 2.8387471573461545,
+                  "maxLocationRasMm": [
+                    71.638671875,
+                    183.388671875,
+                    365.200000763
+                  ],
+                  "samples": 90478
+                },
+                "exportToReference": {
+                  "p95Mm": 0.8299892721902407,
+                  "maxMm": 1.5020599369394745,
+                  "maxLocationRasMm": [
+                    68.907943726,
+                    183.140235901,
+                    364.447940826
+                  ],
+                  "samples": 74627
+                }
+              },
+              "sourcePair": {
+                "closePct": 31.987434032339753,
+                "clearanceP10Mm": 0.1831103228476703,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 136241
+              },
+              "r01Pair": {
+                "closePct": 31.11985378850713,
+                "clearanceP10Mm": 0.2349080507627298,
+                "deepInsidePct": 0.0014679868761973268,
+                "parityDisagreements": 0,
+                "points": 136241
+              },
+              "exportPair": {
+                "closePct": 30.990670943401767,
+                "clearanceP10Mm": 0.3801563956223301,
+                "deepInsidePct": 0.19744423484854046,
+                "parityDisagreements": 0,
+                "points": 136241
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 0.9967630889379855,
+                "clearanceP10AbsMm": 0.19704607277465983,
+                "deepOverlapGrowthPercentagePoints": 0.19744423484854046
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            },
+            "gallbladder": {
+              "localDistances": {
+                "referenceToExport": {
+                  "p95Mm": 0.8904691760166282,
+                  "maxMm": 1.842376248127455,
+                  "maxLocationRasMm": [
+                    67.138671875,
+                    184.888671875,
+                    351.700000763
+                  ],
+                  "samples": 93023
+                },
+                "exportToReference": {
+                  "p95Mm": 0.7339989057111763,
+                  "maxMm": 1.439727782999995,
+                  "maxLocationRasMm": [
+                    73.198944092,
+                    202.138465881,
+                    349.452416738
+                  ],
+                  "samples": 79484
+                }
+              },
+              "sourcePair": {
+                "closePct": 47.04346246423543,
+                "clearanceP10Mm": 0.18735161223992103,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 88076
+              },
+              "r01Pair": {
+                "closePct": 45.65943049184795,
+                "clearanceP10Mm": 0.14606651787055563,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 88076
+              },
+              "exportPair": {
+                "closePct": 45.24388028520823,
+                "clearanceP10Mm": 0.1594402986812526,
+                "deepInsidePct": 0.0,
+                "parityDisagreements": 0,
+                "points": 88076
+              },
+              "delta": {
+                "closeAbsPercentagePoints": 1.7995821790272046,
+                "clearanceP10AbsMm": 0.027911313558668438,
+                "deepOverlapGrowthPercentagePoints": 0.0
+              },
+              "gates": {
+                "protectedLiverBand": true,
+                "relativeBoundaryCloseFraction": true,
+                "relativeClearance": true,
+                "noNewDeepContact": true,
+                "consistentDeepMembership": true
+              },
+              "passed": true
+            }
+          },
+          "cuts": {
+            "11": {
+              "sourceLengthMm": 410.4016380461259,
+              "exportLengthMm": 374.83473650347133,
+              "sourceToExport": {
+                "p95Mm": 1.1003138146111069,
+                "maxMm": 2.419756540239173
+              },
+              "exportToSource": {
+                "p95Mm": 0.9101240535003087,
+                "maxMm": 1.8243542516889721
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "12": {
+              "sourceLengthMm": 436.913200241942,
+              "exportLengthMm": 382.0770990812604,
+              "sourceToExport": {
+                "p95Mm": 1.2413031525184919,
+                "maxMm": 3.260605568866422
+              },
+              "exportToSource": {
+                "p95Mm": 0.7849460138686448,
+                "maxMm": 1.7756932124646418
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "13": {
+              "sourceLengthMm": 446.1801646078897,
+              "exportLengthMm": 383.80268456732426,
+              "sourceToExport": {
+                "p95Mm": 1.4724426329485647,
+                "maxMm": 4.4355939989571045
+              },
+              "exportToSource": {
+                "p95Mm": 0.9271243064520897,
+                "maxMm": 1.3575703173849056
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "47": {
+              "sourceLengthMm": 381.41128064051,
+              "exportLengthMm": 330.02520831906156,
+              "sourceToExport": {
+                "p95Mm": 0.9807545153584001,
+                "maxMm": 5.87751425897585
+              },
+              "exportToSource": {
+                "p95Mm": 0.7960553430502844,
+                "maxMm": 1.1266999303092105
+              },
+              "passed": true,
+              "regime": "substantial"
+            },
+            "48": {
+              "sourceLengthMm": 371.9109393027349,
+              "exportLengthMm": 325.9668736428807,
+              "sourceToExport": {
+                "p95Mm": 0.9274633300163541,
+                "maxMm": 4.219267794105641
+              },
+              "exportToSource": {
+                "p95Mm": 0.7713872001958397,
+                "maxMm": 1.1599016214270996
+              },
+              "passed": true,
+              "regime": "substantial"
+            }
+          },
+          "savedSectorPassed": true,
+          "geometryPassed": true,
+          "economyTriangleThresholdPassed": true
+        }
+      },
+      "live": {
+        "r01": {
+          "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+          "bytes": 2217704,
+          "torsoSha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+          "frames": {
+            "12": {
+              "scan": "c1f3e37fb465b3d9ae6f0fe111fb075b5f0db9c61a834f45d1b30f49167cd704",
+              "section": "34d59e095f43cc44c092173f79e2162fa079dea9b6d327acd199f7ac5e5e60d9"
+            },
+            "48": {
+              "scan": "51a2a3962a2e47e83d36e40e936007d4debabdd21fcd879ce7435957934fbb1c",
+              "section": "8b681e9e85e05611be4c3c9ce3d5d7701b2f748d221f02f5689eb633cf548859"
+            }
+          },
+          "cameras": [
+            "coronal",
+            "axial"
+          ]
+        },
+        "r02": {
+          "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+          "bytes": 216032,
+          "torsoSha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+          "frames": {
+            "12": {
+              "scan": "c1f3e37fb465b3d9ae6f0fe111fb075b5f0db9c61a834f45d1b30f49167cd704",
+              "section": "34d59e095f43cc44c092173f79e2162fa079dea9b6d327acd199f7ac5e5e60d9"
+            },
+            "48": {
+              "scan": "51a2a3962a2e47e83d36e40e936007d4debabdd21fcd879ce7435957934fbb1c",
+              "section": "8b681e9e85e05611be4c3c9ce3d5d7701b2f748d221f02f5689eb633cf548859"
+            }
+          },
+          "cameras": [
+            "coronal",
+            "axial"
+          ]
+        }
+      },
+      "negative": {
+        "sha256": "b552b0c31ce7988f601b4584ae8175d7f124895a015f693f354db11344375af4",
+        "length": 216032,
+        "diagnostic": "Ultrasound sweep 3D view unavailable. Error: Unexpected mesh identity: liver\n    at loadMesh (http://127.0.0.1:51382/corrupt/scene.js:27:42)\n    at async Promise.all (index 3)\n    at async createSweepScene (http://127.0.0.1:51382/corrupt/scene.js:802:22)\n    at async startScene (http://127.0.0.1:51382/corrupt/study.js:304:19)",
+        "scanStillDecodes": true
+      },
+      "captureManifestSha256": "89c933f99331bace87049a9677d9b2f01f1937af26201bd235faedad01261d54",
+      "witnesses": [
+        {
+          "file": "portal-vein-frame-12.webp",
+          "render": {
+            "sha256": "ae35079745ca5334606464cb0dce2835b30571f9838a5ed3c78fa29d9ccef8c7",
+            "bytes": 456094
+          },
+          "captures": {
+            "portal-vein-12-coronal-r01.png": {
+              "sha256": "1645648edc6ac404cf158e6800a0cb3eb911eda7fdfcd1353ca3464929d33578",
+              "bytes": 151873
+            },
+            "portal-vein-12-coronal-r02.png": {
+              "sha256": "5d2503d9fe5b4d4c383c4638d130853117f23ae85873faaa440f3bf01dc46295",
+              "bytes": 139171
+            },
+            "portal-vein-12-axial-r01.png": {
+              "sha256": "ae1bf50a5ceff051c85fa32a3d3b901fdb3686c6fff8822bebf8032b93bd19eb",
+              "bytes": 147776
+            },
+            "portal-vein-12-axial-r02.png": {
+              "sha256": "ea5c002cced2d0a9dc1794fca3d50c08067d0c31a2a6f1d99e9881490d7ac4ef",
+              "bytes": 135231
+            },
+            "portal-vein-12-overlay-r02.png": {
+              "sha256": "7a9b12ebdfd044987184ae9a3770b836c05ce1a53226c57206a58ea5020aae01",
+              "bytes": 155012
+            }
+          },
+          "compositeStoredAtFullPanelResolution": true,
+          "changesFromPriorTorso": {
+            "portal-vein-12-coronal-r01.png": {
+              "prior": {
+                "sha256": "d000790a00c7f8069417843dfa2b4fd85effebd41905ff4cd0c046b0c9f698be",
+                "bytes": 147868
+              },
+              "changedPixelBounds": [
+                44,
+                0,
+                961,
+                455
+              ]
+            },
+            "portal-vein-12-coronal-r02.png": {
+              "prior": {
+                "sha256": "4eb4633c382ab22936c0e58a94d89f56307fce3ed26cca300085edfc60fcab58",
+                "bytes": 135309
+              },
+              "changedPixelBounds": [
+                44,
+                0,
+                961,
+                455
+              ]
+            },
+            "portal-vein-12-axial-r01.png": {
+              "prior": {
+                "sha256": "2f074e1d28b876f1ce7302b77429e74627f19f0f2021f8235e5ee5b9fe355563",
+                "bytes": 146814
+              },
+              "changedPixelBounds": [
+                102,
+                175,
+                886,
+                455
+              ]
+            },
+            "portal-vein-12-axial-r02.png": {
+              "prior": {
+                "sha256": "ee8a0b4f84713769219edf471dcca6641eeda3123b81bb818da77d0c7d35e490",
+                "bytes": 133862
+              },
+              "changedPixelBounds": [
+                102,
+                175,
+                886,
+                455
+              ]
+            }
+          }
+        },
+        {
+          "file": "portal-vein-frame-48.webp",
+          "render": {
+            "sha256": "fec5b379b2c83b29197fb3c2d4792d4f56e48df7be02787e392c5c5cdb953574",
+            "bytes": 445644
+          },
+          "captures": {
+            "portal-vein-48-coronal-r01.png": {
+              "sha256": "22f2684e99e56871e0d6076ac5744045fcde7d11f0d4ed3dd30f2ebbc109b45e",
+              "bytes": 150270
+            },
+            "portal-vein-48-coronal-r02.png": {
+              "sha256": "572ae4132d16ce51e35bec29cc5440b456d98f77c1fe3de646c4aa417904ee88",
+              "bytes": 137037
+            },
+            "portal-vein-48-axial-r01.png": {
+              "sha256": "702b4c8fed9f1a9fc01cc0307d79e3a343a60d768c184212c46380c75a563cf5",
+              "bytes": 142109
+            },
+            "portal-vein-48-axial-r02.png": {
+              "sha256": "c4a8e8ec4b999bb65b24c2f1af5cddad67cd506f29692a2ea8f2805083d47fe0",
+              "bytes": 129398
+            },
+            "portal-vein-48-overlay-r02.png": {
+              "sha256": "06843ca27aa140e7a5863ad36bf06ecad2f62a81634cdb4549a4494d102a65b6",
+              "bytes": 147428
+            }
+          },
+          "compositeStoredAtFullPanelResolution": true,
+          "changesFromPriorTorso": {
+            "portal-vein-48-coronal-r01.png": {
+              "prior": {
+                "sha256": "13cb2bc8c7aaae4550f9d8d22b88b4b4eb4ff2e545395ba0e47881c0e27b0c4f",
+                "bytes": 146413
+              },
+              "changedPixelBounds": [
+                44,
+                0,
+                961,
+                455
+              ]
+            },
+            "portal-vein-48-coronal-r02.png": {
+              "prior": {
+                "sha256": "55da55c6ffca68aca1d97104ad773d3a7c27476140e054e02c05df091b377e4c",
+                "bytes": 133098
+              },
+              "changedPixelBounds": [
+                44,
+                0,
+                961,
+                455
+              ]
+            },
+            "portal-vein-48-axial-r01.png": {
+              "prior": {
+                "sha256": "8ad9e4b2a7b2be1c8b30057b3951edc7401cae591309f3d351d1ca2aaeec372d",
+                "bytes": 141318
+              },
+              "changedPixelBounds": [
+                102,
+                175,
+                886,
+                455
+              ]
+            },
+            "portal-vein-48-axial-r02.png": {
+              "prior": {
+                "sha256": "30e1a600405b1cf84109384532eeec880c8aa3b21d092ad048fd2cc31713e224",
+                "bytes": 127986
+              },
+              "changedPixelBounds": [
+                102,
+                175,
+                886,
+                455
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "portalPointToTriangleAudit": {
+    "source": {
+      "deep": 0,
+      "samples": 136241,
+      "pct": 0.0,
+      "threeAxisDisagreements": 0
+    },
+    "r01": {
+      "deep": 2,
+      "samples": 136241,
+      "pct": 0.0014679868761973268,
+      "threeAxisDisagreements": 0
+    },
+    "r02": {
+      "deep": 267,
+      "samples": 136241,
+      "pct": 0.19597624797234312,
+      "threeAxisDisagreements": 0
+    },
+    "worstGrowthPercentagePoints": 0.19597624797234312
+  },
+  "retainedKidney": {
+    "ref": "anatomy:s1233:liver-window@r01:liver",
+    "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+    "assessment": "unresolved",
+    "savedSectorPassedR01": false,
+    "savedSectorPassedR02": false
+  },
+  "retainedWorkedAlias": {
+    "path": "worked/sweeps/portal-vein/scenes/liver.mesh",
+    "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+    "bytes": 2217704
+  }
+}

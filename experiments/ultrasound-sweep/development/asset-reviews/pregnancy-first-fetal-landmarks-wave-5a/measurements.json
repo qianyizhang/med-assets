@@ -1,0 +1,947 @@
+{
+  "version": 1,
+  "productionBase": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+  "predecessorManifest": {
+    "sha256": "9a77efdd33fd7219c0dca06f0fcc658b68e9824a958f469448c3c28aa6f47c3a",
+    "bytes": 4350444
+  },
+  "signedDecisionSources": {
+    "authorized-comparisons/independent-r1/decisions.json": {
+      "path": "signed-round-one.json",
+      "sha256": "275979dc53b54429b842fbbb6ce2174023bfc96cdc0951492d668fd68be5507d",
+      "bytes": 29324
+    },
+    "round-2/independent/decision.json": {
+      "path": "signed-falx-round-two.json",
+      "sha256": "6e7d5406bf6beff8586ca94e1d5a1d0fda6d56fe3c35e4e8f40c30523bbbf12b",
+      "bytes": 9339
+    },
+    "q8-choroid-repair/independent-r1/decisions.json": {
+      "path": "signed-choroid-q8.json",
+      "sha256": "608707cfcc3218c10807002db487cf56ef3e20aa4f3b17efd69cd31be55a3032",
+      "bytes": 8422
+    }
+  },
+  "approvedRoutes": {
+    "pregnancy-fetus/calvarium": {
+      "before": {
+        "path": "geometry/5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83.mesh",
+        "mesh": {
+          "sha256": "5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83",
+          "bytes": 1386752
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4.mesh",
+        "mesh": {
+          "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "calvarium-r01",
+          "export": "calvarium",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/calvarium.mesh"
+      ],
+      "export": {
+        "id": "calvarium",
+        "path": "models/pregnancy_first_ultrasound/exports/calvarium-r01/calvarium.mesh",
+        "format": "mesh",
+        "partIds": [
+          "calvarium"
+        ],
+        "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "calvarium",
+        "ref": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+        "identity": {
+          "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 48,
+        "task": "Locate the vault rim surrounding both plexuses",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-fetus/choroid_plexus": {
+      "before": {
+        "path": "geometry/22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee.mesh",
+        "mesh": {
+          "sha256": "22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee",
+          "bytes": 225776
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f.mesh",
+        "mesh": {
+          "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "choroid-plexus-r01",
+          "export": "choroid-plexus",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/choroid_plexus.mesh"
+      ],
+      "export": {
+        "id": "choroid-plexus",
+        "path": "models/pregnancy_first_ultrasound/exports/choroid-plexus-r01/choroid-plexus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "choroid-plexus"
+        ],
+        "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+        "bytes": 36056,
+        "triangles": 2000
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "choroid_plexus",
+        "ref": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+        "identity": {
+          "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 48,
+        "task": "Identify the bilateral modeled choroid plexuses inside the vault on opposite sides of the midline.",
+        "decisionDocument": "q8-choroid-repair/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-fetus/falx": {
+      "before": {
+        "path": "geometry/c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c.mesh",
+        "mesh": {
+          "sha256": "c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c",
+          "bytes": 294584
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261.mesh",
+        "mesh": {
+          "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "falx",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/falx.mesh"
+      ],
+      "export": {
+        "id": "falx",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/falx.mesh",
+        "format": "mesh",
+        "partIds": [
+          "falx"
+        ],
+        "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "falx",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+        "identity": {
+          "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 48,
+        "task": "Locate the thin modeled plate between the paired plexuses",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-fetus/fetal_bladder": {
+      "before": {
+        "path": "geometry/06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919.mesh",
+        "mesh": {
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919.mesh",
+        "mesh": {
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096,
+          "triangles": 1448
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-landmarks-r01",
+          "export": "fetal-bladder",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/fetal_bladder.mesh"
+      ],
+      "export": {
+        "id": "fetal-bladder",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-landmarks-r01/fetal-bladder.mesh",
+        "format": "mesh",
+        "partIds": [
+          "fetal-bladder"
+        ],
+        "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+        "bytes": 26096,
+        "triangles": 1448
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "fetal_bladder",
+        "ref": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+        "identity": {
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096,
+          "triangles": 1448
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "frame": 12,
+        "task": "Locate the small fetal bladder in the lower abdomen below the cord",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-fetus/nasal_bone": {
+      "before": {
+        "path": "geometry/e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a.mesh",
+        "mesh": {
+          "sha256": "e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a",
+          "bytes": 38192
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e.mesh",
+        "mesh": {
+          "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "nasal-bone",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/nasal_bone.mesh"
+      ],
+      "export": {
+        "id": "nasal-bone",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nasal-bone.mesh",
+        "format": "mesh",
+        "partIds": [
+          "nasal-bone"
+        ],
+        "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "nasal_bone",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+        "identity": {
+          "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "frame": 0,
+        "task": "Locate the short curved anterior nasal echo near the facial profile",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-fetus/nuchal_space": {
+      "before": {
+        "path": "geometry/01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b.mesh",
+        "mesh": {
+          "sha256": "01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b",
+          "bytes": 486536
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9.mesh",
+        "mesh": {
+          "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+          "bytes": 35996,
+          "triangles": 1998
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "nuchal-space",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/nuchal_space.mesh"
+      ],
+      "export": {
+        "id": "nuchal-space",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nuchal-space.mesh",
+        "format": "mesh",
+        "partIds": [
+          "nuchal-space"
+        ],
+        "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+        "bytes": 35996,
+        "triangles": 1998
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "nuchal_space",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+        "identity": {
+          "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+          "bytes": 35996,
+          "triangles": 1998
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 0,
+        "task": "Locate the thin curved posterior neck patch below the calvarium",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-fetus/spinal_echoes": {
+      "before": {
+        "path": "geometry/38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6.mesh",
+        "mesh": {
+          "sha256": "38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6",
+          "bytes": 396056
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d.mesh",
+        "mesh": {
+          "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+          "bytes": 36236,
+          "triangles": 1998
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "spinal-echoes",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/spinal_echoes.mesh"
+      ],
+      "export": {
+        "id": "spinal-echoes",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/spinal-echoes.mesh",
+        "format": "mesh",
+        "partIds": [
+          "spinal-echoes"
+        ],
+        "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+        "bytes": 36236,
+        "triangles": 1998
+      },
+      "signed": {
+        "unit": "pregnancy-fetus",
+        "part": "spinal_echoes",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+        "identity": {
+          "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+          "bytes": 36236,
+          "triangles": 1998
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "task": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-placenta/calvarium": {
+      "before": {
+        "path": "geometry/5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83.mesh",
+        "mesh": {
+          "sha256": "5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83",
+          "bytes": 1386752
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4.mesh",
+        "mesh": {
+          "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "calvarium-r01",
+          "export": "calvarium",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/calvarium.mesh"
+      ],
+      "export": {
+        "id": "calvarium",
+        "path": "models/pregnancy_first_ultrasound/exports/calvarium-r01/calvarium.mesh",
+        "format": "mesh",
+        "partIds": [
+          "calvarium"
+        ],
+        "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+        "bytes": 144032,
+        "triangles": 8000
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "calvarium",
+        "ref": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+        "identity": {
+          "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "task": "Orient the vault anterior and superior to the posterior disc",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-placenta/choroid_plexus": {
+      "before": {
+        "path": "geometry/22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee.mesh",
+        "mesh": {
+          "sha256": "22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee",
+          "bytes": 225776
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f.mesh",
+        "mesh": {
+          "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "choroid-plexus-r01",
+          "export": "choroid-plexus",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/choroid_plexus.mesh"
+      ],
+      "export": {
+        "id": "choroid-plexus",
+        "path": "models/pregnancy_first_ultrasound/exports/choroid-plexus-r01/choroid-plexus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "choroid-plexus"
+        ],
+        "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+        "bytes": 36056,
+        "triangles": 2000
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "choroid_plexus",
+        "ref": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+        "identity": {
+          "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "task": "Identify the paired modeled plexuses in the fetal head relative to the posterior placental disc in the native 3D sweep.",
+        "decisionDocument": "q8-choroid-repair/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-placenta/falx": {
+      "before": {
+        "path": "geometry/c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c.mesh",
+        "mesh": {
+          "sha256": "c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c",
+          "bytes": 294584
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261.mesh",
+        "mesh": {
+          "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "falx",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/falx.mesh"
+      ],
+      "export": {
+        "id": "falx",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/falx.mesh",
+        "format": "mesh",
+        "partIds": [
+          "falx"
+        ],
+        "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "falx",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+        "identity": {
+          "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 48,
+        "task": "Locate the thin modeled midline falx between the two choroid plexuses on the native standalone placenta sweep.",
+        "decisionDocument": "round-2/independent/decision.json"
+      }
+    },
+    "pregnancy-placenta/fetal_bladder": {
+      "before": {
+        "path": "geometry/06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919.mesh",
+        "mesh": {
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919.mesh",
+        "mesh": {
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096,
+          "triangles": 1448
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-landmarks-r01",
+          "export": "fetal-bladder",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/fetal_bladder.mesh"
+      ],
+      "export": {
+        "id": "fetal-bladder",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-landmarks-r01/fetal-bladder.mesh",
+        "format": "mesh",
+        "partIds": [
+          "fetal-bladder"
+        ],
+        "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+        "bytes": 26096,
+        "triangles": 1448
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "fetal_bladder",
+        "ref": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+        "identity": {
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096,
+          "triangles": 1448
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "frame": 12,
+        "task": "Locate the fetal bladder separate from maternal bladder and anterior to the disc",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-placenta/nasal_bone": {
+      "before": {
+        "path": "geometry/e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a.mesh",
+        "mesh": {
+          "sha256": "e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a",
+          "bytes": 38192
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e.mesh",
+        "mesh": {
+          "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "nasal-bone",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/nasal_bone.mesh"
+      ],
+      "export": {
+        "id": "nasal-bone",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nasal-bone.mesh",
+        "format": "mesh",
+        "partIds": [
+          "nasal-bone"
+        ],
+        "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+        "bytes": 36032,
+        "triangles": 2000
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "nasal_bone",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+        "identity": {
+          "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "frame": 12,
+        "task": "Locate the short curved anterior nasal echo near the facial profile in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-placenta/nuchal_space": {
+      "before": {
+        "path": "geometry/01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b.mesh",
+        "mesh": {
+          "sha256": "01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b",
+          "bytes": 486536
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9.mesh",
+        "mesh": {
+          "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+          "bytes": 35996,
+          "triangles": 1998
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "nuchal-space",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/nuchal_space.mesh"
+      ],
+      "export": {
+        "id": "nuchal-space",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nuchal-space.mesh",
+        "format": "mesh",
+        "partIds": [
+          "nuchal-space"
+        ],
+        "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+        "bytes": 35996,
+        "triangles": 1998
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "nuchal_space",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+        "identity": {
+          "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+          "bytes": 35996,
+          "triangles": 1998
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "task": "Locate the thin curved posterior neck patch below the calvarium in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    },
+    "pregnancy-placenta/spinal_echoes": {
+      "before": {
+        "path": "geometry/38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6.mesh",
+        "mesh": {
+          "sha256": "38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6",
+          "bytes": 396056
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d.mesh",
+        "mesh": {
+          "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+          "bytes": 36236,
+          "triangles": 1998
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-first",
+          "revision": "fetal-detail-surfaces-r01",
+          "export": "spinal-echoes",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-placenta/scenes/spinal_echoes.mesh"
+      ],
+      "export": {
+        "id": "spinal-echoes",
+        "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/spinal-echoes.mesh",
+        "format": "mesh",
+        "partIds": [
+          "spinal-echoes"
+        ],
+        "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+        "bytes": 36236,
+        "triangles": 1998
+      },
+      "signed": {
+        "unit": "pregnancy-placenta",
+        "part": "spinal_echoes",
+        "ref": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+        "identity": {
+          "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+          "bytes": 36236,
+          "triangles": 1998
+        },
+        "scores": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "task": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+        "decisionDocument": "authorized-comparisons/independent-r1/decisions.json"
+      }
+    }
+  },
+  "reviewedEvidence": {
+    "round-one-pregnancy-fetus-48-axial-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "axial",
+      "sha256": "9d1d7e47b639394485a0d26f104a95bd2a7c21c4bde75218cc1cf1ce804b2b7b",
+      "bytes": 65718
+    },
+    "round-one-pregnancy-fetus-48-oblique-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "oblique",
+      "sha256": "f54ef727307f48c3cb60e9ef6e0f4341ff09b6eec1cb3171828b4a6ecbb1d491",
+      "bytes": 94919
+    },
+    "round-one-pregnancy-fetus-48-magnified-overlay.png": {
+      "decision": "signed-round-one.json",
+      "camera": "modeled-section",
+      "sha256": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c",
+      "bytes": 203698
+    },
+    "choroid-q8-pregnancy-fetus-48-axial-candidate-opt-in.png": {
+      "decision": "signed-choroid-q8.json",
+      "camera": "axial",
+      "sha256": "70136d2f829f699b099120cc60fb008740a8adc10616f686a599342b35e94e73",
+      "bytes": 65673
+    },
+    "choroid-q8-pregnancy-fetus-48-oblique-candidate-opt-in.png": {
+      "decision": "signed-choroid-q8.json",
+      "camera": "oblique",
+      "sha256": "dce64b0bd90999da9e355042aabade29815beb8f827448366f2421d850d073d5",
+      "bytes": 94712
+    },
+    "choroid-q8-pregnancy-fetus-48-candidate-magnified-overlay.png": {
+      "decision": "signed-choroid-q8.json",
+      "camera": "modeled-section",
+      "sha256": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c",
+      "bytes": 203698
+    },
+    "round-one-pregnancy-fetus-12-sagittal-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "sagittal",
+      "sha256": "191213b90dc49c6413f16163ca980fe6620525e15512b00a349100799435e7d0",
+      "bytes": 88867
+    },
+    "round-one-pregnancy-fetus-12-oblique-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "oblique",
+      "sha256": "75a78af04b67ce09dc7076aa72fe27b8688bb7091778d6a8938ae461092a5a8d",
+      "bytes": 93290
+    },
+    "round-one-pregnancy-fetus-12-magnified-overlay.png": {
+      "decision": "signed-round-one.json",
+      "camera": "modeled-section",
+      "sha256": "a84a5ae09bb68674717d240faa13c734ec1c6e9a43ac7cff5f35b22da8aa5d1c",
+      "bytes": 184618
+    },
+    "round-one-pregnancy-fetus-0-sagittal-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "sagittal",
+      "sha256": "e40622f779c55c9ee9f9fe72c10ce4542f75faeb614df539ecb07bbf87c4dc44",
+      "bytes": 91549
+    },
+    "round-one-pregnancy-fetus-0-oblique-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "oblique",
+      "sha256": "f6934fb3e9fac3964b3f182ff4b59b1504a7902ab60be49f7d77c05b44bcb164",
+      "bytes": 95262
+    },
+    "round-one-pregnancy-fetus-0-magnified-overlay.png": {
+      "decision": "signed-round-one.json",
+      "camera": "modeled-section",
+      "sha256": "46836e21fd1b872bbd9e14d4995660710011ac72ff88cec0e175d80413da9a4f",
+      "bytes": 175601
+    },
+    "round-one-pregnancy-placenta-12-sagittal-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "sagittal",
+      "sha256": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+      "bytes": 83427
+    },
+    "round-one-pregnancy-placenta-12-oblique-opt-in.png": {
+      "decision": "signed-round-one.json",
+      "camera": "oblique",
+      "sha256": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+      "bytes": 84681
+    },
+    "round-one-pregnancy-placenta-12-full-overlay.png": {
+      "decision": "signed-round-one.json",
+      "camera": "modeled-section",
+      "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+      "bytes": 120001
+    },
+    "choroid-q8-pregnancy-placenta-12-sagittal-candidate-opt-in.png": {
+      "decision": "signed-choroid-q8.json",
+      "camera": "sagittal",
+      "sha256": "5c2227d1ed2b4a3c1a0ef6bf1bd8a956cd639a80f5e5fdeea98a574901f3e526",
+      "bytes": 83274
+    },
+    "choroid-q8-pregnancy-placenta-12-oblique-candidate-opt-in.png": {
+      "decision": "signed-choroid-q8.json",
+      "camera": "oblique",
+      "sha256": "88f2da397ae2ac1e8ac6259515f436461f296699f0e24c122e5c8eed46a68fa7",
+      "bytes": 84607
+    },
+    "choroid-q8-pregnancy-placenta-12-candidate-full-overlay.png": {
+      "decision": "signed-choroid-q8.json",
+      "camera": "modeled-section",
+      "sha256": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+      "bytes": 120001
+    },
+    "falx-round-two-frame48-axial-max-opt-in.png": {
+      "decision": "signed-falx-round-two.json",
+      "camera": "frame48-axial-max",
+      "sha256": "2477d31db0f768eb6ea052a2a7bfdd5cfffe143e9140aea272ae29a3818ad0a4",
+      "bytes": 97704
+    },
+    "falx-round-two-frame48-axial-max-left2-opt-in.png": {
+      "decision": "signed-falx-round-two.json",
+      "camera": "frame48-axial-max-left2",
+      "sha256": "35e2279edb9cb4419b4ef237d4ea1563b997dbe5dadba4d3c2bc350a9daf4b98",
+      "bytes": 100101
+    }
+  }
+}

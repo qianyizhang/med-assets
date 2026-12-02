@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "stomach",
+      "revision": "anatomy:authored:pregnancy-mid@r04:stomach",
+      "meshSha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+      "baseline": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+      "task": "Locate the rounded modeled stomach beside the short curved umbilical vein profile in the frame-10 magnified section, using the oblique scene for orientation.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact native replay retains the stomach beside the vein. The frame-10 packed stomach cut has 6,756 pixels and Dice 0.998153 against its authored field.",
+        "form": "One closed outward ovoid provides a rounded external boundary in the neutral and reverse views. A smooth, schematic sac is sufficient for this location task.",
+        "readability": "The oblique scene exposes the stomach between nearby structures. Its axial profile is faint. The magnified section separates the round cyan stomach and curved purple vein.",
+        "economy": "One 5,952-triangle shell occupies 107,168 bytes and supplies the continuous rounded outline. The existing scan and player use the same bytes."
+      },
+      "note": "Use the frame-10 authored relationship. Wall layers, gastric shape assessment and clinical measurements are beyond this task.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-10-stomach.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/stomach-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "umbilical_vein",
+      "revision": "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+      "meshSha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+      "baseline": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+      "task": "Locate the modeled umbilical vein beside the stomach at frame 10 and at the abdominal entry at frame 48 with the magnified saved sections and oblique 3D context.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Native replay reproduces the exact 20-week segment. Mesh-to-authored-field Dice is 0.994384 at frame 10 and 0.995444 at frame 48.",
+        "form": "The isolated closed segment has a longer limb, a short bent end and a visible change in direction in the reverse view. Its angular centerline and round ends are authored simplifications.",
+        "readability": "The curved purple section beside the round stomach at frame 10 and the elongated profile at the frame-48 entry distinguish the two stops. Similar colors and overlying anatomy limit attribution along the 3D course.",
+        "economy": "One 6,576-triangle shell occupies 118,400 bytes and preserves the short curved segment in both cuts. The pin adds no new player mesh."
+      },
+      "note": "Static location at two stops. Continuous vessel tracing, lumen, flow and vascular connections require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-10-umbilical_vein.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Frame 48 saved context",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-48-umbilical_vein.webp"
+          },
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/umbilical_vein-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "kidneys",
+      "revision": "anatomy:authored:pregnancy-mid@r04:kidneys",
+      "meshSha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2",
+      "baseline": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2",
+      "task": "Locate both modeled kidneys at frame 24 and identify where the two small pelvis regions lie inside the kidney outlines using the oblique scene and magnified section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent frame-24 packed cuts give two kidney regions of 3,911 and 3,902 pixels. Each contains its matching 384-pixel renal pelvis cut. Kidney mesh-to-field Dice is 0.998403.",
+        "form": "Two disjoint closed outward elongated ovoids retain separate silhouettes. The neutral and reverse views show smooth, schematic exteriors with no modeled hilum detail.",
+        "readability": "The oblique view separates the paired silhouettes. The magnified section shows two pink outlines each enclosing a small cyan region. Other anatomy obscures parts of the kidneys in axial 3D.",
+        "economy": "Two separately curved native shells contain 5,316 and 5,352 triangles, totaling 10,668 and 192,080 bytes. Their paired silhouettes serve this task. No lighter comparison was tested."
+      },
+      "note": "Read paired gross location and the enclosed regions at this stop. Cortical architecture, detailed renal morphology and clinical measurements are outside the assessment.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-24-kidneys.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/kidneys-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "renal_pelves",
+      "revision": "anatomy:authored:pregnancy-mid@r04:renal-pelves",
+      "meshSha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+      "baseline": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+      "task": "Locate the two small modeled renal pelvis regions within the kidney outlines in the magnified frame-24 section, then locate them in the oblique 3D view.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Both packed pelvis islands occupy 384 pixels and all 768 lie inside the matched kidney cuts. Mesh-to-field Dice is 0.994175. This directly tests containment of the vulnerable small feature at the saved plane.",
+        "form": "The two small closed outward ovoids remain discrete in the neutral and reverse views and form distinct internal islands in section. Their simple shape depicts a regional marker.",
+        "readability": "Two cyan regions lie inside the pink kidney outlines in the magnified section. Hiding them changes 151 oblique pixels at ≥16/255 channel difference. Axial 3D has zero such pixels and supplies no dependable independent localization.",
+        "economy": "Two small shells use 2,512 triangles and 45,272 bytes in total. The native sampling keeps both internal markers distinguishable at the specified zoom."
+      },
+      "note": "This task requires the oblique scene and magnified section. Collecting-system detail, dilation, measurements and axial-only localization are outside its scope.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-24-renal_pelves.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/renal_pelves-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "umbilical_arteries",
+      "revision": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+      "meshSha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+      "baseline": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+      "task": "At frame 36, use axial and oblique 3D context and the magnified section to locate the two modeled umbilical artery profiles on opposite sides of the modeled bladder.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "In the packed magnified cut, arterial centroids lie at columns 204.8 and 297.9 with the bladder center at 251.4. The two cut areas are 576 and 572 pixels. Their combined mesh-to-field Dice is 0.985831.",
+        "form": "Two separate outward curved courses retain the open space between them. The neutral and reverse views show mild bends and closed ends on a deliberately schematic pair.",
+        "readability": "The frame-36 section shows a small pink arterial profile on each side of the ochre bladder. The axial and oblique scenes show the curved pair. The frame-48 section has zero arterial pixels.",
+        "economy": "The two native curved shells contain 6,016 and 6,052 triangles, totaling 12,068 and 217,280 bytes. Matching both lateral arcs and their separation justifies retention for this task. No lighter trial was assessed."
+      },
+      "note": "Static relative position at frame 36. The contextual bladder retains its separate topology hold. Vessel patency, flow and continuous connections are outside the assessment.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-36-umbilical_arteries.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Frame 48 saved context",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-abdomen-48-umbilical_arteries.webp"
+          },
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/umbilical_arteries-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "hands",
+      "revision": "anatomy:authored:pregnancy-mid@r04:hands",
+      "meshSha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+      "baseline": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+      "task": "Locate the two modeled hand groups in the flexed frame-36 pose in oblique and sagittal 3D, then recognize the separated ossification strokes in the one hand sampled by the magnified section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Native replay preserves both hand groups and their pose. The packed section has nine disconnected regions and Dice 0.989075 against the modeled ossification field.",
+        "form": "Neutral and reverse views distinguish the two fans of short and long rounded shafts. The packed form uses eighteen closed outward shells, with locally joined strokes and no detected nonincident intersections.",
+        "readability": "Both groups are visible in the oblique and sagittal scenes. The magnified section shows separated strokes across one hand. It does not provide a bilateral section or an individual bone count.",
+        "economy": "The exact 20,300-triangle, 365,840-byte export distributes 584–2,272 triangles per shell over eighteen small shafts or groups. The fine silhouettes and gaps remain visible at saved scale. A lighter hand export was not evaluated."
+      },
+      "note": "Use the two 3D hand locations and strokes in one static hand section. Individual digit or bone counting, complete ossification, deformity, motion and gestational dating are outside this task.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/pregnancy-mid-spine-limbs-36-hands.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/hands-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-mid-abdomen-limbs-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "pregnancy-mid-abdomen-10-stomach.webp": "d1b90e546378d47a34f42efe0621fccc66fbefa670247ad0d4f3261656bd3439",
+    "stomach-neutral.webp": "b19a1eaf623b7f5f3fe9dd99bb612b733815a079d5df7392fb70867a5007793f",
+    "pregnancy-mid-abdomen-10-umbilical_vein.webp": "bb4e864f15a06097a7d32b6476f260ae5283f0364a7f5a4c953be57f50019104",
+    "pregnancy-mid-abdomen-48-umbilical_vein.webp": "8cca528425560307eb635d7e703fd82d6b23d239b0681f0777e143b23f3df399",
+    "umbilical_vein-neutral.webp": "21fa54270c8e804e4585682532b9312306e5c5c781a47c51eb250a9c450f84d0",
+    "pregnancy-mid-abdomen-24-kidneys.webp": "b4a2f94440246e2f0c0553906b7980d757834103553a8ccb01649a12efbe4020",
+    "kidneys-neutral.webp": "bd80d819fb4b096dfac9211202bb8924e27d9527cb2af05358ccdee54afe7968",
+    "pregnancy-mid-abdomen-24-renal_pelves.webp": "d5df64f6d0a817275b59e620f3d2a70cd746031435d32d3a5ccbe256ee809625",
+    "renal_pelves-neutral.webp": "9d2a67c0b999482a60d27f153a0ccd34a1ee8f1647c1c347956a76b73c258d50",
+    "pregnancy-mid-abdomen-36-umbilical_arteries.webp": "174c6743cc44a564207aa25f211415e405c3a9d1196b5358f4b4a28a7fee0c3d",
+    "pregnancy-mid-abdomen-48-umbilical_arteries.webp": "4125a357bed0a6c5deb31b4fa65650783561c42c1f4cbd77f4b79a3aaf26077a",
+    "umbilical_arteries-neutral.webp": "f219fd598af586fa4f7f6c7186e3c53489fae5acf9f4c694043cb711fbfa6161",
+    "pregnancy-mid-spine-limbs-36-hands.webp": "c114d35eae134b730beb5c5f50bfaa48221d355cddbb16d86ce2fef6ed8f9174",
+    "hands-neutral.webp": "925b4942b4b1917939db9d361316de843b9961ea6cf8bbe207a85d46888902e2"
+  },
+  "measurementsSha256": "a98a01f195305d3636584d4b2eb7237d061e78e24cbccd2005c790d2e21cfd07"
+}

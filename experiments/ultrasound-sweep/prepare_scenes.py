@@ -9,11 +9,9 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-
 from abdomen_tracks import read_tracks
-from scene_assets import scene_assets
-from delivery import read_poses, sweep_files, write_manifest
-from display_body import fitted_surface, check_contacts, load_body_atlas
+from delivery import decode_mesh, read_poses, sweep_files, write_manifest
+from display_body import check_contacts, fitted_surface, load_body_atlas
 from geometry import (
     LENS_RADIUS_MM,
     PIP_POSITION,
@@ -24,6 +22,7 @@ from geometry import (
     VOXEL_MM,
     probe_geometry,
 )
+from scene_assets import scene_assets
 
 HERE = Path(__file__).resolve().parent
 VENDOR_LOCK = HERE.parents[1] / 'sites/anatomy-gallery/viewer.lock.json'
@@ -92,10 +91,15 @@ def stage(output, vendor_dir=None):
             # Marching cubes and the GLB atlas use opposite windings.
             files[f'scenes/{name}.mesh'] = mesh_bytes(mesh['vertices'], mesh['faces'][:, ::-1])
     source = load_body_atlas()
-    with np.load(output / 'torso.npz') as torso, np.load(output / 'ribs.npz') as ribs:
-        vertices, faces = fitted_surface(torso['vertices'], ribs['vertices'], contacts, source)
+    torso_mesh = governed.get('torso')
+    if torso_mesh is None:
+        with np.load(output / 'torso.npz') as torso, np.load(output / 'ribs.npz') as ribs:
+            vertices, faces = fitted_surface(torso['vertices'], ribs['vertices'], contacts, source)
+        torso_mesh = mesh_bytes(vertices, faces)
+    else:
+        vertices, faces = decode_mesh(torso_mesh, 'gallbladder/torso')
     check_contacts(vertices, faces, contacts, np.array([frame['beam'] for frame in poses]))
-    files['scenes/torso.mesh'] = mesh_bytes(vertices, faces)
+    files['scenes/torso.mesh'] = torso_mesh
     files['verification.json'] = (json.dumps(source.source_digests(), indent=2) + '\n').encode()
     files.update(shared_geometry())
     files.update(read_vendor(vendor_dir))

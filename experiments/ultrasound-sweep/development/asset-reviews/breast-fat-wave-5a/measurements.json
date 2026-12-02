@@ -1,0 +1,295 @@
+{
+  "base": "7cf74dd402529996a091442b8a69f017686ac9ca",
+  "priorProductionManifest": "ed3274f75cc9a0f33dbe24d1a7ca0ef9cd15c25306b84d1589c94a7e4b43f6a1",
+  "independentReviewSha256": "8f279984a6c136635d41b3aadd4474c416918ea2895178cc62fdb073ad6867d5",
+  "exactBrowserReceipt": {
+    "browser": "158.0.8127.18",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "breast": {
+        "stock": {
+          "sha256": "dd992ddce62b0f9a1943120bfb8b0ae389a13b6a2b0e182a759f26fafa95e1f0",
+          "bytes": 4958444,
+          "frames": {
+            "12": {
+              "scan": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+              "section": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+            },
+            "48": {
+              "scan": "89ab76123f22b05085b175db864657426f5feb8d54eb28292f25cfa9d2dc7ac4",
+              "section": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+            }
+          }
+        },
+        "trial": {
+          "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
+          "bytes": 1710056,
+          "frames": {
+            "12": {
+              "scan": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+              "section": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+            },
+            "48": {
+              "scan": "89ab76123f22b05085b175db864657426f5feb8d54eb28292f25cfa9d2dc7ac4",
+              "section": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+            }
+          }
+        }
+      },
+      "breast-subareolar": {
+        "stock": {
+          "sha256": "1a13805171d4743dc65964d9682687915134bcf5ce8bbd18a7eed85a6ff94cfc",
+          "bytes": 4958444,
+          "frames": {
+            "12": {
+              "scan": "eb5afabcb4757035505fa6da92f90a84822e18a9c27ee9b608817dba4bf8d469",
+              "section": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3"
+            },
+            "48": {
+              "scan": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+              "section": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b"
+            }
+          }
+        },
+        "trial": {
+          "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+          "bytes": 1873172,
+          "frames": {
+            "12": {
+              "scan": "eb5afabcb4757035505fa6da92f90a84822e18a9c27ee9b608817dba4bf8d469",
+              "section": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3"
+            },
+            "48": {
+              "scan": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+              "section": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b"
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Saved breast-fat envelope orientation only",
+  "routes": {
+    "breast": {
+      "task": "Locate the fat envelope around the modeled glandular mantle above the deeper layers at frames 12 and 48.",
+      "candidate": {
+        "path": "models/breast_ultrasound/exports/r03/breast-fat.mesh",
+        "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
+        "bytes": 1710056,
+        "triangles": 95142,
+        "variant": "fitted"
+      },
+      "workedAlias": "worked/sweeps/breast/scenes/breast_fat.mesh",
+      "exactIndependentMeasurement": {
+        "topology": {
+          "stock": {
+            "components": 21,
+            "euler": [
+              -271,
+              -57,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "degenerateFaces": 4,
+            "nonTwoUseEdges": 202,
+            "nonManifoldEdges": 2,
+            "inconsistentWindingEdges": 0
+          },
+          "candidate": {
+            "components": 21,
+            "euler": [
+              -271,
+              -57,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "degenerateFaces": 4,
+            "nonTwoUseEdges": 202,
+            "nonManifoldEdges": 2,
+            "inconsistentWindingEdges": 0
+          }
+        },
+        "section": {
+          "12": {
+            "stockSamples": 19837,
+            "candidateSamples": 19837,
+            "maximumMmByDirection": [
+              0.0,
+              0.0
+            ],
+            "passed": true
+          },
+          "48": {
+            "stockSamples": 23086,
+            "candidateSamples": 23086,
+            "maximumMmByDirection": [
+              0.0,
+              0.0
+            ],
+            "passed": true
+          }
+        },
+        "bilateralExtremaExact": true,
+        "topologyPassed": true,
+        "silhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.0,
+          "passed": true
+        }
+      },
+      "inputViewHashes": {
+        "proof/browser/breast-saved-pair.png": "f03869dba41f24bead34184da3c5b474462f234b3a6463125454a293e35cd8af",
+        "proof/browser/breast-reverse-pair.png": "fa87f4c7ced96888d96351cb6f26cf1b38b423c9c092faa49de0ccb8dc98a869",
+        "neutral/breast-paired.png": "500d099a39d3fbbb3205f07bc6ed6b179b1f45a00c705e3001887875f3857fa8"
+      }
+    },
+    "breast-subareolar": {
+      "task": "Locate the fat envelope around the modeled lobules behind the papilla at frames 12 and 48.",
+      "candidate": {
+        "path": "models/breast_ultrasound/exports/r04/breast-fat.mesh",
+        "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+        "bytes": 1873172,
+        "triangles": 104204,
+        "variant": "normal"
+      },
+      "workedAlias": "worked/sweeps/breast-subareolar/scenes/breast_fat.mesh",
+      "exactIndependentMeasurement": {
+        "topology": {
+          "stock": {
+            "components": 21,
+            "euler": [
+              -271,
+              -57,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "degenerateFaces": 4,
+            "nonTwoUseEdges": 202,
+            "nonManifoldEdges": 2,
+            "inconsistentWindingEdges": 0
+          },
+          "candidate": {
+            "components": 21,
+            "euler": [
+              -271,
+              -57,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "degenerateFaces": 4,
+            "nonTwoUseEdges": 202,
+            "nonManifoldEdges": 2,
+            "inconsistentWindingEdges": 0
+          }
+        },
+        "section": {
+          "12": {
+            "stockSamples": 10513,
+            "candidateSamples": 10513,
+            "maximumMmByDirection": [
+              0.0,
+              0.0
+            ],
+            "passed": true
+          },
+          "48": {
+            "stockSamples": 57605,
+            "candidateSamples": 57605,
+            "maximumMmByDirection": [
+              0.0,
+              0.0
+            ],
+            "passed": true
+          }
+        },
+        "bilateralExtremaExact": true,
+        "topologyPassed": true,
+        "silhouette": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.0,
+          "passed": true
+        }
+      },
+      "inputViewHashes": {
+        "proof/browser/breast-subareolar-saved-pair.png": "3f0bbcf1b6dd0a40fa309ebb934912bc557a7cf6b1c70e666157d484b6e320f3",
+        "proof/browser/breast-subareolar-reverse-pair.png": "388833746a49e66395c2a49b452560ae82bb8fa5e503c03772708dfbdf3064f6",
+        "neutral/breast-subareolar-paired.png": "96b91c5f278378c02384e7218bb769236ab5a85c2c64b6d2dfc68010d3917f1b"
+      }
+    }
+  }
+}

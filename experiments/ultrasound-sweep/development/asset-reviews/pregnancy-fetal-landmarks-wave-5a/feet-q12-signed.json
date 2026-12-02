@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "base": "27d8d857b071864e2c6acde41e2e66a6e125410b",
+  "baselineManifest": "a4727974c9488375771af95489f22f356db658e793721b8a99848a0ff0d60b64",
+  "scopePatch": "51ba389967c255655132cc1b1f3ec9a38579389b7223137102e7f0807590c98f",
+  "candidateProgram": "910e0df59eda2a1fd573feb9cc402ba6819f3de37ed69543addba86aa990d620",
+  "decision": "Adopt for named standalone task",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "feet",
+      "revision": "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
+      "meshSha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+      "baseline": "fc435b6ab554ef74ca65a29286fc5f27c7826e038a817d88f69f4318e0d659e7",
+      "task": "Locate the modeled foot ossification landmarks in the oblique and sagittal views beside the matched magnified section at Mid Spine and Limbs frame 48.",
+      "frame": 48,
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "All 14 authored shells and their individual Euler values are retained, including the three handles. The saved cut keeps the round heel profile, elongated ray section and tiny separate profile, with 0.1173 mm maximum departure from stock. All 8,629 protected directed faces are exact.",
+        "form": "Both neutral comparison views show a round heel and fan of ossification rays in each modeled foot. The reduced heel is slightly more faceted at close inspection. This display supports the authored schematic landmarks.",
+        "readability": "In oblique and sagittal views, both heel-and-ray groups are visible with the fetal exterior hidden. Sagittal superimposes another limb segment near the lower group. The matching magnified section separates the round and elongated profiles; positive feet and spine omission controls distinguish their contributions.",
+        "economy": "31,448 to 13,000 triangles and 566,336 to 234,272 delivered bytes. Both 8,000-face trials missed the contour limit. The 13,000-face repair meets all 24 original contours at 0.7071 px worst, preserves the gaps and clears the four parent crossings. Nine browser geometry requests are retained."
+      },
+      "note": "Static orientation in the authored 20-week field. Individual bone identification, digit counts, biometry and clinical interpretation are outside the assessment.",
+      "rubric": "docs/guides/asset-quality.md",
+      "evidence": [
+        "feet-task.png",
+        "feet-neutral.png",
+        "visual.json",
+        "geometric.json",
+        "native-negative.json"
+      ]
+    }
+  ]
+}

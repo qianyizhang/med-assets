@@ -1,14 +1,25 @@
 """Restore verified Gallery inputs and build a fresh candidate or published rehearsal."""
 
 import argparse
+import errno
+import hashlib
 import io
 import json
-from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
+from pathlib import Path
 
-from framework import SITE, prepare, prepare_published, read_seed, verified_framework_revision
+from framework import (
+    SITE,
+    build_cache,
+    prepare,
+    prepare_published,
+    read_seed,
+    verified_framework_revision,
+)
 from gallery_runtime import restore_viewer
 from med_assets.artifacts import verify_bytes
 from restore_snapshot import restore
@@ -41,8 +52,54 @@ def restore_backup(site, backup, scratch, *, framework=None, seed=None):
             restore(archived_seed, seed, site=site)
 
 
+def copy_dependencies(source, output):
+    if sys.platform == 'darwin':
+        subprocess.run(['/bin/cp', '-cR', source, output], check=True)
+    else:
+        shutil.copytree(source, output, symlinks=True)
+
+
+def install_dependencies(project, cache, *, offline):
+    command = ['npm', 'ci', '--no-audit', '--no-fund', *(['--offline'] if offline else [])]
+    if cache is None:
+        subprocess.run(command, cwd=project, check=True)
+        return
+
+    toolchain = subprocess.check_output(['node', '-p',
+        'JSON.stringify([process.version,process.platform,process.arch])'], cwd=project)
+    npm_version = subprocess.check_output(['npm', '--version'], cwd=project)
+    identity = hashlib.sha256(toolchain + npm_version)
+    for name in ('package.json', 'package-lock.json', '.npmrc'):
+        contents = project / name
+        if contents.is_file():
+            identity.update(name.encode() + hashlib.sha256(contents.read_bytes()).digest())
+    if cache.resolve() != cache:
+        raise ValueError('Linked Gallery dependency cache.')
+    installed = project / 'node_modules'
+    seed = cache / identity.hexdigest()
+    if seed.is_dir():
+        if seed.is_symlink():
+            raise ValueError('Linked Gallery dependency cache.')
+        # Vite and npm can write below node_modules. A private clone keeps builds independent.
+        copy_dependencies(seed, installed)
+        return
+
+    subprocess.run(command, cwd=project, check=True)
+    if not installed.is_dir():
+        return
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.install-', dir=cache) as temporary:
+        staged = Path(temporary) / 'node_modules'
+        copy_dependencies(installed, staged)
+        try:
+            staged.rename(seed)
+        except OSError as exc:
+            if exc.errno not in (errno.EEXIST, errno.ENOTEMPTY) or not seed.is_dir():
+                raise
+
+
 def bootstrap(site, output, *, selection, source=None, seed_input=None,
-              viewer_inputs=None, backup=None, offline=False):
+              viewer_inputs=None, backup=None, offline=False, clean_build=False):
     if present(output):
         raise ValueError('Output already exists; choose a fresh build directory.')
     if selection == 'published' and source is None:
@@ -86,10 +143,10 @@ def bootstrap(site, output, *, selection, source=None, seed_input=None,
                 reference = json.loads((site / 'snapshot-reference.json').read_text())
                 read_seed(site, reference, seed)
                 restore_viewer(site, inputs)
-            prepare(site, source, project, inputs, seed_path=seed, offline=offline)
+            prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build)
 
-        npm_flags = ['--offline'] if offline else []
-        subprocess.run(['npm', 'ci', '--no-audit', '--no-fund', *npm_flags], cwd=project, check=True)
+        dependency_cache = None if clean_build else build_cache(site) / 'npm'
+        install_dependencies(project, dependency_cache, offline=offline)
         subprocess.run(['npm', 'run', 'build'], cwd=project, check=True)
         if not (project / 'dist/index.html').is_file():
             raise ValueError('Gallery build did not produce dist/index.html.')
@@ -111,13 +168,14 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=Path, help='Verified source seed or immutable snapshot')
     parser.add_argument('--backup', type=Path, help='Frozen ZIP from framework.lock.json for missing framework or seed')
     parser.add_argument('--offline', action='store_true', help='Use verified local inputs and populated npm and uv caches')
+    parser.add_argument('--clean-build', action='store_true', help='Run an independent seal and npm ci.')
     args = parser.parse_args()
     if args.selection == 'published' and args.viewer_inputs is not None:
         parser.error('--viewer-inputs applies to the candidate build.')
     try:
         result = bootstrap(SITE, args.output, selection=args.selection, source=args.source,
                            seed_input=args.seed, viewer_inputs=args.viewer_inputs, backup=args.backup,
-                           offline=args.offline)
+                           offline=args.offline, clean_build=args.clean_build)
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         parser.exit(1, f'Gallery bootstrap failed: {error}\n')
     print(f'Built Anatomy Gallery {args.selection}: {result}')

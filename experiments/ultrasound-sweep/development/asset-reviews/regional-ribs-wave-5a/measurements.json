@@ -1,0 +1,175 @@
+{
+  "spleen-left-7-12": {
+    "originalTriangles": 48368,
+    "reducedTriangles": 34658,
+    "originalPackedBytes": 870824,
+    "equivalentReducedPackedBytes": 624044,
+    "unchangedShells": 5,
+    "closedComponents": 8,
+    "targetedShells": [
+      {
+        "shell": "spleen-left-7-12-1",
+        "originalTriangles": 10660,
+        "reducedTriangles": 6396
+      },
+      {
+        "shell": "spleen-left-7-12-2",
+        "originalTriangles": 11312,
+        "reducedTriangles": 6786
+      },
+      {
+        "shell": "spleen-left-7-12-4",
+        "originalTriangles": 12300,
+        "reducedTriangles": 7380
+      }
+    ],
+    "silhouette": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 4.257346591481601
+    },
+    "withinOnePixel": false
+  },
+  "kidney-right-9-12": {
+    "originalTriangles": 23960,
+    "reducedTriangles": 19920,
+    "originalPackedBytes": 431384,
+    "equivalentReducedPackedBytes": 358664,
+    "unchangedShells": 3,
+    "closedComponents": 4,
+    "targetedShells": [
+      {
+        "shell": "kidney-right-9-12-1",
+        "originalTriangles": 10100,
+        "reducedTriangles": 6060
+      }
+    ],
+    "silhouette": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 0.7905694150420949
+    },
+    "withinOnePixel": true
+  },
+  "kidney-left-9-12": {
+    "originalTriangles": 24756,
+    "reducedTriangles": 20492,
+    "originalPackedBytes": 445760,
+    "equivalentReducedPackedBytes": 369008,
+    "unchangedShells": 5,
+    "closedComponents": 6,
+    "targetedShells": [
+      {
+        "shell": "kidney-left-9-12-1",
+        "originalTriangles": 10660,
+        "reducedTriangles": 6396
+      }
+    ],
+    "silhouette": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 0.7905694150420949
+    },
+    "withinOnePixel": true
+  },
+  "independentRetainedEconomy": {
+    "reviewIndexSha256": "7cb4ebdbbd5f7ead76521a9b87f1a88fa2d228a62056737984be8b0e1755b6f9",
+    "acceptedDecisionsSha256": "25c0c38b6b8e9efa149258e85d033d531eebe23702526c8d4d580148a9207836",
+    "fullReceiptsSha256": {
+      "originalComparisons": "99128e519e65711650a8f4a09a290b4b71facbda7c68973b7cfb4f696b9a08ae",
+      "matchingBrowser": "abb64aba41543515f04556b751e0c9f7f5160d4a1059588a14f1c4575262d736"
+    },
+    "limits": {
+      "softTriangles": 50000,
+      "softBytes": 1500000,
+      "hardTriangles": 150000,
+      "hardBytes": 4000000
+    },
+    "uses": {
+      "kidney-left": {
+        "retained": {
+          "sha256": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+          "bytes": 445760,
+          "register": {
+            "asset": "anatomy:s1233:ribs",
+            "revision": "r01",
+            "export": "kidney-left-9-12",
+            "registration": "native"
+          },
+          "triangles": 24756
+        },
+        "exactPose": "7363a7c097b1f38981fbd409a5051df7e2f65f6572963ab3144b4e8ceca2c012",
+        "comparator": {
+          "sha256": "bc708262e735cbc945b7af61e8563e9a69bb4cd2533030366113d2278723132c",
+          "bytes": 369008,
+          "triangles": 20492,
+          "savingsBytes": 76752
+        },
+        "cut": {
+          "planes": 6,
+          "allFrozenCutsPassed": true,
+          "maximumMm": 0.07241
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "maxPx": 0.791,
+          "limitPx": 1,
+          "passed": true
+        },
+        "probe": {
+          "samples": 441,
+          "shallowHits": [
+            182,
+            182
+          ],
+          "maximumDistanceChangeMm": 0
+        }
+      },
+      "kidney-right": {
+        "retained": {
+          "sha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+          "bytes": 431384,
+          "register": {
+            "asset": "anatomy:s1233:ribs",
+            "revision": "r01",
+            "export": "kidney-right-9-12",
+            "registration": "native"
+          },
+          "triangles": 23960
+        },
+        "exactPose": "df87ada1caf46010f1b6d5b77951389d2347935e3cd292513094c1fe370d7aa0",
+        "comparator": {
+          "sha256": "0c80da28414224e6781559d2e35eeac096ec43aecb11d57a052cd6e54d89270f",
+          "bytes": 358664,
+          "triangles": 19920,
+          "savingsBytes": 72720
+        },
+        "cut": {
+          "planes": 6,
+          "allFrozenCutsPassed": true,
+          "maximumMm": 0.0
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "maxPx": 0.5,
+          "limitPx": 1,
+          "passed": true
+        },
+        "probe": {
+          "samples": 441,
+          "shallowHits": [
+            0,
+            0
+          ],
+          "maximumDistanceChangeMm": 0
+        }
+      }
+    },
+    "scope": "Static orientation in the original saved views. Comparators were checked as 3D geometry diagnostics and do not change the simulated scans or measurements."
+  }
+}

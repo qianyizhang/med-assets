@@ -11,7 +11,7 @@ Use this map to find the expected owner for a rendered structure and the evidenc
 | Standalone cardiac | 17 selectable views | The procedural heart and separately fitted torso supply geometry without AssetKit bindings. Credit for a reviewed static leaflet companion stays with that use. |
 | Bilateral carotid duplex | 18 stations | The station and source declarations identify Z-Anatomy acquisition anatomy, displayed skin and derived stitched lumina. Their inputs lack AssetKit bindings. |
 
-The baseline replays the retained packed Gallery player (`481c97c99e99a4dc49a55214997017afac085702475eee169e04eef8cad170d4`) against repository source at `56dcc04`. The [survey receipt](../../records/campaigns/ultrasound-refinement/wave-5-survey.json) records counts, the generated CSV identity and below-target reviews. The standalone cardiac and duplex apps are outside that packed release. Cardiac is enumerated from its current view and geometry code. Duplex coverage comes from the station protocol, extraction manifest and builder. It requires a rebuilt standalone witness before release admission.
+The baseline survey at `1a4b4f2` replays the retained packed Gallery player (`481c97c99e99a4dc49a55214997017afac085702475eee169e04eef8cad170d4`) against the acquisition declarations from `56dcc04`. The [survey receipt](../../records/campaigns/ultrasound-refinement/wave-5-survey.json) records counts, the generated CSV identity and below-target reviews. The standalone cardiac and duplex apps are outside that packed release. Cardiac is enumerated from its current view and geometry code. Duplex coverage comes from the station protocol, extraction manifest and builder. It requires a rebuilt standalone witness before release admission.
 
 The worked census uses the delivered scene models at each saved evidence frame. It records named mesh slots with occurrence counts, chapter-scoped companions and selected source-declared section labels and signal overlays. Shared source context can appear in multiple chapters. The totals count uses of parts. The two composed orientation tours reuse the standalone sweep bindings. Frame-by-frame visibility, all 2D layers, live browser playback and sonographic fidelity need separate evidence.
 
@@ -43,16 +43,30 @@ Procedural exceptions cover diffuse layers or interfaces, acoustic effects, sign
 
 ## Inventory replay and checks
 
-Generate the chapter–asset CSV from a verified [portable release export](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player). Its key is surface, visit/sweep/view/station, chapter where applicable, role and named part. Each row includes its description, representation, optional AssetKit reference and review, scores when bound, disposition, exception reason and remediation wave. The rating belongs to the exact teaching use. A pinned primary use with missing, incomplete, unverified or below-target evidence has a target wave for task review. A worked chapter counts as fully pinned when it has pinned primary geometry and no structural gaps in its primary scene or section inputs. The full deterministic CSV is generated under ignored `.artifacts` and its compact receipt is tracked under [retention](../WORKFLOW.md#retention).
+Generate the chapter–asset CSV directly from a [pinned Gallery release](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player). Use the checkout whose catalog matches that release. The historical launch receipt belongs to `1a4b4f2` and its retained baseline portable player. Its key is surface, visit/sweep/view/station, chapter where applicable, role and named part. Each row includes its description, representation, optional AssetKit reference and review, scores when bound, disposition, exception reason and remediation wave. The rating belongs to the exact teaching use. A pinned primary use with missing, incomplete, unverified or below-target evidence has a target wave for task review. A worked chapter counts as fully pinned when it has pinned primary geometry and no structural gaps in its primary scene or section inputs. The full deterministic CSV is generated under ignored `.artifacts` and its compact receipt is tracked under [retention](../WORKFLOW.md#retention).
 
 ```sh
 uv run python experiments/ultrasound-sweep/survey_chapter_assets.py \
-  "$PORTABLE/ultrasound-player" \
-  .artifacts/ultrasound-asset-governance/chapter-asset-inventory.csv \
-  --summary records/campaigns/ultrasound-refinement/wave-5-survey.json --check
+  "$RELEASE" --manifest-sha256 "$MANIFEST_SHA256" \
+  .artifacts/ultrasound-asset-governance/current-inventory.csv --write
 ```
 
-On a fresh checkout, hydrate the reviewed AssetKit mesh exports so the registry can verify their bytes. Export the pinned player and run the command above with `--write` in place of `--check` and without `--summary` to generate the local CSV. Then run the command as shown to check the CSV and tracked receipt. To check a fresh receipt before updating the tracked baseline, pass a scratch path to `--summary`. Keep the baseline receipt fixed until a reviewed refresh. The replay compares the shipped standalone catalog with the Gallery declaration and checks every standalone mesh digest, including unpinned slots. Missing scenes or chapters, duplicate rows and unresolved pins also fail replay. It compares anchors from the emitted tour against the chapters from the player code. Wave 5A adds automated coverage for changed source declarations and a release gate that checks all affected render inputs, rejects new undocumented structural gaps and verifies explicit exception scope.
+Hydrate the reviewed AssetKit mesh exports for the matching checkout. Use `--check` to compare a previously generated CSV. To replay the historical launch receipt, use the original checkout and pass the retained `ultrasound-player` directory using the portable command recorded at that revision. The replay checks the shipped standalone catalog, digests for all standalone meshes and worked chapter anchors. The [Wave 5A checkpoint](../../records/campaigns/ultrasound-refinement/wave-5a/README.md) records the candidate separately and links the scoped exception decisions.
+
+Run the declaration gate with the ordinary checkout, including a Git LFS pointer-only checkout. The hydrated gate checks the packed release from the same revision against its independently recorded manifest identity. It replays the inventory and applies the recorded standalone disposition decisions.
+
+```sh
+survey=experiments/ultrasound-sweep/survey_chapter_assets.py
+approvals=records/campaigns/ultrasound-refinement/wave-5a/exceptions.json
+uv run python "$survey" gate-metadata --exceptions "$approvals"
+uv run python "$survey" gate-release "$RELEASE" "$RELEASE/manifest.json" --packed \
+  --manifest-sha256 "$MANIFEST_SHA256" \
+  --baseline .artifacts/ultrasound-asset-governance/chapter-asset-inventory.csv \
+  --exceptions "$approvals" \
+  --inventory-csv .artifacts/ultrasound-asset-governance/wave-5a-current.csv
+```
+
+Add `--require-closed` to check whether the wave can close. The hydrated gate requires current task reviews for all pinned standalone uses. Use the same `--packed` input with `preview-lock`. The legacy portable-export inputs remain available for replay. Standalone cardiac and carotid duplex need their own runtime witnesses when those waves change them.
 
 ## Asset classes and where they live
 
@@ -81,7 +95,7 @@ Seven added pathology companions bring six more chapters into governed coverage.
 
 ## Held and deferred 3D tasks
 
-- **Breast ducts, pancreas and right kidney.** Duct ports remain above their delivery budget. The pancreas exterior is available for orientation; the raw scan section failed review. The kidney pole-to-pole chord crosses the medial recess, so the continuous-tissue caliper task stays open.
+- **Breast ducts, pancreas and right kidney.** Independent review qualified two exact standalone duct exports at the scoped 12,000-triangle cap. The breast survey task locates the modeled duct beside the gland. The focused sweep task locates the branch beneath the right papilla. The Worked duct tasks remain held. The pancreas exterior is available for orientation. Its raw scan section failed review. The right-kidney pole-to-pole chord crosses the medial recess, so the continuous-tissue caliper task stays open. [Wave 5A breast and axilla checkpoint](../../records/campaigns/ultrasound-refinement/wave-5a/README.md#breast-and-axilla-checkpoint)
 - **Carotids, cervical nodes and organ subdivisions.** Left carotid, external carotid (ECA) and vertebral artery (VA) chapter-specific detail, registered cervical node levels and normal organ subparts still need suitable sources and reviewed placements.
 - **Worked acquisitions.** The bowel-gas shadow and repeat window are acquisition effects. The breast cyst requires a governed structural variant in Wave 5B. The omphalocele membrane, herniated bowel and altered cord require governed variants in Wave 5D.
 

@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-fetus",
+      "part": "amniotic_fluid",
+      "revision": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "meshSha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Identify the dark modeled amniotic space around the fetus at the frame-12 midsagittal profile and confirm it around the head at 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact frame-12 cut leaves 13,927 cells around the fetal profile. Their median native B-mode value is 3/255 versus 44 within the fetus. At frame 48 the unoccupied area narrows to 3,756 cells around the head.",
+        "form": "Two neutral directions show a smooth elongated single envelope with a slight asymmetric end. No internal anatomy is represented.",
+        "readability": "The full frame-12 section separates the uninterrupted dark space, peach fetal contour and peripheral wall. The 48 head section confirms the surround. The ordinary shell is barely evident through the torso at entry and easier to discern at 0% torso.",
+        "economy": "26,516 to 5,500 triangles and 477,320 to 99,032 bytes. Worst turning silhouette departure is 0.50 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.06 mm."
+      },
+      "note": "Gross cavity orientation only. No fluid volume or quantitative boundary.",
+      "baseline": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "comparison": {
+        "label": "Signed saved comparison at frames 12 and 48",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/fetus-amniotic_fluid.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-fetus-amniotic_fluid-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-fetus",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-first@r01:placenta",
+      "meshSha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Locate the posterior placental disc behind the fetal profile at frame 12 and confirm the relationship at the transverse head stop 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The registered disc occupies 4,814 in-sector cells at frame 12 and 842 at 48. Its focal plate lies at the deep edge of the dark space in both actual sections and along the posterior face in the sagittal scene.",
+        "form": "The two neutral views show a plate with a broad oval face, shallow concavity and rounded edge. Fine surface and attachment anatomy are outside this form.",
+        "readability": "At frame 12 the pink posterior plate is distinct from the full uterine wall and the peach fetus. The sagittal preset places the plate behind the profile. It becomes a much smaller pink oval at 48.",
+        "economy": "49,636 to 7,500 triangles and 893,480 to 135,032 bytes. Worst turning silhouette departure is 0.50 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.29 mm."
+      },
+      "note": "Gross authored placement. No attachment, thickness or obstetric localization claim.",
+      "baseline": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "comparison": {
+        "label": "Signed saved comparison at frames 12 and 48",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/fetus-placenta.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-fetus-placenta-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-fetus",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-first@r01:uterus",
+      "meshSha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Distinguish the modeled outer uterine wall from the posterior placental disc at Fetal Profile frame 12 and confirm at frame 0.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The decoded r01 wall retains outer and inward-wound inner shells. The frame-12 cut contains 12,281 wall cells and a separate focal placental region of 4,814 cells. Frame 0 reproduces both structures.",
+        "form": "The broad upper body and narrow lower projection are visible under both neutral directions. Gross taper survives the reduction. Fine cervical relief is simplified.",
+        "readability": "At 12 and 0 a muted outer band encircles the dark space, while the brighter pink disc occupies only its deep margin. In the 0%-torso sagittal pair, suppressing the uterus removes the broad envelope while the placental omission removes the focal disc.",
+        "economy": "112,316 to 8,000 triangles and 2,021,744 to 144,056 bytes. Worst turning silhouette departure is 0.56 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.68 mm."
+      },
+      "note": "Gross wall orientation around the profile. No thickness or cervical length assessment.",
+      "baseline": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "comparison": {
+        "label": "Signed saved comparison at frames 12 and 0",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/fetus-uterus.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-fetus-uterus-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-placenta",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-first@r01:fetus",
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Locate the fetal exterior relative to the posterior disc at Posterior Placenta frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The actual frame-12 cut contains 7,705 fetal cells and 4,145 placental cells. At frame 48 the smaller transverse fetal profile remains on the cavity-facing side of the disc.",
+        "form": "Both neutral views retain the rounded head, flexed limbs and rump. Broad exterior contours, including the shallow face, remain schematic.",
+        "readability": "In both full sections the fetal outline is distinct from the deep pink disc. Sagittal separates their depth. The actual Hide fetal exterior button removes the exterior while the disc persists. Restoring the button restores the ordinary pixels.",
+        "economy": "111,600 to 8,000 triangles and 2,008,832 to 144,032 bytes. Worst turning silhouette departure is 0.75 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.52 mm."
+      },
+      "note": "Gross exterior and placental orientation. No crown-rump measurement, development, or dating.",
+      "baseline": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "comparison": {
+        "label": "Signed saved comparison at frames 12 and 48",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/placenta-fetus.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-placenta-fetus-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-late-biometry",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+      "meshSha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Locate the dark modeled cavity outside the fetal abdominal contour at Biometry frame 30 and distinguish it from the head and outer rim at 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "At 30 the exact plane gives 5,618 unoccupied cavity cells. Native median intensity is 3/255 versus 41 in the fetal mask. At 12 it is 3 versus 50. B6 falx crosses the head plane in 273 cells and femur misses both planes.",
+        "form": "Two neutral views show the full elongated, mildly pinched envelope and broad ends. The smooth authored outline models the cavity around the fetus.",
+        "readability": "Frame 30 has a peripheral dark band inside the brighter outer rim, separate from the central round stomach and bent venous profile. At 12 the dark band lies outside the bright calvarial arc. The oblique and sagittal shell is faint even with the torso faded. Hide fetal exterior can support orientation.",
+        "economy": "90,052 to 7,998 triangles and 1,620,968 to 143,996 bytes. Worst turning silhouette departure is 0.56 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.33 mm."
+      },
+      "note": "Static modeled cavity orientation on these two saved planes. The full overlay leaves the cavity uncolored. No exact boundary tracing, fluid measurement or clinical biometry.",
+      "baseline": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "comparison": {
+        "label": "Signed saved comparison at frames 30 and 12",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/late-biometry-amniotic_cavity.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-late-biometry-amniotic_cavity-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-late-cord",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+      "meshSha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Locate the modeled space surrounding the cord at Late Cord frame 48 and distinguish it from fetal tissue at insertion frame 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "At 48 the exact cord cut occupies 240 cells inside the cavity. Unoccupied cavity area is 12,200 cells with median native gray 3/255 versus 43 in fetal tissue. At insertion the corresponding medians are 3 and 41.",
+        "form": "The two neutral r01 views expose the margins and waist of the smooth envelope. Its gross form supplies exterior context around the insertion and the separate cord cut.",
+        "readability": "At 48 the small round lilac cord cut lies inside the dark annulus and outside the central fetal contour. At 12 the dark space lies along the fetal margin at insertion. The 0%-torso sagittal and oblique context is translucent with limited contrast. This route has no delivered fetal hide or cavity toggle.",
+        "economy": "90,052 to 7,998 triangles and 1,620,968 to 143,996 bytes. Worst turning silhouette departure is 0.56 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.33 mm."
+      },
+      "note": "Gross cavity orientation across the two saved sections. No fluid quantification, flow or sampling claim.",
+      "baseline": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "comparison": {
+        "label": "Signed saved comparison at frames 48 and 12",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/late-cord-amniotic_cavity.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-late-cord-amniotic_cavity-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "rubric": "docs/guides/asset-quality.md",
+      "case": "pregnancy-late-presentation",
+      "part": "cord",
+      "revision": "anatomy:authored:pregnancy-late@r01:cord",
+      "meshSha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "disposition": "Adopt for the named static orientation task",
+      "task": "Locate the small exposed cord profile beside the anterior placenta in the frame-30 full section, follow the local 3D bend, and distinguish the separate frame-48 fluid guide.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The registered frame-30 cord intersects 471 in-sector cells. Only 95 are outside both the fetal and placental masks, where the small lilac profile occurs. At 48 there are zero cord cells and 119 guide cells.",
+        "form": "Two neutral views show the short bent tubular segment with rounded ends and a continuous exterior. The section exposes a local cut through that schematic segment.",
+        "readability": "At 30 the visible lilac cap lies alongside the pink placenta near the fetal contour. The ordinary oblique and sagittal at 0% torso show a short bend. At 48 the straight cyan guide is visible in the full section where the packed cord has no in-sector cross section.",
+        "economy": "11,640 to 5,000 triangles and 209,552 to 90,032 bytes. Worst turning silhouette departure is 0.50 px across 24 directions at 3 px/mm. Worst measured bidirectional surface departure is 0.09 mm."
+      },
+      "note": "Local course only. The covered bend and the frame-48 guide cannot establish a whole cord course, deepest pocket or Doppler measurement.",
+      "baseline": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "comparison": {
+        "label": "Signed saved comparison at frames 30 and 48",
+        "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/late-presentation-cord.jpg",
+        "candidateLabel": "Verified saved teaching view",
+        "views": [
+          {
+            "label": "Exact retained neutral surface",
+            "candidate": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/pregnancy-late-presentation-cord-neutral.webp",
+            "candidateLabel": "Verified saved teaching view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Signed independent decision",
+          "href": "asset-reviews/pregnancy-first-late-standalone-final-wave-5a/signed-round-1.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "fetus-amniotic_fluid.jpg": "397758eec45ef0537a57a6dcf8fe2507d6ca8ee8150bb6b4fee12280af476eaa",
+    "pregnancy-fetus-amniotic_fluid-neutral.webp": "891c87d3c4eacf501ae135aab35d9d38f67d9566880a837ef4e6690ddbec3f04",
+    "fetus-placenta.jpg": "fd34e27ea961dab7399471bd258e27e1a916bde8011f4c87a908a818af6b8f32",
+    "pregnancy-fetus-placenta-neutral.webp": "adb09215fa06ff8fbd5d5917675f6bcc4b2e67884032a5578207406d0d871543",
+    "fetus-uterus.jpg": "f9a4e17e751b6776484fd18e7ec2ef0a2abdcd896e0a8472aa26091334f10b7a",
+    "pregnancy-fetus-uterus-neutral.webp": "9ae37deeb2cfcb9cdbd70364515d53328e2f99a928b763ee768a895de4e4b4db",
+    "placenta-fetus.jpg": "6283d5893565fdabece64ba3d37294f02e830acc499e5057769e7c90418540de",
+    "pregnancy-placenta-fetus-neutral.webp": "5e43816e3c2a4c5e3d73360997c1b04d63371bbe0e5529c713b8314cf9908b42",
+    "late-biometry-amniotic_cavity.jpg": "5d85975eee5f3612ba4af263e311a29de90c1de6a22685b57be754d9cd3f0730",
+    "pregnancy-late-biometry-amniotic_cavity-neutral.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
+    "late-cord-amniotic_cavity.jpg": "93fcbe95964693bc69f043669153f902028f755fa17550066b28f5972c8e1dca",
+    "pregnancy-late-cord-amniotic_cavity-neutral.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
+    "late-presentation-cord.jpg": "37b74fdfc6dd6fb6e21cc3364adcbf8ad543db47167e0f4ba8a555d772cc88fa",
+    "pregnancy-late-presentation-cord-neutral.webp": "ecc255af2bf741292f6bfef0e87a4efb6249ad96c86d335a6ff80742357631ea"
+  },
+  "measurementsSha256": "e63677dec580d8e23f7245c28d2a14c3b529d692561b0fcac8d735f23ff3d9c3"
+}

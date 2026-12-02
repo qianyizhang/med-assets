@@ -1,0 +1,262 @@
+{
+  "base": "b648791ede1300c50e3a09c74837f14ae6c272f5",
+  "provisionalProductionBaseline": "154e005f50c93cb9a8cfab55fc19fc0e5c4afdb3b95b3118f32a660dea53f26b",
+  "independentReviewSHA256": "bbe5930571081b951190fa951550362599ca7289c44ed2ecd7c2543bb4b05682",
+  "independentSourceManifest": "c585980c2c22253c9d44b69e7cddc5fb11e77d096cca82fc98a217162b389f6d",
+  "exactIndependentGeometry": {
+    "legacy": {
+      "sha256": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
+      "bytes": 8209412,
+      "triangles": 454926
+    },
+    "candidate": {
+      "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+      "bytes": 2204540,
+      "triangles": 121322
+    },
+    "packedTopology": {
+      "components": 91,
+      "boundary": 3380,
+      "euler": 38,
+      "nonmanifold": 0,
+      "winding": 0,
+      "duplicates": 0,
+      "degenerate": 0,
+      "bounds": [
+        [
+          -93.19572448730469,
+          9.34006118774414,
+          188.34271240234375
+        ],
+        [
+          350.5085144042969,
+          222.44610595703125,
+          545.675537109375
+        ]
+      ]
+    },
+    "exactProtectedFaces": 50640,
+    "rays": {
+      "carotid-right-native": {
+        "rays": 66885,
+        "maxDeltaMm": 1.7763568394002505e-15,
+        "maxAbsoluteMm": 10.504938293169804,
+        "maxCenterMm": 4.817772635974501,
+        "p95Mm": 6.839651526614485
+      },
+      "carotid-right-deformed": {
+        "rays": 25725,
+        "maxDeltaMm": 3.3306690738754696e-16,
+        "maxAbsoluteMm": 0.5089389681208054,
+        "maxCenterMm": 0.01092045284879701,
+        "p95Mm": 0.031935325800557066
+      },
+      "carotid-left-native": {
+        "rays": 66885,
+        "maxDeltaMm": 1.7763568394002505e-15,
+        "maxAbsoluteMm": 11.198020589158562,
+        "maxCenterMm": 4.948493794767853,
+        "p95Mm": 7.853653861514484
+      },
+      "carotid-left-deformed": {
+        "rays": 25725,
+        "maxDeltaMm": 1.7694179454963432e-16,
+        "maxAbsoluteMm": 0.29339894541480505,
+        "maxCenterMm": 0.007461492865205248,
+        "p95Mm": 0.0552038930654043
+      }
+    },
+    "shiftedProbeNegativeMm": 12.000000000000021,
+    "replayExact": true
+  },
+  "trialProtection": {
+    "source": {
+      "sha256": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
+      "bytes": 8209412
+    },
+    "limits": {
+      "passes": 12,
+      "maxEdgeMm": 6.0,
+      "maxFaceTurnDeg": 25,
+      "hardTriangles": 150000,
+      "hardBytes": 4000000,
+      "softTriangles": 50000,
+      "softBytes": 1500000,
+      "packedApertureDeltaMm": 0.0001,
+      "framingCamera": [
+        "oblique",
+        "axial"
+      ],
+      "opacity": [
+        100,
+        35
+      ],
+      "frames": [
+        12,
+        48
+      ]
+    },
+    "frozenJawNative": {
+      "x": [
+        108,
+        152
+      ],
+      "yMin": 112,
+      "z": [
+        401,
+        414
+      ]
+    },
+    "sourceHitFaces": 17085,
+    "apertureOriginFaceVertices": 9404,
+    "preservedJawVertices": 12250,
+    "protectedFaces": 50640,
+    "lockedVertices": 29015,
+    "meshAndLocksSha256": "aecc2fec946ce30ac1502d3f66dab5cb3507da80df04bdc398a8b9ad9763d2be",
+    "stockRaysSha256": "3bbd5ff61f12c5882902594703bbb7f71f55c8f8708cc6d7f401ae543c4ad86f",
+    "rays": {
+      "carotid-right-native": {
+        "frames": 49,
+        "rays": 66885,
+        "maxCenterMm": 4.8177726359745
+      },
+      "carotid-right-deformed": {
+        "frames": 49,
+        "rays": 25725,
+        "maxCenterMm": 0.01092045284879701
+      },
+      "carotid-left-native": {
+        "frames": 49,
+        "rays": 66885,
+        "maxCenterMm": 4.948493794767853
+      },
+      "carotid-left-deformed": {
+        "frames": 49,
+        "rays": 25725,
+        "maxCenterMm": 0.007461492865205248
+      }
+    },
+    "policy": "Contraction preserves the existing full-precision acquisition path. The emitted torso is independently checked against the exact same settled physical ray fields before assembly."
+  },
+  "independentBrowser": {
+    "scope": "Scratch playback changes only the two exact native torso bindings, URLs, hashes and served bytes",
+    "browser": "158.0.8127.88",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "carotid-right": {
+        "baseline": {
+          "sha256": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
+          "bytes": 8209412,
+          "neighboringGeometry": {
+            "thyroid_gland": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "trachea": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+            "common_carotid_artery_right": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+            "internal_jugular_vein_right": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d"
+          },
+          "frames": {
+            "12": {
+              "scan": "255d24d28ea92cbfdaa8e7645133fedde131ef418f65ed51e9d66e7a0e6357b5",
+              "section": "87a3fccd9c10da913df9265510a23d490d310380d4cdde6db8a16841246fcc9f",
+              "detail-section": "0a399a61d46fac05fd5851f9a7629431c7879dc2fef62172db450ab39900b20c",
+              "detail-scan": "558294df65fadde334a9417d51d96b8c4cb2bae31fd533f70475ad158fb09802"
+            },
+            "48": {
+              "scan": "a40b052601ca7cd8c1ec9ff1fae51b0e1cdca3d3bba57ada37728f4186d45eb1",
+              "section": "73728fd4765b58688089e70403e03afe46887b989ce87053e459ff87d6036bb8",
+              "detail-section": "af76fdfdcdbf2016e448adba9aa8763d403f7f3aea2c3c90b272445eb66327bd",
+              "detail-scan": "639d8f6e79a9bb20921abab4cf94596eebd266f841fd9ebe5cf24a78a75c127e"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+          "bytes": 2204540,
+          "neighboringGeometry": {
+            "thyroid_gland": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "trachea": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+            "common_carotid_artery_right": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+            "internal_jugular_vein_right": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d"
+          },
+          "frames": {
+            "12": {
+              "scan": "255d24d28ea92cbfdaa8e7645133fedde131ef418f65ed51e9d66e7a0e6357b5",
+              "section": "87a3fccd9c10da913df9265510a23d490d310380d4cdde6db8a16841246fcc9f",
+              "detail-section": "0a399a61d46fac05fd5851f9a7629431c7879dc2fef62172db450ab39900b20c",
+              "detail-scan": "558294df65fadde334a9417d51d96b8c4cb2bae31fd533f70475ad158fb09802"
+            },
+            "48": {
+              "scan": "a40b052601ca7cd8c1ec9ff1fae51b0e1cdca3d3bba57ada37728f4186d45eb1",
+              "section": "73728fd4765b58688089e70403e03afe46887b989ce87053e459ff87d6036bb8",
+              "detail-section": "af76fdfdcdbf2016e448adba9aa8763d403f7f3aea2c3c90b272445eb66327bd",
+              "detail-scan": "639d8f6e79a9bb20921abab4cf94596eebd266f841fd9ebe5cf24a78a75c127e"
+            }
+          }
+        }
+      },
+      "carotid-left": {
+        "baseline": {
+          "sha256": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
+          "bytes": 8209412,
+          "neighboringGeometry": {
+            "thyroid_gland": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "trachea": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+            "common_carotid_artery_left": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d"
+          },
+          "frames": {
+            "12": {
+              "scan": "a361598a31470962ecdc0ff160f81740cdc535f99f562581fa7eeb262c55eef2",
+              "section": "1948157258bd8b05880fafba8ba14d693a5745cdb4c34d8f5052c9ba74114324",
+              "detail-section": "24039f17d865c1bd7f738e06323038a04500c69dc80e4e25ed046296a9368791",
+              "detail-scan": "954bb3512280aa7510c77b06ec1ea271aaab6cbe30066225b9442335e14ae90b"
+            },
+            "48": {
+              "scan": "5b1bb23e939631de73bc47ba0bde55a16a4119b0a06b7e54b649a8a2f56c7c9b",
+              "section": "6c5d1dec9de32c9df32deb13b1abb3a8b701ca383072e7d7e150469718f4151c",
+              "detail-section": "b3b3fadc5d07337bf3e200e48ce190873e938c60013e808df0739e2606b75ebf",
+              "detail-scan": "5988688c2efb4799b352a08d149af996a34ef8491a8b81bc602243c666713fec"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+          "bytes": 2204540,
+          "neighboringGeometry": {
+            "thyroid_gland": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+            "trachea": "92f3dcd7d86b9c1fbd56537deaca9e5aad10db3a1f557acf6c68aaa328222267",
+            "common_carotid_artery_left": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d"
+          },
+          "frames": {
+            "12": {
+              "scan": "a361598a31470962ecdc0ff160f81740cdc535f99f562581fa7eeb262c55eef2",
+              "section": "1948157258bd8b05880fafba8ba14d693a5745cdb4c34d8f5052c9ba74114324",
+              "detail-section": "24039f17d865c1bd7f738e06323038a04500c69dc80e4e25ed046296a9368791",
+              "detail-scan": "954bb3512280aa7510c77b06ec1ea271aaab6cbe30066225b9442335e14ae90b"
+            },
+            "48": {
+              "scan": "5b1bb23e939631de73bc47ba0bde55a16a4119b0a06b7e54b649a8a2f56c7c9b",
+              "section": "6c5d1dec9de32c9df32deb13b1abb3a8b701ca383072e7d7e150469718f4151c",
+              "detail-section": "b3b3fadc5d07337bf3e200e48ce190873e938c60013e808df0739e2606b75ebf",
+              "detail-scan": "5988688c2efb4799b352a08d149af996a34ef8491a8b81bc602243c666713fec"
+            }
+          }
+        }
+      }
+    }
+  },
+  "retainedAliases": {
+    "carotid-right": "worked/sweeps/carotid-right/scenes/torso.mesh",
+    "carotid-left": "worked/sweeps/carotid-right/scenes/torso.mesh"
+  },
+  "witnessHashes": {
+    "carotid-right-oblique-100-pair.webp": "bb333d335bcd26e2ebaead1ff4d3f4c210c6f1e33f3ce3d2d01e985cbcb88e4a",
+    "carotid-right-axial-35-pair.webp": "11100988c926f257ca89b299b5d2d62d0072281d59b435716c6919b54d7da37c",
+    "carotid-right-magnified-axial-35-pair.webp": "9294b93a3ac94dcbbe94e10fca8054a6d0b9b65da6d7495cbd104ea75938d265",
+    "carotid-left-oblique-100-pair.webp": "5a4afcb82d52c3fa0ef0a356f22dcfdeb381af63f958087eb4bf03fe48c27d40",
+    "carotid-left-axial-35-pair.webp": "804f196c363d03641e041226a927c7d12ce3df5166bc904ecc8d9f361b2585fe",
+    "carotid-left-magnified-axial-35-pair.webp": "266c1458d7f6423b075c34aa806845b0a6cd2f1f81610b8186a3b4547adc9735"
+  },
+  "scope": "Static exterior probe placement and rectangular field orientation on both carotid routes"
+}

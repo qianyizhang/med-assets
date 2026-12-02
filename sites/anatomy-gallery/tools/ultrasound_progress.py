@@ -4,13 +4,22 @@ import re
 from hashlib import sha256
 from pathlib import Path
 
+from med_assets.artifacts import repo_file, unique_keys, verify_bytes
+from med_assets.ultrasound_review import (
+    AXES,
+    MAX_AXIS_SCORE,
+    RUBRIC_PATH,
+    review_images,
+    validate_reviews,
+)
+
 from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry, RecordExportRef
-from med_assets.artifacts import repo_file, unique_keys, verify_bytes
-from med_assets.ultrasound_review import AXES, MAX_AXIS_SCORE, review_images, validate_reviews
 
 REVIEW_ROOT = 'experiments/ultrasound-sweep/development/asset-reviews'
 AUDIT = 'records/campaigns/ultrasound-refinement/wave-0/audit-summary.json'
+WORKED_CATALOG = 'experiments/ultrasound-sweep/gallery-worked/catalog.json'
+MIN_QUALIFIED_SCORE = 3
 
 
 def read_json(path):
@@ -21,12 +30,19 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
 
 
+def read_frozen_catalog(repo, relative):
+    path = repo_file(repo, relative)
+    receipt = read_json(repo_file(path.parent, 'receipt.json'))
+    raw = verify_bytes(path.read_bytes(), {'path': relative, **receipt['catalog']})
+    return json.loads(raw, object_pairs_hook=unique_keys)
+
+
 def chapter_pin(delivery, review, ref, digest):
     chapter = f"ultrasound:case:{review['case']}:{review['chapter']}"
     consumers = (delivery.get(chapter), delivery.get(chapter + ':pathology'))
     return any(
-        (pin.asset_id, pin.revision_id, pin.export_id, pin.sha256, pin.registration)
-        == (ref.asset, ref.revision, ref.export, digest, 'native')
+        (pin.asset_id, pin.revision_id, pin.export_id, pin.sha256, pin.registration, pin.requirement_id)
+        == (ref.asset, ref.revision, ref.export, digest, 'native', f"part:{review['part']}")
         for consumer in consumers if consumer is not None for pin in consumer.runtime_pins
     )
 
@@ -42,7 +58,8 @@ def copy_export(repo, destination, export):
     return mesh, expected
 
 
-def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination, *, library=False):
+def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination, *,
+                 rubric_hash, chapter_bindings, library=False):
     folder = manifest_path.parent
     package = validate_reviews(repo_file(folder, 'reviews.json'))
     ref_key = f'{ref.asset}@{ref.revision}:{ref.export}'
@@ -65,7 +82,8 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
     adopted = card['adopted']
     if type(adopted) is not bool:
         raise ValueError(f'{manifest_path}: adopted must be a boolean')
-    if adopted and not chapter_pin(delivery, review, ref, export.sha256):
+    pinned = chapter_pin(delivery, review, ref, export.sha256)
+    if adopted and not pinned:
         raise ValueError(f'{manifest_path}: adopted mesh lacks an exact chapter pin')
 
     destination.mkdir()
@@ -107,10 +125,17 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
     owner = read_json(repo_file(repo, ref.record))
     source, = (row for row in owner['sources'] if row['sourceId'] == card['sourceId'])
     scores = review['scores']
+    case, chapter, part = (review[key] for key in ('case', 'chapter', 'part'))
+    chapter_hash = chapter_bindings.get(case, {}).get(chapter, {}).get(part)
+    current = (pinned and chapter_hash == review['chapterSha256'] and not review.get('prior')
+               and package.get('rubricHash') == rubric_hash)
+    qualified = current and all(
+        (score := scores.get(axis)) is not None and score >= MIN_QUALIFIED_SCORE for axis in AXES
+    )
     data = dict(ref=ref_key, mesh=mesh, export=expected, previous=measurements['previousSweep'],
                 scores=scores, disposition=review['disposition'], scope=review['note'],
                 observations=review['scoreEvidence'], sourceUrl=source.get('url'), adopted=adopted,
-                qualified=all(scores.get(axis) == MAX_AXIS_SCORE for axis in AXES))
+                qualified=qualified, exemplar=qualified and all(scores.get(axis) == MAX_AXIS_SCORE for axis in AXES))
     if companion_meshes:
         data['companionMeshes'] = companion_meshes
     for field in ('cardTitle', 'subtitle', 'revisionTitle', 'revisionLinkLabel',
@@ -144,6 +169,8 @@ def prepare_ultrasound_progress(repo, destination):
                 if (digest := native_exports.get((pin.asset_id, pin.revision_id, pin.export_id)))
                 and pin.sha256 in (None, digest)}
     population = read_json(repo_file(repo, AUDIT))['summary']['population']
+    rubric_hash = sha256(repo_file(repo, RUBRIC_PATH).read_bytes()).hexdigest()
+    worked = read_frozen_catalog(repo, WORKED_CATALOG)
 
     destination.mkdir(parents=True, exist_ok=True)
     adopted = qualified = triangles_saved = bytes_saved = 0
@@ -151,7 +178,9 @@ def prepare_ultrasound_progress(repo, destination):
     cards = []
     for path, manifest, ref in manifests:
         slug = manifest['slug']
-        card = prepare_card(repo, path, manifest, ref, registry, delivery, destination / slug, library=slug in selected)
+        card = prepare_card(repo, path, manifest, ref, registry, delivery, destination / slug,
+                            rubric_hash=rubric_hash, chapter_bindings=worked['chapterMeshBindings'],
+                            library=slug in selected)
         cards.append(slug)
         adopted += card['adopted']
         qualified += card['qualified']

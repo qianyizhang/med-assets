@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "base": "2385bdb24e60b27900568c62a9cda4442c829a6e",
+  "b6Seal": "fbf8b4f4f1669305b05a290ffd9bf3550db67ab00e0c955aeaa2a520e56a6b04",
+  "independentSources": {
+    "signed-round-1.json": {
+      "sha256": "0968eb7b5c9d667468392b9f189b906a621cbd0fb16fef19587d62485e8f6dfb",
+      "bytes": 20924
+    }
+  },
+  "evidenceSha256": {
+    "fetus-amniotic_fluid.jpg": "397758eec45ef0537a57a6dcf8fe2507d6ca8ee8150bb6b4fee12280af476eaa",
+    "pregnancy-fetus-amniotic_fluid-neutral.webp": "891c87d3c4eacf501ae135aab35d9d38f67d9566880a837ef4e6690ddbec3f04",
+    "fetus-placenta.jpg": "fd34e27ea961dab7399471bd258e27e1a916bde8011f4c87a908a818af6b8f32",
+    "pregnancy-fetus-placenta-neutral.webp": "adb09215fa06ff8fbd5d5917675f6bcc4b2e67884032a5578207406d0d871543",
+    "fetus-uterus.jpg": "f9a4e17e751b6776484fd18e7ec2ef0a2abdcd896e0a8472aa26091334f10b7a",
+    "pregnancy-fetus-uterus-neutral.webp": "9ae37deeb2cfcb9cdbd70364515d53328e2f99a928b763ee768a895de4e4b4db",
+    "placenta-fetus.jpg": "6283d5893565fdabece64ba3d37294f02e830acc499e5057769e7c90418540de",
+    "pregnancy-placenta-fetus-neutral.webp": "5e43816e3c2a4c5e3d73360997c1b04d63371bbe0e5529c713b8314cf9908b42",
+    "late-biometry-amniotic_cavity.jpg": "5d85975eee5f3612ba4af263e311a29de90c1de6a22685b57be754d9cd3f0730",
+    "pregnancy-late-biometry-amniotic_cavity-neutral.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
+    "late-cord-amniotic_cavity.jpg": "93fcbe95964693bc69f043669153f902028f755fa17550066b28f5972c8e1dca",
+    "pregnancy-late-cord-amniotic_cavity-neutral.webp": "64ec6706f00394fa6dfb0b87bfe227546aca3ee4165dc42ec4471cad2a93a0d3",
+    "late-presentation-cord.jpg": "37b74fdfc6dd6fb6e21cc3364adcbf8ad543db47167e0f4ba8a555d772cc88fa",
+    "pregnancy-late-presentation-cord-neutral.webp": "ecc255af2bf741292f6bfef0e87a4efb6249ad96c86d335a6ff80742357631ea"
+  },
+  "decisions": [
+    {
+      "case": "pregnancy-fetus",
+      "part": "amniotic_fluid",
+      "revision": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "meshSha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "task": "Identify the dark modeled amniotic space around the fetus at the frame-12 midsagittal profile and confirm it around the head at 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Gross cavity orientation only. No fluid volume or quantitative boundary."
+    },
+    {
+      "case": "pregnancy-fetus",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-first@r01:placenta",
+      "meshSha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "task": "Locate the posterior placental disc behind the fetal profile at frame 12 and confirm the relationship at the transverse head stop 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Gross authored placement. No attachment, thickness or obstetric localization claim."
+    },
+    {
+      "case": "pregnancy-fetus",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-first@r01:uterus",
+      "meshSha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "task": "Distinguish the modeled outer uterine wall from the posterior placental disc at Fetal Profile frame 12 and confirm at frame 0.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Gross wall orientation around the profile. No thickness or cervical length assessment."
+    },
+    {
+      "case": "pregnancy-placenta",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-first@r01:fetus",
+      "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "task": "Locate the fetal exterior relative to the posterior disc at Posterior Placenta frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Gross exterior and placental orientation. No crown-rump measurement, development, or dating."
+    },
+    {
+      "case": "pregnancy-late-biometry",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+      "meshSha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "task": "Locate the dark modeled cavity outside the fetal abdominal contour at Biometry frame 30 and distinguish it from the head and outer rim at 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Static modeled cavity orientation on these two saved planes. The full overlay leaves the cavity uncolored. No exact boundary tracing, fluid measurement or clinical biometry."
+    },
+    {
+      "case": "pregnancy-late-cord",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
+      "meshSha256": "6f078d5ea08614206996aec75de0705950876115bdb49737b3821e60138efffe",
+      "task": "Locate the modeled space surrounding the cord at Late Cord frame 48 and distinguish it from fetal tissue at insertion frame 12.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Gross cavity orientation across the two saved sections. No fluid quantification, flow or sampling claim."
+    },
+    {
+      "case": "pregnancy-late-presentation",
+      "part": "cord",
+      "revision": "anatomy:authored:pregnancy-late@r01:cord",
+      "meshSha256": "8ab4cc435163603a4e333465c85347db48118d09893c798cd026e574d302f9f9",
+      "task": "Locate the small exposed cord profile beside the anterior placenta in the frame-30 full section, follow the local 3D bend, and distinguish the separate frame-48 fluid guide.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "note": "Local course only. The covered bend and the frame-48 guide cannot establish a whole cord course, deepest pocket or Doppler measurement."
+    }
+  ]
+}

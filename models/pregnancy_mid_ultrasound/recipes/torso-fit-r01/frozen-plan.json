@@ -1,0 +1,868 @@
+{
+  "base": "74f05cbb19f0ce077064724df1348f7d6b426f43",
+  "galleryManifest": {
+    "sha256": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+    "bytes": 4341512
+  },
+  "stock": {
+    "sha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+    "bytes": 2240384,
+    "triangles": 124464
+  },
+  "sourceReplay": {
+    "sha256": "6d0a268f59a7defcce3ed4c08a99380f604144f6cd5eb57f4328ab496b01acb7",
+    "bytes": 11859
+  },
+  "implementation": {
+    "reduce.py": {
+      "sha256": "71df1f1bf0ededc7c8b31c136951e453e8ff9fbb0994061e2ec9238cf3c94f27",
+      "bytes": 5868
+    },
+    "cap_guard.py": {
+      "sha256": "bd5cc2fb8f4e3529979e4a474738f84611e0f70da779231f0d89701cb02cac6a",
+      "bytes": 3223
+    }
+  },
+  "sourceInputs": {
+    "experiments/ultrasound-sweep/build_gestational.py": {
+      "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23",
+      "bytes": 19648
+    },
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/fit_abdomen.py": {
+      "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+      "bytes": 6168
+    },
+    "experiments/ultrasound-sweep/scene_assets.py": {
+      "sha256": "9701c357b281bf5e4f8a2a6254368545f2e93b92a7567f65627c1392ed16610d",
+      "bytes": 3587
+    },
+    "experiments/ultrasound-sweep/assemble_tours.py": {
+      "sha256": "5d1e2e3625bbdcdd75bcde9c2b6e60ebad81e9c765f6c6ce2d66e3ead40cae04",
+      "bytes": 29681
+    },
+    "experiments/ultrasound-sweep/survey_chapter_assets.py": {
+      "sha256": "3410c358b7f2c87cdbf30620ab21bf4242007eada3b481fc1d4fa750649781e6",
+      "bytes": 49273
+    },
+    "experiments/ultrasound-sweep/gestational-tracks.json": {
+      "sha256": "f004cec84a8c52b84e8a42f10d827818cf6ff353c91824326eb924506dfac994",
+      "bytes": 28771
+    },
+    "experiments/ultrasound-sweep/gallery-worked/catalog.json": {
+      "sha256": "2c50d5a85fd8ff6aaa0b439c2f3834cd3f2de58a7394155557bef210821845db",
+      "bytes": 1008230
+    },
+    "experiments/ultrasound-sweep/gallery-discovery/receipt.json": {
+      "sha256": "8a7e3621f353ed51e0bc9cc432e97d4de300c0efd81e23dc684ba247488b58bb",
+      "bytes": 6621
+    }
+  },
+  "poseJson": {
+    "poses/pregnancy-mid-abdomen.json": {
+      "sha256": "eb4780734424440cb4b875bc94f71050dde38af5fa5fab4955c9e284f5de71b3",
+      "bytes": 14853
+    },
+    "poses/pregnancy-mid-brain.json": {
+      "sha256": "7a81a560567d368d0feeaab8615a6dd69d8db5dbf474f011ec4b67b74b62f7e2",
+      "bytes": 16181
+    },
+    "poses/pregnancy-mid-heart.json": {
+      "sha256": "6bd40d52a83da575f9a9c2cf17be07f4dd9d7010079d526d526f4345cdb43537",
+      "bytes": 15975
+    },
+    "poses/pregnancy-mid-placenta.json": {
+      "sha256": "a339ba872d9e25b2468efd3eb336e49cc454ffb618353805f80aca71e1a1f989",
+      "bytes": 16282
+    },
+    "poses/pregnancy-mid-spine-limbs.json": {
+      "sha256": "9726f4badd857a07e3e6840e212056ea9907f5dc8869569b5ace4d3e10ab24c4",
+      "bytes": 16275
+    }
+  },
+  "frame": {
+    "case": "authored-pregnancy-20-weeks",
+    "exterior": "authored-gravid-abdomen",
+    "origin": "authored maternal RAS",
+    "axes": [
+      "right-handed",
+      "+X right",
+      "+Y anterior",
+      "+Z superior"
+    ],
+    "registration": "native"
+  },
+  "mmPerSceneUnit": 1.5,
+  "acquisition": "Original Gestation(\"mid\").torso, 3 mm extraction for probe seating, and analytic raster clipping. Compare display only.",
+  "decimation": {
+    "algorithm": "Round-one endpoints and controls, with both stock cap-to-wall seam one-rings and historical failed coplanar witness support locked. Preserve the original closed cap support and retained directed incident triangles.",
+    "targetTriangles": 48000,
+    "keepWithinContactMm": 36.0,
+    "maximumEdgeMm": 12.0,
+    "maximumNormalTurnPerCollapseDeg": 26.0,
+    "maximumPasses": 24,
+    "strictCapPlanesMm": [
+      -122.0,
+      294.0
+    ],
+    "capCoplanarToleranceMm": 0.00025
+  },
+  "budget": {
+    "softTriangles": 50000,
+    "softBytes": 1500000,
+    "hardTriangles": 150000,
+    "hardBytes": 4000000
+  },
+  "contacts": {
+    "planes": "All 49 poses per route. Plane is spanned by the exact saved width and beam. Quantify a separate elevational dimension at the rendered solid lens contact face.",
+    "sample": "Center ray plus all 48 reconstructed rim vertices from the bottom ring of the delivered curved transducer. Ray travel uses exact saved beam and calibrated 1.5 mm units.",
+    "maximumAbsoluteCenterMm": 0.1,
+    "maximumAbsoluteSeatChangeMm": 0.1,
+    "envelope": "Nearest unsigned torso distance at every uterus, placenta, fetus and cord mesh vertex, inside checked with winding. Check every route using its exact displayed neighbors; cross-check saved center-ray first uterine wall clearance.",
+    "maximumEnvelopeMinimumDriftMm": 0.75
+  },
+  "shape": {
+    "topology": "One consistently wound outward closed shell, Euler 2, zero degenerate triangles and exact stock extrema after cleanup.",
+    "surface": "Nearest point distance in both directions at vertices and triangle barycenters; name finite witness set.",
+    "maxSampledBidirectionalDistanceMm": 1.5,
+    "minRasterizedSilhouetteDice": 0.997,
+    "maxRasterizedSilhouetteShiftPx": 3.0,
+    "silhouette": "Orthographic RAS and \u00b145\u00b0 oblique profiles, 2 px/mm; count area and use nearest foreground pixel displacement."
+  },
+  "player": {
+    "viewport": [
+      1440,
+      1050
+    ],
+    "torsoOpacityPercent": 35,
+    "zoom": 1.16,
+    "overviewZoom": 1.0,
+    "overlay": "3D scene with anatomy overlay selected. Separate saved full overlay and magnified overlay when available. Capture an opaque torso silhouette for each first selected stop."
+  },
+  "routes": {
+    "pregnancy-mid-abdomen": {
+      "task": "Locate the maternal probe window for the fetal abdominal landmark plane and follow probe relocation to the cord-insertion cut.",
+      "views": [
+        {
+          "frame": 10,
+          "cameras": [
+            "oblique",
+            "axial"
+          ]
+        },
+        {
+          "frame": 48,
+          "cameras": [
+            "oblique",
+            "axial"
+          ]
+        }
+      ],
+      "selectedAndMeasuredPlanes": [
+        {
+          "frame": 10,
+          "label": "Abdominal circumference plane",
+          "referenceId": "pregnancy-mid-abdomen-10",
+          "detail": {
+            "roi": [
+              180,
+              126,
+              320,
+              224
+            ],
+            "boundsMm": [
+              -36.4286,
+              58.6474,
+              35.9119,
+              109.2857
+            ]
+          }
+        },
+        {
+          "frame": 24,
+          "label": "Kidneys",
+          "referenceId": "pregnancy-mid-abdomen-24",
+          "detail": {
+            "roi": [
+              185,
+              146,
+              315,
+              237
+            ],
+            "boundsMm": [
+              -33.845,
+              68.9818,
+              33.3283,
+              116.003
+            ]
+          }
+        },
+        {
+          "frame": 36,
+          "label": "Fetal bladder",
+          "referenceId": "pregnancy-mid-abdomen-36",
+          "detail": {
+            "roi": [
+              185,
+              112,
+              315,
+              203
+            ],
+            "boundsMm": [
+              -33.845,
+              51.4134,
+              33.3283,
+              98.4347
+            ]
+          }
+        },
+        {
+          "frame": 48,
+          "label": "Fetal cord insertion",
+          "referenceId": "pregnancy-mid-abdomen-48",
+          "detail": {
+            "roi": [
+              190,
+              92,
+              310,
+              176
+            ],
+            "boundsMm": [
+              -31.2614,
+              41.079,
+              30.7447,
+              84.4833
+            ]
+          }
+        }
+      ]
+    },
+    "pregnancy-mid-brain": {
+      "task": "Relate the maternal probe window to the head window and preserve the change from transverse to midsagittal profile.",
+      "views": [
+        {
+          "frame": 20,
+          "cameras": [
+            "oblique",
+            "axial"
+          ]
+        },
+        {
+          "frame": 48,
+          "cameras": [
+            "oblique",
+            "sagittal"
+          ]
+        }
+      ],
+      "selectedAndMeasuredPlanes": [
+        {
+          "frame": 12,
+          "label": "Transventricular head",
+          "referenceId": "pregnancy-mid-brain-12",
+          "detail": {
+            "roi": [
+              175,
+              69,
+              325,
+              174
+            ],
+            "boundsMm": [
+              -44.0608,
+              32.9726,
+              43.4772,
+              94.2492
+            ]
+          }
+        },
+        {
+          "frame": 20,
+          "label": "Transthalamic head",
+          "referenceId": "pregnancy-mid-brain-20",
+          "detail": {
+            "roi": [
+              170,
+              72,
+              330,
+              184
+            ],
+            "boundsMm": [
+              -46.9787,
+              34.7234,
+              46.3951,
+              100.0851
+            ]
+          }
+        },
+        {
+          "frame": 28,
+          "label": "Posterior fossa",
+          "referenceId": "pregnancy-mid-brain-28",
+          "detail": {
+            "roi": [
+              170,
+              89,
+              330,
+              201
+            ],
+            "boundsMm": [
+              -46.9787,
+              44.6444,
+              46.3951,
+              110.0061
+            ]
+          }
+        },
+        {
+          "frame": 38,
+          "label": "Coronal nose and upper lip",
+          "referenceId": "pregnancy-mid-brain-38",
+          "detail": {
+            "roi": [
+              190,
+              36,
+              310,
+              120
+            ],
+            "boundsMm": [
+              -35.307,
+              13.7143,
+              34.7234,
+              62.7356
+            ]
+          }
+        },
+        {
+          "frame": 48,
+          "label": "Midsagittal profile",
+          "referenceId": "pregnancy-mid-brain-48",
+          "detail": {
+            "roi": [
+              165,
+              47,
+              335,
+              166
+            ],
+            "boundsMm": [
+              -49.8967,
+              20.1337,
+              49.3131,
+              89.5805
+            ]
+          }
+        }
+      ]
+    },
+    "pregnancy-mid-heart": {
+      "task": "Relate the maternal probe window and its rotation to the four-chamber and superior vessel/trachea planes.",
+      "views": [
+        {
+          "frame": 8,
+          "cameras": [
+            "oblique",
+            "axial"
+          ]
+        },
+        {
+          "frame": 48,
+          "cameras": [
+            "oblique",
+            "axial"
+          ]
+        }
+      ],
+      "selectedAndMeasuredPlanes": [
+        {
+          "frame": 8,
+          "label": "Four-chamber view",
+          "referenceId": "pregnancy-mid-heart-8",
+          "detail": {
+            "roi": [
+              200,
+              149,
+              300,
+              219
+            ],
+            "boundsMm": [
+              -25.6337,
+              69.2872,
+              25.1261,
+              104.8191
+            ]
+          }
+        },
+        {
+          "frame": 22,
+          "label": "Left ventricular outflow",
+          "referenceId": "pregnancy-mid-heart-22",
+          "detail": {
+            "roi": [
+              200,
+              135,
+              300,
+              205
+            ],
+            "boundsMm": [
+              -25.6337,
+              62.1809,
+              25.1261,
+              97.7128
+            ]
+          }
+        },
+        {
+          "frame": 35,
+          "label": "Right ventricular outflow",
+          "referenceId": "pregnancy-mid-heart-35",
+          "detail": {
+            "roi": [
+              200,
+              138,
+              300,
+              208
+            ],
+            "boundsMm": [
+              -25.6337,
+              63.7036,
+              25.1261,
+              99.2356
+            ]
+          }
+        },
+        {
+          "frame": 42,
+          "label": "Three-vessel view",
+          "referenceId": "pregnancy-mid-heart-42",
+          "detail": {
+            "roi": [
+              200,
+              131,
+              300,
+              201
+            ],
+            "boundsMm": [
+              -25.6337,
+              60.1505,
+              25.1261,
+              95.6824
+            ]
+          }
+        },
+        {
+          "frame": 48,
+          "label": "Three vessels and trachea",
+          "referenceId": "pregnancy-mid-heart-48",
+          "detail": {
+            "roi": [
+              200,
+              134,
+              300,
+              204
+            ],
+            "boundsMm": [
+              -25.6337,
+              61.6733,
+              25.1261,
+              97.2052
+            ]
+          }
+        }
+      ]
+    },
+    "pregnancy-mid-placenta": {
+      "task": "Orient the maternal probe relative to the lower uterine contour and the posterior placental approach.",
+      "views": [
+        {
+          "frame": 12,
+          "cameras": [
+            "oblique",
+            "sagittal"
+          ]
+        },
+        {
+          "frame": 48,
+          "cameras": [
+            "oblique",
+            "sagittal"
+          ]
+        }
+      ],
+      "selectedAndMeasuredPlanes": [
+        {
+          "frame": 12,
+          "label": "Posterior placental edge and cervix",
+          "referenceId": "pregnancy-related-placenta-cervix"
+        },
+        {
+          "frame": 48,
+          "label": "Placental cord insertion",
+          "referenceId": "pregnancy-mid-placenta-48"
+        }
+      ]
+    },
+    "pregnancy-mid-spine-limbs": {
+      "task": "Locate the maternal probe window and distinguish the sagittal spine from the long-bone plane.",
+      "views": [
+        {
+          "frame": 10,
+          "cameras": [
+            "oblique",
+            "sagittal"
+          ]
+        },
+        {
+          "frame": 24,
+          "cameras": [
+            "oblique",
+            "axial"
+          ]
+        }
+      ],
+      "selectedAndMeasuredPlanes": [
+        {
+          "frame": 10,
+          "label": "Sagittal spine",
+          "referenceId": "pregnancy-mid-spine-limbs-10",
+          "detail": {
+            "roi": [
+              125,
+              125,
+              375,
+              300
+            ],
+            "boundsMm": [
+              -63.3222,
+              56.7629,
+              62.8176,
+              145.0608
+            ]
+          }
+        },
+        {
+          "frame": 24,
+          "label": "Femur length plane",
+          "referenceId": "pregnancy-mid-spine-limbs-24",
+          "detail": {
+            "roi": [
+              180,
+              92,
+              320,
+              190
+            ],
+            "boundsMm": [
+              -35.5714,
+              40.1125,
+              35.0669,
+              89.5593
+            ]
+          }
+        },
+        {
+          "frame": 36,
+          "label": "Hand",
+          "referenceId": "pregnancy-mid-spine-limbs-36",
+          "detail": {
+            "roi": [
+              200,
+              87,
+              300,
+              157
+            ],
+            "boundsMm": [
+              -25.4802,
+              37.5897,
+              24.9757,
+              72.9088
+            ]
+          }
+        },
+        {
+          "frame": 48,
+          "label": "Foot",
+          "referenceId": "pregnancy-mid-spine-limbs-48",
+          "detail": {
+            "roi": [
+              185,
+              69,
+              315,
+              160
+            ],
+            "boundsMm": [
+              -33.0486,
+              28.5076,
+              32.5441,
+              74.4225
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "stop": "One cap/rim repair with two exact replays. Retain every previous action, tolerance and budget.",
+  "round": 2,
+  "p2Readback": {
+    "sha256": "80d7da48636db3fbc8e675c0b4f10b471024230a098392582a0f132d4ef66d83",
+    "bytes": 19452
+  },
+  "capComponents": [
+    {
+      "zMm": -122.0,
+      "capTriangles": 7757,
+      "seamVertices": 261,
+      "components": 1,
+      "componentVertexCounts": [
+        261
+      ],
+      "incidentTriangles": 1046,
+      "directedIncidentFaces": {
+        "sha256": "105632ed9d534dc5e6d6c019afad9e20335a0ac7dcf17b5c6ca81a3a8c1a1402",
+        "bytes": 37656
+      }
+    },
+    {
+      "zMm": 294.0,
+      "capTriangles": 10620,
+      "seamVertices": 242,
+      "components": 1,
+      "componentVertexCounts": [
+        242
+      ],
+      "incidentTriangles": 1110,
+      "directedIncidentFaces": {
+        "sha256": "5b632d0677c6ec009860e835ecce2e1cb8973b8d6edf2e1c68c319f329e7c2e3",
+        "bytes": 39960
+      }
+    }
+  ],
+  "historicalSupport": {
+    "historicalWitnesses": 16,
+    "matchedSupportVertices": 6,
+    "incidentTriangles": 33,
+    "directedIncidentFaces": {
+      "sha256": "735448d2fe8a374afd0d0862289c5f8a63e048ba2472db7ad58e93afa121f719",
+      "bytes": 1188
+    },
+    "alreadySupportedBySeam": 9,
+    "protectedVertices": 33
+  },
+  "r1HeldBody": {
+    "sha256": "817f23eb76efb071e691c4072d1a5bd6755a1f9e6ec0bba10de6b1974382ef32",
+    "bytes": 864032
+  },
+  "r1Index": {
+    "sha256": "a729594ad99ee6793758e94bd6c670bcf1f0a827f1b9a09d114f5664c71d3135",
+    "bytes": 10562
+  },
+  "r1IndependentIndex": {
+    "sha256": "2bd40e822b349eae965ec5edd5aae2b05b4e31b9f56a624ba5aa1ee928e5fce4",
+    "bytes": 6984
+  },
+  "acceptedSeamReference": {
+    "freeze.py": {
+      "sha256": "89c81c68fbcee12e5a7b45c6eb1d040ee08ea3e5d5b1686e746c849c1d723104",
+      "bytes": 5052
+    },
+    "reduce.py": {
+      "sha256": "459eef9441066bd81e46743eca70f39bb022f6b70fb48ad289a84c9e16ee6410",
+      "bytes": 6909
+    }
+  },
+  "r1AboveLimitWitnesses": [
+    {
+      "kind": "vertex",
+      "inputIndex": 16404,
+      "pointRasMm": [
+        -91.00000190734863,
+        70.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 2.079114918987552,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 16405,
+      "pointRasMm": [
+        -91.00000190734863,
+        70.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 2.079114918987552,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 16436,
+      "pointRasMm": [
+        -91.00000190734863,
+        70.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 2.079114918987552,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 37009,
+      "pointRasMm": [
+        38.000000953674316,
+        88.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.8600573948874426,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 37022,
+      "pointRasMm": [
+        38.000000953674316,
+        88.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.8600573948874426,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 37487,
+      "pointRasMm": [
+        38.000000953674316,
+        88.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.8600573948874426,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 40901,
+      "pointRasMm": [
+        61.99999809265137,
+        82.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.6324449829739354,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 40915,
+      "pointRasMm": [
+        61.99999809265137,
+        82.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.6324449829739354,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "vertex",
+      "inputIndex": 41420,
+      "pointRasMm": [
+        61.99999809265137,
+        82.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.6324449829739354,
+      "stockSeamSupport": true
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 94631,
+      "pointRasMm": [
+        -92.00000190734863,
+        69.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.529060088867366,
+      "stockSeamSupport": false
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 94695,
+      "pointRasMm": [
+        -91.00000190734863,
+        70.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 2.079114918987552,
+      "stockSeamSupport": false
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 95686,
+      "pointRasMm": [
+        -90.00000190734863,
+        70.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.8429447507052876,
+      "stockSeamSupport": false
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 95687,
+      "pointRasMm": [
+        -89.00000190734863,
+        70.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.6147850263351282,
+      "stockSeamSupport": false
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 135841,
+      "pointRasMm": [
+        37.000000953674316,
+        88.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.550047829072876,
+      "stockSeamSupport": false
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 136795,
+      "pointRasMm": [
+        38.000000953674316,
+        88.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.8600573948874426,
+      "stockSeamSupport": false
+    },
+    {
+      "kind": "faceBarycenter",
+      "inputIndex": 144675,
+      "pointRasMm": [
+        61.99999809265137,
+        82.00000190734863,
+        294.0
+      ],
+      "heldDistanceMm": 1.6324449829739354,
+      "stockSeamSupport": false
+    }
+  ],
+  "nativeRevision": "torso-fit-r01",
+  "p2StockView": {
+    "sha256": "5c9d4282350b04c5cb1b6fba886d4f7902b8ca352c54adecaccaaf0d4ad86807",
+    "bytes": 35439
+  }
+}

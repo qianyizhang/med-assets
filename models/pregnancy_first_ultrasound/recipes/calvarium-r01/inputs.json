@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "slot": "calvarium",
+  "frameCase": "authored-pregnancy-12-weeks",
+  "millimetresPerUnit": 1.5,
+  "sampling": [
+    "calvarium",
+    [
+      -14,
+      -16,
+      24
+    ],
+    [
+      14,
+      18,
+      51
+    ],
+    0.35
+  ],
+  "inputs": {
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/build_pregnancy.py": {
+      "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de",
+      "bytes": 13062
+    },
+    "models/pregnancy_first_ultrasound/retopology.py": {
+      "sha256": "0278b20fd0f232119214651bde722c3f80b25f97bce695db55943868ca89e0ad",
+      "bytes": 2089
+    }
+  },
+  "stockRecovery": {
+    "mesh": {
+      "sha256": "5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83",
+      "bytes": 1386752,
+      "triangles": 77040
+    },
+    "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip",
+    "member": "geometry/5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83.mesh",
+    "workedAliases": [
+      "worked/sweeps/pregnancy-placenta/scenes/calvarium.mesh"
+    ],
+    "topologyReusedByExactDigest": {
+      "components": 1,
+      "euler": 2,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0,
+      "misorientedSharedEdges": 0,
+      "degenerateTriangles": 0,
+      "signedVolumeMm3": 2163.384337262643,
+      "intersectingNonincidentPairs": 0,
+      "shellSignedVolumesMm3": [
+        2163.384337262641
+      ],
+      "shellVolumesAndTriangles": [
+        [
+          2163.384337262641,
+          77040
+        ]
+      ]
+    }
+  },
+  "export": {
+    "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+    "bytes": 144032,
+    "triangles": 8000
+  },
+  "referenceStock": {
+    "sha256": "5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83",
+    "bytes": 1386752,
+    "triangles": 77040
+  },
+  "reducer": {
+    "blenderBuild": "fab76e95306d",
+    "targetTriangles": 8000
+  },
+  "priorAcceptedReviewSha256": "ab4edbaa957d77680b7d999bbb96c0dc69d5d08845cff81962a90334a451d89a"
+}

@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Worked exam geometry</title>
+<script src="../worked/abdomen-tours.js"></script>
+<script type="module">
+  // The Worked renderer resolves its scene config from this document's catalogue.
+  window.loadCaseModules = owner => Promise.all([
+    import('../worked/cases/' + owner + '/playable.js'),
+    import('../worked/cases/' + owner + '/playable-scene.js'),
+  ]);
+</script>

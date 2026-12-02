@@ -4,8 +4,9 @@ The [AssetKit record](asset.record.json) owns two exterior revisions in the same
 
 | Revision | Use and design |
 | --- | --- |
-| r01 | Exact prior sweep surface. Its existing replay and asset identity remain available for the lobe-orientation comparison. |
-| r02 | Adopted Wave 2A exterior for identifying the broad right lobe, narrower left extension and inferior cleft at the saved s1233 acquisition. Its neutral clay, source-plane and live playback evidence is in the [Wave 2A receipt](../../records/campaigns/ultrasound-refinement/wave-2a/liver/README.md). |
+| r01 | Exact prior liver sweep surface. The worked portal-vein playback retains this revision and its exact digest route. The earlier lobe-orientation assessment covers the original teaching use. |
+| r02 | Adopted Wave 2A exterior for identifying the broad right lobe, narrower left extension and inferior cleft at the saved s1233 acquisition. The gallbladder, inferior vena cava and portal-vein standalone sweeps pin r02 for their separately assessed 3D context tasks. [Wave 2A evidence](../../records/campaigns/ultrasound-refinement/wave-2a/liver/README.md) · [Gallbladder context](../../experiments/ultrasound-sweep/development/asset-reviews/hepatobiliary-context-wave-5a/reviews.json) · [IVC and portal-vein context](../../experiments/ultrasound-sweep/development/asset-reviews/liver-context-wave-5a/reviews.json) |
+| right-renal-r01 | The right-kidney standalone sweep uses this [locally protected liver fit](recipes/right-renal-r01/README.md) for its exact saved static relation to the right renal upper pole. Generic liver coverage and continuous-tissue calipers remain held. |
 
 ## Replay
 

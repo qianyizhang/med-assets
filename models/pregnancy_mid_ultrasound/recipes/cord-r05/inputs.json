@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "preparedBase": "7dc50895fe5f0348eab732bdea9febae885510d5",
+  "previousGalleryManifestSha256": "7df3ac3caed3fd844d5285f1eaec3c154efd90c2a8b6db8c09d2ea701743bc43",
+  "frozenPlanSha256": "39404de4eeacf26c7724fe21c83b3fc6e506486dc3d4a094489a20eb40585d3f",
+  "independentDecisionsSha256": "454ea354d62aa6a51d4a8240d948c65a1511f6110cf8511cf92a593473904721",
+  "sampling": {
+    "baselinePitchMm": 0.9,
+    "candidatePitchMm": 1.2,
+    "lowerRasMm": [
+      -27.906864830828788,
+      -0.5451133806109176,
+      60.778874514996076
+    ],
+    "upperRasMm": [
+      20.031648202393278,
+      76.6156547959717,
+      128.81449299644413
+    ],
+    "gridAnchor": "Same lower bound",
+    "field": "Gestation(\"mid\").cord",
+    "algorithm": "Unmodified Gestation.mesh and mesh_bytes with only native_bounds cord pitch overridden"
+  },
+  "authored": {
+    "pathRasMm": [
+      [
+        -19.906864830828788,
+        58.8,
+        97.39151177478375
+      ],
+      [
+        -15.534346965472341,
+        63.67812208921853,
+        94.50877773799843
+      ],
+      [
+        -11.787351770923333,
+        67.09069939836088,
+        90.020167036133
+      ],
+      [
+        -8.282811668154183,
+        68.6156547959717,
+        84.66071565775606
+      ],
+      [
+        -4.6376590781373235,
+        67.8309111505957,
+        79.1654595914362
+      ],
+      [
+        -0.4696223748267877,
+        64.3150519598024,
+        74.26930553725744
+      ],
+      [
+        4.1992259531639355,
+        57.98226026577083,
+        70.64148164512935
+      ],
+      [
+        8.285808092731076,
+        49.627337600767774,
+        68.77887451499608
+      ],
+      [
+        10.670601182237249,
+        40.208576155862744,
+        69.08162523897087
+      ],
+      [
+        11.565045694985963,
+        30.888556133596083,
+        71.27379513593266
+      ],
+      [
+        11.928040170964834,
+        22.941714316113412,
+        74.70355067346328
+      ],
+      [
+        12.031648202393278,
+        17.28702698652897,
+        79.39779935202048
+      ],
+      [
+        10.922566060774969,
+        14.214862397968082,
+        86.58703924101081
+      ],
+      [
+        7.80855246463969,
+        13.742436524363923,
+        97.11356016089218
+      ],
+      [
+        3.6610884408852344,
+        14.596144264778646,
+        108.66782542163725
+      ],
+      [
+        0.12380125245666324,
+        15.010454707295802,
+        117.73915214617693
+      ],
+      [
+        -1.1583587151890884,
+        13.218868582103307,
+        120.81449299644413
+      ],
+      [
+        1.4595589234049413,
+        7.454886619389082,
+        114.38080063437161
+      ]
+    ],
+    "radiiMm": [
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65,
+      3.65
+    ],
+    "voxelMm": 1.5
+  },
+  "sources": {
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "bytes": 28489,
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "bytes": 1475,
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    },
+    "experiments/ultrasound-sweep/build_gestational.py": {
+      "bytes": 19648,
+      "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+    }
+  },
+  "declaredStandaloneReaders": [
+    "pregnancy-mid-abdomen",
+    "pregnancy-mid-placenta"
+  ],
+  "stock": {
+    "identity": {
+      "bytes": 223592,
+      "sha256": "55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3"
+    },
+    "owningArchive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-mid-abdomen.zip",
+    "archiveIdentity": {
+      "sha256": "93f264c158b418d81b9c764255ef79ed48962371021b4b8e80244496030dfca8",
+      "bytes": 2137002
+    },
+    "member": "geometry/55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3.mesh",
+    "workedAlias": "worked/sweeps/pregnancy-mid-abdomen/scenes/cord.mesh"
+  },
+  "display": {
+    "path": "models/pregnancy_mid_ultrasound/exports/r05/cord.mesh",
+    "identity": {
+      "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+      "bytes": 125168,
+      "triangles": 6952
+    }
+  }
+}

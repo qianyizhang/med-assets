@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "evidenceSha256": {
+    "mid-r1-pregnancy-mid-brain-48.jpg": "e98dba3b9e9b86783d67df8974b2e588c71cbe50e84d8b55d09f813ba6153bcc",
+    "mid-r1-pregnancy-mid-heart-8.jpg": "4bae828e785db61107732393022033d1cb25c0403bfc039177c640516fad442e",
+    "mid-r1-pregnancy-mid-abdomen-48.jpg": "bca60ba8a26a848cbe58042d0128e3a655c1d7e260b2ee7a752025c945463625",
+    "mid-r1-pregnancy-mid-spine-limbs-10.jpg": "d3c308697eb13ba51ae57cb6c3b6627884ec940390fb545150d1a9baa5db7add",
+    "mid-r1-pregnancy-mid-placenta-12.jpg": "1bf9bcdc19c9a7bed15a3798f542935e40ae4c569252a99964b57daf42574e22",
+    "mid-r1-pregnancy-mid-placenta-48.jpg": "0748b897334306d3d4375013ad825fc13091e473463b784ae6b046f975c053e2",
+    "mid-q4-pregnancy-mid-brain-48.jpg": "3c5a0ea03d8dd8bcde5aa54c02d4b70ec1a929b7772ab7c9f231adc7498efb1d",
+    "mid-q4-pregnancy-mid-heart-8.jpg": "0bf77c8b9133ce389a49b5ce4cfc2b2be9e36bb90f41a64980b569b454a16e3b",
+    "mid-q4-pregnancy-mid-abdomen-48.jpg": "d8f804dbaef0add4503b5412d1c99cac7553a5165ff857fdf3dcc44eec15802c",
+    "mid-q4-pregnancy-mid-spine-limbs-10.jpg": "604cf07d592423d44bf50d69e63027058e49346146eec2f92296fe75556b7080",
+    "mid-q4-pregnancy-mid-placenta-12.jpg": "0c99bd7968b4280bf788e2f82c2b14726b01beaf36e26d8981db2f86f48437f1",
+    "early-first-pregnancy-early-12-sagittal-default.png": "e40571f7e47ec9dee2e2de88db1e2a665e2c4fa80df1563ae4c9f6e155e43e8e",
+    "early-first-pregnancy-early-12-oblique-default.png": "3701b148fb8661d599802e28dd3c7ba3e1f1c1ea84b2ac7dc06cb4d26e7a747d",
+    "early-first-pregnancy-early-12-overlay.png": "e785c06c7f5279f08c5e011e4cde10ec16ef0931018d4e5a6efbd3a509c4107b",
+    "early-first-pregnancy-fetus-12-sagittal-default.png": "83fd20c1ef05ffae357ec85974f3cc48cf6fa8cb5da460616b19f8dff18b4b85",
+    "early-first-pregnancy-fetus-12-oblique-default.png": "67e5ddaf7cf22fa0841bdd91c694e30df274e431bc11e38ea5116d81383397c5",
+    "early-first-pregnancy-fetus-12-overlay.png": "190ee7ad90e3ec16f22b8a6077bcc27ea6b4fc348db463f8b1fd45f35e21a95f",
+    "early-first-pregnancy-placenta-12-sagittal-default.png": "afc3aaf6f5443de7c5eb4f6995d0ab95fb5bca5cce6ce067c606ec7d24bb6408",
+    "early-first-pregnancy-placenta-12-oblique-default.png": "0ae82a44e8a6e3bbd4e4f37e29f53936f8491b98a145d1674040cb0a962fee33",
+    "early-first-pregnancy-placenta-12-overlay.png": "9efa1ade66078a9363501ea1518731199d487931917c1b87892e0e33dd38557f",
+    "late-q7-pregnancy-late-biometry-12-axial-default.png": "9dbcefa52eb5cdd097be184ddda9008cb9675ae50c1ba7269deda52ce6fa12a3",
+    "late-q7-pregnancy-late-biometry-12-oblique-default.png": "f8ae56f457c44e2bbce23ceac73fb2c083caf060e83e7736a983b9963a9c33b0",
+    "late-q7-pregnancy-late-cord-12-axial-default.png": "9a7f111719b5b59331200074a8d9061eb192c21ccfe7b59e488abc5d857ba75a",
+    "late-q7-pregnancy-late-cord-12-oblique-default.png": "25e7e0015340d41723fe97c15746a1fdbd79f3ef0bddb64dcfd1d0e01bdb0dfd",
+    "late-q7-pregnancy-late-presentation-12-sagittal-default.png": "43a6b54e20f82094d7f4e477d16d24e213527e9c1cec799b7051c9fef4a50c5b",
+    "late-q7-pregnancy-late-presentation-12-oblique-default.png": "243d8f5105b6c85dab79afb74b40fe9a15ff98ba9b497871b151a28a5afe9829"
+  },
+  "measurementsSha256": "03184a6ce5ac4948199112df0c661097bf5fe203e7aaa8771481ddf37771b167",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-mid@r06:uterus",
+      "meshSha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+      "baseline": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the outer maternal contour surrounding the cranial target and posterior disc.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent intersections of the frame-12 beam recover both intervals of wall material, 14.14 and 16.90 mm in the candidate. All 16 stock-to-candidate protected rays retain their intervals. The mid 20-week registration and geometry replay exactly.",
+        "form": "Closed positive exterior and inward-facing lumen surround a separate cervical extension. Neutral opposite views show the authored taper and localized cap irregularity present in stock as well. Faceting is visible on the reduced shell at isolated close-up.",
+        "economy": "97,756 to 9,950 triangles. The largest sampled surface shift is 0.380 mm, the 24-view silhouette maximum is 0.71 px and the largest protected wall thickness shift is 0.104 mm.",
+        "readability": "The sagittal rim brackets the cranial target and the oblique view continues the outer contour beyond the red disc. Hiding the fetal exterior preserves both anchors."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 48 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-brain-48.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-mid@r06:uterus",
+      "meshSha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+      "baseline": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the enclosing wall relative to sector entry and the fetal chest plane.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent intersections of the frame-12 beam recover both intervals of wall material, 14.14 and 16.90 mm in the candidate. All 16 stock-to-candidate protected rays retain their intervals. The mid 20-week registration and geometry replay exactly.",
+        "form": "Closed positive exterior and inward-facing lumen surround a separate cervical extension. Neutral opposite views show the authored taper and localized cap irregularity present in stock as well. Faceting is visible on the reduced shell at isolated close-up.",
+        "economy": "97,756 to 9,950 triangles. The largest sampled surface shift is 0.380 mm, the 24-view silhouette maximum is 0.71 px and the largest protected wall thickness shift is 0.104 mm.",
+        "readability": "The sector crosses the outer rim before reaching the central chamber group in axial and oblique views. The fetal toggle clears the central cluster while preserving this ordering."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 8 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-heart-8.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-mid@r06:uterus",
+      "meshSha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+      "baseline": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the outside uterine contour surrounding the cord insertion window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent intersections of the frame-12 beam recover both intervals of wall material, 14.14 and 16.90 mm in the candidate. All 16 stock-to-candidate protected rays retain their intervals. The mid 20-week registration and geometry replay exactly.",
+        "form": "Closed positive exterior and inward-facing lumen surround a separate cervical extension. Neutral opposite views show the authored taper and localized cap irregularity present in stock as well. Faceting is visible on the reduced shell at isolated close-up.",
+        "economy": "97,756 to 9,950 triangles. The largest sampled surface shift is 0.380 mm, the 24-view silhouette maximum is 0.71 px and the largest protected wall thickness shift is 0.104 mm.",
+        "readability": "The cord and ROI sit inside the dark outer rim in axial and oblique views. The oblique contour can also be followed on the cord side. The magnified section corroborates the insertion only."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 48 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-abdomen-48.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-mid@r06:uterus",
+      "meshSha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+      "baseline": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the enclosing uterine contour surrounding the longitudinal spine view.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent intersections of the frame-12 beam recover both intervals of wall material, 14.14 and 16.90 mm in the candidate. All 16 stock-to-candidate protected rays retain their intervals. The mid 20-week registration and geometry replay exactly.",
+        "form": "Closed positive exterior and inward-facing lumen surround a separate cervical extension. Neutral opposite views show the authored taper and localized cap irregularity present in stock as well. Faceting is visible on the reduced shell at isolated close-up.",
+        "economy": "97,756 to 9,950 triangles. The largest sampled surface shift is 0.380 mm, the 24-view silhouette maximum is 0.71 px and the largest protected wall thickness shift is 0.104 mm.",
+        "readability": "In sagittal view the rim continues behind the back and below the flexed limbs into the cervical extension. The opposite side is corroborated obliquely; the available fetal toggle retains the landmarks."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 10 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-spine-limbs-10.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-mid@r06:uterus",
+      "meshSha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+      "baseline": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the lower uterine contour beside the modeled canal and posterior disc.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Independent intersections of the frame-12 beam recover both intervals of wall material, 14.14 and 16.90 mm in the candidate. All 16 stock-to-candidate protected rays retain their intervals. The mid 20-week registration and geometry replay exactly.",
+        "form": "Closed positive exterior and inward-facing lumen surround a separate cervical extension. Neutral opposite views show the authored taper and localized cap irregularity present in stock as well. Faceting is visible on the reduced shell at isolated close-up.",
+        "economy": "97,756 to 9,950 triangles. The largest sampled surface shift is 0.380 mm, the 24-view silhouette maximum is 0.71 px and the largest protected wall thickness shift is 0.104 mm.",
+        "readability": "The wall rim and cervical extension flank the blue canal in both 3D views. The colored wall in the full overlay separates the canal, wall and posterior disc at this stop."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-placenta-12.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "maternal_bladder",
+      "revision": "anatomy:authored:pregnancy-mid@r06:maternal-bladder",
+      "meshSha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+      "baseline": "5de60746e1703702f152b9194a3eb323ff2e0bea0699f15517c9a895653922e6",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled bladder anterior to the caudal uterine wall in both scenes and in the frame-12 section. Verify the section misses it at frame 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed frame-12 plane intersects both meshes and has the same 1,945.625 mm² sampled mask area. An independent triangle-plane test finds 234 crossings at frame 12, none at frame 48, and 16.44 mm clearance to the nearest bladder vertex at frame 48. Both views preserve the anterior gold compartment relative to the caudal wall.",
+        "form": "The isolated opposite views show a continuous, rounded ellipsoid with a broad highlight. One outward-facing closed genus-zero component preserves the authored schematic.",
+        "economy": "13,476 to 9,950 triangles. The 24-view silhouette maximum is 0.50 px and the largest sampled surface shift is 0.008 mm. The central frame-12 cut has identical sampled contours and the adjacent cuts deviate at most 0.25 mm.",
+        "readability": "The separate gold compartment is visible in the actual opening view. At enlarged scale its lower extent clips but remains visible in both saved 3D views. The gold section lies anterior to the caudal wall at frame 12. Frame 48 retains the 3D compartment while the section omits it."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-placenta-12.jpg",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-r1-pregnancy-mid-placenta-48.jpg",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-brain",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+      "meshSha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+      "baseline": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+      "reviewer": "Astra High · independent Q4 supported-view review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Place the craniofacial stop within the cavity boundary around the modeled fetal head.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "A separate positive closed surface encloses all sampled packed fetal vertices by at least 1.24 mm and cord vertices by at least 6.36 mm. The exact posterior disc straddles the authored cavity surface. Independent wall-distance measurements and the intact 20-week source explain the shared inner contour.",
+        "form": "Opposite neutral views show a continuous elongated modeled envelope and stock smoothed-profile transitions. One closed genus-zero surface supplies its outline. The shape represents the enclosing envelope, including occupied model contents.",
+        "economy": "43,616 to 9,950 triangles. The 24-view silhouette maximum is 0.50 px, the largest sampled 3D shift is 0.082 mm, and the protected plane sections stay within one 0.25 mm boundary sample.",
+        "readability": "At frame 48 the labeled green contour encloses the craniofacial stop in the sagittal plane and can be followed around the head in the oblique camera. Turning the line off leaves the outer wall and the same cranial landmarks visible."
+      },
+      "note": "Show cavity boundary on, torso 0%, 1.81× zoom. Hide fetal exterior is optional where present. Static orientation of the modeled 20-week section. The highlight draws over translucent surfaces and follows the complete plane cut. No clinical tracing, volumetry, or acquired-image segmentation.",
+      "comparison": {
+        "label": "Saved frame 48 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-brain-48.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+      "meshSha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+      "baseline": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+      "reviewer": "Astra High · independent Q4 supported-view review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Place the transverse chamber view within the cavity around the modeled thorax.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "A separate positive closed surface encloses all sampled packed fetal vertices by at least 1.24 mm and cord vertices by at least 6.36 mm. The exact posterior disc straddles the authored cavity surface. Independent wall-distance measurements and the intact 20-week source explain the shared inner contour.",
+        "form": "Opposite neutral views show a continuous elongated modeled envelope and stock smoothed-profile transitions. One closed genus-zero surface supplies its outline. The shape represents the enclosing envelope, including occupied model contents.",
+        "economy": "43,616 to 9,950 triangles. The 24-view silhouette maximum is 0.50 px, the largest sampled 3D shift is 0.082 mm, and the protected plane sections stay within one 0.25 mm boundary sample.",
+        "readability": "At frame 8 the narrower axial loop brackets the chamber group; in the oblique camera the same loop opens around the thorax in the selected plane. The target remains identifiable with the fetal exterior either visible or hidden."
+      },
+      "note": "Show cavity boundary on, torso 0%, 1.81× zoom. Hide fetal exterior is optional where present. Static orientation of the modeled 20-week section. The highlight draws over translucent surfaces and follows the complete plane cut. No clinical tracing, volumetry, or acquired-image segmentation.",
+      "comparison": {
+        "label": "Saved frame 8 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-heart-8.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+      "meshSha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+      "baseline": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+      "reviewer": "Astra High · independent Q4 supported-view review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the cavity around the cord loop between the modeled fetus and posterior disc.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "A separate positive closed surface encloses all sampled packed fetal vertices by at least 1.24 mm and cord vertices by at least 6.36 mm. The exact posterior disc straddles the authored cavity surface. Independent wall-distance measurements and the intact 20-week source explain the shared inner contour.",
+        "form": "Opposite neutral views show a continuous elongated modeled envelope and stock smoothed-profile transitions. One closed genus-zero surface supplies its outline. The shape represents the enclosing envelope, including occupied model contents.",
+        "economy": "43,616 to 9,950 triangles. The 24-view silhouette maximum is 0.50 px, the largest sampled 3D shift is 0.082 mm, and the protected plane sections stay within one 0.25 mm boundary sample.",
+        "readability": "At frame 48 the green contour can be followed around the selected cord plane and across the disc side. In the axial and oblique scenes the purple cord loop and the window remain visible; part of the 3D loop projects beyond the planar cut. The magnified section continues to show the insertion."
+      },
+      "note": "Show cavity boundary on, torso 0%, 1.81× zoom. Hide fetal exterior is optional where present. Static orientation of the modeled 20-week section. The highlight draws over translucent surfaces and follows the complete plane cut. No clinical tracing, volumetry, or acquired-image segmentation.",
+      "comparison": {
+        "label": "Saved frame 48 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-abdomen-48.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+      "meshSha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+      "baseline": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+      "reviewer": "Astra High · independent Q4 supported-view review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the cavity around the modeled back and flexed limbs at the longitudinal stop.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "A separate positive closed surface encloses all sampled packed fetal vertices by at least 1.24 mm and cord vertices by at least 6.36 mm. The exact posterior disc straddles the authored cavity surface. Independent wall-distance measurements and the intact 20-week source explain the shared inner contour.",
+        "form": "Opposite neutral views show a continuous elongated modeled envelope and stock smoothed-profile transitions. One closed genus-zero surface supplies its outline. The shape represents the enclosing envelope, including occupied model contents.",
+        "economy": "43,616 to 9,950 triangles. The 24-view silhouette maximum is 0.50 px, the largest sampled 3D shift is 0.082 mm, and the protected plane sections stay within one 0.25 mm boundary sample.",
+        "readability": "At frame 10 the green loop follows the longitudinal plane beside the back and flexed limbs; the oblique camera shows how the cut passes the skeletal landmarks. The retained bone markers and outer wall orient the learner, including with the fetal exterior hidden."
+      },
+      "note": "Show cavity boundary on, torso 0%, 1.81× zoom. Hide fetal exterior is optional where present. Static orientation of the modeled 20-week section. The highlight draws over translucent surfaces and follows the complete plane cut. No clinical tracing, volumetry, or acquired-image segmentation.",
+      "comparison": {
+        "label": "Saved frame 10 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-spine-limbs-10.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "amniotic_cavity",
+      "revision": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
+      "meshSha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+      "baseline": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+      "reviewer": "Astra High · independent Q4 supported-view review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the inner cavity margin relative to the modeled posterior disc.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "A separate positive closed surface encloses all sampled packed fetal vertices by at least 1.24 mm and cord vertices by at least 6.36 mm. The exact posterior disc straddles the authored cavity surface. Independent wall-distance measurements and the intact 20-week source explain the shared inner contour.",
+        "form": "Opposite neutral views show a continuous elongated modeled envelope and stock smoothed-profile transitions. One closed genus-zero surface supplies its outline. The shape represents the enclosing envelope, including occupied model contents.",
+        "economy": "43,616 to 9,950 triangles. The 24-view silhouette maximum is 0.50 px, the largest sampled 3D shift is 0.082 mm, and the protected plane sections stay within one 0.25 mm boundary sample.",
+        "readability": "At frame 12 the labeled planar loop traverses the posterior disc in both views, continues around the cavity, and remains distinct from the outer wall and cyan canal. Of 216 independently matched contour segments, 53 have midpoints inside the exact disc. The full section supplies disc and wall context."
+      },
+      "note": "Show cavity boundary on, torso 0%, 1.81× zoom. Hide fetal exterior is optional where present. Static orientation of the modeled 20-week section. The highlight draws over translucent surfaces and follows the complete plane cut. No clinical tracing, volumetry, or acquired-image segmentation.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/mid-q4-pregnancy-mid-placenta-12.jpg",
+        "candidateLabel": "Independently reviewed witness"
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "gestational_rim",
+      "revision": "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim",
+      "meshSha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+      "baseline": "6ec6c4d429ead6735c69b94b74e421007027486814f5fed2c9a0103a242d351f",
+      "reviewer": "Astra High, independent agent review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled chorionic rim around the sac within the maternal uterine contour. Distinguish the outer pink rim from the inner amnion and embryo with the magnified frame-12 section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Two oriented shells retain four central-ray crossings and up to 0.005 mm material-run change. The sac and inner rim nearly coincide, including one signed flip of 0.00013 mm.",
+        "form": "Neutral views show a regular ellipsoid. The section exposes the separate luminal face. Its simple form follows the authored subtraction.",
+        "readability": "The magnified overlay shows the broad pink rim outside the dark sac and the thinner blue amnion. The oblique companion preserves the uterine context.",
+        "economy": "9,950 triangles replace 225,720. Worst measured turning silhouette difference is 0.35 px at 2 px/mm."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-early-12-sagittal-default.png",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-early-12-oblique-default.png",
+            "candidateLabel": "Independently reviewed witness"
+          },
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-early-12-overlay.png",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "maternal_bladder",
+      "revision": "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder",
+      "meshSha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+      "baseline": "7f6bcb1d497b02f9492ae52c530b99b007d6c5b25584c97b9e5d8981cfb7a762",
+      "reviewer": "Astra High, independent agent review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the gold anterior and caudal maternal bladder in 3D and distinguish it from the small intrafetal bladder. The central frame-12 ray misses the maternal bladder. The peripheral B-mode sector includes it without a maternal overlay label.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The single closed surface preserves approximately 1.25 mm measured minimum separation from the modeled uterus and has zero central-ray crossings in stock and candidate. The ordinary sector sampler found 3,415 maternal and 147 fetal bladder pixels.",
+        "form": "The anterior contour is smoothly rounded. The posterior impression follows the authored uterine exclusion. The reverse neutral diagnostic shows the sharp transition to this impression.",
+        "readability": "Sagittal and oblique views place the gold anterior structure outside the uterine wall. Hiding the fetal exterior exposes the small, separate intrafetal bladder. The full section labels the fetal bladder only of the two.",
+        "economy": "9,950 triangles replace 28,516. Largest sampled offset is 0.022 mm and the worst turning silhouette change is 0.50 px."
+      },
+      "note": "Static orientation of the authored model at the named stop. The central ray misses the maternal bladder. The sector periphery includes 3,415 maternal bladder pixels without a maternal overlay label. The section separately labels the fetal bladder.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-fetus-12-sagittal-default.png",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-fetus-12-oblique-default.png",
+            "candidateLabel": "Independently reviewed witness"
+          },
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-fetus-12-overlay.png",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "maternal_bladder",
+      "revision": "anatomy:authored:pregnancy-first@maternal-context-r01:maternal-bladder",
+      "meshSha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+      "baseline": "7f6bcb1d497b02f9492ae52c530b99b007d6c5b25584c97b9e5d8981cfb7a762",
+      "reviewer": "Astra High, independent agent review",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the anterior maternal bladder between the probe and lower uterine wall and distinguish it from the posterior placental disc. Corroborate that relationship in the full frame-12 section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The two central-ray wall crossings move by at most 0.0082 mm. The saved sector depicts 4,295 maternal bladder pixels with its overlay role enabled.",
+        "form": "The rounded anterior body and posterior uterine impression retain their separation and silhouette in both diagnostic views. The posterior impression is an editorial clearance in this authored shape.",
+        "readability": "The section shows the gold bladder superficial to the wall and separate from the pink posterior placental disc. The oblique view confirms the anterior placement.",
+        "economy": "The shared 9,950-triangle mesh retains the outline within 0.50 px, and protected material-run length shifts by 0.0056 mm on this central ray."
+      },
+      "note": "Static orientation of the authored model at the named stop.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-placenta-12-sagittal-default.png",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-placenta-12-oblique-default.png",
+            "candidateLabel": "Independently reviewed witness"
+          },
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/early-first-pregnancy-placenta-12-overlay.png",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus",
+      "meshSha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+      "baseline": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+      "reviewer": "Astra High independent Q7 round one",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the enclosing maternal outer contour around the modeled cranial plane in the 3D companion.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact stock geometry comparison includes all 2,005 oriented protected facets, all eight caudal opening windows and a closed outward genus-13 shell. Matched native pose and retained neighboring roles bind this test to the saved frame.",
+        "form": "Neutral stock and Q7 views show the same broad lobes and inferior narrowing. Faceting is visible under neutral flat light. The teaching view supports the outer shape and does not establish individual aperture anatomy.",
+        "readability": "The axial contour surrounds the foreshortened interior. The oblique view locates the head at the lower pole, where the sector meets it. With fetal exterior hidden the enclosing maternal contour persists.",
+        "economy": "9,950 triangles replace 193,852. Full 24-view outline differences peak at 0.791 px at 2 px/mm and protected caudal-window fill masks are pixel-identical."
+      },
+      "note": "Static modeled outer-wall orientation in the named companion. Internal cavity identification, cervical patency, wall thickness, calipers, fetal measurement, diagnosis and clinical validation are outside scope.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/late-q7-pregnancy-late-biometry-12-axial-default.png",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/late-q7-pregnancy-late-biometry-12-oblique-default.png",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-cord",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus",
+      "meshSha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+      "baseline": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+      "reviewer": "Astra High independent Q7 round one",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Follow the outer maternal wall around the modeled cord insertion window and distinguish it from the anterior disc and cord.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact stock geometry comparison includes all 2,005 oriented protected facets, all eight caudal opening windows and a closed outward genus-13 shell. Matched native pose and retained neighboring roles bind this test to the saved frame.",
+        "form": "Neutral stock and Q7 views show the same broad lobes and inferior narrowing. Faceting is visible under neutral flat light. The teaching view supports the outer shape and does not establish individual aperture anatomy.",
+        "readability": "The axial view shows the broad external contour. In the oblique view it runs outside the red anterior placental disc and purple cord. The close crop supports local orientation around the insertion.",
+        "economy": "9,950 triangles replace 193,852. Full 24-view outline differences peak at 0.791 px at 2 px/mm and protected caudal-window fill masks are pixel-identical."
+      },
+      "note": "Static modeled outer-wall orientation in the named companion. Internal cavity identification, cervical patency, wall thickness, calipers, fetal measurement, diagnosis and clinical validation are outside scope.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/late-q7-pregnancy-late-cord-12-axial-default.png",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/late-q7-pregnancy-late-cord-12-oblique-default.png",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "uterus",
+      "revision": "anatomy:authored:pregnancy-late@maternal-context-r01:uterus",
+      "meshSha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+      "baseline": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+      "reviewer": "Astra High independent Q7 round one",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the lower maternal outer wall around the modeled presenting head and follow its approach toward the cervical region.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Exact stock geometry comparison includes all 2,005 oriented protected facets, all eight caudal opening windows and a closed outward genus-13 shell. Matched native pose and retained neighboring roles bind this test to the saved frame.",
+        "form": "Neutral stock and Q7 views show the same broad lobes and inferior narrowing. Faceting is visible under neutral flat light. The teaching view supports the outer shape and does not establish individual aperture anatomy.",
+        "readability": "The sagittal view shows the translucent wall broader than the pale head, narrowing inferiorly toward the cervical marker. The oblique view and uterus omission distinguish the wall from the head, small anterior bladder and the marker.",
+        "economy": "9,950 triangles replace 193,852. Full 24-view outline differences peak at 0.791 px at 2 px/mm and protected caudal-window fill masks are pixel-identical."
+      },
+      "note": "Static modeled outer-wall orientation in the named companion. Internal cavity identification, cervical patency, wall thickness, calipers, fetal measurement, diagnosis and clinical validation are outside scope.",
+      "comparison": {
+        "label": "Saved frame 12 and matched view",
+        "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/late-q7-pregnancy-late-presentation-12-sagittal-default.png",
+        "candidateLabel": "Independently reviewed witness",
+        "views": [
+          {
+            "label": "Saved frame 12 and matched view",
+            "candidate": "asset-reviews/pregnancy-maternal-context-wave-5a/late-q7-pregnancy-late-presentation-12-oblique-default.png",
+            "candidateLabel": "Independently reviewed witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed input and view identities",
+          "href": "asset-reviews/pregnancy-maternal-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ]
+}

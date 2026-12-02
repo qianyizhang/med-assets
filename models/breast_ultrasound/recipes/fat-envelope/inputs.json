@@ -1,0 +1,150 @@
+{
+  "sourceStudyCommit": "7cf74dd402529996a091442b8a69f017686ac9ca",
+  "previousOfficialManifestSha256": "ed3274f75cc9a0f33dbe24d1a7ca0ef9cd15c25306b84d1589c94a7e4b43f6a1",
+  "independentReviewSha256": "8f279984a6c136635d41b3aadd4474c416918ea2895178cc62fdb073ad6867d5",
+  "nativeFatDonor": {
+    "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+    "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+    "bytes": 32567624
+  },
+  "nativeNodeNames": [
+    "VH_F_fat_R",
+    "VH_F_fat_L"
+  ],
+  "blenderCommit": "fab76e95306d",
+  "versions": {
+    "python": "3.12",
+    "numpy": "2.2.6",
+    "scipy": "1.16.1",
+    "pillow": "11.3.0"
+  },
+  "passes": 12,
+  "reviewedOutlineGuards": {
+    "breast": "4ac2f471eca0800f31fe2cece083a8ec58fc5fb4ab22d5c21ebcc0426ed274bc",
+    "breast-subareolar": "d4f2934f338750922b33fe609f6e36f3986d3c7d5cd969c81c9f1fd93e64230e"
+  },
+  "recipeSources": {
+    "experiments/ultrasound-sweep/breast_anatomy.py": {
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+      "bytes": 14018
+    },
+    "experiments/ultrasound-sweep/breast_layers.py": {
+      "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+      "bytes": 6324
+    },
+    "experiments/ultrasound-sweep/breast_nipple.py": {
+      "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+      "bytes": 4901
+    },
+    "experiments/ultrasound-sweep/build_breast.py": {
+      "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+      "bytes": 39983
+    },
+    "experiments/ultrasound-sweep/display_body.py": {
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    "experiments/ultrasound-sweep/gallery_reference_sources.py": {
+      "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+      "bytes": 6027
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/scene_assets.py": {
+      "sha256": "216bcef9436cef260d515fcaa450d26ace6f9470949e4b32427241b1b87eaaa9",
+      "bytes": 3528
+    },
+    "lib/med_assets/triangle_geometry.py": {
+      "sha256": "8eb51df1814ef76580821386ea5bf976d4b59cd2791814cf91d81af1b2520184",
+      "bytes": 975
+    },
+    "models/breast_ultrasound/recipes/fat-envelope/protect.py": {
+      "sha256": "a9db73bf724cde0e09687d0eeab5366f933eaae9ef8b573736d4b422dccaec58",
+      "bytes": 4490
+    },
+    "models/breast_ultrasound/recipes/fat-envelope/reduce.py": {
+      "sha256": "729ea975860b37737c4ffdb10af54f271c0bfab575820d1a44bc05c07b582b03",
+      "bytes": 2131
+    },
+    "models/skin/recipes/navigation-trial/build.py": {
+      "sha256": "32218e25d3fe39a2cb1d59c5236ad783a38d75f5fca1caddb6fcc8d5cc966094",
+      "bytes": 6995
+    }
+  },
+  "routes": {
+    "breast": {
+      "revision": "r03",
+      "placement": "supine",
+      "stock": {
+        "sha256": "dd992ddce62b0f9a1943120bfb8b0ae389a13b6a2b0e182a759f26fafa95e1f0",
+        "bytes": 4958444
+      },
+      "candidate": {
+        "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
+        "bytes": 1710056,
+        "triangles": 95142
+      },
+      "archive": {
+        "path": "experiments/ultrasound-sweep/gallery-discovery/breast.zip",
+        "sha256": "dabaf5cd5c90f3b7e93f02ca4110a8935aaeb26d77d4ff9fa1b5b9a326c5b60a",
+        "bytes": 16189905
+      },
+      "poses": {
+        "path": "poses.json",
+        "sha256": "e55ed449805a961492caa6ebf45e4bc68b71e6b6dfea038d5726fd34073ca2af",
+        "bytes": 1119069
+      },
+      "torso": {
+        "path": "geometry/7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada.mesh",
+        "sha256": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
+        "bytes": 5660132
+      },
+      "fieldWidthMm": 38,
+      "sectorDepthMm": 76,
+      "protection": {
+        "stockFaces": 3610,
+        "turningOutlineFaces": 49701,
+        "totalFaces": 53058,
+        "lockedVertices": 29385
+      }
+    },
+    "breast-subareolar": {
+      "revision": "r04",
+      "placement": "native",
+      "stock": {
+        "sha256": "1a13805171d4743dc65964d9682687915134bcf5ce8bbd18a7eed85a6ff94cfc",
+        "bytes": 4958444
+      },
+      "candidate": {
+        "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+        "bytes": 1873172,
+        "triangles": 104204
+      },
+      "archive": {
+        "path": "experiments/ultrasound-sweep/gallery-discovery/breast-subareolar.zip",
+        "sha256": "da66b7469104f1941c96f2a6e6b87473c74cecdd115f721a1d532337670440fb",
+        "bytes": 16070661
+      },
+      "poses": {
+        "path": "poses.json",
+        "sha256": "55c6fd17756350ac635a35a1c0921f9a98d916f26d2f0335665a51d1c0dc7750",
+        "bytes": 1502438
+      },
+      "torso": {
+        "path": "geometry/569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2.mesh",
+        "sha256": "569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2",
+        "bytes": 3571808
+      },
+      "fieldWidthMm": 32,
+      "sectorDepthMm": 26,
+      "protection": {
+        "stockFaces": 8918,
+        "turningOutlineFaces": 53896,
+        "totalFaces": 62697,
+        "lockedVertices": 34584
+      }
+    }
+  }
+}

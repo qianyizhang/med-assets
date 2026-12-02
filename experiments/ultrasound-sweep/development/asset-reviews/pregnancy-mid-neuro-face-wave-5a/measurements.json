@@ -1,0 +1,1194 @@
+{
+  "version": 1,
+  "productionBase": "bfe873e427dafaea206fa81cc821ccd429a66479",
+  "predecessorManifest": {
+    "sha256": "668251db1f70fb08e23f770b466ffc0843b6bbfe081506c3baa28dfca0a5cafc",
+    "bytes": 4354069
+  },
+  "renderer": {
+    "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+    "bytes": 51671
+  },
+  "signedDecisionSources": {
+    "signed-round-1.json": {
+      "sha256": "371300a1bce4dbbc2a67dd80f241e5e733cb38ddd13bbffc53f3d9d30266b718",
+      "bytes": 24583
+    },
+    "signed-round-2.json": {
+      "sha256": "51a2fefe491cfa4c2f44ecc88011a3b7c7557d647c2c81e199bb4c4542760147",
+      "bytes": 3067
+    }
+  },
+  "approvedPorts": {
+    "ventricles": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "ventricles",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:ventricles",
+        "registration": "native",
+        "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+        "task": "Locate both modeled lateral ventricular spaces on either side of the midline at frame 12.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -44.0608,
+          32.9726,
+          43.4772,
+          94.2492
+        ],
+        "observation": "Two separate curved spaces flank the sheet in section. The oblique view reveals a broader posterior end on each side.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/a3e46d67c13b46a06e5ea04cf325007a0d3ce214446389755d871f5f858751d1.mesh",
+          "sha256": "a3e46d67c13b46a06e5ea04cf325007a0d3ce214446389755d871f5f858751d1",
+          "bytes": 481160,
+          "triangles": 26728,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee.mesh",
+          "bytes": 36056,
+          "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "ventricles",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.09900242246585461,
+          "worstOutlinePx": 0.9013878188659973,
+          "components": 2,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-12.png",
+        "savedSection": "browser-candidate/overlay-12.png"
+      },
+      "export": {
+        "id": "ventricles",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/ventricles.mesh",
+        "bytes": 36056,
+        "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "ventricles"
+        ]
+      },
+      "before": {
+        "path": "geometry/a3e46d67c13b46a06e5ea04cf325007a0d3ce214446389755d871f5f858751d1.mesh",
+        "mesh": {
+          "sha256": "a3e46d67c13b46a06e5ea04cf325007a0d3ce214446389755d871f5f858751d1",
+          "bytes": 481160
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee.mesh",
+        "mesh": {
+          "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "ventricles",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/ventricles.mesh"
+      ]
+    },
+    "choroid": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "choroid",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:choroid",
+        "registration": "native",
+        "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+        "task": "Distinguish the paired choroid profiles inside the modeled lateral ventricles at frame 12.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -44.0608,
+          32.9726,
+          43.4772,
+          94.2492
+        ],
+        "observation": "Two short tapered profiles are nested inside the broader ventricular contours. Axial 3D separates them and oblique reveals one partly behind surrounding structures.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/96103923d48e6ed216b2cd300cd418ca6f57f983583b39a3e4c4d56a07277e1d.mesh",
+          "sha256": "96103923d48e6ed216b2cd300cd418ca6f57f983583b39a3e4c4d56a07277e1d",
+          "bytes": 163136,
+          "triangles": 9060,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93.mesh",
+          "bytes": 36056,
+          "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "choroid",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.10328078759622057,
+          "worstOutlinePx": 0.5,
+          "components": 2,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-12.png",
+        "savedSection": "browser-candidate/overlay-12.png"
+      },
+      "export": {
+        "id": "choroid",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/choroid.mesh",
+        "bytes": 36056,
+        "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "choroid"
+        ]
+      },
+      "before": {
+        "path": "geometry/96103923d48e6ed216b2cd300cd418ca6f57f983583b39a3e4c4d56a07277e1d.mesh",
+        "mesh": {
+          "sha256": "96103923d48e6ed216b2cd300cd418ca6f57f983583b39a3e4c4d56a07277e1d",
+          "bytes": 163136
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93.mesh",
+        "mesh": {
+          "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "choroid",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/choroid.mesh"
+      ]
+    },
+    "falx": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "falx",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:falx",
+        "registration": "native",
+        "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+        "task": "Follow the modeled midline sheet separating the two ventricular profiles at frame 12.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 12,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -44.0608,
+          32.9726,
+          43.4772,
+          94.2492
+        ],
+        "observation": "The edge-on line in section runs between both ventricular profiles. The oblique view reveals the face of a thin continuous sheet.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/c505ec4395e9b1167a39dd92aabb5930dc48a4cb78105e2aa43c90dc44e04a06.mesh",
+          "sha256": "c505ec4395e9b1167a39dd92aabb5930dc48a4cb78105e2aa43c90dc44e04a06",
+          "bytes": 1250672,
+          "triangles": 69480,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140.mesh",
+          "bytes": 36032,
+          "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "falx",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.04089046927069309,
+          "worstOutlinePx": 0.5,
+          "components": 1,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-12.png",
+        "savedSection": "browser-candidate/overlay-12.png"
+      },
+      "export": {
+        "id": "falx",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/falx.mesh",
+        "bytes": 36032,
+        "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "falx"
+        ]
+      },
+      "before": {
+        "path": "geometry/c505ec4395e9b1167a39dd92aabb5930dc48a4cb78105e2aa43c90dc44e04a06.mesh",
+        "mesh": {
+          "sha256": "c505ec4395e9b1167a39dd92aabb5930dc48a4cb78105e2aa43c90dc44e04a06",
+          "bytes": 1250672
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140.mesh",
+        "mesh": {
+          "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "falx",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/falx.mesh"
+      ]
+    },
+    "cavum": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "cavum",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
+        "registration": "native",
+        "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+        "task": "Locate the modeled cavum on the midline next to the paired thalami in the frame-20 head section.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 20,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -46.9787,
+          34.7234,
+          46.3951,
+          100.0851
+        ],
+        "observation": "The small rounded midline space is visible immediately adjacent to the paired thalami in section. The axial and oblique omissions expose its small 3D footprint.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/530b977ec2c98512e1e33f7bc9742fd8a3514afd1c5272b3010255061b66364b.mesh",
+          "sha256": "530b977ec2c98512e1e33f7bc9742fd8a3514afd1c5272b3010255061b66364b",
+          "bytes": 47984,
+          "triangles": 2664,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e.mesh",
+          "bytes": 36032,
+          "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "cavum",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.008801463850110101,
+          "worstOutlinePx": 0.25,
+          "components": 1,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-20.png",
+        "savedSection": "browser-candidate/overlay-20.png"
+      },
+      "export": {
+        "id": "cavum",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cavum.mesh",
+        "bytes": 36032,
+        "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "cavum"
+        ]
+      },
+      "before": {
+        "path": "geometry/530b977ec2c98512e1e33f7bc9742fd8a3514afd1c5272b3010255061b66364b.mesh",
+        "mesh": {
+          "sha256": "530b977ec2c98512e1e33f7bc9742fd8a3514afd1c5272b3010255061b66364b",
+          "bytes": 47984
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e.mesh",
+        "mesh": {
+          "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "cavum",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/cavum.mesh"
+      ]
+    },
+    "cerebellum": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "cerebellum",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:cerebellum",
+        "registration": "native",
+        "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+        "task": "Locate the modeled posterior cerebellar lobes and connecting vermis at frame 28.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 28,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -46.9787,
+          44.6444,
+          46.3951,
+          110.0061
+        ],
+        "observation": "Two posterior lobes meet at the narrower modeled midline bridge. The section and oblique view support continuity of the schematic vermis.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/f017f7376bdae7b903df10ca21c30d6dc9de09a789b245e29c3511e7ade3f1d5.mesh",
+          "sha256": "f017f7376bdae7b903df10ca21c30d6dc9de09a789b245e29c3511e7ade3f1d5",
+          "bytes": 166784,
+          "triangles": 9264,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47.mesh",
+          "bytes": 36032,
+          "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "cerebellum",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.03894939754629119,
+          "worstOutlinePx": 0.3535533905932738,
+          "components": 1,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-28.png",
+        "savedSection": "browser-candidate/overlay-28.png"
+      },
+      "export": {
+        "id": "cerebellum",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cerebellum.mesh",
+        "bytes": 36032,
+        "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "cerebellum"
+        ]
+      },
+      "before": {
+        "path": "geometry/f017f7376bdae7b903df10ca21c30d6dc9de09a789b245e29c3511e7ade3f1d5.mesh",
+        "mesh": {
+          "sha256": "f017f7376bdae7b903df10ca21c30d6dc9de09a789b245e29c3511e7ade3f1d5",
+          "bytes": 166784
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47.mesh",
+        "mesh": {
+          "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "cerebellum",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/cerebellum.mesh"
+      ]
+    },
+    "cisterna_magna": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "cisterna_magna",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:cisterna-magna",
+        "registration": "native",
+        "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+        "task": "Locate the modeled posterior fluid space beside the cerebellum at frame 28.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 28,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -46.9787,
+          44.6444,
+          46.3951,
+          110.0061
+        ],
+        "observation": "The fluid-space crescent sits immediately behind the connected lobes in section. Its concave face follows the cerebellar boundary by construction.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/40afa787103cdd447bced840cd7291c087bc82bc3557773b0ce6c2031a3f0f67.mesh",
+          "sha256": "40afa787103cdd447bced840cd7291c087bc82bc3557773b0ce6c2031a3f0f67",
+          "bytes": 141728,
+          "triangles": 7872,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4.mesh",
+          "bytes": 36032,
+          "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "cisterna-magna",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.023866967442119608,
+          "worstOutlinePx": 0.25,
+          "components": 1,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-28.png",
+        "savedSection": "browser-candidate/overlay-28.png"
+      },
+      "export": {
+        "id": "cisterna-magna",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cisterna-magna.mesh",
+        "bytes": 36032,
+        "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "cisterna-magna"
+        ]
+      },
+      "before": {
+        "path": "geometry/40afa787103cdd447bced840cd7291c087bc82bc3557773b0ce6c2031a3f0f67.mesh",
+        "mesh": {
+          "sha256": "40afa787103cdd447bced840cd7291c087bc82bc3557773b0ce6c2031a3f0f67",
+          "bytes": 141728
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4.mesh",
+        "mesh": {
+          "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "cisterna-magna",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/cisterna_magna.mesh"
+      ]
+    },
+    "orbits": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "orbits",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:orbits",
+        "registration": "native",
+        "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+        "task": "Locate the two orbital regions above the lower nose-and-lip section in the coronal 3D head view at frame 38.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 38,
+        "cameras": [
+          "coronal",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -35.307,
+          13.7143,
+          34.7234,
+          62.7356
+        ],
+        "observation": "The two rounded orbital regions separate in coronal 3D. The oblique view retains a partial near-side witness. Both are above and clear of the unchanged lower section.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/09484e9e5e8ddcd9879c190275872ecb7c53299f6e10f77c41bfb313c10286cc.mesh",
+          "sha256": "09484e9e5e8ddcd9879c190275872ecb7c53299f6e10f77c41bfb313c10286cc",
+          "bytes": 205112,
+          "triangles": 11392,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e.mesh",
+          "bytes": 36056,
+          "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "orbits",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": null,
+          "worstOutlinePx": 0.75,
+          "components": 2,
+          "thinFeatureLimit": {
+            "purpose": "3D context above the nose and upper lip",
+            "savedFrame": 38,
+            "stockPlaneClearanceMm": 5.527328098418412,
+            "candidatePlaneClearanceMm": 5.520486566784896
+          }
+        },
+        "matchedScene": "roles-38.png",
+        "savedSection": "browser-candidate/overlay-38.png"
+      },
+      "export": {
+        "id": "orbits",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/orbits.mesh",
+        "bytes": 36056,
+        "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "orbits"
+        ]
+      },
+      "before": {
+        "path": "geometry/09484e9e5e8ddcd9879c190275872ecb7c53299f6e10f77c41bfb313c10286cc.mesh",
+        "mesh": {
+          "sha256": "09484e9e5e8ddcd9879c190275872ecb7c53299f6e10f77c41bfb313c10286cc",
+          "bytes": 205112
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e.mesh",
+        "mesh": {
+          "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "orbits",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/orbits.mesh"
+      ]
+    },
+    "nares": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "nares",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:nares",
+        "registration": "native",
+        "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+        "task": "Locate both modeled nares above the continuous lip in the coronal face view and section at frame 38.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "frame": 38,
+        "cameras": [
+          "coronal",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -35.307,
+          13.7143,
+          34.7234,
+          62.7356
+        ],
+        "observation": "The section resolves two separate purple profiles above the intact lip. Coronal omission independently removes two islands of 42 and 40 pixels. Oblique removes two of 55 pixels each.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513.mesh",
+          "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+          "bytes": 34760,
+          "triangles": 1928,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513.mesh",
+          "bytes": 34760,
+          "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+          "triangles": 1928,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "nares",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.0,
+          "worstOutlinePx": 0.0,
+          "components": 2,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-38.png",
+        "savedSection": "browser-candidate/overlay-38.png"
+      },
+      "export": {
+        "id": "nares",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nares.mesh",
+        "bytes": 34760,
+        "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+        "triangles": 1928,
+        "format": "mesh",
+        "partIds": [
+          "nares"
+        ]
+      },
+      "before": {
+        "path": "geometry/de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513.mesh",
+        "mesh": {
+          "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+          "bytes": 34760
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513.mesh",
+        "mesh": {
+          "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+          "bytes": 34760,
+          "triangles": 1928
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "nares",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/nares.mesh"
+      ]
+    },
+    "upper_lip": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "upper_lip",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:upper-lip",
+        "registration": "native",
+        "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+        "task": "Follow the modeled upper-lip contour beneath both nares in the frame-38 coronal face view and section.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 38,
+        "cameras": [
+          "coronal",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -35.307,
+          13.7143,
+          34.7234,
+          62.7356
+        ],
+        "observation": "The section shows a continuous pink band with a small midline dip below the paired nares. The coronal 3D contour stays continuous and the oblique view locates its depth.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/25e8db3a47eea8fb04b9b2a090fb3c62e99dd2131ad9644b31f95cc811b8ad9e.mesh",
+          "sha256": "25e8db3a47eea8fb04b9b2a090fb3c62e99dd2131ad9644b31f95cc811b8ad9e",
+          "bytes": 79376,
+          "triangles": 4408,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2.mesh",
+          "bytes": 36032,
+          "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+          "triangles": 2000,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "upper-lip",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.011707097472622777,
+          "worstOutlinePx": 0.3535533905932738,
+          "components": 1,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-38.png",
+        "savedSection": "browser-candidate/overlay-38.png"
+      },
+      "export": {
+        "id": "upper-lip",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/upper-lip.mesh",
+        "bytes": 36032,
+        "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "upper-lip"
+        ]
+      },
+      "before": {
+        "path": "geometry/25e8db3a47eea8fb04b9b2a090fb3c62e99dd2131ad9644b31f95cc811b8ad9e.mesh",
+        "mesh": {
+          "sha256": "25e8db3a47eea8fb04b9b2a090fb3c62e99dd2131ad9644b31f95cc811b8ad9e",
+          "bytes": 79376
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2.mesh",
+        "mesh": {
+          "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "upper-lip",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/upper_lip.mesh"
+      ]
+    },
+    "nasal_bone": {
+      "signed": {
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "nasal_bone",
+        "ref": "anatomy:authored:pregnancy-mid@neuro-face-r01:nasal-bone",
+        "registration": "native",
+        "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+        "task": "Locate the short modeled nasal bridge along the midsagittal profile at frame 48.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 3
+        },
+        "frame": 48,
+        "cameras": [
+          "sagittal",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -49.8967,
+          20.1337,
+          49.3131,
+          89.5805
+        ],
+        "observation": "The short bridge projects above the forehead line on the magnified midsagittal section and forms a distinct 98-pixel oblique 3D sliver. Sagittal 3D alone leaves only a 28-pixel fragment.",
+        "demonstratedUse": "static modeled orientation",
+        "before": {
+          "route": "/ultrasound-player/geometry/434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d.mesh",
+          "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+          "bytes": 18896,
+          "triangles": 1048,
+          "binding": null
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d.mesh",
+          "bytes": 18896,
+          "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+          "triangles": 1048,
+          "binding": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "neuro-face-r01",
+            "export": "nasal-bone",
+            "registration": "native"
+          }
+        },
+        "geometryEvidence": {
+          "sampledCutMaxMm41": 0.0,
+          "worstOutlinePx": 0.0,
+          "components": 1,
+          "thinFeatureLimit": null
+        },
+        "matchedScene": "roles-48.png",
+        "savedSection": "browser-candidate/overlay-48.png"
+      },
+      "export": {
+        "id": "nasal-bone",
+        "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nasal-bone.mesh",
+        "bytes": 18896,
+        "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+        "triangles": 1048,
+        "format": "mesh",
+        "partIds": [
+          "nasal-bone"
+        ]
+      },
+      "before": {
+        "path": "geometry/434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d.mesh",
+        "mesh": {
+          "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+          "bytes": 18896
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d.mesh",
+        "mesh": {
+          "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+          "bytes": 18896,
+          "triangles": 1048
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "neuro-face-r01",
+          "export": "nasal-bone",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/nasal_bone.mesh"
+      ]
+    },
+    "thalami": {
+      "signed": {
+        "evaluator": "Astra High independent agent review",
+        "reviewDate": "2026-12-01",
+        "round": 2,
+        "rubric": {
+          "path": "docs/guides/asset-quality.md",
+          "gitBlob": "964ad70624d8d2d4e218bb5c329866b6bf64fbb5"
+        },
+        "baseCommit": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+        "testedPatch": "e6b39bd78c50c7f92b2aa8509549ad16204d7973cc2379c20b9402bf7e5bd4e1",
+        "candidate": {
+          "sha256": "d5024b042578a369d00e078550f1bb5c6fa064de2a27a26fe0ca84d258586455",
+          "bytes": 2523
+        },
+        "B3": {
+          "sha256": "9a77efdd33fd7219c0dca06f0fcc658b68e9824a958f469448c3c28aa6f47c3a",
+          "bytes": 4350444
+        },
+        "descriptor": {
+          "sha256": "3f1bf069034a43db402968a9be53448826057cc59621ca292df948019932e648",
+          "bytes": 128802
+        },
+        "renderer": {
+          "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+          "bytes": 51671
+        },
+        "case": "authored-pregnancy-20-weeks",
+        "sweep": "pregnancy-mid-brain",
+        "part": "thalami",
+        "ref": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+        "registration": "native",
+        "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+        "task": "Locate both modeled thalami flanking the midline at frame 20.",
+        "demonstratedUse": "Static orientation in the magnified section and axial/oblique 3D pair. Oblique confirms both lobes. Axial 3D superimposes them.",
+        "verdict": "accept",
+        "axisGrades": {
+          "fidelity": 4,
+          "form": 3,
+          "readability": 3,
+          "economy": 4
+        },
+        "frame": 20,
+        "cameras": [
+          "axial",
+          "oblique"
+        ],
+        "zoom": 1.81063936,
+        "viewport": [
+          1440,
+          1050
+        ],
+        "overlay": "magnified anatomy overlay",
+        "roiMm": [
+          -46.9787,
+          34.7234,
+          46.3951,
+          100.0851
+        ],
+        "torsoOpacity": 0,
+        "hideFetalExterior": true,
+        "cavityBoundary": false,
+        "geometryEvidence": [
+          {
+            "view": [
+              330,
+              30
+            ],
+            "beforePx": 1.5206906325745548,
+            "nowPx": 0.3535533905932738
+          },
+          {
+            "view": [
+              150,
+              0
+            ],
+            "beforePx": 1.25,
+            "nowPx": 0.5
+          },
+          {
+            "view": [
+              330,
+              0
+            ],
+            "beforePx": 1.25,
+            "nowPx": 0.5
+          }
+        ],
+        "before": {
+          "route": "/ultrasound-player/geometry/71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b.mesh",
+          "sha256": "71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b",
+          "bytes": 159464
+        },
+        "after": {
+          "route": "/ultrasound-player/geometry/70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac.mesh",
+          "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "acceptedNeighbors": {
+          "count": 10,
+          "decision": "retain previously signed task/mesh verdicts",
+          "ledger": "371300a1bce4dbbc2a67dd80f241e5e733cb38ddd13bbffc53f3d9d30266b718"
+        },
+        "delivery": {
+          "currentDefaultCap": 12,
+          "governedExports": 17,
+          "actualRequests": 17,
+          "scope": "reviewed scratch projection",
+          "officialBuild": "Unrun",
+          "qualification": "Unrun",
+          "publication": "Unrun"
+        }
+      },
+      "export": {
+        "id": "thalami",
+        "path": "models/pregnancy_mid_ultrasound/exports/thalami-r01/thalami.mesh",
+        "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+        "bytes": 36056,
+        "triangles": 2000,
+        "format": "mesh",
+        "partIds": [
+          "thalami"
+        ]
+      },
+      "before": {
+        "path": "geometry/71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b.mesh",
+        "mesh": {
+          "sha256": "71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b",
+          "bytes": 159464
+        },
+        "binding": null
+      },
+      "after": {
+        "path": "geometry/70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac.mesh",
+        "mesh": {
+          "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+          "bytes": 36056,
+          "triangles": 2000
+        },
+        "binding": {
+          "asset": "anatomy:authored:pregnancy-mid",
+          "revision": "thalami-r01",
+          "export": "thalami",
+          "registration": "native"
+        }
+      },
+      "workedAliases": [
+        "sweeps/pregnancy-mid-brain/scenes/thalami.mesh"
+      ]
+    }
+  },
+  "reviewedEvidence": {
+    "roles-12.png": {
+      "sha256": "7d910af7b9d229300dffcf1f432728fd50c2ebfe7158595628267541af62e65d",
+      "bytes": 185266
+    },
+    "section-12.png": {
+      "sha256": "bb0443c819b1ecb930fc01d4022c71f5b2e66cdab1e797e5e6a0a24bbec4d410",
+      "bytes": 211577
+    },
+    "roles-20.png": {
+      "sha256": "5e813971068b51c8946f13d94f97fb4e9ed30b16a11826873db3d015f943de14",
+      "bytes": 188421
+    },
+    "section-20.png": {
+      "sha256": "e0a834e16773629438d534ce603f1d1ed2e75836f7ca809840331927ecc6c1ab",
+      "bytes": 199728
+    },
+    "roles-28.png": {
+      "sha256": "0e031227932552001bcc03e044fa4f03b71f4b3f6d2a3d5bedc20f5befa03451",
+      "bytes": 60885
+    },
+    "section-28.png": {
+      "sha256": "7f704096dcf4e49b34a039cdc81f12d33e6f91830126ac300e62960c747ec4cd",
+      "bytes": 192855
+    },
+    "roles-38.png": {
+      "sha256": "7b7e43b40b346e2d5c12b4ea7ce6bd4a16f8093c05b2a10c5866de24d90f2ac1",
+      "bytes": 89871
+    },
+    "section-38.png": {
+      "sha256": "850e3581d4a8c3543281e19d7848c6d36a6b6ad39985c3c20ce3394d9e042c41",
+      "bytes": 131130
+    },
+    "roles-48.png": {
+      "sha256": "11505b0372a772a5d264f8ca0a8658ba93a82d95ee82c1a90e51c71c94da46c4",
+      "bytes": 17363
+    },
+    "section-48.png": {
+      "sha256": "008c997ee1b7979f428d0d14d6d18c57b714c8ac20db90df46bea022f18aab7b",
+      "bytes": 183923
+    },
+    "thalami-frame20.png": {
+      "sha256": "ca7ff8a74284570fe9ecfc78c26645846addd9846c768565ae86bf3be53d7cc3",
+      "bytes": 61799
+    },
+    "thalami-section-20.png": {
+      "sha256": "e0a834e16773629438d534ce603f1d1ed2e75836f7ca809840331927ecc6c1ab",
+      "bytes": 199728
+    },
+    "thalami-neutral.png": {
+      "sha256": "beaf692aa9a4b1a2e954fffc22da3f26611ec098727c5c946028e8ec19e54b4c",
+      "bytes": 21575
+    }
+  }
+}

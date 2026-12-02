@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "cord",
+      "task": "Locate the modeled cord loop and its fetal abdominal insertion at frame 48 in oblique and axial 3D views and in the magnified saved section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "meshSha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shared 1.2 mm extraction retains the original 20-week maternal frame and the exact fetal endpoint inside both the cord and fetal exterior. The magnified frame-48 packed cut has Dice 0.98464 against the authored field.",
+        "form": "A single outward Euler-2 shell preserves the unbranched loop and the tight return. The nearest bisector-cut radius at the return changes from 3.57 to 3.53 mm. No open, misoriented, degenerate or intersecting faces were detected.",
+        "readability": "Oblique and axial views show the loop approaching the fetal abdomen. The magnified saved section shows the modeled insertion. The section has one cord region and one fetal-overlap region. The sparse visibility-mask differences beyond one pixel occur at the far placental end, over 121 displayed pixels from the fetal endpoint in these cameras.",
+        "economy": "The complete exterior uses 6,952 triangles and 125,168 bytes, saving 98,424 bytes against the 12,420-triangle stock. The fetal endpoint, sampled shared axial span and connected magnified cut survive the reduction. The 5 px maximum is a local role-visibility mask difference."
+      },
+      "note": "Static exterior orientation in the frame-48 fetal abdominal views. The recorded scans and label overlays come from the unchanged authored acquisition. The local mesh change near the opposite placental end reaches 1.18 mm. No vessel tracing, flow, patency, physiology, load-time or clinical measurement is assessed.",
+      "revision": "anatomy:authored:pregnancy-mid@r05:cord",
+      "baseline": "55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 48 · matched 3D and unchanged section",
+        "candidate": "asset-reviews/pregnancy-mid-cord-wave-5a/pregnancy-mid-abdomen-48-candidate.webp",
+        "candidateLabel": "Approved 1.2 mm display",
+        "baseline": "asset-reviews/pregnancy-mid-cord-wave-5a/pregnancy-mid-abdomen-48-baseline.webp",
+        "baselineLabel": "Retained 0.9 mm display"
+      },
+      "links": [
+        {
+          "label": "Source, joined geometry and saved view checks",
+          "href": "asset-reviews/pregnancy-mid-cord-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "cord",
+      "task": "Locate the modeled cord loop approaching the posterior placental disc at frame 48 in oblique and sagittal 3D views and in the full saved section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "meshSha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The unchanged authored placental endpoint lies inside both the lighter cord and the exact recipient disc. The sampled shared axial span is unchanged. The full frame-48 packed cut has Dice 0.99100 against the authored field.",
+        "form": "One closed outward tubular shell retains the compact return and placental approach. Both native oblique and sagittal views preserve the visible bend. A local stock-to-trial surface difference reaches 1.18 mm about 0.40 mm outside the disc, so the immediately adjacent exterior is approximate.",
+        "readability": "The full saved section shows a connected cord segment adjoining the posterior disc. The packed cord and placental cuts still overlap in one region, at 217 pixels versus 221 on stock. Both scene visibility masks stay within one displayed pixel at the named angles.",
+        "economy": "The 6,952-triangle, 125,168-byte exterior saves 98,424 bytes and retains insertion overlap and visible course at the saved scale. The 2.5 mm ring has 395 shared samples versus 397 on stock. The matched views and local physical check bound the cost of the coarser approach."
+      },
+      "note": "Static exterior placental approach at frame 48. The saved overlay is an unchanged acquisition. Fine attachment shape, vessel tracing, flow, patency, physiology, clinical measurements and runtime performance are outside the task.",
+      "revision": "anatomy:authored:pregnancy-mid@r05:cord",
+      "baseline": "55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 48 · matched 3D and unchanged section",
+        "candidate": "asset-reviews/pregnancy-mid-cord-wave-5a/pregnancy-mid-placenta-48-candidate.webp",
+        "candidateLabel": "Approved 1.2 mm display",
+        "baseline": "asset-reviews/pregnancy-mid-cord-wave-5a/pregnancy-mid-placenta-48-baseline.webp",
+        "baselineLabel": "Retained 0.9 mm display"
+      },
+      "links": [
+        {
+          "label": "Source, joined geometry and saved view checks",
+          "href": "asset-reviews/pregnancy-mid-cord-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "measurementsSha256": "e65193aa946ecdc40a66c3ebdaab551c2a7f3993ed96b9e9c7516c4e0884f6bd",
+  "evidenceSha256": {
+    "pregnancy-mid-abdomen-48-baseline.webp": "cbcdca1fea04f7a912ed93110ccd759f8e66ab272dba277aa0a73a2e4d2d8bc2",
+    "pregnancy-mid-abdomen-48-candidate.webp": "2a7ff2cdfb5781354a400eb8dc7e639021958d75a3656d6f04f0d92085ef8bfb",
+    "pregnancy-mid-placenta-48-baseline.webp": "7ee1622004dedc44752f5d176d5e76144a59e56060d2fd69fecee2d8b1d71db7",
+    "pregnancy-mid-placenta-48-candidate.webp": "ad9a7b9ff7c40d615f7f8fd80d0128fa55a45d6d48661588f940bca5a7d3a10b"
+  }
+}

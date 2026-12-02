@@ -1,0 +1,220 @@
+{
+  "independentReviewSha256": "c673fd465d2bb31c4bbab917b9f05e47aad591328b71511bbaa0a3fa1ae9e079",
+  "taskDecisionsSha256": "41027d32db22f8ef315008e30a0f951d7dca223f86f8d24e11f47d42fb7426bb",
+  "reviewSourceManifest": "2d3ce501b5fd3c24f3bce2d60a445a99e0aeefde87b77cc9f55ea5dd51a88a92",
+  "stock": {
+    "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+    "bytes": 380936,
+    "triangles": 21160
+  },
+  "comparison": {
+    "sha256": "e6e9910f6fd5a1dd4828949602ab09cf5f886c68951e7f6262fd4a99eb614dd5",
+    "bytes": 175736,
+    "triangles": 9760
+  },
+  "byteSaving": 205200,
+  "isolatedTurning": {
+    "roundedLimitPx": 1,
+    "roundedMaximumPx": 1.414,
+    "unroundedLocalDepartureApproxPx": 1.21,
+    "pixelsPerMm": 3
+  },
+  "bilateralTurning": {
+    "roundedMaximumPx": 2.761,
+    "samplerSensitive": true,
+    "unroundedLocalPeaksPx": [
+      0.125,
+      0.156
+    ]
+  },
+  "originalSternalGapMm": 9,
+  "sourceReceipts": {
+    "measurements.json": "60c7ab2af9a38abba5aca3befad9afd2bace7a14de762ffd747b776887f111d9",
+    "view-proof.json": "0e294bce5422cf5d3234a663338ffc7d43b272e72d1b328f392d01f20e89d32c",
+    "edge-check.json": "8b1cc33f7391eff509c34d001393c6a648f02f9c4a63394a15506278bd257c21",
+    "turning-details.json": "0b3d097a40f62ee5171b83288994623a9878f77a104bb398e746733e7e3df6de",
+    "readback.json": "a173e8d2b9eb1541467611b424817110a904853b75089d28d3eac71388017342"
+  },
+  "actualSavedScope": {
+    "breast": {
+      "12": {
+        "freeze": {
+          "camera": "sagittal",
+          "zoomOut": 0,
+          "skin": 0,
+          "scene": "a27b51d9117cb0b1541521f4716ce3312e5d76fcaae2f33136800fa505dc3171",
+          "image": "b75c9f7f460b4a3e5c9f1cc3c8e95774ad0555494541ba7fb2d95608be252ef2",
+          "rawSection": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+        },
+        "images": {
+          "breast-12-intact.png": "a27b51d9117cb0b1541521f4716ce3312e5d76fcaae2f33136800fa505dc3171",
+          "breast-12-pectoralis.png": "5980f4a3d632a3ce9924693dc5104f6e4234031ac3ca069e8787fb36c6d1b509",
+          "breast-12-intact-section.png": "b75c9f7f460b4a3e5c9f1cc3c8e95774ad0555494541ba7fb2d95608be252ef2"
+        },
+        "nativeSection": {
+          "largest": 4757,
+          "bounds": [
+            166,
+            206,
+            333,
+            255
+          ],
+          "fieldDepthMm": 76,
+          "fullArea": 4757
+        },
+        "hiddenRolePixelsAtThreshold8": 3668,
+        "comparatorCut": {
+          "fieldDepthMm": 76,
+          "pixelCounts": [
+            4757,
+            4753
+          ],
+          "iou": 0.9987389659520807,
+          "contourDiscrepancyMm": 0.10987598795678784,
+          "maskBoundaryDiscrepancyMm": 0.2261904761904816,
+          "componentCounts": [
+            1,
+            1
+          ],
+          "neighborDepthOrder": [
+            {
+              "neighbor": "chest_wall",
+              "commonColumns": 168,
+              "changedOrders": [],
+              "newlyUnexpectedOrders": []
+            },
+            {
+              "neighbor": "retromammary_fat",
+              "commonColumns": 168,
+              "changedOrders": [],
+              "newlyUnexpectedOrders": []
+            }
+          ],
+          "passed": true,
+          "diagnostic": "breast-12-cut-diagnostic.png"
+        }
+      },
+      "48": {
+        "freeze": {
+          "camera": "sagittal",
+          "zoomOut": 3,
+          "skin": 0,
+          "scene": "a47aeb47fc8b3da529effa38bd52de6b95b2adc5304f556913c2c08f83344959",
+          "image": "85231f370d494456b3188b1830b56b447ca18d16ee7ef5b8e5d2ebd69cc0c2f3",
+          "rawSection": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+        },
+        "images": {
+          "breast-48-intact.png": "a47aeb47fc8b3da529effa38bd52de6b95b2adc5304f556913c2c08f83344959",
+          "breast-48-pectoralis.png": "8a253832a3f2be06318b4e17cf0fad58df7b30696112da2390f582dda7efc9fe",
+          "breast-48-intact-section.png": "85231f370d494456b3188b1830b56b447ca18d16ee7ef5b8e5d2ebd69cc0c2f3"
+        },
+        "nativeSection": {
+          "largest": 4874,
+          "bounds": [
+            166,
+            275,
+            333,
+            324
+          ],
+          "fieldDepthMm": 76,
+          "fullArea": 4874
+        },
+        "hiddenRolePixelsAtThreshold8": 1750,
+        "comparatorCut": {
+          "fieldDepthMm": 76,
+          "pixelCounts": [
+            4874,
+            4872
+          ],
+          "iou": 0.9995896594173164,
+          "contourDiscrepancyMm": 0.10052855133779152,
+          "maskBoundaryDiscrepancyMm": 0.2261904761904745,
+          "componentCounts": [
+            1,
+            1
+          ],
+          "neighborDepthOrder": [
+            {
+              "neighbor": "chest_wall",
+              "commonColumns": 91,
+              "changedOrders": [],
+              "newlyUnexpectedOrders": []
+            },
+            {
+              "neighbor": "retromammary_fat",
+              "commonColumns": 168,
+              "changedOrders": [],
+              "newlyUnexpectedOrders": []
+            }
+          ],
+          "passed": true,
+          "diagnostic": "breast-48-cut-diagnostic.png"
+        }
+      }
+    },
+    "breast-subareolar": {
+      "12": {
+        "freeze": {
+          "camera": "sagittal",
+          "zoomOut": 3,
+          "skin": 0,
+          "scene": "651945e2127495e4e9600122daadf9043e2aed5c678b2245d665c38565e02712",
+          "image": "df99bdc4fa73f9f11c06c898082d1375f7e7731ca981284e2b65dfca685b9fc0",
+          "rawSection": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3"
+        },
+        "images": {
+          "breast-subareolar-12-intact.png": "651945e2127495e4e9600122daadf9043e2aed5c678b2245d665c38565e02712",
+          "breast-subareolar-12-pectoralis.png": "939655065cb03cc8f4122f857548520c2474590f45994ba8f56ce8375a572392",
+          "breast-subareolar-12-intact-section.png": "df99bdc4fa73f9f11c06c898082d1375f7e7731ca981284e2b65dfca685b9fc0"
+        },
+        "nativeSection": {
+          "largest": 0,
+          "bounds": null,
+          "fieldDepthMm": 26,
+          "fullArea": 0
+        },
+        "hiddenRolePixelsAtThreshold8": 4729,
+        "comparatorCut": {
+          "fieldDepthMm": 26,
+          "pixelCounts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "diagnostic": "breast-subareolar-12-cut-diagnostic.png"
+        }
+      },
+      "48": {
+        "freeze": {
+          "camera": "sagittal",
+          "zoomOut": 3,
+          "skin": 0,
+          "scene": "e38f7a132411d8b3431c84f7a86217e937e48eb51d0406dc7e06577abfd4b3cb",
+          "image": "8ddb8286b582f65097f2ad9ade11039f112df32367030398ae028501b1a9be34",
+          "rawSection": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b"
+        },
+        "images": {
+          "breast-subareolar-48-intact.png": "e38f7a132411d8b3431c84f7a86217e937e48eb51d0406dc7e06577abfd4b3cb",
+          "breast-subareolar-48-pectoralis.png": "e52ccedd32b86a4b5a1810c0dd3bbe1f3036acc2282c4424929779895473e497",
+          "breast-subareolar-48-intact-section.png": "8ddb8286b582f65097f2ad9ade11039f112df32367030398ae028501b1a9be34"
+        },
+        "nativeSection": {
+          "largest": 0,
+          "bounds": null,
+          "fieldDepthMm": 26,
+          "fullArea": 0
+        },
+        "hiddenRolePixelsAtThreshold8": 4729,
+        "comparatorCut": {
+          "fieldDepthMm": 26,
+          "pixelCounts": [
+            0,
+            0
+          ],
+          "passed": true,
+          "diagnostic": "breast-subareolar-48-cut-diagnostic.png"
+        }
+      }
+    }
+  }
+}

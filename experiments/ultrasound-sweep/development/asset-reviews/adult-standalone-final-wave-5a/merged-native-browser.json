@@ -1,0 +1,585 @@
+{
+  "seal": "fbf8b4f4f1669305b05a290ffd9bf3550db67ab00e0c955aeaa2a520e56a6b04",
+  "mesh": {
+    "sha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+    "bytes": 756032
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 1050
+  },
+  "draftRef": {
+    "asset": "anatomy:s1233:liver-window",
+    "revision": "right-renal-r01",
+    "export": "liver",
+    "registration": "native"
+  },
+  "mode": "B6 stock with scoped draft declaration and new content route only",
+  "views": {
+    "stock": {
+      "declaration": {
+        "sha256": "a01d5c0556479815c36832f7d7b6d8a920af7fd374333fe918df16fa3b71089a",
+        "bytes": 132680
+      },
+      "servedPath": "geometry/27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089.mesh",
+      "served": {
+        "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+        "bytes": 2217704
+      },
+      "status": 200,
+      "preservedInputs": {
+        "scene.js": {
+          "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+          "bytes": 51671
+        },
+        "sweeps/kidney-right/sweep.js": {
+          "sha256": "df87ada1caf46010f1b6d5b77951389d2347935e3cd292513094c1fe370d7aa0",
+          "bytes": 11030
+        },
+        "geometry/b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0.mesh": {
+          "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+          "bytes": 2622308
+        },
+        "geometry/1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208.mesh": {
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "bytes": 86432
+        },
+        "geometry/53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f.mesh": {
+          "sha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+          "bytes": 431384
+        }
+      },
+      "frames": {
+        "12": {
+          "scan": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/scan-12.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "d029bc333e47f2131f07030964def2265dd7009ed505c04fec725a400fd51239",
+            "bytes": 34594
+          },
+          "section": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/section-12.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "783d3c0092bd35ef14ced5110c86bbd36b7e9cd923c1962eb821f48a424c78d5",
+            "bytes": 29884
+          },
+          "shots": {
+            "overlay": {
+              "file": "stock-12-overlay.png",
+              "sha256": "6a9a6191a2b24a0878779a25c2936da3d0b276d81b8cca7d693a0f10e395df0b",
+              "bytes": 143634,
+              "width": 594,
+              "height": 377
+            },
+            "default": {
+              "camera": "oblique",
+              "opacity": 32,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "default",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "stock-12-default.png",
+              "sha256": "199f17ba09232711e62d9fbd77ec9c3034a8c8214541e8e83b81d176b65f33f8",
+              "bytes": 177312,
+              "width": 979,
+              "height": 456
+            },
+            "coronal": {
+              "camera": "coronal",
+              "opacity": 0,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "coronal",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "stock-12-coronal.png",
+              "sha256": "b2132c75c0b02a2082d1bbf8d8ca2c87322a52a9be9fe74ced35b873e38acc4e",
+              "bytes": 99816,
+              "width": 979,
+              "height": 456
+            },
+            "medial": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 8,
+              "zoom": 2,
+              "id": "medial",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "stock-12-medial.png",
+              "sha256": "ef86d6f2b3b96483775659f72302662cb0b9b148d277d197ed9ad03d3e68f936",
+              "bytes": 123063,
+              "width": 979,
+              "height": 456
+            },
+            "reverse": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 16,
+              "zoom": 2,
+              "id": "reverse",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "stock-12-reverse.png",
+              "sha256": "f85597d363f64728bf3444db4b7edd997e03df3887256856041d67a634af7aa1",
+              "bytes": 128255,
+              "width": 979,
+              "height": 456
+            }
+          }
+        },
+        "48": {
+          "scan": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/scan-48.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "612dbc65ed20767d8a8b31898ef8a9d9239651d46c4b334a3b4c9ad8da06c120",
+            "bytes": 34590
+          },
+          "section": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/section-48.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "c6dbbed9a8933eec7f44b06aa5b2cfde734265a0bed70d408de9a67efeeb69d0",
+            "bytes": 30818
+          },
+          "shots": {
+            "overlay": {
+              "file": "stock-48-overlay.png",
+              "sha256": "f69927b88018453e13e5c1e5145cbc73f7d6f10155e55bc3b074541bc6ec4545",
+              "bytes": 154229,
+              "width": 594,
+              "height": 377
+            },
+            "default": {
+              "camera": "oblique",
+              "opacity": 32,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "default",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "stock-48-default.png",
+              "sha256": "733c2cb989017a54518cb9a711cd18eabbb256906d8ad8f612ad47223677e3d4",
+              "bytes": 166826,
+              "width": 979,
+              "height": 456
+            },
+            "coronal": {
+              "camera": "coronal",
+              "opacity": 0,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "coronal",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "stock-48-coronal.png",
+              "sha256": "e2cfd9d433dda98bd26d04c34716543c1f57ee539060b8a48efef75f1a32bf2d",
+              "bytes": 100855,
+              "width": 979,
+              "height": 456
+            },
+            "medial": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 8,
+              "zoom": 2,
+              "id": "medial",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "stock-48-medial.png",
+              "sha256": "ff7a96a1293fc458a01c71a00ccfae1ee9577f070a2e882edd75b7165df86355",
+              "bytes": 124926,
+              "width": 979,
+              "height": 456
+            },
+            "reverse": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 16,
+              "zoom": 2,
+              "id": "reverse",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "stock-48-reverse.png",
+              "sha256": "8d9802845e5ae4934df62dc7853de06ae5d4e0813dbfa7917bce34c1c3882d79",
+              "bytes": 131563,
+              "width": 979,
+              "height": 456
+            }
+          }
+        }
+      }
+    },
+    "candidate": {
+      "declaration": {
+        "sha256": "092de2f542db3b4a86a45f00ac1068acdeb8e36e83a14bbdbc299002321867f3",
+        "bytes": 132692
+      },
+      "servedPath": "geometry/dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0.mesh",
+      "served": {
+        "sha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+        "bytes": 756032
+      },
+      "status": 200,
+      "preservedInputs": {
+        "scene.js": {
+          "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+          "bytes": 51671
+        },
+        "sweeps/kidney-right/sweep.js": {
+          "sha256": "df87ada1caf46010f1b6d5b77951389d2347935e3cd292513094c1fe370d7aa0",
+          "bytes": 11030
+        },
+        "geometry/b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0.mesh": {
+          "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+          "bytes": 2622308
+        },
+        "geometry/1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208.mesh": {
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "bytes": 86432
+        },
+        "geometry/53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f.mesh": {
+          "sha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+          "bytes": 431384
+        }
+      },
+      "frames": {
+        "12": {
+          "scan": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/scan-12.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "d029bc333e47f2131f07030964def2265dd7009ed505c04fec725a400fd51239",
+            "bytes": 34594
+          },
+          "section": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/section-12.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "783d3c0092bd35ef14ced5110c86bbd36b7e9cd923c1962eb821f48a424c78d5",
+            "bytes": 29884
+          },
+          "shots": {
+            "overlay": {
+              "file": "candidate-12-overlay.png",
+              "sha256": "6a9a6191a2b24a0878779a25c2936da3d0b276d81b8cca7d693a0f10e395df0b",
+              "bytes": 143634,
+              "width": 594,
+              "height": 377
+            },
+            "default": {
+              "camera": "oblique",
+              "opacity": 32,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "default",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "candidate-12-default.png",
+              "sha256": "02dbf47cfe90aaeb1b0ff87c6d5122b3a874b9d2ee2a919bbf8d0e1a1a823ad0",
+              "bytes": 164760,
+              "width": 979,
+              "height": 456
+            },
+            "coronal": {
+              "camera": "coronal",
+              "opacity": 0,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "coronal",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "candidate-12-coronal.png",
+              "sha256": "c2e027a1eb6f6f96f455419e4305cc50df60003c18dd66c0923594da775b30cc",
+              "bytes": 94675,
+              "width": 979,
+              "height": 456
+            },
+            "medial": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 8,
+              "zoom": 2,
+              "id": "medial",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "candidate-12-medial.png",
+              "sha256": "8fe37af9f6791106b2a6126d39e66252bd2a188a4576cec09d65fa8e00ef952e",
+              "bytes": 114510,
+              "width": 979,
+              "height": 456
+            },
+            "reverse": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 16,
+              "zoom": 2,
+              "id": "reverse",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "candidate-12-reverse.png",
+              "sha256": "9e4d7ebcfecd7070723e74bff119c218fd459309c4970ed40ee0b0e63dd35c83",
+              "bytes": 118209,
+              "width": 979,
+              "height": 456
+            }
+          }
+        },
+        "48": {
+          "scan": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/scan-48.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "612dbc65ed20767d8a8b31898ef8a9d9239651d46c4b334a3b4c9ad8da06c120",
+            "bytes": 34590
+          },
+          "section": {
+            "path": "/ultrasound-player/sweeps/kidney-right/media/section-48.webp",
+            "width": 500,
+            "height": 350,
+            "sha256": "c6dbbed9a8933eec7f44b06aa5b2cfde734265a0bed70d408de9a67efeeb69d0",
+            "bytes": 30818
+          },
+          "shots": {
+            "overlay": {
+              "file": "candidate-48-overlay.png",
+              "sha256": "f69927b88018453e13e5c1e5145cbc73f7d6f10155e55bc3b074541bc6ec4545",
+              "bytes": 154229,
+              "width": 594,
+              "height": 377
+            },
+            "default": {
+              "camera": "oblique",
+              "opacity": 32,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "default",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "candidate-48-default.png",
+              "sha256": "c8d5a81f0721f6d0a6096dc03781b0fa4913ebcdea4a843526b77c0c81c476c9",
+              "bytes": 154095,
+              "width": 979,
+              "height": 456
+            },
+            "coronal": {
+              "camera": "coronal",
+              "opacity": 0,
+              "orbit": 0,
+              "zoom": 0,
+              "id": "coronal",
+              "fitScale": 1,
+              "anatomyOverlay": true,
+              "file": "candidate-48-coronal.png",
+              "sha256": "0587c3ee8cce5898bc811df78f215232c18ee0fa749580477b7866e80f6b518b",
+              "bytes": 95661,
+              "width": 979,
+              "height": 456
+            },
+            "medial": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 8,
+              "zoom": 2,
+              "id": "medial",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "candidate-48-medial.png",
+              "sha256": "68d8ef9474e134277c7aa477223c385cbb25324df993ca3309d97558b7eb144e",
+              "bytes": 116123,
+              "width": 979,
+              "height": 456
+            },
+            "reverse": {
+              "camera": "oblique",
+              "opacity": 0,
+              "orbit": 16,
+              "zoom": 2,
+              "id": "reverse",
+              "fitScale": 1.3456,
+              "anatomyOverlay": true,
+              "file": "candidate-48-reverse.png",
+              "sha256": "32634a3f7a005709426aa7e276806e2fd01ddf255ed55b2491e8166358ee88bc",
+              "bytes": 121559,
+              "width": 979,
+              "height": 456
+            }
+          }
+        }
+      }
+    }
+  },
+  "rejections": {
+    "wrong-route": {
+      "declaration": {
+        "sha256": "a217efe807e6f417dd76eafa4425fa0a0d10da8190ee5962857cc66acd27362b",
+        "bytes": 132674
+      },
+      "servedPath": "geometry/27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089.mesh",
+      "served": {
+        "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+        "bytes": 2217704
+      },
+      "status": 200,
+      "preservedInputs": {
+        "scene.js": {
+          "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+          "bytes": 51671
+        },
+        "sweeps/kidney-right/sweep.js": {
+          "sha256": "df87ada1caf46010f1b6d5b77951389d2347935e3cd292513094c1fe370d7aa0",
+          "bytes": 11030
+        },
+        "geometry/b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0.mesh": {
+          "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+          "bytes": 2622308
+        },
+        "geometry/1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208.mesh": {
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "bytes": 86432
+        }
+      },
+      "expected": "Unexpected mesh identity: liver",
+      "observed": "Ultrasound sweep 3D view unavailable. Error: Unexpected mesh identity: liver\n    at loadMesh (http://127.0.0.1:52727/ultrasound-player/scene.js:27:42)\n    at async Promise.all (index 3)\n    at async createSweepScene (http://127.0.0.1:52727/ultrasound-player/scene.js:802:22)\n    at async startScene (http://127.0.0.1:52727/ultrasound-player/study.js:304:19)",
+      "fallback": "3D probe and scan plane unavailable.",
+      "scan": {
+        "path": "/ultrasound-player/sweeps/kidney-right/media/scan-12.webp",
+        "width": 500,
+        "height": 350,
+        "sha256": "d029bc333e47f2131f07030964def2265dd7009ed505c04fec725a400fd51239",
+        "bytes": 34594
+      }
+    },
+    "resigned-corrupt": {
+      "declaration": {
+        "sha256": "06aff670d88428e663a34d961d60ab734d26784e49fc882324c887b720a7baab",
+        "bytes": 132674
+      },
+      "servedPath": "geometry/e4a1943a255dee0a725e2eb571da721bfbc09f1f5c605cb2c25036e4edc99047.mesh",
+      "served": {
+        "sha256": "e4a1943a255dee0a725e2eb571da721bfbc09f1f5c605cb2c25036e4edc99047",
+        "bytes": 756032
+      },
+      "status": 200,
+      "preservedInputs": {
+        "scene.js": {
+          "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+          "bytes": 51671
+        },
+        "sweeps/kidney-right/sweep.js": {
+          "sha256": "df87ada1caf46010f1b6d5b77951389d2347935e3cd292513094c1fe370d7aa0",
+          "bytes": 11030
+        },
+        "geometry/b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0.mesh": {
+          "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+          "bytes": 2622308
+        },
+        "geometry/1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208.mesh": {
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "bytes": 86432
+        }
+      },
+      "expected": "Invalid mesh size: liver",
+      "observed": "Ultrasound sweep 3D view unavailable. Error: Invalid mesh size: liver\n    at loadMesh (http://127.0.0.1:52727/ultrasound-player/scene.js:35:11)\n    at async Promise.all (index 3)\n    at async createSweepScene (http://127.0.0.1:52727/ultrasound-player/scene.js:802:22)\n    at async startScene (http://127.0.0.1:52727/ultrasound-player/study.js:304:19)",
+      "fallback": "3D probe and scan plane unavailable.",
+      "scan": {
+        "path": "/ultrasound-player/sweeps/kidney-right/media/scan-12.webp",
+        "width": 500,
+        "height": 350,
+        "sha256": "d029bc333e47f2131f07030964def2265dd7009ed505c04fec725a400fd51239",
+        "bytes": 34594
+      }
+    }
+  },
+  "external": [],
+  "errors": [],
+  "chrome": "158.0.8127.88",
+  "pancreas": {
+    "mesh": {
+      "torso": {
+        "path": "geometry/1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2.mesh",
+        "sha256": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
+        "bytes": 2625764
+      },
+      "pancreas": {
+        "path": "geometry/16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96.mesh",
+        "sha256": "16919fa7975eca4d8e3b2c0de47d30490b823810daa2b8878d6baab432bc6b96",
+        "bytes": 104432
+      },
+      "portal_vein_and_splenic_vein": {
+        "path": "geometry/592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5.mesh",
+        "sha256": "592018e3539ed1eca28b009513fc12922f7d6123a4310ffb33923f900d1c81a5",
+        "bytes": 108008
+      },
+      "aorta": {
+        "path": "geometry/071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a.mesh",
+        "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+        "bytes": 104252
+      },
+      "inferior_vena_cava": {
+        "path": "geometry/0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0.mesh",
+        "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+        "bytes": 108032
+      }
+    },
+    "frames": {
+      "12": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pancreas/media/scan-12.webp",
+          "width": 500,
+          "height": 350,
+          "sha256": "ef076091d9e5d6d9ad34221b768ad5d9ca66b432c3ab76f0f7aac9f3c141538e",
+          "bytes": 32896
+        },
+        "section": {
+          "path": "/ultrasound-player/sweeps/pancreas/media/section-12.webp",
+          "width": 500,
+          "height": 350,
+          "sha256": "3881743e5689c306142c5a64c32baf2ec3db14c9b3b8c411cd70f3118615a9cb",
+          "bytes": 31070
+        },
+        "camera": "axial",
+        "orbit": 0,
+        "zoom": 3,
+        "torso": 0,
+        "anatomyOverlay": true,
+        "file": "pancreas-12-axial.png",
+        "sha256": "38b02971022638c1c85d98a4ec47ef1273be0eacf52a0e1e1e6b6695570ae102",
+        "bytes": 74187,
+        "width": 979,
+        "height": 456
+      },
+      "48": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pancreas/media/scan-48.webp",
+          "width": 500,
+          "height": 350,
+          "sha256": "ff56553d4b30a5b6ff9278ac3dafd2d37185d794b4d3d13f5bcfac117f892530",
+          "bytes": 31386
+        },
+        "section": {
+          "path": "/ultrasound-player/sweeps/pancreas/media/section-48.webp",
+          "width": 500,
+          "height": 350,
+          "sha256": "8852ca9a7616dab9677486b5a38c42ef8901f18226044bf2491cea36e347ae1c",
+          "bytes": 29146
+        },
+        "camera": "coronal",
+        "orbit": 10,
+        "zoom": 0,
+        "torso": 0,
+        "anatomyOverlay": true,
+        "file": "pancreas-48-coronal.png",
+        "sha256": "b9b3c315cc82b236f7364dd53a9e48e5a4f6d7d73e41bf13d8895c7a0a98f5aa",
+        "bytes": 66142,
+        "width": 979,
+        "height": 456
+      }
+    }
+  },
+  "passed": true
+}

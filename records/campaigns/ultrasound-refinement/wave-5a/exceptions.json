@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "exceptions": [
+    {
+      "surface": "sweep",
+      "unit": "breast",
+      "chapter": "",
+      "role": "primary-3d",
+      "part": "deep_fat",
+      "category": "diffuse-interface",
+      "reason": "The layer survey models a continuous posterior fat bed between the donor fat envelope and the pectoral fascia.",
+      "approvedBy": "Wave 5 campaign orchestrator",
+      "decision": "records/campaigns/ultrasound-refinement/wave-5a/README.md#standalone-exception-decisions"
+    },
+    {
+      "surface": "sweep",
+      "unit": "breast",
+      "chapter": "",
+      "role": "primary-3d",
+      "part": "retromammary_fat",
+      "category": "diffuse-interface",
+      "reason": "The layer survey models the thin posterior fat interface immediately anterior to pectoralis.",
+      "approvedBy": "Wave 5 campaign orchestrator",
+      "decision": "records/campaigns/ultrasound-refinement/wave-5a/README.md#standalone-exception-decisions"
+    },
+    {
+      "surface": "sweep",
+      "unit": "breast-subareolar",
+      "chapter": "",
+      "role": "primary-3d",
+      "part": "deep_fat",
+      "category": "diffuse-interface",
+      "reason": "The focused nipple and duct acquisition includes a continuous posterior fat bed derived from the fat envelope.",
+      "approvedBy": "Wave 5 campaign orchestrator",
+      "decision": "records/campaigns/ultrasound-refinement/wave-5a/README.md#standalone-exception-decisions"
+    },
+    {
+      "surface": "sweep",
+      "unit": "breast-subareolar",
+      "chapter": "",
+      "role": "primary-3d",
+      "part": "retromammary_fat",
+      "category": "diffuse-interface",
+      "reason": "The focused nipple and duct acquisition includes a thin derived interface in the posterior fat bed.",
+      "approvedBy": "Wave 5 campaign orchestrator",
+      "decision": "records/campaigns/ultrasound-refinement/wave-5a/README.md#standalone-exception-decisions"
+    },
+    {
+      "surface": "sweep",
+      "unit": "pregnancy-late-presentation",
+      "chapter": "",
+      "role": "primary-3d",
+      "part": "fluid_span",
+      "category": "signal-measurement",
+      "reason": "A narrow depth guide marks the computed intersections of a measurement line with the modeled fluid pocket boundaries.",
+      "approvedBy": "Wave 5 campaign orchestrator",
+      "decision": "records/campaigns/ultrasound-refinement/wave-5a/README.md#standalone-exception-decisions"
+    }
+  ]
+}

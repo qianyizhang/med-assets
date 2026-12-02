@@ -1,0 +1,49 @@
+{
+  "base": "295c998765ef93ea9ba98256e20751e7fbd76a01",
+  "verifiedGalleryManifest": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+  "candidate": {
+    "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+    "bytes": 2699348,
+    "triangles": 149800,
+    "vertices": 75145
+  },
+  "stock": {
+    "sha256": "569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2",
+    "bytes": 3571808,
+    "triangles": 198270,
+    "vertices": 99380
+  },
+  "nativeFrame": {
+    "sweep": "breast-subareolar",
+    "case": "hra-breast-right",
+    "millimetresPerUnit": 1.5
+  },
+  "gates": {
+    "twoCleanReplaysByteIdentical": true,
+    "hardBudget": true,
+    "nativeBounds": true,
+    "stockTopology": true,
+    "noAddedDetectedSelfIntersections": true,
+    "exactCropAndProbeTriangles": true,
+    "noNewTrianglesInProtectedRegions": true,
+    "aperture": true,
+    "surface": true,
+    "turningOutlines": true,
+    "axillaApproachClearance": true
+  },
+  "savedPose": {
+    "sha256": "edd0cb58010e2289733672b92d7cda4350a32978e6eea96417419d70a1dc922b",
+    "bytes": 1502453
+  },
+  "acceptedTask": {
+    "task": "Orient the native exterior and probe in the two focused subareolar windows.",
+    "quotedReviewSha256": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+    "taskScores": [
+      4,
+      3,
+      3,
+      3
+    ],
+    "reviewEvidence": "experiments/ultrasound-sweep/development/asset-reviews/breast-axilla-wave-5a/reviews.json"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-placenta",
+      "part": "cervical_canal",
+      "revision": "anatomy:authored:pregnancy-mid@r03:cervical-canal",
+      "meshSha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+      "task": "Locate the modeled cervical canal in the lower uterine contour at frame 12 in sagittal and oblique 3D views and in the full saved section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored 20-week canal replays in its exact maternal RAS frame at 1.5 mm per scene unit. The packed cut at frame 12 includes 333 pixels, with Dice 0.998501 against the 334-pixel analytic cut.",
+        "form": "A single outward shell forms a narrow tapered channel. The source clips its cavity-facing end to the cavity boundary. The neutral and reverse views show a continuous exterior without open edges or detected nonincident intersections.",
+        "readability": "The cyan channel is distinguishable in the lower contour in both saved orientations. Hiding it changes 552 sagittal and 511 oblique scene pixels at the matched contrast threshold. The full frame-12 overlay contains 334 visible canal-label pixels.",
+        "economy": "The single 4,388-triangle, 79,016-byte exterior supplies a narrow silhouette and the cavity-facing boundary at the saved scale. The port reuses the existing served geometry."
+      },
+      "note": "Static modeled location at frame 12. The frame-48 placental section does not intersect the canal. Cervical length, patency, obstetric diagnosis and clinical measurement are outside this task.",
+      "baseline": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 12 · sagittal and oblique 3D with full section",
+        "candidate": "asset-reviews/pregnancy-mid-cervical-canal-wave-5a/frame12-context.webp",
+        "candidateLabel": "Independently reviewed saved scene and section",
+        "views": [
+          {
+            "label": "Neutral and reverse canal exterior",
+            "candidate": "asset-reviews/pregnancy-mid-cervical-canal-wave-5a/neutral-reverse.webp"
+          },
+          {
+            "label": "Frame 48 · canal outside the section",
+            "candidate": "asset-reviews/pregnancy-mid-cervical-canal-wave-5a/frame48-section.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact replay and saved-view evidence",
+          "href": "asset-reviews/pregnancy-mid-cervical-canal-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "frame12-context.webp": "9a56fcb92fdf0d9be2d9840ea3b7a4e35a76e5180bade720d93ba543e4f3eb49",
+    "frame48-section.webp": "8536fc7aa50c509407c5866e46842e93bda6dbb8df9f3f6c97b25ee7b1bae539",
+    "neutral-reverse.webp": "b0edecd82ed49fa5198f8d2724992f79aba864a94ba122dfa3813ac8dd5f242d"
+  },
+  "measurementsSha256": "885547eba3c2bbd30f4763e511fbbc07edea47dbcdf4e79a568c93e531feaafd"
+}

@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "reviewedInput": {
+    "sha256": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef",
+    "bytes": 4339256
+  },
+  "reviewIndex": "103cd27215f5cd310f6264fa8acb69eb17f92838b816acd20634a438f30abd33",
+  "reviewDecisions": "953d7645710dc7f27d0b3a1a3e8832b51c4f8ae325b91bec63d909300ee381ae",
+  "scopes": {
+    "breast": {
+      "body": {
+        "bytes": 93344,
+        "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44"
+      },
+      "overlayAndVisibility": {
+        "12": {
+          "view": {
+            "camera": "sagittal",
+            "zoomOut": 0,
+            "skin": 0,
+            "scene": "a27b51d9117cb0b1541521f4716ce3312e5d76fcaae2f33136800fa505dc3171",
+            "image": "b75c9f7f460b4a3e5c9f1cc3c8e95774ad0555494541ba7fb2d95608be252ef2",
+            "rawSection": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+          },
+          "hiddenSceneSha256": "fcb11a4df9f3db0940a7156c135dd46fdb1db69b4f4fd07c06c0d2142c1afa97",
+          "changedPixels": 9295,
+          "absoluteChannelThreshold": 8,
+          "reimportedSection": {
+            "largest": 3513,
+            "bounds": [
+              166,
+              257,
+              333,
+              303
+            ],
+            "fieldDepthMm": 76,
+            "fullArea": 3513
+          }
+        },
+        "48": {
+          "view": {
+            "camera": "sagittal",
+            "zoomOut": 3,
+            "skin": 0,
+            "scene": "a47aeb47fc8b3da529effa38bd52de6b95b2adc5304f556913c2c08f83344959",
+            "image": "85231f370d494456b3188b1830b56b447ca18d16ee7ef5b8e5d2ebd69cc0c2f3",
+            "rawSection": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+          },
+          "hiddenSceneSha256": "09a8044f90b594fd274caf8252bcbd41f3ff02d529b3a7adf9666d5df2e745af",
+          "changedPixels": 4798,
+          "absoluteChannelThreshold": 8,
+          "reimportedSection": {
+            "largest": 802,
+            "bounds": [
+              243,
+              326,
+              333,
+              342
+            ],
+            "fieldDepthMm": 76,
+            "fullArea": 802
+          }
+        }
+      },
+      "witness": "e06924ef11c41d83f50bfaac421a536e7093ff070121accd7a1e50f1936c8177",
+      "pose": {
+        "sha256": "e60576d88752f8f03d38839a75acfdb9cee498c4c54b35b771c61fa37751998e",
+        "bytes": 1119084
+      }
+    },
+    "breast-subareolar": {
+      "body": {
+        "bytes": 93344,
+        "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44"
+      },
+      "overlayAndVisibility": {
+        "12": {
+          "view": {
+            "camera": "sagittal",
+            "zoomOut": 3,
+            "skin": 0,
+            "scene": "651945e2127495e4e9600122daadf9043e2aed5c678b2245d665c38565e02712",
+            "image": "df99bdc4fa73f9f11c06c898082d1375f7e7731ca981284e2b65dfca685b9fc0",
+            "rawSection": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3"
+          },
+          "hiddenSceneSha256": "17953930f0a9e1912c035cd3098d1a8522fb6cdbf5612dc97eaa0e7912e80f34",
+          "changedPixels": 11569,
+          "absoluteChannelThreshold": 8,
+          "reimportedSection": {
+            "largest": 0,
+            "bounds": null,
+            "fieldDepthMm": 26,
+            "fullArea": 0
+          }
+        },
+        "48": {
+          "view": {
+            "camera": "sagittal",
+            "zoomOut": 3,
+            "skin": 0,
+            "scene": "e38f7a132411d8b3431c84f7a86217e937e48eb51d0406dc7e06577abfd4b3cb",
+            "image": "8ddb8286b582f65097f2ad9ade11039f112df32367030398ae028501b1a9be34",
+            "rawSection": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b"
+          },
+          "hiddenSceneSha256": "310dcdce95ba71a764b768d7ec34d0e975a5139844d311ecdef7d063be06953b",
+          "changedPixels": 11569,
+          "absoluteChannelThreshold": 8,
+          "reimportedSection": {
+            "largest": 0,
+            "bounds": null,
+            "fieldDepthMm": 26,
+            "fullArea": 0
+          }
+        }
+      },
+      "witness": "738322aec29cc8f137a04e3bb8cb30b1829fdeba673dc8145951d817e1e7444b",
+      "pose": {
+        "sha256": "edd0cb58010e2289733672b92d7cda4350a32978e6eea96417419d70a1dc922b",
+        "bytes": 1502453
+      }
+    },
+    "axilla": {
+      "body": {
+        "bytes": 71456,
+        "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635"
+      },
+      "overlayAndVisibility": {
+        "12": {
+          "view": {
+            "camera": "axial",
+            "zoomOut": 0,
+            "skin": 0,
+            "scene": "e202af0ee67b0ff0a6a5a374f737d089c6d8e0122d6a47c0a2b9950148e4a8c2",
+            "image": "d2ace3737591c346e1829e6938b74638f952a7d0b87805aae69f69fceb7a17b9",
+            "rawSection": "5e03db9e0b660fe2e63b8c8a80948d5a74b19899d5aa149257cb61fa3d26b141"
+          },
+          "hiddenSceneSha256": "2fd806fe2b6899ef3877fba5e26e791858fbde80924dd915b9f43d2180b92208",
+          "changedPixels": 5689,
+          "absoluteChannelThreshold": 8,
+          "reimportedSection": {
+            "largest": 0,
+            "bounds": null,
+            "fieldDepthMm": 21.5,
+            "fullArea": 0
+          }
+        },
+        "48": {
+          "view": {
+            "camera": "axial",
+            "zoomOut": 0,
+            "skin": 0,
+            "scene": "051cb9bb59d447dcd70fde7da063572e131ea284b0135bd75a501be21eacd6d6",
+            "image": "28058ca3a60ad7bcb4c7e7d252f404a48c85a8670d79348949627217779c598f",
+            "rawSection": "9ccfd27278a63c9083d57ee992f4d34295ee41218462595bca9c9019455dc81c"
+          },
+          "hiddenSceneSha256": "6244dd44e501ecda9b7bedb1d1048fc97adb1411291bf82cc9d30f9245d1d954",
+          "changedPixels": 5608,
+          "absoluteChannelThreshold": 8,
+          "reimportedSection": {
+            "largest": 11000,
+            "bounds": [
+              216,
+              234,
+              359,
+              329
+            ],
+            "fieldDepthMm": 49.0,
+            "fullArea": 11000
+          }
+        }
+      },
+      "witness": "c621947a81256817b381a7a4f05b31d1f6dd62f4a10140fd0e818888be774d4f",
+      "pose": {
+        "sha256": "f8dae986ba0a6f37b6d485c993fa2cc9a08a69b41e040bdea7677fb235f2482f",
+        "bytes": 1118447
+      }
+    }
+  }
+}

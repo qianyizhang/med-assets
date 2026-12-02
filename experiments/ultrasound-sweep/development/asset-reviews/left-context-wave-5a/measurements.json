@@ -1,0 +1,470 @@
+{
+  "frozen": {
+    "case": "s1233",
+    "subjectFrame": "native voxel-index, 1.5 mm RAS-affine grid",
+    "release": "b4caba7573bc421f8f038081bd0668504ba25653c6b4c5393eb40f54312595ed",
+    "tracks": "c67b92bef5a968451018dbe63135eacd04343f7b647b3daf700d530320f13876",
+    "task": "Use the left posterior/flank sweeps to locate the spleen superior to the left renal pole and distinguish the two exteriors in 3D. The registered source-mask overlay supplies acquisition context.",
+    "views": {
+      "frames": [
+        12,
+        48
+      ],
+      "cameras": [
+        "oblique",
+        "axial"
+      ],
+      "limits": "Default view can partially occlude either part. Inspect the alternate view at matched scale and screen size. No caliper, internal anatomy or contour-tracing claim."
+    },
+    "sourceMasks": {
+      "spleen": "760eb489a2f6821ce25e7565e4d73709cab5a1ef0af6537d193b2ce036213573",
+      "kidney_left": "e0c7e53f00a20cedbe3e13d687ffc6d5e03a33824d4e4c7124f25335179b794e"
+    },
+    "targets": [
+      {
+        "unit": "kidney-left",
+        "context": "spleen",
+        "primary": "kidney_left",
+        "owner": "models/spleen_s1233/asset.record.json",
+        "ownerSha256": "fd897508947262dc710c3cc7e00bab5f8db9ca8594a9fc52043438d1f66de59e",
+        "baseline": "6c5ecf67f894ceb581bfc4a64be704cb6bd0b1c3ab8d588bbebe47e0396a99c9",
+        "candidate": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+        "ref": {
+          "asset": "anatomy:s1233:spleen",
+          "revision": "r01",
+          "export": "spleen",
+          "registration": "native"
+        }
+      },
+      {
+        "unit": "spleen",
+        "context": "kidney_left",
+        "primary": "spleen",
+        "owner": "models/kidney_left_s1233/asset.record.json",
+        "ownerSha256": "64d3c850fc815f264fbd254cdf305e03b85c17f5ce62354d1472dd23d12b878a",
+        "baseline": "c863c681ee3b6ea9ce42944292c205a097eceeb46d28c6cdaeaf7c6650b0eb69",
+        "candidate": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+        "ref": {
+          "asset": "anatomy:s1233:kidney-left",
+          "revision": "r01",
+          "export": "kidney-left",
+          "registration": "native"
+        }
+      }
+    ],
+    "limits": {
+      "samplingStepMm": 0.5,
+      "sourceExteriorP95Mm": 1.5,
+      "sourceExteriorMaxMm": 3.0,
+      "clearanceChangeVsBaselineMm": 3.0,
+      "interOrganSurfaceIntersections": "Do not add intersections against the currently served companion",
+      "orientation": "Spleen centroid superior to left-kidney centroid, both on source left; recognizable as two distinct structures at a matched view",
+      "topology": "One outward Euler-2 shell, no open/nonmanifold edges, degeneracies, inverted shared edges or self-intersections",
+      "economy": "Reuse the exact accepted 4800-triangle export and unchanged neighboring assets. Retain its 1 px at 3 px/mm archived silhouette gate.",
+      "sections": "Report contextual full-plane errors or grazing disappearance at frames 12 and 48. Verify unchanged scan and overlay bytes. 2D diagnostic only for these 3D context tasks."
+    }
+  },
+  "sourceBase": "e4a1ce576961136b4630be033626820782b191d1",
+  "geometry": {
+    "frozenSha256": "5b62a16f4f1482d5f4720c4da5e5f4fb013b42315db9228882698325bc6bc254",
+    "targets": {
+      "kidney-left": {
+        "baseline": {
+          "global": {
+            "referenceToMesh": {
+              "p95Mm": 0.6251179826636604,
+              "maxMm": 1.6461324257748169,
+              "maxLocationRasMm": [
+                -86.611328125,
+                129.388671875,
+                362.950000763
+              ],
+              "samples": 223756
+            },
+            "meshToReference": {
+              "p95Mm": 0.5558572419591514,
+              "maxMm": 1.2413955690605576,
+              "maxLocationRasMm": [
+                -89.011328125,
+                130.288671875,
+                364.191396332
+              ],
+              "samples": 222234
+            }
+          },
+          "sections": {
+            "12": {
+              "referenceSegments": 392,
+              "meshSegments": 386,
+              "referenceToMesh": {
+                "p95Mm": 0.6491478939146023,
+                "maxMm": 0.9521515368171897,
+                "maxLocationRasMm": [
+                  -66.493427678,
+                  123.388671875,
+                  375.56790121
+                ],
+                "samples": 687
+              },
+              "meshToReference": {
+                "p95Mm": 0.5862996607419725,
+                "maxMm": 0.830458641738806,
+                "maxLocationRasMm": [
+                  -67.498548253,
+                  123.388671875,
+                  375.643785399
+                ],
+                "samples": 653
+              }
+            },
+            "48": {
+              "referenceSegments": 0,
+              "meshSegments": 0
+            }
+          },
+          "relationship": {
+            "sampledClearanceMm": 6.851525599702258,
+            "surfaceIntersectionPairs": 0,
+            "contextMeanVertexRasMm": [
+              -104.73118938153338,
+              123.89182863336612,
+              389.4947983521041
+            ],
+            "primaryMeanVertexRasMm": [
+              -88.32636437507395,
+              167.2809135093975,
+              317.39076108082844
+            ]
+          },
+          "triangles": 19232
+        },
+        "candidate": {
+          "global": {
+            "referenceToMesh": {
+              "p95Mm": 0.7596027180344997,
+              "maxMm": 1.7484717619337977,
+              "maxLocationRasMm": [
+                -115.111328125,
+                133.888671875,
+                386.950000763
+              ],
+              "samples": 223756
+            },
+            "meshToReference": {
+              "p95Mm": 0.6373391433420001,
+              "maxMm": 1.4256088260000013,
+              "maxLocationRasMm": [
+                -114.435719299,
+                134.624105835,
+                385.511634064
+              ],
+              "samples": 211894
+            }
+          },
+          "sections": {
+            "12": {
+              "referenceSegments": 392,
+              "meshSegments": 195,
+              "referenceToMesh": {
+                "p95Mm": 0.7576536269764633,
+                "maxMm": 1.015127589273617,
+                "maxLocationRasMm": [
+                  -147.32219769,
+                  127.84954144,
+                  375.700000763
+                ],
+                "samples": 687
+              },
+              "meshToReference": {
+                "p95Mm": 0.7107343356829816,
+                "maxMm": 0.8819896942885963,
+                "maxLocationRasMm": [
+                  -128.847577413,
+                  130.875006882,
+                  370.256029697
+                ],
+                "samples": 538
+              }
+            },
+            "48": {
+              "referenceSegments": 0,
+              "meshSegments": 0
+            }
+          },
+          "relationship": {
+            "sampledClearanceMm": 6.50376193652725,
+            "surfaceIntersectionPairs": 0,
+            "contextMeanVertexRasMm": [
+              -100.6830819214909,
+              124.8020964010272,
+              388.3513828312527
+            ],
+            "primaryMeanVertexRasMm": [
+              -88.32636437507395,
+              167.2809135093975,
+              317.39076108082844
+            ]
+          },
+          "triangles": 4800,
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 112227.53505564516,
+            "intersectingNonincidentPairs": 0
+          },
+          "sha256": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03"
+        },
+        "sourceCentroidsRasMm": {
+          "spleen": [
+            -104.33542874712603,
+            122.9713515251668,
+            389.6992794573764
+          ],
+          "kidney_left": [
+            -91.40310859975571,
+            166.73226436225818,
+            317.45853988945646
+          ]
+        }
+      },
+      "spleen": {
+        "baseline": {
+          "global": {
+            "referenceToMesh": {
+              "p95Mm": 0.6286939782142843,
+              "maxMm": 1.9192688906698143,
+              "maxLocationRasMm": [
+                -92.611328125,
+                154.888671875,
+                350.950000763
+              ],
+              "samples": 297588
+            },
+            "meshToReference": {
+              "p95Mm": 0.5497735196126422,
+              "maxMm": 1.3911712649394303,
+              "maxLocationRasMm": [
+                -81.511328125,
+                154.13846817,
+                343.558829498
+              ],
+              "samples": 297184
+            }
+          },
+          "sections": {
+            "12": {
+              "referenceSegments": 0,
+              "meshSegments": 0
+            },
+            "48": {
+              "referenceSegments": 474,
+              "meshSegments": 398,
+              "referenceToMesh": {
+                "p95Mm": 3.3943263080894255,
+                "maxMm": 8.901434499388177,
+                "maxLocationRasMm": [
+                  -64.861328125,
+                  177.895144294,
+                  297.700000763
+                ],
+                "samples": 845
+              },
+              "meshToReference": {
+                "p95Mm": 0.7540361239137239,
+                "maxMm": 1.2407993271664497,
+                "maxLocationRasMm": [
+                  -85.951782464,
+                  137.293826092,
+                  358.486677232
+                ],
+                "samples": 664
+              }
+            }
+          },
+          "relationship": {
+            "sampledClearanceMm": 6.541867817659947,
+            "surfaceIntersectionPairs": 0,
+            "contextMeanVertexRasMm": [
+              -89.58226475817092,
+              167.1638500058405,
+              316.95346796610727
+            ],
+            "primaryMeanVertexRasMm": [
+              -100.6830819214909,
+              124.8020964010272,
+              388.3513828312527
+            ]
+          },
+          "triangles": 25752
+        },
+        "candidate": {
+          "global": {
+            "referenceToMesh": {
+              "p95Mm": 0.8574482272927842,
+              "maxMm": 2.470261774115374,
+              "maxLocationRasMm": [
+                -80.611328125,
+                154.888671875,
+                344.950000763
+              ],
+              "samples": 297588
+            },
+            "meshToReference": {
+              "p95Mm": 0.696484207418135,
+              "maxMm": 1.5782385768205294,
+              "maxLocationRasMm": [
+                -82.552818298,
+                152.965215302,
+                343.32803421
+              ],
+              "samples": 240825
+            }
+          },
+          "sections": {
+            "12": {
+              "referenceSegments": 0,
+              "meshSegments": 0
+            },
+            "48": {
+              "referenceSegments": 474,
+              "meshSegments": 176,
+              "referenceToMesh": {
+                "p95Mm": 3.6694198605345005,
+                "maxMm": 9.348004175183597,
+                "maxLocationRasMm": [
+                  -64.861328125,
+                  177.895144294,
+                  297.700000763
+                ],
+                "samples": 845
+              },
+              "meshToReference": {
+                "p95Mm": 1.0454584648211809,
+                "maxMm": 1.687395518785952,
+                "maxLocationRasMm": [
+                  -76.267280848,
+                  157.047478572,
+                  335.7677494
+                ],
+                "samples": 501
+              }
+            }
+          },
+          "relationship": {
+            "sampledClearanceMm": 6.50376193652725,
+            "surfaceIntersectionPairs": 0,
+            "contextMeanVertexRasMm": [
+              -88.32636437507395,
+              167.2809135093975,
+              317.39076108082844
+            ],
+            "primaryMeanVertexRasMm": [
+              -100.6830819214909,
+              124.8020964010272,
+              388.3513828312527
+            ]
+          },
+          "triangles": 4800,
+          "topology": {
+            "components": 1,
+            "euler": 2,
+            "openEdges": 0,
+            "nonmanifoldEdges": 0,
+            "misorientedSharedEdges": 0,
+            "degenerateTriangles": 0,
+            "signedVolumeMm3": 119651.87578800344,
+            "intersectingNonincidentPairs": 0
+          },
+          "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21"
+        },
+        "sourceCentroidsRasMm": {
+          "kidney_left": [
+            -91.40310859975571,
+            166.73226436225818,
+            317.45853988945646
+          ],
+          "spleen": [
+            -104.33542874712603,
+            122.9713515251668,
+            389.6992794573764
+          ]
+        }
+      }
+    },
+    "failures": []
+  },
+  "browser": {
+    "browser": "158.0.8127.88",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "kidney-left": {
+        "baseline": {
+          "sha256": "6c5ecf67f894ceb581bfc4a64be704cb6bd0b1c3ab8d588bbebe47e0396a99c9",
+          "bytes": 346208,
+          "frames": {
+            "12": {
+              "scan": "cd894cd5d669c04aeb0b3998facfd2f776b3ada0a99031238c7bd469b6adf8b1",
+              "section": "03384f66cb9c915c2e59b22fefabd78d00bd7566e2d05778d0666ea42b9b8930"
+            },
+            "48": {
+              "scan": "27de1e3df9b8aa958241b2244eaf2bfcda6de5182ba6d9c86c8d7e42bda2af14",
+              "section": "7781674c71040137594acfcd97ece802160caeb83abbe753c051502ace110e4e"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+          "bytes": 86432,
+          "frames": {
+            "12": {
+              "scan": "cd894cd5d669c04aeb0b3998facfd2f776b3ada0a99031238c7bd469b6adf8b1",
+              "section": "03384f66cb9c915c2e59b22fefabd78d00bd7566e2d05778d0666ea42b9b8930"
+            },
+            "48": {
+              "scan": "27de1e3df9b8aa958241b2244eaf2bfcda6de5182ba6d9c86c8d7e42bda2af14",
+              "section": "7781674c71040137594acfcd97ece802160caeb83abbe753c051502ace110e4e"
+            }
+          }
+        }
+      },
+      "spleen": {
+        "baseline": {
+          "sha256": "c863c681ee3b6ea9ce42944292c205a097eceeb46d28c6cdaeaf7c6650b0eb69",
+          "bytes": 463568,
+          "frames": {
+            "12": {
+              "scan": "84f865682e6b4065e34b291e50f292a2bc356864400d743a4cb3f9febfe8f7c8",
+              "section": "44384d06f3115ef9f5434ce8b4b015d90f3b6eba83488a1bf7693db90dbc350f"
+            },
+            "48": {
+              "scan": "7324c748a0742531d9fb7a57582181f47b0bfcbbaaa5f359658f97f079084606",
+              "section": "0486ae50381c734dc597fb45e1ed41c88630bd076b8e9950ea63140141225276"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+          "bytes": 86432,
+          "frames": {
+            "12": {
+              "scan": "84f865682e6b4065e34b291e50f292a2bc356864400d743a4cb3f9febfe8f7c8",
+              "section": "44384d06f3115ef9f5434ce8b4b015d90f3b6eba83488a1bf7693db90dbc350f"
+            },
+            "48": {
+              "scan": "7324c748a0742531d9fb7a57582181f47b0bfcbbaaa5f359658f97f079084606",
+              "section": "0486ae50381c734dc597fb45e1ed41c88630bd076b8e9950ea63140141225276"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sameCalibratedRasters": true
+}

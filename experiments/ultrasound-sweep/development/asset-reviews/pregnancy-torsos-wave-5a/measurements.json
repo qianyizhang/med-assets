@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "reviewBase": "651edeecfeb11a7c67a4a7c0f51d0d967fb1139e",
+  "predecessorManifestSha256": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+  "independent": {
+    "earlyFirstLate": {
+      "indexSha256": "2bd40e822b349eae965ec5edd5aae2b05b4e31b9f56a624ba5aa1ee928e5fce4",
+      "decisionsSha256": "7f2b7d58b986935e6a1952153f1fb125dfd9363644e9fc2477c20e6b788a8c31",
+      "browser": {
+        "sha256": "d687d16299ddff36010968e68d694f485066c632719880e063518b1f1f75f9c4",
+        "bytes": 104071
+      },
+      "reviewedReleaseManifestSha256": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+      "reviewer": "Astra High, independent agent review"
+    },
+    "mid": {
+      "indexSha256": "1ec0996a318e0e0f76d36a8340d89c86538e3846734c65de66cc8d6b35b674ab",
+      "decisionsSha256": "cb8b824530a4cfed2fd1abb97f8e0f7a16e3f01367a82d333e1ed9adb3b53f8a",
+      "browser": {
+        "sha256": "1d19021d9899adb65b0b78b5331a80aee7cc56f4911c9f06c3a1bc03b26d330a",
+        "bytes": 74980
+      },
+      "reviewedReleaseManifestSha256": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+      "reviewer": "Astra High, independent agent review"
+    }
+  },
+  "ports": {
+    "early": {
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "r02",
+        "export": "torso",
+        "registration": "native"
+      },
+      "record": "models/pregnancy_early_ultrasound/asset.record.json",
+      "export": {
+        "id": "torso",
+        "path": "models/pregnancy_early_ultrasound/exports/r02/torso.mesh",
+        "format": "mesh",
+        "partIds": [
+          "torso"
+        ],
+        "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "oldMeshSha256": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a"
+    },
+    "first": {
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "r03",
+        "export": "torso",
+        "registration": "native"
+      },
+      "record": "models/pregnancy_first_ultrasound/asset.record.json",
+      "export": {
+        "id": "torso",
+        "path": "models/pregnancy_first_ultrasound/exports/r03/torso.mesh",
+        "format": "mesh",
+        "partIds": [
+          "torso"
+        ],
+        "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "oldMeshSha256": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a"
+    },
+    "mid": {
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "torso-fit-r01",
+        "export": "torso",
+        "registration": "native"
+      },
+      "record": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "torso",
+        "path": "models/pregnancy_mid_ultrasound/exports/torso-fit-r01/torso.mesh",
+        "format": "mesh",
+        "partIds": [
+          "torso"
+        ],
+        "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "oldMeshSha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347"
+    },
+    "late": {
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "r06",
+        "export": "torso",
+        "registration": "native"
+      },
+      "record": "models/pregnancy_late_ultrasound/asset.record.json",
+      "export": {
+        "id": "torso",
+        "path": "models/pregnancy_late_ultrasound/exports/r06/torso.mesh",
+        "format": "mesh",
+        "partIds": [
+          "torso"
+        ],
+        "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "oldMeshSha256": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd"
+    }
+  },
+  "savedViews": {
+    "pregnancy-early": {
+      "reviewGroup": "earlyFirstLate",
+      "ref": "anatomy:authored:pregnancy-early@r02:torso",
+      "display": {
+        "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+      "views": [
+        "pregnancy-early-12",
+        "pregnancy-early-29",
+        "pregnancy-early-48"
+      ],
+      "image": {
+        "path": "pregnancy-early.webp",
+        "sha256": "8ad0d4287f1276de2d0642bf5395a644b3df31b878fb751d7c31928b333898bf"
+      }
+    },
+    "pregnancy-fetus": {
+      "reviewGroup": "earlyFirstLate",
+      "ref": "anatomy:authored:pregnancy-first@r03:torso",
+      "display": {
+        "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+      "views": [
+        "pregnancy-fetus-0",
+        "pregnancy-fetus-12",
+        "pregnancy-fetus-48"
+      ],
+      "image": {
+        "path": "pregnancy-fetus.webp",
+        "sha256": "e61cec61272b7c4c140b2ef829b60f360a35f9d91334500694c7fae3e7251f0c"
+      }
+    },
+    "pregnancy-placenta": {
+      "reviewGroup": "earlyFirstLate",
+      "ref": "anatomy:authored:pregnancy-first@r03:torso",
+      "display": {
+        "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+      "views": [
+        "pregnancy-placenta-12",
+        "pregnancy-placenta-48"
+      ],
+      "image": {
+        "path": "pregnancy-placenta.webp",
+        "sha256": "6d43cb9bdc0e58dc7523679230ff82d825f094f7321a2c2f1951ea5a66ceba68"
+      }
+    },
+    "pregnancy-late-biometry": {
+      "reviewGroup": "earlyFirstLate",
+      "ref": "anatomy:authored:pregnancy-late@r06:torso",
+      "display": {
+        "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd",
+      "views": [
+        "pregnancy-late-biometry-12",
+        "pregnancy-late-biometry-30",
+        "pregnancy-late-biometry-48"
+      ],
+      "image": {
+        "path": "pregnancy-late-biometry.webp",
+        "sha256": "e3d12bca974b7a69a7c4a8373664f1496b99d8f581d4341e020bececaeeebe8a"
+      }
+    },
+    "pregnancy-late-cord": {
+      "reviewGroup": "earlyFirstLate",
+      "ref": "anatomy:authored:pregnancy-late@r06:torso",
+      "display": {
+        "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd",
+      "views": [
+        "pregnancy-late-cord-12",
+        "pregnancy-late-cord-48"
+      ],
+      "image": {
+        "path": "pregnancy-late-cord.webp",
+        "sha256": "b8b35f0df092945d7bbbde3bff459583da1f858c55d45f46d304db77e97f3a12"
+      }
+    },
+    "pregnancy-late-presentation": {
+      "reviewGroup": "earlyFirstLate",
+      "ref": "anatomy:authored:pregnancy-late@r06:torso",
+      "display": {
+        "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "903165b84c45a6b6eabfd9dae6b7cd65883f4b97fd8c6ed691d3a4960b823bfd",
+      "views": [
+        "pregnancy-late-presentation-12",
+        "pregnancy-late-presentation-30",
+        "pregnancy-late-presentation-48"
+      ],
+      "image": {
+        "path": "pregnancy-late-presentation.webp",
+        "sha256": "a8cb7fc76e2d2ae1aa5c60b087fc37bae709472422e40d8a3b96c8b2e5b508dd"
+      }
+    },
+    "pregnancy-mid-abdomen": {
+      "reviewGroup": "mid",
+      "ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "display": {
+        "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "views": [
+        {
+          "frame": 10,
+          "camera": "axial",
+          "keyframe": "Abdominal circumference plane"
+        },
+        {
+          "frame": 48,
+          "camera": "axial",
+          "keyframe": "Fetal cord insertion"
+        }
+      ],
+      "image": {
+        "path": "pregnancy-mid-abdomen.png",
+        "sha256": "4d397307e4e241ff1a66cf5e08db41997b86b98be73e63c93d6f42803fb0411f"
+      }
+    },
+    "pregnancy-mid-brain": {
+      "reviewGroup": "mid",
+      "ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "display": {
+        "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "views": [
+        {
+          "frame": 20,
+          "camera": "axial",
+          "keyframe": "Transthalamic head"
+        },
+        {
+          "frame": 48,
+          "camera": "sagittal",
+          "keyframe": "Midsagittal profile"
+        }
+      ],
+      "image": {
+        "path": "pregnancy-mid-brain.png",
+        "sha256": "d50918827e8e1657b53ec2a7f2f40737b1ac60d8963540e786c9355b91965d2f"
+      }
+    },
+    "pregnancy-mid-heart": {
+      "reviewGroup": "mid",
+      "ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "display": {
+        "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "views": [
+        {
+          "frame": 8,
+          "camera": "axial",
+          "keyframe": "Four-chamber view"
+        },
+        {
+          "frame": 48,
+          "camera": "axial",
+          "keyframe": "Three vessels and trachea"
+        }
+      ],
+      "image": {
+        "path": "pregnancy-mid-heart.png",
+        "sha256": "7650cbd313562fb572f2301f873bb0bb9ded09b65a6a346061121d0a6ede46dc"
+      }
+    },
+    "pregnancy-mid-placenta": {
+      "reviewGroup": "mid",
+      "ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "display": {
+        "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "views": [
+        {
+          "frame": 12,
+          "camera": "sagittal",
+          "keyframe": "Posterior placental edge and cervix"
+        },
+        {
+          "frame": 48,
+          "camera": "sagittal",
+          "keyframe": "Placental cord insertion"
+        }
+      ],
+      "image": {
+        "path": "pregnancy-mid-placenta.png",
+        "sha256": "c93b46a337d8643695a6d6a0ab730e0829b4d49a40076492a5417b444768819b"
+      }
+    },
+    "pregnancy-mid-spine-limbs": {
+      "reviewGroup": "mid",
+      "ref": "anatomy:authored:pregnancy-mid@torso-fit-r01:torso",
+      "display": {
+        "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+        "bytes": 864032,
+        "triangles": 48000
+      },
+      "stockSha256": "f4b02d929f4d4944aa320f31c7c14863b2c0b5f7401df54ce8b680e634ccc347",
+      "views": [
+        {
+          "frame": 10,
+          "camera": "sagittal",
+          "keyframe": "Sagittal spine"
+        },
+        {
+          "frame": 24,
+          "camera": "axial",
+          "keyframe": "Femur length plane"
+        }
+      ],
+      "image": {
+        "path": "pregnancy-mid-spine-limbs.png",
+        "sha256": "2862c94ac60188e6a21a813658b2a5f0cce36ab3612ba4399cf6ba0134251a06"
+      }
+    }
+  }
+}

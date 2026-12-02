@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "evidenceSha256": {
+    "frame-12.webp": "18a3297788f2c47ae9b60b7631f750bca4027f7cdc6655a6f346d9896755e603",
+    "frame-48.webp": "fcd4ee92bc9b76e4c9270cb8ef711431b2ab021ae1f08a8d80f0f3ad5e9c8386"
+  },
+  "measurementsSha256": "ebe1f63519525b88c8871f1e9280ce763fb7f96aafcf3c1718da23d934847239",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "gallbladder",
+      "part": "torso",
+      "meshSha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
+      "baseline": "8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b",
+      "revision": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the anterior probe seat and orient its field relative to the gallbladder and adjacent liver at frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 343 saved probe aperture rays retain their original first hits. The worst center error is 0.372 mm against the 1 mm limit. Both saved centers remain about 0.051 mm from the intended contact.",
+        "form": "The abdominal outline and near-flat probe seat remain coherent in both paired views. The opaque silhouette shifts up to 1 px, with stronger arm and shoulder shading away from the contact.",
+        "readability": "Opaque oblique shows the contact at both stops. At 35% opacity, oblique shows the field entering below the liver toward the gallbladder. Sagittal shows the field nearly edge-on at 12 and opening at 48.",
+        "economy": "The same exterior drops from 203,382 to 145,368 triangles and from 3,670,196 to 2,625,944 bytes. Both hard limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "This assessment covers static modeled probe seating and field direction at these two stops. The separately reviewed r01 gallbladder organ task retains its original scope.",
+      "comparison": {
+        "label": "Gallbladder long axis \u00b7 frame 12",
+        "candidate": "asset-reviews/gallbladder-torso-wave-5a/frame-12.webp",
+        "candidateLabel": "Retained and reduced torso at matched cameras and opacity",
+        "views": [
+          {
+            "label": "Gallbladder short axis \u00b7 frame 48",
+            "candidate": "asset-reviews/gallbladder-torso-wave-5a/frame-48.webp",
+            "candidateLabel": "Retained and reduced torso at matched cameras and opacity"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Independent contact, geometry and outline measurements",
+          "href": "asset-reviews/gallbladder-torso-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ]
+}

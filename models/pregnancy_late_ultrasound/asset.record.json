@@ -100,6 +100,124 @@
           "bytes": 626
         }
       ]
+    },
+    {
+      "sourceId": "source:gestation:late-context",
+      "title": "Exact packed modeled late-trimester context",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/recipes/late-context-r05/inputs.json",
+      "bytes": 8424,
+      "sha256": "78778f28e4061844c3b49b521c41afd315b00cebd68c5bed610fe49737804ef2",
+      "evidence": [
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py",
+          "bytes": 1841,
+          "sha256": "a23357afbc67d5ea64cb8e8f5342d51eae29fd319d9c6a37a7a2857b92015c00"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:late-maternal-context-r01",
+      "title": "Late uterine wall with exact caudal source-facet guards",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/inputs.json",
+      "bytes": 5699,
+      "sha256": "56056df0b0e6a02fd0acb28fd35d74378c16bf20cea9210f47c64c70d76ecf9d",
+      "evidence": [
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/rebuild.py",
+          "bytes": 4186,
+          "sha256": "d6aac4f36f70306453dc26e8d5571f7b9e940923bf1e3591ac20d75dda9dbc27"
+        },
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/support/guard-faces.txt",
+          "bytes": 13687,
+          "sha256": "25bdb6acae8fd989afa5aea2fd50ee217e92ab0f4631ddc2cc79a37d991a65be"
+        }
+      ],
+      "limitations": [
+        "The same authored 32-week model supplies this reduced static orientation surface.",
+        "The modeled acquisition and Worked playback retain their exact original inputs and outputs."
+      ]
+    },
+    {
+      "sourceId": "source:gestation:late-fetal-tail",
+      "title": "Exact authored late-gestation fetal tail display inputs",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/inputs.json",
+      "sha256": "b02529810240dfb96ebc90ffb1280cc2da445f53ba3e2c2ef6a104b642361c45",
+      "bytes": 3222,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+          "bytes": 4609
+        },
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/rebuild.py",
+          "sha256": "0a7bcd6509d5f059410f35db0ec15893b1f8075537cd8ced7b25d80ad8ff6124",
+          "bytes": 3171
+        }
+      ],
+      "limitations": [
+        "Static orientation in the originating authored maternal RAS frame."
+      ]
     }
   ],
   "parts": [
@@ -126,6 +244,61 @@
     {
       "partId": "calvarium",
       "label": "Late fetal calvarium",
+      "registration": "native"
+    },
+    {
+      "partId": "cavum",
+      "label": "Modeled cavum septi pellucidi",
+      "registration": "native"
+    },
+    {
+      "partId": "spine",
+      "label": "Modeled developing spine",
+      "registration": "native"
+    },
+    {
+      "partId": "stomach",
+      "label": "Modeled fetal stomach",
+      "registration": "native"
+    },
+    {
+      "partId": "thalami",
+      "label": "Modeled thalami",
+      "registration": "native"
+    },
+    {
+      "partId": "umbilical-vein",
+      "label": "Modeled umbilical vein",
+      "registration": "native"
+    },
+    {
+      "partId": "cervical-canal",
+      "label": "Modeled cervical canal",
+      "registration": "native"
+    },
+    {
+      "partId": "maternal-bladder",
+      "label": "Modeled maternal bladder",
+      "registration": "native"
+    },
+    {
+      "partId": "torso",
+      "label": "Third-trimester maternal torso",
+      "registration": "native"
+    },
+    {
+      "partId": "uterus",
+      "label": "Modeled uterine wall and cervix",
+      "registration": "native"
+    },
+    {
+      "partId": "falx",
+      "label": "Modeled midline falx",
+      "registration": "native"
+    },
+    {
+      "partId": "femur",
+      "label": "Modeled femoral shafts",
       "registration": "native"
     }
   ],
@@ -349,6 +522,272 @@
         }
       ],
       "qualifications": []
+    },
+    {
+      "revisionId": "r05",
+      "status": "provisional",
+      "recipe": "recipes/late-context-r05/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/recipes/late-context-r05/inputs.json",
+        "sha256": "78778f28e4061844c3b49b521c41afd315b00cebd68c5bed610fe49737804ef2",
+        "bytes": 8424
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/recipes/late-context-r05/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale",
+        "source:gestation:late-context"
+      ],
+      "partIds": [
+        "cavum",
+        "spine",
+        "stomach",
+        "thalami",
+        "umbilical-vein",
+        "cervical-canal",
+        "maternal-bladder"
+      ],
+      "exports": [
+        {
+          "id": "cavum",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+          "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+          "bytes": 47984,
+          "triangles": 2664,
+          "format": "mesh",
+          "partIds": [
+            "cavum"
+          ]
+        },
+        {
+          "id": "spine",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/spine.mesh",
+          "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+          "bytes": 415448,
+          "triangles": 23044,
+          "format": "mesh",
+          "partIds": [
+            "spine"
+          ]
+        },
+        {
+          "id": "stomach",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+          "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+          "bytes": 107168,
+          "triangles": 5952,
+          "format": "mesh",
+          "partIds": [
+            "stomach"
+          ]
+        },
+        {
+          "id": "thalami",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+          "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+          "bytes": 159464,
+          "triangles": 8856,
+          "format": "mesh",
+          "partIds": [
+            "thalami"
+          ]
+        },
+        {
+          "id": "umbilical-vein",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+          "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+          "bytes": 118400,
+          "triangles": 6576,
+          "format": "mesh",
+          "partIds": [
+            "umbilical-vein"
+          ]
+        },
+        {
+          "id": "cervical-canal",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/cervical-canal.mesh",
+          "sha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+          "bytes": 37688,
+          "triangles": 2092,
+          "format": "mesh",
+          "partIds": [
+            "cervical-canal"
+          ]
+        },
+        {
+          "id": "maternal-bladder",
+          "path": "models/pregnancy_late_ultrasound/exports/r05/maternal-bladder.mesh",
+          "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+          "bytes": 123008,
+          "triangles": 6832,
+          "format": "mesh",
+          "partIds": [
+            "maternal-bladder"
+          ]
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r06",
+      "status": "provisional",
+      "recipe": "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/recipes/authored-torso-r06/inputs.json",
+        "sha256": "af9a1d365d207c447cae79359f0ef88d44425ae69a1b16f92de5908f6b1e0aa5",
+        "bytes": 2573
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/recipes/authored-torso-r06/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "torso"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "torso",
+          "path": "models/pregnancy_late_ultrasound/exports/r06/torso.mesh",
+          "format": "mesh",
+          "partIds": [
+            "torso"
+          ],
+          "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+          "bytes": 864032,
+          "triangles": 48000
+        }
+      ]
+    },
+    {
+      "revisionId": "maternal-context-r01",
+      "status": "provisional",
+      "recipe": "recipes/maternal-context-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/inputs.json",
+        "bytes": 5699,
+        "sha256": "56056df0b0e6a02fd0acb28fd35d74378c16bf20cea9210f47c64c70d76ecf9d"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:late-maternal-context-r01"
+      ],
+      "partIds": [
+        "uterus"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "uterus",
+          "path": "models/pregnancy_late_ultrasound/exports/maternal-context-r01/uterus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "uterus"
+          ],
+          "bytes": 178820,
+          "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+          "triangles": 9950
+        }
+      ]
+    },
+    {
+      "revisionId": "fetal-tail-r01",
+      "status": "provisional",
+      "recipe": "recipes/fetal-tail-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/inputs.json",
+        "sha256": "b02529810240dfb96ebc90ffb1280cc2da445f53ba3e2c2ef6a104b642361c45",
+        "bytes": 3222
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-32-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/inputs.json",
+        "sweep": "pregnancy-late-biometry"
+      },
+      "sourceIds": [
+        "source:gestation:late-field",
+        "source:gestation:field-primitives",
+        "source:gestation:scene-scale",
+        "source:gestation:late-fetal-tail"
+      ],
+      "partIds": [
+        "falx",
+        "femur"
+      ],
+      "exports": [
+        {
+          "id": "falx",
+          "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
+          "format": "mesh",
+          "partIds": [
+            "falx"
+          ],
+          "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        {
+          "id": "femur",
+          "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/femur.mesh",
+          "format": "mesh",
+          "partIds": [
+            "femur"
+          ],
+          "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+          "bytes": 90056,
+          "triangles": 5000
+        }
+      ],
+      "qualifications": []
     }
   ],
   "artifacts": [
@@ -406,6 +845,61 @@
       "path": "models/pregnancy_late_ultrasound/exports/r04/placenta.mesh",
       "sha256": "4b4a175cbd3da5d0e8c2eed6c44a15567213559decc5e0b42d2f6234e3d287e5",
       "bytes": 136832
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+      "bytes": 47984,
+      "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/spine.mesh",
+      "bytes": 415448,
+      "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+      "bytes": 107168,
+      "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+      "bytes": 159464,
+      "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+      "bytes": 118400,
+      "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/cervical-canal.mesh",
+      "bytes": 37688,
+      "sha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r05/maternal-bladder.mesh",
+      "bytes": 123008,
+      "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/r06/torso.mesh",
+      "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+      "bytes": 864032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/maternal-context-r01/uterus.mesh",
+      "bytes": 178820,
+      "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267"
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
+      "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/femur.mesh",
+      "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+      "bytes": 90056
     }
   ],
   "uses": [],

@@ -104,6 +104,18 @@ admission. The frozen v10 rehearsal reads its own recorded resources.
 See [Library selections](../../docs/gallery/asset-library.md#making-a-release-selection)
 and the [route and API contract](../../docs/gallery/routes-and-api.md).
 
+### Packed ultrasound checks
+
+Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build gets independent files, including writable dependency files for Vite. Use `--clean-build` to rebuild both from pinned inputs for an independent qualification. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
+
+Set the browser environment from [Recipes and checks](#recipes-and-checks), then run the maintained ultrasound checks through a pinned loopback preview.
+
+```sh
+node sites/anatomy-gallery/tools/verify_packed_ultrasound.mjs "$CANDIDATE" "$MANIFEST_SHA256"
+```
+
+The command starts a disposable preview of the built app, checks the independent manifest pin, and stops the preview after the checks. For a custom slice probe, start the same server with `MODEL_SURVEY_MANIFEST_SHA256="$MANIFEST_SHA256" node sites/anatomy-gallery/tools/preview_gallery.mjs "$CANDIDATE" 8858` and use its loopback URL. See the [packed survey gate](../../docs/ultrasound/asset-map.md#inventory-replay-and-checks) for the corresponding inventory check.
+
 ### Recover a release or export the player
 
 Use the SHA-256 in the release receipt. Follow the [Object Library archive

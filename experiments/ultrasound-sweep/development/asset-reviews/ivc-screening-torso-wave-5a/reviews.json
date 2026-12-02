@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "ivc",
+      "part": "torso",
+      "meshSha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+      "baseline": "2a67fc803f740fc91dce1133446352db2a557d225b8af046bd288c369846abc9",
+      "revision": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the right subcostal probe seat and orient the long-axis and transverse IVC fields at frames 12 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The 686 protected rays preserve their original first hits. Maximum center error is 0.020 mm against 1 mm. All 49 poses and 98 scan and overlay files match.",
+        "form": "Probe seating is visible across the matched opaque views. Shading changes remain visible on the chest and arms away from the contact.",
+        "readability": "Opaque oblique shows probe seating. Sagittal at 35% opacity shows field direction relative to the IVC and liver.",
+        "economy": "The torso falls from 203,382 triangles and 3,670,196 bytes to 145,300 triangles and 2,624,720 bytes. Both hard limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The assessment covers the static exterior probe seat and saved field orientation at the named stops. The original scan, overlay and worked lesson bytes are preserved.",
+      "comparison": {
+        "label": "IVC long axis \u00b7 frame 12",
+        "candidate": "asset-reviews/ivc-screening-torso-wave-5a/ivc-frame-12.webp",
+        "candidateLabel": "Matched retained and reduced views",
+        "views": [
+          {
+            "label": "IVC transverse view \u00b7 frame 48",
+            "candidate": "asset-reviews/ivc-screening-torso-wave-5a/ivc-frame-48.webp",
+            "candidateLabel": "Matched retained and reduced views"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Probe contact and matched view evidence",
+          "href": "asset-reviews/ivc-screening-torso-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "aortic-screening",
+      "part": "torso",
+      "meshSha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+      "baseline": "efdaa06c68113f6113f83777d6f64ed53a546b4ccf558fa3593033052ab2c03d",
+      "revision": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the anterior probe seat and orient the saved field relative to the aorta and posterior spine at frames 12, 30 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The 686 protected rays preserve their original first hits. Maximum center error is 0.505 mm against 1 mm. All 49 poses and 98 scan and overlay files match.",
+        "form": "Probe seating is visible across the matched opaque views. Shading changes remain visible on the chest and arms away from the contact.",
+        "readability": "Opaque oblique shows seating along the anterior path. Sagittal at 35% shows the field relative to the aortic segment and spine.",
+        "economy": "The torso falls from 203,382 triangles and 3,670,196 bytes to 145,928 triangles and 2,636,024 bytes. Both hard limits pass. Both soft recommendations remain exceeded."
+      },
+      "note": "The assessment covers the static exterior probe seat and saved field orientation at the named stops. The original scan, overlay and worked lesson bytes are preserved.",
+      "comparison": {
+        "label": "Proximal aorta \u00b7 frame 12",
+        "candidate": "asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-12.webp",
+        "candidateLabel": "Matched retained and reduced views",
+        "views": [
+          {
+            "label": "Mid aorta \u00b7 frame 30",
+            "candidate": "asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-30.webp",
+            "candidateLabel": "Matched retained and reduced views"
+          },
+          {
+            "label": "Above iliac bifurcation \u00b7 frame 48",
+            "candidate": "asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-48.webp",
+            "candidateLabel": "Matched retained and reduced views"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Probe contact and matched view evidence",
+          "href": "asset-reviews/ivc-screening-torso-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "aortic-screening-frame-12.webp": "21aa328e4a8fa3b485f1edbed29945b48d2970643718143c4dd6b1f2bd49b5ac",
+    "aortic-screening-frame-30.webp": "71dc548f02f4a67d61c255022bcee3f8a84c3d90c73f60c1b84ccef9eab247e2",
+    "aortic-screening-frame-48.webp": "70eb99c8e3198547884fb7594b65b96830d403223c5883038c6299f19ed8a018",
+    "ivc-frame-12.webp": "51e32bb4f0f6f861f2920dc1d9c6e9e9662e00078946a987802e20d1cd766c86",
+    "ivc-frame-48.webp": "06f589018962b53181bec2f64fb003f4388e75439fd86a4b7fc3887a26687200"
+  },
+  "measurementsSha256": "c5ad85ccd334aa59d8d403b126c8389a31f064fccf2318997367b4989c4be1c5"
+}

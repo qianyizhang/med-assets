@@ -1,0 +1,81 @@
+{
+  "stage": "early",
+  "case": "authored-pregnancy-7-weeks",
+  "bodyGroup": "early-first",
+  "mmPerSceneUnit": 1.5,
+  "axes": [
+    "right-handed",
+    "+X right",
+    "+Y anterior",
+    "+Z superior"
+  ],
+  "sources": {
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/delivery.py": {
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+      "bytes": 3982
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/fit_abdomen.py": {
+      "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+      "bytes": 6168
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/build_early_pregnancy.py": {
+      "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552",
+      "bytes": 14044
+    },
+    "experiments/ultrasound-sweep/build_pregnancy.py": {
+      "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de",
+      "bytes": 13062
+    },
+    "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/rebuild.py": {
+      "sha256": "527966907800a4e1c17000667c57932114527c05ab952cb3050fb7e305856fbf",
+      "bytes": 8962
+    }
+  },
+  "stock": {
+    "sha256": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
+    "bytes": 3391592
+  },
+  "poses": {
+    "pregnancy-early": {
+      "sha256": "1d8bf12657f30c135270a5f842d69d6f8a7b2c8ae944ad9ef462f7036a024dee",
+      "bytes": 11031
+    },
+    "pregnancy-fetus": {
+      "sha256": "7ab204eeda4289fbf8e22d238fab0c7c43f4fb050be5aa9229e61dcabaa69553",
+      "bytes": 10370
+    },
+    "pregnancy-placenta": {
+      "sha256": "b4cf7a70b54eb3841d22ea166fa5f63cee700be8324e6b86e4fc74eed82792c5",
+      "bytes": 11028
+    }
+  },
+  "reduction": {
+    "targetTriangles": 48000,
+    "keepWithinContactMm": 36.0,
+    "maximumEdgeMm": 10.0,
+    "maximumNormalTurnPerCollapseDeg": 24.0,
+    "maximumPasses": 30,
+    "capCoplanarToleranceMm": 0.00025,
+    "strictCapPlanesMm": [
+      -117,
+      178
+    ]
+  },
+  "output": {
+    "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+    "bytes": 864032,
+    "triangles": 48000
+  }
+}

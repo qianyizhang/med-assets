@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "spleen",
+      "part": "spleen",
+      "baseline": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+      "revision": "anatomy:s1233:spleen@r01:spleen",
+      "meshSha256": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · agent assessment",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "At long-axis frame 12, distinguish the convex diaphragmatic face from the recessed medial surface in the 3D exterior. Use an alternate view or ordinary orbit to locate the recess and the scan plane/overlay to orient the exterior in the field. Use frame 48 as a depth and projection check.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The native 1.5 mm label supports the exterior turn. Across the three protected cuts, worst p95/max were 1.15/2.81 mm. The largest error was at the medial shoulder, within the preregistered 3 mm bound.",
+        "form": "Neutral light shows one broad convex highlight. The reverse shows the concavity between two shoulders. Residual steps near the superior surface follow the sampled label bands. The exposed purple edge and change of slope remain visible with ribs present.",
+        "readability": "Frame 12 oblique locates the purple spleen above the red kidney. From Coronal, use eight Right, five Down and two = presses on the canvas, with torso opacity at 0%. The medial border turns in below the upper shoulder and continues beside the rib end. Changing pitch separates the border from the rib projection. Frame 48 shows the splenic and renal sections distinctly.",
+        "economy": "The exact same-scope mesh falls from 19,232 to 4,800 triangles and from 346,208 to 86,432 bytes. Worst outline difference is 0.71 px at 3 px/mm over 24 views, with the medial recess retained."
+      },
+      "note": "Convex diaphragmatic face and exterior medial recess only. Hilar vessels, renal tracing or dimensions, and diagnostic findings remain outside this task.",
+      "comparison": {
+        "label": "Same-pose splenic orientation and medial recess",
+        "candidate": "asset-reviews/spleen-gallbladder-primary-wave-5a/spleen-frame-12-context-and-medial.webp",
+        "candidateLabel": "Frame 12 oblique and torso-hidden medial close-up",
+        "views": [
+          {
+            "label": "Medial edge at two pitches",
+            "candidate": "asset-reviews/spleen-gallbladder-primary-wave-5a/spleen-frame-12-medial-two-pitches.webp"
+          },
+          {
+            "label": "Saved section orientation",
+            "candidate": "asset-reviews/spleen-gallbladder-primary-wave-5a/spleen-section-orientation.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope measurements and reviewed views",
+          "href": "asset-reviews/spleen-gallbladder-primary-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral source and reverse",
+          "href": "asset-reviews/spleen-wave-2a/matched-surfaces.webp"
+        },
+        {
+          "label": "Retained technical owner measurements",
+          "href": "asset-reviews/spleen-wave-2a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "gallbladder",
+      "part": "gallbladder",
+      "baseline": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "revision": "anatomy:s1233:gallbladder@r01:gallbladder",
+      "meshSha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · agent assessment",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "At long-axis frame 12, trace the exterior from the broad fundus through the body toward the narrowing neck. Use axial and a second angle to distinguish the narrow end from partial liver overlap, then use the short-axis stop and source overlay to orient the changed section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Across the three protected cuts, worst p95/max were 0.68/1.28 mm against the native label. The vulnerable superior terminal region remains 1.47 mm short, which supports teaching the direction of narrowing at this resolution.",
+        "form": "The neutral reverse shows one connected exterior narrowing beyond the body. The overview shows an inferior shoulder and axial shows local facets. The broad-to-narrow form remains traceable.",
+        "readability": "At frame 12, axial exposes both margins from the rounded fundus through the narrowing. In coronal the liver covers part of the taper and the green lower rim remains traceable. The elongated long-axis and compact frame-48 sections orient the change. The second camera resolves the liver overlap.",
+        "economy": "The exact same-scope mesh falls from 2,136 to 1,940 triangles and from 38,480 to 34,952 bytes. The dense-surface comparison found 0.56 px maximum outline departure at 3 px/mm over 24 views, with the taper retained."
+      },
+      "note": "Exterior from broad fundus toward narrower neck only. Duct continuity, wall thickness, stones, patency, calipers and unrestricted scan contour tracing remain outside this task.",
+      "comparison": {
+        "label": "Fundus-to-neck exterior at the long-axis stop",
+        "candidate": "asset-reviews/spleen-gallbladder-primary-wave-5a/gallbladder-frame-12-axial-and-coronal.webp",
+        "candidateLabel": "Frame 12 axial and coronal",
+        "views": [
+          {
+            "label": "Saved long- and short-axis sections",
+            "candidate": "asset-reviews/spleen-gallbladder-primary-wave-5a/gallbladder-section-orientation.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope measurements and reviewed views",
+          "href": "asset-reviews/spleen-gallbladder-primary-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral source and reverse",
+          "href": "asset-reviews/gallbladder-wave-2a/matched-surfaces.webp"
+        },
+        {
+          "label": "Retained technical owner measurements",
+          "href": "asset-reviews/gallbladder-wave-2a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "spleen-frame-12-context-and-medial.webp": "dd0469f50050e477cc9fc588a5c7dcd4b39167659db1e4587a2853415f46e897",
+    "spleen-frame-12-medial-two-pitches.webp": "8f78ab1a2a9b6a3824a8f730e977c533548f64f48316c197cff1fff9ec7688f0",
+    "spleen-section-orientation.webp": "98bd2ef755011837e3f5dbe4b848fd01a10f8dd0ed4ffabc1959e37134d67ebf",
+    "gallbladder-frame-12-axial-and-coronal.webp": "e5a0a8bdfa48a07adb56435c4da047a9ffdd66a99eb73389f14610e998360959",
+    "gallbladder-section-orientation.webp": "c8b5972cc6066f98d9a953f5bedd932e22069d68740be1a840625061e7414688"
+  },
+  "measurementsSha256": "8f30cb12db2627668dab019786b79b2f061fd9d2fe3eba83b6e250ccb0d5e86a"
+}

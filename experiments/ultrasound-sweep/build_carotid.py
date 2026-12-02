@@ -302,8 +302,14 @@ def build_one(track, out, frames_targets, native, exterior, receipt, ct, masks, 
     media, scenes = out / 'media', out / 'scenes'
     media.mkdir()
     scenes.mkdir()
-    (scenes / 'torso.mesh').write_bytes(mesh_bytes(*exterior))
     governed = scene_assets(track)
+    # The calibrated acquisition still seats the probe on the original fitted source.
+    source_torso = mesh_bytes(*exterior)
+    display_torso = governed.get('torso', source_torso)
+    (scenes / 'torso.mesh').write_bytes(display_torso)
+    if 'torso' in governed:
+        receipt = {**receipt, 'sourceFitTorsoSha256': sha256(source_torso),
+                   'displayTorsoSha256': sha256(display_torso)}
     for key, mask in masks.items():
         raw = governed.get(key)
         if raw is None:

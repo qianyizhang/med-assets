@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "cavum",
+      "revision": "anatomy:authored:pregnancy-late@r05:cavum",
+      "meshSha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+      "baseline": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+      "task": "Locate the modeled cavum on the midline beside the paired thalami in the oblique head view and frame-12 full section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "All 193 packed cavum-cut pixels match the authored mask. Its center lies at column 250, midway between the two thalamic centers at 238 and 262, and about 16 pixels above their centers in the saved section.",
+        "form": "The single closed shell has a gently squared, rounded profile matching the authored superellipsoid in both neutral views.",
+        "readability": "The oblique view distinguishes the small cyan region beside the paired lobes. In the full section the compact region is separable from the narrow midline line. The axial camera superimposes other structures.",
+        "economy": "One 2,664-triangle shell occupies 47,984 bytes and retains the small midline profile."
+      },
+      "note": "Static orientation in the authored head view. Fine internal anatomy and clinical measurements require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-biometry-12-cavum.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/cavum-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "thalami",
+      "revision": "anatomy:authored:pregnancy-late@r05:thalami",
+      "meshSha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+      "baseline": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+      "task": "Locate both modeled thalami on opposite sides of the midline in the oblique head view and frame-12 full section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact packed cut has two 288-pixel islands centered at columns 238 and 262 on opposite sides of the cavum center at 250. The combined cut agrees with the source at Dice 0.998267.",
+        "form": "Two closed, outward ovoids remain distinct under front and reverse broad lighting. Their smooth exterior and symmetry are authored simplifications.",
+        "readability": "Both colored lobes are visible together inside the vault in the oblique scene. The full section shows the pair on opposite sides of the midline. The axial scene has foreground overlap.",
+        "economy": "The two separately located lobes together use 8,856 triangles and 159,464 bytes, preserving two rounded profiles and the intervening gap."
+      },
+      "note": "Static paired-landmark orientation. Internal nuclei, tissue diagnosis and clinical metrics require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-biometry-12-thalami.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/thalami-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "stomach",
+      "revision": "anatomy:authored:pregnancy-late@r05:stomach",
+      "meshSha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+      "baseline": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+      "task": "Locate the rounded modeled stomach beside the bent venous profile in the frame-30 full abdominal section, using the oblique scene for context.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "In the packed section the stomach forms one 964-pixel island, Dice 0.998446. Its leftmost column is 257 and the adjacent vein ends at column 251, leaving five empty columns between their bounding boxes.",
+        "form": "The smooth ellipsoidal sac has a closed curved exterior in neutral and reverse oblique views.",
+        "readability": "The stomach is visible behind the spine in the oblique scene and partly overlapped in axial projection. The round cyan region beside the curved violet region in the saved overlay establishes which is which.",
+        "economy": "One 5,952-triangle, 107,168-byte shell supplies the smooth closed outline and its registered cut."
+      },
+      "note": "Static topographic orientation. Gastric wall morphology, contents and biometric use require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-biometry-30-stomach.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/stomach-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "umbilical_vein",
+      "revision": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+      "meshSha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "baseline": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "task": "Locate the curved modeled venous segment beside the stomach in the frame-30 full abdominal section and use the axial scene to confirm its bend.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed 517-pixel venous profile occupies columns 215–251, beside the stomach at 257–296. Its overlap with the authored region is Dice 0.995188.",
+        "form": "One closed bent tube has a long limb, short turning limb and rounded ends. Neutral and reverse views show the authored changes in direction.",
+        "readability": "The axial scene shows the violet turning segment among overlapping structures. The full overlay separates it from the round stomach. The oblique view mainly exposes its end.",
+        "economy": "The exact 6,576-triangle, 118,400-byte shell supplies the bend and the shorter turning end. The Cord sweep reuses this same stored body."
+      },
+      "note": "Static abdominal-plane location. The full vessel course, patency and flow require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-biometry-30-umbilical_vein.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/umbilical_vein-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "spine",
+      "revision": "anatomy:authored:pregnancy-late@r05:spine",
+      "meshSha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+      "baseline": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+      "task": "Locate the posterior modeled spinal landmark in the frame-30 abdominal section and identify its segmented course in the frame-48 sagittal scene.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Frame 30 has one 84-pixel packed posterior island centered near column 250, row 224, behind the stomach and vein profiles at rows 169 and 165. Frame 48 has five distinct packed islands. The two cuts agree with the authored field at Dice 0.988235 and 0.990826.",
+        "form": "The broad-light pair shows a curved row of separated centers. Paired lateral nodules and clipped ends come from the field. This exterior supports a segmented landmark.",
+        "readability": "The oblique and sagittal scenes show the separated chain behind the trunk. Frame 30 supplies the posterior point in the abdominal cut; frame 48 shows several separated dots in section.",
+        "economy": "The 415,448-byte mesh uses 23,044 triangles across 25 substantive pieces plus two 16-triangle terminal remnants. The main bodies support the repeated silhouettes and sectional islands. The remnants cost 0.14% of the triangles and clear both saved planes by at least 7.15 mm. This is a justified multi-piece load at the reviewed scale."
+      },
+      "note": "The geometry depicts an authored segmented posterior landmark. Individual counts, arch morphology, terminal fragments and skeletal development require separate evidence. No lighter comparison was measured.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-biometry-30-spine.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Frame 48 sagittal spine and section",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-biometry-48-spine.webp"
+          },
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/spine-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-cord",
+      "part": "umbilical_vein",
+      "revision": "anatomy:authored:pregnancy-late@r05:umbilical-vein",
+      "meshSha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "baseline": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+      "task": "Identify the short modeled venous profile entering the fetal abdomen in the frame-12 full section and locate that junction in sagittal context.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored vein and cord entry points are 0.433 mm apart. Both have winding number 1 in each of the packed vein, cord and fetal shells. The frame-12 packed profile agrees with its source at Dice 0.994588. Frame 48 misses the vein entirely.",
+        "form": "The isolated bent, closed venous segment retains its longer limb and short curved end in both neutral views. The colored 3D join superimposes this segment with the cord exterior.",
+        "readability": "In the full overlay the short elongated profile meets the fetal abdominal margin. The sagittal scene localizes the modeled junction; the similarly violet surfaces limit attribution along the combined 3D course.",
+        "economy": "The same closed 6,576-triangle, 118,400-byte body supplies the abdominal end and its saved intersection. Both sweep bindings point to the same physical mesh."
+      },
+      "note": "Static entry orientation at frame 12. The exterior free-loop stop at frame 48 supplies no vein section. Internal tracing, lumen continuity, flow and sampling competence require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-cord-12-umbilical_vein.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/umbilical_vein-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "cervical_canal",
+      "revision": "anatomy:authored:pregnancy-late@r05:cervical-canal",
+      "meshSha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+      "baseline": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+      "task": "Find the short modeled canal adjacent to the presenting calvarium in the frame-12 full overlay, then locate its small cyan mark in sagittal or oblique 3D context.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact 129-pixel packed cut agrees with the 130-pixel authored cut at Dice 0.996139 at frame 12. The sections at frames 30 and 48 miss this role.",
+        "form": "The narrow single shell has a rounded end and a source-defined cavity clip. The blunt clipped profile is visible under reverse broad light.",
+        "readability": "The full overlay distinguishes the short cyan stroke from the skull rim and gold bladder. At 1.81× the 3D stroke can be located in both cameras. Suppression changes 102 oblique and 105 sagittal pixels by at least 8/255. Use the section first.",
+        "economy": "One slender 2,092-triangle shell costs 37,688 bytes and retains the clipped end and continuous narrow profile."
+      },
+      "note": "The 3D mark provides context at the reviewed camera size. Canal tracing, openings, length, patency and diagnosis require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-presentation-12-cervical_canal.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/cervical_canal-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-presentation",
+      "part": "maternal_bladder",
+      "revision": "anatomy:authored:pregnancy-late@r05:maternal-bladder",
+      "meshSha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+      "baseline": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+      "task": "Locate the shallow modeled bladder beside the presenting head and small canal in the frame-12 oblique and sagittal scenes and full section.",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact maternal-frame mesh cut agrees with the authored bladder at Dice 0.999283. Its gold section contributes 1,395 visible overlay pixels.",
+        "form": "The single closed ovoid is flattened, with a broader oblique profile and narrower side profile. Both broad-light rotations retain the shallow contour.",
+        "readability": "The bladder is visible below the head in the 3D cameras. In the registered full overlay the gold oval sits beside the calvarial contour and above the short canal stroke.",
+        "economy": "One 6,832-triangle shell uses 123,008 bytes to preserve the shallow rounded contour and its smaller side profile."
+      },
+      "note": "Static location in this modeled presentation. Bladder filling, volumes, physiology and clinical assessment require separate evidence.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Saved 3D views and authored sections",
+        "candidate": "asset-reviews/pregnancy-late-context-wave-5a/pregnancy-late-presentation-12-maternal_bladder.webp",
+        "candidateLabel": "Independently reviewed saved views",
+        "views": [
+          {
+            "label": "Neutral and reverse geometry",
+            "candidate": "asset-reviews/pregnancy-late-context-wave-5a/maternal_bladder-neutral.webp"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Verified source, views and decisions",
+          "href": "asset-reviews/pregnancy-late-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "pregnancy-late-biometry-12-cavum.webp": "0f9b52f59d332afe4201e182f265ce47b834a35df962e340b8e65d46a2bd86d9",
+    "cavum-neutral.webp": "135d1c1a4ad98aecc9d3f338746cdd4619c4925a0b64b5ef13281a4f12ec392f",
+    "pregnancy-late-biometry-12-thalami.webp": "6151da11ba4aaa804743c8b2a7545b0f290d9a655b4c465da15880a677cbc307",
+    "thalami-neutral.webp": "b83a6b71d2cfe0a42b2c02a075209b40eed550c87ddc7c161e644ab71012a12d",
+    "pregnancy-late-biometry-30-stomach.webp": "c0ff41af9a562e6a211ff29dc56af5f96c0513f2f3c7e15779b485b59a0abb40",
+    "stomach-neutral.webp": "33ba289d63f27ecb8d5444c73cf01cbab808477efc80d541d10655d234def5cc",
+    "pregnancy-late-biometry-30-umbilical_vein.webp": "7ba7831e1f00b837f3d60afca5cfb16e3adbea53b4a7e4ea68bf9869a2e146bc",
+    "umbilical_vein-neutral.webp": "db91d4de87751d42fd20bb30d51ab32481a4a00be90a7ed064a37bb84280e1cb",
+    "pregnancy-late-biometry-30-spine.webp": "22a9734e4373ed534d28ff172338d4d5fdc80493f3b3321634dcab388522c963",
+    "pregnancy-late-biometry-48-spine.webp": "9f59e41a843c7a6c10100234c68f1cc1a95a7f0aec4408793b20b33612de1fad",
+    "spine-neutral.webp": "920d2f7b19d1fcb1102c638b8c5469202ec0ab3eab494e52b451f1bacea4aa6f",
+    "pregnancy-late-cord-12-umbilical_vein.webp": "e63334ad746a9439b6d6686d8e102cb8d703c1e6982b7ce0db8a529d162444cd",
+    "pregnancy-late-presentation-12-cervical_canal.webp": "88822ff90aea4748399756a8a5b5ff5da973d136373d13a33849b5fb54db9381",
+    "cervical_canal-neutral.webp": "75d55e17ace03364025b02b3dfd4ec80cb3a31e5d52af739911a27043ed12dc1",
+    "pregnancy-late-presentation-12-maternal_bladder.webp": "ac3d2efbf35b6d29f8d9e7f53779dbe320c2a6dd9d8c623624be8877fd084455",
+    "maternal_bladder-neutral.webp": "f4f0f6014a581280c3d7919df8e18a6708314a94d14d01427b19060fe0c0ddf9"
+  },
+  "measurementsSha256": "4ff96de744ca965ae305880231e44fd199a7d96f3b4fe19608329f78fa564ed8"
+}

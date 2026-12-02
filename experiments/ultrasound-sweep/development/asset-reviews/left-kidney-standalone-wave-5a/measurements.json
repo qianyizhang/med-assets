@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "sourceCommit": "b54c2571e6d824a2b4db9f03bbf79c5b1fe4657f",
+  "assessmentIdentity": "ultrasound:sweep:kidney-left:kidney_left",
+  "independentAssessment": {
+    "sha256": "161665614bd78663397b8a04acd996c35a9a2fc2ff06c7ee094c41780187f2a3",
+    "reviewedOn": "2026-12-01"
+  },
+  "releaseManifestSha256": "83485612f4a2684a13ceb97aee4bee753f66710fbf93bdeb201d00d3640bfe43",
+  "assetKitRef": "anatomy:s1233:kidney-left@r01:kidney-left",
+  "exactExport": {
+    "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+    "bytes": 86432,
+    "triangles": 4800
+  },
+  "previousExport": {
+    "sha256": "c863c681ee3b6ea9ce42944292c205a097eceeb46d28c6cdaeaf7c6650b0eb69",
+    "bytes": 463568,
+    "triangles": 25752
+  },
+  "source": {
+    "freeze": "records/campaigns/ultrasound-refinement/wave-2a/kidney-left/frozen.json",
+    "freezeSha256": "442e9ae9bdd1a91d9863224484871039937a87fc4098217abff3ba6c4914f7ca",
+    "case": "s1233",
+    "maskSha256": "e0c7e53f00a20cedbe3e13d687ffc6d5e03a33824d4e4c7124f25335179b794e",
+    "poseScriptSha256": "7363a7c097b1f38981fbd409a5051df7e2f65f6572963ab3144b4e8ceca2c012",
+    "halfLabelSurfaceSha256": "d75b7d1f969e88986cac14ea1a4b207ee91ac85e5deeba7012cb33c00cd296da"
+  },
+  "geometry": {
+    "independentCheckSha256": "8d11b8e66b9dfc13f2b5e3eca016543c180b34291946c1ece7a9dd75f970a313",
+    "expectedExit": 0,
+    "observedExit": 0,
+    "measurements": {
+      "export": {
+        "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+        "bytes": 86432,
+        "triangles": 4800,
+        "vertices": 2402
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 119651.87578800344,
+        "intersectingNonincidentPairs": 0
+      },
+      "referenceVolumeMm3": 119711.671875,
+      "volumeDeltaPercent": -0.04995008929371547,
+      "globalDistances": {
+        "referenceToCandidate": {
+          "p95Mm": 0.8574482272927842,
+          "maxMm": 2.470261774115374,
+          "maxLocationRasMm": [
+            -80.611328125,
+            154.888671875,
+            344.950000763
+          ],
+          "samples": 297588
+        },
+        "candidateToReference": {
+          "p95Mm": 0.696484207418135,
+          "maxMm": 1.5782385768205294,
+          "maxLocationRasMm": [
+            -82.552818298,
+            152.965215302,
+            343.32803421
+          ],
+          "samples": 240825
+        }
+      },
+      "planes": [
+        {
+          "offsetMm": -1.5,
+          "distances": {
+            "referenceToCandidate": {
+              "p95Mm": 1.0211067620152978,
+              "maxMm": 1.6209919564322963,
+              "maxLocationRasMm": [
+                -90.361328125,
+                184.790739661,
+                297.700000763
+              ],
+              "samples": 1244
+            },
+            "candidateToReference": {
+              "p95Mm": 0.8523745189992475,
+              "maxMm": 1.2584763962095438,
+              "maxLocationRasMm": [
+                -96.604134715,
+                179.125697408,
+                305.753220473
+              ],
+              "samples": 913
+            }
+          },
+          "verticesInAcquisitionSector": 618,
+          "projectedVertices": 618,
+          "zSpanMm": 86.07459079947841
+        },
+        {
+          "offsetMm": 0.0,
+          "distances": {
+            "referenceToCandidate": {
+              "p95Mm": 0.9893285713159434,
+              "maxMm": 1.6331971275207169,
+              "maxLocationRasMm": [
+                -90.361328125,
+                182.916364183,
+                297.700000763
+              ],
+              "samples": 1266
+            },
+            "candidateToReference": {
+              "p95Mm": 0.8374148074028284,
+              "maxMm": 1.479500322767387,
+              "maxLocationRasMm": [
+                -91.839320133,
+                183.384002673,
+                297.185713917
+              ],
+              "samples": 919
+            }
+          },
+          "verticesInAcquisitionSector": 618,
+          "projectedVertices": 618,
+          "zSpanMm": 86.65472225963191
+        },
+        {
+          "offsetMm": 1.5,
+          "distances": {
+            "referenceToCandidate": {
+              "p95Mm": 0.9536737187764565,
+              "maxMm": 1.5043913807973697,
+              "maxLocationRasMm": [
+                -86.611328125,
+                145.681221866,
+                344.742550754
+              ],
+              "samples": 1288
+            },
+            "candidateToReference": {
+              "p95Mm": 0.8071979577678592,
+              "maxMm": 1.402432540081153,
+              "maxLocationRasMm": [
+                -87.167392258,
+                146.538623273,
+                343.637014933
+              ],
+              "samples": 921
+            }
+          },
+          "verticesInAcquisitionSector": 630,
+          "projectedVertices": 630,
+          "zSpanMm": 86.41193107407167
+        }
+      ],
+      "turningSilhouette": {
+        "views": 24,
+        "pixelsPerMm": 3.0,
+        "supersample": 4,
+        "maximumDeparturePx": 0.7071067811865476
+      },
+      "failures": []
+    }
+  },
+  "shiftControl": {
+    "independentCheckSha256": "25ab085c763cff7e4b02dc639f87c0e6a9a1fe459d576e45765deeed252ad34f",
+    "translatedSuperiorMm": 6,
+    "expectedExit": 1,
+    "observedExit": 1,
+    "measurements": {
+      "export": {
+        "sha256": "c65d818c087d84f97504c9c837cc5aa9cbde1a2a97f9c8a6c16cb513cee5c2b4",
+        "bytes": 86432,
+        "triangles": 4800,
+        "vertices": 2402
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 119651.87578800348,
+        "intersectingNonincidentPairs": 0
+      },
+      "referenceVolumeMm3": 119711.671875,
+      "volumeDeltaPercent": -0.049950089293682165,
+      "globalDistances": {
+        "referenceToCandidate": {
+          "p95Mm": 5.632084473825096,
+          "maxMm": 6.798186136919468,
+          "maxLocationRasMm": [
+            -88.111328125,
+            187.888671875,
+            286.450000763
+          ],
+          "samples": 297588
+        },
+        "candidateToReference": {
+          "p95Mm": 5.174656904250162,
+          "maxMm": 6.226806239060522,
+          "maxLocationRasMm": [
+            -97.885954004,
+            144.629032135,
+            360.176807002
+          ],
+          "samples": 240825
+        }
+      },
+      "planes": [
+        {
+          "offsetMm": -1.5,
+          "distances": {
+            "referenceToCandidate": {
+              "p95Mm": 6.303532503443445,
+              "maxMm": 8.227556539284608,
+              "maxLocationRasMm": [
+                -95.611328125,
+                143.058047353,
+                353.950000763
+              ],
+              "samples": 1244
+            },
+            "candidateToReference": {
+              "p95Mm": 6.3886046387152025,
+              "maxMm": 7.585792923824567,
+              "maxLocationRasMm": [
+                -92.344224358,
+                136.089129734,
+                363.030308205
+              ],
+              "samples": 933
+            }
+          },
+          "verticesInAcquisitionSector": 634,
+          "projectedVertices": 634,
+          "zSpanMm": 86.41639146227266
+        },
+        {
+          "offsetMm": 0.0,
+          "distances": {
+            "referenceToCandidate": {
+              "p95Mm": 6.199893936676718,
+              "maxMm": 8.617607193644435,
+              "maxLocationRasMm": [
+                -94.38547861,
+                141.11452139,
+                353.950000763
+              ],
+              "samples": 1266
+            },
+            "candidateToReference": {
+              "p95Mm": 6.004237116649315,
+              "maxMm": 7.543805718061219,
+              "maxLocationRasMm": [
+                -93.466777334,
+                134.303223616,
+                362.99665383
+              ],
+              "samples": 913
+            }
+          },
+          "verticesInAcquisitionSector": 596,
+          "projectedVertices": 596,
+          "zSpanMm": 86.89597939594466
+        },
+        {
+          "offsetMm": 1.5,
+          "distances": {
+            "referenceToCandidate": {
+              "p95Mm": 6.4998413587811985,
+              "maxMm": 7.5100036876847485,
+              "maxLocationRasMm": [
+                -96.159766077,
+                139.340233923,
+                353.950000763
+              ],
+              "samples": 1288
+            },
+            "candidateToReference": {
+              "p95Mm": 6.272659255676759,
+              "maxMm": 8.012559050776805,
+              "maxLocationRasMm": [
+                -72.36247529,
+                174.667615791,
+                304.872377819
+              ],
+              "samples": 932
+            }
+          },
+          "verticesInAcquisitionSector": 646,
+          "projectedVertices": 646,
+          "zSpanMm": 87.67331684871084
+        }
+      ],
+      "turningSilhouette": {
+        "views": 24,
+        "pixelsPerMm": 3.0,
+        "supersample": 4,
+        "maximumDeparturePx": 18.386476008196894
+      },
+      "failures": [
+        "global, referenceToCandidate: p95 5.632 mm, max 6.798 mm",
+        "global, candidateToReference: p95 5.175 mm, max 6.227 mm",
+        "-1.5 mm plane, referenceToCandidate: p95 6.304 mm, max 8.228 mm",
+        "-1.5 mm plane, candidateToReference: p95 6.389 mm, max 7.586 mm",
+        "+0 mm plane, referenceToCandidate: p95 6.200 mm, max 8.618 mm",
+        "+0 mm plane, candidateToReference: p95 6.004 mm, max 7.544 mm",
+        "+1.5 mm plane, referenceToCandidate: p95 6.500 mm, max 7.510 mm",
+        "+1.5 mm plane, candidateToReference: p95 6.273 mm, max 8.013 mm",
+        "Silhouette differs by more than 1 teaching pixel"
+      ]
+    }
+  },
+  "browser": {
+    "receiptSha256": "22407ddb5e73c5fae19351828d47f17cff655a700b097623b95debfffea81ec1",
+    "observable": {
+      "manifestSha256": "83485612f4a2684a13ceb97aee4bee753f66710fbf93bdeb201d00d3640bfe43",
+      "chrome": "158.0.8127.88",
+      "viewport": {
+        "width": 1280,
+        "height": 1050
+      },
+      "units": {
+        "kidney-left": {
+          "mesh": {
+            "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+            "bytes": 86432
+          },
+          "testedPart": "kidney_left",
+          "frames": {
+            "12": {
+              "scan": "cd894cd5d669c04aeb0b3998facfd2f776b3ada0a99031238c7bd469b6adf8b1",
+              "section": "03384f66cb9c915c2e59b22fefabd78d00bd7566e2d05778d0666ea42b9b8930"
+            },
+            "48": {
+              "scan": "27de1e3df9b8aa958241b2244eaf2bfcda6de5182ba6d9c86c8d7e42bda2af14",
+              "section": "7781674c71040137594acfcd97ece802160caeb83abbe753c051502ace110e4e"
+            }
+          },
+          "neighbors": {
+            "11": {
+              "scan": "f147057d176c449f7743a8c04c582e6726aeb3b853ef0b521320a8fa55b611ce",
+              "section": "a61b743cc212831b29d3b1768260242a90cf80db90d46dca8a03b30dc556e581"
+            },
+            "12": {
+              "scan": "cd894cd5d669c04aeb0b3998facfd2f776b3ada0a99031238c7bd469b6adf8b1",
+              "section": "03384f66cb9c915c2e59b22fefabd78d00bd7566e2d05778d0666ea42b9b8930"
+            },
+            "13": {
+              "scan": "b3e71cd2d928dbe704bccff9a695f2a68187a1997c1d9b76bf63372600c50693",
+              "section": "19d7f665e2830804652e3b7339a181f89e3849f74725b8ecd959b8739dcdce12"
+            }
+          }
+        }
+      },
+      "missingMesh": {
+        "input": "geometry/a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21.mesh",
+        "status": 404,
+        "warning": "3D probe and scan plane unavailable.",
+        "scanStillDecodes": true
+      }
+    }
+  },
+  "witnesses": {
+    "frame-12-oblique.webp": {
+      "independentCapture": "kidney-left-12-oblique.png",
+      "input": {
+        "sha256": "ca8c2804d99875ad66c2ba3b3560badc0504cb024a2a39572abe6cfd5204d2f1",
+        "bytes": 148843
+      },
+      "retained": {
+        "sha256": "d25ce019094fca603f1727bf35877dd5f723e360acfc403443e06a9123f6d1da",
+        "bytes": 97606
+      },
+      "dimensions": [
+        979,
+        456
+      ],
+      "decodedPixelsEqual": true
+    },
+    "frame-12-coronal.webp": {
+      "independentCapture": "kidney-left-12-coronal.png",
+      "input": {
+        "sha256": "4c79866620090a0c9831e85cf1e6692b38cf37fdfc1f4b632b248264f2361ce8",
+        "bytes": 131598
+      },
+      "retained": {
+        "sha256": "79e0670ebb9cb5c8dc79446397404c247fb83344cd7029a71c5c7d8c4ea182d6",
+        "bytes": 79106
+      },
+      "dimensions": [
+        979,
+        456
+      ],
+      "decodedPixelsEqual": true
+    },
+    "frame-12-orbit.webp": {
+      "independentCapture": "kidney-left-12-orbit-torso0.png",
+      "input": {
+        "sha256": "19a1c62ab3bbc64caa29048c1e734bd5201758e4ab90087f1202bd4b4b6177c8",
+        "bytes": 75714
+      },
+      "retained": {
+        "sha256": "acc1437ec707bacc1907ad703d507f58a5321da1fd10ebb8f8cd15859bee4e0d",
+        "bytes": 50452
+      },
+      "dimensions": [
+        979,
+        456
+      ],
+      "decodedPixelsEqual": true
+    },
+    "frame-12-overlay.webp": {
+      "independentCapture": "kidney-left-12-overlay.png",
+      "input": {
+        "sha256": "ac30977217ee847badd14ddfd58cb9ba1c96c35408d0d486cb98de4028448df8",
+        "bytes": 142496
+      },
+      "retained": {
+        "sha256": "aa15299137fc29b6b9c12def3e236e04ac23011291d936f174ef159c08bccebf",
+        "bytes": 91772
+      },
+      "dimensions": [
+        594,
+        377
+      ],
+      "decodedPixelsEqual": true
+    },
+    "frame-48-overlay.webp": {
+      "independentCapture": "kidney-left-48-overlay.png",
+      "input": {
+        "sha256": "ec2d297aae53aa6bb6eae16fa1a3c513f7056f82cbd301c3aef9a8247ddb8845",
+        "bytes": 134580
+      },
+      "retained": {
+        "sha256": "5bcd965bf0e49653af903de3b9558fc3b07ed0f0b686d410e0273b628d8c25a9",
+        "bytes": 82830
+      },
+      "dimensions": [
+        594,
+        377
+      ],
+      "decodedPixelsEqual": true
+    },
+    "neutral-source-and-surfaces.webp": {
+      "retainedFrom": "experiments/ultrasound-sweep/development/asset-reviews/kidney-left-wave-2a/matched-surfaces.webp",
+      "input": {
+        "sha256": "3f43aa6ac7c74586f41db4c68d1d1962256f3ae9d2067f74c33756f3cb291a65",
+        "bytes": 30736
+      },
+      "retained": {
+        "sha256": "3f43aa6ac7c74586f41db4c68d1d1962256f3ae9d2067f74c33756f3cb291a65",
+        "bytes": 30736
+      }
+    }
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "frameObservations": {
+    "12": {
+      "vertebrae": {
+        "largestSectionPixels": 2263,
+        "imageBounds": [
+          223,
+          290,
+          285,
+          340
+        ],
+        "meanGray": 22.2
+      },
+      "iliac_artery_left": {
+        "largestSectionPixels": 0,
+        "imageBounds": null,
+        "meanGray": null
+      },
+      "iliac_artery_right": {
+        "largestSectionPixels": 0,
+        "imageBounds": null,
+        "meanGray": null
+      },
+      "modeledAorticChord": {
+        "millimetres": 23.93,
+        "endpointsPx": [
+          [
+            252.815,
+            278.122
+          ],
+          [
+            245.732,
+            242.708
+          ]
+        ]
+      }
+    },
+    "30": {
+      "vertebrae": {
+        "largestSectionPixels": 4621,
+        "imageBounds": [
+          223,
+          244,
+          313,
+          339
+        ],
+        "meanGray": 14.2
+      },
+      "iliac_artery_left": {
+        "largestSectionPixels": 0,
+        "imageBounds": null,
+        "meanGray": null
+      },
+      "iliac_artery_right": {
+        "largestSectionPixels": 0,
+        "imageBounds": null,
+        "meanGray": null
+      },
+      "modeledAorticChord": {
+        "millimetres": 19.123,
+        "endpointsPx": [
+          [
+            252.701,
+            239.977
+          ],
+          [
+            246.232,
+            211.851
+          ]
+        ]
+      }
+    },
+    "48": {
+      "vertebrae": {
+        "largestSectionPixels": 5764,
+        "imageBounds": [
+          201,
+          227,
+          300,
+          340
+        ],
+        "meanGray": 13.2
+      },
+      "iliac_artery_left": {
+        "largestSectionPixels": 0,
+        "imageBounds": null,
+        "meanGray": null
+      },
+      "iliac_artery_right": {
+        "largestSectionPixels": 0,
+        "imageBounds": null,
+        "meanGray": null
+      },
+      "modeledAorticChord": {
+        "millimetres": 16.794,
+        "endpointsPx": [
+          [
+            254.476,
+            216.219
+          ],
+          [
+            252.455,
+            190.955
+          ]
+        ]
+      }
+    }
+  },
+  "exactS1233PortDigests": {
+    "vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+    "iliac_artery_left": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+    "iliac_artery_right": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6"
+  },
+  "originalComponentsAndBounds": {
+    "vertebrae": {
+      "components": 4,
+      "componentTriangles": [
+        92588,
+        16,
+        16,
+        8
+      ],
+      "exteriorRasMm": [
+        [
+          -58.21466827392578,
+          52.795969009399414,
+          215.89947509765625
+        ],
+        [
+          26.44835662841797,
+          158.2926254272461,
+          394.25886154174805
+        ]
+      ],
+      "assetKitBudget": [
+        {
+          "metric": "triangles",
+          "severity": "warn",
+          "value": 92628,
+          "cap": 50000
+        },
+        {
+          "metric": "bytes",
+          "severity": "warn",
+          "value": 1666616,
+          "cap": 1500000
+        }
+      ]
+    },
+    "iliac_artery_left": {
+      "components": 1,
+      "componentTriangles": [
+        2324
+      ],
+      "exteriorRasMm": [
+        [
+          -61.982521057128906,
+          146.85200119018555,
+          215.8974151611328
+        ],
+        [
+          -27.36547088623047,
+          169.10227966308594,
+          259.3977470397949
+        ]
+      ],
+      "assetKitBudget": []
+    },
+    "iliac_artery_right": {
+      "components": 1,
+      "componentTriangles": [
+        2452
+      ],
+      "exteriorRasMm": [
+        [
+          -25.854427337646484,
+          154.64776229858398,
+          215.89664840698242
+        ],
+        [
+          11.75677490234375,
+          170.6024627685547,
+          257.7437553405762
+        ]
+      ],
+      "assetKitBudget": []
+    }
+  },
+  "iliacSourceMaskLastSlices": {
+    "iliac_artery_left": 145,
+    "iliac_artery_right": 144
+  },
+  "boundedSpineEconomyComparison": {
+    "originalTriangles": 92628,
+    "reducedTriangles": 46334,
+    "originalBytes": 1666616,
+    "equivalentReducedBytes": 833324,
+    "topology": [
+      {
+        "component": "vertebrae-0",
+        "exact": false,
+        "before": {
+          "vertices": 46230,
+          "triangles": 92588,
+          "euler": -64,
+          "signedVolumeMm3": 291855.4452579532
+        },
+        "after": {
+          "vertices": 23083,
+          "triangles": 46294,
+          "euler": -64,
+          "signedVolumeMm3": 291804.2117995633
+        }
+      },
+      {
+        "component": "vertebrae-1",
+        "exact": true,
+        "before": {
+          "vertices": 10,
+          "triangles": 16,
+          "euler": 2,
+          "signedVolumeMm3": -0.19840610853100338
+        },
+        "after": {
+          "vertices": 10,
+          "triangles": 16,
+          "euler": 2,
+          "signedVolumeMm3": -0.19840610853100338
+        }
+      },
+      {
+        "component": "vertebrae-2",
+        "exact": true,
+        "before": {
+          "vertices": 10,
+          "triangles": 16,
+          "euler": 2,
+          "signedVolumeMm3": -0.4870002851179649
+        },
+        "after": {
+          "vertices": 10,
+          "triangles": 16,
+          "euler": 2,
+          "signedVolumeMm3": -0.4870002851179649
+        }
+      },
+      {
+        "component": "vertebrae-3",
+        "exact": true,
+        "before": {
+          "vertices": 6,
+          "triangles": 8,
+          "euler": 2,
+          "signedVolumeMm3": -0.0006973171977682213
+        },
+        "after": {
+          "vertices": 6,
+          "triangles": 8,
+          "euler": 2,
+          "signedVolumeMm3": -0.0006973171977682213
+        }
+      }
+    ],
+    "fullSurface": {
+      "originalToTrial": {
+        "p95Mm": 0.026580293637739682,
+        "maxMm": 0.24862202071449135,
+        "maxLocationRasMm": [
+          -11.611328125,
+          120.05689621,
+          305.200000763
+        ],
+        "samples": 1060908
+      },
+      "trialToOriginal": {
+        "p95Mm": 0.028272899188629703,
+        "maxMm": 0.2987213430309868,
+        "maxLocationRasMm": [
+          -3.94783456,
+          131.563580649,
+          278.197590964
+        ],
+        "samples": 900350
+      }
+    },
+    "savedPlaneCuts": {
+      "12/-1.5mm": {
+        "originalToTrial": {
+          "p95Mm": 0.027387656292205343,
+          "maxMm": 0.07250679150612199,
+          "maxLocationRasMm": [
+            -22.111328125,
+            93.171035026,
+            333.540627401
+          ],
+          "samples": 782
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.027357982798974726,
+          "maxMm": 0.07222369387300573,
+          "maxLocationRasMm": [
+            -22.182492487,
+            93.231887318,
+            333.565266283
+          ],
+          "samples": 680
+        }
+      },
+      "12/+0mm": {
+        "originalToTrial": {
+          "p95Mm": 0.034523569310860175,
+          "maxMm": 0.07713119514504925,
+          "maxLocationRasMm": [
+            0.400382209,
+            88.888671875,
+            334.32310397
+          ],
+          "samples": 756
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.03611330734372082,
+          "maxMm": 0.08363469480533312,
+          "maxLocationRasMm": [
+            0.483444718,
+            88.878838864,
+            334.322647218
+          ],
+          "samples": 654
+        }
+      },
+      "12/+1.5mm": {
+        "originalToTrial": {
+          "p95Mm": 0.029585070460856202,
+          "maxMm": 0.053333860650677654,
+          "maxLocationRasMm": [
+            -18.373723822,
+            83.178455325,
+            332.411815067
+          ],
+          "samples": 739
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.03024387391463498,
+          "maxMm": 0.07638035363800462,
+          "maxLocationRasMm": [
+            -18.168510526,
+            83.018792503,
+            332.348078998
+          ],
+          "samples": 633
+        }
+      },
+      "30/-1.5mm": {
+        "originalToTrial": {
+          "p95Mm": 0.031128399078902427,
+          "maxMm": 0.09347129153739599,
+          "maxLocationRasMm": [
+            -7.111328125,
+            96.177867915,
+            288.162439117
+          ],
+          "samples": 987
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.03249129241855554,
+          "maxMm": 0.08757351393141148,
+          "maxLocationRasMm": [
+            -32.719303882,
+            100.948181751,
+            292.42135197
+          ],
+          "samples": 879
+        }
+      },
+      "30/+0mm": {
+        "originalToTrial": {
+          "p95Mm": 0.03647387639886351,
+          "maxMm": 0.08602656166822704,
+          "maxLocationRasMm": [
+            -22.849026876,
+            148.841200641,
+            310.310314158
+          ],
+          "samples": 1022
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.03538127146236081,
+          "maxMm": 0.0986752900613928,
+          "maxLocationRasMm": [
+            -22.934226774,
+            148.946320138,
+            310.356659379
+          ],
+          "samples": 904
+        }
+      },
+      "30/+1.5mm": {
+        "originalToTrial": {
+          "p95Mm": 0.03748048749624043,
+          "maxMm": 0.1335573125261362,
+          "maxLocationRasMm": [
+            -17.732088649,
+            141.267911351,
+            308.674077609
+          ],
+          "samples": 1046
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.0399803919022161,
+          "maxMm": 0.108770800629646,
+          "maxLocationRasMm": [
+            -17.860072926,
+            141.229748029,
+            308.673009277
+          ],
+          "samples": 921
+        }
+      },
+      "48/-1.5mm": {
+        "originalToTrial": {
+          "p95Mm": 0.03680004967857896,
+          "maxMm": 0.07997071954660452,
+          "maxLocationRasMm": [
+            -15.016605562,
+            109.483394438,
+            275.729128664
+          ],
+          "samples": 1159
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.036401746329228345,
+          "maxMm": 0.08041279797062281,
+          "maxLocationRasMm": [
+            -30.373302466,
+            150.81253496,
+            270.867592913
+          ],
+          "samples": 1036
+        }
+      },
+      "48/+0mm": {
+        "originalToTrial": {
+          "p95Mm": 0.03578450660245137,
+          "maxMm": 0.10189598547796455,
+          "maxLocationRasMm": [
+            -16.827429252,
+            89.965399027,
+            281.430519853
+          ],
+          "samples": 1149
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.03562101460076702,
+          "maxMm": 0.1029953324761858,
+          "maxLocationRasMm": [
+            -6.135607654,
+            151.363310066,
+            267.378606512
+          ],
+          "samples": 1015
+        }
+      },
+      "48/+1.5mm": {
+        "originalToTrial": {
+          "p95Mm": 0.034035674450751605,
+          "maxMm": 0.07881497061167138,
+          "maxLocationRasMm": [
+            0.101796133,
+            140.611584916,
+            269.744329001
+          ],
+          "samples": 1183
+        },
+        "trialToOriginal": {
+          "p95Mm": 0.03416542119759182,
+          "maxMm": 0.0801506308175444,
+          "maxLocationRasMm": [
+            0.154267651,
+            140.670503448,
+            269.722240232
+          ],
+          "samples": 1050
+        }
+      }
+    },
+    "maxSavedCutDepartureMm": 0.1335573125261362,
+    "silhouette": {
+      "views": 24,
+      "pixelsPerMm": 3,
+      "supersample": 4,
+      "maximumDeparturePx": 10.003124511871277
+    },
+    "checks": {
+      "silhouette": false,
+      "density": true,
+      "surface": true,
+      "cuts": true
+    }
+  },
+  "pairedBrowserSha256": "b25ad29ba1fcba61bb24eebfb3b4876c99e6cb0e354a166270fcff16461ab7a6",
+  "independentRetainedEconomy": {
+    "reviewIndexSha256": "7cb4ebdbbd5f7ead76521a9b87f1a88fa2d228a62056737984be8b0e1755b6f9",
+    "acceptedDecisionsSha256": "25c0c38b6b8e9efa149258e85d033d531eebe23702526c8d4d580148a9207836",
+    "fullReceiptsSha256": {
+      "originalComparisons": "99128e519e65711650a8f4a09a290b4b71facbda7c68973b7cfb4f696b9a08ae",
+      "matchingBrowser": "abb64aba41543515f04556b751e0c9f7f5160d4a1059588a14f1c4575262d736",
+      "protectedSpine": "c8b8a0347903d3b4a078a03599625d7345cb5848570e62c1bd310c80e30030eb",
+      "adjacentSpineCut": "2877dcd88a1128f8f7a1bdef2a78cf9a2b7311c2dc067dcbec2a6b5d5e4bbc76"
+    },
+    "limits": {
+      "softTriangles": 50000,
+      "softBytes": 1500000,
+      "hardTriangles": 150000,
+      "hardBytes": 4000000
+    },
+    "uses": {
+      "aortic-screening": {
+        "retained": {
+          "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+          "bytes": 1666616,
+          "register": {
+            "asset": "anatomy:s1233:screening-vertebrae",
+            "revision": "r01",
+            "export": "vertebrae",
+            "registration": "native"
+          },
+          "triangles": 92628
+        },
+        "exactPose": "8e50b976b4ce5688f528868a1f71cbf90606705de0df2e68d934f333cb89f014",
+        "comparator": {
+          "sha256": "da5c35406cd76be0c7a3ef6e43fe68ef71200a1e5e65f5a253379afdb934e5bd",
+          "bytes": 833324,
+          "triangles": 46334,
+          "savingsBytes": 833292
+        },
+        "cut": {
+          "planes": 9,
+          "allFrozenCutsPassed": true,
+          "maximumMm": 0.13356
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "maxPx": 10.003,
+          "limitPx": 1,
+          "passed": false
+        },
+        "probe": {
+          "samples": 441,
+          "shallowHits": [
+            0,
+            0
+          ],
+          "maximumDistanceChangeMm": 0.0321
+        },
+        "stockOrbit": {
+          "sourceImageSha256": {
+            "spine-30-stock-orbit-8.png": "bb61f7b53123af6a1a769883c16c1bab84dda4f14d749d7e6897ccca7845ef66",
+            "spine-30-stock-orbit-20.png": "4f07efb4c9144a15f25a34c4eb823f5e8b162b6a5fdc6d01f7b61352acdc8268"
+          },
+          "pairedEvidenceSha256": "986c876df06004758ab373676709b47be45da7d38191e0f89bf2f8144de7ddc1"
+        },
+        "protectedComparison": {
+          "retained": {
+            "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+            "bytes": 1666616,
+            "register": {
+              "asset": "anatomy:s1233:screening-vertebrae",
+              "revision": "r01",
+              "export": "vertebrae",
+              "registration": "native"
+            },
+            "triangles": 92628
+          },
+          "exactPose": "8e50b976b4ce5688f528868a1f71cbf90606705de0df2e68d934f333cb89f014",
+          "comparator": {
+            "sha256": "1482c68d2b1743ffad1c7bd216bf76650c9f6421365d0f57f41c7e0cadcede80",
+            "bytes": 899312,
+            "triangles": 50000,
+            "savingsBytes": 767304
+          },
+          "cut": {
+            "planes": 9,
+            "allFrozenCutsPassed": false,
+            "maximumMm": 0.84671
+          },
+          "turning": {
+            "views": 24,
+            "pixelsPerMm": 3,
+            "maxPx": 44.54,
+            "limitPx": 1,
+            "passed": false
+          },
+          "probe": {
+            "samples": 441,
+            "shallowHits": [
+              0,
+              0
+            ],
+            "maximumDistanceChangeMm": 0.1688
+          },
+          "wholeSurfaceMaximumMm": 0.81886,
+          "adjacentFrame12Cut": {
+            "offsetMm": -1.5,
+            "stockLoops": 3,
+            "comparisonLoops": 2,
+            "maxMm": 0.56977
+          }
+        }
+      }
+    },
+    "scope": "Static orientation in the original saved views. Comparators were checked as 3D geometry diagnostics and do not change the simulated scans or measurements."
+  }
+}

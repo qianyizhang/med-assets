@@ -1,0 +1,75 @@
+{
+  "method": "Measured survey probe first-hit support and donor-quadric edge contraction",
+  "plan": {
+    "sha256": "460b814028ddd38db02fb28fc1f5a46033d86476d30b5d0b9d27ef356b4cff3b",
+    "bytes": 18821
+  },
+  "stock": {
+    "sha256": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
+    "bytes": 5660132,
+    "triangles": 314288,
+    "vertices": 157389
+  },
+  "candidate": {
+    "sha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
+    "bytes": 2699348,
+    "triangles": 149800,
+    "vertices": 75145
+  },
+  "preservedMeasuredSupport": {
+    "pose": {
+      "sha256": "e60576d88752f8f03d38839a75acfdb9cee498c4c54b35b771c61fa37751998e",
+      "bytes": 1119084
+    },
+    "stock": {
+      "sha256": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
+      "bytes": 5660132
+    },
+    "nearTieMm": 0.015,
+    "surveyRays": 21021,
+    "orthographicAxes": [
+      "frontal",
+      "axial",
+      "sagittal",
+      "oblique-left",
+      "oblique-right"
+    ],
+    "topologicalLowerBound": 113866,
+    "mask": {
+      "sha256": "7ac4e661cfd0411a886e66598eb39f609d14ea661ac69d2a05e32a7a9fa6c229",
+      "bytes": 460991
+    },
+    "savedRaySupportFacetsWithNearTies": 16831,
+    "incidentSupportFacets": 47135,
+    "cropIncidentFacets": 984,
+    "preexistingSelectedIntersectionFacets": 14,
+    "protectedDistalWitnessFacets": 102,
+    "protectedSagittalFieldFacets": 67,
+    "protectedSuperiorFacets": 21214,
+    "exactFacetsAfterAllProtection": 98293,
+    "exactVerticesAfterAllProtection": 57178
+  },
+  "exactApertureAndNativeCoordinates": true,
+  "signedNippleAndDuctContext": {
+    "nipple": {
+      "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+      "bytes": 189896
+    },
+    "lactiferous_ducts": {
+      "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+      "bytes": 217040
+    }
+  },
+  "scope": "This assessment covers a static learner action in an authored atlas-derived sweep. The Q5 construction keeps the earlier R2 torso hold and the separate acquired and Worked inputs.",
+  "acceptedTask": {
+    "task": "Follow the probe across the upper and lower right breast windows on the native supine model.",
+    "quotedReviewSha256": "0ab8deefbebc7dda48b0789fee2e5d40faec09397491d10012d0826ca15d63a7",
+    "taskScores": [
+      4,
+      3,
+      3,
+      3
+    ],
+    "reviewEvidence": "experiments/ultrasound-sweep/development/asset-reviews/breast-axilla-wave-5a/reviews.json"
+  }
+}

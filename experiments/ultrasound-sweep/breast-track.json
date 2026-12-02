@@ -14,7 +14,7 @@
       "nipple"
     ],
     "anatomySource": {
-      "label": "Heidi Schlehlein \u00b7 HRA right mammary gland",
+      "label": "Heidi Schlehlein · HRA right mammary gland",
       "shortLabel": "HRA breast atlas",
       "url": "https://doi.org/10.48539/HBM989.SNHP.535",
       "license": "CC BY 4.0",
@@ -25,13 +25,13 @@
     "referenceContext": "",
     "additionalAnatomySources": [
       {
-        "label": "Heidi Schlehlein \u00b7 HRA left mammary gland",
+        "label": "Heidi Schlehlein · HRA left mammary gland",
         "url": "https://doi.org/10.48539/HBM378.VWZG.633",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       },
       {
-        "label": "Kristen Browne and Heidi Schlehlein \u00b7 HRA female skin v1.3",
+        "label": "Kristen Browne and Heidi Schlehlein · HRA female skin v1.3",
         "url": "https://doi.org/10.48539/HBM466.LKPQ.876",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
@@ -98,10 +98,58 @@
     {
       "id": "breast",
       "sceneAssets": {
+        "pectoralis": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "pectoralis-r01",
+          "export": "pectoralis",
+          "registration": "native"
+        },
+        "chest_wall": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "posterior-r01",
+          "export": "chest-wall",
+          "registration": "native"
+        },
+        "mammary_lobes": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "lobes-survey-r01",
+          "export": "mammary-lobes",
+          "registration": "native"
+        },
+        "areola": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "areola-survey-r01",
+          "export": "areola",
+          "registration": "native"
+        },
+        "breast_fat": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "r03",
+          "export": "breast-fat",
+          "registration": "native"
+        },
         "fibroglandular_zone": {
           "asset": "anatomy:authored:breast-ultrasound",
           "revision": "r01",
           "export": "fibroglandular-zone",
+          "registration": "native"
+        },
+        "torso": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "torso-survey-r01",
+          "export": "torso",
+          "registration": "native"
+        },
+        "nipple": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "nipple-survey-r01",
+          "export": "nipple",
+          "registration": "native"
+        },
+        "lactiferous_ducts": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "ducts-survey-r01",
+          "export": "lactiferous-ducts",
           "registration": "native"
         }
       },
@@ -150,10 +198,52 @@
     {
       "id": "breast-subareolar",
       "sceneAssets": {
+        "pectoralis": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "pectoralis-r01",
+          "export": "pectoralis",
+          "registration": "native"
+        },
+        "chest_wall": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "posterior-r01",
+          "export": "chest-wall",
+          "registration": "native"
+        },
+        "mammary_lobes": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "lobes-focused-r01",
+          "export": "mammary-lobes",
+          "registration": "native"
+        },
+        "areola": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "areola-focused-r01",
+          "export": "areola",
+          "registration": "native"
+        },
+        "breast_fat": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "r04",
+          "export": "breast-fat",
+          "registration": "native"
+        },
         "nipple": {
           "asset": "anatomy:authored:breast-ultrasound",
           "revision": "r02",
           "export": "nipple",
+          "registration": "native"
+        },
+        "torso": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "torso-focused-r01",
+          "export": "torso",
+          "registration": "native"
+        },
+        "lactiferous_ducts": {
+          "asset": "anatomy:authored:breast-ultrasound",
+          "revision": "ducts-focused-r01",
+          "export": "lactiferous-ducts",
           "registration": "native"
         }
       },

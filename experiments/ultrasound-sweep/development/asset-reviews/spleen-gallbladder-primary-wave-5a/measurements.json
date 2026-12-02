@@ -1,0 +1,397 @@
+{
+  "reviewedManifestSha256": "89c933f99331bace87049a9677d9b2f01f1937af26201bd235faedad01261d54",
+  "currentAcquisitionMatchManifestSha256": "589bfc52d14039a3e03f6d600555a83660cb745a707e3a534a1736d7dbdfdab1",
+  "independentReviewSha256": "9f5d79222f4fa48450a3e3031ff1c669a09739768bc7729399fb829e3b48581d",
+  "workerBriefSha256": "980250601e6c04a89df62fdd61359145d0f3a15b193906aeadb9865003753848",
+  "browserReceiptSha256": "2c2be4c26172fbe372edcc5db39a4967f4dda07721526a01a3e7e1c1c352ed82",
+  "originalPngSources": {
+    "spleen-frame-12-context-and-medial.webp": [
+      {
+        "file": "spleen-12-oblique.png",
+        "sha256": "b41324dbd6ba35a3bc8b348c75afb2f3d4fe1a181ff85523a0c337230576352c",
+        "label": "Frame 12 \u00b7 oblique orientation"
+      },
+      {
+        "file": "spleen-12-medial-ArrowDown-5.png",
+        "sha256": "99de1af49f9bc870619f0c07dedaa33c52e1db40c3d40377f6b3ff8ea4f9c737",
+        "label": "Frame 12 \u00b7 medial close-up, torso at 0%"
+      }
+    ],
+    "spleen-frame-12-medial-two-pitches.webp": [
+      {
+        "file": "spleen-12-medial-ArrowDown-3.png",
+        "sha256": "e52e4058cfcf7705c1fd0c6ed03d756ce7a64dcf342bc6084694f77038f604bf",
+        "label": "Frame 12 \u00b7 three Down presses"
+      },
+      {
+        "file": "spleen-12-medial-ArrowDown-5.png",
+        "sha256": "99de1af49f9bc870619f0c07dedaa33c52e1db40c3d40377f6b3ff8ea4f9c737",
+        "label": "Frame 12 \u00b7 five Down presses"
+      }
+    ],
+    "spleen-section-orientation.webp": [
+      {
+        "file": "spleen-12-overlay.png",
+        "sha256": "96f6cf3138c030f485a6ee19466f522fe6eb00ffa0bca29af7ee526925f64574",
+        "label": "Frame 12 \u00b7 splenic long-axis section"
+      },
+      {
+        "file": "spleen-48-overlay.png",
+        "sha256": "8b6080a19d864659bb58687b7bfc628fea7ed638f204f5806cc3c88a018880df",
+        "label": "Frame 48 \u00b7 splenic short-axis section"
+      }
+    ],
+    "gallbladder-frame-12-axial-and-coronal.webp": [
+      {
+        "file": "gallbladder-12-axial.png",
+        "sha256": "f26b115513c7f534af509fb6f911c51a702ec5679b48fd2926efc516b8f9eb15",
+        "label": "Frame 12 \u00b7 axial, both margins visible"
+      },
+      {
+        "file": "gallbladder-12-coronal.png",
+        "sha256": "1a091fba3b9989e5f496951055615d66d3fb45739fd56cc4c7ade2776d8df053",
+        "label": "Frame 12 \u00b7 coronal, partial liver overlap"
+      }
+    ],
+    "gallbladder-section-orientation.webp": [
+      {
+        "file": "gallbladder-12-overlay.png",
+        "sha256": "0ae245cbdca8920568dc219326e11f70c3193267b93b383c253bcef7b6d63a34",
+        "label": "Frame 12 \u00b7 gallbladder long-axis section"
+      },
+      {
+        "file": "gallbladder-48-overlay.png",
+        "sha256": "fc3d639dfa6d6f819b552b423d7435cec772630b337585316b79a9657a4199f8",
+        "label": "Frame 48 \u00b7 gallbladder short-axis section"
+      }
+    ]
+  },
+  "tasks": {
+    "spleen": {
+      "ownerPath": "models/spleen_s1233/asset.record.json",
+      "ownerIdentity": {
+        "sha256": "fd897508947262dc710c3cc7e00bab5f8db9ca8594a9fc52043438d1f66de59e",
+        "bytes": 5191
+      },
+      "export": {
+        "sha256": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+        "bytes": 86432,
+        "triangles": 4800
+      },
+      "mask": {
+        "sha256": "760eb489a2f6821ce25e7565e4d73709cab5a1ef0af6537d193b2ce036213573",
+        "bytes": 31272
+      },
+      "reviewedPose": {
+        "sweeps/spleen/sweep.js": {
+          "sha256": "446aa83aa3ffa1747d15ae392db1385e996f6ea8518e4164aae8c05132bc521f",
+          "bytes": 10838
+        }
+      },
+      "namedRasterPayloads": {
+        "12": {
+          "scan": "84f865682e6b4065e34b291e50f292a2bc356864400d743a4cb3f9febfe8f7c8",
+          "section": "44384d06f3115ef9f5434ce8b4b015d90f3b6eba83488a1bf7693db90dbc350f"
+        },
+        "48": {
+          "scan": "7324c748a0742531d9fb7a57582181f47b0bfcbbaaa5f359658f97f079084606",
+          "section": "0486ae50381c734dc597fb45e1ed41c88630bd076b8e9950ea63140141225276"
+        }
+      },
+      "technicalSource": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/spleen-wave-2a/measurements.json",
+        "sha256": "d45020f12f2d1581e3bcf43419f1aa5b89dadfb1e8584140bb55e16ebf4fae76"
+      },
+      "unmodifiedEarlierTaskReview": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/spleen-wave-2a/reviews.json",
+        "sha256": "7b518b94023f5905004c81a1e0306570968a9af4e26f651d4510ff635048f394"
+      },
+      "neutralSource": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/spleen-wave-2a/matched-surfaces.webp",
+        "sha256": "6e15cab149d437e7476dc406c51324ff70be1de5f008008d1ca0f73936fa6796"
+      },
+      "shapeMeasurements": {
+        "globalDistances": {
+          "referenceToMesh": {
+            "p95Mm": 0.7596027180344997,
+            "maxMm": 1.7484717619337977,
+            "maxLocationRasMm": [
+              -115.111328125,
+              133.888671875,
+              386.950000763
+            ],
+            "samples": 223756
+          },
+          "meshToReference": {
+            "p95Mm": 0.6373391433420001,
+            "maxMm": 1.4256088260000013,
+            "maxLocationRasMm": [
+              -114.435719299,
+              134.624105835,
+              385.511634064
+            ],
+            "samples": 211894
+          }
+        },
+        "protectedPlanes": [
+          {
+            "offsetMm": -1.5,
+            "referenceToMesh": {
+              "p95Mm": 1.0585006060633604,
+              "maxMm": 2.649779024707761,
+              "maxLocationRasMm": [
+                -107.611328125,
+                106.889059675,
+                374.949612963
+              ],
+              "samples": 684
+            },
+            "meshToReference": {
+              "p95Mm": 0.8648733572579073,
+              "maxMm": 1.3224016828179883,
+              "maxLocationRasMm": [
+                -106.793371076,
+                104.388812464,
+                374.631746589
+              ],
+              "samples": 542
+            }
+          },
+          {
+            "offsetMm": 0.0,
+            "referenceToMesh": {
+              "p95Mm": 1.0373189338634206,
+              "maxMm": 2.1932599851763546,
+              "maxLocationRasMm": [
+                -107.611328125,
+                98.208963583,
+                374.950000763
+              ],
+              "samples": 700
+            },
+            "meshToReference": {
+              "p95Mm": 0.8932097742880978,
+              "maxMm": 1.32708812146561,
+              "maxLocationRasMm": [
+                -97.782382516,
+                104.256297471,
+                377.535414525
+              ],
+              "samples": 549
+            }
+          },
+          {
+            "offsetMm": 1.5,
+            "referenceToMesh": {
+              "p95Mm": 1.1534447051604784,
+              "maxMm": 2.810136912275954,
+              "maxLocationRasMm": [
+                -101.611328125,
+                101.229605162,
+                377.950000763
+              ],
+              "samples": 726
+            },
+            "meshToReference": {
+              "p95Mm": 0.8152877296903493,
+              "maxMm": 1.3128486382624471,
+              "maxLocationRasMm": [
+                -100.571181917,
+                98.636372616,
+                377.649816998
+              ],
+              "samples": 554
+            }
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3.0,
+          "supersample": 4,
+          "maximumDeparturePx": 0.7071067811865476
+        },
+        "volumeDeltaPercent": 0.09814262327036971,
+        "previous": {
+          "sha256": "6c5ecf67f894ceb581bfc4a64be704cb6bd0b1c3ab8d588bbebe47e0396a99c9",
+          "bytes": 346208,
+          "triangles": 19232
+        }
+      }
+    },
+    "gallbladder": {
+      "ownerPath": "models/gallbladder_s1233/asset.record.json",
+      "ownerIdentity": {
+        "sha256": "1b4ade18db2a966855ccd5ffe7325c8741309ec52cac0ce6f4e94e1b64ad053d",
+        "bytes": 2733
+      },
+      "export": {
+        "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+        "bytes": 34952,
+        "triangles": 1940
+      },
+      "mask": {
+        "sha256": "c5dd1e8886ed87d29dac8225acbac49dfc308c0ead9116690c818e49b1addcc7",
+        "bytes": 125436
+      },
+      "reviewedPose": {
+        "sweep.js": {
+          "sha256": "29691fc5d42e686fc9960dadcac4dd4454750b21e2a9a6abe31d8d1360b61a76",
+          "bytes": 10902
+        }
+      },
+      "namedRasterPayloads": {
+        "12": {
+          "scan": "9b12096e622a8d4fd31fe4ced5497c1173e71295ce1913772e2d324683136581",
+          "section": "5c50fdd76d3ae9e98e3c5a78c0c181fd4ce9175684f44285d447f812b0e9d4ab"
+        },
+        "48": {
+          "scan": "003a82298e5e7ac6a001f9c93f1723fbd4e35a94d3f2595d3c9ed8cabd1dc9db",
+          "section": "ed8184fffd3b7ca47ab7e66311419ae50832072fed3cc870c547d7ef9a1b9b3d"
+        }
+      },
+      "technicalSource": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/gallbladder-wave-2a/measurements.json",
+        "sha256": "390b889d3d8fb4e1c8b301c979e956b0d3632c44ddfd0948d5a61617cbb71141"
+      },
+      "unmodifiedEarlierTaskReview": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/gallbladder-wave-2a/reviews.json",
+        "sha256": "b9efc7d02525384f71349a75eb996851891d737a0b994ed894564690b5dfe572"
+      },
+      "neutralSource": {
+        "path": "experiments/ultrasound-sweep/development/asset-reviews/gallbladder-wave-2a/matched-surfaces.webp",
+        "sha256": "33de84aeb248e29e1e619f117d5f88068b1bdd2aa5c2e4a4839992e3736b9619"
+      },
+      "shapeMeasurements": {
+        "globalDistances": {
+          "referenceToCandidate": {
+            "p95Mm": 0.7372776462428393,
+            "maxMm": 1.6423247898401767,
+            "maxLocationRasMm": [
+              70.888671875,
+              204.388671875,
+              350.950000763
+            ],
+            "samples": 96278
+          },
+          "candidateToReference": {
+            "p95Mm": 0.6204867141092892,
+            "maxMm": 1.1464414838582255,
+            "maxLocationRasMm": [
+              74.35036087,
+              235.409833908,
+              336.290376663
+            ],
+            "samples": 88076
+          }
+        },
+        "protectedPlanes": [
+          {
+            "offsetMm": -1.5,
+            "distances": {
+              "referenceToCandidate": {
+                "p95Mm": 0.6803194535112967,
+                "maxMm": 1.2789054376967948,
+                "maxLocationRasMm": [
+                  96.388671875,
+                  229.567482811,
+                  331.450000763
+                ],
+                "samples": 578
+              },
+              "candidateToReference": {
+                "p95Mm": 0.634654642186594,
+                "maxMm": 1.0414336695415298,
+                "maxLocationRasMm": [
+                  97.267414707,
+                  228.580546318,
+                  331.661693752
+                ],
+                "samples": 460
+              }
+            },
+            "verticesInAcquisitionSector": 324,
+            "projectedVertices": 324,
+            "zSpanMm": 9.08994683552504
+          },
+          {
+            "offsetMm": 0.0,
+            "distances": {
+              "referenceToCandidate": {
+                "p95Mm": 0.5366050352160091,
+                "maxMm": 1.0457976279291175,
+                "maxLocationRasMm": [
+                  97.888671875,
+                  232.138671875,
+                  332.548678114
+                ],
+                "samples": 583
+              },
+              "candidateToReference": {
+                "p95Mm": 0.5195871148310426,
+                "maxMm": 1.053866059744392,
+                "maxLocationRasMm": [
+                  100.010148609,
+                  231.102445367,
+                  332.810122198
+                ],
+                "samples": 479
+              }
+            },
+            "verticesInAcquisitionSector": 338,
+            "projectedVertices": 338,
+            "zSpanMm": 9.353614324992861
+          },
+          {
+            "offsetMm": 1.5,
+            "distances": {
+              "referenceToCandidate": {
+                "p95Mm": 0.6778759521475664,
+                "maxMm": 0.8799356057899778,
+                "maxLocationRasMm": [
+                  92.638671875,
+                  223.888671875,
+                  335.43298402
+                ],
+                "samples": 598
+              },
+              "candidateToReference": {
+                "p95Mm": 0.5639520542227346,
+                "maxMm": 0.809038085471464,
+                "maxLocationRasMm": [
+                  45.447292614,
+                  192.781531137,
+                  339.657940743
+                ],
+                "samples": 474
+              }
+            },
+            "verticesInAcquisitionSector": 332,
+            "projectedVertices": 332,
+            "zSpanMm": 9.450648995183599
+          }
+        ],
+        "turningSilhouette": {
+          "views": 24,
+          "pixelsPerMm": 3.0,
+          "supersample": 4,
+          "maximumDeparturePx": 0.5590169943749475
+        },
+        "terminal": {
+          "previous": {
+            "superiorTerminalRasZErrorMm": -2.3029861450195312,
+            "inferiorTerminalRasZErrorMm": -0.24964141845703125
+          },
+          "candidate": {
+            "superiorTerminalRasZErrorMm": -1.4738388061523438,
+            "inferiorTerminalRasZErrorMm": -0.239776611328125
+          }
+        },
+        "previous": {
+          "sha256": "6509c00826a818036d690192e98cb2f8e14aeb8786f9c699b2c8d5fb95ea1de9",
+          "bytes": 38480,
+          "triangles": 2136
+        }
+      }
+    }
+  }
+}

@@ -2,22 +2,46 @@
 
 import argparse
 import csv
+import importlib
 import json
 import subprocess
+import sys
 from collections import Counter, defaultdict
+from copy import deepcopy
 from hashlib import sha256
 from html import unescape
 from io import StringIO
 from pathlib import Path
+from urllib.parse import unquote
 
-from med_assets.artifacts import unique_keys
+from med_assets.artifacts import (
+    HEX64,
+    declared_identity,
+    repo_file,
+    source_path,
+    unique_keys,
+    verify_bytes,
+    verify_payload,
+)
+from med_assets.ultrasound_review import RUBRIC_PATH, validate_reviews
 
+from assetkit.delivery import DeliveryGraph
 from assetkit.registry import AssetRegistry
+from assetkit.sweep_loads import SweepLoadBudgets
+from assetkit.ultrasound import check_sweep_mesh_fit, standalone_mesh_slots
 from assetkit.ultrasound_reviews import load_ultrasound_reviews
 
 STUDY = Path(__file__).resolve().parent
 ROOT = STUDY.parents[1]
+CAMPAIGN = ROOT / "records/campaigns/ultrasound-refinement"
+STUDY_PATH = STUDY.relative_to(ROOT).as_posix()
+PLAYER_PREFIX = "/ultrasound-player/"
 AXES = ("fidelity", "form", "readability", "economy")
+PANCREAS_SCOPE = ("pancreas", "pancreas")
+PANCREAS_QUALITY_LOCK = "pancreasQualityExceptionSha256"
+PANCREAS_QUALITY_SHA256 = "e167ceea04d0591ce62b5b4d9194c99bca2992336562e359ba47c352ce0ae68e"
+PANCREAS_QUALITY_DISPOSITION = "approved-donor-limited-quality-exception"
+ORIGINAL_PANCREAS_REVIEW = "32f42807002ae76cd6a2fbe580e5b2823264aa0b497b7743779a7e489ff5f51f"
 WAVES = dict(organs="5B", aaa="5C", vascular="5C", pregnancy="5D", echo="5E")
 FIELDS = (
     "surface",
@@ -71,7 +95,7 @@ PREGNANCY_SWEEPS = {
 
 
 def read_json(path):
-    return json.loads(path.read_bytes())
+    return json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
 
 
 def ref_key(pin):
@@ -88,7 +112,11 @@ def grade(review):
         return "unrated"
     if review.binding_status != "verified":
         return "recorded"
-    scores = [review.scores.get(axis) for axis in AXES]
+    return grade_scores(review.scores)
+
+
+def grade_scores(evidence):
+    scores = [evidence.get(axis) for axis in AXES]
     if any(value is not None and value < 3 for value in scores):
         return "below-target"
     if None in scores:
@@ -96,14 +124,67 @@ def grade(review):
     return "exemplar" if min(scores) == 4 else "qualified"
 
 
-def scene_file(root, config, part):
-    path = config.get("meshPaths", {}).get(part, config["assetRoot"] + "scenes/" + part + ".mesh")
-    return root / path
+class PackedPlayer:
+    """Read the public player routes from an independently pinned Gallery release."""
+
+    def __init__(self, directory, manifest, digest):
+        self.directory = directory
+        self.manifest = manifest
+        self.digest = digest
+        if manifest.resolve() != directory / "manifest.json":
+            raise ValueError("Packed player must use the release directory's manifest.json")
+        raw = manifest.read_bytes()
+        verify_bytes(raw, {"bytes": len(raw), "sha256": digest, "path": str(manifest)})
+        self.release = json.loads(raw, object_pairs_hook=unique_keys)
+        self.routes = {
+            source_path(unquote(url.removeprefix(PLAYER_PREFIX))): claim
+            for url, claim in self.release["routes"].items()
+            if url.startswith(PLAYER_PREFIX)
+            and not url.endswith("/")
+            and not claim.get("localOnly")
+        }
+
+    def read(self, path):
+        path = source_path(path)
+        claim = self.routes[path]
+        member = self.release["members"][claim["sha256"]]
+        pack = member["pack"]
+        if not HEX64.fullmatch(pack):
+            raise ValueError(f"Invalid Gallery pack identity: {path}")
+        file = repo_file(self.directory, "packs/assets/sha256/" + pack)
+        with file.open("rb") as stream:
+            stream.seek(member["offset"])
+            raw = stream.read(claim["bytes"])
+        return verify_bytes(raw, {"path": path, **claim})
+
+    def verify(self):
+        subprocess.run(
+            [
+                "node",
+                str(ROOT / "transport/tools/gallery_release.mjs"),
+                "verify",
+                str(self.directory),
+                "--manifest-sha256",
+                self.digest,
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+
+
+def player_bytes(player, path):
+    if isinstance(player, PackedPlayer):
+        return player.read(path)
+    return (player / path).read_bytes()
+
+
+def scene_path(config, part):
+    return config.get("meshPaths", {}).get(part, config["assetRoot"] + "scenes/" + part + ".mesh")
 
 
 def standalone_sweeps(player):
     catalog = read_json(STUDY / "gallery-discovery/catalog.json")["tours"]
-    declaration = (player / "abdomen-tours.js").read_text().strip()
+    declaration = player_bytes(player, "abdomen-tours.js").decode().strip()
     prefix = "const abdomenTours = "
     if not declaration.startswith(prefix) or not declaration.endswith(";"):
         raise ValueError("Invalid standalone abdomenTours declaration")
@@ -150,7 +231,7 @@ def pregnancy_source(visit, part, sweeps, player, references):
         return "", "", ""
     config = sweeps[source]
     if override := config.get("workedSceneMeshes", {}).get(part_id):
-        digest = sha256((player / "worked" / override["path"]).read_bytes()).hexdigest()
+        digest = sha256(player_bytes(player, "worked/" + override["path"])).hexdigest()
         if digest != override["sha256"]:
             raise ValueError(f"Worked geometry override differs: {source}/{part_id}")
         matches = [ref for ref, export in references.items() if export.sha256 == digest]
@@ -167,7 +248,7 @@ def pregnancy_source(visit, part, sweeps, player, references):
         )
     if pin := config.get("sceneAssets", {}).get(part_id):
         ref = ref_key(pin)
-        digest = sha256(scene_file(player / "worked", config, part_id).read_bytes()).hexdigest()
+        digest = sha256(player_bytes(player, "worked/" + scene_path(config, part_id))).hexdigest()
         if references[ref].sha256 != digest:
             raise ValueError(f"Pregnancy source differs from the AssetKit pin: {source}/{part_id}")
         reason = (
@@ -179,24 +260,32 @@ def pregnancy_source(visit, part, sweeps, player, references):
     return "", "", ""
 
 
-def inventory(player):
+def inventory(player, *, registry=None):
     standalone = standalone_sweeps(player)
     worked_catalog_path = STUDY / "gallery-worked/catalog.json"
+    scene_reader = (
+        "survey_chapter_packed.mjs"
+        if isinstance(player, PackedPlayer)
+        else "survey_chapter_scenes.mjs"
+    )
     scenes = json.loads(
         subprocess.check_output(
             [
                 "node",
-                str(STUDY / "survey_chapter_scenes.mjs"),
-                str(player),
+                str(STUDY / scene_reader),
+                str(player.directory) if isinstance(player, PackedPlayer) else str(player),
                 str(worked_catalog_path),
+                *([player.digest] if isinstance(player, PackedPlayer) else []),
             ]
         )
     )
-    registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
+    if registry is None:
+        registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
     references = {
         f"{asset.id}@{revision.id}:{export.id}": export
         for asset, revision, export in registry.iter_exports()
     }
+    owners = {asset.id: asset for asset in registry.assets}
     mesh_refs = defaultdict(list)
     for ref, export in references.items():
         if export.format == "mesh" and export.sha256:
@@ -229,7 +318,7 @@ def inventory(player):
             raise ValueError(f"Duplicate inventory part: {key}/{role}/{part}")
         seen.add((key, role, part))
         if (ref and ref not in references) or (
-            relation in ("canonical", "companion-only") and not ref
+            relation in ("canonical", "variant", "companion-only") and not ref
         ):
             raise ValueError(f"Missing AssetKit export: {ref}")
         if not category and not relation:
@@ -280,11 +369,11 @@ def inventory(player):
         key = ("sweep", config["region"], unit, "")
         labels = ", ".join(frame["label"] for frame in config["keyframes"])
         units[key] = config["title"], labels
-        parts = ["torso", *(part["id"] for part in config["parts"])]
+        parts = standalone_mesh_slots(config["parts"])
         if set(config["sceneAssets"]) - set(parts):
             raise ValueError(f"Pin names an undeclared mesh slot: {unit}")
         for part in parts:
-            digest = sha256(scene_file(player, config, part).read_bytes()).hexdigest()
+            digest = sha256(player_bytes(player, scene_path(config, part))).hexdigest()
             if digest != config["meshSha256"][part]:
                 raise ValueError(
                     f"Portable sweep bytes differ from the delivered digest: {unit}/{part}"
@@ -296,6 +385,17 @@ def inventory(player):
                     raise ValueError(
                         f"Portable sweep bytes differ from the pinned export: {unit}/{part}"
                     )
+                check_sweep_mesh_fit(
+                    ROOT,
+                    owners[pin["asset"]],
+                    references[ref],
+                    slot=part,
+                    case=config.get("case"),
+                    sweep=unit,
+                    registration=pin.get("registration", "unknown"),
+                    exterior=config.get("exterior"),
+                    scene_mm_per_unit=config.get("voxelMm"),
+                )
                 add(
                     key,
                     part,
@@ -303,7 +403,7 @@ def inventory(player):
                     "pinned sweep mesh",
                     "5A",
                     ref=ref,
-                    relation="canonical",
+                    relation="canonical" if references[ref].variant == "normal" else "variant",
                 )
             else:
                 matches = mesh_refs[digest]
@@ -457,7 +557,8 @@ def inventory(player):
     active = {
         row["assetkit_ref"]
         for row in rows
-        if row["assetkit_relation"] in ("canonical", "companion-only") and row["assetkit_ref"]
+        if row["assetkit_relation"] in ("canonical", "variant", "companion-only")
+        and row["assetkit_ref"]
     }
     mesh_reviews = [review for review in reviews if review.kind == "mesh"]
     by_role = defaultdict(list)
@@ -546,12 +647,1087 @@ def inventory(player):
     return rows, summary
 
 
+def check_membership(label, expected, actual):
+    missing = sorted(set(expected) - set(actual))
+    new = sorted(set(actual) - set(expected))
+    if missing or new:
+        raise ValueError(f"{label}: missing {missing}; new {new}")
+
+
+def index_rows(rows, key, label):
+    indexed = {}
+    for row in rows:
+        identity = key(row)
+        if identity in indexed:
+            raise ValueError(f"Duplicate {label}: {identity}")
+        indexed[identity] = row
+    return indexed
+
+
+def fingerprint(value):
+    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def require_digest(path, expected):
+    digest, _ = declared_identity(path.parent, path.name)
+    if digest != expected:
+        raise ValueError(f"Stale or mismatched digest: {path}")
+
+
+def checked_catalog(package, *, source_inputs):
+    root = STUDY / package
+    receipt = read_json(root / "receipt.json")
+    raw = repo_file(root, "catalog.json").read_bytes()
+    verify_bytes(raw, {"path": f"{package}/catalog.json", **receipt["catalog"]})
+    if source_inputs != receipt["inputs"]:
+        raise ValueError(f"Source inputs differ from the {package} receipt")
+    return json.loads(raw, object_pairs_hook=unique_keys), receipt
+
+
+def check_export(asset, revision, export, digest, *, hydrated):
+    ref = f"{asset.id}@{revision.id}:{export.id}"
+    if export.format != "mesh" or not HEX64.fullmatch(digest) or export.sha256 != digest:
+        raise ValueError(f"AssetKit mesh digest differs from its binding: {ref}")
+    if export.storage_status not in {"verified", "pointer-match"}:
+        raise ValueError(f"AssetKit mesh bytes or pointer differ from its binding: {ref}")
+    if hydrated:
+        verify_payload(
+            repo_file(ROOT, export.path),
+            dict(path=export.path, sha256=digest, bytes=export.bytes),
+        )
+    if not asset.source_manifest:
+        raise ValueError(f"Missing AssetKit owner record: {ref}")
+    if export.variant != "normal":
+        owner = read_json(repo_file(ROOT, asset.source_manifest))
+        (declared,) = (row for row in owner["revisions"] if row["revisionId"] == revision.id)
+        source_ids = declared.get("sourceIds", [])
+        if (
+            not isinstance(source_ids, list)
+            or not source_ids
+            or len(set(source_ids)) != len(source_ids)
+            or set(source_ids) - {row["sourceId"] for row in owner["sources"]}
+        ):
+            raise ValueError(f"AssetKit variant lacks declared revision sourceIds: {ref}")
+
+
+def approved_exceptions(path, proposals):
+    if path is None:
+        return {}
+    data = read_json(path)
+    if (
+        data.keys() != {"version", "exceptions"}
+        or type(data["version"]) is not int
+        or data["version"] != 1
+    ):
+        raise ValueError("Invalid exception approval document")
+    if not isinstance(data["exceptions"], list):
+        raise ValueError("Exception approvals must be a list")
+    scopes = {}
+    fields = {
+        "surface",
+        "unit",
+        "chapter",
+        "role",
+        "part",
+        "category",
+        "reason",
+        "approvedBy",
+        "decision",
+    }
+    for row in data["exceptions"]:
+        if not isinstance(row, dict) or row.keys() != fields:
+            raise ValueError(f"Invalid scoped exception record: {row}")
+        labels = (row["unit"], row["part"], row["reason"], row["approvedBy"], row["decision"])
+        if not all(isinstance(label, str) and label.strip() for label in labels):
+            raise ValueError(f"Exception approval requires exact scope, reason and decision: {row}")
+        scope = row["unit"], row["part"]
+        if (
+            row["surface"] != "sweep"
+            or row["chapter"] != ""
+            or row["role"] != "primary-3d"
+            or not isinstance(row["category"], str)
+            or row["category"] not in EXCEPTIONS
+            or scope not in proposals
+            or row["category"] != proposals[scope]
+            or scope in scopes
+        ):
+            raise ValueError(f"Undocumented, stale or duplicate exception approval: {scope}")
+        scopes[scope] = row
+    return scopes
+
+
+def check_sweep_metadata(tours, consumers, lock, references, *, hydrated=False):
+    rows = index_rows(tours, lambda tour: tour["id"], "standalone sweep")
+    source = index_rows(consumers, lambda consumer: consumer.id.rsplit(":", 1)[-1], "source sweep")
+    expected = lock["sweeps"]
+    check_membership("Standalone sweep units", expected, rows)
+    check_membership("Standalone source units", expected, source)
+    gaps, proposals, pinned = set(), {}, {}
+    for unit, tour in rows.items():
+        slots = expected[unit]["slots"]
+        if tour["region"] != expected[unit]["family"]:
+            raise ValueError(f"Stale standalone sweep family: {unit}")
+        track = expected[unit]["track"]
+        if (source[unit].id, source[unit].owner_path) != (
+            f"ultrasound:sweep:{Path(track).stem}:{unit}",
+            f"{STUDY_PATH}/{track}",
+        ):
+            raise ValueError(f"Stale standalone source owner: {unit}")
+        parts = standalone_mesh_slots(tour["parts"])
+        check_membership(f"Standalone slots in {unit}", slots, parts)
+        source_parts = index_rows(
+            source[unit].requirements, lambda row: row.id, f"source part in {unit}"
+        )
+        check_membership(
+            f"Source slots in {unit}",
+            {f"part:{part}" for part in parts},
+            source_parts,
+        )
+        check_membership(f"Mesh digests in {unit}", slots, tour["meshSha256"])
+        check_membership(f"Mesh paths in {unit}", slots, tour["meshPaths"])
+        source_pins = index_rows(
+            source[unit].pins, lambda row: row.requirement_id, f"source pin in {unit}"
+        )
+        catalog_pins = tour["sceneAssets"]
+        check_membership(
+            f"Source and catalog pins in {unit}",
+            source_pins,
+            {f"part:{part}" for part in catalog_pins},
+        )
+        if catalog_pins.keys() - slots.keys():
+            raise ValueError(f"Pin names an undeclared mesh slot: {unit}")
+        for part, original in slots.items():
+            scope = unit, part
+            digest = tour["meshSha256"][part]
+            if not isinstance(digest, str) or not HEX64.fullmatch(digest):
+                raise ValueError(f"Invalid mesh digest: {unit}/{part}")
+            source_path(tour["meshPaths"][part])
+            declared = catalog_pins.get(part)
+            category = original.removeprefix("exception:")
+            if original == "gap" or original.startswith("exception:"):
+                if declared is not None:
+                    raise ValueError(f"Undocumented new AssetKit pin: {unit}/{part}")
+                if original == "gap":
+                    gaps.add(scope)
+                elif category in EXCEPTIONS:
+                    proposals[scope] = category
+                else:
+                    raise ValueError(f"Invalid proposed exception category: {unit}/{part}")
+                continue
+            if (
+                declared is None
+                or ref_key(declared) != original
+                or digest != lock["protectedExportDigests"][original]
+            ):
+                raise ValueError(f"Protected AssetKit pin regressed: {unit}/{part}")
+            pin = source_pins[f"part:{part}"]
+            ref = ref_key(declared)
+            actual = (pin.asset_id, pin.revision_id, pin.export_id, pin.registration)
+            if actual != tuple(
+                declared.get(key) for key in ("asset", "revision", "export", "registration")
+            ):
+                raise ValueError(f"Stale standalone pin or registration: {unit}/{part}")
+            if ref not in references:
+                raise ValueError(f"Unknown AssetKit pin: {unit}/{part} -> {ref}")
+            asset, _, export = references[ref]
+            check_sweep_mesh_fit(
+                ROOT,
+                asset,
+                export,
+                slot=part,
+                case=tour.get("case"),
+                sweep=unit,
+                registration=pin.registration,
+                exterior=tour.get("exterior"),
+                scene_mm_per_unit=tour.get("voxelMm"),
+            )
+            check_export(*references[ref], digest, hydrated=hydrated)
+            relation = "canonical" if references[ref][2].variant == "normal" else "variant"
+            pinned[scope] = ref, relation
+    check_membership(
+        "Protected export digests",
+        lock["protectedExportDigests"],
+        {ref for ref, _ in pinned.values()},
+    )
+    return pinned, gaps, proposals
+
+
+def current_chapter_pins(worked, references):
+    owners = {}
+    for path in sorted((STUDY / "cases").glob("*/consumer.json")):
+        for consumer in read_json(path)["consumers"]:
+            for pin in consumer.get("pins", []):
+                scope = (
+                    consumer["case"],
+                    consumer["chapter"],
+                    pin["requirement"].removeprefix("part:"),
+                )
+                ref = ref_key(pin)
+                if (
+                    scope in owners
+                    or ref not in references
+                    or references[ref][2].sha256 != pin["sha256"]
+                ):
+                    raise ValueError(f"Duplicate or stale worked chapter pin: {scope}")
+                owners[scope] = ref
+    bindings = {
+        (case, chapter, part): digest
+        for case, chapters in worked["chapterMeshBindings"].items()
+        for chapter, parts in chapters.items()
+        for part, digest in parts.items()
+    }
+    check_membership("Worked chapter fingerprints", owners, bindings)
+    return {scope: (ref, bindings[scope]) for scope, ref in owners.items()}
+
+
+def approved_pancreas_quality_exception(lock):
+    if PANCREAS_QUALITY_LOCK not in lock:
+        return None
+    if lock[PANCREAS_QUALITY_LOCK] != PANCREAS_QUALITY_SHA256:
+        raise ValueError("Wave 5A lock names an unapproved pancreas quality decision SHA-256")
+    path = repo_file(CAMPAIGN, "wave-5a/pancreas-quality-exception.json")
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != PANCREAS_QUALITY_SHA256:
+        raise ValueError(f"Stale or mismatched pancreas quality decision SHA-256: {path}")
+    return json.loads(raw, object_pairs_hook=unique_keys)
+
+
+def check_pancreas_quality_review(decision, reviews, references, pinned):
+    ref = decision["exportRef"]
+    mesh = decision["meshSha256"]
+    if (
+        PANCREAS_SCOPE not in pinned
+        or pinned[PANCREAS_SCOPE][0] != ref
+        or references[ref][2].sha256 != mesh
+    ):
+        raise ValueError("Pancreas quality exception requires the approved standalone export")
+    if len(reviews) != 1:
+        raise ValueError("Pancreas quality exception requires one exact current standalone review")
+    package, row = reviews[0]
+    evidence = row.get("scoreEvidence", {})
+    if (
+        package != decision["reviewPackage"]
+        or row.get("chapter")
+        or row.get("prior", False) is not False
+        or row["revision"] != ref
+        or row.get("meshSha256") != mesh
+        or row["task"] != decision["task"]
+        or row.get("scores") != decision["scores"]
+        or any(
+            not isinstance(evidence.get(axis), str) or not evidence[axis].strip() for axis in AXES
+        )
+    ):
+        raise ValueError("Pancreas quality exception differs from the approved standalone review")
+
+
+def check_review_bindings(worked, receipt, references, pinned, lock, quality, *, hydrated):
+    rubric_sha, _ = declared_identity(ROOT, RUBRIC_PATH)
+    exports_checked = set()
+    below = set()
+    root = STUDY / "development/asset-reviews"
+    sweep_grades = defaultdict(list)
+    pancreas_reviews = []
+    original_pancreas_seen = False
+    current = current_chapter_pins(worked, references)
+    check_membership(
+        "Review packages",
+        lock["protectedReviews"],
+        {path.parent.name for path in root.glob("*/reviews.json")},
+    )
+    for name, digest in lock["protectedReviews"].items():
+        require_digest(repo_file(root, f"{name}/reviews.json"), digest)
+    for path in sorted(root.glob("*/reviews.json")):
+        name = path.parent.name
+        package = validate_reviews(path, allow_lfs_pointers=not hydrated)
+        if quality:
+            # Normal validation expands aliases and removes their declaration.
+            # The donor-limited decision applies only to a directly declared sweep review.
+            unit, part = PANCREAS_SCOPE
+            for declared in read_json(path)["records"]:
+                if declared["source"] != "sweep" or declared["part"] != part:
+                    continue
+                aliases = declared.get("additionalUses", [])
+                if aliases and (
+                    declared["case"] == unit or any(use["case"] == unit for use in aliases)
+                ):
+                    raise ValueError(
+                        "Pancreas quality exception forbids aliases to or from its approved sweep review"
+                    )
+        if package["rubricHash"] != rubric_sha:
+            raise ValueError(f"Stale review rubric: {path}")
+        if digest := package.get("measurementsSha256"):
+            require_digest(repo_file(path.parent, "measurements.json"), digest)
+        for row in package["records"]:
+            revision = row["revision"]
+            mesh = row.get("meshSha256")
+            scope = row["case"], row["part"]
+            if quality and row["source"] == "sweep" and scope == PANCREAS_SCOPE:
+                # The protected originals package predates the current r02 task.
+                if (
+                    name == "originals"
+                    and not original_pancreas_seen
+                    and fingerprint(row) == ORIGINAL_PANCREAS_REVIEW
+                ):
+                    original_pancreas_seen = True
+                else:
+                    pancreas_reviews.append((name, row))
+            if row["source"] == "sweep" and scope in pinned and not row.get("prior"):
+                ref, _ = pinned[scope]
+                if revision in (mesh, ref) and mesh == references[ref][2].sha256:
+                    evidence = row.get("scoreEvidence", {})
+                    scores = {
+                        axis: score
+                        for axis, score in row.get("scores", {}).items()
+                        if isinstance(evidence.get(axis), str) and evidence[axis].strip()
+                    }
+                    sweep_grades[scope].append(grade_scores(scores))
+            if mesh and "@" in revision:
+                if revision not in references:
+                    raise ValueError(f"Review names an unknown AssetKit export: {revision}")
+                if revision not in exports_checked:
+                    check_export(*references[revision], mesh, hydrated=hydrated)
+                    exports_checked.add(revision)
+                elif references[revision][2].sha256 != mesh:
+                    raise ValueError(f"Review mesh digest differs from AssetKit: {revision}")
+                if all(axis in row.get("scores", {}) for axis in AXES):
+                    scores = row["scores"]
+                    if any(value is not None and value < 3 for value in scores.values()):
+                        key = ":".join(
+                            filter(
+                                None,
+                                (
+                                    "ultrasound",
+                                    row["source"],
+                                    row["case"],
+                                    row.get("chapter"),
+                                    row["part"],
+                                ),
+                            )
+                        )
+                        below.add((key, revision, tuple(scores[axis] for axis in AXES)))
+            if row.get("chapterSha256"):
+                scope = row["case"], row["chapter"], row["part"]
+                if scope not in current:
+                    raise ValueError(f"Review names an unknown worked chapter use: {scope}")
+                active_ref, known = current[scope]
+                if revision == active_ref:
+                    if known != row["chapterSha256"]:
+                        raise ValueError(f"Stale chapter review: {scope}")
+                elif name not in lock["protectedReviews"]:
+                    raise ValueError(f"New chapter review is for an inactive export: {scope}")
+    for review in receipt["below_target_reviews"]:
+        key = review["id"], review["ref"], tuple(review["scores"][axis] for axis in AXES)
+        if key not in below:
+            raise ValueError(
+                f"Historical below-target review changed or disappeared: {review['id']} ({review['ref']})"
+            )
+    if quality:
+        check_pancreas_quality_review(quality, pancreas_reviews, references, pinned)
+    needing_review = []
+    for scope in sorted(pinned):
+        matches = sweep_grades[scope]
+        status = matches[0] if len(matches) == 1 else "unrated"
+        if quality and scope == PANCREAS_SCOPE:
+            if status != quality["ratingStatus"]:
+                raise ValueError(
+                    "Pancreas quality exception requires the approved below-target rating"
+                )
+            continue
+        if status not in ("qualified", "exemplar"):
+            needing_review.append([*scope, status])
+    return needing_review
+
+
+def metadata_gate(lock, exceptions, *, hydrated=False, load_budgets=None):
+    if lock["version"] != 1:
+        raise ValueError("Unsupported Wave 5 metadata version")
+    survey_path = CAMPAIGN / "wave-5-survey.json"
+    require_digest(survey_path, lock["surveyReceiptSha256"])
+    receipt = read_json(survey_path)
+    for relative, digest in lock["outOfWave"].items():
+        require_digest(repo_file(STUDY, relative), digest)
+    # The Gallery freezer owns source-file discovery, including newly added declarations.
+    sys.path.insert(0, str(ROOT / "sites/anatomy-gallery/tools"))
+    try:
+        discovery_inputs = importlib.import_module("ultrasound_discovery").inputs
+        worked_sources = importlib.import_module("ultrasound_worked").inputs
+    finally:
+        sys.path.pop(0)
+    require_digest(STUDY / "gallery-discovery/receipt.json", lock["discoveryReceiptSha256"])
+    catalog, discovery_receipt = checked_catalog(
+        "gallery-discovery", source_inputs=discovery_inputs(STUDY)
+    )
+    worked, worked_receipt = checked_catalog("gallery-worked", source_inputs=worked_sources(ROOT))
+    worked_inputs = worked_receipt["inputs"].copy()
+    worked_inputs.pop(f"{STUDY_PATH}/gallery-discovery/receipt.json")
+    if (
+        sha256(json.dumps(worked_inputs, sort_keys=True).encode()).hexdigest()
+        != lock["workedInputsSha256"]
+    ):
+        raise ValueError("The declared worked-exam inputs changed outside Wave 5A")
+    check_membership("Standalone playback packs", lock["sweeps"], discovery_receipt["packs"])
+    registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
+    references = {
+        f"{asset.id}@{rev.id}:{exp.id}": (asset, rev, exp)
+        for asset, rev, exp in registry.iter_exports()
+    }
+    graph = DeliveryGraph.load(ROOT, include_legacy_adapters=False, registry=registry)
+    if load_budgets is not None:
+        load_budgets.validate_consumers(graph.consumers)
+    sweeps = (consumer for consumer in graph.consumers if consumer.kind == "ultrasound-sweep")
+    pinned, gaps, proposals = check_sweep_metadata(
+        catalog["tours"], sweeps, lock, references, hydrated=hydrated
+    )
+    owners = {references[ref][0].source_manifest for ref in lock["protectedExportDigests"]}
+    check_membership("Pinned AssetKit owner records", owners, lock["pinnedOwnerRecords"])
+    for relative, digest in lock["pinnedOwnerRecords"].items():
+        require_digest(repo_file(ROOT, relative), digest)
+    exceptions = exceptions or repo_file(ROOT, lock["exceptionDecisions"])
+    require_digest(exceptions, lock["exceptionDecisionsSha256"])
+    approved = approved_exceptions(exceptions, proposals)
+    quality = approved_pancreas_quality_exception(lock)
+    needing_review = check_review_bindings(
+        worked, receipt, references, pinned, lock, quality, hydrated=hydrated
+    )
+    results = dict(
+        pinned=len(pinned),
+        structuralGaps=sorted(gaps),
+        pendingExceptions=sorted(proposals.keys() - approved.keys()),
+        pinnedUsesNeedingTaskReview=needing_review,
+        approvedExceptions=[approved[scope] for scope in sorted(approved)],
+        belowTargetReviews=receipt["below_target_reviews"],
+    )
+    if quality:
+        results["approvedQualityExceptions"] = [quality]
+    return registry, worked, pinned, results
+
+
+def check_release_files(
+    player, manifest, expected_digest, worked, standalone_files_sha, *, load_budgets=None
+):
+    raw = manifest.read_bytes()
+    if sha256(raw).hexdigest() != expected_digest:
+        raise ValueError("Release manifest differs from the independently pinned SHA-256")
+    release = json.loads(raw, object_pairs_hook=unique_keys)
+    if release["version"] != 1:
+        raise ValueError("Unsupported Gallery release manifest version")
+    routes = {
+        source_path(url.removeprefix(PLAYER_PREFIX)): claim
+        for url, claim in release["routes"].items()
+        if url.startswith(PLAYER_PREFIX) and not url.endswith("/") and not claim.get("localOnly")
+    }
+    if "abdomen-tours.js" not in routes:
+        raise ValueError("Release manifest lacks the standalone sweep declaration")
+    if isinstance(player, PackedPlayer):
+        if player.digest != expected_digest:
+            raise ValueError("Packed player differs from the independently pinned SHA-256")
+        player.verify()
+    else:
+        check_membership(
+            "Portable player files",
+            routes,
+            {
+                path.relative_to(player).as_posix()
+                for path in player.rglob("*")
+                if not path.is_dir()
+            },
+        )
+        for path, claim in routes.items():
+            verify_payload(repo_file(player, path), {"path": path, **claim})
+    worked_files = {
+        f"worked/{path}": (digest, claim["bytes"])
+        for digest, claim in worked["objects"].items()
+        for path in claim["paths"]
+    }
+    check_membership(
+        "Worked player release files",
+        worked_files,
+        {path for path in routes if path.startswith("worked/")},
+    )
+    for path, expected in worked_files.items():
+        if expected != (routes[path]["sha256"], routes[path]["bytes"]):
+            raise ValueError(f"Release file differs from its worked catalog binding: {path}")
+    standalone_files = {
+        path: [claim["sha256"], claim["bytes"]]
+        for path, claim in routes.items()
+        if not path.startswith("worked/")
+    }
+    if fingerprint(standalone_files) != standalone_files_sha:
+        raise ValueError("Standalone render inputs differ from the reviewed release checkpoint")
+    if load_budgets is not None:
+        standalone_routes = {
+            url.removeprefix(PLAYER_PREFIX): claim
+            for url, claim in release["routes"].items()
+            if (url == PLAYER_PREFIX.rstrip("/") or url.startswith(PLAYER_PREFIX))
+            and not url.startswith(PLAYER_PREFIX + "worked/")
+        }
+        load_budgets.verify_release(standalone_sweeps(player), standalone_routes)
+    return len(routes)
+
+
+def inventory_key(row):
+    return tuple(row[field] for field in (*FIELDS[:4], "role", "part"))
+
+
+def read_inventory_rows(raw, label):
+    rows = csv.DictReader(StringIO(raw.decode(), newline=""), strict=True)
+    if tuple(rows.fieldnames or ()) != FIELDS:
+        raise ValueError(f"Unexpected {label} columns")
+    indexed = index_rows(rows, inventory_key, f"{label} row")
+    if any(None in row or None in row.values() for row in indexed.values()):
+        raise ValueError(f"Malformed {label} row")
+    return indexed
+
+
+def retained_inventory(baseline):
+    receipt = read_json(CAMPAIGN / "wave-5-survey.json")
+    raw = verify_bytes(
+        baseline.read_bytes(),
+        dict(path=str(baseline), sha256=receipt["csv_sha256"], bytes=receipt["csv_bytes"]),
+    )
+    return read_inventory_rows(raw, "retained inventory")
+
+
+def check_release_rows(baseline, rows, pinned, lock):
+    before = retained_inventory(baseline)
+    after = index_rows(
+        (
+            {field: "" if row[field] is None else str(row[field]) for field in FIELDS}
+            for row in rows
+        ),
+        inventory_key,
+        "release inventory row",
+    )
+    check_inventory_rows(before, after, pinned, lock)
+
+
+def check_inventory_rows(before, after, pinned, lock):
+    check_membership("Release inventory rows", before, after)
+    changes = index_rows(
+        lock["changedSweepRows"],
+        lambda row: (row["unit"], row["part"]),
+        "authorized standalone change",
+    )
+    for key, old in before.items():
+        actual = after[key]
+        if actual["surface"] != "sweep":
+            if actual != old:
+                raise ValueError(f"Stale out-of-wave inventory row: {key}")
+            continue
+        scope = actual["unit"], actual["part"]
+        binding = pinned.get(scope)
+        if binding and (actual["assetkit_ref"], actual["assetkit_relation"]) != binding:
+            raise ValueError(f"Release differs from the current standalone pin: {key}")
+        if change := changes.pop(scope, None):
+            if actual == old or actual != old | change["fields"]:
+                raise ValueError(f"Stale authorized standalone inventory change: {key}")
+        elif actual != old:
+            raise ValueError(f"Undocumented standalone inventory change: {key}")
+    if changes:
+        raise ValueError(f"Missing authorized standalone changes: {sorted(changes)}")
+
+
+def adjudicate_rows(rows, lock, results):
+    decisions = index_rows(
+        lock["structuralDecisions"], lambda row: (row["unit"], row["part"]), "structural decision"
+    )
+    approvals = {(row["unit"], row["part"]): row for row in results["approvedExceptions"]}
+    gaps = {tuple(scope) for scope in results["structuralGaps"]}
+    for row in rows:
+        if row["surface"] != "sweep":
+            continue
+        scope = row["unit"], row["part"]
+        if decision := decisions.pop(scope, None):
+            if scope not in gaps or row["assetkit_relation"] != "exception":
+                raise ValueError(f"Stale structural decision: {scope}")
+            repo_file(ROOT, decision["decision"].split("#")[0])
+            row.update(
+                assetkit_relation="unmigrated-gap",
+                exception_category="",
+                reason=decision["reason"],
+                target_wave="5A",
+            )
+        elif approval := approvals.pop(scope, None):
+            if row["assetkit_relation"] != "exception":
+                raise ValueError(f"Stale exception disposition: {scope}")
+            row.update(exception_category=approval["category"], reason=approval["reason"])
+        elif scope in gaps and row["assetkit_relation"] != "unmigrated-gap":
+            raise ValueError(f"Missing structural decision: {scope}")
+    if decisions or approvals:
+        raise ValueError("One or more adjudicated uses is absent from the release")
+
+
+def apply_release_dispositions(rows, pinned, lock, results):
+    adjudicate_rows(rows, lock, results)
+    needs_review = {
+        (unit, part): status for unit, part, status in results["pinnedUsesNeedingTaskReview"]
+    }
+    dispositions = {}
+    quality = next(iter(results.get("approvedQualityExceptions", [])), None)
+    for row in rows:
+        scope = row["unit"], row["part"]
+        if row["surface"] != "sweep" or scope not in pinned:
+            continue
+        if quality and scope == PANCREAS_SCOPE:
+            if (
+                any(row[key] != value for key, value in quality["scope"].items())
+                or row["assetkit_ref"] != quality["exportRef"]
+                or row["assetkit_relation"] != pinned[scope][1]
+                or row["review_id"] != quality["reviewId"]
+                or row["rating_status"] != quality["ratingStatus"]
+                or any(str(row[axis]) != str(quality["scores"][axis]) for axis in AXES)
+                or row["exception_category"]
+                or scope in needs_review
+            ):
+                raise ValueError("Pancreas quality exception differs from the raw inventory row")
+            row.update(reason=quality["reason"], target_wave="")
+            dispositions[scope] = PANCREAS_QUALITY_DISPOSITION
+            continue
+        if row["rating_status"] not in ("qualified", "exemplar"):
+            needs_review.setdefault(scope, row["rating_status"])
+        if scope in needs_review:
+            row.update(rating_status=needs_review[scope], target_wave="5A")
+        dispositions[scope] = row["rating_status"]
+    if quality and PANCREAS_SCOPE not in dispositions:
+        raise ValueError("Approved pancreas quality use is absent from the release inventory")
+    results["pinnedUsesNeedingTaskReview"] = [
+        [*scope, status] for scope, status in sorted(needs_review.items())
+    ]
+    return dispositions
+
+
+def csv_bytes(rows):
+    sink = StringIO(newline="")
+    writer = csv.DictWriter(sink, FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return sink.getvalue().encode()
+
+
+def preview_approvals(path):
+    data = read_json(path)
+    required = {
+        "version",
+        "previousLockSha256",
+        "previousRawInventorySha256",
+        "previousReleaseReceiptSha256",
+        "manifestSha256",
+        "slots",
+    }
+    if (
+        not isinstance(data, dict)
+        or not required <= data.keys() <= required | {"dependencies"}
+        or type(data["version"]) is not int
+        or data["version"] != 1
+        or not isinstance(data["slots"], list)
+    ):
+        raise ValueError("Invalid Wave 5A preview approvals")
+    for field in required - {"version", "slots"}:
+        if not isinstance(data[field], str) or not HEX64.fullmatch(data[field]):
+            raise ValueError(f"Invalid approved SHA-256: {field}")
+    slot_fields = {"unit", "part", "ref", "sha256"}
+    for row in data["slots"]:
+        if (
+            not isinstance(row, dict)
+            or not slot_fields <= row.keys() <= slot_fields | {"effectiveRating"}
+            or not all(isinstance(row[field], str) and row[field].strip() for field in slot_fields)
+            or not HEX64.fullmatch(row["sha256"])
+        ):
+            raise ValueError(f"Invalid preview slot approval: {row}")
+        if "effectiveRating" in row:
+            rating = row["effectiveRating"]
+            if (
+                not isinstance(rating, dict)
+                or rating.keys() != {"before", "after"}
+                or (rating["before"] is not None and not isinstance(rating["before"], str))
+                or not isinstance(rating["after"], str)
+                or rating["before"] == rating["after"]
+            ):
+                raise ValueError(f"Invalid effective rating approval: {row['unit']}/{row['part']}")
+    slots = index_rows(data["slots"], lambda row: (row["unit"], row["part"]), "approved slot")
+    return data, slots
+
+
+def apply_preview_dependencies(lock, approved, *, has_slots):
+    scalar_fields = {
+        "standaloneReleaseFilesSha256",
+        "discoveryReceiptSha256",
+        PANCREAS_QUALITY_LOCK,
+    }
+    mapping_fields = {"pinnedOwnerRecords", "protectedReviews"}
+    allowed = scalar_fields | mapping_fields if has_slots else {"standaloneReleaseFilesSha256"}
+    if not isinstance(approved, dict) or approved.keys() - allowed:
+        raise ValueError("Invalid dependency approvals for the preview scope")
+    for field, value in approved.items():
+        if field in scalar_fields:
+            if not isinstance(value, str) or not HEX64.fullmatch(value) or value == lock.get(field):
+                raise ValueError(f"Invalid or unchanged dependency approval: {field}")
+            lock[field] = value
+            continue
+        if not isinstance(value, dict) or not value:
+            raise ValueError(f"Invalid dependency approvals: {field}")
+        for name, digest in value.items():
+            source_path(name)
+            record = lock[field]
+            if digest is None and field == "pinnedOwnerRecords" and name in record:
+                del record[name]
+            elif (
+                not isinstance(digest, str)
+                or not HEX64.fullmatch(digest)
+                or record.get(name) == digest
+            ):
+                raise ValueError(f"Invalid or unchanged dependency approval: {field}/{name}")
+            else:
+                record[name] = digest
+
+
+def sweep_inventory_key(lock, scope):
+    unit, part = scope
+    sweep = lock["sweeps"].get(unit)
+    if sweep is None or part not in sweep["slots"]:
+        raise ValueError(f"Approved scope is not an existing standalone slot: {unit}/{part}")
+    return ("sweep", sweep["family"], unit, "", "primary-3d", part)
+
+
+def preview_row_changes(lock, baseline, previous, candidate, slots):
+    check_membership("Candidate inventory rows", previous, candidate)
+    if list(previous) != list(candidate):
+        raise ValueError("Candidate inventory row order differs from the previous inventory")
+    approved = {sweep_inventory_key(lock, scope): scope for scope in slots}
+    changes = index_rows(
+        lock["changedSweepRows"],
+        lambda row: (row["unit"], row["part"]),
+        "authorized standalone change",
+    )
+    matched = set()
+    for key, row in candidate.items():
+        if row == previous[key]:
+            continue
+        if key not in approved:
+            raise ValueError(f"Unapproved raw inventory row change: {key}")
+        unit, part = scope = approved[key]
+        matched.add(scope)
+        old = baseline[key]
+        fields = {field: value for field, value in row.items() if old[field] != value}
+        if fields:
+            changes[scope] = dict(unit=unit, part=part, fields=fields)
+        else:
+            changes.pop(scope, None)
+    return list(changes.values()), matched
+
+
+def previous_release_dispositions(receipt, previous, pinned, lock):
+    if (
+        not isinstance(receipt, dict)
+        or type(receipt.get("verifiedPortableFiles")) is not int
+        or receipt["verifiedPortableFiles"] <= 0
+        or receipt.get("verifiedInventoryRows") != len(previous)
+        or receipt.get("pinned") != len(pinned)
+    ):
+        raise ValueError("Previous receipt does not match the hydrated inventory and pins")
+    pending = receipt.get("pinnedUsesNeedingTaskReview")
+    if not isinstance(pending, list) or any(
+        not isinstance(row, list)
+        or len(row) != 3
+        or not all(isinstance(value, str) for value in row)
+        or tuple(row[:2]) not in pinned
+        or row[2] not in ("unrated", "recorded", "incomplete", "below-target")
+        for row in pending
+    ):
+        raise ValueError("Invalid pending task dispositions in the previous release receipt")
+    quality = approved_pancreas_quality_exception(lock)
+    if receipt.get("approvedQualityExceptions", []) != ([quality] if quality else []):
+        raise ValueError("Previous release receipt differs from its approved pancreas quality use")
+    rows = [row.copy() for row in previous.values()]
+    results = receipt.copy()
+    dispositions = apply_release_dispositions(rows, pinned, lock, results)
+    if pending != results["pinnedUsesNeedingTaskReview"]:
+        raise ValueError("Previous release receipt has inconsistent pending task dispositions")
+    verify_bytes(
+        csv_bytes(rows),
+        dict(
+            path="previous adjudicated inventory",
+            sha256=receipt["adjudicatedInventorySha256"],
+            bytes=receipt["adjudicatedInventoryBytes"],
+        ),
+    )
+    return dispositions
+
+
+def check_preview_dispositions(previous, candidate, slots, raw_changes):
+    effective_changes = {}
+    for scope in sorted(previous.keys() | candidate.keys()):
+        old, new = previous.get(scope), candidate.get(scope)
+        if old == new:
+            continue
+        if scope not in slots:
+            raise ValueError(
+                f"Unapproved effective task disposition change: {scope}: {old} -> {new}"
+            )
+        effective_changes[scope] = {"before": old, "after": new}
+    expected = {
+        scope: row["effectiveRating"] for scope, row in slots.items() if "effectiveRating" in row
+    }
+    for scope, rating in expected.items():
+        if effective_changes.get(scope) != rating:
+            raise ValueError(f"Effective task disposition differs from its approval: {scope}")
+    quality_changes = {
+        scope
+        for scope, change in effective_changes.items()
+        if PANCREAS_QUALITY_DISPOSITION in change.values()
+    }
+    if quality_changes - expected.keys():
+        raise ValueError("Pancreas quality disposition change requires exact approval")
+    missing = sorted(effective_changes.keys() - raw_changes - expected.keys())
+    if missing:
+        raise ValueError(
+            f"Effective-only task disposition changes require exact approval: {missing}"
+        )
+    check_membership(
+        "Approved inventory or disposition changes", slots, raw_changes | expected.keys()
+    )
+
+
+def preview_lock(lock, approvals, slots, baseline, previous, previous_receipt, player, manifest):
+    if type(lock["version"]) is not int or lock["version"] != 1:
+        raise ValueError("Unsupported previous Wave 5 metadata version")
+    check_membership("Previous inventory rows", baseline, previous)
+    previous_pins = {}
+    for unit, sweep in lock["sweeps"].items():
+        for part, ref in sweep["slots"].items():
+            if ref == "gap" or ref.startswith("exception:"):
+                continue
+            scope = unit, part
+            key = sweep_inventory_key(lock, scope)
+            relation = previous[key]["assetkit_relation"]
+            if relation not in {"canonical", "variant"}:
+                raise ValueError(f"Previous inventory lacks its protected pin: {key}")
+            previous_pins[scope] = ref, relation
+    check_membership(
+        "Previous protected export digests",
+        {ref for ref, _ in previous_pins.values()},
+        lock["protectedExportDigests"],
+    )
+    check_inventory_rows(baseline, previous, previous_pins, lock)
+    previous_dispositions = previous_release_dispositions(
+        previous_receipt, previous, previous_pins, lock
+    )
+
+    candidate = deepcopy(lock)
+    apply_preview_dependencies(candidate, approvals.get("dependencies", {}), has_slots=bool(slots))
+    digests = candidate["protectedExportDigests"]
+    for (unit, part), approval in slots.items():
+        sweep_inventory_key(lock, (unit, part))
+        ref, digest = approval["ref"], approval["sha256"]
+        if ref == "gap" or ref.startswith("exception:") or digests.get(ref, digest) != digest:
+            raise ValueError(f"Invalid or conflicting approved pin digest: {unit}/{part} -> {ref}")
+        candidate["sweeps"][unit]["slots"][part] = ref
+        digests[ref] = digest
+    used = {
+        ref
+        for sweep in candidate["sweeps"].values()
+        for ref in sweep["slots"].values()
+        if ref != "gap" and not ref.startswith("exception:")
+    }
+    candidate["protectedExportDigests"] = {ref: digests[ref] for ref in used}
+    load_budgets = SweepLoadBudgets.read(ROOT, required=True)
+    registry, worked, pinned, results = metadata_gate(
+        candidate, None, hydrated=True, load_budgets=load_budgets
+    )
+    check_release_files(
+        player,
+        manifest,
+        approvals["manifestSha256"],
+        worked,
+        candidate["standaloneReleaseFilesSha256"],
+        load_budgets=load_budgets,
+    )
+    rows, _ = inventory(player, registry=registry)
+    raw = read_inventory_rows(csv_bytes(rows), "candidate inventory")
+    changes, raw_changes = preview_row_changes(candidate, baseline, previous, raw, slots)
+    candidate["changedSweepRows"] = changes
+    check_inventory_rows(baseline, raw, pinned, candidate)
+    dispositions = apply_release_dispositions(rows, pinned, candidate, results)
+    check_preview_dispositions(previous_dispositions, dispositions, slots, raw_changes)
+    return candidate
+
+
+def preview_lock_cli(argv):
+    parser = argparse.ArgumentParser(
+        description="Print a prospective Wave 5A metadata lock after checking the hydrated candidate",
+        epilog=(
+            "Approvals JSON requires version (1), previousLockSha256, previousRawInventorySha256 "
+            "(from the prior release gate), previousReleaseReceiptSha256, manifestSha256, "
+            "and slots [{unit, part, ref, sha256}]. For effective-only rating changes, the slot "
+            "requires effectiveRating {before, after}. "
+            "Optional dependencies pin changed standaloneReleaseFilesSha256, discoveryReceiptSha256, "
+            "pinnedOwnerRecords (path to digest or null for removal), and protectedReviews "
+            "(package to digest). The exact pancreasQualityExceptionSha256 requires a matching "
+            "effectiveRating approval. Empty slots permit a standalone release fingerprint change."
+        ),
+    )
+    parser.add_argument(
+        "player", type=Path, help="Portable player or packed Gallery release directory"
+    )
+    parser.add_argument(
+        "--packed", action="store_true", help="Read the player directly from Gallery packs"
+    )
+    parser.add_argument("manifest", type=Path, help="Candidate Gallery release manifest")
+    parser.add_argument("--baseline", type=Path, required=True, help="Retained original survey CSV")
+    parser.add_argument(
+        "--previous-inventory", type=Path, required=True, help="Previous raw survey CSV"
+    )
+    parser.add_argument(
+        "--previous-release-receipt",
+        type=Path,
+        required=True,
+        help="Previous hydrated gate-release JSON",
+    )
+    parser.add_argument(
+        "--approvals", type=Path, required=True, help="Exact approved slots and input identities"
+    )
+    parser.add_argument(
+        "--previous-lock",
+        type=Path,
+        default=CAMPAIGN / "wave-5-metadata.json",
+        help="Previous metadata lock, defaulting to the campaign lock",
+    )
+    args = parser.parse_args(argv)
+    try:
+        approvals, slots = preview_approvals(args.approvals)
+        lock_raw = args.previous_lock.read_bytes()
+        if sha256(lock_raw).hexdigest() != approvals["previousLockSha256"]:
+            raise ValueError("Previous lock differs from the independently pinned SHA-256")
+        previous_raw = args.previous_inventory.read_bytes()
+        if sha256(previous_raw).hexdigest() != approvals["previousRawInventorySha256"]:
+            raise ValueError("Previous raw inventory differs from the independently pinned SHA-256")
+        receipt_raw = args.previous_release_receipt.read_bytes()
+        if sha256(receipt_raw).hexdigest() != approvals["previousReleaseReceiptSha256"]:
+            raise ValueError(
+                "Previous hydrated release receipt differs from the independently pinned SHA-256"
+            )
+        receipt = json.loads(receipt_raw, object_pairs_hook=unique_keys)
+        if (
+            not isinstance(receipt, dict)
+            or receipt.get("rawInventorySha256") != approvals["previousRawInventorySha256"]
+        ):
+            raise ValueError(
+                "Previous hydrated release receipt differs from the pinned raw inventory SHA-256"
+            )
+        player = args.player.resolve()
+        if args.packed:
+            player = PackedPlayer(player, args.manifest, approvals["manifestSha256"])
+        candidate = preview_lock(
+            json.loads(lock_raw, object_pairs_hook=unique_keys),
+            approvals,
+            slots,
+            retained_inventory(args.baseline),
+            read_inventory_rows(previous_raw, "previous inventory"),
+            receipt,
+            player,
+            args.manifest,
+        )
+        print(json.dumps(candidate, indent=2, sort_keys=True))
+    except (
+        ValueError,
+        OSError,
+        KeyError,
+        TypeError,
+        csv.Error,
+        subprocess.CalledProcessError,
+    ) as exc:
+        parser.exit(1, f"Wave 5A lock preview failed: {exc}\n")
+
+
+def gate_cli(mode):
+    parser = argparse.ArgumentParser(
+        description=f"Validate Wave 5A {mode.removeprefix('gate-')} inputs"
+    )
+    parser.add_argument("--exceptions", type=Path, help="Exact approved exception records")
+    parser.add_argument(
+        "--require-closed",
+        action="store_true",
+        help="Require all standalone slots to have a qualified pin or an approved exception",
+    )
+    hydrated = mode == "gate-release"
+    if hydrated:
+        parser.add_argument(
+            "player", type=Path, help="Verified portable ultrasound-player directory"
+        )
+        parser.add_argument(
+            "--packed", action="store_true", help="Use the packed Gallery release as player input"
+        )
+        parser.add_argument("manifest", type=Path, help="Gallery release manifest")
+        parser.add_argument(
+            "--manifest-sha256", required=True, help="Independently pinned release identity"
+        )
+        parser.add_argument(
+            "--inventory-csv", type=Path, help="Write the adjudicated inventory to a new file"
+        )
+        parser.add_argument("--baseline", type=Path, required=True, help="Retained survey CSV")
+    args = parser.parse_args(sys.argv[2:])
+    try:
+        lock = read_json(CAMPAIGN / "wave-5-metadata.json")
+        load_budgets = SweepLoadBudgets.read(ROOT, required=True) if hydrated else None
+        registry, worked, pinned, results = metadata_gate(
+            lock, args.exceptions, hydrated=hydrated, load_budgets=load_budgets
+        )
+        if hydrated:
+            player = args.player.resolve()
+            if args.packed:
+                player = PackedPlayer(player, args.manifest, args.manifest_sha256)
+            results["verifiedPortableFiles"] = check_release_files(
+                player,
+                args.manifest,
+                args.manifest_sha256,
+                worked,
+                lock["standaloneReleaseFilesSha256"],
+                load_budgets=load_budgets,
+            )
+            rows, _ = inventory(player, registry=registry)
+            check_release_rows(args.baseline, rows, pinned, lock)
+            results["rawInventorySha256"] = sha256(csv_bytes(rows)).hexdigest()
+            apply_release_dispositions(rows, pinned, lock, results)
+            current = csv_bytes(rows)
+            results["adjudicatedInventorySha256"] = sha256(current).hexdigest()
+            results["adjudicatedInventoryBytes"] = len(current)
+            results["verifiedInventoryRows"] = len(rows)
+            if args.inventory_csv:
+                with args.inventory_csv.open("xb") as output:
+                    output.write(current)
+            results["outsidePortableRelease"] = ["standalone cardiac", "carotid duplex"]
+        print(json.dumps(results, indent=2, sort_keys=True))
+        if args.require_closed and any(
+            results.get(field)
+            for field in ("structuralGaps", "pendingExceptions", "pinnedUsesNeedingTaskReview")
+        ):
+            parser.exit(
+                1, "Wave 5A remains open: unresolved structural slots, exceptions or task reviews\n"
+            )
+    except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        parser.exit(1, f"Wave 5A gate failed: {exc}\n")
+
+
 def main():
+    if sys.argv[1:2] == ["mesh-preflight"]:
+        from mesh_preflight import cli
+
+        cli(sys.argv[2:])
+        return
+    if sys.argv[1:2] == ["preview-lock"]:
+        preview_lock_cli(sys.argv[2:])
+        return
+    if sys.argv[1:2] in (["gate-metadata"], ["gate-release"]):
+        gate_cli(sys.argv[1])
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "player", type=Path, help="ultrasound-player directory from a verified Gallery export"
     )
     parser.add_argument("csv", type=Path, help="CSV to write or verify")
+    parser.add_argument(
+        "--manifest-sha256", help="Verify and read the packed Gallery release directly"
+    )
     parser.add_argument(
         "--summary", type=Path, help="Also write or verify the compact survey receipt"
     )
@@ -559,12 +1735,12 @@ def main():
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    rows, summary = inventory(args.player.resolve())
-    sink = StringIO(newline="")
-    writer = csv.DictWriter(sink, FIELDS, lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    payload = sink.getvalue().encode()
+    player = args.player.resolve()
+    if args.manifest_sha256:
+        player = PackedPlayer(player, player / "manifest.json", args.manifest_sha256)
+        player.verify()
+    rows, summary = inventory(player)
+    payload = csv_bytes(rows)
     summary["csv_sha256"], summary["csv_bytes"] = sha256(payload).hexdigest(), len(payload)
     outputs = [(args.csv, payload)]
     if args.summary:

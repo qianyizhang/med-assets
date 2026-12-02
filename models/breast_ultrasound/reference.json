@@ -52,7 +52,7 @@
     },
     {
       "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-      "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
     },
     {
       "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",

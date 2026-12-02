@@ -21,6 +21,16 @@
       "opacity": 0.83
     }
   },
+  "nativeVoxelGrid": {
+    "case": "s1127",
+    "shape": [275, 275, 409],
+    "rasMmFromVoxel": [
+      [1.5, 0.0, 0.0, -191.59765625],
+      [0.0, 1.5, 0.0, -35.09765625],
+      [0.0, 0.0, 1.5, -311.0],
+      [0.0, 0.0, 0.0, 1.0]
+    ]
+  },
   "common": {
     "organ": "thyroid_gland",
     "overlayParts": [
@@ -61,6 +71,12 @@
     ],
     "sourceNote": "The BodyParts3D head and shoulders are fitted at the s1127 CT probe contact, with clearance possible at the flat probe edges over curved skin. The CT supplies the thyroid, trachea and carotids and places the gland deeper than in the acquired comparisons.",
     "sceneAssets": {
+      "torso": {
+        "asset": "anatomy:bp3d:skin",
+        "revision": "s1127-thyroid-bilateral-fit-r01",
+        "export": "torso",
+        "registration": "native"
+      },
       "common_carotid_artery_left": {
         "asset": "anatomy:s1127:carotid-left",
         "revision": "r01",

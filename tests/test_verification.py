@@ -71,6 +71,8 @@ class VerificationTests(unittest.TestCase):
 
     def test_offline_suite_omission_fails_but_staged_retirement_passes(self):
         self.offline_checkout()
+        self.track('experiments/ultrasound-sweep/survey_chapter_assets.py',
+                   b"import sys\nassert sys.argv[1:] == ['gate-metadata']\n")
         with (patch.object(verify, 'check_teaching'), patch.object(verify, 'check_recipe_dependencies'),
               patch.object(verify, 'run_gallery_suites')):
             self.assert_retirement('tests/test_retired.py',

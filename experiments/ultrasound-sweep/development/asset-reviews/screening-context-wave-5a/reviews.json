@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "aortic-screening",
+      "part": "vertebrae",
+      "baseline": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+      "revision": "anatomy:s1233:screening-vertebrae@r01:vertebrae",
+      "meshSha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Find the thoracolumbar reference posterior to the aorta and cava at the three saved screening stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The six named same-case source masks reproduce the exact T12–L5 packed union in the native 1.5 mm frame. It stays posterior to the separately bound aorta and cava.",
+        "form": "The neutral anterior view shows the stacked outline and lateral processes. The posterior view distinguishes the ridge and intervening recesses at the teaching scale.",
+        "readability": "Oblique locates bone behind the colored vessels. The axial view separates the pale posterior bone from the red aorta and blue cava across the measured sweep.",
+        "economy": "The four-shell T12–L5 union uses 92,628 triangles and 1,666,616 bytes, above both soft recommendations and below both hard caps. At the frame-30 axial stop and on rotation, the stacked bodies, projecting posterior ridges and intervening recesses give the bone a recognizable direction behind the aorta and cava. The 46,334-triangle comparison exceeded the turning-outline limit. The 50,000-triangle comparison preserved the first opening but joined two distinct posterior cut contours at frame 12 minus 1.5 mm and introduced another projected void. Retaining the source geometry preserves those directional features at the reviewed scale."
+      },
+      "note": "Static posterior reference at frames 12, 30 and 48. The source union has no per-level labels. The comparisons establish limits of these two reductions; the minimum usable density remains undetermined. No individual-level identification, spinal measurement, spinal pathology or AP-caliper accuracy is assessed.",
+      "comparison": {
+        "label": "Saved screening view",
+        "candidate": "asset-reviews/screening-context-wave-5a/frame-12-oblique.webp",
+        "candidateLabel": "Matched frame and camera",
+        "views": [
+          {
+            "label": "30/axial",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-30-axial.webp",
+            "candidateLabel": "Exact retained and scoped geometry"
+          },
+          {
+            "label": "48/coronal",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-48-coronal.webp",
+            "candidateLabel": "Exact retained and scoped geometry"
+          },
+          {
+            "label": "Isolated export",
+            "candidate": "asset-reviews/screening-context-wave-5a/vertebrae-neutral.webp",
+            "candidateLabel": "Broad light and matched scale"
+          },
+          {
+            "label": "Frame 30 · side and posterior rotation",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-30-posterior-orbit.webp",
+            "candidateLabel": "Current retained mesh behind the exact screening vessels"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source and economy comparison",
+          "href": "asset-reviews/screening-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "aortic-screening",
+      "part": "iliac_artery_left",
+      "baseline": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+      "revision": "anatomy:s1233:iliac-arteries@r01:iliac-artery-left",
+      "meshSha256": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "At the above-bifurcation stop, locate the patient-left inferior display segment relative to the aortic trunk.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The left-specific source label reproduces the exact left segment. Its native RAS x maximum is lower than the right segment's minimum by 1.51 mm. The left mask ends on slice 145, below the aorta start on slice 147.",
+        "form": "The left upper leg bends into the flatter terminal branch. The bend and tapered terminus read under broad neutral light from anterior and posterior.",
+        "readability": "The frame 48 coronal view puts the left segment on the opposite side of the R marker, beneath the vertical aortic context. Oblique adds depth. The reference overlay contains zero left iliac pixels.",
+        "economy": "One selectable piece and one display material use 2,324 triangles and 41,864 bytes, the exact same footprint as the retained segment. Both neutral views show cut termini and the turning outline."
+      },
+      "note": "Static sided context below the saved plane. The superior source gap is visible in the display setup. No joined bifurcation, patency, iliac diameter or clinical measurement is assessed.",
+      "comparison": {
+        "label": "Saved screening view",
+        "candidate": "asset-reviews/screening-context-wave-5a/frame-48-coronal.webp",
+        "candidateLabel": "Matched frame and camera",
+        "views": [
+          {
+            "label": "48/oblique",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-48-oblique.webp",
+            "candidateLabel": "Exact retained and scoped geometry"
+          },
+          {
+            "label": "48/overlay",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-48-overlay.webp",
+            "candidateLabel": "Exact retained and scoped geometry"
+          },
+          {
+            "label": "Isolated export",
+            "candidate": "asset-reviews/screening-context-wave-5a/iliac-artery-left-neutral.webp",
+            "candidateLabel": "Broad light and matched scale"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source and economy comparison",
+          "href": "asset-reviews/screening-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "aortic-screening",
+      "part": "iliac_artery_right",
+      "baseline": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+      "revision": "anatomy:s1233:iliac-arteries@r01:iliac-artery-right",
+      "meshSha256": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "At the above-bifurcation stop, locate the patient-right inferior display segment relative to the aortic trunk.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The right-specific source label reproduces the exact right segment. Its RAS x minimum is 1.51 mm to the right of the left segment's maximum. The right mask ends on slice 144, below the aorta start on slice 147.",
+        "form": "Two neutral views show the longer shallow curve and its tapered inferior end. The right and left shapes remain independently readable.",
+        "readability": "The frame 48 coronal view puts the right segment on the R-marker side below the aortic trunk. Oblique separates the orientation cue from the probe plane. The reference overlay contains zero right iliac pixels.",
+        "economy": "One selectable piece and one display material use 2,452 triangles and 44,168 bytes, the exact same footprint as the retained segment. The curve and terminal ends are visible in both neutral views."
+      },
+      "note": "Static sided context below the saved plane. The superior source gap is visible in the display setup. No joined bifurcation, patency, iliac diameter or clinical measurement is assessed.",
+      "comparison": {
+        "label": "Saved screening view",
+        "candidate": "asset-reviews/screening-context-wave-5a/frame-48-coronal.webp",
+        "candidateLabel": "Matched frame and camera",
+        "views": [
+          {
+            "label": "48/oblique",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-48-oblique.webp",
+            "candidateLabel": "Exact retained and scoped geometry"
+          },
+          {
+            "label": "48/overlay",
+            "candidate": "asset-reviews/screening-context-wave-5a/frame-48-overlay.webp",
+            "candidateLabel": "Exact retained and scoped geometry"
+          },
+          {
+            "label": "Isolated export",
+            "candidate": "asset-reviews/screening-context-wave-5a/iliac-artery-right-neutral.webp",
+            "candidateLabel": "Broad light and matched scale"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Source and economy comparison",
+          "href": "asset-reviews/screening-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "frame-12-oblique.webp": "9019a8c9d1feab2615a336df398f8b039c52cfb1a3ff5e0edab069490ae0962a",
+    "frame-30-axial.webp": "11fb988456c1cd152352d50f4bab807b61c7d0fd29d6f90cf655f93929dd5309",
+    "frame-48-coronal.webp": "447382c1b9b4cb7f63875898791d60b166a7628c51ac587578a4002599e1a758",
+    "frame-48-oblique.webp": "a518c5095e4a0023e4c336d40e4b7f029a299b1a13d2bddc6fe59fd58b8014b8",
+    "frame-48-overlay.webp": "90d01d2d915e6aa8feaa6add3969178294027c45b2f92e91cde3acc23be4fcbc",
+    "vertebrae-neutral.webp": "b7024fa718b14fe5e70a0a042b49b81325f792078b1d298e0df880fb2e30557e",
+    "iliac-artery-left-neutral.webp": "c085a685a1794bb35ef60caebcc7a64ca60f2798da7c8decf490c1fcc8152a1c",
+    "iliac-artery-right-neutral.webp": "60982ce70afaf2fa36c38d84d6835f496399e112412568c932ac944d52cce3f2",
+    "frame-30-posterior-orbit.webp": "986c876df06004758ab373676709b47be45da7d38191e0f89bf2f8144de7ddc1"
+  },
+  "measurementsSha256": "4ab8e5ab40c5b9728cda3fd9d2c5753fa3fab660af1578927e7d17d3aa84eda8"
+}

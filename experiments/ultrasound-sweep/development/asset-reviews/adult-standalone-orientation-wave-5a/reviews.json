@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "liver",
+      "part": "liver",
+      "baseline": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "revision": "anatomy:s1233:liver-window@r02:liver",
+      "meshSha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Orient the oblique portal view in the broad liver exterior at frame 12 and relate the frame 48 liver section to the deeper IVC.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Frame 12 samples the hepatic label around separately sampled vascular context. Frame 48 places the liver adjacent to the deeper IVC. A local internal discrepancy of up to 8.45 mm limits tracing.",
+        "form": "The rounded dome and broad inferior contour remain readable at two angles. Neutral views resolve the inferior cleft, partly covered by vessels in the live oblique view.",
+        "readability": "Frame 12 torso-hidden oblique locates the field across the broad brown organ. Frame 48 shows the distinct blue IVC at the deeper margin.",
+        "economy": "One closed 12,000-triangle shell at 216,032 bytes. The exact r02 shape survived substantial reduction with 0.90 px worst silhouette difference over 24 views."
+      },
+      "note": "Covers exterior and field orientation. The task excludes precise section tracing, vessel junctions, patency and clinical measurements.",
+      "comparison": {
+        "label": "Saved planes through the broad liver",
+        "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/liver-view-1.webp",
+        "candidateLabel": "Matched saved views from the exact current Gallery player",
+        "views": [
+          {
+            "label": "Portal-view and deeper IVC context",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/liver-view-2.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope geometry, source field and witnesses",
+          "href": "asset-reviews/adult-standalone-orientation-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral shape comparison",
+          "href": "asset-reviews/liver-wave-2a/matched-surfaces.webp"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "aorta",
+      "part": "inferior_vena_cava",
+      "baseline": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "revision": "anatomy:s1233:ivc@r01:abdominal",
+      "meshSha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the abdominal IVC as the long neighbor beside the aorta in 3D at frame 12, then distinguish the two regions on the transverse frame 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact s1233 IVC lies to patient-right of the aorta in the sampled transverse plane. Only 214 source label samples enter the longitudinal frame 12 sector.",
+        "form": "The blue exterior keeps its bend and broader shoulder in the matched oblique and axial views. The planar upper boundary is the display crop.",
+        "readability": "Trace the long neighbor in 3D at frame 12 and distinguish the separate blue and red regions in the frame 48 overlay. The small frame 12 fragment cannot teach a continuous IVC trace.",
+        "economy": "One closed selectable shell at 6,000 triangles and 108,032 bytes. The exact abdominal export's prior 24-view geometry comparison measured 0.90 px maximum at 3 px/mm."
+      },
+      "note": "The upper cap is a display boundary. The task excludes clinical calipers, wall, lumen, flow, and hepatic tributary junctions.",
+      "comparison": {
+        "label": "Saved 3D neighbor and transverse plane",
+        "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/aorta-view-1.webp",
+        "candidateLabel": "Matched saved views from the exact current Gallery player",
+        "views": [
+          {
+            "label": "Source overlays at the two stops",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/aorta-view-2.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope geometry, source field and witnesses",
+          "href": "asset-reviews/adult-standalone-orientation-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral shape comparison",
+          "href": "asset-reviews/ivc-wave-2b/matched-surfaces.webp"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "ivc",
+      "part": "aorta",
+      "baseline": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+      "revision": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
+      "meshSha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the aortic trunk beside the IVC in 3D at frame 12, then distinguish the two source regions in transverse frame 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "No aortic label occurs in the IVC-centered frame 12 section. Frame 48 includes 1,301 IVC and 1,411 aortic points sampled in the native plane.",
+        "form": "The red trunk remains distinguishable from the wider blue neighbor in oblique 3D. The neutral posterior view shows its lower bend and cropped end.",
+        "readability": "At frame 12 the aorta is a 3D neighbor. At frame 48 both vessels appear separately in the actual color overlay.",
+        "economy": "One closed abdominal crop at 5,790 triangles and 104,252 bytes. The exact retained density comparison shows a 0.50 px turning-outline difference."
+      },
+      "note": "Covers the abdominal aortic crop. The task excludes wall, lumen, branching, flow and vascular calipers.",
+      "comparison": {
+        "label": "Saved 3D aortic context and transverse plane",
+        "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/ivc-view-1.webp",
+        "candidateLabel": "Matched saved views from the exact current Gallery player",
+        "views": [
+          {
+            "label": "Aortic label absent at 12 and present at 48",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/ivc-view-2.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope geometry, source field and witnesses",
+          "href": "asset-reviews/adult-standalone-orientation-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral shape comparison",
+          "href": "asset-reviews/aorta-wave-2b/matched-surfaces.webp"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "thyroid-left",
+      "part": "trachea",
+      "baseline": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+      "revision": "anatomy:s1127:trachea@r01:thyroid",
+      "meshSha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the tracheal air-column exterior deep to the isthmus at frame 0, then relate it to the left-side thyroid sections at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Same-case frame 0 places the central thyroid bridge anterior to the tracheal label. The relative depth remains at the two left-lobe stops.",
+        "form": "Axial and oblique differentiate the smooth local air column below the bridge. Its inferior cut and exact neutral outline identify the display crop.",
+        "readability": "Frame 0 overlay shows the cyan column deep to the amber isthmus. The column remains identifiable as the thyroid section shifts laterally at frames 12 and 48.",
+        "economy": "One closed local crop at 2,900 triangles and 52,232 bytes. The exact thyroid-crop comparison shows 0.50 px turning-silhouette difference."
+      },
+      "note": "Covers the local labeled air column. The task excludes airway diameter, obstruction, wall, and distal branching.",
+      "comparison": {
+        "label": "Air column at the isthmus and transverse stops",
+        "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/thyroid-left-view-1.webp",
+        "candidateLabel": "Matched saved views from the exact current Gallery player",
+        "views": [
+          {
+            "label": "Midline isthmus and left longitudinal overlays",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/thyroid-left-view-2.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope geometry, source field and witnesses",
+          "href": "asset-reviews/adult-standalone-orientation-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral shape comparison",
+          "href": "asset-reviews/trachea-wave-2b/matched-surfaces.webp"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "carotid-right",
+      "part": "thyroid_gland",
+      "baseline": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "revision": "anatomy:s1127:thyroid@r04:thyroid",
+      "meshSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the right thyroid beside the common carotid in full and magnified transverse frame 12, then locate the lobe beside the artery-centered longitudinal frame 48 field in 3D.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Full and magnified right transverse frame 12 both sample the thyroid, distinct from the right artery label. Both raster fields at 48 miss the thyroid.",
+        "form": "The near amber lobe is distinct from the red artery and blue venous part in two views. The exact reverse neutral comparison confirms the rounded shoulders and bridge.",
+        "readability": "Identify the amber region beside the red artery in both transverse field sizes. Use 3D to locate the adjacent lobe at 48 while the artery remains centered in the section.",
+        "economy": "The same single closed 5,900-triangle and 106,232-byte port serves this second route. The magnified transverse comparison uses that exact geometry."
+      },
+      "note": "The right longitudinal raster does not show the thyroid. The task excludes thyroid contour measurement, diagnosis, venous function, and flow.",
+      "comparison": {
+        "label": "Transverse lobe and longitudinal 3D neighbor",
+        "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/carotid-right-view-1.webp",
+        "candidateLabel": "Matched saved views from the exact current Gallery player",
+        "views": [
+          {
+            "label": "Full and magnified transverse field",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/carotid-right-view-2.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          },
+          {
+            "label": "The longitudinal raster and its adjacent lobe",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/carotid-right-view-3.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope geometry, source field and witnesses",
+          "href": "asset-reviews/adult-standalone-orientation-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral shape comparison",
+          "href": "asset-reviews/thyroid-r04/matched-surfaces.webp"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "carotid-left",
+      "part": "thyroid_gland",
+      "baseline": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "revision": "anatomy:s1127:thyroid@r04:thyroid",
+      "meshSha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the anterior thyroid neighbor in the full left transverse frame 12, then locate the lobe beside the artery-centered longitudinal frame 48 field in 3D.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Full transverse frame 12 samples 932 thyroid points anterior to the left common carotid artery. The magnified crop at 12 and both raster views at 48 sample no thyroid.",
+        "form": "The exact r04 exterior keeps the two shoulders and bridge in neutral front and reverse. Axial 3D separates the near lobe from the purple artery and cyan airway.",
+        "readability": "Use the full transverse overlay to locate the amber lobe at 12. Magnification excludes it. At 48 the coronal or axial 3D view supplies the lobe alongside the longitudinal field.",
+        "economy": "One closed shell at 5,900 triangles and 106,232 bytes. The exact r04 neutral comparison shows a 0.50 px silhouette difference at 3 px/mm."
+      },
+      "note": "The left longitudinal raster does not show the thyroid. The task excludes thyroid contour measurement, diagnosis, venous function, and flow.",
+      "comparison": {
+        "label": "Transverse lobe and longitudinal 3D neighbor",
+        "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/carotid-left-view-1.webp",
+        "candidateLabel": "Matched saved views from the exact current Gallery player",
+        "views": [
+          {
+            "label": "Full and magnified transverse field",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/carotid-left-view-2.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          },
+          {
+            "label": "The longitudinal raster and its adjacent lobe",
+            "candidate": "asset-reviews/adult-standalone-orientation-wave-5a/carotid-left-view-3.webp",
+            "candidateLabel": "Matched saved views from the exact current Gallery player"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact-scope geometry, source field and witnesses",
+          "href": "asset-reviews/adult-standalone-orientation-wave-5a/measurements.json"
+        },
+        {
+          "label": "Retained neutral shape comparison",
+          "href": "asset-reviews/thyroid-r04/matched-surfaces.webp"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "liver-view-1.webp": "c98b8e6f94c27bac561448c09a8246367e6e772e70cc53b0234491790de34d0c",
+    "liver-view-2.webp": "3ae790d3d27c55c472d830fc9c7915bbf05d8a07ed44bd3f5704735bb25eccf2",
+    "aorta-view-1.webp": "7c81ead3675f5a95b2548042c963fe58f5afd2884176be2ce0279ce59f32ab1c",
+    "aorta-view-2.webp": "764bc05d010e473f05903f575198f0514c3e8c9a5ab53d4cbd3933a8fa93096d",
+    "ivc-view-1.webp": "6de0683c3849e54df8790e3a58bab7ec517d5cacc0a4f816b659a97ddc984b4e",
+    "ivc-view-2.webp": "cda7867191cbab5a4b82d7855e2b9888355439aa9b1f7acd4ea220e95be6053a",
+    "thyroid-left-view-1.webp": "7c4543015ff50e2c41ca8efc741128da156431069d78cc500181ecb6687719de",
+    "thyroid-left-view-2.webp": "33f3bcf7dabd8e6b33a38abda6293e1193fa89aff82286a9f1f70a982c0e1052",
+    "carotid-right-view-1.webp": "c2eabf60300c98063fa369ef886bf8d8225938d2b2534a3a03d182104b729643",
+    "carotid-right-view-2.webp": "0e157ae6331467d2f70edbc69057ed7179e529e04d7a6ab0d30489521626173b",
+    "carotid-right-view-3.webp": "a7a7c2c626cdf10e16584d02b214fb12cf6efef46a49a73cc290ecbbe8f4eae5",
+    "carotid-left-view-1.webp": "a576a883ff82cbab24473a4eeedbcf8a85534c6e57d1c34c20c8da17ea164e5b",
+    "carotid-left-view-2.webp": "1c3542ba02397a02d9912c58cd858265e5af9dd995eb955144732f0459adc337",
+    "carotid-left-view-3.webp": "c65e6d92b8461446c666fc114295e68929316196609228958f4456d65bc79832"
+  },
+  "measurementsSha256": "06aac97d542f97d8e016f6bf7d8a23ee749621f5e29c8138a7edb870a9a46ca6"
+}

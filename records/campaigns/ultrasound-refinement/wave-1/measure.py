@@ -10,9 +10,9 @@ import numpy as np
 from build_study import AFFINE, CT_SHA, volume
 from delivery import read_poses, validate_mesh
 from geometry import LENS_RADIUS_MM
+from med_assets.mesh_topology import connectivity, topology
+from med_assets.mesh_topology import self_intersections as self_intersections
 from scipy import ndimage
-from scipy.sparse import coo_array
-from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
@@ -48,16 +48,6 @@ def cut(triangles, origin, normal):
     a, b = triangles[row, edge], triangles[row, other]
     fraction = signed[row, edge] / (signed[row, edge] - signed[row, other])
     return (a + (b - a) * fraction[:, None]).reshape(-1, 2, 3)
-
-
-def connectivity(edges):
-    return connected_components(
-        coo_array(
-            (np.ones(len(edges)), (edges[:, 0], edges[:, 1])),
-            shape=(int(edges.max()) + 1,) * 2,
-        ).tocsr(),
-        directed=False,
-    )
 
 
 def outer_outline(segments):
@@ -278,61 +268,6 @@ def compare(source, target):
         maxMm=float(distances[worst]),
         maxLocationRasMm=points[worst].tolist(),
         samples=len(points),
-    )
-
-
-def self_intersections(vertices, faces):
-    """Test nonincident pairs using triangle separating axes after sphere and AABB culling."""
-    triangles = vertices[faces]
-    centers = triangles.mean(axis=1)
-    radii = np.linalg.norm(triangles - centers[:, None, :], axis=2).max(axis=1)
-    pairs = cKDTree(centers).query_pairs(2 * radii.max() + 1e-8, output_type="ndarray")
-    low, high = triangles.min(axis=1), triangles.max(axis=1)
-    left, right = pairs.T
-    overlaps = (
-        np.maximum(low[left], low[right]) <= np.minimum(high[left], high[right]) + 1e-8
-    ).all(axis=1)
-    left, right = pairs[overlaps].T
-    incident = (faces[left, :, None] == faces[right, None, :]).any(axis=(1, 2))
-    a, b = triangles[left[~incident]], triangles[right[~incident]]
-    edge_a, edge_b = np.roll(a, -1, axis=1) - a, np.roll(b, -1, axis=1) - b
-    normal_a = np.cross(edge_a[:, 0], edge_a[:, 1])
-    normal_b = np.cross(edge_b[:, 0], edge_b[:, 1])
-    axes = np.concatenate(
-        (
-            normal_a[:, None, :],
-            normal_b[:, None, :],
-            np.cross(edge_a[:, :, None], edge_b[:, None, :]).reshape(-1, 9, 3),
-            np.cross(normal_a[:, None, :], edge_a),
-            np.cross(normal_b[:, None, :], edge_b),
-        ),
-        axis=1,
-    )
-    tolerance = 1e-8 * np.linalg.norm(axes, axis=2)
-    proj_a = np.einsum("pvc,pac->pav", a - a[:, :1], axes)
-    proj_b = np.einsum("pvc,pac->pav", b - a[:, :1], axes)
-    separated = (proj_a.max(axis=2) < proj_b.min(axis=2) - tolerance) | (
-        proj_b.max(axis=2) < proj_a.min(axis=2) - tolerance
-    )
-    return int((~separated.any(axis=1)).sum())
-
-
-def topology(vertices, faces):
-    directed = faces[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2)
-    edges, ix, counts = np.unique(
-        np.sort(directed, axis=1), axis=0, return_inverse=True, return_counts=True
-    )
-    direction = np.bincount(ix, weights=np.where(directed[:, 0] < directed[:, 1], 1, -1))
-    a, b, c = vertices[faces].transpose(1, 0, 2)
-    return dict(
-        components=connectivity(edges)[0],
-        euler=len(vertices) - len(edges) + len(faces),
-        openEdges=int(np.sum(counts == 1)),
-        nonmanifoldEdges=int(np.sum(counts > 2)),
-        misorientedSharedEdges=int(np.sum((counts == 2) & (direction != 0))),
-        degenerateTriangles=int(np.sum(np.linalg.norm(np.cross(b - a, c - a), axis=1) < 1e-12)),
-        signedVolumeMm3=float(dot(a, np.cross(b, c)).sum() / 6),
-        intersectingNonincidentPairs=self_intersections(vertices, faces),
     )
 
 

@@ -16,7 +16,8 @@ MASK_SHA = "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0"
 SOURCE_MM = 1.5
 STEP_MM = 0.5
 ABDOMINAL_SUPERIOR_Z = 270.5
-TARGETS = {"ivc": 5800, "abdominal": 6000}
+SCREENING_SUPERIOR_Z = 236.5
+TARGETS = {"ivc": 5800, "abdominal": 6000, "screening": 6000}
 
 
 def transition(value, center, feather):
@@ -24,7 +25,7 @@ def transition(value, center, feather):
     return fraction**2 * (3 - 2 * fraction)
 
 
-def reconstruct(mask):
+def reconstruct(mask, *, include_screening=False):
     occupied = np.argwhere(mask)
     lower, upper = occupied.min(axis=0) - 6, occupied.max(axis=0) + 7
     cropped = mask[tuple(slice(low, high) for low, high in zip(lower, upper, strict=True))]
@@ -65,7 +66,12 @@ def reconstruct(mask):
     # Keep the analytical truncation planar at the half-label boundary.
     cropped_field = np.minimum(full, (ABDOMINAL_SUPERIOR_Z - z_voxel) * SOURCE_MM)
     shift = lower * SOURCE_MM + AFFINE[:3, 3]
-    return {"ivc": extract(full, shift), "abdominal": extract(cropped_field, shift)}
+    surfaces = {"ivc": extract(full, shift), "abdominal": extract(cropped_field, shift)}
+    if include_screening:
+        # Preserve the screening sweep boundary between source slices 236 and 237.
+        screening_field = np.minimum(full, (SCREENING_SUPERIOR_Z - z_voxel) * SOURCE_MM)
+        surfaces["screening"] = extract(screening_field, shift)
+    return surfaces
 
 
 def protect_shallow_rim(points):
@@ -100,9 +106,13 @@ def main():
     parser.add_argument("--case", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path, help="Fresh replay directory")
     parser.add_argument("--blender", required=True, type=Path)
+    parser.add_argument("--revision", choices=("r01", "screening-r01"), default="r01")
     args = parser.parse_args()
     mask = volume(args.case / "segmentations/inferior_vena_cava.nii.gz", MASK_SHA, "u1")
-    surfaces = reconstruct(mask)
+    screening = args.revision == "screening-r01"
+    surfaces = reconstruct(mask, include_screening=screening)
+    if screening:
+        surfaces = {"screening": surfaces["screening"]}
     args.work.mkdir(parents=True)
     outputs = []
     for scope, (vertices, faces) in surfaces.items():
@@ -125,12 +135,13 @@ def main():
         ],
         check=True,
     )
-    pins = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
+    revisions = json.loads((HERE / "asset.record.json").read_text())["revisions"]
+    pins = next(row["exports"] for row in revisions if row["revisionId"] == args.revision)
     for pin in pins:
         output = args.work / f"{pin['id']}.mesh"
         actual = digest(output)
         if actual != (pin["sha256"], pin["bytes"]):
-            raise ValueError(f"Replayed {output.name} differs from its r01 identity")
+            raise ValueError(f"Replayed {output.name} differs from its {args.revision} identity")
         print(f"{actual[0]}  {actual[1]} bytes  {output}")
 
 

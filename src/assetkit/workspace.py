@@ -28,6 +28,7 @@ from .delivery import (
 from .errors import AssetKitError
 from .models import AssetModel
 from .registry import AssetRegistry, CoordinateFrame, Part, Provenance, VoxelGrid
+from .sweep_loads import SweepLoadBudgets
 from .ultrasound_reviews import (
     ECHO_REVIEW_ID,
     LIVER_REVIEW_ID,
@@ -237,7 +238,8 @@ class Workspace:
         return self.delivery.bundle_for(consumer_id, self.registry)
 
     def economy(self, policy: BudgetPolicy | None = None) -> EconomyReport:
-        return self.delivery.economy(self.registry, policy)
+        budgets = SweepLoadBudgets.read(self.repository) if policy is None else None
+        return self.delivery.economy(self.registry, policy, sweep_load_budgets=budgets)
 
     def compile_gallery(self) -> GalleryProjection:
         return self.curation.compile_gallery(self.registry, self.delivery)

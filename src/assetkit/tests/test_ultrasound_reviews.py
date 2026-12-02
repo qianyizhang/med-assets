@@ -156,10 +156,44 @@ def test_discovers_native_mesh_reviews_in_multiple_packages() -> None:
     registry = AssetRegistry.load_records(REPO, (LIVER_RECORD, KIDNEY_RECORD))
     reviews = {review.id: review for review in load_ultrasound_reviews(REPO, registry)}
     chapter_id = "ultrasound:case:abdomen-survey:abd-liver:liver"
-    assert set(reviews) == {KIDNEY_REVIEW_ID, LIVER_REVIEW_ID, ECHO_REVIEW_ID, chapter_id}
+    context_id = "ultrasound:sweep:gallbladder:liver"
+    context_uses = {f"ultrasound:sweep:{sweep}:liver": sweep for sweep in ("ivc", "portal-vein")}
+    renal_uses = {
+        "ultrasound:sweep:kidney-right:liver": LIVER_RECORD,
+        "ultrasound:sweep:kidney-right:kidney_right": KIDNEY_RECORD,
+    }
+    assert set(reviews) == {
+        KIDNEY_REVIEW_ID,
+        LIVER_REVIEW_ID,
+        ECHO_REVIEW_ID,
+        chapter_id,
+        context_id,
+        *context_uses,
+        *renal_uses,
+    }
     ref = reviews[chapter_id].export_ref
     assert ref is not None and ref.revision == "r02"
     assert reviews[chapter_id].chapter_sha256
+    context = reviews[context_id]
+    assert (context.case, context.chapter, context.part) == ("gallbladder", None, "liver")
+    ref = context.export_ref
+    assert ref is not None and (ref.record, ref.revision, ref.export) == (
+        LIVER_RECORD,
+        "r02",
+        "liver",
+    )
+    assert context.owner_path == f"{REVIEW_ROOT}/hepatobiliary-context-wave-5a/reviews.json"
+    for review_id, sweep in context_uses.items():
+        review = reviews[review_id]
+        assert (review.case, review.chapter, review.part) == (sweep, None, "liver")
+        assert review.export_ref == ref and review.mesh_sha256 == context.mesh_sha256
+        assert review.binding_status == context.binding_status
+        assert review.owner_path == f"{REVIEW_ROOT}/liver-context-wave-5a/reviews.json"
+        assert review.scores == {"fidelity": 3, "form": 3, "readability": 3, "economy": 4}
+    for review_id, record_path in renal_uses.items():
+        review = reviews[review_id]
+        assert review.owner_path == f"{REVIEW_ROOT}/adult-standalone-final-wave-5a/reviews.json"
+        assert review.export_ref is not None and review.export_ref.record == record_path
     kidney = reviews[KIDNEY_REVIEW_ID]
     package = json.loads((REPO / KIDNEY_FOLDER / "reviews.json").read_text())
     (record,) = package["records"]

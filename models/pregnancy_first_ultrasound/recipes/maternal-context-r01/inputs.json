@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "base": "651edeec",
+  "stockSeal": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a",
+  "case": "authored-pregnancy-12-weeks",
+  "millimetresPerSceneUnit": 1.5,
+  "role": "maternal_bladder",
+  "sources": {
+    "experiments/ultrasound-sweep/delivery.py": {
+      "bytes": 3982,
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "bytes": 1475,
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    }
+  },
+  "environment": {
+    "Python": "3.12",
+    "NumPy": "2.2.6",
+    "SciPy": "1.16.1",
+    "scikit-image": "0.25.2",
+    "Pillow": "11.3.0",
+    "PyMeshLab": "2025.7.post1"
+  },
+  "reduction": {
+    "targetTriangles": 9950,
+    "qualityThreshold": 0.3,
+    "method": "Quadric edge collapse with topology and normal preservation and no smoothing or refit."
+  },
+  "stock": {
+    "boundsRasMm": [
+      [
+        -39,
+        20,
+        -56
+      ],
+      [
+        39,
+        62,
+        -5
+      ]
+    ],
+    "pitchMm": 0.9,
+    "identity": {
+      "bytes": 513320,
+      "sha256": "7f6bcb1d497b02f9492ae52c530b99b007d6c5b25584c97b9e5d8981cfb7a762",
+      "triangles": 28516
+    },
+    "recoveryArchives": [
+      {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip",
+        "identity": {
+          "bytes": 2965896,
+          "sha256": "6a4c5887df1e160b48715ad05abbcb94da7f7eb92be87361913b30a63a12e701"
+        },
+        "member": "geometry/7f6bcb1d497b02f9492ae52c530b99b007d6c5b25584c97b9e5d8981cfb7a762.mesh"
+      }
+    ],
+    "workedAliases": [
+      "sweeps/pregnancy-placenta/scenes/maternal_bladder.mesh"
+    ]
+  },
+  "display": {
+    "identity": {
+      "bytes": 179132,
+      "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+      "triangles": 9950
+    },
+    "path": "models/pregnancy_first_ultrasound/exports/maternal-context-r01/maternal-bladder.mesh"
+  },
+  "standaloneUses": [
+    {
+      "sweep": "pregnancy-fetus",
+      "frame": 12
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "frame": 12
+    }
+  ]
+}

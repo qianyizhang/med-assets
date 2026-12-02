@@ -1,0 +1,255 @@
+{
+  "sourceManifestSha256": "cb4ca6cd15938d27220251f2072b17b561e9b2fd933abd5798a26e6f6d421ace",
+  "independentAssessmentSha256": "f319d8c5186371088f43876987aff6fa643ce6e4597f5239b6acb685768a3c51",
+  "independentReviewSha256": "f88f5887df0b5333564f4bd17062535bea09030615972b3d215c751bb2f38984",
+  "scope": "Static exterior probe seating and saved field orientation",
+  "viewport": [
+    1280,
+    1050
+  ],
+  "tasks": {
+    "ivc": {
+      "candidate": {
+        "sha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+        "bytes": 2624720,
+        "triangles": 145300
+      },
+      "protectedContact": {
+        "firstHit": {
+          "rays": 343,
+          "maxCenterMm": 0.02016769907268367,
+          "maxChangeMm": 8.881784197001252e-16
+        },
+        "anteriorPosterior": {
+          "rays": 343,
+          "maxCenterMm": 0.01973896932447367,
+          "maxChangeMm": 4.440892098500626e-16
+        }
+      },
+      "task": "External probe seating and saved field orientation on this standalone route only.",
+      "poseAndRasterCount": 99,
+      "matchedFrames": [
+        12,
+        48
+      ],
+      "workedAlias": "worked/sweeps/ivc/scenes/torso.mesh",
+      "apSpansSha256": null,
+      "matchedBrowser": {
+        "baseline": {
+          "sha256": "2a67fc803f740fc91dce1133446352db2a557d225b8af046bd288c369846abc9",
+          "bytes": 3670196,
+          "neighboringGeometry": {
+            "inferior_vena_cava": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+            "aorta": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+            "liver": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1"
+          },
+          "frames": {
+            "12": {
+              "scan": "aa7ff265e0fc27f326e98923ec1701ca9dda5dac886dffd2e894da62b5d71550",
+              "section": "53e827c1c68796bf103e9b09433f73b7be3d2f965368ff50235a43c093c2a988"
+            },
+            "48": {
+              "scan": "c0ea9b9a939bb1962d5558dbe10cce5c733760d34556293fad4417dde4f76231",
+              "section": "2a3ecb5d8ac851cbb895b32ec4fe9e7101ca955a5c08fc978d9ae3710c10ec3f"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+          "bytes": 2624720,
+          "neighboringGeometry": {
+            "inferior_vena_cava": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+            "aorta": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
+            "liver": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1"
+          },
+          "frames": {
+            "12": {
+              "scan": "aa7ff265e0fc27f326e98923ec1701ca9dda5dac886dffd2e894da62b5d71550",
+              "section": "53e827c1c68796bf103e9b09433f73b7be3d2f965368ff50235a43c093c2a988"
+            },
+            "48": {
+              "scan": "c0ea9b9a939bb1962d5558dbe10cce5c733760d34556293fad4417dde4f76231",
+              "section": "2a3ecb5d8ac851cbb895b32ec4fe9e7101ca955a5c08fc978d9ae3710c10ec3f"
+            }
+          }
+        }
+      },
+      "witnesses": [
+        {
+          "route": "ivc",
+          "frame": 12,
+          "size": [
+            1958,
+            968
+          ],
+          "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-screening-torso-wave-5a/ivc-frame-12.webp",
+          "sha256": "51e32bb4f0f6f861f2920dc1d9c6e9e9662e00078946a987802e20d1cd766c86",
+          "components": {
+            "ivc-baseline-12-oblique-100.png": "7d47b37e4fe4657fa4c1bfe372f2b06925f375ae4f59c565237318aada6feae8",
+            "ivc-candidate-12-oblique-100.png": "f879fe660d38ee51d7596bd01421650e651fdb0fbd8a41b410468f955e5a953f",
+            "ivc-baseline-12-sagittal-35.png": "7958c52e55452fa25de0e465f4b4bf1e42f3fe421be3c45d5a5688422711f207",
+            "ivc-candidate-12-sagittal-35.png": "980dba7740f1a60417aa6f0ee4ffc5348d8e56aa6bb020dd6a31f22854680570"
+          }
+        },
+        {
+          "route": "ivc",
+          "frame": 48,
+          "size": [
+            1958,
+            968
+          ],
+          "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-screening-torso-wave-5a/ivc-frame-48.webp",
+          "sha256": "06f589018962b53181bec2f64fb003f4388e75439fd86a4b7fc3887a26687200",
+          "components": {
+            "ivc-baseline-48-oblique-100.png": "227f80d6a7e7458f117a0efcbcd79fbacf76f63748186476982f9ad5e07218f6",
+            "ivc-candidate-48-oblique-100.png": "eac2e35e499b9338740816fd49c21fdf3a424b0e3c7bf20fd7804545a04dfe64",
+            "ivc-baseline-48-sagittal-35.png": "0605d01c1c3af6262faabb6cba01841d1fc7e283328b5cdbd7ba5a95c52c20f1",
+            "ivc-candidate-48-sagittal-35.png": "4eb7617a6ca2435295a7881f03beae928aa1096ed86df9a1bdfe0a612680f3a7"
+          }
+        }
+      ]
+    },
+    "aortic-screening": {
+      "candidate": {
+        "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+        "bytes": 2636024,
+        "triangles": 145928
+      },
+      "protectedContact": {
+        "firstHit": {
+          "rays": 343,
+          "maxCenterMm": 0.5036827133854443,
+          "maxChangeMm": 1.7763568394002505e-15
+        },
+        "anteriorPosterior": {
+          "rays": 343,
+          "maxCenterMm": 0.50487915784068,
+          "maxChangeMm": 1.3322676295501878e-15
+        }
+      },
+      "task": "External probe seating and saved field orientation on this standalone route only.",
+      "poseAndRasterCount": 99,
+      "matchedFrames": [
+        12,
+        30,
+        48
+      ],
+      "workedAlias": "worked/sweeps/aortic-screening/scenes/torso.mesh",
+      "apSpansSha256": "b2ee1a02600b8dff018635596ca6cd9cc37aca58560be1815553f4ce315ff542",
+      "matchedBrowser": {
+        "baseline": {
+          "sha256": "efdaa06c68113f6113f83777d6f64ed53a546b4ccf558fa3593033052ab2c03d",
+          "bytes": 3670196,
+          "neighboringGeometry": {
+            "aorta": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+            "inferior_vena_cava": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+            "iliac_artery_left": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+            "iliac_artery_right": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+            "vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53"
+          },
+          "frames": {
+            "12": {
+              "scan": "9bf67c7a1284ad76e2dde7a5845990918d998672a6abf49d38b2eb60bb274a63",
+              "section": "6371f1eb6543ff08db55355391535a5616076e9a59311b05f09b18800048571f",
+              "apReadout": "Modeled AP span \u00b7 23.9 mm",
+              "apChord": "M 252.815 278.122 L 245.732 242.708"
+            },
+            "30": {
+              "scan": "191d1d752916a05c5ab8646dcd6e34f0dccfcf3abb6e44d0c402633971cbf8ce",
+              "section": "6b2b4513b478e9126f9118c646b45cafc47031b6fdadc8b6496c6c0dde218b3f",
+              "apReadout": "Modeled AP span \u00b7 19.1 mm",
+              "apChord": "M 252.701 239.977 L 246.232 211.851"
+            },
+            "48": {
+              "scan": "3a37a0cd85a75b4bec9d991fba3d197b2e5fea8d374aef1b4e645a2caf4d7222",
+              "section": "617a360e89e4107c4f7e3b44e7927f014e3b93e517d6fc8f79b56f441bf4103f",
+              "apReadout": "Modeled AP span \u00b7 16.8 mm",
+              "apChord": "M 254.476 216.219 L 252.455 190.955"
+            }
+          }
+        },
+        "candidate": {
+          "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+          "bytes": 2636024,
+          "neighboringGeometry": {
+            "aorta": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+            "inferior_vena_cava": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+            "iliac_artery_left": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+            "iliac_artery_right": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+            "vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53"
+          },
+          "frames": {
+            "12": {
+              "scan": "9bf67c7a1284ad76e2dde7a5845990918d998672a6abf49d38b2eb60bb274a63",
+              "section": "6371f1eb6543ff08db55355391535a5616076e9a59311b05f09b18800048571f",
+              "apReadout": "Modeled AP span \u00b7 23.9 mm",
+              "apChord": "M 252.815 278.122 L 245.732 242.708"
+            },
+            "30": {
+              "scan": "191d1d752916a05c5ab8646dcd6e34f0dccfcf3abb6e44d0c402633971cbf8ce",
+              "section": "6b2b4513b478e9126f9118c646b45cafc47031b6fdadc8b6496c6c0dde218b3f",
+              "apReadout": "Modeled AP span \u00b7 19.1 mm",
+              "apChord": "M 252.701 239.977 L 246.232 211.851"
+            },
+            "48": {
+              "scan": "3a37a0cd85a75b4bec9d991fba3d197b2e5fea8d374aef1b4e645a2caf4d7222",
+              "section": "617a360e89e4107c4f7e3b44e7927f014e3b93e517d6fc8f79b56f441bf4103f",
+              "apReadout": "Modeled AP span \u00b7 16.8 mm",
+              "apChord": "M 254.476 216.219 L 252.455 190.955"
+            }
+          }
+        }
+      },
+      "witnesses": [
+        {
+          "route": "aortic-screening",
+          "frame": 12,
+          "size": [
+            1958,
+            968
+          ],
+          "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-12.webp",
+          "sha256": "21aa328e4a8fa3b485f1edbed29945b48d2970643718143c4dd6b1f2bd49b5ac",
+          "components": {
+            "aortic-screening-baseline-12-oblique-100.png": "e58b285aee23968442a77e3dcf9859c469debf3260ee0812d0cb0d5da49be72c",
+            "aortic-screening-candidate-12-oblique-100.png": "df068bcb94abbb304e547a892175fd3a2266a14a59b63dd3fec588e6195df434",
+            "aortic-screening-baseline-12-sagittal-35.png": "aa7406a33b1a7bd016b39392959b6c164425a4aeb283e257a663a24bfab2df3c",
+            "aortic-screening-candidate-12-sagittal-35.png": "5620f7b384e12e5e22af634f6876e6b8e89c8605eb0c7f7d21640f7e6883edf3"
+          }
+        },
+        {
+          "route": "aortic-screening",
+          "frame": 30,
+          "size": [
+            1958,
+            968
+          ],
+          "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-30.webp",
+          "sha256": "71dc548f02f4a67d61c255022bcee3f8a84c3d90c73f60c1b84ccef9eab247e2",
+          "components": {
+            "aortic-screening-baseline-30-oblique-100.png": "90af7658d92a0e2fd825834c60390aa25098203ffa4c6af0c262b80c49d1c11e",
+            "aortic-screening-candidate-30-oblique-100.png": "8b9320970d6be1debea3b5c6d2d1ae5010ae3db3f93fe78e0d559627d770c829",
+            "aortic-screening-baseline-30-sagittal-35.png": "905d0e15d6919a7f0d654703d5321fdca486f955351757e4bf33f7f4e9e7b96b",
+            "aortic-screening-candidate-30-sagittal-35.png": "57787fd29c379b33fa4590a9d13c269ed9eb57f7028ff551adfa75b5b19d7d1e"
+          }
+        },
+        {
+          "route": "aortic-screening",
+          "frame": 48,
+          "size": [
+            1958,
+            968
+          ],
+          "path": "experiments/ultrasound-sweep/development/asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-48.webp",
+          "sha256": "70eb99c8e3198547884fb7594b65b96830d403223c5883038c6299f19ed8a018",
+          "components": {
+            "aortic-screening-baseline-48-oblique-100.png": "aba9c5f35c93489a5f2a3b6d82ce380286ae023c2916f3013bd09d285023f877",
+            "aortic-screening-candidate-48-oblique-100.png": "afdb9017da4e4ecb2b641785167d7bea250d98ac12d8eff7e07efc63fc803ec3",
+            "aortic-screening-baseline-48-sagittal-35.png": "4d3a6b75cde21ca0a42d5386be40aead86fbf9235444c8a77e7b8464bbbaeb09",
+            "aortic-screening-candidate-48-sagittal-35.png": "d155de0f76a40c163fdc5751bbb9c62ecb2e5b6ad5015bab2f40bad30e2ab7c4"
+          }
+        }
+      ]
+    }
+  }
+}

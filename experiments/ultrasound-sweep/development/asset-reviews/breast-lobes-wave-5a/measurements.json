@@ -1,0 +1,643 @@
+{
+  "base": "7ef55d166f851e38889afd211012854aa0eaf2b7",
+  "independentReviewSha256": "ea439314c32daa537a909b4cc4f68e52922a1662ead5b1cab84338cd268afbb3",
+  "scope": "Saved static mammary-lobe orientation",
+  "exactExports": {
+    "breast": {
+      "ref": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "lobes-survey-r01",
+        "export": "mammary-lobes",
+        "registration": "native"
+      },
+      "port": {
+        "path": "models/breast_ultrasound/exports/lobes-survey-r01/mammary-lobes.mesh",
+        "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+        "bytes": 2693108,
+        "triangles": 149790,
+        "variant": "fitted"
+      },
+      "oldStock": {
+        "sha256": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+        "bytes": 5466164
+      },
+      "workedAlias": "worked/sweeps/breast/scenes/mammary_lobes.mesh"
+    },
+    "breast-subareolar": {
+      "ref": {
+        "asset": "anatomy:authored:breast-ultrasound",
+        "revision": "lobes-focused-r01",
+        "export": "mammary-lobes",
+        "registration": "native"
+      },
+      "port": {
+        "path": "models/breast_ultrasound/exports/lobes-focused-r01/mammary-lobes.mesh",
+        "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+        "bytes": 2694152,
+        "triangles": 149848,
+        "variant": "normal"
+      },
+      "oldStock": {
+        "sha256": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+        "bytes": 5466164
+      },
+      "workedAlias": "worked/sweeps/breast-subareolar/scenes/mammary_lobes.mesh"
+    }
+  },
+  "frozenOperationResults": {
+    "breast": {
+      "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+      "bytes": 2693108,
+      "triangles": 149790,
+      "heldControlSha256": "226f4a4c113bf23e55ec77b4bdea32383a5abd501927f558e9cf79d997062a3c",
+      "frozenStarsSha256": "6032f3223a1613904eb27c9e301554aa126335f4333d5305827d21234d3d2c26",
+      "maxChangedSurvivingFaceNormalDegrees": 24.9979647861045,
+      "modifiedSurvivingTriangles": 2929,
+      "contractionsPerSide": 375
+    },
+    "breast-subareolar": {
+      "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+      "bytes": 2694152,
+      "triangles": 149848,
+      "heldControlSha256": "5707da852cea6b332bc3849cfedfb9230705c69093e5b67a6e8140f0e9dc50e4",
+      "frozenStarsSha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
+      "maxChangedSurvivingFaceNormalDegrees": 24.997152787933096,
+      "modifiedSurvivingTriangles": 2986,
+      "contractionsPerSide": 375
+    }
+  },
+  "projectedCoverageAndCuts": {
+    "breast": {
+      "views": [
+        {
+          "azimuthDeg": 0,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 0,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 30,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 30,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 60,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 60,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 90,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 90,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 120,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 120,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 150,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 150,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 180,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 180,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 210,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 210,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 240,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 240,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 270,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 270,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 300,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 300,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 330,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 330,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        }
+      ],
+      "cuts": {
+        "12": {
+          "samples": [
+            16920,
+            16920
+          ],
+          "maxByDirectionMm": [
+            1.7763568394002505e-15,
+            1.7763568394002505e-15
+          ]
+        },
+        "48": {
+          "samples": [
+            18900,
+            18900
+          ],
+          "maxByDirectionMm": [
+            3.552713678800501e-15,
+            3.552713678800501e-15
+          ]
+        }
+      },
+      "topology": {
+        "components": 38,
+        "euler": [
+          -40,
+          -40,
+          -38,
+          -38,
+          -16,
+          -16,
+          -15,
+          -15,
+          -13,
+          -13,
+          -12,
+          -12,
+          -12,
+          -12,
+          -11,
+          -11,
+          -8,
+          -8,
+          -6,
+          -6,
+          -5,
+          -5,
+          -5,
+          -5,
+          -4,
+          -4,
+          -4,
+          -4,
+          -3,
+          -3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "degenerateFaces": 0,
+        "nonTwoUseEdges": 320,
+        "nonManifoldEdges": 42,
+        "inconsistentWindingEdges": 20
+      }
+    },
+    "breast-subareolar": {
+      "views": [
+        {
+          "azimuthDeg": 0,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 0,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 30,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 30,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 60,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 60,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 90,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 90,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 120,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 120,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 150,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 150,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 180,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 180,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 210,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 210,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.25
+        },
+        {
+          "azimuthDeg": 240,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 240,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 270,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 270,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 300,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 300,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 330,
+          "elevationDeg": 0,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        },
+        {
+          "azimuthDeg": 330,
+          "elevationDeg": 30,
+          "differentSubpixelsVsHeld": 0,
+          "maximumDeparturePxVsStock": 0.0
+        }
+      ],
+      "cuts": {
+        "12": {
+          "samples": [
+            2703,
+            2703
+          ],
+          "maxByDirectionMm": [
+            3.552713678800501e-15,
+            3.552713678800501e-15
+          ]
+        },
+        "48": {
+          "samples": [
+            5881,
+            5881
+          ],
+          "maxByDirectionMm": [
+            3.552713678800501e-15,
+            3.552713678800501e-15
+          ]
+        }
+      },
+      "topology": {
+        "components": 38,
+        "euler": [
+          -40,
+          -40,
+          -38,
+          -38,
+          -16,
+          -16,
+          -15,
+          -15,
+          -13,
+          -13,
+          -12,
+          -12,
+          -12,
+          -12,
+          -11,
+          -11,
+          -8,
+          -8,
+          -6,
+          -6,
+          -5,
+          -5,
+          -5,
+          -5,
+          -4,
+          -4,
+          -4,
+          -4,
+          -3,
+          -3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "degenerateFaces": 0,
+        "nonTwoUseEdges": 320,
+        "nonManifoldEdges": 42,
+        "inconsistentWindingEdges": 20
+      }
+    }
+  },
+  "exactBrowserReceipt": {
+    "browser": "158.0.8127.88",
+    "viewport": [
+      1280,
+      1050
+    ],
+    "units": {
+      "breast": {
+        "stock": {
+          "geometry": {
+            "areola": {
+              "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+              "bytes": 2203772
+            },
+            "mammary_lobes": {
+              "sha256": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+              "bytes": 5466164
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+              "section": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+            },
+            "48": {
+              "scan": "89ab76123f22b05085b175db864657426f5feb8d54eb28292f25cfa9d2dc7ac4",
+              "section": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+            }
+          }
+        },
+        "trial": {
+          "geometry": {
+            "areola": {
+              "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+              "bytes": 2203772
+            },
+            "mammary_lobes": {
+              "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+              "bytes": 2693108
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "80a6c817e97fb92d19f82267d0c78c6f09f84c611376e4f211281e8d5614e0ff",
+              "section": "7ffe9cf91850559ea51745ce3c166212caa2b7e6802893becede74b0c6f53982"
+            },
+            "48": {
+              "scan": "89ab76123f22b05085b175db864657426f5feb8d54eb28292f25cfa9d2dc7ac4",
+              "section": "6fa8a1d22db8bb90a72203d637ebafd5f9ecc23def187d5c9de45c23373d6d0f"
+            }
+          }
+        }
+      },
+      "breast-subareolar": {
+        "stock": {
+          "geometry": {
+            "areola": {
+              "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+              "bytes": 2923556
+            },
+            "mammary_lobes": {
+              "sha256": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+              "bytes": 5466164
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "eb5afabcb4757035505fa6da92f90a84822e18a9c27ee9b608817dba4bf8d469",
+              "section": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3",
+              "press-scan": "3912466c08edbf26f690c4bb039ccc959effd006ff1de57bb58a061ead8a5cc8",
+              "press-section": "922befcca0f3a5a2732bda4b3bf5a41e32ee24349a2bf82a3329604f9605b2cc"
+            },
+            "40": {
+              "scan": "de4f6399408ecd4a00e7375cb6b37a11a33b2daea3d93efd9a111da146eeac83",
+              "section": "3d1ed2b465e16143c2388af86bee74e54e26c88ccda61518c15b6bb64ab8aef7"
+            },
+            "48": {
+              "scan": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+              "section": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b",
+              "press-scan": "3dab8f774260d726f84480ff98ff5894e63a75506929046fd9bb0dd9d6884a6e",
+              "press-section": "9532ca870ec808dd21c8febc7dbd3648353f37bda511fb0bc47be7c4862dd12c"
+            }
+          }
+        },
+        "trial": {
+          "geometry": {
+            "areola": {
+              "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+              "bytes": 2923556
+            },
+            "mammary_lobes": {
+              "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
+              "bytes": 2694152
+            }
+          },
+          "frames": {
+            "12": {
+              "scan": "eb5afabcb4757035505fa6da92f90a84822e18a9c27ee9b608817dba4bf8d469",
+              "section": "3cf38fff2fea88cb91e8d7ac3c0d13b71523cca5788dedd0813cb42010d96ec3",
+              "press-scan": "3912466c08edbf26f690c4bb039ccc959effd006ff1de57bb58a061ead8a5cc8",
+              "press-section": "922befcca0f3a5a2732bda4b3bf5a41e32ee24349a2bf82a3329604f9605b2cc"
+            },
+            "40": {
+              "scan": "de4f6399408ecd4a00e7375cb6b37a11a33b2daea3d93efd9a111da146eeac83",
+              "section": "3d1ed2b465e16143c2388af86bee74e54e26c88ccda61518c15b6bb64ab8aef7"
+            },
+            "48": {
+              "scan": "403770a5e40b360b0e975b54b61daaa922238d0fd4a6612c129dbb73175a991b",
+              "section": "d6629211559173013910961297bf2aec0b3198a81e226e82fa9c45e5260bbe0b",
+              "press-scan": "3dab8f774260d726f84480ff98ff5894e63a75506929046fd9bb0dd9d6884a6e",
+              "press-section": "9532ca870ec808dd21c8febc7dbd3648353f37bda511fb0bc47be7c4862dd12c"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sourceScreenshots": {
+    "breast-12-oblique-65": {
+      "breast-stock-12-oblique-65.png": "6845bdfb9931589c2848605a21ef81cf9487072219035cd544bbdf4e558f2e60",
+      "breast-trial-12-oblique-65.png": "2472d071798bd2102986b8e843a2dbb8af508181f95bc434e0d5897976101ccc"
+    },
+    "breast-48-axial-0": {
+      "breast-stock-48-axial-0.png": "c51f10af8ce30e820bb1adc728d3fa4f76cb32429c0e3418c198f70dc4db415e",
+      "breast-trial-48-axial-0.png": "a5f6a260b2dd37c842b0bb52d70e4f4d02a3276cab3d0b53ce4f64061e63535b"
+    },
+    "breast-subareolar-12-oblique-65": {
+      "breast-subareolar-stock-12-oblique-65.png": "1bdfee8ac35b9d5e9e0547dadc7e50451dfc49962dd60445bf6d2f130dd5bb19",
+      "breast-subareolar-trial-12-oblique-65.png": "4fe9ac51dd1a53d88b1bb25a4be8f67b0f0f6c6553522c611108361bef82cb22"
+    },
+    "breast-subareolar-48-axial-0": {
+      "breast-subareolar-stock-48-axial-0.png": "17a4532320dd4c270af2b99b8283a84f352f014fea9130115d3a94dda9bfbf40",
+      "breast-subareolar-trial-48-axial-0.png": "d7457e3ada7cf0c65ea5e9f370982ca9021d677572c98dfa89aef30fbf88c56d"
+    }
+  },
+  "preparedAgainstManifest": "5d370f9b82052f51a0d46768533ee8f381223225660e26332945be516371e646",
+  "productionBase": "8352ba70d16f9341ce08aa89a70ee8a56e152062",
+  "priorProductionManifest": "6ccdf263a274d510851f5cfb4263ad745c04190459d6eb5df85ec557e48d7374"
+}

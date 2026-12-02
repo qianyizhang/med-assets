@@ -29,8 +29,8 @@
         },
         {
           "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236",
-          "bytes": 4880
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
         }
       ],
       "limitations": [
@@ -65,6 +65,380 @@
         "Adult CT segmentation shell with an irregular superior extent. The anatomical adaptation uses the rest surface only.",
         "The scaled and reshaped shell is an illustrative outer contour in a separate modeled fetal stage."
       ]
+    },
+    {
+      "sourceId": "source:gestation:mid-shared-context",
+      "title": "Exact packed modeled 20-week cervical canal",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/shared-context-r03/inputs.json",
+      "bytes": 2534,
+      "sha256": "79aa860532b1f5c410328041e969479c7be37aef18007626ffc247601cb76947",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/shared-context-r03/rebuild.py",
+          "bytes": 1831,
+          "sha256": "95f6070d05777070617ba972eee7ecc28741e79c73ad893d8c0d856a31c843e9"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:mid-abdomen-limbs",
+      "title": "Exact packed modeled 20-week abdomen and hand anatomy",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/inputs.json",
+      "bytes": 7326,
+      "sha256": "a8452d408e03adbb0f55c8e99281e486c51eba479f589a7f1cefca6010039ea3",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/rebuild.py",
+          "bytes": 1842,
+          "sha256": "5739469531197157d63170e51f5cbbba275edea6512f7912826be772688f976a"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:mid-cord-display",
+      "title": "Reviewed fixed 1.2 mm extraction of the authored 20-week cord",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/inputs.json",
+      "bytes": 4666,
+      "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/rebuild.py",
+          "bytes": 2268,
+          "sha256": "d19d3d6b935754df3bd957ff79698700fff7b4dbcafc4f3b988e171c2bfbde26"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:mid-maternal-context",
+      "title": "Modeled 20-week maternal context display surfaces",
+      "sourceType": "project-authored field recipe",
+      "path": "models/pregnancy_mid_ultrasound/recipes/containers-r06/inputs.json",
+      "bytes": 6996,
+      "sha256": "3cae557997fbc530dda3498cd8d1886a28b5ba63b9e75b6961d82ca64921c606",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/containers-r06/rebuild.py",
+          "bytes": 2574,
+          "sha256": "b29418eed2d62268d8cebe2b92199f097bfaf2622eed8e4369555bdf35615f38"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "bytes": 4609,
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4"
+        }
+      ],
+      "limitations": [
+        "The uterine wall, cavity and maternal bladder are schematic 20-week maternal context surfaces.",
+        "Saved standalone views support orientation. Separate acquisitions own measurements and interpretation."
+      ],
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    },
+    {
+      "sourceId": "source:gestation:mid-neuro-face",
+      "title": "Authored 20-week neuro and face fields",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/inputs.json",
+      "sha256": "b7509aa46f7f051294ac3865c265f837eb46bbfb1129bf2db5511b329c3d84a8",
+      "bytes": 8298,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+          "bytes": 4609
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/rebuild.py",
+          "sha256": "df86f3d1dd4f50d8145bc02558ef35bb3c337932ada9a77e87bac0e379d029fd",
+          "bytes": 2336
+        }
+      ],
+      "limitations": [
+        "Static orientation in modeled maternal RAS."
+      ]
+    },
+    {
+      "sourceId": "source:gestation:mid-thalami",
+      "title": "Authored paired 20-week thalami",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/inputs.json",
+      "sha256": "5a55f1e902542e696412d89ddffef439fecee8a41227d197b37dabf782c0bbfe",
+      "bytes": 2852,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/rebuild.py",
+          "sha256": "505ae346f6f3cf2d7194f19ee1e33e88bba87f1441a81bc2fe44274c8abf8aa5",
+          "bytes": 3731
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/protected-faces.txt",
+          "sha256": "0266e31b495f8dc152ad8cd50abbf13b105596234f36fe1d30d62ebc5d950d6f",
+          "bytes": 3475
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:mid-fetal-tail",
+      "title": "Exact authored mid-gestation fetal tail display inputs",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/fetal-tail-r01/inputs.json",
+      "sha256": "0d874b34b92c696372e7399e7d804905cfa7ba210dddebf567787aeaa518218d",
+      "bytes": 2301,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+          "bytes": 4609
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/fetal-tail-r01/rebuild.py",
+          "sha256": "0a7bcd6509d5f059410f35db0ec15893b1f8075537cd8ced7b25d80ad8ff6124",
+          "bytes": 3171
+        }
+      ],
+      "limitations": [
+        "Static orientation in the originating authored maternal RAS frame."
+      ]
+    },
+    {
+      "sourceId": "source:gestation:mid-feet-q12",
+      "subject": "authored-pregnancy-20-weeks",
+      "title": "Q12 guarded display derived from the 20-week authored feet surface",
+      "sourceType": "project-authored field recipe",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/inputs.json",
+      "sha256": "a9ab8d097d10674eee61e292776bb365e88a7705e004e98a7649d442bf8ce64b",
+      "bytes": 1430,
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/rebuild.py",
+          "sha256": "1bda0e9a93a12363575cd75ea59f7ed30faae11c1fbea54b48ced7cb27cb4ecf",
+          "bytes": 1522
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/repair_feet.py",
+          "sha256": "64e11fdf58d89e87a8423dda3db62e38a5dec3c541fb3b3b051d02793632daf9",
+          "bytes": 2693
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/repair-plan.json",
+          "sha256": "da8f557c38d8224e5b717ece967d286e11277b92b6d4b3194dbde0270f1c71ac",
+          "bytes": 10982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/q10_rebuild.py",
+          "sha256": "8710a102810957c64c2c9eeb6f598fc655a8524ebecba84cb1ee76c7094ebda8",
+          "bytes": 4105
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/q10/plan.json",
+          "sha256": "cd68fc279bc096b2d2be0b23d98334814044db9389a938f363e50154bc7c3550",
+          "bytes": 8801
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/q10/guard-faces.txt",
+          "sha256": "186e821687a55cab7f394bbccca70a47ddb7fc795a050e08df030c93588530f9",
+          "bytes": 49108
+        }
+      ],
+      "limitations": [
+        "Static orientation in the originating authored maternal RAS frame."
+      ]
     }
   ],
   "parts": [
@@ -96,6 +470,181 @@
     {
       "partId": "femur",
       "label": "Paired femoral diaphyses",
+      "registration": "native"
+    },
+    {
+      "partId": "cervical-canal",
+      "label": "Modeled cervical canal",
+      "registration": "native"
+    },
+    {
+      "partId": "kidneys",
+      "label": "Modeled fetal kidneys",
+      "registration": "native"
+    },
+    {
+      "partId": "renal-pelves",
+      "label": "Modeled fetal renal pelves",
+      "registration": "native"
+    },
+    {
+      "partId": "stomach",
+      "label": "Modeled fetal stomach",
+      "registration": "native"
+    },
+    {
+      "partId": "umbilical-arteries",
+      "label": "Modeled fetal umbilical arteries",
+      "registration": "native"
+    },
+    {
+      "partId": "umbilical-vein",
+      "label": "Modeled fetal umbilical vein",
+      "registration": "native"
+    },
+    {
+      "partId": "hands",
+      "label": "Modeled hand ossification landmarks",
+      "registration": "native"
+    },
+    {
+      "partId": "cord",
+      "label": "Modeled umbilical cord exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "torso",
+      "label": "20-week maternal torso",
+      "registration": "native"
+    },
+    {
+      "partId": "uterus",
+      "label": "Modeled uterine wall and cervix",
+      "registration": "native"
+    },
+    {
+      "partId": "amniotic-cavity",
+      "label": "Modeled amniotic cavity",
+      "registration": "native"
+    },
+    {
+      "partId": "maternal-bladder",
+      "label": "Modeled maternal bladder",
+      "registration": "native"
+    },
+    {
+      "partId": "cavum",
+      "label": "Modeled cavum septi pellucidi",
+      "registration": "native"
+    },
+    {
+      "partId": "cerebellum",
+      "label": "Modeled cerebellum",
+      "registration": "native"
+    },
+    {
+      "partId": "choroid",
+      "label": "Modeled choroid plexus",
+      "registration": "native"
+    },
+    {
+      "partId": "cisterna-magna",
+      "label": "Modeled cisterna magna",
+      "registration": "native"
+    },
+    {
+      "partId": "falx",
+      "label": "Modeled falx",
+      "registration": "native"
+    },
+    {
+      "partId": "nares",
+      "label": "Modeled nares",
+      "registration": "native"
+    },
+    {
+      "partId": "nasal-bone",
+      "label": "Modeled nasal bone",
+      "registration": "native"
+    },
+    {
+      "partId": "orbits",
+      "label": "Modeled orbits",
+      "registration": "native"
+    },
+    {
+      "partId": "upper-lip",
+      "label": "Modeled upper lip",
+      "registration": "native"
+    },
+    {
+      "partId": "ventricles",
+      "label": "Modeled lateral ventricles",
+      "registration": "native"
+    },
+    {
+      "partId": "thalami",
+      "label": "Modeled paired thalami",
+      "registration": "native"
+    },
+    {
+      "partId": "aortic-outflow",
+      "label": "Modeled aortic outflow",
+      "registration": "native"
+    },
+    {
+      "partId": "diaphragm",
+      "label": "Modeled diaphragm",
+      "registration": "native"
+    },
+    {
+      "partId": "left-atrium",
+      "label": "Modeled left atrium",
+      "registration": "native"
+    },
+    {
+      "partId": "left-ventricle",
+      "label": "Modeled left ventricle",
+      "registration": "native"
+    },
+    {
+      "partId": "lungs",
+      "label": "Modeled lungs",
+      "registration": "native"
+    },
+    {
+      "partId": "pulmonary-outflow",
+      "label": "Modeled pulmonary outflow",
+      "registration": "native"
+    },
+    {
+      "partId": "right-atrium",
+      "label": "Modeled right atrium",
+      "registration": "native"
+    },
+    {
+      "partId": "right-ventricle",
+      "label": "Modeled right ventricle",
+      "registration": "native"
+    },
+    {
+      "partId": "superior-vena-cava",
+      "label": "Modeled superior vena cava",
+      "registration": "native"
+    },
+    {
+      "partId": "trachea",
+      "label": "Modeled trachea",
+      "registration": "native"
+    },
+    {
+      "partId": "fetal-bladder",
+      "label": "Modeled fetal bladder",
+      "registration": "native"
+    },
+    {
+      "partId": "feet",
+      "label": "Modeled foot ossification landmarks",
       "registration": "native"
     }
   ],
@@ -241,6 +790,747 @@
         "sha256": "098eb39a10a4c2b265749a8745b394f6fbeeeff59db67f371a42664ca514c1cf",
         "bytes": 18254
       }
+    },
+    {
+      "revisionId": "r03",
+      "status": "provisional",
+      "recipe": "recipes/shared-context-r03/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/shared-context-r03/inputs.json",
+        "sha256": "79aa860532b1f5c410328041e969479c7be37aef18007626ffc247601cb76947",
+        "bytes": 2534
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/shared-context-r03/inputs.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "source:gestation:mid-shared-context"
+      ],
+      "partIds": [
+        "cervical-canal"
+      ],
+      "exports": [
+        {
+          "id": "cervical-canal",
+          "path": "models/pregnancy_mid_ultrasound/exports/r03/cervical-canal.mesh",
+          "sha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74",
+          "bytes": 79016,
+          "triangles": 4388,
+          "format": "mesh",
+          "partIds": [
+            "cervical-canal"
+          ]
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r04",
+      "status": "provisional",
+      "recipe": "recipes/abdomen-limbs-r04/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/inputs.json",
+        "bytes": 7326,
+        "sha256": "a8452d408e03adbb0f55c8e99281e486c51eba479f589a7f1cefca6010039ea3"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/inputs.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "source:gestation:mid-abdomen-limbs"
+      ],
+      "partIds": [
+        "kidneys",
+        "renal-pelves",
+        "stomach",
+        "umbilical-arteries",
+        "umbilical-vein",
+        "hands"
+      ],
+      "exports": [
+        {
+          "id": "kidneys",
+          "path": "models/pregnancy_mid_ultrasound/exports/r04/kidneys.mesh",
+          "sha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2",
+          "bytes": 192080,
+          "triangles": 10668,
+          "format": "mesh",
+          "partIds": [
+            "kidneys"
+          ]
+        },
+        {
+          "id": "renal-pelves",
+          "path": "models/pregnancy_mid_ultrasound/exports/r04/renal-pelves.mesh",
+          "sha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+          "bytes": 45272,
+          "triangles": 2512,
+          "format": "mesh",
+          "partIds": [
+            "renal-pelves"
+          ]
+        },
+        {
+          "id": "stomach",
+          "path": "models/pregnancy_mid_ultrasound/exports/r04/stomach.mesh",
+          "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a",
+          "bytes": 107168,
+          "triangles": 5952,
+          "format": "mesh",
+          "partIds": [
+            "stomach"
+          ]
+        },
+        {
+          "id": "umbilical-arteries",
+          "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-arteries.mesh",
+          "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+          "bytes": 217280,
+          "triangles": 12068,
+          "format": "mesh",
+          "partIds": [
+            "umbilical-arteries"
+          ]
+        },
+        {
+          "id": "umbilical-vein",
+          "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-vein.mesh",
+          "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a",
+          "bytes": 118400,
+          "triangles": 6576,
+          "format": "mesh",
+          "partIds": [
+            "umbilical-vein"
+          ]
+        },
+        {
+          "id": "hands",
+          "path": "models/pregnancy_mid_ultrasound/exports/r04/hands.mesh",
+          "sha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba",
+          "bytes": 365840,
+          "triangles": 20300,
+          "format": "mesh",
+          "partIds": [
+            "hands"
+          ]
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r05",
+      "status": "provisional",
+      "recipe": "recipes/cord-r05/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/inputs.json",
+        "bytes": 4666,
+        "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/cord-r05/inputs.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "source:gestation:mid-cord-display"
+      ],
+      "partIds": [
+        "cord"
+      ],
+      "exports": [
+        {
+          "id": "cord",
+          "path": "models/pregnancy_mid_ultrasound/exports/r05/cord.mesh",
+          "format": "mesh",
+          "partIds": [
+            "cord"
+          ],
+          "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+          "bytes": 125168,
+          "triangles": 6952
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "torso-fit-r01",
+      "status": "provisional",
+      "recipe": "recipes/torso-fit-r01/reduce.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/torso-fit-r01/frozen-plan.json",
+        "sha256": "1e3b5b9a12ba87c97506f91c6d332377d1498647a1d22e20de57dc768d892463",
+        "bytes": 22536
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/torso-fit-r01/frozen-plan.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid"
+      ],
+      "partIds": [
+        "torso"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "torso",
+          "path": "models/pregnancy_mid_ultrasound/exports/torso-fit-r01/torso.mesh",
+          "format": "mesh",
+          "partIds": [
+            "torso"
+          ],
+          "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+          "bytes": 864032,
+          "triangles": 48000
+        }
+      ]
+    },
+    {
+      "revisionId": "r06",
+      "status": "provisional",
+      "recipe": "recipes/containers-r06/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/containers-r06/inputs.json",
+        "bytes": 6996,
+        "sha256": "3cae557997fbc530dda3498cd8d1886a28b5ba63b9e75b6961d82ca64921c606"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/containers-r06/inputs.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "source:gestation:mid-maternal-context"
+      ],
+      "partIds": [
+        "uterus",
+        "amniotic-cavity",
+        "maternal-bladder"
+      ],
+      "exports": [
+        {
+          "id": "uterus",
+          "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "uterus"
+          ],
+          "bytes": 179156,
+          "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+          "triangles": 9950
+        },
+        {
+          "id": "amniotic-cavity",
+          "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+          "format": "mesh",
+          "partIds": [
+            "amniotic-cavity"
+          ],
+          "bytes": 179132,
+          "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+          "triangles": 9950
+        },
+        {
+          "id": "maternal-bladder",
+          "path": "models/pregnancy_mid_ultrasound/exports/r06/maternal-bladder.mesh",
+          "format": "mesh",
+          "partIds": [
+            "maternal-bladder"
+          ],
+          "bytes": 179132,
+          "sha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+          "triangles": 9950
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "neuro-face-r01",
+      "status": "provisional",
+      "recipe": "recipes/neuro-face-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/inputs.json",
+        "sha256": "b7509aa46f7f051294ac3865c265f837eb46bbfb1129bf2db5511b329c3d84a8",
+        "bytes": 8298
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/inputs.json",
+        "sweep": "pregnancy-mid-brain"
+      },
+      "sourceIds": [
+        "source:gestation:mid-neuro-face"
+      ],
+      "partIds": [
+        "cavum",
+        "cerebellum",
+        "choroid",
+        "cisterna-magna",
+        "falx",
+        "nares",
+        "nasal-bone",
+        "orbits",
+        "upper-lip",
+        "ventricles"
+      ],
+      "exports": [
+        {
+          "id": "cavum",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cavum.mesh",
+          "bytes": 36032,
+          "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "cavum"
+          ]
+        },
+        {
+          "id": "cerebellum",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cerebellum.mesh",
+          "bytes": 36032,
+          "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "cerebellum"
+          ]
+        },
+        {
+          "id": "choroid",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/choroid.mesh",
+          "bytes": 36056,
+          "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "choroid"
+          ]
+        },
+        {
+          "id": "cisterna-magna",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cisterna-magna.mesh",
+          "bytes": 36032,
+          "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "cisterna-magna"
+          ]
+        },
+        {
+          "id": "falx",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/falx.mesh",
+          "bytes": 36032,
+          "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "falx"
+          ]
+        },
+        {
+          "id": "nares",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nares.mesh",
+          "bytes": 34760,
+          "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+          "triangles": 1928,
+          "format": "mesh",
+          "partIds": [
+            "nares"
+          ]
+        },
+        {
+          "id": "nasal-bone",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nasal-bone.mesh",
+          "bytes": 18896,
+          "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+          "triangles": 1048,
+          "format": "mesh",
+          "partIds": [
+            "nasal-bone"
+          ]
+        },
+        {
+          "id": "orbits",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/orbits.mesh",
+          "bytes": 36056,
+          "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "orbits"
+          ]
+        },
+        {
+          "id": "upper-lip",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/upper-lip.mesh",
+          "bytes": 36032,
+          "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "upper-lip"
+          ]
+        },
+        {
+          "id": "ventricles",
+          "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/ventricles.mesh",
+          "bytes": 36056,
+          "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "ventricles"
+          ]
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "thalami-r01",
+      "status": "provisional",
+      "recipe": "recipes/thalami-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/inputs.json",
+        "sha256": "5a55f1e902542e696412d89ddffef439fecee8a41227d197b37dabf782c0bbfe",
+        "bytes": 2852
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/inputs.json",
+        "sweep": "pregnancy-mid-brain"
+      },
+      "sourceIds": [
+        "source:gestation:mid-thalami"
+      ],
+      "partIds": [
+        "thalami"
+      ],
+      "exports": [
+        {
+          "id": "thalami",
+          "path": "models/pregnancy_mid_ultrasound/exports/thalami-r01/thalami.mesh",
+          "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+          "bytes": 36056,
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "thalami"
+          ]
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "cardiac-landmarks-r01",
+      "status": "provisional",
+      "recipe": "recipes/cardiac-landmarks-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/cardiac-landmarks-r01/inputs.json",
+        "sha256": "1a7af84bdbb1e11d0c342ecbb878c2db109565de9dac90eccc8abdb10767b76c",
+        "bytes": 8699
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/cardiac-landmarks-r01/inputs.json",
+        "sweep": "pregnancy-mid-heart"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid"
+      ],
+      "partIds": [
+        "aortic-outflow",
+        "diaphragm",
+        "left-atrium",
+        "left-ventricle",
+        "lungs",
+        "pulmonary-outflow",
+        "right-atrium",
+        "right-ventricle",
+        "superior-vena-cava",
+        "trachea"
+      ],
+      "exports": [
+        {
+          "id": "aortic-outflow",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/aortic-outflow.mesh",
+          "bytes": 36032,
+          "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "aortic-outflow"
+          ]
+        },
+        {
+          "id": "diaphragm",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/diaphragm.mesh",
+          "bytes": 180032,
+          "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+          "triangles": 10000,
+          "format": "mesh",
+          "partIds": [
+            "diaphragm"
+          ]
+        },
+        {
+          "id": "left-atrium",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/left-atrium.mesh",
+          "bytes": 36032,
+          "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "left-atrium"
+          ]
+        },
+        {
+          "id": "left-ventricle",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/left-ventricle.mesh",
+          "bytes": 36032,
+          "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "left-ventricle"
+          ]
+        },
+        {
+          "id": "lungs",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/lungs.mesh",
+          "bytes": 180056,
+          "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+          "triangles": 10000,
+          "format": "mesh",
+          "partIds": [
+            "lungs"
+          ]
+        },
+        {
+          "id": "pulmonary-outflow",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/pulmonary-outflow.mesh",
+          "bytes": 36032,
+          "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "pulmonary-outflow"
+          ]
+        },
+        {
+          "id": "right-atrium",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/right-atrium.mesh",
+          "bytes": 36032,
+          "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "right-atrium"
+          ]
+        },
+        {
+          "id": "right-ventricle",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/right-ventricle.mesh",
+          "bytes": 36032,
+          "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "right-ventricle"
+          ]
+        },
+        {
+          "id": "superior-vena-cava",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/superior-vena-cava.mesh",
+          "bytes": 36032,
+          "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "superior-vena-cava"
+          ]
+        },
+        {
+          "id": "trachea",
+          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/trachea.mesh",
+          "bytes": 36032,
+          "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+          "triangles": 2000,
+          "format": "mesh",
+          "partIds": [
+            "trachea"
+          ]
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "fetal-tail-r01",
+      "status": "provisional",
+      "recipe": "recipes/fetal-tail-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/fetal-tail-r01/inputs.json",
+        "sha256": "0d874b34b92c696372e7399e7d804905cfa7ba210dddebf567787aeaa518218d",
+        "bytes": 2301
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/fetal-tail-r01/inputs.json",
+        "sweep": "pregnancy-mid-abdomen"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "source:gestation:mid-fetal-tail"
+      ],
+      "partIds": [
+        "fetal-bladder"
+      ],
+      "exports": [
+        {
+          "id": "fetal-bladder",
+          "path": "models/pregnancy_mid_ultrasound/exports/fetal-tail-r01/fetal-bladder.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetal-bladder"
+          ],
+          "sha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+          "bytes": 36032,
+          "triangles": 2000
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "feet-q12-r01",
+      "status": "provisional",
+      "recipe": "recipes/feet-q12-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/inputs.json",
+        "sha256": "a9ab8d097d10674eee61e292776bb365e88a7705e004e98a7649d442bf8ce64b",
+        "bytes": 1430
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-20-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/inputs.json",
+        "sweep": "pregnancy-mid-spine-limbs"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-mid",
+        "source:gestation:mid-feet-q12"
+      ],
+      "partIds": [
+        "feet"
+      ],
+      "exports": [
+        {
+          "id": "feet",
+          "path": "models/pregnancy_mid_ultrasound/exports/feet-q12-r01/feet.mesh",
+          "format": "mesh",
+          "partIds": [
+            "feet"
+          ],
+          "triangles": 13000,
+          "sha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+          "bytes": 234272
+        }
+      ],
+      "qualifications": []
     }
   ],
   "artifacts": [],
@@ -279,6 +1569,181 @@
       "path": "models/pregnancy_mid_ultrasound/exports/r02/heart.mesh",
       "sha256": "2165ddf7487dc74ce0e12cb200a1cb553a7cf329185b331979021c11128b0d29",
       "bytes": 63032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r03/cervical-canal.mesh",
+      "bytes": 79016,
+      "sha256": "50295bfcadde51dd93e000268228a256d21f495b2cf647f5759065481bb54a74"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/kidneys.mesh",
+      "bytes": 192080,
+      "sha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/renal-pelves.mesh",
+      "bytes": 45272,
+      "sha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/stomach.mesh",
+      "bytes": 107168,
+      "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-arteries.mesh",
+      "bytes": 217280,
+      "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/umbilical-vein.mesh",
+      "bytes": 118400,
+      "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r04/hands.mesh",
+      "bytes": 365840,
+      "sha256": "c9c91ea84aa4025a8d1efc933239fbe9bdca7ddb8fe5a286ee806e7eacaed8ba"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r05/cord.mesh",
+      "bytes": 125168,
+      "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/torso-fit-r01/torso.mesh",
+      "sha256": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
+      "bytes": 864032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+      "bytes": 179156,
+      "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+      "bytes": 179132,
+      "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/r06/maternal-bladder.mesh",
+      "bytes": 179132,
+      "sha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728"
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cavum.mesh",
+      "sha256": "383c82bf0d2f2c9ea6be7d05122ba6af9dbb28bb0151c18bf3169842e1bbf08e",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cerebellum.mesh",
+      "sha256": "3e8b763d465670c3f2f6b9a15c896fc4546344bddefae96821a0440e08753b47",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/choroid.mesh",
+      "sha256": "125afec02c7d490a2320dd20b34b9758d71e2a30f9ac859ea7a05fb00b911e93",
+      "bytes": 36056
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/cisterna-magna.mesh",
+      "sha256": "049dbbd2eedf2cf52dcf6d58ee54cf060a7bc3439218901799a1dfa589587ab4",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/falx.mesh",
+      "sha256": "aae995f4315e6398ec3cf249f6aad37b17ec4e941b3f9bd8dbf1d47c0bc81140",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nares.mesh",
+      "sha256": "de6e7e48bd237d6da86d08d7daa2ac6472e03d3bf0f5b987390118847eaa0513",
+      "bytes": 34760
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/nasal-bone.mesh",
+      "sha256": "434222c2543a323e8ec461c7d29e2b7d3704c77156edf36eb61c4b9732f34f3d",
+      "bytes": 18896
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/orbits.mesh",
+      "sha256": "8399a81c6c062a068978fa2e146c5cc60d86661093272a8a3a375d8fe9e0880e",
+      "bytes": 36056
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/upper-lip.mesh",
+      "sha256": "04eb5defb4665c552ca9b7c38e85c907f7e71b252a5f21c70d7d97b5a7445be2",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/neuro-face-r01/ventricles.mesh",
+      "sha256": "b6608b544f084a51943313cf021c07e86b1115075e4d7ce86db686060e7581ee",
+      "bytes": 36056
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/thalami-r01/thalami.mesh",
+      "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+      "bytes": 36056
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/aortic-outflow.mesh",
+      "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/diaphragm.mesh",
+      "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+      "bytes": 180032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/left-atrium.mesh",
+      "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/left-ventricle.mesh",
+      "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/lungs.mesh",
+      "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+      "bytes": 180056
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/pulmonary-outflow.mesh",
+      "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/right-atrium.mesh",
+      "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/right-ventricle.mesh",
+      "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/superior-vena-cava.mesh",
+      "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/trachea.mesh",
+      "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/fetal-tail-r01/fetal-bladder.mesh",
+      "sha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/exports/feet-q12-r01/feet.mesh",
+      "sha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+      "bytes": 234272
     }
   ],
   "uses": [],

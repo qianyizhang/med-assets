@@ -1,0 +1,1480 @@
+{
+  "version": 1,
+  "independentIndexSha256": "37ad802597bd54c48d718d254508c1c32379efd3a81ef337fdb63efb3f9a5127",
+  "independentDecisionsSha256": "710988d2c030fea3c45379b2cc58876411e12afbe2734bbf893bdbc66181f6b5",
+  "preparedIdentitySha256": "6e41791f07a34fad1ee3e70507600f5fba8084588c8700b7a055be47192729c8",
+  "reviewedBase": "7dc50895fe5f0348eab732bdea9febae885510d5",
+  "reviewedPredecessorManifestSha256": "7df3ac3caed3fd844d5285f1eaec3c154efd90c2a8b6db8c09d2ea701743bc43",
+  "independentBrowserReceipt": {
+    "sha256": "899a089cfa01ee019b830e907de5708bcfabfcbe18e734d370d3b8382cb43474",
+    "bytes": 23671
+  },
+  "ports": [
+    {
+      "slot": "cavum",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+      "identity": {
+        "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+        "bytes": 47984,
+        "triangles": 2664
+      },
+      "namedReaders": [
+        "pregnancy-late-biometry"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -4,
+            0,
+            102
+          ],
+          [
+            4,
+            12,
+            112
+          ]
+        ],
+        "pitchMm": 0.4
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-biometry.zip",
+        "member": "geometry/ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-biometry/scenes/cavum.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "spine",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/spine.mesh",
+      "identity": {
+        "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+        "bytes": 415448,
+        "triangles": 23044
+      },
+      "namedReaders": [
+        "pregnancy-late-biometry"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -8,
+            -27,
+            -24
+          ],
+          [
+            8,
+            -8,
+            80
+          ]
+        ],
+        "pitchMm": 0.43
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-biometry.zip",
+        "member": "geometry/c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-biometry/scenes/spine.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "stomach",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+      "identity": {
+        "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+        "bytes": 107168,
+        "triangles": 5952
+      },
+      "namedReaders": [
+        "pregnancy-late-biometry"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -19,
+            -4,
+            8
+          ],
+          [
+            0,
+            10,
+            26
+          ]
+        ],
+        "pitchMm": 0.55
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-biometry.zip",
+        "member": "geometry/1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-biometry/scenes/stomach.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "thalami",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+      "identity": {
+        "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+        "bytes": 159464,
+        "triangles": 8856
+      },
+      "namedReaders": [
+        "pregnancy-late-biometry"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -12,
+            -9,
+            97
+          ],
+          [
+            12,
+            7,
+            111
+          ]
+        ],
+        "pitchMm": 0.5
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-biometry.zip",
+        "member": "geometry/078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-biometry/scenes/thalami.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "umbilical_vein",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+      "identity": {
+        "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+        "bytes": 118400,
+        "triangles": 6576
+      },
+      "namedReaders": [
+        "pregnancy-late-biometry",
+        "pregnancy-late-cord"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -3.3,
+            -2.0999999999999996,
+            8.2
+          ],
+          [
+            15.2,
+            27.3,
+            20.6
+          ]
+        ],
+        "pitchMm": 0.45
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-biometry.zip",
+        "member": "geometry/6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-biometry/scenes/umbilical_vein.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "cervical_canal",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/cervical-canal.mesh",
+      "identity": {
+        "sha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+        "bytes": 37688,
+        "triangles": 2092
+      },
+      "namedReaders": [
+        "pregnancy-late-presentation"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -3.0,
+            17.0,
+            -101.0
+          ],
+          [
+            3.0,
+            27.53089375334182,
+            -80.99541930785256
+          ]
+        ],
+        "pitchMm": 0.51
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-presentation.zip",
+        "member": "geometry/a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-presentation/scenes/cervical_canal.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    },
+    {
+      "slot": "maternal_bladder",
+      "path": "models/pregnancy_late_ultrasound/exports/r05/maternal-bladder.mesh",
+      "identity": {
+        "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+        "bytes": 123008,
+        "triangles": 6832
+      },
+      "namedReaders": [
+        "pregnancy-late-presentation"
+      ],
+      "sampling": {
+        "boundsMm": [
+          [
+            -39,
+            46,
+            -103
+          ],
+          [
+            39,
+            80,
+            -61
+          ]
+        ],
+        "pitchMm": 1.45
+      },
+      "recovery": {
+        "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-presentation.zip",
+        "member": "geometry/57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017.mesh",
+        "workedAliases": [
+          {
+            "path": "sweeps/pregnancy-late-presentation/scenes/maternal_bladder.mesh",
+            "directArchiveMember": false
+          }
+        ]
+      }
+    }
+  ],
+  "savedViews": {
+    "pregnancy-late-biometry-12": {
+      "id": "pregnancy-late-biometry",
+      "frame": 12,
+      "savedLabel": "Head circumference plane",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-biometry/media/scan-12.webp",
+          "bytes": 13828,
+          "sha256": "f0b5a204140c9c7d620dc4d8e91be5380bf0e86f94ee2b54fa3749a1984852b4"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-biometry/media/section-12.webp",
+          "bytes": 13022,
+          "sha256": "a0960a47c521a17d78d5bcb45292f8cc7064d36a7a1cd7c36280252220ded088"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-biometry-12-full-overlay.png",
+          "bytes": 90167,
+          "sha256": "25007218746cfab8853878deadc04878ca8251e760c2291407976c7bd623f33e"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-biometry-12-oblique.png",
+          "bytes": 93113,
+          "sha256": "a871f214dd6765f319ff9fdd9d3aea5b1b9ce0f115eb3f13a03cb1ed008b5ed6"
+        },
+        "axial": {
+          "file": "pregnancy-late-biometry-12-axial.png",
+          "bytes": 82458,
+          "sha256": "288f6f1a8b640d5899faa96a1b89a527526396c0b544ab6ef2ad3559cc8cf8fb"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {
+        "cavum": {
+          "path": "/ultrasound-player/geometry/ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79.mesh",
+          "bytes": 47984,
+          "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79"
+        },
+        "thalami": {
+          "path": "/ultrasound-player/geometry/078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046.mesh",
+          "bytes": 159464,
+          "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046"
+        }
+      },
+      "roleContrast": {
+        "cavum": {
+          "oblique": {
+            "1": 227,
+            "8": 220,
+            "24": 201,
+            "48": 128,
+            "grayAtLeast8": 195
+          },
+          "axial": {
+            "1": 333,
+            "8": 240,
+            "24": 89,
+            "48": 33,
+            "grayAtLeast8": 73
+          }
+        },
+        "thalami": {
+          "oblique": {
+            "1": 997,
+            "8": 987,
+            "24": 712,
+            "48": 145,
+            "grayAtLeast8": 711
+          },
+          "axial": {
+            "1": 1575,
+            "8": 991,
+            "24": 815,
+            "48": 25,
+            "grayAtLeast8": 933
+          }
+        }
+      }
+    },
+    "pregnancy-late-biometry-30": {
+      "id": "pregnancy-late-biometry",
+      "frame": 30,
+      "savedLabel": "Abdominal circumference plane",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-biometry/media/scan-30.webp",
+          "bytes": 15404,
+          "sha256": "65e547962cf1f626ae7d7c387df1b18b648256ff3a16538b11e9be2284ee5b93"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-biometry/media/section-30.webp",
+          "bytes": 13494,
+          "sha256": "529d30308152d71f26b920dc82b942b65a4cb884e7544a27a5ca59b12c138d81"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-biometry-30-full-overlay.png",
+          "bytes": 94003,
+          "sha256": "4778e1bd08562a26096397c128faaa03d76c5a3debef66f313c5940c6476152a"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-biometry-30-oblique.png",
+          "bytes": 98483,
+          "sha256": "7422d63e0fb404b6e0c3d634da849dd9f7eb820bfeae249ee6309f400149a1cf"
+        },
+        "axial": {
+          "file": "pregnancy-late-biometry-30-axial.png",
+          "bytes": 81044,
+          "sha256": "34b3be92c8623d846dbe12978e0d3224b10c02848ecf0e0f1a2510188712a004"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {
+        "stomach": {
+          "path": "/ultrasound-player/geometry/1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7.mesh",
+          "bytes": 107168,
+          "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7"
+        },
+        "umbilical_vein": {
+          "path": "/ultrasound-player/geometry/6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5.mesh",
+          "bytes": 118400,
+          "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5"
+        },
+        "spine": {
+          "path": "/ultrasound-player/geometry/c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197.mesh",
+          "bytes": 415448,
+          "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197"
+        }
+      },
+      "roleContrast": {
+        "stomach": {
+          "oblique": {
+            "1": 1215,
+            "8": 865,
+            "24": 796,
+            "48": 537,
+            "grayAtLeast8": 737
+          },
+          "axial": {
+            "1": 1621,
+            "8": 1184,
+            "24": 1043,
+            "48": 346,
+            "grayAtLeast8": 689
+          }
+        },
+        "umbilical_vein": {
+          "oblique": {
+            "1": 787,
+            "8": 683,
+            "24": 278,
+            "48": 220,
+            "grayAtLeast8": 287
+          },
+          "axial": {
+            "1": 1608,
+            "8": 1475,
+            "24": 1199,
+            "48": 532,
+            "grayAtLeast8": 1274
+          }
+        },
+        "spine": {
+          "oblique": {
+            "1": 2792,
+            "8": 2365,
+            "24": 1996,
+            "48": 1432,
+            "grayAtLeast8": 2187
+          },
+          "axial": {
+            "1": 1220,
+            "8": 1092,
+            "24": 619,
+            "48": 295,
+            "grayAtLeast8": 916
+          }
+        }
+      }
+    },
+    "pregnancy-late-biometry-48": {
+      "id": "pregnancy-late-biometry",
+      "frame": 48,
+      "savedLabel": "Femur length plane",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-biometry/media/scan-48.webp",
+          "bytes": 15944,
+          "sha256": "f05e45db64467f5e65aaa4555ecae672358722b95b7c7027cd4675ff9de93cd7"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-biometry/media/section-48.webp",
+          "bytes": 14080,
+          "sha256": "ed605092ff7c11fef088d5559955f827c74488bbdcf61e02db555e27498c2d1c"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-biometry-48-full-overlay.png",
+          "bytes": 95666,
+          "sha256": "f9d2d1f164ac28f3b4de1b27b7ce622b39edf0e3951b74f2753124f70cd226d1"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-biometry-48-oblique.png",
+          "bytes": 94005,
+          "sha256": "31904ac0265e4a042762ba9ae9733751833a520dac9b4344ab74c9ab2245e539"
+        },
+        "sagittal": {
+          "file": "pregnancy-late-biometry-48-sagittal.png",
+          "bytes": 104439,
+          "sha256": "972f66a2af09994999dacd0a6ee6f4729f13b68095bbfd9b9b665a14607e8d69"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 65.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {
+        "spine": {
+          "path": "/ultrasound-player/geometry/c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197.mesh",
+          "bytes": 415448,
+          "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197"
+        }
+      },
+      "roleContrast": {
+        "spine": {
+          "oblique": {
+            "1": 2787,
+            "8": 2370,
+            "24": 2009,
+            "48": 1409,
+            "grayAtLeast8": 2194
+          },
+          "sagittal": {
+            "1": 2333,
+            "8": 2150,
+            "24": 1560,
+            "48": 1181,
+            "grayAtLeast8": 1978
+          }
+        }
+      }
+    },
+    "pregnancy-late-cord-12": {
+      "id": "pregnancy-late-cord",
+      "frame": 12,
+      "savedLabel": "Fetal cord insertion",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-cord/media/scan-12.webp",
+          "bytes": 16312,
+          "sha256": "5b5e078a9a21ec3408499526a69c7b1481b38c580731d06f3c7571c9019ee9d4"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-cord/media/section-12.webp",
+          "bytes": 14120,
+          "sha256": "18065c02dc84d30ada4ea4de2a843412bdc075c92c314acd4278b8ec84ac749b"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-cord-12-full-overlay.png",
+          "bytes": 95738,
+          "sha256": "bd104bb887bd31a39da253945aeeb6a67284f37dd9b77d42d624698aea3a5478"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-cord-12-oblique.png",
+          "bytes": 122471,
+          "sha256": "a0daec4dcb535b9e2b4ccfee8c673e66649ea9cd9000e7b045f8a4614d42b866"
+        },
+        "sagittal": {
+          "file": "pregnancy-late-cord-12-sagittal.png",
+          "bytes": 107656,
+          "sha256": "7fbc2e971efd7c7d186abafca4d5af22d0c578e00ed9ab7d3aa2846d48aad00e"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 112.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {
+        "umbilical_vein": {
+          "path": "/ultrasound-player/geometry/6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5.mesh",
+          "bytes": 118400,
+          "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5"
+        }
+      },
+      "roleContrast": {
+        "umbilical_vein": {
+          "oblique": {
+            "1": 2399,
+            "8": 2371,
+            "24": 1758,
+            "48": 1197,
+            "grayAtLeast8": 1918
+          },
+          "sagittal": {
+            "1": 2418,
+            "8": 2394,
+            "24": 2132,
+            "48": 1432,
+            "grayAtLeast8": 2078
+          }
+        }
+      }
+    },
+    "pregnancy-late-cord-48": {
+      "id": "pregnancy-late-cord",
+      "frame": 48,
+      "savedLabel": "Free-loop sampling site",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-cord/media/scan-48.webp",
+          "bytes": 16772,
+          "sha256": "ccc907ecd09fce2e7389cefbc50fc6e51e45a5a8d8cda2432d13bae1868e3b98"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-cord/media/section-48.webp",
+          "bytes": 13740,
+          "sha256": "e1370894932c9c3105f85925236968b229b9ba72debd93e12b88cf4a412fe11b"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-cord-48-full-overlay.png",
+          "bytes": 93782,
+          "sha256": "1dbe1ba824d44214187927ca015a5b696692982e2ce9f39fec23b52d92e8952d"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-cord-48-oblique.png",
+          "bytes": 133168,
+          "sha256": "7b572c51d7a5d1c6fe92fae5bb764c7ca28c66f6d0269c8252f176684059cc1f"
+        },
+        "sagittal": {
+          "file": "pregnancy-late-cord-48-sagittal.png",
+          "bytes": 87933,
+          "sha256": "d460c3cdd9f93efaba837bd83db61f996ced9340e268c93c9f1139566564df56"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 112.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {},
+      "roleContrast": {}
+    },
+    "pregnancy-late-presentation-12": {
+      "id": "pregnancy-late-presentation",
+      "frame": 12,
+      "savedLabel": "Cephalic presentation",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/scan-12.webp",
+          "bytes": 12918,
+          "sha256": "96b4fb4bb992dc29f1a0b32a331249f09ea49a45aa92cfef0993e62ee3a00aaf"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/section-12.webp",
+          "bytes": 12764,
+          "sha256": "6ce897c3ab83d5145db0edebbc5a666e2e6b80661b4057d370d140c883c93aa0"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-presentation-12-full-overlay.png",
+          "bytes": 82687,
+          "sha256": "6dc4048635bdc8ed0735276314b8f39b85defff6fd0735cb169c12655551e93d"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-presentation-12-oblique.png",
+          "bytes": 83689,
+          "sha256": "64b41364d0fd9b317036bffca7d204771be4640d109ce5cc5b7108fb9a353739"
+        },
+        "sagittal": {
+          "file": "pregnancy-late-presentation-12-sagittal.png",
+          "bytes": 78348,
+          "sha256": "4cca75c5a144a8b732725bc068918d283c273b187be7bcb02faa10fb416d945d"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 87.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {
+        "cervical_canal": {
+          "path": "/ultrasound-player/geometry/a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83.mesh",
+          "bytes": 37688,
+          "sha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83"
+        },
+        "maternal_bladder": {
+          "path": "/ultrasound-player/geometry/57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017.mesh",
+          "bytes": 123008,
+          "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017"
+        }
+      },
+      "roleContrast": {
+        "cervical_canal": {
+          "oblique": {
+            "1": 104,
+            "8": 102,
+            "24": 96,
+            "48": 79,
+            "grayAtLeast8": 102
+          },
+          "sagittal": {
+            "1": 111,
+            "8": 105,
+            "24": 93,
+            "48": 81,
+            "grayAtLeast8": 104
+          }
+        },
+        "maternal_bladder": {
+          "oblique": {
+            "1": 1921,
+            "8": 1906,
+            "24": 1811,
+            "48": 1458,
+            "grayAtLeast8": 1884
+          },
+          "sagittal": {
+            "1": 1033,
+            "8": 1018,
+            "24": 712,
+            "48": 407,
+            "grayAtLeast8": 911
+          }
+        }
+      }
+    },
+    "pregnancy-late-presentation-30": {
+      "id": "pregnancy-late-presentation",
+      "frame": 30,
+      "savedLabel": "Placental location",
+      "detail": null,
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/scan-30.webp",
+          "bytes": 15726,
+          "sha256": "ef583a40eb1a2acea60f0bc5c7c7692e26816d6ec8de013da834d7aa5a10b5d7"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/section-30.webp",
+          "bytes": 13438,
+          "sha256": "5916ce3fd3eeb39f82d0c0eb585a79fa6fa1b97968b5695debbf8c3bb97c27a8"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-presentation-30-full-overlay.png",
+          "bytes": 94499,
+          "sha256": "4f8668492e20de00d48ae9fa96282e91a207e22376da3a977751f13e09a94cb9"
+        }
+      },
+      "cameraOverlay": "full",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-presentation-30-oblique.png",
+          "bytes": 87758,
+          "sha256": "f7879a95c7c9de0bf75229a145b2f4a6621bc2d40df5596223e0530ef4bf19ae"
+        },
+        "sagittal": {
+          "file": "pregnancy-late-presentation-30-sagittal.png",
+          "bytes": 82345,
+          "sha256": "52fd22d51c050e5a37d1d19aff562c96b4730d8d9e785491094284f9064cf298"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 87.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {},
+      "roleContrast": {}
+    },
+    "pregnancy-late-presentation-48": {
+      "id": "pregnancy-late-presentation",
+      "frame": 48,
+      "savedLabel": "Vertical fluid pocket",
+      "detail": {
+        "roi": [
+          145,
+          64,
+          355,
+          211
+        ],
+        "boundsMm": [
+          -69.2644,
+          33.8116,
+          68.6079,
+          130.3222
+        ]
+      },
+      "scans": {
+        "scan": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/scan-48.webp",
+          "bytes": 13612,
+          "sha256": "0a22e79903e1d0bf4345d4d705fe4f96bba4cd11b1f9ced0cca97af231b8af56"
+        },
+        "full": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/section-48.webp",
+          "bytes": 11718,
+          "sha256": "52142a68154454b55a419acbd652fe8b663e6901beecc5c6253f336b6398fd24"
+        },
+        "detail": {
+          "path": "/ultrasound-player/sweeps/pregnancy-late-presentation/media/detail-section-48.webp",
+          "bytes": 19556,
+          "sha256": "d0030d343110f45d49c209f05022d76d71b0f1b14091f236fed954a58af6eb49"
+        }
+      },
+      "images": {
+        "full": {
+          "file": "pregnancy-late-presentation-48-full-overlay.png",
+          "bytes": 80695,
+          "sha256": "c4ea136735ebc3072e1076d7bf4eeffcccfe39d338f039b0da46e81a4d7759dc"
+        },
+        "detail": {
+          "file": "pregnancy-late-presentation-48-magnified-overlay.png",
+          "bytes": 120395,
+          "sha256": "37d675f8ea5a422cf619920e165fd6d64dad08247fa5c1f14042cb5ad6114bde"
+        }
+      },
+      "cameraOverlay": "magnified",
+      "cameras": {
+        "oblique": {
+          "file": "pregnancy-late-presentation-48-oblique.png",
+          "bytes": 90647,
+          "sha256": "5db1b3ef6fa99a3aa2f2e7f02a40f6b7f52c79d14652ac28c22e161b06245f04"
+        },
+        "sagittal": {
+          "file": "pregnancy-late-presentation-48-sagittal.png",
+          "bytes": 83827,
+          "sha256": "d4a06ef2146f20e37ce9f237602d47940614af98456e86e4fbc0651611870269"
+        }
+      },
+      "canvas": {
+        "x": 96,
+        "y": 87.875,
+        "width": 978.25,
+        "height": 455
+      },
+      "meshIdentities": {},
+      "roleContrast": {}
+    }
+  },
+  "savedViewSettings": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "torsoOpacity": 0,
+    "zoom": 1.8106393599999995
+  },
+  "neutralForms": {
+    "cavum": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
+        "status": "verified",
+        "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+        "bytes": 47984
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 635.1843376600513,
+        "intersectingNonincidentPairs": 0
+      }
+    },
+    "spine": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/spine.mesh",
+        "status": "verified",
+        "sha256": "c96d4ebac4cc6764ab24e4087579ac2090fade4e4db5a4d45f72ff8694c70197",
+        "bytes": 415448
+      },
+      "topology": {
+        "components": 27,
+        "euler": 54,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 5381.348791216756,
+        "intersectingNonincidentPairs": 0
+      }
+    },
+    "stomach": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
+        "status": "verified",
+        "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+        "bytes": 107168
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 8920.080215916905,
+        "intersectingNonincidentPairs": 0
+      }
+    },
+    "thalami": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
+        "status": "verified",
+        "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+        "bytes": 159464
+      },
+      "topology": {
+        "components": 2,
+        "euler": 4,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 4485.29064244552,
+        "intersectingNonincidentPairs": 0
+      }
+    },
+    "umbilical_vein": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
+        "status": "verified",
+        "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+        "bytes": 118400
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 3143.0025804850757,
+        "intersectingNonincidentPairs": 0
+      }
+    },
+    "cervical_canal": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/cervical-canal.mesh",
+        "status": "verified",
+        "sha256": "a43cd36992a57ab8214651e288b8c5a01501eb8b5b6ea1d7fdfe4a6a6b12ad83",
+        "bytes": 37688
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 142.39046821262107,
+        "intersectingNonincidentPairs": 0
+      }
+    },
+    "maternal_bladder": {
+      "strict": {
+        "path": "models/pregnancy_late_ultrasound/exports/r05/maternal-bladder.mesh",
+        "status": "verified",
+        "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+        "bytes": 123008
+      },
+      "topology": {
+        "components": 1,
+        "euler": 2,
+        "openEdges": 0,
+        "nonmanifoldEdges": 0,
+        "misorientedSharedEdges": 0,
+        "degenerateTriangles": 0,
+        "signedVolumeMm3": 27216.20940612869,
+        "intersectingNonincidentPairs": 0
+      }
+    }
+  },
+  "relationships": {
+    "relations": {
+      "cordEntry": {
+        "cordStart": {
+          "umbilical_vein": 1.0,
+          "cord": 1.0,
+          "fetus": 1.0
+        },
+        "veinStart": {
+          "umbilical_vein": 1.0,
+          "cord": 1.0,
+          "fetus": 1.0
+        },
+        "distanceBetweenAuthoredStartsMm": 0.43283346439624143
+      }
+    },
+    "sectionComponents": {
+      "pregnancy-late-presentation": {
+        "12": {
+          "maternal_bladder": [
+            {
+              "pixels": 1393,
+              "centroidXY": [
+                282.96338837042356,
+                79.57286432160804
+              ],
+              "bbox": [
+                259,
+                62,
+                307,
+                97
+              ]
+            }
+          ],
+          "cervical_canal": [
+            {
+              "pixels": 129,
+              "centroidXY": [
+                289.73643410852713,
+                143.45736434108528
+              ],
+              "bbox": [
+                279,
+                136,
+                301,
+                150
+              ]
+            }
+          ],
+          "calvarium": [
+            {
+              "pixels": 1394,
+              "centroidXY": [
+                209.7532281205165,
+                130.71305595408896
+              ],
+              "bbox": [
+                142,
+                45,
+                250,
+                185
+              ]
+            },
+            {
+              "pixels": 4,
+              "centroidXY": [
+                178.25,
+                53.5
+              ],
+              "bbox": [
+                177,
+                52,
+                179,
+                55
+              ]
+            }
+          ]
+        },
+        "30": {
+          "maternal_bladder": [],
+          "cervical_canal": [],
+          "calvarium": []
+        },
+        "48": {
+          "maternal_bladder": [],
+          "cervical_canal": [],
+          "calvarium": [
+            {
+              "pixels": 565,
+              "centroidXY": [
+                419.37345132743366,
+                201.90442477876107
+              ],
+              "bbox": [
+                406,
+                171,
+                442,
+                220
+              ]
+            }
+          ]
+        }
+      },
+      "pregnancy-late-biometry": {
+        "12": {
+          "cavum": [
+            {
+              "pixels": 193,
+              "centroidXY": [
+                250.0,
+                103.0
+              ],
+              "bbox": [
+                245,
+                94,
+                255,
+                112
+              ]
+            }
+          ],
+          "thalami": [
+            {
+              "pixels": 288,
+              "centroidXY": [
+                237.9375,
+                118.93055555555556
+              ],
+              "bbox": [
+                230,
+                109,
+                246,
+                129
+              ]
+            },
+            {
+              "pixels": 288,
+              "centroidXY": [
+                262.0625,
+                118.93055555555556
+              ],
+              "bbox": [
+                254,
+                109,
+                270,
+                129
+              ]
+            }
+          ],
+          "stomach": [],
+          "umbilical_vein": [],
+          "spine": []
+        },
+        "30": {
+          "cavum": [],
+          "thalami": [],
+          "stomach": [
+            {
+              "pixels": 964,
+              "centroidXY": [
+                276.5933609958506,
+                168.8734439834025
+              ],
+              "bbox": [
+                257,
+                154,
+                296,
+                184
+              ]
+            }
+          ],
+          "umbilical_vein": [
+            {
+              "pixels": 517,
+              "centroidXY": [
+                236.9651837524178,
+                164.9129593810445
+              ],
+              "bbox": [
+                215,
+                143,
+                251,
+                178
+              ]
+            }
+          ],
+          "spine": [
+            {
+              "pixels": 84,
+              "centroidXY": [
+                250.0,
+                224.14285714285714
+              ],
+              "bbox": [
+                244,
+                220,
+                256,
+                227
+              ]
+            }
+          ]
+        },
+        "48": {
+          "cavum": [],
+          "thalami": [],
+          "stomach": [],
+          "umbilical_vein": [
+            {
+              "pixels": 140,
+              "centroidXY": [
+                365.48571428571427,
+                159.37857142857143
+              ],
+              "bbox": [
+                361,
+                151,
+                370,
+                167
+              ]
+            }
+          ],
+          "spine": [
+            {
+              "pixels": 53,
+              "centroidXY": [
+                427.8301886792453,
+                211.50943396226415
+              ],
+              "bbox": [
+                425,
+                207,
+                431,
+                215
+              ]
+            },
+            {
+              "pixels": 56,
+              "centroidXY": [
+                416.0,
+                212.05357142857142
+              ],
+              "bbox": [
+                412,
+                208,
+                420,
+                215
+              ]
+            },
+            {
+              "pixels": 32,
+              "centroidXY": [
+                404.28125,
+                212.28125
+              ],
+              "bbox": [
+                401,
+                210,
+                408,
+                214
+              ]
+            },
+            {
+              "pixels": 15,
+              "centroidXY": [
+                392.3333333333333,
+                213.13333333333333
+              ],
+              "bbox": [
+                390,
+                212,
+                395,
+                214
+              ]
+            },
+            {
+              "pixels": 6,
+              "centroidXY": [
+                380.0,
+                215.5
+              ],
+              "bbox": [
+                379,
+                215,
+                381,
+                216
+              ]
+            }
+          ]
+        }
+      },
+      "pregnancy-late-cord": {
+        "12": {
+          "umbilical_vein": [
+            {
+              "pixels": 827,
+              "centroidXY": [
+                244.59854897218864,
+                172.58887545344618
+              ],
+              "bbox": [
+                234,
+                139,
+                256,
+                211
+              ]
+            }
+          ],
+          "cord": [
+            {
+              "pixels": 299,
+              "centroidXY": [
+                251.51170568561872,
+                144.8628762541806
+              ],
+              "bbox": [
+                242,
+                135,
+                261,
+                154
+              ]
+            },
+            {
+              "pixels": 325,
+              "centroidXY": [
+                336.2923076923077,
+                143.8276923076923
+              ],
+              "bbox": [
+                325,
+                136,
+                348,
+                152
+              ]
+            }
+          ]
+        },
+        "30": {
+          "umbilical_vein": [],
+          "cord": [
+            {
+              "pixels": 261,
+              "centroidXY": [
+                245.97318007662835,
+                147.632183908046
+              ],
+              "bbox": [
+                237,
+                139,
+                255,
+                156
+              ]
+            }
+          ]
+        },
+        "48": {
+          "umbilical_vein": [],
+          "cord": [
+            {
+              "pixels": 240,
+              "centroidXY": [
+                249.33333333333334,
+                153.33333333333334
+              ],
+              "bbox": [
+                241,
+                145,
+                258,
+                162
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "terminalSpine": [
+      {
+        "faces": 16,
+        "rasExtentMm": [
+          0.9258692264556885,
+          0.3860170841217041,
+          0.6269502639770508
+        ],
+        "signedPlaneDistanceRangeMm": {
+          "30": [
+            95.67939255894584,
+            96.30811920058267
+          ],
+          "48": [
+            7.151475653372039,
+            8.082607266142745
+          ]
+        }
+      },
+      {
+        "faces": 16,
+        "rasExtentMm": [
+          0.8785640001296997,
+          0.37246227264404297,
+          0.7637286186218262
+        ],
+        "signedPlaneDistanceRangeMm": {
+          "30": [
+            95.53269113608097,
+            96.29799415797338
+          ],
+          "48": [
+            17.634422296743978,
+            18.517979865470256
+          ]
+        }
+      }
+    ]
+  },
+  "sourceImages": {
+    "witnesses/pregnancy-late-biometry-12-cavum.webp": {
+      "sha256": "0f9b52f59d332afe4201e182f265ce47b834a35df962e340b8e65d46a2bd86d9",
+      "bytes": 27714
+    },
+    "independent-r1/cavum-neutral.webp": {
+      "sha256": "135d1c1a4ad98aecc9d3f338746cdd4619c4925a0b64b5ef13281a4f12ec392f",
+      "bytes": 8976
+    },
+    "witnesses/pregnancy-late-biometry-12-thalami.webp": {
+      "sha256": "6151da11ba4aaa804743c8b2a7545b0f290d9a655b4c465da15880a677cbc307",
+      "bytes": 28138
+    },
+    "independent-r1/thalami-neutral.webp": {
+      "sha256": "b83a6b71d2cfe0a42b2c02a075209b40eed550c87ddc7c161e644ab71012a12d",
+      "bytes": 15498
+    },
+    "witnesses/pregnancy-late-biometry-30-stomach.webp": {
+      "sha256": "c0ff41af9a562e6a211ff29dc56af5f96c0513f2f3c7e15779b485b59a0abb40",
+      "bytes": 30680
+    },
+    "independent-r1/stomach-neutral.webp": {
+      "sha256": "33ba289d63f27ecb8d5444c73cf01cbab808477efc80d541d10655d234def5cc",
+      "bytes": 12644
+    },
+    "witnesses/pregnancy-late-biometry-30-umbilical_vein.webp": {
+      "sha256": "7ba7831e1f00b837f3d60afca5cfb16e3adbea53b4a7e4ea68bf9869a2e146bc",
+      "bytes": 29820
+    },
+    "independent-r1/umbilical_vein-neutral.webp": {
+      "sha256": "db91d4de87751d42fd20bb30d51ab32481a4a00be90a7ed064a37bb84280e1cb",
+      "bytes": 11882
+    },
+    "witnesses/pregnancy-late-biometry-30-spine.webp": {
+      "sha256": "22a9734e4373ed534d28ff172338d4d5fdc80493f3b3321634dcab388522c963",
+      "bytes": 29920
+    },
+    "witnesses/pregnancy-late-biometry-48-spine.webp": {
+      "sha256": "9f59e41a843c7a6c10100234c68f1cc1a95a7f0aec4408793b20b33612de1fad",
+      "bytes": 30336
+    },
+    "independent-r1/spine-neutral.webp": {
+      "sha256": "920d2f7b19d1fcb1102c638b8c5469202ec0ab3eab494e52b451f1bacea4aa6f",
+      "bytes": 6666
+    },
+    "witnesses/pregnancy-late-cord-12-umbilical_vein.webp": {
+      "sha256": "e63334ad746a9439b6d6686d8e102cb8d703c1e6982b7ce0db8a529d162444cd",
+      "bytes": 31962
+    },
+    "witnesses/pregnancy-late-presentation-12-cervical_canal.webp": {
+      "sha256": "88822ff90aea4748399756a8a5b5ff5da973d136373d13a33849b5fb54db9381",
+      "bytes": 26354
+    },
+    "independent-r1/cervical_canal-neutral.webp": {
+      "sha256": "75d55e17ace03364025b02b3dfd4ec80cb3a31e5d52af739911a27043ed12dc1",
+      "bytes": 6920
+    },
+    "witnesses/pregnancy-late-presentation-12-maternal_bladder.webp": {
+      "sha256": "ac3d2efbf35b6d29f8d9e7f53779dbe320c2a6dd9d8c623624be8877fd084455",
+      "bytes": 27850
+    },
+    "independent-r1/maternal_bladder-neutral.webp": {
+      "sha256": "f4f0f6014a581280c3d7919df8e18a6708314a94d14d01427b19060fe0c0ddf9",
+      "bytes": 10570
+    }
+  }
+}

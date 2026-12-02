@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:s1127:internal-jugular-left",
+  "title": "s1127 traced left internal jugular display",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/internal_jugular_left_s1127",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
+      "title": "s1127 contrast CT",
+      "subject": "s1127",
+      "sourceType": "external CT",
+      "url": "https://zenodo.org/records/10047263",
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
+      "bytes": 35459438
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1127:common-carotid-artery-left",
+      "title": "TotalSegmentator v2.0.1 s1127 left common carotid artery mask",
+      "sourceType": "external segmentation",
+      "sha256": "1afcd7bef5e969daa5b4f09788dfabbd05d4a8fd260a140b90370e957e70fb10",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "subject": "s1127",
+      "bytes": 31074
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1127:brachiocephalic-vein-left",
+      "title": "s1127 left brachiocephalic label for inferior proximity",
+      "subject": "s1127",
+      "sourceType": "external segmentation",
+      "url": "https://zenodo.org/records/10047263",
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "sha256": "0bbfdace618a2be3a9f039dd1188cc940501d492517b741ef74b7a33cefa3f48",
+      "bytes": 30888
+    },
+    {
+      "sourceId": "source:repo:s1127:left-jugular-contrast-trace",
+      "title": "Left axial seed locations and contrast-column trace",
+      "subject": "s1127",
+      "sourceType": "repository recipe",
+      "license": "Repository trace code. The contrast CT and masks retain source attribution.",
+      "path": "models/internal_jugular_left_s1127/rebuild.py",
+      "sha256": "cf8018db6e08c9b2c17b9cf8aafb5cbc892decc51f2fbd9b80c6008a23e11163",
+      "bytes": 8787,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_carotid.py",
+          "sha256": "0d9237ffd76a25c12061b5b477bf8a6ba65c2b777d9805af7ec505596a1bbb91",
+          "bytes": 24080
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_thyroid.py",
+          "sha256": "cfb1bef678c16d82e5daa8f2fdd6a7a08f394b2b9ecded624810d6c1496cb4de",
+          "bytes": 16557
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/verify_carotid.py",
+          "sha256": "9f048e49bad9db1a8a6d49232a072869d86f171ba578074d00307d28c3c9d107",
+          "bytes": 7718
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "internal-jugular-vein-left",
+      "label": "Traced left internal jugular region",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/internal_jugular_left_s1127/rebuild.py",
+        "sha256": "cf8018db6e08c9b2c17b9cf8aafb5cbc892decc51f2fbd9b80c6008a23e11163",
+        "bytes": 8787
+      },
+      "frame": {
+        "convention": "voxel-index",
+        "units": "voxel",
+        "evidence": "experiments/ultrasound-sweep/build_thyroid.py",
+        "axes": [
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ]
+      },
+      "sourceIds": [
+        "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
+        "source:totalsegmentator-v2.0.1:s1127:common-carotid-artery-left",
+        "source:totalsegmentator-v2.0.1:s1127:brachiocephalic-vein-left",
+        "source:repo:s1127:left-jugular-contrast-trace"
+      ],
+      "partIds": [
+        "internal-jugular-vein-left"
+      ],
+      "exports": [
+        {
+          "id": "internal-jugular-vein-left",
+          "path": "models/internal_jugular_left_s1127/exports/r01/internal-jugular-vein-left.mesh",
+          "sha256": "eb9ecadbdec1d95ccffc5bc2d624211318245adee2dde3a6f0323613f1e13d30",
+          "bytes": 30488,
+          "triangles": 1692,
+          "format": "mesh",
+          "partIds": [
+            "internal-jugular-vein-left"
+          ],
+          "voxelGrid": {
+            "case": "s1127",
+            "shape": [
+              275,
+              275,
+              409
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -191.59765625
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -35.09765625
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                -311.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/internal_jugular_left_s1127/exports/r01/internal-jugular-vein-left.mesh",
+      "sha256": "eb9ecadbdec1d95ccffc5bc2d624211318245adee2dde3a6f0323613f1e13d30",
+      "bytes": 30488
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "The closed crop ends serve display and slicing. This is an orientation candidate for independent review. Flow, compressibility, wall thickness and clinical caliber were outside its evidence."
+  ]
+}

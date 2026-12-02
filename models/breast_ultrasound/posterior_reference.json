@@ -1,0 +1,74 @@
+{
+  "exports": {
+    "chest_wall": {
+      "path": "models/breast_ultrasound/exports/posterior-r01/chest-wall.mesh",
+      "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+      "bytes": 93344,
+      "triangles": 5184
+    }
+  },
+  "sourceCommit": "cc94976aa8cb0543448f261288cfd94fb52e4647",
+  "officialManifest": {
+    "sha256": "ac4a1acb83126b5827afab11353595eb7923bd2a83fa6d7979c3081a4ca3c5ef",
+    "bytes": 4339256
+  },
+  "skin": {
+    "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+    "bytes": 12246132
+  },
+  "sources": {
+    "experiments/ultrasound-sweep/breast_anatomy.py": {
+      "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+      "bytes": 14018
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/gallery_reference_sources.py": {
+      "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+      "bytes": 6027
+    },
+    "experiments/ultrasound-sweep/gallery-reference-assets.json": {
+      "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+      "bytes": 10089
+    },
+    "experiments/ultrasound-sweep/build_study.py": {
+      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+      "bytes": 8947
+    },
+    "experiments/ultrasound-sweep/display_body.py": {
+      "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+      "bytes": 8311
+    },
+    "experiments/ultrasound-sweep/breast_layers.py": {
+      "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+      "bytes": 6324
+    },
+    "experiments/ultrasound-sweep/breast_nipple.py": {
+      "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+      "bytes": 4901
+    },
+    "experiments/ultrasound-sweep/build_breast.py": {
+      "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+      "bytes": 39983
+    },
+    "experiments/ultrasound-sweep/breast_compression.py": {
+      "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+      "bytes": 3001
+    },
+    "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb": {
+      "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+      "bytes": 32567624
+    }
+  },
+  "authoredCase": "hra-breast-right",
+  "scopes": [
+    "breast",
+    "breast-subareolar"
+  ]
+}

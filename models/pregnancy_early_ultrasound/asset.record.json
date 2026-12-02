@@ -29,13 +29,64 @@
         },
         {
           "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236",
-          "bytes": 4880
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
         }
       ],
       "limitations": [
         "Modeled teaching anatomy for static exterior orientation and landmark placement.",
         "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
+      ]
+    },
+    {
+      "sourceId": "source:gestation:early-maternal-context-r01",
+      "title": "Modeled gestational rim from the exact authored standalone field",
+      "subject": "authored-pregnancy-7-weeks",
+      "sourceType": "project-authored field recipe",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/inputs.json",
+      "bytes": 2776,
+      "sha256": "0bdaa14e054a801dcad05443669bd2596ef18c7168b4bb29ade5b69159c1c675",
+      "evidence": [
+        {
+          "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/rebuild.py",
+          "bytes": 2603,
+          "sha256": "3da06b2a6f3d1a17cc812835c13d7e1fdd2a1839facc33653536a6c87203c024"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "bytes": 22560,
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_early_pregnancy.py",
+          "bytes": 14044,
+          "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        }
+      ],
+      "limitations": [
+        "The same authored stage and native frame supply this reduced static orientation surface.",
+        "The original modeled acquisition and Worked playback retain their exact inputs and output bytes."
       ]
     }
   ],
@@ -63,6 +114,16 @@
     {
       "partId": "embryo",
       "label": "Flexed embryo",
+      "registration": "native"
+    },
+    {
+      "partId": "torso",
+      "label": "Seven-week maternal torso",
+      "registration": "native"
+    },
+    {
+      "partId": "gestational-rim",
+      "label": "Modeled gestational rim",
       "registration": "native"
     }
   ],
@@ -152,6 +213,93 @@
         }
       ],
       "qualifications": []
+    },
+    {
+      "revisionId": "r02",
+      "status": "provisional",
+      "recipe": "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_early_ultrasound/recipes/authored-torso-r02/inputs.json",
+        "sha256": "c5b95c1cf4f5afb25d692803bed39f4d99662401daca54390254295d91710c40",
+        "bytes": 2559
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "case": "authored-pregnancy-7-weeks",
+        "millimetresPerUnit": 1.5,
+        "evidence": "models/pregnancy_early_ultrasound/recipes/authored-torso-r02/inputs.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-early"
+      ],
+      "partIds": [
+        "torso"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "torso",
+          "path": "models/pregnancy_early_ultrasound/exports/r02/torso.mesh",
+          "format": "mesh",
+          "partIds": [
+            "torso"
+          ],
+          "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+          "bytes": 864032,
+          "triangles": 48000
+        }
+      ]
+    },
+    {
+      "revisionId": "maternal-context-r01",
+      "status": "provisional",
+      "recipe": "recipes/maternal-context-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/inputs.json",
+        "bytes": 2776,
+        "sha256": "0bdaa14e054a801dcad05443669bd2596ef18c7168b4bb29ade5b69159c1c675"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-7-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:authored:gestational-model-early",
+        "source:gestation:early-maternal-context-r01"
+      ],
+      "partIds": [
+        "gestational-rim"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "gestational-rim",
+          "path": "models/pregnancy_early_ultrasound/exports/maternal-context-r01/gestational-rim.mesh",
+          "format": "mesh",
+          "partIds": [
+            "gestational-rim"
+          ],
+          "bytes": 179156,
+          "sha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+          "triangles": 9950
+        }
+      ]
     }
   ],
   "artifacts": [],
@@ -180,6 +328,16 @@
       "path": "models/pregnancy_early_ultrasound/exports/r01/embryo.mesh",
       "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
       "bytes": 54032
+    },
+    {
+      "path": "models/pregnancy_early_ultrasound/exports/r02/torso.mesh",
+      "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "bytes": 864032
+    },
+    {
+      "path": "models/pregnancy_early_ultrasound/exports/maternal-context-r01/gestational-rim.mesh",
+      "bytes": 179156,
+      "sha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98"
     }
   ],
   "uses": [],

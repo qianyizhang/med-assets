@@ -1,0 +1,674 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "evidenceSha256": {
+    "heart-aortic_outflow.png": "c2cc361077ccd09694ba8d9b8de86e9786b3e08dd7bdd3c94551753160b65bdc",
+    "heart-frame-22-overlay.png": "918f457a17c3bfc144250b86d3294ac15f6a45e7dde0b276dd0ae4dd3ed1006d",
+    "heart-diaphragm.png": "0a591c2f50505bbda4f3be52197a81416ccaf47eab8bc807a50109a15f793500",
+    "heart-frame-8-overlay.png": "6e2b9d9f3e814847c85a98e20544e897a8dae007ac1ab55e199d327ff9424a73",
+    "heart-frame8-identities.png": "e6bf6f05e5b4f4e8f1a81de4d424f50125ab2e8794fafda0d0e8f7349f709bbb",
+    "heart-left_ventricle.png": "e40c484e8b7f31466d719023136ceec2856f6f3768d91e17ee507b93f03ae9cb",
+    "heart-lungs.png": "91e0cf2bae3391dff8eb84dd2c61ff9d709dcb66257ed89af1d63ec4b4fa81d8",
+    "heart-pulmonary_outflow.png": "17c18d407f48a2437567ea1636a32e49f6cfa526f26dae1c16db67d915589e2d",
+    "heart-frame-35-overlay.png": "902e06d7fcd044810ae45b476a78ad1b3f9aac448e902b1601be006236f8bdba",
+    "heart-right_atrium.png": "4b23871b2d424bbc043f9e51a48fe226e597b0590ff53315c2eeb5575f93d0d7",
+    "heart-right_ventricle.png": "8c4e4095f6f6babcddf68f1df904067dd1afa30eafe5182c33376ffb678cc620",
+    "heart-superior_vena_cava.png": "2707f63cc4765fcd4a6e977e73635087e0ee0a30e5f53651a16e8425fb2f8b44",
+    "heart-frame-42-overlay.png": "54901abaa40c6cbc482c7977b30862d7a13503769790b076db7fea6a7c1172c1",
+    "heart-trachea.png": "5baf0d37169790c4477905b47439d1c3db3514601134eaf891f0a0d68259992b",
+    "heart-frame-48-overlay.png": "b949af0cbcd2debbbd01dbe5a13cffddf1c71991875476b4c1faefe0cf3d11aa",
+    "tail-fetal_bladder-views.png": "2923394c1109fd1ee2ee42c335fd08a5324f4a50d265ac0ce6079828538eead2",
+    "tail-fetal_bladder-neutral.png": "718fb351997650e98b62e850b07ecdb09efe13d6243751c7a61d76b2cddb9a17",
+    "tail-falx-views.png": "5be4ef041b18781831b588a01421f781d25bda0cfc37acd4bf429c5395ec66cb",
+    "tail-falx-neutral.png": "56943cb785a771b9047e5b8fa5953696b9fd02b199015a2ad17fbec96827fa06",
+    "tail-femur-views.png": "f67eb0c70f41a8defac245c6f7f0a9d3383b6236535f90e47fd385c087f8022c",
+    "tail-femur-neutral.png": "aae9d49fd50736d20895141e4fcec304c8a10db45907b9817b720d76af89a122",
+    "feet-task.png": "bd3f1612f962fe6caa0c72cb9a35644ff273ef7507a17c199c26f3812868eeea",
+    "feet-neutral.png": "22bd8389b5853d005246da28f124dac027cee9f817796a240a639418f34bc3b3"
+  },
+  "measurementsSha256": "6a9122d0b0b51b0869a201aeec49720edb3cc9d50fe3f81628baac022c9254eb",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "aortic_outflow",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
+      "meshSha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8",
+      "baseline": "30f89f51c7ddc6f60f1115aa0e5484c3595b8a93ca7a85ab4a3c74ab65ad0a32",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled aortic outflow beside the left ventricular body at the saved frame-22 stop, then distinguish its profile from the other upper thoracic vessels at frames 42 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.092 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 22, follow the pink lateral profile beside the left ventricle. At 42 the smaller round profile lies below the broader violet profile. At 48 the separate upper limbs remain distinguishable away from their overlap. Worst outline change 0.56 px.",
+        "economy": "12,200 to 2,000 triangles and 219,632 to 36,032 bytes. Worst 24-view silhouette difference 0.56 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence. Frame 48 contains locally overlapping projected profiles with separate upper limbs.",
+      "comparison": {
+        "label": "Frame 22 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-aortic_outflow.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 22 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-22-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "diaphragm",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm",
+      "meshSha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec",
+      "baseline": "9517047a3fc669fe0cbf919383c43678e56e14d2d18362adad8eb06b3f0a1600",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the bowed inferior boundary below the modeled heart and lungs in the frame-8 oblique scene, using the corresponding overlay for orientation.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The frame-8 plane misses the sheet in both deliveries. The sections at frames 22 and 35 corroborate its retained inferior placement.",
+        "form": "The thin bowed contour survives the lighter display in the oblique view and matched sections.",
+        "readability": "At 8, oblique shows the shallow bowed inferior sheet under the cardiac and lung group. The corresponding section orients that group but misses the diaphragm in both B3 and candidate. Actual sections at 22/35 corroborate the sheet; worst silhouette displacement 0.35 px.",
+        "economy": "43,596 to 10,000 triangles and 784,760 to 180,032 bytes. Worst 24-view silhouette difference 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence. The frame-8 section supplies orientation for the heart and lungs. Its plane lies clear of the diaphragm.",
+      "comparison": {
+        "label": "Frame 8 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-diaphragm.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 8 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-8-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "left_atrium",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium",
+      "meshSha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b",
+      "baseline": "028aa1ab12a6ec411b74bd514ea5fc4f1403352d74ee1b24c2652a5b17338338",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the rounded modeled left atrium behind the left ventricle using the sagittal 3D scene and the magnified frame-8 four-chamber section.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.024 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 8, the rounded posterior patch in the ordinary sagittal view sits behind the ventricle. The same side of the magnified section shows a round atrium below the tapered ventricle. Registered cut Dice 0.9986. Axial/oblique alone give a weak outline.",
+        "economy": "6,080 to 2,000 triangles and 109,472 to 36,032 bytes. Worst 24-view silhouette difference 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence. Axial and oblique provide a weak contour and the coronal view does not expose this surface in the tested preset.",
+      "comparison": {
+        "label": "Frame 8 sagittal 3D, ordinary and Hide fetal exterior",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame8-identities.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 8 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-8-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "left_ventricle",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+      "meshSha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21",
+      "baseline": "af882cb0efb94e339f23b5ccbade6afbac7f70bd92429849cb0d62562ba0c76b",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled left ventricular body in the frame-8 chamber arrangement and orient it to the illustrated aortic outflow at frame 22.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.039 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 8, the tapered upper-right profile in the image sits anterior to its round atrial neighbor. At 22, the illustrated aortic envelope crosses the ventricular profile. Axial and sagittal show its body within the heart. Its modeled extent survives the lighter trial with 0.50 px worst departure.",
+        "economy": "11,776 to 2,000 triangles and 212,000 to 36,032 bytes. Worst 24-view silhouette difference 0.50 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence.",
+      "comparison": {
+        "label": "Frame 8 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-left_ventricle.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 8 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-8-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "lungs",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs",
+      "meshSha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa",
+      "baseline": "e075d1179e3835829d30f828480b351e77e2bc35179847c21d3614495cc2f701",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the paired modeled pulmonary envelopes on either side of the heart at the saved frame-8 stop.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.030 mm.",
+        "form": "The two shells retain their curved surfaces and inward-facing cardiac margins in neutral rotation.",
+        "readability": "At 8, two discrete envelopes flank the cardiac cut, each with an inward-facing margin. The two shells and their cardiac impressions persist on neutral rotation. The low-opacity oblique scene gives depth context. Frame-8 cut Dice 0.9984.",
+        "economy": "22,916 to 10,000 triangles and 412,544 to 180,056 bytes. Worst 24-view silhouette difference 0.50 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence.",
+      "comparison": {
+        "label": "Frame 8 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-lungs.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 8 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-8-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "pulmonary_outflow",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:pulmonary-outflow",
+      "meshSha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+      "baseline": "c23431f82e62e65640d538eaac347147269f7486e0a86246bcc1c5330770955c",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled pulmonary outflow beside the right ventricular body at frame 35, then distinguish its upper thoracic profile from the aortic and caval profiles.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.124 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 35, the violet oblique profile lies beside the right ventricular body. At 42 it is the broader upper profile beside the aorta and across from the cava. Frame 48 confirms its distinct upper limb. Worst turning view 0.75 px and maximum sampled cut departure 0.1244 mm.",
+        "economy": "9,164 to 2,000 triangles and 164,984 to 36,032 bytes. Worst 24-view silhouette difference 0.75 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence. Frame 48 contains locally overlapping projected profiles with separate upper limbs.",
+      "comparison": {
+        "label": "Frame 35 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-pulmonary_outflow.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 35 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-35-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "right_atrium",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+      "meshSha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7",
+      "baseline": "c727f33b49f4c22e64eaf9d70d7dd469e2d51a0684ef8a3472b07d23177c8e69",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled posterior-right atrial surface relative to the right ventricle at the frame-8 four-chamber stop.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.020 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 8, the rounded lower-left profile in the image sits behind its ventricle. Oblique shows the atrial envelope beneath the group of vessels. The small caval projection overlaps the atrial cut locally. Section Dice 0.9985.",
+        "economy": "6,984 to 2,000 triangles and 125,744 to 36,032 bytes. Worst 24-view silhouette difference 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence.",
+      "comparison": {
+        "label": "Frame 8 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-right_atrium.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 8 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-8-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "right_ventricle",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle",
+      "meshSha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a",
+      "baseline": "dc04829a7604bf5bd2755abc419c90d4540eca35333107f667c273fa5fc983f5",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled right ventricular body in the frame-8 chamber arrangement and orient it to the illustrated pulmonary outflow at frame 35.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.030 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 8, the upper-left tapered profile lies in front of its round atrial neighbor. At 35, the violet pulmonary profile meets its projected body. The two-view chamber outline and registered cut support position.",
+        "economy": "9,664 to 2,000 triangles and 173,984 to 36,032 bytes. Worst 24-view silhouette difference 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence.",
+      "comparison": {
+        "label": "Frame 8 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-right_ventricle.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 8 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-8-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "superior_vena_cava",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava",
+      "meshSha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4",
+      "baseline": "d00d7918363001738da3fa2cbb320115ed94a9070fbde064ff4b18ce5cde2fea",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled caval profile on fetal right, which appears on image left, beside the two outflow profiles at frames 42 and 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.021 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 42/48 the small blue caval cut remains on modeled fetal right, image left, distinct from the two outflows. Its long shallow 3D profile supplies a second orientation. The short envelope represents position. Cut Dice 0.9932/0.9939.",
+        "economy": "5,356 to 2,000 triangles and 96,440 to 36,032 bytes. Worst 24-view silhouette difference 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence.",
+      "comparison": {
+        "label": "Frame 42 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-superior_vena_cava.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 42 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-42-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-heart",
+      "part": "trachea",
+      "revision": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+      "meshSha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab",
+      "baseline": "3446b7e03ead4a11f0fcba70c6a1b45bbbbae2f2d127144f429b5b8a686d9422",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled tracheal profile behind the upper thoracic vessel profiles in the saved frame-48 section and corresponding 3D views.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The original authored frame and modeled outline persist. The largest sampled saved or neighboring section difference is 0.012 mm.",
+        "form": "The authored closed surface retains the visible contour and scale under two neutral projections and in the delivered palette.",
+        "readability": "At 48 the small mint profile lies posterior to the vessel profiles, image bottom. The axial and oblique scenes show the separate short course. Its blunt closed ends are schematic. Frame-48 cut Dice 0.9904.",
+        "economy": "3,180 to 2,000 triangles and 57,272 to 36,032 bytes. Worst 24-view silhouette difference 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored 20-week model. Clinical fidelity, flow, patency, measured caliber and structural continuity require separate evidence.",
+      "comparison": {
+        "label": "Frame 48 axial and oblique witness",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-trachea.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 48 magnified anatomy overlay",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-frame-48-overlay.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-signed.md"
+        },
+        {
+          "label": "Exact mesh, stage and route readback",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/heart-exact-audit.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-abdomen",
+      "part": "fetal_bladder",
+      "revision": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder",
+      "baseline": "529150548465fb7a5ad6f2cd2533f35fbd31c29ef4823293b5b2c6f29af282e6",
+      "meshSha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+      "task": "Locate the modeled fetal bladder between the paired umbilical arteries at frame 36.",
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · independent agent assessment",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The unaltered nonzero triangles and signed volume survive the preparatory index weld. In the final packed cut, the left and right arterial centers lie at −6.26 and +6.25 mm along the frame-36 width axis, on opposite sides of the bladder centered at −0.005 mm. The cut shifts by at most 0.0145 mm.",
+        "form": "The rounded, closed authored ellipsoid keeps its profile under oblique and reverse neutral light. Small flat facets become visible in the enlarged diagnostic. There is no newly modeled internal or fine anatomical detail.",
+        "readability": "The magnified overlay directly shows one rounded central bladder between two arterial profiles. Oblique shows the paired course with the fetal exterior hidden. The axial projection partly superimposes vessels and bladder.",
+        "economy": "4,744 to 2,000 triangles and 85,424 to 36,032 bytes for the single shell. The 24-view worst boundary shift is 0.35 px at 3 px/mm."
+      },
+      "note": "Static orientation in the authored acquisition frame. Clinical assessment and measurement are outside this review.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 36 signed scene and section",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-fetal_bladder-views.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Neutral surface pair",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-fetal_bladder-neutral.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-signed.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "falx",
+      "revision": "anatomy:authored:pregnancy-late@fetal-tail-r01:falx",
+      "baseline": "e179356c76931892712b1c2648d5ac01ca23649fea38a7f60319c98530ce7c24",
+      "meshSha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+      "task": "Locate the thin modeled midline falx in the oblique head view and head section at frame 12.",
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · independent agent assessment",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The packed frame-12 profile is centered within 0.001 mm of the cavum center along the width axis and falls between thalamic centers at ±8.94 mm. The saved cut differs by at most 0.0814 mm, preserving the authored midline.",
+        "form": "The single thin, rounded sheet preserves both faces and its narrow border in the neutral comparison. This authored landmark approximates dural form.",
+        "readability": "The oblique view shows the broad face in relation to the cavum and calvarium. The axial view shows it edge-on and the full head overlay separates the midline from the paired thalami. The contextual toggle helps isolate the face.",
+        "economy": "69,480 to 2,000 triangles and 1,250,672 to 36,032 bytes. The 24-view worst boundary shift is 0.50 px. The sheet keeps its single closed outline across all three section offsets."
+      },
+      "note": "Static orientation in the authored acquisition frame. Clinical assessment and measurement are outside this review.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 12 signed scene and section",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-falx-views.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Neutral surface pair",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-falx-neutral.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-signed.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-late-biometry",
+      "part": "femur",
+      "revision": "anatomy:authored:pregnancy-late@fetal-tail-r01:femur",
+      "baseline": "a6597a946979b96c1ff176e3a49ba2151c8f3799b8d0d24ec627aa4399f6aec5",
+      "meshSha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
+      "task": "Distinguish the paired modeled femoral shafts in the sagittal scene and locate the long diaphysis in the full frame-48 section.",
+      "reviewedOn": "2026-12-01",
+      "reviewer": "Astra High · independent agent assessment",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Two closed shafts preserve their ends within 0.0083 mm along the stock long axes. The saved cut crosses a single long diaphysis. The second shaft stays 36.85 mm clear of that plane.",
+        "form": "Both separate, slightly tapered shafts retain rounded ends in two neutral views. End contours support static shaft orientation within the authored representation.",
+        "readability": "The sagittal view separates the two shafts next to the segmented spine. Oblique superimposes one shaft on the spine. The current full frame-48 overlay shows the single long section; the saved task has no magnifier or caliper declaration.",
+        "economy": "10,984 to 5,000 triangles and 197,768 to 90,056 bytes for two shafts. Worst turning boundary difference is 0.56 px and saved cut difference is 0.0317 mm."
+      },
+      "note": "Static orientation in the authored acquisition frame. Clinical assessment and measurement are outside this review.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 48 signed scene and section",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-femur-views.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Neutral surface pair",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-femur-neutral.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/tail-signed.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "feet",
+      "revision": "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
+      "meshSha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
+      "baseline": "fc435b6ab554ef74ca65a29286fc5f27c7826e038a817d88f69f4318e0d659e7",
+      "reviewer": "Astra High · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the modeled foot ossification landmarks in the oblique and sagittal views beside the matched magnified section at Mid Spine and Limbs frame 48.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "All 14 authored shells and their individual Euler values are retained, including the three handles. The saved cut keeps the round heel profile, elongated ray section and tiny separate profile, with 0.1173 mm maximum departure from stock. All 8,629 protected directed faces are exact.",
+        "form": "Both neutral comparison views show a round heel and fan of ossification rays in each modeled foot. The reduced heel is slightly more faceted at close inspection. This display supports the authored schematic landmarks.",
+        "readability": "In oblique and sagittal views, both heel-and-ray groups are visible with the fetal exterior hidden. Sagittal superimposes another limb segment near the lower group. The matching magnified section separates the round and elongated profiles; positive feet and spine omission controls distinguish their contributions.",
+        "economy": "31,448 to 13,000 triangles and 566,336 to 234,272 delivered bytes. Both 8,000-face trials missed the contour limit. The 13,000-face repair meets all 24 original contours at 0.7071 px worst, preserves the gaps and clears the four parent crossings. Nine browser geometry requests are retained."
+      },
+      "note": "Static orientation in the authored 20-week field. Individual bone identification, digit counts, biometry and clinical interpretation are outside the assessment.",
+      "rubric": "docs/guides/asset-quality.md",
+      "comparison": {
+        "label": "Frame 48 matched sagittal and oblique 3D and magnified section",
+        "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/feet-task.png",
+        "candidateLabel": "Independently reviewed saved view",
+        "views": [
+          {
+            "label": "Neutral bilateral feet",
+            "candidate": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/feet-neutral.png",
+            "candidateLabel": "Independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-fetal-landmarks-wave-5a/feet-q12-signed.json"
+        }
+      ]
+    }
+  ]
+}

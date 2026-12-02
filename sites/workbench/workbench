@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+site=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+repo=$(CDPATH='' cd -- "$site/../.." && pwd)
+study="$repo/experiments/ultrasound-sweep"
+command=${1:-}
+if [ "$#" -gt 0 ]; then shift; fi
+case "$command" in
+    build|serve)
+        export PYTHONPATH="$repo:$study${PYTHONPATH:+:$PYTHONPATH}"
+        exec "${WORKBENCH_PYTHON:-python3.12}" -m "sites.workbench.$command" "$@"
+        ;;
+    check)
+        url=${1:-http://127.0.0.1:8874/}
+        node "$site/tests/review.mjs" "$url"
+        exec node "$site/tests/playback.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
+        ;;
+    check-assets)
+        url=${1:-http://127.0.0.1:8874/}
+        exec node "$site/tests/assets.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
+        ;;
+    *)
+        echo 'Usage: sites/workbench/workbench {build|serve|check|check-assets} [arguments]' >&2
+        exit 2
+        ;;
+esac

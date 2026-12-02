@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "kidney-left",
+      "part": "kidney_left",
+      "baseline": "c863c681ee3b6ea9ce42944292c205a097eceeb46d28c6cdaeaf7c6650b0eb69",
+      "revision": "anatomy:s1233:kidney-left@r01:kidney-left",
+      "meshSha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21",
+      "reviewer": "Codex · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the superior and inferior poles and medial hilar recess at frame 12, then use frame 48 to confirm that the section crosses the renal body.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The deterministic replay matches the native s1233 mesh. CT half-label p95/max are 0.86/2.47 mm globally and 1.02/1.63 mm across three protected planes, with a −0.05% volume change and a closed outward Euler-2 shell.",
+        "form": "Both rounded poles and the open medial indentation are recognizable. The reverse neutral view reveals the depth of the indentation. Shallow bands remain at the inferior tip.",
+        "readability": "Oblique shows the poles. Coronal and the documented low-torso orbit expose the medial recess at frame 12. The source overlay shows the open medial boundary, and frame 48 confirms a transverse section through the body.",
+        "economy": "The exact prior exterior has 25,752 triangles and 463,568 bytes. The reviewed exterior has 4,800 triangles and 86,432 bytes. Maximum turning-silhouette departure is 0.71 px at 3 px/mm across 24 views."
+      },
+      "note": "This assessment covers exterior orientation at the standalone saved stops. Renal length, collecting-system and other internal anatomy, diagnostic interpretation and unrestricted section tracing require separate evidence.",
+      "comparison": {
+        "label": "Left renal long axis · frame 12",
+        "candidate": "asset-reviews/left-kidney-standalone-wave-5a/frame-12-oblique.webp",
+        "candidateLabel": "Both renal poles in the ordinary oblique view",
+        "views": [
+          {
+            "label": "Medial recess · frame 12",
+            "candidate": "asset-reviews/left-kidney-standalone-wave-5a/frame-12-coronal.webp",
+            "candidateLabel": "Coronal view at the same saved pose"
+          },
+          {
+            "label": "Medial recess after orbit · frame 12",
+            "candidate": "asset-reviews/left-kidney-standalone-wave-5a/frame-12-orbit.webp",
+            "candidateLabel": "Same pose, torso opacity at zero and camera rotated"
+          },
+          {
+            "label": "Long-axis section · frame 12",
+            "candidate": "asset-reviews/left-kidney-standalone-wave-5a/frame-12-overlay.webp",
+            "candidateLabel": "Unchanged source-mask overlay at the long-axis stop"
+          },
+          {
+            "label": "Short-axis section · frame 48",
+            "candidate": "asset-reviews/left-kidney-standalone-wave-5a/frame-48-overlay.webp",
+            "candidateLabel": "Unchanged source-mask overlay at the short-axis stop"
+          },
+          {
+            "label": "Neutral and source reference",
+            "candidate": "asset-reviews/left-kidney-standalone-wave-5a/neutral-source-and-surfaces.webp",
+            "candidateLabel": "Earlier exact-export and source comparison, reused for surface form"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Independent measurement, matching views and retained negative controls",
+          "href": "asset-reviews/left-kidney-standalone-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "frame-12-oblique.webp": "d25ce019094fca603f1727bf35877dd5f723e360acfc403443e06a9123f6d1da",
+    "frame-12-coronal.webp": "79e0670ebb9cb5c8dc79446397404c247fb83344cd7029a71c5c7d8c4ea182d6",
+    "frame-12-orbit.webp": "acc1437ec707bacc1907ad703d507f58a5321da1fd10ebb8f8cd15859bee4e0d",
+    "frame-12-overlay.webp": "aa15299137fc29b6b9c12def3e236e04ac23011291d936f174ef159c08bccebf",
+    "frame-48-overlay.webp": "5bcd965bf0e49653af903de3b9558fc3b07ed0f0b686d410e0273b628d8c25a9",
+    "neutral-source-and-surfaces.webp": "3f43aa6ac7c74586f41db4c68d1d1962256f3ae9d2067f74c33756f3cb291a65"
+  },
+  "measurementsSha256": "516c3f42086e64fceb3de87f73d52c4bdd7fe9c7cdc0f94822236267a248bd2a"
+}

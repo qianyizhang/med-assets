@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "base": "2385bdb24e60b27900568c62a9cda4442c829a6e",
+  "b6Seal": "fbf8b4f4f1669305b05a290ffd9bf3550db67ab00e0c955aeaa2a520e56a6b04",
+  "independentSources": {
+    "signed-round-1.json": {
+      "sha256": "995afb7df96ad6f53d25e53c5e2e8281e2fdd07b5b47487030bb3f0fc5ebd04f",
+      "bytes": 24186
+    }
+  },
+  "evidenceSha256": {
+    "abdomen-48-placenta.webp": "474b57f4cec9cbe380c2eac579910d451c47c9ef6e90f553874d0cb75aed60d9",
+    "pregnancy-mid-abdomen-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "abdomen-10-spine.webp": "69d7023d5b727f30c6722b97fdb56b16c7f0d0d329bf4911e746990f4e88ba6e",
+    "pregnancy-mid-abdomen-spine-neutral-1.webp": "899c0bc24eb9faa162594a216ca8b026e4ba503b2193d93d0691647778bfc2fe",
+    "brain-48-fetus.webp": "8eac52f8aaaa423abdd53f3dcf38f99a7aa9620452e6d69d4c730dfb63859f20",
+    "pregnancy-mid-brain-fetus-neutral-1.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "brain-48-placenta.webp": "bafff63abf46c6809bb6963ab6b937dce6fdbed4d83a04a4d1a7695abeace6eb",
+    "pregnancy-mid-brain-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "heart-8-fetus.webp": "16035c070ebe220ba6b6e12b5736cb3f2ac6b82576f5635b8948163a3bdc82f0",
+    "pregnancy-mid-heart-fetus-neutral-1.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "heart-8-placenta.webp": "2de521197b06f59c4b1d1a58387ffa88ab99944cc146a75dd3498aa692bcabfb",
+    "pregnancy-mid-heart-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62",
+    "heart-8-spine.webp": "f8611afbd12e1bc30b85c638e5319eb821408d152a1ddba47398ae3a03587eac",
+    "pregnancy-mid-heart-spine-neutral-1.webp": "899c0bc24eb9faa162594a216ca8b026e4ba503b2193d93d0691647778bfc2fe",
+    "spine-limbs-36-fetus.webp": "63ef200fdd19f1031390943766fe5bdb4e3597ff619e4cfdfa65f78d5c4e6971",
+    "spine-limbs-48-fetus.webp": "ef4a47e523ecdda93dabc90280cc9cb1c7bd045c2b9979e633ce16c680438a13",
+    "pregnancy-mid-spine-limbs-fetus-neutral-2.webp": "f77076557a8841a91acf53a753be4f1c2cd15a314081cca5be9f8fd161df65c4",
+    "spine-limbs-10-placenta.webp": "8e370f52a1c348e949b818958b8fb91bbc2038b5be81526b26c8da895889da0f",
+    "pregnancy-mid-spine-limbs-placenta-neutral-1.webp": "cf7408e709c034c0e6a0f482456a23cbbb7ce6cbde3d8c4017b44c546926ee62"
+  },
+  "decisions": [
+    {
+      "case": "pregnancy-mid-abdomen",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Place the posterior placental plate beyond the fetal-side cord insertion window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-abdomen",
+      "part": "spine",
+      "revision": "anatomy:authored:pregnancy-mid@r01:spine",
+      "meshSha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "task": "Locate the segmented posterior spine behind the stomach and umbilical vein at the abdominal circumference stop.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-brain",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "task": "Orient the saved profile window at the head end of the flexed fetal body.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-brain",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Locate the posterior placental plate beyond the fetal calvarium at the saved midsagittal profile window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-heart",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "task": "Locate the four-chamber window within the fetal thorax relative to the head and trunk.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-heart",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Distinguish the posterior placental plate from the intrathoracic chamber cluster at the four-chamber stop.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-heart",
+      "part": "spine",
+      "revision": "anatomy:authored:pregnancy-mid@r01:spine",
+      "meshSha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f",
+      "task": "Use the posterior segmented vertebral chain to orient the four-chamber window in 3D.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "fetus",
+      "revision": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "meshSha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+      "task": "Relate the saved hand window to the flexed arm, then locate the foot window at the end of the leg.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No clinical, biometry, flow or patient-specific conclusion."
+    },
+    {
+      "case": "pregnancy-mid-spine-limbs",
+      "part": "placenta",
+      "revision": "anatomy:authored:pregnancy-mid@r01:placenta",
+      "meshSha256": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+      "task": "Distinguish the posterior placental plate from the segmented fetal spine aligned with the saved sagittal spine window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static 3D orientation in the authored 20-week case. No placenta label in the saved overlay. No clinical, biometry, flow or patient-specific conclusion."
+    }
+  ]
+}

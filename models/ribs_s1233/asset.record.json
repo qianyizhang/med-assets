@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:s1233:ribs",
+  "title": "s1233 regional ultrasound rib sets",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/ribs_s1233",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:repo:s1233-regional-rib-extraction",
+      "title": "Retained sweep rib extraction and native mesh packer",
+      "sourceType": "repository recipe",
+      "subject": "s1233",
+      "license": "Repository replay code; the source masks retain CC BY 4.0",
+      "path": "experiments/ultrasound-sweep/build_study.py",
+      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+      "bytes": 8947,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+          "bytes": 22560
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/research/rib-pins.json",
+          "sha256": "6a5ec618acf66606769a8a375435f076ee282272a2432d6edfc2ae3955527ad5",
+          "bytes": 429
+        }
+      ]
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-left-10",
+      "title": "TotalSegmentator v2.0.1 s1233 left rib 10 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "e64fe3453900bc1d466f9da3abaab5f53e78d4d653b8ce267081cb90ea875a1f",
+      "bytes": 29156
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-left-11",
+      "title": "TotalSegmentator v2.0.1 s1233 left rib 11 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "a934f2874e775da510d46ab0ef9f4dcc4536fab43cfaabbd0c26f9149f88a829",
+      "bytes": 28226
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-left-12",
+      "title": "TotalSegmentator v2.0.1 s1233 left rib 12 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "172ab7dfdfa6daabc27a1691b835a2b8fdd7292155e6c4971ff0e6377b1af411",
+      "bytes": 27862
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-left-7",
+      "title": "TotalSegmentator v2.0.1 s1233 left rib 7 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "d9b0bf9b9d42918d1fd205fe07feff83884c76dcc0d042279ec8f70534d5747b",
+      "bytes": 29908
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-left-8",
+      "title": "TotalSegmentator v2.0.1 s1233 left rib 8 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "de19e43bb40e4cdf0a671b7934587641eedc0f65cde5b54c4922b66b06000058",
+      "bytes": 29867
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-left-9",
+      "title": "TotalSegmentator v2.0.1 s1233 left rib 9 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "bc45f931883dfd985f4572ce06ab16e904c2d5c27c7507f7596f7ed8ce8565f0",
+      "bytes": 29679
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-10",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 10 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "1a957a8e6e4c5b68c7e52d5d1cc2d192dc269ba2688bf9c21ed4d20179f47a15",
+      "bytes": 29019
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-11",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 11 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "78dc5b82c439b359983329e5247dbc629d8b8e8630dd68d5e398e5800c76a5a3",
+      "bytes": 28379
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-12",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 12 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "9f7ae329e40c2cf483c19a191572cbee68ad0ae8606946e5a12ac86115221edb",
+      "bytes": 27847
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-6",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 6 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "ccd2618fba7e03a27cb13ba3a8831845506fb793d0fa9482b171860ada3db245",
+      "bytes": 29864
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-7",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 7 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "5e49c1e34e589ad4fbad36007f5de92c096bd447120226701da4a72e42e6d146",
+      "bytes": 29982
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-8",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 8 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "fa9b541b26c497791b10cf5157474ba8db97735d93b4cfe0f962a615e32b5679",
+      "bytes": 29777
+    },
+    {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:rib-right-9",
+      "title": "TotalSegmentator v2.0.1 s1233 right rib 9 mask",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "sha256": "42770e3afda885c96082860e4e3144da3a94a60365840f722140a7303e90a9da",
+      "bytes": 29510
+    }
+  ],
+  "parts": [
+    {
+      "partId": "gallbladder-right-6-10",
+      "label": "gallbladder right 6 10",
+      "registration": "native"
+    },
+    {
+      "partId": "spleen-left-7-12",
+      "label": "spleen left 7 12",
+      "registration": "native"
+    },
+    {
+      "partId": "kidney-right-9-12",
+      "label": "kidney right 9 12",
+      "registration": "native"
+    },
+    {
+      "partId": "kidney-left-9-12",
+      "label": "kidney left 9 12",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/ribs_s1233/rebuild.py",
+        "sha256": "3a49a6cb4f48e272b07f06951bd95e717738c8420644680bb4e441598bf7f286",
+        "bytes": 2713
+      },
+      "frame": {
+        "convention": "voxel-index",
+        "units": "voxel",
+        "evidence": "assemblies/workshop-s1233/inputs.json"
+      },
+      "sourceIds": [
+        "source:repo:s1233-regional-rib-extraction",
+        "source:totalsegmentator-v2.0.1:s1233:rib-left-10",
+        "source:totalsegmentator-v2.0.1:s1233:rib-left-11",
+        "source:totalsegmentator-v2.0.1:s1233:rib-left-12",
+        "source:totalsegmentator-v2.0.1:s1233:rib-left-7",
+        "source:totalsegmentator-v2.0.1:s1233:rib-left-8",
+        "source:totalsegmentator-v2.0.1:s1233:rib-left-9",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-10",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-11",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-12",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-6",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-7",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-8",
+        "source:totalsegmentator-v2.0.1:s1233:rib-right-9"
+      ],
+      "partIds": [
+        "gallbladder-right-6-10",
+        "spleen-left-7-12",
+        "kidney-right-9-12",
+        "kidney-left-9-12"
+      ],
+      "exports": [
+        {
+          "id": "gallbladder-right-6-10",
+          "path": "models/ribs_s1233/exports/r01/gallbladder-right-6-10.mesh",
+          "sha256": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
+          "bytes": 228920,
+          "format": "mesh",
+          "triangles": 12712,
+          "partIds": [
+            "gallbladder-right-6-10"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": "assemblies/workshop-s1233/inputs.json",
+            "sweep": "gallbladder"
+          }
+        },
+        {
+          "id": "spleen-left-7-12",
+          "path": "models/ribs_s1233/exports/r01/spleen-left-7-12.mesh",
+          "sha256": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
+          "bytes": 870824,
+          "format": "mesh",
+          "triangles": 48368,
+          "partIds": [
+            "spleen-left-7-12"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": "assemblies/workshop-s1233/inputs.json",
+            "sweep": "spleen"
+          }
+        },
+        {
+          "id": "kidney-right-9-12",
+          "path": "models/ribs_s1233/exports/r01/kidney-right-9-12.mesh",
+          "sha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+          "bytes": 431384,
+          "format": "mesh",
+          "triangles": 23960,
+          "partIds": [
+            "kidney-right-9-12"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": "assemblies/workshop-s1233/inputs.json",
+            "sweep": "kidney-right"
+          }
+        },
+        {
+          "id": "kidney-left-9-12",
+          "path": "models/ribs_s1233/exports/r01/kidney-left-9-12.mesh",
+          "sha256": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+          "bytes": 445760,
+          "format": "mesh",
+          "triangles": 24756,
+          "partIds": [
+            "kidney-left-9-12"
+          ],
+          "voxelGrid": {
+            "case": "s1233",
+            "shape": [
+              265,
+              265,
+              401
+            ],
+            "rasMmFromVoxel": [
+              [
+                1.5,
+                0.0,
+                0.0,
+                -215.611328125
+              ],
+              [
+                0.0,
+                1.5,
+                0.0,
+                -37.111328125
+              ],
+              [
+                0.0,
+                0.0,
+                1.5,
+                41.20000076293945
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": "assemblies/workshop-s1233/inputs.json",
+            "sweep": "kidney-left"
+          }
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [],
+  "exports": [
+    {
+      "path": "models/ribs_s1233/exports/r01/gallbladder-right-6-10.mesh",
+      "sha256": "11c3a288241c9d317e52cd27ad89b2faebe0e055738d245b126d748ab9410102",
+      "bytes": 228920
+    },
+    {
+      "path": "models/ribs_s1233/exports/r01/spleen-left-7-12.mesh",
+      "sha256": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
+      "bytes": 870824
+    },
+    {
+      "path": "models/ribs_s1233/exports/r01/kidney-right-9-12.mesh",
+      "sha256": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
+      "bytes": 431384
+    },
+    {
+      "path": "models/ribs_s1233/exports/r01/kidney-left-9-12.mesh",
+      "sha256": "05d0e99126081f753987fe3ba94868afa7b7d0f4584ebd17006b30fa0c780c38",
+      "bytes": 445760
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": []
+}

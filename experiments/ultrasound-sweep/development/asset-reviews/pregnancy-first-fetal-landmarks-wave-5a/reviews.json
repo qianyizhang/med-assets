@@ -1,0 +1,752 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "evidenceSha256": {
+    "round-one-pregnancy-fetus-48-axial-opt-in.png": "9d1d7e47b639394485a0d26f104a95bd2a7c21c4bde75218cc1cf1ce804b2b7b",
+    "round-one-pregnancy-fetus-48-oblique-opt-in.png": "f54ef727307f48c3cb60e9ef6e0f4341ff09b6eec1cb3171828b4a6ecbb1d491",
+    "round-one-pregnancy-fetus-48-magnified-overlay.png": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c",
+    "choroid-q8-pregnancy-fetus-48-axial-candidate-opt-in.png": "70136d2f829f699b099120cc60fb008740a8adc10616f686a599342b35e94e73",
+    "choroid-q8-pregnancy-fetus-48-oblique-candidate-opt-in.png": "dce64b0bd90999da9e355042aabade29815beb8f827448366f2421d850d073d5",
+    "choroid-q8-pregnancy-fetus-48-candidate-magnified-overlay.png": "fa038b06c12b40d0111c2080baabf8368ec3be601f2ed96d16d1bf185ed9279c",
+    "round-one-pregnancy-fetus-12-sagittal-opt-in.png": "191213b90dc49c6413f16163ca980fe6620525e15512b00a349100799435e7d0",
+    "round-one-pregnancy-fetus-12-oblique-opt-in.png": "75a78af04b67ce09dc7076aa72fe27b8688bb7091778d6a8938ae461092a5a8d",
+    "round-one-pregnancy-fetus-12-magnified-overlay.png": "a84a5ae09bb68674717d240faa13c734ec1c6e9a43ac7cff5f35b22da8aa5d1c",
+    "round-one-pregnancy-fetus-0-sagittal-opt-in.png": "e40622f779c55c9ee9f9fe72c10ce4542f75faeb614df539ecb07bbf87c4dc44",
+    "round-one-pregnancy-fetus-0-oblique-opt-in.png": "f6934fb3e9fac3964b3f182ff4b59b1504a7902ab60be49f7d77c05b44bcb164",
+    "round-one-pregnancy-fetus-0-magnified-overlay.png": "46836e21fd1b872bbd9e14d4995660710011ac72ff88cec0e175d80413da9a4f",
+    "round-one-pregnancy-placenta-12-sagittal-opt-in.png": "1760261f0731b6d60d950c80dcfd391cab60523da6c679759746e9f476065e1d",
+    "round-one-pregnancy-placenta-12-oblique-opt-in.png": "bbc4e3b9a798b7a401f6d87eb763a23d94b939f9af846926ff4904eb356b9018",
+    "round-one-pregnancy-placenta-12-full-overlay.png": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+    "choroid-q8-pregnancy-placenta-12-sagittal-candidate-opt-in.png": "5c2227d1ed2b4a3c1a0ef6bf1bd8a956cd639a80f5e5fdeea98a574901f3e526",
+    "choroid-q8-pregnancy-placenta-12-oblique-candidate-opt-in.png": "88f2da397ae2ac1e8ac6259515f436461f296699f0e24c122e5c8eed46a68fa7",
+    "choroid-q8-pregnancy-placenta-12-candidate-full-overlay.png": "be78088d1b728752cff22691726ebf417223297658613842143c174323856db2",
+    "falx-round-two-frame48-axial-max-opt-in.png": "2477d31db0f768eb6ea052a2a7bfdd5cfffe143e9140aea272ae29a3818ad0a4",
+    "falx-round-two-frame48-axial-max-left2-opt-in.png": "35e2279edb9cb4419b4ef237d4ea1563b997dbe5dadba4d3c2bc350a9daf4b98"
+  },
+  "measurementsSha256": "0106eb3e8c0a63acd2a868aeb5beea262b611eb65e98d8206eeaf92a61912152",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "calvarium",
+      "revision": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+      "meshSha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+      "baseline": "5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the vault rim surrounding both plexuses",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Two nested axial cut contours and enclosure of both modeled plexus sections persist.",
+        "form": "A continuous blue vault and basal opening survive. Fine stippling is visible around the axial rim.",
+        "readability": "After hiding the fetal exterior, Axial shows both plexuses inside the vault and Oblique confirms depth.",
+        "economy": "An 89.6% byte saving keeps the maximum measured turning departure at 0.50 px."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 48 · axial",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-48-axial-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 48 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-48-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 48 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-48-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "choroid_plexus",
+      "revision": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+      "meshSha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+      "baseline": "22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the bilateral modeled choroid plexuses inside the vault on opposite sides of the midline.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The two authored shells survive and the magnified axial section retains two loops and 0.9973 modeled-cut Dice.",
+        "form": "Two intact outward shells and their distinct green shapes survive with no detected topology defects.",
+        "readability": "The native axial and oblique views show the paired bodies on both sides of the midline; the labeled section corroborates the finding.",
+        "economy": "The repaired exact body uses 2,000 triangles, about 84% fewer bytes, 0.75 px maximum turning difference."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 48 · axial",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/choroid-q8-pregnancy-fetus-48-axial-candidate-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 48 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/choroid-q8-pregnancy-fetus-48-oblique-candidate-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 48 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/choroid-q8-pregnancy-fetus-48-candidate-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-choroid-q8.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "falx",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+      "meshSha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+      "baseline": "c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the thin modeled plate between the paired plexuses",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The thin modeled plate stays at the midline with bilateral plexus clearance.",
+        "form": "The flat oval face and edge survive at the measured scale with minor edge stippling.",
+        "readability": "The magnified axial section shows a midline stripe between both plexuses, with supporting depth in Oblique.",
+        "economy": "The 2,000-triangle body is about 88% smaller in bytes and has 0.50 px maximum turning departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 48 · axial",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-48-axial-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 48 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-48-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 48 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-48-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "fetal_bladder",
+      "revision": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+      "meshSha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "baseline": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the small fetal bladder in the lower abdomen below the cord",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact closed bladder is at least 4.79 mm within the authored fetal field and below the cord.",
+        "form": "The compact closed ellipsoid reads as a smooth distinct body in the two scene views.",
+        "readability": "The pale oval is visible below the cord and the magnified section labels it.",
+        "economy": "The exact stock shape uses 1,448 triangles and 26,096 bytes within the small-subpart budget."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-12-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "nasal_bone",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+      "meshSha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+      "baseline": "e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the short curved anterior nasal echo near the facial profile",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The tapered stroke remains anterior to the vault; both source-supported tips are retained.",
+        "form": "The two ends remain distinct on the short modeled stroke.",
+        "readability": "The yellow sliver lies outside the anterior vault edge; the magnified section marks the facial profile.",
+        "economy": "The small-part trial uses 2,000 triangles and 5.7% fewer bytes with 0.25 px maximum turning departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 0 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-0-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 0 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-0-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 0 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-0-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "nuchal_space",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+      "meshSha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+      "baseline": "01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the thin curved posterior neck patch below the calvarium",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The thin curved modeled posterior-neck region retains the two ends and its named profile cut.",
+        "form": "The concave face and continuous rounded edge remain distinct from the adjacent repeated echoes.",
+        "readability": "The teal bend below the vault is visible in two views; the fetal overlay labels its position.",
+        "economy": "About 93% fewer bytes with 0.35 px maximum measured turning outline departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 0 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-0-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 0 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-0-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 0 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-0-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-fetus",
+      "part": "spinal_echoes",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+      "meshSha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+      "baseline": "38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Nine useful section loops and both eight-face source residues retain their expected relationships.",
+        "form": "The repeated posterior series remains differentiated from the smooth cord in the accepted views.",
+        "readability": "Sagittal and Oblique show the series below the nuchal region; the magnified section corroborates the order.",
+        "economy": "About 91% fewer bytes with 0.75 px maximum measured turning departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-fetus-12-magnified-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "calvarium",
+      "revision": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+      "meshSha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+      "baseline": "5ed1bece6a6f47570a8fcfef6895a7462fa6b8ce53e54fe069fc7ccac3a0df83",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Orient the vault anterior and superior to the posterior disc",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The authored vault centroid remains 20.6 mm anterior and 33.7 mm superior to the posterior disc centroid.",
+        "form": "The curved dome and basal opening are distinct, including the oblique overlap without a false join.",
+        "readability": "Sagittal resolves the vault anterior and superior to the disc, and Oblique shows depth.",
+        "economy": "An 89.6% byte saving keeps the maximum measured turning departure at 0.50 px."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-full-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "choroid_plexus",
+      "revision": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+      "meshSha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+      "baseline": "22d909fba6a5e43ddf213c31fa2ccba05bfdddd51109a2923a1bd4e7dee38dee",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Identify the paired modeled plexuses in the fetal head relative to the posterior placental disc in the native 3D sweep.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The two authored shells stay bilateral within the vault and keep roughly 0.61 mm transverse clearance from the exact falx.",
+        "form": "Two intact outward shells and their distinct green shapes survive with no detected topology defects.",
+        "readability": "The native oblique view separates the two modeled bodies and locates them relative to the disc. Sagittal supplies context.",
+        "economy": "The repaired exact body uses 2,000 triangles, about 84% fewer bytes, 0.75 px maximum turning difference."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/choroid-q8-pregnancy-placenta-12-sagittal-candidate-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/choroid-q8-pregnancy-placenta-12-oblique-candidate-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/choroid-q8-pregnancy-placenta-12-candidate-full-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-choroid-q8.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "falx",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+      "meshSha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+      "baseline": "c541acaa4829533230dd32937944b58ce06dbf784adf34e48ae546338932f27c",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the thin modeled midline falx between the two choroid plexuses on the native standalone placenta sweep.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The thin modeled plate stays at the midline with bilateral plexus clearance.",
+        "form": "The flat oval face and edge survive at the measured scale with minor edge stippling.",
+        "readability": "At frame 48, 3.2× Axial identifies the thin edge. Two left-arrow orbit steps expose the plate between two distinct green bodies.",
+        "economy": "The 2,000-triangle body is about 88% smaller in bytes and has 0.50 px maximum turning departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark. At frame 48 use Axial, torso 0%, 3.2× zoom and two Left arrow orbit steps.",
+      "comparison": {
+        "label": "Saved frame 48 · frame48 axial max",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/falx-round-two-frame48-axial-max-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 48 · frame48 axial max left2",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/falx-round-two-frame48-axial-max-left2-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-falx-round-two.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "fetal_bladder",
+      "revision": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+      "meshSha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "baseline": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the fetal bladder separate from maternal bladder and anterior to the disc",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The small fetal bladder stays distinctly posterior to the maternal bladder, with about 19 mm anterior-axis separation.",
+        "form": "The compact closed ellipsoid reads as a smooth distinct body in the two scene views.",
+        "readability": "The small pale oval is visible below the cord in both opt-in cameras and separates from the much larger maternal bladder.",
+        "economy": "The exact stock shape uses 1,448 triangles and 26,096 bytes within the small-subpart budget."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-full-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "nasal_bone",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+      "meshSha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+      "baseline": "e8fdc5fd5aff3298456204928536ffc036f78492c2b9b0f861d4104c8ea6428a",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the short curved anterior nasal echo near the facial profile in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The tapered stroke remains anterior to the vault; both source-supported tips are retained.",
+        "form": "The two ends remain distinct on the short modeled stroke.",
+        "readability": "The tiny yellow stroke is isolated from the blue vault, red disc and cord in both opt-in views.",
+        "economy": "The small-part trial uses 2,000 triangles and 5.7% fewer bytes with 0.25 px maximum turning departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-full-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "nuchal_space",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space",
+      "meshSha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+      "baseline": "01a648554095405eed03e031dca23a685598ee68b8a780478ecbb928fffc3b8b",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the thin curved posterior neck patch below the calvarium in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The thin curved modeled posterior-neck region retains the two ends and its named profile cut.",
+        "form": "The concave face and continuous rounded edge remain distinct from the adjacent repeated echoes.",
+        "readability": "The teal bend is identifiable below the vault and separate from the disc and repeated echoes.",
+        "economy": "About 93% fewer bytes with 0.35 px maximum measured turning outline departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-full-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-placenta",
+      "part": "spinal_echoes",
+      "revision": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+      "meshSha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+      "baseline": "38f1a77b5c2eec5c7f535e5b52fbea8cf893e9d7c544766cc0e30e459e84a5c6",
+      "reviewer": "Independent Astra High reviewer",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the repeated posterior ossification echoes below the vault, separate from cord and disc in the placental view using restored fetal context and distinguishing the posterior disc as applicable",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Nine useful section loops and both eight-face source residues retain their expected relationships.",
+        "form": "The repeated posterior series remains differentiated from the smooth cord in the accepted views.",
+        "readability": "The repeated marks remain identifiable below the neck and beside the posterior placental disc.",
+        "economy": "About 91% fewer bytes with 0.75 px maximum measured turning departure."
+      },
+      "note": "Static orientation on the authored 12-week model. Use the native Hide fetal exterior control. The placental section does not label this fetal landmark.",
+      "comparison": {
+        "label": "Saved frame 12 · sagittal",
+        "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-sagittal-opt-in.png",
+        "candidateLabel": "Independently reviewed exact witness",
+        "views": [
+          {
+            "label": "Saved frame 12 · oblique",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-oblique-opt-in.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          },
+          {
+            "label": "Saved frame 12 · modeled section",
+            "candidate": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/round-one-pregnancy-placenta-12-full-overlay.png",
+            "candidateLabel": "Independently reviewed exact witness"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact signed decision",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/signed-round-one.json"
+        },
+        {
+          "label": "Saved view and port hashes",
+          "href": "asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ]
+}

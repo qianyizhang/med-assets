@@ -1,0 +1,186 @@
+{
+  "repositoryBase": "8832851b1d7518b893e8241d3b02352a065de883",
+  "browserSeal": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a",
+  "p2Seal": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+  "case": "authored-pregnancy-32-weeks",
+  "stock": {
+    "bytes": 3489056,
+    "sha256": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+    "triangles": 193852
+  },
+  "boundsRasMm": [
+    [
+      -134.40510222183133,
+      -81.67405283610347,
+      -120.98953224248689
+    ],
+    [
+      145.7996651782572,
+      172.43797231458797,
+      273.27697431182764
+    ]
+  ],
+  "pitchMm": 1.9,
+  "millimetresPerSceneUnit": 1.5,
+  "sourceFiles": {
+    "experiments/ultrasound-sweep/delivery.py": {
+      "bytes": 3982,
+      "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+    },
+    "experiments/ultrasound-sweep/gestational_anatomy.py": {
+      "bytes": 28489,
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+    },
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "bytes": 9634,
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "bytes": 1475,
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "bytes": 5064,
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+    },
+    "experiments/ultrasound-sweep/build_gestational.py": {
+      "bytes": 19648,
+      "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+    }
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.16.1",
+    "scikit-image": "0.25.2",
+    "pillow": "11.3.0",
+    "pymeshlab": "2025.7.post1",
+    "point-cloud-utils": "0.34.0"
+  },
+  "checks": {
+    "softTriangles": 10000,
+    "hardTriangles": 150000,
+    "hardBytes": 4000000,
+    "shells": [
+      {
+        "euler": -24,
+        "winding": "outward"
+      }
+    ],
+    "nonincidentPairsMax": 0,
+    "surfaceSampleSpacingMm": 0.5,
+    "sampledSurfaceMaxMm": 0.95,
+    "turnViews": 24,
+    "turnPxPerMm": 2,
+    "turnOutlineMaxPx": 1.0,
+    "sectionOffsetsMm": [
+      -1.5,
+      0,
+      1.5
+    ],
+    "minSectionDice": 0.95,
+    "minSectionAreaMm2ForDice": 20,
+    "maxSectionBoundaryMm": 1.0,
+    "largestThicknessShiftMm": 0.9,
+    "exactPoseSource": "B2 portable player",
+    "protectedRays": 31
+  },
+  "method": "Q7 one selection-only quadric collapse with immutable traced, occluding stock facets and their source one-ring. No weights or fairing.",
+  "observedReferences": {
+    "round-2/independent/INDEX.md": {
+      "bytes": 3553,
+      "sha256": "2b3dabfe9288750ee97919a136241efc6957c41230da35c32edcf47107308546"
+    },
+    "round-2/independent/verdict.json": {
+      "bytes": 5003,
+      "sha256": "d6c5f1ad3af70fef25d880f6d130a9de9fdac8457b08de6537d37f825e446c83"
+    },
+    "round-2/trial/uterus.mesh": {
+      "bytes": 178820,
+      "sha256": "c133a788896bcd099bb65dcbbac0d98fc426b58c3638fe789282e857fbd1da77"
+    },
+    "LATE-HOLD.md": {
+      "bytes": 4373,
+      "sha256": "79ac3e0f762fa4bd8ad7c063a21ff44718d26411cf1630207dea1fc54ea47484"
+    },
+    "independent-r1/decisions.json": {
+      "bytes": 7139,
+      "sha256": "12189000635d007b5802a319b8079d6f8e01a462c711850ed1ed7979e44b34bf"
+    },
+    "trial/uterus.mesh": {
+      "bytes": 178820,
+      "sha256": "bcf00427f0a4bdba7385fe0e67032630f5a3a77d4c0085187555f9d13f83128d"
+    },
+    "browser-baseline/receipt.json": {
+      "bytes": 26723,
+      "sha256": "f03f54b6e603469ee170d6601a214286b95a05e2e47dadece69182f6903cf325"
+    }
+  },
+  "rebuildScript": {
+    "bytes": 4186,
+    "sha256": "d6aac4f36f70306453dc26e8d5571f7b9e940923bf1e3591ac20d75dda9dbc27"
+  },
+  "traceScript": {
+    "bytes": 7160,
+    "sha256": "9fe8b08372b9a809fb17e16f2974f7ca81b33fddfba82bfdd09d0abd1c71cf40"
+  },
+  "traceSettings": {
+    "bytes": 639,
+    "sha256": "f6bd682b10822a4f51f3a0a6b35bf1842d4acb8e6b3c5c4eeeb60ed86517060d"
+  },
+  "supportReceipt": {
+    "bytes": 2593,
+    "sha256": "5110adf3b245b9d5e93a0ca22ef8acccec9785db02f64cc61ae949fa8111b1e3"
+  },
+  "sourceFacetGuards": {
+    "file": "support/guard-faces.txt",
+    "identity": {
+      "bytes": 13687,
+      "sha256": "25bdb6acae8fd989afa5aea2fd50ee217e92ab0f4631ddc2cc79a37d991a65be"
+    },
+    "count": 2005
+  },
+  "targetTriangles": 9950,
+  "selectedQuadricArguments": {
+    "targetfacenum": 7945,
+    "selected": true,
+    "qualitythr": 0.3,
+    "preservenormal": true,
+    "preservetopology": true,
+    "autoclean": true
+  },
+  "display": {
+    "path": "models/pregnancy_late_ultrasound/exports/maternal-context-r01/uterus.mesh",
+    "identity": {
+      "bytes": 178820,
+      "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+      "triangles": 9950
+    }
+  },
+  "stockRecovery": {
+    "path": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-late-presentation.zip",
+    "member": "geometry/23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba.mesh",
+    "bytes": 3967565,
+    "sha256": "0d7396eb413bb77eeb729e5c574c97157f6517c402761caf18c043a92f0a3b39"
+  },
+  "workedAliases": [
+    "sweeps/pregnancy-late-presentation/scenes/uterus.mesh"
+  ],
+  "standaloneUses": [
+    {
+      "sweep": "pregnancy-late-presentation",
+      "frame": 12
+    },
+    {
+      "sweep": "pregnancy-late-biometry",
+      "frame": 12
+    },
+    {
+      "sweep": "pregnancy-late-cord",
+      "frame": 12
+    }
+  ],
+  "frozenTrialScript": {
+    "bytes": 4016,
+    "sha256": "131eff46a9cab283f43bcaf969093bac03c8929c970ace054a7c6be0c11ae62b"
+  }
+}

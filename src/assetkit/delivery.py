@@ -22,12 +22,16 @@ from .discovery import manifests
 from .errors import AssetKitError
 from .models import AssetModel
 from .registry import REGISTRATION_STATES, AssetRegistry, Part, RecordExportRef
+from .sweep_loads import SweepLoadBudgets, SweepLoadProjection
 from .ultrasound import (
     EXTERIOR_ATLAS_CONFIG,
     GALLERY_REFERENCE_CONFIG,
+    TORSO_SLOT,
     SweepSceneAssetRef,
+    check_sweep_mesh_fit,
     read_exterior_atlas,
     read_gallery_references,
+    standalone_mesh_slots,
 )
 from .ultrasound_reviews import load_ultrasound_reviews
 from .vocab import ConceptGraph
@@ -151,6 +155,7 @@ class UseCaseMetrics(AssetModel):
     byte_utilization: float | None = None
     open_gaps: int = 0
     budget_flags: tuple[str, ...] = ()
+    sweep_load_projection: SweepLoadProjection | None = None
 
 
 class Recommendation(AssetModel):
@@ -300,7 +305,7 @@ class DeliveryGraph:
         root = repo.resolve()
         consumers = _load_native_consumers(root)
         existing_ids = {c.id for c in consumers}
-        consumers.extend(_load_ultrasound_sweep_consumers(root, existing_ids))
+        consumers.extend(_load_ultrasound_sweep_consumers(root, existing_ids, registry))
         if (root / EXTERIOR_ATLAS_CONFIG).is_file():
             atlas = read_exterior_atlas(root)
             consumers.append(
@@ -462,8 +467,16 @@ class DeliveryGraph:
                     )
         return gaps
 
-    def economy(self, registry: AssetRegistry, policy: BudgetPolicy | None = None) -> EconomyReport:
+    def economy(
+        self,
+        registry: AssetRegistry,
+        policy: BudgetPolicy | None = None,
+        *,
+        sweep_load_budgets: SweepLoadBudgets | None = None,
+    ) -> EconomyReport:
         policy = policy or BudgetPolicy()
+        if sweep_load_budgets is not None:
+            sweep_load_budgets.validate_consumers(self.consumers)
         asset_reuse: dict[str, set[str]] = {a.id: set() for a in registry.assets}
         export_reuse: dict[str, set[str]] = {
             f"{a.id}@{r.id}:{e.id}": set() for a, r, e in registry.iter_exports()
@@ -582,15 +595,22 @@ class DeliveryGraph:
                 1 for r in consumer.requirements if r.status in {"open-gap", "rebuild-required"}
             )
             flags: list[str] = []
-            if loads > policy.consumer_loads_hard:
+            hard_loads = policy.consumer_loads_hard
+            projection = None
+            if sweep_load_budgets is not None and loads > hard_loads:
+                baseline = sweep_load_budgets.routes.get(consumer.id)
+                if baseline is not None and loads <= len(baseline):
+                    projection = sweep_load_budgets.project(consumer, registry)
+                    hard_loads = projection.hard_loads
+            if loads > hard_loads:
                 flags.append("loads-over-hard-cap")
                 recs.append(
                     Recommendation(
                         action="merge-bundle",
                         target=consumer.id,
                         severity="hard",
-                        reason=f"Consumer loads {loads} exports (hard cap {policy.consumer_loads_hard})",
-                        metrics={"loads": loads, "hardCap": policy.consumer_loads_hard},
+                        reason=f"Consumer loads {loads} exports (hard cap {hard_loads})",
+                        metrics={"loads": loads, "hardCap": hard_loads},
                     )
                 )
             elif loads > policy.consumer_loads_soft:
@@ -653,6 +673,7 @@ class DeliveryGraph:
                     byte_utilization=byte_util,
                     open_gaps=open_gaps,
                     budget_flags=tuple(flags),
+                    sweep_load_projection=projection,
                 )
             )
 
@@ -1058,7 +1079,9 @@ def _load_native_consumers(repo: Path) -> list[Consumer]:
     return consumers
 
 
-def _load_ultrasound_sweep_consumers(repo: Path, existing_ids: set[str]) -> list[Consumer]:
+def _load_ultrasound_sweep_consumers(
+    repo: Path, existing_ids: set[str], registry: AssetRegistry | None
+) -> list[Consumer]:
     consumers: list[Consumer] = []
     us_dir = repo / "experiments/ultrasound-sweep"
     if not us_dir.is_dir():
@@ -1081,9 +1104,8 @@ def _load_ultrasound_sweep_consumers(repo: Path, existing_ids: set[str]) -> list
                 continue
             existing_ids.add(cid)
             case = sweep.get("case", defaults.get("case"))
-            parts = tuple(
-                p if isinstance(p, str) else p["id"]
-                for p in (
+            parts = standalone_mesh_slots(
+                (
                     *sweep.get("parts", defaults.get("parts", [])),
                     *sweep.get("extraParts", []),
                 )
@@ -1098,6 +1120,29 @@ def _load_ultrasound_sweep_consumers(repo: Path, existing_ids: set[str]) -> list
                 )
                 for p in parts
             )
+            exact_refs = {
+                part: SweepSceneAssetRef.model_validate(raw) for part, raw in scene_assets.items()
+            }
+            if registry is None:
+                registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+            for slot, ref in exact_refs.items():
+                resolved = registry.resolve_export(ref.asset, ref.revision, ref.export)
+                if resolved is None:
+                    if slot == TORSO_SLOT:
+                        raise AssetKitError(f"{sweep['id']}: missing AssetKit torso export")
+                    continue
+                asset, _, export = resolved
+                check_sweep_mesh_fit(
+                    repo,
+                    asset,
+                    export,
+                    slot=slot,
+                    case=case,
+                    sweep=sweep["id"],
+                    registration=ref.registration,
+                    exterior=sweep.get("exterior", defaults.get("exterior")),
+                    scene_mm_per_unit=sweep.get("voxelMm", defaults.get("voxelMm")),
+                )
             pins = tuple(
                 Pin(
                     asset_id=ref.asset,
@@ -1106,8 +1151,7 @@ def _load_ultrasound_sweep_consumers(repo: Path, existing_ids: set[str]) -> list
                     requirement_id=f"part:{part}",
                     registration=ref.registration,
                 )
-                for part, raw in scene_assets.items()
-                for ref in (SweepSceneAssetRef.model_validate(raw),)
+                for part, ref in exact_refs.items()
             )
             consumers.append(
                 Consumer(

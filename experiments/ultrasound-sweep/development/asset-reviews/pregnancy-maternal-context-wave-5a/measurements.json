@@ -1,0 +1,869 @@
+{
+  "version": 1,
+  "productionBase": "a17dccbd64c3549aabf1a4562377eb7bd511ba41",
+  "predecessorManifestSha256": "cfb72af3c5adba6f27c34bd6f8c6c0b43e09f8b2b1b1b9fe047231228f59d0bf",
+  "signedInputs": {
+    ".artifacts/ultrasound-wave5-b3-mid-containers/INDEX.md": {
+      "sha256": "c9c591330f46651a95e3b71e9f289bee9529d8888963ae34200b3ca3767f1807",
+      "bytes": 15467
+    },
+    ".artifacts/ultrasound-wave5-b3-mid-containers/proposed.patch": {
+      "sha256": "22b6466d1ec39897406b922ee8d4633b74e7432deeee67a7ead16a66d6d750cd",
+      "bytes": 370274
+    },
+    ".artifacts/ultrasound-wave5-b3-mid-containers/round-2/accepted-r1-tasks.json": {
+      "sha256": "fd1c97a86629769c053a86cfdc2409027f6bb2a03baba2eed5a5948c7a959bf2",
+      "bytes": 10759
+    },
+    ".artifacts/ultrasound-wave5-q4-cavity-boundary/scope.patch": {
+      "sha256": "3934c0b01be94b598851d1a216f02626451745d598b7477f0cc6d0d416314b68",
+      "bytes": 8424
+    },
+    ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/INDEX.md": {
+      "sha256": "babe3e6bd4bc2a0d901dd4955d8e4a07783129061c3551abdea9ea7c00605b65",
+      "bytes": 5826
+    },
+    ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/decisions.json": {
+      "sha256": "5e5bcbbbe121b6f1ba98624f84f3ed18de78bfe1a8406e83d6b261604d04fc2b",
+      "bytes": 11414
+    },
+    ".artifacts/ultrasound-wave5-b3-early-first-late/proposed.patch": {
+      "sha256": "07bcd29c720655a23eb3bd17dbf1b7817b6d3b298d8e30b13a75334c3d49bc95",
+      "bytes": 270341
+    },
+    ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/decisions.json": {
+      "sha256": "12189000635d007b5802a319b8079d6f8e01a462c711850ed1ed7979e44b34bf",
+      "bytes": 7139
+    },
+    ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/proposed.patch": {
+      "sha256": "27908b1b7957c9b31261b7ce61c1e4512a5a8d8e45e974487626525b00f42d42",
+      "bytes": 155721
+    },
+    ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/decisions.json": {
+      "sha256": "68d5c75eaac6d74881baf7d509c003a368d315b8654083ae02f49f4d221e8ea5",
+      "bytes": 6548
+    },
+    ".artifacts/ultrasound-wave5-b1-production/packed/release/manifest.json": {
+      "sha256": "cfb72af3c5adba6f27c34bd6f8c6c0b43e09f8b2b1b1b9fe047231228f59d0bf",
+      "bytes": 4346869
+    },
+    ".artifacts/ultrasound-wave5-b1-production/inventory.csv": {
+      "sha256": "e87803edcd84c1c90544063f3380e7e058d5410aeefd1f7f6d226cd3ff23da7b",
+      "bytes": 2643277
+    }
+  },
+  "ports": {
+    "pregnancy-mid-brain/uterus": {
+      "frame": 48,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+        "bytes": 1759664,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "review": "mid-r1",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-heart/uterus": {
+      "frame": 8,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+        "bytes": 1759664,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "review": "mid-r1",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-abdomen/uterus": {
+      "frame": 48,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+        "bytes": 1759664,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "review": "mid-r1",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-spine-limbs/uterus": {
+      "frame": 10,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+        "bytes": 1759664,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "review": "mid-r1",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-placenta/uterus": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "9bf5be41b97022bf477e21a11e34087f079aff275caad639f2704a03b16f1281",
+        "bytes": 1759664,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179156,
+        "sha256": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
+        "triangles": 9950
+      },
+      "review": "mid-r1",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-placenta/maternal_bladder": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "maternal-bladder",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "maternal-bladder",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/maternal-bladder.mesh",
+        "format": "mesh",
+        "partIds": [
+          "maternal-bladder"
+        ],
+        "bytes": 179132,
+        "sha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "5de60746e1703702f152b9194a3eb323ff2e0bea0699f15517c9a895653922e6",
+        "bytes": 242600,
+        "aliases": [
+          "sweeps/pregnancy-mid-placenta/scenes/maternal_bladder.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "8b0851c94bdd4d70a0d556b3ce4f5e2429b97f82081bf8fb4f118ac990cf6728",
+        "triangles": 9950
+      },
+      "review": "mid-r1",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-brain/amniotic_cavity": {
+      "frame": 48,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "amniotic-cavity",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "amniotic-cavity",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+        "format": "mesh",
+        "partIds": [
+          "amniotic-cavity"
+        ],
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+        "bytes": 785120,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/amniotic_cavity.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "review": "mid-q4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-heart/amniotic_cavity": {
+      "frame": 8,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "amniotic-cavity",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "amniotic-cavity",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+        "format": "mesh",
+        "partIds": [
+          "amniotic-cavity"
+        ],
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+        "bytes": 785120,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/amniotic_cavity.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "review": "mid-q4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-abdomen/amniotic_cavity": {
+      "frame": 48,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "amniotic-cavity",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "amniotic-cavity",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+        "format": "mesh",
+        "partIds": [
+          "amniotic-cavity"
+        ],
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+        "bytes": 785120,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/amniotic_cavity.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "review": "mid-q4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-spine-limbs/amniotic_cavity": {
+      "frame": 10,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "amniotic-cavity",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "amniotic-cavity",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+        "format": "mesh",
+        "partIds": [
+          "amniotic-cavity"
+        ],
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+        "bytes": 785120,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/amniotic_cavity.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "review": "mid-q4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-mid-placenta/amniotic_cavity": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-mid",
+        "revision": "r06",
+        "export": "amniotic-cavity",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_mid_ultrasound/asset.record.json",
+      "export": {
+        "id": "amniotic-cavity",
+        "path": "models/pregnancy_mid_ultrasound/exports/r06/amniotic-cavity.mesh",
+        "format": "mesh",
+        "partIds": [
+          "amniotic-cavity"
+        ],
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "37561c0a46bd4946ec46c302480ad6ce7fc8d29eb7285ef73be324290f930532",
+        "bytes": 785120,
+        "aliases": [
+          "sweeps/pregnancy-mid-brain/scenes/amniotic_cavity.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1",
+        "triangles": 9950
+      },
+      "review": "mid-q4",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-early/gestational_rim": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-early",
+        "revision": "maternal-context-r01",
+        "export": "gestational-rim",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_early_ultrasound/asset.record.json",
+      "export": {
+        "id": "gestational-rim",
+        "path": "models/pregnancy_early_ultrasound/exports/maternal-context-r01/gestational-rim.mesh",
+        "format": "mesh",
+        "partIds": [
+          "gestational-rim"
+        ],
+        "bytes": 179156,
+        "sha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "6ec6c4d429ead6735c69b94b74e421007027486814f5fed2c9a0103a242d351f",
+        "bytes": 4063016,
+        "aliases": [
+          "sweeps/pregnancy-early/scenes/gestational_rim.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179156,
+        "sha256": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
+        "triangles": 9950
+      },
+      "review": "early-first",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-fetus/maternal_bladder": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "maternal-context-r01",
+        "export": "maternal-bladder",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_first_ultrasound/asset.record.json",
+      "export": {
+        "id": "maternal-bladder",
+        "path": "models/pregnancy_first_ultrasound/exports/maternal-context-r01/maternal-bladder.mesh",
+        "format": "mesh",
+        "partIds": [
+          "maternal-bladder"
+        ],
+        "bytes": 179132,
+        "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "7f6bcb1d497b02f9492ae52c530b99b007d6c5b25584c97b9e5d8981cfb7a762",
+        "bytes": 513320,
+        "aliases": [
+          "sweeps/pregnancy-placenta/scenes/maternal_bladder.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+        "triangles": 9950
+      },
+      "review": "early-first",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-placenta/maternal_bladder": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "maternal-context-r01",
+        "export": "maternal-bladder",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_first_ultrasound/asset.record.json",
+      "export": {
+        "id": "maternal-bladder",
+        "path": "models/pregnancy_first_ultrasound/exports/maternal-context-r01/maternal-bladder.mesh",
+        "format": "mesh",
+        "partIds": [
+          "maternal-bladder"
+        ],
+        "bytes": 179132,
+        "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "7f6bcb1d497b02f9492ae52c530b99b007d6c5b25584c97b9e5d8981cfb7a762",
+        "bytes": 513320,
+        "aliases": [
+          "sweeps/pregnancy-placenta/scenes/maternal_bladder.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 179132,
+        "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+        "triangles": 9950
+      },
+      "review": "early-first",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-late-biometry/uterus": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "maternal-context-r01",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_late_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_late_ultrasound/exports/maternal-context-r01/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 178820,
+        "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+        "bytes": 3489056,
+        "aliases": [
+          "sweeps/pregnancy-late-presentation/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 178820,
+        "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+        "triangles": 9950
+      },
+      "review": "late-q7",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-late-cord/uterus": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "maternal-context-r01",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_late_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_late_ultrasound/exports/maternal-context-r01/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 178820,
+        "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+        "bytes": 3489056,
+        "aliases": [
+          "sweeps/pregnancy-late-presentation/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 178820,
+        "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+        "triangles": 9950
+      },
+      "review": "late-q7",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    },
+    "pregnancy-late-presentation/uterus": {
+      "frame": 12,
+      "pin": {
+        "asset": "anatomy:authored:pregnancy-late",
+        "revision": "maternal-context-r01",
+        "export": "uterus",
+        "registration": "native"
+      },
+      "owner": "models/pregnancy_late_ultrasound/asset.record.json",
+      "export": {
+        "id": "uterus",
+        "path": "models/pregnancy_late_ultrasound/exports/maternal-context-r01/uterus.mesh",
+        "format": "mesh",
+        "partIds": [
+          "uterus"
+        ],
+        "bytes": 178820,
+        "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+        "triangles": 9950
+      },
+      "before": {
+        "sha256": "23922c8f695c68def5d5722f78749b3a87bd3d2907b0ce76fbe01c78b08195ba",
+        "bytes": 3489056,
+        "aliases": [
+          "sweeps/pregnancy-late-presentation/scenes/uterus.mesh"
+        ]
+      },
+      "after": {
+        "bytes": 178820,
+        "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+        "triangles": 9950
+      },
+      "review": "late-q7",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      }
+    }
+  },
+  "exactReviewedImages": {
+    "mid-r1-pregnancy-mid-brain-48.jpg": {
+      "source": ".artifacts/ultrasound-wave5-b3-mid-containers/independent-r1/pregnancy-mid-brain-48.jpg",
+      "sha256": "e98dba3b9e9b86783d67df8974b2e588c71cbe50e84d8b55d09f813ba6153bcc",
+      "bytes": 91768
+    },
+    "mid-r1-pregnancy-mid-heart-8.jpg": {
+      "source": ".artifacts/ultrasound-wave5-b3-mid-containers/independent-r1/pregnancy-mid-heart-8.jpg",
+      "sha256": "4bae828e785db61107732393022033d1cb25c0403bfc039177c640516fad442e",
+      "bytes": 92531
+    },
+    "mid-r1-pregnancy-mid-abdomen-48.jpg": {
+      "source": ".artifacts/ultrasound-wave5-b3-mid-containers/independent-r1/pregnancy-mid-abdomen-48.jpg",
+      "sha256": "bca60ba8a26a848cbe58042d0128e3a655c1d7e260b2ee7a752025c945463625",
+      "bytes": 98489
+    },
+    "mid-r1-pregnancy-mid-spine-limbs-10.jpg": {
+      "source": ".artifacts/ultrasound-wave5-b3-mid-containers/independent-r1/pregnancy-mid-spine-limbs-10.jpg",
+      "sha256": "d3c308697eb13ba51ae57cb6c3b6627884ec940390fb545150d1a9baa5db7add",
+      "bytes": 96785
+    },
+    "mid-r1-pregnancy-mid-placenta-12.jpg": {
+      "source": ".artifacts/ultrasound-wave5-b3-mid-containers/independent-r1/pregnancy-mid-placenta-12.jpg",
+      "sha256": "1bf9bcdc19c9a7bed15a3798f542935e40ae4c569252a99964b57daf42574e22",
+      "bytes": 66563
+    },
+    "mid-r1-pregnancy-mid-placenta-48.jpg": {
+      "source": ".artifacts/ultrasound-wave5-b3-mid-containers/independent-r1/pregnancy-mid-placenta-48.jpg",
+      "sha256": "0748b897334306d3d4375013ad825fc13091e473463b784ae6b046f975c053e2",
+      "bytes": 66370
+    },
+    "mid-q4-pregnancy-mid-brain-48.jpg": {
+      "source": ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/pregnancy-mid-brain-48.jpg",
+      "sha256": "3c5a0ea03d8dd8bcde5aa54c02d4b70ec1a929b7772ab7c9f231adc7498efb1d",
+      "bytes": 127664
+    },
+    "mid-q4-pregnancy-mid-heart-8.jpg": {
+      "source": ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/pregnancy-mid-heart-8.jpg",
+      "sha256": "0bf77c8b9133ce389a49b5ce4cfc2b2be9e36bb90f41a64980b569b454a16e3b",
+      "bytes": 128213
+    },
+    "mid-q4-pregnancy-mid-abdomen-48.jpg": {
+      "source": ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/pregnancy-mid-abdomen-48.jpg",
+      "sha256": "d8f804dbaef0add4503b5412d1c99cac7553a5165ff857fdf3dcc44eec15802c",
+      "bytes": 140185
+    },
+    "mid-q4-pregnancy-mid-spine-limbs-10.jpg": {
+      "source": ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/pregnancy-mid-spine-limbs-10.jpg",
+      "sha256": "604cf07d592423d44bf50d69e63027058e49346146eec2f92296fe75556b7080",
+      "bytes": 139470
+    },
+    "mid-q4-pregnancy-mid-placenta-12.jpg": {
+      "source": ".artifacts/ultrasound-wave5-q4-cavity-boundary/independent-r1/pregnancy-mid-placenta-12.jpg",
+      "sha256": "0c99bd7968b4280bf788e2f82c2b14726b01beaf36e26d8981db2f86f48437f1",
+      "bytes": 129067
+    },
+    "early-first-pregnancy-early-12-sagittal-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-early-12-sagittal-default.png",
+      "sha256": "e40571f7e47ec9dee2e2de88db1e2a665e2c4fa80df1563ae4c9f6e155e43e8e",
+      "bytes": 46605
+    },
+    "early-first-pregnancy-early-12-oblique-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-early-12-oblique-default.png",
+      "sha256": "3701b148fb8661d599802e28dd3c7ba3e1f1c1ea84b2ac7dc06cb4d26e7a747d",
+      "bytes": 57785
+    },
+    "early-first-pregnancy-early-12-overlay.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-early-12-overlay.png",
+      "sha256": "e785c06c7f5279f08c5e011e4cde10ec16ef0931018d4e5a6efbd3a509c4107b",
+      "bytes": 246766
+    },
+    "early-first-pregnancy-fetus-12-sagittal-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-fetus-12-sagittal-default.png",
+      "sha256": "83fd20c1ef05ffae357ec85974f3cc48cf6fa8cb5da460616b19f8dff18b4b85",
+      "bytes": 80295
+    },
+    "early-first-pregnancy-fetus-12-oblique-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-fetus-12-oblique-default.png",
+      "sha256": "67e5ddaf7cf22fa0841bdd91c694e30df274e431bc11e38ea5116d81383397c5",
+      "bytes": 82343
+    },
+    "early-first-pregnancy-fetus-12-overlay.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-fetus-12-overlay.png",
+      "sha256": "190ee7ad90e3ec16f22b8a6077bcc27ea6b4fc348db463f8b1fd45f35e21a95f",
+      "bytes": 135561
+    },
+    "early-first-pregnancy-placenta-12-sagittal-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-placenta-12-sagittal-default.png",
+      "sha256": "afc3aaf6f5443de7c5eb4f6995d0ab95fb5bca5cce6ce067c606ec7d24bb6408",
+      "bytes": 73384
+    },
+    "early-first-pregnancy-placenta-12-oblique-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-placenta-12-oblique-default.png",
+      "sha256": "0ae82a44e8a6e3bbd4e4f37e29f53936f8491b98a145d1674040cb0a962fee33",
+      "bytes": 73216
+    },
+    "early-first-pregnancy-placenta-12-overlay.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/independent-r1/viewer-candidate/pregnancy-placenta-12-overlay.png",
+      "sha256": "9efa1ade66078a9363501ea1518731199d487931917c1b87892e0e33dd38557f",
+      "bytes": 119998
+    },
+    "late-q7-pregnancy-late-biometry-12-axial-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/viewer-candidate/pregnancy-late-biometry-12-axial-default.png",
+      "sha256": "9dbcefa52eb5cdd097be184ddda9008cb9675ae50c1ba7269deda52ce6fa12a3",
+      "bytes": 70898
+    },
+    "late-q7-pregnancy-late-biometry-12-oblique-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/viewer-candidate/pregnancy-late-biometry-12-oblique-default.png",
+      "sha256": "f8ae56f457c44e2bbce23ceac73fb2c083caf060e83e7736a983b9963a9c33b0",
+      "bytes": 78902
+    },
+    "late-q7-pregnancy-late-cord-12-axial-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/viewer-candidate/pregnancy-late-cord-12-axial-default.png",
+      "sha256": "9a7f111719b5b59331200074a8d9061eb192c21ccfe7b59e488abc5d857ba75a",
+      "bytes": 89601
+    },
+    "late-q7-pregnancy-late-cord-12-oblique-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/viewer-candidate/pregnancy-late-cord-12-oblique-default.png",
+      "sha256": "25e7e0015340d41723fe97c15746a1fdbd79f3ef0bddb64dcfd1d0e01bdb0dfd",
+      "bytes": 112802
+    },
+    "late-q7-pregnancy-late-presentation-12-sagittal-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/viewer-candidate/pregnancy-late-presentation-12-sagittal-default.png",
+      "sha256": "43a6b54e20f82094d7f4e477d16d24e213527e9c1cec799b7051c9fef4a50c5b",
+      "bytes": 67293
+    },
+    "late-q7-pregnancy-late-presentation-12-oblique-default.png": {
+      "source": ".artifacts/ultrasound-wave5-b3-early-first-late/q7-contour/independent-r1/viewer-candidate/pregnancy-late-presentation-12-oblique-default.png",
+      "sha256": "243d8f5105b6c85dab79afb74b40fe9a15ff98ba9b497871b151a28a5afe9829",
+      "bytes": 70213
+    }
+  }
+}

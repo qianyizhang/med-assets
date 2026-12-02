@@ -1,0 +1,828 @@
+{
+  "version": 1,
+  "candidateBase": "7dc50895fe5f0348eab732bdea9febae885510d5",
+  "previousGalleryManifestSha256": "7df3ac3caed3fd844d5285f1eaec3c154efd90c2a8b6db8c09d2ea701743bc43",
+  "approvedIndependentIndexSha256": "68b7c3be7afcc5f2eacab15b62a512d8c3c8127d07f562358776e1a52a39225f",
+  "approvedIndependentDecisionsSha256": "454ea354d62aa6a51d4a8240d948c65a1511f6110cf8511cf92a593473904721",
+  "frozenPlanSha256": "39404de4eeacf26c7724fe21c83b3fc6e506486dc3d4a094489a20eb40585d3f",
+  "geometry": {
+    "bodies": {
+      "stock": {
+        "sha256": "55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3",
+        "bytes": 223592,
+        "triangles": 12420,
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 6012.3799893396135,
+          "intersectingNonincidentPairs": 0
+        },
+        "fieldResidualAtVerticesMm": {
+          "p95": 0.018649592273803826,
+          "max": 0.23493450038828634
+        },
+        "closedOutwardEuler2": true
+      },
+      "candidate": {
+        "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+        "bytes": 125168,
+        "triangles": 6952,
+        "topology": {
+          "components": 1,
+          "euler": 2,
+          "openEdges": 0,
+          "nonmanifoldEdges": 0,
+          "misorientedSharedEdges": 0,
+          "degenerateTriangles": 0,
+          "signedVolumeMm3": 5951.329021384724,
+          "intersectingNonincidentPairs": 0
+        },
+        "fieldResidualAtVerticesMm": {
+          "p95": 0.03179643881880735,
+          "max": 0.3162928667521987
+        },
+        "closedOutwardEuler2": true
+      }
+    },
+    "return": {
+      "stock": {
+        "segmentCount": 206,
+        "nearestEdgeRadiusMm": 3.5683158013131737,
+        "maximumVertexRadiusMm": 29.712397329590384,
+        "extentMm": [
+          31.535656335793444,
+          14.505248972266855
+        ]
+      },
+      "candidate": {
+        "segmentCount": 150,
+        "nearestEdgeRadiusMm": 3.5332360541762386,
+        "maximumVertexRadiusMm": 29.57982292503839,
+        "extentMm": [
+          31.26404677675544,
+          14.397238657802992
+        ]
+      },
+      "index": 16,
+      "bendDegrees": 112.04421797079179,
+      "centerRasMm": [
+        -1.1583587151890884,
+        13.218868582103307,
+        120.81449299644413
+      ],
+      "bisectorPlaneNormal": [
+        -0.04373271801728892,
+        -0.9950184632371396,
+        0.08958631140984154
+      ],
+      "neighborSegmentLengthsMm": [
+        3.7830459119521365,
+        9.026038900799561
+      ],
+      "stockToCandidate": {
+        "p95Mm": 0.1260864708637262,
+        "maxMm": 0.3016446096987975,
+        "maxLocationRasMm": [
+          8.993134975,
+          10.272556064,
+          93.045932114
+        ],
+        "samples": 267
+      },
+      "candidateToStock": {
+        "p95Mm": 0.11480741943308635,
+        "maxMm": 0.23968525266937804,
+        "maxLocationRasMm": [
+          8.833193161,
+          10.309568635,
+          93.378946169
+        ],
+        "samples": 232
+      }
+    },
+    "joins": {
+      "fetus": {
+        "recipient": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+        "endpointRasMm": [
+          -19.906864830828788,
+          58.8,
+          97.39151177478375
+        ],
+        "recipientWinding": 1.0,
+        "recipientEndpointClearanceMm": 0.9241725217531468,
+        "sampleAxialSpacingMm": 0.1,
+        "ringRadiusMm": 2.5,
+        "ringAxialSpacingMm": 0.5,
+        "ringAngularSamples": 24,
+        "stock": {
+          "cordWinding": 1.0,
+          "cordEndpointClearanceMm": 3.569018968361745,
+          "sampledSharedAxialExtentMm": [
+            -3.0,
+            1.400000000000004
+          ],
+          "ringPointsInsideBoth": 191
+        },
+        "candidate": {
+          "cordWinding": 1.0000000000000002,
+          "cordEndpointClearanceMm": 3.5037101446184447,
+          "sampledSharedAxialExtentMm": [
+            -3.0,
+            1.400000000000004
+          ],
+          "ringPointsInsideBoth": 188
+        }
+      },
+      "placenta": {
+        "recipient": "768cea0dfb1bff1450f60266319d76e1945944bd52bb666083f685018fae21f8",
+        "endpointRasMm": [
+          1.4595589234049413,
+          7.454886619389082,
+          114.38080063437161
+        ],
+        "recipientWinding": 1.0,
+        "recipientEndpointClearanceMm": 3.467084547723395,
+        "sampleAxialSpacingMm": 0.1,
+        "ringRadiusMm": 2.5,
+        "ringAxialSpacingMm": 0.5,
+        "ringAngularSamples": 24,
+        "stock": {
+          "cordWinding": 1.0000000000000002,
+          "cordEndpointClearanceMm": 3.568480800187948,
+          "sampledSharedAxialExtentMm": [
+            -3.0,
+            6.000000000000008
+          ],
+          "ringPointsInsideBoth": 397
+        },
+        "candidate": {
+          "cordWinding": 1.0,
+          "cordEndpointClearanceMm": 3.5071524130845924,
+          "sampledSharedAxialExtentMm": [
+            -3.0,
+            6.000000000000008
+          ],
+          "ringPointsInsideBoth": 395
+        }
+      }
+    },
+    "stockToCandidate": {
+      "p95Mm": 0.07224048976848287,
+      "maxMm": 1.1786442970516178,
+      "maxLocationRasMm": [
+        1.964909792,
+        11.154886723,
+        112.978878021
+      ],
+      "samples": 54338,
+      "maxLocationPackedPlacentaWinding": -5.300924469105861e-17,
+      "maxLocationDistanceToPlacentaSurfaceMm": 0.4025895742945863
+    },
+    "candidateToStock": {
+      "p95Mm": 0.06400237389795516,
+      "maxMm": 0.6049148578380488,
+      "maxLocationRasMm": [
+        3.768552482,
+        10.854886651,
+        112.978872299
+      ],
+      "samples": 52580
+    }
+  },
+  "sections": {
+    "activeManifest": "7df3ac3caed3fd844d5285f1eaec3c154efd90c2a8b6db8c09d2ea701743bc43",
+    "views": {
+      "pregnancy-mid-abdomen": {
+        "currentSameVisualInputs": true,
+        "changedTourMetadata": [
+          "sceneAssets"
+        ],
+        "stock": {
+          "cordPixels": 3713,
+          "cordComponents": 1,
+          "cordAndRecipientOverlapPixels": 1841,
+          "overlapComponents": 1
+        },
+        "trial": {
+          "cordPixels": 3654,
+          "cordComponents": 1,
+          "cordAndRecipientOverlapPixels": 1817,
+          "overlapComponents": 1
+        },
+        "maskSymmetricDifference": 67,
+        "maskDice": 0.99090538889643,
+        "keptSharedPixels": 1813,
+        "changedPixelsAtRecipient": 32
+      },
+      "pregnancy-mid-placenta": {
+        "currentSameVisualInputs": true,
+        "changedTourMetadata": [],
+        "stock": {
+          "cordPixels": 1166,
+          "cordComponents": 1,
+          "cordAndRecipientOverlapPixels": 221,
+          "overlapComponents": 1
+        },
+        "trial": {
+          "cordPixels": 1158,
+          "cordComponents": 1,
+          "cordAndRecipientOverlapPixels": 217,
+          "overlapComponents": 1
+        },
+        "maskSymmetricDifference": 14,
+        "maskDice": 0.9939759036144579,
+        "keptSharedPixels": 216,
+        "changedPixelsAtRecipient": 6
+      }
+    }
+  },
+  "recipients": {
+    "fetus": {
+      "radiusMm": 12,
+      "stepMm": 0.2,
+      "samples": 44622,
+      "stockContactAreaMm2": 57.209154660303255,
+      "trialContactAreaMm2": 56.556462240233564,
+      "retainedContactAreaMm2": 56.42742025226181,
+      "gainedMm2": 0.1290419879717577,
+      "lostMm2": 0.781734408041445
+    },
+    "placenta": {
+      "radiusMm": 12,
+      "stepMm": 0.2,
+      "samples": 56815,
+      "stockContactAreaMm2": 75.14878699402203,
+      "trialContactAreaMm2": 76.2788777590055,
+      "retainedContactAreaMm2": 74.35335601965049,
+      "gainedMm2": 1.9255217393550228,
+      "lostMm2": 0.7954309743715533
+    }
+  },
+  "screenLandmarks": {
+    "worstStockPoint": {
+      "distanceToLighterMm": 1.1786442970516178,
+      "insideLighter": true,
+      "distanceToRecipientMm": 0.4025895742945863,
+      "distanceToPlacentalEndpointMm": 3.9888303148909796,
+      "authoredFieldValueMm": -0.014874218454520971
+    },
+    "savedViews": {
+      "pregnancy-mid-abdomen-48-oblique": {
+        "featureOrder": [
+          "fetalEndpoint",
+          "placentalEndpoint",
+          "worstStockPoint",
+          "sharpReturn"
+        ],
+        "projectedFeatureXY": [
+          [
+            545.883,
+            247.67
+          ],
+          [
+            434.737,
+            159.991
+          ],
+          [
+            438.39,
+            168.458
+          ],
+          [
+            447.682,
+            154.882
+          ]
+        ],
+        "pointDistanceToSavedPlaneMm": 8.511584442414232,
+        "roleMaskOutliers": [
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              434,
+              175
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              132.72,
+              15.51,
+              8.04,
+              24.47
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              437,
+              178
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              128.57,
+              18.71,
+              10.08,
+              25.72
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              435,
+              170
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              134.68,
+              10.54,
+              3.54,
+              19.81
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              434,
+              187
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              126.6,
+              27.51,
+              19.43,
+              35.18
+            ]
+          }
+        ],
+        "completeProjectedSurfaceMaxAt3xPx": [
+          0.7453559924999299,
+          0.6666666666666666
+        ]
+      },
+      "pregnancy-mid-abdomen-48-axial": {
+        "featureOrder": [
+          "fetalEndpoint",
+          "placentalEndpoint",
+          "worstStockPoint",
+          "sharpReturn"
+        ],
+        "projectedFeatureXY": [
+          [
+            518.117,
+            235.104
+          ],
+          [
+            465.544,
+            361.442
+          ],
+          [
+            464.3,
+            352.338
+          ],
+          [
+            471.985,
+            347.259
+          ]
+        ],
+        "pointDistanceToSavedPlaneMm": 8.511584442414232,
+        "roleMaskOutliers": [
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              470,
+              351
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              125.76,
+              11.11,
+              6.26,
+              4.49
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              465,
+              353
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              129.56,
+              7.94,
+              1.67,
+              9.0
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              466,
+              353
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              129.16,
+              8.0,
+              2.49,
+              8.31
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              461,
+              354
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              132.14,
+              8.03,
+              3.54,
+              12.74
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              465,
+              354
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              130.48,
+              6.94,
+              2.47,
+              9.72
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              466,
+              354
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              130.08,
+              7.01,
+              3.08,
+              9.08
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              465,
+              355
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              131.39,
+              5.94,
+              3.38,
+              10.49
+            ]
+          },
+          {
+            "direction": "stock-to-trial",
+            "xy": [
+              472,
+              365
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              138.15,
+              8.05,
+              15.51,
+              18.25
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              446,
+              333
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              121.7,
+              33.81,
+              25.92,
+              28.96
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              448,
+              335
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              122.17,
+              31.04,
+              23.09,
+              26.26
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              470,
+              349
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              123.91,
+              12.93,
+              6.82,
+              2.69
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              473,
+              350
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              123.72,
+              13.53,
+              9.38,
+              3.58
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              455,
+              351
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              132.17,
+              14.13,
+              8.84,
+              17.02
+            ]
+          },
+          {
+            "direction": "trial-to-stock",
+            "xy": [
+              461,
+              351
+            ],
+            "sourceAndTrialGeomCoverPixel": [
+              true,
+              true
+            ],
+            "toLandmarksPx": [
+              129.44,
+              10.73,
+              2.92,
+              11.31
+            ]
+          }
+        ],
+        "completeProjectedSurfaceMaxAt3xPx": [
+          0.47140452079103173,
+          0.47140452079103173
+        ]
+      },
+      "pregnancy-mid-placenta-48-sagittal": {
+        "featureOrder": [
+          "fetalEndpoint",
+          "placentalEndpoint",
+          "worstStockPoint",
+          "sharpReturn"
+        ],
+        "projectedFeatureXY": [
+          [
+            461.108,
+            233.733
+          ],
+          [
+            569.364,
+            197.913
+          ],
+          [
+            561.563,
+            200.869
+          ],
+          [
+            557.211,
+            184.348
+          ]
+        ],
+        "pointDistanceToSavedPlaneMm": 0.4640398309267324,
+        "roleMaskOutliers": [],
+        "completeProjectedSurfaceMaxAt3xPx": [
+          0.47140452079103173,
+          0.47140452079103173
+        ]
+      },
+      "pregnancy-mid-placenta-48-oblique": {
+        "featureOrder": [
+          "fetalEndpoint",
+          "placentalEndpoint",
+          "worstStockPoint",
+          "sharpReturn"
+        ],
+        "projectedFeatureXY": [
+          [
+            510.529,
+            267.343
+          ],
+          [
+            550.718,
+            199.597
+          ],
+          [
+            544.371,
+            204.072
+          ],
+          [
+            546.576,
+            189.188
+          ]
+        ],
+        "pointDistanceToSavedPlaneMm": 0.4640398309267324,
+        "roleMaskOutliers": [],
+        "completeProjectedSurfaceMaxAt3xPx": [
+          0.47140452079103173,
+          0.47140452079103173
+        ]
+      }
+    }
+  },
+  "retention": {
+    "missingRetention": "Missing retained discovery geometry for worked readers: ['55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3']",
+    "requiredRetainedOwner": "pregnancy-mid-abdomen",
+    "newStandaloneMesh": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+    "oldWorkedDigest": "55ed8dd1d9d1e1660cceeee45b60851a1fcbad9f7ea4377d05a7777658feb1c3",
+    "routes": [
+      "pregnancy-mid-abdomen",
+      "pregnancy-mid-placenta"
+    ]
+  },
+  "savedViews": {
+    "pregnancy-mid-abdomen": {
+      "baseline": {
+        "captures": [
+          {
+            "file": "pregnancy-mid-abdomen-48-oblique.png",
+            "bytes": 126054,
+            "sha256": "1061409f9451f2ed796075e156a57cc6c9f53ea9433ea31d354cc297d62240bf"
+          },
+          {
+            "file": "pregnancy-mid-abdomen-48-axial.png",
+            "bytes": 114934,
+            "sha256": "779039d0447bb91484cc38bf1ff92b4ff3e55f341b6bd0a8d90937f248d31691"
+          },
+          {
+            "file": "pregnancy-mid-abdomen-48-magnified-overlay.png",
+            "bytes": 105851,
+            "sha256": "371887ef679f047871b73558923ecff0c73e728d13706874bb62728da17641af"
+          }
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "zoom": 1.8106393599999995,
+        "torsoOpacity": 0
+      },
+      "candidate": {
+        "captures": [
+          {
+            "file": "pregnancy-mid-abdomen-48-oblique.png",
+            "bytes": 126053,
+            "sha256": "b6fded866a22624581655848d4afcac2a38ebe6ee3a993d99d36a6a105a72b74"
+          },
+          {
+            "file": "pregnancy-mid-abdomen-48-axial.png",
+            "bytes": 114891,
+            "sha256": "522619c54279549b6710cac24ad38ba90b0e86add4854ae13a021d3c89a8d94f"
+          },
+          {
+            "file": "pregnancy-mid-abdomen-48-magnified-overlay.png",
+            "bytes": 105851,
+            "sha256": "371887ef679f047871b73558923ecff0c73e728d13706874bb62728da17641af"
+          }
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "zoom": 1.8106393599999995,
+        "torsoOpacity": 0
+      }
+    },
+    "pregnancy-mid-placenta": {
+      "baseline": {
+        "captures": [
+          {
+            "file": "pregnancy-mid-placenta-48-sagittal.png",
+            "bytes": 92229,
+            "sha256": "bc91c99a5b187e908a936036fd0c1c408715e12d8c3e9ac49d2d5ada02cd7829"
+          },
+          {
+            "file": "pregnancy-mid-placenta-48-oblique.png",
+            "bytes": 109803,
+            "sha256": "a7dc6462deca130b434bec52535698f02b7f2efed9adc29f714893c69023759c"
+          },
+          {
+            "file": "pregnancy-mid-placenta-48-full-overlay.png",
+            "bytes": 110570,
+            "sha256": "eb0aa9c6c09532cafeefbfbcd476d2616a172a5816cc783e24e2d78c9a74b9f7"
+          }
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "zoom": 1.8106393599999995,
+        "torsoOpacity": 0
+      },
+      "candidate": {
+        "captures": [
+          {
+            "file": "pregnancy-mid-placenta-48-sagittal.png",
+            "bytes": 92142,
+            "sha256": "a3df76d08e072ffe75b231b7fe6cd681b266277cb5834f55eecba6b09ef8b455"
+          },
+          {
+            "file": "pregnancy-mid-placenta-48-oblique.png",
+            "bytes": 109881,
+            "sha256": "c9710c92eb2cc468c1c987bf2d5d7d00adac2228afba25f1ed9fbe5e075734ea"
+          },
+          {
+            "file": "pregnancy-mid-placenta-48-full-overlay.png",
+            "bytes": 110570,
+            "sha256": "eb0aa9c6c09532cafeefbfbcd476d2616a172a5816cc783e24e2d78c9a74b9f7"
+          }
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "zoom": 1.8106393599999995,
+        "torsoOpacity": 0
+      }
+    }
+  }
+}

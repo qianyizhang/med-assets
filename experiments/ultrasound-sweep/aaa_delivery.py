@@ -3,7 +3,9 @@ from hashlib import sha256
 import json
 import shutil
 
-from aaa_acquisition import REGISTRATION_SHA256, acquisition_recipe_sha256
+from med_assets.artifacts import repo_file
+
+from aaa_acquisition import REGISTRATION_SHA256, acquisition_recipe_sha256, shared_meshes
 from build_study import CT_SHA
 
 
@@ -20,10 +22,13 @@ def install_acquisitions(bundle, destination, normal, evidence):
         raise ValueError('Rebuild AAA acquisitions with the current case and rendering recipes.')
     if receipt.get('registrationSurfaceSha256') != REGISTRATION_SHA256:
         raise ValueError('AAA acquisitions require the reviewed CT registration surface.')
-    native = {name: normal.get('meshPaths', {}).get(name, normal['assetRoot'] + 'scenes/' + name + '.mesh')
-              for name in ('torso', 'vertebrae')}
-    if receipt['sharedAssets'] != {name: file_hash(destination / path) for name, path in native.items()}:
+    shared = shared_meshes(destination, normal)
+    if receipt['sharedAssets'] != {name: sha256(raw).hexdigest() for name, (_, raw) in shared.items()}:
         raise ValueError('AAA acquisitions do not match the selected normal aortic anatomy.')
+    for path, raw in shared.values():
+        target = repo_file(destination, path, exists=False)
+        if target.exists() and target.read_bytes() != raw:
+            raise ValueError(f'AAA shared delivery geometry differs from the exact source: {path}')
 
     inventory = receipt['files']
     expected = set()
@@ -58,7 +63,7 @@ def install_acquisitions(bundle, destination, normal, evidence):
             for part, path in config['meshPaths'].items():
                 if part in ('torso', 'vertebrae'):
                     # A compact assembly may keep this same shared mesh under a sibling sweep.
-                    config['meshPaths'][part] = '../../' + native[part]
+                    config['meshPaths'][part] = '../../' + shared[part][0]
                 else:
                     model = 'positive' if case_id == 'aaa-positive' else 'normal'
                     if path != f'assets/{model}/{part}.mesh':
@@ -73,6 +78,12 @@ def install_acquisitions(bundle, destination, normal, evidence):
         path = bundle / name
         if not path.is_file() or path.resolve() != bundle.resolve() / name or file_hash(path) != digest:
             raise ValueError(f'AAA acquisition identity mismatch: {name}')
+    for path, raw in shared.values():
+        target = repo_file(destination, path, exists=False)
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('xb') as stream:
+                stream.write(raw)
     target = destination / 'tours/aaa'
     target.mkdir(parents=True, exist_ok=True)
     for name in sorted(expected - manifests.keys()):

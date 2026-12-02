@@ -24,7 +24,7 @@
     },
     {
       "path": "experiments/ultrasound-sweep/build_abdomen.py",
-      "sha256": "e6516e3bbc258383e5b28468d54f2e61aae2a3c9c0583d4cd116b0e13aec17fe"
+      "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
     },
     {
       "path": "experiments/ultrasound-sweep/fit_abdomen.py",
@@ -40,7 +40,7 @@
     },
     {
       "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-      "sha256": "d0ee3858378a909f98b8d8269746f51263b8f5dfd5a2068ba87a9bc1e8dcb236"
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
     }
   ],
   "ports": {

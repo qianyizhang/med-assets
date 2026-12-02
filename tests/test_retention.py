@@ -39,7 +39,13 @@ class RetentionTest(unittest.TestCase):
                      '(experiments/ultrasound-sweep/cases/organs/consumer.json)\n'
                      '  AssetKit 3D dependency · ultrasound:case:abdomen-survey:ivc-long:pathology '
                      '(experiments/ultrasound-sweep/cases/organs/consumer.json)\n'
+                     '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:gallbladder '
+                     '(experiments/ultrasound-sweep/abdomen-tracks.json)\n'
+                     '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:ivc '
+                     '(experiments/ultrasound-sweep/abdomen-tracks.json)\n'
                      '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:liver '
+                     '(experiments/ultrasound-sweep/abdomen-tracks.json)\n'
+                     '  AssetKit 3D dependency · ultrasound:sweep:abdomen-tracks:portal-vein '
                      '(experiments/ultrasound-sweep/abdomen-tracks.json)',
                      'AssetKit adoption (provisional) · teaching-assessment:heart/Cardiac_Atlas_Animated/'
                      'exports/shared-source-r01/cardiac-static-ed.glb:',

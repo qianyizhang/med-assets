@@ -12,12 +12,13 @@ from scipy import ndimage as nd
 from scipy.spatial.transform import Rotation, Slerp
 from skimage.measure import label, marching_cubes
 
+from assetkit.ultrasound import TORSO_SLOT, standalone_mesh_slots
 from abdomen_tracks import read_tracks
 from scene_assets import scene_assets
 from build_study import (
     CT_SHA, H, LAST, LONG, W, WORKSHOP, body_surface, fine_scatter, material_at, unit, volume,
 )
-from delivery import read_poses, sha256, sweep_files, verify_inventory, write_manifest
+from delivery import decode_mesh, read_poses, sha256, sweep_files, verify_inventory, write_manifest
 from display_body import load_body_atlas, registered_atlas
 from fit_abdomen import CONTACT_TOLERANCE_MM, fit_window, max_outer_error, open_flanks
 from geometry import KEYFRAMES, LENS_RADIUS_MM, SECTOR_HALF_ANGLE_DEG, VOXEL_MM
@@ -282,7 +283,7 @@ def exterior_inputs(case, tracks):
     return vertices, faces, flank, atlas.source_digests()
 
 
-def fit_exterior(track, frames, shell, torso, source):
+def fit_exterior(track, frames, shell, torso, source, *, governed_mesh=None):
     contacts = np.asarray([frame['contact'] for frame in frames])
     beams = np.asarray([frame['beam'] for frame in frames])
     ct_vertices, ct_faces = torso
@@ -290,22 +291,28 @@ def fit_exterior(track, frames, shell, torso, source):
     lateral = track['id'] in RIB_REGIONS
     result = {'exterior': track['exterior'], 'caseCtMaxOuterContactErrorMm': round(ct_error, 3)}
     if track['exterior'] == 'case-ct':
+        if governed_mesh is not None:
+            raise ValueError(f'{track["id"]}: a fitted torso cannot replace the case CT exterior')
         vertices, faces, error = ct_vertices, ct_faces, ct_error
     else:
-        raw, faces, flank, source_digests = source
+        raw, atlas_faces, flank, source_digests = source
         posed, arm_weight = flank if lateral else (raw, np.zeros(len(raw)))
         # Use the left/right flank sheet even when a posterolateral beam points mostly forward.
-        vertices = fit_window(posed, shell, contacts, beams, arm_weight, axis=0 if lateral else None)
+        if governed_mesh is None:
+            faces = atlas_faces
+            vertices = fit_window(posed, shell, contacts, beams, arm_weight, axis=0 if lateral else None)
+        else:
+            vertices, faces = decode_mesh(governed_mesh, f'{track["id"]}/torso')
         error = max_outer_error(vertices, faces, contacts, beams)
         result.update(**source_digests,
                       registrationMaskSha256={name: PINS[name] for name in FIT_RIBS},
                       atlasBeforeConformanceMaxOuterContactErrorMm=round(max_outer_error(
-                          raw, faces, contacts, beams), 3),
+                          raw, atlas_faces, contacts, beams), 3),
                       armPose='shoulders moved back and out' if lateral else 'source atlas')
     if error > CONTACT_TOLERANCE_MM:
         raise ValueError(f'{track["id"]}: incoming ray meets the exterior {error:.2f} mm from the contact')
     result['surfaceMaxOuterContactErrorMm'] = round(error, 3)
-    return mesh_bytes(vertices, faces), result
+    return (mesh_bytes(vertices, faces) if governed_mesh is None else governed_mesh), result
 
 
 def refresh_exteriors(tracks, sweeps_dir, shell, torso, source):
@@ -318,9 +325,11 @@ def refresh_exteriors(tracks, sweeps_dir, shell, torso, source):
         receipt = json.loads(receipt_path.read_text())
         if receipt['ctSha256'] != CT_SHA:
             raise ValueError(f'{track["id"]}: existing sweep has a different source CT')
-        names = sweep_files(['torso', *(part['id'] for part in track['parts'])])
+        names = sweep_files(standalone_mesh_slots(track['parts']))
         verify_inventory(output, names)
-        mesh, exterior = fit_exterior(track, frames, shell, torso, source)
+        exterior_ref = {slot: ref for slot, ref in track.get('sceneAssets', {}).items() if slot == TORSO_SLOT}
+        governed = scene_assets(track | {'sceneAssets': exterior_ref})
+        mesh, exterior = fit_exterior(track, frames, shell, torso, source, governed_mesh=governed.get(TORSO_SLOT))
         receipt.pop('surfaceMaxCenterlineErrorMm', None)
         updated.append((output, mesh, {**receipt, **exterior}, names))
     for output, mesh, receipt, names in updated:
@@ -339,7 +348,9 @@ def build_track(track, output, shell, ct, masks, torso, source, governed_meshes)
     sweep_id = track['id']
     grid = ImagingGrid(track['sectorDepthMm'])
     frames = list(poses(sweep_id, shell))
-    exterior_mesh, exterior_receipt = fit_exterior(track, frames, shell, torso, source)
+    exterior_mesh, exterior_receipt = fit_exterior(
+        track, frames, shell, torso, source, governed_mesh=governed_meshes.get(TORSO_SLOT),
+    )
     media, scenes = output / 'media', output / 'scenes'
     media.mkdir()
     scenes.mkdir()
@@ -375,7 +386,7 @@ def build_track(track, output, shell, ct, masks, torso, source, governed_meshes)
                        ('ribs' in masks and key in rib_names(sweep_id))},
         'frames': receipt,
     }, indent=2) + '\n')
-    write_manifest(output, sweep_files(['torso', *masks]))
+    write_manifest(output, sweep_files(standalone_mesh_slots(masks)))
     print(f'{sweep_id}: {track["exterior"]}, maximum incoming-ray error '
           f'{exterior_receipt["surfaceMaxOuterContactErrorMm"]:.3f} mm', flush=True)
 

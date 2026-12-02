@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "slot": "fetal_bladder",
+  "frameCase": "authored-pregnancy-12-weeks",
+  "millimetresPerUnit": 1.5,
+  "sampling": [
+    "fetal_bladder",
+    [
+      -4,
+      -0.2,
+      -9
+    ],
+    [
+      4,
+      9,
+      -1
+    ],
+    0.4
+  ],
+  "inputs": {
+    "experiments/ultrasound-sweep/pregnancy_anatomy.py": {
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+      "bytes": 5064
+    },
+    "experiments/ultrasound-sweep/geometry.py": {
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    "experiments/ultrasound-sweep/build_pregnancy.py": {
+      "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de",
+      "bytes": 13062
+    }
+  },
+  "stockRecovery": {
+    "mesh": {
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "bytes": 26096,
+      "triangles": 1448
+    },
+    "archive": "experiments/ultrasound-sweep/gallery-discovery/pregnancy-placenta.zip",
+    "member": "geometry/06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919.mesh",
+    "workedAliases": [
+      "worked/sweeps/pregnancy-placenta/scenes/fetal_bladder.mesh"
+    ],
+    "topologyReusedByExactDigest": {
+      "components": 1,
+      "euler": 2,
+      "openEdges": 0,
+      "nonmanifoldEdges": 0,
+      "misorientedSharedEdges": 0,
+      "degenerateTriangles": 0,
+      "signedVolumeMm3": 64.30468777635723,
+      "intersectingNonincidentPairs": 0
+    }
+  },
+  "export": {
+    "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+    "bytes": 26096,
+    "triangles": 1448
+  }
+}

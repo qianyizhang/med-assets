@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "ivc",
+      "part": "liver",
+      "baseline": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+      "revision": "anatomy:s1233:liver-window@r02:liver",
+      "meshSha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "reviewer": "Codex · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Orient the liver exterior alongside the distinct cava and aorta between the saved long-axis and transverse stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact native liver preserves the protected relationship. Worst source-band p95/max is 1.04/2.78 mm at the cava and 0.87/1.18 mm at the aorta. Saved-sector p95 is 1.24/1.75 mm at frames 12 and 48.",
+        "form": "The oblique frame-48 comparison removes the conspicuous steps under the broad liver and shows a continuous exterior beside the field. Mild relief persists near the inferior margin.",
+        "readability": "Coronal separates the longitudinal trunks, which are partly obscured superiorly by the liver. The unchanged transverse overlay shows two distinct profiles.",
+        "economy": "The exact liver body falls from 2,217,704 bytes and 123,204 triangles to 216,032 bytes and 12,000 triangles. Maximum 24-view silhouette departure is 0.90 px at 3 px/mm."
+      },
+      "note": "The displayed cava and aorta, including their crop margins, serve exterior orientation. These views do not establish a hepatic-vein junction, lumen continuity, flow, patency, calipers or raw-section tracing.",
+      "comparison": {
+        "label": "Long-axis stop",
+        "candidate": "asset-reviews/liver-context-wave-5a/ivc-frame-12.webp",
+        "candidateLabel": "Both liver revisions at the same saved pose, camera and scale with the unchanged overlay",
+        "views": [
+          {
+            "label": "Transverse stop",
+            "candidate": "asset-reviews/liver-context-wave-5a/ivc-frame-48.webp",
+            "candidateLabel": "Both liver revisions at the same saved pose, camera and scale with the unchanged overlay"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, browser witness and bounded neighbor measurements",
+          "href": "asset-reviews/liver-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "portal-vein",
+      "part": "liver",
+      "baseline": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+      "revision": "anatomy:s1233:liver-window@r02:liver",
+      "meshSha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "reviewer": "Codex · independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the visible course of the combined portal and splenic vein label relative to the broad hepatic exterior and the separate gallbladder between the saved long- and short-axis stops.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The same native liver protects the source relationship. Worst p95/max is 1.12/2.84 mm at the vein and 0.89/1.84 mm at the gallbladder. Saved-sector p95 is 1.24/0.93 mm. The bounded sample-based deep-contact growth is 0.20 percentage points near the vein.",
+        "form": "The revised exterior removes the conspicuous steps from the inferior margin in both saved views. Some local surface relief remains visible.",
+        "readability": "The axial pair and preserved overlay distinguish the separate gallbladder from the visible vessel and show where the middle course remains partly obscured. The coronal view confirms the overall spatial relation.",
+        "economy": "The exact liver body falls from 2,217,704 bytes and 123,204 triangles to 216,032 bytes and 12,000 triangles. Maximum 24-view silhouette departure is 0.90 px at 3 px/mm."
+      },
+      "note": "The combined source label supports exterior orientation and an observed contact limit. The visible gaps and close approaches do not establish branches, a hepatic-vein junction, lumen continuity, flow, patency, calipers or raw-section tracing.",
+      "comparison": {
+        "label": "Long-axis stop",
+        "candidate": "asset-reviews/liver-context-wave-5a/portal-vein-frame-12.webp",
+        "candidateLabel": "Both liver revisions at the same saved pose, camera and scale with the unchanged overlay",
+        "views": [
+          {
+            "label": "Transverse stop",
+            "candidate": "asset-reviews/liver-context-wave-5a/portal-vein-frame-48.webp",
+            "candidateLabel": "Both liver revisions at the same saved pose, camera and scale with the unchanged overlay"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, browser witness and bounded neighbor measurements",
+          "href": "asset-reviews/liver-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "ivc-frame-12.webp": "1c06f64c38e2608354d11a6b069f5a13d6c386e542a96cbe4a5ad7fd929e1572",
+    "ivc-frame-48.webp": "631d0b2ed94c7f11a94c1844e3c12997b114147b425f4336f5517c4f56f3cfcd",
+    "portal-vein-frame-12.webp": "ae35079745ca5334606464cb0dce2835b30571f9838a5ed3c78fa29d9ccef8c7",
+    "portal-vein-frame-48.webp": "fec5b379b2c83b29197fb3c2d4792d4f56e48df7be02787e392c5c5cdb953574"
+  },
+  "measurementsSha256": "0892621e9e3903019e6ef6eae58ca0c4367699a766f0a2b4288927e5800bdad8"
+}

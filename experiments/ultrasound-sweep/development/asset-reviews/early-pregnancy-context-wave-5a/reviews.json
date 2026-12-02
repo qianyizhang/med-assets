@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "cardiac_region",
+      "baseline": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+      "revision": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+      "meshSha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the small pink cardiac region within the embryo in 3D and in the magnified frame-48 section.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The exact authored shell is inside the embryo field by 0.336 mm. Removing its static label removes 20 full and 452 magnified overlay pixels with identical grayscale.",
+        "form": "The 6,464-triangle outward Euler-2 shell is one smooth closed ellipsoid in both zoomed views.",
+        "readability": "The two torso-hidden angles and magnified overlay locate the pink region within the embryo at the same saved stop.",
+        "economy": "One shell at 116,384 bytes, within both soft export limits."
+      },
+      "note": "Static location only. Motion, rate, physiology and clinical measurements remain outside the assessment.",
+      "comparison": {
+        "label": "Frame 48 \u00b7 two 3D views and magnified section",
+        "candidate": "asset-reviews/early-pregnancy-context-wave-5a/cardiac-location.webp",
+        "candidateLabel": "Matched independently reviewed saved view"
+      },
+      "links": [
+        {
+          "label": "Exact source, same-field comparator and saved-view evidence",
+          "href": "asset-reviews/early-pregnancy-context-wave-5a/measurements.json"
+        }
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "pregnancy-early",
+      "part": "maternal_bladder",
+      "baseline": "36f06087165bf5e96b4188ea4da166b6675a370fa5a1fdfc9b2a648d7cc44fef",
+      "revision": "anatomy:authored:pregnancy-early-context@r02:maternal-bladder",
+      "meshSha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+      "rubric": "docs/guides/asset-quality.md",
+      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "reviewedOn": "2026-12-01",
+      "task": "Locate the shallow maternal bladder relative to the deeper uterus in the full frame-12 section and its matched 3D view.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The same authored ellipsoid clears the uterine field by 10.711 mm. The saved cut differs by up to 0.0499 mm. The full-field cut Dice against the analytic mask is 0.9990.",
+        "form": "A single closed outward ellipsoid without degenerates stays distinct in matched matte and sagittal views. Worst turning outline difference was 0.50 px over 24 views.",
+        "readability": "The sagittal display and full overlay preserve the shallow bladder and deeper uterine body. Its absence in the magnified crop is explicit.",
+        "economy": "The same field replay at 1.6 mm removes 791,496 bytes. It retains the distinction using 14,548 triangles and 261,896 bytes. The dense original independently scored 2 for economy."
+      },
+      "note": "This assessment covers the modeled full-field relationship at frame 12. The magnified crop excludes the bladder. Clinical calipers remain outside the assessment.",
+      "comparison": {
+        "label": "Frame 12 \u00b7 stock and lighter at matched scale",
+        "candidate": "asset-reviews/early-pregnancy-context-wave-5a/bladder-comparison.webp",
+        "candidateLabel": "Matched independently reviewed saved view",
+        "views": [
+          {
+            "label": "Frame 12 \u00b7 sagittal 3D and full section",
+            "candidate": "asset-reviews/early-pregnancy-context-wave-5a/bladder-full.webp",
+            "candidateLabel": "Matched independently reviewed saved view"
+          },
+          {
+            "label": "Frame 12 \u00b7 sagittal 3D and magnified section",
+            "candidate": "asset-reviews/early-pregnancy-context-wave-5a/bladder-magnified.webp",
+            "candidateLabel": "Matched independently reviewed saved view"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact source, same-field comparator and saved-view evidence",
+          "href": "asset-reviews/early-pregnancy-context-wave-5a/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "bladder-comparison.webp": "c8730543cda90869e61e1a38b490025a842a108f4d0837495b8e04d35fbe4906",
+    "bladder-full.webp": "3a7c441a17888e7f2219740e6b340140c17be1ac40fa44c746c21db8290fff8e",
+    "bladder-magnified.webp": "89b226a071e459e00a8b70e1f1c8571e1d4baf2c6b555e39f113fcc58fde74a2",
+    "cardiac-location.webp": "4cb192536a14dae48ea1407feec177504aaab2ee7e24f39db4e4ee0c8fdd272f"
+  },
+  "measurementsSha256": "6ac0a6faa7e27ec7864629c6528cd107c8eecdaf6de45c53cd6383f6e5dbbd54"
+}

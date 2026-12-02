@@ -1,0 +1,50 @@
+{
+  "base": "295c998765ef93ea9ba98256e20751e7fbd76a01",
+  "verifiedGalleryManifest": "48fcda8b4353996011d8603e51981a344b26ea9c5d0b0dce6018789f8c5bb3e3",
+  "candidate": {
+    "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+    "bytes": 189896,
+    "triangles": 10000,
+    "vertices": 5824
+  },
+  "stock": {
+    "sha256": "fed6d3e014f8930ea1eb24c83654f1e9c9215cfc0fcf7ac4b3fd24bf22c5df08",
+    "bytes": 3691916,
+    "triangles": 164832,
+    "vertices": 142827
+  },
+  "nativeFrame": {
+    "sweep": "breast",
+    "case": "hra-breast-right",
+    "millimetresPerUnit": 1.5
+  },
+  "gates": {
+    "twoCleanReplaysByteIdentical": true,
+    "tenThousandTriangles": true,
+    "nativeRimsAndTopology": true,
+    "noAddedDetectedSelfIntersections": true,
+    "aperture": true,
+    "savedSections": true,
+    "positiveFrame43Section": true,
+    "surface": true,
+    "turning": true,
+    "apex": true,
+    "bothDuctAnchorControls": true,
+    "areolaGlandRelation": true
+  },
+  "savedPose": {
+    "sha256": "e60576d88752f8f03d38839a75acfdb9cee498c4c54b35b771c61fa37751998e",
+    "bytes": 1119084
+  },
+  "acceptedTask": {
+    "task": "Locate the papilla beside the survey probe on the supine right breast.",
+    "quotedReviewSha256": "7bcecf2ebc626e2a54c2525aad7a43cca3fdfeeb53a3d15bf6ba70110ab0ed9c",
+    "taskScores": [
+      4,
+      3,
+      3,
+      4
+    ],
+    "reviewEvidence": "experiments/ultrasound-sweep/development/asset-reviews/breast-axilla-wave-5a/reviews.json"
+  }
+}

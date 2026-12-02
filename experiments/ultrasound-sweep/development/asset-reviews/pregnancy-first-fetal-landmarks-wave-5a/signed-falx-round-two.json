@@ -1,0 +1,348 @@
+{
+  "signature": "Independent Astra High reviewer, 2026-12-01, round two final",
+  "sweep": "pregnancy-placenta",
+  "part": "falx",
+  "identity": {
+    "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+    "bytes": 36032,
+    "triangles": 2000
+  },
+  "task": "Locate the thin modeled midline falx between the two choroid plexuses on the native standalone placenta sweep.",
+  "scope": "Authored 12-week static 3D orientation in the opt-in standalone player",
+  "decision": "adopt-for-task",
+  "scores": [
+    4,
+    3,
+    3,
+    4
+  ],
+  "priorScores": [
+    4,
+    3,
+    2,
+    4
+  ],
+  "priorDecisions": {
+    "sha256": "275979dc53b54429b842fbbb6ce2174023bfc96cdc0951492d668fd68be5507d",
+    "bytes": 29324
+  },
+  "retainedPreviouslyQualified": [
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "calvarium",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "fetal_bladder",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "nasal_bone",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "falx",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "nuchal_space",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9"
+    },
+    {
+      "sweep": "pregnancy-fetus",
+      "slot": "spinal_echoes",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "calvarium",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "fetal_bladder",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "nasal_bone",
+      "scores": [
+        4,
+        3,
+        3,
+        3
+      ],
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "nuchal_space",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9"
+    },
+    {
+      "sweep": "pregnancy-placenta",
+      "slot": "spinal_echoes",
+      "scores": [
+        4,
+        3,
+        3,
+        4
+      ],
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d"
+    }
+  ],
+  "primaryOrdinaryWitnesses": {
+    "frame48-axial-max": {
+      "frame": 48,
+      "camera": "axial",
+      "zoomKeys": 8,
+      "orbit": [],
+      "id": "frame48-axial-max",
+      "ordinary": {
+        "opaque": {
+          "file": "frame48-axial-max-opaque.png",
+          "bytes": 95207,
+          "sha256": "6201dbd283e860c0cbcff75fbf49611d85775aea53cb47f03705a96ab2a8ae9a"
+        },
+        "optIn": {
+          "file": "frame48-axial-max-opt-in.png",
+          "bytes": 97704,
+          "sha256": "2477d31db0f768eb6ea052a2a7bfdd5cfffe143e9140aea272ae29a3818ad0a4"
+        },
+        "restored": {
+          "file": "frame48-axial-max-restored.png",
+          "bytes": 95207,
+          "sha256": "6201dbd283e860c0cbcff75fbf49611d85775aea53cb47f03705a96ab2a8ae9a"
+        }
+      },
+      "diagnostics": {},
+      "frameAcquisitions": {
+        "section": {
+          "path": "/ultrasound-player/sweeps/pregnancy-placenta/media/section-48.webp",
+          "bytes": 17528,
+          "sha256": "f48e60f542bc4871943ebde452af5d8a75d0660f1029a8cd18da391211be70b2"
+        },
+        "acquired": {
+          "path": "/ultrasound-player/references/pregnancy-placenta-48.webp",
+          "bytes": 170084,
+          "sha256": "1e85aa5dddd84c55b7e9aa7fdc777c35b742c0b38bc49039d861e7d709439812"
+        }
+      },
+      "sectionLabels": [
+        "Uterine wall and cervix",
+        "Amniotic cavity",
+        "Maternal bladder",
+        "Posterior placenta",
+        "Umbilical cord",
+        "Fetus"
+      ],
+      "readout": {
+        "stop": "Transverse placenta",
+        "frame": "48 / 48",
+        "reference": "Comparison \u00b7 Traced placental margin, different plane"
+      }
+    },
+    "frame48-axial-max-left2": {
+      "frame": 48,
+      "camera": "axial",
+      "zoomKeys": 8,
+      "orbit": [
+        "ArrowLeft",
+        "ArrowLeft"
+      ],
+      "id": "frame48-axial-max-left2",
+      "ordinary": {
+        "opaque": {
+          "file": "frame48-axial-max-left2-opaque.png",
+          "bytes": 100635,
+          "sha256": "f5298312b279a1aa1803f7d9c2ba7dc648d11db9d4601015a1b889ca980723a9"
+        },
+        "optIn": {
+          "file": "frame48-axial-max-left2-opt-in.png",
+          "bytes": 100101,
+          "sha256": "35e2279edb9cb4419b4ef237d4ea1563b997dbe5dadba4d3c2bc350a9daf4b98"
+        },
+        "restored": {
+          "file": "frame48-axial-max-left2-restored.png",
+          "bytes": 100635,
+          "sha256": "f5298312b279a1aa1803f7d9c2ba7dc648d11db9d4601015a1b889ca980723a9"
+        }
+      },
+      "diagnostics": {},
+      "frameAcquisitions": {
+        "section": {
+          "path": "/ultrasound-player/sweeps/pregnancy-placenta/media/section-48.webp",
+          "bytes": 17528,
+          "sha256": "f48e60f542bc4871943ebde452af5d8a75d0660f1029a8cd18da391211be70b2"
+        },
+        "acquired": {
+          "path": "/ultrasound-player/references/pregnancy-placenta-48.webp",
+          "bytes": 170084,
+          "sha256": "1e85aa5dddd84c55b7e9aa7fdc777c35b742c0b38bc49039d861e7d709439812"
+        }
+      },
+      "sectionLabels": [
+        "Uterine wall and cervix",
+        "Amniotic cavity",
+        "Maternal bladder",
+        "Posterior placenta",
+        "Umbilical cord",
+        "Fetus"
+      ],
+      "readout": {
+        "stop": "Transverse placenta",
+        "frame": "48 / 48",
+        "reference": "Comparison \u00b7 Traced placental margin, different plane"
+      }
+    }
+  },
+  "roundTwoPackageDelta": {
+    "models/pregnancy_first_ultrasound/asset.record.json": {
+      "before": {
+        "sha256": "ad76218526f9dbc01ad4aadc7193252c3172a996c9db541415e4191a81d39fc0",
+        "bytes": 21226
+      },
+      "after": {
+        "sha256": "ff4a08fabbb16f644d262af2fed7c4226fe8a69a4c927c5a84d9ca15770c04af",
+        "bytes": 21226
+      }
+    },
+    "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json": {
+      "before": {
+        "sha256": "c5f2c3a9250e9ad924e38ea8e2c4a33c78c0aaf581fbbfbf23f0e54dec33b21a",
+        "bytes": 9590
+      },
+      "after": {
+        "sha256": "23c281b2139de1ebfc45a9ccdfc5c124506a2a9d7ebc02223bd2d643646aa039",
+        "bytes": 9419
+      }
+    },
+    "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py": {
+      "before": {
+        "sha256": "6c032001c1f9c3d5e6b5725cfc9390130c62903335f7e5eaefa9e892ba01aa60",
+        "bytes": 3771
+      },
+      "after": {
+        "sha256": "3a8943a42c0ce9e2139828525e99e77554a1c4e9c4371c4ed6a454b9baa80b03",
+        "bytes": 3101
+      }
+    }
+  },
+  "reviewerReplayedFour": {
+    "nasal_bone": {
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+      "bytes": 36032
+    },
+    "falx": {
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+      "bytes": 36032
+    },
+    "nuchal_space": {
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+      "bytes": 35996
+    },
+    "spinal_echoes": {
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+      "bytes": 36236
+    }
+  },
+  "renderer": {
+    "bytes": 45842,
+    "sha256": "0f07b3591f7b7a7108ff3660fd188e0de8b8fc4e3f013f2f910b17faba8e2d30"
+  },
+  "projection": {
+    "bytes": 126137,
+    "sha256": "afceb5304adb125418f363fe1a612d85fbd8872a40d99b590b4cea258b946b5e"
+  },
+  "seal": {
+    "bytes": 4343290,
+    "sha256": "ae3ab68270701a22a7e62594d5a17e9f853573ed65357012c427e37efe45900a"
+  },
+  "frame48Section": {
+    "contours": {
+      "stock": {
+        "components": 0,
+        "nonDegreeTwoVertices": 0,
+        "lengthMm": 0.0
+      },
+      "trial": {
+        "components": 0,
+        "nonDegreeTwoVertices": 0,
+        "lengthMm": 0.0
+      }
+    },
+    "departures": null,
+    "rasterComparisons": {
+      "full": {
+        "stock": {
+          "analyticPixels": 0,
+          "meshPixels": 0,
+          "dice": null
+        },
+        "trial": {
+          "analyticPixels": 0,
+          "meshPixels": 0,
+          "dice": null
+        }
+      }
+    }
+  }
+}

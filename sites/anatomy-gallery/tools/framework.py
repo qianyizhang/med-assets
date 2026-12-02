@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -15,6 +16,13 @@ SITE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SITE.parents[1]))
 sys.path.insert(0, str(SITE / 'tools'))
 from restore_snapshot import verify_source_seed
+
+
+def build_cache(site):
+    destination = os.environ.get('MED_ASSETS_GALLERY_BUILD_CACHE')
+    if destination:
+        return Path(destination).expanduser().resolve()
+    return site / '.local/build-cache'
 
 
 def git(source, *args):
@@ -136,7 +144,7 @@ def verified_framework_revision(site, source):
     return commit
 
 
-def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline=True):
+def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline=True, use_pack_cache=True):
     """Create a fresh full project; never overwrite an existing destination."""
     if output.exists() or output.is_symlink():
         raise ValueError('Output already exists; choose a fresh build directory.')
@@ -183,7 +191,7 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             prepare_gallery(site, inputs, gallery, offline=offline)
             player = None
             if (gallery / 'UltrasoundDiscovery.jsx').is_file():
-                from ultrasound_discovery import prepare_discovery
+                from ultrasound_discovery import prepare_discovery, prepare_fetal_exterior_control
                 from ultrasound_worked import prepare_worked
 
                 player = Path(temporary) / 'ultrasound-player'
@@ -191,6 +199,7 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
                 prepare_discovery(site.parents[1], inputs, player, routes)
                 prepare_worked(site.parents[1], player, routes,
                                gallery / 'teaching-inputs/ultrasound-worked.json')
+                prepare_fetal_exterior_control(site.parents[1], player, routes)
             # The protected Worker at the pinned framework revision still imports this filename.
             index = gallery.parent / 'assets/delivery-index.json'
             shutil.copyfile(index, index.with_name('r2-trial.json'))
@@ -202,7 +211,8 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             compile_library(site, staged, 'candidate', offline=offline)
             packer = site / 'tools/pack_gallery.mjs'
             if (gallery.parent / 'shared/r2-assets.js').is_file():
-                subprocess.run(['node', str(packer), str(staged), *([str(player)] if player else [])],
+                pack_cache = [str(build_cache(site) / 'packs')] if use_pack_cache else []
+                subprocess.run(['node', str(packer), str(staged), str(player) if player else '', *pack_cache],
                                check=True)
                 # Sites source collection honors Git ignores. Only the Worker manifest is source.
                 with (staged / '.gitignore').open('a', encoding='utf-8') as ignores:

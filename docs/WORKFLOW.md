@@ -16,7 +16,7 @@
 | [sources](../sources/) | Shared inputs, acquisition records, licenses and unique recovery material. [Import records](../sources/imports/) hold the immutable import records and current-file exceptions. Single-use authored inputs live with their packages. |
 | [docs](../docs/) | Product requirements, shared guides and repository policy. |
 | [records](../records/) | Campaigns and work items with scope, acceptance and delivery evidence. |
-| [sites](../sites/) | Anatomy Gallery source in `sites/anatomy-gallery/`. Keep report and replay tooling with its maintained collection or historical package. Publishing checkouts and inline media payloads stay ignored. |
+| [sites](../sites/) | Anatomy Gallery source in `sites/anatomy-gallery/` and the local [Ultrasound Workbench](../sites/workbench/README.md). Keep report and replay tooling with its maintained collection or historical package. Publishing checkouts and inline media payloads stay ignored. |
 | [tests](../tests/), [.github/workflows](../.github/workflows/) | Regression suites and pinned executable fixtures. Gallery browser checks live with the Site and source checks under `tests/source_checks/`. Workflows own hosted invocation and guards. |
 | [lib/med_assets](../lib/med_assets/) | Shared artifact, teaching and recipe contracts used by repository commands. |
 | [tools](../tools/) | Repository-wide commands, including the offline verifier. Package-specific parameters and replay stay with their owners. |
@@ -96,7 +96,7 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 | When | Gate | Acceptance |
 | --- | --- | --- |
-| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery Node suites, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, and indexed LFS identities and policy. Runs in a shallow LFS-pointer checkout. |
+| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery Node suites, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, Wave 5A sweep metadata against its lock, and indexed LFS identities and policy. Runs in a shallow LFS-pointer checkout. |
 | Python style, lint & types | `uv run pre-commit run` (`ruff` + `ty` + hygiene hooks) | Enforces formatting, imports, lint, and static type checks defined in `pyproject.toml` and `.pre-commit-config.yaml`. |
 | AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
 | Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and the Workshop and Cardiac texture checks. Unresolved pointers fail. |
@@ -163,7 +163,7 @@ The repository is in beta. Prefer a small, verified iteration that migrates curr
 - **Derived files** · Keep the canonical input and a reproducible recipe. Generate display and delivery variants during assembly. Track a derivative when it supplies unique review evidence or a named consumer or recovery need requires the file. Follow the [Lean Hybrid storage policy](../transport/README.md#storage-policy): keep Git LFS for active canonical working sources and place derived `.zip` playback packs and cold bulk archives in [R2 Object Library](../transport/README.md#restore-an-archived-collection) rather than Git LFS. When a consumer requires exact bytes, verify them on replay or migrate the consumer to its reviewed replacement. Check live delivery before retiring an address used outside the repository.
 - **Audit dumps** · Keep a deterministic audit generator, a compact decision/summary ledger (counts, denominators, dispositions and open gaps), and the SHA-256 and byte count of the full report in Git. Do not commit multi-megabyte deterministically reproducible JSON or scene-occurrence dumps to plain Git (roughly >0.5 MB) unless a named offline consumer requires those raw bytes without replay; keep the raw dump under ignored `.artifacts/<outcome>/` (or an archived/LFS bundle when independent retention is required).
 - **Scratch** · Use ignored `.artifacts/<outcome>/` directories for comparison sessions, trial renders and working close-ups. Where an outcome merits a working bundle, keep one with its revision, result, limits, consumers and retention. Routine trials can expire without backup. Move accepted decisions and remaining defects to their owners, and bind the decisive evidence for an active claim or defect to a tracked record or verified archive. Tests exercise maintained behavior and explicitly selected fixtures. A trial’s appearance in a Development index creates no test or backup obligation.
-- **Retire** · Check imports, discovery, packaging, links, public URLs and symlink targets. Repair readers and narrow claims that lose evidence. Retire spent output after recording its outcome. Review temporary bundles after 30 days. Extensions need an active use and next review date.
+- **Retire** · Use the [Wave 5 review workspace and packed checks](ultrasound/wave-5-plan.md) for isolated ultrasound replays. Check imports, discovery, packaging, links, public URLs and symlink targets. Repair readers and narrow claims that lose evidence. Retire spent output after recording its outcome. Review temporary bundles after 30 days. Extensions need an active use and next review date.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed
@@ -172,6 +172,14 @@ delivery declarations, the known recipe graph, licenses,
 open work items and recovery records. It reads the current checkout.
 External consumers, deployed routes, dynamic lookups and current archive
 availability need separate evidence before retirement.
+
+### Scratch workspaces
+
+Use a fresh output directory for a replay. Reuse the batch’s pinned checkout and installed dependencies when the check allows it. Hydrate the inputs the check opens. When checking clean-checkout behavior or running a destructive negative test, isolate that check and record when to retire its workspace.
+
+Reuse a verified Gallery seal when the selection and all build inputs match. Rebuild when those inputs change or when an independent clean rebuild is itself the check. Record the resulting manifest identity.
+
+At review close, retain the base revision, exact candidate commit or patch digest, input and output identities, reproduction commands, verdict and decisive evidence. Include a verified recovery locator where needed. Retire redundant workspaces and repeat build outputs after checking active readers and recoverability. Keep unique evidence for accepted and unresolved work, designated rollback material, and the local recovery cache.
 
 ## Contribution and delivery
 

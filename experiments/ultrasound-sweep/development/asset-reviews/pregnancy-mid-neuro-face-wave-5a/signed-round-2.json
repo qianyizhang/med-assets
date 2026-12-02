@@ -1,0 +1,113 @@
+{
+  "evaluator": "Astra High independent agent review",
+  "reviewDate": "2026-12-01",
+  "round": 2,
+  "rubric": {
+    "path": "docs/guides/asset-quality.md",
+    "gitBlob": "964ad70624d8d2d4e218bb5c329866b6bf64fbb5"
+  },
+  "baseCommit": "9b4e16722985c5fe2ea6aa2701695a4df4d9cd9c",
+  "testedPatch": "e6b39bd78c50c7f92b2aa8509549ad16204d7973cc2379c20b9402bf7e5bd4e1",
+  "candidate": {
+    "sha256": "d5024b042578a369d00e078550f1bb5c6fa064de2a27a26fe0ca84d258586455",
+    "bytes": 2523
+  },
+  "B3": {
+    "sha256": "9a77efdd33fd7219c0dca06f0fcc658b68e9824a958f469448c3c28aa6f47c3a",
+    "bytes": 4350444
+  },
+  "descriptor": {
+    "sha256": "3f1bf069034a43db402968a9be53448826057cc59621ca292df948019932e648",
+    "bytes": 128802
+  },
+  "renderer": {
+    "sha256": "18d7b3e5516ff04846f32ee7b523c0fd5dc516d6cfbbf78423b975c379e684e5",
+    "bytes": 51671
+  },
+  "case": "authored-pregnancy-20-weeks",
+  "sweep": "pregnancy-mid-brain",
+  "part": "thalami",
+  "ref": "anatomy:authored:pregnancy-mid@thalami-r01:thalami",
+  "registration": "native",
+  "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+  "task": "Locate both modeled thalami flanking the midline at frame 20.",
+  "demonstratedUse": "Static orientation in the magnified section and axial/oblique 3D pair. Oblique confirms both lobes. Axial 3D superimposes them.",
+  "verdict": "accept",
+  "axisGrades": {
+    "fidelity": 4,
+    "form": 3,
+    "readability": 3,
+    "economy": 4
+  },
+  "frame": 20,
+  "cameras": [
+    "axial",
+    "oblique"
+  ],
+  "zoom": 1.81063936,
+  "viewport": [
+    1440,
+    1050
+  ],
+  "overlay": "magnified anatomy overlay",
+  "roiMm": [
+    -46.9787,
+    34.7234,
+    46.3951,
+    100.0851
+  ],
+  "torsoOpacity": 0,
+  "hideFetalExterior": true,
+  "cavityBoundary": false,
+  "geometryEvidence": [
+    {
+      "view": [
+        330,
+        30
+      ],
+      "beforePx": 1.5206906325745548,
+      "nowPx": 0.3535533905932738
+    },
+    {
+      "view": [
+        150,
+        0
+      ],
+      "beforePx": 1.25,
+      "nowPx": 0.5
+    },
+    {
+      "view": [
+        330,
+        0
+      ],
+      "beforePx": 1.25,
+      "nowPx": 0.5
+    }
+  ],
+  "before": {
+    "route": "/ultrasound-player/geometry/71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b.mesh",
+    "sha256": "71c893f818c641c66a816095ab61f49f104b4116a62d02831f990a6b576ff18b",
+    "bytes": 159464
+  },
+  "after": {
+    "route": "/ultrasound-player/geometry/70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac.mesh",
+    "sha256": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
+    "bytes": 36056,
+    "triangles": 2000
+  },
+  "acceptedNeighbors": {
+    "count": 10,
+    "decision": "retain previously signed task/mesh verdicts",
+    "ledger": "371300a1bce4dbbc2a67dd80f241e5e733cb38ddd13bbffc53f3d9d30266b718"
+  },
+  "delivery": {
+    "currentDefaultCap": 12,
+    "governedExports": 17,
+    "actualRequests": 17,
+    "scope": "reviewed scratch projection",
+    "officialBuild": "Unrun",
+    "qualification": "Unrun",
+    "publication": "Unrun"
+  }
+}

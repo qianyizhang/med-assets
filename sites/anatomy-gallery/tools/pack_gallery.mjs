@@ -1,8 +1,11 @@
 // Seal the verified route declarations before the framework builds the client.
+import { execFile } from 'node:child_process';
+import { constants } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { mkdir, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import { assetRoute, assetsByRoute, HASH } from '../app/src/content/shared/asset-index.mjs';
 import { packKey } from '../app/src/content/shared/packed-release.mjs';
 import { createPayloadReader, sha256 } from './gallery_payloads.mjs';
@@ -80,7 +83,58 @@ function routeMetadata(claim) {
   return { sha256, bytes, mediaType, name, immutable, inline, sandbox, indexed, localOnly };
 }
 
-export async function sealRelease(directory, { publicIndex, release, playerFiles, recovery }, readPayload) {
+function packLayout(group) {
+  let bytes = 0;
+  const slices = group.map(entry => {
+    const slice = [entry.sha256, { offset: bytes, bytes: entry.bytes }];
+    bytes += entry.bytes;
+    return slice;
+  });
+  const key = sha256(JSON.stringify(slices));
+  return { key, bytes, slices };
+}
+
+async function cachedPack(cache, { key, bytes, slices }) {
+  if (!cache) return;
+  try {
+    const digest = (await readFile(join(cache, key + '.sha256'), 'utf8')).trim();
+    if (!HASH.test(digest)) return;
+    const file = join(cache, digest + '.pack');
+    await verifyPack(file, digest, { bytes }, slices);
+    return { digest, file };
+  } catch (error) {
+    if (error.code === 'EACCES' || error.code === 'EPERM') throw error;
+    // A missing or damaged cache entry is rebuilt from the pinned inputs.
+  }
+}
+
+const run = promisify(execFile);
+
+async function clonePack(source, target) {
+  // Node's copyFile clone flag falls back to a byte copy on macOS.
+  if (process.platform === 'darwin') {
+    await run('/bin/cp', ['-c', source, target]);
+  } else {
+    await copyFile(source, target, constants.COPYFILE_FICLONE | constants.COPYFILE_EXCL);
+  }
+}
+
+async function rememberPack(cache, key, digest, file) {
+  const scratch = await mkdtemp(join(cache, '.cache-'));
+  try {
+    const payload = join(scratch, 'payload');
+    const reference = join(scratch, 'digest');
+    await clonePack(file, payload);
+    await writeFile(reference, digest + '\n', { flag: 'wx' });
+    // Install the payload first. Concurrent writers of the same key verified the same bytes.
+    await rename(payload, join(cache, digest + '.pack'));
+    await rename(reference, join(cache, key + '.sha256'));
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
+  }
+}
+
+export async function sealRelease(directory, { publicIndex, release, playerFiles, recovery, cache }, readPayload) {
   const routes = new Map(), inputs = new Map(), optional = new Set();
   const independent = new Set([...publicIndex.assets, ...release.resources, ...Object.values(playerFiles)]
     .filter(independentlyVersioned).map(claim => claim.sha256));
@@ -133,40 +187,50 @@ export async function sealRelease(directory, { publicIndex, release, playerFiles
   // Resolve every pin before sealing. Aggregate missing sources so they can be restored in one pass.
   const unresolved = [];
   await mkdir(join(directory, 'packs/assets/sha256'), { recursive: true });
+  if (cache) {
+    await mkdir(cache, { recursive: true });
+    if (await realpath(cache) !== cache) throw Error('Linked Gallery pack cache: ' + cache);
+  }
   for (const [, entries] of [...groups].sort(([a], [b]) => compare(a, b))) {
     entries.sort((a, b) => (a.frame ?? 0) - (b.frame ?? 0) || compare(a.url, b.url));
     for (const group of groupsFor(entries)) {
       const temporary = join(directory, '.pack-building');
+      const layout = packLayout(group);
+      const saved = await cachedPack(cache, layout);
       const hash = createHash('sha256');
-      let offset = 0;
-      const slices = [];
+      let missing = false;
       try {
-        const handle = await open(temporary, 'wx');
+        const handle = saved ? null : await open(temporary, 'wx');
         try {
           for (const entry of group) {
             const raw = await readPayload(entry);
             if (!raw) {
               unresolved.push(entry.sources.map(({ claim }) => claim.path ?? claim.name).join(' | ')
                 + ' (' + entry.sha256 + ', ' + entry.bytes + ' bytes)');
+              missing = true;
               continue;
             }
             if (raw.length !== entry.bytes || sha256(raw) !== entry.sha256) {
               throw Error('Gallery member byte identity differs: ' + entry.url);
             }
-            await handle.writeFile(raw);
-            hash.update(raw);
-            slices.push([entry.sha256, { offset, bytes: raw.length }]);
-            offset += raw.length;
+            if (handle) {
+              await handle.writeFile(raw);
+              hash.update(raw);
+            }
           }
         } finally {
-          await handle.close();
+          await handle?.close();
         }
-        if (slices.length !== group.length) continue;
-        const pack = hash.digest('hex');
-        await verifyPack(temporary, pack, { bytes: offset }, slices);
-        await rename(temporary, join(directory, 'packs', packKey(pack)));
-        packs.set(pack, { bytes: offset });
-        for (const [digest, member] of slices) members.set(digest, { pack, ...member });
+        if (missing) continue;
+        const pack = saved?.digest ?? hash.digest('hex');
+        if (saved) await clonePack(saved.file, temporary);
+        const identity = { bytes: layout.bytes };
+        await verifyPack(temporary, pack, identity, layout.slices);
+        const file = join(directory, 'packs', packKey(pack));
+        await rename(temporary, file);
+        if (cache && !saved) await rememberPack(cache, layout.key, pack, file);
+        packs.set(pack, identity);
+        for (const [digest, member] of layout.slices) members.set(digest, { pack, ...member });
       } finally {
         await rm(temporary, { force: true });
       }
@@ -199,7 +263,7 @@ async function bindWorkedModelOwnership(repo, playerFiles) {
   }
 }
 
-async function build(project, player, site) {
+async function build(project, player, site, cache) {
   const repo = await realpath(resolve(site, '../..'));
   const assets = join(project, 'src/content/assets');
   const release = await readJson(join(assets, 'gallery-release.json'));
@@ -212,7 +276,7 @@ async function build(project, player, site) {
     sourceSeedSha256: release.previewSnapshotSha256,
     snapshotSha256: sha256(await readFile(join(project, 'src/data.json'))),
   };
-  const manifest = await sealRelease(join(project, 'release'), { publicIndex, release, playerFiles, recovery }, async entry => {
+  const manifest = await sealRelease(join(project, 'release'), { publicIndex, release, playerFiles, recovery, cache }, async entry => {
     const claims = [];
     for (const { claim, source, url } of entry.sources) {
       if (source === 'repo') claims.push(claim);
@@ -244,7 +308,8 @@ async function finish(project) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [project, player] = process.argv.slice(2);
+  const [project, player, cache] = process.argv.slice(2);
   if (player === '--finish') await finish(resolve(project));
-  else await build(resolve(project), player && resolve(player), fileURLToPath(new URL('../', import.meta.url)));
+  else await build(resolve(project), player && resolve(player), fileURLToPath(new URL('../', import.meta.url)),
+    cache && resolve(cache));
 }
