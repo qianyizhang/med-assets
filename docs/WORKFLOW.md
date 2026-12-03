@@ -70,12 +70,12 @@ The [collection maintenance guide](guides/collection-maintenance.md) covers main
 
 ## Asset admission
 
-Build toward a shared native **universal atlas** ([ADR 0003](adr/0003-universal-atlas-base-and-reuse.md)): reuse canonical native assets unmodified by default, apply lightweight parametric pose or physiological adaptation only when the teaching goal requires a difference, and reserve bespoke geometry for subject-specific or pathological features that the canonical base cannot express. Migrate active readers to canonical replacements and retire superseded baked meshes rather than adding byte-reconstruction shims.
+Build toward a shared **universal atlas** of modular **base assets** ([ADR 0003](adr/0003-universal-atlas-base-and-reuse.md)): reuse base assets and their **named parts** unmodified by default, apply a parametric **pose** only when the teaching goal requires a posture difference, and reserve stored **geometry variants** for anatomical or pathological differences that a pose cannot express (swapping only the differing part rather than cloning the whole base). Migrate active readers to canonical replacements and retire superseded baked meshes rather than adding byte-reconstruction shims.
 
 | Decision | Evidence in the issue or owning package |
 | --- | --- |
 | Teaching goal | Audience, task and observable learner outcome. |
-| New asset or variant | Closest canonical universal-atlas asset IDs and matched views or measurements. Show why Tier 1 unmodified reuse and Tier 2 parametric adaptation fall short or break a named use. |
+| New asset or variant | Closest universal-atlas base asset IDs and matched views or measurements. Show why Tier 1 unmodified reuse and Tier 2 pose adaptation fall short or break a named use. |
 | Maintenance | Expected improvement, owner, storage and review cost. For replacements, affected consumers, migration and retained recovery material. |
 
 | Deliverable | Acceptance evidence |

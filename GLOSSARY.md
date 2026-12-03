@@ -8,7 +8,8 @@ Shared terms for the public gallery, storage and recovery, and the anatomical re
 
 | Canonical term | Meaning |
 | --- | --- |
-| Universal atlas | The repository’s shared set of canonical native anatomical assets reused unmodified across sweeps, tours and lessons by default, or adapted explicitly as a base for required postures and bespoke clinical cases. See [ADR 0003](docs/adr/0003-universal-atlas-base-and-reuse.md). |
+| Universal atlas | The repository’s shared library of **base assets** in documented anatomical frames, reused directly or composed and adapted for specific teaching cases. See [ADR 0003](docs/adr/0003-universal-atlas-base-and-reuse.md). |
+| Base asset | A canonical reusable asset in the **universal atlas** kept in its neutral state. It may provide a superset of regional extent or modular **named parts** (including open or swappable regions) so consumers show, hide, pose or swap parts without cloning the whole asset. |
 | Asset | An independently reusable work, such as a model, assembly, diagram or generator. Several use cases can use the same asset. |
 | Asset Library | The Gallery’s curated index of publicly listable, reusable assets. An **asset page** brings together one asset’s revisions, parts, capabilities, uses and available exports. |
 | Use Cases | Gallery destination for authored teaching experiences. A **use case** is a learner question addressed by an authored experience. A **collection** groups related use cases. A **lesson stop** is one step within a use case. |
@@ -20,8 +21,8 @@ Shared terms for the public gallery, storage and recovery, and the anatomical re
 | 3D Stage | Gallery tool for composing, inspecting, saving and exporting a 3D scene. |
 | Asset lineage | The source and revision history of one asset. |
 | Family | A grouping of related asset lineages for discovery. |
-| Named part | A selectable structure within an asset lineage, identified by its source name or a documented mapping. The same structure in a different subject can require another geometry binding. |
-| Geometry variant | A particular shape of a part at physical scale, including a fit to a subject or pose. One revision can supply several variants. |
+| Named part | A selectable anatomical structure or modular component within an asset lineage, identified by its source name or a documented mapping, that can be shown, hidden, posed or swapped independently. |
+| Geometry variant | A distinct stored shape of a **named part** or asset at physical scale, used when a teaching goal requires different anatomy, subject fit or pathology that a **pose** cannot express. One revision can supply several variants. |
 | Delivered mesh file | A payload containing indexed geometry. One file can serve many teaching uses. |
 | Byte hash | A digest that identifies the exact contents of a file. |
 | Loadable package | A file or group of files requested together by the viewer. |
@@ -88,8 +89,9 @@ placement.
 
 **Pose**
 
-The configuration of articulated structures at a particular state, such as
-the knee at 20° of flexion.
+A reversible articulated or physiological configuration applied to a **base asset**
+or **named part** without storing a separate geometry, such as knee flexion,
+arm abduction, or supine flattening.
 
 ## Ultrasound acquisition
 
