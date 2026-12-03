@@ -2,7 +2,9 @@
 
 import math
 
-from .overlay import PACKAGE, replace_once
+from assetkit.ultrasound.runtime import runtime_file
+
+from .overlay import REPO, replace_once
 from .schema import check_pose, finite
 
 SCAN = 'wave5d-pregnancy-scan.js'
@@ -125,7 +127,7 @@ def check_chapters(config, family):
 
 
 def modules(family='pregnancy-early'):
-    bmode = (PACKAGE.parent / 'mesh-bmode.js').read_text()
+    bmode = runtime_file(REPO, 'mesh-bmode.js').read_text()
     for before, after in (
         ("from './mesh-slicer.js'", "from '../../mesh-slicer.js'"),
         ('// Build one renderer per scan viewport.', (
@@ -154,7 +156,7 @@ def modules(family='pregnancy-early'):
         bmode = replace_once(bmode, before, after)
     bmode = replace_once(bmode, 'scanPixel, sectionCaliper, sliceMeshParts', 'scanPixel, sliceMeshParts')
 
-    runtime = (PACKAGE / 'slicer-registered.js').read_text()
+    runtime = runtime_file(REPO, 'worked_slicer/slicer-registered.js').read_text()
     for before, after in (
         ("from '../../mesh-bmode.js'", f"from './{BMODE}'"),
         ("} from '../../mesh-slicer.js';", (
@@ -232,7 +234,7 @@ def modules(family='pregnancy-early'):
         runtime, late = late_runtime.modules(runtime)
         extension.update(late)
     result = {registered_filename(family): runtime.encode(), BMODE: bmode.encode(),
-              SCAN: (PACKAGE / 'pregnancy-scan.js').read_bytes()}
+              SCAN: runtime_file(REPO, 'worked_slicer/pregnancy-scan.js').read_bytes()}
     if family == 'pregnancy-first':
-        result[NUCHAL] = (PACKAGE / 'pregnancy-nuchal.js').read_bytes()
+        result[NUCHAL] = runtime_file(REPO, 'worked_slicer/pregnancy-nuchal.js').read_bytes()
     return result | extension

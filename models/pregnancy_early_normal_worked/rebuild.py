@@ -1,7 +1,6 @@
 """Replay the normal seven-week worked embryo, cardiac and ovarian surfaces."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 
@@ -9,6 +8,8 @@ import numpy as np
 import trimesh
 from delivery import decode_mesh
 from prepare_scenes import mesh_bytes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -28,7 +29,12 @@ for side, x in (("left", -39), ("right", 39)):
 
 DONORS = {
     "embryo": REPO / "models/pregnancy_early_ultrasound/exports/r01/embryo.mesh",
-    "cardiac-region": REPO / "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
+    "cardiac-region": REPO
+    / "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
+}
+HISTORICAL_OUTPUTS = {
+    "right-ovary": (23072, "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229"),
+    "right-follicles": (46136, "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504"),
 }
 
 
@@ -64,7 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = load_recipe_asset(HERE / "asset.record.json")
     for source in record["sources"]:
         verify(REPO / source["path"], source)
     meshes = packed_meshes()
@@ -73,6 +79,10 @@ def main():
         mesh = meshes[part]
         if len(mesh) != pin["bytes"] or sha256(mesh).hexdigest() != pin["sha256"]:
             raise ValueError(f"Replay output differs from the registered export: {part}")
+    for part, (size, digest) in HISTORICAL_OUTPUTS.items():
+        mesh = meshes[part]
+        if len(mesh) != size or sha256(mesh).hexdigest() != digest:
+            raise ValueError(f"Replay output differs from the historical export: {part}")
     args.output.mkdir(parents=True)
     for part, mesh in meshes.items():
         (args.output / (part + ".mesh")).write_bytes(mesh)

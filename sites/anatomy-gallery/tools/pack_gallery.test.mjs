@@ -48,7 +48,7 @@ async function build(t, files, overrides = {}) {
   return { directory, release };
 }
 
-const survey = name => fileURLToPath(new URL(`../../../experiments/ultrasound-sweep/${name}.mjs`, import.meta.url));
+const survey = name => fileURLToPath(new URL(`../../../packages/ultrasound-runtime/${name}.mjs`, import.meta.url));
 
 async function surveyFixture(t, { missing = false, moduleImport = './data.js' } = {}) {
   const route = 'tours/example/visit.html';
@@ -99,6 +99,8 @@ test('packed chapter survey rejects wrong pins, missing routes and tampered byte
   rejects(packed('0'.repeat(64)), /manifest differs from its pin/);
   const missing = await surveyFixture(t, { missing: true });
   rejects(missing.packed(), /Missing packed scene route/);
+  const missingDependency = await surveyFixture(t, { moduleImport: './missing.js' });
+  rejects(missingDependency.packed(), /Missing packed scene route: .*cases\/demo\/missing\.js/);
   const slice = memberSlice(release, release.routes[player + 'worked/' + route]);
   const file = packFile(directory, slice.sha256);
   const raw = await readFile(file);

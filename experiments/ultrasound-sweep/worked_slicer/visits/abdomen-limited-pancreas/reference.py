@@ -14,7 +14,7 @@ from scipy import ndimage
 from trimesh import Trimesh
 from trimesh.intersections import mesh_plane
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
@@ -106,20 +106,20 @@ def check_windows(visit, frozen, output):
     declarations = {row["id"]: row for row in config["chapters"]}
     ids = set(declarations[next(iter(ATTEMPTS))]["parts"])
     verified = {}
+    registry = AssetRegistry.discover(REPO)
     for part in config["parts"]:
-        if part["id"] not in ids or part["id"] not in {"pancreas", "torso-pancreas"}:
+        if part["id"] not in ids or part["id"] not in {"pancreas", "torso"}:
             continue
-        ref = RecordExportRef.model_validate(part["ref"])
-        registry = AssetRegistry.load_records(REPO, [ref.record])
-        _, _, asset = registry.require_record_export(ref)
-        raw = (REPO / asset.path).read_bytes()
+        ref = ExportRef.model_validate(part["ref"])
+        asset = registry.require_export(ref)
+        raw = asset.local_path.read_bytes()
         if (sha256(raw).hexdigest(), len(raw)) != (part["sha256"], part["bytes"]):
             raise ValueError(f"Limited pancreas source changed for {part['id']}")
         verified[part["id"]] = decode_mesh(raw, part["id"])
     exterior = Trimesh(*verified["pancreas"], process=False)
     if not exterior.is_watertight:
         raise ValueError("The r02 pancreas must be a closed acquisition shell")
-    display = verified["torso-pancreas"]
+    display = verified["torso"]
 
     chapters = {}
     for key, declared_pose in ATTEMPTS.items():

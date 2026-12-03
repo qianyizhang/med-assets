@@ -38,5 +38,5 @@ Educational inspiration and tutorial assets only. Not clinically validated, pati
 From the repository root, use the hydrated source, Python 3.12 and Zstandard CLI 1.5.7. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py body/anatomy-workshop-r1/recipes/compact.json .artifacts/rebuild-anatomy-workshop-r1-compact
+uv run python tools/rebuild_asset.py body/anatomy-workshop-r1/recipes/compact.json .artifacts/rebuild-anatomy-workshop-r1-compact
 ```

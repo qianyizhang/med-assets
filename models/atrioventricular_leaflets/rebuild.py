@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import runpy
 import struct
 import sys
 from collections import Counter
@@ -12,6 +13,10 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -313,8 +318,7 @@ def main():
     record_path = HERE / "asset.record.json"
     if record_path.is_file():
         expected = {
-            row["id"]: row["sha256"]
-            for row in json.loads(record_path.read_text())["revisions"][0]["exports"]
+            row["id"]: row["sha256"] for row in single_asset(record_path)["revisions"][0]["exports"]
         }
         if expected != {name: row["sha256"] for name, row in report["parts"].items()}:
             raise ValueError("Replay differs from the committed valve port identities")

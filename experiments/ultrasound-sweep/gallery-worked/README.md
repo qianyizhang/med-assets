@@ -6,7 +6,86 @@ Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery c
 
 ## Restore the playback packs
 
-For the combined local seal, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
+The Wave 2 HRA seal uses the exact Batch 1 Gallery and Worked predecessors.
+From the Slice 2A checkout, hydrate the declared exports and supply the
+predecessor release and its portable `ultrasound-player` directory. Extract the
+Batch 1 Worked receipt, catalog and shards from `1883ad43` or use a verified
+copy of that package. The resealer checks the predecessor pins and each player
+file, then rebinds the selected geometry while checking the saved chapter and
+acquisition data. Compare the resulting receipt, catalog and all three ZIPs
+against this checkout before installing the ZIPs.
+
+```sh
+export PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools
+uv run python -m worked_slicer.reseal_wave2 "$BATCH_1_RELEASE" \
+  18abc90c02031198e696f02c9d6c66c5f3c24369b67c4304a7880bf1cb98cc9e \
+  "$BATCH_1_PLAYER" "$BATCH_1_WORKED" \
+  e3ecd9f90a55abc8a3af8f9511ff26402b31fd9910e152a9699b4bd5d5db9ce1 \
+  "$FRESH_WORKED_OUTPUT" \
+  --predecessor-source 1883ad43 \
+  --discovery-track breast-track.json \
+  --edit breast-supplemental-screening/survey-lobes \
+  --edit breast-supplemental-screening/right-survey-fat \
+  --edit breast-supplemental-screening/left-survey-fat \
+  --edit breast-limited/focused-lobes \
+  --edit breast-limited/left-focused-fat \
+  --edit breast-retroareolar-cyst/breast-fat
+```
+
+The Wave 2 pregnancy seal uses the verified Slice 2A Gallery and Worked
+package that remained active at `90e3c581`. From the Slice 2C checkout,
+hydrate the donor exports and verify the predecessor release, portable
+player and complete Worked package. The resealer reads the outgoing meshes
+from that player, checks the authored placements against their indexed
+surfaces in RAS millimetres and checks the unchanged acquisition inputs.
+Compare the resulting receipt, catalog shards and all three ZIPs to the
+accepted package before installing the ZIPs.
+
+```sh
+export PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools
+uv run python -m worked_slicer.reseal_wave2 "$CT_CLOSEOUT_RELEASE" \
+  aa5b5b36c2d731cc5947d6fd9a6707a3db2d726d3ff5bfc1490cacb5f9f253b8 \
+  "$CT_CLOSEOUT_PLAYER" "$CT_CLOSEOUT_WORKED" \
+  8c60f8c6e3be584476e7ef5b3874f13e9376fc0eb4248b0eef96cab759d302f1 \
+  "$FRESH_WORKED_OUTPUT" --predecessor-source 90e3c581 \
+  --edit pregnancy-early-normal/right-ovary --edit pregnancy-early-normal/right-follicles \
+  --edit pregnancy-early-limited/right-ovary --edit pregnancy-early-limited/right-follicles \
+  --edit pregnancy-early-abnormal/right-ovary --edit pregnancy-early-abnormal/right-follicles \
+  --edit pregnancy-first-abnormal/heart-interface --edit pregnancy-first-abnormal/stomach \
+  --edit pregnancy-first-limited/cardiac-region --edit pregnancy-first-limited/stomach
+```
+
+RGC-007 issued three successive seals. Replay each at the listed source commit with hydrated Discovery packs, the exact predecessor release, and a fresh output directory. Compare the three archive identities, catalog shards and receipt against the package at that commit.
+
+| Source commit | Seal | Predecessor Gallery manifest SHA-256 |
+| --- | --- | --- |
+| `ea73309e` | HRA breast and axilla | `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09` |
+| `142bf30a` | s1233 abdomen | `10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850` |
+| `21fe4134` | s1127 neck | `eb83489f8cb909b77a055f58cd7c7309cb624d04ae6bcc831be1398d574ba781` |
+
+Run the corresponding command from the repository root.
+
+```sh
+export PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools
+uv run python -m worked_slicer.reseal_hra "$PRE_HRA_RELEASE" "$FRESH_HRA_OUTPUT"
+uv run python -m worked_slicer.reseal_ct s1233 "$HRA_RELEASE" "$FRESH_ABDOMINAL_OUTPUT"
+uv run python -m worked_slicer.reseal_ct s1127 "$ABDOMINAL_RELEASE" "$FRESH_NECK_OUTPUT"
+```
+
+The exact-mesh reconciliation seal advances four Worked declarations from the
+verified `21c5e9e4` playback packages. Assemble the baseline player and its route
+index from that commit using the standard Discovery and Worked preparation,
+including the standalone fetal exterior controls. The [resealer](../worked_slicer/reseal_duplicates.py)
+verifies that index, every served file and the unchanged pathology scenes before
+writing the refreshed archives. The canonical meshes retain the original
+disposition, placement, paths and bytes in playback.
+
+```sh
+uv run python -m worked_slicer.reseal_duplicates "$BASELINE_PLAYER" \
+  "$BASELINE_ROUTE_INDEX" "$FRESH_WORKED_OUTPUT"
+```
+
+For the earlier combined local seal at its source revision, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
 
 The earlier Wave 5A context uses the pinned archival collection through its pre-closeout source revision. From that checkout, restore the [Object Library collection](../../../transport/collection-archives.json).
 

@@ -12,10 +12,9 @@ import tarfile
 import tempfile
 from pathlib import Path, PurePosixPath
 
-SITE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SITE.parents[1]))
-sys.path.insert(0, str(SITE / 'tools'))
 from restore_snapshot import verify_source_seed
+
+SITE = Path(__file__).resolve().parents[1]
 
 
 def cache_path(path):

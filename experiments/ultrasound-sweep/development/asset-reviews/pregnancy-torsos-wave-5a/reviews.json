@@ -6,7 +6,7 @@
       "source": "sweep",
       "case": "pregnancy-early",
       "part": "torso",
-      "revision": "anatomy:authored:pregnancy-early@r02:torso",
+      "revision": "anatomy:authored:pregnancy-first@early-torso-r02:torso",
       "meshSha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
       "baseline": "74b46058a05b22314af6587d11406a0b1e19b9f1ecbbbf23480f621d4631a17a",
       "task": "Locate the transabdominal approach to the intrauterine sac and track relocation to the yolk sac, embryo and cardiac-region planes.",
@@ -412,5 +412,5 @@
     "pregnancy-mid-placenta.png": "c93b46a337d8643695a6d6a0ab730e0829b4d49a40076492a5417b444768819b",
     "pregnancy-mid-spine-limbs.png": "2862c94ac60188e6a21a813658b2a5f0cce36ab3612ba4399cf6ba0134251a06"
   },
-  "measurementsSha256": "311a00a229efce1c1c309610db105ba43b78602ca9e32995ac4e3cc7f448d205"
+  "measurementsSha256": "4ae74ab6994438aa90a4887be7d74b049c721921c36ccda6a5b6f022fd162e77"
 }

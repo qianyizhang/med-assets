@@ -1,0 +1,131 @@
+{
+  "voxelGrid": {
+    "case": "s1127",
+    "shape": [
+      275,
+      275,
+      409
+    ],
+    "rasMmFromVoxel": [
+      [
+        1.5,
+        0.0,
+        0.0,
+        -191.59765625
+      ],
+      [
+        0.0,
+        1.5,
+        0.0,
+        -35.09765625
+      ],
+      [
+        0.0,
+        0.0,
+        1.5,
+        -311.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "blenderCommit": "fab76e95306d",
+  "budget": {
+    "hardBytes": 4000000,
+    "hardTriangles": 150000,
+    "softBytes": 1500000,
+    "softTriangles": 50000
+  },
+  "donors": {
+    "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb": {
+      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+      "bytes": 4901132
+    },
+    "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb": {
+      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+      "bytes": 11048256
+    }
+  },
+  "caseFiles": {
+    "ct.nii.gz": {
+      "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
+      "bytes": 35459438
+    },
+    "segmentations/thyroid_gland.nii.gz": {
+      "sha256": "90e46bd16d3395fab1bad27506a05211ca7e17660380e69ff90e456a61ca5fc0",
+      "bytes": 137286
+    },
+    "segmentations/trachea.nii.gz": {
+      "sha256": "f7f88b8117b623a0b8c8eb7dba46498627da5afa115002ba879a664e02a624fe",
+      "bytes": 138789
+    },
+    "segmentations/common_carotid_artery_left.nii.gz": {
+      "sha256": "1afcd7bef5e969daa5b4f09788dfabbd05d4a8fd260a140b90370e957e70fb10",
+      "bytes": 31074
+    },
+    "segmentations/common_carotid_artery_right.nii.gz": {
+      "sha256": "b96238f9bac2dab4a3467d5036816972dfc49529f2ba526fe8659a443c5281e2",
+      "bytes": 136036
+    },
+    "segmentations/clavicula_left.nii.gz": {
+      "sha256": "3430ddb4a58e7f160cf1da567f42b6d81f9104e0d6eb6eb021877e6c7d11c770",
+      "bytes": 138276
+    },
+    "segmentations/clavicula_right.nii.gz": {
+      "sha256": "fceccff51b1e297a94c54157a7e895267c4d8054af35bb5687d966e83889d95d",
+      "bytes": 32236
+    },
+    "segmentations/sternum.nii.gz": {
+      "sha256": "51492ef613fe15778e67cc8b997e2914ae5fc3ddca25e3e65de7a472abc88e5e",
+      "bytes": 142000
+    },
+    "segmentations/vertebrae_C7.nii.gz": {
+      "sha256": "c5072544a036cbe1d8849c44d89e1b4b0fa7fe599d629c0f587c03e4a8a891ad",
+      "bytes": 137413
+    },
+    "segmentations/vertebrae_T1.nii.gz": {
+      "sha256": "7df8343c8d287cb6d04a5b81ee12fb89ac72b7603aba399d65489acf241a4ff2",
+      "bytes": 138438
+    },
+    "segmentations/vertebrae_T2.nii.gz": {
+      "sha256": "2d6c169c6a77ba045656d3b5b6dd7154ba5aa05822d149b6fa056f076855cf80",
+      "bytes": 138385
+    },
+    "segmentations/vertebrae_T3.nii.gz": {
+      "sha256": "5081be2bda278f4c0195967c0c0caba39b13af2b72258f716b4f7a7d938435d3",
+      "bytes": 138122
+    },
+    "segmentations/vertebrae_T4.nii.gz": {
+      "sha256": "01fa86137a77b14b9e40ef86c636d66d67d06af5901bca743e481b0bdd8327ca",
+      "bytes": 138498
+    },
+    "segmentations/rib_left_1.nii.gz": {
+      "sha256": "c0734d45022b7a90eafae6da9c81984c8cadea2941ef55d720cc0aa7a52c4f48",
+      "bytes": 31499
+    },
+    "segmentations/rib_right_1.nii.gz": {
+      "sha256": "5c7d250f6e2895d70bfa3b28d187b4aae1c35ada766ef7f41e348dbb1e74c13d",
+      "bytes": 31248
+    },
+    "segmentations/rib_left_2.nii.gz": {
+      "sha256": "beef774472ba591a51faaf342dd7eb168af1eff93112e70a8af83a8b86959c65",
+      "bytes": 31558
+    },
+    "segmentations/rib_right_2.nii.gz": {
+      "sha256": "988094ca665cc9df9f02acb33004c8b248b6e480af40a5e1cbe0dd537643ec6e",
+      "bytes": 31606
+    }
+  },
+  "poseMembers": {
+    "thyroid-right": "07abf08bee01f40de331de36e0a5f8a8afc55773ca42b9da06304f16dfd3921a",
+    "thyroid-left": "72801fa624cebd4714fffa18f04a5af85c6878344bf33eac587e9c9df42c50fd",
+    "carotid-right": "6db36b548cbb780e05c37d31b27529739f40c666151ecd579407e9397db139ce",
+    "carotid-left": "604bf89c80967130748ef3a4d63e22b7cbdee915e936e3c8dcdc871b2e6f9d46"
+  },
+  "maximumThyroidCenterMm": 0.5,
+  "maximumCarotidApertureMm": 0.8
+}

@@ -1,6 +1,6 @@
 # s1127 tracheal air column
 
-Choose the `thyroid` export to locate the air column deep to the thyroid isthmus in the separate s1127 teaching exemplar. The two thyroid sweep routes use this crop. The `carotid` crop shows a shorter context segment in both carotid sweeps. The `trachea` export preserves the full label and its distal bifurcation. All three retain the same original voxel-index frame. Their inferior boundaries come from the source or the named display crop. The exterior represents the labeled air column. The source does not identify wall thickness, cartilage, obstruction or clinical dimensions. [Asset record](asset.record.json) · [Comparison packet](../../records/campaigns/ultrasound-refinement/wave-2b/trachea/README.md)
+Choose the `thyroid` export to locate the air column deep to the thyroid isthmus in the separate s1127 teaching exemplar. The two thyroid sweep routes use this crop. The `carotid` crop shows a shorter context segment in both carotid sweeps. Both retain the original voxel-index frame. The historical full exterior and distal bifurcation remain documented in the comparison packet. The exterior represents the labeled air column. The source does not identify wall thickness, cartilage, obstruction or clinical dimensions. [Asset record](asset.record.json) · [Comparison packet](../../records/campaigns/ultrasound-refinement/wave-2b/trachea/README.md)
 
 ## Replay
 
@@ -13,7 +13,7 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
   --blender /Applications/Blender.app/Contents/MacOS/Blender
 ```
 
-The signed-distance field uses a 0.5 mm sample step and 1.55 mm axial smoothing in the tubular trunk. A narrower filter protects the irregular endpoints and the two distal branches. A bounded level shift preserves the full label volume. Two local corrections below 0.4 mm preserve source-supported shoulders near native slices 344 and 382. The thyroid crop starts at voxel Z 343.5 and the carotid crop at 368.5, the half-voxel boundaries of their former display crops. Blender quadric collapse and reimport checks preserve the full shell and both route-specific crops.
+The signed-distance field uses a 0.5 mm sample step and 1.55 mm axial smoothing in the tubular trunk. A narrower filter protects the irregular endpoints and the two distal branches. A bounded level shift preserves the full label volume. Two local corrections below 0.4 mm preserve source-supported shoulders near native slices 344 and 382. The thyroid crop starts at voxel Z 343.5 and the carotid crop at 368.5, the half-voxel boundaries of their former display crops. The recipe uses the full label field and checks both packed crop identities.
 
 ## Source
 

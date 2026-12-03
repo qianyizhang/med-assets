@@ -1,5 +1,7 @@
 """Bind two synthetic Doppler teaching stations to exact s1127 packed mesh cuts."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import importlib.util
 import json
@@ -188,7 +190,7 @@ def build_declaration(legacy, part_specs, grid, cuts, anchors, evidence, is_ica,
 
 def author(bundle):
     baseline = read(WAVE_5B)
-    package = read(OWNER / 'asset.record.json')
+    package = load_recipe_asset(OWNER / 'asset.record.json')
     exports = package['revisions'][0]['exports']
     for row in exports:
         if identity(REPO / row['path']) != {key: row[key] for key in ('sha256', 'bytes')}:

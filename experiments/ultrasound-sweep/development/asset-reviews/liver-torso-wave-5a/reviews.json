@@ -8,7 +8,7 @@
       "part": "torso",
       "meshSha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
       "baseline": "db428d6850a0ec4958e61cbeb0753bf1297233836b467ae0340748eea373c851",
-      "revision": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso",
+      "revision": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
       "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-11-30",
       "rubric": "docs/guides/asset-quality.md",
@@ -43,7 +43,9 @@
           "label": "Fitted source, reduction and protected contact measurements",
           "href": "asset-reviews/liver-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso"
     }
   ],
   "evidenceSha256": {

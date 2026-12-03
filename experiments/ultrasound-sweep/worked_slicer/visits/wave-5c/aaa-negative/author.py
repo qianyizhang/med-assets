@@ -80,7 +80,7 @@ PARTS = {
     ),
     "torso": (
         "skin",
-        "s1233-aortic-screening-fit-r01",
+        "s1233-shared-r01",
         "torso",
         "Fitted screening torso",
         None,

@@ -1,5 +1,7 @@
 # s1233 liver sweep exterior
 
+This is the historical per-sweep fit. Replay it at `ea73309e`. The current ten-window export uses the [shared abdominal recipe](../s1233-shared-r01/README.md).
+
 This export preserves the external probe seating at the two saved liver sweep stops. It uses the same BodyParts3D FJ2810 skin, native skeleton, s1233 CT and right ribs 6–10 as the original fit. The exterior is an atlas interpretation fitted around the case’s contact window. The [input ledger](inputs.json) identifies the exact donors, original torso, pose sequence and all 98 retained scan and overlay images.
 
 From the repository root, set `S1233_CASE` to the pinned case directory and `LIVER_REPLAY` to a fresh output directory. The command loads the repository’s AssetKit package and the scientific dependencies into the same Python environment. Use Blender build `fab76e95306d`.

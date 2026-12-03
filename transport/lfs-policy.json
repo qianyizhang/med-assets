@@ -43,10 +43,6 @@
     "models/muscle/exports/teaching-economy-r02/muscle_z_native_frame.glb": {
       "maxBytes": 22558848,
       "reason": "Active teaching-economy muscle export."
-    },
-    "models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb": {
-      "maxBytes": 30517312,
-      "reason": "Retained Gallery and accepted teaching comparison source."
     }
   }
 }

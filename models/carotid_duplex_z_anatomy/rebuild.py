@@ -10,6 +10,8 @@ from struct import unpack_from
 from build_survey import closed_tube, load_mesh
 from prepare_scenes import mesh_bytes
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 
@@ -25,7 +27,7 @@ def main():
     parser.add_argument("--work", required=True, type=Path, help="Fresh output directory")
     args = parser.parse_args()
 
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     sources = {source["sourceId"]: source for source in record["sources"]}
     manifest_ref = sources["source:z-anatomy:duplex-atlas"]
     manifest_raw = (REPO / manifest_ref["path"]).read_bytes()

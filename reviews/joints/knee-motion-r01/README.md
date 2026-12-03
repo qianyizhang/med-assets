@@ -1,6 +1,6 @@
 # Right knee motion review
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Editable study, source identities, placements and attribution](../../../assemblies/skeletal-teaching/knee-motion-r01/README.md). The final GLB SHA-256 is `3702f9ed5aaa3a4b41945a548eb95843ea24b9d7a4941a160128a3ea9b1a76ea`. The delivered BLEND SHA-256 is `3e19dc928aec196fed47c877c27339958fb2184d92b4691cbddb1dd82e17c0fc`.
 

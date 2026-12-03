@@ -18,7 +18,7 @@ list is [stories.json](stories.json); the script document is derived from it.
   [FDA implants](https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know).
 - **Delivery.** Local main retains the process, scripts and transcript. The
   original branch ended at `06bfb80`. The 16 native GIFs and frozen FLAC stay in
-  the local input ZIP. The [teaching backup](../../sites/body-systems-survey/README.md#restore-the-media)
+  the local input ZIP. The [teaching backup](../../lessons/body-systems/README.md#restore-the-media)
   holds the six rendered MP4s and subtitles under `results/`.
 - **Checks:** Decode all frames and MP4s; check motion, timing and captions;
   inspect shot contact sheets; run local failure checks and repository offline gate.

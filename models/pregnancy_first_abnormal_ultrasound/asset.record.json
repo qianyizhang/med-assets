@@ -1,550 +1,590 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:pregnancy-first-abnormal",
-  "title": "First-trimester worked pregnancy · increased nuchal translucency",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/pregnancy_first_abnormal_ultrasound",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:authored:nuchal-translucency@r01:fetal-profile",
-      "title": "fetal profile",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/nuchal_translucency_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/nuchal_translucency_ultrasound/exports/r01/fetal-profile.mesh",
-      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
-      "bytes": 144032
-    },
-    {
-      "sourceId": "anatomy:authored:nuchal-translucency@r01:posterior-neck-fluid",
-      "title": "posterior neck fluid",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/nuchal_translucency_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/nuchal_translucency_ultrasound/exports/r01/posterior-neck-fluid.mesh",
-      "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
-      "bytes": 62240
-    },
-    {
-      "sourceId": "anatomy:authored:nuchal-translucency@r01:amnion-window",
-      "title": "amnion window",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/nuchal_translucency_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/nuchal_translucency_ultrasound/exports/r01/amnion-window.mesh",
-      "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
-      "bytes": 62240
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
-      "title": "calvarium",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/pregnancy_first_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_first_ultrasound/exports/calvarium-r01/calvarium.mesh",
-      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
-      "bytes": 144032
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
-      "title": "falx",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/pregnancy_first_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/falx.mesh",
-      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
-      "bytes": 36032
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
-      "title": "choroid plexus",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/pregnancy_first_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_first_ultrasound/exports/choroid-plexus-r01/choroid-plexus.mesh",
-      "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
-      "bytes": 36056
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
-      "title": "fetal bladder",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/pregnancy_first_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_first_ultrasound/exports/fetal-landmarks-r01/fetal-bladder.mesh",
-      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
-      "bytes": 26096
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
-      "title": "nasal bone",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/pregnancy_first_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nasal-bone.mesh",
-      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
-      "bytes": 36032
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
-      "title": "spinal echoes",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-12-weeks",
-      "record": "models/pregnancy_first_ultrasound/asset.record.json",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/spinal-echoes.mesh",
-      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
-      "bytes": 36236
-    },
-    {
-      "sourceId": "source:authored:first-abnormal-playable-model",
-      "title": "playable-model",
-      "sourceType": "authored worked recipe",
-      "subject": "pregnancy-first-abnormal",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
-      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
-      "bytes": 12659
-    },
-    {
-      "sourceId": "source:authored:first-abnormal-playable-chapters",
-      "title": "playable-chapters",
-      "sourceType": "authored worked recipe",
-      "subject": "pregnancy-first-abnormal",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
-      "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
-      "bytes": 24502
-    },
-    {
-      "sourceId": "source:authored:first-abnormal-playable",
-      "title": "playable",
-      "sourceType": "authored worked recipe",
-      "subject": "pregnancy-first-abnormal",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable.js",
-      "sha256": "3577d5ece44c07456680ed92641789685013743dd60f54c0aed09b17386b3047",
-      "bytes": 24005
-    },
-    {
-      "sourceId": "source:authored:first-abnormal-limb-envelopes",
-      "title": "Authored bilateral first-trimester limb envelopes",
-      "sourceType": "authored native fetal field",
-      "subject": "authored-pregnancy-12-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
-      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
-      "bytes": 9634
-    }
-  ],
-  "parts": [
-    {
-      "partId": "fetus",
-      "label": "Calibrated fetal exterior",
-      "registration": "native"
-    },
-    {
-      "partId": "calvarium",
-      "label": "Calvarium",
-      "registration": "native"
-    },
-    {
-      "partId": "falx",
-      "label": "Falx",
-      "registration": "native"
-    },
-    {
-      "partId": "choroid-plexus",
-      "label": "Choroid plexus",
-      "registration": "native"
-    },
-    {
-      "partId": "fetal-bladder",
-      "label": "Fetal bladder",
-      "registration": "native"
-    },
-    {
-      "partId": "nasal-bone",
-      "label": "Nasal bone",
-      "registration": "native"
-    },
-    {
-      "partId": "spinal-echoes",
-      "label": "Spinal echoes",
-      "registration": "native"
-    },
-    {
-      "partId": "heart-interface",
-      "label": "Frame-locked cardiac interface",
-      "registration": "native"
-    },
-    {
-      "partId": "stomach",
-      "label": "Stomach",
-      "registration": "native"
-    },
-    {
-      "partId": "nuchal-fluid",
-      "label": "Calibrated nuchal fluid",
-      "registration": "native"
-    },
-    {
-      "partId": "posterior-skin",
-      "label": "Posterior fetal skin",
-      "registration": "native"
-    },
-    {
-      "partId": "right-arm",
-      "label": "Right arm",
-      "registration": "native"
-    },
-    {
-      "partId": "left-arm",
-      "label": "Left arm",
-      "registration": "native"
-    },
-    {
-      "partId": "right-leg",
-      "label": "Right leg",
-      "registration": "native"
-    },
-    {
-      "partId": "left-leg",
-      "label": "Left leg",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:pregnancy-first-abnormal",
+      "title": "First-trimester worked pregnancy · increased nuchal translucency",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/pregnancy_first_abnormal_ultrasound/rebuild.py",
-        "sha256": "658d0ba163d0102d97ef8dead87ecbef01b191dbcbc7b7b300ba5c47be93d88c",
-        "bytes": 8333
-      },
-      "sourceIds": [
-        "anatomy:authored:nuchal-translucency@r01:fetal-profile",
-        "anatomy:authored:nuchal-translucency@r01:posterior-neck-fluid",
-        "anatomy:authored:nuchal-translucency@r01:amnion-window",
-        "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
-        "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
-        "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
-        "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
-        "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
-        "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
-        "source:authored:first-abnormal-playable-model",
-        "source:authored:first-abnormal-playable-chapters",
-        "source:authored:first-abnormal-playable",
-        "source:authored:first-abnormal-limb-envelopes"
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
+          "title": "fetal profile",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+          "bytes": 144032,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "r01",
+            "export": "fetus"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:nuchal-translucency@r01:posterior-neck-fluid",
+          "title": "posterior neck fluid",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
+          "bytes": 62240,
+          "ref": {
+            "asset": "anatomy:authored:nuchal-translucency",
+            "revision": "r01",
+            "export": "posterior-neck-fluid"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:nuchal-translucency@r01:amnion-window",
+          "title": "amnion window",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
+          "bytes": 62240,
+          "ref": {
+            "asset": "anatomy:authored:nuchal-translucency",
+            "revision": "r01",
+            "export": "amnion-window"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+          "title": "calvarium",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+          "bytes": 144032,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "calvarium-r01",
+            "export": "calvarium"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+          "title": "falx",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+          "bytes": 36032,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "fetal-detail-surfaces-r01",
+            "export": "falx"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+          "title": "choroid plexus",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+          "bytes": 36056,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "choroid-plexus-r01",
+            "export": "choroid-plexus"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+          "title": "fetal bladder",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "fetal-landmarks-r01",
+            "export": "fetal-bladder"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+          "title": "nasal bone",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+          "bytes": 36032,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "fetal-detail-surfaces-r01",
+            "export": "nasal-bone"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+          "title": "spinal echoes",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+          "bytes": 36236,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "fetal-detail-surfaces-r01",
+            "export": "spinal-echoes"
+          }
+        },
+        {
+          "sourceId": "source:authored:first-abnormal-playable-model",
+          "title": "playable-model",
+          "sourceType": "authored worked recipe",
+          "subject": "pregnancy-first-abnormal",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-model.js"
+          },
+          "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+          "bytes": 12659
+        },
+        {
+          "sourceId": "source:authored:first-abnormal-playable-chapters",
+          "title": "playable-chapters",
+          "sourceType": "authored worked recipe",
+          "subject": "pregnancy-first-abnormal",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-chapters.js"
+          },
+          "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+          "bytes": 24502
+        },
+        {
+          "sourceId": "source:authored:first-abnormal-playable",
+          "title": "playable",
+          "sourceType": "authored worked recipe",
+          "subject": "pregnancy-first-abnormal",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable.js"
+          },
+          "sha256": "3577d5ece44c07456680ed92641789685013743dd60f54c0aed09b17386b3047",
+          "bytes": 24005
+        },
+        {
+          "sourceId": "source:authored:first-abnormal-limb-envelopes",
+          "title": "Authored bilateral first-trimester limb envelopes",
+          "sourceType": "authored native fetal field",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "pregnancy_anatomy.py"
+          },
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first-normal-worked@r01:model-heart",
+          "title": "First-normal model-heart for rigid placement",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "model-heart"
+          },
+          "sha256": "9b0bfb121df76cbda8b6c81ce295c4f6e406ddc2c49d49c110dcf10c5a7570a6",
+          "bytes": 23072
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first-normal-worked@r01:stomach",
+          "title": "First-normal stomach for rigid placement",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "stomach"
+          },
+          "sha256": "785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f",
+          "bytes": 23072
+        },
+        {
+          "sourceId": "source:authored:first-normal-placement",
+          "title": "Verified rigid placement of first-normal ellipsoids",
+          "sourceType": "project-authored replay recipe",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "worked_slicer/first_trimester_placement.py"
+          },
+          "bytes": 2367,
+          "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
+        }
       ],
-      "partIds": [
-        "fetus",
-        "calvarium",
-        "falx",
-        "choroid-plexus",
-        "fetal-bladder",
-        "nasal-bone",
-        "spinal-echoes",
-        "heart-interface",
-        "stomach",
-        "nuchal-fluid",
-        "posterior-skin",
-        "right-arm",
-        "left-arm",
-        "right-leg",
-        "left-leg"
+      "parts": [
+        {
+          "partId": "fetus",
+          "label": "Calibrated fetal exterior",
+          "registration": "native"
+        },
+        {
+          "partId": "calvarium",
+          "label": "Calvarium",
+          "registration": "native"
+        },
+        {
+          "partId": "falx",
+          "label": "Falx",
+          "registration": "native"
+        },
+        {
+          "partId": "choroid-plexus",
+          "label": "Choroid plexus",
+          "registration": "native"
+        },
+        {
+          "partId": "fetal-bladder",
+          "label": "Fetal bladder",
+          "registration": "native"
+        },
+        {
+          "partId": "nasal-bone",
+          "label": "Nasal bone",
+          "registration": "native"
+        },
+        {
+          "partId": "spinal-echoes",
+          "label": "Spinal echoes",
+          "registration": "native"
+        },
+        {
+          "partId": "nuchal-fluid",
+          "label": "Calibrated nuchal fluid",
+          "registration": "native"
+        },
+        {
+          "partId": "posterior-skin",
+          "label": "Posterior fetal skin",
+          "registration": "native"
+        },
+        {
+          "partId": "right-arm",
+          "label": "Right arm",
+          "registration": "native"
+        },
+        {
+          "partId": "left-arm",
+          "label": "Left arm",
+          "registration": "native"
+        },
+        {
+          "partId": "right-leg",
+          "label": "Right leg",
+          "registration": "native"
+        },
+        {
+          "partId": "left-leg",
+          "label": "Left leg",
+          "registration": "native"
+        }
       ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/pregnancy_first_abnormal_ultrasound/README.md",
-        "case": "pregnancy-first-abnormal",
-        "millimetresPerUnit": 1.5
-      },
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "f5e4e25f88cd20c0181fbf4ffc673641a73aa0f0e6e5da08850ad7b7a293d55f",
+            "bytes": 8490
+          },
+          "sourceIds": [
+            "anatomy:authored:pregnancy-first@r01:fetus",
+            "anatomy:authored:nuchal-translucency@r01:posterior-neck-fluid",
+            "anatomy:authored:nuchal-translucency@r01:amnion-window",
+            "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
+            "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx",
+            "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus",
+            "anatomy:authored:pregnancy-first@fetal-landmarks-r01:fetal-bladder",
+            "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone",
+            "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:spinal-echoes",
+            "source:authored:first-abnormal-playable-model",
+            "source:authored:first-abnormal-playable-chapters",
+            "source:authored:first-abnormal-playable",
+            "source:authored:first-abnormal-limb-envelopes",
+            "anatomy:authored:pregnancy-first-normal-worked@r01:model-heart",
+            "anatomy:authored:pregnancy-first-normal-worked@r01:stomach",
+            "source:authored:first-normal-placement"
+          ],
+          "partIds": [
+            "fetus",
+            "calvarium",
+            "falx",
+            "choroid-plexus",
+            "fetal-bladder",
+            "nasal-bone",
+            "spinal-echoes",
+            "nuchal-fluid",
+            "posterior-skin",
+            "right-arm",
+            "left-arm",
+            "right-leg",
+            "left-leg"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md",
+            "case": "pregnancy-first-abnormal",
+            "millimetresPerUnit": 1.5
+          },
+          "exports": [
+            {
+              "id": "fetus",
+              "format": "mesh",
+              "sha256": "f3c03dbf8d2babdeccfbb47a318fb2418c3d57f94c64c48896565cf89dc07f64",
+              "bytes": 144032,
+              "triangles": 8000,
+              "partIds": [
+                "fetus"
+              ],
+              "localPath": "exports/r01/fetus.mesh"
+            },
+            {
+              "id": "calvarium",
+              "format": "mesh",
+              "sha256": "90573b58947ddf05e8d4f3219676fa4a1409fd9d5bd718abb57c7fabad505a1d",
+              "bytes": 144032,
+              "triangles": 8000,
+              "partIds": [
+                "calvarium"
+              ],
+              "localPath": "exports/r01/calvarium.mesh"
+            },
+            {
+              "id": "falx",
+              "format": "mesh",
+              "sha256": "f57f4610541045d971418c24be32f3bde8ebf6e7ee6eb5527c88e2a73dd87c04",
+              "bytes": 36032,
+              "triangles": 2000,
+              "partIds": [
+                "falx"
+              ],
+              "localPath": "exports/r01/falx.mesh"
+            },
+            {
+              "id": "choroid-plexus",
+              "format": "mesh",
+              "sha256": "cb4ef2e8cc0d2f80bb639305e3c87eb7bf2adeace3ce40dc938ac5ced4650383",
+              "bytes": 36056,
+              "triangles": 2000,
+              "partIds": [
+                "choroid-plexus"
+              ],
+              "localPath": "exports/r01/choroid-plexus.mesh"
+            },
+            {
+              "id": "fetal-bladder",
+              "format": "mesh",
+              "sha256": "b6143f59566f77d1000f21cbc98e8cf773da719be906bdf6a70f8d806eb7d1cf",
+              "bytes": 26096,
+              "triangles": 1448,
+              "partIds": [
+                "fetal-bladder"
+              ],
+              "localPath": "exports/r01/fetal-bladder.mesh"
+            },
+            {
+              "id": "nasal-bone",
+              "format": "mesh",
+              "sha256": "29995676e260a67eb4c96443d9174e688317d56dda680fde2e3fb1d3f52559ab",
+              "bytes": 36032,
+              "triangles": 2000,
+              "partIds": [
+                "nasal-bone"
+              ],
+              "localPath": "exports/r01/nasal-bone.mesh"
+            },
+            {
+              "id": "spinal-echoes",
+              "format": "mesh",
+              "sha256": "953851f14708deedc2f0a92ad4ddf5dade0d7d849e399bf004fc955de9a7de92",
+              "bytes": 36236,
+              "triangles": 1998,
+              "partIds": [
+                "spinal-echoes"
+              ],
+              "localPath": "exports/r01/spinal-echoes.mesh"
+            },
+            {
+              "id": "nuchal-fluid",
+              "format": "mesh",
+              "sha256": "dd81edf3fdd02af3dea3c7a2da123afb4c37e5d423efd7e2782636fe4f65637e",
+              "bytes": 62240,
+              "triangles": 3456,
+              "partIds": [
+                "nuchal-fluid"
+              ],
+              "localPath": "exports/r01/nuchal-fluid.mesh"
+            },
+            {
+              "id": "posterior-skin",
+              "format": "mesh",
+              "sha256": "3059876b1039562f74bf815f272f895cb3010014fa5db12ceed80151c7724612",
+              "bytes": 124448,
+              "triangles": 6912,
+              "partIds": [
+                "posterior-skin"
+              ],
+              "localPath": "exports/r01/posterior-skin.mesh"
+            },
+            {
+              "id": "right-arm",
+              "format": "mesh",
+              "sha256": "7e391dba69594d3d8e168bae525e40d5ead6d19f4cb10f3c8236cd4e59630d6a",
+              "bytes": 144392,
+              "triangles": 8020,
+              "partIds": [
+                "right-arm"
+              ],
+              "localPath": "exports/r01/right-arm.mesh"
+            },
+            {
+              "id": "left-arm",
+              "format": "mesh",
+              "sha256": "71dea5646b679f2ed4903a85849c3b111e74d0eec32d2c4b5d19acf234072d32",
+              "bytes": 139712,
+              "triangles": 7760,
+              "partIds": [
+                "left-arm"
+              ],
+              "localPath": "exports/r01/left-arm.mesh"
+            },
+            {
+              "id": "right-leg",
+              "format": "mesh",
+              "sha256": "b79256c63cc72c01d2d262d4815c5be99efb672ea06e6825bdac826219cbadce",
+              "bytes": 169448,
+              "triangles": 9412,
+              "partIds": [
+                "right-leg"
+              ],
+              "localPath": "exports/r01/right-leg.mesh"
+            },
+            {
+              "id": "left-leg",
+              "format": "mesh",
+              "sha256": "6adb71c9296037a7b8d76b2d35c89f0695f0e780f97f2959aa1081761c0b5877",
+              "bytes": 171320,
+              "triangles": 9516,
+              "partIds": [
+                "left-leg"
+              ],
+              "localPath": "exports/r01/left-leg.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "artifacts": [],
       "exports": [
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/fetus.mesh",
-          "id": "fetus",
-          "format": "mesh",
           "sha256": "f3c03dbf8d2babdeccfbb47a318fb2418c3d57f94c64c48896565cf89dc07f64",
           "bytes": 144032,
           "triangles": 8000,
-          "partIds": [
-            "fetus"
-          ]
+          "localPath": "exports/r01/fetus.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/calvarium.mesh",
-          "id": "calvarium",
-          "format": "mesh",
           "sha256": "90573b58947ddf05e8d4f3219676fa4a1409fd9d5bd718abb57c7fabad505a1d",
           "bytes": 144032,
           "triangles": 8000,
-          "partIds": [
-            "calvarium"
-          ]
+          "localPath": "exports/r01/calvarium.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/falx.mesh",
-          "id": "falx",
-          "format": "mesh",
           "sha256": "f57f4610541045d971418c24be32f3bde8ebf6e7ee6eb5527c88e2a73dd87c04",
           "bytes": 36032,
           "triangles": 2000,
-          "partIds": [
-            "falx"
-          ]
+          "localPath": "exports/r01/falx.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/choroid-plexus.mesh",
-          "id": "choroid-plexus",
-          "format": "mesh",
           "sha256": "cb4ef2e8cc0d2f80bb639305e3c87eb7bf2adeace3ce40dc938ac5ced4650383",
           "bytes": 36056,
           "triangles": 2000,
-          "partIds": [
-            "choroid-plexus"
-          ]
+          "localPath": "exports/r01/choroid-plexus.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/fetal-bladder.mesh",
-          "id": "fetal-bladder",
-          "format": "mesh",
           "sha256": "b6143f59566f77d1000f21cbc98e8cf773da719be906bdf6a70f8d806eb7d1cf",
           "bytes": 26096,
           "triangles": 1448,
-          "partIds": [
-            "fetal-bladder"
-          ]
+          "localPath": "exports/r01/fetal-bladder.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/nasal-bone.mesh",
-          "id": "nasal-bone",
-          "format": "mesh",
           "sha256": "29995676e260a67eb4c96443d9174e688317d56dda680fde2e3fb1d3f52559ab",
           "bytes": 36032,
           "triangles": 2000,
-          "partIds": [
-            "nasal-bone"
-          ]
+          "localPath": "exports/r01/nasal-bone.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/spinal-echoes.mesh",
-          "id": "spinal-echoes",
-          "format": "mesh",
           "sha256": "953851f14708deedc2f0a92ad4ddf5dade0d7d849e399bf004fc955de9a7de92",
           "bytes": 36236,
           "triangles": 1998,
-          "partIds": [
-            "spinal-echoes"
-          ]
+          "localPath": "exports/r01/spinal-echoes.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/heart-interface.mesh",
-          "id": "heart-interface",
-          "format": "mesh",
-          "sha256": "50d51ac55cec17401793a2bd8ae64017f14920f1743709b4772b95e46856ea02",
-          "bytes": 23072,
-          "triangles": 1280,
-          "partIds": [
-            "heart-interface"
-          ]
-        },
-        {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/stomach.mesh",
-          "id": "stomach",
-          "format": "mesh",
-          "sha256": "f0dae913712f34cc8e1140df4a5d4746a3a148d5fd092fa3da2ef7cb53d0de74",
-          "bytes": 23072,
-          "triangles": 1280,
-          "partIds": [
-            "stomach"
-          ]
-        },
-        {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/nuchal-fluid.mesh",
-          "id": "nuchal-fluid",
-          "format": "mesh",
           "sha256": "dd81edf3fdd02af3dea3c7a2da123afb4c37e5d423efd7e2782636fe4f65637e",
           "bytes": 62240,
           "triangles": 3456,
-          "partIds": [
-            "nuchal-fluid"
-          ]
+          "localPath": "exports/r01/nuchal-fluid.mesh"
         },
         {
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/posterior-skin.mesh",
-          "id": "posterior-skin",
-          "format": "mesh",
           "sha256": "3059876b1039562f74bf815f272f895cb3010014fa5db12ceed80151c7724612",
           "bytes": 124448,
           "triangles": 6912,
-          "partIds": [
-            "posterior-skin"
-          ]
+          "localPath": "exports/r01/posterior-skin.mesh"
         },
         {
-          "id": "right-arm",
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/right-arm.mesh",
-          "format": "mesh",
           "sha256": "7e391dba69594d3d8e168bae525e40d5ead6d19f4cb10f3c8236cd4e59630d6a",
           "bytes": 144392,
           "triangles": 8020,
-          "partIds": [
-            "right-arm"
-          ]
+          "localPath": "exports/r01/right-arm.mesh"
         },
         {
-          "id": "left-arm",
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/left-arm.mesh",
-          "format": "mesh",
           "sha256": "71dea5646b679f2ed4903a85849c3b111e74d0eec32d2c4b5d19acf234072d32",
           "bytes": 139712,
           "triangles": 7760,
-          "partIds": [
-            "left-arm"
-          ]
+          "localPath": "exports/r01/left-arm.mesh"
         },
         {
-          "id": "right-leg",
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/right-leg.mesh",
-          "format": "mesh",
           "sha256": "b79256c63cc72c01d2d262d4815c5be99efb672ea06e6825bdac826219cbadce",
           "bytes": 169448,
           "triangles": 9412,
-          "partIds": [
-            "right-leg"
-          ]
+          "localPath": "exports/r01/right-leg.mesh"
         },
         {
-          "id": "left-leg",
-          "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/left-leg.mesh",
-          "format": "mesh",
           "sha256": "6adb71c9296037a7b8d76b2d35c89f0695f0e780f97f2959aa1081761c0b5877",
           "bytes": 171320,
           "triangles": 9516,
-          "partIds": [
-            "left-leg"
-          ]
+          "localPath": "exports/r01/left-leg.mesh"
         }
       ],
-      "qualifications": []
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "Modeled case anatomy, signal and NT geometry are scoped to the first-trimester abnormal worked acquisition. The linked amnion donor remains a display-window surface."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/fetus.mesh",
-      "sha256": "f3c03dbf8d2babdeccfbb47a318fb2418c3d57f94c64c48896565cf89dc07f64",
-      "bytes": 144032,
-      "triangles": 8000
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/calvarium.mesh",
-      "sha256": "90573b58947ddf05e8d4f3219676fa4a1409fd9d5bd718abb57c7fabad505a1d",
-      "bytes": 144032,
-      "triangles": 8000
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/falx.mesh",
-      "sha256": "f57f4610541045d971418c24be32f3bde8ebf6e7ee6eb5527c88e2a73dd87c04",
-      "bytes": 36032,
-      "triangles": 2000
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/choroid-plexus.mesh",
-      "sha256": "cb4ef2e8cc0d2f80bb639305e3c87eb7bf2adeace3ce40dc938ac5ced4650383",
-      "bytes": 36056,
-      "triangles": 2000
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/fetal-bladder.mesh",
-      "sha256": "b6143f59566f77d1000f21cbc98e8cf773da719be906bdf6a70f8d806eb7d1cf",
-      "bytes": 26096,
-      "triangles": 1448
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/nasal-bone.mesh",
-      "sha256": "29995676e260a67eb4c96443d9174e688317d56dda680fde2e3fb1d3f52559ab",
-      "bytes": 36032,
-      "triangles": 2000
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/spinal-echoes.mesh",
-      "sha256": "953851f14708deedc2f0a92ad4ddf5dade0d7d849e399bf004fc955de9a7de92",
-      "bytes": 36236,
-      "triangles": 1998
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/heart-interface.mesh",
-      "sha256": "50d51ac55cec17401793a2bd8ae64017f14920f1743709b4772b95e46856ea02",
-      "bytes": 23072,
-      "triangles": 1280
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/stomach.mesh",
-      "sha256": "f0dae913712f34cc8e1140df4a5d4746a3a148d5fd092fa3da2ef7cb53d0de74",
-      "bytes": 23072,
-      "triangles": 1280
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/nuchal-fluid.mesh",
-      "sha256": "dd81edf3fdd02af3dea3c7a2da123afb4c37e5d423efd7e2782636fe4f65637e",
-      "bytes": 62240,
-      "triangles": 3456
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/posterior-skin.mesh",
-      "sha256": "3059876b1039562f74bf815f272f895cb3010014fa5db12ceed80151c7724612",
-      "bytes": 124448,
-      "triangles": 6912
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/right-arm.mesh",
-      "sha256": "7e391dba69594d3d8e168bae525e40d5ead6d19f4cb10f3c8236cd4e59630d6a",
-      "bytes": 144392,
-      "triangles": 8020
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/left-arm.mesh",
-      "sha256": "71dea5646b679f2ed4903a85849c3b111e74d0eec32d2c4b5d19acf234072d32",
-      "bytes": 139712,
-      "triangles": 7760
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/right-leg.mesh",
-      "sha256": "b79256c63cc72c01d2d262d4815c5be99efb672ea06e6825bdac826219cbadce",
-      "bytes": 169448,
-      "triangles": 9412
-    },
-    {
-      "path": "models/pregnancy_first_abnormal_ultrasound/exports/r01/left-leg.mesh",
-      "sha256": "6adb71c9296037a7b8d76b2d35c89f0695f0e780f97f2959aa1081761c0b5877",
-      "bytes": 171320,
-      "triangles": 9516
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "Modeled case anatomy, signal and NT geometry are scoped to the first-trimester abnormal worked acquisition. The linked amnion donor remains a display-window surface."
   ]
 }

@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import CONTROL_TRIANGLES, REPO, mesh_data, oriented, protection, read_control
 from tools.render_teaching import configure_scene, render_pair, sha256
 
-sys.path.insert(0, str(REPO / "sites/body-systems-survey"))
-from render_gallery import material
+sys.path.insert(0, str(REPO / "src"))
+from med_assets.body_systems_material import material
 
 BUILD = "fab76e95306d"
 WIDTH, HEIGHT, DETAIL_SCALE = 680, 560, 4

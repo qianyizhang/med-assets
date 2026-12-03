@@ -4,9 +4,11 @@ import argparse
 import json
 from pathlib import Path
 
-from .overlay import PACKAGE, PREFIX, STUDY, encoded, pinned_routes, verify_tree
+from .overlay import PREFIX, REPO, STUDY, encoded, pinned_routes, verify_tree
 from .compact import load_visit
 from .schema import bundle_bytes
+
+from assetkit.ultrasound.visits import visit_path
 
 
 def prepare(portable, release, digest, pilot_bundle, output):
@@ -21,7 +23,7 @@ def prepare(portable, release, digest, pilot_bundle, output):
             tours.append(route)
     if len(tours) != 21:
         raise ValueError('Expected all 21 ordinary vascular, pregnancy and echo tours')
-    pilot, _ = load_visit(PACKAGE / 'visits/thyroid-normal/visit.json')
+    pilot, _ = load_visit(visit_path(REPO, 'thyroid-normal'))
     freeze = json.loads(bundle_bytes(pilot_bundle, pilot['evidence']['freeze']))
     index = portable / 'routes.json'
     raw = encoded(routes)

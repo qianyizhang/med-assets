@@ -81,6 +81,7 @@ class Pin(AssetModel):
     parts: tuple[str, ...] = ()
     sha256: str | None = None
     registration: str = "unknown"
+    pose: str | None = None
     transform: tuple[float, ...] | None = None
     limits: tuple[str, ...] = ()
     stage: Literal["recipe", "catalog"] | None = None
@@ -1163,6 +1164,7 @@ def _load_ultrasound_sweep_consumers(
                     export_id=ref.export,
                     requirement_id=f"part:{part}",
                     registration=ref.registration,
+                    pose=ref.pose,
                 )
                 for part, ref in exact_refs.items()
             )

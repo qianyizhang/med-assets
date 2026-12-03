@@ -25,7 +25,7 @@ from reference import (
 )
 from tail import render_tail
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 PREFIX = "/ultrasound-player/worked/"
 MANIFEST = "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49"
@@ -112,17 +112,9 @@ class SealedPlayer:
         self.routes = json.loads(raw)["routes"]
         self.player = player
         self.tours = {row["id"]: row for row in self.script("abdomen-tours.js")}
-        self.records = {
-            json.loads(path.read_bytes())["assetId"]: path.relative_to(REPO).as_posix()
-            for path in (REPO / "models").glob("*/asset.record.json")
-        }
         self.tracks = {row["id"]: row for row in read_tracks()}
         self.used_routes = {}
-        self.registry = AssetRegistry.load_records(REPO, sorted({
-            self.records[pin["asset"]]
-            for tour in self.tracks.values() if tour["id"] in {row[0] for row in SWEEP_SOURCES.values()}
-            for pin in tour["sceneAssets"].values()
-        }))
+        self.registry = AssetRegistry.discover(REPO)
 
     def read(self, path):
         raw = (self.player / path).read_bytes()
@@ -163,8 +155,7 @@ class SealedPlayer:
         row = self.tours[tour]
         asset_pin = self.tracks[tour]["sceneAssets"][key]
         ref = {name: asset_pin[name] for name in ("asset", "revision", "export")}
-        ref["record"] = self.records[ref["asset"]]
-        _, _, export = self.registry.require_record_export(RecordExportRef.model_validate(ref))
+        export = self.registry.require_export(ExportRef.model_validate(ref)).pin
         root = row["assetRoot"].removeprefix("./")
         source = row.get("meshPaths", {}).get(key, f"{root}scenes/{key}.mesh")
         if key in row["sceneAssets"] and row["sceneAssets"][key] == asset_pin:
@@ -172,7 +163,7 @@ class SealedPlayer:
             if (digest(claimed), len(claimed)) != (export.sha256, export.bytes):
                 raise ValueError(f"Sealed and governed export differ for {tour}/{key}")
         slot = IDS.get(key, key)
-        part_id = f"{slot}-{tour}" if slot in {"torso", "ribs"} else slot
+        part_id = f"{slot}-{tour}" if slot == "ribs" else slot
         label, color = STYLE[slot]
         look = next((item for item in row["parts"] if item["id"] == key), {})
         display_only = key in {"torso", "ribs"}
@@ -181,7 +172,7 @@ class SealedPlayer:
             "displayOnly": display_only, "tissue": None if display_only else (
                 "lumen" if slot in {"portal-vein", "aorta", "ivc", "gallbladder"} else "abdomen"
             ),
-            "file": f"{slot}-{export.sha256[:16]}.mesh", "ref": ref, "sha256": export.sha256,
+            "file": "s1233-torso.mesh" if slot == "torso" else f"{slot}-{export.sha256[:16]}.mesh", "ref": ref, "sha256": export.sha256,
             "bytes": export.bytes,
         }
 
@@ -253,10 +244,10 @@ def build_visit(player, visit_id, frozen, freeze_path, bundle, candidate_dir):
             tail_parts.append(player.structure("pancreas", "pancreas"))
             for part in tail_parts:
                 part_map.setdefault(part["id"], part)
-            torso = next(part for part in tail_parts if part["id"] == "torso-spleen")
-            ref = RecordExportRef.model_validate(torso["ref"])
-            _, _, export = player.registry.require_record_export(ref)
-            raw = (REPO / export.path).read_bytes()
+            torso = next(part for part in tail_parts if part["id"] == "torso")
+            ref = ExportRef.model_validate(torso["ref"])
+            export = player.registry.require_export(ref)
+            raw = export.local_path.read_bytes()
             if digest(raw) != torso["sha256"]:
                 raise ValueError("The fitted splenic-window torso bytes changed")
             palette = [

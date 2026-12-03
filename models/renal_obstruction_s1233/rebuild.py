@@ -11,6 +11,8 @@ from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.ndimage import gaussian_filter
 from skimage.measure import marching_cubes
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 KIDNEY = HERE.parent / "kidney_right_s1233"
@@ -55,7 +57,7 @@ def read_json(path):
 
 
 def pinned_export(owner, revision, export_id):
-    doc = read_json(owner / "asset.record.json")
+    doc = load_recipe_asset(owner / "asset.record.json")
     (selected,) = [item for item in doc["revisions"] if item["revisionId"] == revision]
     (export,) = [row for row in selected["exports"] if row["id"] == export_id]
     return export
@@ -130,7 +132,7 @@ def main():
     )
     args = parser.parse_args()
 
-    record = read_json(HERE / "asset.record.json")
+    record = load_recipe_asset(HERE / "asset.record.json")
     sources = {row["sourceId"]: row for row in record["sources"]}
     kidney_pin = pinned_export(KIDNEY, "r01", "kidney-right")
     bladder_pin = pinned_export(BLADDER, "pelvic-base-r01", "reference")
@@ -165,6 +167,7 @@ def main():
     )
     rows = read_json(work / "geometry.json")["exports"]
     pins = {row["id"]: row for rev in record["revisions"] for row in rev["exports"]}
+    pins["kidney-cortex-shell"] = kidney_pin
     for part, digest in rows.items():
         for key in ("sha256", "bytes", "triangles"):
             if pins[part][key] != digest[key]:

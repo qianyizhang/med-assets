@@ -1,6 +1,6 @@
 # Food and secretion routes
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 Open [the GLB](digestive-route.glb) or [the editable Blender scene](digestive-route.blend). The plate at left shows source exteriors of the upper abdomen and bowel. The plate at right traces the lumen with a simplified surface. Follow the numbered **Food** meshes from mouth to anal outlet. Isolate any one to inspect its two open ends. Select **Accessory** with Food 01 or Food 05 to see the parotid duct enter the mouth or bile and pancreatic secretions enter the descending duodenum.
 

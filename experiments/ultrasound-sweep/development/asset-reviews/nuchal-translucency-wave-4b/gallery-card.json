@@ -59,10 +59,10 @@
   ],
   "companionExports": [
     {
-      "record": "models/nuchal_translucency_ultrasound/asset.record.json",
-      "asset": "anatomy:authored:nuchal-translucency",
+      "record": "models/pregnancy_first_ultrasound/asset.record.json",
+      "asset": "anatomy:authored:pregnancy-first",
       "revision": "r01",
-      "export": "fetal-profile"
+      "export": "fetus"
     },
     {
       "record": "models/nuchal_translucency_ultrasound/asset.record.json",
@@ -70,5 +70,10 @@
       "revision": "r01",
       "export": "amnion-window"
     }
-  ]
+  ],
+  "sharedLibraryExports": {
+    "r01": {
+      "fetal-profile": "anatomy:authored:pregnancy-first@r01:fetus"
+    }
+  }
 }

@@ -10,4 +10,8 @@ Replay with the pinned Wave 5 Python 3.12 environment.
 python models/pregnancy_late_abnormal_worked/rebuild.py "$FRESH_EXPORTS"
 ```
 
-Compare exact bytes against the owner record. Use the [worked visit replay](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-late-abnormal/README.md) to qualify the saved cuts and each caliper endpoint.
+Compare exact bytes against the owner record. Use the [worked visit replay](../../lessons/ultrasound-anatomy/visits/pregnancy-late-abnormal/README.md) to qualify the saved cuts and each caliper endpoint.
+
+## Wave 2 placement audit
+
+Keep all eight `r01` ports. The five indexed donor fits require scales down to 0.8601 and leave 0.51–3.75 mm maximum proper rigid residuals. The local head and abdominal outlines and measured femoral shaft use separate topology from the stage surfaces.

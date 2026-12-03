@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import runpy
 import struct
 import sys
 from collections import Counter
@@ -12,6 +13,10 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -337,7 +342,7 @@ def main():
         parser.error("Use Blender 5.2.3 LTS Release Candidate (fab76e95306d)")
     if sha256(SOURCE.read_bytes()).hexdigest() != SOURCE_SHA:
         raise ValueError("The hydrated governed s1233 donor differs from its recipe pin")
-    owner = json.loads((SOURCE.parents[2] / "asset.record.json").read_text())
+    owner = single_asset(SOURCE.parents[2] / "asset.record.json")
     (source,) = [
         row
         for rev in owner["revisions"]
@@ -427,7 +432,7 @@ def main():
             ),
             minimumLumenVertexClearanceMm=nearest,
         )
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = single_asset(HERE / "asset.record.json")
     for export in record["revisions"][0]["exports"]:
         replay = receipt["exports"][export["id"]]
         if any(replay[key] != export[key] for key in ("sha256", "bytes", "triangles")):

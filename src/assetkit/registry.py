@@ -18,7 +18,7 @@ from .blobs import HEX64, inspect_mesh, normalize_path, safe_path, verify
 from .discovery import SKIP_DIRS, declarations
 from .errors import AssetKitError
 from .models import AssetModel
-from .package_records import RECORD, PackagePaths, record_assets
+from .package_records import RECORD, PackageOwners, PackagePaths, record_assets
 from .recovery import (
     CollectionRecovery,
     GalleryRecovery,
@@ -268,6 +268,14 @@ class Part(AssetModel):
             self.provenance.validate_invariants(f"{context}:part:{self.id}")
 
 
+class RigChannel(AssetModel):
+    """An auxiliary export in the same revision, indexed by mesh vertex order."""
+
+    export: str = Field(min_length=1)
+    mesh_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    encoding: Literal["uint8-normalized"]
+
+
 class Export(AssetModel):
     """A concrete deliverable payload produced by a Revision."""
 
@@ -284,6 +292,8 @@ class Export(AssetModel):
     voxel_grid: VoxelGrid | None = None
     frame: CoordinateFrame | None = None
     recovery: CollectionRecovery | GalleryRecovery | None = None
+
+    qualified_poses: dict[str, dict[str, RigChannel]] | None = None
 
     def validate_invariants(self, context: str) -> None:
         if not self.id.strip() or not (self.path.strip() or self.recovery is not None):
@@ -389,9 +399,11 @@ class AssetRegistry:
     _owners: frozenset[Path] = field(default_factory=frozenset, repr=False, compare=False)
 
     @classmethod
-    def discover(cls, repo: Path) -> Self:
+    def discover(
+        cls, repo: Path, *, pending_record: tuple[str, dict[str, Any]] | None = None
+    ) -> Self:
         """Read declared exports and locator shapes independently of delivery and payloads."""
-        return cls._read(repo, declaration_only=True)
+        return cls._read(repo, declaration_only=True, pending_record=pending_record)
 
     @classmethod
     def load(
@@ -400,12 +412,14 @@ class AssetRegistry:
         *,
         include_legacy_adapters: bool = True,
         inspect_glbs: bool = False,
+        pending_record: tuple[str, dict[str, Any]] | None = None,
     ) -> Self:
         return cls._read(
             repo,
             declaration_only=False,
             inspect_glbs=inspect_glbs,
             include_legacy_adapters=include_legacy_adapters,
+            pending_record=pending_record,
         )
 
     @classmethod
@@ -416,6 +430,7 @@ class AssetRegistry:
         declaration_only: bool,
         inspect_glbs: bool = False,
         include_legacy_adapters: bool = False,
+        pending_record: tuple[str, dict[str, Any]] | None = None,
     ) -> Self:
         root = repo.resolve()
         files = declarations(root, "assets.json", RECORD)
@@ -430,6 +445,8 @@ class AssetRegistry:
             root,
             (p for p in files if p.name == RECORD),
             owners,
+            pending_record=pending_record,
+            catalog=PackageOwners(root, tuple(p for p in files if p.name == RECORD)),
             inspect_glbs=inspect_glbs,
             declaration_only=declaration_only,
         )
@@ -522,6 +539,12 @@ class AssetRegistry:
         self, asset_id: str, revision_id: str, export_id: str
     ) -> tuple[Asset, Revision, Export] | None:
         return self._exports_by_key.get((asset_id, revision_id, export_id))
+
+    @property
+    def repository_root(self) -> Path:
+        if self._root is None:
+            raise AssetKitError("Registry has no repository root")
+        return self._root
 
     def require_export(self, ref: ExportRef, *, expected: BytePin | None = None) -> ResolvedExport:
         """Bind an exact consumer pin to a declared export without opening payload bytes."""
@@ -852,20 +875,24 @@ def _load_asset_records(
     inspect_glbs: bool,
     declaration_only: bool = False,
     observe_payloads: bool = True,
+    catalog: PackageOwners | None = None,
+    pending_record: tuple[str, dict[str, Any]] | None = None,
 ) -> tuple[list[Asset], list[tuple[ExportRef, BytePin | None, str]]]:
     assets: list[Asset] = []
     dependencies: list[tuple[ExportRef, BytePin | None, str]] = []
+    catalog = catalog or PackageOwners(repo)
     for record_path in record_paths:
         owner = _rel(repo, record_path)
         try:
-            document = json.loads(record_path.read_bytes(), object_pairs_hook=unique_keys)
-            version, rows = record_assets(document, owner)
-            paths = PackagePaths(repo, record_path.parent, owners) if version == 2 else None
-            if paths:
-                paths.validate(document)
-                dependencies.extend(
-                    (ref, pin, owner) for ref, pin in _declared_refs(document, owner)
-                )
+            document = (
+                pending_record[1]
+                if pending_record and pending_record[0] == owner
+                else json.loads(record_path.read_bytes(), object_pairs_hook=unique_keys)
+            )
+            _, rows = record_assets(document, owner)
+            paths = PackagePaths(repo, record_path.parent, owners, catalog)
+            paths.validate(document)
+            dependencies.extend((ref, pin, owner) for ref, pin in _declared_refs(document, owner))
             for row in rows:
                 record_recoveries(repo, row, owner, paths=paths, declaration_only=declaration_only)
                 assets.append(
@@ -874,7 +901,6 @@ def _load_asset_records(
                         record_path,
                         row,
                         paths,
-                        strict_pins=declaration_only or paths is not None,
                         observe_payloads=observe_payloads and not declaration_only,
                         inspect_glbs=inspect_glbs,
                     )
@@ -888,9 +914,8 @@ def _record_asset(
     repo: Path,
     record_path: Path,
     doc: dict[str, Any],
-    paths: PackagePaths | None,
+    paths: PackagePaths,
     *,
-    strict_pins: bool,
     observe_payloads: bool,
     inspect_glbs: bool,
 ) -> Asset:
@@ -916,7 +941,7 @@ def _record_asset(
     def frame_from(value: object) -> CoordinateFrame | None:
         if not isinstance(value, dict):
             return None
-        return CoordinateFrame.model_validate(paths.frame(value) if paths else value)
+        return CoordinateFrame.model_validate(paths.frame(value))
 
     revisions: list[Revision] = []
     for rev_row in doc.get("revisions", []):
@@ -948,7 +973,7 @@ def _record_asset(
         )
 
         source = primary_src.get("path") or primary_src.get("title") if primary_src else None
-        if paths and primary_src:
+        if primary_src:
             if "ref" in primary_src:
                 source = ExportRef.from_json(primary_src["ref"], context=asset_id).key
             elif "path" in primary_src:
@@ -974,28 +999,20 @@ def _record_asset(
             eid = exp_row.get("id")
             context = f"{asset_id}@{rev_id}:{eid}"
             recovery = None
-            if paths:
-                if "path" in exp_row:
-                    raise AssetKitError(f"Use localPath for v2 export {context}")
-                exp_path = paths.relative(exp_row["localPath"]) if "localPath" in exp_row else ""
-                if not isinstance(eid, str) or not eid.strip():
-                    raise AssetKitError(f"Missing export id in {context}")
-                if "recovery" in exp_row:
-                    pin = _byte_pin(context, exp_row.get("sha256"), exp_row.get("bytes"))
-                    recovery = parse_recovery(exp_row["recovery"], context, sha256=pin.sha256)
-            else:
-                exp_path = normalize_path(exp_row["path"]) if exp_row.get("path") else ""
-                eid = str(eid or Path(exp_path).stem)
-                context = f"{asset_id}@{rev_id}:{eid}"
+            if "path" in exp_row:
+                raise AssetKitError(f"Use localPath for v2 export {context}")
+            exp_path = paths.relative(exp_row["localPath"]) if "localPath" in exp_row else ""
+            if not isinstance(eid, str) or not eid.strip():
+                raise AssetKitError(f"Missing export id in {context}")
+            if "recovery" in exp_row:
+                pin = _byte_pin(context, exp_row.get("sha256"), exp_row.get("bytes"))
+                recovery = parse_recovery(exp_row["recovery"], context, sha256=pin.sha256)
             if not (exp_path or recovery):
                 raise AssetKitError(f"Missing locator for {context}")
             if eid in seen_eids:
                 raise AssetKitError(f"Duplicate export id {context}")
             seen_eids.add(eid)
-            if paths:
-                _byte_pin(context, exp_row.get("sha256"), exp_row.get("bytes"))
-            elif strict_pins:
-                _validate_legacy_pin(exp_row, context)
+            _byte_pin(context, exp_row.get("sha256"), exp_row.get("bytes"))
             chk = (
                 verify(repo, exp_path, exp_row.get("sha256"), exp_row.get("bytes"))
                 if observe_payloads and exp_path
@@ -1024,7 +1041,7 @@ def _record_asset(
                     continue
                 selectors = (
                     ()
-                    if whole_packed and paths is None
+                    if whole_packed
                     else tuple(str(s) for s in prow.get("selectors", []) if isinstance(s, str))
                 )
                 part_tris = None
@@ -1052,7 +1069,11 @@ def _record_asset(
                         provenance=_parse_provenance(prow["provenance"])
                         if "provenance" in prow
                         else Provenance(
-                            source=prow.get("sourcePath"),
+                            source=ExportRef.from_json(prow["sourceRef"], context=asset_id).key
+                            if "sourceRef" in prow
+                            else paths.member(prow["sourcePath"])
+                            if prow.get("sourcePath")
+                            else prow.get("sourcePath"),
                             registration=reg_state,
                             registration_note=reg_note,
                             spatial=_build_spatial(
@@ -1081,6 +1102,7 @@ def _record_asset(
                     else None,
                     frame=frame,
                     recovery=recovery,
+                    qualified_poses=exp_row.get("qualifiedPoses"),
                 )
             )
 
@@ -1089,7 +1111,7 @@ def _record_asset(
                 id=rev_id,
                 status=rev_status,
                 recipe=paths.relative(rev_row["recipe"])
-                if paths and rev_row.get("recipe")
+                if rev_row.get("recipe")
                 else rev_row.get("recipe"),
                 provenance=_parse_provenance(rev_row["provenance"])
                 if "provenance" in rev_row
@@ -1109,7 +1131,7 @@ def _record_asset(
         source_manifest=_rel(repo, record_path),
         unresolved=tuple(str(u) for u in doc.get("unresolved", []) if isinstance(u, str)),
         status=doc.get("status"),
-        package_schema=2 if paths else 1,
+        package_schema=2,
     )
 
 

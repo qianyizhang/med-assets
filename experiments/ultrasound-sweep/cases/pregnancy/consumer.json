@@ -480,13 +480,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:nuchal-translucency",
+          "asset": "anatomy:authored:pregnancy-first",
           "revision": "r01",
-          "export": "fetal-profile",
+          "export": "fetus",
           "registration": "native",
           "requirement": "part:fetal-profile",
           "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
-          "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+          "record": "models/pregnancy_first_ultrasound/asset.record.json"
         },
         {
           "asset": "anatomy:authored:nuchal-translucency",

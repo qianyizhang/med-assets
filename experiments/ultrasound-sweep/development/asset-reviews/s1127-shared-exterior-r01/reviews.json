@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "carotid-right",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1127-shared-r01:torso",
+      "meshSha256": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the right anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The largest deformed lens aperture error over all 49 saved frames was 0.621 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the right anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "The opaque view shows the probe seat and jaw. Mild anterior neck shading remains. The translucent axial view shows the saved imaging field.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1127-shared-exterior-r01/carotid-right.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "carotid-left",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1127-shared-r01:torso",
+      "meshSha256": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the left anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The largest deformed lens aperture error over all 49 saved frames was 0.734 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the left anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "The opaque view shows the probe seat and jaw. Mild anterior neck shading remains. The translucent axial view shows the saved imaging field.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1127-shared-exterior-r01/carotid-left.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "thyroid-left",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1127-shared-r01:torso",
+      "meshSha256": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the left thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The largest probe center error over all 49 saved frames was 0.065 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the left thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "The opaque view shows the probe seat and jaw. Mild anterior neck shading remains. The translucent axial view shows the saved imaging field.",
+      "evidenceFrames": [
+        0,
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1127-shared-exterior-r01/thyroid-left.webp",
+        "candidateLabel": "Matched Gallery cameras at frames 0, 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "thyroid-right",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1127-shared-r01:torso",
+      "meshSha256": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the right thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The largest probe center error over all 49 saved frames was 0.065 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the right thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "The opaque view shows the probe seat and jaw. Mild anterior neck shading remains. The translucent axial view shows the saved imaging field.",
+      "evidenceFrames": [
+        0,
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1127-shared-exterior-r01/thyroid-right.webp",
+        "candidateLabel": "Matched Gallery cameras at frames 0, 12 and 48"
+      }
+    }
+  ],
+  "evidenceSha256": {
+    "carotid-right.webp": "30ed970d074fe0582aae9c2320e0e8a5dbb33cc1eddeab2de5e696decf1926ce",
+    "carotid-left.webp": "400b456a23949f617669d31a645ff55d62c62cdc37befabbbe7a48e22be9b32a",
+    "thyroid-left.webp": "d7245a78f99575eb6f79a97515e30959b69e87a98048bbaae13653c09c40781b",
+    "thyroid-right.webp": "61be597a559022d974e2ab297da3bc9154ca1158bf14d79339a2773361301d81"
+  }
+}

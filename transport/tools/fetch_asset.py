@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch one Git-pinned payload into a verified local cache, without Git writes."""
+"""Fetch one pinned Gallery payload into a verified local cache, without Git writes."""
 from __future__ import annotations
 
 import argparse
@@ -16,8 +16,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path, PurePosixPath
 
-from delivery_catalog import DELIVERY_INDEX, current_paths
 from med_assets.artifacts import install_verified_bytes, parse_pointer, source_path
+from med_assets.delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX, current_paths
+from med_assets.gallery_recovery import gallery_claim
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSET_ORIGIN = 'https://med-assets-model-survey.landy123007.chatgpt.site'
@@ -182,13 +183,26 @@ def restore_compressed(target: Path, digest: str, size: int) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('path', help='Exact payload path at the selected Git commit')
+    parser.add_argument('path', help='Exact repository-relative payload path')
     parser.add_argument('--hydrate', action='store_true', help='Restore the exact asset at its original path from a matching LFS pointer or its verified compressed source')
-    parser.add_argument('--commit', default='HEAD')
-    parser.add_argument('--cache-dir', type=Path, default=ROOT / '.artifacts/asset-cache')
+    lookup = parser.add_mutually_exclusive_group()
+    lookup.add_argument('--commit', help='Select a Git revision (default HEAD)')
+    lookup.add_argument('--recovery', action='store_true', help='Use the owning immutable Gallery recovery declaration and the delivery cache')
+    parser.add_argument('--cache-dir', type=Path)
     args = parser.parse_args()
+    if args.recovery and args.hydrate:
+        parser.error('--recovery writes only to the delivery cache')
     try:
-        digest, size = pinned_asset(ROOT, args.commit, args.path)
+        if args.recovery:
+            claim = gallery_claim(ROOT, args.path)
+            if claim is None:
+                raise ValueError(f'No declared Gallery recovery for {args.path}')
+            filename = PurePosixPath(claim['route']).name
+            cached = fetch_asset(args.cache_dir or ROOT / DELIVERY_CACHE, args.path,
+                                 claim['sha256'], claim['bytes'], download_name=filename)
+            print(cached)
+            return 0
+        digest, size = pinned_asset(ROOT, args.commit or 'HEAD', args.path)
         target = ROOT / args.path
         if args.hydrate and restore_compressed(target, digest, size):
             print(target)
@@ -197,7 +211,8 @@ def main() -> int:
             print(target)
             return 0
         filename = route_name(ROOT, digest, size, args.path)
-        cached = fetch_asset(args.cache_dir, args.path, digest, size, download_name=filename)
+        cached = fetch_asset(args.cache_dir or ROOT / ".artifacts/asset-cache", args.path,
+                             digest, size, download_name=filename)
         print(hydrate(ROOT, args.path, cached, digest, size) if args.hydrate else cached)
         return 0
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

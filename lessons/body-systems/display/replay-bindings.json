@@ -184,7 +184,7 @@
         "path": ".artifacts/body-systems-survey-2026-11-19/presentation-r01/skeleton/renders.json",
         "sha256": "4669d932c4c98ed5154d6515c1a919cbdf5fe9684c43494e259244769b7efd16"
       },
-      "owner": "sites/body-systems-survey/jobs.json",
+      "owner": "lessons/body-systems/jobs.json",
       "inputs": [
         {
           "path": "models/skeleton/exports/source-candidate-03/skeleton_source_frame.glb",
@@ -258,7 +258,7 @@
         "path": ".artifacts/body-systems-survey-2026-11-19/presentation-r01/muscles/renders.json",
         "sha256": "8d261b5c616c80212410777e892e1e24dd8b4df957af55e760f3c35120f0dbb6"
       },
-      "owner": "sites/body-systems-survey/jobs.json",
+      "owner": "lessons/body-systems/jobs.json",
       "inputs": [
         {
           "path": "models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb",
@@ -338,7 +338,7 @@
         "path": ".artifacts/body-systems-survey-2026-11-19/presentation-r01/thorax/renders.json",
         "sha256": "1ad7b9e18619b29b43afdb99ed558f267cce8f9fd72b44c35d80e210fe1bc220"
       },
-      "owner": "sites/body-systems-survey/jobs.json",
+      "owner": "lessons/body-systems/jobs.json",
       "inputs": [
         {
           "path": "body/anatomy-workshop-r1/meshes/lung_left.glb",
@@ -1050,7 +1050,7 @@
         "path": ".artifacts/body-systems-survey-2026-11-19/presentation-r01/skin/renders.json",
         "sha256": "fdb22c4023e2b34727eb12acf1eb89eb097ea2f2e746869a4719d8b4f895b6fd"
       },
-      "owner": "sites/body-systems-survey/jobs.json",
+      "owner": "lessons/body-systems/jobs.json",
       "inputs": [
         {
           "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",

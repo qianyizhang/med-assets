@@ -31,7 +31,7 @@ FRAME = {
     "convention": "glb-y-up-m",
     "units": "m",
     "axes": ["right-handed", "Y-up"],
-    "evidence": f"{OWNER}/frame.md",
+    "evidence": "frame.md",
 }
 
 
@@ -52,10 +52,8 @@ def package(tmp_path: Path) -> tuple[Path, dict, bytes]:
     raw = struct.pack("<4sIIII", b"glTF", 2, 20 + len(chunk), len(chunk), 0x4E4F534A) + chunk
     (tmp_path / PAYLOAD).write_bytes(raw)
     record = {
-        "schemaVersion": 1,
         "assetId": ASSET,
         "status": "provisional",
-        "owner": OWNER,
         "sources": [
             {"sourceId": "source:example", "license": "CC0", "url": "https://example.com/source"}
         ],
@@ -67,13 +65,13 @@ def package(tmp_path: Path) -> tuple[Path, dict, bytes]:
                 "frame": FRAME,
                 "recipe": "recipe.py",
                 "sourceIds": ["source:example"],
-                "exports": [{"id": "teaching", "path": PAYLOAD, "partIds": ["capsule"]}],
+                "exports": [{"id": "teaching", "localPath": "liver.glb", "partIds": ["capsule"]}],
             }
         ],
-        "exports": [{"path": PAYLOAD}],
+        "exports": [{"localPath": "liver.glb"}],
         "uses": [],
     }
-    (tmp_path / RECORD).write_text(json.dumps(record))
+    (tmp_path / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     return tmp_path, record, raw
 
 
@@ -82,7 +80,7 @@ def _pin(tmp: Path, record: dict, raw: bytes) -> PortExpectation:
     digest = hashlib.sha256(raw).hexdigest()
     exp.update(sha256=digest, bytes=len(raw), triangles=2)
     record["exports"][0].update(sha256=digest, bytes=len(raw))
-    (tmp / RECORD).write_text(json.dumps(record))
+    (tmp / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     return PortExpectation(
         ref=REF,
         record=RECORD,
@@ -106,7 +104,7 @@ def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> No
     part_ids = ["skin"]
     torso = dict(
         id="torso",
-        path=path,
+        localPath=Path(path).name,
         format="mesh",
         partIds=part_ids,
         triangles=1,
@@ -128,7 +126,7 @@ def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> No
             exports=[torso],
         )
     )
-    (tmp / RECORD).write_text(json.dumps(record))
+    (tmp / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     packed_pin = PortExpectation(
         ref=ExportRef(asset=ASSET, revision="liver-fit-r01", export="torso"),
         record=RECORD,
@@ -147,7 +145,7 @@ def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> No
         check_port(tmp, glb_pin.model_copy(update={"selectors": ("wrong",)}))
     record["parts"].append(dict(partId="context"))
     part_ids.append("context")
-    (tmp / RECORD).write_text(json.dumps(record))
+    (tmp / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="declare exactly one whole part"):
         check_port(tmp, packed_pin)
 
@@ -158,7 +156,7 @@ def test_native_millimetre_mesh_has_explicit_frame_and_whole_part(package) -> No
     raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
     (repo / path).write_bytes(raw)
     digest = hashlib.sha256(raw).hexdigest()
-    identity = dict(path=path, sha256=digest, bytes=len(raw))
+    identity = dict(localPath=Path(path).name, sha256=digest, bytes=len(raw))
     frame = {
         "convention": "packed-mesh-mm",
         "units": "mm",
@@ -171,7 +169,7 @@ def test_native_millimetre_mesh_has_explicit_frame_and_whole_part(package) -> No
     revision["exports"] = [export]
     record["exports"] = [identity]
     manifest = repo / RECORD
-    manifest.write_text(json.dumps(record))
+    manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     pin = PortExpectation(
         ref=REF, record=RECORD, path=path, sha256=digest, bytes=len(raw), triangles=1
     )
@@ -181,13 +179,13 @@ def test_native_millimetre_mesh_has_explicit_frame_and_whole_part(package) -> No
     assert checked.export.frame is not None and checked.export.frame.axes == tuple(frame["axes"])
 
     revision["frame"] = frame | {"units": "m"}
-    manifest.write_text(json.dumps(record))
+    manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="Invalid coordinate frame"):
         check_port(repo, pin)
 
     revision["frame"] = frame
     export["partIds"] = []
-    manifest.write_text(json.dumps(record))
+    manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="exactly one whole part"):
         check_port(repo, pin)
 
@@ -258,7 +256,7 @@ def test_sync_rejects_disagreeing_declarations(package, field: str) -> None:
     _pin(tmp, record, raw)
     record["exports"][0][field] = "f" * 64 if field == "sha256" else 1000
     manifest = tmp / RECORD
-    manifest.write_text(json.dumps(record))
+    manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     before = manifest.read_bytes()
     with pytest.raises(AssetKitError, match="Inconsistent duplicate export declaration"):
         plan_record_sync(tmp, RECORD)
@@ -282,7 +280,7 @@ def test_sync_never_replaces_a_pin_and_rejects_unpinned_lfs(package) -> None:
     assert plan_record_sync(tmp, RECORD).updated_exports == ()
     for row in (record["exports"][0], record["revisions"][0]["exports"][0]):
         del row["bytes"]
-    (tmp / RECORD).write_text(json.dumps(record))
+    (tmp / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="Hydrated bytes required"):
         plan_record_sync(tmp, RECORD)
 
@@ -343,7 +341,7 @@ def test_portable_recipe_binds_both_declared_pins_and_rechecks_source_on_apply(p
     }
     source_file = tmp / source["path"]
     source_file.write_bytes(original)
-    record["sources"][0].update(source)
+    record["sources"][0].update(source | {"path": "source.glb"})
     record["revisions"][0]["recipe"] = "recipe.json"
     recipe_file = tmp / OWNER / "recipe.json"
     recipe = {
@@ -353,7 +351,7 @@ def test_portable_recipe_binds_both_declared_pins_and_rechecks_source_on_apply(p
     }
     recipe_file.write_text(json.dumps(recipe))
     manifest = tmp / RECORD
-    manifest.write_text(json.dumps(record))
+    manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     before = manifest.read_bytes()
 
     plan = plan_record_sync(tmp, RECORD)
@@ -434,30 +432,30 @@ def test_voxel_mesh_sync_fills_and_checks_triangles(package) -> None:
     path = f"{OWNER}/liver.mesh"
     export = revision["exports"][0]
     export.update(
-        path=path,
+        localPath=Path(path).name,
         voxelGrid={
             "case": "test",
             "shape": [3, 3, 3],
             "rasMmFromVoxel": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
         },
     )
-    record["exports"] = [{"path": path}]
+    record["exports"] = [{"localPath": Path(path).name}]
     raw = struct.pack("<2I9f3I", 3, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 2)
     payload = repo / path
     payload.write_bytes(raw)
     owner = repo / RECORD
-    owner.write_text(json.dumps(record))
+    owner.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     plan = plan_record_sync(repo, RECORD)
     assert plan.updated_exports[0].changes["triangles"] == {"before": None, "after": 1}
     assert plan.plan_token is not None
     apply_record_sync(repo, RECORD, plan.plan_token)
-    stored = json.loads(owner.read_bytes())
+    (stored,) = json.loads(owner.read_bytes())["assets"]
     assert stored["revisions"][0]["exports"][0]["triangles"] == 1
     assert not plan_record_sync(repo, RECORD).updated_exports
 
     stored["exports"][0]["triangles"] = 999
     del stored["revisions"][0]["exports"][0]["triangles"]
-    owner.write_text(json.dumps(stored))
+    owner.write_text(json.dumps({"schemaVersion": 2, "assets": [stored]}))
     before = owner.read_bytes()
     with pytest.raises(AssetKitError, match="Conflicting triangle count"):
         plan_record_sync(repo, RECORD)
@@ -466,7 +464,7 @@ def test_voxel_mesh_sync_fills_and_checks_triangles(package) -> None:
     assert owner.read_bytes() == before
 
     del stored["exports"][0]["triangles"]
-    owner.write_text(json.dumps(stored))
+    owner.write_text(json.dumps({"schemaVersion": 2, "assets": [stored]}))
     payload.write_text(
         f"version https://git-lfs.github.com/spec/v1\noid sha256:{hashlib.sha256(raw).hexdigest()}\nsize {len(raw)}\n"
     )
@@ -494,8 +492,49 @@ def test_sync_rejects_inconsistent_native_scene_conversion(package, bad) -> None
         **bad,
     }
     path = repo / RECORD
-    path.write_text(json.dumps(record))
+    path.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     before = path.read_bytes()
     with pytest.raises(AssetKitError, match="Invalid coordinate frame"):
         plan_record_sync(repo, RECORD)
     assert path.read_bytes() == before
+
+
+def test_first_sync_can_bind_another_package_before_writing_its_own_pin(package):
+    tmp, asset, raw = package
+    provider = tmp / "provider"
+    provider.mkdir()
+    (provider / "original.glb").write_bytes(raw)
+    ref = dict(asset="anatomy:test:original", revision="first", export="source")
+    (provider / "asset.record.json").write_text(
+        json.dumps(
+            {
+                "schemaVersion": 2,
+                "assets": [
+                    {
+                        "assetId": ref["asset"],
+                        "revisions": [
+                            {
+                                "revisionId": ref["revision"],
+                                "exports": [
+                                    {
+                                        "id": ref["export"],
+                                        "localPath": "original.glb",
+                                        "sha256": hashlib.sha256(raw).hexdigest(),
+                                        "bytes": len(raw),
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ],
+            }
+        )
+    )
+    asset["sources"][0]["ref"] = ref
+    target = tmp / RECORD
+    target.write_text(json.dumps({"schemaVersion": 2, "assets": [asset]}))
+    before = target.read_bytes()
+    plan = plan_record_sync(tmp, RECORD)
+    assert target.read_bytes() == before and plan.updated_exports and plan.plan_token
+    assert apply_record_sync(tmp, RECORD, plan.plan_token).applied
+    assert not plan_record_sync(tmp, RECORD).updated_exports

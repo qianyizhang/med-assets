@@ -11,12 +11,10 @@ import pregnancy_anatomy as native
 import pymeshlab
 from build import (
     FIRST,
-    FIT,
     HERE,
     LIMITED,
     OS,
     REPO,
-    STUDY,
     STYLE,
     UNIT_MM,
     fitted,
@@ -27,13 +25,17 @@ from build import (
 )
 from build import part as checked_part
 from fit_abdomen import outer_contact_offsets
+from prepare_scenes import mesh_bytes
 from worked_slicer.pregnancy_runtime import modules
+
+from assetkit.recipe_inputs import load_recipe_asset
+from assetkit.ultrasound.runtime import runtime_file
 
 
 def exact_port(part, body):
     ref = part["ref"]
     path = ref["record"]
-    owner = read(REPO / path)
+    owner = load_recipe_asset(REPO / path)
     export = next(
         e
         for r in owner["revisions"]
@@ -121,11 +123,16 @@ def parts_and_replay(output, temp):
         spec, body = checked_part(key)
         source, port_result = exact_port(spec, body)
         if (
-            spec["ref"]["record"] == FIT
+            spec["ref"]["asset"] == "anatomy:authored:pregnancy-first-abnormal"
             and (replay / spec["file"]).read_bytes() != source.read_bytes()
         ):
             raise ValueError(f"Replay differs for {key}")
-        shutil.copyfile(source, temp / spec["file"])
+        target = temp / spec["file"]
+        if "meshToVoxel" in spec:
+            # CPU mode verification uses the already registered geometry as a diagnostic input.
+            target.write_bytes(mesh_bytes(body.vertices / UNIT_MM, body.faces))
+        else:
+            shutil.copyfile(source, target)
         bodies[key] = body
         port_results[key] = {"identity": port_result, "topology": topology(body)}
     (output / "ports.json").write_text(json.dumps(port_results, indent=2) + "\n")
@@ -142,7 +149,7 @@ def main():
     runtime = temp / "worked/tours/pregnancy"
     runtime.mkdir(parents=True, exist_ok=True)
     for path in [temp / "mesh-slicer.js", temp / "worked/mesh-slicer.js"]:
-        shutil.copyfile(STUDY / "mesh-slicer.js", path)
+        shutil.copyfile(runtime_file(REPO, "mesh-slicer.js"), path)
     for key, data in modules("pregnancy-first").items():
         (runtime / key).write_bytes(data)
     bodies = parts_and_replay(args.bundle, temp)
@@ -160,8 +167,8 @@ def main():
         raise ValueError("Fetal insertion central ray does not cross the cord and abdominal wall")
     if not cord_ends[0] < body_ends[0] < insertion[1] < cord_ends[1] < body_ends[1]:
         raise ValueError("Fetal insertion no longer crosses the anterior abdominal wall")
-    maternal = read(REPO / FIRST)
-    reuse = read(REPO / LIMITED)
+    maternal = load_recipe_asset(REPO / FIRST)
+    reuse = load_recipe_asset(REPO / LIMITED)
     source_frame = maternal["revisions"][0]["frame"]
     canal_frame = reuse["revisions"][0]["frame"]
     if any(

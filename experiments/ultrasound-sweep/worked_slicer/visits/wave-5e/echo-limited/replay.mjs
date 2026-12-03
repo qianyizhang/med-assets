@@ -1,3 +1,4 @@
+import { singlePackageAsset } from '../../../../../../tools/package-record.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {heartFrame} from '../../../../cardiac/heart-geometry.js';
 import {bodyPoint} from '../../../../cardiac/torso/registration.js';
 import {velocity} from '../../../../cardiac/measure/calculations.js';
 import {flowCase} from '../../../../cases/echo/playable-signals.js';
-import {bindEchoPhase, makeEchoClock} from '../../../echo-phase.js';
+import {bindEchoPhase, makeEchoClock} from '../../../../../../packages/ultrasound-runtime/worked_slicer/echo-phase.js';
 import {asClockAnchors, ordinaryBeatSeconds} from '../../../../../../models/cardiac_echo_valves/as-clock.mjs';
 import {registeredEchoParts} from '../../../../../../models/cardiac_echo_chambers/motion.mjs';
 import {createValveParts} from '../../../../../../models/cardiac_echo_valves/valve-geometry.mjs';
@@ -18,7 +19,7 @@ import {aorticCorridor, cwVelocity} from '../../../../../../models/cardiac_echo_
 const root = fileURLToPath(new URL('../../../../../../', import.meta.url));
 const wave = join(root, '.artifacts/wave-5e-bundles');
 const out = process.argv[2] ?? join(wave, 'batch-3/bundle/echo-limited');
-const writeVisit = process.argv[3] ?? new URL('visit.json', import.meta.url);
+const writeVisit = process.argv[3] ?? join(out, 'visit.json');
 const digest = raw => createHash('sha256').update(raw).digest('hex');
 const readJson = path => JSON.parse(readFileSync(path));
 const source = readFileSync(join(root, 'experiments/ultrasound-sweep/cases/echo/cases.json'));
@@ -41,21 +42,21 @@ assert.deepEqual(limited.acquisitions.map(({id}) => id), [...sections, ...signal
 const selected = new Map();
 function choose(scope, ids) {
   const recordPath = `models/cardiac_echo_${scope}/asset.record.json`;
-  const {assetId, revisions, parts} = readJson(join(root, recordPath));
+  const {assetId, revisions, parts} = singlePackageAsset(readJson(join(root, recordPath)));
   for (const id of ids) {
     const exportId = scope === 'valves' && /^aortic-cusp-/.test(id) ? 'as-' + id : id;
     const revision = revisions.find(item => item.exports.some(({id}) => id === exportId));
     const row = revision.exports.find(({id}) => id === exportId);
     const label = parts.find(({partId}) => partId === row.partIds[0]).label;
-    const raw = readFileSync(join(root, row.path));
+    const raw = readFileSync(join(root, recordPath, "..", row.localPath));
     assert.equal(raw.length, row.bytes, id);
     assert.equal(digest(raw), row.sha256, id);
     const vertices = raw.readUInt32LE(0), triangles = raw.readUInt32LE(4);
     assert.equal(8 + 12 * (vertices + triangles), raw.length);
     const positions = new Float32Array(raw.buffer, raw.byteOffset + 8, 3 * vertices);
     const indices = new Uint32Array(raw.buffer, raw.byteOffset + 8 + 12 * vertices, 3 * triangles);
-    selected.set(id, {id, exportId, path: row.path, triangles, shape: {positions, indices}, bytes: row.bytes, sha256: row.sha256,
-      ref: {record: recordPath, asset: assetId, revision: revision.revisionId, export: exportId}, label});
+    selected.set(id, {id, exportId, path: join(recordPath, "..", row.localPath), triangles, shape: {positions, indices}, bytes: row.bytes, sha256: row.sha256,
+      ref: {asset: assetId, revision: revision.revisionId, export: exportId}, label});
   }
 }
 
@@ -266,9 +267,9 @@ async function verifyAdapter() {
   const testRoot = join(out, 'callback-probe');
   mkdirSync(testRoot, {recursive: true});
   const sources = {
-    'acquisition.js': new URL('acquisition.js', import.meta.url),
-    'wave5e-as-signal.js': new URL('../echo-aortic-stenosis/wave5e-as-signal.js', import.meta.url),
-    'wave5e-echo-phase.js': new URL('../../../echo-phase.js', import.meta.url),
+    'acquisition.js': new URL('../../../../../../lessons/ultrasound-anatomy/visits/echo-limited/acquisition.js', import.meta.url),
+    'wave5e-as-signal.js': new URL('../../../../../../lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/wave5e-as-signal.js', import.meta.url),
+    'wave5e-echo-phase.js': new URL('../../../../../../packages/ultrasound-runtime/worked_slicer/echo-phase.js', import.meta.url),
     'wave5e-as-clock.mjs': join(root, 'models/cardiac_echo_valves/as-clock.mjs'),
     'wave5e-flow-corridor.mjs': join(root, 'models/cardiac_echo_valves/flow-corridor.mjs'),
   };

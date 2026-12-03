@@ -1,5 +1,7 @@
 # s1233 spleen and kidney flank torso fits
 
+This is the historical per-sweep fit. Replay it at `ea73309e`. The current ten-window export uses the [shared abdominal recipe](../s1233-shared-r01/README.md).
+
 These three BodyParts3D skin variants retain the exterior probe seating and field orientation at the two saved stops for the spleen, left kidney and right kidney. The stock recipe moves the shoulders back and out, then fits the selected flank window using the case CT and the registered atlas. Each mesh is the whole `skin` part in the native s1233 voxel grid, scoped to its exact sweep. The [input ledger](inputs.json) binds both atlas donors, the CT and right ribs 6–10, the saved poses and images, and the original torso and worked alias for each sweep.
 
 Run from the repository root. Set `S1233_CASE` to the pinned case directory and `TORSO_REPLAY` to a fresh output directory. Set `SWEEP` to `spleen`, `kidney-left` or `kidney-right`. Use Blender build `fab76e95306d`.

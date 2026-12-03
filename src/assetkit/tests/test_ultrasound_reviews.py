@@ -163,6 +163,10 @@ def test_discovers_native_mesh_reviews_in_multiple_packages() -> None:
         "ultrasound:sweep:kidney-right:liver": LIVER_RECORD,
         "ultrasound:sweep:kidney-right:kidney_right": KIDNEY_RECORD,
     }
+    companion_uses = {
+        f"ultrasound:case:abdomen-renal-obstruction:{chapter}:kidney-cortex-shell"
+        for chapter in ("renal-right-hydro", "renal-right-hydro-trans", "renal-right-postvoid")
+    }
     assert set(reviews) == {
         KIDNEY_REVIEW_ID,
         LIVER_REVIEW_ID,
@@ -171,6 +175,7 @@ def test_discovers_native_mesh_reviews_in_multiple_packages() -> None:
         context_id,
         *context_uses,
         *renal_uses,
+        *companion_uses,
     }
     ref = reviews[chapter_id].export_ref
     assert ref is not None and ref.revision == "r02"
@@ -195,6 +200,10 @@ def test_discovers_native_mesh_reviews_in_multiple_packages() -> None:
         review = reviews[review_id]
         assert review.owner_path == f"{REVIEW_ROOT}/adult-standalone-final-wave-5a/reviews.json"
         assert review.export_ref is not None and review.export_ref.record == record_path
+    for review_id in companion_uses:
+        review = reviews[review_id]
+        assert review.export_ref is not None and review.export_ref.record == KIDNEY_RECORD
+        assert review.export_path == KIDNEY_MESH and review.chapter_sha256
     kidney = reviews[KIDNEY_REVIEW_ID]
     package = json.loads((REPO / KIDNEY_FOLDER / "reviews.json").read_text())
     (record,) = package["records"]
@@ -240,7 +249,11 @@ def test_mesh_review_rejects_an_unmatched_digest_even_when_revision_matches(tmp_
 
 def test_liver_requires_an_exact_governed_mesh_and_accepts_pointer_identity(tmp_path: Path) -> None:
     root = tmp_path
-    for relative in (LIVER_RECORD, LIVER_TRACK, RUBRIC_PATH):
+    from assetkit.discovery import manifests
+
+    for declaration in manifests(REPO, "asset.record.json"):
+        copy_file(root, str(declaration.relative_to(REPO)))
+    for relative in (LIVER_TRACK, RUBRIC_PATH):
         copy_file(root, relative)
     folder = f"{REVIEW_ROOT}/originals"
     shutil.copytree(REPO / folder, root / folder)

@@ -1,0 +1,559 @@
+{
+  "breast": {
+    "topology": {
+      "components": 38,
+      "euler": [
+        -40,
+        -40,
+        -38,
+        -38,
+        -16,
+        -16,
+        -15,
+        -15,
+        -13,
+        -13,
+        -12,
+        -12,
+        -12,
+        -12,
+        -11,
+        -11,
+        -8,
+        -8,
+        -6,
+        -6,
+        -5,
+        -5,
+        -5,
+        -5,
+        -4,
+        -4,
+        -4,
+        -4,
+        -3,
+        -3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "degenerateFaces": 0,
+      "nonTwoUseEdges": 320,
+      "nonManifoldEdges": 42,
+      "inconsistentWindingEdges": 20
+    },
+    "cuts": {
+      "12": {
+        "samples": [
+          16920,
+          16920
+        ],
+        "maxByDirectionMm": [
+          2.0554114477492718e-06,
+          2.0554114477492718e-06
+        ]
+      },
+      "48": {
+        "samples": [
+          18900,
+          18900
+        ],
+        "maxByDirectionMm": [
+          3.1921216217096267e-06,
+          3.1921216217096267e-06
+        ],
+        "unprotectedControlMaxMm": 0.14891292440643317
+      }
+    },
+    "views": [
+      {
+        "azimuthDeg": 0,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 1,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 0,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 2,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 30,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 2,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 30,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 3,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 60,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 4,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 60,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 1,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 90,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 3,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 90,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 1,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 120,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 9,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 120,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 2,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 2,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 180,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 1,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 180,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 210,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 3,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 210,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 7,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 240,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 4,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 240,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 6,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 270,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 4,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 270,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 4,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 300,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 9,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 300,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 5,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.25,
+        "differentSubpixelsVsIssued": 1,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      }
+    ]
+  },
+  "breast-subareolar": {
+    "topology": {
+      "components": 38,
+      "euler": [
+        -40,
+        -40,
+        -38,
+        -38,
+        -16,
+        -16,
+        -15,
+        -15,
+        -13,
+        -13,
+        -12,
+        -12,
+        -12,
+        -12,
+        -11,
+        -11,
+        -8,
+        -8,
+        -6,
+        -6,
+        -5,
+        -5,
+        -5,
+        -5,
+        -4,
+        -4,
+        -4,
+        -4,
+        -3,
+        -3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "degenerateFaces": 0,
+      "nonTwoUseEdges": 320,
+      "nonManifoldEdges": 42,
+      "inconsistentWindingEdges": 20
+    },
+    "cuts": {
+      "12": {
+        "samples": [
+          2703,
+          2703
+        ],
+        "maxByDirectionMm": [
+          3.552713678800501e-15,
+          3.552713678800501e-15
+        ]
+      },
+      "48": {
+        "samples": [
+          5881,
+          5881
+        ],
+        "maxByDirectionMm": [
+          3.552713678800501e-15,
+          3.552713678800501e-15
+        ]
+      }
+    },
+    "views": [
+      {
+        "azimuthDeg": 0,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 0,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 30,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 30,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 60,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 60,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 90,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 90,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 120,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 120,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 150,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 180,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 180,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 210,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 210,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.25,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 240,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 240,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 270,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 270,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 300,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 300,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 0,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      },
+      {
+        "azimuthDeg": 330,
+        "elevationDeg": 30,
+        "maximumDeparturePxVsStock": 0.0,
+        "maximumDeparturePxVsIssued": 0.0,
+        "differentSubpixelsVsIssued": 0,
+        "openingsMatchStockAndIssued": true
+      }
+    ]
+  },
+  "qualificationBase": "1883ad43",
+  "build": {
+    "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+    "bytes": 2694440,
+    "triangles": 149864,
+    "excludedContractions": 8,
+    "protectedVertices": 2709,
+    "nativeHeldSha256": "5707da852cea6b332bc3849cfedfb9230705c69093e5b67a6e8140f0e9dc50e4",
+    "reviewedStarsSha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
+    "maxChangedSurvivingFaceNormalDegrees": 24.997152787933096,
+    "modifiedSurvivingTriangles": 2954
+  },
+  "exactReplayCount": 2,
+  "browser": {
+    "testedRuntime": "Existing Gallery and Worked runtime in the local RGC-007 portable playback package",
+    "standaloneColdLoadDeltaBytes": {
+      "breast": 1523,
+      "breast-subareolar": 296
+    },
+    "savedStandalonePoseAndMediaHashesIdentical": true,
+    "identicalSavedWorkedScanCanvases": {
+      "breast-supplemental-screening": 7,
+      "breast-limited": 3
+    },
+    "surveyRuntimeMatchesQualifiedPosedBytes": true
+  }
+}

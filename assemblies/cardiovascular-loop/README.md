@@ -1,6 +1,6 @@
 # Follow one circuit through the heart
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../lessons/body-systems/README.md#restore-the-media).
 
 Open [the editable scene](cardiovascular-loop.blend) or [the portable GLB](cardiovascular-loop.glb). The front view reads from the patient's right to left. Start at RA and follow the arrowheads. The diagram uses static end-diastolic blood-pool shapes from the Cardiac Atlas as chamber landmarks. Ivory annuli and leaflets mark valves. Teal and ochre three-branch symbols mark the two vascular beds.
 

@@ -1,6 +1,6 @@
 # A regional lymphatic route to the left venous angle
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 Open the [portable GLB](lymphatic-return.glb) or [editable Blender scene](lymphatic-return.blend). Trace the lower-body tissue bed into the afferent vessel, follow the gold passage through the node to the efferent trunk and cisterna chyli, then trace the source thoracic duct and green terminal bridge to the junction of the left jugular and subclavian veins. The blue brachiocephalic vein continues medially. Spleen and thymus are separate regional landmarks. Select named objects in the outliner and use Local View to isolate them. The [five matched pairs](../../../reviews/lymphatic-return/r01/README.md) give the node interior and terminal join their own views.
 

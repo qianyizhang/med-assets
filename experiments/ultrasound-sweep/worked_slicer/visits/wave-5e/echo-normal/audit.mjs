@@ -4,7 +4,7 @@ import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chapters, sample} from '../../../../cases/echo/playable.js';
 import {average, colorCells, contains, denseContour, dot, ivcWidth, mainLoop, rvTrace, signals,
-  speedAt, subtract, unit} from './wave5e-normal-physics.js';
+  speedAt, subtract, unit} from '../../../../../../lessons/ultrasound-anatomy/visits/echo-normal/wave5e-normal-physics.js';
 
 const [candidate, freeze, output] = process.argv.slice(2);
 assert.ok(candidate && freeze && output, 'usage: node audit.mjs E2_CANDIDATE FROZEN_ECHO OUTPUT');

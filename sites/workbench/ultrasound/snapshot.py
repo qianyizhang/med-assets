@@ -9,10 +9,13 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 
+from med_assets.artifacts import repo_file
 from med_assets.ultrasound import AXES
-from survey_chapter_assets import WAVES, fully_pinned_worked_chapters, scene_path
-from worked_slicer.schema import ACCURACY_FILES
+from med_assets.ultrasound.player import PLAYER_PREFIX
+from assetkit.ultrasound.chapter_survey import WAVES, fully_pinned_worked_chapters, scene_path
+from assetkit.ultrasound.schema import ACCURACY_FILES
 
+from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry
 
 TORSO_BATCH = "asset-reviews/pregnancy-torsos-wave-5a/reviews.json"
@@ -25,7 +28,6 @@ TORSO_STAGES = {
 WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8875"
 ADDITIVE_WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8877"
 ADDITIVE_ACCURACY_FILES = (("authoredAccuracy", "authored-accuracy.json"),)
-PLAYER_PREFIX = "/ultrasound-player/"
 
 
 @dataclass(frozen=True)
@@ -123,8 +125,11 @@ def _governed_exports(repo, tours, hashes, registry, documents):
             asset, revision, export = resolved
             path = asset.source_manifest
             if path not in documents:
-                documents[path] = json.loads((repo / path).read_text())
-            native = next(r for r in documents[path]["revisions"] if r["revisionId"] == revision.id)
+                owner = repo_file(repo, path)
+                _, assets = record_assets(json.loads(owner.read_bytes()), owner)
+                documents[path] = {item["assetId"]: item for item in assets}
+            native = next(r for r in documents[path][asset.id]["revisions"]
+                          if r["revisionId"] == revision.id)
             frame = export.frame or revision.frame
             exports[key] = dict(
                 asset=asset.id,
@@ -361,6 +366,11 @@ def saved_frames(review, measurements, sweep, binding):
     """Read the named use's sealed view index, with legacy frame-named witnesses."""
     if not review:
         return []
+    if "evidenceFrames" in review:
+        frames = review["evidenceFrames"]
+        if not isinstance(frames, list) or not frames or any(type(f) is not int or not 0 <= f < 49 for f in frames):
+            raise ValueError(f"Invalid saved review frames for {sweep}/{binding}")
+        return list(dict.fromkeys(frames))
     saved = measurements.get("savedViews", {}).get(sweep, {})
     if (
         saved.get("ref") == binding
@@ -454,7 +464,7 @@ def current_reviews(target, manifest, tours):
                 continue
             digest = manifest["sweepHashes"][sweep][part]
             binding = export_key(pin)
-            if record.get("meshSha256") != digest or record["revision"] not in (digest, binding):
+            if record.get("meshSha256") != digest or record["revision"] not in (digest, binding) or record.get("pose") != pin.get("pose"):
                 continue
             key = (sweep, part)
             previous = result.get(key)
@@ -510,9 +520,11 @@ def _project_review(player, tours, manifest, release_files):
             evidence_frames = saved_frames(record, measurements, sweep, binding)
             context_id = tour["organ"] if part == "torso" else "torso"
             mesh = tour["meshPaths"][part]
+            context_pin = tour.get("sceneAssets", {}).get(context_id, {})
             context = (
                 dict(
                     path=tour["meshPaths"][context_id],
+                    **({"pose": context_pin["pose"], "ref": context_pin} if context_pin.get("pose") else {}),
                     sha256=manifest["sweepHashes"][sweep][context_id],
                 )
                 if context_id != part
@@ -550,7 +562,7 @@ def _project_review(player, tours, manifest, release_files):
                 sweep=sweep,
                 part=part,
                 binding=binding,
-                geometry=f"{digest}/{float(scale)}",
+                geometry=f"{digest}/{float(scale)}" + (f"/{pin['pose']}" if "pose" in pin else ""),
                 scale=scale,
                 sha256=digest,
                 mesh=mesh,

@@ -9,9 +9,10 @@ from pathlib import Path
 
 import numpy as np
 from breast_anatomy import AnteriorSurface
+from anatomy_pose import posed_vertices
 from delivery import decode_mesh
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[2]
@@ -32,18 +33,18 @@ BANDS = {
     "left": ((301, -40, -83), (261, -42, -86), (239, -49, -77)),
 }
 PARTS = {
-    "torso-survey": ("torso-survey-r01", "torso", "Survey torso", "#ae8170", .32, None),
-    "torso-focused": ("torso-focused-r01", "torso", "Focused torso", "#ae8170", .32, None),
-    "right-survey-fat": ("worked-fat-r01", "right-survey-fat", "Right breast fat", "#e5ce8b", .30, "breast-fat"),
-    "left-survey-fat": ("worked-fat-r01", "left-survey-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
-    "left-focused-fat": ("worked-fat-r01", "left-focused-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
+    "torso-survey": ("torso-shared-r01", "torso", "Survey torso", "#ae8170", .32, None),
+    "torso-focused": ("torso-shared-r01", "torso", "Focused torso", "#ae8170", .32, None),
+    "right-survey-fat": ("worked-fat-r02", "right-survey-fat", "Right breast fat", "#e5ce8b", .30, "breast-fat"),
+    "left-survey-fat": ("worked-fat-r02", "left-survey-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
+    "left-focused-fat": ("worked-fat-r02", "left-focused-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
     "posterior-wall": ("posterior-r01", "chest-wall", "Chest-wall backing", "#9a9598", .44, "muscle"),
     "pectoralis": ("pectoralis-r01", "pectoralis", "Pectoralis", "#b98b86", .58, "muscle"),
     "survey-papilla": ("nipple-survey-r01", "nipple", "Survey papillae", "#a57567", .92, None),
     "focused-papilla": ("r02", "nipple", "Papilla", "#a57567", .94, "nipple"),
     "survey-mantle": ("r01", "fibroglandular-zone", "Modeled right gland mantle", "#ce8273", .65, "gland"),
-    "survey-lobes": ("lobes-survey-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
-    "focused-lobes": ("lobes-focused-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
+    "survey-lobes": ("lobes-shared-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
+    "focused-lobes": ("lobes-shared-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
 }
 
 
@@ -59,12 +60,13 @@ def claim(path, root):
 
 def declared_part(part_id):
     revision, export_id, label, color, opacity, tissue = PARTS[part_id]
-    asset, package = (FAT_ASSET, FAT_PACKAGE) if revision == "worked-fat-r01" else (ASSET, PACKAGE)
-    ref = {"asset": asset, "record": package, "revision": revision, "export": export_id}
-    _, _, export = REGISTRY.require_record_export(RecordExportRef.model_validate(ref))
+    asset = FAT_ASSET if revision == "worked-fat-r02" else ASSET
+    ref = ExportRef(asset=asset, revision=revision, export=export_id)
+    export = REGISTRY.require_export(ref).pin
     return {
+        **({"pose": "breast-supine-r01"} if part_id in ("torso-survey", "survey-lobes") else {}),
         "id": part_id, "file": f"{part_id}-{export.sha256[:16]}.mesh",
-        "ref": ref, "sha256": export.sha256, "bytes": export.bytes, "label": label,
+        "ref": ref.model_dump(), "sha256": export.sha256, "bytes": export.bytes, "label": label,
         "color": color, "opacity": opacity, "displayOnly": tissue is None, "tissue": tissue,
     }
 
@@ -72,15 +74,22 @@ def declared_part(part_id):
 REGISTRY = AssetRegistry.load_records(REPO, [PACKAGE, FAT_PACKAGE])
 
 
+def mesh_path(part):
+    ref = ExportRef.model_validate(part["ref"])
+    path = REGISTRY.require_export(ref).local_path
+    if path is None:
+        raise ValueError(f"Worked replay requires a local mesh for {ref.key}")
+    return path
+
+
 def mesh(part_id):
     part = declared_part(part_id)
-    _, _, export = REGISTRY.require_record_export(RecordExportRef.model_validate(part["ref"]))
-    path = REPO / export.path
+    path = mesh_path(part)
     raw = path.read_bytes()
     if len(raw) != part["bytes"] or sha256(raw).hexdigest() != part["sha256"]:
         raise ValueError(f"Wrong governed mesh bytes: {part_id}")
     vertices, triangles = decode_mesh(raw, str(path))
-    return vertices.astype(float), triangles
+    return posed_vertices(REGISTRY, part, vertices.astype(float)), triangles
 
 
 def unit(vector):

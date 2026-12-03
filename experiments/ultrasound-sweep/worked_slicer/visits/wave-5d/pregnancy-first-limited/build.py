@@ -14,14 +14,18 @@ import pregnancy_anatomy as native
 from delivery import decode_mesh
 from fit_abdomen import outer_contact_offsets
 from geometry import VOXEL_MM
-from med_assets.artifacts import verify_bytes
+from prepare_scenes import mesh_bytes
 from scipy.ndimage import distance_transform_edt
 from skimage.measure import find_contours
 from verify_mesh_slicer import contour_error
-from worked_slicer.compact import encoded, expand_chapter
+from worked_slicer.compact import encoded, expand_chapter, load_visit
 from worked_slicer.pregnancy_runtime import modules
+from worked_slicer.schema import visit_data
 
+from assetkit.recipe_inputs import load_recipe_asset
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.runtime import runtime_file
+from med_assets.artifacts import verify_bytes
 from models.pregnancy_first_limited_ultrasound import rebuild as fit
 
 HERE = Path(__file__).resolve().parent
@@ -103,11 +107,11 @@ def claim(path):
     return {"path": f"limited/{path.name}", "bundle": "batch", **identity(path.read_bytes())}
 
 
-def frozen_data(manifest_path, player):
+def frozen_data(manifest_path, player, receipt_path):
     manifest = manifest_path.read_bytes()
     if identity(manifest)["sha256"] != MANIFEST_SHA:
         raise ValueError("The Worked manifest differs from the independent Wave 5B pin")
-    receipt = (STUDY / "gallery-worked/receipt.json").read_bytes()
+    receipt = receipt_path.read_bytes()
     if identity(receipt)["sha256"] != RECEIPT_SHA:
         raise ValueError("The canonical Worked receipt differs from the Wave 5B pin")
     routes = json.loads(manifest)["routes"]
@@ -135,14 +139,21 @@ def read_parts():
     parts, paths = {}, {}
     records = [f"models/{row[0]}/asset.record.json" for row in PARTS.values()]
     registry = AssetRegistry.load_records(REPO, sorted(set(records)))
+    placements = fit.placements(load_recipe_asset(REPO / f"models/{MODEL}/asset.record.json"))
     for key, (owner, revision, label, tissue, color, opacity) in PARTS.items():
-        path = f"models/{owner}/asset.record.json"
-        asset = json.loads((REPO / path).read_bytes())["assetId"]
-        ref = dict(record=path, asset=asset, revision=revision, export=key)
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(ref))
-        source = REPO / export.path
-        pin = {"sha256": export.sha256, "bytes": export.bytes}
-        verify_bytes(source.read_bytes(), {"path": export.path, **pin})
+        if key in placements:
+            claim, transform, _, _ = placements[key]
+            ref = dict(claim["ref"], record=claim["record"])
+            source = REPO / claim["path"]
+            pin = {name: claim[name] for name in ("sha256", "bytes")}
+        else:
+            path = f"models/{owner}/asset.record.json"
+            asset = load_recipe_asset(REPO / path)["assetId"]
+            ref = dict(record=path, asset=asset, revision=revision, export=key)
+            _, _, export = registry.require_record_export(RecordExportRef.model_validate(ref))
+            source = REPO / export.path
+            pin = {"sha256": export.sha256, "bytes": export.bytes}
+            verify_bytes(source.read_bytes(), {"path": export.path, **pin})
         parts[key] = dict(
             id=key,
             label=label,
@@ -156,6 +167,8 @@ def read_parts():
         )
         if key == "cardiac-region":
             parts[key]["tint"] = [230, 135, 125]
+        if key in placements:
+            parts[key]["meshToVoxel"] = transform
         paths[key] = source
     return parts, paths
 
@@ -460,26 +473,35 @@ def check_attachments():
 
 
 def run_runtime(chapters, parts, paths, out, shadows):
+    meshes = []
+    for part, row in parts.items():
+        if row["displayOnly"]:
+            continue
+        path, digest = paths[part], row["sha256"]
+        if "meshToVoxel" in row:
+            # The offline contour oracle reads a diagnostic copy in placed scene coordinates.
+            # The player applies the matrix directly to the verified donor.
+            raw = verify_bytes(path.read_bytes(), {"path": str(path), **row})
+            points, faces = decode_mesh(raw, path)
+            matrix = np.asarray(row["meshToVoxel"])
+            placed = points.astype(float) @ matrix[:3, :3].T + matrix[:3, 3]
+            data = mesh_bytes(placed, faces)
+            path = out / f"cpu-placed-{part}.mesh"
+            path.write_bytes(data)
+            digest = sha256(data).hexdigest()
+        meshes.append(
+            dict(id=part, path=str(path), sha256=digest, tissue=row["tissue"], tint=row.get("tint"))
+        )
     request = dict(
         mmPerUnit=VOXEL_MM,
-        meshes=[
-            dict(
-                id=part,
-                path=paths[part].relative_to(REPO).as_posix(),
-                sha256=parts[part]["sha256"],
-                tissue=parts[part]["tissue"],
-                tint=parts[part].get("tint"),
-            )
-            for part in parts
-            if not parts[part]["displayOnly"]
-        ],
+        meshes=meshes,
         chapters=chapters,
         shadows=shadows,
     )
     write(out / "runtime-request.json", request)
     with TemporaryDirectory(prefix="limited-runtime-", dir=out) as directory:
         root = Path(directory)
-        copyfile(STUDY / "mesh-slicer.js", root / "mesh-slicer.js")
+        copyfile(runtime_file(REPO, "mesh-slicer.js"), root / "mesh-slicer.js")
         owner = root / "cases/pregnancy"
         owner.mkdir(parents=True)
         for name, code in modules().items():
@@ -491,10 +513,10 @@ def run_runtime(chapters, parts, paths, out, shadows):
     return json.loads(raw)
 
 
-def author(manifest, player, batch):
+def author(manifest, player, batch, receipt_path, visit_path):
     out = batch / "limited"
     out.mkdir(parents=True, exist_ok=True)
-    frozen, sources = frozen_data(manifest, player)
+    frozen, sources = frozen_data(manifest, player, receipt_path)
     parts, paths = read_parts()
     torso = decode_mesh(paths["torso"].read_bytes(), paths["torso"])
     compact, contacts, shadows = [], {}, {}
@@ -578,7 +600,10 @@ def author(manifest, player, batch):
         runtimeSource="pregnancy-first-limited-authored",
         mediaRoot=f"wave5d-{VISIT}/",
         material={"mode": "authored-background"},
-        parts=list(parts.values()),
+        parts=[
+            dict(p, ref={key: value for key, value in p["ref"].items() if key != "record"})
+            for p in parts.values()
+        ],
         chapters=compact,
         reportRequires=dict(
             chapters=["crl", "nt-initial", "nt-repeat", "first-mmode"],
@@ -631,7 +656,9 @@ def author(manifest, player, batch):
     payload = encoded(declaration)
     if len(payload) > 250_000 or len(payload.splitlines()) > 2500:
         raise ValueError("Compact declaration exceeds the Wave 5D budget")
-    (HERE / "visit.json").write_bytes(payload)
+    visit_path.write_bytes(payload)
+    owners = sorted({p["ref"]["record"] for p in parts.values()})
+    visit_data(load_visit(visit_path)[0], AssetRegistry.load_records(REPO, owners))
 
 
 def main():
@@ -639,8 +666,12 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("player", type=Path)
     parser.add_argument("batch", type=Path)
+    parser.add_argument(
+        "--worked-receipt", type=Path, default=STUDY / "gallery-worked/receipt.json"
+    )
+    parser.add_argument("--visit", type=Path, default=HERE / "visit.json")
     args = parser.parse_args()
-    author(args.manifest, args.player, args.batch)
+    author(args.manifest, args.player, args.batch, args.worked_receipt, args.visit)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@
 
 import argparse
 import re
-from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,9 +11,7 @@ from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound import load_catalog
 from ultrasound_worked import CLOSEOUT, freeze_playback, read, standalone_files, wave_5b_replay_receipt
 
-from .compact import load_visit
 from .overlay import (
-    PACKAGE,
     PREFIX,
     REPO,
     encoded,
@@ -23,7 +20,12 @@ from .overlay import (
     replace_once,
     verify_tree,
 )
-from .schema import part_registry, slug, visit_data, visit_parts
+from assetkit.ultrasound.worked_scope import (
+    registered_acquisitions as registered_acquisitions,
+    wave_5b_declarations as wave_5b_declarations,
+    wave_catalog as wave_catalog,
+    wave_visits as wave_visits,
+)
 
 
 def digest(raw):
@@ -54,90 +56,6 @@ def accepted_overlay(overlay, release, decision):
         raise ValueError('Accepted route additions or replacements differ from the predecessor seal')
     verify_tree(overlay / 'ultrasound-player', routes)
     return receipt, routes
-
-
-def wave_visits(repo, decision, receipt):
-    sources = decision['visits']
-    selected = {visit['id']: visit for visit in receipt['visits']}
-    if len(selected) != len(receipt['visits']) or selected.keys() != sources.keys():
-        raise ValueError('Wave decision must cover the exact independently reviewed visits')
-    if decision.get('visitOrder', list(selected)) != list(selected):
-        raise ValueError('Wave decision differs from the independently reviewed visit order')
-    loaded = {}
-    for name, source in sources.items():
-        declaration, pin = load_visit(repo_file(repo, source['declaration']))
-        visit = selected[name]
-        if (pin != visit['manifestSha256'] or pin != source['sha256']
-                or declaration['record']['id'] != name
-                or declaration['baselineManifest'] != decision['baselineManifestSha256']
-                or declaration['workedReceiptSha256'] != decision['baselineWorkedReceiptSha256']
-                or source.get('route', visit['route']) != visit['route']
-                or visit['heldChapters'] != source['originalPlayback']
-                or declaration.get('proposedExceptions', []) != source['exceptions']
-                or visit['proposedExceptions'] != source['exceptions']):
-            raise ValueError(f'Wave decision differs from the reviewed declaration: {name}')
-        loaded[name] = declaration
-    registry = part_registry(repo, visit_parts(loaded.values()))
-    promoted = []
-    for name, visit in selected.items():
-        record, _ = visit_data(loaded[name], registry)
-        config = record['workedSlicer']
-        row = deepcopy(visit)
-        chapters = {chapter['id']: chapter for chapter in row['chapters']}
-        if (len(chapters) != len(row['chapters'])
-                or {key: (item['frame'], item['mode']) for key, item in chapters.items()} != {
-                    item['id']: (item['evidenceFrame'], item['acquisition']) for item in config['chapters']
-                } or chapters.keys() & row['heldChapters'].keys()
-                or row['heldChapters'].keys() != loaded[name].get('heldChapters', {}).keys()):
-            raise ValueError(f'Wave chapter dispositions differ from the reviewed declaration: {name}')
-        for scope in row.pop('proposedExceptions'):
-            for key in scope['chapters']:
-                chapters[key]['exceptions'].append({
-                    **({'part': scope['part']} if 'part' in scope else {}),
-                    'category': scope['category'],
-                    'decision': decision['decision'],
-                    'scope': scope['scope'],
-                    'evidence': loaded[name]['evidence'][scope['evidence']],
-                })
-        promoted.append(row)
-    return promoted
-
-
-def wave_catalog(legacy, decision, receipt, promoted):
-    prior = deepcopy(legacy['registeredAcquisitions'])
-    by_id = {row['id']: row for row in promoted}
-    if by_id.keys() & {visit['id'] for visit in prior['visits']}:
-        raise ValueError('A wave decision overlaps the canonical predecessor visits')
-    if not by_id.keys() <= {visit['id'] for visit in legacy['visits']}:
-        raise ValueError('A wave decision names a visit missing from the canonical catalog')
-    visits = []
-    for visit in legacy['visits']:
-        if visit['id'] in by_id:
-            chosen = by_id[visit['id']]
-            if visit['chapters'] != len(chosen['chapters']) + len(chosen['heldChapters']):
-                raise ValueError(f"Wave does not account for every saved chapter: {visit['id']}")
-            visit = dict(visit, route=chosen['route'].removeprefix(PREFIX + 'worked/'))
-        visits.append(visit)
-    stages = prior.setdefault('waves', {})
-    if decision['wave'] in stages:
-        raise ValueError('Wave is already present in the canonical predecessor')
-    standalone = {}
-    for key, scope in decision['standalone'].items():
-        if scope['receipt'] != receipt.get(key):
-            raise ValueError(f'Standalone approval differs from the verified overlay: {key}')
-        for row in scope['exceptions']:
-            for field in row.keys() & {'stations', 'views'}:
-                if not set(row[field]) <= set(scope['receipt'][field]):
-                    raise ValueError(f'Standalone approval contains an unverified {field}: {key}')
-        standalone[key] = dict(scope, decision=decision['decision'])
-    stages[decision['wave']] = {
-        'decision': decision['decision'], 'overlayReceiptSha256': decision['overlayReceiptSha256'],
-        'overlayRoutesSha256': decision['overlayRoutesSha256'],
-        'independentReviewSha256': decision['independentReviewSha256'], 'standalone': standalone,
-        'taskLimits': decision['taskLimits'],
-    }
-    prior['visits'].extend(promoted)
-    return dict(visits=visits, chapterMeshBindings=legacy['chapterMeshBindings'], registeredAcquisitions=prior)
 
 
 def edit_wave_pages(player, routes, edits, *, repo=REPO):
@@ -242,60 +160,6 @@ def prepare_wave(overlay, release, baseline_package, output, decision_path, revi
         if output.exists() or output.is_symlink():
             raise ValueError('Output appeared while preparing the canonical replay.')
         stage.rename(output)
-
-
-def wave_5b_declarations(repo, historical, *, compacted=None):
-    """Read current declarations while retaining the separate approved overlay digests."""
-    pins = historical if compacted is None else compacted
-    if not isinstance(pins, dict) or pins.keys() != historical.keys():
-        raise ValueError('Compacted Wave 5B source pins must cover the exact approved visits')
-    folder = PACKAGE.relative_to(REPO).as_posix()
-    declarations = {}
-    for name, expected in pins.items():
-        path = repo_file(repo, f'{folder}/visits/{slug(name)}/visit.json')
-        declaration, digest = load_visit(path)
-        if digest != expected:
-            raise ValueError(f'Accepted Worked declaration changed: {name}')
-        declarations[name] = declaration
-    return declarations
-
-
-def registered_acquisitions(repo, decision, receipt, retirements, *, compacted=None):
-    visits = deepcopy(receipt['visits'])
-    actual_holds = {visit['id']: sorted(visit['heldChapters']) for visit in visits if visit.get('heldChapters')}
-    if (actual_holds != decision['originalPlayback'] or sum(map(len, actual_holds.values())) != 8
-            or len(visits) != 11 or sum(len(visit['chapters']) for visit in visits) != 78
-            or {visit['id']: visit['manifestSha256'] for visit in visits} != decision['visitManifestSha256']):
-        raise ValueError('Canonical chapter dispositions differ from the 86 accepted uses')
-    declarations = wave_5b_declarations(repo, decision['visitManifestSha256'], compacted=compacted)
-    registry = part_registry(repo, visit_parts(declarations.values()))
-    promoted_count = 0
-    for visit in visits:
-        declaration = declarations[visit['id']]
-        record, _ = visit_data(declaration, registry)
-        chapters = {chapter['id']: chapter for chapter in visit['chapters']}
-        if set(chapters) != {chapter['id'] for chapter in record['workedSlicer']['chapters']}:
-            raise ValueError(f"Canonical chapters differ from the accepted visit: {visit['id']}")
-        proposals = declaration.get('proposedExceptions', {})
-        approved = decision['exceptions'].get(visit['id'], {})
-        if approved.keys() != proposals.keys():
-            raise ValueError(f"Canonical exceptions differ from the accepted visit: {visit['id']}")
-        for name, row in approved.items():
-            proposal = proposals[name]
-            if any(row[key] != value for key, value in proposal.items()) or not row['geometry'] or not row['scope']:
-                raise ValueError(f'Exception changed after proposal: {name}')
-            for chapter in row['chapters']:
-                chapters[chapter]['exceptions'].append(
-                    dict(part=row['part'], category=row['category'], decision=decision['decision'])
-                )
-                promoted_count += 1
-    if promoted_count != 4 or not decision['exceptions'].keys() <= {visit['id'] for visit in visits}:
-        raise ValueError('Expected exactly four newly approved chapter-scoped uses')
-    return {
-        **{key: decision[key] for key in ('baselineManifestSha256', 'overlayReceiptSha256', 'overlayRoutesSha256')},
-        'retiredDrawers': retirements,
-        'visits': visits,
-    }
 
 
 def remove_drawers(player, decisions, visits, routes):

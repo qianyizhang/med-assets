@@ -10,6 +10,9 @@ import tempfile
 import zipfile
 
 from assetkit.ultrasound import standalone_mesh_slots
+from assetkit.ultrasound.poses import prepare_pose_exports
+from assetkit.registry import AssetRegistry
+from assetkit.ultrasound.runtime import STANDALONE_FILES, runtime_file
 from med_assets.ultrasound import gallery_reference
 import numpy as np
 from gallery_reference_sources import mammary_reference, write_gallery_donors
@@ -34,8 +37,9 @@ from prepare_scenes import read_vendor, shared_geometry
 from survey_delivery import STUDY, survey_files
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
 RESEARCH = HERE / 'research'
-WORKBENCH_FRONTEND = HERE.parents[1] / 'sites/workbench/ultrasound/frontend'
+WORKBENCH_FRONTEND = REPO / 'sites/workbench/ultrasound/frontend'
 
 
 def reference_sources(regional_sources):
@@ -344,25 +348,37 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
         protocol, skin = survey
         (study / protocol['displaySkinPath']).write_bytes(skin)
         (study / 'protocol.json').write_text(json.dumps(protocol, indent=2) + '\n')
-    for name in ('index.html', 'study.css', 'study.js', 'study-picker.js', 'scene.js', 'case-scene.js', 'probe-steering.js'):
-        shutil.copyfile(HERE / name, destination / name)
+    for name in (*STANDALONE_FILES, 'case-scene.js'):
+        shutil.copyfile(runtime_file(REPO, name), destination / name)
+    if any("pose" in use for tour in tours for use in tour.get("sceneAssets", {}).values()):
+        registry = AssetRegistry.discover(REPO)
+        for tour in tours:
+            for slot, use in tour.get("sceneAssets", {}).items():
+                if "pose" in use:
+                    path = tour.get("meshPaths", {}).get(slot, f"{tour['assetRoot'].rstrip('/')}/scenes/{slot}.mesh")
+                    tour.setdefault("meshSha256", {})[slot] = sha256((destination / path).read_bytes())
+        (destination / "geometry").mkdir(exist_ok=True)
+        prepare_pose_exports(REPO, registry, destination, tours)
     if gallery_worked:
         index = destination / 'index.html'
         index.write_text(index.read_text().replace(
             'href="development/index.html">Development reviews',
             'href="/#/use-cases/ultrasound">Gallery Ultrasound Anatomy',
         ))
-    for folder, source, names in (
-        ('development', WORKBENCH_FRONTEND,
-         ('index.html', 'review.css', 'review.js', 'comparison.js', 'assets.html', 'assets.css',
-          'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
-          'assets-abdomen.js', 'assets-exams.js', 'assets-provenance.js', 'assets-illustrations.js')),
-        ('composed-tour', HERE / 'composed-tour', ('index.html', 'tour.css', 'tour.js', 'liver-window.css', 'liver-window.js')),
-        ('pathology', HERE / 'pathology', ('index.html', 'companion.js', 'companion.css')),
+    development = destination / 'development'
+    development.mkdir(exist_ok=True)
+    for name in ('index.html', 'review.css', 'review.js', 'comparison.js', 'assets.html', 'assets.css',
+                 'assets.js', 'assets-data.js', 'assets-identity.js', 'assets-scene.js', 'assets-tour-chooser.js',
+                 'assets-abdomen.js', 'assets-exams.js', 'assets-provenance.js', 'assets-illustrations.js'):
+        shutil.copyfile(WORKBENCH_FRONTEND / name, development / name)
+    for folder, names in (
+        ('composed-tour', ('index.html', 'tour.css', 'tour.js', 'liver-window.css', 'liver-window.js')),
+        ('pathology', ('index.html', 'companion.js', 'companion.css')),
     ):
         (destination / folder).mkdir(exist_ok=True)
         for name in names:
-            shutil.copyfile(source / name, destination / folder / name)
+            relative = f'{folder}/{name}'
+            shutil.copyfile(runtime_file(REPO, relative), destination / relative)
     shutil.copytree(HERE / 'development/illustrations', destination / 'development/illustrations',
                     ignore=shutil.ignore_patterns('*.md'))
     write_gallery_donors(destination)

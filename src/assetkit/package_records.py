@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from med_assets.artifacts import source_path
+from med_assets.artifacts import source_path, unique_keys
+from med_assets.package_declarations import package_assets
 
 from .blobs import safe_path
+from .discovery import manifests
 from .errors import AssetKitError
 
 RECORD = "asset.record.json"
@@ -21,7 +25,7 @@ _LOCAL_FIELDS = {
     "exportPath",
     "recipe",
     "evidence",
-    "transformEvidence",
+    "evidencePath",
 }
 
 
@@ -35,30 +39,34 @@ def _package_path(value: object) -> str:
 
 
 def record_assets(document: object, context: Path | str) -> tuple[int, list[dict[str, Any]]]:
-    if (
-        not isinstance(document, dict)
-        or type(version := document.get("schemaVersion", 1)) is not int
-    ):
-        raise AssetKitError(f"Expected an AssetKit package record in {context}")
-    if version == 1:
-        assets = [document]
-    elif version == 2:
-        assets = document.get("assets")
-        if "assetId" in document or not isinstance(assets, list) or not assets:
-            raise AssetKitError(
-                f"Schema v2 requires nonempty assets and forbids top-level assetId in {context}"
-            )
-        if "recovery" in document:
-            raise AssetKitError(
-                f"Recovery belongs on a source or export, outside the package envelope in {context}"
-            )
-    else:
-        raise AssetKitError(f"Unsupported package schema version {version} in {context}")
-    for asset in assets:
-        asset_id = asset.get("assetId") if isinstance(asset, dict) else None
-        if not isinstance(asset_id, str) or not asset_id.strip():
-            raise AssetKitError(f"Missing assetId in package record: {context}")
-    return version, assets
+    try:
+        return package_assets(document, context)
+    except ValueError as exc:
+        raise AssetKitError(str(exc)) from exc
+
+
+@dataclass(frozen=True)
+class PackageOwners:
+    """Locate assets in the supplied tree, including untracked package declarations."""
+
+    repo: Path
+    records: tuple[Path, ...] | None = None
+
+    @cached_property
+    def directories(self) -> dict[str, Path]:
+        result = {}
+        files = self.records if self.records is not None else manifests(self.repo, RECORD)
+        for record in files:
+            document = json.loads(record.read_bytes(), object_pairs_hook=unique_keys)
+            _, assets = record_assets(document, record)
+            for asset in assets:
+                key = asset["assetId"]
+                if key in result:
+                    raise AssetKitError(
+                        f"Duplicate asset {key} in {result[key] / RECORD} and {record}"
+                    )
+                result[key] = record.parent
+        return result
 
 
 @dataclass(frozen=True)
@@ -66,11 +74,24 @@ class PackagePaths:
     repo: Path
     owner: Path
     owners: frozenset[Path]
+    catalog: PackageOwners | None = None
+
+    @cached_property
+    def asset_owners(self) -> PackageOwners:
+        return self.catalog or PackageOwners(self.repo)
 
     def member(self, value: object) -> str:
         """Resolve an owned member or a file named within another explicit owner."""
         if not isinstance(value, dict):
             return self.relative(value)
+        if set(value) == {"asset", "member"}:
+            asset = value["asset"]
+            if not isinstance(asset, str) or asset not in self.asset_owners.directories:
+                raise AssetKitError(f"Unknown ancillary file owner {asset!r}")
+            owner = self.asset_owners.directories[asset]
+            return PackagePaths(self.repo, owner, self.owners, self.catalog).relative(
+                value["member"]
+            )
         if set(value) != {"owner", "member"}:
             raise AssetKitError(f"Expected owner and member in file locator: {value!r}")
         try:
@@ -110,10 +131,22 @@ class PackagePaths:
         self, value: object, *, field: str | None = None, parent: str | None = None
     ) -> None:
         """Check local file claims while leaving recovery and export locators intact."""
-        if field == "path" or field == "evidence" and not isinstance(value, list):
+        if field == "record" and parent == "sources":
+            raise AssetKitError("Use a three-field export ref for a governed source")
+        if field in {"path", "sourcePath"} or field == "evidence" and not isinstance(value, list):
             if value is None:
                 return
-            if field == "evidence" or parent in {"sources", "evidence", "recipeEvidence"}:
+            shared_part_source = field == "sourcePath" and parent == "parts"
+            if (
+                shared_part_source
+                or field == "evidence"
+                or parent
+                in {
+                    "sources",
+                    "evidence",
+                    "recipeEvidence",
+                }
+            ):
                 self.member(value)
             else:
                 self.relative(value)

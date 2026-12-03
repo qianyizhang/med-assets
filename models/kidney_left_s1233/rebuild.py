@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -10,6 +9,8 @@ import numpy as np
 from build_study import AFFINE, volume
 from scipy import ndimage
 from skimage.measure import euler_number, marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 MASK_SHA = "e0c7e53f00a20cedbe3e13d687ffc6d5e03a33824d4e4c7124f25335179b794e"
@@ -121,7 +122,7 @@ def main():
     )
     payload = export.read_bytes()
     record = HERE / "asset.record.json"
-    pin = json.loads(record.read_text())["revisions"][0]["exports"][0]
+    pin = load_recipe_asset(record)["revisions"][0]["exports"][0]
     if len(payload) != pin["bytes"] or hashlib.sha256(payload).hexdigest() != pin["sha256"]:
         raise ValueError("Replayed kidney differs from the r01 identity")
     print(f"{hashlib.sha256(payload).hexdigest()}  {len(payload)} bytes  {export}")

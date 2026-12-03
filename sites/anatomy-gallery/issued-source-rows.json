@@ -1,0 +1,2452 @@
+{
+  "anatomy:s1233:ribs/source:repo:s1233-regional-rib-extraction": {
+    "sha256": "af8e990d4ee38cab279e7042ecb6bfb8910d786de8a21c9874840efbb3e4e625",
+    "issued": {
+      "sourceId": "source:repo:s1233-regional-rib-extraction",
+      "title": "Retained sweep rib extraction and native mesh packer",
+      "sourceType": "repository recipe",
+      "subject": "s1233",
+      "license": "Repository replay code; the source masks retain CC BY 4.0",
+      "path": "experiments/ultrasound-sweep/build_study.py",
+      "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+      "bytes": 8947,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+          "bytes": 22560
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/research/rib-pins.json",
+          "sha256": "6a5ec618acf66606769a8a375435f076ee282272a2432d6edfc2ae3955527ad5",
+          "bytes": 429
+        }
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:bp3d-4-0:fj2810": {
+    "sha256": "b310b8a116f50387996b21878158a936bdb096c7fcfeb8fde0f59ec6de554151",
+    "issued": {
+      "sourceId": "source:bp3d-4-0:fj2810",
+      "title": "BodyParts3D 4.0 FJ2810 skin OBJ",
+      "sourceType": "external OBJ archive member",
+      "subject": "BodyParts3D 4.0 reference atlas",
+      "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+      "externalMember": "isa_BP3D_4.0_obj_99/FJ2810.obj",
+      "sha256": "682f402206f15592acdeaae8ffb6b34c3e5c3267fa4685e63d2e4920ef2a80e0",
+      "bytes": 14465502,
+      "license": "BodyParts3D © DBCLS, CC BY 4.0; historical OBJ headers retain CC BY-SA 2.1 Japan.",
+      "evidence": [
+        {
+          "path": "models/skin/exports/bp3d-envelope-r01/ATTRIBUTION.md",
+          "sha256": "c126b70825acd2e3bf7ea8a32d1f4755861cb524ce9c6095d6a509542b6c478b"
+        },
+        {
+          "path": "sources/datasets/bp3d-4.0-body-studies/external-source-map.json",
+          "sha256": "b025c166b0e9641be071733d03651558d58eec6f1e53422095dbde5f74ce3484"
+        }
+      ],
+      "limitations": [
+        "One adult male exterior for navigation. Assessment covers the retained body-outline views and recorded limits on hand and foot detail."
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:bp3d-4-0:fj2810-native-envelope": {
+    "sha256": "cafb0fa2f408573e4c577131f3182ebb86553fb93a390a6fd8d8a46a77fbff88",
+    "issued": {
+      "sourceId": "source:bp3d-4-0:fj2810-native-envelope",
+      "title": "Exact native FJ2810 skin envelope input",
+      "sourceType": "AssetKit source export",
+      "subject": "BodyParts3D 4.0 reference atlas",
+      "license": "BodyParts3D © DBCLS, CC BY 4.0.",
+      "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
+      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+      "bytes": 4901132
+    }
+  },
+  "anatomy:bp3d:skin/source:bp3d-4-0:s1233-registration-skeleton": {
+    "sha256": "cd23d32f66fcf79a45d277c17dcf5edf9c5ca42ce74802f9fe9a0b129dcca627",
+    "issued": {
+      "sourceId": "source:bp3d-4-0:s1233-registration-skeleton",
+      "title": "Exact native BodyParts3D skeleton for right-rib alignment",
+      "sourceType": "AssetKit source export",
+      "subject": "BodyParts3D 4.0 reference atlas",
+      "license": "BodyParts3D © DBCLS, CC BY 4.0.",
+      "path": "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb",
+      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+      "bytes": 11048256
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window": {
+    "sha256": "6f184cf738a3d565c8628b4837d3dff429471118e05cb5a7ca7bf7c75125ddd9",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window",
+      "title": "s1233 CT and right ribs 6–10 for the gallbladder root contact fit",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1233",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1233-gallbladder-fit-r01/inputs.json",
+          "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
+          "bytes": 14740
+        },
+        {
+          "path": "models/skin/recipes/s1233-gallbladder-fit-r01/rebuild.py",
+          "sha256": "5da2d411659c9c8c1d3979c2ff559916f1d39f9f733aca5e6ebc481167ed9e51",
+          "bytes": 5985
+        },
+        {
+          "path": "models/skin/recipes/s1233-gallbladder-fit-r01/reduce.py",
+          "sha256": "d1f02a4add75081dc4bb103fd413d665ca8935791a3119fee3e4fd3ff667f52d",
+          "bytes": 1080
+        },
+        {
+          "path": "assemblies/workshop-s1233/inputs.json",
+          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+        },
+        {
+          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+        }
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:liver-window": {
+    "sha256": "9a78c26fe76aee20a0e391267ce3b1dc64d009a3a785f569a43c4cc2cb47c1a5",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver-window",
+      "title": "s1233 CT and right ribs 6–10 contact registration inputs",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1233",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1233-liver-fit-r01/inputs.json",
+          "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
+        },
+        {
+          "path": "assemblies/workshop-s1233/inputs.json",
+          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+        },
+        {
+          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+        }
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows": {
+    "sha256": "71e2094dd88fccb200cffff0789ed6dffd6ebfe80e56fe61d0b253d92ea864c5",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows",
+      "title": "s1233 CT and right ribs 6–10 for the portal vein, pancreas and aorta contact fits",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1233",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json",
+          "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
+          "bytes": 36104
+        },
+        {
+          "path": "models/skin/recipes/s1233-anterior-fits-r01/rebuild.py",
+          "sha256": "91f518467459f78c89a1484427408dbdc4d989b21cbaf3dcf9b30ec045d6edc7",
+          "bytes": 6167
+        },
+        {
+          "path": "models/skin/recipes/s1233-anterior-fits-r01/reduce.py",
+          "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
+          "bytes": 1129
+        },
+        {
+          "path": "models/skin/recipes/s1233-liver-fit-r01/rebuild.py",
+          "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
+          "bytes": 4859
+        },
+        {
+          "path": "models/skin/recipes/s1233-liver-fit-r01/reduce.py",
+          "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+          "bytes": 2963
+        },
+        {
+          "path": "models/skin/recipes/navigation-trial/build.py",
+          "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
+          "bytes": 6995
+        },
+        {
+          "path": "assemblies/workshop-s1233/inputs.json",
+          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+        },
+        {
+          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+        }
+      ]
+    }
+  },
+  "anatomy:s1233:aorta/source:totalsegmentator-v2.0.1:s1233:aorta": {
+    "sha256": "b82dde989363e23cd0b12de31a1552fcb8be85d5ecc6aff1df61ebed8aa496e8",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:aorta",
+      "title": "TotalSegmentator v2.0.1 s1233 aortic label",
+      "sourceType": "external segmentation",
+      "subject": "s1233",
+      "sha256": "c2751ba8bb12ed2091db7e0446f3f333acf47db5d35e8f75c96fab4c6564ab2e",
+      "bytes": 39071,
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "url": "https://zenodo.org/records/10047263",
+      "evidence": [
+        {
+          "path": "records/campaigns/ultrasound-refinement/wave-2b/aorta/frozen.json",
+          "sha256": "66ef51a17a2f99fba65ef7a2d27dd300c37da5935ac7ba1f7f03ed8ab5c5995e"
+        }
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:flank-fit-windows": {
+    "sha256": "8c5cbeac5f1694b754a61c2af11fac6ea2ea2d98654e1162bae1f6d7e28d244a",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows",
+      "title": "s1233 CT and right ribs 6–10 for the spleen and both kidney flank contact fits",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1233",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1233-flank-fits-r01/inputs.json",
+          "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
+          "bytes": 37107
+        },
+        {
+          "path": "models/skin/recipes/s1233-flank-fits-r01/rebuild.py",
+          "sha256": "0f585f73ddc614fc260b4ec43e840b00b359a58f801305afc0f2aa5d2002a8a0",
+          "bytes": 6823
+        },
+        {
+          "path": "models/skin/recipes/s1233-flank-fits-r01/reduce.py",
+          "sha256": "8910b16967dd62995f58c163232da80c3f0d07d2e679e668098a86e5025c588f",
+          "bytes": 1128
+        },
+        {
+          "path": "models/skin/recipes/s1233-liver-fit-r01/rebuild.py",
+          "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
+          "bytes": 4859
+        },
+        {
+          "path": "models/skin/recipes/s1233-liver-fit-r01/reduce.py",
+          "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+          "bytes": 2963
+        },
+        {
+          "path": "models/skin/recipes/navigation-trial/build.py",
+          "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
+          "bytes": 6995
+        },
+        {
+          "path": "assemblies/workshop-s1233/inputs.json",
+          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+        },
+        {
+          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+        }
+      ]
+    }
+  },
+  "anatomy:s1233:liver-window/source:med-assets:s1233:kidney-right-r01": {
+    "sha256": "a5d27e7dc91a315152b2399c6ab9ef257b8f02aafcf0d76519a7443e7dea8296",
+    "issued": {
+      "sourceId": "source:med-assets:s1233:kidney-right-r01",
+      "title": "Exact s1233 right renal exterior r01",
+      "sourceType": "Repository teaching export",
+      "path": "models/kidney_right_s1233/exports/r01/kidney-right.mesh",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "license": "Derived from TotalSegmentator v2.0.1 (CC BY 4.0); retain the Workshop label-source notices"
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows": {
+    "sha256": "018731bfbedf22152f990a479441dbd8e26dba6928f60ddc38d3b6b1a5beda99",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows",
+      "title": "s1233 CT and registration labels for IVC and aortic-screening contact fits",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1233",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/inputs.json",
+          "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
+          "bytes": 26875
+        },
+        {
+          "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/rebuild.py",
+          "sha256": "c9a6e81328e7bc3a3198d906227b0e57efca7111473cfac94d62fe91df13513e",
+          "bytes": 7007
+        },
+        {
+          "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/reduce.py",
+          "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
+          "bytes": 1129
+        },
+        {
+          "path": "models/skin/recipes/s1233-liver-fit-r01/reduce.py",
+          "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+          "bytes": 2963
+        }
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window": {
+    "sha256": "325a68850aaaafddcac7071d24dfce0e5d61111649a571fd7eeb16a002fdd9b2",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window",
+      "title": "s1127 CT and C7–T4 and first/second rib labels for the bilateral thyroid contact fit",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1127",
+      "url": "https://zenodo.org/records/10047263",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
+          "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
+          "bytes": 7187
+        },
+        {
+          "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
+          "sha256": "a59131fe7bbd70c4416eac195e68369d84d80066d1645486226cdacd4c23061e",
+          "bytes": 8745
+        },
+        {
+          "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/reduce.py",
+          "sha256": "8b5558289795fb355ef24e49076f1807ada9eeaa965c16533ab42e6350e0a765",
+          "bytes": 5178
+        },
+        {
+          "path": "experiments/ultrasound-sweep/thyroid-tracks.json",
+          "sha256": "936cedfb656ca3a9ea7de743ca7245b9cdd1699d5ec6a4e6b3859731c7f74580",
+          "bytes": 3181
+        }
+      ]
+    }
+  },
+  "anatomy:s1127:carotid-right/source:totalsegmentator-v2.0.1:s1127:carotid-right": {
+    "sha256": "21ca7051340624798247426319a6bdc8a372f958c9017f53939c7fed0c315041",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-right",
+      "title": "TotalSegmentator v2.0.1 s1127 right common carotid label",
+      "subject": "s1127",
+      "sourceType": "external segmentation",
+      "sha256": "b96238f9bac2dab4a3467d5036816972dfc49529f2ba526fe8659a443c5281e2",
+      "bytes": 136036,
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "url": "https://zenodo.org/records/10047263",
+      "evidence": [
+        {
+          "path": "records/campaigns/ultrasound-refinement/wave-2b/carotid-right/frozen.json",
+          "sha256": "389cd5926ed7847e857aec7ded6e8bcd00e90aeb1c3ec4a99e020098c5754e04"
+        }
+      ]
+    }
+  },
+  "anatomy:bp3d:skin/source:bp3d-4-0:s1127-registration-skeleton": {
+    "sha256": "f98929da3b8e55ce02d2757a20a98b123b07db7043bd34aa76b0abd3f6cce4a5",
+    "issued": {
+      "sourceId": "source:bp3d-4-0:s1127-registration-skeleton",
+      "title": "Exact native BodyParts3D skeleton for upper thoracic and cervical registration in s1127",
+      "sourceType": "AssetKit source export",
+      "subject": "BodyParts3D 4.0 reference atlas",
+      "license": "BodyParts3D © DBCLS, CC BY 4.0.",
+      "path": "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb",
+      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+      "bytes": 11048256
+    }
+  },
+  "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1127:carotid-contact-window": {
+    "sha256": "9416fef6902c27798116f2c936c5d05baec71e53f0bcfdc33a4460b9d1660824",
+    "issued": {
+      "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window",
+      "title": "Native s1127 bilateral carotid fitted exterior replay",
+      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+      "subject": "s1127",
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+      "evidence": [
+        {
+          "path": "models/skin/recipes/s1127-carotid-fit-r01/inputs.json",
+          "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
+          "bytes": 8744
+        },
+        {
+          "path": "models/skin/recipes/s1127-carotid-fit-r01/rebuild.py",
+          "sha256": "352814be6d61b5240342a96ee7d2b02e1424e404f95d6e2319d1085a8ec7a31d",
+          "bytes": 5586
+        },
+        {
+          "path": "models/skin/recipes/s1127-carotid-fit-r01/reduce.py",
+          "sha256": "4a301596ff698e8e4d8535f677435a925990b0438ba612c6b841b06eda1f0f48",
+          "bytes": 1904
+        },
+        {
+          "path": "models/skin/recipes/s1127-carotid-fit-r01/protect.py",
+          "sha256": "d54195167e538c217ea10547207b95b32d2d25373576b06324b5b80488c51bd0",
+          "bytes": 4339
+        }
+      ]
+    }
+  },
+  "anatomy:s1127:internal-jugular-right/source:repo:s1127:right-jugular-contrast-trace": {
+    "sha256": "64f18014509310c3b0c0153ef736daf857b6ce6ff982d9fc18b310d4d54ffff2",
+    "issued": {
+      "sourceId": "source:repo:s1127:right-jugular-contrast-trace",
+      "title": "Nine axial seeds and retained contrast-column trace",
+      "subject": "s1127",
+      "sourceType": "repository recipe",
+      "license": "Repository trace code; the contrast CT and masks retain source attribution.",
+      "path": "experiments/ultrasound-sweep/carotid_vein.py",
+      "sha256": "f5355665ef649364109bd3b389ae1deae7bd46c24104ed98d08d812c19cbca29",
+      "bytes": 2329,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_carotid.py",
+          "sha256": "0d9237ffd76a25c12061b5b477bf8a6ba65c2b777d9805af7ec505596a1bbb91",
+          "bytes": 24080
+        },
+        {
+          "path": "experiments/ultrasound-sweep/verify_carotid.py",
+          "sha256": "9f048e49bad9db1a8a6d49232a072869d86f171ba578074d00307d28c3c9d107",
+          "bytes": 7718
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_thyroid.py",
+          "sha256": "cfb1bef678c16d82e5daa8f2fdd6a7a08f394b2b9ecded624810d6c1496cb4de",
+          "bytes": 16557
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        }
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/anatomy:hra:breasts": {
+    "sha256": "1e7584e1509666ba13f18b29f0202712ef08655eaf8798178cd43577032ab3d7",
+    "issued": {
+      "sourceId": "anatomy:hra:breasts",
+      "title": "HRA female mammary pair teaching economy edition",
+      "sourceType": "Atlas package export",
+      "subject": "hra-breast-right",
+      "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+      "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+      "bytes": 32567624,
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "Sculpted atlas model. The native fat and lobule coordinates constrain the authored mantle."
+      ],
+      "evidence": [
+        {
+          "path": "models/breasts_hra/asset.record.json",
+          "sha256": "eb1f64c0592ae0ea2184df9cd2576eaeeff00cbae822d12abe005b5592491abd",
+          "bytes": 6829
+        },
+        {
+          "path": "models/breasts_hra/exports/source-candidate-02/ATTRIBUTION.md",
+          "sha256": "e1304350686ca33a751e8539965e9fca9003b580ee5916d7ba80af3d2045bf26",
+          "bytes": 4114
+        }
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:authored-bilateral-pectoralis": {
+    "sha256": "a8d2651a3e66864415a09ca52b470e09d3f46c0f12cf9b5c98a17de032b92cd3",
+    "issued": {
+      "sourceId": "source:med-assets:authored-bilateral-pectoralis",
+      "title": "Retained bilateral authored pectoralis",
+      "sourceType": "Repository-authored analytic geometry in the HRA breast frame",
+      "subject": "hra-breast-right",
+      "license": "Repository-authored teaching geometry, with HRA CC BY 4.0 source credit retained.",
+      "path": "models/breast_ultrasound/pectoralis_reference.json",
+      "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
+      "bytes": 2744,
+      "evidence": [
+        {
+          "path": "models/breast_ultrasound/rebuild_pectoralis.py",
+          "sha256": "a7ae0acaf8579a8f36cd7a84ec2299e4c32fa3d8e02e72280b3f88698e59ffdc",
+          "bytes": 1447
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+          "bytes": 14018
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+          "bytes": 6027
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+          "bytes": 10089
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+          "bytes": 8311
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_layers.py",
+          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+          "bytes": 6324
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_nipple.py",
+          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+          "bytes": 4901
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_breast.py",
+          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+          "bytes": 39983
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+          "bytes": 3001
+        },
+        {
+          "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
+          "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+          "bytes": 32567624
+        }
+      ],
+      "limitations": [
+        "Static posterior depth order, taper and bilateral separation in the authored breast model."
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:breast-authored-posterior-context": {
+    "sha256": "b55afc4eeb7b930e59e503125fd31b1a56051af6799308a74cae13b44926d76d",
+    "issued": {
+      "sourceId": "source:med-assets:breast-authored-posterior-context",
+      "title": "Existing authored posterior tissue context",
+      "sourceType": "Repository-authored analytic geometry in HRA placement",
+      "subject": "hra-breast-right",
+      "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
+      "path": "models/breast_ultrasound/posterior_reference.json",
+      "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
+      "bytes": 2741,
+      "evidence": [
+        {
+          "path": "models/breast_ultrasound/rebuild_posterior.py",
+          "sha256": "ab4ad7fa2fac3462b6221c60a5530f29ab63fcff9e17575d096d6ec157f3e322",
+          "bytes": 1448
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+          "bytes": 14018
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+          "bytes": 6027
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+          "bytes": 10089
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+          "bytes": 8311
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_layers.py",
+          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+          "bytes": 6324
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_nipple.py",
+          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+          "bytes": 4901
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_breast.py",
+          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+          "bytes": 39983
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+          "bytes": 3001
+        }
+      ],
+      "limitations": [
+        "The chest-wall backing is fixed in the authored HRA breast case. Both native sweeps use the same body and preserve the original pectoral context. The survey section samples the backing at frames 12 and 48. Both focused shallow sections exclude it and use the sagittal 3D overview."
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:lobes-protected-r01": {
+    "sha256": "a55688def4b6fafcd15629f3620688315610ce612d771b77775157fac9da1995",
+    "issued": {
+      "sourceId": "source:med-assets:lobes-protected-r01",
+      "title": "Exact bilateral HRA mammary lobes with frozen projected hole guards",
+      "sourceType": "Repository replay recipe",
+      "subject": "hra-breast-right",
+      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+      "path": "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json",
+      "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
+      "bytes": 6385,
+      "evidence": [
+        {
+          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/rebuild.py",
+          "sha256": "7d5d3689d70f997f6e80c111b6c560b17ab715efc3206bb9e69731266af4f217",
+          "bytes": 6387
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/held.py",
+          "sha256": "10d41a1ce3c62cc25beb3f3d662e60f4b775dd37c6be730f34a59e12f2d349b7",
+          "bytes": 4221
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/verify.py",
+          "sha256": "dab78cdb479d43714c25c7ce2b0541348d779f78548ce43c6f81d8bc85a27dfb",
+          "bytes": 6851
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/breast-stars.json",
+          "sha256": "6032f3223a1613904eb27c9e301554aa126335f4333d5305827d21234d3d2c26",
+          "bytes": 10295
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/breast-subareolar-stars.json",
+          "sha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
+          "bytes": 10295
+        }
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:areola-adaptive-replay": {
+    "sha256": "f7c68d5d942c93ead8829cd8cc5289d8448fd78736c9fd2ed5bb4f22fe7cb945",
+    "issued": {
+      "sourceId": "source:med-assets:areola-adaptive-replay",
+      "title": "Exact bilateral HRA areola and saved-contact adaptive refinement",
+      "sourceType": "Repository replay recipe",
+      "subject": "hra-breast-right",
+      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+      "path": "models/breast_ultrasound/recipes/areola-adaptive/inputs.json",
+      "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
+      "bytes": 4692,
+      "evidence": [
+        {
+          "path": "models/breast_ultrasound/recipes/areola-adaptive/rebuild.py",
+          "sha256": "d57a0e531a7962fa8e1e674ea4b8296a9a42a99fa660087cc6a7cc25c46449e9",
+          "bytes": 3879
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/areola-adaptive/adaptive.py",
+          "sha256": "fc16b387846508590aa1e37c71c7f68d0b3f269b47aef4b1a8114c46dccae6bd",
+          "bytes": 3833
+        }
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:breast-fat-envelope-replay": {
+    "sha256": "cc198f7962ce09c72d4a29d42651c45d3cc7eaf1b9816c986d8965b4aa8dc51f",
+    "issued": {
+      "sourceId": "source:med-assets:breast-fat-envelope-replay",
+      "title": "Exact HRA fat envelope and protected turning and saved-field contraction",
+      "sourceType": "Repository replay recipe",
+      "subject": "hra-breast-right",
+      "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
+      "path": "models/breast_ultrasound/recipes/fat-envelope/inputs.json",
+      "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
+      "bytes": 5432,
+      "evidence": [
+        {
+          "path": "models/breast_ultrasound/recipes/fat-envelope/rebuild.py",
+          "sha256": "dd2fa24cdbdd2fc3958ebaa94ce32e429fdecd2770e2508b4942d7613002a2f0",
+          "bytes": 4369
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/fat-envelope/reduce.py",
+          "sha256": "729ea975860b37737c4ffdb10af54f271c0bfab575820d1a44bc05c07b582b03",
+          "bytes": 2131
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/fat-envelope/protect.py",
+          "sha256": "a9db73bf724cde0e09687d0eeab5366f933eaae9ef8b573736d4b422dccaec58",
+          "bytes": 4490
+        }
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:breast-teaching-mantle": {
+    "sha256": "5144ccb2619f5e18883253c7d2ff01081f7a1a642b250a7e235a1bc6149e6d24",
+    "issued": {
+      "sourceId": "source:med-assets:breast-teaching-mantle",
+      "title": "Authored stroma envelope and supine profile recipe",
+      "sourceType": "Repository procedure",
+      "subject": "hra-breast-right",
+      "path": "models/breast_ultrasound/reference.json",
+      "sha256": "090285a1bdfd69d6565978128311e588fb5ff334d292b259cafbdf7a27a39279",
+      "bytes": 4659,
+      "license": "Authored display derivate of HRA assets, CC-BY-4.0 with their attribution retained",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_layers.py",
+          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_nipple.py",
+          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386"
+        }
+      ],
+      "limitations": [
+        "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
+        "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise."
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:b1-nipple-survey-r01": {
+    "sha256": "6f443fb23b2a8d2d6135eee6bd8338f9fa14121cb8437a746fe59d8b85f969f1",
+    "issued": {
+      "sourceId": "source:med-assets:b1-nipple-survey-r01",
+      "title": "Original breast native nipple protected comparison",
+      "sourceType": "Repository replay evidence",
+      "subject": "hra-breast-right",
+      "path": "models/breast_ultrasound/recipes/nipple-survey-r01/inputs.json",
+      "sha256": "93242585482664db40e6d9c6ce431eaa07b0e038ba170976e7037bf7a739706d",
+      "bytes": 1497,
+      "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:ducts-protected-r01": {
+    "sha256": "9e5cd69906e35e08a909abf42a532c0bcc23fa882c5b0daf8a537956b2935618",
+    "issued": {
+      "sourceId": "source:med-assets:ducts-protected-r01",
+      "title": "Topology and projection guarded bilateral HRA duct envelopes",
+      "sourceType": "Repository replay recipe",
+      "subject": "hra-breast-right",
+      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+      "path": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
+      "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
+      "bytes": 5565,
+      "evidence": [
+        {
+          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/build_ducts.py",
+          "sha256": "36c1d7eb0982996064209dbb2a63a175f77ef14caa9fea87ab2c8ffce75d2da4",
+          "bytes": 5320
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/duct_constraints.py",
+          "sha256": "af82eb9229dcacd7ab760e62665e92cb7e9657030b33898b44406c50a039f9d5",
+          "bytes": 14599
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/solver_runtime.py",
+          "sha256": "f1e2bfc33b5376d15b19a6731e74f1abf75b32b2afdf0558a1c8b455351330d2",
+          "bytes": 5145
+        },
+        {
+          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/solver.cpp",
+          "sha256": "3316faf7519b2158cdc25600d738f1d062e54d6c30c6bde7f04780927f23dfe5",
+          "bytes": 19589
+        }
+      ]
+    }
+  },
+  "anatomy:authored:breast-ultrasound/source:med-assets:focused-native-papilla": {
+    "sha256": "e11095ee14587891122027226d0a4246309cd02d42dc366fc7e1b7c854d45695",
+    "issued": {
+      "sourceId": "source:med-assets:focused-native-papilla",
+      "title": "Focused HRA papilla packing and retention recipe",
+      "sourceType": "Repository procedure",
+      "subject": "hra-breast-right",
+      "path": "models/breast_ultrasound/rebuild_papilla.py",
+      "sha256": "7128c84f24e2e544ee46c67df3189e7b1d59fb9c4202d5d43beedceb5d688572",
+      "bytes": 5094,
+      "license": "Authored display derivative of HRA assets, CC-BY-4.0 with their attribution retained",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+          "bytes": 14018
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+          "bytes": 3001
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_nipple.py",
+          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+          "bytes": 4901
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_breast.py",
+          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+          "bytes": 39983
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        }
+      ],
+      "limitations": [
+        "The focused atlas-derived papilla supports locating the separate subject’s outer nipple landmark. The left seam joins existing surface rims for display closure.",
+        "The model does not represent the worked patient, a lesion, ductal lumen continuity or a diagnostic acquisition."
+      ]
+    }
+  },
+  "anatomy:authored:axilla-ultrasound/source:med-assets:axilla-authored-posterior-context": {
+    "sha256": "4d4c87d05e4f5da9805aab61277d335163f5768ff2c9a08fa8d3b36d7c48578f",
+    "issued": {
+      "sourceId": "source:med-assets:axilla-authored-posterior-context",
+      "title": "Existing authored posterior tissue context",
+      "sourceType": "Repository-authored analytic geometry in HRA placement",
+      "subject": "hra-right-axilla-teaching",
+      "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
+      "path": "models/axilla_ultrasound/muscle_reference.json",
+      "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
+      "bytes": 2657,
+      "evidence": [
+        {
+          "path": "models/axilla_ultrasound/rebuild_muscle.py",
+          "sha256": "4f90aa2332ec5c628d10830419d3fcdd04e1528303bcf6cff992805f006853d1",
+          "bytes": 1157
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+          "bytes": 14018
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
+          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+          "bytes": 6027
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
+          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+          "bytes": 10089
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+          "bytes": 8311
+        },
+        {
+          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
+          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
+          "bytes": 7767
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_axilla.py",
+          "sha256": "0eeafcd8076b0a17d233ee22cc51f827785382e7cab3c685260d43ac1e82b76d",
+          "bytes": 19741
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+          "bytes": 3001
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+          "bytes": 22560
+        },
+        {
+          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
+          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+          "bytes": 6168
+        }
+      ],
+      "limitations": [
+        "The existing deep muscular plane is an authored oval in the right axillary fold. The v1.3 HRA skin defines its placement. The default shallow frame 12 omits it from the section. Frame 48 reaches the plane under the node and vessels. The original pose, node and vessel sources keep their roles."
+      ]
+    }
+  },
+  "anatomy:authored:axilla-ultrasound/anatomy:hra:lymph-node": {
+    "sha256": "d172ea387358264ed9fe8ec919c1e860f4996f8e221616b4fcef5804f226ce93",
+    "issued": {
+      "sourceId": "anatomy:hra:lymph-node",
+      "title": "HRA lymph-node v1.2 atlas source for right axillary adaptation",
+      "sourceType": "Atlas-derived GLB",
+      "subject": "HRA male lymph-node v1.2 reference, independently placed in an illustrative right axilla",
+      "path": "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb",
+      "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
+      "bytes": 7413900,
+      "license": "CC-BY-4.0",
+      "evidence": [
+        {
+          "path": "models/lymph_node/asset.record.json",
+          "sha256": "55349a4881350bb6022cf50f6ee775ca8569466f92e0eb32a324a8c4f228b43b",
+          "bytes": 5500
+        },
+        {
+          "path": "models/lymph_node/ATTRIBUTION.md",
+          "sha256": "e94d341373dde0fafef080b0e0238c6ded4d27c8b838bb643c9cff038c71295c",
+          "bytes": 584
+        },
+        {
+          "path": "models/lymph_node/recipes/tissue_layers_r01/selection.json",
+          "sha256": "a9d35c329cb1c4899bf9b9a46f1e4e20d0cf91e6e804fbbf0dd1f755d7f11d08",
+          "bytes": 1096
+        }
+      ],
+      "limitations": [
+        "Generic atlas donor. No subject-specific axillary registration, validated in-vivo histological labels, or segmented fatty hilum."
+      ]
+    }
+  },
+  "anatomy:authored:axilla-ultrasound/source:med-assets:axilla-hra-r02-placement": {
+    "sha256": "d37c90bade710582260ea733eee83e656f9ed75670c15de9a6c62f7014715a23",
+    "issued": {
+      "sourceId": "source:med-assets:axilla-hra-r02-placement",
+      "title": "Axillary study teaching pose and authored acoustic envelope",
+      "subject": "hra-right-axilla-teaching",
+      "sourceType": "Authoring and placement recipe",
+      "path": "models/axilla_ultrasound/atlas_reference.json",
+      "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
+      "bytes": 3601,
+      "license": "Repository-authored adaptation of HRA CC BY 4.0 source; attribution retained",
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
+          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
+          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        }
+      ],
+      "limitations": [
+        "Regional location and the bright hilar echo volume are authored. The atlas paracortex and medulla remain separate source witnesses."
+      ]
+    }
+  },
+  "anatomy:authored:axilla-ultrasound/source:med-assets:right-axillary-vessel-model": {
+    "sha256": "466b35fda54a950f66e39dde4f325894d62cbc1df64770ec994e142a5a77a045",
+    "issued": {
+      "sourceId": "source:med-assets:right-axillary-vessel-model",
+      "title": "Authored axillary vessels and female-skin placement recipe",
+      "subject": "hra-right-axilla-teaching",
+      "sourceType": "Repository procedural anatomy",
+      "license": "Repository-authored teaching geometry; CC-BY-4.0 skin context credited separately",
+      "path": "models/axilla_ultrasound/rebuild_vessels.py",
+      "sha256": "1ce78d77b59b48fe560f0e579ebe2264b21de0fc40e0c674eaa7d4396e73a4d5",
+      "bytes": 814,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
+          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
+          "bytes": 7767
+        },
+        {
+          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
+          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+          "bytes": 6168
+        },
+        {
+          "path": "experiments/ultrasound-sweep/display_body.py",
+          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+          "bytes": 8311
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
+          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+          "bytes": 14018
+        },
+        {
+          "path": "experiments/ultrasound-sweep/breast_compression.py",
+          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+          "bytes": 3001
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+          "bytes": 22560
+        }
+      ],
+      "limitations": [
+        "Two illustrative closed local vessel segments placed from the fixed anterior-fold skin anchor.",
+        "HRA female skin supplies frame and anchor; the independent lymph-node source supplies neither vessel.",
+        "Use for relative orientation in the modeled axilla."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-early/source:authored:gestational-model-early": {
+    "sha256": "b70271a181388c3d4679389600555ee9aaefff593a8b235918fef5189d782552",
+    "issued": {
+      "sourceId": "source:authored:gestational-model-early",
+      "title": "Authored seven-week zero surfaces and acquisition",
+      "sourceType": "retained modeled fields",
+      "subject": "authored-pregnancy-7-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/build_early_pregnancy.py",
+      "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552",
+      "bytes": 14044,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        }
+      ],
+      "limitations": [
+        "Modeled teaching anatomy for static exterior orientation and landmark placement.",
+        "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-early/source:gestation:early-maternal-context-r01": {
+    "sha256": "4f06c4f2403ed1b56da13cb04bae30b3e473f883aa9688ef85307d55fd82f2f4",
+    "issued": {
+      "sourceId": "source:gestation:early-maternal-context-r01",
+      "title": "Modeled gestational rim from the exact authored standalone field",
+      "subject": "authored-pregnancy-7-weeks",
+      "sourceType": "project-authored field recipe",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/inputs.json",
+      "bytes": 2939,
+      "sha256": "b08da6e43f68eb72655113fd383e7fdc6f668a82b0af856845de94bbfd440f5a",
+      "evidence": [
+        {
+          "path": "models/pregnancy_early_ultrasound/recipes/maternal-context-r01/rebuild.py",
+          "bytes": 484,
+          "sha256": "e0ee338be1e2c9001b8d1f997c7501cce6e28123fe32f6298c25ce3b20a260bf"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "bytes": 22560,
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_early_pregnancy.py",
+          "bytes": 14044,
+          "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "src/med_assets/ultrasound/maternal_mesh.py",
+          "bytes": 2764,
+          "sha256": "922e9de5aed315f87ed6048e0581f747f545effb9981533e954a6e3085cd4343"
+        }
+      ],
+      "limitations": [
+        "The same authored stage and native frame supply this reduced static orientation surface.",
+        "The original modeled acquisition and Worked playback retain their exact inputs and output bytes."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-early-context/source:authored:gestational-model-early-context": {
+    "sha256": "8cdc0637660ea1288bd3c96661fd77ae1d959c0a4a23fe2b6823b64b25537eb7",
+    "issued": {
+      "sourceId": "source:authored:gestational-model-early-context",
+      "title": "Authored seven-week cardiac region and maternal bladder zero surfaces",
+      "sourceType": "retained modeled fields",
+      "subject": "authored-pregnancy-7-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/build_early_pregnancy.py",
+      "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552",
+      "bytes": 14044,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "models/pregnancy_early_ultrasound_context/inputs.json",
+          "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+          "bytes": 2207
+        },
+        {
+          "path": "models/pregnancy_early_ultrasound_context/README.md",
+          "sha256": "89e6062080aae2d88165f2fe04d1c6d50fffd68fde36d2b162cc17a2a2a7486c",
+          "bytes": 1507
+        },
+        {
+          "path": "models/pregnancy_early_ultrasound_context/rebuild.py",
+          "sha256": "783ea41d50ebb203b2f39d679478e403695a228524b645d85a7955ae4ebd4452",
+          "bytes": 1957
+        }
+      ],
+      "limitations": [
+        "Static contextual exterior orientation in the exact authored seven-week sweep."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-field": {
+    "sha256": "10fb926a13ad1ef6408f572137cd73642e6e1d27b00f91f5ce46623ce0805bbc",
+    "issued": {
+      "sourceId": "source:gestation:first-field",
+      "title": "First-trimester analytic fields and native dimensions",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The subject is one modeled singleton at approximately 12 weeks with an anteverted uterus and posterior placenta.",
+        "These ports support exterior orientation and modeled landmark placement. Clinical dating, nuchal translucency, measurements and diagnosis require separate evidence."
+      ],
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:scene-scale": {
+    "sha256": "5933ebdef329086a4a595a967f7445a758b5369af85b93894a22b07fd604d8a1",
+    "issued": {
+      "sourceId": "source:gestation:scene-scale",
+      "title": "Sweep player scene scale",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-calvarium": {
+    "sha256": "7dbcfbb2e9d55ef9896cff4b7e1cc52fd48a3134c97d9d727a9da73281892683",
+    "issued": {
+      "sourceId": "source:gestation:first-calvarium",
+      "title": "First-trimester authored calvarium",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/inputs.json",
+      "sha256": "c776e75f469825e3812a64f9b6eb8ad25130b8a100560f262c35ec520e39a30c",
+      "bytes": 2505,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/rebuild.py",
+          "sha256": "25bbcf4f73d69f14206c8e69bec5d5cf4e709bedb74c5c89c38cc1af56a1bb8a",
+          "bytes": 2369
+        },
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/blender-collapse.py",
+          "sha256": "cfdd318b429ab20ec79003a78e72a57b9e0a0ba5ade34889f3943bd13b6d4200",
+          "bytes": 1166
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-choroid-plexus": {
+    "sha256": "18c60484ea785965bdb904016f9e217abf62cb085ee355872044811843a18d1a",
+    "issued": {
+      "sourceId": "source:gestation:first-choroid-plexus",
+      "title": "Authored first-trimester choroid plexus corner repair",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/inputs.json",
+      "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+      "bytes": 4383,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/rebuild.py",
+          "sha256": "21e80c10b8d3a244eae897eb4408a7ee3b4110c4c40933b86c41b8303dedd276",
+          "bytes": 5866
+        },
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/collapse.py",
+          "sha256": "046fe291f9bb9d5d3ee991a3dff3bdb9e92edf336869547800547427e123584c",
+          "bytes": 2665
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-fetal-detail-surfaces": {
+    "sha256": "033b2427549d7ed4b0f8e506d75388aed5b2f241e0e4b16b58915da0f2fec813",
+    "issued": {
+      "sourceId": "source:gestation:first-fetal-detail-surfaces",
+      "title": "Four lighter authored 12-week fetal detail surfaces",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json",
+      "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
+      "bytes": 9526,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py",
+          "sha256": "f25993b20f2aba41d1d7614ae39132c3dc2e8df4d911b9673f523f132412f956",
+          "bytes": 2809
+        },
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/blender-collapse.py",
+          "sha256": "3b3c7e45d9023c9e02c88d4a285fbacfffcc061307f961e5412106298da4cdc0",
+          "bytes": 2745
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-fetal-bladder": {
+    "sha256": "905dc7a1912a97d3d6cae5e361162a202bb0014480d97f017c5f0d2de24e7676",
+    "issued": {
+      "sourceId": "source:gestation:first-fetal-bladder",
+      "title": "First-trimester authored fetal bladder",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/inputs.json",
+      "sha256": "c26a4c75c3774c241f71617c8a891f6cbf9d5be108f5065b8e00d1afcba16ed7",
+      "bytes": 1827,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/rebuild.py",
+          "sha256": "8c67bfc00063ee3416e1aaaeb4c4129c400f386fb2d918449fe3869e88ae3656",
+          "bytes": 1407
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-maternal-context-r01": {
+    "sha256": "135c97582239f025aa67006d1da5b04baf934fc9e6fa82ac52ff4a59a9aa42c1",
+    "issued": {
+      "sourceId": "source:gestation:first-maternal-context-r01",
+      "title": "Modeled maternal bladder from the exact authored standalone field",
+      "subject": "authored-pregnancy-12-weeks",
+      "sourceType": "project-authored field recipe",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/inputs.json",
+      "bytes": 2672,
+      "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d",
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/rebuild.py",
+          "bytes": 480,
+          "sha256": "efbfb4594efddd74d89853c48a6c9a0077f2655ffd010e4bc934577b3cde697b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "src/med_assets/ultrasound/maternal_mesh.py",
+          "bytes": 2764,
+          "sha256": "922e9de5aed315f87ed6048e0581f747f545effb9981533e954a6e3085cd4343"
+        }
+      ],
+      "limitations": [
+        "The same authored stage and native frame supply this reduced static orientation surface.",
+        "The original modeled acquisition and Worked playback retain their exact inputs and output bytes."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-first/source:gestation:first-shared-cord": {
+    "sha256": "b442b4dc25485dea2759ec983c908354abcf9bbe9dcab17b7d72a8e745fdce71",
+    "issued": {
+      "sourceId": "source:gestation:first-shared-cord",
+      "title": "Exact packed first-trimester cord from the authored static field",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/shared-context-r02/inputs.json",
+      "bytes": 2137,
+      "sha256": "7fb9ab1c7ea203594ead2b0fadfd543617814657a2389100071abfd35f38361e",
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/shared-context-r02/rebuild.py",
+          "bytes": 1530,
+          "sha256": "5b0141c1935df85a3436b45bb2f0da62eb1093f60f22af134f3ba39efe27fff9"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_pregnancy.py",
+          "bytes": 13062,
+          "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de"
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-neuro-face": {
+    "sha256": "7477053e1043f12b917886cca465b64fad110ac183a602c7fed38647b5420e31",
+    "issued": {
+      "sourceId": "source:gestation:mid-neuro-face",
+      "title": "Authored 20-week neuro and face fields",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/inputs.json",
+      "sha256": "b7509aa46f7f051294ac3865c265f837eb46bbfb1129bf2db5511b329c3d84a8",
+      "bytes": 8298,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+          "bytes": 4609
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/neuro-face-r01/rebuild.py",
+          "sha256": "df86f3d1dd4f50d8145bc02558ef35bb3c337932ada9a77e87bac0e379d029fd",
+          "bytes": 2336
+        }
+      ],
+      "limitations": [
+        "Static orientation in modeled maternal RAS."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-thalami": {
+    "sha256": "289cecac0de9be852935dda79483b785e4e8ca066b6808648931e458f17b6c77",
+    "issued": {
+      "sourceId": "source:gestation:mid-thalami",
+      "title": "Authored paired 20-week thalami",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/inputs.json",
+      "sha256": "5a55f1e902542e696412d89ddffef439fecee8a41227d197b37dabf782c0bbfe",
+      "bytes": 2852,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/rebuild.py",
+          "sha256": "505ae346f6f3cf2d7194f19ee1e33e88bba87f1441a81bc2fe44274c8abf8aa5",
+          "bytes": 3731
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/thalami-r01/protected-faces.txt",
+          "sha256": "0266e31b495f8dc152ad8cd50abbf13b105596234f36fe1d30d62ebc5d950d6f",
+          "bytes": 3475
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:authored:gestational-model-mid": {
+    "sha256": "e8ce6dc0b950f12e1adf402e4af35e574057c739ce90501e28854e64026790b9",
+    "issued": {
+      "sourceId": "source:authored:gestational-model-mid",
+      "title": "Authored mid-trimester zero surfaces and stage pose",
+      "sourceType": "retained modeled fields",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        }
+      ],
+      "limitations": [
+        "Modeled teaching anatomy for static exterior orientation and landmark placement.",
+        "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-maternal-context": {
+    "sha256": "d94114d28a0f3651daaf868ef2b484bf462988eeb5b0f8fb1404e67a7de67b54",
+    "issued": {
+      "sourceId": "source:gestation:mid-maternal-context",
+      "title": "Modeled 20-week maternal context display surfaces",
+      "sourceType": "project-authored field recipe",
+      "path": "models/pregnancy_mid_ultrasound/recipes/containers-r06/inputs.json",
+      "bytes": 6996,
+      "sha256": "3cae557997fbc530dda3498cd8d1886a28b5ba63b9e75b6961d82ca64921c606",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/containers-r06/rebuild.py",
+          "bytes": 2574,
+          "sha256": "b29418eed2d62268d8cebe2b92199f097bfaf2622eed8e4369555bdf35615f38"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "bytes": 4609,
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4"
+        }
+      ],
+      "limitations": [
+        "The uterine wall, cavity and maternal bladder are schematic 20-week maternal context surfaces.",
+        "Saved standalone views support orientation. Separate acquisitions own measurements and interpretation."
+      ],
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  },
+  "anatomy:authored:pregnancy-mid/anatomy:s1233:heart-body-shell": {
+    "sha256": "dea22c9ca407fdc90a43b5f87da684d929a7d74f759dd5138a32a36c5a36c1f7",
+    "issued": {
+      "sourceId": "anatomy:s1233:heart-body-shell",
+      "title": "Adult rest shell from anatomy:s1233:heart-body-shell@texture-pack-r02:teaching",
+      "sourceType": "retained atlas teaching export",
+      "subject": "Workshop s1233 frame",
+      "license": "Jakob Wasserthal and TotalSegmentator contributors, University Hospital Basel. TotalSegmentator v2.0.1, CC BY 4.0. Retain the Apache-2.0 label-source notice.",
+      "path": "models/heart/exports/texture-pack-r02/heart.glb",
+      "sha256": "3e98b4c78ecc561d8ba1a80135ece91f23cabdd68837b2db4a8c23f6cd3c33f3",
+      "bytes": 1638296,
+      "evidence": [
+        {
+          "path": "models/heart/asset.record.json",
+          "sha256": "6b6c4a114c2f45be86a9bf15decef7d8c9666ee5136cdf031c447e6f31fcf613"
+        },
+        {
+          "path": "models/heart/exports/texture-pack-r02/README.md",
+          "sha256": "9accb78e3e449a53a9b6affbbb0f07ab74288f31419eaeb46e4938d56763267b"
+        },
+        {
+          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
+          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+        }
+      ],
+      "limitations": [
+        "Adult CT segmentation shell with an irregular superior extent. The anatomical adaptation uses the rest surface only.",
+        "The scaled and reshaped shell is an illustrative outer contour in a separate modeled fetal stage."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-fetal-tail": {
+    "sha256": "17b185cba4f975f862f63320264bceb09da869ae191e880df3b3bcd10ae50ac5",
+    "issued": {
+      "sourceId": "source:gestation:mid-fetal-tail",
+      "title": "Exact authored mid-gestation fetal tail display inputs",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/fetal-tail-r01/inputs.json",
+      "sha256": "0d874b34b92c696372e7399e7d804905cfa7ba210dddebf567787aeaa518218d",
+      "bytes": 2301,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+          "bytes": 4609
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/fetal-tail-r01/rebuild.py",
+          "sha256": "0a7bcd6509d5f059410f35db0ec15893b1f8075537cd8ced7b25d80ad8ff6124",
+          "bytes": 3171
+        }
+      ],
+      "limitations": [
+        "Static orientation in the originating authored maternal RAS frame."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-cord-display": {
+    "sha256": "06a45a7eee8cb49f1dc822702e203c1fc9800f10f73722f20de86995b03100c3",
+    "issued": {
+      "sourceId": "source:gestation:mid-cord-display",
+      "title": "Reviewed fixed 1.2 mm extraction of the authored 20-week cord",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/inputs.json",
+      "bytes": 4666,
+      "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/rebuild.py",
+          "bytes": 2268,
+          "sha256": "d19d3d6b935754df3bd957ff79698700fff7b4dbcafc4f3b988e171c2bfbde26"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-abdomen-limbs": {
+    "sha256": "8d430566ef7e4121cdd475e35d5a9e45894bdb7ff5288f881fbb0e7420dd33fa",
+    "issued": {
+      "sourceId": "source:gestation:mid-abdomen-limbs",
+      "title": "Exact packed modeled 20-week abdomen and hand anatomy",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/inputs.json",
+      "bytes": 7326,
+      "sha256": "a8452d408e03adbb0f55c8e99281e486c51eba479f589a7f1cefca6010039ea3",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/abdomen-limbs-r04/rebuild.py",
+          "bytes": 1842,
+          "sha256": "5739469531197157d63170e51f5cbbba275edea6512f7912826be772688f976a"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-feet-q12": {
+    "sha256": "2cc2eb101f5427f70f6ce8f8066f19087092decdd9674e27a9c9016eebfc39e5",
+    "issued": {
+      "sourceId": "source:gestation:mid-feet-q12",
+      "subject": "authored-pregnancy-20-weeks",
+      "title": "Q12 guarded display derived from the 20-week authored feet surface",
+      "sourceType": "project-authored field recipe",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/inputs.json",
+      "sha256": "a9ab8d097d10674eee61e292776bb365e88a7705e004e98a7649d442bf8ce64b",
+      "bytes": 1430,
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/rebuild.py",
+          "sha256": "1bda0e9a93a12363575cd75ea59f7ed30faae11c1fbea54b48ced7cb27cb4ecf",
+          "bytes": 1522
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/repair_feet.py",
+          "sha256": "64e11fdf58d89e87a8423dda3db62e38a5dec3c541fb3b3b051d02793632daf9",
+          "bytes": 2693
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/repair-plan.json",
+          "sha256": "da8f557c38d8224e5b717ece967d286e11277b92b6d4b3194dbde0270f1c71ac",
+          "bytes": 10982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/q10_rebuild.py",
+          "sha256": "8710a102810957c64c2c9eeb6f598fc655a8524ebecba84cb1ee76c7094ebda8",
+          "bytes": 4105
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/q10/plan.json",
+          "sha256": "cd68fc279bc096b2d2be0b23d98334814044db9389a938f363e50154bc7c3550",
+          "bytes": 8801
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/feet-q12-r01/q10/guard-faces.txt",
+          "sha256": "186e821687a55cab7f394bbccca70a47ddb7fc795a050e08df030c93588530f9",
+          "bytes": 49108
+        }
+      ],
+      "limitations": [
+        "Static orientation in the originating authored maternal RAS frame."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-field": {
+    "sha256": "a5be1e28e7a317006142908377b5a0307b17ec105d7c58028170bb3655b23e89",
+    "issued": {
+      "sourceId": "source:gestation:late-field",
+      "title": "Late gestation analytic fields and placement",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The subject is one modeled singleton in a cephalic lie at approximately 32 weeks.",
+        "The ports show gross exterior orientation and authored landmarks. Clinical biometry, Doppler, fluid quantification and pathology remain outside this scope."
+      ],
+      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+      "bytes": 28489
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-maternal-context-r01": {
+    "sha256": "d4cc8c9b23cff243add46055e3ad71a10bbca8d1426a9d952859d46fca44057d",
+    "issued": {
+      "sourceId": "source:gestation:late-maternal-context-r01",
+      "title": "Late uterine wall with exact caudal source-facet guards",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/inputs.json",
+      "bytes": 5699,
+      "sha256": "56056df0b0e6a02fd0acb28fd35d74378c16bf20cea9210f47c64c70d76ecf9d",
+      "evidence": [
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/rebuild.py",
+          "bytes": 4186,
+          "sha256": "d6aac4f36f70306453dc26e8d5571f7b9e940923bf1e3591ac20d75dda9dbc27"
+        },
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/maternal-context-r01/support/guard-faces.txt",
+          "bytes": 13687,
+          "sha256": "25bdb6acae8fd989afa5aea2fd50ee217e92ab0f4631ddc2cc79a37d991a65be"
+        }
+      ],
+      "limitations": [
+        "The same authored 32-week model supplies this reduced static orientation surface.",
+        "The modeled acquisition and Worked playback retain their exact original inputs and outputs."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:field-primitives": {
+    "sha256": "2998cc3d84ab58b04449e5decb3e2e1c745dd559f0d560024735b27c1e2c6109",
+    "issued": {
+      "sourceId": "source:gestation:field-primitives",
+      "title": "Shared pregnancy field primitives",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:scene-scale": {
+    "sha256": "6481d2ecd2ad9792c6507a95f8c78befe138c715b75265e3872a7952e2dbab91",
+    "issued": {
+      "sourceId": "source:gestation:scene-scale",
+      "title": "Sweep player scene scale",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-context": {
+    "sha256": "51e05b5bf6ae9dbbc248752868896d497ebcdf5294ee0c0bb8315b5b99119f25",
+    "issued": {
+      "sourceId": "source:gestation:late-context",
+      "title": "Exact packed modeled late-trimester context",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/recipes/late-context-r05/inputs.json",
+      "bytes": 8424,
+      "sha256": "78778f28e4061844c3b49b521c41afd315b00cebd68c5bed610fe49737804ef2",
+      "evidence": [
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/late-context-r05/rebuild.py",
+          "bytes": 1841,
+          "sha256": "a23357afbc67d5ea64cb8e8f5342d51eae29fd319d9c6a37a7a2857b92015c00"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-fetus-r01": {
+    "sha256": "2a3d4841a94aa4a48641eea8f3c3442b7b6f2f11410a3063f66af4877e3d4e03",
+    "issued": {
+      "sourceId": "source:gestation:late-fetus-r01",
+      "title": "Exact r01 packed fetal exterior used as the correction baseline",
+      "sourceType": "project-authored packed replay baseline",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+      "bytes": 144032
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-fetus-corrections": {
+    "sha256": "5c352bee56d0236923f848004a4749a8d2a2a73414f6d2f5a12499ced6d7dc8d",
+    "issued": {
+      "sourceId": "source:gestation:late-fetus-corrections",
+      "title": "Reviewed flexed-hand vertex corrections",
+      "sourceType": "project-authored mesh edit recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The corrections apply to the exact r01 mesh and preserve its topology."
+      ],
+      "path": "models/pregnancy_late_ultrasound/fetus-corrections.json",
+      "sha256": "340344381ee4c1ac2b98e3b4e7ad322636b15ed374cb2f0f9cf1feeb4acf7373",
+      "bytes": 5668
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-atlas-placental-placement": {
+    "sha256": "b1c9032e7abc57111e2a7c7bc09fc1ed559325cd84c9869e553db2cdd477e8cc",
+    "issued": {
+      "sourceId": "source:gestation:late-atlas-placental-placement",
+      "title": "Modeled anterior placental placement at about 32 weeks",
+      "sourceType": "case-specific placement recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "Illustrative adaptation of an HRA full-term atlas. Placental contour and localization do not establish patient-specific gestational age, thickness, pathology, perfusion or exchange."
+      ],
+      "path": "models/pregnancy_late_ultrasound/placenta-fit.json",
+      "sha256": "07e582680d85672c626096d20a7937d9e9138c748e6b3b790466fcd92f56b87a",
+      "bytes": 2831
+    }
+  },
+  "anatomy:authored:pregnancy-late/anatomy:hra:placenta": {
+    "sha256": "7fcb8a5a173f283f03ca2b8fd5f249aac46419c991539bc2cc34c1f8f6760eab",
+    "issued": {
+      "sourceId": "anatomy:hra:placenta",
+      "title": "HRA original basal and chorionic placental plates",
+      "sourceType": "exact atlas package export",
+      "subject": "HRA female full-term placenta reference atlas",
+      "license": "CC-BY-4.0",
+      "path": "models/placenta/exports/hra-v1.1-r02/placenta_full_term.glb",
+      "sha256": "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+      "bytes": 4917576,
+      "evidence": [
+        {
+          "path": "models/placenta/asset.record.json",
+          "sha256": "d1b44694dd2b61a07cc3b9eb8fd442fd3ac6110604b834d1d2a2a809d05681c3",
+          "bytes": 6277
+        },
+        {
+          "path": "models/placenta/ATTRIBUTION.md",
+          "sha256": "d4f3e7d874bf935a69430f819837ebb6afa8bbe01ea77fee76279abac7a26e8f",
+          "bytes": 626
+        }
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-late/source:gestation:late-fetal-tail": {
+    "sha256": "a3461b1d3411c5ac5d0d59cf9b09f7f2700671c9f9675e46be65d1a107fd3c98",
+    "issued": {
+      "sourceId": "source:gestation:late-fetal-tail",
+      "title": "Exact authored late-gestation fetal tail display inputs",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-32-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/inputs.json",
+      "sha256": "b02529810240dfb96ebc90ffb1280cc2da445f53ba3e2c2ef6a104b642361c45",
+      "bytes": 3222,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+          "bytes": 1475
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946",
+          "bytes": 3982
+        },
+        {
+          "path": "models/pregnancy_mid_ultrasound/rebuild.py",
+          "sha256": "ea3f8a18e3ff4329e591d8c8b2a63ad4a027312cc1cb30e59917a93f039fcee4",
+          "bytes": 4609
+        },
+        {
+          "path": "models/pregnancy_late_ultrasound/recipes/fetal-tail-r01/rebuild.py",
+          "sha256": "0a7bcd6509d5f059410f35db0ec15893b1f8075537cd8ced7b25d80ad8ff6124",
+          "bytes": 3171
+        }
+      ],
+      "limitations": [
+        "Static orientation in the originating authored maternal RAS frame."
+      ]
+    }
+  },
+  "anatomy:authored:pregnancy-mid/source:gestation:mid-shared-context": {
+    "sha256": "357991c83a47b43ecd0eb2b975d5bfcbd26af8a77e322d6b8b0db020acb4e33d",
+    "issued": {
+      "sourceId": "source:gestation:mid-shared-context",
+      "title": "Exact packed modeled 20-week cervical canal",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-20-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_mid_ultrasound/recipes/shared-context-r03/inputs.json",
+      "bytes": 2534,
+      "sha256": "79aa860532b1f5c410328041e969479c7be37aef18007626ffc247601cb76947",
+      "evidence": [
+        {
+          "path": "models/pregnancy_mid_ultrasound/recipes/shared-context-r03/rebuild.py",
+          "bytes": 1831,
+          "sha256": "95f6070d05777070617ba972eee7ecc28741e79c73ad893d8c0d856a31c843e9"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
+          "bytes": 28489,
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_gestational.py",
+          "bytes": 19648,
+          "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23"
+        }
+      ]
+    }
+  },
+  "anatomy:s1233:screening-vertebrae/source:repo:s1233-screening-extraction": {
+    "sha256": "7d98b40bf46f52087d4b08eeec4aed345820fb620cab511331894443fb6e10e3",
+    "issued": {
+      "sourceId": "source:repo:s1233-screening-extraction",
+      "title": "Retained transverse screening label extraction",
+      "sourceType": "repository recipe",
+      "subject": "s1233",
+      "license": "Repository replay code; source masks use CC BY 4.0",
+      "path": "experiments/ultrasound-sweep/build_aortic_screening.py",
+      "sha256": "372e97b9aceec6a80234af43c8a2ab61fc139c55f39f63e873d2728ceda32e6f",
+      "bytes": 13020,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+          "bytes": 22560
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        }
+      ]
+    }
+  },
+  "anatomy:s1233:iliac-arteries/source:repo:s1233-screening-extraction": {
+    "sha256": "7d98b40bf46f52087d4b08eeec4aed345820fb620cab511331894443fb6e10e3",
+    "issued": {
+      "sourceId": "source:repo:s1233-screening-extraction",
+      "title": "Retained transverse screening label extraction",
+      "sourceType": "repository recipe",
+      "subject": "s1233",
+      "license": "Repository replay code; source masks use CC BY 4.0",
+      "path": "experiments/ultrasound-sweep/build_aortic_screening.py",
+      "sha256": "372e97b9aceec6a80234af43c8a2ab61fc139c55f39f63e873d2728ceda32e6f",
+      "bytes": 13020,
+      "evidence": [
+        {
+          "path": "experiments/ultrasound-sweep/build_abdomen.py",
+          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+          "bytes": 22560
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_study.py",
+          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+          "bytes": 8947
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "bytes": 5064
+        }
+      ]
+    }
+  },
+  "anatomy:s1233:ivc/anatomy:s1233:ivc@r01:ivc": {
+    "sha256": "166a839aa0eab92bff8665ab69e7298b99ef69dca079713961b47c941b024192",
+    "issued": {
+      "sourceId": "anatomy:s1233:ivc@r01:ivc",
+      "title": "Native r01 full IVC exterior for same-field comparison",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/ivc_s1233/asset.record.json",
+      "path": "models/ivc_s1233/exports/r01/ivc.mesh",
+      "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
+      "bytes": 104396,
+      "license": "CC BY 4.0; retain the Workshop label-source notices"
+    }
+  },
+  "anatomy:authored:s1233-aaa-thrombus/anatomy:s1233:aorta@ultrasound-r01:aorta-screening": {
+    "sha256": "3fd9534d75dd1616cb8620a0dc0671f41d0f757777ea14c2e62ca83cac2c0e73",
+    "issued": {
+      "sourceId": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
+      "title": "s1233 aortic screening exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/aorta/asset.record.json",
+      "path": "models/aorta/exports/ultrasound-r01/aorta-screening.mesh",
+      "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+      "bytes": 89852,
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop label-source notices.",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  },
+  "anatomy:authored:atrioventricular-leaflets/anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full": {
+    "sha256": "ac55afc52a2e1e375c00fc3779eeffefbb23a0f6cebc145e73be588da0db03b7",
+    "issued": {
+      "sourceId": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "title": "Governed Cardiac Atlas static ED full export",
+      "sourceType": "governed project-authored cardiac atlas",
+      "record": "heart/Cardiac_Atlas/asset.record.json",
+      "subject": "cardiac-av-teaching",
+      "path": "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb",
+      "sha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+      "bytes": 4864488,
+      "license": "Project-authored analytic Cardiac Atlas. No separate public reuse license is declared.",
+      "evidence": [
+        {
+          "path": "heart/Cardiac_Atlas/exports/EXPORT_CONTRACT.json"
+        },
+        {
+          "path": "heart/Cardiac_Atlas/docs/README.md"
+        }
+      ],
+      "limitations": [
+        "Illustrative annular paths and leaflet profile references. The atlas is not a clinical image or patient-derived specimen."
+      ]
+    }
+  },
+  "anatomy:authored:s1127-carotid-plaque/anatomy:s1127:carotid-right@r01:neck": {
+    "sha256": "f85273377ebef2d5446a7238afa80d09427823175fdc601ec41846da9aae6160",
+    "issued": {
+      "sourceId": "anatomy:s1127:carotid-right@r01:neck",
+      "title": "Governed s1127 right common carotid neck crop",
+      "subject": "s1127",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/carotid_right_s1127/asset.record.json",
+      "path": "models/carotid_right_s1127/exports/r01/neck.mesh",
+      "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+      "bytes": 29732,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "limitations": [
+        "The neck crop resolves the external right common carotid course and contains no separated internal/external branches or focal plaque."
+      ]
+    }
+  },
+  "anatomy:authored:ectopic-pregnancy-ultrasound/anatomy:hra:ovaries@hra-ovary-tubal-r01:reference": {
+    "sha256": "8ce6c3b61713aaff0cf8e98764732d167354b05f5c3e113f939c0eda37101128",
+    "issued": {
+      "sourceId": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+      "title": "Native right ovary and tube · Human Reference Atlas",
+      "sourceType": "governed export",
+      "subject": "HRA female reference atlas",
+      "path": "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb",
+      "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+      "bytes": 681552,
+      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+      "url": "https://doi.org/10.48539/HBM952.XJJV.857",
+      "evidence": [
+        {
+          "path": "sources/datasets/hra/ovary-tubal-context/ATTRIBUTION.md",
+          "sha256": "a87db1d8094e1621d82a2be08465a08dac13db4c00d52173b59a28f644b3ac49"
+        },
+        {
+          "path": "sources/datasets/hra/ovary-tubal-context/frame-evidence.json",
+          "sha256": "356fa9dee0abd8541e94cb91ab39ebe4cdc88f77fdf8ebb607a8e6f05b476b73"
+        }
+      ]
+    }
+  },
+  "anatomy:authored:s1233-gallbladder-calculus/anatomy:s1233:gallbladder@r01:gallbladder": {
+    "sha256": "a7b114a29d82f9e8b50e10fc63f6d887cd1b27f02a8ed7065be4303a7181748a",
+    "issued": {
+      "sourceId": "anatomy:s1233:gallbladder@r01:gallbladder",
+      "title": "Governed s1233 gallbladder r01 exterior",
+      "subject": "s1233",
+      "sourceType": "governed export",
+      "path": "models/gallbladder_s1233/exports/r01/gallbladder.mesh",
+      "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "bytes": 34952,
+      "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
+      "evidence": [
+        {
+          "path": "models/gallbladder_s1233/asset.record.json",
+          "sha256": "1b4ade18db2a966855ccd5ffe7325c8741309ec52cac0ce6f4e94e1b64ad053d"
+        }
+      ],
+      "limitations": [
+        "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy."
+      ]
+    }
+  },
+  "anatomy:authored:s1233-hepatic-veins/anatomy:s1233:liver-window@r02:liver": {
+    "sha256": "67b265d2019da9685aa99618677f01189ad976224877013316d7d811bc16005a",
+    "issued": {
+      "sourceId": "anatomy:s1233:liver-window@r02:liver",
+      "title": "s1233 liver exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/liver_s1233/asset.record.json",
+      "path": "models/liver_s1233/exports/r02/liver.mesh",
+      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "bytes": 216032,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  },
+  "anatomy:authored:s1233-hepatic-veins/anatomy:s1233:ivc@r01:abdominal": {
+    "sha256": "d9168aa8e79b8a5a6a0e65d667449277da7c1d24320b708b479aa856560d584f",
+    "issued": {
+      "sourceId": "anatomy:s1233:ivc@r01:abdominal",
+      "title": "s1233 abdominal inferior vena cava exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/ivc_s1233/asset.record.json",
+      "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
+      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "bytes": 108032,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  },
+  "anatomy:authored:nuchal-translucency/anatomy:authored:pregnancy-first@r01:fetus": {
+    "sha256": "bacf02db5a163d2d4ea13afe34020b69caa97f1b09c6d20509e66481c5d43345",
+    "issued": {
+      "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
+      "title": "Governed 12-week fetal exterior",
+      "sourceType": "governed project-authored mesh",
+      "subject": "authored-pregnancy-12-weeks",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  },
+  "anatomy:authored:nuchal-translucency/anatomy:authored:pregnancy-first@r01:amniotic-fluid": {
+    "sha256": "f549230c2e2244a7c127de525ac8283c54ed3e6537e12a20cbc0a348c093c75e",
+    "issued": {
+      "sourceId": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "title": "Governed 12-week amniotic cavity boundary",
+      "sourceType": "governed project-authored mesh",
+      "subject": "authored-pregnancy-12-weeks",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  },
+  "anatomy:authored:s1233-renal-obstruction/anatomy:s1233:kidney-right@r01:kidney-right": {
+    "sha256": "432de9577db202e17110564a821253d87483380e2d291735570d8d48f65957ab",
+    "issued": {
+      "sourceId": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "title": "Governed s1233 right kidney r01 exterior",
+      "sourceType": "governed upstream export",
+      "subject": "s1233",
+      "path": "models/kidney_right_s1233/exports/r01/kidney-right.mesh",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "evidence": [
+        {
+          "path": "models/kidney_right_s1233/asset.record.json"
+        }
+      ],
+      "limitations": [
+        "Normal case exterior, including the medial hilar recess. The CT label resolves the exterior."
+      ]
+    }
+  },
+  "anatomy:authored:s1233-renal-obstruction/anatomy:hra:bladder@pelvic-base-r01:reference": {
+    "sha256": "f5a6836b26d75a5667c2e21153cc65774a45405b4bd16df3050b72c921331739",
+    "issued": {
+      "sourceId": "anatomy:hra:bladder@pelvic-base-r01:reference",
+      "title": "Governed HRA female bladder base r01",
+      "sourceType": "governed upstream export",
+      "subject": "HRA United Female v1.10 atlas",
+      "path": "models/bladder/exports/pelvic-base-r01/bladder-pelvic-base.glb",
+      "sha256": "07de72fc8f3b152291be30f24e24369a08af1232bb1a18f1cb90cdd2440aa15a",
+      "bytes": 1271856,
+      "license": "Kristen Browne and Heidi Schlehlein, HRA, CC BY 4.0.",
+      "evidence": [
+        {
+          "path": "models/bladder/asset.record.json"
+        }
+      ],
+      "limitations": [
+        "Original fill state is unknown. Rim and seam surfaces provide exterior landmarks."
+      ]
+    }
+  },
+  "anatomy:authored:s1127-thyroid-nodule/anatomy:s1127:thyroid@r04:thyroid": {
+    "sha256": "a39f345f1df7f465cc53781ef9c301ef6bef388f322ae367130e30f685dd91e3",
+    "issued": {
+      "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
+      "title": "Governed s1127 bilateral thyroid r04 exterior",
+      "subject": "s1127",
+      "sourceType": "governed export",
+      "path": "models/thyroid_s1127/exports/r04/thyroid_gland.mesh",
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "bytes": 106232,
+      "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
+      "url": "https://zenodo.org/records/10047263",
+      "limitations": [
+        "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications."
+      ]
+    }
+  }
+}

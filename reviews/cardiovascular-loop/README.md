@@ -1,6 +1,6 @@
 # Cardiovascular circuit review
 
-Restore the local screenshots from the [body-systems teaching backup](../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../lessons/body-systems/README.md#restore-the-media).
 
 The [assembly](../../assemblies/cardiovascular-loop/README.md) demonstrates one complete directed loop from the right atrium through both beds and back. Native editable scene SHA-256 `e6ee8413a5b59eb2f87c4a5064d509be306ca830b9f212587a06f8092390e58c`. Export SHA-256 `89f80adddacddb3915c82d971ac7d4c68c180344eb1ae47dda2d659fa55ab4f2`. [Render bindings](renders.json) identify the exact GLB, screenshots, visible nodes, scales and cameras.
 

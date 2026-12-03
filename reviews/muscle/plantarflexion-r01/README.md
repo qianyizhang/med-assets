@@ -1,6 +1,6 @@
 # Calf–Achilles–heel · regional motion review
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Assembly and exact source](../../../assemblies/musculoskeletal-teaching/plantarflexion-r01/README.md). Two Blender 5.2.3 builds yielded GLB SHA-256 `cfb5242ba5daf9fe3ec176912e0c33e3d5efcf4aa23a1cfc306db35237c8a118`. Editable BLEND SHA-256 `06149c74f9a50d7c5cd9505324b17f61b16069854b3ccd32fb62214b0605b43a`.
 

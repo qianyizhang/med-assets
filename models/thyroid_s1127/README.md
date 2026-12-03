@@ -1,6 +1,6 @@
 # s1127 bilateral thyroid exterior
 
-The paired lobes and their connecting isthmus share one anatomical label and one registered CT-frame surface. R04 is the active bilateral long-axis teaching surface. The continuous left superior shoulder replaces the ridged r03 form at the same 5,900 triangles. R01 retains the exact original bilateral sweep export and its historical bridge review. The [package record](asset.record.json) pins all four revisions and the s1127 voxel grid. [Matched shoulder comparison and r04 checks](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/surface-r04/README.md) · [Original Wave 2B evidence](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/README.md)
+The paired lobes and their connecting isthmus share one anatomical label and one registered CT-frame surface. R04 is the active bilateral long-axis teaching surface. The continuous left superior shoulder replaces the ridged r03 form at the same 5,900 triangles. R01 and r03 supply the exact comparison controls for the current r04 neighbor check. The [package record](asset.record.json) pins these three revisions and the s1127 voxel grid. [Matched shoulder comparison and r04 checks](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/surface-r04/README.md) · [Original Wave 2B evidence](../../records/campaigns/ultrasound-refinement/wave-2b/thyroid/README.md)
 
 ## Replay
 
@@ -15,7 +15,7 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}" \
 
 R04 reconstructs a cubic-interpolated, Gaussian-smoothed label field. A level of 0.47 compensates for smoothing shrinkage. Six broad 4 mm support functions retain the inner and outer grazing contours on the patient’s left shoulder. A separate nearby slice still has a 4.13 mm in-plane deviation at a point only 0.64 mm from the exterior in 3D. Use the model for exterior orientation.
 
-Pass `--revision r01` to replay the original bilateral sweep mesh directly from the pinned mask through the original sweep extraction. R02 and r03 blend a softened label field with the original half-label at the thin left lobe shoulder and the isthmus. Volume compensation reduces shrinkage on broad faces. R03 softens the left shoulder and bridge where the raw contours permit and applies a small outward field compensation around the grazing shoulder. Blender packs the reduced mesh back into the same voxel grid. The recipe checks the exact packed export digest and byte count.
+Pass `--revision r01` to replay the original bilateral sweep mesh directly from the pinned mask. R03 blends a softened label field with the original half-label at the thin left lobe shoulder and isthmus. Volume compensation reduces shrinkage on broad faces. Blender packs the reduced mesh in the same voxel grid and verifies the exact output. For the historical r02 comparison, run the `--revision r02` replay from revision `107e997c`.
 
 ## Source
 

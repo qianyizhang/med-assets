@@ -73,7 +73,15 @@ python models/pregnancy_mid_ultrasound/check_geometry.py \
 
 The [geometry receipt](geometry.json) records two byte-identical clean replays, between 3,000 and 8,000 triangles per port, and a largest 24-view silhouette departure of 1 pixel at 3 px/mm. The worst conservative 3D bound is 0.94 mm and the largest sampled displacement in the saved and adjacent planes is 0.38 mm. All six exports have outward winding and no open or nonmanifold edges, degenerate triangles, or intersecting nonincident pairs. The higher-resolution placental rim removes visible coarse-grid perforations and keeps the hook at its modeled margin.
 
-To replay `r02:heart`, hydrate the exact adult teaching GLB and add point-cloud-utils 0.34.0 to the study environment above. Each command derives the mesh from the same immutable GLB and authored fields. The receipt checker reimports the two packed outputs and uses the previously hydrated `r01` route for the original geometry, named probe poses, and exact neighboring meshes.
+To replay `r02:heart`, hydrate the exact adult teaching GLB and add point-cloud-utils 0.34.0 to the study environment above. Each command derives the mesh from the same immutable GLB and authored fields. The receipt checker reimports the two packed outputs. To assemble its historical comparison inputs, create a fresh `$R01_SWEEPS/pregnancy-mid-heart` directory with a `scenes/` subdirectory. Use these sources for the 14 files the checker reads:
+
+| Comparison input | Exact source |
+| --- | --- |
+| `sweep.js` and 11 neighbor meshes | Copy the pose file and the named neighbors other than `fetus` from `ultrasound-player/worked/sweeps/pregnancy-mid-heart/` in the retained Worked player with baseline manifest `18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0`. Preserve the `scenes/` paths. |
+| `scenes/fetus.mesh` | Use this package’s [r01 fetus](exports/r01/fetus.mesh). |
+| `scenes/heart.mesh` | Regenerate the r01 schematic in scratch with `rebuild.py FRESH_DIRECTORY --only heart`, or restore its exact retired bytes from the Wave 2 backup. |
+
+Check each file against `savedCuts.poses`, `neighbors` or `r01` in the [reference receipt](heart-fit.json). Current playback uses the r02 heart. The comparison replay below reproduced the entire reference receipt byte for byte with those inputs.
 
 ```sh
 python models/pregnancy_mid_ultrasound/rebuild_heart.py .artifacts/mid-heart-replay-a --reference
@@ -81,4 +89,5 @@ python models/pregnancy_mid_ultrasound/rebuild_heart.py .artifacts/mid-heart-rep
 python models/pregnancy_mid_ultrasound/check_heart.py \
   "$R01_SWEEPS/pregnancy-mid-heart" .artifacts/mid-heart-replay-a \
   .artifacts/mid-heart-replay-b .artifacts/mid-heart-receipt.json
+cmp models/pregnancy_mid_ultrasound/heart-fit.json .artifacts/mid-heart-receipt.json
 ```

@@ -1,220 +1,244 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:s1233:iliac-arteries",
-  "title": "s1233 paired screening iliac segments",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/iliac_arteries_s1233",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:repo:s1233-screening-extraction",
-      "title": "Retained transverse screening label extraction",
-      "sourceType": "repository recipe",
-      "subject": "s1233",
-      "license": "Repository replay code; source masks use CC BY 4.0",
-      "path": "experiments/ultrasound-sweep/build_aortic_screening.py",
-      "sha256": "372e97b9aceec6a80234af43c8a2ab61fc139c55f39f63e873d2728ceda32e6f",
-      "bytes": 13020,
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
-          "bytes": 22560
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:iliac-artery-left",
-      "title": "TotalSegmentator v2.0.1 s1233 iliac_artery_left mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "d4329e10f6e2339a1ea1acd40592bffbda1979ff63e16554ef3c0788a0284204",
-      "bytes": 125218
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:iliac-artery-right",
-      "title": "TotalSegmentator v2.0.1 s1233 iliac_artery_right mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "621ae2643717bd282cabcd4f990d6cc8b3a23408cdac64b55d147d874a508f7c",
-      "bytes": 125373
-    }
-  ],
-  "parts": [
-    {
-      "partId": "iliac-artery-left",
-      "label": "Left iliac display segment",
-      "registration": "native"
-    },
-    {
-      "partId": "iliac-artery-right",
-      "label": "Right iliac display segment",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:s1233:iliac-arteries",
+      "title": "s1233 paired screening iliac segments",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/iliac_arteries_s1233/rebuild.py",
-        "sha256": "438dd7d22effb03957cf20c5e3e7d62afd563173feb080327268dbd9ce278334",
-        "bytes": 1527
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json",
-        "sweep": "aortic-screening"
-      },
-      "sourceIds": [
-        "source:repo:s1233-screening-extraction",
-        "source:totalsegmentator-v2.0.1:s1233:iliac-artery-left",
-        "source:totalsegmentator-v2.0.1:s1233:iliac-artery-right"
-      ],
-      "partIds": [
-        "iliac-artery-left",
-        "iliac-artery-right"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "iliac-artery-left",
-          "path": "models/iliac_arteries_s1233/exports/r01/iliac-artery-left.mesh",
-          "format": "mesh",
-          "sha256": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
-          "bytes": 41864,
-          "triangles": 2324,
-          "partIds": [
-            "iliac-artery-left"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "sourceId": "source:repo:s1233-screening-extraction",
+          "title": "Retained transverse screening label extraction",
+          "sourceType": "repository recipe",
+          "subject": "s1233",
+          "license": "Repository replay code; source masks use CC BY 4.0",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "build_aortic_screening.py"
+          },
+          "sha256": "372e97b9aceec6a80234af43c8a2ab61fc139c55f39f63e873d2728ceda32e6f",
+          "bytes": 13020,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+              "bytes": 22560
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:iliac-artery-left",
+          "title": "TotalSegmentator v2.0.1 s1233 iliac_artery_left mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "d4329e10f6e2339a1ea1acd40592bffbda1979ff63e16554ef3c0788a0284204",
+          "bytes": 125218
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:iliac-artery-right",
+          "title": "TotalSegmentator v2.0.1 s1233 iliac_artery_right mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "621ae2643717bd282cabcd4f990d6cc8b3a23408cdac64b55d147d874a508f7c",
+          "bytes": 125373
+        }
+      ],
+      "parts": [
+        {
+          "partId": "iliac-artery-left",
+          "label": "Left iliac display segment",
+          "registration": "native"
+        },
+        {
+          "partId": "iliac-artery-right",
+          "label": "Right iliac display segment",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "28e09f8fbf956bf294846d044c962617b26d734e42537c512e4a53986bce7672",
+            "bytes": 1591
           },
           "frame": {
             "convention": "voxel-index",
             "units": "voxel",
-            "evidence": "assemblies/workshop-s1233/inputs.json",
-            "sweep": "aortic-screening",
-            "slot": "iliac_artery_left"
-          }
-        },
-        {
-          "id": "iliac-artery-right",
-          "path": "models/iliac_arteries_s1233/exports/r01/iliac-artery-right.mesh",
-          "format": "mesh",
-          "sha256": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
-          "bytes": 44168,
-          "triangles": 2452,
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            },
+            "sweep": "aortic-screening"
+          },
+          "sourceIds": [
+            "source:repo:s1233-screening-extraction",
+            "source:totalsegmentator-v2.0.1:s1233:iliac-artery-left",
+            "source:totalsegmentator-v2.0.1:s1233:iliac-artery-right"
+          ],
           "partIds": [
+            "iliac-artery-left",
             "iliac-artery-right"
           ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
+          "exports": [
+            {
+              "id": "iliac-artery-left",
+              "format": "mesh",
+              "sha256": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+              "bytes": 41864,
+              "triangles": 2324,
+              "partIds": [
+                "iliac-artery-left"
               ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "frame": {
+                "convention": "voxel-index",
+                "units": "voxel",
+                "evidence": {
+                  "owner": "assemblies/workshop-s1233",
+                  "member": "inputs.json"
+                },
+                "sweep": "aortic-screening",
+                "slot": "iliac_artery_left"
+              },
+              "localPath": "exports/r01/iliac-artery-left.mesh"
+            },
+            {
+              "id": "iliac-artery-right",
+              "format": "mesh",
+              "sha256": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+              "bytes": 44168,
+              "triangles": 2452,
+              "partIds": [
+                "iliac-artery-right"
               ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          },
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "evidence": "assemblies/workshop-s1233/inputs.json",
-            "sweep": "aortic-screening",
-            "slot": "iliac_artery_right"
-          }
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "frame": {
+                "convention": "voxel-index",
+                "units": "voxel",
+                "evidence": {
+                  "owner": "assemblies/workshop-s1233",
+                  "member": "inputs.json"
+                },
+                "sweep": "aortic-screening",
+                "slot": "iliac_artery_right"
+              },
+              "localPath": "exports/r01/iliac-artery-right.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
+          "bytes": 41864,
+          "localPath": "exports/r01/iliac-artery-left.mesh"
+        },
+        {
+          "sha256": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
+          "bytes": 44168,
+          "localPath": "exports/r01/iliac-artery-right.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": []
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/iliac_arteries_s1233/exports/r01/iliac-artery-left.mesh",
-      "sha256": "ab2de47618e90d8c134cda47cf34816240b65658a968dfea41924474bae7343e",
-      "bytes": 41864
-    },
-    {
-      "path": "models/iliac_arteries_s1233/exports/r01/iliac-artery-right.mesh",
-      "sha256": "063c9722beb92caa3a6cddf3be3a9fbe0075cd1fcfb5c4ddf11061a8a95845c6",
-      "bytes": 44168
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": []
+  ]
 }

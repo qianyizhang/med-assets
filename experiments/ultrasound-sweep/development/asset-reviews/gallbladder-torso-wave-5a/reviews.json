@@ -13,8 +13,8 @@
       "part": "torso",
       "meshSha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
       "baseline": "8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b",
-      "revision": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso",
-      "reviewer": "Astra High \u00b7 independent agent assessment",
+      "revision": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
+      "reviewer": "Astra High · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the anterior probe seat and orient its field relative to the gallbladder and adjacent liver at frames 12 and 48.",
@@ -32,12 +32,12 @@
       },
       "note": "This assessment covers static modeled probe seating and field direction at these two stops. The separately reviewed r01 gallbladder organ task retains its original scope.",
       "comparison": {
-        "label": "Gallbladder long axis \u00b7 frame 12",
+        "label": "Gallbladder long axis · frame 12",
         "candidate": "asset-reviews/gallbladder-torso-wave-5a/frame-12.webp",
         "candidateLabel": "Retained and reduced torso at matched cameras and opacity",
         "views": [
           {
-            "label": "Gallbladder short axis \u00b7 frame 48",
+            "label": "Gallbladder short axis · frame 48",
             "candidate": "asset-reviews/gallbladder-torso-wave-5a/frame-48.webp",
             "candidateLabel": "Retained and reduced torso at matched cameras and opacity"
           }
@@ -48,7 +48,9 @@
           "label": "Independent contact, geometry and outline measurements",
           "href": "asset-reviews/gallbladder-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso"
     }
   ]
 }

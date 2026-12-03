@@ -1,17 +1,20 @@
 """Check exact ports and physical relationships for the mid-trimester wall slice."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import shutil
 import subprocess
 from pathlib import Path
 
+from assetkit.ultrasound.runtime import runtime_file
+
 import numpy as np
 import pymeshlab
 from build import (
     FIT,
     REPO,
-    STUDY,
     STYLE,
     crop_segments,
     fit,
@@ -50,7 +53,7 @@ def check_ports(temp, output):
     for key in STYLE:
         spec, body = read_part(key)
         ref = spec["ref"]
-        owner = read(REPO / ref["record"])
+        owner = load_recipe_asset(REPO / ref['record'])
         claim = next(
             e
             for r in owner["revisions"]
@@ -224,7 +227,7 @@ def main():
     organized = temp / "worked/tours/pregnancy"
     organized.mkdir(parents=True, exist_ok=True)
     for target in (temp / "mesh-slicer.js", temp / "worked/mesh-slicer.js"):
-        shutil.copyfile(STUDY / "mesh-slicer.js", target)
+        shutil.copyfile(runtime_file(REPO, "mesh-slicer.js"), target)
     for key, value in modules("pregnancy-mid").items():
         (organized / key).write_bytes(value)
     bodies = check_ports(temp, args.bundle)

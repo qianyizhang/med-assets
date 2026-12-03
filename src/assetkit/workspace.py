@@ -181,12 +181,14 @@ class Workspace:
         include_legacy_adapters: bool = True,
         inspect_glbs: bool = False,
         review_target: str | None = None,
+        pending_record: tuple[str, dict[str, Any]] | None = None,
     ) -> Workspace:
         root = repo.resolve()
         registry = AssetRegistry.load(
             root,
             include_legacy_adapters=include_legacy_adapters,
             inspect_glbs=inspect_glbs,
+            pending_record=pending_record,
         )
         review_paths = (
             registry.match_target(review_target)[1]

@@ -1,13 +1,14 @@
 """Replay an atlas-local eccentric plaque on the corrected native right ICA sector."""
 
 import argparse
-import json
 import struct
 from pathlib import Path
 
 import numpy as np
-from med_assets.artifacts import install_verified_bytes, verify_bytes
 from scipy.optimize import brentq
+
+from assetkit.recipe_inputs import load_recipe_asset
+from med_assets.artifacts import install_verified_bytes, verify_bytes
 
 OWNER = Path(__file__).resolve().parent
 REPO = OWNER.parents[1]
@@ -159,7 +160,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Fresh directory for replay")
     args = parser.parse_args()
-    record = json.loads(RECORD.read_text())
+    record = load_recipe_asset(RECORD)
     versions = record["revisions"][0]["exports"]
     outputs = build(source_mesh(record))
     for version in versions:

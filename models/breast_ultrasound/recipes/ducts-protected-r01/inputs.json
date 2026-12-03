@@ -91,8 +91,8 @@
     },
     {
       "path": "models/breast_ultrasound/verify.py",
-      "sha256": "61d6a5710868ffbf7f0ce894b845ea7199ba297d6581e13a0ca05383ca0c8fe0",
-      "bytes": 7142
+      "sha256": "3712d2c92fc6287bdc57928cd9220e54ceb7014189765ecd59dbf10a3858684c",
+      "bytes": 6748
     }
   ],
   "routes": {

@@ -1,5 +1,7 @@
 """Replay the opt-in standalone AS authoring declaration from exact saved Worked evidence."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import math
@@ -117,7 +119,7 @@ def part_row(key):
         else "chambers"
     )
     owner = PORTS[family]
-    record = read(REPO / owner)
+    record = load_recipe_asset(REPO / owner)
     revision = record["revisions"][0]
     name = f"as-{key}" if calibrated else key
     export = next(row for row in revision["exports"] if row["id"] == name)

@@ -23,7 +23,7 @@
     "payloadBytes": 141588243,
     "key": "library/med-assets/teaching/afa6ed28-1fa4-40d5-af01-643460a53471--med-assets-teaching-c803735.zip",
     "checksumList": {
-      "path": "sites/body-systems-survey/backup-sha256.txt",
+      "path": "lessons/body-systems/backup-sha256.txt",
       "bytes": 40611,
       "sha256": "97932c7798ec234ae83d00f63d23a05b52f44057ceac369b43dc019f44245068"
     },

@@ -1,0 +1,532 @@
+{
+  "packages": [
+    {
+      "target": "assemblies/musculoskeletal-teaching/asset.record.json",
+      "records": [
+        "assemblies/musculoskeletal-teaching/asset.record.json"
+      ],
+      "assetIds": [
+        "assembly:z-anatomy:achilles-context"
+      ],
+      "resultSha256": "d50ad0b1aca06d58ee8436aac2265d583e08ade8cd64a4677c5509cd9c605398"
+    },
+    {
+      "target": "models/adipose-context/asset.record.json",
+      "records": [
+        "models/adipose-context/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:adipose-pads"
+      ],
+      "resultSha256": "bd8c92861eef73e85fc1f39fbce9b42505344189b50717a41f5dbd2fc50f64ed"
+    },
+    {
+      "target": "models/adrenals/asset.record.json",
+      "records": [
+        "models/adrenals/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:adrenals"
+      ],
+      "resultSha256": "d1f1c875b02b58c2f31b1994d98a58ea4dc988771ac39c469ba72a3074eef2b3"
+    },
+    {
+      "target": "models/aortic_tree_z/asset.record.json",
+      "records": [
+        "models/aortic_tree_z/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:aortic-tree"
+      ],
+      "resultSha256": "9dd93bd3d4b0e9bc34934c33d3c7033dc0bf185ff20985b4bf8d9006d0b7c31b"
+    },
+    {
+      "target": "models/bladder/asset.record.json",
+      "records": [
+        "models/bladder/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:bladder"
+      ],
+      "resultSha256": "0fdb1808ee18ab8a12158895a2b706998888ddafec83fc4322fcd160546b9d58"
+    },
+    {
+      "target": "models/blood_cell_study/asset.record.json",
+      "records": [
+        "models/blood_cell_study/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:blood-cell-forms"
+      ],
+      "resultSha256": "686208bc98e5eee105517afda9f94ecb8e67e5c9d3c491f790d69caa0190d0b0"
+    },
+    {
+      "target": "models/bone_marrow/asset.record.json",
+      "records": [
+        "models/bone_marrow/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:femoral-marrow-cutaway"
+      ],
+      "resultSha256": "5e42fac7f8fb84eb837a00f5b02a1549272d0e96266ebb57dd759009a08392a5"
+    },
+    {
+      "target": "models/brain/asset.record.json",
+      "records": [
+        "models/brain/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:brain-exterior"
+      ],
+      "resultSha256": "8210c92cea29302f122b6bf6b28805a9667369c6586454a0da619ddce2f2eca2"
+    },
+    {
+      "target": "models/bronchial_tree/asset.record.json",
+      "records": [
+        "models/bronchial_tree/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:workshop:bronchial-first-fork"
+      ],
+      "resultSha256": "50d210796f5c04f2de1c5cdeb07b4a6b2c04557af704d08cfa46188638fca72b"
+    },
+    {
+      "target": "models/dental-root-support/asset.record.json",
+      "records": [
+        "models/dental-root-support/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:synthetic:molar-root-support"
+      ],
+      "resultSha256": "da576fd12787a3817089d9553f2ae70659913a02e0ccccdf4825322252b4c01e"
+    },
+    {
+      "target": "models/dental_specimens/uff_tomo1b/asset.record.json",
+      "records": [
+        "models/dental_specimens/uff_tomo1b/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:uff:tomo1b"
+      ],
+      "resultSha256": "e36e431889559574c6823fb2d9ab24ae94879df9d14c23c8ae41a63d83b8a01a"
+    },
+    {
+      "target": "models/diaphragm/asset.record.json",
+      "records": [
+        "models/diaphragm/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:diaphragm"
+      ],
+      "resultSha256": "6516d94c3971a414a7f1d636d0c7438d2b6b01f36da067af8f978adb89e011f6"
+    },
+    {
+      "target": "models/ears_z/asset.record.json",
+      "records": [
+        "models/ears_z/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:auricles"
+      ],
+      "resultSha256": "aa0e4452ee16a8bdb73298a031025a14030275c93743191dd9b9f710d308eb6b"
+    },
+    {
+      "target": "models/esophagus_wall/asset.record.json",
+      "records": [
+        "models/esophagus_wall/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:esophageal-wall"
+      ],
+      "resultSha256": "1ee188fa088cf49792a8b6c9e618df6ec7e38c8516ddcf9ecc0fe3e3babe43f4"
+    },
+    {
+      "target": "models/eye_anterior_segment/asset.record.json",
+      "records": [
+        "models/eye_anterior_segment/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:eye-anterior-segment"
+      ],
+      "resultSha256": "cfb5854e8824ebfea95f1820ac8c4ac697df5133d986e31eab060a8bfc6c94d1"
+    },
+    {
+      "target": "models/eye_exterior/asset.record.json",
+      "records": [
+        "models/eye_exterior/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:eye-exterior-courses"
+      ],
+      "resultSha256": "bf185807037c6c0f3ac3ea9f04d1321cb29a9f6bec0ac134d10edc8016c8fde9"
+    },
+    {
+      "target": "models/hypothalamus/asset.record.json",
+      "records": [
+        "models/hypothalamus/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:hypothalamus"
+      ],
+      "resultSha256": "95fd7ba63a3a49cd165898e3b7f1af3ebe5996db06e3f3e0112fafb689683a71"
+    },
+    {
+      "target": "models/kidney_left/asset.record.json",
+      "records": [
+        "models/kidney_left/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:kidney-left"
+      ],
+      "resultSha256": "e7c2a263b79fa586eb103beb121d1ec6dcbb3d413ae8d1a248a3cdf57d416a13"
+    },
+    {
+      "target": "models/kidney_right/asset.record.json",
+      "records": [
+        "models/kidney_right/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:kidney-right"
+      ],
+      "resultSha256": "a2774d801cb7085aef6efc574edede2c26766b047eb5b7377c51a195782cb4d6"
+    },
+    {
+      "target": "models/large-intestine/asset.record.json",
+      "records": [
+        "models/large-intestine/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:large-bowel"
+      ],
+      "resultSha256": "d1d7222b40472afe142524bf45d01e349080035e3da8effabff2e398aa37cd37"
+    },
+    {
+      "target": "models/liver/asset.record.json",
+      "records": [
+        "models/liver/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:liver"
+      ],
+      "resultSha256": "379337068b34a49c0c8909f2db0364e3c9a18b72334ebc9b2a6abde848ed571f"
+    },
+    {
+      "target": "models/lung_pair/asset.record.json",
+      "records": [
+        "models/lung_pair/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:female-lung-pair"
+      ],
+      "resultSha256": "2185cead282b0a813a1de3398fdb950d76dca604bf5a4ea14cf04eb8de75c350"
+    },
+    {
+      "target": "models/lymph-collecting-routes/asset.record.json",
+      "records": [
+        "models/lymph-collecting-routes/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:lymph-collecting-routes"
+      ],
+      "resultSha256": "a2bb51927e3c4227ce787235f3f9b4f064f8250115ccf670814c0ccf6cb0afa2"
+    },
+    {
+      "target": "models/muscle/asset.record.json",
+      "records": [
+        "models/muscle/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:muscle"
+      ],
+      "resultSha256": "c4baf1f7d61fca3e321af9f275189d97adda4dce8b30f678c0a6ac7feaedd3c3"
+    },
+    {
+      "target": "models/nose_sinuses/asset.record.json",
+      "records": [
+        "models/nose_sinuses/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:nih3d:nasal-airspace"
+      ],
+      "resultSha256": "c73bfe2587bec8c15f441930f7ec257776d58db6fed959fdbd22853c334ee942"
+    },
+    {
+      "target": "models/ovaries/asset.record.json",
+      "records": [
+        "models/ovaries/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:ovaries"
+      ],
+      "resultSha256": "64bb6b442797fc31882c0485ce65996ddf7cb96248b5274196d59a0a32efb697"
+    },
+    {
+      "target": "models/pancreas/asset.record.json",
+      "records": [
+        "models/pancreas/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:pancreas"
+      ],
+      "resultSha256": "8be14b06654d3d5da29131a4407c5221f3ff3d8b06631a7b19a20abdb7914840"
+    },
+    {
+      "target": "models/parathyroids/asset.record.json",
+      "records": [
+        "models/parathyroids/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:parathyroids"
+      ],
+      "resultSha256": "4f2e12310fc09b308fe4c5e457db1f51cfa86de2cc507de098e92d8c355d4b53"
+    },
+    {
+      "target": "models/parotid_glands/asset.record.json",
+      "records": [
+        "models/parotid_glands/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:parotid-pair"
+      ],
+      "resultSha256": "0a4bdc9fbb5dd3ac94ddff63b674e45400604e4afff275af3d1f6648f1cd7f78"
+    },
+    {
+      "target": "models/penis/asset.record.json",
+      "records": [
+        "models/penis/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:penile-components"
+      ],
+      "resultSha256": "b4206bc4b9d1d64d7a922eec971e12ea5639d119da469be25292049e99c0e66f"
+    },
+    {
+      "target": "models/pharynx_larynx/asset.record.json",
+      "records": [
+        "models/pharynx_larynx/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:pharynx-larynx"
+      ],
+      "resultSha256": "eba49e586e864d315b2db2987db2e569449e39f9e224ac93f9eafa64f14cc119"
+    },
+    {
+      "target": "models/pituitary/asset.record.json",
+      "records": [
+        "models/pituitary/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:pituitary"
+      ],
+      "resultSha256": "a8b29e00c256c8f4f85ebea0ee18d102508f46618113b0eeae1e232c96951902"
+    },
+    {
+      "target": "models/prostate/asset.record.json",
+      "records": [
+        "models/prostate/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:prostate"
+      ],
+      "resultSha256": "0862a2458e6eb1a1a7c35eefe6d65851c584695c664a4c790244d9a3949b0678"
+    },
+    {
+      "target": "models/salivary_glands/asset.record.json",
+      "records": [
+        "models/salivary_glands/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:major-salivary-glands"
+      ],
+      "resultSha256": "28bb4ca4d9b62f5bcdc018cdf4efc1123ccbbf2dabf0cabd665cba30f3b9d686"
+    },
+    {
+      "target": "models/small-intestine/asset.record.json",
+      "records": [
+        "models/small-intestine/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:small-intestine"
+      ],
+      "resultSha256": "96870f4a960ad2ae9b23ca9384f35c0227f480f1d967553b2fd0cbe803706bd8"
+    },
+    {
+      "target": "models/spinal_cord/asset.record.json",
+      "records": [
+        "models/spinal_cord/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:spinal-roots"
+      ],
+      "resultSha256": "df01960b4e23610d494fdc913c3fa5948d201ab3dc3161cea678cd8c46a46f6a"
+    },
+    {
+      "target": "models/spleen/asset.record.json",
+      "records": [
+        "models/spleen/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:spleen"
+      ],
+      "resultSha256": "22cb369d4387b0f81f50fb9d69d6a05641b26360bc91154a3c04fa0e7816635e"
+    },
+    {
+      "target": "models/teeth_gums/asset.record.json",
+      "records": [
+        "models/teeth_gums/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:teeth-gums"
+      ],
+      "resultSha256": "e4469e515f3436704b8752bdb36ec8136db0305a1a87850fd13c567d1e3c7f5e"
+    },
+    {
+      "target": "models/testes/asset.record.json",
+      "records": [
+        "models/testes/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:testicular-region"
+      ],
+      "resultSha256": "a36ad30f185422dc7a6fd7f9042fd67a121184fd26e68e6d8e61ee4f0b51daee"
+    },
+    {
+      "target": "models/thymus/asset.record.json",
+      "records": [
+        "models/thymus/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:bp3d:thymus"
+      ],
+      "resultSha256": "fee91ea57b185c0fe061c142038245e71499c4d3ef14438944fff457ac860803"
+    },
+    {
+      "target": "models/thyroid_ct_s0189/asset.record.json",
+      "records": [
+        "models/thyroid_ct_s0189/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:s0189:thyroid"
+      ],
+      "resultSha256": "a8b6173c7ab4635304fc2335a93b3f6f0ab08b5c76880f94baf948eeff0f5355"
+    },
+    {
+      "target": "models/tongue_authored_study/asset.record.json",
+      "records": [
+        "models/tongue_authored_study/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra-hybrid:tongue"
+      ],
+      "resultSha256": "0a74cefb96397c57ea47f11dd0c634c3a31c8a8f90ccb0a702368a51dc618393"
+    },
+    {
+      "target": "models/urethra_male/asset.record.json",
+      "records": [
+        "models/urethra_male/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:male-urethral-context"
+      ],
+      "resultSha256": "73e7d6290a44bb1e81b82a3d3a83f8fa83d98b0c9416a2caded721f2013cede6"
+    },
+    {
+      "target": "models/uterus/asset.record.json",
+      "records": [
+        "models/uterus/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:hra:uterus"
+      ],
+      "resultSha256": "25f75ec1264ff05cab25b5ab16a97a412b56c6948579657fc2c2aec42f72822d"
+    },
+    {
+      "target": "models/vertebrae_L3/asset.record.json",
+      "records": [
+        "models/vertebrae_L3/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:s1233:l3-vertebra"
+      ],
+      "resultSha256": "c36c2525d92a10adf3922779e6f7326d8191b6f1d1c1bc51077354c3d0183783"
+    }
+  ],
+  "sharedOwners": [
+    "assemblies/bladder-pancreas/recipes/recipe",
+    "assemblies/hra-female-pelvis",
+    "assemblies/kidney-pair/recipes",
+    "assemblies/liver-spleen/recipes",
+    "reviews/bladder/hra-female-context-r03",
+    "reviews/bone_marrow/2026-10-26-source-cutaway-r05",
+    "reviews/diaphragm/2026-10-24-z-static-study",
+    "reviews/draft_muscle/2026-10-23-achilles-context",
+    "reviews/esophagus_wall/2026-10-25-authored-teaching",
+    "reviews/eye_anterior_segment/2026-10-23-hra-v1.3-r01",
+    "reviews/eye_exterior/2026-10-30-z-native-courses-r01",
+    "reviews/kidney_left/2026-10-23-hra-female-v1.3-r02",
+    "reviews/kidney_right/2026-10-23-hra-female-v1.3-r02",
+    "reviews/muscle/2026-10-24-bounded-migration",
+    "reviews/pancreas/hra-female-context-r04",
+    "reviews/salivary_glands/2026-10-26-native-scoped-r02",
+    "reviews/teaching-assessments/2026-11-23-salivary-shared-source",
+    "reviews/teaching-assessments/reopen-economy",
+    "reviews/teaching-assessments/reopen-regional",
+    "sources/datasets/bodyparts3d",
+    "sources/datasets/bp3d-4.0-glands",
+    "sources/datasets/bp3d-4.0-head-studies",
+    "sources/datasets/hra",
+    "sources/datasets/muscle-bounded",
+    "sources/datasets/uff-ds-uct-002",
+    "sources/datasets/z-anatomy",
+    "sources/nose_sinuses/nih3d-airspace-r01"
+  ],
+  "evidenceRepins": {
+    "assemblies/musculoskeletal-teaching/2026-10-23/README.md": {
+      "before": "7874eb7e9bf288b9f24c12d3858f6aa190342c778bded158cc24a65262dab061",
+      "after": "51246514975db809884dbcc1c253bc76141c7221436b736e08d58d40757a4c99"
+    },
+    "models/diaphragm/exports/normal-pack-r02/README.md": {
+      "before": "54ff6f77c6e1ada88e02394f5dd646be7fa1d53054cf6c6409f485fe79023bb7",
+      "after": "29314be6d5a2e1bf8ed70eb1826063482d3a7019e83f3581e38945f01402ee82"
+    },
+    "models/muscle/exports/teaching-economy-r02/README.md": {
+      "before": "cb9b0fb65e30effa5033cb4b1fe6aaa059c23cefdf6a36b4389c033c8ddf32c9",
+      "after": "e7023a95a7b1265e11b939bc0d2d53a79ed050017700f7f691b9efff9285ec33"
+    },
+    "models/nose_sinuses/exports/index-pack-r02/README.md": {
+      "before": "151d23dd65b23de806323ea6c50322d5a9749ab7a3db2e10b8206c32334c390a",
+      "after": "9dcdf24cfdecec95551af61bfaa64f08b49353835241be8a26c43151b66981bb"
+    },
+    "reviews/teaching-assessments/reopen-regional/trials.py": {
+      "before": "6ad960fa1e1907d5b2c080c7327447763f9cb70f2033891bd916aa6ece7be814",
+      "after": "719290ea3ce662b3aae23662ed5edae139bb934ef43addb23d63d29e0c4e3d4c"
+    },
+    "models/spinal_cord/exports/authored-roots-r04/README.md": {
+      "before": "a181a85a970c7bc81e8ccdf69938ee5972ddc0d494797860e90b5390b9f21e02",
+      "after": "724667aec234620984655b3deb35e249ad5dd38b7a27774307d67000c566fd93"
+    },
+    "models/spinal_cord/exports/teaching-economy-r02/README.md": {
+      "before": "36dd5f4b125d3090133c56d2d937229f858e927a6dd1fa2f37ca0bdc6b171d51",
+      "after": "70cab7e31bb7f9dfdacbd2fe7057fc9990c04ebd55c4d9d4aacfbe0f66c03154"
+    },
+    "models/brain/exports/teaching-economy-r02/README.md": {
+      "before": "709aa14e6aad6c04115a2038bc6ce01bdcc049de9fc359ebfa0c78eb5b0af08c",
+      "after": "205fb8a0cbd6b036b54d75da17830f89a151b4ba3170f72564fcfd20d35946db"
+    },
+    "models/dental_specimens/uff_tomo1b/exports/r01/README.md": {
+      "before": "fdaf14630337c5f3ee0129c5809ba900625ad80296d8996c2c1b97793b8c89e6",
+      "after": "0b5d0053b417beb26f56246887d31456e7a8afb4ca254683ddefd07a4169777d"
+    },
+    "models/esophagus_wall/exports/authored-cutaway-r01/README.md": {
+      "before": "3cb15dd9a9a71f5b469372568161556af33c23fb24746b96c4e1dc572d2f1722",
+      "after": "95fda65ebbc27ecc61062723cebde9961fd21456de63de098cd940cf99eafa5a"
+    }
+  },
+  "sourceRefs": {
+    "body/anatomy-workshop-r1/meshes/vertebrae_L3.glb": {
+      "asset": "anatomy:workshop:s1233-body",
+      "revision": "r1",
+      "export": "vertebrae-l3"
+    }
+  }
+}

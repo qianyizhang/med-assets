@@ -25,6 +25,7 @@ from worked_slicer.compact import encoded, expand_chapter
 from worked_slicer.pregnancy_runtime import check_chapters, modules
 
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.runtime import runtime_file
 from models.pregnancy_late_free_loop_artery import rebuild as arterial
 from models.pregnancy_late_limited_biometry import rebuild as fit
 from models.pregnancy_late_ultrasound import rebuild_placenta as hra
@@ -581,7 +582,7 @@ def collect_runtime(chapters, parts, paths, shadow, out):
     write(path, request)
     with TemporaryDirectory(prefix="limited-runtime-", dir=out) as directory:
         root = Path(directory)
-        copyfile(STUDY / "mesh-slicer.js", root / "mesh-slicer.js")
+        copyfile(runtime_file(REPO, "mesh-slicer.js"), root / "mesh-slicer.js")
         owner = root / "cases/pregnancy"
         owner.mkdir(parents=True)
         for file, raw in modules("pregnancy-late").items():

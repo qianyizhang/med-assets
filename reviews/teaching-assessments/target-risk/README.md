@@ -24,7 +24,7 @@ Run from the repository root with Blender 5.2.3 build fab76e95306d, Python 3.12,
 review=reviews/teaching-assessments/target-risk
 scratch=.artifacts/taq-017-replay
 mkdir "$scratch"
-python3.12 tools/rebuild_asset.py heart/Cardiac_Atlas_Animated/recipes/wall-motion-r01.json "$scratch/heart"
+uv run python tools/rebuild_asset.py heart/Cardiac_Atlas_Animated/recipes/wall-motion-r01.json "$scratch/heart"
 python3.12 assemblies/hra-female-pelvis/build.py "$scratch/pelvis"
 eye=models/eye_anterior_segment/recipes/teaching
 baseline=models/eye_anterior_segment/exports/hra-v1.3-r01/anterior_segment.glb

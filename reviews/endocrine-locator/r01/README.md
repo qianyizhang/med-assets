@@ -1,6 +1,6 @@
 # Endocrine locator review
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Editable source, model, references and replay](../../../assemblies/endocrine-locator/r01/README.md). The GLB is 1,792,144 bytes, SHA-256 `bf7f9d786f354b9c4e9fb73fc63265752a27033371f8fb19353d7a1b4d951469`. The 1,040,277-byte BLEND is `e9716f1c2e5ae727691274723aa8909c9b4fd9eca16a1a2fdb635ecb45a70dc8`. The [render receipt](renders.json) binds every screenshot to this GLB, identifies visible structures and reports the matched camera scale for each pair.
 

@@ -1,5 +1,7 @@
 """Bind the saved plaque teaching stations to the governed Z-Anatomy duplex frame."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import importlib.util
 import json
@@ -81,7 +83,7 @@ def mark(part, key, title, pose, point):
 
 
 def registered_parts(source):
-    record = json.loads(RECORD.read_bytes())
+    record = load_recipe_asset(RECORD)
     affected = plaque.build(source.references["right-ica"])
     wall = source.part("right-ica") | {
         "id": WALL,

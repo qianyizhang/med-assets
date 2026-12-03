@@ -18,7 +18,9 @@ from trimesh.proximity import closest_point_naive
 from trimesh.remesh import subdivide
 from verify_mesh_slicer import contour_error, endpoint_error, loop_segments, sampled_segments
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from anatomy_pose import posed_vertices
+from assetkit.registry import AssetRegistry, ExportRef
+from assetkit.ultrasound.compact import load_visit
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
@@ -36,7 +38,7 @@ SAVED = 12
 STEP_MM = 0.02
 OWNER = "anatomy:authored:axillary-worked"
 NATIVE = "anatomy:authored:axilla-ultrasound"
-TORSO_SHA = "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc"
+TORSO_SHA = "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
 ORIGINAL_MEASUREMENTS = {
     "axillary-node-long": "Cortex 4.4 mm · Length 28 mm",
     "axillary-node-short": "Cortex 3.8 mm · Short axis 9.2 mm",
@@ -82,20 +84,24 @@ def pinned_geometry(path, digest):
     return v.astype(float), f
 
 
-def geometry_row(registry, id_, asset, revision, export, record, label, color, tissue, opacity):
-    coordinates = dict(asset=asset, revision=revision, export=export, record=record)
-    _, _, port = registry.require_record_export(RecordExportRef.model_validate(coordinates))
+def geometry_row(registry, id_, asset, revision, export, label, color, tissue, opacity):
+    ref = ExportRef(asset=asset, revision=revision, export=export)
+    resolved = registry.require_export(ref)
+    if resolved.local_path is None:
+        raise ValueError(f"Worked replay requires a local mesh for {ref.key}")
+    port = resolved.pin
     part = dict(
-        id=id_, label=label, ref=coordinates, file=f"worked-axilla-{id_}.mesh", sha256=port.sha256,
+        id=id_, label=label, ref=ref.model_dump(), file=f"worked-axilla-{id_}.mesh", sha256=port.sha256,
         bytes=port.bytes, color=color, opacity=opacity, tissue=tissue, displayOnly=tissue is None,
     )
-    return part, REPO / port.path
+    return part, resolved.local_path
 
 
 def part_rows():
     native = "models/axilla_ultrasound/asset.record.json"
     variant = "models/axillary_nodes_worked/asset.record.json"
-    registry = AssetRegistry.load_records(REPO, [native, variant])
+    shared = "models/breast_ultrasound/asset.record.json"
+    registry = AssetRegistry.load_records(REPO, [native, variant, shared])
     variants = []
     for side in ("right", "left"):
         for kind, color, tissue, opacity in (
@@ -103,20 +109,21 @@ def part_rows():
         ):
             id_ = f"{side}-{kind}"
             name = "node cortex exterior" if kind == "capsule" else "fatty hilum"
-            variants.append(geometry_row(registry, id_, OWNER, "r01", id_, variant,
+            variants.append(geometry_row(registry, id_, OWNER, "r01", id_,
                                          f"{side.title()} {name}", color, tissue, opacity))
     context = [
-        geometry_row(registry, "torso", NATIVE, "torso-r01", "torso", native,
+        geometry_row(registry, "torso", "anatomy:authored:breast-ultrasound", "torso-shared-r01", "torso",
                      "Fitted HRA axillary exterior", "#cc926f", None, 0.32),
-        geometry_row(registry, "right-vessel", NATIVE, "vessels-r01", "axillary-vein", native,
+        geometry_row(registry, "right-vessel", NATIVE, "vessels-r01", "axillary-vein",
                      "Right axillary vein · orientation", "#528eca", None, 0.75),
     ]
+    context[0][0]["pose"] = "axilla-arm-abduction-r01"
     if context[0][0]["sha256"] != TORSO_SHA:
         raise ValueError("The governed fit needs the original native torso")
     return variants + context
 
 
-def seeded_pose(landmark, axis, torso):
+def seeded_pose(landmark, axis, torso, saved_contact=None):
     c = np.asarray(landmark["contact"])
     basis = np.asarray(landmark["basis"])
     width, beam = basis[:, axis], basis[:, 2]
@@ -124,10 +131,14 @@ def seeded_pose(landmark, axis, torso):
         contact=c.tolist(), width=width.tolist(), beam=beam.tolist(),
         fieldWidthMm=40, fieldDepthMm=34, probeWidthMm=32,
     )
-    heights = footprint_hits(torso, pose, np.linspace(-16, 16, 33), np.linspace(-4, 4, 9))
-    center = heights[4, 16]
-    pose["contact"] = (c + center / VOXEL_MM * beam).round(9).tolist()
-    residual = heights - center
+    if saved_contact is not None:
+        # Measure the displayed exterior at the issued acquisition plane.
+        pose["contact"] = saved_contact
+    residual = footprint_hits(torso, pose, np.linspace(-16, 16, 33), np.linspace(-4, 4, 9))
+    if saved_contact is None:
+        center = residual[4, 16]
+        pose["contact"] = (c + center / VOXEL_MM * beam).round(9).tolist()
+        residual = residual - center
     if np.max(np.abs(residual)) > 2.5:
         raise ValueError("Fitted exterior misses the closed probe footprint bound")
     return pose, [round(float(residual.min()), 5), round(float(residual.max()), 5)]
@@ -209,16 +220,18 @@ def source_inputs(frozen_path):
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     fitted, landmarks = recipe["fit"](Path(os.environ.get("HRA_SKIN", SKIN)))
     rows = part_rows()
+    registry = AssetRegistry.discover(REPO)
     payloads = {}
     for part, path in rows:
         id_ = part["id"]
         if id_ in fitted and mesh_bytes(*fitted[id_]) != path.read_bytes():
             raise ValueError(f"Governed fit did not reproduce exactly: {id_}")
-        payloads[id_] = pinned_geometry(path, part["sha256"])
+        vertices, faces = pinned_geometry(path, part["sha256"])
+        payloads[id_] = posed_vertices(registry, part, vertices), faces
     return freeze, landmarks, rows, payloads
 
 
-def plan(landmarks, payloads):
+def plan(landmarks, payloads, saved_contacts=None):
     meshes = {key: Trimesh(vertices=v, faces=f, process=False) for key, (v, f) in payloads.items()}
     proof = {
         side: nesting_proof(meshes[f"{side}-capsule"], meshes[f"{side}-hilum"], 2 if side == "right" else 3)
@@ -228,7 +241,8 @@ def plan(landmarks, payloads):
     for id_, settings in SETTINGS.items():
         side = settings["side"]
         identifiers = [f"{side}-capsule", f"{side}-hilum"]
-        pose, contact = seeded_pose(landmarks[side], settings["axis"], payloads["torso"])
+        saved = saved_contacts[id_] if saved_contacts is not None else None
+        pose, contact = seeded_pose(landmarks[side], settings["axis"], payloads["torso"], saved)
         profiles = {key: plane_segments(meshes[key], pose) for key in identifiers}
         calipers = {mark["id"]: endpoints(profiles, mark) for mark in settings["marks"]}
         center = float(calipers[settings["marks"][0]["id"]][0][0])
@@ -272,13 +286,23 @@ def runtime_meshes(rows, reference):
 
 def run_gate(visit, frozen_path, reference_path, output):
     freeze, landmarks, rows, geometries = source_inputs(frozen_path)
-    reference = plan(landmarks, geometries)
+    issued = reference_path.read_bytes()
+    issued_pin = visit["evidence"]["axillaReference"]["sha256"]
+    if sha256(issued).hexdigest() != issued_pin:
+        raise ValueError("Independent axillary reference differs from its issued pin")
+    replay_pin = visit["verification"].get("referenceReplaySha256")
+    saved_contacts = None
+    if replay_pin:
+        saved_contacts = {key: row["pose"]["contact"] for key, row in json.loads(issued)["chapters"].items()}
+    reference = plan(landmarks, geometries, saved_contacts)
     reference["freezeSha256"] = FREEZE_SHA
     reference["meshIdentities"] = {part["id"]: part["sha256"] for part, _ in rows}
     fresh = encoded(reference)
-    (output / "axilla-reference.json").write_bytes(fresh)
-    if fresh != reference_path.read_bytes():
+    if sha256(fresh).hexdigest() != (replay_pin or issued_pin):
         raise ValueError("Independent axillary reference did not match its pin")
+    replay_path = output / "axilla-reference.json"
+    if replay_path.resolve() != reference_path.resolve():
+        replay_path.write_bytes(fresh)
     config = visit["record"]["workedSlicer"]
     if config["coordinates"] != freeze["coordinates"] or config["material"] != freeze["material"]:
         raise ValueError("The axillary visit must use the frozen HRA frame and background")
@@ -412,7 +436,7 @@ def main():
     if args.visit is None:
         build(args.freeze, args.output)
     else:
-        run_gate(json.loads(args.visit.read_bytes()), args.freeze, args.reference, args.output)
+        run_gate(load_visit(args.visit)[0], args.freeze, args.reference, args.output)
 
 
 if __name__ == "__main__":

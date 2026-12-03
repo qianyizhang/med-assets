@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "assetId": "anatomy:authored:pregnancy-first",
+  "title": "First-trimester ultrasound reference anatomy",
+  "kind": "model",
+  "status": "provisional",
+  "owner": "models/pregnancy_first_ultrasound",
+  "concepts": [],
+  "sources": [
+    {
+      "sourceId": "source:gestation:first-field",
+      "title": "First-trimester analytic fields and native dimensions",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [
+        "The subject is one modeled singleton at approximately 12 weeks with an anteverted uterus and posterior placenta.",
+        "These ports support exterior orientation and modeled landmark placement. Clinical dating, nuchal translucency, measurements and diagnosis require separate evidence."
+      ],
+      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+      "bytes": 9634
+    },
+    {
+      "sourceId": "source:gestation:scene-scale",
+      "title": "Sweep player scene scale",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "limitations": [],
+      "path": "experiments/ultrasound-sweep/geometry.py",
+      "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+      "bytes": 1475
+    },
+    {
+      "sourceId": "source:gestation:first-shared-cord",
+      "title": "Exact packed first-trimester cord from the authored static field",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/shared-context-r02/inputs.json",
+      "bytes": 2137,
+      "sha256": "7fb9ab1c7ea203594ead2b0fadfd543617814657a2389100071abfd35f38361e",
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/shared-context-r02/rebuild.py",
+          "bytes": 1530,
+          "sha256": "5b0141c1935df85a3436b45bb2f0da62eb1093f60f22af134f3ba39efe27fff9"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/build_pregnancy.py",
+          "bytes": 13062,
+          "sha256": "58794c26c5486795080658d0d34023a7ff1d1f6531dce02a4ae8a8d2bd4006de"
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:first-maternal-context-r01",
+      "title": "Modeled maternal bladder from the exact authored standalone field",
+      "subject": "authored-pregnancy-12-weeks",
+      "sourceType": "project-authored field recipe",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/inputs.json",
+      "bytes": 2672,
+      "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d",
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/rebuild.py",
+          "bytes": 480,
+          "sha256": "efbfb4594efddd74d89853c48a6c9a0077f2655ffd010e4bc934577b3cde697b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/delivery.py",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/geometry.py",
+          "bytes": 1475,
+          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
+          "bytes": 9634,
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15"
+        },
+        {
+          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "path": "src/med_assets/ultrasound/maternal_mesh.py",
+          "bytes": 2764,
+          "sha256": "922e9de5aed315f87ed6048e0581f747f545effb9981533e954a6e3085cd4343"
+        }
+      ],
+      "limitations": [
+        "The same authored stage and native frame supply this reduced static orientation surface.",
+        "The original modeled acquisition and Worked playback retain their exact inputs and output bytes."
+      ]
+    },
+    {
+      "sourceId": "source:gestation:first-calvarium",
+      "title": "First-trimester authored calvarium",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/inputs.json",
+      "sha256": "c776e75f469825e3812a64f9b6eb8ad25130b8a100560f262c35ec520e39a30c",
+      "bytes": 2505,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/rebuild.py",
+          "sha256": "25bbcf4f73d69f14206c8e69bec5d5cf4e709bedb74c5c89c38cc1af56a1bb8a",
+          "bytes": 2369
+        },
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/blender-collapse.py",
+          "sha256": "cfdd318b429ab20ec79003a78e72a57b9e0a0ba5ade34889f3943bd13b6d4200",
+          "bytes": 1166
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:first-fetal-bladder",
+      "title": "First-trimester authored fetal bladder",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/inputs.json",
+      "sha256": "c26a4c75c3774c241f71617c8a891f6cbf9d5be108f5065b8e00d1afcba16ed7",
+      "bytes": 1827,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/rebuild.py",
+          "sha256": "8c67bfc00063ee3416e1aaaeb4c4129c400f386fb2d918449fe3869e88ae3656",
+          "bytes": 1407
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:first-fetal-detail-surfaces",
+      "title": "Four lighter authored 12-week fetal detail surfaces",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json",
+      "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
+      "bytes": 9526,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/rebuild.py",
+          "sha256": "f25993b20f2aba41d1d7614ae39132c3dc2e8df4d911b9673f523f132412f956",
+          "bytes": 2809
+        },
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/blender-collapse.py",
+          "sha256": "3b3c7e45d9023c9e02c88d4a285fbacfffcc061307f961e5412106298da4cdc0",
+          "bytes": 2745
+        }
+      ]
+    },
+    {
+      "sourceId": "source:gestation:first-choroid-plexus",
+      "title": "Authored first-trimester choroid plexus corner repair",
+      "sourceType": "project-authored field recipe",
+      "subject": "authored-pregnancy-12-weeks",
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+      "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/inputs.json",
+      "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+      "bytes": 4383,
+      "evidence": [
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/rebuild.py",
+          "sha256": "21e80c10b8d3a244eae897eb4408a7ee3b4110c4c40933b86c41b8303dedd276",
+          "bytes": 5866
+        },
+        {
+          "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/collapse.py",
+          "sha256": "046fe291f9bb9d5d3ee991a3dff3bdb9e92edf336869547800547427e123584c",
+          "bytes": 2665
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "fetus",
+      "label": "Fetal exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "amniotic-fluid",
+      "label": "Amniotic cavity",
+      "registration": "native"
+    },
+    {
+      "partId": "uterus",
+      "label": "Uterine wall and cervix",
+      "registration": "native"
+    },
+    {
+      "partId": "placenta",
+      "label": "Posterior placental exterior",
+      "registration": "native"
+    },
+    {
+      "partId": "umbilical-cord",
+      "label": "Modeled umbilical cord",
+      "registration": "native"
+    },
+    {
+      "partId": "torso",
+      "label": "First-trimester maternal torso",
+      "registration": "native"
+    },
+    {
+      "partId": "maternal-bladder",
+      "label": "Modeled maternal bladder",
+      "registration": "native"
+    },
+    {
+      "partId": "calvarium",
+      "label": "Calvarium",
+      "registration": "native"
+    },
+    {
+      "partId": "fetal-bladder",
+      "label": "Fetal bladder",
+      "registration": "native"
+    },
+    {
+      "partId": "nasal-bone",
+      "label": "Nasal bone",
+      "registration": "native"
+    },
+    {
+      "partId": "falx",
+      "label": "Falx",
+      "registration": "native"
+    },
+    {
+      "partId": "nuchal-space",
+      "label": "Nuchal fluid space",
+      "registration": "native"
+    },
+    {
+      "partId": "spinal-echoes",
+      "label": "Developing spine",
+      "registration": "native"
+    },
+    {
+      "partId": "choroid-plexus",
+      "label": "Choroid plexuses",
+      "registration": "native"
+    }
+  ],
+  "revisions": [
+    {
+      "revisionId": "r01",
+      "status": "provisional",
+      "recipe": "rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/rebuild.py",
+        "sha256": "4f6d18d9788b369b5a7faa7273e6e58bf2e499d3257ecc9471fe19d3c2f6ea02",
+        "bytes": 3132
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/reference.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "fetus",
+        "placenta",
+        "uterus",
+        "amniotic-fluid"
+      ],
+      "exports": [
+        {
+          "id": "fetus",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetus"
+          ],
+          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+          "bytes": 144032,
+          "triangles": 8000
+        },
+        {
+          "id": "placenta",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/placenta.mesh",
+          "format": "mesh",
+          "partIds": [
+            "placenta"
+          ],
+          "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+          "bytes": 135032,
+          "triangles": 7500
+        },
+        {
+          "id": "uterus",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/uterus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "uterus"
+          ],
+          "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+          "bytes": 144056,
+          "triangles": 8000
+        },
+        {
+          "id": "amniotic-fluid",
+          "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+          "format": "mesh",
+          "partIds": [
+            "amniotic-fluid"
+          ],
+          "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+          "bytes": 99032,
+          "triangles": 5500
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r02",
+      "status": "provisional",
+      "recipe": "recipes/shared-context-r02/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/shared-context-r02/inputs.json",
+        "bytes": 2137,
+        "sha256": "7fb9ab1c7ea203594ead2b0fadfd543617814657a2389100071abfd35f38361e"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/shared-context-r02/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale",
+        "source:gestation:first-shared-cord"
+      ],
+      "partIds": [
+        "umbilical-cord"
+      ],
+      "exports": [
+        {
+          "id": "umbilical-cord",
+          "path": "models/pregnancy_first_ultrasound/exports/r02/umbilical-cord.mesh",
+          "format": "mesh",
+          "partIds": [
+            "umbilical-cord"
+          ],
+          "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
+          "bytes": 120776,
+          "triangles": 6708
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "r03",
+      "status": "provisional",
+      "recipe": "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/inputs.json",
+        "sha256": "dceda2721ad2a9e0fcdcf2bba3d4876f4bbbef618bb54dd4e35691b61fa30d85",
+        "bytes": 2560
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale"
+      ],
+      "partIds": [
+        "torso"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "torso",
+          "path": "models/pregnancy_first_ultrasound/exports/r03/torso.mesh",
+          "format": "mesh",
+          "partIds": [
+            "torso"
+          ],
+          "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+          "bytes": 864032,
+          "triangles": 48000
+        }
+      ]
+    },
+    {
+      "revisionId": "maternal-context-r01",
+      "status": "provisional",
+      "recipe": "recipes/maternal-context-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/inputs.json",
+        "bytes": 2672,
+        "sha256": "6707360d19d57eecd9b0c6be5f8b743f31d02ba251f4b29a192cb721e7d23d9d"
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/maternal-context-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:first-maternal-context-r01"
+      ],
+      "partIds": [
+        "maternal-bladder"
+      ],
+      "qualifications": [],
+      "exports": [
+        {
+          "id": "maternal-bladder",
+          "path": "models/pregnancy_first_ultrasound/exports/maternal-context-r01/maternal-bladder.mesh",
+          "format": "mesh",
+          "partIds": [
+            "maternal-bladder"
+          ],
+          "bytes": 179132,
+          "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06",
+          "triangles": 9950
+        }
+      ]
+    },
+    {
+      "revisionId": "calvarium-r01",
+      "status": "provisional",
+      "recipe": "recipes/calvarium-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/inputs.json",
+        "sha256": "c776e75f469825e3812a64f9b6eb8ad25130b8a100560f262c35ec520e39a30c",
+        "bytes": 2505
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/calvarium-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale",
+        "source:gestation:first-calvarium"
+      ],
+      "partIds": [
+        "calvarium"
+      ],
+      "exports": [
+        {
+          "id": "calvarium",
+          "path": "models/pregnancy_first_ultrasound/exports/calvarium-r01/calvarium.mesh",
+          "format": "mesh",
+          "partIds": [
+            "calvarium"
+          ],
+          "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+          "bytes": 144032,
+          "triangles": 8000
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "fetal-landmarks-r01",
+      "status": "provisional",
+      "recipe": "recipes/fetal-landmarks-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/inputs.json",
+        "sha256": "c26a4c75c3774c241f71617c8a891f6cbf9d5be108f5065b8e00d1afcba16ed7",
+        "bytes": 1827
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/fetal-landmarks-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale",
+        "source:gestation:first-fetal-bladder"
+      ],
+      "partIds": [
+        "fetal-bladder"
+      ],
+      "exports": [
+        {
+          "id": "fetal-bladder",
+          "path": "models/pregnancy_first_ultrasound/exports/fetal-landmarks-r01/fetal-bladder.mesh",
+          "format": "mesh",
+          "partIds": [
+            "fetal-bladder"
+          ],
+          "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+          "bytes": 26096,
+          "triangles": 1448
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "fetal-detail-surfaces-r01",
+      "status": "provisional",
+      "recipe": "recipes/fetal-detail-surfaces-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json",
+        "sha256": "a10750aba1c4bbb026bb7008e0e6c5a114231cc8bc283211eb14272dc980da35",
+        "bytes": 9526
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/fetal-detail-surfaces-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale",
+        "source:gestation:first-fetal-detail-surfaces"
+      ],
+      "partIds": [
+        "nasal-bone",
+        "falx",
+        "nuchal-space",
+        "spinal-echoes"
+      ],
+      "exports": [
+        {
+          "id": "nasal-bone",
+          "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nasal-bone.mesh",
+          "format": "mesh",
+          "partIds": [
+            "nasal-bone"
+          ],
+          "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        {
+          "id": "falx",
+          "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/falx.mesh",
+          "format": "mesh",
+          "partIds": [
+            "falx"
+          ],
+          "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+          "bytes": 36032,
+          "triangles": 2000
+        },
+        {
+          "id": "nuchal-space",
+          "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nuchal-space.mesh",
+          "format": "mesh",
+          "partIds": [
+            "nuchal-space"
+          ],
+          "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+          "bytes": 35996,
+          "triangles": 1998
+        },
+        {
+          "id": "spinal-echoes",
+          "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/spinal-echoes.mesh",
+          "format": "mesh",
+          "partIds": [
+            "spinal-echoes"
+          ],
+          "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+          "bytes": 36236,
+          "triangles": 1998
+        }
+      ],
+      "qualifications": []
+    },
+    {
+      "revisionId": "choroid-plexus-r01",
+      "status": "provisional",
+      "recipe": "recipes/choroid-plexus-r01/rebuild.py",
+      "recipeEvidence": {
+        "path": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/inputs.json",
+        "sha256": "6e372d74e97f3456bb85c5f5b6500fa539c5857904aa86550c7f2178e2e2880a",
+        "bytes": 4383
+      },
+      "frame": {
+        "convention": "authored-sweep",
+        "units": "scene-unit",
+        "case": "authored-pregnancy-12-weeks",
+        "millimetresPerUnit": 1.5,
+        "axes": [
+          "right-handed",
+          "+X right",
+          "+Y anterior",
+          "+Z superior"
+        ],
+        "evidence": "models/pregnancy_first_ultrasound/recipes/choroid-plexus-r01/inputs.json"
+      },
+      "sourceIds": [
+        "source:gestation:first-field",
+        "source:gestation:scene-scale",
+        "source:gestation:first-choroid-plexus"
+      ],
+      "partIds": [
+        "choroid-plexus"
+      ],
+      "exports": [
+        {
+          "id": "choroid-plexus",
+          "path": "models/pregnancy_first_ultrasound/exports/choroid-plexus-r01/choroid-plexus.mesh",
+          "format": "mesh",
+          "partIds": [
+            "choroid-plexus"
+          ],
+          "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+          "bytes": 36056,
+          "triangles": 2000
+        }
+      ],
+      "qualifications": []
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "authored-reference",
+      "path": "models/pregnancy_first_ultrasound/reference.json",
+      "sha256": "16155e6c7f5133206298c4fe735dccd3b534b879e2ca64f20c5a19d4afd80238",
+      "bytes": 994
+    },
+    {
+      "role": "retopology-recipe",
+      "path": "models/pregnancy_first_ultrasound/retopology.py",
+      "sha256": "0278b20fd0f232119214651bde722c3f80b25f97bce695db55943868ca89e0ad",
+      "bytes": 2089
+    }
+  ],
+  "exports": [
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/placenta.mesh",
+      "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
+      "bytes": 135032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/uterus.mesh",
+      "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
+      "bytes": 144056
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r02/umbilical-cord.mesh",
+      "bytes": 120776,
+      "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a"
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/r03/torso.mesh",
+      "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+      "bytes": 864032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/maternal-context-r01/maternal-bladder.mesh",
+      "bytes": 179132,
+      "sha256": "2428fa1066758b0273ae6e2d2305f05b03ca2fff50da6c68050a78d0c58ecf06"
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/calvarium-r01/calvarium.mesh",
+      "sha256": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
+      "bytes": 144032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/fetal-landmarks-r01/fetal-bladder.mesh",
+      "sha256": "06b381e97540da7ef672d0f4973114c9a2570dd69d118d1a00e94ffe4aec8919",
+      "bytes": 26096
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nasal-bone.mesh",
+      "sha256": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/falx.mesh",
+      "sha256": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
+      "bytes": 36032
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/nuchal-space.mesh",
+      "sha256": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
+      "bytes": 35996
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/fetal-detail-surfaces-r01/spinal-echoes.mesh",
+      "sha256": "1cb871d47e3293547466715273a5f24972bb5f07d913a558cf992d9e3a9e370d",
+      "bytes": 36236
+    },
+    {
+      "path": "models/pregnancy_first_ultrasound/exports/choroid-plexus-r01/choroid-plexus.mesh",
+      "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+      "bytes": 36056
+    }
+  ],
+  "uses": [],
+  "retirement": null,
+  "unresolved": [
+    "These ports support exterior orientation and modeled landmark placement. Clinical dating, nuchal translucency, measurements and diagnosis require separate evidence."
+  ]
+}

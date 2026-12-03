@@ -1,8 +1,8 @@
 # Location-independent packages and export resolution
 
-**Slices 1–4 implemented · 2026-12-02.** The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The terminal-airspace package now has a stable directory for its revisions. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
+**V2-only cutover · 2026-12-03.** All 130 active package declarations use schema version 2. They retain the full set of 596 export identities. Nine former declarations share three family roots. The [migration record](#repository-wide-migration) gives the original and resulting counts, historical tool revisions and release checks.
 
-The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../experiments/ultrasound-sweep/worked_slicer/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
+The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../lessons/ultrasound-anatomy/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
 ```text
 Thyroid lesson build
@@ -120,7 +120,7 @@ A direct source with an immutable recovery locator may omit its local path.
 
 Safe local paths forbid absolute paths, parent traversal, symlink escape and crossing into a nested package’s ownership. Apply the rule to recipe evidence, reviews and ancillary files as well as exports. Historical path strings retain their meaning in the checkout or archive where they were recorded.
 
-**Mixed-version rule.** Read v1 paths with their original repository-relative meaning. The strict interface can return a v1 export with a complete pin and a locator contained by its owner. Report an unsupported layout when a v1 export falls outside that root. Its existing reader continues to work until its owner migrates. An automatic conversion must surface that case for review. It must also preserve source IDs referenced by revisions, even where their inputs have no export ref of their own.
+**Active reader contract.** Discovery, validation, build and sync require an explicit v2 envelope. For a historical v1 record, use the checkout that issued it. The original record and its repository-relative paths retain their meaning there.
 
 ## Consumers and delivery
 
@@ -155,6 +155,23 @@ live marrow and stalk README pins follow their restore and verification
 instructions. The mapping retains both original digests and the issued reviews
 retain their original evidence.
 
+## Repository-wide migration
+
+The [runtime handoff](../../records/campaigns/runtime-consolidation-handoff.md) began with 136 declarations. Four already used v2. The [first in-place conversion](location-independent-packages-in-place.json) at `b72146ae` migrated 45 more. The final cutover was based on `754e9881`, which includes the accepted [universal-atlas policy](../adr/0003-universal-atlas-base-and-reuse.md).
+
+| Batch | Local revision | Result |
+| --- | --- | --- |
+| [In-place readers](location-independent-packages-batch-1.json) | `06b4921e` | 41 declarations converted. An asset-scoped ancillary locator follows the provider when it moves. Gallery binds the issued source metadata to the current source row. |
+| [Structural moves](location-independent-packages-batch-2.json) | `44373fd4` | 13 declarations became seven. The skeletal teaching, joints and peripheral nerve families own three multi-asset records. The [cardiac exterior](../../heart/exterior-presentation/) owns both revisions. Signed assessments keep their issued paths and resolved byte identities. |
+| [Digest-pinned readers](location-independent-packages-batch-3.json) | `df59c5d2` | 33 declarations converted. The s1233 spleen owns its historical GLB, and the three pregnancy owners use a shared torso implementation. All 32 maintained Worked visits select three-field export refs. |
+| Reader retirement | Current checkout | Discovery, build, validation, sync and the recipe reader reject v1 and absent versions. The one-time converter and its CLI remain available at the batch revisions above. |
+
+The mappings record proposed results **at their batch commits**. To repeat a historical preview, check out its batch commit and run `uv run assetkit migration-preview` with the corresponding mapping path. New packages use the [v2 format](../../src/assetkit/README.md#package-format).
+
+The ordinary Gallery manifest remains `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09`. This covers the HTML, all 11,406 routes and all 1,685 packs. Worked replay retains catalog `b61e6487af581861734e10b14bfa062a4a471895447f46ed5a843022dd8424b4`, three exact ZIPs, 9,901 routes and 2,700 archive members. Delivery uses the issued source aliases and embedded ref field order while authoring resolves the current exports. The retired EXT1 experiment is recorded in historical Git. Active exterior changes follow ADR 0003.
+
+For the three thyroid Worked visits, [Wave 5B Batch 1](../../records/campaigns/ultrasound-refinement/wave-5b/batch-1.md) approved the existing right internal jugular neighbor in its native voxel grid. That exemption is bound to those exact visits, export and bytes. The [provider](../../models/internal_jugular_right_s1127/README.md) retains its standalone carotid slot. The [duplex review](../../models/duplex_neck_z_anatomy/review.json) retains its signed declaration at `ff7ca09c`, with a [hash-verifiable offline copy](../../records/package-evidence/ff7ca09c/models--duplex_neck_z_anatomy--asset.record.json.original).
+
 ## Terminal airspace package move
 
 The approved mapping moves `lessons/one-breath/terminal-study-r02/` to
@@ -174,6 +191,6 @@ metrics. A historical Git pointer restored the exact payload from the issued
 Gallery pack at the new path. The candidate manifest, HTML and every pack
 matched the Slice 3 release.
 
-**Runtime consolidation is independently deliverable.** The proposed Python home is the existing `med_assets.ultrasound`; JS shared between hosts goes under `packages/ultrasound-runtime/`; maintained visit data belongs to `lessons/ultrasound-anatomy/`. Workbench and Gallery’s repository-side preparation use the registry. Check installed Python imports and actual browser build inputs, including dynamic loads. Preserve historical Worked receipts at their pinned commits. Reseal the current receipt against the new producer locations and compare every route and member digest. For Body Systems, move the teaching-media checksum list with its [transport locator](../../transport/collection-archives.json) and prove archive restore before retiring the survey harness. Shared runners earn promotion through maintained callers. Frozen recipes retain their historical replay.
+**Runtime consolidation is independent of package relocation.** Shared Python playback verification lives in [med_assets.ultrasound](../../src/med_assets/ultrasound/). The [AssetKit ultrasound package](../../src/assetkit/ultrasound/) owns repository inventory and scope checks. [The ultrasound runtime package](../../packages/ultrasound-runtime/) owns browser source and shared Node chapter readers. The [Ultrasound Anatomy lesson](../../lessons/ultrasound-anatomy/) owns the maintained visit data. Workbench and Gallery’s repository-side preparation use the registry and verify actual playback inputs, including dynamic loads. Historical Worked receipts preserve their producer revisions. Compare every issued route and member digest when resealing the current receipt after a move. The [Body Systems lesson](../../lessons/body-systems/) owns the teaching-media checksum list and its [transport locator](../../transport/collection-archives.json). Frozen recipes keep their original source coordinates and replay instructions.
 
-[Package identity decision](../adr/0001-decouple-asset-identity-from-git-paths.md) · [Proposed runtime ADR](../adr/0002-promote-runtime-code-into-deep-modules.md)
+[Package identity decision](../adr/0001-decouple-asset-identity-from-git-paths.md) · [Runtime ownership decision](../adr/0002-promote-runtime-code-into-deep-modules.md)

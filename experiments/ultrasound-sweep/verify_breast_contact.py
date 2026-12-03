@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 from struct import unpack_from
 
@@ -65,7 +66,17 @@ def verify_route(root, tour, limit):
     paths = tour.get('meshPaths', {})
     mesh_paths = [root / paths[name] if name in paths else route / 'scenes' / f'{name}.mesh'
                   for name in exterior]
-    mesh = concatenate([load_packed_mesh(path) for path in mesh_paths])
+    surfaces = []
+    for slot, path in zip(exterior, mesh_paths, strict=True):
+        vertices, faces = load_packed_mesh(path)
+        if "pose" in tour.get("sceneAssets", {}).get(slot, {}):
+            packed = subprocess.check_output([
+                "node", str(Path(__file__).with_name("verify_pose_geometry.mjs")),
+                str(root.resolve()), tour["id"], slot, str(path.resolve()),
+            ])
+            vertices = np.frombuffer(packed, "<f4").reshape(vertices.shape)
+        surfaces.append((vertices, faces))
+    mesh = concatenate(surfaces)
     pressures = [0]
     if tour.get('compressionMm'):
         pressures.append(tour['compressionMm'])

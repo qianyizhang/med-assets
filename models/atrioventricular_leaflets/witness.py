@@ -10,6 +10,10 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RENDER = runpy.run_path(str(REPO / "src/med_assets/rendering.py"))
@@ -103,7 +107,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     meshes = {}
     raw = BUILD["source_geometry"]()
-    ports = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
+    ports = single_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
     evidence = {
         "sourceSha256": BUILD["DONOR_SHA256"],
         "meshSha256": {port["id"]: port["sha256"] for port in ports},
@@ -111,7 +115,7 @@ def main():
         "sections": {},
     }
     for port in ports:
-        path = REPO / port["path"]
+        path = HERE / port["localPath"]
         if BUILD["digest"](path) != port["sha256"]:
             raise ValueError(f"Render mesh diverges from its exact port: {path}")
         meshes[port["id"]] = BUILD["read_packed"](path)

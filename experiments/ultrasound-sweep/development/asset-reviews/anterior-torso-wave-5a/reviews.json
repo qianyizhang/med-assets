@@ -8,8 +8,8 @@
       "part": "torso",
       "meshSha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
       "baseline": "396d9ef11022ce4f380bbab9fbbbd9104d482ea7890ab0a7f1bee8075bf014d6",
-      "revision": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate external probe contact and compare field orientation relative to the portal vein and liver at frames 12 and 48.",
@@ -27,12 +27,12 @@
       },
       "note": "The fitted atlas is evidence for exterior contact and field orientation in these saved 3D views. The assessment scope ends before section tracing, clinical measurement, tissue deformation or general body morphology.",
       "comparison": {
-        "label": "Main portal vein long axis \u00b7 frame 12",
+        "label": "Main portal vein long axis · frame 12",
         "candidate": "asset-reviews/anterior-torso-wave-5a/portal-vein-frame-12.webp",
         "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
         "views": [
           {
-            "label": "Main portal vein short axis \u00b7 frame 48",
+            "label": "Main portal vein short axis · frame 48",
             "candidate": "asset-reviews/anterior-torso-wave-5a/portal-vein-frame-48.webp",
             "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
           }
@@ -43,7 +43,9 @@
           "label": "Protected contact and matched view measurements",
           "href": "asset-reviews/anterior-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso"
     },
     {
       "source": "sweep",
@@ -51,8 +53,8 @@
       "part": "torso",
       "meshSha256": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
       "baseline": "af0221953c3abea7fd33142b2c5fa4740cb8fcddce4d0ec7bf02a129b1cf6528",
-      "revision": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate external probe contact and compare field orientation relative to the pancreatic body and head at frames 12 and 48.",
@@ -70,12 +72,12 @@
       },
       "note": "The fitted atlas is evidence for exterior contact and field orientation in these saved 3D views. The assessment scope ends before section tracing, clinical measurement, tissue deformation or general body morphology.",
       "comparison": {
-        "label": "Pancreatic body and portal venous landmark \u00b7 frame 12",
+        "label": "Pancreatic body and portal venous landmark · frame 12",
         "candidate": "asset-reviews/anterior-torso-wave-5a/pancreas-frame-12.webp",
         "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
         "views": [
           {
-            "label": "Oblique pancreatic head \u00b7 frame 48",
+            "label": "Oblique pancreatic head · frame 48",
             "candidate": "asset-reviews/anterior-torso-wave-5a/pancreas-frame-48.webp",
             "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
           }
@@ -86,7 +88,9 @@
           "label": "Protected contact and matched view measurements",
           "href": "asset-reviews/anterior-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso"
     },
     {
       "source": "sweep",
@@ -94,8 +98,8 @@
       "part": "torso",
       "meshSha256": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
       "baseline": "a87b6fcd232295e3107a446576e44127004abbb2b2a8961289dbf35f7616ce94",
-      "revision": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate external probe contact and distinguish the long and transverse field directions relative to the aorta at frames 12 and 48.",
@@ -113,12 +117,12 @@
       },
       "note": "The fitted atlas is evidence for exterior contact and field orientation in these saved 3D views. The assessment scope ends before section tracing, clinical measurement, tissue deformation or general body morphology.",
       "comparison": {
-        "label": "Aortic long axis \u00b7 frame 12",
+        "label": "Aortic long axis · frame 12",
         "candidate": "asset-reviews/anterior-torso-wave-5a/aorta-frame-12.webp",
         "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
         "views": [
           {
-            "label": "Aortic transverse view \u00b7 frame 48",
+            "label": "Aortic transverse view · frame 48",
             "candidate": "asset-reviews/anterior-torso-wave-5a/aorta-frame-48.webp",
             "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
           }
@@ -129,7 +133,9 @@
           "label": "Protected contact and matched view measurements",
           "href": "asset-reviews/anterior-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso"
     }
   ],
   "evidenceSha256": {

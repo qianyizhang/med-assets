@@ -24,9 +24,9 @@ from urllib.parse import urlencode
 from urllib.request import Request, build_opener
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
-from delivery_catalog import DELIVERY_INDEX
+import backup_stage
 from r2_migration import tree_entries
-from restore_collection import ENDPOINT, NoRedirect, checksum_members, restore
+from restore_collection import ENDPOINT, NoRedirect, restore
 
 from med_assets.artifacts import (
     HEX64,
@@ -41,7 +41,9 @@ from med_assets.artifacts import (
     verify_payload,
 )
 from med_assets.collection_members import COLLECTION_ID_PATTERN, member_manifest_pin
-from med_assets.governance import write_atomic
+from med_assets.delivery_catalog import DELIVERY_INDEX, assets_by_path
+from med_assets.governance import sync_directory, write_atomic
+from med_assets.teaching_archive import checksum_members
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES
 from med_assets.ultrasound.review_archives import REVIEW_ROLE, ReviewArchives, review_image_owner
 
@@ -76,7 +78,8 @@ RESEARCH_REFERENCES = tuple(RESEARCH / f"{name}.json" for name in (
     "renal-splenic", "thyroid",
 ))
 GREAT_VESSEL_SOURCES = RESEARCH / "great-vessels-sources.json"
-DELIVERY_DOCUMENTS = (DELIVERY_INDEX, DELIVERY_INDEX.with_name("local-delivery.json"))
+PUBLIC_DELIVERY = Path(DELIVERY_INDEX)
+DELIVERY_DOCUMENTS = (PUBLIC_DELIVERY, PUBLIC_DELIVERY.with_name("local-delivery.json"))
 RIGHTS_CONTROLS = (*DELIVERY_DOCUMENTS, ACQUIRED_REFERENCES, CARDIAC_REFERENCES,
                    CAROTID_REFERENCES, *RESEARCH_REFERENCES, GREAT_VESSEL_SOURCES, ORGANS_REVIEW)
 JSON_MEMBER = "members.json"
@@ -122,8 +125,8 @@ def check_names(names: list[str]) -> list[str]:
     checked = [exact_path(name) for name in names]
     if not checked or len(set(checked)) != len(checked):
         raise ValueError("Select at least one distinct repository path")
-    if JSON_MEMBER in checked or ARCHIVES.as_posix() in checked:
-        raise ValueError("The collection catalog and members.json are reserved for archive metadata")
+    if {JSON_MEMBER, ARCHIVES.as_posix(), backup_stage.LEDGER}.intersection(checked):
+        raise ValueError("The collection catalog, staging ledger and members.json are reserved for archive metadata")
     return sorted(checked)
 
 
@@ -340,21 +343,44 @@ def stream_member(root: Path, name: str, size: int, *, destination=None, git_blo
     return content.hexdigest()
 
 
-def collect_members(root: Path, revision: str, names: list[str], restrictions) -> list[dict]:
+def imported_paths(root: Path, revision: str) -> set[str]:
     raw_ledger = repo_file(root, IMPORTS.as_posix()).read_bytes()
     if raw_ledger != committed_control(root, revision, IMPORTS):
         raise ValueError("The immutable import ledger differs from HEAD")
-    ledger = raw_ledger.decode()
-    imported = {line.split("  ", 1)[1] for line in ledger.splitlines() if line}
-    restricted, restricted_digests = restrictions
+    return parse_import_paths(raw_ledger)
+
+
+def parse_import_paths(raw: bytes) -> set[str]:
+    return {line.split("  ", 1)[1] for line in raw.decode().splitlines() if line}
+
+
+def check_source_names(names: list[str], imported: set[str], restricted: set[str]) -> None:
     for name in names:
         if name in imported:
             raise ValueError(f"Source is protected by the immutable import ledger: {name}")
         if name in restricted or private_name(name):
             raise ValueError(f"Restricted, private or localOnly archive source: {name}")
+
+
+def named_tree_entries(root: Path, revision: str, names: list[str]) -> dict:
     tree = {}
     for start in range(0, len(names), 32):
         tree.update(tree_entries(root, revision, names[start:start + 32]))
+    return tree
+
+
+def tree_pointer(root: Path, oid: str, size: int) -> tuple[str, int] | None:
+    if size <= 1024:
+        blob = git(root, "cat-file", "blob", oid)
+        if blob.startswith(POINTER_PREFIX):
+            return parse_pointer(blob)
+    return None
+
+
+def collect_members(root: Path, revision: str, names: list[str], restrictions) -> list[dict]:
+    restricted, restricted_digests = restrictions
+    check_source_names(names, imported_paths(root, revision), restricted)
+    tree = named_tree_entries(root, revision, names)
     index = indexed_files(root, names)
     lfs = lfs_paths(root, names)
     object_format = git(root, "rev-parse", "--show-object-format").decode().strip()
@@ -363,11 +389,7 @@ def collect_members(root: Path, revision: str, names: list[str], restrictions) -
         mode, oid, size = tree.get(name, (b"", "", 0))
         if mode not in (b"100644", b"100755") or index.get(name) != (mode, oid, b"0"):
             raise ValueError(f"Archive source must be a regular tracked file in HEAD and index: {name}")
-        pointer = None
-        if size <= 1024:
-            blob = git(root, "cat-file", "blob", oid)
-            if blob.startswith(POINTER_PREFIX):
-                pointer, size = parse_pointer(blob)
+        pointer, size = tree_pointer(root, oid, size) or (None, size)
         if name in lfs and pointer is None:
             raise ValueError(f"Git LFS source lacks a canonical pointer: {name}")
         git_blob = hash_new(object_format, f"blob {size}\0".encode()) if pointer is None else None
@@ -381,19 +403,144 @@ def collect_members(root: Path, revision: str, names: list[str], restrictions) -
     return members
 
 
+def rights_option(evidence: dict) -> str:
+    if evidence.get("kind") == "file":
+        return "path:" + evidence["path"]
+    if evidence.get("kind") == "note":
+        return "note:" + evidence["note"]
+    raise ValueError("Unsupported public rights evidence")
+
+
+def validate_stage_entries(root: Path, revision: str, entries: list[dict], restrictions) -> None:
+    if not entries:
+        return
+    restricted, restricted_digests = restrictions
+    names = check_names([entry["path"] for entry in entries])
+    check_source_names(names, imported_paths(root, revision), restricted)
+    checked_rights = {}
+    for entry in entries:
+        if entry["sha256"] in restricted_digests:
+            raise ValueError(f"Archive bytes match restricted or localOnly content: {entry['path']}")
+        evidence = entry["rights"]
+        option = rights_option(evidence)
+        if evidence["kind"] == "file" and (evidence["path"] in restricted or evidence["sha256"] in restricted_digests):
+            raise ValueError(f"Public rights evidence points to restricted content: {evidence['path']}")
+        if option not in checked_rights:
+            checked_rights[option] = rights_evidence(root, option)
+        if checked_rights[option] != evidence:
+            raise ValueError(f"Public rights evidence differs from the staged identity: {entry['path']}")
+
+
+def verify_stage(root: Path, *, blobs: bool | None = None) -> backup_stage.StageLedger:
+    ledger = backup_stage.read(root)
+    if ledger.entries:
+        revision = git(root, "rev-parse", "HEAD").decode().strip()
+        catalog = read_json(repo_file(root, ARCHIVES.as_posix()))
+        documents = {path: read_json(repo_file(root, path.as_posix())) for path in RIGHTS_CONTROLS}
+        restrictions = documented_restrictions(root, revision, catalog, documents)
+        validate_stage_entries(root, revision, ledger.entries, restrictions)
+        if blobs is True or (blobs is None and local_path(root, backup_stage.BLOBS).exists()):
+            backup_stage.verify_blobs(root, ledger.entries)
+    return ledger
+
+
+def add_to_stage(root: Path, names: list[str], batch: str, reason: str, rights: str) -> list[dict]:
+    names = check_names(names)
+    if not all(backup_stage.text_field(value) for value in (batch, reason)):
+        raise ValueError("Supply a nonempty batch and reason")
+    if not rights.startswith(("path:", "note:")):
+        raise ValueError("Use path: or note: for public rights evidence")
+    catalog_path = repo_file(root, ARCHIVES.as_posix())
+    with apply_lock(catalog_path.parent):
+        ledger = backup_stage.read(root)
+        revision = git(root, "rev-parse", "HEAD").decode().strip()
+        catalog = read_json(catalog_path)
+        controls, _ = rights_controls(root, revision, catalog)
+        restrictions = documented_restrictions(root, revision, catalog, controls)
+        validate_stage_entries(root, revision, ledger.entries, restrictions)
+        members = collect_members(root, revision, names, restrictions)
+        evidence = rights_evidence(root, rights)
+        delivery = assets_by_path(controls[PUBLIC_DELIVERY])
+        existing = {entry["path"]: entry for entry in ledger.entries}
+        additions = []
+        for member in members:
+            name = member["path"]
+            if not member["lfs"]:
+                raise ValueError(f"Backup staging requires a tracked Git LFS payload: {name}")
+            route = delivery.get(name, {})
+            entry = {key: member[key] for key in ("path", "sha256", "bytes")}
+            entry.update(sourceCommit=revision, batch=batch, reason=reason, rights=evidence,
+                         inDeliveryIndex=all(route.get(key) == entry[key] for key in ("sha256", "bytes")))
+            if name in existing and existing[name] != entry:
+                raise ValueError(f"Conflicting backup-stage entry: {name}")
+            additions.append(entry)
+        validate_stage_entries(root, revision, additions, restrictions)
+        for entry in additions:
+            backup_stage.install_blob(root, entry)
+        if git(root, "rev-parse", "HEAD").decode().strip() != revision:
+            raise ValueError("Git HEAD changed while staging recovery bytes")
+        if backup_stage.read(root).raw != ledger.raw:
+            raise ValueError("Backup-stage ledger changed while staging recovery bytes")
+        combined = existing | {entry["path"]: entry for entry in additions}
+        if combined != existing:
+            backup_stage.write(root, [combined[name] for name in sorted(combined)])
+        return additions
+
+
+def require_committed_stage(root: Path, revision: str, ledger: backup_stage.StageLedger) -> None:
+    name = backup_stage.LEDGER
+    if ledger.raw != git(root, "show", f"{revision}:{name}") or ledger.raw != git(root, "show", f":{name}"):
+        raise ValueError("The plan requires the complete committed backup-stage ledger in HEAD, index and checkout")
+
+
+def collect_staged_members(root: Path, revision: str, ledger: backup_stage.StageLedger, restrictions) -> list[dict]:
+    entries = ledger.entries
+    names = check_names([entry["path"] for entry in entries])
+    validate_stage_entries(root, revision, entries, restrictions)
+    if indexed_files(root, names) or named_tree_entries(root, revision, names):
+        raise ValueError("Commit staged-source removals before planning the flush")
+    for name in names:
+        if repo_file(root, name, exists=False).exists():
+            raise ValueError(f"Staged source still exists at its original path: {name}")
+    by_commit = {}
+    for entry in entries:
+        by_commit.setdefault(entry["sourceCommit"], []).append(entry)
+    for commit, group in by_commit.items():
+        if len(commit) != len(revision) or subprocess.run(
+            ["git", "--no-lazy-fetch", "merge-base", "--is-ancestor", commit, revision],
+            cwd=root, capture_output=True,
+        ).returncode:
+            raise ValueError(f"Backup-stage source commit is not an ancestor of HEAD: {commit}")
+        controls = {path: json.loads(committed_control(root, commit, path), object_pairs_hook=unique_keys)
+                    for path in RIGHTS_CONTROLS}
+        catalog = json.loads(committed_control(root, commit, ARCHIVES), object_pairs_hook=unique_keys)
+        restricted, restricted_digests = documented_restrictions(root, commit, catalog, controls)
+        imported = parse_import_paths(committed_control(root, commit, IMPORTS))
+        check_source_names([entry["path"] for entry in group], imported, restricted)
+        tree = named_tree_entries(root, commit, [entry["path"] for entry in group])
+        for entry in group:
+            name = entry["path"]
+            if entry["sha256"] in restricted_digests:
+                raise ValueError(f"Archive bytes matched restricted or localOnly content at the source commit: {name}")
+            mode, oid, size = tree.get(name, (b"", "", 0))
+            if (mode not in (b"100644", b"100755")
+                    or tree_pointer(root, oid, size) != (entry["sha256"], entry["bytes"])):
+                raise ValueError(f"Staged identity differs from the historical Git LFS pointer: {name}")
+    require_committed_stage(root, revision, ledger)
+    backup_stage.verify_blobs(root, entries)
+    return [{**entry, "lfs": True} for entry in entries]
+
+
 def retained_report(root: Path, names: list[str]):
-    # Reuse the exact implementation behind tools/verify.py retained.
-    sys.path.insert(0, str(ROOT / "tools"))
-    try:
-        from retention import explain
-        readers, gaps = explain(root, names)
-    finally:
-        sys.path.pop(0)
+    from assetkit.retention import explain
+
+    readers, gaps = explain(root, names)
     return {name: [list(row) for row in readers[name]] for name in names}, gaps
 
 
 def member_record(member: dict, rights: dict) -> dict:
-    return {"bytes": member["bytes"], "sha256": member["sha256"], "role": "payload", "attribution": rights}
+    return {"bytes": member["bytes"], "sha256": member["sha256"], "role": "payload",
+            "attribution": member.get("rights", rights)}
 
 
 def collection_groups(root, revision, members, rights, limit):
@@ -466,15 +613,16 @@ class BoundedZip(io.BytesIO):
         return super().write(data)
 
 
-def zip_bytes(root: Path, group: list[dict], rights: dict, compression: int, limit: int) -> bytes:
+def zip_bytes(root: Path, group: list[dict], rights: dict, compression: int, limit: int, *, staged: bool) -> bytes:
     data = BoundedZip(limit)
     with ZipFile(data, "w", allowZip64=False) as archive:
         for row in group:
             entry = zip_entry(row["path"])
             entry.compress_type = compression
             entry.file_size = row["bytes"]
+            source = backup_stage.blob_name(row) if staged else row["path"]
             with archive.open(entry, "w") as output:
-                observed = stream_member(root, row["path"], row["bytes"], destination=output)
+                observed = stream_member(root, source, row["bytes"], destination=output)
             if observed != row["sha256"]:
                 raise ValueError(f"Archive source changed while packing: {row['path']}")
         archive.writestr(zip_entry(JSON_MEMBER),
@@ -493,15 +641,23 @@ def summary(members: list[dict], chunks: list[dict]) -> dict:
 
 
 def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_mib: int,
-              catalog: dict, *, stage: Path | None = None, previous: dict | None = None) -> dict:
+              catalog: dict, *, stage: Path | None = None, previous: dict | None = None,
+              ledger: backup_stage.StageLedger | None = None) -> dict:
     if not isinstance(collection, str) or not COLLECTION.fullmatch(collection):
         raise ValueError("Collection ID must use lowercase letters, digits and internal hyphens")
     if type(max_mib) is not int or not 1 <= max_mib <= MAX_MIB:
         raise ValueError("Maximum ZIP size must be between 1 and 32 MiB")
-    names = check_names(names)
     revision = git(root, "rev-parse", "HEAD").decode().strip()
     controls, control_pins = rights_controls(root, revision, catalog)
-    members = collect_members(root, revision, names, documented_restrictions(root, revision, catalog, controls))
+    restrictions = documented_restrictions(root, revision, catalog, controls)
+    if ledger is None:
+        names = check_names(names)
+        members = collect_members(root, revision, names, restrictions)
+        source = {}
+    else:
+        members = collect_staged_members(root, revision, ledger, restrictions)
+        names = [member["path"] for member in members]
+        source = {"sourceMode": "backup-stage", "backupStageSha256": ledger.sha256}
     readers, gaps = retained_report(root, names)
     groups = collection_groups(root, revision, members, rights, max_mib * MIB)
     mounted = ReviewArchives.read(root).members if any(role for _, _, role in groups) else {}
@@ -510,7 +666,7 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
     for i, (group, compression, role) in enumerate(groups, 1):
         archive = collection if len(groups) == 1 else f"{collection}-{i:02d}"
         filename = f"{archive}.zip"
-        raw = zip_bytes(root, group, rights, compression, max_mib * MIB)
+        raw = zip_bytes(root, group, rights, compression, max_mib * MIB, staged=ledger is not None)
         sha = digest(raw)
         row = {"file": filename, "bytes": len(raw), "sha256": sha, "payloads": len(group),
                "payloadBytes": sum(member["bytes"] for member in group),
@@ -529,7 +685,10 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
                 identity.setdefault("role", REVIEW_ROLE)
             if identity != row:
                 raise ValueError(f"Collection catalog already pins different bytes: {archive}")
-            if pin := member_manifest_pin(existing):
+            pin = member_manifest_pin(existing)
+            if ledger is not None and pin is None:
+                raise ValueError(f"Staged flush cannot reuse a catalog entry without a pinned member manifest: {archive}")
+            if pin is not None:
                 with ZipFile(io.BytesIO(raw)) as packed:
                     verify_bytes(packed.read(JSON_MEMBER), pin)
                 verify_payload(repo_file(root, pin["path"]), pin)
@@ -555,7 +714,7 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
         }
     for row in members:
         row["retainedReaders"] = readers[row["path"]]
-    return {"schemaVersion": 1, "baseCommit": revision, "collection": collection,
+    return {"schemaVersion": 1, "baseCommit": revision, "collection": collection, **source,
             "maxZipMiB": max_mib, "rightsEvidence": rights, "rightsControlsSha256": control_pins,
             "members": members,
             "retainedReport": {"readers": readers, "coverageGaps": gaps},
@@ -584,11 +743,19 @@ def plan_markdown(plan: dict, path: Path) -> str:
     rows.extend(f"| `{row['file']}` | {row.get('role', 'general')} | {row['bytes']:,} | {row['payloads']} | `{row['sha256']}` |"
                 for row in plan["chunks"])
     rows += ["", "## Selected paths", ""]
-    groups = {}
-    for row in plan["members"]:
-        folder = str(PurePosixPath(row["path"]).parent)
-        groups[folder] = groups.get(folder, 0) + 1
-    rows.extend(f"- {markdown_text(folder)} · {count}" for folder, count in sorted(groups.items()))
+    if plan.get("sourceMode") == "backup-stage":
+        rows += [f"Backup-stage ledger SHA-256 `{plan['backupStageSha256']}`", "",
+                 "| Original path | Source commit | Batch | Reason | Public rights |",
+                 "| --- | --- | --- | --- | --- |"]
+        rows.extend("| " + " | ".join(markdown_text(member[key]) for key in
+                    ("path", "sourceCommit", "batch", "reason", "rights")) + " |"
+                    for member in plan["members"])
+    else:
+        groups = {}
+        for row in plan["members"]:
+            folder = str(PurePosixPath(row["path"]).parent)
+            groups[folder] = groups.get(folder, 0) + 1
+        rows.extend(f"- {markdown_text(folder)} · {count}" for folder, count in sorted(groups.items()))
     rows += ["", "## Retained readers", ""]
     readers = plan["retainedReport"]["readers"]
     active = [(name, reason, owner) for name, matches in readers.items() for reason, owner in matches]
@@ -619,13 +786,14 @@ def protect_outputs(root: Path, paths: list[Path]) -> None:
         regular_path(path, exists=False)
 
 
-def make_plan(root: Path, collection: str, names: list[str], rights: str, max_mib: int,
-              output: Path) -> dict:
+def make_plan(root: Path, collection: str, names: list[str], rights: str | None, max_mib: int,
+              output: Path, *, ledger: backup_stage.StageLedger | None = None) -> dict:
     output = local_path(root, output)
     target, report = (output / name for name in ("plan.json", "plan.md"))
     protect_outputs(root, [target, report])
     catalog = read_json(repo_file(root, ARCHIVES.as_posix()))
-    body = plan_body(root, collection, names, rights_evidence(root, rights), max_mib, catalog)
+    evidence = {"kind": "per-member"} if ledger is not None else rights_evidence(root, rights or "")
+    body = plan_body(root, collection, names, evidence, max_mib, catalog, ledger=ledger)
     plan = {**body, "planSha256": digest(encoded(body))}
     output.mkdir(parents=True, exist_ok=True)
     write_atomic(target, json.dumps(plan, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
@@ -769,7 +937,7 @@ class ObjectLibrary:
             return
 
 
-def load_approved_plan(root: Path, path: Path, expected: str) -> tuple[dict, dict, str]:
+def load_approved_plan(root: Path, path: Path, expected: str) -> tuple[dict, dict]:
     if not HEX64.fullmatch(expected):
         raise ValueError("--plan-sha256 must be the exact lowercase SHA-256 from the reviewed plan")
     plan = read_json(regular_path(local_path(root, path)))
@@ -782,16 +950,16 @@ def load_approved_plan(root: Path, path: Path, expected: str) -> tuple[dict, dic
         raise ValueError("Unsupported collection plan schema")
     if body["baseCommit"] != git(root, "rev-parse", "HEAD").decode().strip():
         raise ValueError("Git HEAD differs from the approved collection plan")
-    evidence = body["rightsEvidence"]
-    if evidence.get("kind") == "file":
-        rights = "path:" + evidence["path"]
-    elif evidence.get("kind") == "note":
-        rights = "note:" + evidence["note"]
-    else:
-        raise ValueError("Unsupported public rights evidence")
-    if rights_evidence(root, rights) != evidence:
-        raise ValueError("Public rights evidence differs from the approved collection plan")
-    return plan, body, rights
+    if body.get("sourceMode") not in (None, "backup-stage"):
+        raise ValueError("Unsupported collection source mode")
+    return plan, body
+
+
+def check_approved_stage(root: Path, body: dict) -> backup_stage.StageLedger:
+    ledger = backup_stage.read(root)
+    if ledger.sha256 != body["backupStageSha256"]:
+        raise ValueError("Backup-stage ledger differs from the approved collection plan")
+    return ledger
 
 
 def receipt_markdown(receipt: dict) -> str:
@@ -830,12 +998,15 @@ def restore_readbacks(root: Path, body: dict, stage: Path, zipped: Path,
             manifests[row["id"]] = packed.read(JSON_MEMBER)
         results.append({"id": row["id"], "key": row["key"], "sha256": row["sha256"], "bytes": row["bytes"],
                         "transfer": transfer, "restoredFiles": count})
+    observed_names = {path.relative_to(restored).as_posix() for path in restored.rglob("*") if path.is_file()}
+    if observed_names != {member["path"] for member in body["members"]}:
+        raise ValueError("Fresh restore differs from the approved original member names")
     return results, manifests
 
 
 def apply_plan(root: Path, path: Path, expected: str) -> dict:
     path = local_path(root, path)
-    plan, body, rights = load_approved_plan(root, path, expected)
+    plan, body = load_approved_plan(root, path, expected)
     output = path.parent
     receipt_json, receipt_md = (output / name for name in ("apply-receipt.json", "apply-receipt.md"))
     protect_outputs(root, [receipt_json, receipt_md])
@@ -844,9 +1015,16 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
         stage = Path(scratch)
         catalog_bytes = catalog_file.read_bytes()
         catalog = json.loads(catalog_bytes, object_pairs_hook=unique_keys)
+        ledger = None
+        evidence = body["rightsEvidence"]
+        if body.get("sourceMode") == "backup-stage":
+            ledger = check_approved_stage(root, body)
+            evidence = {"kind": "per-member"}
+        elif rights_evidence(root, rights_option(evidence)) != evidence:
+            raise ValueError("Public rights evidence differs from the approved collection plan")
         reviewed = plan_body(root, body["collection"], [item["path"] for item in body["members"]],
-                             rights_evidence(root, rights), body["maxZipMiB"], catalog,
-                             stage=stage, previous=body)
+                             evidence, body["maxZipMiB"], catalog,
+                             stage=stage, previous=body, ledger=ledger)
         if encoded(reviewed) != encoded(body):
             raise ValueError("Sources, chunk identities or retained readers differ from the approved plan")
         if reviewed["baseCommit"] != git(root, "rev-parse", "HEAD").decode().strip():
@@ -864,11 +1042,15 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
             else:
                 # Stage and destination are on the same volume. Linking is exclusive.
                 os.link(stage / target.name, target)
+        if ledger is not None:
+            check_approved_stage(root, body)
         results, manifests = restore_readbacks(root, reviewed, stage, zip_dir, ObjectLibrary(root))
         if catalog_file.read_bytes() != catalog_bytes:
             raise ValueError("Collection archive catalog changed during readback")
         if reviewed["baseCommit"] != git(root, "rev-parse", "HEAD").decode().strip():
             raise ValueError("Git HEAD changed during Object Library verification")
+        if ledger is not None:
+            check_approved_stage(root, body)
         update = dict(catalog)
         for row in reviewed["chunks"]:
             collection = row["id"]
@@ -880,6 +1062,9 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 pin = {"path": relative, "sha256": digest(raw), "bytes": len(raw)}
                 install_verified_bytes(raw, target, pin)
+                with target.open("rb") as stream:
+                    os.fsync(stream.fileno())
+                sync_directory(target.parent)
                 entry = {**entry, "membersManifest": pin}
             update[collection] = entry
         if update != catalog:
@@ -888,6 +1073,9 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
                    "planSha256": plan["planSha256"], "totals": plan["totals"], "chunks": results}
         write_atomic(receipt_json, json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
         write_atomic(receipt_md, receipt_markdown(receipt))
+        if ledger is not None:
+            require_committed_stage(root, body["baseCommit"], check_approved_stage(root, body))
+            backup_stage.write(root, [])
     return receipt
 
 

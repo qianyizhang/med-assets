@@ -6,12 +6,13 @@ This edition packed the vertex normals using three signed normalized bytes in a 
 
 [Teaching views](../../../../reviews/teaching-assessments/reopen-economy/views/muscle-updated.webp) · [Original views](../../../../reviews/teaching-assessments/reopen-economy/views/muscle-original.webp) · [Historical measurements and comparison](../../../../reviews/teaching-assessments/reopen-economy/README.md) · [Source and terms](../z-anatomy-r02/ATTRIBUTION.md)
 
-The [original export](../z-anatomy-r02/muscle_z_native_frame.glb) is the canonical input. Both files use the same model scope. The [review](../../../../reviews/teaching-assessments/reopen-economy/campaign-assessments.json) describes the protected landmarks and anatomical limits. Local size and image comparisons qualify the stated task. Distribution and frame-rate measurements require separate evidence.
+The [original export](https://med-assets-model-survey.landy123007.chatgpt.site/assets/7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7/muscle_z_native_frame.glb) is the canonical input. Both files use the same model scope. The [review](../../../../reviews/teaching-assessments/reopen-economy/campaign-assessments.json) describes the protected landmarks and anatomical limits. Local size and image comparisons qualify the stated task. Distribution and frame-rate measurements require separate evidence.
 
 ## Rebuild
 
-From the repository root, use the hydrated source and Python 3.12. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
+From repository root, recover the original control with the command below, then use Python 3.12. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/muscle/recipes/teaching-economy-r02.json .artifacts/rebuild-muscle-teaching-economy-r02
+uv run python transport/tools/fetch_asset.py --recovery models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb
+uv run python tools/rebuild_asset.py models/muscle/recipes/teaching-economy-r02.json .artifacts/rebuild-muscle-teaching-economy-r02
 ```

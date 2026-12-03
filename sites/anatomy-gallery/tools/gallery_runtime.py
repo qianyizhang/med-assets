@@ -5,24 +5,39 @@ import io
 import json
 import mimetypes
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 from itertools import chain
+from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 
-SITE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(SITE.parents[1] / 'src'))
-sys.path.insert(0, str(SITE.parents[1] / 'transport/tools'))
-from delivery_catalog import assets_by_path
 from med_assets.artifacts import (
-    POINTER_PREFIX, claim_identity, install_verified, parse_pointer, repo_file, unique_keys, verify_bytes,
+    POINTER_PREFIX,
+    claim_identity,
+    install_verified,
+    parse_pointer,
+    repo_file,
+    unique_keys,
+    verify_bytes,
 )
-from med_assets.derivatives import AssessmentIdentities, display_derivatives, tracked_display_identity
-from med_assets.teaching import CurrentTeaching, check_promotion_journal, locked_store, validate_teaching_axes
+from med_assets.delivery_catalog import assets_by_path
+from med_assets.derivatives import (
+    AssessmentIdentities,
+    display_derivatives,
+    tracked_display_identity,
+)
+from med_assets.teaching import (
+    CurrentTeaching,
+    check_promotion_journal,
+    locked_store,
+    validate_teaching_axes,
+)
+from med_assets.teaching_archive import checksum_members
+
+SITE = Path(__file__).resolve().parents[1]
 
 DEFAULT_VENDOR = SITE / '.local/recovery/viewer-inputs'
 DISPLAY_ENCODERS = {'11.3.0': '1.5.0', '12.2.0': '1.6.0'}
@@ -75,7 +90,7 @@ def prepare_display_images(repo, by_path, *, offline=True):
             continue
         uv_flags = ['--offline'] if offline else []
         result = subprocess.run(
-            ['uv', 'run', *uv_flags, '--no-project', '--python', '3.12',
+            ['uv', 'run', *uv_flags, '--project', str(SITE.parents[1]), '--no-sync',
              '--with', f'Pillow=={pillow}', 'python', '-I', str(Path(__file__).resolve()),
              '--encode-displays', pillow],
             input=json.dumps(pending), text=True,
@@ -86,7 +101,7 @@ def prepare_display_images(repo, by_path, *, offline=True):
 
 def encoder_available(pillow):
     try:
-        from PIL import features, __version__
+        from PIL import __version__, features
     except ImportError:
         return False
     return (__version__, features.version('webp')) == (pillow, DISPLAY_ENCODERS[pillow])
@@ -115,7 +130,7 @@ def generate_display(source, target, original, display, pillow='11.3.0'):
     libwebp = DISPLAY_ENCODERS[pillow]
     requirement = f'Preparing review WebPs requires Pillow {pillow} with libwebp {libwebp}.'
     try:
-        from PIL import Image, features, __version__
+        from PIL import Image, __version__, features
     except ImportError:
         raise ValueError(requirement) from None
     if (__version__, features.version('webp')) != (pillow, libwebp):
@@ -340,16 +355,44 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
         shutil.copyfile(repo / original, teaching / name)
 
 
+def bind_issued_source_rows(discovery, aliases):
+    """Reproduce issued source metadata after verifying the live declaration it describes."""
+    used = set()
+    for group in ('assets', 'workedAssets'):
+        for entry in discovery[group].values():
+            sources = []
+            for source in entry['sources']:
+                key = entry['asset'] + '/' + source['sourceId']
+                if key in aliases:
+                    raw = json.dumps(source, sort_keys=True, separators=(',', ':')).encode()
+                    if hashlib.sha256(raw).hexdigest() != aliases[key]['sha256']:
+                        raise ValueError(f'Gallery source metadata changed for {key}')
+                    source = aliases[key]['issued']
+                    used.add(key)
+                sources.append(source)
+            entry['sources'] = sources
+    if used != aliases.keys():
+        raise ValueError(f'Issued Gallery source metadata has unbound entries: {sorted(aliases.keys() - used)}')
+
+
 def prepare_library_inputs(repo, index, teaching, *, planning=False):
     from assetkit.gallery import prepare_library_bindings
     from assetkit.registry import AssetRegistry
-    from ultrasound_discovery import discovery_metadata, encoded
+    from assetkit.ultrasound.gallery import discovery_metadata
+    from med_assets.ultrasound.catalog import encode
 
     teaching.mkdir()
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     bindings = prepare_library_bindings(repo, registry=registry, planning=planning)
-    discovery = discovery_metadata(repo, registry, bindings['admission'])
-    (teaching / 'ultrasound-discovery.json').write_bytes(encoded(discovery))
+    packages = json.loads(
+        (repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json').read_bytes(),
+        object_pairs_hook=unique_keys,
+    )
+    discovery = discovery_metadata(repo, registry, bindings['admission'], packages['workedAnatomy'])
+    aliases = json.loads((repo / 'sites/anatomy-gallery/issued-source-rows.json').read_bytes(),
+                         object_pairs_hook=unique_keys)
+    bind_issued_source_rows(discovery, aliases)
+    (teaching / 'ultrasound-discovery.json').write_bytes(encode(discovery))
     accepted_pins = prepare_teaching_assessments(repo, index, teaching)
     digest = hashlib.sha256((teaching / 'teaching-assessments.json').read_bytes())
     if not planning:
@@ -545,7 +588,6 @@ def prepare_image26_films(repo, teaching):
     results = 'experiments/dental-image26/results/'
     paths = [results + 'dental-condition-to-treatment.mp4']
     paths.extend(results + 'films/' + story['id'] + '.mp4' for story in stories)
-    from transport.tools.restore_collection import checksum_members
     collection = json.loads((repo / 'transport/collection-archives.json').read_text())['teaching-media']
     members = checksum_members(repo, collection)
     (teaching / 'image26-media.json').write_text(json.dumps([

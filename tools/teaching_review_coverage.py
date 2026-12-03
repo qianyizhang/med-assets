@@ -8,8 +8,6 @@ import re
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 from med_assets.artifacts import declared_identity, unique_keys
 from med_assets.derivatives import AssessmentIdentities
 from med_assets.teaching import (
@@ -17,6 +15,8 @@ from med_assets.teaching import (
     retained_assessment_files, selections as current_selections, table,
 )
 from teaching_assessments import campaign_rows, register_rows
+
+ROOT = Path(__file__).resolve().parents[1]
 
 GALLERY = "sites/anatomy-gallery/app/src/content/gallery/"
 PILOT = "reviews/teaching-assessments/2026-11-21-library-pilot/assessments.json"
@@ -39,9 +39,9 @@ GAPS = {
         "The first-fork trial binds geometry and views to r14. Assign r14 scores separately from r13.",
         "reviews/bronchial_tree/2026-11-21-distal-simplification-trial/README.md",
     ),
-    "heart/exterior-presentation-r02/exports/static-opaque-exterior-repacked.glb": (
+    "heart/exterior-presentation/r02/exports/static-opaque-exterior-repacked.glb": (
         "The packaging comparison confirms equivalent views and scene data. Assess the exact r02 for a named learner task.",
-        "heart/exterior-presentation-r02/README.md",
+        "heart/exterior-presentation/r02/README.md",
     ),
 }
 
@@ -357,7 +357,7 @@ def historical_report(repo, baseline):
         "The hosted static heart r01 has a local recorded identity of "
         "`595380d0aff153db4494fc5f9e8ffba062d0732c2bf0886242ebe1a188d3806f` · 8,951,936 bytes. "
         "The r01–r02 packaging comparison covers a verified repack. The two files need separate teaching assessments.",
-        f"See {link('static heart r01 export', 'heart/exterior-presentation-r01/exports/static-opaque-exterior.glb')} and "
+        f"See {link('static heart r01 export', 'heart/exterior-presentation/exports/static-opaque-exterior.glb')} and "
         f"{link('r01 to r02 adoption', 'records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md')}.", "",
         "At the campaign baseline, the adrenal r03 overview and Gallery give Form 3. The later r04 close-up review gives the same r03 bytes Form 2 "
         "at closer teaching scale. Both findings retain their own task and evidence. The current r05 has its own assessment.",

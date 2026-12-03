@@ -237,7 +237,7 @@ def _record_sync(repo: Path, record: AssetRecord) -> SyncDiff:
 
     readers: tuple[ImpactResult, ...] = ()
     if changes:
-        ws = Workspace.load(repo)
+        ws = Workspace.load(repo, pending_record=(record.path, record.doc))
         paths = dict.fromkeys(change.path for change in changes)
         readers = tuple(ws.impact(path) for path in paths)
     before = _sync_precondition(record, record.raw)

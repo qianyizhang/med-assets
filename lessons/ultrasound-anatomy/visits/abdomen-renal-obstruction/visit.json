@@ -1,0 +1,361 @@
+{
+  "approvedExceptions": {},
+  "baselineManifest": "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49",
+  "evidence": {
+    "freeze": {
+      "bundle": "batch",
+      "bytes": 4216,
+      "path": "common/frozen-s1233.json",
+      "sha256": "92a28315610f4fb9be5a3df90fab40771d7d4e800f326b5df4970763cfc5a6ff"
+    },
+    "renalReferences": {
+      "bundle": "batch",
+      "bytes": 2429677,
+      "path": "renal/renal-reference.json",
+      "sha256": "2baa87f776ece43657ddace6a5c9b0317669fec71bdb226d936a0b4daf1f4c43"
+    }
+  },
+  "familyTitle": "Abdomen and urinary tract",
+  "heldChapters": {
+    "bladder-uvj": {
+      "evidence": "experiments/ultrasound-sweep/worked_slicer/visits/abdomen-renal-obstruction/README.md",
+      "reason": "The two modeled envelopes preserve a common bladder neck. The source geometry does not provide bilateral ureter insertions or junction cuts. Preserve the sealed schematic for this task."
+    }
+  },
+  "media": {
+    "s1233-material.raw": {
+      "bundle": "batch",
+      "bytes": 28160225,
+      "path": "common/s1233-material.raw",
+      "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6"
+    }
+  },
+  "owner": "organs",
+  "record": {
+    "family": "abdomen",
+    "id": "abdomen-renal-obstruction",
+    "impression": "Right hydronephrosis persists after voiding. The original worked case describes preserved cortical thickness and no visualized obstructing calculus. The registered views show the renal exterior and modeled collecting space. The level and cause of the dilatation remain undetermined.",
+    "indication": "Acute right flank pain. Assess the kidneys and bladder for evidence of urinary tract obstruction.",
+    "kind": "abnormal",
+    "limitations": "Fictional visit. Measurements come from the modeled sections. The ureter cannot be traced throughout. The prevoid and postvoid views preserve right renal geometry to depict the persistent finding. The registered kidney exterior shows pole landmarks. Cortical thickness remains a finding of the original worked case. A continuous right pole-to-pole caliper and identification of both ureterovesical junctions remain held. Bladder volumes, wall thickness and residual volume are unavailable.",
+    "sources": [
+      {
+        "title": "AIUM · Abdomen or retroperitoneum practice parameter",
+        "url": "https://doi.org/10.1002/jum.70430"
+      },
+      {
+        "title": "Acquired right and left kidneys · Yadav et al., Figs. 4–6",
+        "url": "https://www.mdpi.com/2075-4418/15/24/3208"
+      },
+      {
+        "title": "Acquired moderate hydronephrosis clip · The POCUS Atlas",
+        "url": "https://images.squarespace-cdn.com/content/v1/58118909e3df282037abfad7/1729635897189-M2B64Q14PMXSLFQDU7P0/image-asset.gif"
+      }
+    ],
+    "summary": "Survey both kidneys in orthogonal planes. The right collecting system remains dilated on the postvoid recheck. The bladder is sufficiently filled for the prevoid survey.",
+    "title": "Focused renal and bladder exam · right hydronephrosis",
+    "views": [
+      {
+        "caption": "Branching fluid separates the bright sinus echoes in the pelvis and calyces. The plate retains its schematic Pole-to-pole 112 mm reading.",
+        "image": "images/renal-right-hydro.svg",
+        "measurement": "Continuous pole-to-pole caliper unavailable",
+        "referenceIds": ["kidney-right-12"],
+        "title": "Right kidney · long axis"
+      },
+      {
+        "caption": "Branching fluid separates the bright sinus echoes in the pelvis and calyces.",
+        "image": "images/renal-right-hydro-trans.svg",
+        "referenceIds": ["kidney-right-48"],
+        "title": "Right kidney · short axis"
+      },
+      {
+        "caption": "Cortex surrounds a bright central sinus without visible collecting-system dilatation. The plate retains its schematic Pole-to-pole 113 mm reading.",
+        "image": "images/abd-left-kidney.svg",
+        "measurement": "Continuous long-axis chord 97.9 mm",
+        "referenceIds": ["kidney-left-12"],
+        "title": "Left kidney · long axis"
+      },
+      {
+        "caption": "Cortex surrounds a bright central sinus without visible collecting-system dilatation.",
+        "image": "images/abd-left-kidney-trans.svg",
+        "referenceIds": ["kidney-left-48"],
+        "title": "Left kidney · short axis"
+      },
+      {
+        "caption": "Survey the distended bladder in transverse and sagittal planes and inspect both UVJs. No distal stone or UVJ mass is demonstrated in the modeled views.",
+        "image": "images/renal-bladder.svg",
+        "title": "Urinary bladder · transverse"
+      },
+      {
+        "caption": "The original schematic shows the bladder in profile. The registered grayscale view shows visible fluid. Use the tissue overlay or 3D pose to follow the envelope from dome to neck. Posterior wall assessment remains held.",
+        "image": "images/renal-bladder-sagittal.svg",
+        "title": "Urinary bladder · sagittal"
+      },
+      {
+        "caption": "Branching fluid separates the bright sinus echoes in the pelvis and calyces. After voiding, the right collecting system remains dilated, with the same appearance as on the prevoid section. The plate retains its schematic Pole-to-pole 112 mm reading.",
+        "image": "images/renal-right-postvoid.svg",
+        "measurement": "Continuous pole-to-pole caliper unavailable",
+        "title": "Right kidney · long axis postvoid"
+      }
+    ],
+    "workedSlicer": {
+      "chapters": [
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "renal-right-hydro",
+          "marks": [],
+          "measurement": "Continuous pole-to-pole caliper unavailable",
+          "observation": "Follow the branching fluid space from the dilated pelvis into the calyces. Trace the exterior poles for orientation. The source plane crosses the medial recess.",
+          "parts": ["right-kidney", "right-collecting", "torso"],
+          "pathology": {
+            "observation": "Trace the authored pelvis and calyces inside the s1233 right kidney. Both worked views use the same teaching geometry for persistent dilation. The worked acquisition supplies the comparison after voiding.",
+            "sceneSha256": "3239adccb4924edc3397fb8b739e54e05049915cf0b14d51eb8862606fec88ff"
+          },
+          "pose": {
+            "beam": [-0.9840924934660762, -0.13054288178631612, 0.12050112164890729],
+            "contact": [253.00000013547907, 139.9591836914411, 158.65306120790052],
+            "degrees": 0.0,
+            "fieldDepthMm": 146,
+            "fieldWidthMm": 140,
+            "probeWidthMm": 54,
+            "width": [-0.17764812207163833, 0.7298108646641354, -0.6601645601989001]
+          },
+          "stepMm": 0.12,
+          "title": "Right kidney · long axis",
+          "viewImage": "images/renal-right-hydro.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "renal-right-hydro-trans",
+          "marks": [],
+          "measurement": "",
+          "observation": "Locate the dilated pelvis and calyceal branches inside the right renal exterior.",
+          "parts": ["right-kidney", "right-collecting", "torso"],
+          "pathology": {
+            "observation": "Look down the right kidney toward the hilum. Hide the exterior to follow the dilated pelvis into its branches. The worked short-axis scan supplies the section.",
+            "sceneSha256": "e3cee61282bba7ed574f836f1b38606fb6cb51f39fe77b322a9bbae91bf9c2ac"
+          },
+          "pose": {
+            "beam": [-0.9840924934660762, -0.1305428817863163, 0.12050112164890737],
+            "contact": [253.00000013547907, 139.9591836914411, 158.65306120790052],
+            "degrees": 89.7,
+            "fieldDepthMm": 146,
+            "fieldWidthMm": 140,
+            "probeWidthMm": 54,
+            "width": [-0.002631244741056901, -0.6674957820309345, -0.7446089292521436]
+          },
+          "stepMm": 0.12,
+          "title": "Right kidney · short axis",
+          "viewImage": "images/renal-right-hydro-trans.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "abd-left-kidney",
+          "marks": [
+            {
+              "atMm": 67.8,
+              "axis": "width",
+              "id": "left-renal-length",
+              "label": "Continuous long-axis chord",
+              "part": "left-kidney"
+            }
+          ],
+          "measurement": "Continuous long-axis chord 97.9 mm",
+          "observation": "Trace both poles along the longest continuous chord in this registered section.",
+          "parts": ["left-kidney", "torso"],
+          "pose": {
+            "beam": [0.9862829084439753, -0.13083344703848648, 0.10064111310652807],
+            "contact": [33.12791562782241, 143.6156846616154, 178.9110117987574],
+            "degrees": 0.0,
+            "fieldDepthMm": 146,
+            "fieldWidthMm": 140,
+            "probeWidthMm": 54,
+            "width": [0.15877062785621826, 0.5851974500776813, -0.7951954678899535]
+          },
+          "stepMm": 0.12,
+          "title": "Left kidney · long axis",
+          "viewImage": "images/abd-left-kidney.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "abd-left-kidney-trans",
+          "marks": [],
+          "measurement": "",
+          "observation": "Compare the native opposite-side renal outline and central echoes with the modeled right collecting system.",
+          "parts": ["left-kidney", "torso"],
+          "pose": {
+            "beam": [0.9862829084439753, -0.13083344703848637, 0.10064111310652835],
+            "contact": [33.12791562782241, 143.61568466161538, 179.9110117987574],
+            "degrees": 89.9,
+            "fieldDepthMm": 146,
+            "fieldWidthMm": 140,
+            "probeWidthMm": 54,
+            "width": [-0.04472926165565294, -0.7987385502495243, -0.6000133510989805]
+          },
+          "stepMm": 0.12,
+          "title": "Left kidney · short axis",
+          "viewImage": "images/abd-left-kidney-trans.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "renal-bladder",
+          "marks": [],
+          "measurement": "",
+          "observation": "Survey the modeled prevoid fluid boundary in transverse section.",
+          "parts": ["bladder-prevoid"],
+          "pathology": {
+            "observation": "Compare the two authored bladder shapes adapted from the HRA pelvic base at a shared view scale. The worked acquisition supplies any volume, residual and distal obstruction observations.",
+            "sceneSha256": "e7d9aeba7e1846d7d943a48fdc4a37bdb0166af69242eaaa3eb873363e1a498b"
+          },
+          "pose": {
+            "beam": [-0.0, -1.0, -0.0],
+            "contact": [123.2, 215.2344842106104, 69.0],
+            "fieldDepthMm": 174,
+            "fieldWidthMm": 132,
+            "probeWidthMm": 54,
+            "width": [-1.0, -0.0, -0.0]
+          },
+          "stepMm": 0.12,
+          "title": "Urinary bladder · transverse",
+          "viewImage": "images/renal-bladder.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "renal-bladder-sagittal",
+          "marks": [],
+          "measurement": "",
+          "observation": "Identify the visible prevoid fluid space in grayscale. Use the tissue overlay and 3D pose to trace the registered envelope from dome to neck. The neck and posterior edge are indistinct in grayscale.",
+          "parts": ["bladder-prevoid"],
+          "pathology": {
+            "observation": "Follow the authored prevoid bladder from dome to neck in profile. The registered scan shows the visible fluid space. Its grayscale attenuation limits posterior wall assessment.",
+            "sceneSha256": "f6d79fcf1ff801bc5d64c0ae35b1a79587d492dab01a26db3e1e3af48f8f4664"
+          },
+          "pose": {
+            "beam": [-0.0, -1.0, -0.0],
+            "contact": [123.2, 214.91703021526337, 68.0],
+            "fieldDepthMm": 174,
+            "fieldWidthMm": 132,
+            "probeWidthMm": 54,
+            "width": [-0.0, -0.0, -1.0]
+          },
+          "stepMm": 0.12,
+          "title": "Urinary bladder · sagittal",
+          "viewImage": "images/renal-bladder-sagittal.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "bladder-postvoid",
+          "marks": [],
+          "measurement": "",
+          "observation": "Compare the smaller modeled postvoid lumen with the prevoid view at the same physical scale.",
+          "parts": ["bladder-postvoid"],
+          "pathology": {
+            "observation": "Compare the two authored bladder shapes adapted from the HRA pelvic base at a shared view scale. The worked acquisition supplies any volume, residual and distal obstruction observations.",
+            "sceneSha256": "c0c3b5ccdc6586b0df963db3b8442c5091a51a7bb53bf15ca79fac6ad7c670a6"
+          },
+          "pose": {
+            "beam": [-0.0, -1.0, -0.0],
+            "contact": [123.2, 203.97455462813377, 51.0],
+            "fieldDepthMm": 174,
+            "fieldWidthMm": 132,
+            "probeWidthMm": 54,
+            "width": [-0.0, -0.0, -1.0]
+          },
+          "stepMm": 0.12,
+          "title": "Bladder · postvoid",
+          "viewImage": "images/renal-bladder-sagittal.svg"
+        },
+        {
+          "acquisition": "runtime-slicer",
+          "evidenceFrame": 12,
+          "exceptions": [],
+          "frames": 25,
+          "id": "renal-right-postvoid",
+          "marks": [],
+          "measurement": "Continuous pole-to-pole caliper unavailable",
+          "observation": "The dilation persists after voiding. Compare the same registered renal plane and the same authored collecting system with the prevoid view.",
+          "parts": ["right-kidney", "right-collecting", "torso"],
+          "pathology": {
+            "observation": "Trace the authored pelvis and calyces inside the s1233 right kidney. Both worked views use the same teaching geometry for persistent dilation. The worked acquisition supplies the comparison after voiding.",
+            "sceneSha256": "6ccf3719970c16c3451cd473e5d908686121c12b95814cf30deef9892b050ca5"
+          },
+          "pose": {
+            "beam": [-0.9840924934660762, -0.13054288178631612, 0.12050112164890729],
+            "contact": [253.00000013547907, 139.9591836914411, 158.65306120790052],
+            "degrees": 0.0,
+            "fieldDepthMm": 146,
+            "fieldWidthMm": 140,
+            "probeWidthMm": 54,
+            "width": [-0.17764812207163833, 0.7298108646641354, -0.6601645601989001]
+          },
+          "stepMm": 0.12,
+          "title": "Right kidney · long axis postvoid",
+          "viewImage": "images/renal-right-postvoid.svg"
+        }
+      ],
+      "coordinates": {
+        "rasMmFromVoxel": [
+          [1.5, 0.0, 0.0, -215.611328125],
+          [0.0, 1.5, 0.0, -37.111328125],
+          [0.0, 0.0, 1.5, 41.20000076293945],
+          [0.0, 0.0, 0.0, 1.0]
+        ],
+        "shape": [265, 265, 401],
+        "voxelMm": 1.5
+      },
+      "material": {
+        "bytes": 28160225,
+        "file": "s1233-material.raw",
+        "offsetHu": -1024,
+        "origin": [0, 0, 0],
+        "sha256": "34a125d0ebb58a2febb644480ebc8a9418bf12781c6616b1278acbf8218b43c6",
+        "shape": [265, 265, 401],
+        "stepHu": 8
+      },
+      "mediaRoot": "abdomen-s1233/",
+      "parts": [
+        {"bytes": 86432, "color": "#c47a66", "displayOnly": false, "file": "kidney-right.mesh", "id": "right-kidney", "label": "Right renal exterior", "opacity": 0.52, "ref": {"asset": "anatomy:s1233:kidney-right", "export": "kidney-right", "revision": "r01"}, "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208", "tissue": "renal-parenchyma"},
+        {"bytes": 104432, "color": "#74b8ed", "displayOnly": false, "file": "renal-collecting-system.mesh", "id": "right-collecting", "label": "Dilated collecting system", "opacity": 1, "ref": {"asset": "anatomy:authored:s1233-renal-obstruction", "export": "dilated-collecting-system", "revision": "renal-r01"}, "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf", "tissue": "fluid"},
+        {"bytes": 86432, "color": "#c78872", "displayOnly": false, "file": "kidney-left.mesh", "id": "left-kidney", "label": "Left renal exterior", "opacity": 0.7, "ref": {"asset": "anatomy:s1233:kidney-left", "export": "kidney-left", "revision": "r01"}, "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21", "tissue": "renal-parenchyma"},
+        {"bytes": 93632, "color": "#82c7ee", "displayOnly": false, "file": "bladder-prevoid.mesh", "id": "bladder-prevoid", "label": "Prevoid bladder lumen", "meshToVoxel": [[0.6666666666666666, 0.0, 0.0, 123.2], [0.0, 0.6666666666666666, 0.0, 122.13333333333334], [0.0, 0.0, 0.6666666666666666, 41.5], [0.0, 0.0, 0.0, 1.0]], "opacity": 0.65, "ref": {"asset": "anatomy:authored:s1233-renal-obstruction", "export": "bladder-prevoid", "revision": "bladder-r01"}, "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5", "tissue": "fluid"},
+        {"bytes": 93632, "color": "#82c7ee", "displayOnly": false, "file": "bladder-postvoid.mesh", "id": "bladder-postvoid", "label": "Postvoid bladder lumen", "meshToVoxel": [[0.6666666666666666, 0.0, 0.0, 123.2], [0.0, 0.6666666666666666, 0.0, 122.13333333333334], [0.0, 0.0, 0.6666666666666666, 41.5], [0.0, 0.0, 0.0, 1.0]], "opacity": 0.65, "ref": {"asset": "anatomy:authored:s1233-renal-obstruction", "export": "bladder-postvoid", "revision": "bladder-r01"}, "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e", "tissue": "fluid"},
+        {"bytes": 2651036, "color": "#bc8c75", "displayOnly": true, "file": "s1233-torso.mesh", "id": "torso", "label": "Skin context", "opacity": 0.3, "ref": {"asset": "anatomy:bp3d:skin", "revision": "s1233-shared-r01", "export": "torso"}, "sha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897", "tissue": null}
+      ],
+      "runtimeSource": "runtime-s1233"
+    }
+  },
+  "standaloneSweep": "kidney-right",
+  "verification": {
+    "abdomenReference": "renalReferences",
+    "missingMesh": [
+      {
+        "affected": "abd-left-kidney",
+        "healthy": "renal-right-hydro-trans",
+        "mesh": "kidney-left.mesh"
+      }
+    ]
+  },
+  "version": 2,
+  "workedReceiptSha256": "f806d96caa0f50d9a8fde35eee4cfed114cbf7900273f08b2ed12eaf84e36d96"
+}

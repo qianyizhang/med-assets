@@ -958,28 +958,31 @@ def test_authored_sweep_reads_only_the_pinned_mesh_in_its_native_frame(
     asset_id = "anatomy:authored:example"
     (owner / "asset.record.json").write_text(
         json.dumps(
-            dict(
-                schemaVersion=1,
-                assetId=asset_id,
-                title="Example",
-                kind="model",
-                owner="models/modeled",
-                parts=[dict(partId="outer-shell", label="Outer shell")],
-                revisions=[
+            {
+                "schemaVersion": 2,
+                "assets": [
                     dict(
-                        revisionId="r01",
-                        frame=frame,
-                        exports=[
+                        assetId=asset_id,
+                        title="Example",
+                        kind="model",
+                        parts=[dict(partId="outer-shell", label="Outer shell")],
+                        revisions=[
                             dict(
-                                id="outer-shell",
-                                path="models/modeled/shell.mesh",
-                                partIds=["outer-shell"],
-                                **identity,
+                                revisionId="r01",
+                                frame=frame,
+                                exports=[
+                                    dict(
+                                        id="outer-shell",
+                                        localPath="shell.mesh",
+                                        partIds=["outer-shell"],
+                                        **identity,
+                                    )
+                                ],
                             )
                         ],
                     )
                 ],
-            )
+            }
         )
     )
     raw_ref = dict(asset=asset_id, revision="r01", export="outer-shell", registration="native")
@@ -1051,16 +1054,14 @@ def test_authored_torso_pin_uses_its_native_scene_frame(
     )
     export = dict(
         id="torso",
-        path="models/modeled/torso.mesh",
+        localPath="torso.mesh",
         partIds=["torso"],
         sha256=hashlib.sha256(raw).hexdigest(),
         bytes=len(raw),
     )
     record = dict(
-        schemaVersion=1,
         assetId=pin["asset"],
         title="Example",
-        owner="models/modeled",
         parts=[
             dict(partId="torso", label="Torso", selectors=["torso-node"]),
             dict(partId="placenta", label="Placenta"),
@@ -1068,7 +1069,7 @@ def test_authored_torso_pin_uses_its_native_scene_frame(
         revisions=[dict(revisionId=pin["revision"], frame=frame, exports=[export])],
     )
     record_path = owner / "asset.record.json"
-    record_path.write_text(json.dumps(record))
+    record_path.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     track = dict(
         id=sweep,
         case=case,
@@ -1117,21 +1118,21 @@ def test_authored_torso_pin_uses_its_native_scene_frame(
     assert resolved is not None and resolved[2].parts[0].selectors == ()
     for invalid_parts in (["placenta"], ["torso", "undeclared"]):
         export["partIds"] = invalid_parts
-        record_path.write_text(json.dumps(record))
+        record_path.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
         with pytest.raises(AssetKitError, match="whole authored torso part"):
             graph(track)
         with pytest.raises(AssetKitError, match="whole authored torso part"):
             module.scene_assets(track)
     export["partIds"] = ["torso"]
-    record_path.write_text(json.dumps(record))
+    record_path.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
 
     frame["millimetresPerUnit"] = 1.0
-    record_path.write_text(json.dumps(record))
+    record_path.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     for read in (graph, module.scene_assets):
         with pytest.raises(AssetKitError, match="track scale"):
             read(track | {"voxelMm": True})
     frame["millimetresPerUnit"] = 1.5
-    record_path.write_text(json.dumps(record))
+    record_path.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
 
     staged = tmp_path / "staged"
     staged.mkdir()
@@ -1177,7 +1178,7 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
         id="torso",
         variant="fitted",
         format="mesh",
-        path="models/skin/torso.mesh",
+        localPath="torso.mesh",
         partIds=["skin"],
         voxelGrid=grid | {"case": "s1233"},
         sha256=digest,
@@ -1188,11 +1189,9 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
         asset="anatomy:bp3d:skin", revision="liver-fit-r01", export="torso", registration="native"
     )
     record = dict(
-        schemaVersion=1,
         assetId=identity["asset"],
         title="Skin",
         kind="model",
-        owner="models/skin",
         parts=[dict(partId="skin", label="Skin", selectors=["FJ2810 skin"])],
         revisions=[
             dict(
@@ -1204,7 +1203,7 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
         ],
     )
     record_file = owner / "asset.record.json"
-    record_file.write_text(json.dumps(record))
+    record_file.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     track = dict(
         id="liver",
         title="Liver",
@@ -1266,12 +1265,12 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
         module.scene_assets(track, staged)
 
     frame["units"] = "mm"
-    record_file.write_text(json.dumps(record))
+    record_file.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="exact native s1233 voxel coordinates"):
         module.scene_assets(track)
     frame["units"] = "voxel"
     affine[0][3] += 1.5
-    record_file.write_text(json.dumps(record))
+    record_file.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="exact native s1233 voxel coordinates"):
         module.scene_assets(track)
     record_file.unlink()
@@ -1323,7 +1322,7 @@ def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
         ports.append(
             dict(
                 id=side,
-                path=str(path),
+                localPath=path.name,
                 partIds=[part],
                 format="mesh",
                 voxelGrid=grid,
@@ -1337,15 +1336,13 @@ def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
         )
     record = tmp_path / owner / "asset.record.json"
     doc = dict(
-        schemaVersion=1,
         assetId="anatomy:test:iliac",
         title="Iliac",
         kind="model",
-        owner=str(owner),
         parts=[dict(partId=slot.replace("_", "-"), label=slot) for slot in slots],
         revisions=[dict(revisionId="r01", frame=frame, exports=ports)],
     )
-    record.write_text(json.dumps(doc))
+    record.write_text(json.dumps({"schemaVersion": 2, "assets": [doc]}))
     track = dict(
         id="aortic-screening", title="Screening", case="s1233", parts=slots, sceneAssets=refs
     )
@@ -1359,7 +1356,7 @@ def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
     swapped = track | {"sceneAssets": {a: refs[b], b: refs[a]}}
     track_path.write_text(json.dumps(dict(sweeps=[swapped])))
     for port in ports:
-        (tmp_path / port["path"]).write_text(
+        (tmp_path / owner / port["localPath"]).write_text(
             f"version https://git-lfs.github.com/spec/v1\noid sha256:{port['sha256']}\nsize {port['bytes']}\n"
         )
     with pytest.raises(AssetKitError, match="requires the exact slot 'iliac_artery_right'"):
@@ -1367,9 +1364,9 @@ def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
     with pytest.raises(AssetKitError, match="requires the exact slot 'iliac_artery_right'"):
         module.scene_assets(swapped)
     for slot, port in zip(slots, ports, strict=True):
-        (tmp_path / port["path"]).write_bytes(content[slot])
+        (tmp_path / owner / port["localPath"]).write_bytes(content[slot])
         del port["frame"]["slot"]
-    record.write_text(json.dumps(doc))
+    record.write_text(json.dumps({"schemaVersion": 2, "assets": [doc]}))
     assert module.scene_assets(swapped) == {a: content[b], b: content[a]}
 
 

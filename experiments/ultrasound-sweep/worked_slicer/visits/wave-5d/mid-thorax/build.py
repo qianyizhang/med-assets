@@ -1,5 +1,7 @@
 """Replay the governed 20-week thorax, cardiac trace, and obscured outflow views."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import base64
 import json
@@ -21,6 +23,7 @@ from worked_slicer.compact import encoded, expand_chapter
 from worked_slicer.pregnancy_runtime import check_chapters, modules
 
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.runtime import runtime_file
 
 HERE = Path(__file__).resolve().parent
 PACKAGE = HERE.parents[2]
@@ -137,7 +140,7 @@ def read_parts():
         record = OUTFLOW_OWNER if key == "thorax-pulmonary-outflow" else OWNER
         if record == OUTFLOW_OWNER:
             revision = "r01"
-        asset = json.loads((REPO / record).read_bytes())["assetId"]
+        asset = load_recipe_asset(REPO / record)["assetId"]
         ref = dict(record=record, asset=asset, revision=revision, export=port)
         _, _, exported = registry.require_record_export(RecordExportRef.model_validate(ref))
         path = REPO / exported.path
@@ -418,7 +421,7 @@ def run_runtime(chapters, parts, paths, out, kind, shadows):
     write(request_path, request)
     with TemporaryDirectory(prefix="runtime-", dir=out) as directory:
         root = Path(directory)
-        copyfile(STUDY / "mesh-slicer.js", root / "mesh-slicer.js")
+        copyfile(runtime_file(REPO, "mesh-slicer.js"), root / "mesh-slicer.js")
         owner = root / "cases/pregnancy"
         owner.mkdir(parents=True)
         for name, code in modules("pregnancy-mid").items():

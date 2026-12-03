@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -12,6 +11,8 @@ from build_thyroid import AFFINE, SHAPE
 from scipy import ndimage
 from scipy.optimize import brentq
 from skimage.measure import euler_number, marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 MASK_SHA = "f7f88b8117b623a0b8c8eb7dba46498627da5afa115002ba879a664e02a624fe"
@@ -109,8 +110,12 @@ def main():
     args = parser.parse_args()
     mask = volume(args.case / "segmentations/trachea.nii.gz", MASK_SHA, "u1", SHAPE, AFFINE)
     args.work.mkdir(parents=True)
+    pins = load_recipe_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
+    surfaces = reconstruct(mask)
     paths = []
-    for name, (vertices, faces) in reconstruct(mask).items():
+    for pin in pins:
+        name = pin["id"]
+        vertices, faces = surfaces[name]
         dense = args.work / f"{name}.npz"
         packed = args.work / f"{name}.mesh"
         np.savez(dense, vertices=vertices, faces=faces, affine=AFFINE)
@@ -130,7 +135,6 @@ def main():
         ],
         check=True,
     )
-    pins = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
     for pin in pins:
         output = args.work / f"{pin['id']}.mesh"
         payload = output.read_bytes()

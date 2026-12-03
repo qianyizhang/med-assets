@@ -39,7 +39,7 @@ in the revised GLB.
 
 ## Replay
 
-Restore the r01 GLB with the [teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the r01 GLB with the [teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 From the repository root, choose a fresh output path and run Blender 5.2.3
 with auto-execution disabled. On macOS get command-specific approval before
 the first headless invocation.

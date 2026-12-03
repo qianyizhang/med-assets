@@ -10,6 +10,10 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 PACKAGE = Path(__file__).resolve().parent
 
 
@@ -81,13 +85,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="Fresh output directory")
     parser.add_argument(
-        "--worked", action="store_true", help="Render the smooth nodule in the r01 gland exterior"
+        "--worked", action="store_true", help="Render the smooth nodule in the r04 gland exterior"
     )
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     repo = recipe["REPO"]
     rendering = runpy.run_path(str(repo / "src/med_assets/rendering.py"))
-    record = json.loads((PACKAGE / "asset.record.json").read_text())
+    record = single_asset(PACKAGE / "asset.record.json")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     rendering["configure_scene"](scene)
@@ -101,16 +105,19 @@ def main():
 
     center = recipe["CENTER"]
     host, nodule, foci = recipe["PARTS"]
-    packed, identities = {}, {}
+    donor = recipe["DONOR"]
+    donor_digest = recipe["digest"](donor)
+    if donor_digest != recipe["DONOR_SHA"]:
+        raise ValueError(f"Witness exterior differs from its exact donor: {donor}")
+    points, faces = recipe["read_mesh"](donor)
+    packed, identities = {host: (points - center, faces)}, {host: donor_digest}
     revisions = {revision["revisionId"]: revision["exports"] for revision in record["revisions"]}
     exports = revisions["r01"]
     if args.worked:
         nodule = "worked-nodule"
-        exterior = next(export for export in exports if export["id"] == host)
-        smooth = next(export for export in revisions["worked-r01"] if export["id"] == nodule)
-        exports = [exterior, smooth]
+        exports = revisions["worked-r01"]
     for export in exports:
-        path = repo / export["path"]
+        path = PACKAGE / export["localPath"]
         actual = recipe["digest"](path)
         if actual != export["sha256"]:
             raise ValueError(f"Witness input differs from its record: {path}")

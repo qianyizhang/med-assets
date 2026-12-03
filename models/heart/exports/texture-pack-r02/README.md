@@ -15,5 +15,5 @@ Jakob Wasserthal and contributors, TotalSegmentator v2.0.1, University Hospital 
 From the repository root, use the hydrated source and Python 3.12 and Pillow 11.3.0. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/heart/recipes/texture-pack-r02.json .artifacts/rebuild-heart-texture-pack-r02
+uv run --with Pillow==11.3.0 python tools/rebuild_asset.py models/heart/recipes/texture-pack-r02.json .artifacts/rebuild-heart-texture-pack-r02
 ```

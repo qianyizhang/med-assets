@@ -9,7 +9,7 @@ The third stage shows gas exchange in an original alveolar/capillary schematic.
 
 Requires Git LFS, Python 3.11+ and a browser supporting WebGL2. Both lung models
 and both reviewed V7 trachea variants use Git LFS. Restore the portable airway
-route GLB from the [body-systems teaching backup](../../sites/body-systems-survey/README.md#restore-the-media)
+route GLB from the [body-systems teaching backup](../body-systems/README.md#restore-the-media)
 before preparing the lesson. Preparation derives the smaller airway context
 from that portable, keeping the reviewed V7 cutaway as a separate download.
 

@@ -1,5 +1,7 @@
 """Reuse the reviewed bilateral duplex frame for Worked carotid chapter authoring."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import json
 import struct
 import subprocess
@@ -224,7 +226,7 @@ class CarotidSources:
 
     @staticmethod
     def lookup_export(ref):
-        record = json.loads((REPO / ref["record"]).read_bytes())
+        record = load_recipe_asset(REPO / ref['record'])
         if ref["asset"] != record["assetId"]:
             raise ValueError(f"Unexpected AssetKit identity: {ref['record']}")
         (revision,) = (row for row in record["revisions"] if row["revisionId"] == ref["revision"])

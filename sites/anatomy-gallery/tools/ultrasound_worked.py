@@ -1,10 +1,8 @@
 """Freeze and restore the distributable worked-exam layer over the standalone player."""
 
 import argparse
-import json
 import mimetypes
 import os
-import re
 from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
@@ -14,29 +12,31 @@ from zipfile import ZipFile
 
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound import GALLERY_MEDIA_LICENSES, load_catalog, write_catalog
+from med_assets.ultrasound.catalog import verify_worked_files
+from med_assets.ultrasound.player import PLAYER_PREFIX, read_player_declaration, verify_standalone_routes
 from ultrasound_discovery import (
     encoded,
     identity,
     member,
     read,
-    script_data,
     verified_playback_pack,
 )
 
 from assetkit.registry import AssetRegistry
+from assetkit.ultrasound.receipts import (
+    CLOSEOUT as CLOSEOUT,
+    FREEZER_SOURCES as FREEZER_SOURCES,
+    STUDY,
+    WAVE_5B_RECEIPT as WAVE_5B_RECEIPT,
+    WORKED_PACKAGE as PACKAGE,
+    relative_path,
+    wave_5b_replay_receipt as wave_5b_replay_receipt,
+    worked_inputs as inputs,
+)
 
-STUDY = 'experiments/ultrasound-sweep'
-PACKAGE = f'{STUDY}/gallery-worked'
-PREFIX = '/ultrasound-player/'
 ARCHIVES = ('exams.zip', 'aaa-acquisitions.zip')
 STANDALONE_ARCHIVE = 'standalone-additions.zip'
 WORKED_COLLECTION = 'ultrasound-gallery-worked'
-CLOSEOUT = 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json'
-WAVE_5B_RECEIPT = '1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1'
-FREEZER_SOURCES = (
-    'sites/anatomy-gallery/tools/ultrasound_worked.py',
-    f'{STUDY}/worked_slicer/canonical.py',
-)
 EXCLUDED = {'development', 'exams'}
 MEDIA_TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -44,82 +44,6 @@ MEDIA_TYPES = {
     '.mesh': 'application/octet-stream', '.raw': 'application/octet-stream',
     '.txt': 'text/plain; charset=utf-8',
 }
-
-
-def installed_wave_5b_receipt(package):
-    receipt = package / 'receipt.json'
-    if receipt.is_file() and identity(receipt)['sha256'] == WAVE_5B_RECEIPT:
-        return read(receipt)
-    return None
-
-
-def wave_5b_replay_receipt(repo, package, *, required=False):
-    """Validate the exact legacy receipt against the recorded source checkout."""
-    historical = installed_wave_5b_receipt(package)
-    if historical is None:
-        if required:
-            raise ValueError('Legacy replay requires the exact Wave 5B package.')
-    elif inputs(repo, package=package) != historical['inputs']:
-        raise ValueError('Replay the exact Wave 5B receipt from its recorded source checkout.')
-    return historical
-
-
-def inputs(repo, *, decision=None, package=None):
-    study = repo / STUDY
-    sources = [
-        repo / 'src/med_assets/collection_members.py',
-        repo / 'src/med_assets/ultrasound/__init__.py',
-        repo / 'src/med_assets/ultrasound/publication.py',
-        repo / 'src/med_assets/ultrasound/review.py',
-        repo / 'src/med_assets/ultrasound/review_archives.py',
-        repo / 'sites/anatomy-gallery/tools/ultrasound_worked.py',
-        *(study / name for name in (
-            'assemble_tours.py', 'case_library.py', 'exam_sweep.py', 'exam_tours.py',
-            'aaa_tours.py', 'aaa_delivery.py', 'survey_exemplars.py', 'pathology_companions.py',
-            'asset_qualification.py', 'thyroid_tour.py', 'tour_timeline.py',
-            'index.html', 'study.js', 'scene.js', 'case-scene.js', 'study.css',
-            'cases/cases.css', 'cardiac/reference/sources.json',
-            'cases/acquired/references.json', 'gallery-discovery/receipt.json',
-        )),
-        *study.glob('cases/*/cases.json'), *study.glob('cases/*/consumer.json'),
-        *study.glob('cases/*/playable*.js'), *study.glob('composed-tour/*.*'),
-        *study.glob('pathology/*.*'), *study.glob('tours/case-sweep.*'),
-        *study.glob('tours/aaa/*.*'), *study.glob('cardiac/heart-*.js'),
-        *study.glob('cardiac/measure/*.js'),
-    ]
-    if (repo / CLOSEOUT).is_file():
-        slicer = study / 'worked_slicer'
-        sources.extend((
-            repo / CLOSEOUT, slicer / 'canonical.py', slicer / 'schema.py',
-            slicer / 'overlay.py', slicer / 'slicer-registered.js',
-            slicer / 'case-sweep-slicer.js', slicer / 'case-sweep-slicer.css',
-            slicer / 'worked-slicer-report.js', study / 'mesh-slicer.js', study / 'mesh-bmode.js',
-            *slicer.glob('visits/*/visit.json'), *slicer.glob('visits/*/acquisition.js'),
-        ))
-    package = package if package is not None else repo / PACKAGE
-    installed = package / 'receipt.json'
-    if decision is None and installed.is_file():
-        decision = read(installed).get('closeoutDecision')
-    if decision is not None:
-        decision_source = repo_file(repo, relative_path(decision))
-        sources.append(decision_source)
-        sources.extend(repo_file(repo, relative_path(path)) for path in read(decision_source)['recipeInputs'])
-    pins = {p.relative_to(repo).as_posix(): identity(p)['sha256'] for p in sorted(set(sources)) if p.is_file()
-            and not p.name.startswith('verify-')}
-    historical = installed_wave_5b_receipt(package) if decision is None else None
-    if historical is not None:
-        # These producer scripts describe the historical seal. Its exact receipt pins
-        # their old bytes. Playback sources still have to match the current checkout.
-        pins.update({path: historical['inputs'][path] for path in FREEZER_SOURCES})
-    return pins
-
-
-def relative_path(value):
-    path = PurePosixPath(value)
-    if (path.as_posix() != value or path.is_absolute() or '..' in path.parts
-            or not re.fullmatch(r'[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*', value)):
-        raise ValueError(f'Invalid worked-exam path: {value!r}')
-    return value
 
 
 def media_type(name):
@@ -131,7 +55,7 @@ def media_type(name):
 
 
 def verify_curated_study(repo, assembled):
-    refs = script_data(assembled / 'references.js', 'abdomenReferences')
+    refs = read_player_declaration(assembled / 'references.js', 'abdomenReferences')
     restricted = [row for row in refs.values() if row['license'] not in GALLERY_MEDIA_LICENSES]
     if not restricted or any('path' in row or 'poster' in row for row in restricted):
         raise ValueError('Build the citation-only Gallery worked selection before freezing.')
@@ -177,21 +101,11 @@ def freeze(repo, assembled, standalone, destination):
 
 
 def standalone_files(routes, decision):
-    namespaces = set(decision['standaloneReleaseFilesSha256'])
-    fingerprint = sha256(json.dumps(routes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    if fingerprint != decision['standaloneRoutesSha256']:
-        raise ValueError('Standalone additions differ from the approved route index.')
-    files = {}
-    for url, claim in routes.items():
-        name = url.removeprefix(PREFIX)
-        if not url.startswith(PREFIX) or name.split('/')[0] not in namespaces:
-            raise ValueError(f'Standalone addition outside its approved namespace: {url}')
-        if not name.endswith('/'):
-            files[relative_path(name)] = claim
-    for url, claim in routes.items():
-        if url.endswith('/') and files.get(url.removeprefix(PREFIX) + 'index.html') != claim:
-            raise ValueError(f'Standalone directory does not match its index: {url}')
-    return files
+    return verify_standalone_routes(
+        routes,
+        routes_sha256=decision['standaloneRoutesSha256'],
+        namespace_files_sha256=decision['standaloneReleaseFilesSha256'],
+    )
 
 
 def archive_standalone(repo, standalone, staged, decision, routes):
@@ -216,7 +130,7 @@ def restore_standalone(standalone, routes, archive, declarations, decision):
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('xb') as stream:
             stream.write(raw)
-        routes[PREFIX + name] = claim
+        routes[PLAYER_PREFIX + name] = claim
 
 
 def freeze_playback(repo, assembled, standalone, destination, metadata, *, decision=None, historical_package=None):
@@ -335,7 +249,7 @@ def prepare_worked(repo, standalone, route_index, visit_catalog, *, package=None
             verify_bytes(raw, claim)
             for name in item['paths']:
                 relative = 'worked/' + relative_path(name)
-                url = PREFIX + relative
+                url = PLAYER_PREFIX + relative
                 if url in routes:
                     raise ValueError(f'Duplicate worked-exam route: {url}')
                 target = standalone / relative
@@ -349,8 +263,12 @@ def prepare_worked(repo, standalone, route_index, visit_catalog, *, package=None
                                    name=target.name, immutable=name.startswith('pathology/meshes/'), inline=True)
         if any(remaining.values()):
             raise ValueError('Worked archive contains undeclared files.')
+        verify_worked_files(catalog, {
+            url.removeprefix(PLAYER_PREFIX): claim for url, claim in routes.items()
+            if url.startswith(PLAYER_PREFIX + 'worked/') and not url.endswith('/')
+        })
         for visit in catalog['visits']:
-            if PREFIX + 'worked/' + relative_path(visit['route']) not in routes:
+            if PLAYER_PREFIX + 'worked/' + relative_path(visit['route']) not in routes:
                 raise ValueError(f"Worked-exam route missing from delivery: {visit['id']}")
     finally:
         for archive in archives.values():

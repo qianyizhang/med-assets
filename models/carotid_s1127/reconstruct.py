@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -11,6 +10,8 @@ from build_study import volume
 from scipy import ndimage
 from scipy.optimize import brentq
 from skimage.measure import euler_number, marching_cubes
+
+from med_assets.package_declarations import single_asset
 
 HERE = Path(__file__).resolve().parent
 STEP_MM = 0.5
@@ -148,7 +149,7 @@ def replay(owner, side, mask_sha, shape, affine):
         ],
         check=True,
     )
-    pins = json.loads((owner / "asset.record.json").read_text())["revisions"][0]["exports"]
+    pins = single_asset(owner / "asset.record.json")["revisions"][0]["exports"]
     for pin in pins:
         artifact = args.work / Path(pin["path"]).name
         payload = artifact.read_bytes()

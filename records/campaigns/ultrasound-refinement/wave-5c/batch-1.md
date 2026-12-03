@@ -4,9 +4,9 @@ The opt-in candidate covers 18 registered saved chapters. Two bifurcation chapte
 
 | Visit | Registered | Saved evidence |
 | --- | ---: | --- |
-| `aaa-negative` | 5 | Three aortic and two isolated iliac stations use native s1233 sections. The largest saved AP span is 23.6 mm. The curved sector matches the probe in both scan modes. [Declaration and replay](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-negative/README.md) |
-| `aaa-indeterminate` | 4 | Proximal AP is 23.7 mm and mid AP is 19.4 mm. Two distinct distal windows keep their native bowel-gas shadow and withhold distal AP and maximum. [Declaration and replay](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-indeterminate/README.md) |
-| `aaa-positive` | 9 | The two authored sac planes agree on the 40.659 mm AP chord. The transverse width is 43.873 mm. Seven other saved stations use registered normal segments. The steered frame 7 shows directional color limited to patent lumen. [Declaration and replay](../../../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5c/aaa-positive/README.md) |
+| `aaa-negative` | 5 | Three aortic and two isolated iliac stations use native s1233 sections. The largest saved AP span is 23.6 mm. The curved sector matches the probe in both scan modes. [Declaration and replay](../../../../lessons/ultrasound-anatomy/visits/aaa-negative/README.md) |
+| `aaa-indeterminate` | 4 | Proximal AP is 23.7 mm and mid AP is 19.4 mm. Two distinct distal windows keep their native bowel-gas shadow and withhold distal AP and maximum. [Declaration and replay](../../../../lessons/ultrasound-anatomy/visits/aaa-indeterminate/README.md) |
+| `aaa-positive` | 9 | The two authored sac planes agree on the 40.659 mm AP chord. The transverse width is 43.873 mm. Seven other saved stations use registered normal segments. The steered frame 7 shows directional color limited to patent lumen. [Declaration and replay](../../../../lessons/ultrasound-anatomy/visits/aaa-positive/README.md) |
 
 ## Holds and proposals
 

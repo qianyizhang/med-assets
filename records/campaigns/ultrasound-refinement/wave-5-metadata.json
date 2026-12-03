@@ -230,10 +230,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -371,10 +371,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -387,10 +387,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -403,10 +403,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -435,10 +435,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -451,10 +451,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -467,10 +467,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -509,10 +509,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -525,10 +525,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -541,10 +541,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -557,7 +557,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -573,7 +573,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -589,7 +589,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -605,7 +605,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -621,8 +621,8 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@r03:breast-fat",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
+        "assetkit_relation": "canonical",
         "economy": "4",
         "exception_category": "",
         "fidelity": "3",
@@ -638,7 +638,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
         "assetkit_relation": "canonical",
         "economy": "4",
         "exception_category": "",
@@ -733,9 +733,9 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
         "assetkit_relation": "variant",
-        "economy": "4",
+        "economy": "3",
         "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
@@ -797,8 +797,8 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes",
+        "assetkit_relation": "canonical",
         "economy": "3",
         "fidelity": "3",
         "form": "3",
@@ -813,7 +813,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes",
         "assetkit_relation": "canonical",
         "economy": "3",
         "fidelity": "3",
@@ -1277,7 +1277,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:pregnancy-early@r02:torso",
+        "assetkit_ref": "anatomy:authored:pregnancy-first@early-torso-r02:torso",
         "assetkit_relation": "canonical",
         "economy": "4",
         "fidelity": "4",
@@ -1453,10 +1453,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+        "assetkit_relation": "canonical",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -1469,10 +1469,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:axilla-ultrasound@torso-r01:torso",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+        "assetkit_relation": "canonical",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -1501,10 +1501,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+        "assetkit_relation": "canonical",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -2645,7 +2645,7 @@
       "unit": "pregnancy-late-presentation"
     }
   ],
-  "discoveryReceiptSha256": "7971c851216a14821409aa1dafa54c685925a748c342647f747ee7f677c5ff62",
+  "discoveryReceiptSha256": "290694ff39d0e111b04feea579808044fa8d46cb258e5a7d5b49d5533161a4dc",
   "exceptionDecisions": "records/campaigns/ultrasound-refinement/wave-5a/exceptions.json",
   "exceptionDecisionsSha256": "2d88195977dc739caadb624fc127d4905b6592ea70c5cd7eb0abd822a2b7a1c0",
   "outOfWave": {
@@ -2668,54 +2668,49 @@
   },
   "pancreasQualityExceptionSha256": "e167ceea04d0591ce62b5b4d9194c99bca2992336562e359ba47c352ce0ae68e",
   "pinnedOwnerRecords": {
-    "models/aorta/asset.record.json": "688ce15ea494b55cbc338a2a4b0115c50be7c1217cd656ad3aa6f537b893ff82",
-    "models/axilla_ultrasound/asset.record.json": "93fd1579a78a00a6fe9c43b76f3218dbc3cc3fbeaea0ea2ce8a1979b3a12ba47",
-    "models/breast_ultrasound/asset.record.json": "5da28a3860b8bc4f3102ed9decb989bf32a8964d79ca3fbcb38937bb3ef5c320",
-    "models/carotid_left_s1127/asset.record.json": "8f6da1844bec254d9fb035a3e97ecc01080249a4cb374865749c6a9c862f2578",
-    "models/carotid_right_s1127/asset.record.json": "18dc413d801685e83791a8c36a220b0f7027e2e46ffa6c2d5abb5bb35c0f57e1",
-    "models/gallbladder_s1233/asset.record.json": "1b4ade18db2a966855ccd5ffe7325c8741309ec52cac0ce6f4e94e1b64ad053d",
-    "models/iliac_arteries_s1233/asset.record.json": "038bc8c411b5fa0ae0159c17f69c237249f3ec691c5e8dbd7f6440222e62e602",
-    "models/internal_jugular_right_s1127/asset.record.json": "60139c482881cbac26455f8acc836bcca14b25bb3055140eb87e801e3f10920a",
-    "models/ivc_s1233/asset.record.json": "28771cf3172c3906c4036da748f9c06b9cffba68e3cb7d3d88ddd295f3cc9bf5",
-    "models/kidney_left_s1233/asset.record.json": "119bdb01a5fe8466faf3403ba7c44bd9b033dc5fc6ec5d3cc1ab103d50985a45",
-    "models/kidney_right_s1233/asset.record.json": "38461b4aeb9e992407d759d93f495bff80e28cab89aac97c9fbdb724eb9aae85",
-    "models/liver_s1233/asset.record.json": "2f446b029d8381be756067a03b13b5fd3011b4b13dc5a0459a0c57685700bd83",
-    "models/pancreas_s1233/asset.record.json": "61bbcb51f3f1d59e2a565e13c9a2a507ce5397b4914ced870134806ee81d2be7",
-    "models/portal_vein_s1233/asset.record.json": "a046f7ec6c0b2ea35a0269ea8f0643482b2fdf7d6febb5eba8127b3b51f002c7",
-    "models/pregnancy_early_ultrasound/asset.record.json": "c93266d9d108f95268108acc513ad1abb3a2c56fb42c91d5259fb33efaf0af63",
-    "models/pregnancy_early_ultrasound_context/asset.record.json": "e45b8c91cb081f2d6ad60fa370eb94c6a5daf73d9e6bd34ce8dc672415c9fac4",
-    "models/pregnancy_first_ultrasound/asset.record.json": "757fc519a52c27bc70efe173b00c6de057a397d084c7ac0e37271c7bd11b33b1",
-    "models/pregnancy_late_ultrasound/asset.record.json": "3535f6f08f8c575317d035aa789af292ae7f7f1bb357155ac9c1e72ea3475c73",
-    "models/pregnancy_mid_ultrasound/asset.record.json": "34a20e326daad340e4202deb0141b531d3ad62bfd5aa8ceb0c510d12823f49b0",
-    "models/ribs_s1233/asset.record.json": "40b38639fe997ec69a182003087667da2ad657a03b99d007b8bb2a5165ed28b1",
-    "models/skin/asset.record.json": "71fbfd134d841f5b746bea7ac1418ae8b5fc6742cb48a50b5955bed043ddc774",
-    "models/spleen_s1233/asset.record.json": "a33eb2aa3b36daf5ff7334130eff1a26dc7e8d1170163b90caf2927dd0e30e3b",
-    "models/thoracolumbar_vertebrae_s1233/asset.record.json": "cdb2757c9554980861861fb66eb0d36dc77e91dd02f598077be5bd636b83832d",
-    "models/thyroid_s1127/asset.record.json": "f9634df72cb9a2a29f5473c93786862942d2294b77dbeeb5e0906b635787dcac",
-    "models/trachea_s1127/asset.record.json": "392c48be2cee67d627571d1c2e758622be6ccfa97dbd8c5375dd5101b30cff0a"
+    "models/aorta/asset.record.json": "c4ce9478a6b83acea86098eaef0e139c3b2eeaf17849f3935e5eafcd2d7ad21c",
+    "models/axilla_ultrasound/asset.record.json": "331430db3209fe0b120e7b035efb6d0af754bab9baf745e735fc85945efe68b0",
+    "models/breast_ultrasound/asset.record.json": "045dc8c703568372deae3e26cbf055f246e93743b7c6d6e76870a72816c0cbc9",
+    "models/carotid_left_s1127/asset.record.json": "3126b01bc24262abd6332283e79237cca4863bbed5e093f5958afa5698798ab9",
+    "models/carotid_right_s1127/asset.record.json": "9ab7f38f6f31767652f66fc75a6cfaf137e59f789f27ae39ba3e3af20e32743c",
+    "models/gallbladder_s1233/asset.record.json": "08a00929a456116011124b651b649908bdb1e2b329321acf19bbb45f63040a71",
+    "models/iliac_arteries_s1233/asset.record.json": "962af5984f7563e9f2f25a6e2947a7bc3403b83ae4b248b8e90bbd21811bd6dc",
+    "models/internal_jugular_right_s1127/asset.record.json": "7adcd0c0e76c6ebd3c21b439415c1f8a8368e1739c483d9991d967aae481dc47",
+    "models/ivc_s1233/asset.record.json": "1eb73e6f38487edbd332ebabca82197009291103304ce1ee6287513a51ad99e7",
+    "models/kidney_left_s1233/asset.record.json": "7800bb7c1cab79ecb1ce8eb6e732a0c3852835ec93d0d325a53c5e7e3a08db18",
+    "models/kidney_right_s1233/asset.record.json": "99d35a4fda1aa8e803274ad6efcbe36de1b03cec96735725bbb2558f91b80609",
+    "models/liver_s1233/asset.record.json": "04fe75bfc3772cbd3fddb32ca38b5ed1f56c1b61419bdcb8d3071456c2f5a177",
+    "models/pancreas_s1233/asset.record.json": "aa042a0456a05c3cd25e7a29e59ce5865e57cfabb70c22239be9711b31611251",
+    "models/portal_vein_s1233/asset.record.json": "6a1de13004a3b9cdc7bf3c27b9ce6d159cdaac526cac94a110a74201e005c292",
+    "models/pregnancy_early_ultrasound/asset.record.json": "6b65ac9e4ea4c5bb827f3551ee9c46a3587447a92c13744cef5d2a28417405f0",
+    "models/pregnancy_early_ultrasound_context/asset.record.json": "c80c36fbbf25882215689402a3d55a8692f4becf9367da16a05c12ee8b2fa5f5",
+    "models/pregnancy_first_ultrasound/asset.record.json": "0a8fa4d4992570d0a7e1a043c4a8003903a48208242a5d8e13921a12419f83e1",
+    "models/pregnancy_late_ultrasound/asset.record.json": "e93fc4d610b203734db3754622608659f3687d01c3d8ba784d194f51928dac8c",
+    "models/pregnancy_mid_ultrasound/asset.record.json": "820d364ca431d5fce9ac873dee56e46fb7bcae5f1722dcdf8b3abd8380651ec1",
+    "models/ribs_s1233/asset.record.json": "5bb5093059739f29bf99240576c7c45c46b4379430fc5574dbbc00ebb4b77373",
+    "models/skin/asset.record.json": "325fea485aa55c3413e10cac8cda22c63610d5f1b3f2d289f73bd9db7a382dc6",
+    "models/spleen_s1233/asset.record.json": "e931281885dee8c3bbf48faac6c039b4d3b8e71d785af968041fe53ca392db51",
+    "models/thoracolumbar_vertebrae_s1233/asset.record.json": "12fc322d01f783ea3a3b2e068b0503746843295afb0fc0a2ece90285c9180827",
+    "models/thyroid_s1127/asset.record.json": "5136c5bcd7093dae598e547cc9097fcff4851a9cd2374c90395de8d5712649f3",
+    "models/trachea_s1127/asset.record.json": "92d8828a363146e2045acd4d3c1887b15025b1b2c4828d991e4ed559ed95aa55"
   },
   "protectedExportDigests": {
     "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
     "anatomy:authored:axilla-ultrasound@r02:axillary-node": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
     "anatomy:authored:axilla-ultrasound@r02:fatty-hilum": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
-    "anatomy:authored:axilla-ultrasound@torso-r01:torso": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
     "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
     "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
     "anatomy:authored:breast-ultrasound@areola-focused-r01:areola": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
-    "anatomy:authored:breast-ultrasound@areola-survey-r01:areola": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
     "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
     "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
-    "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
-    "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
+    "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+    "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
     "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
     "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
     "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
     "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
     "anatomy:authored:breast-ultrasound@r02:nipple": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
-    "anatomy:authored:breast-ultrasound@r03:breast-fat": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
-    "anatomy:authored:breast-ultrasound@r04:breast-fat": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-    "anatomy:authored:breast-ultrasound@torso-focused-r01:torso": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-    "anatomy:authored:breast-ultrasound@torso-survey-r01:torso": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
+    "anatomy:authored:breast-ultrasound@torso-shared-r01:torso": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
     "anatomy:authored:pregnancy-early-context@r01:cardiac-region": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
     "anatomy:authored:pregnancy-early-context@r02:maternal-bladder": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
     "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
@@ -2724,9 +2719,9 @@
     "anatomy:authored:pregnancy-early@r01:gestational-sac": "2b6e06c3f7e96cc6ead8ba03417cbee68e1a200993b5b0008f53ff7dce7c2658",
     "anatomy:authored:pregnancy-early@r01:uterus": "ba2e8a257d796bc65f4c31a91c2b2d02b0b76f8b908d2ef225ae223eeaf6f1e7",
     "anatomy:authored:pregnancy-early@r01:yolk-sac": "643b6ebbbf49e6843584b23d2765b85007e6d831c8cbf33b8d5355cefe301850",
-    "anatomy:authored:pregnancy-early@r02:torso": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
     "anatomy:authored:pregnancy-first@calvarium-r01:calvarium": "5d5355293373e813f9f9a36356fde97d3e20efdbec0a1fcedf9818a822efd6b4",
     "anatomy:authored:pregnancy-first@choroid-plexus-r01:choroid-plexus": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
+    "anatomy:authored:pregnancy-first@early-torso-r02:torso": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
     "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:falx": "a48515a7f9b5891c1cc954d47d04f3f1bd49eefe6d5f3c5478916144a0712261",
     "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nasal-bone": "61feed1e41307e116b3394e1f508a2c2b2acb4d2201cf375bd38056f7430093e",
     "anatomy:authored:pregnancy-first@fetal-detail-surfaces-r01:nuchal-space": "7fcedc04cefc5ac7eb7206c74d156329b4b31276c7e05ffebfab6a4fb281f7e9",
@@ -2796,18 +2791,8 @@
     "anatomy:authored:pregnancy-mid@r06:uterus": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
     "anatomy:authored:pregnancy-mid@thalami-r01:thalami": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
     "anatomy:authored:pregnancy-mid@torso-fit-r01:torso": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
-    "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
-    "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-    "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
-    "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
-    "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
-    "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
-    "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
-    "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
-    "anatomy:bp3d:skin@s1233-liver-fit-r01:torso": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
-    "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
-    "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
-    "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
+    "anatomy:bp3d:skin@s1127-shared-r01:torso": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+    "anatomy:bp3d:skin@s1233-shared-r01:torso": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
     "anatomy:s1127:carotid-left@r01:carotid": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
     "anatomy:s1127:carotid-left@r01:neck": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
     "anatomy:s1127:carotid-right@r01:carotid": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
@@ -2840,41 +2825,44 @@
     "aaa-thrombus-wave-4a": "f52781fc0cb39c5d06a8f3152e8bae161fc9fca7912df5207d09f7ebd3d6e925",
     "adult-standalone-final-wave-5a": "3c1f93bbae1f670824db4ff5f4521521bfe02162047691773ecf3c371fc451cb",
     "adult-standalone-orientation-wave-5a": "fe258a76590c99d8fa36cd45952e5583ee3d5d73568d8f0e6f32423bdfcb4ae7",
-    "anterior-torso-wave-5a": "5d4cc68009eb473ecf99db6e059835ee2279c17d190f75f3e8caf193b56021ea",
+    "anterior-torso-wave-5a": "96b3e1fafdc36fde453534cc5950611346944d5439ff26085e18cbaf46c2088d",
     "aorta-wave-2b": "eed60e23ddcea9e932a94e166429876ecb867dc9854bb43515a78bc87f5b98c8",
     "atrioventricular-leaflets-wave-4b": "ea99753cfd887edf00ccd395e9d29e30af159a3402a5bfa08cb0c5a676ddc50c",
     "axilla-vessels-wave-5a": "a292f56964a10beb03635c21d2ad478b268a3167a89a0fd1ae99d771d407022b",
     "axilla-wave-3a": "17c4d8c46a3f7d502c944be990466291ee91c2e3be7b23d23d7f4796043974e4",
-    "breast-areola-wave-5a": "e8efe81452079c5ebc96b8f70a53b270998471f06b65abb22e046a2aaf86197e",
-    "breast-axilla-wave-5a": "f831ce269b692d025ebae9759a5b4ac055856b1fb3f06ce574c8167df89595de",
-    "breast-fat-wave-5a": "34f105cca8f22c1abe293515c1447e74ad5a1bb88f723aeffc5f34c3e4d18f48",
-    "breast-lobes-wave-5a": "98cc4ead3fb13f7029874ea168ca10f860552e2eaec675c05c13542cce5135ae",
+    "breast-areola-wave-5a": "a6223b021e53dfec13bf57b76a144eb12629c37c1cdfb9c86accade7b63d8361",
+    "breast-axilla-wave-5a": "86d6baeb71971e7dbd5fb98bc33b4413cd0cfc3842cce2459c54b717e7ed94d8",
+    "breast-fat-shared-r01": "164c89202339adfe8c0bf1b8e3510e153f64e6c5da794283971c1c1ceef8c518",
+    "breast-fat-wave-5a": "1ad5e7ad871ec78365db33a56f3629cbaedc2bfbe487f5f5297f5aef87a1b5bd",
+    "breast-lobes-shared-r01": "283dfa6afd0a2b5f52f0c79b19e4cdaeccba7d9420509214bd54af13d735fecc",
+    "breast-lobes-wave-5a": "bcd721ec01a6b7a5e2ec8374ce2db1b25f9a2a6e35e8631968e0d95f6a0d8598",
     "breast-pectoralis-wave-5a": "663f6402933c3481290d28f2addc1857ffea3096a3d8ba0b7065faae3adae1ca",
     "breast-wave-3a": "31fdca7b08f8c957b018676fe651d60b8b93aa08640bd368927f609bce2176d5",
     "carotid-bifurcation-wave-4a": "a50d40d11551acd87618d338c740f5e314b7d79893be54911d5dc06bc53cb08d",
     "carotid-left-wave-2b": "c788cf67a7d89a9a0352ed12a253b6d783e758d8379cc89c8dcff683c886eb41",
     "carotid-right-ijv-wave-5a": "88f55cc3b53dc1d8230dcd44c07f30440fa9aaf9338fce09a2ead9b59642f079",
     "carotid-right-wave-2b": "7759fd241685340e349db0ae7446e7345c721cdc4c4f0e44c9540aa4b13521b9",
-    "carotid-torso-wave-5a": "37481ec97510b183b7a9547093056c2e49e4f0a13b7ff2ed2a746f2b5bbc69c3",
+    "carotid-torso-wave-5a": "104234515d8293b4abd2016838b5ee9417cb6fcdcbf291b445fb0deafe21024e",
     "early-pregnancy-context-wave-5a": "999d5ed7df2042b8778c9309306a83fc026123a89fed408b331a1ed53812c004",
     "echo": "247ad2002822449d2b26bdf1a30f4cd48ed9842ebe96dca64768a8189b821947",
     "ectopic-pregnancy-wave-4b": "cb0b95429a73e0b066529b70dce8530b335c51e9ac7af6cf62d89d43047d5fb4",
-    "flank-torso-wave-5a": "f693837168f127bc0a1943ee5e4b0ccf83ea38c898c711e92285d8bdf852e375",
-    "gallbladder-torso-wave-5a": "dbdc0d6f0ddb46a4a7f010a692678acb78c46a60b1dd140f495bafeeded406bb",
+    "flank-torso-wave-5a": "82b923e0a2275283fe9e2b73745de08aa0817717b17a4c9254baaf0f5ca583ba",
+    "gallbladder-torso-wave-5a": "dcbafffaeabf3933d2431358afa094dd83a8153e20da8a59ff1c9c7cf12526f2",
     "gallbladder-wave-2a": "b9efc7d02525384f71349a75eb996851891d737a0b994ed894564690b5dfe572",
     "gallbladder-wave-4a": "7e38c6db9920a468da8ce7c981562acd53caa34a4ad7ebcdd0f0683befc9d0d3",
     "hepatic-veins-wave-4a": "572d890558dcfce22cbff2317f6ac79a412b573a47447aed5eed5229664ed70e",
     "hepatobiliary-context-wave-5a": "5c502e35ca4e39540740a208709a6f5c902160d99e2064106504dc4867742957",
-    "ivc-screening-torso-wave-5a": "3f1b5c9436bbe30e6a4b2c58dd65627621faa6208a1c1a6097112927620b7032",
+    "hra-shared-exterior-r01": "ebe9057e8bf9a43edff94f4a53f607578bdb46e1fe5af528977f8f7093bed453",
+    "ivc-screening-torso-wave-5a": "1feae2cdce00d26c6c212034b08bcbcb93dc24f3bdeb171de1eecd522c6b01f3",
     "ivc-wave-2b": "5262ea419d4b4f77c8b30b184206f24babaf090717381fadd208fa944edca6b0",
     "kidney-left-wave-2a": "7194fbd757a40c1116fdbd831c9b2a86c60590decf60744b1499d66c7165bb8e",
     "kidney-wave-1b": "eefc585dd4fc42f4f54c28779c55a3e3fce1e7ac12b1b4b1e090a83bd460b7fd",
     "left-context-wave-5a": "2d195df3a9648966f925816c572a4f62b362a36a8260a7af5a47bcd113790ead",
     "left-kidney-standalone-wave-5a": "bde615aefe798f18807f339615b934276500157d9053c49d1b8e7b8f69d74025",
     "liver-context-wave-5a": "4f680da1dc95743805a73fe15ab0e28608cd77c076f3c7f4748fbe3d237b0c3b",
-    "liver-torso-wave-5a": "0df394fc80555ee41f76431bedb6ae1a06dca2cd9b270469077b5112c9382a31",
+    "liver-torso-wave-5a": "c554c8970f4a262a7ea00a8e32f369ea0d82c05086c6d74c589b452620e31ab3",
     "liver-wave-2a": "0b53af647681642ebf1afa688d6c0dd52fca4c90b710f78a9ffb8295c39a8db4",
-    "nuchal-translucency-wave-4b": "7754fde673a7f91ef8d40ef1184281f6b57c99c4a90f11d1ec5f74b8b141becb",
+    "nuchal-translucency-wave-4b": "81fcdb26f24f2bfc84472a9374887f80a414e04aafdff726e97928d8b2d45c01",
     "organs": "7d68df0abdd2a25e6a8a31d14c811d9b4aad6296e21dcc53051f62f572a30320",
     "originals": "7102ac5cf34fb593adf026c1b011713374d261eeeaa87dbbd324fb440ed83477",
     "pancreas-r02": "667e95a4acacb54dda4eb5a9551f2d8e11d4009174a15dcafa363649d2a90e51",
@@ -2899,22 +2887,24 @@
     "pregnancy-mid-neuro-face-wave-5a": "5d9d0e6e1d7b6e968425da55ce5c8f5f8cf1f8fcbc753c7d1d33020538ac3f51",
     "pregnancy-mid-standalone-final-wave-5a": "7c98264ed84f7d50d77ac9c87f90da022cf43dc105888587ca936c79626eebf1",
     "pregnancy-mid-wave-3a": "7ebf22ae0ab1dfeccfa5d1055097c643ac54b6a41553d44a0ab516b1eab8af74",
-    "pregnancy-torsos-wave-5a": "ae2a9bf2486be6e9a74a4ed2df7534407aea4f286157cae61469bf6d1ecbe178",
+    "pregnancy-torsos-wave-5a": "9437150d3c01536c6c7ccedb1ee30010587f43133b00d7a8638e212ac7a09bb7",
     "regional-ribs-wave-5a": "669a1e88acd8cb3c0c9d65b080a44561d714c029e1298c30397fe69748858498",
-    "renal-obstruction-wave-4a": "e4d6681b908824ad3ab8c95f05fdfe9028cb908a1aab45d8a9123184c2d2b81f",
+    "renal-obstruction-wave-4a": "0475b1dc8b926adf512bd1058f54e2565a59f9f96bdbcc08ec461e40a56b80c7",
+    "s1127-shared-exterior-r01": "180c49b4d38461a4219eccdb15d8038f5ec4295a935939b4ee7fe9a1d6d451b0",
+    "s1233-shared-exterior-r01": "26aa0e3131821aea9684feb80104317220070316dd9744b7d5dbca5c751598a0",
     "screening-context-wave-5a": "8c4dc4f6f74ddc511e13be399be82258fd107d4f41eb6be0c7c03df7802933ad",
     "screening-ivc-context-wave-5a": "c2142dff7f5d56ca94e706248e802e2576cb33617614b84ce981a993f1f972f0",
     "spleen-gallbladder-primary-wave-5a": "9a70bd4b6571035484f98e5dcaa35706e56376d661b5484dfb3d1538774ce805",
     "spleen-wave-2a": "7b518b94023f5905004c81a1e0306570968a9af4e26f651d4510ff635048f394",
-    "thyroid-nodule-wave-4a": "43aa23bd8966baca71e42456e52f5e0df3210afd40b5caae581badb53eeb0ac6",
+    "thyroid-nodule-wave-4a": "eb884223664bc58de4096b5aeaef0081ef0c551ab2793809007907c643cbfd57",
     "thyroid-r04": "34d247e76bc6055d9ac31a37dfc15cd4f2f2dfe437feb8a4a05ab59b1994d538",
-    "thyroid-torso-wave-5a": "1034347383cbaffe2bdeb1c622df01096f4cdac38dff77fcb4f5a6dc7a36bfaf",
+    "thyroid-torso-wave-5a": "3ea413210279760b279e0e9f8290a326e6a6fc0dfdfd61489c356b6581a571c6",
     "thyroid-wave-2b": "bea56cb3146c6b4fde4849ed3d0aa6fb218f2f7b37ff2b7e7c033149c2771aac",
     "trachea-wave-2b": "25a7bdbabf482d4ac3738efbdfd8004e5f441632cd542ce7a217055782c98043",
     "vascular": "76efad69d3932c0b3d03d64f45c3e16f596cd20dcee2603eff1d48120ece57ab",
     "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8"
   },
-  "standaloneReleaseFilesSha256": "0a22a90eb3d77a467e3dca7a0bb6d0be308bb27e36a8fe6ed3081a1630ac0a12",
+  "standaloneReleaseFilesSha256": "3f5bfae5a28be62bdc58df505d30bb63743eb1f211c4e64197819d67a02cec79",
   "structuralDecisions": [],
   "surveyReceiptSha256": "46dd65d3bed2abde3c54b7139a95f1bb75069ce7391e2ab7dded023f6453ff05",
   "sweeps": {
@@ -2923,7 +2913,7 @@
       "slots": {
         "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
-        "torso": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -2934,7 +2924,7 @@
         "iliac_artery_left": "anatomy:s1233:iliac-arteries@r01:iliac-artery-left",
         "iliac_artery_right": "anatomy:s1233:iliac-arteries@r01:iliac-artery-right",
         "inferior_vena_cava": "anatomy:s1233:ivc@screening-r01:screening",
-        "torso": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "vertebrae": "anatomy:s1233:screening-vertebrae@r01:vertebrae"
       },
       "track": "aortic-screening-track.json"
@@ -2947,24 +2937,24 @@
         "axillary_node": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
         "axillary_vein": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein",
         "fatty_hilum": "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
-        "torso": "anatomy:authored:axilla-ultrasound@torso-r01:torso"
+        "torso": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso"
       },
       "track": "axilla-track.json"
     },
     "breast": {
       "family": "Medial and lateral right breast",
       "slots": {
-        "areola": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
-        "breast_fat": "anatomy:authored:breast-ultrasound@r03:breast-fat",
+        "areola": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
+        "breast_fat": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
         "chest_wall": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
         "deep_fat": "exception:diffuse-interface",
         "fibroglandular_zone": "anatomy:authored:breast-ultrasound@r01:fibroglandular-zone",
         "lactiferous_ducts": "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts",
-        "mammary_lobes": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes",
+        "mammary_lobes": "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes",
         "nipple": "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple",
         "pectoralis": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
         "retromammary_fat": "exception:diffuse-interface",
-        "torso": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso"
+        "torso": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso"
       },
       "track": "breast-track.json"
     },
@@ -2972,15 +2962,15 @@
       "family": "Right nipple and adjacent ducts",
       "slots": {
         "areola": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
-        "breast_fat": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+        "breast_fat": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
         "chest_wall": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
         "deep_fat": "exception:diffuse-interface",
         "lactiferous_ducts": "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts",
-        "mammary_lobes": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes",
+        "mammary_lobes": "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes",
         "nipple": "anatomy:authored:breast-ultrasound@r02:nipple",
         "pectoralis": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
         "retromammary_fat": "exception:diffuse-interface",
-        "torso": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso"
+        "torso": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso"
       },
       "track": "breast-track.json"
     },
@@ -2989,7 +2979,7 @@
       "slots": {
         "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:neck",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:carotid"
       },
       "track": "carotid-tracks.json"
@@ -3000,7 +2990,7 @@
         "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:neck",
         "internal_jugular_vein_right": "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:carotid"
       },
       "track": "carotid-tracks.json"
@@ -3011,7 +3001,7 @@
         "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
         "liver": "anatomy:s1233:liver-window@r02:liver",
         "ribs": "anatomy:s1233:ribs@r01:gallbladder-right-6-10",
-        "torso": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3021,7 +3011,7 @@
         "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
         "liver": "anatomy:s1233:liver-window@r02:liver",
-        "torso": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3031,7 +3021,7 @@
         "kidney_left": "anatomy:s1233:kidney-left@r01:kidney-left",
         "ribs": "anatomy:s1233:ribs@r01:kidney-left-9-12",
         "spleen": "anatomy:s1233:spleen@r01:spleen",
-        "torso": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3041,7 +3031,7 @@
         "kidney_right": "anatomy:s1233:kidney-right@r01:kidney-right",
         "liver": "anatomy:s1233:liver-window@right-renal-r01:liver",
         "ribs": "anatomy:s1233:ribs@r01:kidney-right-9-12",
-        "torso": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3052,7 +3042,7 @@
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
         "liver": "anatomy:s1233:liver-window@r02:liver",
         "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
-        "torso": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3063,7 +3053,7 @@
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
         "pancreas": "anatomy:s1233:pancreas@r02:pancreas",
         "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
-        "torso": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3073,12 +3063,12 @@
         "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
         "liver": "anatomy:s1233:liver-window@r02:liver",
         "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
-        "torso": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
     "pregnancy-early": {
-      "family": "Lower abdomen \u00b7 about 7 weeks",
+      "family": "Lower abdomen · about 7 weeks",
       "slots": {
         "amnion": "anatomy:authored:pregnancy-early@r01:amnion",
         "cardiac_region": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
@@ -3086,14 +3076,14 @@
         "gestational_rim": "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim",
         "gestational_sac": "anatomy:authored:pregnancy-early@r01:gestational-sac",
         "maternal_bladder": "anatomy:authored:pregnancy-early-context@r02:maternal-bladder",
-        "torso": "anatomy:authored:pregnancy-early@r02:torso",
+        "torso": "anatomy:authored:pregnancy-first@early-torso-r02:torso",
         "uterus": "anatomy:authored:pregnancy-early@r01:uterus",
         "yolk_sac": "anatomy:authored:pregnancy-early@r01:yolk-sac"
       },
       "track": "early-pregnancy-track.json"
     },
     "pregnancy-fetus": {
-      "family": "Lower abdomen \u00b7 about 12 weeks",
+      "family": "Lower abdomen · about 12 weeks",
       "slots": {
         "amniotic_fluid": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
         "calvarium": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
@@ -3113,7 +3103,7 @@
       "track": "pregnancy-tracks.json"
     },
     "pregnancy-late-biometry": {
-      "family": "Third-trimester anatomy \u00b7 about 32 weeks",
+      "family": "Third-trimester anatomy · about 32 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
         "calvarium": "anatomy:authored:pregnancy-late@r02:calvarium",
@@ -3132,7 +3122,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-late-cord": {
-      "family": "Third-trimester anatomy \u00b7 about 32 weeks",
+      "family": "Third-trimester anatomy · about 32 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
         "cord": "anatomy:authored:pregnancy-late@r01:cord",
@@ -3145,7 +3135,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-late-presentation": {
-      "family": "Third-trimester anatomy \u00b7 about 32 weeks",
+      "family": "Third-trimester anatomy · about 32 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-late@r01:amniotic-cavity",
         "calvarium": "anatomy:authored:pregnancy-late@r02:calvarium",
@@ -3161,7 +3151,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-mid-abdomen": {
-      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "family": "Mid-trimester anatomy · about 20 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
         "cord": "anatomy:authored:pregnancy-mid@r05:cord",
@@ -3180,7 +3170,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-mid-brain": {
-      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "family": "Mid-trimester anatomy · about 20 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
         "calvarium": "anatomy:authored:pregnancy-mid@r01:calvarium",
@@ -3203,7 +3193,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-mid-heart": {
-      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "family": "Mid-trimester anatomy · about 20 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
         "aortic_outflow": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
@@ -3226,7 +3216,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-mid-placenta": {
-      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "family": "Mid-trimester anatomy · about 20 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
         "cervical_canal": "anatomy:authored:pregnancy-mid@r03:cervical-canal",
@@ -3240,7 +3230,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-mid-spine-limbs": {
-      "family": "Mid-trimester anatomy \u00b7 about 20 weeks",
+      "family": "Mid-trimester anatomy · about 20 weeks",
       "slots": {
         "amniotic_cavity": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity",
         "feet": "anatomy:authored:pregnancy-mid@feet-q12-r01:feet",
@@ -3255,7 +3245,7 @@
       "track": "gestational-tracks.json"
     },
     "pregnancy-placenta": {
-      "family": "Lower abdomen \u00b7 about 12 weeks",
+      "family": "Lower abdomen · about 12 weeks",
       "slots": {
         "amniotic_fluid": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
         "calvarium": "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",
@@ -3280,7 +3270,7 @@
         "kidney_left": "anatomy:s1233:kidney-left@r01:kidney-left",
         "ribs": "anatomy:s1233:ribs@r01:spleen-left-7-12",
         "spleen": "anatomy:s1233:spleen@r01:spleen",
-        "torso": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3290,7 +3280,7 @@
         "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:carotid",
         "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:carotid",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:thyroid"
       },
       "track": "thyroid-tracks.json"
@@ -3301,7 +3291,7 @@
         "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:carotid",
         "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:carotid",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:thyroid"
       },
       "track": "thyroid-tracks.json"

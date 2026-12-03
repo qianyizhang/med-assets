@@ -32,10 +32,11 @@
       "registration": "native"
     },
     "torso": {
-      "asset": "anatomy:authored:axilla-ultrasound",
-      "revision": "torso-r01",
+      "asset": "anatomy:authored:breast-ultrasound",
+      "revision": "torso-shared-r01",
       "export": "torso",
-      "registration": "native"
+      "registration": "native",
+      "pose": "axilla-arm-abduction-r01"
     }
   },
   "rasterSceneAssets": [

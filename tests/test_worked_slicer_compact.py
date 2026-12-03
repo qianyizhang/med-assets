@@ -13,7 +13,7 @@ from assetkit import AssetRegistry
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
-VISITS = STUDY / 'worked_slicer/visits'
+VISITS = REPO / 'lessons/ultrasound-anatomy/visits'
 with patch.object(sys, 'path', [str(STUDY), *sys.path]):
     from exam_sweep import sweep_page
     from worked_slicer import compact, schema
@@ -38,8 +38,7 @@ class CompactVisitTests(unittest.TestCase):
             return expanded
 
     def compare_page(self, original, resolved):
-        records = sorted({part['ref']['record'] for part in original['record']['workedSlicer']['parts']})
-        registry = AssetRegistry.load_records(REPO, records)
+        registry = AssetRegistry.discover(REPO)
         expected, expected_exports = schema.visit_data(original, registry)
         actual, exports = schema.visit_data(resolved, registry)
         self.assertEqual(exports, expected_exports)

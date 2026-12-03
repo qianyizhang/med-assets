@@ -1,457 +1,505 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:z-anatomy:duplex-arteries",
-  "title": "Z-Anatomy bilateral duplex arteries",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/carotid_duplex_z_anatomy",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:z-anatomy:duplex-atlas",
-      "title": "Pinned Z-Anatomy bilateral duplex atlas",
-      "sourceType": "atlas extraction manifest",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "path": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25",
-      "bytes": 3993,
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/carotid-survey/build_survey.py",
-          "sha256": "f2ee6c49287b950fcf80b6e4d09ffcde2e940de06dc24c319c8b74de3c545c62",
-          "bytes": 34346
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "sources/datasets/z-anatomy/salivary-region/License.txt",
-          "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520",
-          "bytes": 2754
-        }
-      ]
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-left-cca",
-      "title": "Left common carotid artery \u00b7 left-cca.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "28929b924e8fdf4b51d283620b93a2497396bf9ca07b28c4a97c459b5c9b9b73",
-      "bytes": 11384
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-left-eca",
-      "title": "Left external carotid artery \u00b7 left-eca.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "c2b7135c83182768974a4fd877918818519c364bd341de9ede6fd7fb47b8073d",
-      "bytes": 16444
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-left-ica",
-      "title": "Left internal carotid artery \u00b7 left-ica.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "4d9d0dc955bcdf1f6ed4dc1a10854d29c00af3edf85614ef936c566818685267",
-      "bytes": 26998
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-left-subclavian",
-      "title": "Left subclavian artery \u00b7 left-subclavian.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "015a3bac92ae20ac4b8b8d6ec32c8bda5e87368d60c447cb25974ca83c540a25",
-      "bytes": 11432
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-left-vertebral",
-      "title": "Left vertebral artery \u00b7 left-vertebral.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "bbd3baaabe9e46f3867e26f72ac79c13b3d6a7aeef5eaca0dcbc2a50a8757061",
-      "bytes": 44052
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-right-cca",
-      "title": "Right common carotid artery \u00b7 right-cca.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "f8ee8619d294a56e3c9accc791e1a79993980139097147de959fd60250192743",
-      "bytes": 8621
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-right-eca",
-      "title": "Right external carotid artery \u00b7 right-eca.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "0b05484dd086ecaeab505fafa366bb036bf960dbf333310911c1b132d3537e4c",
-      "bytes": 16505
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-right-ica",
-      "title": "Right internal carotid artery \u00b7 right-ica.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "f0f5e1034baf99ca1137a91a63f1b97fd90bdfc66bfcf3ac8ca3bcb8a3cd48a3",
-      "bytes": 26898
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-right-subclavian",
-      "title": "Right subclavian artery \u00b7 right-subclavian.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "c841f8cb60578e0806dd842780e8954ed25af84b0f1125d192dd5f3ce1ab7a54",
-      "bytes": 8705
-    },
-    {
-      "sourceId": "source:z-anatomy:duplex-right-vertebral",
-      "title": "Right vertebral artery \u00b7 right-vertebral.npz",
-      "sourceType": "native artery extraction, including centerline",
-      "subject": "Z-Anatomy",
-      "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "sha256": "5a6667823c024f166bfb3313db53a3171bcd3732455aaf0bd477b765cc4ab2d5",
-      "bytes": 44658
-    }
-  ],
-  "parts": [
-    {
-      "partId": "left-cca",
-      "label": "Left common carotid artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "left-eca",
-      "label": "Left external carotid artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "left-ica",
-      "label": "Left internal carotid artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "left-subclavian",
-      "label": "Left subclavian artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "left-vertebral",
-      "label": "Left vertebral artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "right-cca",
-      "label": "Right common carotid artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "right-eca",
-      "label": "Right external carotid artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "right-ica",
-      "label": "Right internal carotid artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "right-subclavian",
-      "label": "Right subclavian artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    },
-    {
-      "partId": "right-vertebral",
-      "label": "Right vertebral artery",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sourceFrame": "Z-Anatomy native RAS millimetres",
-      "frame": "Z-Anatomy native RAS millimetres"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:z-anatomy:duplex-arteries",
+      "title": "Z-Anatomy bilateral duplex arteries",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/carotid_duplex_z_anatomy/rebuild.py",
-        "sha256": "502598f3052992a0caa8db44eaf42ff8c44f26988cacfcdbb0794b9048f793d2",
-        "bytes": 2555
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "z-anatomy-duplex",
-        "sweep": "carotid-survey",
-        "millimetresPerUnit": 1.0,
-        "evidence": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-      },
-      "sourceIds": [
-        "source:z-anatomy:duplex-atlas",
-        "source:z-anatomy:duplex-left-cca",
-        "source:z-anatomy:duplex-left-eca",
-        "source:z-anatomy:duplex-left-ica",
-        "source:z-anatomy:duplex-left-subclavian",
-        "source:z-anatomy:duplex-left-vertebral",
-        "source:z-anatomy:duplex-right-cca",
-        "source:z-anatomy:duplex-right-eca",
-        "source:z-anatomy:duplex-right-ica",
-        "source:z-anatomy:duplex-right-subclavian",
-        "source:z-anatomy:duplex-right-vertebral"
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:duplex-atlas",
+          "title": "Pinned Z-Anatomy bilateral duplex atlas",
+          "sourceType": "atlas extraction manifest",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25",
+          "bytes": 3993,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "carotid-survey/build_survey.py"
+              },
+              "sha256": "f2ee6c49287b950fcf80b6e4d09ffcde2e940de06dc24c319c8b74de3c545c62",
+              "bytes": 34346
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "sources/datasets/z-anatomy",
+                "member": "salivary-region/License.txt"
+              },
+              "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520",
+              "bytes": 2754
+            }
+          ]
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-left-cca",
+          "title": "Left common carotid artery · left-cca.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "28929b924e8fdf4b51d283620b93a2497396bf9ca07b28c4a97c459b5c9b9b73",
+          "bytes": 11384
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-left-eca",
+          "title": "Left external carotid artery · left-eca.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "c2b7135c83182768974a4fd877918818519c364bd341de9ede6fd7fb47b8073d",
+          "bytes": 16444
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-left-ica",
+          "title": "Left internal carotid artery · left-ica.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "4d9d0dc955bcdf1f6ed4dc1a10854d29c00af3edf85614ef936c566818685267",
+          "bytes": 26998
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-left-subclavian",
+          "title": "Left subclavian artery · left-subclavian.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "015a3bac92ae20ac4b8b8d6ec32c8bda5e87368d60c447cb25974ca83c540a25",
+          "bytes": 11432
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-left-vertebral",
+          "title": "Left vertebral artery · left-vertebral.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "bbd3baaabe9e46f3867e26f72ac79c13b3d6a7aeef5eaca0dcbc2a50a8757061",
+          "bytes": 44052
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-right-cca",
+          "title": "Right common carotid artery · right-cca.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "f8ee8619d294a56e3c9accc791e1a79993980139097147de959fd60250192743",
+          "bytes": 8621
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-right-eca",
+          "title": "Right external carotid artery · right-eca.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "0b05484dd086ecaeab505fafa366bb036bf960dbf333310911c1b132d3537e4c",
+          "bytes": 16505
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-right-ica",
+          "title": "Right internal carotid artery · right-ica.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "f0f5e1034baf99ca1137a91a63f1b97fd90bdfc66bfcf3ac8ca3bcb8a3cd48a3",
+          "bytes": 26898
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-right-subclavian",
+          "title": "Right subclavian artery · right-subclavian.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "c841f8cb60578e0806dd842780e8954ed25af84b0f1125d192dd5f3ce1ab7a54",
+          "bytes": 8705
+        },
+        {
+          "sourceId": "source:z-anatomy:duplex-right-vertebral",
+          "title": "Right vertebral artery · right-vertebral.npz",
+          "sourceType": "native artery extraction, including centerline",
+          "subject": "Z-Anatomy",
+          "license": "CC BY-SA 4.0; Z-Anatomy, The libre 3D atlas of anatomy; original BodyParts3D, DBCLS, CC BY-SA 2.1 Japan",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "sha256": "5a6667823c024f166bfb3313db53a3171bcd3732455aaf0bd477b765cc4ab2d5",
+          "bytes": 44658
+        }
       ],
-      "partIds": [
-        "left-cca",
-        "left-eca",
-        "left-ica",
-        "left-subclavian",
-        "left-vertebral",
-        "right-cca",
-        "right-eca",
-        "right-ica",
-        "right-subclavian",
-        "right-vertebral"
+      "parts": [
+        {
+          "partId": "left-cca",
+          "label": "Left common carotid artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "left-eca",
+          "label": "Left external carotid artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "left-ica",
+          "label": "Left internal carotid artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "left-subclavian",
+          "label": "Left subclavian artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "left-vertebral",
+          "label": "Left vertebral artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "right-cca",
+          "label": "Right common carotid artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "right-eca",
+          "label": "Right external carotid artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "right-ica",
+          "label": "Right internal carotid artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "right-subclavian",
+          "label": "Right subclavian artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        },
+        {
+          "partId": "right-vertebral",
+          "label": "Right vertebral artery",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sourceFrame": "Z-Anatomy native RAS millimetres",
+          "frame": "Z-Anatomy native RAS millimetres"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "28c16d3f293c1d8eeb8756e72b90e70f8ab2b3ed11c80d04c67b265ab70c165b",
+            "bytes": 2601
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "z-anatomy-duplex",
+            "sweep": "carotid-survey",
+            "millimetresPerUnit": 1.0,
+            "evidence": {
+              "owner": "experiments/ultrasound-sweep",
+              "member": "carotid-survey/source-manifest.json"
+            }
+          },
+          "sourceIds": [
+            "source:z-anatomy:duplex-atlas",
+            "source:z-anatomy:duplex-left-cca",
+            "source:z-anatomy:duplex-left-eca",
+            "source:z-anatomy:duplex-left-ica",
+            "source:z-anatomy:duplex-left-subclavian",
+            "source:z-anatomy:duplex-left-vertebral",
+            "source:z-anatomy:duplex-right-cca",
+            "source:z-anatomy:duplex-right-eca",
+            "source:z-anatomy:duplex-right-ica",
+            "source:z-anatomy:duplex-right-subclavian",
+            "source:z-anatomy:duplex-right-vertebral"
+          ],
+          "partIds": [
+            "left-cca",
+            "left-eca",
+            "left-ica",
+            "left-subclavian",
+            "left-vertebral",
+            "right-cca",
+            "right-eca",
+            "right-ica",
+            "right-subclavian",
+            "right-vertebral"
+          ],
+          "exports": [
+            {
+              "id": "left-cca",
+              "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+              "bytes": 21200,
+              "format": "mesh",
+              "role": "section-geometry",
+              "triangles": 1176,
+              "partIds": [
+                "left-cca"
+              ],
+              "localPath": "exports/r01/left-cca.mesh"
+            },
+            {
+              "id": "left-eca",
+              "sha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
+              "bytes": 31568,
+              "format": "mesh",
+              "role": "source-donor",
+              "triangles": 1752,
+              "partIds": [
+                "left-eca"
+              ],
+              "localPath": "exports/r01/left-eca.mesh"
+            },
+            {
+              "id": "left-ica",
+              "sha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
+              "bytes": 52304,
+              "format": "mesh",
+              "role": "source-donor",
+              "triangles": 2904,
+              "partIds": [
+                "left-ica"
+              ],
+              "localPath": "exports/r01/left-ica.mesh"
+            },
+            {
+              "id": "left-subclavian",
+              "sha256": "1aff9df63cf8afa18726fd4231a43dbc9a9373e419fa548e44ac52c0cca3c2b6",
+              "bytes": 21200,
+              "format": "mesh",
+              "role": "section-geometry",
+              "triangles": 1176,
+              "partIds": [
+                "left-subclavian"
+              ],
+              "localPath": "exports/r01/left-subclavian.mesh"
+            },
+            {
+              "id": "left-vertebral",
+              "sha256": "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
+              "bytes": 88592,
+              "format": "mesh",
+              "role": "section-geometry",
+              "triangles": 4920,
+              "partIds": [
+                "left-vertebral"
+              ],
+              "localPath": "exports/r01/left-vertebral.mesh"
+            },
+            {
+              "id": "right-cca",
+              "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+              "bytes": 16016,
+              "format": "mesh",
+              "role": "section-geometry",
+              "triangles": 888,
+              "partIds": [
+                "right-cca"
+              ],
+              "localPath": "exports/r01/right-cca.mesh"
+            },
+            {
+              "id": "right-eca",
+              "sha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
+              "bytes": 31568,
+              "format": "mesh",
+              "role": "source-donor",
+              "triangles": 1752,
+              "partIds": [
+                "right-eca"
+              ],
+              "localPath": "exports/r01/right-eca.mesh"
+            },
+            {
+              "id": "right-ica",
+              "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
+              "bytes": 52304,
+              "format": "mesh",
+              "role": "source-donor",
+              "triangles": 2904,
+              "partIds": [
+                "right-ica"
+              ],
+              "localPath": "exports/r01/right-ica.mesh"
+            },
+            {
+              "id": "right-subclavian",
+              "sha256": "fd7cef5aa3b735b2d3e526a4c22cc850b9481ff89abe84cf7e9201e49acd8dac",
+              "bytes": 16016,
+              "format": "mesh",
+              "role": "section-geometry",
+              "triangles": 888,
+              "partIds": [
+                "right-subclavian"
+              ],
+              "localPath": "exports/r01/right-subclavian.mesh"
+            },
+            {
+              "id": "right-vertebral",
+              "sha256": "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228",
+              "bytes": 88592,
+              "format": "mesh",
+              "role": "section-geometry",
+              "triangles": 4920,
+              "partIds": [
+                "right-vertebral"
+              ],
+              "localPath": "exports/r01/right-vertebral.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "review.json",
+          "sha256": "5c8a39a2bc3a596142ef747e1620fbc549536aa19ab833d5ced2243c188277b7",
+          "bytes": 18474,
+          "role": "candidate teaching review evidence"
+        }
       ],
       "exports": [
         {
-          "id": "left-cca",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/left-cca.mesh",
           "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
           "bytes": 21200,
-          "format": "mesh",
-          "role": "section-geometry",
-          "triangles": 1176,
-          "partIds": [
-            "left-cca"
-          ]
+          "localPath": "exports/r01/left-cca.mesh"
         },
         {
-          "id": "left-eca",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh",
           "sha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
           "bytes": 31568,
-          "format": "mesh",
-          "role": "source-donor",
-          "triangles": 1752,
-          "partIds": [
-            "left-eca"
-          ]
+          "localPath": "exports/r01/left-eca.mesh"
         },
         {
-          "id": "left-ica",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh",
           "sha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
           "bytes": 52304,
-          "format": "mesh",
-          "role": "source-donor",
-          "triangles": 2904,
-          "partIds": [
-            "left-ica"
-          ]
+          "localPath": "exports/r01/left-ica.mesh"
         },
         {
-          "id": "left-subclavian",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/left-subclavian.mesh",
           "sha256": "1aff9df63cf8afa18726fd4231a43dbc9a9373e419fa548e44ac52c0cca3c2b6",
           "bytes": 21200,
-          "format": "mesh",
-          "role": "section-geometry",
-          "triangles": 1176,
-          "partIds": [
-            "left-subclavian"
-          ]
+          "localPath": "exports/r01/left-subclavian.mesh"
         },
         {
-          "id": "left-vertebral",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/left-vertebral.mesh",
           "sha256": "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
           "bytes": 88592,
-          "format": "mesh",
-          "role": "section-geometry",
-          "triangles": 4920,
-          "partIds": [
-            "left-vertebral"
-          ]
+          "localPath": "exports/r01/left-vertebral.mesh"
         },
         {
-          "id": "right-cca",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/right-cca.mesh",
           "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
           "bytes": 16016,
-          "format": "mesh",
-          "role": "section-geometry",
-          "triangles": 888,
-          "partIds": [
-            "right-cca"
-          ]
+          "localPath": "exports/r01/right-cca.mesh"
         },
         {
-          "id": "right-eca",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh",
           "sha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
           "bytes": 31568,
-          "format": "mesh",
-          "role": "source-donor",
-          "triangles": 1752,
-          "partIds": [
-            "right-eca"
-          ]
+          "localPath": "exports/r01/right-eca.mesh"
         },
         {
-          "id": "right-ica",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh",
           "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
           "bytes": 52304,
-          "format": "mesh",
-          "role": "source-donor",
-          "triangles": 2904,
-          "partIds": [
-            "right-ica"
-          ]
+          "localPath": "exports/r01/right-ica.mesh"
         },
         {
-          "id": "right-subclavian",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/right-subclavian.mesh",
           "sha256": "fd7cef5aa3b735b2d3e526a4c22cc850b9481ff89abe84cf7e9201e49acd8dac",
           "bytes": 16016,
-          "format": "mesh",
-          "role": "section-geometry",
-          "triangles": 888,
-          "partIds": [
-            "right-subclavian"
-          ]
+          "localPath": "exports/r01/right-subclavian.mesh"
         },
         {
-          "id": "right-vertebral",
-          "path": "models/carotid_duplex_z_anatomy/exports/r01/right-vertebral.mesh",
           "sha256": "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228",
           "bytes": 88592,
-          "format": "mesh",
-          "role": "section-geometry",
-          "triangles": 4920,
-          "partIds": [
-            "right-vertebral"
-          ]
+          "localPath": "exports/r01/right-vertebral.mesh"
         }
       ],
-      "qualifications": []
+      "uses": [],
+      "retirement": null,
+      "unresolved": []
     }
-  ],
-  "artifacts": [
-    {
-      "path": "models/carotid_duplex_z_anatomy/review.json",
-      "sha256": "5c8a39a2bc3a596142ef747e1620fbc549536aa19ab833d5ced2243c188277b7",
-      "bytes": 18474,
-      "role": "candidate teaching review evidence"
-    }
-  ],
-  "exports": [
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-cca.mesh",
-      "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
-      "bytes": 21200
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh",
-      "sha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
-      "bytes": 31568
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh",
-      "sha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
-      "bytes": 52304
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-subclavian.mesh",
-      "sha256": "1aff9df63cf8afa18726fd4231a43dbc9a9373e419fa548e44ac52c0cca3c2b6",
-      "bytes": 21200
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-vertebral.mesh",
-      "sha256": "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
-      "bytes": 88592
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-cca.mesh",
-      "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
-      "bytes": 16016
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh",
-      "sha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
-      "bytes": 31568
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh",
-      "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
-      "bytes": 52304
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-subclavian.mesh",
-      "sha256": "fd7cef5aa3b735b2d3e526a4c22cc850b9481ff89abe84cf7e9201e49acd8dac",
-      "bytes": 16016
-    },
-    {
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-vertebral.mesh",
-      "sha256": "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228",
-      "bytes": 88592
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": []
+  ]
 }

@@ -22,8 +22,9 @@ class DirectoryNavigation(unittest.TestCase):
                 with self.subTest(doc=name, link=link):
                     self.assertTrue(target.exists(), link)
                     if url.fragment:
-                        heading = url.fragment.replace('-', ' ')
-                        self.assertIn(f'## {heading}\n', target.read_text().lower())
+                        headings = re.findall(r'^#{2,6} (.+)$', target.read_text(), re.MULTILINE)
+                        anchors = {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings}
+                        self.assertIn(url.fragment, anchors)
 
 
 if __name__ == '__main__':

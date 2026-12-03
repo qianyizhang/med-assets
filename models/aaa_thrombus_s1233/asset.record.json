@@ -1,237 +1,246 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:s1233-aaa-thrombus",
-  "title": "s1233 authored infrarenal aneurysm and mural thrombus",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/aaa_thrombus_s1233",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
-      "title": "s1233 aortic screening exterior",
-      "sourceType": "governed CT-derived exterior",
-      "record": "models/aorta/asset.record.json",
-      "path": "models/aorta/exports/ultrasound-r01/aorta-screening.mesh",
-      "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
-      "bytes": 89852,
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop label-source notices.",
-      "url": "https://zenodo.org/records/10047263"
-    }
-  ],
-  "parts": [
-    {
-      "partId": "aaa-outer-wall",
-      "label": "Aneurysm wall",
-      "registration": "native"
-    },
-    {
-      "partId": "aaa-lumen",
-      "label": "Residual patent lumen",
-      "registration": "native"
-    },
-    {
-      "partId": "mural-thrombus",
-      "label": "Posterior mural thrombus",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:s1233-aaa-thrombus",
+      "title": "s1233 authored infrarenal aneurysm and mural thrombus",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/aaa_thrombus_s1233/rebuild.py",
-        "sha256": "09132c23ef67ffcdbcff3870f8c989d8502984ac1eabe79d1784a02622bfd444",
-        "bytes": 12816
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "anatomy:s1233:aorta@ultrasound-r01:aorta-screening"
-      ],
-      "partIds": [
-        "aaa-outer-wall",
-        "aaa-lumen",
-        "mural-thrombus"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "aaa-outer-wall",
-          "path": "models/aaa_thrombus_s1233/exports/r01/aaa-outer-wall.mesh",
-          "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
-          "bytes": 138248,
-          "format": "mesh",
-          "triangles": 7680,
-          "partIds": [
-            "aaa-outer-wall"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "aaa-lumen",
-          "path": "models/aaa_thrombus_s1233/exports/r01/aaa-lumen.mesh",
-          "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
-          "bytes": 69152,
-          "format": "mesh",
-          "triangles": 3840,
-          "partIds": [
-            "aaa-lumen"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "mural-thrombus",
-          "path": "models/aaa_thrombus_s1233/exports/r01/mural-thrombus.mesh",
-          "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
-          "bytes": 53888,
-          "format": "mesh",
-          "triangles": 2992,
-          "partIds": [
-            "mural-thrombus"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "sourceId": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
+          "title": "s1233 aortic screening exterior",
+          "sourceType": "governed CT-derived exterior",
+          "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+          "bytes": 89852,
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop label-source notices.",
+          "url": "https://zenodo.org/records/10047263",
+          "ref": {
+            "asset": "anatomy:s1233:aorta",
+            "revision": "ultrasound-r01",
+            "export": "aorta-screening"
           }
         }
       ],
-      "qualifications": []
+      "parts": [
+        {
+          "partId": "aaa-outer-wall",
+          "label": "Aneurysm wall",
+          "registration": "native"
+        },
+        {
+          "partId": "aaa-lumen",
+          "label": "Residual patent lumen",
+          "registration": "native"
+        },
+        {
+          "partId": "mural-thrombus",
+          "label": "Posterior mural thrombus",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "34118b2b0fb4becea08bc889a00e2bb625018cd8aa732a514661b3f1115038cd",
+            "bytes": 12955
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "anatomy:s1233:aorta@ultrasound-r01:aorta-screening"
+          ],
+          "partIds": [
+            "aaa-outer-wall",
+            "aaa-lumen",
+            "mural-thrombus"
+          ],
+          "exports": [
+            {
+              "id": "aaa-outer-wall",
+              "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+              "bytes": 138248,
+              "format": "mesh",
+              "triangles": 7680,
+              "partIds": [
+                "aaa-outer-wall"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/aaa-outer-wall.mesh"
+            },
+            {
+              "id": "aaa-lumen",
+              "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+              "bytes": 69152,
+              "format": "mesh",
+              "triangles": 3840,
+              "partIds": [
+                "aaa-lumen"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/aaa-lumen.mesh"
+            },
+            {
+              "id": "mural-thrombus",
+              "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+              "bytes": 53888,
+              "format": "mesh",
+              "triangles": 2992,
+              "partIds": [
+                "mural-thrombus"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/mural-thrombus.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "witness.py",
+          "sha256": "a87715f4fb006868af37c7430c8d502a9d7295605d3485fe323120be00b92845",
+          "bytes": 5840
+        },
+        {
+          "path": "section_plate.py",
+          "sha256": "a3f7dcdd2039b3a6ed1aff95eda47c38515c00240530a9c04afc69b9e4eed01d",
+          "bytes": 5823
+        }
+      ],
+      "exports": [
+        {
+          "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
+          "bytes": 138248,
+          "localPath": "exports/r01/aaa-outer-wall.mesh"
+        },
+        {
+          "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
+          "bytes": 69152,
+          "localPath": "exports/r01/aaa-lumen.mesh"
+        },
+        {
+          "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
+          "bytes": 53888,
+          "localPath": "exports/r01/mural-thrombus.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "Authored teaching pathology. The sac, layered wall, anterior residual lumen and posterior mural thrombus are teaching forms shaped on a normal s1233 arterial contour. They represent no s1233 lesion.",
+        "The model crops the proximal and distal trunk at editorial planes and depicts no branch involvement, acquired wall dimensions, thrombus histology or flow. Use the worked acquisition for its separately modeled calipers and Doppler observations."
+      ]
     }
-  ],
-  "artifacts": [
-    {
-      "path": "models/aaa_thrombus_s1233/witness.py",
-      "sha256": "d4c8d9a42a45662793bca79d616b3d0d5f42b5f3dd40793a4816aa8824e8301a",
-      "bytes": 5714
-    },
-    {
-      "path": "models/aaa_thrombus_s1233/section_plate.py",
-      "sha256": "a3f7dcdd2039b3a6ed1aff95eda47c38515c00240530a9c04afc69b9e4eed01d",
-      "bytes": 5823
-    }
-  ],
-  "exports": [
-    {
-      "path": "models/aaa_thrombus_s1233/exports/r01/aaa-outer-wall.mesh",
-      "sha256": "7b3980627cf6610db76b86c4e9588414b627e5f7e4fa087446d8e629345940f1",
-      "bytes": 138248
-    },
-    {
-      "path": "models/aaa_thrombus_s1233/exports/r01/aaa-lumen.mesh",
-      "sha256": "10cff1a2b7d20dca9fce60f76960e6338073e68c5448b6f603f3f35986658e33",
-      "bytes": 69152
-    },
-    {
-      "path": "models/aaa_thrombus_s1233/exports/r01/mural-thrombus.mesh",
-      "sha256": "7447c0ad834efc5d7715dd0f172cd4e29aac1cf0f45b90a473e3c7ff02a2955c",
-      "bytes": 53888
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "Authored teaching pathology. The sac, layered wall, anterior residual lumen and posterior mural thrombus are teaching forms shaped on a normal s1233 arterial contour. They represent no s1233 lesion.",
-    "The model crops the proximal and distal trunk at editorial planes and depicts no branch involvement, acquired wall dimensions, thrombus histology or flow. Use the worked acquisition for its separately modeled calipers and Doppler observations."
   ]
 }

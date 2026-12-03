@@ -2,7 +2,9 @@
 
 from math import dist
 
-from .overlay import PACKAGE, replace_once
+from assetkit.ultrasound.runtime import runtime_file
+
+from .overlay import REPO, replace_once
 from .schema import finite
 
 UA = 'wave5d-late-ua.js'
@@ -81,4 +83,5 @@ def modules(runtime):
         ('&& !chapter.mmode\n', '&& !chapter.mmode && !chapter.ua && chapter.id !== config.growth?.chapter\n'),
     ):
         runtime = replace_once(runtime, before, after)
-    return runtime, {UA: (PACKAGE / 'late-ua.js').read_bytes(), GROWTH: (PACKAGE / 'late-growth.js').read_bytes()}
+    return runtime, {UA: runtime_file(REPO, 'worked_slicer/late-ua.js').read_bytes(),
+                     GROWTH: runtime_file(REPO, 'worked_slicer/late-growth.js').read_bytes()}

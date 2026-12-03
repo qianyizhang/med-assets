@@ -4,7 +4,7 @@ import re
 from hashlib import sha256
 from pathlib import Path
 
-from med_assets.artifacts import repo_file, unique_keys, verify_bytes
+from med_assets.artifacts import repo_file, source_path, unique_keys, verify_bytes
 from med_assets.ultrasound import (
     AXES,
     MAX_AXIS_SCORE,
@@ -17,8 +17,8 @@ from med_assets.ultrasound import (
 from assetkit.delivery import DeliveryGraph
 from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.ultrasound.gallery import REVIEW_ROOT
 
-REVIEW_ROOT = 'experiments/ultrasound-sweep/development/asset-reviews'
 AUDIT = 'records/campaigns/ultrasound-refinement/wave-0/audit-summary.json'
 WORKED_PACKAGE = 'experiments/ultrasound-sweep/gallery-worked'
 MIN_QUALIFIED_SCORE = 3
@@ -42,9 +42,9 @@ def chapter_pin(delivery, review, ref, digest):
     )
 
 
-def copy_export(repo, destination, export):
+def copy_export(repo, destination, export, *, mesh=None):
     expected = dict(bytes=export.bytes, sha256=export.sha256, triangles=export.triangles)
-    mesh = Path(export.path).name
+    mesh = mesh or Path(export.path).name
     target = destination / mesh
     if target.exists():
         raise ValueError(f'Duplicate mesh download name: {mesh}')
@@ -84,19 +84,24 @@ def prepare_card(repo, manifest_path, card, ref, registry, delivery, destination
     destination.mkdir()
     mesh, _ = copy_export(repo, destination, export)
     companion_meshes = []
+    shared = {source: part for variants in card.get('sharedLibraryExports', {}).values()
+              for part, source in variants.items()}
     for item in card.get('companionExports', []):
         companion_ref = RecordExportRef.model_validate(item)
-        if (companion_ref.asset, companion_ref.record) != (ref.asset, ref.record):
+        key = companion_ref.key
+        if (companion_ref.asset, companion_ref.record) != (ref.asset, ref.record) and key not in shared:
             raise ValueError(f'{manifest_path}: companion download is outside the reviewed package')
         _, _, companion = registry.require_record_export(companion_ref)
-        key = f'{companion_ref.asset}@{companion_ref.revision}:{companion_ref.export}'
         if companion.format != 'mesh' or not any(
             row.get('revision') == key and row.get('meshSha256') == companion.sha256
             and chapter_pin(delivery, row, companion_ref, companion.sha256)
             for row in package['records']
         ):
             raise ValueError(f'{manifest_path}: companion mesh lacks an exact reviewed chapter pin')
-        name, identity = copy_export(repo, destination, companion)
+        basename = source_path(shared[key]) if key in shared else None
+        if basename and '/' in basename:
+            raise ValueError(f'{manifest_path}: invalid shared companion name')
+        name, identity = copy_export(repo, destination, companion, mesh=f'{basename}.mesh' if basename else None)
         companion_meshes.append(dict(ref=key, mesh=name, export=identity))
     witnesses = {Path(name).name for name in review_images(review)}
     figures = card['figures']

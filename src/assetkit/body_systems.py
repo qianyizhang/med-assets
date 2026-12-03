@@ -15,6 +15,7 @@ from med_assets.teaching import CurrentTeaching
 from .blobs import inspect_mesh, safe_path, verify
 from .errors import AssetKitError
 from .models import AssetModel
+from .recovery import GalleryRecovery, observe_export_recovery
 from .registry import AssetRegistry, Export, RecordExportRef
 
 DISPLAY_INDEX = "lessons/body-systems/display/index.json"
@@ -22,7 +23,7 @@ REPLAY_BINDINGS = "lessons/body-systems/display/replay-bindings.json"
 PELVIC_EXPORTS = "lessons/body-systems/pelvic-exports.json"
 PELVIC_LAYERS = "sites/anatomy-gallery/app/src/content/gallery/pelvic-lesson-layers.json"
 COLLECTIONS = "transport/collection-archives.json"
-SURVEY_JOBS = "sites/body-systems-survey/jobs.json"
+RENDER_JOBS = "lessons/body-systems/jobs.json"
 WORKSHOP_INPUTS = "assemblies/workshop-s1233/inputs.json"
 
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
@@ -157,18 +158,18 @@ def _check_recipe_owners(
     repo: Path, bindings: ReplayBindings, sources: dict[str, ReplayInput]
 ) -> None:
     """Cross-check frozen snapshots against the independent tracked replay definitions."""
-    baseline = {
-        (pin["path"], pin["sha256"]) for job in _json(repo, SURVEY_JOBS) for pin in job["inputs"]
+    declared_jobs = {
+        (pin["path"], pin["sha256"]) for job in _json(repo, RENDER_JOBS) for pin in job["inputs"]
     }
     optional = _json(repo, WORKSHOP_INPUTS)["assemblies"]
     for scene, receipt in bindings.scenes.items():
-        if receipt.owner == SURVEY_JOBS:
+        if receipt.owner == RENDER_JOBS:
             if any(
-                sources[pin.path].ref is None or (pin.path, pin.sha256) not in baseline
+                sources[pin.path].ref is None or (pin.path, pin.sha256) not in declared_jobs
                 for pin in receipt.inputs
             ):
                 raise AssetKitError(
-                    f"Body Systems tracked render input differs from its survey job: {scene}"
+                    f"Body Systems tracked render input differs from its lesson render job: {scene}"
                 )
             continue
         if len(receipt.inputs) != 1:
@@ -205,8 +206,15 @@ def _resolve(repo: Path, registry: AssetRegistry, ref: RecordExportRef) -> Expor
         or export.frame.units != "m"
     ):
         raise AssetKitError(f"Body Systems GLB frame differs for {export.path}")
-    checked = verify(repo, export.path, export.sha256, export.bytes)
-    if checked.status not in {"verified", "pointer-match"}:
+    accepted = {"verified", "pointer-match"}
+    if isinstance(export.recovery, GalleryRecovery) and export.sha256 and export.bytes:
+        checked = observe_export_recovery(
+            repo, export.recovery, ref.export, export.path, (export.sha256, export.bytes)
+        )
+        accepted.add("recoverable")
+    else:
+        checked = verify(repo, export.path, export.sha256, export.bytes)
+    if checked.status not in accepted:
         raise AssetKitError(
             f"Body Systems GLB identity differs for {export.path}: {checked.status}"
         )
@@ -216,7 +224,7 @@ def _resolve(repo: Path, registry: AssetRegistry, ref: RecordExportRef) -> Expor
 def read_body_systems(
     repo: Path, registry: AssetRegistry | None = None
 ) -> tuple[ReplayBindings, tuple[BoundPelvicAction, ...]]:
-    """Validate lesson bindings without requiring archived or locally rebuilt survey inputs."""
+    """Validate lesson bindings without requiring archived or locally rebuilt render inputs."""
     raw = safe_path(repo, DISPLAY_INDEX).read_bytes()
     bindings = ReplayBindings.model_validate(_json(repo, REPLAY_BINDINGS))
     if hashlib.sha256(raw).hexdigest() != bindings.display_index_sha256:

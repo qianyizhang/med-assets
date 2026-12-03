@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -10,6 +9,8 @@ import numpy as np
 from build_study import AFFINE, volume
 from scipy import ndimage
 from skimage.measure import euler_number, marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 MASK_SHA = "760eb489a2f6821ce25e7565e4d73709cab5a1ef0af6537d193b2ce036213573"
@@ -112,7 +113,7 @@ def main():
     )
     payload = export.read_bytes()
     record = HERE / "asset.record.json"
-    revisions = json.loads(record.read_text())["revisions"]
+    revisions = load_recipe_asset(record)["revisions"]
     pin = next(revision for revision in revisions if revision["revisionId"] == "r01")["exports"][0]
     if len(payload) != pin["bytes"] or hashlib.sha256(payload).hexdigest() != pin["sha256"]:
         raise ValueError("Replayed spleen differs from the r01 identity")

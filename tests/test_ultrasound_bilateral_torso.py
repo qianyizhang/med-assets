@@ -1,6 +1,5 @@
 """Protect exact bilateral native thyroid placement with ordinary source pins."""
 
-import json
 import unittest
 from pathlib import Path
 
@@ -39,39 +38,35 @@ class BilateralThyroidTorsoTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValidationError):
                 CoordinateFrame.model_validate(frame | invalid)
 
-    def test_shared_pin_cannot_place_in_carotid_or_another_slot(self):
+    def test_only_the_qualified_standalone_neck_routes_share_this_export(self):
         registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
         graph = DeliveryGraph.load(ROOT, registry=registry, include_legacy_adapters=False)
-        exact = set()
-        for route in ("thyroid-left", "thyroid-right"):
-            consumer = graph.get(f"ultrasound:sweep:thyroid-tracks:{route}")
-            self.assertIsNotNone(consumer)
-            assert consumer is not None
-            pin = next(pin for pin in consumer.pins if pin.requirement_id == "part:torso")
-            exact.add((pin.asset_id, pin.revision_id, pin.export_id))
-        self.assertEqual(len(exact), 1)
-        resolved = registry.resolve_export(*exact.pop())
+        routes = ("thyroid-left", "thyroid-right", "carotid-left", "carotid-right")
+        expected = ("anatomy:bp3d:skin", "s1127-shared-r01", "torso")
+        resolved = registry.resolve_export(*expected)
         assert resolved is not None
         asset, _, export = resolved
         assert export.frame is not None
-        tracks = json.loads((STUDY / "carotid-tracks.json").read_bytes())
-        same_case = tracks["common"]["case"]
-        fit = dict(slot="torso", case=same_case, registration="native", exterior="fitted-atlas")
-        for track in tracks["sweeps"]:
-            route = track["id"]
-            with (
-                self.subTest(route=route),
-                self.assertRaisesRegex(AssetKitError, "scoped to that sweep"),
-            ):
-                check_sweep_mesh_fit(ROOT, asset, export, sweep=route, **fit)
-            forged = export.frame.model_copy(update={"sweeps": ("thyroid-left", route)})
-            with (
-                self.subTest(forged=route),
-                self.assertRaisesRegex(AssetKitError, "exact bilateral thyroid fit scope"),
-            ):
+        fit = dict(slot="torso", case="s1127", registration="native", exterior="fitted-atlas")
+        for route in routes:
+            family = route.split("-")[0]
+            consumer = graph.get(f"ultrasound:sweep:{family}-tracks:{route}")
+            assert consumer is not None
+            pin = next(pin for pin in consumer.pins if pin.requirement_id == "part:torso")
+            self.assertEqual((pin.asset_id, pin.revision_id, pin.export_id), expected)
+            check_sweep_mesh_fit(ROOT, asset, export, sweep=route, **fit)
+        for forged_scope in [routes[:2], routes[2:], (routes[0], routes[2]), (*routes, "liver")]:
+            forged = export.frame.model_copy(update={"sweeps": forged_scope})
+            with self.assertRaisesRegex(AssetKitError, "exact qualified neck fit scope"):
                 check_sweep_mesh_fit(
-                    ROOT, asset, export.model_copy(update={"frame": forged}), sweep=route, **fit
+                    ROOT,
+                    asset,
+                    export.model_copy(update={"frame": forged}),
+                    sweep=forged_scope[0],
+                    **fit,
                 )
+        with self.assertRaisesRegex(AssetKitError, "scoped to that sweep"):
+            check_sweep_mesh_fit(ROOT, asset, export, sweep="liver", **fit)
         for kwargs, error in (
             (fit | {"slot": "thyroid_gland"}, "exact slot"),
             (fit | {"case": "s1233"}, "exact native s1233"),
@@ -85,42 +80,20 @@ class BilateralThyroidTorsoTests(unittest.TestCase):
         with self.assertRaisesRegex(AssetKitError, "exact native s1127 voxel coordinates"):
             check_sweep_mesh_fit(ROOT, asset, wrong_grid, sweep="thyroid-right", **fit)
 
-
-class BilateralCarotidTorsoTests(unittest.TestCase):
-    def test_carotid_reuses_one_body_with_disjoint_same_case_scope(self):
-        registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
-        graph = DeliveryGraph.load(ROOT, registry=registry, include_legacy_adapters=False)
-        routes = ("carotid-left", "carotid-right")
-        pins = set()
-        for route in routes:
-            consumer = graph.get(f"ultrasound:sweep:carotid-tracks:{route}")
-            assert consumer is not None
-            pin = next(pin for pin in consumer.pins if pin.requirement_id == "part:torso")
-            pins.add((pin.asset_id, pin.revision_id, pin.export_id))
-        self.assertEqual(pins, {("anatomy:bp3d:skin", "s1127-carotid-fit-r01", "torso")})
-        resolved = registry.resolve_export(*pins.pop())
+    def test_unqualified_revision_cannot_claim_all_four_saved_neck_windows(self):
+        registry = AssetRegistry.discover(ROOT)
+        resolved = registry.resolve_export("anatomy:bp3d:skin", "s1127-shared-r01", "torso")
         assert resolved is not None
-        owner, _, export = resolved
-        assert export.frame is not None
-        self.assertEqual(
-            export.sha256, "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621"
-        )
-        fit = dict(slot="torso", case="s1127", registration="native", exterior="fitted-atlas")
-        for route in routes:
-            check_sweep_mesh_fit(ROOT, owner, export, sweep=route, **fit)
-        thyroid = ("thyroid-left", "thyroid-right")
-        for route in thyroid:
-            with (
-                self.subTest(route=route),
-                self.assertRaisesRegex(AssetKitError, "scoped to that sweep"),
-            ):
-                check_sweep_mesh_fit(ROOT, owner, export, sweep=route, **fit)
-        for scope in ((routes[0], thyroid[0]), (*routes, *thyroid)):
-            forged = export.frame.model_copy(update={"sweeps": scope})
-            with (
-                self.subTest(scope=scope),
-                self.assertRaisesRegex(AssetKitError, "exact bilateral"),
-            ):
-                check_sweep_mesh_fit(
-                    ROOT, owner, export.model_copy(update={"frame": forged}), sweep=routes[0], **fit
-                )
+        owner, _, shared = resolved
+        other = shared.model_copy(update={"path": "models/skin/exports/unqualified/torso.mesh"})
+        with self.assertRaisesRegex(AssetKitError, "exact qualified neck fit scope"):
+            check_sweep_mesh_fit(
+                ROOT,
+                owner,
+                other,
+                sweep="thyroid-right",
+                slot="torso",
+                case="s1127",
+                registration="native",
+                exterior="fitted-atlas",
+            )

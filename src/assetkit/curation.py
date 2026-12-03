@@ -560,9 +560,9 @@ def _load_record_curation(repo: Path) -> tuple[list[Qualification], list[Adoptio
     qualifications: list[Qualification] = []
     adoptions: list[Adoption] = []
     for record_path in manifests(repo, "asset.record.json"):
-        version, assets = record_assets(_read_json(record_path), record_path)
+        _, assets = record_assets(_read_json(record_path), record_path)
         rel_owner = record_path.relative_to(repo).as_posix()
-        paths = PackagePaths(repo, record_path.parent, frozenset()) if version == 2 else None
+        paths = PackagePaths(repo, record_path.parent, frozenset())
         for doc in assets:
             _load_asset_curation(doc, rel_owner, paths, qualifications, adoptions)
     return qualifications, adoptions
@@ -571,14 +571,14 @@ def _load_record_curation(repo: Path) -> tuple[list[Qualification], list[Adoptio
 def _load_asset_curation(
     doc: dict[str, Any],
     rel_owner: str,
-    paths: PackagePaths | None,
+    paths: PackagePaths,
     qualifications: list[Qualification],
     adoptions: list[Adoption],
 ) -> None:
     asset_id = doc["assetId"]
 
     def export_path(value: str | None) -> str | None:
-        return paths.relative(value) if paths and value is not None else value
+        return paths.relative(value) if value is not None else value
 
     for rev in doc.get("revisions", []):
         if not isinstance(rev, dict) or not rev.get("revisionId"):
@@ -626,7 +626,7 @@ def _load_asset_curation(
                 consumer_id=str(use.get("consumerId", use_id)),
                 asset_id=asset_id,
                 revision_id=rev_id,
-                export_path=paths.relative(use["exportPath"]) if paths else str(use["exportPath"]),
+                export_path=paths.relative(use["exportPath"]),
                 status=status,
                 owner_path=rel_owner,
                 sha256=use.get("sha256"),
@@ -652,9 +652,7 @@ def _load_asset_curation(
                     scope=str(qrow.get("scope", "task")),
                     decision=decision,
                     owner_path=rel_owner,
-                    export_path=paths.relative(use["exportPath"])
-                    if paths
-                    else str(use["exportPath"]),
+                    export_path=paths.relative(use["exportPath"]),
                     sha256=qrow.get("sha256") or use.get("sha256"),
                     use_id=use_id,
                     task_id=qrow.get("taskId"),

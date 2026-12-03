@@ -1,5 +1,7 @@
 """Regenerate the local AAA pilot from the canonical Wave 5B source routes."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import struct
@@ -71,7 +73,7 @@ def source(release, portable, relative):
 def asset(part):
     model, revision, export, label, tissue, color = PARTS[part]
     record = REPO / 'models' / model / 'asset.record.json'
-    data = read(record)
+    data = load_recipe_asset(record)
     selected, = [row for row in data['revisions'] if row['revisionId'] == revision]
     identity, = [row for row in selected['exports'] if row['id'] == export]
     local = REPO / identity['path']

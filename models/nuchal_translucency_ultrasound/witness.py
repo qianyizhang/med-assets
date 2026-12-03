@@ -11,6 +11,10 @@ import bmesh
 import bpy
 from mathutils import Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 PACKAGE = Path(__file__).resolve().parent
 
 
@@ -70,9 +74,11 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     rendering = runpy.run_path(str(recipe["REPO"] / "src/med_assets/rendering.py"))
-    record = json.loads((PACKAGE / "asset.record.json").read_text())
+    record = single_asset(PACKAGE / "asset.record.json")
     (exported,) = record["revisions"]
-    parts, identities = {}, {}
+    donor = recipe["donors"]()["fetus"]
+    parts = {"fetal-profile": recipe["read_mesh"](donor)}
+    identities = {"fetal-profile": sha256(donor).hexdigest()}
     for entry in exported["exports"]:
         name = entry["id"]
         raw = (args.replay / f"{name}.mesh").read_bytes()

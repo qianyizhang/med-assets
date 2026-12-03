@@ -1,5 +1,7 @@
 # s1127 bilateral carotid display fit
 
+This is the historical bilateral fit. Replay it at `142bf30a`. The [shared neck recipe](../s1127-shared-r01/README.md) owns the current four-sweep exterior.
+
 This shared skin export reproduces the original BodyParts3D carotid fit registered to the same s1127 cervical and upper thoracic landmarks. It contracts only the display mesh. The normal carotid builder continues to seat the probe and form both acquisitions on its full-precision original fit. The fit is scoped to locating the anterior probe seat and orienting the saved field at frames 12 and 48 of each common carotid sweep.
 
 From the repository root, use the scientific versions and Blender identity in [inputs.json](inputs.json):

@@ -4,7 +4,7 @@ The total counts distinct register IDs under the existing `families` key across 
 
 Use the [rubric](../../../docs/guides/asset-quality.md) for the anchors and the [exemption recheck](../teaching-exemption-recheck.md) for the current before/after decisions and owned follow-ups.
 
-Run `python3.12 tools/teaching_review_coverage.py --audit --baseline a6f4b3c` for every identity, historical alternate, evidence gap and register change.
+Run `uv run python tools/teaching_review_coverage.py --audit --baseline a6f4b3c` for every identity, historical alternate, evidence gap and register change.
 
 | Collection | Register IDs | At target | Exemption | Open | Full | Partial | Unrated | Export–task pairs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Run `python3.12 tools/teaching_review_coverage.py --audit --baseline a6f4b3c` fo
 | Cardiovascular | [Cardiac Atlas · ventricular-wall-motion](../../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/ventricular-wall-motion.glb) | 4 | 3 | 3 | 4 | At target | [Evidence](../../../reviews/teaching-assessments/2026-11-23-cardiac-shared-source/campaign-assessments.json) |
 | Cardiovascular | [Heart · body shell](../../../models/heart/exports/texture-pack-r02/heart.glb) | 3 | 3 | 3 | 3 | At target | [Evidence](../../../reviews/teaching-assessments/reopen-paired/decisions.json) |
 | Cardiovascular | [Pulmonary-vein component](../../../models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb) | 3 | 3 | 3 | 3 | At target | [Evidence](../../../reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine/campaign-assessments.json) |
-| Cardiovascular | [Static cardiac exterior](../../../heart/exterior-presentation-r02/exports/static-opaque-exterior-repacked.glb) | 4 | 3 | 3 | 3 | At target | [Evidence](../../../reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine/campaign-assessments.json) |
+| Cardiovascular | [Static cardiac exterior](../../../heart/exterior-presentation/r02/exports/static-opaque-exterior-repacked.glb) | 4 | 3 | 3 | 3 | At target | [Evidence](../../../reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine/campaign-assessments.json) |
 | Digestive | [Esophageal wall](../../../models/esophagus_wall/exports/authored-cutaway-r01/esophagus-wall-cutaway-r01.glb) | 3 | 3 | 3 | 3 | At target | [Evidence](../../../reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine/campaign-assessments.json) |
 | Digestive | [Gallbladder](../../../models/gallbladder/exports/metadata-cleanup-r01/gallbladder.glb) | 3 | 3 | 3 | 3 | At target | [Evidence](../../../reviews/teaching-assessments/target-risk/decisions.json) |
 | Digestive | [Large bowel](../../../models/large-intestine/exports/teaching-economy-r01/large-intestine.glb) | 4 | 3 | 3 | 4 | At target | [Evidence](../../../reviews/teaching-assessments/target-economy/decisions.json) |

@@ -12,7 +12,6 @@ from build_study import CT_SHA, SHAPE, unit, volume
 from delivery import decode_mesh, read_poses
 from fit_abdomen import outer_contact_offsets
 from geometry import VOXEL_MM
-from med_assets.artifacts import verify_bytes
 from scipy import ndimage as nd
 from skimage.measure import find_contours
 from verify_mesh_slicer import (
@@ -26,7 +25,8 @@ from verify_mesh_slicer import (
 )
 from worked_slicer.compact import encoded, expand_chapter
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, BytePin, ExportRef
+from med_assets.artifacts import verify_bytes
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[3]
@@ -173,12 +173,14 @@ def visibility(mask, gas, pose):
 
 
 def resolve_parts(parts):
-    registry = AssetRegistry.load_records(REPO, sorted({part["ref"]["record"] for part in parts}))
+    registry = AssetRegistry.discover(REPO)
     paths = {}
     for part in parts:
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(part["ref"]))
-        path = REPO / export.path
-        verify_bytes(path.read_bytes(), {"path": export.path, **part})
+        export = registry.require_export(ExportRef.from_json(part["ref"], context=part["id"]), expected=BytePin(part["sha256"], part["bytes"]))
+        path = export.local_path
+        if path is None:
+            raise ValueError(f"Section requires local mesh bytes for {export.ref.key}")
+        verify_bytes(path.read_bytes(), {"path": str(path), **part})
         paths[part["id"]] = path
     return paths
 

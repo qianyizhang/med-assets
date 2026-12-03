@@ -10,6 +10,10 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -93,7 +97,7 @@ def main():
     if recipe["sha"](source_path) != recipe["SOURCE_SHA"]:
         raise ValueError("The governed s1233 donor differs from its pin")
     source = recipe["read_mesh"](source_path)
-    exports = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
+    exports = single_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
     meshes = {}
     evidence = {"sourceSha256": recipe["SOURCE_SHA"], "meshSha256": {}, "sections": {}}
     for entry in exports:

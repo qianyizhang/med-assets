@@ -16,6 +16,7 @@ import pytest
 
 from assetkit import AssetKitError, Review, Workspace
 from assetkit import gallery as gate
+from assetkit.ultrasound import gallery as library
 from med_assets.teaching import CurrentTeaching
 
 REPO = Path(__file__).resolve().parents[3]
@@ -192,13 +193,26 @@ def test_native_catalog_checks_payloads_without_blocking_unrelated_exports(
     (tmp_path / record).write_text(
         json.dumps(
             {
-                "assetId": "anatomy:fixture:demo",
-                "revisions": [
+                "schemaVersion": 2,
+                "assets": [
                     {
-                        "revisionId": "r01",
-                        "exports": [
-                            {"id": name, "path": path, "sha256": digest, "bytes": len(payload)}
-                            for name, path in (("valid", valid_path), ("broken", broken_path))
+                        "assetId": "anatomy:fixture:demo",
+                        "revisions": [
+                            {
+                                "revisionId": "r01",
+                                "exports": [
+                                    {
+                                        "id": name,
+                                        "localPath": Path(path).name,
+                                        "sha256": digest,
+                                        "bytes": len(payload),
+                                    }
+                                    for name, path in (
+                                        ("valid", valid_path),
+                                        ("broken", broken_path),
+                                    )
+                                ],
+                            }
                         ],
                     }
                 ],
@@ -469,9 +483,6 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
 
 
 def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(monkeypatch):
-    monkeypatch.syspath_prepend(str(SITE / "tools"))
-    library = importlib.import_module("ultrasound_library")
-
     selections = _read(SITE / "app/src/content/gallery/library-packages.json")["workedAnatomy"]
     registry = Workspace.load(REPO, include_legacy_adapters=False).registry
     study = REPO / "experiments/ultrasound-sweep"
@@ -480,11 +491,16 @@ def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(
     assert len({m["asset"] for m in models.values()}) == 9
     assert len({(m["asset"], m["revision"]) for m in models.values()}) == 11
     assert len(models) == 33
+    shared = {
+        "anatomy:authored:nuchal-translucency@r01:fetal-profile": "anatomy:authored:pregnancy-first@r01:fetus",
+        "anatomy:authored:s1233-renal-obstruction@renal-r01:kidney-cortex-shell": "anatomy:s1233:kidney-right@r01:kidney-right",
+        "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell": "anatomy:s1127:thyroid@r04:thyroid",
+    }
     for key, model in models.items():
         assert model["workedUses"]
         assert any(use.get("review") for use in model["workedUses"])
         path = admitted[model["path"]]
-        assert path.ref and f"{path.ref.asset}@{path.ref.revision}:{path.ref.export}" == key
+        assert path.ref and path.ref.key == shared.get(key, key)
         assert path.sha256 == model["sha256"] and path.bytes == model["bytes"]
         assert any(reader.route.endswith("/" + model["revision"]) for reader in path.readers)
         assert all(

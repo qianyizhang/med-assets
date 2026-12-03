@@ -8,6 +8,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from rebuild import HERE, PARTS, REPO, SPACING, contours, decode, sha
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 PAPER = "#17212a"
 INK = "#e8e9e9"
 SECONDARY = "#a2b3c1"
@@ -27,7 +29,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = load_recipe_asset(HERE / "asset.record.json")
     exports = record["revisions"][0]["exports"]
     meshes = {}
     for export in exports:

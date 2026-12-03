@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -13,6 +12,8 @@ from build_thyroid import AFFINE, PINS, SHAPE
 from scipy import ndimage
 from scipy.spatial.distance import cdist
 from skimage.measure import marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 LABEL = "thyroid_gland"
@@ -30,27 +31,34 @@ def fair_exterior(mask):
     origin = lower * SOURCE_MM + AFFINE[:3, 3]
     shape = tuple(((upper - lower - 1) * SOURCE_MM / step).astype(int) + 1)
     field = ndimage.affine_transform(
-        ndimage.gaussian_filter(crop, 0.94), np.eye(3) * (step / SOURCE_MM),
-        output_shape=shape, order=3,
+        ndimage.gaussian_filter(crop, 0.94),
+        np.eye(3) * (step / SOURCE_MM),
+        output_shape=shape,
+        order=3,
     )
 
     # Centers (RAS mm) of the small raw half-label loops in the frozen left
     # long-axis section and its +1.5 mm neighbor. Two loops enclose background,
     # four enclose thyroid. Smooth 4 mm Gaussian supports preserve these
     # near-tangencies without transferring slice terraces to the exposed face.
-    centers = np.array([
-        [-7.774525, 164.386997, 277.137941], [-9.323150, 162.691112, 281.519722],
-        [-6.610436, 171.266180, 278.936430], [-4.899129, 153.228615, 272.455058],
-        [-6.380548, 155.353283, 276.955162], [-7.957585, 170.348773, 282.794070],
-    ])
+    centers = np.array(
+        [
+            [-7.774525, 164.386997, 277.137941],
+            [-9.323150, 162.691112, 281.519722],
+            [-6.610436, 171.266180, 278.936430],
+            [-4.899129, 153.228615, 272.455058],
+            [-6.380548, 155.353283, 276.955162],
+            [-7.957585, 170.348773, 282.794070],
+        ]
+    )
     target = level + 0.03 * np.array([-1, -1, 1, 1, 1, 1])
     sampled = ndimage.map_coordinates(field, ((centers - origin) / step).T, order=1)
     twice_variance = 2 * 4.0**2
-    support = np.exp(-cdist(centers, centers)**2 / twice_variance)
+    support = np.exp(-(cdist(centers, centers) ** 2) / twice_variance)
     weights = np.linalg.solve(support, target - sampled)
     xyz = np.moveaxis(np.indices(shape) * step, 0, -1) + origin
     for center, weight in zip(centers, weights, strict=True):
-        field += weight * np.exp(-np.sum((xyz - center)**2, axis=-1) / twice_variance)
+        field += weight * np.exp(-np.sum((xyz - center) ** 2, axis=-1) / twice_variance)
     vertices, faces, _, _ = marching_cubes(
         field, level, spacing=(step,) * 3, allow_degenerate=False
     )
@@ -111,7 +119,7 @@ def main():
     parser.add_argument("--case", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path, help="Fresh output directory")
     parser.add_argument("--blender", type=Path)
-    parser.add_argument("--revision", choices=("r01", "r02", "r03", "r04"), default="r04")
+    parser.add_argument("--revision", choices=("r01", "r03", "r04"), default="r04")
     args = parser.parse_args()
     if args.revision != "r01" and args.blender is None:
         parser.error("--blender is required for a shaped revision")
@@ -121,7 +129,9 @@ def main():
     if args.revision == "r01":
         export.write_bytes(mesh_from_mask(mask))
     else:
-        vertices, faces = fair_exterior(mask) if args.revision == "r04" else reconstruct(mask, args.revision)
+        vertices, faces = (
+            fair_exterior(mask) if args.revision == "r04" else reconstruct(mask, args.revision)
+        )
         surface = args.work / "smooth.npz"
         np.savez(surface, vertices=vertices, faces=faces, affine=AFFINE)
         subprocess.run(
@@ -145,7 +155,7 @@ def main():
     record = HERE / "asset.record.json"
     pin = next(
         revision
-        for revision in json.loads(record.read_text())["revisions"]
+        for revision in load_recipe_asset(record)["revisions"]
         if revision["revisionId"] == args.revision
     )["exports"][0]
     if len(data) != pin["bytes"] or digest != pin["sha256"]:

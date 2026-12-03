@@ -9,17 +9,16 @@ import subprocess
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'transport/tools'))
-sys.path.insert(0, str(ROOT / 'src'))
 from assetkit.recovery import check_asset_recoveries
 from med_assets.artifacts import parse_pointer, repo_file, unique_keys, verify_payload
 from med_assets.repo_hygiene import validate_repo_hygiene
 
+ROOT = Path(__file__).resolve().parents[1]
+
 GALLERY_NODE_TESTS = (
     'sites/anatomy-gallery/app/tests/*.test.mjs',
     'sites/anatomy-gallery/tools/pack_gallery.test.mjs',
-    'experiments/ultrasound-sweep/mesh-slicer.test.mjs',
+    'packages/ultrasound-runtime/mesh-slicer.test.mjs',
 )
 PAYLOAD_CHECKS = (
     ('tools/restore_textures.py', 'workshop', '--check'),
@@ -176,6 +175,11 @@ def check_teaching(root):
     subprocess.run([sys.executable, 'tools/maintained_teaching.py', '--check'], cwd=root, check=True)
 
 
+def check_backup_stage(root, *, blobs):
+    mode = '--blobs' if blobs else '--metadata-only'
+    subprocess.run([sys.executable, 'transport/tools/stage_backup.py', 'verify', mode], cwd=root, check=True)
+
+
 def offline(root):
     suites = selected_files(root, 'tests/test_*.py')
     require(suites, 'No offline test suites found; full checkout required')
@@ -183,9 +187,10 @@ def offline(root):
     pointers = index_pointers(root, entries)
     validate_lfs_policy(root, pointers)
     validate_repo_hygiene(root, git, entries, pointers)
+    check_backup_stage(root, blobs=False)
     check_asset_recoveries(root)
     subprocess.run([sys.executable, 'tools/format_governance.py'], cwd=root, check=True)
-    command = [sys.executable, 'experiments/ultrasound-sweep/survey_chapter_assets.py', 'gate-metadata']
+    command = [sys.executable, '-m', 'assetkit.ultrasound.chapter_survey', '--repo', str(root), 'gate-metadata']
     metadata = 'Wave 5A metadata'
     if (root / 'records/campaigns/ultrasound-refinement/wave-5b/closeout.json').is_file():
         command.append('--canonical-worked')
@@ -197,7 +202,7 @@ def offline(root):
     check_recipe_dependencies(root)
     print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
           f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; {metadata}; '
-          f'{len(pointers)} LFS pointer identities and indexed repository hygiene.',
+          f'backup-stage ledger; {len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
     print('Offline phase: no exhaustive payload-byte verification; selected suites may inspect local media. '
           'Dental, replay, visual/anatomy/runtime and remote transport have separate checks.', flush=True)
@@ -205,13 +210,14 @@ def offline(root):
 
 
 def payload_integrity(root, pointers):
+    check_backup_stage(root, blobs=True)
     total = 0
     for name, (digest, size) in pointers.items():
         verify_payload(repo_file(root, name), {'path': name, 'sha256': digest, 'bytes': size})
         total += size
     for command in PAYLOAD_CHECKS:
         subprocess.run([sys.executable, *command], cwd=root, check=True)
-    print(f'PASS payload-integrity: {len(pointers)} local LFS files / {total} bytes and Workshop/Cardiac texture checks. '
+    print(f'PASS payload-integrity: staged blobs, {len(pointers)} local LFS files / {total} bytes and Workshop/Cardiac texture checks. '
           'No dental suite, reconstruction, visual/anatomy/runtime or remote-availability claim.', flush=True)
 
 
@@ -223,7 +229,7 @@ def main():
     if args.mode == 'retained':
         if not args.paths:
             parser.error('retained requires at least one repository path')
-        from retention import print_explanation
+        from assetkit.retention import print_explanation
         print_explanation(ROOT, args.paths)
         return
     if args.paths:

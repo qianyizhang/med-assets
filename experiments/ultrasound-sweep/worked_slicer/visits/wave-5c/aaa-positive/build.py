@@ -1,5 +1,7 @@
 """Replay the positive AAA visit against the frozen player and public native s1233 case."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import subprocess
@@ -56,7 +58,7 @@ CT_GRID = ImagingGrid(218)
 def native_asset(key):
     model, revision, export, label = GEOMETRY[key]
     record = REPO / "models" / model / "asset.record.json"
-    asset = PILOT.read(record)
+    asset = load_recipe_asset(record)
     (selected,) = [row for row in asset["revisions"] if row["revisionId"] == revision]
     (claim,) = [row for row in selected["exports"] if row["id"] == export]
     part = {
@@ -532,7 +534,7 @@ def main():
     meshes = {}
     for part in authored_parts:
         model, revision, export, *_ = PILOT.PARTS[part["id"]]
-        entry = PILOT.read(REPO / "models" / model / "asset.record.json")
+        entry = load_recipe_asset(REPO / 'models' / model / 'asset.record.json')
         (selected,) = (row for row in entry["revisions"] if row["revisionId"] == revision)
         (identity,) = (row for row in selected["exports"] if row["id"] == export)
         path = REPO / identity["path"]

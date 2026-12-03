@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {createScanPlane, prepareMeshShell, sectionCaliper, sliceMeshShell} from './mesh-slicer.js';
+import {createScanPlane, prepareMeshShell, sectionCaliper, sliceMeshShell} from '../../packages/ultrasound-runtime/mesh-slicer.js';
 
 const request = JSON.parse(await readFile(process.argv[2], 'utf8'));
 const meshes = new Map();

@@ -1,232 +1,247 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:atrioventricular-leaflets",
-  "title": "Mitral and tricuspid leaflets · cardiac atlas orientation",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/atrioventricular_leaflets",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
-      "title": "Governed Cardiac Atlas static ED full export",
-      "sourceType": "governed project-authored cardiac atlas",
-      "record": "heart/Cardiac_Atlas/asset.record.json",
-      "subject": "cardiac-av-teaching",
-      "path": "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb",
-      "sha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
-      "bytes": 4864488,
-      "license": "Project-authored analytic Cardiac Atlas. No separate public reuse license is declared.",
-      "evidence": [
+      "assetId": "anatomy:authored:atrioventricular-leaflets",
+      "title": "Mitral and tricuspid leaflets · cardiac atlas orientation",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
         {
-          "path": "heart/Cardiac_Atlas/exports/EXPORT_CONTRACT.json"
-        },
-        {
-          "path": "heart/Cardiac_Atlas/docs/README.md"
+          "sourceId": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+          "title": "Governed Cardiac Atlas static ED full export",
+          "sourceType": "governed project-authored cardiac atlas",
+          "subject": "cardiac-av-teaching",
+          "sha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+          "bytes": 4864488,
+          "license": "Project-authored analytic Cardiac Atlas. No separate public reuse license is declared.",
+          "evidence": [
+            {
+              "path": {
+                "asset": "anatomy:heart:cardiac-atlas-static",
+                "member": "exports/EXPORT_CONTRACT.json"
+              }
+            },
+            {
+              "path": {
+                "asset": "anatomy:heart:cardiac-atlas-static",
+                "member": "docs/README.md"
+              }
+            }
+          ],
+          "limitations": [
+            "Illustrative annular paths and leaflet profile references. The atlas is not a clinical image or patient-derived specimen."
+          ],
+          "ref": {
+            "asset": "anatomy:heart:cardiac-atlas-static",
+            "revision": "static-ed-r01",
+            "export": "clinical-full"
+          }
         }
       ],
-      "limitations": [
-        "Illustrative annular paths and leaflet profile references. The atlas is not a clinical image or patient-derived specimen."
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "mitral-annulus",
-      "label": "Mitral annulus",
-      "registration": "native"
-    },
-    {
-      "partId": "tricuspid-annulus",
-      "label": "Tricuspid annulus",
-      "registration": "native"
-    },
-    {
-      "partId": "mitral-anterior-leaflet",
-      "label": "Anterior mitral leaflet",
-      "registration": "native"
-    },
-    {
-      "partId": "mitral-posterior-leaflet",
-      "label": "Posterior mitral leaflet",
-      "registration": "native"
-    },
-    {
-      "partId": "tricuspid-anterior-leaflet",
-      "label": "Anterior tricuspid leaflet",
-      "registration": "native"
-    },
-    {
-      "partId": "tricuspid-posterior-leaflet",
-      "label": "Posterior tricuspid leaflet",
-      "registration": "native"
-    },
-    {
-      "partId": "tricuspid-septal-leaflet",
-      "label": "Septal tricuspid leaflet",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
-      "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/atrioventricular_leaflets/rebuild.py",
-        "sha256": "e407d911556eaf4bf352c54ef110a79bd2f9560dd4bec77d3da1f378c3567490",
-        "bytes": 13652
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "cardiac-av-teaching",
-        "millimetresPerUnit": 1.0,
-        "evidence": "heart/Cardiac_Atlas/exports/EXPORT_CONTRACT.json"
-      },
-      "sourceIds": [
-        "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full"
+      "parts": [
+        {
+          "partId": "mitral-annulus",
+          "label": "Mitral annulus",
+          "registration": "native"
+        },
+        {
+          "partId": "tricuspid-annulus",
+          "label": "Tricuspid annulus",
+          "registration": "native"
+        },
+        {
+          "partId": "mitral-anterior-leaflet",
+          "label": "Anterior mitral leaflet",
+          "registration": "native"
+        },
+        {
+          "partId": "mitral-posterior-leaflet",
+          "label": "Posterior mitral leaflet",
+          "registration": "native"
+        },
+        {
+          "partId": "tricuspid-anterior-leaflet",
+          "label": "Anterior tricuspid leaflet",
+          "registration": "native"
+        },
+        {
+          "partId": "tricuspid-posterior-leaflet",
+          "label": "Posterior tricuspid leaflet",
+          "registration": "native"
+        },
+        {
+          "partId": "tricuspid-septal-leaflet",
+          "label": "Septal tricuspid leaflet",
+          "registration": "native"
+        }
       ],
-      "partIds": [
-        "mitral-annulus",
-        "tricuspid-annulus",
-        "mitral-anterior-leaflet",
-        "mitral-posterior-leaflet",
-        "tricuspid-anterior-leaflet",
-        "tricuspid-posterior-leaflet",
-        "tricuspid-septal-leaflet"
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "776f08f888ef27ea3222c52c508d344b9a302bad9abcd304dc82614006325edb",
+            "bytes": 13781
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "cardiac-av-teaching",
+            "millimetresPerUnit": 1.0,
+            "evidence": {
+              "asset": "anatomy:heart:cardiac-atlas-static",
+              "member": "exports/EXPORT_CONTRACT.json"
+            }
+          },
+          "sourceIds": [
+            "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full"
+          ],
+          "partIds": [
+            "mitral-annulus",
+            "tricuspid-annulus",
+            "mitral-anterior-leaflet",
+            "mitral-posterior-leaflet",
+            "tricuspid-anterior-leaflet",
+            "tricuspid-posterior-leaflet",
+            "tricuspid-septal-leaflet"
+          ],
+          "exports": [
+            {
+              "id": "mitral-annulus",
+              "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
+              "bytes": 46088,
+              "format": "mesh",
+              "triangles": 2560,
+              "partIds": [
+                "mitral-annulus"
+              ],
+              "localPath": "exports/r01/mitral-annulus.mesh"
+            },
+            {
+              "id": "tricuspid-annulus",
+              "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
+              "bytes": 46088,
+              "format": "mesh",
+              "triangles": 2560,
+              "partIds": [
+                "tricuspid-annulus"
+              ],
+              "localPath": "exports/r01/tricuspid-annulus.mesh"
+            },
+            {
+              "id": "mitral-anterior-leaflet",
+              "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
+              "bytes": 47912,
+              "format": "mesh",
+              "triangles": 2660,
+              "partIds": [
+                "mitral-anterior-leaflet"
+              ],
+              "localPath": "exports/r01/mitral-anterior-leaflet.mesh"
+            },
+            {
+              "id": "mitral-posterior-leaflet",
+              "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
+              "bytes": 47912,
+              "format": "mesh",
+              "triangles": 2660,
+              "partIds": [
+                "mitral-posterior-leaflet"
+              ],
+              "localPath": "exports/r01/mitral-posterior-leaflet.mesh"
+            },
+            {
+              "id": "tricuspid-anterior-leaflet",
+              "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
+              "bytes": 47912,
+              "format": "mesh",
+              "triangles": 2660,
+              "partIds": [
+                "tricuspid-anterior-leaflet"
+              ],
+              "localPath": "exports/r01/tricuspid-anterior-leaflet.mesh"
+            },
+            {
+              "id": "tricuspid-posterior-leaflet",
+              "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
+              "bytes": 47912,
+              "format": "mesh",
+              "triangles": 2660,
+              "partIds": [
+                "tricuspid-posterior-leaflet"
+              ],
+              "localPath": "exports/r01/tricuspid-posterior-leaflet.mesh"
+            },
+            {
+              "id": "tricuspid-septal-leaflet",
+              "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
+              "bytes": 47912,
+              "format": "mesh",
+              "triangles": 2660,
+              "partIds": [
+                "tricuspid-septal-leaflet"
+              ],
+              "localPath": "exports/r01/tricuspid-septal-leaflet.mesh"
+            }
+          ],
+          "qualifications": []
+        }
       ],
+      "artifacts": [],
       "exports": [
         {
-          "id": "mitral-annulus",
-          "path": "models/atrioventricular_leaflets/exports/r01/mitral-annulus.mesh",
           "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
           "bytes": 46088,
-          "format": "mesh",
-          "triangles": 2560,
-          "partIds": [
-            "mitral-annulus"
-          ]
+          "localPath": "exports/r01/mitral-annulus.mesh"
         },
         {
-          "id": "tricuspid-annulus",
-          "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-annulus.mesh",
           "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
           "bytes": 46088,
-          "format": "mesh",
-          "triangles": 2560,
-          "partIds": [
-            "tricuspid-annulus"
-          ]
+          "localPath": "exports/r01/tricuspid-annulus.mesh"
         },
         {
-          "id": "mitral-anterior-leaflet",
-          "path": "models/atrioventricular_leaflets/exports/r01/mitral-anterior-leaflet.mesh",
           "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
           "bytes": 47912,
-          "format": "mesh",
-          "triangles": 2660,
-          "partIds": [
-            "mitral-anterior-leaflet"
-          ]
+          "localPath": "exports/r01/mitral-anterior-leaflet.mesh"
         },
         {
-          "id": "mitral-posterior-leaflet",
-          "path": "models/atrioventricular_leaflets/exports/r01/mitral-posterior-leaflet.mesh",
           "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
           "bytes": 47912,
-          "format": "mesh",
-          "triangles": 2660,
-          "partIds": [
-            "mitral-posterior-leaflet"
-          ]
+          "localPath": "exports/r01/mitral-posterior-leaflet.mesh"
         },
         {
-          "id": "tricuspid-anterior-leaflet",
-          "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-anterior-leaflet.mesh",
           "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
           "bytes": 47912,
-          "format": "mesh",
-          "triangles": 2660,
-          "partIds": [
-            "tricuspid-anterior-leaflet"
-          ]
+          "localPath": "exports/r01/tricuspid-anterior-leaflet.mesh"
         },
         {
-          "id": "tricuspid-posterior-leaflet",
-          "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-posterior-leaflet.mesh",
           "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
           "bytes": 47912,
-          "format": "mesh",
-          "triangles": 2660,
-          "partIds": [
-            "tricuspid-posterior-leaflet"
-          ]
+          "localPath": "exports/r01/tricuspid-posterior-leaflet.mesh"
         },
         {
-          "id": "tricuspid-septal-leaflet",
-          "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-septal-leaflet.mesh",
           "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
           "bytes": 47912,
-          "format": "mesh",
-          "triangles": 2660,
-          "partIds": [
-            "tricuspid-septal-leaflet"
-          ]
+          "localPath": "exports/r01/tricuspid-septal-leaflet.mesh"
         }
       ],
-      "qualifications": []
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "The exact atlas annular locations and outlines anchor a static authored teaching reconstruction. The leaflet identities and unequal widths, hinge clearances and open free margins are editorial.",
+        "The meshes teach individual leaflet identity, annular placement and relative shape. The source frame does not establish worked-echo registration, valve timing, valve orifice area, clinical annular offset, flow or disease.",
+        "Chordae, papillary muscles, tissue layers and the surrounding myocardium are outside this companion."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/mitral-annulus.mesh",
-      "sha256": "fdbce2be3831f133dcf4eaa7feeec2ae3bfc9f3f6a011e7a6993832571394012",
-      "bytes": 46088
-    },
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-annulus.mesh",
-      "sha256": "f8bf2294c59a1624fc846bfc0ce3da00a211a82b62c09b7819ddd46ed9be49d9",
-      "bytes": 46088
-    },
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/mitral-anterior-leaflet.mesh",
-      "sha256": "93c734faefe05d199208484e382fad16fb49f76c1d6b1622cfde3210dd065b5e",
-      "bytes": 47912
-    },
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/mitral-posterior-leaflet.mesh",
-      "sha256": "56e9c9270f843db5f7c459b65c94791c25a78c8d0a78b3a5a4703d07a4333937",
-      "bytes": 47912
-    },
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-anterior-leaflet.mesh",
-      "sha256": "2ab7164d18de9512b9cb034553db58b3d07c2ef14775718df39ee6e3aabe298c",
-      "bytes": 47912
-    },
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-posterior-leaflet.mesh",
-      "sha256": "29ece60cb8a735d510f300c93e880471c84114e17bd0d5446538cd349b15c2b6",
-      "bytes": 47912
-    },
-    {
-      "path": "models/atrioventricular_leaflets/exports/r01/tricuspid-septal-leaflet.mesh",
-      "sha256": "32dcd6327b009bbc0d4a4a412db6376a49d01c00b0ddf96fa505d0b054a4c4a8",
-      "bytes": 47912
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "The exact atlas annular locations and outlines anchor a static authored teaching reconstruction. The leaflet identities and unequal widths, hinge clearances and open free margins are editorial.",
-    "The meshes teach individual leaflet identity, annular placement and relative shape. The source frame does not establish worked-echo registration, valve timing, valve orifice area, clinical annular offset, flow or disease.",
-    "Chordae, papillary muscles, tissue layers and the surrounding myocardium are outside this companion."
   ]
 }

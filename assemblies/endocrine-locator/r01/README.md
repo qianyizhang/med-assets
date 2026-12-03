@@ -1,6 +1,6 @@
 # Endocrine glands, head to pelvis
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 Open the [portable locator](endocrine-locator.glb) or [editable Blender scene](endocrine-locator.blend). Follow the anterior outline from the hypothalamus and pituitary down to the thyroid, adrenals, pancreas and ovaries. Rotate the neck to find the four parathyroid landmarks on the back of the thyroid. The upper detached circle enlarges an islet of the pancreas. The lower circle shows paired testes as an alternative male gonad inset. The outline is an editorial aid to relative height and laterality.
 

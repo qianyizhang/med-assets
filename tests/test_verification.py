@@ -81,10 +81,22 @@ class VerificationTests(unittest.TestCase):
         for name, field in LEDGERS.items():
             entries = {} if field == 'paths' else []
             self.track(name, encode_ledger({'schemaVersion': 1, field: entries}, field).encode())
-        self.track('experiments/ultrasound-sweep/survey_chapter_assets.py',
-                   b"import sys\nassert sys.argv[1:] == ['gate-metadata']\n")
+        run = subprocess.run
+
+        def run_fixture(command, **kwargs):
+            if command[:2] == [sys.executable, '-m']:
+                self.assertEqual(command, [
+                    sys.executable, '-m', 'assetkit.ultrasound.chapter_survey',
+                    '--repo', str(self.root), 'gate-metadata',
+                ])
+                self.assertEqual(kwargs['cwd'], self.root)
+                self.assertTrue(kwargs['check'])
+                return subprocess.CompletedProcess(command, 0)
+            return run(command, **kwargs)
+
         with (patch.object(verify, 'check_teaching'), patch.object(verify, 'check_recipe_dependencies'),
-              patch.object(verify, 'run_gallery_suites')):
+              patch.object(verify, 'run_gallery_suites'),
+              patch.object(verify.subprocess, 'run', side_effect=run_fixture)):
             self.assert_retirement('tests/test_retired.py',
                                    b'import unittest\nclass Retired(unittest.TestCase):\n def test_pass(self): pass\n',
                                    lambda: verify.offline(self.root))
@@ -93,9 +105,9 @@ class VerificationTests(unittest.TestCase):
         self.offline_checkout()
         self.track('transport/collection-archives.json', b'{}')
         self.track('models/fixture/asset.record.json', json.dumps({
-            'sources': [{
+            'schemaVersion': 2, 'assets': [{'assetId': 'anatomy:fixture:model', 'sources': [{
                 'sourceId': 'prior',
-                'path': 'models/fixture/old.glb',
+                'path': 'old.glb',
                 'sha256': self.digest,
                 'bytes': len(self.data),
                 'license': 'CC BY 4.0',
@@ -104,7 +116,7 @@ class VerificationTests(unittest.TestCase):
                     'collection': 'unknown',
                     'member': 'models/fixture/old.glb',
                 },
-            }],
+            }]}],
         }).encode())
         with self.assertRaisesRegex(ValueError, 'Unknown recovery collection'):
             verify.offline(self.root)
@@ -124,6 +136,10 @@ class VerificationTests(unittest.TestCase):
                 verify.parse_pointer(bad)
 
     def indexed_fixture(self, data):
+        self.track('transport/backup-stage.json', b'{"schemaVersion":1,"entries":[]}')
+        for script in ('archive_collection', 'backup_stage', 'r2_migration', 'restore_collection', 'stage_backup'):
+            name = f'transport/tools/{script}.py'
+            self.track(name, (ROOT / name).read_bytes())
         # Write synthetic Git objects directly: no LFS fetch, clean filter or credentials.
         for name, content in (('.gitattributes', b'*.glb filter=lfs -text\n'), ('asset.glb', data)):
             (self.root / name).write_bytes(content)
@@ -157,13 +173,13 @@ class VerificationTests(unittest.TestCase):
             verify.payload_integrity(self.root, {'asset.glb': (self.digest, len(self.data))})
 
     def test_pointer_identity_is_not_payload_integrity(self):
-        path = self.root / 'asset.glb'
-        path.write_bytes(self.pointer)
+        self.indexed_fixture(self.pointer)
         pointers = {'asset.glb': (self.digest, len(self.data))}
         with self.assertRaisesRegex(ValueError, 'Unresolved LFS pointer'):
             verify.payload_integrity(self.root, pointers)
 
     def test_payload_corruption_fails_after_good_bytes_pass(self):
+        self.indexed_fixture(self.pointer)
         path = self.root / 'asset.glb'
         path.write_bytes(self.data)
         pointers = {'asset.glb': (self.digest, len(self.data))}

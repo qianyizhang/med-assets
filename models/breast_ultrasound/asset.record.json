@@ -1,530 +1,995 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:breast-ultrasound",
-  "title": "Right breast ultrasound teaching surfaces",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/breast_ultrasound",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:hra:breasts",
-      "title": "HRA female mammary pair teaching economy edition",
-      "sourceType": "Atlas package export",
-      "subject": "hra-breast-right",
-      "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
-      "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
-      "bytes": 32567624,
-      "license": "CC-BY-4.0",
-      "limitations": [
-        "Sculpted atlas model. The native fat and lobule coordinates constrain the authored mantle."
-      ],
-      "evidence": [
-        {
-          "path": "models/breasts_hra/asset.record.json",
-          "sha256": "eb1f64c0592ae0ea2184df9cd2576eaeeff00cbae822d12abe005b5592491abd",
-          "bytes": 6829
-        },
-        {
-          "path": "models/breasts_hra/exports/source-candidate-02/ATTRIBUTION.md",
-          "sha256": "e1304350686ca33a751e8539965e9fca9003b580ee5916d7ba80af3d2045bf26",
-          "bytes": 4114
-        }
-      ]
-    },
-    {
-      "sourceId": "source:hra:female-skin-v1-3",
-      "title": "HRA female skin v1.3",
-      "sourceType": "Atlas reference context",
-      "subject": "hra-breast-right",
-      "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
-      "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
-      "license": "CC-BY-4.0",
-      "limitations": [
-        "The skin and papilla are displayed in the frozen study context with route-specific pose deformation."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:breast-teaching-mantle",
-      "title": "Authored stroma envelope and supine profile recipe",
-      "sourceType": "Repository procedure",
-      "subject": "hra-breast-right",
-      "path": "models/breast_ultrasound/reference.json",
-      "sha256": "090285a1bdfd69d6565978128311e588fb5ff334d292b259cafbdf7a27a39279",
-      "bytes": 4659,
-      "license": "Authored display derivate of HRA assets, CC-BY-4.0 with their attribution retained",
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_layers.py",
-          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_nipple.py",
-          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
-          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
-          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386"
-        }
-      ],
-      "limitations": [
-        "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
-        "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:focused-native-papilla",
-      "title": "Focused HRA papilla packing and retention recipe",
-      "sourceType": "Repository procedure",
-      "subject": "hra-breast-right",
-      "path": "models/breast_ultrasound/rebuild_papilla.py",
-      "sha256": "7128c84f24e2e544ee46c67df3189e7b1d59fb9c4202d5d43beedceb5d688572",
-      "bytes": 5094,
-      "license": "Authored display derivative of HRA assets, CC-BY-4.0 with their attribution retained",
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
-          "bytes": 14018
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
-          "bytes": 3001
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_nipple.py",
-          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
-          "bytes": 4901
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_breast.py",
-          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
-          "bytes": 39983
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        }
-      ],
-      "limitations": [
-        "The focused atlas-derived papilla supports locating the separate subject’s outer nipple landmark. The left seam joins existing surface rims for display closure.",
-        "The model does not represent the worked patient, a lesion, ductal lumen continuity or a diagnostic acquisition."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:breast-fat-envelope-replay",
-      "title": "Exact HRA fat envelope and protected turning and saved-field contraction",
-      "sourceType": "Repository replay recipe",
-      "subject": "hra-breast-right",
-      "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
-      "path": "models/breast_ultrasound/recipes/fat-envelope/inputs.json",
-      "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
-      "bytes": 5432,
-      "evidence": [
-        {
-          "path": "models/breast_ultrasound/recipes/fat-envelope/rebuild.py",
-          "sha256": "dd2fa24cdbdd2fc3958ebaa94ce32e429fdecd2770e2508b4942d7613002a2f0",
-          "bytes": 4369
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/fat-envelope/reduce.py",
-          "sha256": "729ea975860b37737c4ffdb10af54f271c0bfab575820d1a44bc05c07b582b03",
-          "bytes": 2131
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/fat-envelope/protect.py",
-          "sha256": "a9db73bf724cde0e09687d0eeab5366f933eaae9ef8b573736d4b422dccaec58",
-          "bytes": 4490
-        }
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:areola-adaptive-replay",
-      "title": "Exact bilateral HRA areola and saved-contact adaptive refinement",
-      "sourceType": "Repository replay recipe",
-      "subject": "hra-breast-right",
-      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
-      "path": "models/breast_ultrasound/recipes/areola-adaptive/inputs.json",
-      "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
-      "bytes": 4692,
-      "evidence": [
-        {
-          "path": "models/breast_ultrasound/recipes/areola-adaptive/rebuild.py",
-          "sha256": "d57a0e531a7962fa8e1e674ea4b8296a9a42a99fa660087cc6a7cc25c46449e9",
-          "bytes": 3879
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/areola-adaptive/adaptive.py",
-          "sha256": "fc16b387846508590aa1e37c71c7f68d0b3f269b47aef4b1a8114c46dccae6bd",
-          "bytes": 3833
-        }
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:lobes-protected-r01",
-      "title": "Exact bilateral HRA mammary lobes with frozen projected hole guards",
-      "sourceType": "Repository replay recipe",
-      "subject": "hra-breast-right",
-      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
-      "path": "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json",
-      "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
-      "bytes": 6385,
-      "evidence": [
-        {
-          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/rebuild.py",
-          "sha256": "7d5d3689d70f997f6e80c111b6c560b17ab715efc3206bb9e69731266af4f217",
-          "bytes": 6387
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/held.py",
-          "sha256": "10d41a1ce3c62cc25beb3f3d662e60f4b775dd37c6be730f34a59e12f2d349b7",
-          "bytes": 4221
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/verify.py",
-          "sha256": "dab78cdb479d43714c25c7ce2b0541348d779f78548ce43c6f81d8bc85a27dfb",
-          "bytes": 6851
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/breast-stars.json",
-          "sha256": "6032f3223a1613904eb27c9e301554aa126335f4333d5305827d21234d3d2c26",
-          "bytes": 10295
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/lobes-protected-r01/breast-subareolar-stars.json",
-          "sha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
-          "bytes": 10295
-        }
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:breast-authored-posterior-context",
-      "title": "Existing authored posterior tissue context",
-      "sourceType": "Repository-authored analytic geometry in HRA placement",
-      "subject": "hra-breast-right",
-      "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
-      "path": "models/breast_ultrasound/posterior_reference.json",
-      "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
-      "bytes": 2741,
-      "evidence": [
-        {
-          "path": "models/breast_ultrasound/rebuild_posterior.py",
-          "sha256": "ab4ad7fa2fac3462b6221c60a5530f29ab63fcff9e17575d096d6ec157f3e322",
-          "bytes": 1448
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
-          "bytes": 14018
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
-          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
-          "bytes": 6027
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
-          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
-          "bytes": 10089
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
-          "bytes": 8311
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_layers.py",
-          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
-          "bytes": 6324
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_nipple.py",
-          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
-          "bytes": 4901
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_breast.py",
-          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
-          "bytes": 39983
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
-          "bytes": 3001
-        }
-      ],
-      "limitations": [
-        "The chest-wall backing is fixed in the authored HRA breast case. Both native sweeps use the same body and preserve the original pectoral context. The survey section samples the backing at frames 12 and 48. Both focused shallow sections exclude it and use the sagittal 3D overview."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:authored-bilateral-pectoralis",
-      "title": "Retained bilateral authored pectoralis",
-      "sourceType": "Repository-authored analytic geometry in the HRA breast frame",
-      "subject": "hra-breast-right",
-      "license": "Repository-authored teaching geometry, with HRA CC BY 4.0 source credit retained.",
-      "path": "models/breast_ultrasound/pectoralis_reference.json",
-      "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
-      "bytes": 2744,
-      "evidence": [
-        {
-          "path": "models/breast_ultrasound/rebuild_pectoralis.py",
-          "sha256": "a7ae0acaf8579a8f36cd7a84ec2299e4c32fa3d8e02e72280b3f88698e59ffdc",
-          "bytes": 1447
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
-          "bytes": 14018
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
-          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
-          "bytes": 6027
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
-          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
-          "bytes": 10089
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
-          "bytes": 8311
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_layers.py",
-          "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
-          "bytes": 6324
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_nipple.py",
-          "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
-          "bytes": 4901
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_breast.py",
-          "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
-          "bytes": 39983
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
-          "bytes": 3001
-        },
-        {
-          "path": "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb",
-          "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
-          "bytes": 32567624
-        }
-      ],
-      "limitations": [
-        "Static posterior depth order, taper and bilateral separation in the authored breast model."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:breast-torso-measured-support",
-      "title": "Protected survey torso measured support",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-breast-right",
-      "license": "Atlas-derived HRA data under CC-BY-4.0",
-      "path": "models/breast_ultrasound/recipes/torso-survey-r01/inputs.json",
-      "sha256": "e7a53ff8c1a1b6a0f7bb22930f3ef54530249312f67697aa8b74ef202321d7fb",
-      "bytes": 2509
-    },
-    {
-      "sourceId": "source:med-assets:b1-nipple-survey-r01",
-      "title": "Original breast native nipple protected comparison",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-breast-right",
-      "path": "models/breast_ultrasound/recipes/nipple-survey-r01/inputs.json",
-      "sha256": "93242585482664db40e6d9c6ce431eaa07b0e038ba170976e7037bf7a739706d",
-      "bytes": 1497,
-      "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
-    },
-    {
-      "sourceId": "source:med-assets:ducts-protected-r01",
-      "title": "Topology and projection guarded bilateral HRA duct envelopes",
-      "sourceType": "Repository replay recipe",
-      "subject": "hra-breast-right",
-      "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
-      "path": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
-      "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
-      "bytes": 5565,
-      "evidence": [
-        {
-          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/build_ducts.py",
-          "sha256": "36c1d7eb0982996064209dbb2a63a175f77ef14caa9fea87ab2c8ffce75d2da4",
-          "bytes": 5320
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/duct_constraints.py",
-          "sha256": "af82eb9229dcacd7ab760e62665e92cb7e9657030b33898b44406c50a039f9d5",
-          "bytes": 14599
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/solver_runtime.py",
-          "sha256": "f1e2bfc33b5376d15b19a6731e74f1abf75b32b2afdf0558a1c8b455351330d2",
-          "bytes": 5145
-        },
-        {
-          "path": "models/breast_ultrasound/recipes/ducts-protected-r01/solver.cpp",
-          "sha256": "3316faf7519b2158cdc25600d738f1d062e54d6c30c6bde7f04780927f23dfe5",
-          "bytes": 19589
-        }
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:b1-torso-focused-r01",
-      "title": "Original breast-subareolar native torso protected comparison",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-breast-right",
-      "path": "models/breast_ultrasound/recipes/torso-focused-r01/inputs.json",
-      "sha256": "402c27df6f0f11019b5ff6b5637ec76964dbf9ce4c2b0afa8895e1627bc04908",
-      "bytes": 1504,
-      "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
-    }
-  ],
-  "parts": [
-    {
-      "partId": "fibroglandular-zone",
-      "label": "Modeled fibroglandular zone",
-      "registration": "native"
-    },
-    {
-      "partId": "nipple",
-      "label": "Focused HRA-derived papilla pair",
-      "registration": "native"
-    },
-    {
-      "partId": "breast-fat",
-      "label": "Bilateral HRA mammary fat envelope",
-      "registration": "native"
-    },
-    {
-      "partId": "areola",
-      "label": "Bilateral HRA areola and tubercles",
-      "registration": "native"
-    },
-    {
-      "partId": "mammary-lobes",
-      "label": "Bilateral HRA mammary lobes",
-      "registration": "native"
-    },
-    {
-      "partId": "chest-wall",
-      "label": "Authored chest-wall context",
-      "registration": "native"
-    },
-    {
-      "partId": "pectoralis",
-      "label": "Bilateral modeled pectoralis",
-      "registration": "native"
-    },
-    {
-      "partId": "torso",
-      "label": "Survey-supine torso",
-      "registration": "native"
-    },
-    {
-      "partId": "lactiferous-ducts",
-      "label": "Modeled lactiferous ducts",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:breast-ultrasound",
+      "title": "Right breast ultrasound teaching surfaces",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/reference.json"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:breast-teaching-mantle"
-      ],
-      "partIds": [
-        "fibroglandular-zone"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "fibroglandular-zone",
-          "path": "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh",
-          "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
-          "bytes": 93632,
-          "format": "mesh",
-          "triangles": 5200,
+          "sourceId": "anatomy:hra:breasts",
+          "title": "HRA female mammary pair teaching economy edition",
+          "sourceType": "Atlas package export",
+          "subject": "hra-breast-right",
+          "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+          "bytes": 32567624,
+          "license": "CC-BY-4.0",
+          "limitations": [
+            "Sculpted atlas model. The native fat and lobule coordinates constrain the authored mantle."
+          ],
+          "evidence": [
+            {
+              "path": {
+                "asset": "anatomy:hra:breasts",
+                "member": "exports/source-candidate-02/ATTRIBUTION.md"
+              },
+              "sha256": "e1304350686ca33a751e8539965e9fca9003b580ee5916d7ba80af3d2045bf26",
+              "bytes": 4114
+            }
+          ],
+          "ref": {
+            "asset": "anatomy:hra:breasts",
+            "revision": "teaching-economy-r01",
+            "export": "reference"
+          }
+        },
+        {
+          "sourceId": "source:hra:female-skin-v1-3",
+          "title": "HRA female skin v1.3",
+          "sourceType": "Atlas reference context",
+          "subject": "hra-breast-right",
+          "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+          "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+          "license": "CC-BY-4.0",
+          "limitations": [
+            "The skin and papilla are displayed in the frozen study context with route-specific pose deformation."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:breast-teaching-mantle",
+          "title": "Authored stroma envelope and supine profile recipe",
+          "sourceType": "Repository procedure",
+          "subject": "hra-breast-right",
+          "path": "reference.json",
+          "sha256": "090285a1bdfd69d6565978128311e588fb5ff334d292b259cafbdf7a27a39279",
+          "bytes": 4659,
+          "license": "Authored display derivate of HRA assets, CC-BY-4.0 with their attribution retained",
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_layers.py"
+              },
+              "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_nipple.py"
+              },
+              "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery_reference_sources.py"
+              },
+              "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery-reference-assets.json"
+              },
+              "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386"
+            }
+          ],
+          "limitations": [
+            "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
+            "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:focused-native-papilla",
+          "title": "Focused HRA papilla packing and retention recipe",
+          "sourceType": "Repository procedure",
+          "subject": "hra-breast-right",
+          "path": "rebuild_papilla.py",
+          "sha256": "7128c84f24e2e544ee46c67df3189e7b1d59fb9c4202d5d43beedceb5d688572",
+          "bytes": 5094,
+          "license": "Authored display derivative of HRA assets, CC-BY-4.0 with their attribution retained",
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+              "bytes": 14018
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+              "bytes": 3001
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_nipple.py"
+              },
+              "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+              "bytes": 4901
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_breast.py"
+              },
+              "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+              "bytes": 39983
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            }
+          ],
+          "limitations": [
+            "The focused atlas-derived papilla supports locating the separate subject’s outer nipple landmark. The left seam joins existing surface rims for display closure.",
+            "The model does not represent the worked patient, a lesion, ductal lumen continuity or a diagnostic acquisition."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:breast-fat-envelope-replay",
+          "title": "Exact HRA fat envelope and protected turning and saved-field contraction",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
+          "path": "recipes/fat-envelope/inputs.json",
+          "sha256": "b76ade22d467253d473a01153efa308dc5974b758bed86888318374a5da9f214",
+          "bytes": 5432,
+          "evidence": [
+            {
+              "path": "recipes/fat-envelope/rebuild.py",
+              "sha256": "dd2fa24cdbdd2fc3958ebaa94ce32e429fdecd2770e2508b4942d7613002a2f0",
+              "bytes": 4369
+            },
+            {
+              "path": "recipes/fat-envelope/reduce.py",
+              "sha256": "729ea975860b37737c4ffdb10af54f271c0bfab575820d1a44bc05c07b582b03",
+              "bytes": 2131
+            },
+            {
+              "path": "recipes/fat-envelope/protect.py",
+              "sha256": "a9db73bf724cde0e09687d0eeab5366f933eaae9ef8b573736d4b422dccaec58",
+              "bytes": 4490
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:breast-fat-shared-r01",
+          "title": "Native HRA breast fat with survey and focused section protection",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
+          "path": "recipes/fat-envelope/shared-inputs.json",
+          "bytes": 2324,
+          "sha256": "85ee91981fe0e46f927760794a3c5b25862f84065dbd520aa07539a4a6e69723",
+          "evidence": [
+            {
+              "path": "recipes/fat-envelope/rebuild_shared.py",
+              "bytes": 3145,
+              "sha256": "a7987cc8be4071211bc554a68b65ad0b5cc83a04018bdfcd6f2e819da6c242ab"
+            },
+            {
+              "path": "recipes/fat-envelope/reduce_shared.py",
+              "bytes": 5464,
+              "sha256": "9dd9d52592bc22a3b42569473b8c7f1abb265377b9c407b3654d6b3cd184ca4f"
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:areola-adaptive-replay",
+          "title": "Exact bilateral HRA areola and saved-contact adaptive refinement",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+          "path": "recipes/areola-adaptive/inputs.json",
+          "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
+          "bytes": 4692,
+          "evidence": [
+            {
+              "path": "recipes/areola-adaptive/rebuild.py",
+              "sha256": "d57a0e531a7962fa8e1e674ea4b8296a9a42a99fa660087cc6a7cc25c46449e9",
+              "bytes": 3879
+            },
+            {
+              "path": "recipes/areola-adaptive/adaptive.py",
+              "sha256": "fc16b387846508590aa1e37c71c7f68d0b3f269b47aef4b1a8114c46dccae6bd",
+              "bytes": 3833
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:lobes-protected-r01",
+          "title": "Exact bilateral HRA mammary lobes with frozen projected hole guards",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+          "path": "recipes/lobes-protected-r01/inputs.json",
+          "sha256": "a92649f2ca806874a17ac197589a8c30d3ffd1047b96736d44d6096123e1aa13",
+          "bytes": 6385,
+          "evidence": [
+            {
+              "path": "recipes/lobes-protected-r01/rebuild.py",
+              "sha256": "a7bdc65deffe69dec42b3fcdb0be7c6414aff683494abfeca41c7c2fdbd77fac",
+              "bytes": 6733
+            },
+            {
+              "path": "recipes/lobes-protected-r01/held.py",
+              "sha256": "10d41a1ce3c62cc25beb3f3d662e60f4b775dd37c6be730f34a59e12f2d349b7",
+              "bytes": 4221
+            },
+            {
+              "path": "recipes/lobes-protected-r01/verify.py",
+              "sha256": "dab78cdb479d43714c25c7ce2b0541348d779f78548ce43c6f81d8bc85a27dfb",
+              "bytes": 6851
+            },
+            {
+              "path": "recipes/lobes-protected-r01/breast-stars.json",
+              "sha256": "6032f3223a1613904eb27c9e301554aa126335f4333d5305827d21234d3d2c26",
+              "bytes": 10295
+            },
+            {
+              "path": "recipes/lobes-protected-r01/breast-subareolar-stars.json",
+              "sha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
+              "bytes": 10295
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:lobes-shared-r01",
+          "title": "Shared native HRA mammary lobes with survey and focused section guards",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+          "path": "recipes/lobes-protected-r01/shared-inputs.json",
+          "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+          "bytes": 998,
+          "evidence": [
+            {
+              "path": "recipes/lobes-protected-r01/rebuild_shared.py",
+              "sha256": "d2a1cac64aa50112b41460f05a01e1f4364be86c5ed77b0bc60bb59daddad47c",
+              "bytes": 3563
+            },
+            {
+              "path": "recipes/lobes-protected-r01/verify_shared.py",
+              "sha256": "08ca21717de4be19c6685213b457604a715c7599453e127de9853708b356e3f8",
+              "bytes": 6242
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:breast-authored-posterior-context",
+          "title": "Existing authored posterior tissue context",
+          "sourceType": "Repository-authored analytic geometry in HRA placement",
+          "subject": "hra-breast-right",
+          "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
+          "path": "posterior_reference.json",
+          "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
+          "bytes": 2741,
+          "evidence": [
+            {
+              "path": "rebuild_posterior.py",
+              "sha256": "ab4ad7fa2fac3462b6221c60a5530f29ab63fcff9e17575d096d6ec157f3e322",
+              "bytes": 1448
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+              "bytes": 14018
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery_reference_sources.py"
+              },
+              "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+              "bytes": 6027
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery-reference-assets.json"
+              },
+              "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+              "bytes": 10089
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+              "bytes": 8311
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_layers.py"
+              },
+              "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+              "bytes": 6324
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_nipple.py"
+              },
+              "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+              "bytes": 4901
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_breast.py"
+              },
+              "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+              "bytes": 39983
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+              "bytes": 3001
+            }
+          ],
+          "limitations": [
+            "The chest-wall backing is fixed in the authored HRA breast case. Both native sweeps use the same body and preserve the original pectoral context. The survey section samples the backing at frames 12 and 48. Both focused shallow sections exclude it and use the sagittal 3D overview."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:authored-bilateral-pectoralis",
+          "title": "Retained bilateral authored pectoralis",
+          "sourceType": "Repository-authored analytic geometry in the HRA breast frame",
+          "subject": "hra-breast-right",
+          "license": "Repository-authored teaching geometry, with HRA CC BY 4.0 source credit retained.",
+          "path": "pectoralis_reference.json",
+          "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
+          "bytes": 2744,
+          "evidence": [
+            {
+              "path": "rebuild_pectoralis.py",
+              "sha256": "a7ae0acaf8579a8f36cd7a84ec2299e4c32fa3d8e02e72280b3f88698e59ffdc",
+              "bytes": 1447
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+              "bytes": 14018
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery_reference_sources.py"
+              },
+              "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+              "bytes": 6027
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery-reference-assets.json"
+              },
+              "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+              "bytes": 10089
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+              "bytes": 8311
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_layers.py"
+              },
+              "sha256": "b9fcc246f4825e17508a6923b7030ae32f356d2f3f67fb7567cc3a5bdc2b767f",
+              "bytes": 6324
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_nipple.py"
+              },
+              "sha256": "3754bb3cab2d140bfe19c9d0601f53d0f8687e32c37545f1531af133824f06f2",
+              "bytes": 4901
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_breast.py"
+              },
+              "sha256": "f8b2bff0ccccc596bc71d568f04f8bb7c062e8c5691c1852e23947a057036202",
+              "bytes": 39983
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+              "bytes": 3001
+            },
+            {
+              "path": {
+                "asset": "anatomy:hra:breasts",
+                "member": "exports/teaching-economy-r01/breasts_hra_native_frame.glb"
+              },
+              "sha256": "2a7d6d05e06fa8d86adffdf0fd324389cf23ac736b3b659f7c227b96e499fe51",
+              "bytes": 32567624
+            }
+          ],
+          "limitations": [
+            "Static posterior depth order, taper and bilateral separation in the authored breast model."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:b1-nipple-survey-r01",
+          "title": "Original breast native nipple protected comparison",
+          "sourceType": "Repository replay evidence",
+          "subject": "hra-breast-right",
+          "path": "recipes/nipple-survey-r01/inputs.json",
+          "sha256": "93242585482664db40e6d9c6ce431eaa07b0e038ba170976e7037bf7a739706d",
+          "bytes": 1497,
+          "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
+        },
+        {
+          "sourceId": "source:med-assets:ducts-protected-r01",
+          "title": "Topology and projection guarded bilateral HRA duct envelopes",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+          "path": "recipes/ducts-protected-r01/inputs.json",
+          "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
+          "bytes": 5565,
+          "evidence": [
+            {
+              "path": "recipes/ducts-protected-r01/build_ducts.py",
+              "sha256": "36c1d7eb0982996064209dbb2a63a175f77ef14caa9fea87ab2c8ffce75d2da4",
+              "bytes": 5320
+            },
+            {
+              "path": "recipes/ducts-protected-r01/duct_constraints.py",
+              "sha256": "af82eb9229dcacd7ab760e62665e92cb7e9657030b33898b44406c50a039f9d5",
+              "bytes": 14599
+            },
+            {
+              "path": "recipes/ducts-protected-r01/solver_runtime.py",
+              "sha256": "f1e2bfc33b5376d15b19a6731e74f1abf75b32b2afdf0558a1c8b455351330d2",
+              "bytes": 5145
+            },
+            {
+              "path": "recipes/ducts-protected-r01/solver.cpp",
+              "sha256": "3316faf7519b2158cdc25600d738f1d062e54d6c30c6bde7f04780927f23dfe5",
+              "bytes": 19589
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "partId": "fibroglandular-zone",
+          "label": "Modeled fibroglandular zone",
+          "registration": "native"
+        },
+        {
+          "partId": "nipple",
+          "label": "Focused HRA-derived papilla pair",
+          "registration": "native"
+        },
+        {
+          "partId": "breast-fat",
+          "label": "Bilateral HRA mammary fat envelope",
+          "registration": "native"
+        },
+        {
+          "partId": "areola",
+          "label": "Bilateral HRA areola and tubercles",
+          "registration": "native"
+        },
+        {
+          "partId": "mammary-lobes",
+          "label": "Bilateral HRA mammary lobes",
+          "registration": "native"
+        },
+        {
+          "partId": "chest-wall",
+          "label": "Authored chest-wall context",
+          "registration": "native"
+        },
+        {
+          "partId": "pectoralis",
+          "label": "Bilateral modeled pectoralis",
+          "registration": "native"
+        },
+        {
+          "partId": "torso",
+          "label": "Survey-supine torso",
+          "registration": "native"
+        },
+        {
+          "partId": "lactiferous-ducts",
+          "label": "Modeled lactiferous ducts",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "reference.json"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:breast-teaching-mantle"
+          ],
           "partIds": [
             "fibroglandular-zone"
+          ],
+          "exports": [
+            {
+              "id": "fibroglandular-zone",
+              "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+              "bytes": 93632,
+              "format": "mesh",
+              "triangles": 5200,
+              "partIds": [
+                "fibroglandular-zone"
+              ],
+              "frame": {
+                "convention": "authored-sweep",
+                "units": "scene-unit",
+                "case": "hra-breast-right",
+                "millimetresPerUnit": 1.5,
+                "axes": [
+                  "right-handed",
+                  "+X right",
+                  "+Y anterior",
+                  "+Z superior"
+                ],
+                "evidence": "reference.json",
+                "sweep": "breast"
+              },
+              "localPath": "exports/r01/fibroglandular-zone.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "r02",
+          "status": "provisional",
+          "recipe": "rebuild_papilla.py",
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "rebuild_papilla.py",
+            "sweep": "breast-subareolar"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:focused-native-papilla"
+          ],
+          "partIds": [
+            "nipple"
+          ],
+          "exports": [
+            {
+              "id": "nipple",
+              "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+              "bytes": 144056,
+              "format": "mesh",
+              "triangles": 8000,
+              "partIds": [
+                "nipple"
+              ],
+              "localPath": "exports/r02/nipple.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "fat-shared-r01",
+          "status": "provisional",
+          "recipe": "recipes/fat-envelope/rebuild_shared.py",
+          "recipeEvidence": {
+            "path": "recipes/fat-envelope/shared-inputs.json",
+            "bytes": 2324,
+            "sha256": "85ee91981fe0e46f927760794a3c5b25862f84065dbd520aa07539a4a6e69723"
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-female-skin-ras",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/fat-envelope/shared-inputs.json"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:med-assets:breast-fat-envelope-replay",
+            "source:med-assets:breast-fat-shared-r01"
+          ],
+          "partIds": [
+            "breast-fat"
+          ],
+          "exports": [
+            {
+              "id": "breast-fat",
+              "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+              "bytes": 1759880,
+              "triangles": 97910,
+              "variant": "normal",
+              "format": "mesh",
+              "partIds": [
+                "breast-fat"
+              ],
+              "localPath": "exports/fat-shared-r01/breast-fat.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {}
+              }
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "areola-focused-r01",
+          "status": "provisional",
+          "recipe": "recipes/areola-adaptive/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/areola-adaptive/inputs.json",
+            "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
+            "bytes": 4692
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/areola-adaptive/inputs.json",
+            "sweep": "breast-subareolar"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:areola-adaptive-replay"
+          ],
+          "partIds": [
+            "areola"
+          ],
+          "exports": [
+            {
+              "id": "areola",
+              "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+              "bytes": 2923556,
+              "triangles": 95395,
+              "variant": "derived",
+              "format": "mesh",
+              "partIds": [
+                "areola"
+              ],
+              "localPath": "exports/areola-focused-r01/areola.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {}
+              }
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "lobes-shared-r01",
+          "status": "provisional",
+          "recipe": "recipes/lobes-protected-r01/rebuild_shared.py",
+          "recipeEvidence": {
+            "path": "recipes/lobes-protected-r01/shared-inputs.json",
+            "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+            "bytes": 998
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-female-skin-ras",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/lobes-protected-r01/shared-inputs.json"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:lobes-protected-r01",
+            "source:med-assets:lobes-shared-r01"
+          ],
+          "partIds": [
+            "mammary-lobes"
+          ],
+          "exports": [
+            {
+              "id": "mammary-lobes",
+              "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+              "bytes": 2694440,
+              "triangles": 149864,
+              "variant": "normal",
+              "format": "mesh",
+              "partIds": [
+                "mammary-lobes"
+              ],
+              "localPath": "exports/lobes-shared-r01/mammary-lobes.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {}
+              }
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "posterior-r01",
+          "status": "provisional",
+          "recipe": "rebuild_posterior.py",
+          "recipeEvidence": {
+            "path": "posterior_reference.json",
+            "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
+            "bytes": 2741
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "evidence": "posterior_reference.json"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:breast-authored-posterior-context"
+          ],
+          "partIds": [
+            "chest-wall"
+          ],
+          "exports": [
+            {
+              "id": "chest-wall",
+              "format": "mesh",
+              "partIds": [
+                "chest-wall"
+              ],
+              "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+              "bytes": 93344,
+              "triangles": 5184,
+              "localPath": "exports/posterior-r01/chest-wall.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "pectoralis-r01",
+          "status": "provisional",
+          "recipe": "rebuild_pectoralis.py",
+          "recipeEvidence": {
+            "path": "pectoralis_reference.json",
+            "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
+            "bytes": 2744
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "evidence": "pectoralis_reference.json"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:authored-bilateral-pectoralis"
+          ],
+          "partIds": [
+            "pectoralis"
+          ],
+          "exports": [
+            {
+              "id": "pectoralis",
+              "format": "mesh",
+              "partIds": [
+                "pectoralis"
+              ],
+              "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+              "bytes": 380936,
+              "triangles": 21160,
+              "localPath": "exports/pectoralis-r01/pectoralis.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "nipple-survey-r01",
+          "status": "provisional",
+          "recipeEvidence": {
+            "path": "recipes/nipple-survey-r01/inputs.json",
+            "sha256": "93242585482664db40e6d9c6ce431eaa07b0e038ba170976e7037bf7a739706d",
+            "bytes": 1497
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:b1-nipple-survey-r01"
+          ],
+          "partIds": [
+            "nipple"
+          ],
+          "qualifications": [],
+          "exports": [
+            {
+              "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
+              "bytes": 189896,
+              "id": "nipple",
+              "format": "mesh",
+              "variant": "fitted",
+              "partIds": [
+                "nipple"
+              ],
+              "triangles": 10000,
+              "localPath": "exports/nipple-survey-r01/nipple.mesh"
+            }
           ],
           "frame": {
             "convention": "authored-sweep",
@@ -537,738 +1002,232 @@
               "+Y anterior",
               "+Z superior"
             ],
-            "evidence": "models/breast_ultrasound/reference.json",
+            "evidence": "recipes/nipple-survey-r01/inputs.json",
             "sweep": "breast"
           }
+        },
+        {
+          "revisionId": "ducts-survey-r01",
+          "status": "provisional",
+          "recipe": "recipes/ducts-protected-r01/build_ducts.py",
+          "recipeEvidence": {
+            "path": "recipes/ducts-protected-r01/inputs.json",
+            "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
+            "bytes": 5565
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/ducts-protected-r01/inputs.json",
+            "sweep": "breast"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:ducts-protected-r01"
+          ],
+          "partIds": [
+            "lactiferous-ducts"
+          ],
+          "exports": [
+            {
+              "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
+              "bytes": 217040,
+              "id": "lactiferous-ducts",
+              "triangles": 12000,
+              "variant": "fitted",
+              "format": "mesh",
+              "partIds": [
+                "lactiferous-ducts"
+              ],
+              "localPath": "exports/ducts-survey-r01/lactiferous-ducts.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "ducts-focused-r01",
+          "status": "provisional",
+          "recipe": "recipes/ducts-protected-r01/build_ducts.py",
+          "recipeEvidence": {
+            "path": "recipes/ducts-protected-r01/inputs.json",
+            "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
+            "bytes": 5565
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/ducts-protected-r01/inputs.json",
+            "sweep": "breast-subareolar"
+          },
+          "sourceIds": [
+            "anatomy:hra:breasts",
+            "source:med-assets:ducts-protected-r01"
+          ],
+          "partIds": [
+            "lactiferous-ducts"
+          ],
+          "exports": [
+            {
+              "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
+              "bytes": 217064,
+              "id": "lactiferous-ducts",
+              "triangles": 12000,
+              "variant": "normal",
+              "format": "mesh",
+              "partIds": [
+                "lactiferous-ducts"
+              ],
+              "localPath": "exports/ducts-focused-r01/lactiferous-ducts.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "torso-shared-r01",
+          "status": "provisional",
+          "sourceIds": [
+            "source:hra:female-skin-v1-3"
+          ],
+          "partIds": [
+            "torso"
+          ],
+          "qualifications": [],
+          "exports": [
+            {
+              "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+              "bytes": 2699348,
+              "id": "torso",
+              "format": "mesh",
+              "variant": "normal",
+              "partIds": [
+                "torso"
+              ],
+              "triangles": 149800,
+              "localPath": "exports/torso-shared-r01/torso.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {},
+                "axilla-arm-abduction-r01": {
+                  "right-arm": {
+                    "meshSha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+                    "export": "right-arm",
+                    "encoding": "uint8-normalized"
+                  }
+                }
+              }
+            },
+            {
+              "id": "right-arm",
+              "format": "u8",
+              "role": "rig-channel",
+              "localPath": "exports/torso-shared-r01/axilla-weights.u8",
+              "sha256": "8ead0974c7385e7dfbddf5ee9cc2384e5e8f7a38b2ace362bd3c4a79347be99d",
+              "bytes": 75145
+            }
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-female-skin-ras",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/torso-shared-r01/rebuild.py"
+          },
+          "recipe": "recipes/torso-shared-r01/rebuild.py"
         }
       ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "r02",
-      "status": "provisional",
-      "recipe": "rebuild_papilla.py",
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/rebuild_papilla.py",
-        "sweep": "breast-subareolar"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:focused-native-papilla"
-      ],
-      "partIds": [
-        "nipple"
-      ],
+      "artifacts": [],
       "exports": [
         {
-          "id": "nipple",
-          "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
+          "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+          "bytes": 93632,
+          "localPath": "exports/r01/fibroglandular-zone.mesh"
+        },
+        {
           "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
           "bytes": 144056,
-          "format": "mesh",
-          "triangles": 8000,
-          "partIds": [
-            "nipple"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "r03",
-      "status": "provisional",
-      "recipe": "recipes/fat-envelope/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/fat-envelope/inputs.json",
-        "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
-        "bytes": 5432
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/fat-envelope/inputs.json",
-        "sweep": "breast"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:med-assets:breast-fat-envelope-replay"
-      ],
-      "partIds": [
-        "breast-fat"
-      ],
-      "exports": [
+          "localPath": "exports/r02/nipple.mesh"
+        },
         {
-          "id": "breast-fat",
-          "path": "models/breast_ultrasound/exports/r03/breast-fat.mesh",
-          "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
-          "bytes": 1710056,
-          "triangles": 95142,
-          "variant": "fitted",
-          "format": "mesh",
-          "partIds": [
-            "breast-fat"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "r04",
-      "status": "provisional",
-      "recipe": "recipes/fat-envelope/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/fat-envelope/inputs.json",
-        "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
-        "bytes": 5432
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/fat-envelope/inputs.json",
-        "sweep": "breast-subareolar"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:med-assets:breast-fat-envelope-replay"
-      ],
-      "partIds": [
-        "breast-fat"
-      ],
-      "exports": [
+          "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+          "bytes": 1759880,
+          "localPath": "exports/fat-shared-r01/breast-fat.mesh"
+        },
         {
-          "id": "breast-fat",
-          "path": "models/breast_ultrasound/exports/r04/breast-fat.mesh",
-          "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-          "bytes": 1873172,
-          "triangles": 104204,
-          "variant": "normal",
-          "format": "mesh",
-          "partIds": [
-            "breast-fat"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "areola-survey-r01",
-      "status": "provisional",
-      "recipe": "recipes/areola-adaptive/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/areola-adaptive/inputs.json",
-        "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
-        "bytes": 4692
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/areola-adaptive/inputs.json",
-        "sweep": "breast"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:areola-adaptive-replay"
-      ],
-      "partIds": [
-        "areola"
-      ],
-      "exports": [
-        {
-          "id": "areola",
-          "path": "models/breast_ultrasound/exports/areola-survey-r01/areola.mesh",
-          "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
-          "bytes": 2203772,
-          "triangles": 60432,
-          "variant": "fitted",
-          "format": "mesh",
-          "partIds": [
-            "areola"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "areola-focused-r01",
-      "status": "provisional",
-      "recipe": "recipes/areola-adaptive/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/areola-adaptive/inputs.json",
-        "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
-        "bytes": 4692
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/areola-adaptive/inputs.json",
-        "sweep": "breast-subareolar"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:areola-adaptive-replay"
-      ],
-      "partIds": [
-        "areola"
-      ],
-      "exports": [
-        {
-          "id": "areola",
-          "path": "models/breast_ultrasound/exports/areola-focused-r01/areola.mesh",
           "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
           "bytes": 2923556,
-          "triangles": 95395,
-          "variant": "derived",
-          "format": "mesh",
-          "partIds": [
-            "areola"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "lobes-survey-r01",
-      "status": "provisional",
-      "recipe": "recipes/lobes-protected-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json",
-        "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
-        "bytes": 6385
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json",
-        "sweep": "breast"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:lobes-protected-r01"
-      ],
-      "partIds": [
-        "mammary-lobes"
-      ],
-      "exports": [
+          "localPath": "exports/areola-focused-r01/areola.mesh"
+        },
         {
-          "id": "mammary-lobes",
-          "path": "models/breast_ultrasound/exports/lobes-survey-r01/mammary-lobes.mesh",
-          "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
-          "bytes": 2693108,
-          "triangles": 149790,
-          "variant": "fitted",
-          "format": "mesh",
-          "partIds": [
-            "mammary-lobes"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "lobes-focused-r01",
-      "status": "provisional",
-      "recipe": "recipes/lobes-protected-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json",
-        "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
-        "bytes": 6385
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/lobes-protected-r01/inputs.json",
-        "sweep": "breast-subareolar"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:lobes-protected-r01"
-      ],
-      "partIds": [
-        "mammary-lobes"
-      ],
-      "exports": [
+          "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+          "bytes": 2694440,
+          "localPath": "exports/lobes-shared-r01/mammary-lobes.mesh"
+        },
         {
-          "id": "mammary-lobes",
-          "path": "models/breast_ultrasound/exports/lobes-focused-r01/mammary-lobes.mesh",
-          "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
-          "bytes": 2694152,
-          "triangles": 149848,
-          "variant": "normal",
-          "format": "mesh",
-          "partIds": [
-            "mammary-lobes"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "posterior-r01",
-      "status": "provisional",
-      "recipe": "models/breast_ultrasound/rebuild_posterior.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/posterior_reference.json",
-        "sha256": "0409b1d5d0b2dca98c8cf14a03d3e9a6c3c0f145a5370a0e95cd8977db72f993",
-        "bytes": 2741
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/breast_ultrasound/posterior_reference.json"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:breast-authored-posterior-context"
-      ],
-      "partIds": [
-        "chest-wall"
-      ],
-      "exports": [
-        {
-          "id": "chest-wall",
-          "format": "mesh",
-          "partIds": [
-            "chest-wall"
-          ],
-          "path": "models/breast_ultrasound/exports/posterior-r01/chest-wall.mesh",
           "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
           "bytes": 93344,
-          "triangles": 5184
-        }
-      ]
-    },
-    {
-      "revisionId": "pectoralis-r01",
-      "status": "provisional",
-      "recipe": "models/breast_ultrasound/rebuild_pectoralis.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/pectoralis_reference.json",
-        "sha256": "524e7990da457489456cc12bf53ae4709c9e63539dd65e12238fc15175aa7cd0",
-        "bytes": 2744
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/breast_ultrasound/pectoralis_reference.json"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:authored-bilateral-pectoralis"
-      ],
-      "partIds": [
-        "pectoralis"
-      ],
-      "exports": [
+          "localPath": "exports/posterior-r01/chest-wall.mesh"
+        },
         {
-          "id": "pectoralis",
-          "format": "mesh",
-          "partIds": [
-            "pectoralis"
-          ],
-          "path": "models/breast_ultrasound/exports/pectoralis-r01/pectoralis.mesh",
           "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
           "bytes": 380936,
-          "triangles": 21160
-        }
-      ]
-    },
-    {
-      "revisionId": "torso-survey-r01",
-      "status": "provisional",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/torso-survey-r01/inputs.json",
-        "sha256": "e7a53ff8c1a1b6a0f7bb22930f3ef54530249312f67697aa8b74ef202321d7fb",
-        "bytes": 2509
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:breast-torso-measured-support"
-      ],
-      "partIds": [
-        "torso"
-      ],
-      "qualifications": [],
-      "exports": [
+          "localPath": "exports/pectoralis-r01/pectoralis.mesh"
+        },
         {
-          "path": "models/breast_ultrasound/exports/torso-survey-r01/torso.mesh",
-          "sha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
-          "bytes": 2699348,
-          "id": "torso",
-          "format": "mesh",
-          "variant": "fitted",
-          "partIds": [
-            "torso"
-          ],
-          "triangles": 149800
-        }
-      ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/torso-survey-r01/inputs.json",
-        "sweep": "breast"
-      }
-    },
-    {
-      "revisionId": "nipple-survey-r01",
-      "status": "provisional",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/nipple-survey-r01/inputs.json",
-        "sha256": "93242585482664db40e6d9c6ce431eaa07b0e038ba170976e7037bf7a739706d",
-        "bytes": 1497
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:b1-nipple-survey-r01"
-      ],
-      "partIds": [
-        "nipple"
-      ],
-      "qualifications": [],
-      "exports": [
-        {
-          "path": "models/breast_ultrasound/exports/nipple-survey-r01/nipple.mesh",
           "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
           "bytes": 189896,
-          "id": "nipple",
-          "format": "mesh",
-          "variant": "fitted",
-          "partIds": [
-            "nipple"
-          ],
-          "triangles": 10000
-        }
-      ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/nipple-survey-r01/inputs.json",
-        "sweep": "breast"
-      }
-    },
-    {
-      "revisionId": "ducts-survey-r01",
-      "status": "provisional",
-      "recipe": "recipes/ducts-protected-r01/build_ducts.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
-        "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
-        "bytes": 5565
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
-        "sweep": "breast"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:ducts-protected-r01"
-      ],
-      "partIds": [
-        "lactiferous-ducts"
-      ],
-      "exports": [
+          "localPath": "exports/nipple-survey-r01/nipple.mesh"
+        },
         {
-          "path": "models/breast_ultrasound/exports/ducts-survey-r01/lactiferous-ducts.mesh",
           "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
           "bytes": 217040,
-          "id": "lactiferous-ducts",
-          "triangles": 12000,
-          "variant": "fitted",
-          "format": "mesh",
-          "partIds": [
-            "lactiferous-ducts"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "torso-focused-r01",
-      "status": "provisional",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/torso-focused-r01/inputs.json",
-        "sha256": "402c27df6f0f11019b5ff6b5637ec76964dbf9ce4c2b0afa8895e1627bc04908",
-        "bytes": 1504
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:b1-torso-focused-r01"
-      ],
-      "partIds": [
-        "torso"
-      ],
-      "qualifications": [],
-      "exports": [
+          "localPath": "exports/ducts-survey-r01/lactiferous-ducts.mesh"
+        },
         {
-          "path": "models/breast_ultrasound/exports/torso-focused-r01/torso.mesh",
-          "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-          "bytes": 2699348,
-          "id": "torso",
-          "format": "mesh",
-          "variant": "fitted",
-          "partIds": [
-            "torso"
-          ],
-          "triangles": 149800
-        }
-      ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/torso-focused-r01/inputs.json",
-        "sweep": "breast-subareolar"
-      }
-    },
-    {
-      "revisionId": "ducts-focused-r01",
-      "status": "provisional",
-      "recipe": "recipes/ducts-protected-r01/build_ducts.py",
-      "recipeEvidence": {
-        "path": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
-        "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
-        "bytes": 5565
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-right",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_ultrasound/recipes/ducts-protected-r01/inputs.json",
-        "sweep": "breast-subareolar"
-      },
-      "sourceIds": [
-        "anatomy:hra:breasts",
-        "source:med-assets:ducts-protected-r01"
-      ],
-      "partIds": [
-        "lactiferous-ducts"
-      ],
-      "exports": [
-        {
-          "path": "models/breast_ultrasound/exports/ducts-focused-r01/lactiferous-ducts.mesh",
           "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
           "bytes": 217064,
-          "id": "lactiferous-ducts",
-          "triangles": 12000,
-          "variant": "normal",
-          "format": "mesh",
-          "partIds": [
-            "lactiferous-ducts"
-          ]
+          "localPath": "exports/ducts-focused-r01/lactiferous-ducts.mesh"
+        },
+        {
+          "localPath": "exports/torso-shared-r01/torso.mesh",
+          "bytes": 2699348,
+          "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
+        },
+        {
+          "localPath": "exports/torso-shared-r01/axilla-weights.u8",
+          "bytes": 75145,
+          "sha256": "8ead0974c7385e7dfbddf5ee9cc2384e5e8f7a38b2ace362bd3c4a79347be99d"
         }
       ],
-      "qualifications": []
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
+        "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise.",
+        "The Wave 3A 8,000-face duct trials remain held. Wave 5A accepts the separately reviewed 12,000-face survey and focused duct displays for their named static tasks. The 24 frozen directions pass the strict subpixel outline criterion. The independent off-grid maximum reaches 4.93 px; arbitrary rotation, lumen continuity, patency, compression response and clinical claims remain outside the assessment.",
+        "The focused papilla port supports the radial orientation landmark. A modeled closure joins the left atlas rims. Duct and lesion claims have separate evidence requirements."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh",
-      "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
-      "bytes": 93632
-    },
-    {
-      "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
-      "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
-      "bytes": 144056
-    },
-    {
-      "path": "models/breast_ultrasound/exports/r03/breast-fat.mesh",
-      "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
-      "bytes": 1710056
-    },
-    {
-      "path": "models/breast_ultrasound/exports/r04/breast-fat.mesh",
-      "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-      "bytes": 1873172
-    },
-    {
-      "path": "models/breast_ultrasound/exports/areola-survey-r01/areola.mesh",
-      "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
-      "bytes": 2203772
-    },
-    {
-      "path": "models/breast_ultrasound/exports/areola-focused-r01/areola.mesh",
-      "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
-      "bytes": 2923556
-    },
-    {
-      "path": "models/breast_ultrasound/exports/lobes-survey-r01/mammary-lobes.mesh",
-      "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
-      "bytes": 2693108
-    },
-    {
-      "path": "models/breast_ultrasound/exports/lobes-focused-r01/mammary-lobes.mesh",
-      "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
-      "bytes": 2694152
-    },
-    {
-      "path": "models/breast_ultrasound/exports/posterior-r01/chest-wall.mesh",
-      "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
-      "bytes": 93344
-    },
-    {
-      "path": "models/breast_ultrasound/exports/pectoralis-r01/pectoralis.mesh",
-      "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
-      "bytes": 380936
-    },
-    {
-      "path": "models/breast_ultrasound/exports/torso-survey-r01/torso.mesh",
-      "sha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
-      "bytes": 2699348
-    },
-    {
-      "path": "models/breast_ultrasound/exports/nipple-survey-r01/nipple.mesh",
-      "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
-      "bytes": 189896
-    },
-    {
-      "path": "models/breast_ultrasound/exports/ducts-survey-r01/lactiferous-ducts.mesh",
-      "sha256": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
-      "bytes": 217040
-    },
-    {
-      "path": "models/breast_ultrasound/exports/torso-focused-r01/torso.mesh",
-      "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-      "bytes": 2699348
-    },
-    {
-      "path": "models/breast_ultrasound/exports/ducts-focused-r01/lactiferous-ducts.mesh",
-      "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
-      "bytes": 217064
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "Display geometry supports gross orientation of the modeled fibroglandular zone relative to the HRA fat envelope and chest wall.",
-    "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise.",
-    "The Wave 3A 8,000-face duct trials remain held. Wave 5A accepts the separately reviewed 12,000-face survey and focused duct displays for their named static tasks. The 24 frozen directions pass the strict subpixel outline criterion. The independent off-grid maximum reaches 4.93 px; arbitrary rotation, lumen continuity, patency, compression response and clinical claims remain outside the assessment.",
-    "The focused papilla port supports the radial orientation landmark. A modeled closure joins the left atlas rims. Duct and lesion claims have separate evidence requirements."
   ]
 }

@@ -8,8 +8,8 @@
       "part": "torso",
       "meshSha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
       "baseline": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
-      "revision": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the right anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
@@ -27,15 +27,15 @@
       },
       "note": "The assessment covers static exterior probe placement and saved field orientation. Facial form, tissue pressure and vessel measurements remain outside the assessment.",
       "comparison": {
-        "label": "Opaque oblique \u00b7 retained and reduced at frames 12 and 48",
+        "label": "Opaque oblique · retained and reduced at frames 12 and 48",
         "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-right-oblique-100-pair.webp",
         "views": [
           {
-            "label": "Translucent axial \u00b7 saved rectangular field",
+            "label": "Translucent axial · saved rectangular field",
             "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-right-axial-35-pair.webp"
           },
           {
-            "label": "Magnified field \u00b7 same saved transverse and longitudinal views",
+            "label": "Magnified field · same saved transverse and longitudinal views",
             "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-right-magnified-axial-35-pair.webp"
           }
         ]
@@ -45,7 +45,9 @@
           "label": "Exact lens and same-view evidence",
           "href": "asset-reviews/carotid-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso"
     },
     {
       "source": "sweep",
@@ -53,8 +55,8 @@
       "part": "torso",
       "meshSha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
       "baseline": "4cab7f49f8eed16fb280e0e99d6f31d0e1837526fb505cb0b3526b4b27eab15a",
-      "revision": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the left anterior probe seat and relate the rectangular field to the common carotid at frames 12 and 48.",
@@ -72,15 +74,15 @@
       },
       "note": "The assessment covers static exterior probe placement and saved field orientation. Facial form, tissue pressure and vessel measurements remain outside the assessment.",
       "comparison": {
-        "label": "Opaque oblique \u00b7 retained and reduced at frames 12 and 48",
+        "label": "Opaque oblique · retained and reduced at frames 12 and 48",
         "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-left-oblique-100-pair.webp",
         "views": [
           {
-            "label": "Translucent axial \u00b7 saved rectangular field",
+            "label": "Translucent axial · saved rectangular field",
             "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-left-axial-35-pair.webp"
           },
           {
-            "label": "Magnified field \u00b7 same saved transverse and longitudinal views",
+            "label": "Magnified field · same saved transverse and longitudinal views",
             "candidate": "asset-reviews/carotid-torso-wave-5a/carotid-left-magnified-axial-35-pair.webp"
           }
         ]
@@ -90,7 +92,9 @@
           "label": "Exact lens and same-view evidence",
           "href": "asset-reviews/carotid-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso"
     }
   ],
   "evidenceSha256": {

@@ -43,6 +43,29 @@ def load_catalog(package, receipt=None):
     return catalog
 
 
+def verify_worked_files(catalog, player_files):
+    """Match the complete Worked file set and byte pins to the sealed catalog.
+
+    Player file claims use player-relative paths. Callers omit directory aliases.
+    """
+    expected = {}
+    for digest, item in catalog['objects'].items():
+        for path in item['paths']:
+            name = f'worked/{path}'
+            if name in expected:
+                raise ValueError(f'Duplicate Worked catalog file: {name}')
+            expected[name] = (digest, item['bytes'])
+    actual = {path for path in player_files if path.startswith('worked/')}
+    missing = sorted(expected.keys() - actual)
+    new = sorted(actual - expected.keys())
+    if missing or new:
+        raise ValueError(f'Worked player release files: missing {missing}; new {new}')
+    for path, pin in expected.items():
+        claim = player_files[path]
+        if pin != (claim['sha256'], claim['bytes']):
+            raise ValueError(f'Release file differs from its worked catalog binding: {path}')
+
+
 def write_shards(package, stem, rows):
     files = {}
     entries = {}

@@ -1,6 +1,6 @@
 # Digestive route review · 19 November 2026
 
-Restore the local screenshots from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local screenshots from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 [Editable composition, attribution and replay](../../../assemblies/digestive-route/r01/README.md). GLB SHA-256 `f91ee8cb160b182d932b991a1dff61d465213431b87cff535cf907fa8822834a`. Delivered BLEND SHA-256 `bcad703846f7003def27934d19e317ff5e24787d32e000c856400deec92d32d9`. The BLEND container changes across saves. Two fresh builds generated identical GLB bytes.
 

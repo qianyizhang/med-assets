@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "areola",
+      "revision": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
+      "meshSha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+      "reviewer": "Codex · RGC-007 geometry and saved-view assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the surface ring around the nipple relative to the adjacent probe at frame 12 of the right breast survey.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scoreEvidence": {
+        "fidelity": "The native HRA base and saved acquisition remain registered. Maximum contact error across 49 frames was 0.184 mm.",
+        "form": "The right ring contour shifted by at most 0.25 px in both survey camera views.",
+        "readability": "Locate the surface ring around the nipple relative to the adjacent probe at frame 12 of the right breast survey. The matched frame 12 and 48 views preserve this relationship.",
+        "economy": "One native areola export serves both breast routes within the survey download allowance."
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static orientation at the named saved views. The assessment covers the tested export and pose.",
+      "comparison": {
+        "label": "Current and candidate at matched scale",
+        "candidate": "asset-reviews/hra-shared-exterior-r01/areola-contour.webp",
+        "candidateLabel": "Qualified shared geometry at the saved frames"
+      },
+      "pose": "breast-supine-r01",
+      "evidenceFrames": [
+        12,
+        48
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "torso",
+      "revision": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+      "meshSha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+      "reviewer": "Codex · RGC-007 geometry and saved-view assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Follow the probe across the upper and lower right breast windows on the native supine model.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scoreEvidence": {
+        "fidelity": "The native HRA base and saved acquisition remain registered. Maximum contact error across 49 frames was 0.184 mm.",
+        "form": "The continuous exterior preserves the sampled probe footprint and the shape of the window in both saved views.",
+        "readability": "Follow the probe across the upper and lower right breast windows on the native supine model. The matched frame 12 and 48 views preserve this relationship.",
+        "economy": "One 149,800-triangle exterior serves three routes; only the arm pose uses per-vertex weights."
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static orientation at the named saved views. The assessment covers the tested export and pose.",
+      "comparison": {
+        "label": "Current and candidate at matched scale",
+        "candidate": "asset-reviews/hra-shared-exterior-r01/contact-views.webp",
+        "candidateLabel": "Qualified shared geometry at the saved frames"
+      },
+      "pose": "breast-supine-r01",
+      "evidenceFrames": [
+        12,
+        48
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "torso",
+      "revision": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+      "meshSha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+      "reviewer": "Codex · RGC-007 geometry and saved-view assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Orient the native exterior and probe in the two focused subareolar windows.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scoreEvidence": {
+        "fidelity": "The native HRA base and saved acquisition remain registered. Maximum contact error across 49 frames was 0.379 mm.",
+        "form": "The continuous exterior preserves the sampled probe footprint and the shape of the window in both saved views.",
+        "readability": "Orient the native exterior and probe in the two focused subareolar windows. The matched frame 12 and 48 views preserve this relationship.",
+        "economy": "One 149,800-triangle exterior serves three routes; only the arm pose uses per-vertex weights."
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static orientation at the named saved views. The assessment covers the tested export and pose.",
+      "comparison": {
+        "label": "Current and candidate at matched scale",
+        "candidate": "asset-reviews/hra-shared-exterior-r01/contact-views.webp",
+        "candidateLabel": "Qualified shared geometry at the saved frames"
+      },
+      "evidenceFrames": [
+        12,
+        48
+      ]
+    },
+    {
+      "source": "sweep",
+      "case": "axilla",
+      "part": "torso",
+      "revision": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+      "meshSha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+      "reviewer": "Codex · RGC-007 geometry and saved-view assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the probe in the articulated axillary fold and follow the long-to-cross-axis turn.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scoreEvidence": {
+        "fidelity": "The native HRA base and saved acquisition remain registered. Maximum contact error across 49 frames was 0.111 mm.",
+        "form": "The continuous exterior preserves the sampled probe footprint and the shape of the window in both saved views.",
+        "readability": "Locate the probe in the articulated axillary fold and follow the long-to-cross-axis turn. The matched frame 12 and 48 views preserve this relationship.",
+        "economy": "One 149,800-triangle exterior serves three routes; only the arm pose uses per-vertex weights."
+      },
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "note": "Static orientation at the named saved views. The assessment covers the tested export and pose.",
+      "comparison": {
+        "label": "Current and candidate at matched scale",
+        "candidate": "asset-reviews/hra-shared-exterior-r01/contact-views.webp",
+        "candidateLabel": "Qualified shared geometry at the saved frames"
+      },
+      "pose": "axilla-arm-abduction-r01",
+      "evidenceFrames": [
+        12,
+        48
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "areola-contour.webp": "4a82ec3e4f8307669f9304b4889ed11fbdd0e13e6cdd2fd14a08bce4b840255d",
+    "contact-views.webp": "076797da838483d22262b7b8cb2f9b52f3d8e3d4bd4496faf1dfce425d494dad"
+  }
+}

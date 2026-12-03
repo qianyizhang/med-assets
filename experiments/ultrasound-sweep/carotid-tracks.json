@@ -50,7 +50,7 @@
       "sceneAssets": {
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1127-carotid-fit-r01",
+          "revision": "s1127-shared-r01",
           "export": "torso",
           "registration": "native"
         },
@@ -103,7 +103,7 @@
       "sceneAssets": {
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1127-carotid-fit-r01",
+          "revision": "s1127-shared-r01",
           "export": "torso",
           "registration": "native"
         },

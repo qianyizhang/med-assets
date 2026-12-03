@@ -27,15 +27,15 @@
   "ports": {
     "early": {
       "pin": {
-        "asset": "anatomy:authored:pregnancy-early",
-        "revision": "r02",
+        "asset": "anatomy:authored:pregnancy-first",
+        "revision": "early-torso-r02",
         "export": "torso",
         "registration": "native"
       },
-      "record": "models/pregnancy_early_ultrasound/asset.record.json",
+      "record": "models/pregnancy_first_ultrasound/asset.record.json",
       "export": {
         "id": "torso",
-        "path": "models/pregnancy_early_ultrasound/exports/r02/torso.mesh",
+        "path": "models/pregnancy_first_ultrasound/exports/r03/torso.mesh",
         "format": "mesh",
         "partIds": [
           "torso"
@@ -113,7 +113,7 @@
   "savedViews": {
     "pregnancy-early": {
       "reviewGroup": "earlyFirstLate",
-      "ref": "anatomy:authored:pregnancy-early@r02:torso",
+      "ref": "anatomy:authored:pregnancy-first@early-torso-r02:torso",
       "display": {
         "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
         "bytes": 864032,

@@ -11,6 +11,7 @@ from typing import Annotated, Any, Literal, TypedDict
 from pydantic import Field, model_validator
 
 from med_assets.artifacts import claim_identity, repo_file, source_path, unique_keys
+from med_assets.delivery_catalog import DELIVERY_INDEX
 from med_assets.governance import encode_ledger
 from med_assets.teaching import CurrentTeaching
 
@@ -18,10 +19,10 @@ from .blobs import verify
 from .errors import AssetKitError
 from .models import AssetModel
 from .package_records import PackagePaths, record_assets
+from .recovery import GalleryRecovery, observe_export_recovery
 from .registry import AssetRegistry, BytePin, Export, ExportRef
 
 ADMISSION = "sites/anatomy-gallery/library-admission.json"
-DELIVERY_INDEX = "sites/anatomy-gallery/app/src/content/assets/delivery-index.json"
 CANDIDATE_READER = "sites/anatomy-gallery/app/src/content/gallery/library-compiler.js"
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
@@ -119,6 +120,26 @@ def _native_exports(registry: AssetRegistry) -> dict[str, list[tuple[ExportRef, 
     return exports
 
 
+def _available_native_export(registry: AssetRegistry, path: str, export: Export) -> bool:
+    if export.storage_status in {"verified", "pointer-match"}:
+        return True
+    if (
+        export.storage_status == "missing"
+        and isinstance(export.recovery, GalleryRecovery)
+        and export.sha256
+        and export.bytes
+    ):
+        observed = observe_export_recovery(
+            registry.repository_root,
+            export.recovery,
+            path,
+            export.path,
+            (export.sha256, export.bytes),
+        )
+        return observed.status == "recoverable"
+    return False
+
+
 class NativeExport(TypedDict):
     ref: dict[str, str]
     path: str
@@ -158,7 +179,7 @@ def export_native_catalog(
             if (
                 not export.sha256
                 or not export.bytes
-                or export.storage_status not in {"verified", "pointer-match"}
+                or not _available_native_export(registry, alias, export)
             ):
                 continue
             key = ref.key
@@ -213,7 +234,7 @@ def _bind_admission(
         if export.path != path:
             # Issued aliases can survive a move of a package with strict ownership.
             registry.require_export(row.ref, expected=BytePin(sha256=row.sha256, bytes=row.bytes))
-        if verify_storage and export.storage_status not in {"verified", "pointer-match"}:
+        if verify_storage and not _available_native_export(registry, path, export):
             raise AssetKitError(f"Gallery native export storage is {export.storage_status}: {path}")
 
 
@@ -295,7 +316,7 @@ def _check_replay_source(repo: Path, path: str, row: Admission, evidence: str) -
         raise AssetKitError(
             f"Gallery replay-only file needs its package source declaration: {path}"
         )
-    version, assets = record_assets(_document(repo, evidence), evidence)
+    _, assets = record_assets(_document(repo, evidence), evidence)
     members = PackagePaths(repo.resolve(), (repo / evidence).resolve().parent, frozenset())
     for owner in assets:
         used_sources = {
@@ -304,7 +325,7 @@ def _check_replay_source(repo: Path, path: str, row: Admission, evidence: str) -
         for claim in owner.get("sources", []):
             if claim.get("sourceId") not in used_sources or claim.get("path") is None:
                 continue
-            member = members.member(claim["path"]) if version == 2 else claim["path"]
+            member = members.member(claim["path"])
             if (member, claim.get("sha256"), claim.get("bytes")) == (path, row.sha256, row.bytes):
                 return
     raise AssetKitError(f"Gallery replay-only file differs from its package source: {path}")

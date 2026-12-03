@@ -15,7 +15,7 @@
       "source": "sweep",
       "case": "breast",
       "part": "torso",
-      "revision": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso",
+      "revision": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
       "meshSha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
       "baseline": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
       "reviewer": "Astra High · independent agent assessment",
@@ -45,7 +45,9 @@
           "label": "Exact assembly, reviewed uses and signed evidence",
           "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso"
     },
     {
       "source": "sweep",
@@ -137,7 +139,7 @@
       "source": "sweep",
       "case": "breast-subareolar",
       "part": "torso",
-      "revision": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
+      "revision": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
       "meshSha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
       "baseline": "569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2",
       "reviewer": "Astra High · independent agent assessment",
@@ -167,7 +169,9 @@
           "label": "Exact assembly, reviewed uses and signed evidence",
           "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso"
     },
     {
       "source": "sweep",
@@ -216,7 +220,7 @@
       "source": "sweep",
       "case": "axilla",
       "part": "torso",
-      "revision": "anatomy:authored:axilla-ultrasound@torso-r01:torso",
+      "revision": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
       "meshSha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
       "baseline": "7926871418f3bcb2f23c5ed37de8507fa77666c08d5458a93e80303334a1c343",
       "reviewer": "Astra High · independent agent assessment",
@@ -246,7 +250,9 @@
           "label": "Exact assembly, reviewed uses and signed evidence",
           "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:authored:axilla-ultrasound@torso-r01:torso"
     }
   ]
 }

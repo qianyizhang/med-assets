@@ -9,8 +9,12 @@ from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from zipfile import ZipFile
 
-from assetkit import AssetRegistry, BytePin, ExportRef
+from assetkit import AssetKitError, AssetRegistry, BytePin, ExportRef
+from assetkit.ultrasound import receipts
+from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, runtime_file
+from med_assets.artifacts import POINTER_PREFIX, parse_pointer
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
@@ -19,10 +23,17 @@ with patch.object(sys, 'path', [str(STUDY), str(TOOLS), *sys.path]):
     import ultrasound_worked
     from ultrasound_worked import inputs as worked_inputs
     from ultrasound_worked import prepare_worked
+    from worked_slicer import (
+        canonical,
+        compact,
+        overlay,
+        pregnancy_runtime,
+        schema,
+        verify_overlay,
+        worked_echo_runtime,
+    )
 
-    from worked_slicer import canonical, compact, overlay, schema, verify_overlay
-
-THYROID = STUDY / 'worked_slicer/visits/thyroid-normal/visit.json'
+THYROID = REPO / 'lessons/ultrasound-anatomy/visits/thyroid-normal/visit.json'
 NODULE = THYROID.parent.parent / 'thyroid-nodule/visit.json'
 THYROID_OWNER = Path('models/thyroid_s1127')
 THYROID_PIN = BytePin('ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5', 106232)
@@ -36,8 +47,31 @@ class WorkedSlicerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.declaration, _ = compact.load_visit(THYROID)
-        packages = [part['ref']['record'] for part in cls.declaration['record']['workedSlicer']['parts']]
-        cls.registry = AssetRegistry.load_records(REPO, sorted(set(packages)))
+        cls.registry = AssetRegistry.discover(REPO)
+
+    def test_gallery_restore_rejects_a_worked_file_outside_the_catalog(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory).resolve()
+            package = repo / 'package'
+            package.mkdir()
+            archives = {}
+            for name in ultrasound_worked.ARCHIVES:
+                with ZipFile(package / name, 'w'):
+                    pass
+                archives[name] = identity((package / name).read_bytes())
+            catalog = package / 'catalog.json'
+            catalog.write_text('{"objects":{},"visits":[]}')
+            (package / 'receipt.json').write_text(json.dumps({
+                'version': 1, 'inputs': {}, 'catalog': identity(catalog.read_bytes()), 'archives': archives,
+            }))
+            index, visits = repo / 'routes.json', repo / 'visits.json'
+            route = '/ultrasound-player/worked/undeclared.html'
+            initial = json.dumps({route: identity(b'undeclared')}).encode()
+            index.write_bytes(initial)
+            with self.assertRaisesRegex(ValueError, r'Worked player release files.*new.*worked/undeclared\.html'):
+                prepare_worked(repo, repo / 'player', index, visits, package=package)
+            self.assertEqual(index.read_bytes(), initial)
+            self.assertFalse(visits.exists())
 
     def test_gallery_restore_rejects_a_modified_worked_contract(self):
         receipt = STUDY / 'gallery-worked/receipt.json'
@@ -54,14 +88,41 @@ class WorkedSlicerTests(unittest.TestCase):
                 path.write_bytes((REPO / relative).read_bytes())
             self.assertEqual(worked_inputs(repo), sealed['inputs'])
 
-            review = repo / 'src/med_assets/ultrasound/review.py'
-            review.write_bytes(review.read_bytes() + b'\n# Deliberate stale input.\n')
             standalone = repo / 'player'
             index, visits = repo / 'routes.json', repo / 'visits.json'
-            with self.assertRaisesRegex(ValueError, 'Worked-exam inputs changed'):
-                prepare_worked(repo, standalone, index, visits, package=package)
-            self.assertFalse(standalone.exists())
-            self.assertFalse(visits.exists())
+            for relative in (
+                'src/med_assets/ultrasound/review.py',
+                f'{RUNTIME_PACKAGE}/tours/case-evidence.mjs',
+                'models/cardiac_echo_valves/flow-corridor.mjs',
+                'experiments/ultrasound-sweep/worked_slicer/standalone_echo/registered-measurements.js',
+                'models/cardiac_echo_chest/ports.json',
+            ):
+                with self.subTest(input=relative):
+                    path = repo / relative
+                    raw = path.read_bytes()
+                    path.write_bytes(raw + b'\n')
+                    with self.assertRaisesRegex(ValueError, 'Worked-exam inputs changed'):
+                        prepare_worked(repo, standalone, index, visits, package=package)
+                    self.assertFalse(standalone.exists())
+                    self.assertFalse(visits.exists())
+                    path.write_bytes(raw)
+
+            for relative, expected in (
+                (THYROID.relative_to(REPO), 'Authored Worked declarations: missing'),
+                (THYROID.with_name('acquisition.js').relative_to(REPO), 'Missing artifact file'),
+                (Path(RUNTIME_PACKAGE) / 'mesh-bmode.js', 'Worked-exam inputs changed'),
+                (Path('experiments/ultrasound-sweep/worked_slicer/pretrial_visits/aaa-positive/acquisition.js'),
+                 'Missing artifact file'),
+            ):
+                with self.subTest(missing=relative):
+                    path = repo / relative
+                    raw = path.read_bytes()
+                    path.unlink()
+                    with self.assertRaisesRegex(ValueError, expected):
+                        prepare_worked(repo, standalone, index, visits, package=package)
+                    self.assertFalse(standalone.exists())
+                    self.assertFalse(visits.exists())
+                    path.write_bytes(raw)
 
     def test_thyroid_declaration_matches_frozen_inputs(self):
         record, exports = schema.visit_data(self.declaration, self.registry)
@@ -76,6 +137,24 @@ class WorkedSlicerTests(unittest.TestCase):
         self.assertEqual(combined['compactedPredecessorVisitSha256']['thyroid-normal'], sha256(THYROID.read_bytes()).hexdigest())
         self.assertEqual(overlay.worked_inputs(REPO), json.loads(raw)['inputs'])
 
+    def test_pregnancy_and_echo_staging_use_the_shared_runtime_package(self):
+        first = pregnancy_runtime.modules('pregnancy-first')
+        late = pregnancy_runtime.modules('pregnancy-late')
+        echo = worked_echo_runtime.modules()
+        for files, route, name in (
+            (first, 'wave5d-pregnancy-scan.js', 'pregnancy-scan.js'),
+            (first, 'wave5d-first-nuchal.js', 'pregnancy-nuchal.js'),
+            (late, 'wave5d-mid-biometry.js', 'pregnancy-biometry.js'),
+            (late, 'wave5d-late-growth.js', 'late-growth.js'),
+            (late, 'wave5d-late-ua.js', 'late-ua.js'),
+            (echo, 'wave5e-echo-phase.js', 'echo-phase.js'),
+            (echo, 'wave5e-echo-flow.js', 'echo-flow.js'),
+            (echo, 'wave5e-echo-runtime.js', 'worked-echo.js'),
+        ):
+            with self.subTest(route=route):
+                self.assertEqual(files[route], runtime_file(REPO, f'worked_slicer/{name}').read_bytes())
+        self.assertIn(b"from '../../mesh-slicer.js';", echo['wave5e-echo-frame.js'])
+
     def test_moved_thyroid_package_replays_the_real_worked_binding(self):
         declaration, _ = compact.load_visit(NODULE)
         parts = declaration['record']['workedSlicer']['parts']
@@ -89,10 +168,12 @@ class WorkedSlicerTests(unittest.TestCase):
             initial = repo / THYROID_OWNER
             initial.parent.mkdir()
             copytree(REPO / THYROID_OWNER, initial)
-            for relative in {part['ref']['record'] for part in parts if 'record' in part['ref']}:
-                target = repo / relative
+            from assetkit.discovery import manifests
+
+            for record in manifests(REPO, 'asset.record.json'):
+                target = repo / record.relative_to(REPO)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                copyfile(REPO / relative, target)
+                copyfile(record, target)
             moved = repo / 'packages/neck/thyroid_s1127'
             moved.parent.mkdir(parents=True)
             initial.rename(moved)
@@ -110,11 +191,18 @@ class WorkedSlicerTests(unittest.TestCase):
                              declaration['record']['workedSlicer']['coordinates'])
             self.assertEqual(next(p for p in record['workedSlicer']['parts'] if p['id'] == 'thyroid'), thyroid)
 
-            if before.local_path.read_bytes().startswith(b'version https://git-lfs.github.com/spec/'):
-                self.skipTest('Hydrate the pinned thyroid mesh to exercise exact playback bytes')
-            raw = schema.mesh_bytes(repo, thyroid, paths['thyroid'])
-            self.assertEqual(raw, schema.mesh_bytes(REPO, thyroid, before.local_path))
-            self.assertEqual(identity(raw), {'bytes': THYROID_PIN.bytes, 'sha256': THYROID_PIN.sha256})
+            original = before.local_path.read_bytes()
+            if original.startswith(POINTER_PREFIX):
+                self.assertEqual(parse_pointer(original), (THYROID_PIN.sha256, THYROID_PIN.bytes))
+                self.assertEqual(paths['thyroid'].read_bytes(), original)
+                with self.assertRaisesRegex(AssetKitError, 'needs LFS hydration'):
+                    schema.mesh_bytes(REPO, thyroid, before.local_path)
+                with self.assertRaisesRegex(AssetKitError, 'needs LFS hydration'):
+                    schema.mesh_bytes(repo, thyroid, paths['thyroid'])
+            else:
+                raw = schema.mesh_bytes(repo, thyroid, paths['thyroid'])
+                self.assertEqual(raw, schema.mesh_bytes(REPO, thyroid, before.local_path))
+                self.assertEqual(identity(raw), {'bytes': THYROID_PIN.bytes, 'sha256': THYROID_PIN.sha256})
 
     def test_thyroid_binding_refuses_legacy_field_and_bad_placement(self):
         declaration, _ = compact.load_visit(NODULE)
@@ -191,7 +279,7 @@ class WorkedSlicerTests(unittest.TestCase):
             raw = json.dumps({'inputs': sources}).encode()
             (package / 'receipt.json').write_bytes(raw)
             output = repo / 'new-directory' / 'legacy'
-            with patch.object(ultrasound_worked, 'WAVE_5B_RECEIPT', sha256(raw).hexdigest()):
+            with patch.object(receipts, 'WAVE_5B_RECEIPT', sha256(raw).hexdigest()):
                 with self.assertRaisesRegex(ValueError, 'Replay the exact Wave 5B receipt from its recorded source checkout'):
                     canonical.freeze(repo / 'overlay', repo / 'release', repo / 'predecessor',
                                      output, repo=repo, historical_package=package)
@@ -210,8 +298,8 @@ class WorkedSlicerTests(unittest.TestCase):
         def exception(config):
             config['chapters'][0]['exceptions'].append('unapproved')
 
-        for edit, message in [(pose_only, 'pose-only shell'), (unknown, 'Unknown package export'),
-                              (digest, 'differs from the mesh pin'), (exception, 'Undeclared chapter exception')]:
+        for edit, message in [(pose_only, 'pose-only shell'), (unknown, 'Unknown declared export'),
+                              (digest, 'Conflicting byte pin'), (exception, 'Undeclared chapter exception')]:
             with self.subTest(edit=edit.__name__), self.assertRaisesRegex(ValueError, message):
                 trial = deepcopy(self.declaration)
                 edit(trial['record']['workedSlicer'])
@@ -264,6 +352,15 @@ class WorkedSlicerTests(unittest.TestCase):
                 self.assertEqual(receipt['unchangedRoutes'], 1)
                 player = result / 'ultrasound-player'
                 self.assertEqual((player / control).read_bytes(), (portable / control).read_bytes())
+                for source, route in (
+                    ('mesh-slicer.js', 'worked/mesh-slicer.js'),
+                    ('mesh-bmode.js', 'worked/mesh-bmode.js'),
+                    ('worked_slicer/case-sweep-slicer.js', 'worked/tours/case-sweep-slicer.js'),
+                    ('worked_slicer/case-sweep-slicer.css', 'worked/tours/case-sweep-slicer.css'),
+                    ('worked_slicer/worked-slicer-report.js', 'worked/tours/worked-slicer-report.js'),
+                    ('worked_slicer/slicer-registered.js', 'worked/cases/organs/slicer-registered.js'),
+                ):
+                    self.assertEqual((player / route).read_bytes(), runtime_file(REPO, source).read_bytes())
                 for page in pages:
                     self.assertEqual((player / page).read_bytes(), pages[page])
                     self.assertEqual((portable / page).read_bytes(), b'ordinary Worked route')
@@ -284,7 +381,7 @@ class WorkedSlicerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Missing local trial input bundle'):
                 assemble(root / 'missing')
             with (patch.object(overlay, 'mesh_bytes',
-                               side_effect=lambda _, part, name: schema.mesh_bytes(root, part, name)),
+                               side_effect=lambda _, part, name: schema.mesh_bytes(root, part, Path(name).relative_to(REPO))),
                   self.assertRaisesRegex(ValueError, 'Missing export bytes')):
                 assemble(bundle)
             (bundle / 'sample.raw').write_bytes(b'bad input')

@@ -41,7 +41,7 @@ The Breathing delivery groups its editable assembly with the eleven animated GLB
 
 ### Static opaque heart exterior
 
-Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The static r01 and repository-source animation are in the same revision history. The [r02 package](../../heart/exterior-presentation-r02/README.md) owns replay and recovery. The recommended revision and its shareable 3D preset belong to the candidate build. Public release is tracked separately in [AG-GAL-020](../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md#public-release).
+Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The static r01 and repository-source animation are in the same revision history. The [r02 package](../../heart/exterior-presentation/r02/README.md) owns replay and recovery. The recommended revision and its shareable 3D preset belong to the candidate build. Public release is tracked separately in [AG-GAL-020](../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md#public-release).
 
 ### First bronchial fork
 
@@ -175,10 +175,10 @@ same copies supply historical image routes in an offline source build.
 For a historical render audit, use the PNG identity and original path in the
 display binding to materialize a verified copy into that review's scratch tree.
 
-A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../body-systems-survey/README.md#restore-the-media). To restore only this study, from the repository root:
+A hydrated checkout supplies the retained kidney contact WebP. The separate [dental video-treatment experiment](../../experiments/dental-video-treatments/README.md) is available from its local reuse archive. The six Image 2.6 films use the existing [teaching backup](../../lessons/body-systems/README.md#restore-the-media). To restore only this study, from the repository root:
 
 ```sh
-python3.12 transport/tools/restore_collection.py teaching-media --subset dental-image26 \
+uv run python transport/tools/restore_collection.py teaching-media --subset dental-image26 \
   --from-zip .artifacts/recovery-cache/med-assets-teaching-c803735.zip
 ```
 

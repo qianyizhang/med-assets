@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "assetId": "anatomy:z-anatomy:right-elbow",
+      "title": "Right elbow capsule and ligaments",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:elbow-study",
+          "title": "Z-Anatomy Right elbow capsule and ligaments source binding",
+          "subject": "Z-Anatomy right-sided reference atlas",
+          "sourceType": "retained source or source receipt",
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain historical BodyParts3D / DBCLS CC BY-SA 2.1 Japan credit.",
+          "path": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/external-source-map.json"
+          },
+          "sha256": "d8f2b2b86c47a1920d3a1abaff1479c93ee57441d2983bc35ac52b4f864510b2",
+          "bytes": 2675,
+          "evidence": [
+            {
+              "path": "exports/z-elbow-r02/README.md",
+              "sha256": "8810ffbbb44055c57da7e9b608fc7c494a153b47a34a493ff2c759577e958250"
+            },
+            {
+              "path": "recipes/z-right-arm/README.md",
+              "sha256": "cec52a91d0b12100746426b2694eb59a315cd29f8333dd87902ab4d5ab2e3b7f"
+            }
+          ],
+          "limitations": []
+        }
+      ],
+      "parts": [
+        {
+          "partId": "elbow-capsule",
+          "label": "Right elbow articular capsule",
+          "selectors": [
+            "Articular capsule of elbow joint.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "elbow-ligaments",
+          "label": "Selected annular, quadrate and collateral ligaments",
+          "selectors": [
+            "Annular ligament of radius.r candidate",
+            "Quadrate ligament.r candidate",
+            "Radial collateral ligament.r candidate",
+            "Ulnar collateral ligament.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "elbow-bones",
+          "label": "Humerus, radius and ulna",
+          "selectors": [
+            "Humerus.r candidate",
+            "Ulna.r candidate",
+            "Radius.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "z-elbow-r02",
+          "status": "provisional",
+          "sourceIds": [
+            "source:z-anatomy:elbow-study"
+          ],
+          "recipeEvidence": {
+            "path": "recipes/z-right-arm/README.md",
+            "sha256": "cec52a91d0b12100746426b2694eb59a315cd29f8333dd87902ab4d5ab2e3b7f"
+          },
+          "frame": {
+            "convention": "glb-y-up-m",
+            "evidence": {
+              "owner": "sources/datasets/z-anatomy",
+              "member": "joint-regional-studies/camera-contract.json"
+            },
+            "units": "m",
+            "axes": [
+              "right-handed",
+              "Y-up"
+            ]
+          },
+          "partIds": [
+            "elbow-capsule",
+            "elbow-ligaments",
+            "elbow-bones"
+          ],
+          "exports": [
+            {
+              "id": "teaching",
+              "sha256": "d4d209057d331f2154e33941c68fc1030fe86ac47f281c974360a887cfc3eab9",
+              "bytes": 158752,
+              "format": "glb",
+              "partIds": [
+                "elbow-capsule",
+                "elbow-ligaments",
+                "elbow-bones"
+              ],
+              "triangles": 8332,
+              "localPath": "exports/z-elbow-r02/elbow_z_native.glb"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "uses": [],
+      "unresolved": [
+        "Static source pose; tendons, muscles, bursae and separate articular cartilage are outside scope."
+      ]
+    },
+    {
+      "assetId": "anatomy:z-anatomy:right-knee",
+      "title": "Right knee static regional structures",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:knee-study",
+          "title": "Z-Anatomy Right knee static regional structures source binding",
+          "subject": "Z-Anatomy right-sided reference atlas",
+          "sourceType": "retained source or source receipt",
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain historical BodyParts3D / DBCLS CC BY-SA 2.1 Japan credit.",
+          "path": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/external-source-map.json"
+          },
+          "sha256": "d8f2b2b86c47a1920d3a1abaff1479c93ee57441d2983bc35ac52b4f864510b2",
+          "bytes": 2675,
+          "evidence": [
+            {
+              "path": "exports/z-knee-r01/README.md",
+              "sha256": "43cd94200820c4b319e84127dcd7a8ee7d651923fabaf620dccf75cabf0145e0"
+            },
+            {
+              "path": {
+                "owner": "sources/datasets/z-anatomy",
+                "member": "joint-regional-studies/REPLAY-BOUNDARY.md"
+              },
+              "sha256": "535951712fcfc87b33685d3318fad4f06df7ee903ae1e523651e775e4d570a19"
+            }
+          ],
+          "limitations": []
+        }
+      ],
+      "parts": [
+        {
+          "partId": "knee-capsule",
+          "label": "Right knee capsule",
+          "selectors": [
+            "Articular capsule of knee joint.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "cruciate-ligaments",
+          "label": "Anterior and posterior cruciate ligaments",
+          "selectors": [
+            "Anterior cruciate ligament.r candidate",
+            "Posterior cruciate ligament.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "menisci",
+          "label": "Medial and lateral menisci",
+          "selectors": [
+            "Lateral meniscus.r candidate",
+            "Medial meniscus.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "knee-bones",
+          "label": "Femur, tibia, fibula and patella",
+          "selectors": [
+            "Femur.r candidate",
+            "Tibia.r candidate",
+            "Fibula.r candidate",
+            "Patella.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "z-knee-r01",
+          "status": "provisional",
+          "sourceIds": [
+            "source:z-anatomy:knee-study"
+          ],
+          "recipeEvidence": {
+            "path": {
+              "owner": "sources/datasets/z-anatomy",
+              "member": "joint-regional-studies/REPLAY-BOUNDARY.md"
+            },
+            "sha256": "535951712fcfc87b33685d3318fad4f06df7ee903ae1e523651e775e4d570a19"
+          },
+          "frame": {
+            "convention": "glb-y-up-m",
+            "evidence": {
+              "owner": "sources/datasets/z-anatomy",
+              "member": "joint-regional-studies/camera-contract.json"
+            },
+            "units": "m",
+            "axes": [
+              "right-handed",
+              "Y-up"
+            ]
+          },
+          "partIds": [
+            "knee-capsule",
+            "cruciate-ligaments",
+            "menisci",
+            "knee-bones"
+          ],
+          "exports": [
+            {
+              "id": "teaching",
+              "sha256": "6dcc793e4132e62e4962e504bef0d595bb2e7d3a31881137244f31eadbb53aad",
+              "bytes": 365864,
+              "format": "glb",
+              "partIds": [
+                "knee-capsule",
+                "cruciate-ligaments",
+                "menisci",
+                "knee-bones"
+              ],
+              "triangles": 18672,
+              "localPath": "exports/z-knee-r01/knee_z_native.glb"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "uses": [],
+      "unresolved": [
+        "Open capsule and source ACL topology warnings remain. No independent cartilage, attachment or motion validation. Fresh exact source replay remains unverified."
+      ]
+    },
+    {
+      "assetId": "anatomy:z-anatomy:right-rotator-cuff",
+      "title": "Right rotator cuff muscle localization",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:rotator-cuff-study",
+          "title": "Z-Anatomy Right rotator cuff muscle localization source binding",
+          "subject": "Z-Anatomy right-sided reference atlas",
+          "sourceType": "retained source or source receipt",
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain historical BodyParts3D / DBCLS CC BY-SA 2.1 Japan credit.",
+          "path": "exports/z-rotator-cuff-r01/inventory.json",
+          "sha256": "5122d25f95a107fe43be476afeffbe47c8a6afbbcadc51cee0be428fc244a745",
+          "bytes": 6145,
+          "evidence": [
+            {
+              "path": "exports/z-rotator-cuff-r01/README.md",
+              "sha256": "6147d84b055f9176f49a2fbade9119e54b9948c7ec9d125306fe75a5801539b7"
+            },
+            {
+              "path": "recipes/z-right-arm/README.md",
+              "sha256": "cec52a91d0b12100746426b2694eb59a315cd29f8333dd87902ab4d5ab2e3b7f"
+            }
+          ],
+          "limitations": []
+        }
+      ],
+      "parts": [
+        {
+          "partId": "cuff-bones",
+          "label": "Right humerus and scapula",
+          "selectors": [
+            "Humerus.r",
+            "Scapula.r"
+          ],
+          "sourcePath": "exports/z-rotator-cuff-r01/README.md",
+          "registration": "native"
+        },
+        {
+          "partId": "posterior-cuff",
+          "label": "Supraspinatus, infraspinatus and teres minor",
+          "selectors": [
+            "Supraspinatus muscle.r",
+            "Infraspinatus muscle.r",
+            "Teres minor muscle.r"
+          ],
+          "sourcePath": "exports/z-rotator-cuff-r01/README.md",
+          "registration": "native"
+        },
+        {
+          "partId": "subscapularis",
+          "label": "Right subscapularis surface",
+          "selectors": [
+            "Subscapularis muscle.r"
+          ],
+          "sourcePath": "exports/z-rotator-cuff-r01/README.md",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "z-rotator-cuff-r01",
+          "status": "provisional",
+          "sourceIds": [
+            "source:z-anatomy:rotator-cuff-study"
+          ],
+          "recipeEvidence": {
+            "path": "recipes/z-right-arm/README.md",
+            "sha256": "cec52a91d0b12100746426b2694eb59a315cd29f8333dd87902ab4d5ab2e3b7f"
+          },
+          "frame": {
+            "convention": "glb-y-up-m",
+            "evidence": "exports/z-rotator-cuff-r01/README.md",
+            "units": "m",
+            "axes": [
+              "right-handed",
+              "Y-up"
+            ]
+          },
+          "partIds": [
+            "cuff-bones",
+            "posterior-cuff",
+            "subscapularis"
+          ],
+          "exports": [
+            {
+              "id": "teaching",
+              "sha256": "edf5c2fc5322adc1c75703143b3fba5a2be3ecd87d5559bce1441c1977a4eb30",
+              "bytes": 703536,
+              "format": "glb",
+              "partIds": [
+                "cuff-bones",
+                "posterior-cuff",
+                "subscapularis"
+              ],
+              "triangles": 38678,
+              "localPath": "exports/z-rotator-cuff-r01/right-rotator-cuff.glb"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "uses": [],
+      "unresolved": [
+        "Muscle surfaces preserve their source positioning. Tendon continuity, actions and patient placement are unverified."
+      ]
+    },
+    {
+      "assetId": "anatomy:z-anatomy:right-shoulder",
+      "title": "Right shoulder capsule and labrum",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:shoulder-study",
+          "title": "Z-Anatomy Right shoulder capsule and labrum source binding",
+          "subject": "Z-Anatomy right-sided reference atlas",
+          "sourceType": "retained source or source receipt",
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain historical BodyParts3D / DBCLS CC BY-SA 2.1 Japan credit.",
+          "path": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/external-source-map.json"
+          },
+          "sha256": "d8f2b2b86c47a1920d3a1abaff1479c93ee57441d2983bc35ac52b4f864510b2",
+          "bytes": 2675,
+          "evidence": [
+            {
+              "path": "exports/z-shoulder-r02/README.md",
+              "sha256": "c3219a746a770a957b53e9adec248579fba8d59b932bfa7e80b49b1116b61db0"
+            },
+            {
+              "path": "recipes/z-right-arm/README.md",
+              "sha256": "cec52a91d0b12100746426b2694eb59a315cd29f8333dd87902ab4d5ab2e3b7f"
+            }
+          ],
+          "limitations": []
+        }
+      ],
+      "parts": [
+        {
+          "partId": "shoulder-capsule",
+          "label": "Glenohumeral capsule",
+          "selectors": [
+            "Articular capsule of glenohumeral joint.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "glenoid-labrum",
+          "label": "Glenoid labrum",
+          "selectors": [
+            "Glenoid labrum.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "shoulder-ligaments",
+          "label": "Selected glenohumeral and neighboring ligaments",
+          "selectors": [
+            "Coracohumeral ligament.r candidate",
+            "Inferior glenohumeral ligament.r candidate",
+            "Middle glenohumeral ligament.r candidate",
+            "Superior glenohumeral ligament.r candidate",
+            "Transverse humeral ligament.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        },
+        {
+          "partId": "shoulder-bones",
+          "label": "Humerus, scapula and clavicle",
+          "selectors": [
+            "Humerus.r candidate",
+            "Scapula.r candidate",
+            "Clavicle.r candidate"
+          ],
+          "sourcePath": {
+            "owner": "sources/datasets/z-anatomy",
+            "member": "joint-regional-studies/camera-contract.json"
+          },
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "z-shoulder-r02",
+          "status": "provisional",
+          "sourceIds": [
+            "source:z-anatomy:shoulder-study"
+          ],
+          "recipeEvidence": {
+            "path": "recipes/z-right-arm/README.md",
+            "sha256": "cec52a91d0b12100746426b2694eb59a315cd29f8333dd87902ab4d5ab2e3b7f"
+          },
+          "frame": {
+            "convention": "glb-y-up-m",
+            "evidence": {
+              "owner": "sources/datasets/z-anatomy",
+              "member": "joint-regional-studies/camera-contract.json"
+            },
+            "units": "m",
+            "axes": [
+              "right-handed",
+              "Y-up"
+            ]
+          },
+          "partIds": [
+            "shoulder-capsule",
+            "glenoid-labrum",
+            "shoulder-ligaments",
+            "shoulder-bones"
+          ],
+          "exports": [
+            {
+              "id": "teaching",
+              "sha256": "f2d746dfafb7b74bdcf91561a26c8806dc4e4fd05887c9c1d95fafd92a3ab09a",
+              "bytes": 671712,
+              "format": "glb",
+              "partIds": [
+                "shoulder-capsule",
+                "glenoid-labrum",
+                "shoulder-ligaments",
+                "shoulder-bones"
+              ],
+              "triangles": 36700,
+              "localPath": "exports/z-shoulder-r02/shoulder_z_native.glb"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "uses": [],
+      "unresolved": [
+        "Native source pose and schematic materials. Two source tessellation faces have zero area."
+      ]
+    }
+  ]
+}

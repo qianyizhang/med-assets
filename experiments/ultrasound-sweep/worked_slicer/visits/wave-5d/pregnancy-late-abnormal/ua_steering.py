@@ -1,5 +1,7 @@
 """Find maternal ray seats at both isolated arterial sites."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 from pathlib import Path
@@ -45,7 +47,7 @@ class RayBody:
 
 
 def mesh(record, revision, export):
-    data = json.loads(record.read_bytes())
+    data = load_recipe_asset(record)
     row = next(
         row
         for rev in data["revisions"]

@@ -12,7 +12,7 @@ async function packagedScene(rows) {
   const parts = [];
   const issues = [];
   const result = await Promise.allSettled(rows.map(async (row) => {
-    const geometry = await loadMesh(row.part, row.mesh, row.meshSha256);
+    const geometry = await loadMesh(row.part, row.mesh, row.meshSha256, row);
     if (row.rasMmFromMesh) geometry.applyMatrix4(new THREE.Matrix4().set(...row.rasMmFromMesh.flat()));
     const opacity = row.opacity ?? 1;
     const material = new THREE.MeshStandardMaterial({
@@ -107,7 +107,7 @@ export async function comparisonPlacement(placement, playerURL) {
   const { context, dimensions, pose, probe, shape, contactRig } = placement;
   const bindings = Object.entries({ ...probe, ...(context ? { context } : {}) });
   const results = await Promise.allSettled(bindings.map(([name, mesh]) =>
-    loadMesh(name, playerURL(mesh.path), mesh.sha256)));
+    loadMesh(name, playerURL(mesh.path), mesh.sha256, mesh)));
   const failure = results.find(result => result.status === 'rejected');
   if (failure) {
     for (const result of results) if (result.status === 'fulfilled') result.value.dispose();

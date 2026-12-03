@@ -18,4 +18,8 @@ Run from the repository root in the Wave 5 Python 3.12 ultrasound environment.
 python models/pregnancy_first_abnormal_ultrasound/rebuild.py "$FRESH_EXPORTS"
 ```
 
-The recipe checks all pinned inputs before writing and emits the mesh identities and triangle counts. Compare each result with the exact [owner record](asset.record.json), then replay the [worked declarations and checks](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-first-abnormal/README.md). The fitted exports are provisional until the composed acquisitions pass independent review.
+The recipe checks all pinned inputs before writing and emits the mesh identities and triangle counts. Compare each result with the exact [owner record](asset.record.json), then replay the [worked declarations and checks](../../lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/README.md). The fitted exports are provisional until the composed acquisitions pass independent review.
+
+## Wave 2 placement audit
+
+Keep the `r01` calibrated fetus and six landmarks. The 62/63 base scale and local crown/rump taper leave 1.90 mm maximum affine and 2.73 mm maximum rigid residuals on the fetus. The separate 4.5 mm nuchal pocket and skin and four limbs retain the exact case geometry. The cardiac interface and stomach use the [normal owner’s exact ellipsoids](../pregnancy_first_normal_worked/asset.record.json). The saved phase-zero cardiac depth and the left stomach center determine their translations. The largest saved cut endpoint movement was 0.000007 mm. The amnion and cervical canal still use their existing governed references.

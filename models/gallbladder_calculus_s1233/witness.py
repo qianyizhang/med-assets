@@ -10,6 +10,10 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -74,7 +78,7 @@ def main():
     recipe = runpy.run_path(str(HERE / "rebuild.py"))
     rendering = runpy.run_path(str(HERE.parents[1] / "src/med_assets/rendering.py"))
     digest = rendering["sha256"]
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = single_asset(HERE / "asset.record.json")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     rendering["configure_scene"](scene)
@@ -97,7 +101,7 @@ def main():
     objects = {"donor": object_mesh(scene, "donor", host - center, host_faces)}
     ids = {}
     for export in record["revisions"][0]["exports"]:
-        path = recipe["REPO"] / export["path"]
+        path = HERE / export["localPath"]
         if digest(path) != export["sha256"]:
             raise ValueError(f"Witness input differs from the owner record: {path}")
         key = export["id"]

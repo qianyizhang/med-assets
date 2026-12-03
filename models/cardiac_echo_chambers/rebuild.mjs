@@ -4,7 +4,6 @@ import {join, resolve} from 'node:path';
 import {heartFrame} from '../../experiments/ultrasound-sweep/cardiac/heart-geometry.js';
 import {registeredEchoParts} from './motion.mjs';
 
-const owner = 'models/cardiac_echo_chambers';
 const root = resolve(import.meta.dirname, '../..');
 const sourceHashes = {
   'cardiac/heart-geometry.js': 'fa2c0be77e3d6eff9b651de1dd5875cad6f806a7df0f4442137d11fdec03c89e',
@@ -31,14 +30,14 @@ export function packMesh({positions, indices}) {
 function sourcePins() {
   const frozen = Object.entries(sourceHashes).map(([name, sha]) => {
     const path = 'experiments/ultrasound-sweep/' + name;
-    const evidence = proof(path, readFileSync(join(root, path)));
+    const evidence = proof({owner: 'experiments/ultrasound-sweep', member: name}, readFileSync(join(root, path)));
     if (evidence.sha256 !== sha) throw new Error('Frozen authored source changed: ' + path);
     return {title: name, sourceType: 'frozen authored source', ...evidence};
   });
   const runtime = {
     title: 'Portable mesh motion interface',
     sourceType: 'registered authored export adapter',
-    ...proof(owner + '/motion.mjs', readFileSync(join(import.meta.dirname, 'motion.mjs'))),
+    ...proof('motion.mjs', readFileSync(join(import.meta.dirname, 'motion.mjs'))),
   };
   return [...frozen, runtime].map((row, index) => ({
     sourceId: 'source:authored:cardiac-echo-chambers-' + index,
@@ -60,7 +59,7 @@ export function build(destination) {
     writeFileSync(join(destination, path), bytes);
     exports.push({
       id, format: 'mesh', partIds: [id], triangles: mesh.indices.length / 3,
-      ...proof(owner + '/' + path, bytes),
+      sha256: sha256(bytes), bytes: bytes.length, localPath: path,
     });
     layout[id] = {
       vertices: mesh.positions.length / 3,
@@ -71,14 +70,12 @@ export function build(destination) {
     };
   }
   writeFileSync(join(destination, 'exports/r01/pose.json'), JSON.stringify({parts: layout}, null, 2) + '\n');
-  const recipeEvidence = proof(owner + '/rebuild.mjs', readFileSync(join(import.meta.dirname, 'rebuild.mjs')));
+  const recipeEvidence = proof('rebuild.mjs', readFileSync(join(import.meta.dirname, 'rebuild.mjs')));
   const record = {
-    schemaVersion: 1,
     assetId: 'anatomy:authored:cardiac-echo-chambers',
     title: 'Registered echo chamber walls, lumens and major vessels',
     kind: 'model',
     status: 'provisional',
-    owner,
     concepts: [],
     sources,
     parts: [...parts.keys()].map((partId) => ({partId, label: partId.replaceAll('-', ' '), registration: 'native'})),
@@ -93,12 +90,12 @@ export function build(destination) {
         convention: 'packed-mesh-mm',
         units: 'mm',
         axes: ['left-handed', '+X patient left', '+Y apex to base', '+Z posterior'],
-        evidence: owner + '/README.md',
+        evidence: 'README.md',
       },
       exports,
       qualifications: [],
     }],
-    exports: exports.map(({path, sha256, bytes, triangles}) => ({path, sha256, bytes, triangles})),
+    exports: exports.map(({localPath, sha256, bytes, triangles}) => ({sha256, bytes, triangles, localPath})),
     artifacts: [],
     uses: [],
     retirement: null,
@@ -106,7 +103,7 @@ export function build(destination) {
       'Echo-normal subcostal-4c frame 27 holds the pericardial assertion on ordinary playback. No two apposed pericardial layers exist in the source anatomy.',
     ],
   };
-  writeFileSync(join(destination, 'asset.record.json'), JSON.stringify(record, null, 2) + '\n');
+  writeFileSync(join(destination, 'asset.record.json'), JSON.stringify({schemaVersion: 2, assets: [record]}, null, 2) + '\n');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {

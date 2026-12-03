@@ -1,154 +1,169 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:pregnancy-early-context",
-  "title": "Static seven-week ultrasound context exteriors",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/pregnancy_early_ultrasound_context",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:authored:gestational-model-early-context",
-      "title": "Authored seven-week cardiac region and maternal bladder zero surfaces",
-      "sourceType": "retained modeled fields",
-      "subject": "authored-pregnancy-7-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/build_early_pregnancy.py",
-      "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552",
-      "bytes": 14044,
-      "evidence": [
+      "assetId": "anatomy:authored:pregnancy-early-context",
+      "title": "Static seven-week ultrasound context exteriors",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
         {
-          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
-          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
-          "bytes": 9634
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "models/pregnancy_early_ultrasound_context/inputs.json",
-          "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
-          "bytes": 2207
-        },
-        {
-          "path": "models/pregnancy_early_ultrasound_context/README.md",
-          "sha256": "89e6062080aae2d88165f2fe04d1c6d50fffd68fde36d2b162cc17a2a2a7486c",
-          "bytes": 1507
-        },
-        {
-          "path": "models/pregnancy_early_ultrasound_context/rebuild.py",
-          "sha256": "783ea41d50ebb203b2f39d679478e403695a228524b645d85a7955ae4ebd4452",
-          "bytes": 1957
+          "sourceId": "source:authored:gestational-model-early-context",
+          "title": "Authored seven-week cardiac region and maternal bladder zero surfaces",
+          "sourceType": "retained modeled fields",
+          "subject": "authored-pregnancy-7-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "build_early_pregnancy.py"
+          },
+          "sha256": "2d2cf3f254fb10abee8b7b99d60133056e9e8111e0fc04e19c7af6a9ad6a8552",
+          "bytes": 14044,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "pregnancy_anatomy.py"
+              },
+              "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+              "bytes": 9634
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": "inputs.json",
+              "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+              "bytes": 2207
+            },
+            {
+              "path": "README.md",
+              "sha256": "89e6062080aae2d88165f2fe04d1c6d50fffd68fde36d2b162cc17a2a2a7486c",
+              "bytes": 1507
+            },
+            {
+              "path": "rebuild.py",
+              "sha256": "783ea41d50ebb203b2f39d679478e403695a228524b645d85a7955ae4ebd4452",
+              "bytes": 1957
+            }
+          ],
+          "limitations": [
+            "Static contextual exterior orientation in the exact authored seven-week sweep."
+          ]
         }
       ],
-      "limitations": [
-        "Static contextual exterior orientation in the exact authored seven-week sweep."
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "cardiac-region",
-      "label": "Static embryonic cardiac region",
-      "registration": "native"
-    },
-    {
-      "partId": "maternal-bladder",
-      "label": "Maternal bladder exterior",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
-      "status": "provisional",
-      "recipe": "models/pregnancy_early_ultrasound_context/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/pregnancy_early_ultrasound_context/inputs.json",
-        "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
-        "bytes": 2207
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "authored-pregnancy-7-weeks",
-        "sweep": "pregnancy-early",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/pregnancy_early_ultrasound_context/README.md"
-      },
-      "sourceIds": [
-        "source:authored:gestational-model-early-context"
-      ],
-      "partIds": [
-        "cardiac-region"
-      ],
-      "exports": [
+      "parts": [
         {
-          "id": "cardiac-region",
-          "path": "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
-          "format": "mesh",
+          "partId": "cardiac-region",
+          "label": "Static embryonic cardiac region",
+          "registration": "native"
+        },
+        {
+          "partId": "maternal-bladder",
+          "label": "Maternal bladder exterior",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "inputs.json",
+            "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+            "bytes": 2207
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-7-weeks",
+            "sweep": "pregnancy-early",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "source:authored:gestational-model-early-context"
+          ],
           "partIds": [
             "cardiac-region"
           ],
-          "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
-          "bytes": 116384,
-          "triangles": 6464
-        }
-      ]
-    },
-    {
-      "revisionId": "r02",
-      "status": "provisional",
-      "recipe": "models/pregnancy_early_ultrasound_context/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/pregnancy_early_ultrasound_context/inputs.json",
-        "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
-        "bytes": 2207
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "authored-pregnancy-7-weeks",
-        "sweep": "pregnancy-early",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/pregnancy_early_ultrasound_context/README.md"
-      },
-      "sourceIds": [
-        "source:authored:gestational-model-early-context"
-      ],
-      "partIds": [
-        "maternal-bladder"
-      ],
-      "exports": [
+          "exports": [
+            {
+              "id": "cardiac-region",
+              "format": "mesh",
+              "partIds": [
+                "cardiac-region"
+              ],
+              "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
+              "bytes": 116384,
+              "triangles": 6464,
+              "localPath": "exports/r01/cardiac-region.mesh"
+            }
+          ]
+        },
         {
-          "id": "maternal-bladder",
-          "path": "models/pregnancy_early_ultrasound_context/exports/r02/maternal-bladder.mesh",
-          "format": "mesh",
+          "revisionId": "r02",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "inputs.json",
+            "sha256": "bcc1012e2b2f5c9e6926dfc8f9a5a3965d0a0f9e69395540cbeb5d4635f3ffcb",
+            "bytes": 2207
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-7-weeks",
+            "sweep": "pregnancy-early",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "source:authored:gestational-model-early-context"
+          ],
           "partIds": [
             "maternal-bladder"
           ],
-          "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
-          "bytes": 261896,
-          "triangles": 14548
+          "exports": [
+            {
+              "id": "maternal-bladder",
+              "format": "mesh",
+              "partIds": [
+                "maternal-bladder"
+              ],
+              "sha256": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
+              "bytes": 261896,
+              "triangles": 14548,
+              "localPath": "exports/r02/maternal-bladder.mesh"
+            }
+          ]
         }
       ]
     }

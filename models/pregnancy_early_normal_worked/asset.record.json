@@ -1,220 +1,188 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:pregnancy-early-normal-worked",
-  "title": "Seven-week worked normal pregnancy surfaces",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/pregnancy_early_normal_worked",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:authored:pregnancy-early@r01:embryo",
-      "title": "Governed static embryo",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-7-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_early_ultrasound/exports/r01/embryo.mesh",
-      "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
-      "bytes": 54032
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
-      "title": "Governed static cardiac interface",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-7-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
-      "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
-      "bytes": 116384
-    },
-    {
-      "sourceId": "source:authored:worked-pregnancy-early-normal-sampler",
-      "title": "Worked case calibration and adnexal fields",
-      "sourceType": "retained authored fields",
-      "subject": "authored-pregnancy-7-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
-      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
-      "bytes": 12659
-    }
-  ],
-  "parts": [
-    {
-      "partId": "embryo",
-      "label": "Embryo",
-      "registration": "synthetic"
-    },
-    {
-      "partId": "cardiac-region",
-      "label": "Cardiac region",
-      "registration": "synthetic"
-    },
-    {
-      "partId": "left-ovary",
-      "label": "Left ovary",
-      "registration": "synthetic"
-    },
-    {
-      "partId": "left-follicles",
-      "label": "Left follicles",
-      "registration": "synthetic"
-    },
-    {
-      "partId": "right-ovary",
-      "label": "Right ovary",
-      "registration": "synthetic"
-    },
-    {
-      "partId": "right-follicles",
-      "label": "Right follicles",
-      "registration": "synthetic"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:pregnancy-early-normal-worked",
+      "title": "Seven-week worked normal pregnancy surfaces",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "sourceIds": [
-        "anatomy:authored:pregnancy-early@r01:embryo",
-        "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
-        "source:authored:worked-pregnancy-early-normal-sampler"
-      ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "authored-pregnancy-7-weeks",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/pregnancy_early_normal_worked/README.md"
-      },
-      "partIds": [
-        "embryo",
-        "cardiac-region",
-        "left-ovary",
-        "left-follicles",
-        "right-ovary",
-        "right-follicles"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "embryo",
-          "path": "models/pregnancy_early_normal_worked/exports/r01/embryo.mesh",
-          "sha256": "9a8ace683ed4182bc89fc28135ee514cb2c107df702e37028a12d1170192a4ce",
+          "sourceId": "anatomy:authored:pregnancy-early@r01:embryo",
+          "title": "Governed static embryo",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-7-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
           "bytes": 54032,
-          "format": "mesh",
-          "triangles": 3000,
-          "partIds": [
-            "embryo"
-          ]
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-early",
+            "revision": "r01",
+            "export": "embryo"
+          }
         },
         {
-          "id": "cardiac-region",
-          "path": "models/pregnancy_early_normal_worked/exports/r01/cardiac-region.mesh",
-          "sha256": "dc898b9a513a270cc3639cb4527ea484321a10cdc4d1e8b95943b70466470b8c",
+          "sourceId": "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+          "title": "Governed static cardiac interface",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-7-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
           "bytes": 116384,
-          "format": "mesh",
-          "triangles": 6464,
-          "partIds": [
-            "cardiac-region"
-          ]
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-early-context",
+            "revision": "r01",
+            "export": "cardiac-region"
+          }
         },
         {
-          "id": "left-ovary",
-          "path": "models/pregnancy_early_normal_worked/exports/r01/left-ovary.mesh",
-          "sha256": "bb2065a812870ba0b63988dc746a1446be564be8e0a6df8d58e2cee3b3fc6d6d",
-          "bytes": 23072,
-          "format": "mesh",
-          "triangles": 1280,
-          "partIds": [
-            "left-ovary"
-          ]
-        },
-        {
-          "id": "left-follicles",
-          "path": "models/pregnancy_early_normal_worked/exports/r01/left-follicles.mesh",
-          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
-          "bytes": 46136,
-          "format": "mesh",
-          "triangles": 2560,
-          "partIds": [
-            "left-follicles"
-          ]
-        },
-        {
-          "id": "right-ovary",
-          "path": "models/pregnancy_early_normal_worked/exports/r01/right-ovary.mesh",
-          "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
-          "bytes": 23072,
-          "format": "mesh",
-          "triangles": 1280,
-          "partIds": [
-            "right-ovary"
-          ]
-        },
-        {
-          "id": "right-follicles",
-          "path": "models/pregnancy_early_normal_worked/exports/r01/right-follicles.mesh",
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-          "bytes": 46136,
-          "format": "mesh",
-          "triangles": 2560,
-          "partIds": [
-            "right-follicles"
-          ]
+          "sourceId": "source:authored:worked-pregnancy-early-normal-sampler",
+          "title": "Worked case calibration and adnexal fields",
+          "sourceType": "retained authored fields",
+          "subject": "authored-pregnancy-7-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-model.js"
+          },
+          "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+          "bytes": 12659
         }
       ],
-      "qualifications": []
+      "parts": [
+        {
+          "partId": "embryo",
+          "label": "Embryo",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "cardiac-region",
+          "label": "Cardiac region",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "left-ovary",
+          "label": "Left ovary",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "left-follicles",
+          "label": "Left follicles",
+          "registration": "synthetic"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "sourceIds": [
+            "anatomy:authored:pregnancy-early@r01:embryo",
+            "anatomy:authored:pregnancy-early-context@r01:cardiac-region",
+            "source:authored:worked-pregnancy-early-normal-sampler"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-7-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "embryo",
+            "cardiac-region",
+            "left-ovary",
+            "left-follicles"
+          ],
+          "exports": [
+            {
+              "id": "embryo",
+              "sha256": "9a8ace683ed4182bc89fc28135ee514cb2c107df702e37028a12d1170192a4ce",
+              "bytes": 54032,
+              "format": "mesh",
+              "triangles": 3000,
+              "partIds": [
+                "embryo"
+              ],
+              "localPath": "exports/r01/embryo.mesh"
+            },
+            {
+              "id": "cardiac-region",
+              "sha256": "dc898b9a513a270cc3639cb4527ea484321a10cdc4d1e8b95943b70466470b8c",
+              "bytes": 116384,
+              "format": "mesh",
+              "triangles": 6464,
+              "partIds": [
+                "cardiac-region"
+              ],
+              "localPath": "exports/r01/cardiac-region.mesh"
+            },
+            {
+              "id": "left-ovary",
+              "sha256": "bb2065a812870ba0b63988dc746a1446be564be8e0a6df8d58e2cee3b3fc6d6d",
+              "bytes": 23072,
+              "format": "mesh",
+              "triangles": 1280,
+              "partIds": [
+                "left-ovary"
+              ],
+              "localPath": "exports/r01/left-ovary.mesh"
+            },
+            {
+              "id": "left-follicles",
+              "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+              "bytes": 46136,
+              "format": "mesh",
+              "triangles": 2560,
+              "partIds": [
+                "left-follicles"
+              ],
+              "localPath": "exports/r01/left-follicles.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "9a8ace683ed4182bc89fc28135ee514cb2c107df702e37028a12d1170192a4ce",
+          "bytes": 54032,
+          "triangles": 3000,
+          "localPath": "exports/r01/embryo.mesh"
+        },
+        {
+          "sha256": "dc898b9a513a270cc3639cb4527ea484321a10cdc4d1e8b95943b70466470b8c",
+          "bytes": 116384,
+          "triangles": 6464,
+          "localPath": "exports/r01/cardiac-region.mesh"
+        },
+        {
+          "sha256": "bb2065a812870ba0b63988dc746a1446be564be8e0a6df8d58e2cee3b3fc6d6d",
+          "bytes": 23072,
+          "triangles": 1280,
+          "localPath": "exports/r01/left-ovary.mesh"
+        },
+        {
+          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+          "bytes": 46136,
+          "triangles": 2560,
+          "localPath": "exports/r01/left-follicles.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "The static cardiac interface locates the procedural M-line. The model contains no physiological motion.",
+        "The worked ovarian volumes and follicles are schematic. They provide no modeled tubal anatomy or patient-specific diagnostic coverage."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/pregnancy_early_normal_worked/exports/r01/embryo.mesh",
-      "sha256": "9a8ace683ed4182bc89fc28135ee514cb2c107df702e37028a12d1170192a4ce",
-      "bytes": 54032,
-      "triangles": 3000
-    },
-    {
-      "path": "models/pregnancy_early_normal_worked/exports/r01/cardiac-region.mesh",
-      "sha256": "dc898b9a513a270cc3639cb4527ea484321a10cdc4d1e8b95943b70466470b8c",
-      "bytes": 116384,
-      "triangles": 6464
-    },
-    {
-      "path": "models/pregnancy_early_normal_worked/exports/r01/left-ovary.mesh",
-      "sha256": "bb2065a812870ba0b63988dc746a1446be564be8e0a6df8d58e2cee3b3fc6d6d",
-      "bytes": 23072,
-      "triangles": 1280
-    },
-    {
-      "path": "models/pregnancy_early_normal_worked/exports/r01/left-follicles.mesh",
-      "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
-      "bytes": 46136,
-      "triangles": 2560
-    },
-    {
-      "path": "models/pregnancy_early_normal_worked/exports/r01/right-ovary.mesh",
-      "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
-      "bytes": 23072,
-      "triangles": 1280
-    },
-    {
-      "path": "models/pregnancy_early_normal_worked/exports/r01/right-follicles.mesh",
-      "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-      "bytes": 46136,
-      "triangles": 2560
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "The static cardiac interface locates the procedural M-line. The model contains no physiological motion.",
-    "The worked ovarian volumes and follicles are schematic. They provide no modeled tubal anatomy or patient-specific diagnostic coverage."
   ]
 }

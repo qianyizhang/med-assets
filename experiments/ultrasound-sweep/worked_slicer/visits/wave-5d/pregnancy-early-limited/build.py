@@ -1,5 +1,7 @@
 """Build and check the limited early-pregnancy declaration against its frozen Worked recipe."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import subprocess
@@ -16,6 +18,7 @@ from scipy.ndimage import distance_transform_edt
 from skimage.measure import find_contours
 from verify_mesh_slicer import PITCH_MM, contour_error, grid, loop_segments, sampled_segments
 from worked_slicer.compact import encoded
+from worked_slicer.early_adnexa import SOURCES, placement
 
 from assetkit.registry import AssetRegistry, RecordExportRef
 from models.pregnancy_early_limited_ultrasound.rebuild import (
@@ -36,6 +39,7 @@ MANIFEST_SHA = "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0
 RECEIPT_SHA = "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1"
 LIMIT_MM = 0.5
 VARIANT = "pregnancy_early_limited_ultrasound"
+ADNEXA = "pregnancy_early_normal_worked"
 CHAPTER_PARTS = {
     "ta-orientation": ("uterus", "empty-cavity", "maternal-bladder", "torso"),
     "tv-location": ("uterus", "empty-cavity", "vaginal-canal", "torso"),
@@ -55,12 +59,12 @@ PARTS = {
         "#70acd8",
         0.44,
     ),
-    "left-ovary": (VARIANT, "r01", "Left ovary", "gland", "#d6866f", 0.83),
-    "left-follicles": (VARIANT, "r01", "Left ovarian follicles", "fluid", "#8cdde0", 0.89),
-    "right-ovary": (VARIANT, "r01", "Right ovary", "gland", "#d6866f", 0.83),
-    "right-follicles": (VARIANT, "r01", "Right ovarian follicles", "fluid", "#8cdde0", 0.89),
+    "left-ovary": (ADNEXA, "r01", "Left ovary", "gland", "#d6866f", 0.83),
+    "left-follicles": (ADNEXA, "r01", "Left ovarian follicles", "fluid", "#8cdde0", 0.89),
+    "right-ovary": (ADNEXA, "r01", "Right ovary", "gland", "#d6866f", 0.83),
+    "right-follicles": (ADNEXA, "r01", "Right ovarian follicles", "fluid", "#8cdde0", 0.89),
     "vaginal-canal": (VARIANT, "r01", "Modeled vaginal canal", None, "#bb8eaa", 0.23),
-    "torso": ("pregnancy_early_ultrasound", "r02", "Maternal exterior", None, "#d7aa8e", 0.12),
+    "torso": ("pregnancy_first_ultrasound", "early-torso-r02", "Maternal exterior", None, "#d7aa8e", 0.12),
 }
 
 
@@ -76,11 +80,11 @@ def claim(path):
     return {"path": f"limited/{path.name}", "bundle": "batch", **identity(path.read_bytes())}
 
 
-def frozen_data(manifest_path, player):
+def frozen_data(manifest_path, player, worked_receipt):
     manifest = manifest_path.read_bytes()
     if identity(manifest)["sha256"] != MANIFEST_SHA:
         raise ValueError("The Worked manifest differs from the independent Wave 5B pin")
-    receipt = (STUDY / "gallery-worked/receipt.json").read_bytes()
+    receipt = worked_receipt.read_bytes()
     if identity(receipt)["sha256"] != RECEIPT_SHA:
         raise ValueError("The canonical Worked receipt differs from the Wave 5B pin")
     routes = json.loads(manifest)["routes"]
@@ -108,9 +112,10 @@ def read_parts():
     registry = AssetRegistry.load_records(REPO, sorted(set(records)))
     for key, (owner, revision, label, tissue, color, opacity) in PARTS.items():
         path = f"models/{owner}/asset.record.json"
-        asset = json.loads((REPO / path).read_bytes())["assetId"]
-        ref = dict(record=path, asset=asset, revision=revision, export=key)
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(ref))
+        asset = load_recipe_asset(REPO / path)["assetId"]
+        ref = dict(asset=asset, revision=revision, export=SOURCES.get(key, key))
+        lookup = RecordExportRef.model_validate(dict(record=path, **ref))
+        _, _, export = registry.require_record_export(lookup)
         source = REPO / export.path
         pin = {"sha256": export.sha256, "bytes": export.bytes}
         verify_bytes(source.read_bytes(), {"path": export.path, **pin})
@@ -124,6 +129,7 @@ def read_parts():
             color=color,
             opacity=opacity,
             **pin,
+            **placement(key),
         )
         paths[key] = source
     return parts, paths
@@ -280,6 +286,7 @@ def verify_cuts(chapters, poses, parts, paths, out):
         mmPerUnit=VOXEL_MM,
         meshes=[
             dict(id=key, path=paths[key].relative_to(REPO).as_posix(), sha256=parts[key]["sha256"])
+            | ({"meshToVoxel": parts[key]["meshToVoxel"]} if "meshToVoxel" in parts[key] else {})
             for key in sorted(cut_parts)
         ],
         chapters=[
@@ -411,10 +418,10 @@ def interior_samples(mask, x, y):
     return np.column_stack((x[rows, cols], y[rows, cols])).round(4).tolist()
 
 
-def author(manifest, player, batch):
+def author(manifest, player, batch, visit, worked_receipt):
     out = batch / "limited"
     out.mkdir(parents=True, exist_ok=True)
-    frozen, sources = frozen_data(manifest, player)
+    frozen, sources = frozen_data(manifest, player, worked_receipt)
     parts, paths = read_parts()
     torso = decode_mesh(paths["torso"].read_bytes(), paths["torso"])
     chapters, poses, contacts = [], {}, {}
@@ -494,7 +501,7 @@ def author(manifest, player, batch):
     payload = encoded(declaration)
     if len(payload) > 250_000 or len(payload.splitlines()) > 2500:
         raise ValueError("Compact declaration exceeds the Wave 5D budget")
-    (HERE / "visit.json").write_bytes(payload)
+    visit.write_bytes(payload)
 
 
 def main():
@@ -502,8 +509,10 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("player", type=Path)
     parser.add_argument("batch", type=Path)
+    parser.add_argument("--visit", type=Path, default=HERE / "visit.json")
+    parser.add_argument("--worked-receipt", type=Path, default=STUDY / "gallery-worked/receipt.json")
     args = parser.parse_args()
-    author(args.manifest, args.player, args.batch)
+    author(args.manifest, args.player, args.batch, args.visit, args.worked_receipt)
 
 
 if __name__ == "__main__":

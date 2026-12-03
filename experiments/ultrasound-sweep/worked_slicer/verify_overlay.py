@@ -20,6 +20,8 @@ from .overlay import (
     verify_tree,
 )
 from .compact import load_visit
+
+from assetkit.ultrasound.visits import visit_path
 from .schema import ACCURACY_FILES, bundle_bytes, slug
 
 
@@ -137,7 +139,7 @@ def prepare_request(bundle, visit_paths, receipt, proofs, *, batch_bundle=None, 
     pilot_cuts = None
     has_pilot = pilot is not None
     if pilot is None:
-        pilot, _ = load_visit(PACKAGE / 'visits' / pilot_id / 'visit.json')
+        pilot, _ = load_visit(visit_path(REPO, pilot_id))
     if has_pilot or needs_pilot:
         pilot_proof = proofs / pilot_id
         pilot_proof.mkdir()

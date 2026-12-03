@@ -27,7 +27,7 @@ Each selection serves the learner task recorded in the scorecard. Look in the ow
 | Cardiac Atlas | [cardiac-static-ed.glb](../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/cardiac-static-ed.glb)<br>[ventricular-wall-motion.glb](../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/ventricular-wall-motion.glb) |
 | Heart · body shell | [heart.glb](../../models/heart/exports/texture-pack-r02/heart.glb) |
 | Pulmonary-vein component | [pulmonary_vein.glb](../../models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb) |
-| Static cardiac exterior | [static-opaque-exterior-repacked.glb](../../heart/exterior-presentation-r02/exports/static-opaque-exterior-repacked.glb) |
+| Static cardiac exterior | [static-opaque-exterior-repacked.glb](../../heart/exterior-presentation/r02/exports/static-opaque-exterior-repacked.glb) |
 
 ## Digestive
 

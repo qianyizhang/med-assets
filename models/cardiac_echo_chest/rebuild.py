@@ -8,13 +8,15 @@ import sys
 import tempfile
 from pathlib import Path
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 OWNER = Path(__file__).resolve().parent
 ROOT = OWNER.parents[1]
 TORSO = ROOT / "experiments/ultrasound-sweep/cardiac/torso"
 
 
 def replay(destination: Path) -> None:
-    record = json.loads((OWNER / "asset.record.json").read_text())
+    record = load_recipe_asset(OWNER / "asset.record.json")
     inventory = json.loads((TORSO / "geometry.json").read_text())
     with tempfile.TemporaryDirectory(prefix="echo-chest-", dir=destination.parent) as temporary:
         subprocess.run(

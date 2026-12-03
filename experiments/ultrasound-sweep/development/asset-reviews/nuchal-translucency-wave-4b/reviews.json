@@ -16,7 +16,7 @@
       "chapter": "nt",
       "part": "fetal-profile",
       "occurrence": 1,
-      "revision": "anatomy:authored:nuchal-translucency@r01:fetal-profile",
+      "revision": "anatomy:authored:pregnancy-first@r01:fetus",
       "meshSha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
       "chapterSha256": "11c85309afcc3738c222368a9a146c5f1e257fa31335ef5c8d39cbdd9fcf0b4a",
       "rubric": "docs/guides/asset-quality.md",

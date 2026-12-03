@@ -1,11 +1,9 @@
 import json
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.verify_recipe_dependencies import owner_configs, verify_graph
+from med_assets.recipe_dependencies import owner_configs, verify_graph
 
 
 class RecipeDependenciesTest(unittest.TestCase):

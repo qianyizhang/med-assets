@@ -53,8 +53,8 @@
       "bytes": 5064
     },
     "experiments/ultrasound-sweep/scene_assets.py": {
-      "sha256": "216bcef9436cef260d515fcaa450d26ace6f9470949e4b32427241b1b87eaaa9",
-      "bytes": 3528
+      "sha256": "9701c357b281bf5e4f8a2a6254368545f2e93b92a7567f65627c1392ed16610d",
+      "bytes": 3587
     },
     "src/med_assets/triangle_geometry.py": {
       "sha256": "8eb51df1814ef76580821386ea5bf976d4b59cd2791814cf91d81af1b2520184",
@@ -69,8 +69,8 @@
       "bytes": 2131
     },
     "models/skin/recipes/navigation-trial/build.py": {
-      "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
-      "bytes": 6995
+      "sha256": "c893bd038b2dfe3c9e9e4f3e1256fa26c8b8bbf149712b631b146bf11c44e6b9",
+      "bytes": 7000
     }
   },
   "routes": {

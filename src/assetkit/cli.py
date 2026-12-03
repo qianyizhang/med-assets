@@ -10,7 +10,6 @@ from typing import Annotated, Any, Literal
 
 import typer
 
-from med_assets.artifacts import unique_keys
 from med_assets.teaching_cli import (
     REVIEW_ERRORS,
     REVIEW_FAILURE,
@@ -25,7 +24,6 @@ from . import AssetModel, Workspace
 from .build import BuildResult, plan_build, run_build, sync_manifest
 from .errors import AssetKitError
 from .inventory import format_inventory_report
-from .package_migration import preview_package_migration
 from .records import PortExpectation, check_port
 from .recovery import check_asset_recoveries
 from .registry import ExportRef
@@ -354,25 +352,6 @@ def build(
         return run_build(ws.repository, spec, apply=apply)
 
     _run(_op)
-
-
-@app.command()
-def migration_preview(
-    ctx: typer.Context,
-    mapping: Annotated[Path, typer.Argument(help="Explicit JSON mapping for selected v1 records")],
-) -> None:
-    """Preview package writes and record replacements without changing the checkout."""
-
-    try:
-        result = preview_package_migration(
-            _state(ctx).repo, json.loads(mapping.read_bytes(), object_pairs_hook=unique_keys)
-        )
-    except (AssetKitError, OSError, ValueError, KeyError, TypeError) as exc:
-        typer.echo(f"assetkit: {exc}", err=True)
-        raise typer.Exit(code=2) from exc
-    _emit(result)
-    if result["issues"]:
-        raise typer.Exit(code=2)
 
 
 @app.command()

@@ -1,282 +1,298 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:s1233:liver-window",
-  "title": "s1233 liver surface",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/liver_s1233",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver",
-      "title": "TotalSegmentator v2.0.1 s1233 liver mask",
-      "sourceType": "external segmentation",
-      "sha256": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
-      "license": "CC BY 4.0; retain the Workshop label-source notices",
-      "url": "https://zenodo.org/records/10047263"
-    },
-    {
-      "sourceId": "source:med-assets:s1233:kidney-right-r01",
-      "title": "Exact s1233 right renal exterior r01",
-      "sourceType": "Repository teaching export",
-      "path": "models/kidney_right_s1233/exports/r01/kidney-right.mesh",
-      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
-      "bytes": 86432,
-      "license": "Derived from TotalSegmentator v2.0.1 (CC BY 4.0); retain the Workshop label-source notices"
-    }
-  ],
-  "parts": [
-    {
-      "partId": "liver",
-      "label": "Liver",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:s1233:liver-window",
+      "title": "s1233 liver surface",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "source:totalsegmentator-v2.0.1:s1233:liver"
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver",
+          "title": "TotalSegmentator v2.0.1 s1233 liver mask",
+          "sourceType": "external segmentation",
+          "sha256": "0e37697cde4bf2f6042fa89d338cfbe71d85b4b44e42801840be5612c4785980",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
+        },
+        {
+          "sourceId": "source:med-assets:s1233:kidney-right-r01",
+          "title": "Exact s1233 right renal exterior r01",
+          "sourceType": "Repository teaching export",
+          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+          "bytes": 86432,
+          "license": "Derived from TotalSegmentator v2.0.1 (CC BY 4.0); retain the Workshop label-source notices",
+          "ref": {
+            "asset": "anatomy:s1233:kidney-right",
+            "revision": "r01",
+            "export": "kidney-right"
+          }
+        }
       ],
-      "partIds": [
-        "liver"
+      "parts": [
+        {
+          "partId": "liver",
+          "label": "Liver",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "source:totalsegmentator-v2.0.1:s1233:liver"
+          ],
+          "partIds": [
+            "liver"
+          ],
+          "exports": [
+            {
+              "id": "liver",
+              "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
+              "bytes": 2217704,
+              "format": "mesh",
+              "triangles": 123204,
+              "partIds": [
+                "liver"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/liver.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "r02",
+          "status": "provisional",
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "source:totalsegmentator-v2.0.1:s1233:liver"
+          ],
+          "partIds": [
+            "liver"
+          ],
+          "exports": [
+            {
+              "id": "liver",
+              "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+              "bytes": 216032,
+              "format": "mesh",
+              "triangles": 12000,
+              "partIds": [
+                "liver"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r02/liver.mesh"
+            }
+          ],
+          "qualifications": [],
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "e2c33f70326d9b292ae19f44a036f9177b6abd5e71feda801bc504125aee5060"
+          }
+        },
+        {
+          "revisionId": "right-renal-r01",
+          "status": "provisional",
+          "recipe": "recipes/right-renal-r01/fit.py",
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "source:totalsegmentator-v2.0.1:s1233:liver",
+            "source:med-assets:s1233:kidney-right-r01"
+          ],
+          "partIds": [
+            "liver"
+          ],
+          "exports": [
+            {
+              "id": "liver",
+              "sha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
+              "bytes": 756032,
+              "format": "mesh",
+              "triangles": 42000,
+              "partIds": [
+                "liver"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/right-renal-r01/liver.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "retopology.py",
+          "sha256": "39d8ec42268db783269eb7a093c2dce4dcd0267ed2bcbe1e7b778a2e44223c25",
+          "bytes": 1623
+        },
+        {
+          "path": "recipes/right-renal-r01/fit.py",
+          "sha256": "a66f9f1cd7a69d1ee84643c7993c442c58873bd9b1999094c48e33c45c412f7f",
+          "bytes": 5705
+        },
+        {
+          "path": "recipes/right-renal-r01/retopology.py",
+          "sha256": "c5b1964d0a0c60037d03ad15ef0ee8cdf78eaa83ce9bc318b5b8b12df3615996",
+          "bytes": 2167
+        },
+        {
+          "path": "recipes/right-renal-r01/freeze.py",
+          "sha256": "fac6a27142be91242bb8609ef7d9406df696db2dc96c40991b9f12d5a82a238a",
+          "bytes": 7590
+        },
+        {
+          "path": "recipes/right-renal-r01/frozen.json",
+          "sha256": "89ab0e524fe5e77fe7cb2a0d37393a7cc9519af4620af62b8df2937d29bed31c",
+          "bytes": 300577
+        }
       ],
       "exports": [
         {
-          "id": "liver",
-          "path": "models/liver_s1233/exports/r01/liver.mesh",
           "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
           "bytes": 2217704,
-          "format": "mesh",
-          "triangles": 123204,
-          "partIds": [
-            "liver"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "r02",
-      "status": "provisional",
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "source:totalsegmentator-v2.0.1:s1233:liver"
-      ],
-      "partIds": [
-        "liver"
-      ],
-      "exports": [
+          "localPath": "exports/r01/liver.mesh"
+        },
         {
-          "id": "liver",
-          "path": "models/liver_s1233/exports/r02/liver.mesh",
           "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
           "bytes": 216032,
-          "format": "mesh",
-          "triangles": 12000,
-          "partIds": [
-            "liver"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        }
-      ],
-      "qualifications": [],
-      "recipeEvidence": {
-        "path": "models/liver_s1233/rebuild.py",
-        "sha256": "f68f91512f295ce0adf276775e3b7f41036183a9bcf1e366a044d23b2dc6785f"
-      }
-    },
-    {
-      "revisionId": "right-renal-r01",
-      "status": "provisional",
-      "recipe": "recipes/right-renal-r01/fit.py",
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "source:totalsegmentator-v2.0.1:s1233:liver",
-        "source:med-assets:s1233:kidney-right-r01"
-      ],
-      "partIds": [
-        "liver"
-      ],
-      "exports": [
+          "localPath": "exports/r02/liver.mesh"
+        },
         {
-          "id": "liver",
-          "path": "models/liver_s1233/exports/right-renal-r01/liver.mesh",
           "sha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
           "bytes": 756032,
-          "format": "mesh",
-          "triangles": 42000,
-          "partIds": [
-            "liver"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
+          "localPath": "exports/right-renal-r01/liver.mesh"
         }
       ],
-      "qualifications": []
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "Teaching qualification remains open. The pilot verifies delivery identity and the source grid."
+      ]
     }
-  ],
-  "artifacts": [
-    {
-      "path": "models/liver_s1233/retopology.py",
-      "sha256": "39d8ec42268db783269eb7a093c2dce4dcd0267ed2bcbe1e7b778a2e44223c25",
-      "bytes": 1623
-    },
-    {
-      "path": "models/liver_s1233/recipes/right-renal-r01/fit.py",
-      "sha256": "a66f9f1cd7a69d1ee84643c7993c442c58873bd9b1999094c48e33c45c412f7f",
-      "bytes": 5705
-    },
-    {
-      "path": "models/liver_s1233/recipes/right-renal-r01/retopology.py",
-      "sha256": "c5b1964d0a0c60037d03ad15ef0ee8cdf78eaa83ce9bc318b5b8b12df3615996",
-      "bytes": 2167
-    },
-    {
-      "path": "models/liver_s1233/recipes/right-renal-r01/freeze.py",
-      "sha256": "fac6a27142be91242bb8609ef7d9406df696db2dc96c40991b9f12d5a82a238a",
-      "bytes": 7590
-    },
-    {
-      "path": "models/liver_s1233/recipes/right-renal-r01/frozen.json",
-      "sha256": "89ab0e524fe5e77fe7cb2a0d37393a7cc9519af4620af62b8df2937d29bed31c",
-      "bytes": 300577
-    }
-  ],
-  "exports": [
-    {
-      "path": "models/liver_s1233/exports/r01/liver.mesh",
-      "sha256": "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089",
-      "bytes": 2217704
-    },
-    {
-      "path": "models/liver_s1233/exports/r02/liver.mesh",
-      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
-      "bytes": 216032
-    },
-    {
-      "path": "models/liver_s1233/exports/right-renal-r01/liver.mesh",
-      "sha256": "dbc37a521596be69b95474308c2bdef400117b9d4a6f8b9ad61e2b6bdde014e0",
-      "bytes": 756032
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "Teaching qualification remains open. The pilot verifies delivery identity and the source grid."
   ]
 }

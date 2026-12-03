@@ -1,5 +1,7 @@
 """Independent geometric and acoustic sample reference for the two cyst cuts."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import os
@@ -12,7 +14,7 @@ import numpy as np
 from breast_anatomy import AnteriorSurface
 from verify_mesh_slicer import contour_error, endpoint_error, loop_segments, sampled_segments
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[2]
@@ -24,11 +26,11 @@ BASE = "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49"
 FRAME_IDS = ("breast-cyst-radial", "breast-cyst-anti")
 FREEZE_SHA = "3cf8e7a4caf5b8d75a484f6ef52d2fd2caeb0f6b71f9791f8e328a62b4438191"
 PARTS = {
-    "torso-focused": (CONTEXT, "torso-focused-r01", "torso", "torso-focused.mesh",
+    "torso-focused": (CONTEXT, "torso-shared-r01", "torso", "torso-focused.mesh",
                       "HRA focused torso", "#c58e78", None, 0.32),
     "papilla": (CONTEXT, "r02", "nipple", "nipple-focused.mesh",
                 "Left native papilla", "#dd9d97", "nipple", 0.65),
-    "breast-fat": (CONTEXT, "r04", "breast-fat", "fat-focused.mesh",
+    "breast-fat": (CONTEXT, "fat-shared-r01", "breast-fat", "fat-focused.mesh",
                     "HRA breast envelope", "#d1a771", None, 0.2),
     "pectoral": (CONTEXT, "pectoralis-r01", "pectoralis", "pectoralis.mesh",
                  "Modeled pectoral plane", "#af575a", "muscle", 0.55),
@@ -52,12 +54,15 @@ def part_rows():
     rows, exports = [], {}
     for part, (owner, revision, export, file, label, color, tissue, opacity) in PARTS.items():
         record_path = f"{owner}/asset.record.json"
-        asset = json.loads((REPO / record_path).read_bytes())["assetId"]
-        reference = {"asset": asset, "revision": revision, "export": export, "record": record_path}
-        _, _, item = registry.require_record_export(RecordExportRef.model_validate(reference))
-        exports[part] = item.path
+        asset = load_recipe_asset(REPO / record_path)["assetId"]
+        reference = ExportRef(asset=asset, revision=revision, export=export)
+        resolved = registry.require_export(reference)
+        if resolved.local_path is None:
+            raise ValueError(f"Worked replay requires a local mesh for {reference.key}")
+        exports[part] = resolved.local_path.relative_to(REPO).as_posix()
+        item = resolved.pin
         rows.append({"id": part, "label": label, "color": color, "opacity": opacity, "tissue": tissue,
-                     "displayOnly": tissue is None, "file": file, "ref": reference, "sha256": item.sha256,
+                     "displayOnly": tissue is None, "file": file, "ref": reference.model_dump(), "sha256": item.sha256,
                      "bytes": item.bytes})
     return rows, exports
 

@@ -13,5 +13,5 @@ The local GLB contains 31,200 triangles in 2,093,088 bytes. Its SHA-256 is `4cb7
 From the repository root, use the hydrated source and Python 3.12 and Pillow 13.0.0. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/lung_left/recipes/teaching-economy-r01.json .artifacts/rebuild-lung_left-teaching-economy-r01
+uv run --with Pillow==13.0.0 python tools/rebuild_asset.py models/lung_left/recipes/teaching-economy-r01.json .artifacts/rebuild-lung_left-teaching-economy-r01
 ```

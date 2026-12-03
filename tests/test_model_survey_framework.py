@@ -12,10 +12,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-recipe = Path(__file__).resolve().parents[1] / 'sites/anatomy-gallery/tools/framework.py'
-spec = importlib.util.spec_from_file_location('survey_framework', recipe)
-framework = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(framework)
+TOOLS = Path(__file__).resolve().parents[1] / 'sites/anatomy-gallery/tools'
+with patch.object(sys, 'path', [str(TOOLS), *sys.path]):
+    import framework
+
+recipe = TOOLS / 'framework.py'
 
 
 class FrameworkTests(unittest.TestCase):
@@ -166,7 +167,6 @@ import importlib.util, sys
 from pathlib import Path
 assert importlib.util.find_spec('assetkit') is None
 assert importlib.util.find_spec('pydantic') is None
-sys.path.insert(0, str(Path(sys.argv[1]) / 'tools'))
 from framework import compile_library
 compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
 '''
@@ -177,8 +177,8 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
 
         def compile_isolated():
             return subprocess.run(
-                [sys.executable, '-I', '-S', '-c', launcher, str(recipe.parents[1]), str(self.output)],
-                env=environment, capture_output=True, text=True,
+                [sys.executable, '-E', '-S', '-c', launcher, str(recipe.parents[1]), str(self.output)],
+                cwd=TOOLS, env=environment, capture_output=True, text=True,
             )
 
         projection.write_text(json.dumps(bindings))
@@ -235,12 +235,11 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
         # Exercise the normal command with a valid framework and a mismatched delivery row.
         site = self.site
         (site/'tools').mkdir()
-        for name in ('src/med_assets/__init__.py', 'src/med_assets/artifacts.py',
-                     'src/med_assets/derivatives.py', 'src/med_assets/teaching.py',
-                     'transport/tools/delivery_catalog.py'):
-            shared = site.parents[1] / name
-            shared.parent.mkdir(parents=True, exist_ok=True)
-            shared.write_bytes((recipe.parents[3] / name).read_bytes())
+        # Make the toolkit available while excluding the installed project and third-party packages.
+        toolkit = site.parents[1] / 'src'
+        shutil.copytree(recipe.parents[3] / 'src/med_assets', toolkit / 'med_assets',
+                        ignore=shutil.ignore_patterns('__pycache__'))
+        environment = {**os.environ, 'PYTHONPATH': str(toolkit)}
         for name in ('framework.py', 'gallery_runtime.py', 'restore_snapshot.py'):
             (site/'tools'/name).write_bytes((recipe.parent/name).read_bytes())
         gallery = site/'app/src/content/gallery'
@@ -263,9 +262,9 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
                     {**row, 'sha256': 'b'*64} if row == broken else row
                     for row in (adrenal_row, witness)
                 ]}))
-                result = subprocess.run([sys.executable, '-I', '-S', str(site/'tools/framework.py'),
+                result = subprocess.run([sys.executable, '-S', str(site/'tools/framework.py'),
                                          '--source', str(self.source), '--output', str(self.output)],
-                                        capture_output=True, text=True)
+                                        env=environment, capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(f"Delivery index differs from the pinned review: {broken['path']}", result.stderr)
                 self.assertFalse(self.output.exists())
@@ -491,16 +490,19 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
         runtime = importlib.util.module_from_spec(runtime_spec)
         runtime_spec.loader.exec_module(runtime)
         repo = self.output
+        from assetkit.discovery import manifests
+
         nasal = 'models/nose_sinuses/asset.record.json'
         for path in (
             'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json',
-            nasal, 'models/trachea/asset.record.json',
+            *(p.relative_to(recipe.parents[3]) for p in manifests(recipe.parents[3], 'asset.record.json')),
         ):
             target = repo / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((recipe.parents[3] / path).read_bytes())
         record = json.loads((repo / nasal).read_text())
-        revision = next(row for row in record['revisions'] if row['revisionId'] == 'nih3d-airspace-r01')
+        asset, = record['assets']
+        revision = next(row for row in asset['revisions'] if row['revisionId'] == 'nih3d-airspace-r01')
         export = next(item for item in revision['exports'] if item['id'] == 'cast')
         export['format'] = 'stl'
         (repo / nasal).write_text(json.dumps(record))

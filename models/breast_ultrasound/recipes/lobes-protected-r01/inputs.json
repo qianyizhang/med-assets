@@ -70,8 +70,8 @@
       "bytes": 6851
     },
     "models/skin/recipes/navigation-trial/build.py": {
-      "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
-      "bytes": 6995
+      "sha256": "c893bd038b2dfe3c9e9e4f3e1256fa26c8b8bbf149712b631b146bf11c44e6b9",
+      "bytes": 7000
     }
   },
   "heldReducer": "models/skin/recipes/navigation-trial/build.py",

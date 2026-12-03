@@ -96,8 +96,8 @@ class UltrasoundProgressTests(unittest.TestCase):
                 ("rubric-mismatch", [4, 4, 4, 4], {}, False, False),
             ):
                 with self.subTest(name=name):
-                    document = owner if name == "all-threes" else {
-                        "schemaVersion": 2, "assets": [other, owner]
+                    document = {
+                        "schemaVersion": 2, "assets": [owner] if name == "all-threes" else [other, owner]
                     }
                     (repo / ref.record).write_text(json.dumps(document))
                     scores = dict(zip(AXES, values, strict=True))

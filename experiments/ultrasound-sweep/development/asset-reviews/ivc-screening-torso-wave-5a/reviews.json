@@ -8,8 +8,8 @@
       "part": "torso",
       "meshSha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
       "baseline": "2a67fc803f740fc91dce1133446352db2a557d225b8af046bd288c369846abc9",
-      "revision": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the right subcostal probe seat and orient the long-axis and transverse IVC fields at frames 12 and 48.",
@@ -27,12 +27,12 @@
       },
       "note": "The assessment covers the static exterior probe seat and saved field orientation at the named stops. The original scan, overlay and worked lesson bytes are preserved.",
       "comparison": {
-        "label": "IVC long axis \u00b7 frame 12",
+        "label": "IVC long axis · frame 12",
         "candidate": "asset-reviews/ivc-screening-torso-wave-5a/ivc-frame-12.webp",
         "candidateLabel": "Matched retained and reduced views",
         "views": [
           {
-            "label": "IVC transverse view \u00b7 frame 48",
+            "label": "IVC transverse view · frame 48",
             "candidate": "asset-reviews/ivc-screening-torso-wave-5a/ivc-frame-48.webp",
             "candidateLabel": "Matched retained and reduced views"
           }
@@ -43,7 +43,9 @@
           "label": "Probe contact and matched view evidence",
           "href": "asset-reviews/ivc-screening-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso"
     },
     {
       "source": "sweep",
@@ -51,8 +53,8 @@
       "part": "torso",
       "meshSha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
       "baseline": "efdaa06c68113f6113f83777d6f64ed53a546b4ccf558fa3593033052ab2c03d",
-      "revision": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the anterior probe seat and orient the saved field relative to the aorta and posterior spine at frames 12, 30 and 48.",
@@ -70,17 +72,17 @@
       },
       "note": "The assessment covers the static exterior probe seat and saved field orientation at the named stops. The original scan, overlay and worked lesson bytes are preserved.",
       "comparison": {
-        "label": "Proximal aorta \u00b7 frame 12",
+        "label": "Proximal aorta · frame 12",
         "candidate": "asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-12.webp",
         "candidateLabel": "Matched retained and reduced views",
         "views": [
           {
-            "label": "Mid aorta \u00b7 frame 30",
+            "label": "Mid aorta · frame 30",
             "candidate": "asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-30.webp",
             "candidateLabel": "Matched retained and reduced views"
           },
           {
-            "label": "Above iliac bifurcation \u00b7 frame 48",
+            "label": "Above iliac bifurcation · frame 48",
             "candidate": "asset-reviews/ivc-screening-torso-wave-5a/aortic-screening-frame-48.webp",
             "candidateLabel": "Matched retained and reduced views"
           }
@@ -91,7 +93,9 @@
           "label": "Probe contact and matched view evidence",
           "href": "asset-reviews/ivc-screening-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso"
     }
   ],
   "evidenceSha256": {

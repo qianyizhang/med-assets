@@ -1,7 +1,6 @@
 """Replay the empty uterine cavity and bilateral adnexa in native maternal RAS."""
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
@@ -9,10 +8,12 @@ import pymeshlab
 import trimesh
 from build_early_pregnancy import uterine_corpus
 from geometry import VOXEL_MM
-from med_assets.artifacts import verify_bytes
 from pregnancy_anatomy import ellipsoid, smooth_union, tapered_segment
 from prepare_scenes import mesh_bytes
 from skimage.measure import marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
+from med_assets.artifacts import verify_bytes
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -27,6 +28,10 @@ VAGINAL_RADII = (20, 7, 12)
 OVARY_RADII = (10, 6, 7)
 FOLLICLES = (((-2, 0, 1), (3.4, 2.6, 3.4)), ((3, 0, -2), (2.1, 2.5, 2.2)))
 OVARIES = {"left": np.array([-39, -17, -10]), "right": np.array([39, -17, -10])}
+HISTORICAL_OUTPUTS = {
+    "right-ovary": (23072, "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229"),
+    "right-follicles": (46136, "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504"),
+}
 
 
 def cavity(xyz):
@@ -102,19 +107,30 @@ def parts():
 
 
 def build(destination, record=None):
-    pins = {}
-    if record:
-        for source in record["sources"]:
-            for claim in [source, *source["evidence"]]:
-                verify_bytes((REPO / claim["path"]).read_bytes(), claim)
-        pins = {export["id"]: export for export in record["revisions"][0]["exports"]}
-    destination.mkdir(parents=True, exist_ok=True)
+    if record is None:
+        record = load_recipe_asset(HERE / "asset.record.json")
+    for source in record["sources"]:
+        for claim in [source, *source.get("evidence", [])]:
+            verify_bytes((REPO / claim["path"]).read_bytes(), claim)
+    pins = {export["id"]: export for export in record["revisions"][0]["exports"]}
+    pins.update({source["ref"]["export"]: source for source in record["sources"] if "ref" in source})
+    pins.update({
+        name: {"path": f"{name}.mesh", "bytes": size, "sha256": digest}
+        for name, (size, digest) in HISTORICAL_OUTPUTS.items()
+    })
+    payloads = {}
     for name, mesh in parts():
+        if name not in pins:
+            raise ValueError(f"Unexpected or repeated generated anatomy: {name}")
         if not mesh.is_watertight or not mesh.is_winding_consistent or mesh.volume <= 0:
             raise ValueError(f"Expected closed, consistently wound anatomy: {name}")
         payload = mesh_bytes(mesh.vertices / VOXEL_MM, mesh.faces)
-        if pins:
-            verify_bytes(payload, pins[name])
+        payloads[name] = verify_bytes(payload, pins.pop(name))
+    if pins:
+        raise ValueError(f"Missing pinned anatomy: {sorted(pins)}")
+
+    destination.mkdir(parents=True, exist_ok=True)
+    for name, payload in payloads.items():
         (destination / f"{name}.mesh").write_bytes(payload)
 
 
@@ -122,7 +138,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
-    build(args.destination, json.loads((HERE / "asset.record.json").read_bytes()))
+    build(args.destination)
 
 
 if __name__ == "__main__":

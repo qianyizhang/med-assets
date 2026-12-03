@@ -1,3 +1,4 @@
+import { singlePackageAsset } from '../../tools/package-record.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
@@ -7,7 +8,7 @@ import {largestContour, polygonArea} from '../../experiments/ultrasound-sweep/ca
 import {diskTrace, diskVolume, fractionalChange} from '../../experiments/ultrasound-sweep/cardiac/measure/calculations.js';
 import {chamberTrace} from '../../experiments/ultrasound-sweep/cardiac/measure/sections.js';
 import {chapters, sample} from '../../experiments/ultrasound-sweep/cases/echo/playable.js';
-import {createScanPlane, prepareMeshShell, sliceMeshShell} from '../../experiments/ultrasound-sweep/mesh-slicer.js';
+import {createScanPlane, prepareMeshShell, sliceMeshShell} from '../../packages/ultrasound-runtime/mesh-slicer.js';
 import {annularRings, diameterRing, registeredEchoParts} from './motion.mjs';
 import {build, packMesh, sha256} from './rebuild.mjs';
 
@@ -235,7 +236,7 @@ const replay = join(output, 'replay');
 mkdirSync(output, {recursive: true});
 build(replay);
 const original = import.meta.dirname;
-const record = JSON.parse(readFileSync(join(original, 'asset.record.json')));
+const record = singlePackageAsset(JSON.parse(readFileSync(join(original, 'asset.record.json'))));
 assert.deepEqual(readFileSync(join(original, 'asset.record.json')), readFileSync(join(replay, 'asset.record.json')));
 assert.deepEqual(readFileSync(join(original, 'exports/r01/pose.json')), readFileSync(join(replay, 'exports/r01/pose.json')));
 const rests = new Map(record.revisions[0].exports.map(({id, sha256: digest}) => {

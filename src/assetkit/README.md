@@ -86,35 +86,23 @@ Run `uv run assetkit review check` to validate the maintained teaching register 
 3. Run `check-port` with an expected identity from the package assignment or an existing owner pin. Supply repeatable `--selector` flags and `--triangles` for independent expectations when available. The command requires an exact native owner and verifies every declared selector on the selected hydrated export. `--allow-lfs-pointer` permits a match on both pinned SHA-256 and size in offline CI. A pointer receipt omits mesh statistics. The Python API is `check_port(repo, PortExpectation(...))`.
 4. Follow the package's replay instructions and reader acceptance. The generic `build` command runs Python entry points, including those that require Blender. An owner-defined JSON recipe uses the package's documented command, as in the [HRA liver rebuild](../../models/liver/exports/teaching-economy-r02/README.md#rebuild). AssetKit verifies the maintained portable recipe's declared source and output pins against the record and local artifacts.
 
-### Preview a package migration
+### Package format
 
-Run `uv run assetkit migration-preview PATH_TO_MAPPING.json` to inspect the
-exact record inputs, v2 writes and replaced records. Unmapped fields or ambiguous
-ownership block the entire preview. Set each group’s `resultSha256` to the SHA-256 of its reviewed v2 JSON (sorted keys, compact separators, ASCII escapes) before applying it. Repeat previews check the full installed declaration against this digest. The
-[representative mapping](../../docs/architecture/location-independent-packages-slice-2.json)
-records the reviewed Slice 2 locations at commit `d443bfd9` and shows how to
-bind a formerly path-based source to an exact export. Use that checkout to
-repeat the preview. If the source specifies a byte pin, provide both SHA-256
-and size.
+Every active `asset.record.json` requires integer `schemaVersion: 2` and a nonempty `assets` array. Export `localPath` and recipe paths are relative to their package. A governed input uses the asset, revision and export IDs. For another governed package’s ancillary file, use `{"asset":"<assetId>","member":"<path-in-package>"}`. The [cutover record](../../docs/architecture/location-independent-packages-spec.md#repository-wide-migration) identifies the historical conversion tool and the verified batch revisions.
 
 ### Historical source recovery
 
-An `asset.record.json` source can retain its historical repository path, source
-credit, exact `sha256` and `bytes` after the payload moves to a verified public
-collection or an immutable Gallery route. Only a direct `sources` row may
-declare a `recovery` entry in v1. A v2 export can declare its own immutable
-recovery locator. The v2 locator retains the archive member or Gallery route
-when the package moves. A v2 source can omit a local path when recovery is its only locator.
+A package source or export may declare an immutable recovery locator. When recovery is the only locator, include the exact SHA-256 and byte count. Keep the original credit and issued archive member or Gallery route through a package move.
 
 For a collection use `{"kind":"collection","collection":"collection-id","member":"models/package/exports/r01/source.glb"}`.
-In v1 the member must be the historical source path. The collection catalog pins the
+The collection catalog pins the
 ZIP and the exact copy of its embedded payload manifest in `membersManifest`.
 The member's size and digest must match the source declaration. The legacy
 teaching-media backup uses its exact checksum list and a recorded member size.
 
 For Gallery use `{"kind":"gallery","route":"/assets/<sha256>/<name>"}`.
 The public delivery index must bind the exact route, byte count and digest.
-V1 also requires the source path among the route’s published or historical paths. Validation succeeds offline with matching local bytes, a matching LFS
+Validation succeeds offline with matching local bytes, a matching LFS
 pointer, or an absent historical file and its verified recovery metadata. Use
 the [transport restore procedure](../../transport/README.md#restore-an-archived-collection) to recover payload bytes for an old recipe.
 

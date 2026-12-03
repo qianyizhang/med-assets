@@ -1,244 +1,256 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:s1233:ivc",
-  "title": "s1233 inferior vena cava exterior",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/ivc_s1233",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava",
-      "title": "TotalSegmentator v2.0.1 s1233 inferior vena cava mask",
-      "sourceType": "external segmentation",
-      "sha256": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
-      "license": "CC BY 4.0; retain the Workshop label-source notices",
-      "url": "https://zenodo.org/records/10047263"
-    },
-    {
-      "sourceId": "anatomy:s1233:ivc@r01:ivc",
-      "title": "Native r01 full IVC exterior for same-field comparison",
-      "sourceType": "governed CT-derived exterior",
-      "record": "models/ivc_s1233/asset.record.json",
-      "path": "models/ivc_s1233/exports/r01/ivc.mesh",
-      "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
-      "bytes": 104396,
-      "license": "CC BY 4.0; retain the Workshop label-source notices"
-    }
-  ],
-  "parts": [
-    {
-      "partId": "inferior-vena-cava",
-      "label": "Inferior vena cava exterior",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:s1233:ivc",
+      "title": "s1233 inferior vena cava exterior",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/ivc_s1233/rebuild.py",
-        "sha256": "5505c3ce6df05624964b6e2bef27ff1e1dfdfc0abe6d767057e47c4eb5a6b5e4"
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava"
-      ],
-      "partIds": [
-        "inferior-vena-cava"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "ivc",
-          "path": "models/ivc_s1233/exports/r01/ivc.mesh",
-          "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
-          "bytes": 104396,
-          "format": "mesh",
-          "triangles": 5798,
-          "partIds": [
-            "inferior-vena-cava"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava",
+          "title": "TotalSegmentator v2.0.1 s1233 inferior vena cava mask",
+          "sourceType": "external segmentation",
+          "sha256": "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0",
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "url": "https://zenodo.org/records/10047263"
         },
         {
-          "id": "abdominal",
-          "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
-          "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
-          "bytes": 108032,
-          "format": "mesh",
-          "triangles": 6000,
-          "partIds": [
-            "inferior-vena-cava"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "sourceId": "anatomy:s1233:ivc@r01:ivc",
+          "title": "Native r01 full IVC exterior for same-field comparison",
+          "sourceType": "governed CT-derived exterior",
+          "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
+          "bytes": 104396,
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "ref": {
+            "asset": "anatomy:s1233:ivc",
+            "revision": "r01",
+            "export": "ivc"
           }
         }
       ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "screening-r01",
-      "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/ivc_s1233/rebuild.py",
-        "sha256": "5505c3ce6df05624964b6e2bef27ff1e1dfdfc0abe6d767057e47c4eb5a6b5e4"
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava",
-        "anatomy:s1233:ivc@r01:ivc"
-      ],
-      "partIds": [
-        "inferior-vena-cava"
-      ],
-      "exports": [
+      "parts": [
         {
-          "id": "screening",
-          "path": "models/ivc_s1233/exports/screening-r01/screening.mesh",
-          "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
-          "bytes": 108032,
-          "format": "mesh",
-          "triangles": 6000,
+          "partId": "inferior-vena-cava",
+          "label": "Inferior vena cava exterior",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "65d358cd552b9a361f7fd5b5b369d9e11248e3a3c94940b01467976da2b64969"
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava"
+          ],
           "partIds": [
             "inferior-vena-cava"
           ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
+          "exports": [
+            {
+              "id": "ivc",
+              "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
+              "bytes": 104396,
+              "format": "mesh",
+              "triangles": 5798,
+              "partIds": [
+                "inferior-vena-cava"
               ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/ivc.mesh"
+            },
+            {
+              "id": "abdominal",
+              "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+              "bytes": 108032,
+              "format": "mesh",
+              "triangles": 6000,
+              "partIds": [
+                "inferior-vena-cava"
               ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/abdominal.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "screening-r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "65d358cd552b9a361f7fd5b5b369d9e11248e3a3c94940b01467976da2b64969"
           },
-          "variant": "screening-crop"
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "source:totalsegmentator-v2.0.1:s1233:inferior-vena-cava",
+            "anatomy:s1233:ivc@r01:ivc"
+          ],
+          "partIds": [
+            "inferior-vena-cava"
+          ],
+          "exports": [
+            {
+              "id": "screening",
+              "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+              "bytes": 108032,
+              "format": "mesh",
+              "triangles": 6000,
+              "partIds": [
+                "inferior-vena-cava"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "variant": "screening-crop",
+              "localPath": "exports/screening-r01/screening.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
+          "bytes": 104396,
+          "localPath": "exports/r01/ivc.mesh"
+        },
+        {
+          "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+          "bytes": 108032,
+          "localPath": "exports/r01/abdominal.mesh"
+        },
+        {
+          "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
+          "bytes": 108032,
+          "localPath": "exports/screening-r01/screening.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "The CT label supports the case-specific outer course and taper. Separate hepatic tributaries and a verified hepatic junction are absent from the source."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/ivc_s1233/exports/r01/ivc.mesh",
-      "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
-      "bytes": 104396
-    },
-    {
-      "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
-      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
-      "bytes": 108032
-    },
-    {
-      "path": "models/ivc_s1233/exports/screening-r01/screening.mesh",
-      "sha256": "c87f3a527d14524c7be39bf4b0642262e75b7e529ffdfda8df91f77892aa79c7",
-      "bytes": 108032
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "The CT label supports the case-specific outer course and taper. Separate hepatic tributaries and a verified hepatic junction are absent from the source."
   ]
 }

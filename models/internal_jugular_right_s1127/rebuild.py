@@ -1,7 +1,6 @@
 """Replay the retained packed right jugular display from the s1127 contrast trace."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 
@@ -10,6 +9,8 @@ from build_study import volume
 from build_thyroid import AFFINE, CT_SHA, PINS, SHAPE
 from carotid_vein import right_jugular
 from verify_carotid import verify_levelset, verify_vein
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 SLOT = "internal_jugular_vein_right"
@@ -23,7 +24,7 @@ def main():
     )
     parser.add_argument("--work", type=Path, required=True, help="Fresh output directory")
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     (revision,) = record["revisions"]
     (port,) = revision["exports"]
 

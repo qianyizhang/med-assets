@@ -69,7 +69,7 @@ def profile_sources(repo, decision):
     declarations = {}
     for visit, source in decision["visits"].items():
         relative = Path(source["declaration"])
-        wave = relative.parts[-3].removeprefix("wave-").upper()
+        wave = Path(source["route"]).name.split("-", 1)[0].removeprefix("wave").upper()
         if wave in WORKED_SCOPE:
             decl, pin = load_visit(repo_file(repo, relative.as_posix()))
             if decl["record"]["id"] != visit or pin != source["sha256"]:

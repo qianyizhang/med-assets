@@ -1,6 +1,7 @@
 """Check Workbench publication and rollback retention with a disposable player."""
 
 import json
+import subprocess
 import sys
 import unittest
 from contextlib import nullcontext
@@ -12,12 +13,13 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from assetkit.registry import AssetRegistry
+from assetkit.ultrasound.chapter_survey import require_out_of_wave_input
+from assetkit.ultrasound.runtime import RUNTIME_PACKAGE
 
 REPO = Path(__file__).resolve().parents[1]
-STUDY = REPO / "experiments/ultrasound-sweep"
-with patch.object(sys, "path", [str(REPO), str(STUDY), *sys.path]):
+with patch.object(sys, "path", [str(REPO), *sys.path]):
     from sites.workbench import build
-    from sites.workbench.ultrasound.snapshot import SnapshotRelease, project_snapshot
+    from sites.workbench.ultrasound.snapshot import SnapshotRelease, _governed_exports, project_snapshot
 
 
 class WorkbenchBuildTests(unittest.TestCase):
@@ -39,6 +41,71 @@ class WorkbenchBuildTests(unittest.TestCase):
         self.linked = self.make_build("build-linked")
         (self.verification / "fixture").symlink_to("../build-linked/portable/ultrasound-player")
         self.commands = []
+
+    def test_governed_export_reads_v2_revision_sources(self):
+        record = "models/thyroid_s1127/asset.record.json"
+        registry = AssetRegistry.load_records(REPO, [record])
+        asset, revision, export = registry.resolve_export("anatomy:s1127:thyroid", "r04", "thyroid")
+        pin = {"asset": asset.id, "revision": revision.id, "export": export.id}
+        tour = {"id": "fixture", "sceneAssets": {"thyroid": pin}}
+        documents = {}
+        (result,) = _governed_exports(
+            REPO, [tour], {"fixture": {"thyroid": export.sha256}}, registry, documents,
+        ).values()
+        declaration = json.loads((REPO / record).read_bytes())["assets"][0]
+        native = next(row for row in declaration["revisions"] if row["revisionId"] == revision.id)
+        self.assertEqual(result["sourceIds"], native["sourceIds"])
+        self.assertTrue(result["sourceIds"])
+        self.assertEqual(result["record"], record)
+
+    def test_checkpoint_lists_local_runtime_and_visit_changes(self):
+        repo = self.output.parent / "source"
+        repo.mkdir()
+
+        def git(*args):
+            subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+        git("init")
+        runtime = "packages/ultrasound-runtime/scene.js"
+        visit = "lessons/ultrasound-anatomy/visits/fixture/visit.json"
+        for relative in (runtime, visit, "unrelated.txt"):
+            path = repo / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("initial")
+        git("add", ".")
+        git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", "Initial")
+
+        new_module = "packages/ultrasound-runtime/probe-steering.js"
+        for relative in (runtime, visit, new_module, "unrelated.txt"):
+            (repo / relative).write_text("changed")
+        git("add", visit)
+        self.assertEqual(build.changed_build_inputs(repo, set()), sorted((runtime, visit, new_module)))
+
+    def test_checkpoint_verifies_relocated_runtime_with_the_issued_pins(self):
+        lock = json.loads((REPO / build.WAVE_LOCK).read_bytes())["outOfWave"]
+        repo = self.output.parent / "source"
+        package = repo / RUNTIME_PACKAGE
+        package.mkdir(parents=True)
+        for name in ("probe-steering.js", "study-picker.js", "survey_chapter_scenes.mjs"):
+            runtime = (REPO / RUNTIME_PACKAGE / name).read_bytes()
+            (package / name).write_bytes(runtime)
+            require_out_of_wave_input(repo, name, lock[name])
+
+        name = "survey_chapter_scenes.mjs"
+        runner = package / name
+        current_import = b"from '../../experiments/ultrasound-sweep/cardiac/heart-geometry.js';"
+        historical_import = b"from './cardiac/heart-geometry.js';"
+        raw = runner.read_bytes()
+        self.assertEqual(raw.count(current_import), 1)
+        self.assertEqual(sha256(raw.replace(current_import, historical_import)).hexdigest(), lock[name])
+        with self.assertRaisesRegex(ValueError, "Unknown historical digest"):
+            require_out_of_wave_input(repo, name, "0" * 64)
+        runner.write_bytes(raw + b"\n")
+        with self.assertRaisesRegex(ValueError, "Stale or mismatched digest"):
+            require_out_of_wave_input(repo, name, lock[name])
+        runner.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing artifact file"):
+            require_out_of_wave_input(repo, name, lock[name])
 
     def test_saved_playback_frames_do_not_replace_review_frames(self):
         ordinary = "tours/abdomen/visit.html"
@@ -223,6 +290,14 @@ class WorkbenchBuildTests(unittest.TestCase):
             self.refresh(fail=True)
         self.assertEqual(sorted(self.output.iterdir()), before)
         self.assertEqual(self.current.resolve().parent.parent, self.previous)
+
+    def test_missing_and_invalid_gallery_releases_leave_current_available(self):
+        before = set(self.output.iterdir())
+        for release in (self.release.with_name("missing"), self.release):
+            with self.subTest(release=release), self.assertRaises(subprocess.CalledProcessError):
+                build.refresh(release, "0" * 64, self.output)
+            self.assertEqual(self.current.resolve().parent.parent, self.previous)
+            self.assertEqual(set(self.output.iterdir()), before)
 
     def test_snapshot_failure_preserves_current_and_verified_cache(self):
         self.refresh()

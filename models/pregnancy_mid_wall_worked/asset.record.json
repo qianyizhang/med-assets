@@ -1,338 +1,368 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:pregnancy-mid-wall",
-  "title": "Worked mid-trimester abdominal wall and cord",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/pregnancy_mid_wall_worked",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:authored:mid-wall-gestational-field",
-      "title": "gestational field",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
-      "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
-      "bytes": 28489
-    },
-    {
-      "sourceId": "source:authored:mid-wall-gestational-primitives",
-      "title": "gestational primitives",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
-      "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
-      "bytes": 9634
-    },
-    {
-      "sourceId": "source:authored:mid-wall-worked-omphalocele",
-      "title": "worked omphalocele",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-omphalocele-model.js",
-      "sha256": "683f022fee32a7faa1bd3d2a298f37f6144fa0ac8c82c3054c3c673e43a484c0",
-      "bytes": 3632
-    },
-    {
-      "sourceId": "source:authored:mid-wall-worked-ownership",
-      "title": "worked ownership",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
-      "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
-      "bytes": 12659
-    },
-    {
-      "sourceId": "source:authored:mid-wall-worked-chapters",
-      "title": "worked chapters",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
-      "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
-      "bytes": 24502
-    },
-    {
-      "sourceId": "source:authored:mid-wall-mid-coordinates",
-      "title": "mid coordinates",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-volume-mid.js",
-      "sha256": "c47a8b7f420118409d88869c4605547aaa893632ca70beb2fc4f6fe7d6cdc779",
-      "bytes": 254558
-    },
-    {
-      "sourceId": "source:authored:mid-wall-cord-source-ledger",
-      "title": "cord source ledger",
-      "sourceType": "exact authored teaching input",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_mid_ultrasound/recipes/cord-r05/inputs.json",
-      "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e",
-      "bytes": 4666
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-mid@r05:cord",
-      "title": "cord",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "record": "models/pregnancy_mid_ultrasound/asset.record.json",
-      "path": "models/pregnancy_mid_ultrasound/exports/r05/cord.mesh",
-      "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
-      "bytes": 125168
-    },
-    {
-      "sourceId": "anatomy:authored:pregnancy-mid@r01:fetus",
-      "title": "fetus",
-      "sourceType": "governed exact export",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "record": "models/pregnancy_mid_ultrasound/asset.record.json",
-      "path": "models/pregnancy_mid_ultrasound/exports/r01/fetus.mesh",
-      "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
-      "bytes": 144032
-    }
-  ],
-  "parts": [
-    {
-      "partId": "membrane",
-      "label": "Continuous omphalocele membrane",
-      "registration": "native"
-    },
-    {
-      "partId": "bowel",
-      "label": "Herniated bowel",
-      "registration": "native"
-    },
-    {
-      "partId": "altered-cord",
-      "label": "Affected cord and placental join",
-      "registration": "native"
-    },
-    {
-      "partId": "sac-fluid",
-      "label": "Sac fluid",
-      "registration": "native"
-    },
-    {
-      "partId": "neck-opening",
-      "label": "Acoustic label of the open wall defect",
-      "registration": "native"
-    },
-    {
-      "partId": "wall-rim",
-      "label": "Abdominal wall rim at open neck",
-      "registration": "native"
-    },
-    {
-      "partId": "open-fetus",
-      "label": "Fetal exterior with open ventral wall",
-      "registration": "native"
-    },
-    {
-      "partId": "native-cord",
-      "label": "Native cord",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:pregnancy-mid-wall",
+      "title": "Worked mid-trimester abdominal wall and cord",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/pregnancy_mid_wall_worked/rebuild.py",
-        "sha256": "fd862efd730d304eef6db02229a30effc89c50f41e971d67847d0bf8b51c061c",
-        "bytes": 7310
-      },
-      "sourceIds": [
-        "source:authored:mid-wall-gestational-field",
-        "source:authored:mid-wall-gestational-primitives",
-        "source:authored:mid-wall-worked-omphalocele",
-        "source:authored:mid-wall-worked-ownership",
-        "source:authored:mid-wall-worked-chapters",
-        "source:authored:mid-wall-mid-coordinates",
-        "source:authored:mid-wall-cord-source-ledger",
-        "anatomy:authored:pregnancy-mid@r05:cord",
-        "anatomy:authored:pregnancy-mid@r01:fetus"
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:authored:mid-wall-gestational-field",
+          "title": "gestational field",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "gestational_anatomy.py"
+          },
+          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+          "bytes": 28489
+        },
+        {
+          "sourceId": "source:authored:mid-wall-gestational-primitives",
+          "title": "gestational primitives",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "pregnancy_anatomy.py"
+          },
+          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+          "bytes": 9634
+        },
+        {
+          "sourceId": "source:authored:mid-wall-worked-omphalocele",
+          "title": "worked omphalocele",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-omphalocele-model.js"
+          },
+          "sha256": "683f022fee32a7faa1bd3d2a298f37f6144fa0ac8c82c3054c3c673e43a484c0",
+          "bytes": 3632
+        },
+        {
+          "sourceId": "source:authored:mid-wall-worked-ownership",
+          "title": "worked ownership",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-model.js"
+          },
+          "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+          "bytes": 12659
+        },
+        {
+          "sourceId": "source:authored:mid-wall-worked-chapters",
+          "title": "worked chapters",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-chapters.js"
+          },
+          "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+          "bytes": 24502
+        },
+        {
+          "sourceId": "source:authored:mid-wall-mid-coordinates",
+          "title": "mid coordinates",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "cases/pregnancy/playable-volume-mid.js"
+          },
+          "sha256": "c47a8b7f420118409d88869c4605547aaa893632ca70beb2fc4f6fe7d6cdc779",
+          "bytes": 254558
+        },
+        {
+          "sourceId": "source:authored:mid-wall-cord-source-ledger",
+          "title": "cord source ledger",
+          "sourceType": "exact authored teaching input",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "member": "recipes/cord-r05/inputs.json"
+          },
+          "sha256": "2eed009c5caae9c9907d478b1002498dd63e5c2645adb5468ebd3f97c6dc9c1e",
+          "bytes": 4666
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-mid@r05:cord",
+          "title": "cord",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "bf54d9268bb1cd7715a23ae656f477cbd5c1f26a9ed7888f612c367bcd75103f",
+          "bytes": 125168,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r05",
+            "export": "cord"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-mid@r01:fetus",
+          "title": "fetus",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4",
+          "bytes": 144032,
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid",
+            "revision": "r01",
+            "export": "fetus"
+          }
+        }
       ],
-      "partIds": [
-        "membrane",
-        "bowel",
-        "altered-cord",
-        "sac-fluid",
-        "neck-opening",
-        "wall-rim",
-        "open-fetus",
-        "native-cord"
+      "parts": [
+        {
+          "partId": "membrane",
+          "label": "Continuous omphalocele membrane",
+          "registration": "native"
+        },
+        {
+          "partId": "bowel",
+          "label": "Herniated bowel",
+          "registration": "native"
+        },
+        {
+          "partId": "altered-cord",
+          "label": "Affected cord and placental join",
+          "registration": "native"
+        },
+        {
+          "partId": "sac-fluid",
+          "label": "Sac fluid",
+          "registration": "native"
+        },
+        {
+          "partId": "neck-opening",
+          "label": "Acoustic label of the open wall defect",
+          "registration": "native"
+        },
+        {
+          "partId": "wall-rim",
+          "label": "Abdominal wall rim at open neck",
+          "registration": "native"
+        },
+        {
+          "partId": "open-fetus",
+          "label": "Fetal exterior with open ventral wall",
+          "registration": "native"
+        },
+        {
+          "partId": "native-cord",
+          "label": "Native cord",
+          "registration": "native"
+        }
       ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "fd862efd730d304eef6db02229a30effc89c50f41e971d67847d0bf8b51c061c",
+            "bytes": 7310
+          },
+          "sourceIds": [
+            "source:authored:mid-wall-gestational-field",
+            "source:authored:mid-wall-gestational-primitives",
+            "source:authored:mid-wall-worked-omphalocele",
+            "source:authored:mid-wall-worked-ownership",
+            "source:authored:mid-wall-worked-chapters",
+            "source:authored:mid-wall-mid-coordinates",
+            "source:authored:mid-wall-cord-source-ledger",
+            "anatomy:authored:pregnancy-mid@r05:cord",
+            "anatomy:authored:pregnancy-mid@r01:fetus"
+          ],
+          "partIds": [
+            "membrane",
+            "bowel",
+            "altered-cord",
+            "sac-fluid",
+            "neck-opening",
+            "wall-rim",
+            "open-fetus",
+            "native-cord"
+          ],
+          "exports": [
+            {
+              "id": "membrane",
+              "format": "mesh",
+              "sha256": "5907cf1b5fd8b8a1fa73134dd55c1bad87d90a79bf5bcf4a21b49a71cdf127be",
+              "bytes": 90032,
+              "triangles": 5000,
+              "partIds": [
+                "membrane"
+              ],
+              "localPath": "exports/r01/membrane.mesh"
+            },
+            {
+              "id": "bowel",
+              "format": "mesh",
+              "sha256": "430305e2268375ced330d9ca10cd209d6c443acb0fc61fc508c532d683626435",
+              "bytes": 72032,
+              "triangles": 4000,
+              "partIds": [
+                "bowel"
+              ],
+              "localPath": "exports/r01/bowel.mesh"
+            },
+            {
+              "id": "altered-cord",
+              "format": "mesh",
+              "sha256": "ae752bc5db171264ad61d122fd6727dc07de9fe0c2e7c26a4ca82284c78f2960",
+              "bytes": 153008,
+              "triangles": 8500,
+              "partIds": [
+                "altered-cord"
+              ],
+              "localPath": "exports/r01/altered-cord.mesh"
+            },
+            {
+              "id": "sac-fluid",
+              "format": "mesh",
+              "sha256": "a8ad70ed79f6583f4958f006ee6e565aaf1761b42b7a0937de9b147169c0d322",
+              "bytes": 57632,
+              "triangles": 3200,
+              "partIds": [
+                "sac-fluid"
+              ],
+              "localPath": "exports/r01/sac-fluid.mesh"
+            },
+            {
+              "id": "neck-opening",
+              "format": "mesh",
+              "sha256": "88b277fb6a7d37a229b1d4814121bd71b5d3ddf3128928cd54e5f7180b7f5436",
+              "bytes": 54032,
+              "triangles": 3000,
+              "partIds": [
+                "neck-opening"
+              ],
+              "localPath": "exports/r01/neck-opening.mesh"
+            },
+            {
+              "id": "wall-rim",
+              "format": "mesh",
+              "sha256": "34feaa874325d24a17f25b9b4211167083d173c1f6fe588e355bcf7448f38a64",
+              "bytes": 90008,
+              "triangles": 5000,
+              "partIds": [
+                "wall-rim"
+              ],
+              "localPath": "exports/r01/wall-rim.mesh"
+            },
+            {
+              "id": "open-fetus",
+              "format": "mesh",
+              "sha256": "ea880b91b2dde9cb80451255980eb2ca35f079cc0570538aeec669506419bd74",
+              "bytes": 162032,
+              "triangles": 9000,
+              "partIds": [
+                "open-fetus"
+              ],
+              "localPath": "exports/r01/open-fetus.mesh"
+            },
+            {
+              "id": "native-cord",
+              "format": "mesh",
+              "sha256": "8478548ac5871c49b3ce91ee34fc85961c967b65dddf69a9fc084b0737b9919f",
+              "bytes": 162032,
+              "triangles": 9000,
+              "partIds": [
+                "native-cord"
+              ],
+              "localPath": "exports/r01/native-cord.mesh"
+            }
+          ],
+          "qualifications": [],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md",
+            "case": "authored-pregnancy-20-weeks",
+            "millimetresPerUnit": 1.5
+          }
+        }
+      ],
+      "artifacts": [],
       "exports": [
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/membrane.mesh",
-          "id": "membrane",
-          "format": "mesh",
           "sha256": "5907cf1b5fd8b8a1fa73134dd55c1bad87d90a79bf5bcf4a21b49a71cdf127be",
           "bytes": 90032,
           "triangles": 5000,
-          "partIds": [
-            "membrane"
-          ]
+          "localPath": "exports/r01/membrane.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/bowel.mesh",
-          "id": "bowel",
-          "format": "mesh",
           "sha256": "430305e2268375ced330d9ca10cd209d6c443acb0fc61fc508c532d683626435",
           "bytes": 72032,
           "triangles": 4000,
-          "partIds": [
-            "bowel"
-          ]
+          "localPath": "exports/r01/bowel.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/altered-cord.mesh",
-          "id": "altered-cord",
-          "format": "mesh",
           "sha256": "ae752bc5db171264ad61d122fd6727dc07de9fe0c2e7c26a4ca82284c78f2960",
           "bytes": 153008,
           "triangles": 8500,
-          "partIds": [
-            "altered-cord"
-          ]
+          "localPath": "exports/r01/altered-cord.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/sac-fluid.mesh",
-          "id": "sac-fluid",
-          "format": "mesh",
           "sha256": "a8ad70ed79f6583f4958f006ee6e565aaf1761b42b7a0937de9b147169c0d322",
           "bytes": 57632,
           "triangles": 3200,
-          "partIds": [
-            "sac-fluid"
-          ]
+          "localPath": "exports/r01/sac-fluid.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/neck-opening.mesh",
-          "id": "neck-opening",
-          "format": "mesh",
           "sha256": "88b277fb6a7d37a229b1d4814121bd71b5d3ddf3128928cd54e5f7180b7f5436",
           "bytes": 54032,
           "triangles": 3000,
-          "partIds": [
-            "neck-opening"
-          ]
+          "localPath": "exports/r01/neck-opening.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/wall-rim.mesh",
-          "id": "wall-rim",
-          "format": "mesh",
           "sha256": "34feaa874325d24a17f25b9b4211167083d173c1f6fe588e355bcf7448f38a64",
           "bytes": 90008,
           "triangles": 5000,
-          "partIds": [
-            "wall-rim"
-          ]
+          "localPath": "exports/r01/wall-rim.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/open-fetus.mesh",
-          "id": "open-fetus",
-          "format": "mesh",
           "sha256": "ea880b91b2dde9cb80451255980eb2ca35f079cc0570538aeec669506419bd74",
           "bytes": 162032,
           "triangles": 9000,
-          "partIds": [
-            "open-fetus"
-          ]
+          "localPath": "exports/r01/open-fetus.mesh"
         },
         {
-          "path": "models/pregnancy_mid_wall_worked/exports/r01/native-cord.mesh",
-          "id": "native-cord",
-          "format": "mesh",
           "sha256": "8478548ac5871c49b3ce91ee34fc85961c967b65dddf69a9fc084b0737b9919f",
           "bytes": 162032,
           "triangles": 9000,
-          "partIds": [
-            "native-cord"
-          ]
+          "localPath": "exports/r01/native-cord.mesh"
         }
       ],
-      "qualifications": [],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/pregnancy_mid_wall_worked/README.md",
-        "case": "authored-pregnancy-20-weeks",
-        "millimetresPerUnit": 1.5
-      }
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "The translucent defect aperture encodes the old teaching label while the physical exterior stays open."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/membrane.mesh",
-      "sha256": "5907cf1b5fd8b8a1fa73134dd55c1bad87d90a79bf5bcf4a21b49a71cdf127be",
-      "bytes": 90032,
-      "triangles": 5000
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/bowel.mesh",
-      "sha256": "430305e2268375ced330d9ca10cd209d6c443acb0fc61fc508c532d683626435",
-      "bytes": 72032,
-      "triangles": 4000
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/altered-cord.mesh",
-      "sha256": "ae752bc5db171264ad61d122fd6727dc07de9fe0c2e7c26a4ca82284c78f2960",
-      "bytes": 153008,
-      "triangles": 8500
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/sac-fluid.mesh",
-      "sha256": "a8ad70ed79f6583f4958f006ee6e565aaf1761b42b7a0937de9b147169c0d322",
-      "bytes": 57632,
-      "triangles": 3200
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/neck-opening.mesh",
-      "sha256": "88b277fb6a7d37a229b1d4814121bd71b5d3ddf3128928cd54e5f7180b7f5436",
-      "bytes": 54032,
-      "triangles": 3000
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/wall-rim.mesh",
-      "sha256": "34feaa874325d24a17f25b9b4211167083d173c1f6fe588e355bcf7448f38a64",
-      "bytes": 90008,
-      "triangles": 5000
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/open-fetus.mesh",
-      "sha256": "ea880b91b2dde9cb80451255980eb2ca35f079cc0570538aeec669506419bd74",
-      "bytes": 162032,
-      "triangles": 9000
-    },
-    {
-      "path": "models/pregnancy_mid_wall_worked/exports/r01/native-cord.mesh",
-      "sha256": "8478548ac5871c49b3ce91ee34fc85961c967b65dddf69a9fc084b0737b9919f",
-      "bytes": 162032,
-      "triangles": 9000
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "The translucent defect aperture encodes the old teaching label while the physical exterior stays open."
   ]
 }

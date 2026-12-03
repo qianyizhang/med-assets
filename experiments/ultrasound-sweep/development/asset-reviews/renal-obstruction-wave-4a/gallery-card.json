@@ -80,10 +80,10 @@
   ],
   "companionExports": [
     {
-      "record": "models/renal_obstruction_s1233/asset.record.json",
-      "asset": "anatomy:authored:s1233-renal-obstruction",
-      "revision": "renal-r01",
-      "export": "kidney-cortex-shell"
+      "record": "models/kidney_right_s1233/asset.record.json",
+      "asset": "anatomy:s1233:kidney-right",
+      "revision": "r01",
+      "export": "kidney-right"
     },
     {
       "record": "models/renal_obstruction_s1233/asset.record.json",
@@ -97,5 +97,10 @@
       "revision": "bladder-r01",
       "export": "bladder-postvoid"
     }
-  ]
+  ],
+  "sharedLibraryExports": {
+    "renal-r01": {
+      "kidney-cortex-shell": "anatomy:s1233:kidney-right@r01:kidney-right"
+    }
+  }
 }

@@ -14,12 +14,14 @@ import pregnancy_anatomy as authored
 from fit_abdomen import outer_contact_offsets
 from scipy.interpolate import PchipInterpolator
 from skimage.measure import find_contours
+from trimesh import Trimesh
 from trimesh.intersections import mesh_plane
 from verify_mesh_slicer import contour_error, sampled_segments
 from worked_slicer.compact import encoded, load_visit
 from worked_slicer.pregnancy_runtime import check_chapters
 from worked_slicer.schema import visit_data
 
+from assetkit.recipe_inputs import load_recipe_asset
 from assetkit.registry import AssetRegistry
 
 HERE = Path(__file__).resolve().parent
@@ -175,15 +177,21 @@ def replay_inputs(args, output):
 
 
 def part(key):
-    path, revision, export = CONTEXT.get(key, (FIT, "r01", key))
-    owner = read(REPO / path)
-    row = next(
-        e
-        for r in owner["revisions"]
-        if r["revisionId"] == revision
-        for e in r["exports"]
-        if e["id"] == export
-    )
+    transform = None
+    if key in {"heart-interface", "stomach"}:
+        row, transform, points, faces = fitted.placements(load_recipe_asset(REPO / FIT))[key]
+        ref = dict(row["ref"], record=row["record"])
+    else:
+        path, revision, export = CONTEXT.get(key, (FIT, "r01", key))
+        owner = load_recipe_asset(REPO / path)
+        row = next(
+            e
+            for r in owner["revisions"]
+            if r["revisionId"] == revision
+            for e in r["exports"]
+            if e["id"] == export
+        )
+        ref = dict(asset=owner["assetId"], record=path, revision=revision, export=export)
     raw = (REPO / row["path"]).read_bytes()
     pin = identity(raw)
     if any(pin[k] != row[k] for k in pin):
@@ -192,7 +200,7 @@ def part(key):
     spec = dict(
         id=key,
         label=label,
-        ref=dict(asset=owner["assetId"], record=path, revision=revision, export=export),
+        ref=ref,
         file=key + ".mesh",
         **pin,
         displayOnly=tissue is None,
@@ -202,6 +210,9 @@ def part(key):
     )
     if tissue:
         spec["tint"] = color
+    if transform is not None:
+        spec["meshToVoxel"] = transform
+        return spec, Trimesh(points, faces, process=False)
     return spec, fitted.mesh(raw)
 
 
@@ -475,7 +486,10 @@ def main():
         mediaRoot=f"wave5d-{CASE}/",
         runtimeSource="first-trimester-increased-nt",
         material={"mode": "authored-background"},
-        parts=list(parts.values()),
+        parts=[
+            dict(p, ref={key: value for key, value in p["ref"].items() if key != "record"})
+            for p in parts.values()
+        ],
         chapters=list(chapters),
         reportRequires={
             "chapters": ["plurality", "crl", "nt", "first-mmode"],
@@ -534,7 +548,8 @@ def main():
         raise ValueError("Visit exceeds the compact declaration limit")
     args.visit.write_bytes(raw)
     declaration = load_visit(args.visit)[0]
-    record, _ = visit_data(declaration, AssetRegistry.load_records(REPO, [FIRST, NT, FIT, LIMITED]))
+    owners = sorted({p["ref"]["record"] for p in parts.values()})
+    record, _ = visit_data(declaration, AssetRegistry.load_records(REPO, owners))
     check_chapters(record["workedSlicer"], record["family"])
     print(f"Qualified {len(chapters)} original saved chapters in {CASE}.")
 

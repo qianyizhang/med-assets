@@ -9,8 +9,10 @@ from pathlib import Path
 import numpy as np
 from branch_geometry import separate_daughters
 from build_survey import closed_tube, load_line, load_mesh
-from med_assets.artifacts import install_verified_bytes, verify_bytes
 from prepare_scenes import mesh_bytes
+
+from assetkit.recipe_inputs import load_recipe_asset
+from med_assets.artifacts import install_verified_bytes, verify_bytes
 
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parents[1]
@@ -64,7 +66,7 @@ def main() -> None:
     if not atlas:
         parser.error("Supply --atlas or set CAROTID_ATLAS to the pinned extraction directory")
 
-    record = json.loads((PACKAGE / "asset.record.json").read_text())
+    record = load_recipe_asset(PACKAGE / "asset.record.json")
     outputs = replay(Path(atlas), record)
     destination = args.output or PACKAGE / "exports/r01"
     destination.mkdir(parents=True, exist_ok=args.output is None)

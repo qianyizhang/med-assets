@@ -1,95 +1,113 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:pregnancy-mid-thorax-outflow",
-  "title": "Modeled fetal pulmonary outflow for grazing Worked views",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/pregnancy_mid_thorax_outflow",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:authored:pregnancy-mid-thorax-outflow",
-      "title": "Native 20-week pulmonary outflow field",
-      "sourceType": "project-authored sampled field",
-      "subject": "authored-pregnancy-20-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_mid_thorax_outflow/rebuild.py",
-      "sha256": "6d3e5b09c072972a41f84ae78a704a25328dbe8f3ac3ebc35932a27e0ba64259",
-      "bytes": 2509,
-      "evidence": [
+      "assetId": "anatomy:authored:pregnancy-mid-thorax-outflow",
+      "title": "Modeled fetal pulmonary outflow for grazing Worked views",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
         {
-          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
-          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
-          "bytes": 28489
-        },
-        {
-          "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
-          "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
-          "bytes": 9634
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "models/pregnancy_mid_ultrasound/exports/cardiac-landmarks-r01/pulmonary-outflow.mesh",
-          "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
-          "bytes": 36032
+          "sourceId": "source:authored:pregnancy-mid-thorax-outflow",
+          "title": "Native 20-week pulmonary outflow field",
+          "sourceType": "project-authored sampled field",
+          "subject": "authored-pregnancy-20-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": "rebuild.py",
+          "sha256": "085bb680fa00f3fb30d411b25f1c4b2eb25aeec4df662f2d2ef7280bb08709aa",
+          "bytes": 2543,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gestational_anatomy.py"
+              },
+              "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+              "bytes": 28489
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "pregnancy_anatomy.py"
+              },
+              "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
+              "bytes": 9634
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:pregnancy-mid",
+                "member": "exports/cardiac-landmarks-r01/pulmonary-outflow.mesh"
+              },
+              "sha256": "4edca89ab5fe241a033dcf8e4ab48f5266d1eb1a7572534d6d662dfc0bca7116",
+              "bytes": 36032
+            }
+          ],
+          "limitations": [
+            "The denser extraction preserves modeled oblique sections near the edge of the frozen crop.",
+            "The shell supports static modeled course and cross-sectional landmarks."
+          ]
         }
       ],
-      "limitations": [
-        "The denser extraction preserves modeled oblique sections near the edge of the frozen crop.",
-        "The shell supports static modeled course and cross-sectional landmarks."
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "pulmonary-outflow",
-      "label": "Modeled pulmonary outflow",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
-      "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "authored-pregnancy-20-weeks",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/pregnancy_mid_thorax_outflow/README.md"
-      },
-      "sourceIds": [
-        "source:authored:pregnancy-mid-thorax-outflow"
-      ],
-      "partIds": [
-        "pulmonary-outflow"
-      ],
-      "exports": [
+      "parts": [
         {
-          "id": "pulmonary-outflow",
-          "path": "models/pregnancy_mid_thorax_outflow/exports/r01/pulmonary-outflow.mesh",
-          "sha256": "5491b68d7d7835066e3514688e99fc3d358b9e5dca822537c58c8eb4d7bb3e2e",
-          "bytes": 117032,
-          "format": "mesh",
-          "triangles": 6500,
+          "partId": "pulmonary-outflow",
+          "label": "Modeled pulmonary outflow",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-20-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "source:authored:pregnancy-mid-thorax-outflow"
+          ],
           "partIds": [
             "pulmonary-outflow"
+          ],
+          "exports": [
+            {
+              "id": "pulmonary-outflow",
+              "sha256": "5491b68d7d7835066e3514688e99fc3d358b9e5dca822537c58c8eb4d7bb3e2e",
+              "bytes": 117032,
+              "format": "mesh",
+              "triangles": 6500,
+              "partIds": [
+                "pulmonary-outflow"
+              ],
+              "localPath": "exports/r01/pulmonary-outflow.mesh"
+            }
           ]
         }
       ]

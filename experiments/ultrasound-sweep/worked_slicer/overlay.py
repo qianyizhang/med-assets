@@ -13,9 +13,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
+from ultrasound_worked import inputs as worked_inputs
+
+from assetkit.ultrasound.poses import prepare_pose_exports
+from assetkit.ultrasound.runtime import runtime_file
 from med_assets.artifacts import repo_file, source_path, unique_keys, verify_payload
 from med_assets.copy_tree import copy_tree
-from ultrasound_worked import inputs as worked_inputs
+from med_assets.ultrasound.player import read_player_declaration
 
 from .compact import load_visit
 from .schema import bundle_bytes, mesh_bytes, part_registry, player_record, visit_data, visit_parts
@@ -29,6 +33,20 @@ WORKED_RECEIPT = STUDY / 'gallery-worked/receipt.json'
 
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
+
+
+def pose_assets(repo, registry, declarations, scratch):
+    """Stage the renderer import and any data needed by posed parts."""
+    assets = {'worked/anatomy-pose.js': runtime_file(repo, 'anatomy-pose.js').read_bytes()}
+    if any('pose' in part for part in visit_parts(data for _, data, _ in declarations)):
+        support = scratch / 'pose-inputs'
+        (support / 'geometry').mkdir(parents=True)
+        prepare_pose_exports(repo, registry, support, [])
+        assets['worked/anatomy-poses.json'] = runtime_file(repo, 'anatomy-poses.json').read_bytes()
+        for file in support.rglob('*'):
+            if file.is_file():
+                assets['worked/' + file.relative_to(support).as_posix()] = file.read_bytes()
+    return assets
 
 
 def file_route(route):
@@ -107,7 +125,6 @@ def render_pages(player, declaration, record):
     from case_library import FAMILIES, ROOT, case_page, link, load_cases
     from exam_sweep import sweep_page
     from exam_tours import evidence_index, evidence_url, exam_page
-    from ultrasound_discovery import script_data
 
     visit, family = record['id'], record['family']
     owner, title = declaration['owner'], declaration['familyTitle']
@@ -177,7 +194,7 @@ def render_pages(player, declaration, record):
     for view in reading['views']:
         view['image'] = images.get(view['image'], view['image'])
     linked = [dict(chapter, viewImage=images.get(chapter['viewImage'], chapter['viewImage'])) for chapter in timeline]
-    refs = script_data(player / 'worked/references.js', 'abdomenReferences')
+    refs = read_player_declaration(player / 'worked/references.js', 'abdomenReferences')
     reading_link = link('../index.html?sweep=' + declaration['standaloneSweep'],
                         'Open the anatomy sweep and acquired comparisons')
     reading_html = case_page(reading, related, owner, reading_link, None, refs, linked)
@@ -264,11 +281,14 @@ def assemble(release, manifest_sha256, visit_paths, bundle, output, *, portable=
             stage.mkdir()
             copy_tree(portable, player, symlinks=True)
         verify_tree(player, baseline)
-        additions = {f'worked/{name}': (STUDY / name).read_bytes() for name in ('mesh-slicer.js', 'mesh-bmode.js')}
+        additions = {f'worked/{name}': runtime_file(repo, name).read_bytes()
+                     for name in ('mesh-slicer.js', 'mesh-bmode.js')}
+        additions.update(pose_assets(repo, registry, declarations, Path(scratch)))
         for name in ('case-sweep-slicer.js', 'case-sweep-slicer.css', 'worked-slicer-report.js'):
-            additions[f'worked/tours/{name}'] = (PACKAGE / name).read_bytes()
+            additions[f'worked/tours/{name}'] = runtime_file(repo, f'worked_slicer/{name}').read_bytes()
+        renderer = runtime_file(repo, 'worked_slicer/slicer-registered.js').read_bytes()
         for owner in {data['owner'] for _, data, _ in declarations}:
-            additions[f'worked/cases/{owner}/slicer-registered.js'] = (PACKAGE / 'slicer-registered.js').read_bytes()
+            additions[f'worked/cases/{owner}/slicer-registered.js'] = renderer
         replacements = {}
         visits = []
         for path, data, digest in declarations:

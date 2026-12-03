@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import runpy
 import struct
 import sys
 from collections import Counter
@@ -12,6 +13,10 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
 
 OWNER = Path(__file__).resolve().parent
 REPO = OWNER.parents[1]
@@ -48,7 +53,7 @@ def mesh_bytes(points, faces):
 
 
 def donors():
-    record = json.loads(DONOR_RECORD.read_bytes())
+    record = single_asset(DONOR_RECORD)
     if record["assetId"] != DONOR_ASSET:
         raise ValueError("Wrong fetal donor package")
     (revision,) = [row for row in record["revisions"] if row["revisionId"] == DONOR_REVISION]
@@ -64,7 +69,7 @@ def donors():
     answer = {}
     for name, expected in DONOR_SHA.items():
         export = paths[name]
-        raw = (REPO / export["path"]).read_bytes()
+        raw = (DONOR_RECORD.parent / export["localPath"]).read_bytes()
         if export["sha256"] != expected or sha256(raw).hexdigest() != expected:
             raise ValueError(f"Unexpected exact donor export: {name}")
         if len(raw) != export["bytes"]:

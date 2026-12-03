@@ -47,7 +47,7 @@ def write_economy_fixture(repo: Path, roles: tuple[str, ...], *, grow: int = 0):
         mesh.write_bytes(payload)
         export = {
             "id": role,
-            "path": mesh.relative_to(repo).as_posix(),
+            "localPath": mesh.name,
             "bytes": len(payload),
             "sha256": sha256(payload).hexdigest(),
             "triangles": 150_001 if role == ROLES[-1] else 2,
@@ -66,9 +66,14 @@ def write_economy_fixture(repo: Path, roles: tuple[str, ...], *, grow: int = 0):
     write_json(
         repo / "models/asset.record.json",
         {
-            "assetId": "fixture",
-            "parts": [{"partId": TORSO_SLOT}],
-            "revisions": [{"revisionId": "r01", "exports": exports}],
+            "schemaVersion": 2,
+            "assets": [
+                {
+                    "assetId": "fixture",
+                    "parts": [{"partId": TORSO_SLOT}],
+                    "revisions": [{"revisionId": "r01", "exports": exports}],
+                }
+            ],
         },
     )
     sweep = {
@@ -172,7 +177,8 @@ def test_campaign_economy_requires_the_exact_approved_record(
     assert "Missing artifact file" in result.output
 
 
-def test_release_rechecks_roles_paths_bytes_and_loading_input() -> None:
+@pytest.mark.parametrize("successor", [0, 1, 2])
+def test_release_rechecks_roles_paths_bytes_and_loading_input(successor, monkeypatch) -> None:
     meshes = {role: sha256(role.encode()).hexdigest() for role in ROLES}
     paths = {role: f"geometry/{digest}.mesh" for role, digest in meshes.items()}
     asset_root = f"sweeps/{SWEEP}/"
@@ -206,7 +212,22 @@ def test_release_rechecks_roles_paths_bytes_and_loading_input() -> None:
         }
         for role, path in paths.items()
     }
+    if successor:
+        # Only the exact runtime may change. All the geometry checks below still apply.
+        first = {"anatomy-pose.js": {"sha256": DIGEST}}
+        second = first | {"pose-exports.json": {"sha256": DIGEST}}
+        monkeypatch.setitem(
+            sweep_loads.POSE_RUNTIME_SUCCESSORS,
+            budgets.runtime_sha256,
+            (_fingerprint(runtime | first), _fingerprint(runtime | second)),
+        )
+        for route, claim in (first if successor == 1 else second).items():
+            routes[route] = dict(claim)
     budgets.verify_release([tour], routes)
+    if successor == 2:
+        changed_pose = routes | {"pose-exports.json": {"sha256": "f" * 64}}
+        with pytest.raises(AssetKitError, match="Unreviewed Wave 5A standalone runtime"):
+            budgets.verify_release([tour], changed_pose)
     for change, message in (
         ("roles", "Unreviewed Wave 5A standalone declaration"),
         ("path", "Invalid packed Wave 5A anatomy mesh"),

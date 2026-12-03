@@ -11,8 +11,10 @@ from .artifacts import (
     verify_payload,
 )
 
+from .delivery_catalog import DELIVERY_CACHE
+from .gallery_recovery import gallery_claim
+
 DISPLAY_DERIVATIVES = 'sources/display-derivatives.json'
-DELIVERY_CACHE = 'sites/anatomy-gallery/.local/recovery/delivery'
 
 
 def display_derivatives(repo: Path) -> dict:
@@ -101,7 +103,11 @@ class AssessmentIdentities:
                 raise ValueError(f"Display source identity mismatch for {source['path']}")
             digest, size = claim_identity(binding['output'])
         else:
-            digest, size = declared_identity(self.repo, self.checkout_paths.get(path, path))
+            checkout_path = self.checkout_paths.get(path, path)
+            local = repo_file(self.repo, checkout_path, exists=False)
+            recovery = gallery_claim(self.repo, checkout_path) if not local.exists() else None
+            digest, size = (claim_identity(recovery) if recovery is not None
+                            else declared_identity(self.repo, checkout_path))
         if digest != claim.get('sha256') or (claim.get('bytes') is not None and size != claim['bytes']):
             raise ValueError(f'Identity mismatch for {path}')
         return digest, size

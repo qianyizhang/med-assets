@@ -84,10 +84,49 @@ When a selected ultrasound review image matches its package's committed
 the `ultrasound-review` role in the plan and catalog. Workbench uses that
 role to discover witnesses after restore. General recovery files remain in
 separate chunks when a plan selects both.
-AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins its checksum list and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction. A resumable failure leaves the
+AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction. A resumable failure leaves the
 tracked sources in place. Reuse the same reviewed plan after the reported
 provider wait or after resolving the failure. Retirement is a separate change
 that also verifies any migrated readers.
+
+### Stage retired Git LFS payloads for a later collection
+
+Check each reader and document public redistribution rights before removing a
+file. Stage the hydrated original while it still matches both HEAD and the
+index. Use repeated `--path` flags or `--paths-file` with an exact inventory.
+
+```sh
+uv run python transport/tools/stage_backup.py add --batch "$BATCH" \
+  --reason "$REASON" --rights-evidence "path:$PUBLIC_RIGHTS_RECORD" \
+  --paths-file "$PATH_LIST"
+uv run python transport/tools/stage_backup.py verify --blobs
+uv run python transport/tools/stage_backup.py list
+```
+
+The [tracked ledger](backup-stage.json) records each original path, source
+commit, rights evidence and whether the exact payload had a public Gallery
+delivery entry when staged. Keep the ignored
+`.local/recovery/backup-stage/blobs/` directory available through closeout.
+Multiple original paths can share one local blob, and a digest can appear in
+both Gallery and non-Gallery subtotals. The offline gate checks ledger
+metadata in a clean checkout. The payload-integrity gate requires every local
+staged blob. Private, restricted and local-only payloads retain their private
+storage rules.
+
+After committing the removals and ledger, create the consolidated plan. Planning and apply require the entire ledger in the working tree and Git index to match the closeout commit.
+
+```sh
+uv run python transport/tools/stage_backup.py plan-flush --collection "$COLLECTION"
+```
+
+Review the original path and rights of each member in the plan. The plan hash
+covers closeout HEAD and the exact staging ledger. After approval of that
+hash, run the `archive_collection.py apply` command from the plan. Apply
+checks the historical pointers and local blobs, then reads the archive back
+anonymously and restores every original path to a fresh directory. It writes
+the verified catalog, member manifests and receipt before clearing the ledger.
+If apply is interrupted before the ledger clears, keep the staged bytes and
+retry the same approved plan once the failure is resolved.
 
 ### Restore an archived collection
 
@@ -182,7 +221,9 @@ uv run python transport/tools/fetch_asset.py \
   --cache-dir sites/anatomy-gallery/.local/recovery/delivery
 ```
 
-For a removed path with a verified Gallery copy, select the last tracked
+For a package export with a declared `GalleryRecovery`, use `--recovery` with the export path under its current package. The fetcher resolves the declared immutable route by SHA-256 and issued filename, checks its size and public status, and installs the verified bytes in the Gallery delivery cache. Replay reads the cache without recreating the original tracked path. [Body Systems examples](../lessons/body-systems/README.md#rebuild-and-verify-the-display)
+
+For other removed paths with a verified Gallery copy, select the last tracked
 revision with `--commit` to restore into the cache while its URL is served.
 Use `--hydrate` for a matching Git LFS pointer. For Cardiac Atlas JSON,
 `--hydrate` verifies and expands the tracked gzip source locally. The

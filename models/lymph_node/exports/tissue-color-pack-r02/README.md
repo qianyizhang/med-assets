@@ -15,5 +15,5 @@ Kristen Browne and Heidi Schlehlein, 2022. 3D Reference Organ for Lymph Node, Ma
 From the repository root, use the hydrated source and Python 3.12. The recipe checks the new output against the reviewed SHA-256 and byte count before writing it to a fresh directory.
 
 ```sh
-python3.12 tools/rebuild_asset.py models/lymph_node/recipes/tissue-color-pack-r02.json .artifacts/rebuild-lymph_node-tissue-color-pack-r02
+uv run python tools/rebuild_asset.py models/lymph_node/recipes/tissue-color-pack-r02.json .artifacts/rebuild-lymph_node-tissue-color-pack-r02
 ```

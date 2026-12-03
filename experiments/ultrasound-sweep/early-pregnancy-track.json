@@ -7,7 +7,7 @@
       "export": "gestational-rim",
       "registration": "native"
     },
-    "torso": {"asset": "anatomy:authored:pregnancy-early", "revision": "r02", "export": "torso", "registration": "native"},
+    "torso": {"asset": "anatomy:authored:pregnancy-first", "revision": "early-torso-r02", "export": "torso", "registration": "native"},
     "cardiac_region": {
       "asset": "anatomy:authored:pregnancy-early-context",
       "revision": "r01",

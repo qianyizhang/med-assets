@@ -3,7 +3,6 @@ import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chapters, sample} from '../../../../cases/echo/playable.js';
-import {colorCells, contains, projectedVelocity, wrapVelocity} from './wave5e-normal-physics.js';
 
 const [candidate, bundle] = process.argv.slice(2);
 assert.ok(candidate && bundle, 'usage: node verify.mjs E2_CANDIDATE NORMAL_BUNDLE');
@@ -14,7 +13,9 @@ const geometry = await import(local('heart-geometry.js'));
 const visibility = await import(local('chest-visibility.js'));
 const ordinary = JSON.parse(await readFile(new URL('../../../../cases/echo/cases.json', import.meta.url)));
 const record = ordinary.find(({id}) => id === 'echo-normal');
-const declared = JSON.parse(await readFile(join(import.meta.dirname, 'visit.json')));
+const authored = new URL('../../../../../../lessons/ultrasound-anatomy/visits/echo-normal/', import.meta.url);
+const {colorCells, contains, projectedVelocity, wrapVelocity} = await import(new URL('wave5e-normal-physics.js', authored));
+const declared = JSON.parse(await readFile(new URL('visit.json', authored)));
 const evidence = JSON.parse(await readFile(join(bundle, 'accuracy.json')));
 assert.equal((await geometry.initializeHeartGeometry()).status, 'ready');
 
@@ -35,7 +36,7 @@ visibility.installChestVisibility(cage);
 const fixture = join(resolve(bundle), 'decorator-fixture');
 await mkdir(fixture, {recursive: true});
 await Promise.all(['acquisition.js','wave5e-normal-physics.js'].map((name) =>
-  copyFile(join(import.meta.dirname, name), join(fixture, name))));
+  copyFile(new URL(name, authored), join(fixture, name))));
 await writeFile(join(fixture, 'wave5e-echo-runtime.js'), 'export function createEchoAcquisition() {}\n');
 const {decorateEcho} = await import(pathToFileURL(join(fixture, 'acquisition.js')));
 const results = {};

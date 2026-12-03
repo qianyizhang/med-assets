@@ -10,6 +10,8 @@ from html import escape, unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from assetkit.ultrasound.runtime import runtime_file
+from assetkit.ultrasound.visits import CAROTID_RATIOS
 from med_assets.artifacts import repo_file, source_path, verify_bytes
 from ultrasound_worked import read
 
@@ -22,6 +24,7 @@ from .overlay import (
     REPO,
     WORKED_RECEIPT,
     encoded,
+    pose_assets,
     render_pages,
     replace_once,
     verify_tree,
@@ -45,7 +48,7 @@ SHARED_MODULES = {
 
 def registered_runtime(*, curved=False, carotid=False):
     """Adapt the shared registered renderer only for the pilot's signal hook."""
-    source = (PACKAGE / 'slicer-registered.js').read_text()
+    source = runtime_file(REPO, 'worked_slicer/slicer-registered.js').read_text()
     edits = (
         ('createAcquisition(record)', 'createAcquisition(record, { decorateScan } = {})'),
         ('let raster, calipers, status, legends;', 'let raster, calipers, status, legends, signal;'),
@@ -97,7 +100,7 @@ def registered_runtime(*, curved=False, carotid=False):
 
 
 def curved_bmode():
-    source = (PACKAGE.parent / 'mesh-bmode.js').read_text()
+    source = runtime_file(REPO, 'mesh-bmode.js').read_text()
     edits = (
         ("from './mesh-slicer.js'", "from '../../mesh-slicer.js'"),
         ('    const halfWidth = plane.fieldWidthMm / 2;', '''    const lens = plane.lensRadiusMm;
@@ -230,7 +233,7 @@ def pilot_assets(declaration, record, adapter, exports, bundle, baseline, *, ove
         original = (REPO / SHARED_MODULES['wave5c-doppler.js']).read_text()
         assets[root + carotid_runtime.DOPPLER] = carotid_runtime.doppler_runtime(original).encode()
         assets[root + carotid_runtime.CORE] = (REPO / SHARED_MODULES['wave5c-duplex.js']).read_bytes()
-        assets[root + carotid_runtime.RATIOS] = (PACKAGE / 'visits/wave-5c/carotid-ratios.js').read_bytes()
+        assets[root + carotid_runtime.RATIOS] = (REPO / CAROTID_RATIOS).read_bytes()
         assets['worked/tours/' + carotid_runtime.REPORT] = carotid_runtime.report_bytes()
     if tag == 'wave5d-':
         from . import pregnancy_runtime
@@ -314,16 +317,16 @@ def assemble(release, pin, declarations, bundle, output, *, cache=CACHE, portabl
         eligible = ids <= (OVERNIGHT_VISITS if overnight else VISITS)
     elif tag == worked_echo_runtime.TAG:
         eligible = overnight and ids <= worked_echo_runtime.CASES and all(
-            path.parent.parent.name == 'wave-5e' and visit['owner'] == 'echo'
+            visit['owner'] == 'echo'
             and visit['record']['family'] == 'echo'
             and visit['record']['workedSlicer']['mediaRoot'] == f"{tag}{visit['record']['id']}/"
-            for path, visit, _ in visits
+            for _, visit, _ in visits
         )
     else:
         eligible = tag == 'wave5d-' and overnight and all(
-            path.parent.parent.name == 'wave-5d' and visit['record']['family'].startswith('pregnancy-')
+            visit['record']['family'].startswith('pregnancy-')
             and visit['record']['workedSlicer']['mediaRoot'] == f"{tag}{visit['record']['id']}/"
-            for path, visit, _ in visits
+            for _, visit, _ in visits
         )
     if not visits or not eligible or len(ids) != len(visits):
         raise ValueError(f'Select distinct visits owned by {tag}')
@@ -343,12 +346,18 @@ def assemble(release, pin, declarations, bundle, output, *, cache=CACHE, portabl
         stage = Path(directory) / 'pilot'
         baseline = materialize_player(release, pin, stage, cache=cache, portable=portable, clean_export=clean_export)
         player = stage / PLAYER
-        controller = replace_once((PACKAGE / CONTROLLER).read_bytes(), b"record.id + '.html'",
+        controller = replace_once(runtime_file(REPO, f'worked_slicer/{CONTROLLER}').read_bytes(), b"record.id + '.html'",
                                   f"'{tag}' + record.id + '.html'".encode())
         if overnight:
             controller = replace_once(controller, b'url.search = location.search;',
                                       b'for (const [key, value] of params) url.searchParams.set(key, value);')
         assets = {f'worked/tours/{tag}{CONTROLLER}': controller}
+        for name, raw in pose_assets(REPO, registry, visits, Path(directory)).items():
+            existing = baseline.get(PREFIX + name)
+            if existing is None:
+                assets[name] = raw
+            else:
+                verify_bytes(raw, {**existing, 'path': name})
         coverage = []
         for path, declaration, digest in visits:
             held_frames = overnight_visit(path, declaration, tag=tag) if overnight else {}

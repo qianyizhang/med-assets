@@ -145,7 +145,8 @@ function comparisonControls(items, hashes, snapshot) {
   const labels = $('compare-labels');
   const useFor = row => snapshot?.uses[rowID(row)];
   const digest = row => useFor(row)?.sha256 ?? hashes[row.case]?.[row.part];
-  const geometryKey = row => useFor(row)?.geometry ?? digest(row) + '/' + row.scale;
+  const geometryKey = row => useFor(row)?.geometry ??
+    [digest(row), row.scale, ...(row.pose ? [row.pose] : [])].join('/');
   const candidates = items.filter(({row}) => row.governed && digest(row) && !row.identityIssue);
   let selected;
   let layers = [];
@@ -2203,7 +2204,7 @@ async function start() {
             const wrongExport = pin && record.revision?.includes('@') &&
               record.revision !== pin.asset + '@' + pin.revision + ':' + pin.export;
             prior = record.source === 'sweep'
-              ? wrongExport || !emittedMesh || emittedMesh !== record.meshSha256
+              ? wrongExport || pin?.pose !== record.pose || !emittedMesh || emittedMesh !== record.meshSha256
               : !owner || !recipeHash || manifest.recipeHashes?.[owner] !== recipeHash;
           }
         }
