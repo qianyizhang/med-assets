@@ -227,7 +227,7 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if bpy.app.build_hash != b"fab76e95306d":
         parser.error("Use Blender 5.2.3 LTS Release Candidate (fab76e95306d)")
-    donor_record = json.loads((DONOR.parents[2] / "asset.record.json").read_text())
+    donor_record = json.loads((DONOR.parents[2] / "asset.record.json").read_text())["assets"][0]
     (donor_row,) = [
         item
         for rev in donor_record["revisions"]

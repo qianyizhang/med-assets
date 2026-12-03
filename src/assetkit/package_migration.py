@@ -22,18 +22,27 @@ from .registry import AssetRegistry, ExportRef, ref_byte_pin
 # Conversions are intentionally explicit. A newly encountered structure needs a mapping.
 _FIELDS = {
     "asset": "schemaVersion assetId title kind status owner concepts sources parts revisions exports uses unresolved artifacts retirement",
-    "asset.concepts[]": "conceptId role",
-    "asset.sources[]": "sourceId title sourceType subject license unresolved evidence path sha256 bytes doi url limitations recovery",
+    "asset.concepts[]": "conceptId role label status evidencePath",
+    "asset.sources[]": "sourceId title sourceType subject license unresolved evidence path sha256 bytes doi url limitations recovery record revision rightsStatus attributionStatus atlasInput externalMember",
     "asset.sources[].evidence[]": "path sha256 bytes",
-    "asset.parts[]": "partId label registration selectors conceptIds sourcePath sourceFrame frame",
-    "asset.revisions[]": "revisionId status recipe recipeEvidence frame sourceIds partIds exports qualifications",
+    "asset.parts[]": "partId label registration selectors conceptIds sourcePath sourceFrame frame registrationEvidence transformEvidence",
+    "asset.revisions[]": "revisionId status recipe recipeEvidence frame sourceIds partIds exports qualifications branchSeparation",
     "asset.revisions[].recipeEvidence": "path sha256 bytes",
-    "asset.revisions[].frame": "convention units axes evidence unresolved case sweep sweeps slot millimetresPerUnit",
+    "asset.revisions[].frame": "convention units axes evidence unresolved case sweep sweeps slot millimetresPerUnit blenderToGlb",
     "asset.revisions[].exports[]": "id path format sha256 bytes triangles partIds role variant frame voxelGrid",
     "asset.revisions[].exports[].voxelGrid": "case rasMmFromVoxel shape",
-    "asset.artifacts[]": "artifactId path bytes sha256 role limitations verification evidence",
+    "asset.artifacts[]": "artifactId path bytes sha256 role limitations verification evidence coordinates",
     "asset.artifacts[].evidence[]": "path bytes sha256",
-    "asset.exports[]": "id path format sha256 bytes triangles partIds role variant",
+    "asset.exports[]": "id path format sha256 bytes triangles partIds role variant identityBasis",
+    "asset.sources[].url": "url bytes sha256",
+    "asset.sources[].atlasInput": "file bytes sha256",
+    "asset.parts[].registrationEvidence": "path sha256 bytes",
+    "asset.revisions[].frame.blenderToGlb": "axes metresPerUnit",
+    "asset.revisions[].branchSeparation": "left right",
+    "asset.revisions[].branchSeparation.left": "adjustedZRangeMm interbranchClearanceMm maximumCenterShiftMm transitionMm",
+    "asset.revisions[].branchSeparation.right": "adjustedZRangeMm interbranchClearanceMm maximumCenterShiftMm transitionMm",
+    "asset.artifacts[].coordinates": "axes evidence phase units",
+    "asset.uses[]": "bytes consumerId exportPath partIds requirementIds revisionId sha256 status useId",
     "asset.sources[].recovery": "kind collection member route",
 }
 _FIELDS["asset.revisions[].exports[].frame"] = _FIELDS["asset.revisions[].frame"]
@@ -77,6 +86,12 @@ class _Preview:
         original = Path(source_path(path))
         if original.is_relative_to(owner) and original != owner:
             return self.within(original, owner, context)
+        if locator := self.mapping.get("assetMembers", {}).get(path):
+            if self.registry is None or (asset := self.registry.get(locator["asset"])) is None:
+                self.issues.append(f"Unknown ancillary owner at {path}")
+            elif self.within(original, Path(asset.owner_dir), context) != locator["member"]:
+                self.issues.append(f"Ancillary member differs from original path {path}")
+            return locator
         scopes = [Path(source_path(value)) for value in self.mapping.get("sharedOwners", [])]
         matches = [
             scope for scope in scopes if original.is_relative_to(scope) and original != scope
@@ -93,8 +108,29 @@ class _Preview:
         )
         return path
 
+    def update_producer(self, row: dict[str, Any]) -> None:
+        path = row.get("path")
+        if isinstance(path, str) and (change := self.mapping.get("producerPins", {}).get(path)):
+            digest, size = declared_identity(self.repo, path)
+            if [row.get("sha256"), row.get("bytes")] != change["before"] or [
+                digest,
+                size,
+            ] != change["after"]:
+                self.issues.append(f"Producer pin differs from approved change for {path}")
+            else:
+                row["sha256"] = digest
+                if "bytes" in row:
+                    row["bytes"] = size
+
     def evidence(self, row: dict[str, Any], owner: Path, context: str) -> None:
         path = row["path"]
+        self.update_producer(row)
+        if historical := self.mapping.get("historicalEvidence", {}).get(path):
+            file = str(Path(historical["owner"]) / historical["member"])
+            if declared_identity(self.repo, file)[0] != row.get("sha256"):
+                self.issues.append(f"Historical evidence differs for {path}")
+            row["path"] = historical
+            return
         if pin := self.mapping.get("evidenceRepins", {}).get(path):
             digest, size = declared_identity(self.repo, path)
             if (
@@ -122,6 +158,7 @@ class _Preview:
         for item in row.get("sources", []):
             source_id = item["sourceId"]
             old_path = item.get("path")
+            self.update_producer(item)
             if ref := self.mapping.get("sourceRefs", {}).get(old_path):
                 identity = ExportRef.from_json(ref, context=source_id)
                 pin = ref_byte_pin(item, source_id)
@@ -132,8 +169,19 @@ class _Preview:
                     self.issues.append(
                         f"Reference mapping differs from pinned source {source_id} at {old_path}"
                     )
+                if declared := item.pop("record", None):
+                    provider = self.registry.get(identity.asset) if self.registry else None
+                    if not provider or provider.source_manifest != declared:
+                        self.issues.append(
+                            f"Conflicting source declaration {declared} for {source_id}"
+                        )
                 item.pop("path")
                 item["ref"] = ref
+                provider = self.registry.get(identity.asset) if self.registry else None
+                if provider and "evidence" in item:
+                    item["evidence"] = [
+                        e for e in item["evidence"] if e["path"] != provider.source_manifest
+                    ]
             elif old_path is not None:
                 item["path"] = self.member(old_path, owner, source_id)
             if locator := self.mapping.get("sourceRecoveries", {}).get(source_id):
@@ -148,9 +196,28 @@ class _Preview:
 
         for part in row.get("parts", []):
             if path := part.get("sourcePath"):
-                part["sourcePath"] = self.member(path, owner, context)
+                if ref := self.mapping.get("partRefs", {}).get(path):
+                    identity = ExportRef.from_json(ref, context=context)
+                    if (
+                        self.registry is None
+                        or self.registry.require_export(identity).local_path != self.repo / path
+                    ):
+                        self.issues.append(f"Part ref differs from source {path}")
+                    del part["sourcePath"]
+                    part["sourceRef"] = ref
+                else:
+                    part["sourcePath"] = self.member(path, owner, context)
+            if evidence := part.get("registrationEvidence"):
+                self.evidence(evidence, owner, context)
+        for concept in row.get("concepts", []):
+            if path := concept.get("evidencePath"):
+                concept["evidencePath"] = self.member(path, owner, context)
+        for use in row.get("uses", []):
+            if path := use.get("exportPath"):
+                use["exportPath"] = self.within(Path(path), owner, context)
 
         for artifact in row.get("artifacts", []):
+            self.update_producer(artifact)
             path = Path(source_path(artifact["path"]))
             if not path.is_relative_to(owner) or path == owner:
                 self.issues.append(
@@ -158,6 +225,8 @@ class _Preview:
                 )
             else:
                 artifact["path"] = self.within(path, owner, context)
+            if path := artifact.get("coordinates", {}).get("evidence"):
+                artifact["coordinates"]["evidence"] = self.member(path, owner, context)
             for evidence in artifact.get("evidence", []):
                 evidence["path"] = self.member(evidence["path"], owner, context)
 
@@ -229,7 +298,14 @@ def _unused_overrides(
             for evidence in evidence_rows:
                 path = evidence["path"]
                 if isinstance(path, dict):
-                    original = (Path(path["owner"]) / path["member"]).as_posix()
+                    if "asset" in path:
+                        provider = registry.get(path["asset"]) if registry else None
+                        if provider is None:
+                            continue
+                        scope = provider.owner_dir
+                    else:
+                        scope = path["owner"]
+                    original = (Path(scope) / path["member"]).as_posix()
                 else:
                     original = (Path(target).parent / path).as_posix()
                 repin = mapping.get("evidenceRepins", {}).get(original)
@@ -252,7 +328,17 @@ def preview_package_migration(repo: Path, mapping: dict[str, Any]) -> dict[str, 
     issues: list[str] = []
     for key in sorted(
         mapping.keys()
-        - {"packages", "sharedOwners", "sourceRefs", "sourceRecoveries", "evidenceRepins"}
+        - {
+            "packages",
+            "sharedOwners",
+            "sourceRefs",
+            "sourceRecoveries",
+            "evidenceRepins",
+            "assetMembers",
+            "partRefs",
+            "historicalEvidence",
+            "producerPins",
+        }
     ):
         issues.append(f"Unmapped migration field {key}")
 
@@ -286,7 +372,7 @@ def preview_package_migration(repo: Path, mapping: dict[str, Any]) -> dict[str, 
         | {source_path(group["target"]) for group in groups}
     )
     registry = None
-    if not issues and mapping.get("sourceRefs"):
+    if not issues and any(mapping.get(key) for key in ("sourceRefs", "assetMembers", "partRefs")):
         try:
             registry = AssetRegistry.discover(repo)
         except AssetKitError as exc:

@@ -1,7 +1,6 @@
 """Build the authored hepatic confluence in the governed s1233 voxel-index grid."""
 
 import argparse
-import json
 import os
 import shutil
 import subprocess
@@ -14,6 +13,7 @@ from scipy.interpolate import CubicSpline, PchipInterpolator
 from skimage.measure import marching_cubes
 
 from assetkit.blobs import read_verified
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -92,7 +92,7 @@ def verified_sources(record):
     for row in record["sources"]:
         asset, revision_export = row["sourceId"].split("@")
         revision, export = revision_export.split(":")
-        owner = json.loads((ROOT / row["record"]).read_text())
+        owner = load_recipe_asset(ROOT / row["record"])
         (selected,) = (
             item
             for rev in owner["revisions"]
@@ -206,7 +206,7 @@ def build_field(cava):
 
 
 def start_build(output, blender, witnesses, install):
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = load_recipe_asset(HERE / "asset.record.json")
     sources = verified_sources(record)
     version = subprocess.run([blender, "--version"], check=True, capture_output=True, text=True)
     if BLENDER_HASH not in version.stdout:

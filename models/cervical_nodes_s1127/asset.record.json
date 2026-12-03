@@ -1,344 +1,374 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:s1127:cervical-nodes",
-  "title": "HRA-adapted bilateral level III cervical teaching nodes in s1127",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/cervical_nodes_s1127",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:hra:lymph-node",
-      "title": "HRA lymph-node v1.2 atlas capsule source",
-      "sourceType": "Atlas-derived GLB",
-      "subject": "HRA male lymph-node reference atlas",
-      "path": "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb",
-      "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
-      "bytes": 7413900,
-      "license": "CC-BY-4.0",
-      "evidence": [
-        {
-          "path": "models/lymph_node/asset.record.json",
-          "sha256": "55349a4881350bb6022cf50f6ee775ca8569466f92e0eb32a324a8c4f228b43b",
-          "bytes": 5500
-        },
-        {
-          "path": "models/lymph_node/ATTRIBUTION.md",
-          "sha256": "e94d341373dde0fafef080b0e0238c6ded4d27c8b838bb643c9cff038c71295c",
-          "bytes": 584
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
-      "title": "s1127 contrast CT for coordinate and regional registration",
-      "subject": "s1127",
-      "sourceType": "external CT",
-      "url": "https://zenodo.org/records/10047263",
-      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
-      "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
-      "bytes": 35459438
-    },
-    {
-      "sourceId": "source:med-assets:s1127:cervical-node-teaching-placement",
-      "title": "Authored neck placement and adapted acoustic envelope",
-      "subject": "Authored level III teaching nodes on the s1127 native grid",
-      "sourceType": "repository recipe",
-      "license": "Retain HRA CC BY 4.0 donor attribution and Workshop source notices.",
-      "path": "models/cervical_nodes_s1127/placement.json",
-      "sha256": "67857197202756be450decf0c398abc7370199d4836663cd8cb1f36df7cb2bd6",
-      "bytes": 5520,
-      "evidence": [
-        {
-          "path": "models/axilla_ultrasound/rebuild_atlas.py",
-          "sha256": "183a4037197a2e567f80c4e4e8b56eeca034364bd82a27fce1d274d4902d0dc4",
-          "bytes": 8431
-        },
-        {
-          "path": "models/axilla_ultrasound/atlas_reference.json",
-          "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
-          "bytes": 3601
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
-          "bytes": 8311
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
-          "bytes": 22560
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        }
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "right-cortex",
-      "label": "Right level III node cortex exterior",
-      "registration": "variant"
-    },
-    {
-      "partId": "right-fatty-hilum",
-      "label": "Right level III node modeled fatty hilum",
-      "registration": "variant"
-    },
-    {
-      "partId": "left-cortex",
-      "label": "Left level III node cortex exterior",
-      "registration": "variant"
-    },
-    {
-      "partId": "left-fatty-hilum",
-      "label": "Left level III node modeled fatty hilum",
-      "registration": "variant"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:s1127:cervical-nodes",
+      "title": "HRA-adapted bilateral level III cervical teaching nodes in s1127",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/cervical_nodes_s1127/rebuild.py",
-        "sha256": "9a59cd2e9733dc3ef89dd7224e71b89e337403ef424786ec9b93bef6e75b9915",
-        "bytes": 4427
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "models/cervical_nodes_s1127/placement.json"
-      },
-      "sourceIds": [
-        "anatomy:hra:lymph-node",
-        "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
-        "source:med-assets:s1127:cervical-node-teaching-placement"
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "anatomy:hra:lymph-node",
+          "title": "HRA lymph-node v1.2 atlas capsule source",
+          "sourceType": "Atlas-derived GLB",
+          "subject": "HRA male lymph-node reference atlas",
+          "path": {
+            "asset": "anatomy:hra:lymph-node",
+            "member": "exports/hra-v1.2/NIH_M_Lymph_Node.glb"
+          },
+          "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
+          "bytes": 7413900,
+          "license": "CC-BY-4.0",
+          "evidence": [
+            {
+              "path": {
+                "owner": "records/package-evidence/ff7ca09c",
+                "member": "models--lymph_node--asset.record.json.original"
+              },
+              "sha256": "55349a4881350bb6022cf50f6ee775ca8569466f92e0eb32a324a8c4f228b43b",
+              "bytes": 5500
+            },
+            {
+              "path": {
+                "asset": "anatomy:hra:lymph-node",
+                "member": "ATTRIBUTION.md"
+              },
+              "sha256": "e94d341373dde0fafef080b0e0238c6ded4d27c8b838bb643c9cff038c71295c",
+              "bytes": 584
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
+          "title": "s1127 contrast CT for coordinate and regional registration",
+          "subject": "s1127",
+          "sourceType": "external CT",
+          "url": "https://zenodo.org/records/10047263",
+          "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+          "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
+          "bytes": 35459438
+        },
+        {
+          "sourceId": "source:med-assets:s1127:cervical-node-teaching-placement",
+          "title": "Authored neck placement and adapted acoustic envelope",
+          "subject": "Authored level III teaching nodes on the s1127 native grid",
+          "sourceType": "repository recipe",
+          "license": "Retain HRA CC BY 4.0 donor attribution and Workshop source notices.",
+          "path": "placement.json",
+          "sha256": "67857197202756be450decf0c398abc7370199d4836663cd8cb1f36df7cb2bd6",
+          "bytes": 5520,
+          "evidence": [
+            {
+              "path": {
+                "asset": "anatomy:authored:axilla-ultrasound",
+                "member": "rebuild_atlas.py"
+              },
+              "sha256": "183a4037197a2e567f80c4e4e8b56eeca034364bd82a27fce1d274d4902d0dc4",
+              "bytes": 8431
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:axilla-ultrasound",
+                "member": "atlas_reference.json"
+              },
+              "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
+              "bytes": 3601
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+              "bytes": 8311
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+              "bytes": 22560
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            }
+          ]
+        }
       ],
-      "partIds": [
-        "right-cortex",
-        "right-fatty-hilum",
-        "left-cortex",
-        "left-fatty-hilum"
+      "parts": [
+        {
+          "partId": "right-cortex",
+          "label": "Right level III node cortex exterior",
+          "registration": "variant"
+        },
+        {
+          "partId": "right-fatty-hilum",
+          "label": "Right level III node modeled fatty hilum",
+          "registration": "variant"
+        },
+        {
+          "partId": "left-cortex",
+          "label": "Left level III node cortex exterior",
+          "registration": "variant"
+        },
+        {
+          "partId": "left-fatty-hilum",
+          "label": "Left level III node modeled fatty hilum",
+          "registration": "variant"
+        }
       ],
-      "exports": [
+      "revisions": [
         {
-          "id": "right-cortex",
-          "path": "models/cervical_nodes_s1127/exports/r01/right-cortex.mesh",
-          "format": "mesh",
-          "partIds": [
-            "right-cortex"
-          ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "9a59cd2e9733dc3ef89dd7224e71b89e337403ef424786ec9b93bef6e75b9915",
+            "bytes": 4427
           },
-          "sha256": "dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c",
-          "bytes": 28832,
-          "triangles": 1600
-        },
-        {
-          "id": "right-fatty-hilum",
-          "path": "models/cervical_nodes_s1127/exports/r01/right-fatty-hilum.mesh",
-          "format": "mesh",
-          "partIds": [
-            "right-fatty-hilum"
-          ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": "placement.json"
           },
-          "sha256": "16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464",
-          "bytes": 13532,
-          "triangles": 750
-        },
-        {
-          "id": "left-cortex",
-          "path": "models/cervical_nodes_s1127/exports/r01/left-cortex.mesh",
-          "format": "mesh",
-          "partIds": [
-            "left-cortex"
+          "sourceIds": [
+            "anatomy:hra:lymph-node",
+            "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
+            "source:med-assets:s1127:cervical-node-teaching-placement"
           ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          },
-          "sha256": "ec412b02dfbf4d888762b29b88e4976e1beef14c39eb5e2e662a27ebba8c7360",
-          "bytes": 28832,
-          "triangles": 1600
-        },
-        {
-          "id": "left-fatty-hilum",
-          "path": "models/cervical_nodes_s1127/exports/r01/left-fatty-hilum.mesh",
-          "format": "mesh",
           "partIds": [
+            "right-cortex",
+            "right-fatty-hilum",
+            "left-cortex",
             "left-fatty-hilum"
           ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
+          "exports": [
+            {
+              "id": "right-cortex",
+              "format": "mesh",
+              "partIds": [
+                "right-cortex"
               ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "sha256": "dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c",
+              "bytes": 28832,
+              "triangles": 1600,
+              "localPath": "exports/r01/right-cortex.mesh"
+            },
+            {
+              "id": "right-fatty-hilum",
+              "format": "mesh",
+              "partIds": [
+                "right-fatty-hilum"
               ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "sha256": "16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464",
+              "bytes": 13532,
+              "triangles": 750,
+              "localPath": "exports/r01/right-fatty-hilum.mesh"
+            },
+            {
+              "id": "left-cortex",
+              "format": "mesh",
+              "partIds": [
+                "left-cortex"
               ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          },
-          "sha256": "4435d527b43938ce51325fd149724800d8e6e9be94b2a1e062a832d656bc22ff",
-          "bytes": 13532,
-          "triangles": 750
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "sha256": "ec412b02dfbf4d888762b29b88e4976e1beef14c39eb5e2e662a27ebba8c7360",
+              "bytes": 28832,
+              "triangles": 1600,
+              "localPath": "exports/r01/left-cortex.mesh"
+            },
+            {
+              "id": "left-fatty-hilum",
+              "format": "mesh",
+              "partIds": [
+                "left-fatty-hilum"
+              ],
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "sha256": "4435d527b43938ce51325fd149724800d8e6e9be94b2a1e062a832d656bc22ff",
+              "bytes": 13532,
+              "triangles": 750,
+              "localPath": "exports/r01/left-fatty-hilum.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c",
+          "bytes": 28832,
+          "localPath": "exports/r01/right-cortex.mesh"
+        },
+        {
+          "sha256": "16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464",
+          "bytes": 13532,
+          "localPath": "exports/r01/right-fatty-hilum.mesh"
+        },
+        {
+          "sha256": "ec412b02dfbf4d888762b29b88e4976e1beef14c39eb5e2e662a27ebba8c7360",
+          "bytes": 28832,
+          "localPath": "exports/r01/left-cortex.mesh"
+        },
+        {
+          "sha256": "4435d527b43938ce51325fd149724800d8e6e9be94b2a1e062a832d656bc22ff",
+          "bytes": 13532,
+          "localPath": "exports/r01/left-fatty-hilum.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": []
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/cervical_nodes_s1127/exports/r01/right-cortex.mesh",
-      "sha256": "dc60650f88fa52da20382cf78f9b417bd3d9cd8e133f59d3922f3ac4a7b8c89c",
-      "bytes": 28832
-    },
-    {
-      "path": "models/cervical_nodes_s1127/exports/r01/right-fatty-hilum.mesh",
-      "sha256": "16f73ee3049225e89770d4664b7a6bd138f4135f9eb66a646c1648e70c47d464",
-      "bytes": 13532
-    },
-    {
-      "path": "models/cervical_nodes_s1127/exports/r01/left-cortex.mesh",
-      "sha256": "ec412b02dfbf4d888762b29b88e4976e1beef14c39eb5e2e662a27ebba8c7360",
-      "bytes": 28832
-    },
-    {
-      "path": "models/cervical_nodes_s1127/exports/r01/left-fatty-hilum.mesh",
-      "sha256": "4435d527b43938ce51325fd149724800d8e6e9be94b2a1e062a832d656bc22ff",
-      "bytes": 13532
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": []
+  ]
 }

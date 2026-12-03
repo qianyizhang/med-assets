@@ -1,7 +1,6 @@
 """Pack the exact 20-week pulmonary envelope with denser samples at grazing sections."""
 
 import argparse
-import json
 from pathlib import Path
 
 import gestational_anatomy as native
@@ -9,9 +8,11 @@ import numpy as np
 import pymeshlab
 import trimesh
 from geometry import VOXEL_MM
-from med_assets.artifacts import verify_bytes
 from prepare_scenes import mesh_bytes
 from skimage.measure import marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
+from med_assets.artifacts import verify_bytes
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -53,7 +54,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     for source in record["sources"]:
         for claim in (source, *source["evidence"]):
             verify_bytes((REPO / claim["path"]).read_bytes(), claim)

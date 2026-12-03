@@ -93,7 +93,9 @@ def main():
     if recipe["sha"](source_path) != recipe["SOURCE_SHA"]:
         raise ValueError("The governed s1233 donor differs from its pin")
     source = recipe["read_mesh"](source_path)
-    exports = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
+    exports = json.loads((HERE / "asset.record.json").read_text())["assets"][0]["revisions"][0][
+        "exports"
+    ]
     meshes = {}
     evidence = {"sourceSha256": recipe["SOURCE_SHA"], "meshSha256": {}, "sections": {}}
     for entry in exports:

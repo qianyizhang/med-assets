@@ -314,7 +314,7 @@ def main():
     if record_path.is_file():
         expected = {
             row["id"]: row["sha256"]
-            for row in json.loads(record_path.read_text())["revisions"][0]["exports"]
+            for row in json.loads(record_path.read_text())["assets"][0]["revisions"][0]["exports"]
         }
         if expected != {name: row["sha256"] for name, row in report["parts"].items()}:
             raise ValueError("Replay differs from the committed valve port identities")

@@ -1,309 +1,322 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:s1127-thyroid-nodule",
-  "title": "s1127 thyroid with an authored right mid-lobe nodule",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/thyroid_nodule_s1127",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
-      "title": "Governed s1127 bilateral thyroid r04 exterior",
-      "subject": "s1127",
-      "sourceType": "governed export",
-      "path": "models/thyroid_s1127/exports/r04/thyroid_gland.mesh",
-      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-      "bytes": 106232,
-      "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
-      "url": "https://zenodo.org/records/10047263",
-      "limitations": [
-        "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications."
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "thyroid-lobe-shell",
-      "label": "s1127 bilateral thyroid exterior",
-      "registration": "native"
-    },
-    {
-      "partId": "tr5-nodule",
-      "label": "Authored irregular right mid-lobe nodule",
-      "registration": "native"
-    },
-    {
-      "partId": "echogenic-foci",
-      "label": "Authored intranodular punctate foci",
-      "registration": "native"
-    },
-    {
-      "partId": "worked-nodule",
-      "label": "Smooth right mid-lobe nodule in the worked case",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:s1127-thyroid-nodule",
+      "title": "s1127 thyroid with an authored right mid-lobe nodule",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "models/thyroid_s1127/asset.record.json"
-      },
-      "sourceIds": [
-        "anatomy:s1127:thyroid@r04:thyroid"
-      ],
-      "partIds": [
-        "thyroid-lobe-shell",
-        "tr5-nodule",
-        "echogenic-foci"
-      ],
-      "qualifications": [],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "thyroid-lobe-shell",
-          "path": "models/thyroid_nodule_s1127/exports/r01/thyroid-lobe-shell.mesh",
-          "format": "mesh",
+          "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
+          "title": "Governed s1127 bilateral thyroid r04 exterior",
+          "subject": "s1127",
+          "sourceType": "governed export",
           "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
           "bytes": 106232,
-          "triangles": 5900,
-          "partIds": [
-            "thyroid-lobe-shell"
+          "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
+          "url": "https://zenodo.org/records/10047263",
+          "limitations": [
+            "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications."
           ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "tr5-nodule",
-          "path": "models/thyroid_nodule_s1127/exports/r01/tr5-nodule.mesh",
-          "format": "mesh",
-          "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
-          "bytes": 92192,
-          "triangles": 5120,
-          "partIds": [
-            "tr5-nodule"
-          ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "echogenic-foci",
-          "path": "models/thyroid_nodule_s1127/exports/r01/echogenic-foci.mesh",
-          "format": "mesh",
-          "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
-          "bytes": 40496,
-          "triangles": 2240,
-          "partIds": [
-            "echogenic-foci"
-          ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "ref": {
+            "asset": "anatomy:s1127:thyroid",
+            "revision": "r04",
+            "export": "thyroid"
           }
         }
       ],
-      "recipeEvidence": {
-        "path": "models/thyroid_nodule_s1127/rebuild.py",
-        "sha256": "8c1252005f59383d62316d18e0dd39e6b3031aa81270bde89e62a6af3ef7507d",
-        "bytes": 11648
-      }
-    },
-    {
-      "revisionId": "worked-r01",
-      "status": "provisional",
-      "recipe": "worked_nodule.py",
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "models/thyroid_s1127/asset.record.json"
-      },
-      "sourceIds": [
-        "anatomy:s1127:thyroid@r04:thyroid"
-      ],
-      "partIds": [
-        "worked-nodule"
-      ],
-      "qualifications": [],
-      "exports": [
+      "parts": [
         {
-          "id": "worked-nodule",
-          "path": "models/thyroid_nodule_s1127/exports/worked-r01/worked-nodule.mesh",
-          "format": "mesh",
-          "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
-          "bytes": 39776,
-          "triangles": 2208,
+          "partId": "thyroid-lobe-shell",
+          "label": "s1127 bilateral thyroid exterior",
+          "registration": "native"
+        },
+        {
+          "partId": "tr5-nodule",
+          "label": "Authored irregular right mid-lobe nodule",
+          "registration": "native"
+        },
+        {
+          "partId": "echogenic-foci",
+          "label": "Authored intranodular punctate foci",
+          "registration": "native"
+        },
+        {
+          "partId": "worked-nodule",
+          "label": "Smooth right mid-lobe nodule in the worked case",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "asset": "anatomy:s1127:thyroid",
+              "member": "asset.record.json"
+            }
+          },
+          "sourceIds": [
+            "anatomy:s1127:thyroid@r04:thyroid"
+          ],
+          "partIds": [
+            "thyroid-lobe-shell",
+            "tr5-nodule",
+            "echogenic-foci"
+          ],
+          "qualifications": [],
+          "exports": [
+            {
+              "id": "thyroid-lobe-shell",
+              "format": "mesh",
+              "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+              "bytes": 106232,
+              "triangles": 5900,
+              "partIds": [
+                "thyroid-lobe-shell"
+              ],
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/thyroid-lobe-shell.mesh"
+            },
+            {
+              "id": "tr5-nodule",
+              "format": "mesh",
+              "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+              "bytes": 92192,
+              "triangles": 5120,
+              "partIds": [
+                "tr5-nodule"
+              ],
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/tr5-nodule.mesh"
+            },
+            {
+              "id": "echogenic-foci",
+              "format": "mesh",
+              "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+              "bytes": 40496,
+              "triangles": 2240,
+              "partIds": [
+                "echogenic-foci"
+              ],
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/echogenic-foci.mesh"
+            }
+          ],
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "2482776c5f32228e88ba3401f3bfa2d3dd76d9033d30df9d1e1b7f960677bda9",
+            "bytes": 11661
+          }
+        },
+        {
+          "revisionId": "worked-r01",
+          "status": "provisional",
+          "recipe": "worked_nodule.py",
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "asset": "anatomy:s1127:thyroid",
+              "member": "asset.record.json"
+            }
+          },
+          "sourceIds": [
+            "anatomy:s1127:thyroid@r04:thyroid"
+          ],
           "partIds": [
             "worked-nodule"
           ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
+          "qualifications": [],
+          "exports": [
+            {
+              "id": "worked-nodule",
+              "format": "mesh",
+              "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+              "bytes": 39776,
+              "triangles": 2208,
+              "partIds": [
+                "worked-nodule"
               ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/worked-r01/worked-nodule.mesh"
+            }
+          ],
+          "recipeEvidence": {
+            "path": "worked_nodule.py",
+            "sha256": "c67a5ae55b8d383f020118694a1b3ad3a43990bc1a5bd22a08f61ccf37ce2622",
+            "bytes": 3045
           }
         }
       ],
-      "recipeEvidence": {
-        "path": "models/thyroid_nodule_s1127/worked_nodule.py",
-        "sha256": "c67a5ae55b8d383f020118694a1b3ad3a43990bc1a5bd22a08f61ccf37ce2622",
-        "bytes": 3045
-      }
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+          "bytes": 106232,
+          "localPath": "exports/r01/thyroid-lobe-shell.mesh"
+        },
+        {
+          "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+          "bytes": 92192,
+          "localPath": "exports/r01/tr5-nodule.mesh"
+        },
+        {
+          "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+          "bytes": 40496,
+          "localPath": "exports/r01/echogenic-foci.mesh"
+        },
+        {
+          "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
+          "bytes": 39776,
+          "localPath": "exports/worked-r01/worked-nodule.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications.",
+        "The default smooth nodule follows the worked exercise. The optional comparison depicts an irregular margin and punctate foci in the same right lobe.",
+        "The model supports location, shape and placement of punctate foci only. Echogenicity and clinical measurements belong to the worked ultrasound. The companion supplies no diagnostic score, biopsy or malignancy assessment."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/thyroid_nodule_s1127/exports/r01/thyroid-lobe-shell.mesh",
-      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-      "bytes": 106232
-    },
-    {
-      "path": "models/thyroid_nodule_s1127/exports/r01/tr5-nodule.mesh",
-      "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
-      "bytes": 92192
-    },
-    {
-      "path": "models/thyroid_nodule_s1127/exports/r01/echogenic-foci.mesh",
-      "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
-      "bytes": 40496
-    },
-    {
-      "path": "models/thyroid_nodule_s1127/exports/worked-r01/worked-nodule.mesh",
-      "sha256": "9938ac0119b38ed1f97b3def96f89beb23fe123d1dd116a0369c27c4d5e12dfa",
-      "bytes": 39776
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications.",
-    "The default smooth nodule follows the worked exercise. The optional comparison depicts an irregular margin and punctate foci in the same right lobe.",
-    "The model supports location, shape and placement of punctate foci only. Echogenicity and clinical measurements belong to the worked ultrasound. The companion supplies no diagnostic score, biopsy or malignancy assessment."
   ]
 }

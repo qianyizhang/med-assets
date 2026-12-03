@@ -490,10 +490,12 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
         runtime = importlib.util.module_from_spec(runtime_spec)
         runtime_spec.loader.exec_module(runtime)
         repo = self.output
+        from assetkit.discovery import manifests
+
         nasal = 'models/nose_sinuses/asset.record.json'
         for path in (
             'reviews/bronchial_tree/2026-11-21-distal-simplification-trial/geometry.json',
-            nasal, 'models/trachea/asset.record.json',
+            *(p.relative_to(recipe.parents[3]) for p in manifests(recipe.parents[3], 'asset.record.json')),
         ):
             target = repo / path
             target.parent.mkdir(parents=True, exist_ok=True)

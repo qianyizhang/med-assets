@@ -427,7 +427,7 @@ def main():
             ),
             minimumLumenVertexClearanceMm=nearest,
         )
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = json.loads((HERE / "asset.record.json").read_text())["assets"][0]
     for export in record["revisions"][0]["exports"]:
         replay = receipt["exports"][export["id"]]
         if any(replay[key] != export[key] for key in ("sha256", "bytes", "triangles")):
