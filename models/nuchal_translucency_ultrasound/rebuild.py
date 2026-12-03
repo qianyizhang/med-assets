@@ -48,7 +48,7 @@ def mesh_bytes(points, faces):
 
 
 def donors():
-    record = json.loads(DONOR_RECORD.read_bytes())
+    record = json.loads(DONOR_RECORD.read_bytes())["assets"][0]
     if record["assetId"] != DONOR_ASSET:
         raise ValueError("Wrong fetal donor package")
     (revision,) = [row for row in record["revisions"] if row["revisionId"] == DONOR_REVISION]
@@ -64,7 +64,7 @@ def donors():
     answer = {}
     for name, expected in DONOR_SHA.items():
         export = paths[name]
-        raw = (REPO / export["path"]).read_bytes()
+        raw = (HERE / export["localPath"]).read_bytes()
         if export["sha256"] != expected or sha256(raw).hexdigest() != expected:
             raise ValueError(f"Unexpected exact donor export: {name}")
         if len(raw) != export["bytes"]:

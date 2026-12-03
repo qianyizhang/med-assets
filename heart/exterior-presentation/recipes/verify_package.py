@@ -3,7 +3,7 @@ import argparse, hashlib, importlib.util, json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[3]
-PACKAGE=ROOT/'heart/exterior-presentation-r01'
+PACKAGE=ROOT/'heart/exterior-presentation'
 REVIEW=ROOT/'reviews/heart_exterior/2026-10-30-native-visibility-r01'
 spec=importlib.util.spec_from_file_location('pair',Path(__file__).with_name('verify_pair.py'))
 pair=importlib.util.module_from_spec(spec);spec.loader.exec_module(pair)

@@ -41,7 +41,7 @@ The Breathing delivery groups its editable assembly with the eleven animated GLB
 
 ### Static opaque heart exterior
 
-Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The static r01 and repository-source animation are in the same revision history. The [r02 package](../../heart/exterior-presentation-r02/README.md) owns replay and recovery. The recommended revision and its shareable 3D preset belong to the candidate build. Public release is tracked separately in [AG-GAL-020](../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md#public-release).
+Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The static r01 and repository-source animation are in the same revision history. The [r02 package](../../heart/exterior-presentation/r02/README.md) owns replay and recovery. The recommended revision and its shareable 3D preset belong to the candidate build. Public release is tracked separately in [AG-GAL-020](../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md#public-release).
 
 ### First bronchial fork
 

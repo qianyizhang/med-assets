@@ -1,279 +1,340 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:z-anatomy-carotid-fork",
-  "title": "Bilateral Z-Anatomy ICA and ECA fork adjustment",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/carotid_fork_z_anatomy",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:z-anatomy:duplex-atlas",
-      "title": "Pinned Z-Anatomy atlas extraction manifest",
-      "sourceType": "source extraction manifest",
-      "subject": "Z-Anatomy atlas",
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
-      "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
-      "path": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "bytes": 3993,
-      "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25"
-    },
-    {
-      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:left-cca",
-      "title": "Left common carotid artery native atlas donor",
-      "subject": "Z-Anatomy atlas",
-      "sourceType": "governed atlas vessel with sectioning caps",
-      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-cca.mesh",
-      "bytes": 21200,
-      "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
-      "atlasInput": {
-        "file": "left-cca.npz",
-        "bytes": 11384,
-        "sha256": "28929b924e8fdf4b51d283620b93a2497396bf9ca07b28c4a97c459b5c9b9b73"
-      },
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution."
-    },
-    {
-      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:left-ica",
-      "title": "Left internal carotid artery native atlas donor",
-      "subject": "Z-Anatomy atlas",
-      "sourceType": "governed atlas vessel with sectioning caps",
-      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh",
-      "bytes": 52304,
-      "sha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
-      "atlasInput": {
-        "file": "left-ica.npz",
-        "bytes": 26998,
-        "sha256": "4d9d0dc955bcdf1f6ed4dc1a10854d29c00af3edf85614ef936c566818685267"
-      },
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution."
-    },
-    {
-      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:left-eca",
-      "title": "Left external carotid artery native atlas donor",
-      "subject": "Z-Anatomy atlas",
-      "sourceType": "governed atlas vessel with sectioning caps",
-      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh",
-      "bytes": 31568,
-      "sha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
-      "atlasInput": {
-        "file": "left-eca.npz",
-        "bytes": 16444,
-        "sha256": "c2b7135c83182768974a4fd877918818519c364bd341de9ede6fd7fb47b8073d"
-      },
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution."
-    },
-    {
-      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-cca",
-      "title": "Right common carotid artery native atlas donor",
-      "subject": "Z-Anatomy atlas",
-      "sourceType": "governed atlas vessel with sectioning caps",
-      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-cca.mesh",
-      "bytes": 16016,
-      "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
-      "atlasInput": {
-        "file": "right-cca.npz",
-        "bytes": 8621,
-        "sha256": "f8ee8619d294a56e3c9accc791e1a79993980139097147de959fd60250192743"
-      },
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution."
-    },
-    {
-      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
-      "title": "Right internal carotid artery native atlas donor",
-      "subject": "Z-Anatomy atlas",
-      "sourceType": "governed atlas vessel with sectioning caps",
-      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh",
-      "bytes": 52304,
-      "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
-      "atlasInput": {
-        "file": "right-ica.npz",
-        "bytes": 26898,
-        "sha256": "f0f5e1034baf99ca1137a91a63f1b97fd90bdfc66bfcf3ac8ca3bcb8a3cd48a3"
-      },
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution."
-    },
-    {
-      "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-eca",
-      "title": "Right external carotid artery native atlas donor",
-      "subject": "Z-Anatomy atlas",
-      "sourceType": "governed atlas vessel with sectioning caps",
-      "record": "models/carotid_duplex_z_anatomy/asset.record.json",
-      "path": "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh",
-      "bytes": 31568,
-      "sha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
-      "atlasInput": {
-        "file": "right-eca.npz",
-        "bytes": 16505,
-        "sha256": "0b05484dd086ecaeab505fafa366bb036bf960dbf333310911c1b132d3537e4c"
-      },
-      "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution."
-    }
-  ],
-  "parts": [
-    {
-      "partId": "left-ica",
-      "label": "Left internal carotid artery (fork adjustment)",
-      "registration": "illustrative",
-      "sourcePath": "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh"
-    },
-    {
-      "partId": "left-eca",
-      "label": "Left external carotid artery (fork adjustment)",
-      "registration": "illustrative",
-      "sourcePath": "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh"
-    },
-    {
-      "partId": "right-ica",
-      "label": "Right internal carotid artery (fork adjustment)",
-      "registration": "illustrative",
-      "sourcePath": "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh"
-    },
-    {
-      "partId": "right-eca",
-      "label": "Right external carotid artery (fork adjustment)",
-      "registration": "illustrative",
-      "sourcePath": "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:z-anatomy-carotid-fork",
+      "title": "Bilateral Z-Anatomy ICA and ECA fork adjustment",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/carotid_fork_z_anatomy/rebuild.py",
-        "bytes": 3262,
-        "sha256": "1ab783e4275200f7f854295e9864b3817923b632b8441b09bbe3410bc621f3d4"
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "z-anatomy-duplex",
-        "sweep": "carotid-survey",
-        "millimetresPerUnit": 1.0,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-      },
-      "branchSeparation": {
-        "right": {
-          "maximumCenterShiftMm": 3.364,
-          "adjustedZRangeMm": [
-            1486.612,
-            1527.612
-          ],
-          "transitionMm": 9.0,
-          "interbranchClearanceMm": 0.65
+      "concepts": [],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:duplex-atlas",
+          "title": "Pinned Z-Anatomy atlas extraction manifest",
+          "sourceType": "source extraction manifest",
+          "subject": "Z-Anatomy atlas",
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "bytes": 3993,
+          "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25"
         },
-        "left": {
-          "maximumCenterShiftMm": 3.364,
-          "adjustedZRangeMm": [
-            1486.612,
-            1527.612
-          ],
-          "transitionMm": 9.0,
-          "interbranchClearanceMm": 0.65
+        {
+          "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:left-cca",
+          "title": "Left common carotid artery native atlas donor",
+          "subject": "Z-Anatomy atlas",
+          "sourceType": "governed atlas vessel with sectioning caps",
+          "bytes": 21200,
+          "sha256": "caa0371f2a85c78fb76f422745d057b534f6de3f24d06f6044dc8f98c9e8ca17",
+          "atlasInput": {
+            "file": "left-cca.npz",
+            "bytes": 11384,
+            "sha256": "28929b924e8fdf4b51d283620b93a2497396bf9ca07b28c4a97c459b5c9b9b73"
+          },
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "left-cca"
+          }
+        },
+        {
+          "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:left-ica",
+          "title": "Left internal carotid artery native atlas donor",
+          "subject": "Z-Anatomy atlas",
+          "sourceType": "governed atlas vessel with sectioning caps",
+          "bytes": 52304,
+          "sha256": "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
+          "atlasInput": {
+            "file": "left-ica.npz",
+            "bytes": 26998,
+            "sha256": "4d9d0dc955bcdf1f6ed4dc1a10854d29c00af3edf85614ef936c566818685267"
+          },
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "left-ica"
+          }
+        },
+        {
+          "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:left-eca",
+          "title": "Left external carotid artery native atlas donor",
+          "subject": "Z-Anatomy atlas",
+          "sourceType": "governed atlas vessel with sectioning caps",
+          "bytes": 31568,
+          "sha256": "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
+          "atlasInput": {
+            "file": "left-eca.npz",
+            "bytes": 16444,
+            "sha256": "c2b7135c83182768974a4fd877918818519c364bd341de9ede6fd7fb47b8073d"
+          },
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "left-eca"
+          }
+        },
+        {
+          "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-cca",
+          "title": "Right common carotid artery native atlas donor",
+          "subject": "Z-Anatomy atlas",
+          "sourceType": "governed atlas vessel with sectioning caps",
+          "bytes": 16016,
+          "sha256": "858a49b23c4fa9fbd0619e0b6d516b67f5e388e16bce5b1893da457cfa2ec8fe",
+          "atlasInput": {
+            "file": "right-cca.npz",
+            "bytes": 8621,
+            "sha256": "f8ee8619d294a56e3c9accc791e1a79993980139097147de959fd60250192743"
+          },
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "right-cca"
+          }
+        },
+        {
+          "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
+          "title": "Right internal carotid artery native atlas donor",
+          "subject": "Z-Anatomy atlas",
+          "sourceType": "governed atlas vessel with sectioning caps",
+          "bytes": 52304,
+          "sha256": "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63",
+          "atlasInput": {
+            "file": "right-ica.npz",
+            "bytes": 26898,
+            "sha256": "f0f5e1034baf99ca1137a91a63f1b97fd90bdfc66bfcf3ac8ca3bcb8a3cd48a3"
+          },
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "right-ica"
+          }
+        },
+        {
+          "sourceId": "anatomy:z-anatomy:duplex-arteries@r01:right-eca",
+          "title": "Right external carotid artery native atlas donor",
+          "subject": "Z-Anatomy atlas",
+          "sourceType": "governed atlas vessel with sectioning caps",
+          "bytes": 31568,
+          "sha256": "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad",
+          "atlasInput": {
+            "file": "right-eca.npz",
+            "bytes": 16505,
+            "sha256": "0b05484dd086ecaeab505fafa366bb036bf960dbf333310911c1b132d3537e4c"
+          },
+          "license": "Z-Anatomy, CC BY-SA 4.0. Retain BodyParts3D / DBCLS CC BY-SA 2.1 Japan attribution.",
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "right-eca"
+          }
+        },
+        {
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/branch_geometry.py"
+          },
+          "bytes": 3194,
+          "sha256": "4b4039b98d1f02abf5355268e32564a3b41ec46c465d44d007a94f232756f2d4",
+          "sourceId": "source:z-anatomy-carotid-fork:branch-geometry",
+          "title": "branch_geometry.py",
+          "sourceType": "shared recipe implementation"
+        },
+        {
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/build_survey.py"
+          },
+          "bytes": 34346,
+          "sha256": "f2ee6c49287b950fcf80b6e4d09ffcde2e940de06dc24c319c8b74de3c545c62",
+          "sourceId": "source:z-anatomy-carotid-fork:build-survey",
+          "title": "build_survey.py",
+          "sourceType": "shared recipe implementation"
+        },
+        {
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "prepare_scenes.py"
+          },
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+          "sourceId": "source:z-anatomy-carotid-fork:prepare-scenes",
+          "title": "prepare_scenes.py",
+          "sourceType": "shared recipe implementation"
         }
-      },
-      "sourceIds": [
-        "source:z-anatomy:duplex-atlas",
-        "anatomy:z-anatomy:duplex-arteries@r01:left-cca",
-        "anatomy:z-anatomy:duplex-arteries@r01:left-ica",
-        "anatomy:z-anatomy:duplex-arteries@r01:left-eca",
-        "anatomy:z-anatomy:duplex-arteries@r01:right-cca",
-        "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
-        "anatomy:z-anatomy:duplex-arteries@r01:right-eca"
       ],
-      "partIds": [
-        "left-ica",
-        "left-eca",
-        "right-ica",
-        "right-eca"
+      "parts": [
+        {
+          "partId": "left-ica",
+          "label": "Left internal carotid artery (fork adjustment)",
+          "registration": "illustrative",
+          "sourceRef": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "left-ica"
+          }
+        },
+        {
+          "partId": "left-eca",
+          "label": "Left external carotid artery (fork adjustment)",
+          "registration": "illustrative",
+          "sourceRef": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "left-eca"
+          }
+        },
+        {
+          "partId": "right-ica",
+          "label": "Right internal carotid artery (fork adjustment)",
+          "registration": "illustrative",
+          "sourceRef": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "right-ica"
+          }
+        },
+        {
+          "partId": "right-eca",
+          "label": "Right external carotid artery (fork adjustment)",
+          "registration": "illustrative",
+          "sourceRef": {
+            "asset": "anatomy:z-anatomy:duplex-arteries",
+            "revision": "r01",
+            "export": "right-eca"
+          }
+        }
       ],
-      "exports": [
+      "revisions": [
         {
-          "id": "left-ica",
-          "format": "mesh",
-          "path": "models/carotid_fork_z_anatomy/exports/r01/left-ica.mesh",
-          "bytes": 52304,
-          "sha256": "da958b3aba6ceb0b96b3383e891a543d24e7c4004ebfa2c3be9e1af342b91fee",
-          "triangles": 2904,
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "bytes": 3309,
+            "sha256": "feec5ced781d45412ae4c6e084af58bcbee14d6d97afc64849b6155ae38a47ac"
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "z-anatomy-duplex",
+            "sweep": "carotid-survey",
+            "millimetresPerUnit": 1.0,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": {
+              "owner": "experiments/ultrasound-sweep",
+              "member": "carotid-survey/source-manifest.json"
+            }
+          },
+          "branchSeparation": {
+            "right": {
+              "maximumCenterShiftMm": 3.364,
+              "adjustedZRangeMm": [
+                1486.612,
+                1527.612
+              ],
+              "transitionMm": 9.0,
+              "interbranchClearanceMm": 0.65
+            },
+            "left": {
+              "maximumCenterShiftMm": 3.364,
+              "adjustedZRangeMm": [
+                1486.612,
+                1527.612
+              ],
+              "transitionMm": 9.0,
+              "interbranchClearanceMm": 0.65
+            }
+          },
+          "sourceIds": [
+            "source:z-anatomy:duplex-atlas",
+            "anatomy:z-anatomy:duplex-arteries@r01:left-cca",
+            "anatomy:z-anatomy:duplex-arteries@r01:left-ica",
+            "anatomy:z-anatomy:duplex-arteries@r01:left-eca",
+            "anatomy:z-anatomy:duplex-arteries@r01:right-cca",
+            "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
+            "anatomy:z-anatomy:duplex-arteries@r01:right-eca"
+          ],
           "partIds": [
-            "left-ica"
-          ]
-        },
-        {
-          "id": "left-eca",
-          "format": "mesh",
-          "path": "models/carotid_fork_z_anatomy/exports/r01/left-eca.mesh",
-          "bytes": 31568,
-          "sha256": "7834506c26b1a58a99b6744f42150e886a335036206545ecfde0c98fb7b939e3",
-          "triangles": 1752,
-          "partIds": [
-            "left-eca"
-          ]
-        },
-        {
-          "id": "right-ica",
-          "format": "mesh",
-          "path": "models/carotid_fork_z_anatomy/exports/r01/right-ica.mesh",
-          "bytes": 52304,
-          "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
-          "triangles": 2904,
-          "partIds": [
-            "right-ica"
-          ]
-        },
-        {
-          "id": "right-eca",
-          "format": "mesh",
-          "path": "models/carotid_fork_z_anatomy/exports/r01/right-eca.mesh",
-          "bytes": 31568,
-          "sha256": "1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db",
-          "triangles": 1752,
-          "partIds": [
+            "left-ica",
+            "left-eca",
+            "right-ica",
             "right-eca"
-          ]
+          ],
+          "exports": [
+            {
+              "id": "left-ica",
+              "format": "mesh",
+              "bytes": 52304,
+              "sha256": "da958b3aba6ceb0b96b3383e891a543d24e7c4004ebfa2c3be9e1af342b91fee",
+              "triangles": 2904,
+              "partIds": [
+                "left-ica"
+              ],
+              "localPath": "exports/r01/left-ica.mesh"
+            },
+            {
+              "id": "left-eca",
+              "format": "mesh",
+              "bytes": 31568,
+              "sha256": "7834506c26b1a58a99b6744f42150e886a335036206545ecfde0c98fb7b939e3",
+              "triangles": 1752,
+              "partIds": [
+                "left-eca"
+              ],
+              "localPath": "exports/r01/left-eca.mesh"
+            },
+            {
+              "id": "right-ica",
+              "format": "mesh",
+              "bytes": 52304,
+              "sha256": "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f",
+              "triangles": 2904,
+              "partIds": [
+                "right-ica"
+              ],
+              "localPath": "exports/r01/right-ica.mesh"
+            },
+            {
+              "id": "right-eca",
+              "format": "mesh",
+              "bytes": 31568,
+              "sha256": "1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db",
+              "triangles": 1752,
+              "partIds": [
+                "right-eca"
+              ],
+              "localPath": "exports/r01/right-eca.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [
+        {
+          "path": "candidate-review.json",
+          "bytes": 4248,
+          "sha256": "0f0b829a858c76318d5b2ef688b4540306363ace14efe8dfcb1a06ea2091d3a2"
+        }
+      ],
+      "uses": [],
+      "unresolved": [
+        "An illustrative local axial separation of the ICA and ECA supports the saved atlas duplex fork task. Two original terminal rings per open source tube are capped for cut parity.",
+        "These standalone atlas arteries supply the saved sections and 3D context. Stitched lumen reconstructions, patient-specific branch shape, plaque and flow are separate artifacts or claims."
+      ]
     }
-  ],
-  "artifacts": [
-    {
-      "path": "experiments/ultrasound-sweep/carotid-survey/branch_geometry.py",
-      "bytes": 3194,
-      "sha256": "4b4039b98d1f02abf5355268e32564a3b41ec46c465d44d007a94f232756f2d4"
-    },
-    {
-      "path": "experiments/ultrasound-sweep/carotid-survey/build_survey.py",
-      "bytes": 34346,
-      "sha256": "f2ee6c49287b950fcf80b6e4d09ffcde2e940de06dc24c319c8b74de3c545c62"
-    },
-    {
-      "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-      "bytes": 5064,
-      "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
-    },
-    {
-      "path": "models/carotid_fork_z_anatomy/candidate-review.json",
-      "bytes": 4248,
-      "sha256": "0f0b829a858c76318d5b2ef688b4540306363ace14efe8dfcb1a06ea2091d3a2"
-    }
-  ],
-  "uses": [],
-  "unresolved": [
-    "An illustrative local axial separation of the ICA and ECA supports the saved atlas duplex fork task. Two original terminal rings per open source tube are capped for cut parity.",
-    "These standalone atlas arteries supply the saved sections and 3D context. Stitched lumen reconstructions, patient-specific branch shape, plaque and flow are separate artifacts or claims."
   ]
 }

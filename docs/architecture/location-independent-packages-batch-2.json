@@ -1,0 +1,320 @@
+{
+  "packages": [
+    {
+      "target": "assemblies/skeletal-teaching/asset.record.json",
+      "records": [
+        "assemblies/skeletal-teaching/l3-l4-disc/asset.record.json",
+        "assemblies/skeletal-teaching/second-costal/asset.record.json"
+      ],
+      "assetIds": [
+        "assembly:bp3d:l3-l4-disc",
+        "assembly:bp3d:second-costal"
+      ],
+      "resultSha256": "24c410d74c1b38f8bd63ac9968c2f0f4ab682023bfdeee87c0fbe7e02a1f547a"
+    },
+    {
+      "target": "models/joints/asset.record.json",
+      "records": [
+        "models/joints/elbow/asset.record.json",
+        "models/joints/knee/asset.record.json",
+        "models/joints/rotator-cuff/asset.record.json",
+        "models/joints/shoulder/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:right-elbow",
+        "anatomy:z-anatomy:right-knee",
+        "anatomy:z-anatomy:right-rotator-cuff",
+        "anatomy:z-anatomy:right-shoulder"
+      ],
+      "resultSha256": "2afec5bc12d27ca3fc83e7a4ce0005852d9618a4c3d1be5973183d910a235242"
+    },
+    {
+      "target": "models/peripheral_nerves/asset.record.json",
+      "records": [
+        "models/peripheral_nerves/median-wrist/asset.record.json",
+        "models/peripheral_nerves/sciatic-hip/asset.record.json",
+        "models/peripheral_nerves/ulnar-elbow/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:z-anatomy:median-wrist",
+        "anatomy:z-anatomy:sciatic-hip",
+        "anatomy:z-anatomy:ulnar-elbow"
+      ],
+      "resultSha256": "bc54068171b20ef8dd7c4d8fc3a2214ac824162959ee09f5a56db8d87a279a09"
+    },
+    {
+      "target": "heart/exterior-presentation/asset.record.json",
+      "records": [
+        "heart/exterior-presentation-r01/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:heart:opaque-exterior"
+      ],
+      "resultSha256": "7cb995fa8478915992261dce983e5fa9eb1947e45597191a36748cc8685c7236"
+    },
+    {
+      "target": "models/carotid_fork_z_anatomy/asset.record.json",
+      "records": [
+        "models/carotid_fork_z_anatomy/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:z-anatomy-carotid-fork"
+      ],
+      "resultSha256": "855c399c0377874132c2f8c84b0f2e4426901c4092e4bcb03acc87ca308fa4db"
+    },
+    {
+      "target": "models/nuchal_translucency_ultrasound/asset.record.json",
+      "records": [
+        "models/nuchal_translucency_ultrasound/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:authored:nuchal-translucency"
+      ],
+      "resultSha256": "7efd604ef7c97d6de9d6301ea2a2ff59a7e3fcba2df573a5fc4887f92e6d0dbf"
+    },
+    {
+      "target": "models/swirendo_fdi31/asset.record.json",
+      "records": [
+        "models/swirendo_fdi31/asset.record.json"
+      ],
+      "assetIds": [
+        "anatomy:swirendo:fdi31"
+      ],
+      "resultSha256": "f67c8ca52a81784c0e88592722da07adce3be6ba0bc66ac83303ecdec0c53933"
+    }
+  ],
+  "sharedOwners": [
+    "assemblies/skeletal-teaching",
+    "experiments/ultrasound-sweep",
+    "heart/exterior-presentation-r02",
+    "models/joints/exports/z-elbow-r02",
+    "models/joints/exports/z-knee-r01",
+    "models/joints/exports/z-rotator-cuff-r01",
+    "models/joints/exports/z-shoulder-r02",
+    "models/joints/recipes/z-right-arm",
+    "models/peripheral_nerves/exports/median-wrist-r01",
+    "models/peripheral_nerves/exports/sciatic-hip-r01",
+    "models/peripheral_nerves/exports/ulnar-elbow-r01",
+    "models/peripheral_nerves/exports/ulnar-elbow-r02",
+    "models/peripheral_nerves/recipes/median-wrist-r01",
+    "models/peripheral_nerves/recipes/sciatic-hip-r01",
+    "models/peripheral_nerves/recipes/ulnar-elbow-r01",
+    "reviews/skeletal_teaching/2026-10-23",
+    "reviews/swirendo_fdi31/2026-10-27-interface-locked",
+    "reviews/swirendo_fdi31/2026-10-28-balanced-focus",
+    "sources/datasets/z-anatomy",
+    "src/med_assets"
+  ],
+  "sourceRefs": {
+    "body/anatomy-workshop-r1/meshes/heart_detailed.glb": {
+      "asset": "anatomy:workshop:s1233-body",
+      "revision": "r1",
+      "export": "heart-detailed"
+    },
+    "heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb": {
+      "asset": "anatomy:heart:cardiac-atlas",
+      "revision": "portable-motion-r01",
+      "export": "clinical"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-cca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "left-cca"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "left-ica"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "left-eca"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-cca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "right-cca"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "right-ica"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "right-eca"
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh": {
+      "asset": "anatomy:authored:pregnancy-first",
+      "revision": "r01",
+      "export": "fetus"
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh": {
+      "asset": "anatomy:authored:pregnancy-first",
+      "revision": "r01",
+      "export": "amniotic-fluid"
+    }
+  },
+  "partRefs": {
+    "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "left-ica"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "left-eca"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "right-ica"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "revision": "r01",
+      "export": "right-eca"
+    }
+  },
+  "assetMembers": {
+    "body/anatomy-workshop-r1/meshes/heart_detailed.glb": {
+      "asset": "anatomy:workshop:s1233-body",
+      "member": "meshes/heart_detailed.glb"
+    },
+    "body/anatomy-workshop-r1/README.md": {
+      "asset": "anatomy:workshop:s1233-body",
+      "member": "README.md"
+    },
+    "heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb": {
+      "asset": "anatomy:heart:cardiac-atlas",
+      "member": "Heart_Clinical_Animated.glb"
+    },
+    "heart/Cardiac_Atlas_Animated/README.md": {
+      "asset": "anatomy:heart:cardiac-atlas",
+      "member": "README.md"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-cca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "member": "exports/r01/left-cca.mesh"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-ica.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "member": "exports/r01/left-ica.mesh"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/left-eca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "member": "exports/r01/left-eca.mesh"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-cca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "member": "exports/r01/right-cca.mesh"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-ica.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "member": "exports/r01/right-ica.mesh"
+    },
+    "models/carotid_duplex_z_anatomy/exports/r01/right-eca.mesh": {
+      "asset": "anatomy:z-anatomy:duplex-arteries",
+      "member": "exports/r01/right-eca.mesh"
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh": {
+      "asset": "anatomy:authored:pregnancy-first",
+      "member": "exports/r01/fetus.mesh"
+    },
+    "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh": {
+      "asset": "anatomy:authored:pregnancy-first",
+      "member": "exports/r01/amniotic-fluid.mesh"
+    }
+  },
+  "evidenceRepins": {
+    "body/anatomy-workshop-r1/README.md": {
+      "before": "44ecc5254f65866b8b8cf7d16d3cd7b7b309a3753a3dfdfdc74b30eaca51049f",
+      "after": "996c4e624ad959770311045ffd4db2678832fcf9e999a1f1e351dca837834e0c"
+    },
+    "reviews/swirendo_fdi31/2026-10-27-interface-locked/README.md": {
+      "before": "a8583b515fac955637f05318e2e62b75928d2da92865c0f6c547ed26f53e1857",
+      "after": "1ea7f9677cbda577ccb1ccf06b9bc441af66f508c7ec1c7b2deb347f355a64bc"
+    }
+  },
+  "historicalEvidence": {
+    "heart/exterior-presentation-r01/README.md": {
+      "owner": "records/package-evidence/ff7ca09c/heart-exterior-r01",
+      "member": "README.md"
+    },
+    "heart/exterior-presentation-r02/README.md": {
+      "owner": "records/package-evidence/ff7ca09c/heart-exterior-r02",
+      "member": "README.md"
+    }
+  },
+  "moves": {
+    "heart/exterior-presentation-r01": "heart/exterior-presentation",
+    "heart/exterior-presentation-r02": "heart/exterior-presentation/r02"
+  },
+  "externalArtifacts": {
+    "experiments/ultrasound-sweep/carotid-survey/branch_geometry.py": {
+      "sourceId": "source:z-anatomy-carotid-fork:branch-geometry",
+      "title": "branch_geometry.py",
+      "sourceType": "shared recipe implementation"
+    },
+    "experiments/ultrasound-sweep/carotid-survey/build_survey.py": {
+      "sourceId": "source:z-anatomy-carotid-fork:build-survey",
+      "title": "build_survey.py",
+      "sourceType": "shared recipe implementation"
+    },
+    "experiments/ultrasound-sweep/prepare_scenes.py": {
+      "sourceId": "source:z-anatomy-carotid-fork:prepare-scenes",
+      "title": "prepare_scenes.py",
+      "sourceType": "shared recipe implementation"
+    },
+    "src/med_assets/rendering.py": {
+      "sourceId": "source:nuchal-translucency:rendering",
+      "title": "lighting-and-rendering",
+      "sourceType": "lighting-and-rendering"
+    },
+    "reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb": {
+      "sourceId": "source:fdi31:a-1-31-t2-seg-na--layered",
+      "title": "frozen-gallery-review-candidate",
+      "sourceType": "frozen-gallery-review-candidate",
+      "license": "CC BY-SA 4.0, Benz, Heck and Walter",
+      "recovery": {
+        "kind": "gallery",
+        "route": "/assets/c0884a6bcc8fc6175dd97a99f50e53334024b4eb5e033063c7602358f6da1014/A_1_31_T2_SEG_na__layered.glb"
+      }
+    }
+  },
+  "producerPins": {
+    "models/carotid_fork_z_anatomy/rebuild.py": {
+      "before": [
+        "1ab783e4275200f7f854295e9864b3817923b632b8441b09bbe3410bc621f3d4",
+        3262
+      ],
+      "after": [
+        "feec5ced781d45412ae4c6e084af58bcbee14d6d97afc64849b6155ae38a47ac",
+        3309
+      ]
+    },
+    "models/nuchal_translucency_ultrasound/witness.py": {
+      "before": [
+        "c429c7cc4f0a0feede12606edb89c3d134f0b3b0699550e80d81e3d6120c2ce8",
+        6243
+      ],
+      "after": [
+        "6d987d2a75f791f7ee75bdec01858ffce53a9540b0a785903d426d5739597174",
+        6256
+      ]
+    },
+    "models/nuchal_translucency_ultrasound/rebuild.py": {
+      "before": [
+        "6bcf708e587a30baa6306c64e85df312a196486e4615e752d96b2fc1348fe4d2",
+        9512
+      ],
+      "after": [
+        "8a2d55f1a012bde68e6deefe003ad3cab38e2fc1a9125994a0e5f35da4eb7a1a",
+        9530
+      ]
+    }
+  }
+}

@@ -130,6 +130,32 @@
       "url": "https://zenodo.org/records/10047263"
     }
   },
+  "anatomy:authored:nuchal-translucency/anatomy:authored:pregnancy-first@r01:fetus": {
+    "sha256": "bacf02db5a163d2d4ea13afe34020b69caa97f1b09c6d20509e66481c5d43345",
+    "issued": {
+      "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
+      "title": "Governed 12-week fetal exterior",
+      "sourceType": "governed project-authored mesh",
+      "subject": "authored-pregnancy-12-weeks",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
+      "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+      "bytes": 144032,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  },
+  "anatomy:authored:nuchal-translucency/anatomy:authored:pregnancy-first@r01:amniotic-fluid": {
+    "sha256": "f549230c2e2244a7c127de525ac8283c54ed3e6537e12a20cbc0a348c093c75e",
+    "issued": {
+      "sourceId": "anatomy:authored:pregnancy-first@r01:amniotic-fluid",
+      "title": "Governed 12-week amniotic cavity boundary",
+      "sourceType": "governed project-authored mesh",
+      "subject": "authored-pregnancy-12-weeks",
+      "path": "models/pregnancy_first_ultrasound/exports/r01/amniotic-fluid.mesh",
+      "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
+      "bytes": 99032,
+      "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+    }
+  },
   "anatomy:authored:s1233-renal-obstruction/anatomy:s1233:kidney-right@r01:kidney-right": {
     "sha256": "432de9577db202e17110564a821253d87483380e2d291735570d8d48f65957ab",
     "issued": {

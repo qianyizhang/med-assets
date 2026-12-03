@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[3]
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path)
     obj=importlib.util.module_from_spec(spec);spec.loader.exec_module(obj);return obj
-builder=module('exterior_builder',ROOT/'heart/exterior-presentation-r01/build.py')
+builder=module('exterior_builder',ROOT/'heart/exterior-presentation/build.py')
 verifier=module('exterior_verify',Path(__file__).with_name('verify_pair.py'))
 p=argparse.ArgumentParser()
 p.add_argument('--source-repo',type=Path,required=True)
@@ -14,7 +14,7 @@ p.add_argument('--candidates',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True)
 a=p.parse_args()
 if a.output.exists(): raise ValueError('Refusing an existing regression receipt')
-spec=ROOT/'heart/exterior-presentation-r01/visibility-spec.json'
+spec=ROOT/'heart/exterior-presentation/visibility-spec.json'
 checks=[]
 def refused(label,fn):
     try: fn()
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix='heart-exterior-guards-') as temp:
     refused('unhydrated-or-substitute-source rejection',lambda:builder.build(fake_repo,'static',absent))
     assert not absent.exists()
     copied=scratch/'recipe';copied.mkdir()
-    (copied/'build.py').write_bytes((ROOT/'heart/exterior-presentation-r01/build.py').read_bytes())
+    (copied/'build.py').write_bytes((ROOT/'heart/exterior-presentation/build.py').read_bytes())
     altered=json.loads(spec.read_text());altered['opaque_exterior_hidden_names'][0]='RV | complete wall'
     (copied/'visibility-spec.json').write_text(json.dumps(altered))
     bad_builder=module('bad_visibility_spec',copied/'build.py')

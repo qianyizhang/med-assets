@@ -71,6 +71,12 @@ class _Preview:
     owners: frozenset[Path]
     issues: list[str] = field(default_factory=list)
 
+    def relocated(self, path: Path) -> Path:
+        for before, after in self.mapping.get("moves", {}).items():
+            if path.is_relative_to(before):
+                return Path(source_path(after)) / path.relative_to(source_path(before))
+        return path
+
     def within(self, path: Path, owner: Path, context: str) -> str:
         safe_path(self.repo, path.as_posix())
         nested = sorted(
@@ -84,8 +90,9 @@ class _Preview:
 
     def member(self, path: str, owner: Path, context: str) -> str | dict[str, str]:
         original = Path(source_path(path))
-        if original.is_relative_to(owner) and original != owner:
-            return self.within(original, owner, context)
+        located = self.relocated(original)
+        if located.is_relative_to(owner) and located != owner:
+            return self.within(located, owner, context)
         if locator := self.mapping.get("assetMembers", {}).get(path):
             if self.registry is None or (asset := self.registry.get(locator["asset"])) is None:
                 self.issues.append(f"Unknown ancillary owner at {path}")
@@ -216,7 +223,20 @@ class _Preview:
             if path := use.get("exportPath"):
                 use["exportPath"] = self.within(Path(path), owner, context)
 
-        for artifact in row.get("artifacts", []):
+        external = self.mapping.get("externalArtifacts", {})
+        artifacts = row.get("artifacts", [])
+        for artifact in list(artifacts):
+            if addition := external.get(artifact["path"]):
+                artifacts.remove(artifact)
+                source = artifact | addition
+                if "recovery" in source:
+                    del source["path"]
+                else:
+                    source["path"] = self.member(source["path"], owner, context)
+                for evidence in source.get("evidence", []):
+                    self.evidence(evidence, owner, context)
+                row["sources"].append(source)
+        for artifact in artifacts:
             self.update_producer(artifact)
             path = Path(source_path(artifact["path"]))
             if not path.is_relative_to(owner) or path == owner:
@@ -239,7 +259,7 @@ class _Preview:
             for export in rows:
                 frame_paths(export)
                 claim_identity(export)
-                path = Path(source_path(export.pop("path")))
+                path = self.relocated(Path(source_path(export.pop("path"))))
                 if not path.is_relative_to(owner) or path == owner:
                     self.issues.append(
                         f"Export {path} is outside proposed owner {owner} for {context}"
@@ -252,6 +272,7 @@ class _Preview:
                 path = Path(source_path(recipe))
                 if not (self.repo / path).is_file():
                     path = old_owner / path
+                path = self.relocated(path)
                 if path.is_relative_to(owner) and path != owner:
                     revision["recipe"] = self.within(path, owner, context)
                 else:
@@ -338,6 +359,8 @@ def preview_package_migration(repo: Path, mapping: dict[str, Any]) -> dict[str, 
             "partRefs",
             "historicalEvidence",
             "producerPins",
+            "moves",
+            "externalArtifacts",
         }
     ):
         issues.append(f"Unmapped migration field {key}")
