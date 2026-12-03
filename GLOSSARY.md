@@ -8,6 +8,7 @@ Shared terms for the public gallery, storage and recovery, and the anatomical re
 
 | Canonical term | Meaning |
 | --- | --- |
+| Universal atlas | The repository’s shared set of canonical native anatomical assets reused unmodified across sweeps, tours and lessons by default, or adapted explicitly as a base for required postures and bespoke clinical cases. See [ADR 0003](docs/adr/0003-universal-atlas-base-and-reuse.md). |
 | Asset | An independently reusable work, such as a model, assembly, diagram or generator. Several use cases can use the same asset. |
 | Asset Library | The Gallery’s curated index of publicly listable, reusable assets. An **asset page** brings together one asset’s revisions, parts, capabilities, uses and available exports. |
 | Use Cases | Gallery destination for authored teaching experiences. A **use case** is a learner question addressed by an authored experience. A **collection** groups related use cases. A **lesson stop** is one step within a use case. |
