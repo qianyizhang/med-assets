@@ -2688,7 +2688,7 @@
     "models/pregnancy_late_ultrasound/asset.record.json": "e93fc4d610b203734db3754622608659f3687d01c3d8ba784d194f51928dac8c",
     "models/pregnancy_mid_ultrasound/asset.record.json": "89580762a682d9e3ce169cd62c6a642eeba7716889dc83738724b322e4813a1e",
     "models/ribs_s1233/asset.record.json": "5bb5093059739f29bf99240576c7c45c46b4379430fc5574dbbc00ebb4b77373",
-    "models/skin/asset.record.json": "1c46a71030e09b57fea3b0676f37dc3606bbb1b70fc55300096bbe2fb569d8a7",
+    "models/skin/asset.record.json": "325fea485aa55c3413e10cac8cda22c63610d5f1b3f2d289f73bd9db7a382dc6",
     "models/spleen_s1233/asset.record.json": "e931281885dee8c3bbf48faac6c039b4d3b8e71d785af968041fe53ca392db51",
     "models/thoracolumbar_vertebrae_s1233/asset.record.json": "12fc322d01f783ea3a3b2e068b0503746843295afb0fc0a2ece90285c9180827",
     "models/thyroid_s1127/asset.record.json": "f9634df72cb9a2a29f5473c93786862942d2294b77dbeeb5e0906b635787dcac",
@@ -2902,7 +2902,7 @@
     "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8",
     "hra-shared-exterior-r01": "ebe9057e8bf9a43edff94f4a53f607578bdb46e1fe5af528977f8f7093bed453",
     "s1233-shared-exterior-r01": "26aa0e3131821aea9684feb80104317220070316dd9744b7d5dbca5c751598a0",
-    "s1127-shared-exterior-r01": "eeaba694154d328c54fbc67156eaeca7066eb80250dd083ced6a022114db57a6"
+    "s1127-shared-exterior-r01": "180c49b4d38461a4219eccdb15d8038f5ec4295a935939b4ee7fe9a1d6d451b0"
   },
   "standaloneReleaseFilesSha256": "053e748b4f4511acd53be83b1cfdf485ac64857ea5f6157c884ced22947cd85f",
   "structuralDecisions": [],

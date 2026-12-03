@@ -14,7 +14,7 @@ import numpy as np
 from breast_anatomy import AnteriorSurface
 from verify_mesh_slicer import contour_error, endpoint_error, loop_segments, sampled_segments
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[2]
@@ -55,11 +55,14 @@ def part_rows():
     for part, (owner, revision, export, file, label, color, tissue, opacity) in PARTS.items():
         record_path = f"{owner}/asset.record.json"
         asset = load_recipe_asset(REPO / record_path)["assetId"]
-        reference = {"asset": asset, "revision": revision, "export": export, "record": record_path}
-        _, _, item = registry.require_record_export(RecordExportRef.model_validate(reference))
-        exports[part] = item.path
+        reference = ExportRef(asset=asset, revision=revision, export=export)
+        resolved = registry.require_export(reference)
+        if resolved.local_path is None:
+            raise ValueError(f"Worked replay requires a local mesh for {reference.key}")
+        exports[part] = resolved.local_path.relative_to(REPO).as_posix()
+        item = resolved.pin
         rows.append({"id": part, "label": label, "color": color, "opacity": opacity, "tissue": tissue,
-                     "displayOnly": tissue is None, "file": file, "ref": reference, "sha256": item.sha256,
+                     "displayOnly": tissue is None, "file": file, "ref": reference.model_dump(), "sha256": item.sha256,
                      "bytes": item.bytes})
     return rows, exports
 

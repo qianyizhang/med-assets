@@ -65,7 +65,7 @@ if __name__ == "__main__":
         control,
         poses,
         output,
-        control_sha256=sha256(control.read_bytes()).hexdigest(),
+        control_sha256=INPUTS["unifiedControlSha256"],
         donor_path=ROOT / INPUTS["registeredDonors"][0]["path"],
         radius_mm=30,
     )

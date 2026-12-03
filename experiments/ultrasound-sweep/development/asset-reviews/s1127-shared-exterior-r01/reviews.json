@@ -99,7 +99,7 @@
       "comparison": {
         "label": "Issued and shared exteriors at saved frames",
         "candidate": "asset-reviews/s1127-shared-exterior-r01/thyroid-left.webp",
-        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+        "candidateLabel": "Matched Gallery cameras at frames 0, 12 and 48"
       }
     },
     {
@@ -133,7 +133,7 @@
       "comparison": {
         "label": "Issued and shared exteriors at saved frames",
         "candidate": "asset-reviews/s1127-shared-exterior-r01/thyroid-right.webp",
-        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+        "candidateLabel": "Matched Gallery cameras at frames 0, 12 and 48"
       }
     }
   ],

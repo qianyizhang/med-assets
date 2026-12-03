@@ -1,6 +1,7 @@
 """Rebuild the registered renal/bladder acquisition and its independent cuts."""
 
 from assetkit.recipe_inputs import load_recipe_asset
+from assetkit.ultrasound.compact import load_visit
 
 import argparse
 import json
@@ -474,6 +475,7 @@ def evaluate(visit, frozen, data, output):
         ):
             raise ValueError("Both bladder states must use the same pinned neck registration")
     query = []
+    sliced_parts = {mesh["id"] for mesh in mesh_request}
     for chapter in chapters:
         id_ = chapter["id"]
         if (
@@ -487,7 +489,7 @@ def evaluate(visit, frozen, data, output):
                 "id": id_,
                 "pose": chapter["pose"],
                 "marks": chapter["marks"],
-                "parts": [key for key in chapter["parts"] if not key.endswith("-torso")],
+                "parts": [key for key in chapter["parts"] if key in sliced_parts],
             }
         )
     output.mkdir(parents=True, exist_ok=True)
@@ -685,7 +687,7 @@ def main():
             encoded(assemble_declaration(args.freeze, args.portable, args.batch_bundle))
         )
     elif args.reference and args.output and not (args.portable or args.batch_bundle):
-        run_gate(json.loads(args.visit.read_bytes()), args.freeze, args.reference, args.output)
+        run_gate(load_visit(args.visit)[0], args.freeze, args.reference, args.output)
     else:
         parser.error("Choose either --portable and --batch-bundle, or --reference and --output")
 

@@ -24,6 +24,7 @@ from .overlay import (
     REPO,
     WORKED_RECEIPT,
     encoded,
+    pose_assets,
     render_pages,
     replace_once,
     verify_tree,
@@ -351,6 +352,12 @@ def assemble(release, pin, declarations, bundle, output, *, cache=CACHE, portabl
             controller = replace_once(controller, b'url.search = location.search;',
                                       b'for (const [key, value] of params) url.searchParams.set(key, value);')
         assets = {f'worked/tours/{tag}{CONTROLLER}': controller}
+        for name, raw in pose_assets(REPO, registry, visits, Path(directory)).items():
+            existing = baseline.get(PREFIX + name)
+            if existing is None:
+                assets[name] = raw
+            else:
+                verify_bytes(raw, {**existing, 'path': name})
         coverage = []
         for path, declaration, digest in visits:
             held_frames = overnight_visit(path, declaration, tag=tag) if overnight else {}

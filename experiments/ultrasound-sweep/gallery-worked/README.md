@@ -1,32 +1,26 @@
 # Offline worked-exam playback
 
-The current s1127 seal starts from abdominal release `eb83489f8cb909b77a055f58cd7c7309cb624d04ae6bcc831be1398d574ba781`. The two subject migrations run in order. Run each command at its matching source commit.
-
-```sh
-PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools \
-  uv run python -m worked_slicer.reseal_ct s1127 "$ABDOMINAL_RELEASE" "$FRESH_OUTPUT"
-```
-
-
-The abdominal CT migration starts from the exact HRA Gallery release `10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850`. Replay the seven registered visits using the source revision of this checkpoint.
-
-```sh
-PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools \
-  uv run python -m worked_slicer.reseal_ct s1233 "$HRA_RELEASE" "$FRESH_OUTPUT"
-```
-
-
 Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery candidate. The 32 visits include 388 registered chapters and 22 chapters on ordinary playback. The packed Gallery serves the worked routes under `/ultrasound-player/worked/` through both the Worker and the local preview. The Worked index links the 18 standalone duplex stations and 17 standalone cardiac views. [Restore the release or export the portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to use the same visits without replaying the study assembly. Noncommercial comparisons appear as source and rights citations.
 
 [Catalog](catalog.json) lists the visits and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The catalog pins the compact `catalog-objects-*.json` and `catalog-standalone-routes-*.json` files, which declare the media backings and standalone route claims. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the Worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. `standalone-additions.zip` holds the duplex and cardiac namespaces and their supporting resources. The Gallery reader restores those files before resolving the Worked aliases that reuse them.
 
 ## Restore the playback packs
 
-For the RGC-007 seal, rebuild the three archives from the verified predecessor Gallery release (`7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09`) and the hydrated Discovery packs. Use a fresh output directory. Compare the resulting receipt and catalog shards to this package before installing the archives.
+RGC-007 issued three successive seals. Replay each at the listed source commit with hydrated Discovery packs, the exact predecessor release, and a fresh output directory. Compare the three archive identities, catalog shards and receipt against the package at that commit.
+
+| Source commit | Seal | Predecessor Gallery manifest SHA-256 |
+| --- | --- | --- |
+| `ea73309e` | HRA breast and axilla | `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09` |
+| `142bf30a` | s1233 abdomen | `10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850` |
+| `21fe4134` | s1127 neck | `eb83489f8cb909b77a055f58cd7c7309cb624d04ae6bcc831be1398d574ba781` |
+
+Run the corresponding command from the repository root.
 
 ```sh
-PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools \
-  uv run python -m worked_slicer.reseal_hra "$PREDECESSOR_RELEASE" "$FRESH_OUTPUT"
+export PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools
+uv run python -m worked_slicer.reseal_hra "$PRE_HRA_RELEASE" "$FRESH_HRA_OUTPUT"
+uv run python -m worked_slicer.reseal_ct s1233 "$HRA_RELEASE" "$FRESH_ABDOMINAL_OUTPUT"
+uv run python -m worked_slicer.reseal_ct s1127 "$ABDOMINAL_RELEASE" "$FRESH_NECK_OUTPUT"
 ```
 
 For the earlier combined local seal at its source revision, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.

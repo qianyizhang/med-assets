@@ -1,6 +1,7 @@
 """Exercise portable cache reuse, isolation and recovery before a pilot."""
 
 import json
+import shutil
 import sys
 import unittest
 from hashlib import sha256
@@ -15,6 +16,47 @@ with patch.object(sys, 'path', [str(ROOT / 'experiments/ultrasound-sweep'),
 
 
 class WorkedPortableTests(unittest.TestCase):
+    def test_echo_overlay_stages_its_pose_import_on_an_older_baseline(self):
+        source = ROOT / 'lessons/ultrasound-anatomy/visits/echo-normal'
+        pose_route = 'worked/anatomy-pose.js'
+        loader = pretrial.runtime_file(ROOT, 'anatomy-pose.js').read_bytes()
+        for label, existing in [('absent', None), ('matching', loader), ('conflicting', b'wrong loader')]:
+            with self.subTest(baseline=label), TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                player = root / 'baseline'
+                (player / 'worked').mkdir(parents=True)
+                routes = {}
+                if existing is not None:
+                    (player / pose_route).write_bytes(existing)
+                    routes[pretrial.PREFIX + pose_route] = dict(sha256=sha256(existing).hexdigest(), bytes=len(existing))
+                manifest = json.dumps(dict(version=1, routes=routes)).encode()
+                (root / 'manifest.json').write_bytes(manifest)
+                pin = sha256(manifest).hexdigest()
+                visit = json.loads((source / 'visit.json').read_bytes())
+                visit.update(baselineManifest=pin, workedReceiptSha256=sha256(pretrial.WORKED_RECEIPT.read_bytes()).hexdigest(), evidence={})
+                visit.pop('heldChapters', None)
+                (root / 'visit.json').write_text(json.dumps(visit))
+                for name in ('acquisition.js', *visit['modules']):
+                    shutil.copyfile(source / name, root / name)
+                output = root / 'output'
+                # This test exercises additive module staging. Page templates and
+                # the historical overnight review are independent of the import.
+                with patch.object(pretrial, 'overnight_visit', return_value={}), patch.object(pretrial, 'pilot_pages', return_value={}):
+                    def assemble():
+                        return pretrial.assemble(root, pin, [root / 'visit.json'], root, output,
+                                                 portable=player, overnight=True, tag='wave5e-')
+
+                    if existing is not None and existing != loader:
+                        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+                            assemble()
+                        self.assertFalse(output.exists())
+                        continue
+                    receipt = assemble()
+                renderer = output / portable.PLAYER / 'worked/cases/echo/wave5e-echo-runtime.js'
+                self.assertIn("from '../../anatomy-pose.js'", renderer.read_text())
+                self.assertEqual((renderer.parent / '../../anatomy-pose.js').read_bytes(), loader)
+                self.assertEqual(pretrial.PREFIX + pose_route in receipt['addedRoutes'], existing is None)
+
     def test_reuses_verified_cache_without_sharing_writes_and_repairs_corruption(self):
         with TemporaryDirectory() as directory:
             root = Path(directory).resolve()

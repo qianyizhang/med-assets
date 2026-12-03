@@ -12,7 +12,7 @@ from breast_anatomy import AnteriorSurface
 from anatomy_pose import posed_vertices
 from delivery import decode_mesh
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[2]
@@ -60,13 +60,13 @@ def claim(path, root):
 
 def declared_part(part_id):
     revision, export_id, label, color, opacity, tissue = PARTS[part_id]
-    asset, package = (FAT_ASSET, FAT_PACKAGE) if revision == "worked-fat-r01" else (ASSET, PACKAGE)
-    ref = {"asset": asset, "record": package, "revision": revision, "export": export_id}
-    _, _, export = REGISTRY.require_record_export(RecordExportRef.model_validate(ref))
+    asset = FAT_ASSET if revision == "worked-fat-r01" else ASSET
+    ref = ExportRef(asset=asset, revision=revision, export=export_id)
+    export = REGISTRY.require_export(ref).pin
     return {
         **({"pose": "breast-supine-r01"} if part_id == "torso-survey" else {}),
         "id": part_id, "file": f"{part_id}-{export.sha256[:16]}.mesh",
-        "ref": ref, "sha256": export.sha256, "bytes": export.bytes, "label": label,
+        "ref": ref.model_dump(), "sha256": export.sha256, "bytes": export.bytes, "label": label,
         "color": color, "opacity": opacity, "displayOnly": tissue is None, "tissue": tissue,
     }
 
@@ -74,10 +74,17 @@ def declared_part(part_id):
 REGISTRY = AssetRegistry.load_records(REPO, [PACKAGE, FAT_PACKAGE])
 
 
+def mesh_path(part):
+    ref = ExportRef.model_validate(part["ref"])
+    path = REGISTRY.require_export(ref).local_path
+    if path is None:
+        raise ValueError(f"Worked replay requires a local mesh for {ref.key}")
+    return path
+
+
 def mesh(part_id):
     part = declared_part(part_id)
-    _, _, export = REGISTRY.require_record_export(RecordExportRef.model_validate(part["ref"]))
-    path = REPO / export.path
+    path = mesh_path(part)
     raw = path.read_bytes()
     if len(raw) != part["bytes"] or sha256(raw).hexdigest() != part["sha256"]:
         raise ValueError(f"Wrong governed mesh bytes: {part_id}")

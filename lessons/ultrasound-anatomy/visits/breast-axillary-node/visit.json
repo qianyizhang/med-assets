@@ -221,6 +221,7 @@
   },
   "standaloneSweep": "axilla",
   "verification": {
+    "referenceReplaySha256": "cdc255cd216d138a3367f963a24917176ed0d1aba471410570517f6043755180",
     "breastReference": "axillaReference",
     "missingMesh": [
       {

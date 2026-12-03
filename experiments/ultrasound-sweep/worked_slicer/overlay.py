@@ -35,6 +35,20 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode()
 
 
+def pose_assets(repo, registry, declarations, scratch):
+    """Stage the renderer import and any data needed by posed parts."""
+    assets = {'worked/anatomy-pose.js': runtime_file(repo, 'anatomy-pose.js').read_bytes()}
+    if any('pose' in part for part in visit_parts(data for _, data, _ in declarations)):
+        support = scratch / 'pose-inputs'
+        (support / 'geometry').mkdir(parents=True)
+        prepare_pose_exports(repo, registry, support, [])
+        assets['worked/anatomy-poses.json'] = runtime_file(repo, 'anatomy-poses.json').read_bytes()
+        for file in support.rglob('*'):
+            if file.is_file():
+                assets['worked/' + file.relative_to(support).as_posix()] = file.read_bytes()
+    return assets
+
+
 def file_route(route):
     relative = unquote(route.removeprefix(PREFIX))
     return source_path(relative + 'index.html' if route.endswith('/') else relative)
@@ -268,15 +282,8 @@ def assemble(release, manifest_sha256, visit_paths, bundle, output, *, portable=
             copy_tree(portable, player, symlinks=True)
         verify_tree(player, baseline)
         additions = {f'worked/{name}': runtime_file(repo, name).read_bytes()
-                     for name in ('mesh-slicer.js', 'mesh-bmode.js', 'anatomy-pose.js')}
-        if any('pose' in part for part in visit_parts(data for _, data, _ in declarations)):
-            support = Path(scratch) / 'pose-inputs'
-            (support / 'geometry').mkdir(parents=True)
-            prepare_pose_exports(repo, registry, support, [])
-            additions['worked/anatomy-poses.json'] = runtime_file(repo, 'anatomy-poses.json').read_bytes()
-            for file in support.rglob('*'):
-                if file.is_file():
-                    additions['worked/' + file.relative_to(support).as_posix()] = file.read_bytes()
+                     for name in ('mesh-slicer.js', 'mesh-bmode.js')}
+        additions.update(pose_assets(repo, registry, declarations, Path(scratch)))
         for name in ('case-sweep-slicer.js', 'case-sweep-slicer.css', 'worked-slicer-report.js'):
             additions[f'worked/tours/{name}'] = runtime_file(repo, f'worked_slicer/{name}').read_bytes()
         renderer = runtime_file(repo, 'worked_slicer/slicer-registered.js').read_bytes()

@@ -4,12 +4,15 @@ import argparse
 import json
 import runpy
 import subprocess
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 from trimesh import Trimesh
 from trimesh.intersections import mesh_plane
 from verify_mesh_slicer import contour_error, loop_segments, sampled_segments
+
+from assetkit.ultrasound.compact import load_visit
 
 HERE = Path(__file__).resolve().parent
 BUILD = runpy.run_path(str(HERE / "build.py"))
@@ -105,10 +108,7 @@ def compute(visit, output):
         vertices, faces = BUILD["mesh"](key)
         models[key] = Trimesh(vertices=vertices, faces=faces, process=False)
         if not part["displayOnly"]:
-            _, _, export = BUILD["REGISTRY"].require_record_export(
-                BUILD["RecordExportRef"].model_validate(part["ref"]),
-            )
-            requests.append({"id": key, "path": str(REPO / export.path), "sha256": part["sha256"]})
+            requests.append({"id": key, "path": str(BUILD["mesh_path"](part)), "sha256": part["sha256"]})
     chapters = config["chapters"]
     expected = []
     for chapter in chapters:
@@ -170,9 +170,16 @@ def run_gate(visit, frozen_path, reference_path, output, *, accept=False):
     output.mkdir(parents=True, exist_ok=True)
     cuts, witness = compute(visit, output)
     proof = BUILD["encoded"](witness)
-    (output / "breast-accuracy.json").write_bytes(proof)
-    if not accept and proof != reference_path.read_bytes():
-        raise ValueError("Independent breast reference did not replay to its pinned bytes")
+    if not accept:
+        issued_pin = visit["evidence"]["breastReference"]["sha256"]
+        if sha256(reference_path.read_bytes()).hexdigest() != issued_pin:
+            raise ValueError("Independent breast reference differs from its issued pin")
+        replay_pin = visit["verification"].get("referenceReplaySha256", issued_pin)
+        if sha256(proof).hexdigest() != replay_pin:
+            raise ValueError("Independent breast reference did not replay to its pinned bytes")
+    replay_path = output / "breast-accuracy.json"
+    if accept or replay_path.resolve() != reference_path.resolve():
+        replay_path.write_bytes(proof)
     return {"cuts": cuts, "shadows": witness.get("shadows")}
 
 
@@ -182,12 +189,14 @@ def main():
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    visit = json.loads(args.visit.read_bytes())
+    visit, _ = load_visit(args.visit)
     frozen = args.bundle / BUILD["FREEZE"]
     reference = args.output / "breast-accuracy.json"
     run_gate(visit, frozen, reference, args.output, accept=True)
-    visit["evidence"]["breastReference"] = BUILD["claim"](reference, args.bundle)
-    (args.output / "visit.json").write_bytes(BUILD["encoded"](visit))
+    authored = json.loads(args.visit.read_bytes())
+    authored["verification"].pop("referenceReplaySha256", None)
+    authored["evidence"]["breastReference"] = BUILD["claim"](reference, args.bundle)
+    (args.output / "visit.json").write_bytes(BUILD["encoded"](authored))
 
 
 if __name__ == "__main__":

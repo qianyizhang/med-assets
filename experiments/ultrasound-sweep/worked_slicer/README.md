@@ -4,6 +4,8 @@ The overlay assembles declared Worked visits over a pinned Gallery player in a f
 
 Replay the historical overlay commands from the matching batch revision and its Wave 5A Worked receipt. The example below uses the original declaration path in that checkout. The canonical checkout uses the [canonical Worked pack rebuild](../gallery-worked/README.md#rebuild-the-canonical-local-packs) with the retained accepted overlay and verification.
 
+The migrated breast survey, limited breast and axillary-node visits keep the original batch witness in `evidence`. Their `verification.referenceReplaySha256` pins the complete numerical witness for the qualified shared exterior on the saved planes. The replay checks both digests.
+
 Use Node 24 and the [sweep replay environment](../README.md#replay). Accuracy verification also uses NumPy 2.2.6, SciPy 1.16.1, scikit-image 0.25.2 and Trimesh 5.2.0. Keep the local trial bundle and its pinned CT reference inputs available. The offline repository tests use synthetic media and run with the ordinary project dependencies.
 
 ```sh

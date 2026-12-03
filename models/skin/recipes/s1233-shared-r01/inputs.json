@@ -82,5 +82,6 @@
   },
   "gallbladderControlSha256": "8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b",
   "maximumCenterMm": 1.0,
-  "maximumDecimationChangeMm": 0.05
+  "maximumDecimationChangeMm": 0.05,
+  "unifiedControlSha256": "3f0664b1a3ffc27dcd9112735ae4c93e59ed50235e643d9b1398375ca2cfa977"
 }

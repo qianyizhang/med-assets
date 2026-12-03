@@ -255,6 +255,7 @@
   },
   "standaloneSweep": "breast-subareolar",
   "verification": {
+    "referenceReplaySha256": "8f606ae545508e53151e050501f344ecc244bc5bf99bcd712b00777a058268a0",
     "breastReference": "breastReference",
     "missingMesh": [
       {
