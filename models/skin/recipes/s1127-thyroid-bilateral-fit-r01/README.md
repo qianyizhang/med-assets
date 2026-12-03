@@ -1,5 +1,7 @@
 # Bilateral s1127 thyroid display torso
 
+This is the historical bilateral fit. Replay it at `142bf30a`. The [shared neck recipe](../s1127-shared-r01/README.md) owns the current four-sweep exterior.
+
 One fitted BodyParts3D exterior is shared by the left and right standalone thyroid sweeps. Use it to locate the modeled linear probe below the chin and relate the rectangular plane to the thyroid at saved frames 0, 12, and 48. The exterior illustrates the s1127 contact window. The thyroid and other structures come from the separate exact case pins. Facial anatomy, ultrasound acquisition fidelity, tissue mechanics, and clinical interpretation are outside the torso review.
 
 [Inputs](inputs.json) pin the original CT, C7–T4 and first/second rib landmarks, modeled acquisition and BodyParts3D donors in the native s1127 affine. The ten-pass recipe keeps the original outside bounds, seams, shoulder region and both apertures, and preserves the incident surface of the donor chin band. It tests new face area in the coordinates the packed mesh stores. The reviewed packed result has 114,544 triangles and 2,082,536 bytes. The 150,000-triangle and 4 MB caps pass. The soft 50,000-triangle and 1.5 MB comparison triggers remain exceeded.

@@ -557,7 +557,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -573,7 +573,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -589,7 +589,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -605,7 +605,7 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
         "fidelity": "3",
@@ -2645,7 +2645,7 @@
       "unit": "pregnancy-late-presentation"
     }
   ],
-  "discoveryReceiptSha256": "4fb0c98f5e8979af1c121ab57b3419ed36daf377dd5d7d9f53fbde0f0bb6d28a",
+  "discoveryReceiptSha256": "678e84ff3908e7f09c34ca880f5ac1b8b3424c460c4a25e4353601f4bb0c67b0",
   "exceptionDecisions": "records/campaigns/ultrasound-refinement/wave-5a/exceptions.json",
   "exceptionDecisionsSha256": "2d88195977dc739caadb624fc127d4905b6592ea70c5cd7eb0abd822a2b7a1c0",
   "outOfWave": {
@@ -2688,7 +2688,7 @@
     "models/pregnancy_late_ultrasound/asset.record.json": "e93fc4d610b203734db3754622608659f3687d01c3d8ba784d194f51928dac8c",
     "models/pregnancy_mid_ultrasound/asset.record.json": "89580762a682d9e3ce169cd62c6a642eeba7716889dc83738724b322e4813a1e",
     "models/ribs_s1233/asset.record.json": "5bb5093059739f29bf99240576c7c45c46b4379430fc5574dbbc00ebb4b77373",
-    "models/skin/asset.record.json": "df18b3338223f9dfd7ae7a560eca4c3263000f87bb581ceca4340af9888d8787",
+    "models/skin/asset.record.json": "1c46a71030e09b57fea3b0676f37dc3606bbb1b70fc55300096bbe2fb569d8a7",
     "models/spleen_s1233/asset.record.json": "e931281885dee8c3bbf48faac6c039b4d3b8e71d785af968041fe53ca392db51",
     "models/thoracolumbar_vertebrae_s1233/asset.record.json": "12fc322d01f783ea3a3b2e068b0503746843295afb0fc0a2ece90285c9180827",
     "models/thyroid_s1127/asset.record.json": "f9634df72cb9a2a29f5473c93786862942d2294b77dbeeb5e0906b635787dcac",
@@ -2792,8 +2792,6 @@
     "anatomy:authored:pregnancy-mid@r06:uterus": "996c005dda58149eea2511a31de811abc0f70224e5d3e82d0dec9ca69e9b16fd",
     "anatomy:authored:pregnancy-mid@thalami-r01:thalami": "70bc775cba67eb836893095276a26441f834e484110ea023f171c303a77884ac",
     "anatomy:authored:pregnancy-mid@torso-fit-r01:torso": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
-    "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
-    "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
     "anatomy:s1127:carotid-left@r01:carotid": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
     "anatomy:s1127:carotid-left@r01:neck": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
     "anatomy:s1127:carotid-right@r01:carotid": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
@@ -2822,7 +2820,8 @@
     "anatomy:s1233:screening-vertebrae@r01:vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
     "anatomy:s1233:spleen@r01:spleen": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
     "anatomy:authored:breast-ultrasound@torso-shared-r01:torso": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
-    "anatomy:bp3d:skin@s1233-shared-r01:torso": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897"
+    "anatomy:bp3d:skin@s1233-shared-r01:torso": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+    "anatomy:bp3d:skin@s1127-shared-r01:torso": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062"
   },
   "protectedReviews": {
     "aaa-thrombus-wave-4a": "f52781fc0cb39c5d06a8f3152e8bae161fc9fca7912df5207d09f7ebd3d6e925",
@@ -2843,7 +2842,7 @@
     "carotid-left-wave-2b": "c788cf67a7d89a9a0352ed12a253b6d783e758d8379cc89c8dcff683c886eb41",
     "carotid-right-ijv-wave-5a": "88f55cc3b53dc1d8230dcd44c07f30440fa9aaf9338fce09a2ead9b59642f079",
     "carotid-right-wave-2b": "7759fd241685340e349db0ae7446e7345c721cdc4c4f0e44c9540aa4b13521b9",
-    "carotid-torso-wave-5a": "37481ec97510b183b7a9547093056c2e49e4f0a13b7ff2ed2a746f2b5bbc69c3",
+    "carotid-torso-wave-5a": "104234515d8293b4abd2016838b5ee9417cb6fcdcbf291b445fb0deafe21024e",
     "early-pregnancy-context-wave-5a": "999d5ed7df2042b8778c9309306a83fc026123a89fed408b331a1ed53812c004",
     "echo": "247ad2002822449d2b26bdf1a30f4cd48ed9842ebe96dca64768a8189b821947",
     "ectopic-pregnancy-wave-4b": "cb0b95429a73e0b066529b70dce8530b335c51e9ac7af6cf62d89d43047d5fb4",
@@ -2896,15 +2895,16 @@
     "spleen-wave-2a": "7b518b94023f5905004c81a1e0306570968a9af4e26f651d4510ff635048f394",
     "thyroid-nodule-wave-4a": "43aa23bd8966baca71e42456e52f5e0df3210afd40b5caae581badb53eeb0ac6",
     "thyroid-r04": "34d247e76bc6055d9ac31a37dfc15cd4f2f2dfe437feb8a4a05ab59b1994d538",
-    "thyroid-torso-wave-5a": "1034347383cbaffe2bdeb1c622df01096f4cdac38dff77fcb4f5a6dc7a36bfaf",
+    "thyroid-torso-wave-5a": "3ea413210279760b279e0e9f8290a326e6a6fc0dfdfd61489c356b6581a571c6",
     "thyroid-wave-2b": "bea56cb3146c6b4fde4849ed3d0aa6fb218f2f7b37ff2b7e7c033149c2771aac",
     "trachea-wave-2b": "25a7bdbabf482d4ac3738efbdfd8004e5f441632cd542ce7a217055782c98043",
     "vascular": "76efad69d3932c0b3d03d64f45c3e16f596cd20dcee2603eff1d48120ece57ab",
     "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8",
     "hra-shared-exterior-r01": "ebe9057e8bf9a43edff94f4a53f607578bdb46e1fe5af528977f8f7093bed453",
-    "s1233-shared-exterior-r01": "26aa0e3131821aea9684feb80104317220070316dd9744b7d5dbca5c751598a0"
+    "s1233-shared-exterior-r01": "26aa0e3131821aea9684feb80104317220070316dd9744b7d5dbca5c751598a0",
+    "s1127-shared-exterior-r01": "eeaba694154d328c54fbc67156eaeca7066eb80250dd083ced6a022114db57a6"
   },
-  "standaloneReleaseFilesSha256": "b1e48cbf5f6a168028e75e59eeaaf7e43ed9c9d083a4c8388c2f1799f5f0852b",
+  "standaloneReleaseFilesSha256": "053e748b4f4511acd53be83b1cfdf485ac64857ea5f6157c884ced22947cd85f",
   "structuralDecisions": [],
   "surveyReceiptSha256": "46dd65d3bed2abde3c54b7139a95f1bb75069ce7391e2ab7dded023f6453ff05",
   "sweeps": {
@@ -2979,7 +2979,7 @@
       "slots": {
         "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:neck",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:carotid"
       },
       "track": "carotid-tracks.json"
@@ -2990,7 +2990,7 @@
         "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:neck",
         "internal_jugular_vein_right": "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:carotid"
       },
       "track": "carotid-tracks.json"
@@ -3280,7 +3280,7 @@
         "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:carotid",
         "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:carotid",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:thyroid"
       },
       "track": "thyroid-tracks.json"
@@ -3291,7 +3291,7 @@
         "common_carotid_artery_left": "anatomy:s1127:carotid-left@r01:carotid",
         "common_carotid_artery_right": "anatomy:s1127:carotid-right@r01:carotid",
         "thyroid_gland": "anatomy:s1127:thyroid@r04:thyroid",
-        "torso": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1127-shared-r01:torso",
         "trachea": "anatomy:s1127:trachea@r01:thyroid"
       },
       "track": "thyroid-tracks.json"

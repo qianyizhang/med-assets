@@ -5,7 +5,7 @@
     "axilla-track.json": "8949c62a9b028fc6472f43ec46b50a4d748295d6066bd891acaeb57734d40eb9",
     "breast-track.json": "c35327c7e0cf3eed76afb24a717bb86812cd94daea9c62767c4517aa0a09ba99",
     "carotid-survey/sources.json": "7bb6111e691a65cff5c90d84fd843881b1acd8e9aafa66952c814e1323f1ef46",
-    "carotid-tracks.json": "bd664c66611adee1392f88e620714e7b2b1f63682e84ce924ed4260e5d160c6d",
+    "carotid-tracks.json": "062bd13dbe2b070b55a14c7980ddaa41821ffb5c9d9155d38aadbddd15328551",
     "early-pregnancy-track.json": "7d4550648e830a9b80eee5763dcd068727c5e1d795cf67c78809bb675e23c550",
     "gestational-tracks.json": "e560062ee134cf14000031e1220fdf3d80dd4903197d1ef6be1393a47816d87a",
     "pregnancy-stages.json": "f7695f5472c9ac29f1876d6642440d24a0a6334ec50145a0f51a65f1eaf81316",
@@ -25,7 +25,7 @@
     "research/renal-splenic.json": "bea4a35d8ebbce93530cdbfebbe6d10558c5096da7deb94af3e679b88781258e",
     "research/rib-pins.json": "6a5ec618acf66606769a8a375435f076ee282272a2432d6edfc2ae3955527ad5",
     "research/thyroid.json": "237b37a6e9d69753fa4e83b9d96ba742dfa95d73e01fc33232b834e789417802",
-    "thyroid-tracks.json": "936cedfb656ca3a9ea7de743ca7245b9cdd1699d5ec6a4e6b3859731c7f74580"
+    "thyroid-tracks.json": "2f56c1be90602606a9efe79f7ee87cd614e8190404bcc3ef64c4dceb4e3f57ae"
   },
   "packs": {
     "gallbladder": {
@@ -142,7 +142,7 @@
     }
   },
   "catalog": {
-    "sha256": "fecd0c11ba035ad1a2b18e9307a2ff4b2f59ebd641230eeb22f990472813ee32",
-    "bytes": 244699
+    "sha256": "f6a52c1fe93d5be4b28659a45d929a8c53ebcb4af0cd2450f9622379a8c85a72",
+    "bytes": 244659
   }
 }

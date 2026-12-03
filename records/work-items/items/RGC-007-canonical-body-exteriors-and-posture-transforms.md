@@ -5,7 +5,7 @@ status: stable
 last_update: 2026-12-03
 document_class: work_record
 work_id: RGC-007
-work_status: ready
+work_status: done
 work_kind: build
 added: 2026-12-02
 tags: repository, gallery, evidence
@@ -146,16 +146,24 @@ Gallery showed seated probes at gallbladder frames 12 and 48, Worked biliary sto
 
 From HRA rollback `ea73309e` to local Gallery manifest `eb83489f8cb909b77a055f58cd7c7309cb624d04ae6bcc831be1398d574ba781`, unique tracked LFS bytes fell from 1,182,610,498 to 1,159,249,800. Complete Gallery bytes fell from 1,454,294,693 to 1,430,644,898. The ten changed sweep cold-cache deltas in bytes were gallbladder +25,024, liver +25,780, portal vein +26,284, pancreas +25,204, spleen +30,316, right kidney +28,660, left kidney +29,164, aorta +22,792, IVC +26,248 and aortic screening +14,944. Other routes share the 68-byte descriptor reduction. Historical per-sweep recipes still supply pinned provenance for the CT fit. Ten redundant exterior exports were removed.
 
+## Slice 1 neck delivery and final accounting
+
+The 139,216-triangle, 2,526,632-byte shared s1127 export serves all four standalone sweeps and three registered Worked thyroid visits. At every saved frame, thyroid center residuals stayed below 0.065 mm on both sides. Maximum deformed lens error was 0.622 mm on the right and 0.734 mm on the left. The two limited Worked retry windows stayed below 0.463 mm. In opaque comparisons a preliminary blend introduced a posterior neck ridge. Restricting the fit to anterior skin removed it. Mild anterior shading remains. Opaque and axial witnesses and the exact export pin are in the [shared neck review](../../../experiments/ultrasound-sweep/development/asset-reviews/s1127-shared-exterior-r01/reviews.json).
+
+From abdominal rollback `142bf30a` to final local Gallery manifest `68f6f712a48b573c3569327539bcb4669928479a9916086a27afc0a34645841f`, unique tracked LFS bytes fell from 1,159,249,800 to 1,157,635,446. Complete Gallery bytes fell from 1,430,644,898 to 1,428,881,318. On the neck slice, uncompressed cold loads changed by +444,056 bytes for each thyroid sweep, +322,052 bytes for each carotid sweep and −40 bytes for each of the other 24 sweeps. The two superseded bilateral exteriors were retired after the exact-path check and reader verification.
+
+Together the CT slices removed 24,975,052 unique LFS bytes (23.82 MiB). Across HRA and CT, the maintained tree saved 32,395,103 unique LFS bytes and the complete local Gallery saved 32,942,601 bytes. Of 28 comparable empty-cache routes, breast survey had the largest cumulative increase, 725,584 bytes. The release kept the four documented survey-shell exceptions. All 6,866 player scan, section and saved sweep-script routes compared equal by SHA-256 and size to the pre-HRA release. Each assembled slice passed the offline, integrity, AssetKit, runtime, review and pre-commit gates. Final Workbench verified 79 review packages and 73 exact motion scan/reference pairs.
+
 ## Acceptance
 
-- [ ] **Slice 1 (`s1233` + `s1127`):** `10→1` `s1233` torso and `2→1` `s1127` torso qualified and retired independently (assess the combined `>= 22 MiB` savings gate after both land), zero runtime deformation code, all 14 standalone tours + 10 Worked visits migrated and passing contact/visual/playback checks, and superseded baked `torso.mesh` files deleted.
+- [x] **Slice 1 (`s1233` + `s1127`):** `10→1` `s1233` torso and `2→1` `s1127` torso qualified and retired independently (assess the combined `>= 22 MiB` savings gate after both land), zero runtime deformation code, all 14 standalone tours + 10 Worked visits migrated and passing contact/visual/playback checks, and superseded baked `torso.mesh` files deleted.
 - [x] **Slice 2 (HRA breast & axilla):** `3→1` native HRA torso and five shell decisions recorded, with an ADR 0003 teaching/contact finding for each retained duplicate. Target `10→5` shells and `>= 10 MiB` net LFS reduction with full sharing. Report the actual saving and explained shortfall for qualified exceptions. Require **zero** binary vertex/index diff files, runtime supine (`breast`) and arm-abduction (`axilla`) poses verified on contact aperture (`verify_breast_contact.py`), section-cut tolerance (geometry/tolerance check, not legacy float32 byte identity), frame timing (`<= 16 ms` p95), visual comparison in Gallery & Workbench, and every superseded baked export deleted.
 - [x] **Negative / failure checks:** Exercise an omitted pose on both a native and an already-posed survey export. Reject an unknown pose ID, a known pose on an unqualified export, a channel bound to the wrong mesh, invalid pose parameters, a missing or hash-mismatched canonical mesh, and missing or hash-mismatched required pose inputs (including axilla weights). Verify explicit failures in runtime tests (`npm --prefix packages/ultrasound-runtime test`) and browser checks.
-- [ ] **Repository gates pass on each slice:**
+- [x] **Repository gates pass on each slice:**
   - `uv run python tools/verify.py offline`
   - `uv run python tools/verify.py payload-integrity`
   - `uv run pytest src/assetkit/tests -q`
   - `uv run assetkit validate`
   - `uv run assetkit review check`
   - `uv run pre-commit run --all-files`
-- [ ] **Delivery accounting:** Report exact unique LFS bytes before/after, complete Gallery release payload bytes before/after, per-sweep cold-cache delta (sum uncompressed response-body bytes fetched for the same route, actions and cache-empty start; count each fetched resource including runtime and sidecars). A sweep consolidating onto canonical meshes may grow by at most 1,048,576 bytes (1.0 MiB); report compressed transfer and warm-cache reuse separately when measured. Record the tested commit SHA and rollback anchor (`df006f93` / `68780fee`).
+- [x] **Delivery accounting:** Report exact unique LFS bytes before/after, complete Gallery release payload bytes before/after, per-sweep cold-cache delta (sum uncompressed response-body bytes fetched for the same route, actions and cache-empty start; count each fetched resource including runtime and sidecars). A sweep consolidating onto canonical meshes may grow by at most 1,048,576 bytes (1.0 MiB); report compressed transfer and warm-cache reuse separately when measured. Record the tested commit SHA and rollback anchor (`df006f93` / `68780fee`).

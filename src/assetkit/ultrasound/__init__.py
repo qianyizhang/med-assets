@@ -203,15 +203,13 @@ def check_sweep_mesh_fit(
         grid = read_s1233_voxel_grid(repo)
     elif case == "s1127":
         scope = frozenset(export.frame.voxel_sweep_scope)
-        if (
-            scope not in (THYROID_TORSO_SWEEPS, CAROTID_TORSO_SWEEPS)
-            or sweep not in scope
-            or export.frame.slot != TORSO_SLOT
-        ):
-            raise AssetKitError(
-                f"{sweep}: s1127 torso requires the exact bilateral thyroid fit scope "
-                "or exact bilateral carotid fit scope"
-            )
+        qualified = (
+            (THYROID_TORSO_SWEEPS | CAROTID_TORSO_SWEEPS,)
+            if export.path == "models/skin/exports/s1127-shared-r01/torso.mesh"
+            else (THYROID_TORSO_SWEEPS, CAROTID_TORSO_SWEEPS)
+        )
+        if scope not in qualified or sweep not in scope or export.frame.slot != TORSO_SLOT:
+            raise AssetKitError(f"{sweep}: s1127 torso requires the exact qualified neck fit scope")
         grid = read_s1127_voxel_grid(repo)
     else:
         raise AssetKitError(f"{sweep}: unsupported native torso subject {case!r}")

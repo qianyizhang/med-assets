@@ -14,9 +14,9 @@
     "breast-limited": "6221b85011ebdb22feecb0ce07dd4517611d1592453cc80a3fd03c968a80d8ac",
     "breast-retroareolar-cyst": "cc690ac9681df9b6efaeb8a67d45ab3a0b08386071925f7fee27dd3d4e9936d1",
     "breast-supplemental-screening": "897cff0e721e754cc427631cefc3b66e2a3ae8b33991c3fc72b50f8ebf6c86a1",
-    "thyroid-limited": "c87d03547afa5c4e201408eda83e281447c2ea639d20ca35c7c5e8a3e333fc5e",
-    "thyroid-nodule": "edef7f0296d3d011f9b72ae56ad18e3f5ddd0d79c57f29297f17037fa9124a47",
-    "thyroid-normal": "84fdfe3a0f7f6c5bfba54d10c6581d9a1fb8049f46160d913175298a7d597771"
+    "thyroid-limited": "665c3c2797ac4e05319621c84b75242d5cb4ef65a51f549324ca66f11f0e1ebb",
+    "thyroid-nodule": "ac7f0f4f91b952e7b6e63cc4a6f654698e57d20b11241b8fc089a350d2041ac3",
+    "thyroid-normal": "c12080ae6f8d44fb3d890917aa351bcc453d135b07ab3661d75cd6f8eec10ea4"
   },
   "decision": "wave-5-combined-lead-authorization-2026-12-02",
   "expected": {

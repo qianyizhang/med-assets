@@ -16,7 +16,10 @@ from ultrasound_worked import freeze_playback
 
 from .portable import materialize_player
 
-PREDECESSOR = {"s1233": "10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850"}
+PREDECESSOR = {
+    "s1127": "eb83489f8cb909b77a055f58cd7c7309cb624d04ae6bcc831be1398d574ba781",
+    "s1233": "10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850",
+}
 RECORD = '<script id="record" type="application/json">'
 
 

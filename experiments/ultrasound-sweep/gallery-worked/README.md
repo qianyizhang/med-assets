@@ -1,5 +1,13 @@
 # Offline worked-exam playback
 
+The current s1127 seal starts from abdominal release `eb83489f8cb909b77a055f58cd7c7309cb624d04ae6bcc831be1398d574ba781`. The two subject migrations run in order. Run each command at its matching source commit.
+
+```sh
+PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools \
+  uv run python -m worked_slicer.reseal_ct s1127 "$ABDOMINAL_RELEASE" "$FRESH_OUTPUT"
+```
+
+
 The abdominal CT migration starts from the exact HRA Gallery release `10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850`. Replay the seven registered visits using the source revision of this checkpoint.
 
 ```sh

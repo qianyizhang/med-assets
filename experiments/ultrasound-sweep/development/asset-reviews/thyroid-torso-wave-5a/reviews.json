@@ -7,9 +7,9 @@
       "case": "thyroid-left",
       "part": "torso",
       "baseline": "8757b666833f9df2f44611af5f5b1b78122481165dfe3b91d7263c195e9c0e60",
-      "revision": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+      "revision": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
       "meshSha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the left thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
@@ -27,7 +27,7 @@
       },
       "note": "Static orientation at the named thyroid sweep stops. Coarser shading remains away from the task area, on the cheeks, lips and posterior shoulder. Clinical interpretation, facial anatomy and metrics are outside this assessment.",
       "comparison": {
-        "label": "Opaque probe seating \u00b7 frames 0, 12, 48",
+        "label": "Opaque probe seating · frames 0, 12, 48",
         "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-left-opaque-oblique.webp",
         "candidateLabel": "Original and exact revised body",
         "views": [
@@ -48,16 +48,18 @@
           "label": "Exact packed geometry and named-view evidence",
           "href": "asset-reviews/thyroid-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso"
     },
     {
       "source": "sweep",
       "case": "thyroid-right",
       "part": "torso",
       "baseline": "8757b666833f9df2f44611af5f5b1b78122481165dfe3b91d7263c195e9c0e60",
-      "revision": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso",
+      "revision": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
       "meshSha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the right thyroid sweep probe below the chin and relate the rectangular imaging field to the thyroid at frames 0, 12 and 48.",
@@ -75,7 +77,7 @@
       },
       "note": "Static orientation at the named thyroid sweep stops. Coarser shading remains away from the task area, on the cheeks, lips and posterior shoulder. Clinical interpretation, facial anatomy and metrics are outside this assessment.",
       "comparison": {
-        "label": "Opaque probe seating \u00b7 frames 0, 12, 48",
+        "label": "Opaque probe seating · frames 0, 12, 48",
         "candidate": "asset-reviews/thyroid-torso-wave-5a/thyroid-right-opaque-oblique.webp",
         "candidateLabel": "Original and exact revised body",
         "views": [
@@ -96,7 +98,9 @@
           "label": "Exact packed geometry and named-view evidence",
           "href": "asset-reviews/thyroid-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso"
     }
   ],
   "evidenceSha256": {

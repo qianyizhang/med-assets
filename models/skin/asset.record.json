@@ -482,160 +482,6 @@
           ]
         },
         {
-          "revisionId": "s1127-thyroid-bilateral-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
-            "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
-            "bytes": 7187
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweeps": [
-              "thyroid-left",
-              "thyroid-right"
-            ],
-            "slot": "torso",
-            "evidence": "recipes/s1127-thyroid-bilateral-fit-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1127",
-                "shape": [
-                  275,
-                  275,
-                  409
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -191.59765625
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -35.09765625
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    -311.0
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-              "bytes": 2082536,
-              "triangles": 114544,
-              "localPath": "exports/s1127-thyroid-bilateral-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1127-carotid-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1127-carotid-fit-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1127-carotid-fit-r01/inputs.json",
-            "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
-            "bytes": 8744
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1127-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweeps": [
-              "carotid-left",
-              "carotid-right"
-            ],
-            "slot": "torso",
-            "evidence": "recipes/s1127-carotid-fit-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1127",
-                "shape": [
-                  275,
-                  275,
-                  409
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -191.59765625
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -35.09765625
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    -311.0
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
-              "bytes": 2204540,
-              "triangles": 121322,
-              "localPath": "exports/s1127-carotid-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
           "revisionId": "s1233-shared-r01",
           "status": "provisional",
           "recipe": "recipes/s1233-shared-r01/rebuild.py",
@@ -721,6 +567,87 @@
               "bytes": 2651036,
               "triangles": 146762,
               "localPath": "exports/s1233-shared-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1127-shared-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1127-shared-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1127-shared-r01/inputs.json",
+            "sha256": "024c2dc05178132b24eab43165e2ca32e87bde13dd14229f460fb1bff7ae3127",
+            "bytes": 4090
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window",
+            "source:bp3d-4-0:s1127-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window"
+          ],
+          "partIds": [
+            "skin"
+          ],
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweeps": [
+              "thyroid-right",
+              "thyroid-left",
+              "carotid-right",
+              "carotid-left"
+            ],
+            "slot": "torso",
+            "evidence": "recipes/s1127-shared-r01/inputs.json"
+          },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "f1ec2f126dfd4e9243a54595576057865c1ae5e8ab0283ea719ba71e14ed1062",
+              "bytes": 2526632,
+              "triangles": 139216,
+              "localPath": "exports/s1127-shared-r01/torso.mesh"
             }
           ]
         }
