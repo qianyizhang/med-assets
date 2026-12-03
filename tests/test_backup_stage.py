@@ -181,7 +181,21 @@ class BackupStageTests(unittest.TestCase):
             if status:
                 self.assertIn("Missing artifact file", checked.stderr)
 
-        planned = self.stage_cli("plan-flush", "--collection", "fixture-flush")
+        complete = self.ledger.read_bytes()
+        partial = json.loads(complete)
+        partial["entries"].pop()
+        self.ledger.write_bytes(archive.encoded(partial))
+
+        def plan_flush():
+            return self.stage_cli("plan-flush", "--collection", "fixture-flush")
+
+        self.refuses(plan_flush, "committed backup-stage ledger")
+        self.git("add", "--", backup_stage.LEDGER)
+        self.ledger.write_bytes(complete)
+        self.refuses(plan_flush, "committed backup-stage ledger")
+        self.git("add", "--", backup_stage.LEDGER)
+
+        planned = plan_flush()
         output = self.repo / archive.PLAN_ROOT / "fixture-flush"
         plan = archive.read_json(output / "plan.json")
         self.assertIn(plan["planSha256"], planned)

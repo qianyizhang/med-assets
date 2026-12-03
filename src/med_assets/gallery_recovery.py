@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path, PurePosixPath
 
 from .artifacts import (
@@ -15,9 +14,7 @@ from .artifacts import (
     unique_keys,
     verify_payload,
 )
-from .delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX, assets_by_path
-
-ROUTE = re.compile(r"/assets/([0-9a-f]{64})/([A-Za-z0-9_.-]+)")
+from .delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX, verify_gallery_route
 
 
 def gallery_claim(repo: Path, name: str) -> dict | None:
@@ -46,21 +43,9 @@ def gallery_claim(repo: Path, name: str) -> dict | None:
         raise ValueError(f"Ambiguous Gallery recovery for {name}")
     (export,) = rows
     claim = {"path": name, "sha256": export["sha256"], "bytes": export["bytes"]}
-    digest, _ = claim_identity(claim)
     route = export["recovery"]["route"]
-    match = ROUTE.fullmatch(route)
     index = json.loads(repo_file(repo, DELIVERY_INDEX).read_bytes(), object_pairs_hook=unique_keys)
-    delivery = assets_by_path(index).get(name)
-    if (
-        match is None
-        or match[1] != digest
-        or match[2] in {".", ".."}
-        or delivery is None
-        or delivery["name"] != match[2]
-        or claim_identity(delivery) != claim_identity(claim)
-        or any(delivery.get(flag) is True for flag in ("localOnly", "private", "restricted"))
-    ):
-        raise ValueError(f"Gallery recovery differs from its public delivery identity: {name}")
+    verify_gallery_route(index, route, name, claim_identity(claim))
     return {**claim, "route": route}
 
 

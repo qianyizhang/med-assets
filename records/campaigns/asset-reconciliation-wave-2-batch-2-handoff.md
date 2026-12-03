@@ -12,13 +12,14 @@ Own local execution of **Batch 2 (Slices 2A–2D)** on branch **`codex/assetkit-
 
 ## Prerequisites before starting Slice 2A
 
-1. Confirm the Batch 1 closeout descends from the execution and rollback baseline `c23d9e03`, which includes Slice 1.1. Read its protected-reader dispositions, measured unique LFS delta and Slice 1.0 apply/restore test result. Use the committed closeout on `codex/assetkit-v2-finish` with a clean working tree.
-2. Verify the staged backup ledger and local blobs from Batch 1:
+1. Start from the reviewed tip of `codex/assetkit-v2-finish` containing Batch 1 closeout `9f9b9666`. Check `git status --short --branch` and read the [retained-reader decisions and measured LFS delta](asset-reconciliation-wave-2.md#batch-1-local-closeout). The whole-wave rollback baseline is `c23d9e03`.
+2. Verify the 20 Batch 1 member paths and 18 local blobs before adding Batch 2 entries:
    ```sh
    uv run python transport/tools/stage_backup.py verify --blobs
    ```
+   At Batch 1 closeout the ledger SHA-256 was `87f01350689079a8f7e46eaa4a29f2b3fe5a1eb6ab846c563deeda5b98521d75`.
 3. Confirm required local rebuild inputs are hydrated/available before starting each slice:
-   - **Slice 2A:** Pinned HRA breast/skin inputs (`models/breasts_hra/`, `3d-vh-f-skin.glb`, Discovery `breast.zip` & `breast-subareolar.zip`) and `models/breast_ultrasound/requirements.txt`.
+   - **Slice 2A:** Pinned HRA breast/skin inputs (`models/breasts_hra/`, `3d-vh-f-skin.glb`, Discovery `breast.zip` & `breast-subareolar.zip`) and `models/breast_ultrasound/requirements.txt`. The local RGC-007 skin copy is `.artifacts/rgc-007/slice2/3d-vh-f-skin.glb`. Check it against the [breast reference](../../models/breast_ultrasound/reference.json) and both Discovery ZIPs against the [pack receipt](../../experiments/ultrasound-sweep/gallery-discovery/receipt.json).
    - **Slice 2B:** Pinned `s1233` and `s1127` CT volumes/segmentations (same verified local paths used in RGC-007) and pinned Blender commit `fab76e95306d` (if decimation uses Blender).
    - **Slice 2C:** Hydrated pregnancy standalone and Worked `.mesh` exports + Worked replay bundle.
    - If any pinned external input is unavailable for a slice, defer that sub-slice explicitly rather than substituting unverified inputs.
@@ -30,7 +31,7 @@ Own local execution of **Batch 2 (Slices 2A–2D)** on branch **`codex/assetkit-
   - Slice 2A reuses the existing `breast-supine-r01` runtime pose in [packages/ultrasound-runtime/anatomy-poses.json](../../packages/ultrasound-runtime/anatomy-poses.json).
   - Slice 2B uses native `s1233` / `s1127` coordinates (zero runtime deformation).
   - Slice 2C uses the existing 4×4 `part.meshToVoxel` only for validated rigid placements with physical dimensions preserved in [packages/ultrasound-runtime/worked_slicer/slicer-registered.js](../../packages/ultrasound-runtime/worked_slicer/slicer-registered.js).
-- **Stage every retired LFS file before `git rm`:** Run `stage_backup.py add --batch wave2-b2-<slice>` on every superseded `.mesh` export before deleting it from Git.
+- **Stage every retired LFS file before `git rm`:** Use the [staging command](../../transport/README.md#stage-retired-git-lfs-payloads-for-a-later-collection) with the slice batch ID, reason, public rights evidence and exact path list. Run `verify --blobs` before removing the staged paths.
 - **Preserve saved acquisitions & media:** Keep all saved `sweep.js` poses and pre-rendered `.webp` B-mode/section frames bit-identical, and enforce the `<= 1.0 MiB` empty-cache cold-load growth limit per sweep.
 
 ---

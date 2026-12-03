@@ -487,6 +487,12 @@ def add_to_stage(root: Path, names: list[str], batch: str, reason: str, rights: 
         return additions
 
 
+def require_committed_stage(root: Path, revision: str, ledger: backup_stage.StageLedger) -> None:
+    name = backup_stage.LEDGER
+    if ledger.raw != git(root, "show", f"{revision}:{name}") or ledger.raw != git(root, "show", f":{name}"):
+        raise ValueError("The plan requires the complete committed backup-stage ledger in HEAD, index and checkout")
+
+
 def collect_staged_members(root: Path, revision: str, ledger: backup_stage.StageLedger, restrictions) -> list[dict]:
     entries = ledger.entries
     names = check_names([entry["path"] for entry in entries])
@@ -520,6 +526,7 @@ def collect_staged_members(root: Path, revision: str, ledger: backup_stage.Stage
             if (mode not in (b"100644", b"100755")
                     or tree_pointer(root, oid, size) != (entry["sha256"], entry["bytes"])):
                 raise ValueError(f"Staged identity differs from the historical Git LFS pointer: {name}")
+    require_committed_stage(root, revision, ledger)
     backup_stage.verify_blobs(root, entries)
     return [{**entry, "lfs": True} for entry in entries]
 
@@ -1067,7 +1074,7 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
         write_atomic(receipt_json, json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
         write_atomic(receipt_md, receipt_markdown(receipt))
         if ledger is not None:
-            check_approved_stage(root, body)
+            require_committed_stage(root, body["baseCommit"], check_approved_stage(root, body))
             backup_stage.write(root, [])
     return receipt
 

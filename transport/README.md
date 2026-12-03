@@ -113,7 +113,7 @@ metadata in a clean checkout. The payload-integrity gate requires every local
 staged blob. Private, restricted and local-only payloads retain their private
 storage rules.
 
-After committing the removals and ledger, create the consolidated plan.
+After committing the removals and ledger, create the consolidated plan. Planning and apply require the entire ledger in the working tree and Git index to match the closeout commit.
 
 ```sh
 uv run python transport/tools/stage_backup.py plan-flush --collection "$COLLECTION"
@@ -221,7 +221,7 @@ uv run python transport/tools/fetch_asset.py \
   --cache-dir sites/anatomy-gallery/.local/recovery/delivery
 ```
 
-For a package export with a declared `GalleryRecovery`, use `--recovery` with its original repository-relative path. The fetcher matches the declaration to the public delivery index and installs the verified bytes in the Gallery delivery cache. Replay reads the cache without recreating the original tracked path. [Body Systems examples](../lessons/body-systems/README.md#rebuild-and-verify-the-display)
+For a package export with a declared `GalleryRecovery`, use `--recovery` with the export path under its current package. The fetcher resolves the declared immutable route by SHA-256 and issued filename, checks its size and public status, and installs the verified bytes in the Gallery delivery cache. Replay reads the cache without recreating the original tracked path. [Body Systems examples](../lessons/body-systems/README.md#rebuild-and-verify-the-display)
 
 For other removed paths with a verified Gallery copy, select the last tracked
 revision with `--commit` to restore into the cache while its URL is served.

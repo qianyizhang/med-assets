@@ -163,7 +163,8 @@ class FetchAssetTests(unittest.TestCase):
         }]}]}]}))
         index = root / fetch.DELIVERY_INDEX
         index.parent.mkdir(parents=True)
-        index.write_text(json.dumps({'assets': [pin | {'name': filename}]}))
+        published = pin | {'name': filename, 'path': 'former/package/model.glb'}
+        index.write_text(json.dumps({'assets': [published]}))
 
         with self.assertRaisesRegex(ValueError, 'Fetch the exact Gallery control'):
             replay_input(root, pin)
@@ -182,12 +183,16 @@ class FetchAssetTests(unittest.TestCase):
         self.assertEqual(cached.read_bytes(), self.payload)
         self.assertFalse((root / name).exists())
 
+        index.write_text(json.dumps({'assets': [published, published | {'path': name}]}))
+        with self.assertRaisesRegex(ValueError, 'ambiguous public Gallery recovery route'):
+            replay_input(root, pin)
+        index.write_text(json.dumps({'assets': [published]}))
         cached.write_bytes(b'x' * len(self.payload))
         with self.assertRaisesRegex(ValueError, 'size or SHA-256'):
             replay_input(root, pin)
         self.assertEqual(cached.read_bytes(), b'x' * len(self.payload))
         index.write_text(json.dumps({'assets': [pin | {'name': filename, 'private': True}]}))
-        with self.assertRaisesRegex(ValueError, 'differs from its public delivery identity'):
+        with self.assertRaisesRegex(ValueError, 'differs from the published identity'):
             replay_input(root, pin)
 
     def test_path_traversal_is_refused_before_git(self):

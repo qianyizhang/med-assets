@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -11,7 +10,7 @@ from pydantic import Field, TypeAdapter, ValidationError
 
 from med_assets.artifacts import claim_identity, repo_file, source_path, unique_keys
 from med_assets.collection_members import COLLECTION_ID_PATTERN, collection_members
-from med_assets.delivery_catalog import DELIVERY_INDEX
+from med_assets.delivery_catalog import DELIVERY_INDEX, gallery_filename, verify_gallery_route
 from med_assets.teaching_archive import teaching_archive_member
 
 from .blobs import BlobRef, verify
@@ -21,7 +20,6 @@ from .models import AssetModel
 from .package_records import PackagePaths, record_assets
 
 COLLECTIONS = "transport/collection-archives.json"
-GALLERY_ROUTE = re.compile(r"/assets/([0-9a-f]{64})/([A-Za-z0-9_.-]+)")
 
 
 class CollectionRecovery(AssetModel):
@@ -47,9 +45,7 @@ def parse_recovery(raw: object, context: str, *, sha256: str) -> RecoveryLocator
         if isinstance(locator, CollectionRecovery):
             source_path(locator.member)
         else:
-            match = GALLERY_ROUTE.fullmatch(locator.route)
-            if match is None or match[2] in {".", ".."} or match[1] != sha256:
-                raise ValueError(f"Malformed immutable Gallery recovery route: {locator.route}")
+            gallery_filename(locator.route, sha256)
     except (ValidationError, ValueError) as exc:
         raise AssetKitError(f"Invalid recovery locator for {context}: {exc}") from exc
     return locator
@@ -72,26 +68,10 @@ def _member(repo: Path, collection: str, name: str) -> dict[str, Any] | None:
 
 
 def _gallery(repo: Path, route: str, path: str, identity: tuple[str, int]) -> None:
-    match = GALLERY_ROUTE.fullmatch(route)
-    if match is None or match[2] in {".", ".."} or match[1] != identity[0]:
-        raise AssetKitError(f"Malformed immutable Gallery recovery route for {path}")
-    matches = [
-        row
-        for row in _json(repo, DELIVERY_INDEX)["assets"]
-        if row["sha256"] == match[1] and row["name"] == match[2]
-    ]
-    if len(matches) != 1:
-        raise AssetKitError(f"Unknown or ambiguous public Gallery recovery route: {route}")
-    entry = matches[0]
-    aliases = entry.get("paths", [])
-    historical = entry.get("historicalPaths", [])
-    if (
-        not isinstance(aliases, list)
-        or not isinstance(historical, list)
-        or claim_identity(entry | {"path": path}) != identity
-        or any(entry.get(flag) is True for flag in ("localOnly", "private", "restricted"))
-    ):
-        raise AssetKitError(f"Gallery recovery differs from the published identity of {path}")
+    try:
+        verify_gallery_route(_json(repo, DELIVERY_INDEX), route, path, identity)
+    except ValueError as exc:
+        raise AssetKitError(str(exc)) from exc
 
 
 def _observe_source(
