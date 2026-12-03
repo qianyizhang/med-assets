@@ -14,7 +14,7 @@ depends_on: RGC-005
 
 # RGC-007 · Shared canonical body exteriors and lightweight runtime posture transforms
 
-**Campaign** · [Repository compaction and governance](../../campaigns/repository-compaction.md) *(executed on dedicated branch `codex/rgc-007-exteriors`)*
+**Campaign** · [Repository compaction and governance](../../campaigns/repository-compaction.md)
 **Policy** · [ADR 0003 · Build and reuse a native universal atlas before bespoke case variants](../../../docs/adr/0003-universal-atlas-base-and-reuse.md)
 
 ## Intent
@@ -37,7 +37,7 @@ Across the 28 standalone Discovery sweeps and 12 affected Worked visits, exterio
 
 ## Execution slices
 
-Execute in strict slice order, verifying and committing each slice cleanly on `codex/rgc-007-exteriors` (from clean base `b72146ae` + this spec commit):
+Start from the verified v2-only baseline at `df006f93` or a descendant. Execute in slice order and verify and commit each slice separately.
 
 ### Slice 1 · Unified `s1233` (10→1) and `s1127` (2→1) subject torsos (`~24.6 MiB` LFS saved, zero runtime JS)
 
