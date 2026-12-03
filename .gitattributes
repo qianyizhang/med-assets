@@ -21,3 +21,4 @@ reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.svg f
 reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-lower.svg filter=lfs diff=lfs merge=lfs -text
 reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-pair.svg filter=lfs diff=lfs merge=lfs -text
 reviews/spinal_cord/2026-10-29-authored-roots-r04/comparison-whole.svg filter=lfs diff=lfs merge=lfs -text
+models/**/exports/**/*.u8 filter=lfs diff=lfs merge=lfs -text

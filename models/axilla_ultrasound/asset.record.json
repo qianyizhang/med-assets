@@ -402,16 +402,6 @@
           "limitations": [
             "The existing deep muscular plane is an authored oval in the right axillary fold. The v1.3 HRA skin defines its placement. The default shallow frame 12 omits it from the section. Frame 48 reaches the plane under the node and vessels. The original pose, node and vessel sources keep their roles."
           ]
-        },
-        {
-          "sourceId": "source:med-assets:b1-torso-r01",
-          "title": "Original axilla native torso protected comparison",
-          "sourceType": "Repository replay evidence",
-          "subject": "hra-right-axilla-teaching",
-          "path": "recipes/torso-r01/inputs.json",
-          "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
-          "bytes": 1516,
-          "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
         }
       ],
       "parts": [
@@ -662,51 +652,6 @@
               "localPath": "exports/muscle-r01/axillary-muscle.mesh"
             }
           ]
-        },
-        {
-          "revisionId": "torso-r01",
-          "status": "provisional",
-          "recipeEvidence": {
-            "path": "recipes/torso-r01/inputs.json",
-            "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
-            "bytes": 1516
-          },
-          "sourceIds": [
-            "source:hra:female-skin-v1-3",
-            "source:med-assets:b1-torso-r01"
-          ],
-          "partIds": [
-            "torso"
-          ],
-          "qualifications": [],
-          "exports": [
-            {
-              "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
-              "bytes": 2699324,
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "partIds": [
-                "torso"
-              ],
-              "triangles": 149800,
-              "localPath": "exports/torso-r01/torso.mesh"
-            }
-          ],
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-right-axilla-teaching",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "recipes/torso-r01/inputs.json",
-            "sweep": "axilla"
-          }
         }
       ],
       "artifacts": [
@@ -756,11 +701,6 @@
           "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
           "bytes": 71456,
           "localPath": "exports/muscle-r01/axillary-muscle.mesh"
-        },
-        {
-          "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
-          "bytes": 2699324,
-          "localPath": "exports/torso-r01/torso.mesh"
         }
       ],
       "uses": [],

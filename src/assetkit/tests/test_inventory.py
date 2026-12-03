@@ -337,7 +337,8 @@ def test_cli_inventory_live_repo_text_and_json() -> None:
     assert text_result.exit_code == 0, text_result.output
     assert "AssetKit Inventory (filter: 'breast')" in text_result.output
     assert "lactiferous-ducts" in text_result.output
-    assert "torso" in text_result.output
+    assert "torso-survey-r01:torso" not in text_result.output
+    assert "torso-focused-r01:torso" not in text_result.output
 
     json_result = runner.invoke(app, ["--repo", str(REPO), "inventory", "--cross-asset", "--json"])
     assert json_result.exit_code == 0, json_result.output

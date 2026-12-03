@@ -366,6 +366,11 @@ def saved_frames(review, measurements, sweep, binding):
     """Read the named use's sealed view index, with legacy frame-named witnesses."""
     if not review:
         return []
+    if "evidenceFrames" in review:
+        frames = review["evidenceFrames"]
+        if not isinstance(frames, list) or not frames or any(type(f) is not int or not 0 <= f < 49 for f in frames):
+            raise ValueError(f"Invalid saved review frames for {sweep}/{binding}")
+        return list(dict.fromkeys(frames))
     saved = measurements.get("savedViews", {}).get(sweep, {})
     if (
         saved.get("ref") == binding
@@ -459,7 +464,7 @@ def current_reviews(target, manifest, tours):
                 continue
             digest = manifest["sweepHashes"][sweep][part]
             binding = export_key(pin)
-            if record.get("meshSha256") != digest or record["revision"] not in (digest, binding):
+            if record.get("meshSha256") != digest or record["revision"] not in (digest, binding) or record.get("pose") != pin.get("pose"):
                 continue
             key = (sweep, part)
             previous = result.get(key)
@@ -515,9 +520,11 @@ def _project_review(player, tours, manifest, release_files):
             evidence_frames = saved_frames(record, measurements, sweep, binding)
             context_id = tour["organ"] if part == "torso" else "torso"
             mesh = tour["meshPaths"][part]
+            context_pin = tour.get("sceneAssets", {}).get(context_id, {})
             context = (
                 dict(
                     path=tour["meshPaths"][context_id],
+                    **({"pose": context_pin["pose"], "ref": context_pin} if context_pin.get("pose") else {}),
                     sha256=manifest["sweepHashes"][sweep][context_id],
                 )
                 if context_id != part
@@ -555,7 +562,7 @@ def _project_review(player, tours, manifest, release_files):
                 sweep=sweep,
                 part=part,
                 binding=binding,
-                geometry=f"{digest}/{float(scale)}",
+                geometry=f"{digest}/{float(scale)}" + (f"/{pin['pose']}" if "pose" in pin else ""),
                 scale=scale,
                 sha256=digest,
                 mesh=mesh,

@@ -18,6 +18,7 @@ from trimesh.proximity import closest_point_naive
 from trimesh.remesh import subdivide
 from verify_mesh_slicer import contour_error, endpoint_error, loop_segments, sampled_segments
 
+from anatomy_pose import posed_vertices
 from assetkit.registry import AssetRegistry, RecordExportRef
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +37,7 @@ SAVED = 12
 STEP_MM = 0.02
 OWNER = "anatomy:authored:axillary-worked"
 NATIVE = "anatomy:authored:axilla-ultrasound"
-TORSO_SHA = "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc"
+TORSO_SHA = "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
 ORIGINAL_MEASUREMENTS = {
     "axillary-node-long": "Cortex 4.4 mm · Length 28 mm",
     "axillary-node-short": "Cortex 3.8 mm · Short axis 9.2 mm",
@@ -95,7 +96,8 @@ def geometry_row(registry, id_, asset, revision, export, record, label, color, t
 def part_rows():
     native = "models/axilla_ultrasound/asset.record.json"
     variant = "models/axillary_nodes_worked/asset.record.json"
-    registry = AssetRegistry.load_records(REPO, [native, variant])
+    shared = "models/breast_ultrasound/asset.record.json"
+    registry = AssetRegistry.load_records(REPO, [native, variant, shared])
     variants = []
     for side in ("right", "left"):
         for kind, color, tissue, opacity in (
@@ -106,11 +108,12 @@ def part_rows():
             variants.append(geometry_row(registry, id_, OWNER, "r01", id_, variant,
                                          f"{side.title()} {name}", color, tissue, opacity))
     context = [
-        geometry_row(registry, "torso", NATIVE, "torso-r01", "torso", native,
+        geometry_row(registry, "torso", "anatomy:authored:breast-ultrasound", "torso-shared-r01", "torso", shared,
                      "Fitted HRA axillary exterior", "#cc926f", None, 0.32),
         geometry_row(registry, "right-vessel", NATIVE, "vessels-r01", "axillary-vein", native,
                      "Right axillary vein · orientation", "#528eca", None, 0.75),
     ]
+    context[0][0]["pose"] = "axilla-arm-abduction-r01"
     if context[0][0]["sha256"] != TORSO_SHA:
         raise ValueError("The governed fit needs the original native torso")
     return variants + context
@@ -209,12 +212,14 @@ def source_inputs(frozen_path):
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     fitted, landmarks = recipe["fit"](Path(os.environ.get("HRA_SKIN", SKIN)))
     rows = part_rows()
+    registry = AssetRegistry.discover(REPO)
     payloads = {}
     for part, path in rows:
         id_ = part["id"]
         if id_ in fitted and mesh_bytes(*fitted[id_]) != path.read_bytes():
             raise ValueError(f"Governed fit did not reproduce exactly: {id_}")
-        payloads[id_] = pinned_geometry(path, part["sha256"])
+        vertices, faces = pinned_geometry(path, part["sha256"])
+        payloads[id_] = posed_vertices(registry, part, vertices), faces
     return freeze, landmarks, rows, payloads
 
 

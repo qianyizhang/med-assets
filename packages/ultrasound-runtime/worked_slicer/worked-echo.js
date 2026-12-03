@@ -1,5 +1,6 @@
+import { loadWorkedPart } from '../../anatomy-pose.js';
 import * as THREE from '../../vendor/build/three.module.js';
-import {loadMesh} from '../../scene.js';
+import {loadMesh, readAsset} from '../../scene.js';
 import {bodyDirection, bodyPoint} from '../../cardiac/torso/registration.js';
 import {BMODE_RASTER, bmodeCalibration} from '../../cardiac/heart-poses.js';
 import {
@@ -83,7 +84,7 @@ function checkTargets(points, plane) {
 async function loadChest(parts, media) {
   const rows = await Promise.all(parts.filter(({id}) => CHEST.includes(id)).map(async (part) => {
     try {
-      const mesh = await loadMesh(part.label, new URL(part.file, media), part.sha256);
+      const mesh = await loadWorkedPart(part, media, loadMesh, readAsset);
       return [part.id, mesh];
     } catch {
       return [part.id, null];

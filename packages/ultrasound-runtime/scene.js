@@ -19,7 +19,7 @@ export async function readAsset(path, format) {
   }
 }
 
-export async function loadMesh(name, path = `scenes/${name}.mesh`, expectedSha256) {
+export async function loadMesh(name, path = `scenes/${name}.mesh`, expectedSha256, use) {
   const data = await readAsset(path, 'arrayBuffer');
   if (expectedSha256) {
     const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
@@ -35,7 +35,12 @@ export async function loadMesh(name, path = `scenes/${name}.mesh`, expectedSha25
     throw new Error(`Invalid mesh size: ${name}`);
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(data, 8, vertices * 3), 3));
+  const positions = new Float32Array(data, 8, vertices * 3);
+  if (use && Object.hasOwn(use, 'pose')) {
+    const {applyAnatomyPose} = await import('./anatomy-pose.js');
+    await applyAnatomyPose(positions, use, expectedSha256, readAsset);
+  }
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(data, indicesAt, faces * 3), 1));
   geometry.computeVertexNormals();
   geometry.computeBoundingBox();
@@ -794,7 +799,8 @@ export async function createSweepScene({ canvas, frames, config, onViewPresetCha
   const requests = [
     () => readAsset('scenes/geometry.json', 'json'),
     ...names.map((name) => () => loadMesh(name, config.meshPaths?.[name]
-      ?? new URL(`scenes/${name}.mesh`, assetRoot), config.meshSha256?.[name])),
+      ?? new URL(`scenes/${name}.mesh`, assetRoot), config.meshSha256?.[name],
+      config.sceneAssets?.[name] && { ref: config.sceneAssets[name], ...config.sceneAssets[name] })),
     ...(linear ? [] : probeNames.map((name) => () => loadMesh(name))),
   ];
   const received = [];

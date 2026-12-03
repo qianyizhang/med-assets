@@ -269,7 +269,7 @@ class RetainedDiscoveryGeometryTests(unittest.TestCase):
             "load",
             return_value=SimpleNamespace(iter_exports=lambda: [
                 (None, None, SimpleNamespace(
-                    format="mesh", path=owner_path.relative_to(self.root).as_posix(),
+                    format="mesh", qualified_poses=None, path=owner_path.relative_to(self.root).as_posix(),
                     sha256=self.digest, bytes=len(self.payload),
                 )),
             ]),

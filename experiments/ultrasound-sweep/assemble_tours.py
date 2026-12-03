@@ -10,6 +10,8 @@ import tempfile
 import zipfile
 
 from assetkit.ultrasound import standalone_mesh_slots
+from assetkit.ultrasound.poses import prepare_pose_exports
+from assetkit.registry import AssetRegistry
 from assetkit.ultrasound.runtime import STANDALONE_FILES, runtime_file
 from med_assets.ultrasound import gallery_reference
 import numpy as np
@@ -348,6 +350,15 @@ def write_catalogue(destination, refs, tours, survey=None, aaa_acquisitions=None
         (study / 'protocol.json').write_text(json.dumps(protocol, indent=2) + '\n')
     for name in (*STANDALONE_FILES, 'case-scene.js'):
         shutil.copyfile(runtime_file(REPO, name), destination / name)
+    if any("pose" in use for tour in tours for use in tour.get("sceneAssets", {}).values()):
+        registry = AssetRegistry.discover(REPO)
+        for tour in tours:
+            for slot, use in tour.get("sceneAssets", {}).items():
+                if "pose" in use:
+                    path = tour.get("meshPaths", {}).get(slot, f"{tour['assetRoot'].rstrip('/')}/scenes/{slot}.mesh")
+                    tour.setdefault("meshSha256", {})[slot] = sha256((destination / path).read_bytes())
+        (destination / "geometry").mkdir(exist_ok=True)
+        prepare_pose_exports(REPO, registry, destination, tours)
     if gallery_worked:
         index = destination / 'index.html'
         index.write_text(index.read_text().replace(

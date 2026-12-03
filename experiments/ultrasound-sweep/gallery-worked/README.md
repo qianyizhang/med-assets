@@ -6,7 +6,14 @@ Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery c
 
 ## Restore the playback packs
 
-For the combined local seal, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
+For the RGC-007 seal, rebuild the three archives from the verified predecessor Gallery release (`7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09`) and the hydrated Discovery packs. Use a fresh output directory. Compare the resulting receipt and catalog shards to this package before installing the archives.
+
+```sh
+PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools \
+  uv run python -m worked_slicer.reseal_hra "$PREDECESSOR_RELEASE" "$FRESH_OUTPUT"
+```
+
+For the earlier combined local seal at its source revision, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
 
 The earlier Wave 5A context uses the pinned archival collection through its pre-closeout source revision. From that checkout, restore the [Object Library collection](../../../transport/collection-archives.json).
 

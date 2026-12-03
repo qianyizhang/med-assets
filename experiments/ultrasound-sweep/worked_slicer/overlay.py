@@ -15,6 +15,7 @@ from urllib.parse import unquote
 
 from ultrasound_worked import inputs as worked_inputs
 
+from assetkit.ultrasound.poses import prepare_pose_exports
 from assetkit.ultrasound.runtime import runtime_file
 from med_assets.artifacts import repo_file, source_path, unique_keys, verify_payload
 from med_assets.copy_tree import copy_tree
@@ -267,7 +268,15 @@ def assemble(release, manifest_sha256, visit_paths, bundle, output, *, portable=
             copy_tree(portable, player, symlinks=True)
         verify_tree(player, baseline)
         additions = {f'worked/{name}': runtime_file(repo, name).read_bytes()
-                     for name in ('mesh-slicer.js', 'mesh-bmode.js')}
+                     for name in ('mesh-slicer.js', 'mesh-bmode.js', 'anatomy-pose.js')}
+        if any('pose' in part for part in visit_parts(data for _, data, _ in declarations)):
+            support = Path(scratch) / 'pose-inputs'
+            (support / 'geometry').mkdir(parents=True)
+            prepare_pose_exports(repo, registry, support, [])
+            additions['worked/anatomy-poses.json'] = runtime_file(repo, 'anatomy-poses.json').read_bytes()
+            for file in support.rglob('*'):
+                if file.is_file():
+                    additions['worked/' + file.relative_to(support).as_posix()] = file.read_bytes()
         for name in ('case-sweep-slicer.js', 'case-sweep-slicer.css', 'worked-slicer-report.js'):
             additions[f'worked/tours/{name}'] = runtime_file(repo, f'worked_slicer/{name}').read_bytes()
         renderer = runtime_file(repo, 'worked_slicer/slicer-registered.js').read_bytes()

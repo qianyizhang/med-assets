@@ -28,8 +28,8 @@ STEP_MM = 0.04
 CYST_DEPTH_FROM_SKIN_MM = 17.0
 PORTS = {
     "torso": (
-        "torso-focused-r01/torso.mesh",
-        "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+        "torso-shared-r01/torso.mesh",
+        "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
     ),
     "nipple": (
         "r02/nipple.mesh",

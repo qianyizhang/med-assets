@@ -9,17 +9,17 @@
       "concepts": [],
       "sources": [
         {
-          "sourceId": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
+          "sourceId": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
           "title": "HRA native-focused torso surface",
           "subject": "HRA female atlas",
           "sourceType": "governed export",
-          "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+          "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
           "bytes": 2699348,
           "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
-            "revision": "torso-focused-r01",
+            "revision": "torso-shared-r01",
             "export": "torso"
           }
         },
@@ -95,7 +95,7 @@
             "evidence": "rebuild.py"
           },
           "sourceIds": [
-            "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
+            "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
             "anatomy:authored:breast-ultrasound@r02:nipple",
             "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
             "anatomy:authored:breast-ultrasound@r04:breast-fat"
@@ -106,8 +106,8 @@
           "qualifications": [],
           "recipeEvidence": {
             "path": "rebuild.py",
-            "bytes": 4689,
-            "sha256": "edd4f1fb09338ab0a85de20fbdc2fe000fe2f35d79b8dbeeaf807880fdafe122"
+            "bytes": 4688,
+            "sha256": "2cff54922d15098a6831ef3abaa1a6f181e11b33ed39656721f0372ea399eaa6"
           },
           "exports": [
             {

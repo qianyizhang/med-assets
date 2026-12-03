@@ -37,7 +37,7 @@ The inventory covers 28 standalone Discovery sweeps. The original plan identifie
 
 ## Execution slices
 
-Start from the reconciled AssetKit v2-only branch (`codex/assetkit-v2-finish`, baseline `df006f93` / `68780fee` or later). Start with Slice 2. Neither pinned CT volume is present in this checkout. Qualify, migrate, retire and commit each CT subject independently when its full inputs are available. Apply the verification gates to each delivery. Leave `src/assetkit/sweep_loads.py` (`standalone-load-budgets.json`, pregnancy-only) untouched and passing.
+The HRA migration proceeded first. Both pinned CT volumes were subsequently located in a local research checkout and matched by SHA-256. Qualify each subject independently. The original pregnancy budget record and the historical runtime checkpoint remain available. The approved RGC-007 successor runtime checkpoint applies the same role, request-count and byte limits.
 
 ### Slice 1 · Unified `s1233` (10→1) and `s1127` (2→1) subject torsos (`~24.6 MiB` LFS saved, zero runtime JS)
 
@@ -109,7 +109,7 @@ Fat, lobes and ducts remain separate because these particular focused decimation
 
 **Saved-camera areola measurement.** At source revision `692214d1`, the local Gallery player loaded the current survey assembly and the selected assembly (shared torso and areola, four retained survey shells) in fresh Chrome contexts. Both used the default survey camera, identical projection and world matrices, a 1021 × 1197 viewport and a roughly 958 × 445 CSS-pixel scene. With the authored contact shader, depth and transparency intact, paired dark/light fragment passes isolated the visible contribution of the right areola. At 4× linear raster resolution and half coverage, the maximum bidirectional distance between boundary samples was 0.25 CSS px at each frame. Hiding the probe and cable uncovered zero ring samples at either frame in either assembly. At quarter and three-quarter coverage the largest distance was 0.36 px (rounded up). Local masks, camera matrices, matched captures and measurements are in `.artifacts/rgc-007/slice2/areola-camera/`.
 
-A local browser trial fetched the same native torso for all three routes, verified its digest and posed it after loading. Each comparison opened a fresh browser context and visited frames 12 and 48 with identical controls. Uncompressed response-body growth was 721,066 bytes for survey, 1,282 for focused and 76,451 for axilla. Each is within the 1 MiB allowance. This qualifies the candidate geometry for migration. Production readers, release accounting, frame timing and retirement remain outstanding.
+A local browser trial fetched the same native torso for all three routes, verified its digest and posed it after loading. Each comparison opened a fresh browser context and visited frames 12 and 48 with identical controls. Uncompressed response-body growth was 721,066 bytes for survey, 1,282 for focused and 76,451 for axilla. Each is within the 1 MiB allowance. This qualifies the candidate geometry for migration. The delivery section below records the subsequent reader migration, final measurements and retirement.
 
 The local qualification bundle is `.artifacts/rgc-007/slice2/long-crop/`. It contains the clean native replay, the matched player and Workbench comparison images, the original-stock measurements, and cold-cache request inventories. The final recipe rejected an incorrect skin digest before creating output. Repository checks passed: offline (303 Python tests and seven Gallery Node suites), integrity (2,680 LFS payloads), AssetKit tests (196), AssetKit validation and review (130 assessments), runtime slicer tests (14), and pre-commit. These checks covered the candidate checkpoint and the existing readers.
 
@@ -120,11 +120,29 @@ PYTHONPATH=src:experiments/ultrasound-sweep uv run --with-requirements models/br
   python models/breast_ultrasound/recipes/torso-shared-r01/rebuild.py "$HRA_SKIN" "$FRESH_OUTPUT"
 ```
 
+## Slice 2 delivery
+
+The active player and all four Worked visits use the shared torso. Only the survey areola qualified for shell retirement. Workbench uses the export pin and pose in its current-review check. Four baked files and the obsolete torso recipe records were retired after checking readers. The focused cyst recipe reproduced its lesion center, probe contact and gap with the new torso.
+
+The local Gallery release `10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850` replaces baseline `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09` for this comparison. Unique LFS bytes in the indexed tree fell from 1,190,030,549 to 1,182,610,498 (7,420,051 saved). Complete release bytes including the manifest fell from 1,461,823,919 to 1,454,294,693 (7,529,226 saved). The four retained shells account for the shortfall from the original full-sharing target.
+
+| Empty-cache route through frames 12 and 48 | Uncompressed byte delta |
+| --- | ---: |
+| Breast survey | +725,692 |
+| Axilla | +81,077 |
+| Focused breast and each of the other 25 standalone sweeps | +415 each |
+
+Full-aperture worst errors were 0.184 mm for survey, 0.111 mm for axilla, and 0.379 mm for focused at both ordinary and +3 mm pressure. The six captured standalone views reproduced the qualified scene. All four Worked visits opened in the browser. Across 15 registered chapters, the largest p95 slice-and-redraw time was 6.7 ms and the maximum was 8.3 ms. Workbench exercised grouped review, saved poses, motion and recovery. Browser negative controls exercised unknown and unqualified poses, invalid parameters, a corrupt mesh, and missing and corrupt weights.
+
+The [Worked package recovery instructions](../../../experiments/ultrasound-sweep/gallery-worked/README.md) describe the clean replay. The RGC-007 rollback point before the HRA migration is `7c8696fb`. Local comparison and timing evidence is under `.artifacts/rgc-007/migration/`.
+
+The offline and payload-integrity gates passed (303 Python tests, seven Gallery Node suites and 2,680 local LFS payloads). AssetKit passed 197 tests, validated the registry without warnings and checked 130 assessments. All 18 runtime tests and all pre-commit hooks passed. The final browser negative controls also rejected a missing canonical mesh and a channel bound to the wrong mesh.
+
 ## Acceptance
 
 - [ ] **Slice 1 (`s1233` + `s1127`):** `10→1` `s1233` torso and `2→1` `s1127` torso qualified and retired independently (assess the combined `>= 22 MiB` savings gate after both land), zero runtime deformation code, all 14 standalone tours + 10 Worked visits migrated and passing contact/visual/playback checks, and superseded baked `torso.mesh` files deleted.
-- [ ] **Slice 2 (HRA breast & axilla):** `3→1` native HRA torso and five shell decisions recorded, with an ADR 0003 teaching/contact finding for each retained duplicate. Target `10→5` shells and `>= 10 MiB` net LFS reduction with full sharing. Report the actual saving and explained shortfall for qualified exceptions. Require **zero** binary vertex/index diff files, runtime supine (`breast`) and arm-abduction (`axilla`) poses verified on contact aperture (`verify_breast_contact.py`), section-cut tolerance (geometry/tolerance check, not legacy float32 byte identity), frame timing (`<= 16 ms` p95), visual comparison in Gallery & Workbench, and every superseded baked export deleted.
-- [ ] **Negative / failure checks:** Exercise an omitted pose on both a native and an already-posed survey export. Reject an unknown pose ID, a known pose on an unqualified export, a channel bound to the wrong mesh, invalid pose parameters, a missing or hash-mismatched canonical mesh, and missing or hash-mismatched required pose inputs (including axilla weights). Verify explicit failures in runtime tests (`npm --prefix packages/ultrasound-runtime test`) and browser checks.
+- [x] **Slice 2 (HRA breast & axilla):** `3→1` native HRA torso and five shell decisions recorded, with an ADR 0003 teaching/contact finding for each retained duplicate. Target `10→5` shells and `>= 10 MiB` net LFS reduction with full sharing. Report the actual saving and explained shortfall for qualified exceptions. Require **zero** binary vertex/index diff files, runtime supine (`breast`) and arm-abduction (`axilla`) poses verified on contact aperture (`verify_breast_contact.py`), section-cut tolerance (geometry/tolerance check, not legacy float32 byte identity), frame timing (`<= 16 ms` p95), visual comparison in Gallery & Workbench, and every superseded baked export deleted.
+- [x] **Negative / failure checks:** Exercise an omitted pose on both a native and an already-posed survey export. Reject an unknown pose ID, a known pose on an unqualified export, a channel bound to the wrong mesh, invalid pose parameters, a missing or hash-mismatched canonical mesh, and missing or hash-mismatched required pose inputs (including axilla weights). Verify explicit failures in runtime tests (`npm --prefix packages/ultrasound-runtime test`) and browser checks.
 - [ ] **Repository gates pass on each slice:**
   - `uv run python tools/verify.py offline`
   - `uv run python tools/verify.py payload-integrity`

@@ -27,7 +27,7 @@ PART_FIELDS = {
     "color",
     "opacity",
 }
-OPTIONAL_PART_FIELDS = {"skin", "tint", "meshToVoxel", "overlayPartitions"}
+OPTIONAL_PART_FIELDS = {"skin", "tint", "meshToVoxel", "overlayPartitions", "pose"}
 
 
 def checked_pose(pose):

@@ -1,5 +1,7 @@
 # Areola display exports
 
+The maintained export is the focused areola. The breast survey loads it with the supine pose. The recipe reproduces the original survey and focused comparisons.
+
 Rebuild the bilateral areolar rings and tubercles from the four native HRA nodes, the saved contact fields and the original stock meshes in the verified Gallery Discovery ZIPs. The survey uses its published supine placement. The focused export uses its native placement, and its refinement samples the saved ordinary and +3 mm model states. Each refinement inserts only midpoints on source triangles. Both copies of a coincident edge receive the same split while the original normal seams stay separate.
 
 Use Python 3.12 with the dependency versions in [inputs.json](inputs.json). Hydrate the native mammary GLB and the two verified Gallery Discovery ZIPs first. From the repository root, choose a fresh output path and run:

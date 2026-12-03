@@ -118,9 +118,10 @@
         },
         "areola": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "areola-survey-r01",
+          "revision": "areola-focused-r01",
           "export": "areola",
-          "registration": "native"
+          "registration": "native",
+          "pose": "breast-supine-r01"
         },
         "breast_fat": {
           "asset": "anatomy:authored:breast-ultrasound",
@@ -136,9 +137,10 @@
         },
         "torso": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "torso-survey-r01",
+          "revision": "torso-shared-r01",
           "export": "torso",
-          "registration": "native"
+          "registration": "native",
+          "pose": "breast-supine-r01"
         },
         "nipple": {
           "asset": "anatomy:authored:breast-ultrasound",
@@ -236,7 +238,7 @@
         },
         "torso": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "torso-focused-r01",
+          "revision": "torso-shared-r01",
           "export": "torso",
           "registration": "native"
         },

@@ -268,6 +268,14 @@ class Part(AssetModel):
             self.provenance.validate_invariants(f"{context}:part:{self.id}")
 
 
+class RigChannel(AssetModel):
+    """An auxiliary export in the same revision, indexed by mesh vertex order."""
+
+    export: str = Field(min_length=1)
+    mesh_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    encoding: Literal["uint8-normalized"]
+
+
 class Export(AssetModel):
     """A concrete deliverable payload produced by a Revision."""
 
@@ -284,6 +292,8 @@ class Export(AssetModel):
     voxel_grid: VoxelGrid | None = None
     frame: CoordinateFrame | None = None
     recovery: CollectionRecovery | GalleryRecovery | None = None
+
+    qualified_poses: dict[str, dict[str, RigChannel]] | None = None
 
     def validate_invariants(self, context: str) -> None:
         if not self.id.strip() or not (self.path.strip() or self.recovery is not None):
@@ -529,6 +539,12 @@ class AssetRegistry:
         self, asset_id: str, revision_id: str, export_id: str
     ) -> tuple[Asset, Revision, Export] | None:
         return self._exports_by_key.get((asset_id, revision_id, export_id))
+
+    @property
+    def repository_root(self) -> Path:
+        if self._root is None:
+            raise AssetKitError("Registry has no repository root")
+        return self._root
 
     def require_export(self, ref: ExportRef, *, expected: BytePin | None = None) -> ResolvedExport:
         """Bind an exact consumer pin to a declared export without opening payload bytes."""
@@ -1086,6 +1102,7 @@ def _record_asset(
                     else None,
                     frame=frame,
                     recovery=recovery,
+                    qualified_poses=exp_row.get("qualifiedPoses"),
                 )
             )
 

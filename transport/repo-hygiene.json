@@ -75,7 +75,7 @@
     },
     "records/campaigns/ultrasound-refinement/wave-5-metadata.json": {
       "maxBytes": 250000,
-      "maxLines": 3312
+      "maxLines": 3310
     },
     "reviews/endocrine-locator/adrenal-study-r05/geometry.json": {
       "maxBytes": 250000,

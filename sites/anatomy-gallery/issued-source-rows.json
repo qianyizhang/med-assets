@@ -776,19 +776,6 @@
       ]
     }
   },
-  "anatomy:authored:breast-ultrasound/source:med-assets:breast-torso-measured-support": {
-    "sha256": "11d1dfb894de3bb6265b99e08e8803a5bbd31738fb31c1e549cc6f25ee4a0127",
-    "issued": {
-      "sourceId": "source:med-assets:breast-torso-measured-support",
-      "title": "Protected survey torso measured support",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-breast-right",
-      "license": "Atlas-derived HRA data under CC-BY-4.0",
-      "path": "models/breast_ultrasound/recipes/torso-survey-r01/inputs.json",
-      "sha256": "e7a53ff8c1a1b6a0f7bb22930f3ef54530249312f67697aa8b74ef202321d7fb",
-      "bytes": 2509
-    }
-  },
   "anatomy:authored:breast-ultrasound/source:med-assets:b1-nipple-survey-r01": {
     "sha256": "6f443fb23b2a8d2d6135eee6bd8338f9fa14121cb8437a746fe59d8b85f969f1",
     "issued": {
@@ -884,19 +871,6 @@
         "The focused atlas-derived papilla supports locating the separate subject’s outer nipple landmark. The left seam joins existing surface rims for display closure.",
         "The model does not represent the worked patient, a lesion, ductal lumen continuity or a diagnostic acquisition."
       ]
-    }
-  },
-  "anatomy:authored:breast-ultrasound/source:med-assets:b1-torso-focused-r01": {
-    "sha256": "2d9b0b7cc19acebb75906bee2a5099e5bcac3c4a3c0854ff173422e0581d1cf8",
-    "issued": {
-      "sourceId": "source:med-assets:b1-torso-focused-r01",
-      "title": "Original breast-subareolar native torso protected comparison",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-breast-right",
-      "path": "models/breast_ultrasound/recipes/torso-focused-r01/inputs.json",
-      "sha256": "402c27df6f0f11019b5ff6b5637ec76964dbf9ce4c2b0afa8895e1627bc04908",
-      "bytes": 1504,
-      "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
     }
   },
   "anatomy:authored:axilla-ultrasound/source:med-assets:axilla-authored-posterior-context": {
@@ -1123,19 +1097,6 @@
         "HRA female skin supplies frame and anchor; the independent lymph-node source supplies neither vessel.",
         "Use for relative orientation in the modeled axilla."
       ]
-    }
-  },
-  "anatomy:authored:axilla-ultrasound/source:med-assets:b1-torso-r01": {
-    "sha256": "69f26fe5e7c6c2398c5166f6ddbfa2975fe0a8e108fe41fed36947d9216828db",
-    "issued": {
-      "sourceId": "source:med-assets:b1-torso-r01",
-      "title": "Original axilla native torso protected comparison",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-right-axilla-teaching",
-      "path": "models/axilla_ultrasound/recipes/torso-r01/inputs.json",
-      "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
-      "bytes": 1516,
-      "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
     }
   },
   "anatomy:authored:pregnancy-early/source:authored:gestational-model-early": {

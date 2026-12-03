@@ -733,9 +733,9 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
         "assetkit_relation": "variant",
-        "economy": "4",
+        "economy": "3",
         "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
@@ -1453,10 +1453,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+        "assetkit_relation": "canonical",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -1469,10 +1469,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:axilla-ultrasound@torso-r01:torso",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+        "assetkit_relation": "canonical",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -1501,10 +1501,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
-        "assetkit_relation": "variant",
+        "assetkit_ref": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
+        "assetkit_relation": "canonical",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -2645,7 +2645,7 @@
       "unit": "pregnancy-late-presentation"
     }
   ],
-  "discoveryReceiptSha256": "7971c851216a14821409aa1dafa54c685925a748c342647f747ee7f677c5ff62",
+  "discoveryReceiptSha256": "165f1c107faa4852cb570625546e4a03500657c422722dd7b9b216c91abfd851",
   "exceptionDecisions": "records/campaigns/ultrasound-refinement/wave-5a/exceptions.json",
   "exceptionDecisionsSha256": "2d88195977dc739caadb624fc127d4905b6592ea70c5cd7eb0abd822a2b7a1c0",
   "outOfWave": {
@@ -2669,8 +2669,8 @@
   "pancreasQualityExceptionSha256": "e167ceea04d0591ce62b5b4d9194c99bca2992336562e359ba47c352ce0ae68e",
   "pinnedOwnerRecords": {
     "models/aorta/asset.record.json": "cf0ab649026ffec274c2fa79d50f8ff5652336d994069b1904355e35edcbe21c",
-    "models/axilla_ultrasound/asset.record.json": "d1e9fd4f8418b91fa8b13b91d12632a278ea90d5d30d2861953219c5fd67dd02",
-    "models/breast_ultrasound/asset.record.json": "9b73c58a5b98e1b61dc23a902da5da2a3b1b05891eacd8c76f86303fb9ce2874",
+    "models/axilla_ultrasound/asset.record.json": "1ce2fb762967020c0db273697f89f578a67e796c74e262b49bbf9397ef242935",
+    "models/breast_ultrasound/asset.record.json": "bb3276611531ad6300af3fe6973e1e347be9d19a586d88070da2d82d0b95233b",
     "models/carotid_left_s1127/asset.record.json": "3126b01bc24262abd6332283e79237cca4863bbed5e093f5958afa5698798ab9",
     "models/carotid_right_s1127/asset.record.json": "9ab7f38f6f31767652f66fc75a6cfaf137e59f789f27ae39ba3e3af20e32743c",
     "models/gallbladder_s1233/asset.record.json": "08a00929a456116011124b651b649908bdb1e2b329321acf19bbb45f63040a71",
@@ -2698,11 +2698,9 @@
     "anatomy:authored:axilla-ultrasound@muscle-r01:axillary-muscle": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
     "anatomy:authored:axilla-ultrasound@r02:axillary-node": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
     "anatomy:authored:axilla-ultrasound@r02:fatty-hilum": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
-    "anatomy:authored:axilla-ultrasound@torso-r01:torso": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
     "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-artery": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
     "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
     "anatomy:authored:breast-ultrasound@areola-focused-r01:areola": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
-    "anatomy:authored:breast-ultrasound@areola-survey-r01:areola": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
     "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
     "anatomy:authored:breast-ultrasound@ducts-survey-r01:lactiferous-ducts": "3d760e49ed5e986bc141abbf7fd2fa694ea2c6177621c851592b7332b534a8af",
     "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
@@ -2714,8 +2712,6 @@
     "anatomy:authored:breast-ultrasound@r02:nipple": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
     "anatomy:authored:breast-ultrasound@r03:breast-fat": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
     "anatomy:authored:breast-ultrasound@r04:breast-fat": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-    "anatomy:authored:breast-ultrasound@torso-focused-r01:torso": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-    "anatomy:authored:breast-ultrasound@torso-survey-r01:torso": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
     "anatomy:authored:pregnancy-early-context@r01:cardiac-region": "c5f847969c06aacd44b58fce3fd1aaf4d95faf0bc5f6c88385ad4d9b2c5fda05",
     "anatomy:authored:pregnancy-early-context@r02:maternal-bladder": "384a246598ee11e7d9e067254c0ea5b1553005e32e0c27b34c14a48e581065d9",
     "anatomy:authored:pregnancy-early@maternal-context-r01:gestational-rim": "072a9afbb677c0115048137708fe036d84b710e081564eb79ce7b59d5496ba98",
@@ -2834,7 +2830,8 @@
     "anatomy:s1233:ribs@r01:kidney-right-9-12": "53ebff0ad1327ae08959ef0d5428955478c19341ac3664415d0cd03f88ba640f",
     "anatomy:s1233:ribs@r01:spleen-left-7-12": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
     "anatomy:s1233:screening-vertebrae@r01:vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
-    "anatomy:s1233:spleen@r01:spleen": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03"
+    "anatomy:s1233:spleen@r01:spleen": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
+    "anatomy:authored:breast-ultrasound@torso-shared-r01:torso": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
   },
   "protectedReviews": {
     "aaa-thrombus-wave-4a": "f52781fc0cb39c5d06a8f3152e8bae161fc9fca7912df5207d09f7ebd3d6e925",
@@ -2845,8 +2842,8 @@
     "atrioventricular-leaflets-wave-4b": "ea99753cfd887edf00ccd395e9d29e30af159a3402a5bfa08cb0c5a676ddc50c",
     "axilla-vessels-wave-5a": "a292f56964a10beb03635c21d2ad478b268a3167a89a0fd1ae99d771d407022b",
     "axilla-wave-3a": "17c4d8c46a3f7d502c944be990466291ee91c2e3be7b23d23d7f4796043974e4",
-    "breast-areola-wave-5a": "e8efe81452079c5ebc96b8f70a53b270998471f06b65abb22e046a2aaf86197e",
-    "breast-axilla-wave-5a": "f831ce269b692d025ebae9759a5b4ac055856b1fb3f06ce574c8167df89595de",
+    "breast-areola-wave-5a": "a6223b021e53dfec13bf57b76a144eb12629c37c1cdfb9c86accade7b63d8361",
+    "breast-axilla-wave-5a": "86d6baeb71971e7dbd5fb98bc33b4413cd0cfc3842cce2459c54b717e7ed94d8",
     "breast-fat-wave-5a": "34f105cca8f22c1abe293515c1447e74ad5a1bb88f723aeffc5f34c3e4d18f48",
     "breast-lobes-wave-5a": "98cc4ead3fb13f7029874ea168ca10f860552e2eaec675c05c13542cce5135ae",
     "breast-pectoralis-wave-5a": "663f6402933c3481290d28f2addc1857ffea3096a3d8ba0b7065faae3adae1ca",
@@ -2912,9 +2909,10 @@
     "thyroid-wave-2b": "bea56cb3146c6b4fde4849ed3d0aa6fb218f2f7b37ff2b7e7c033149c2771aac",
     "trachea-wave-2b": "25a7bdbabf482d4ac3738efbdfd8004e5f441632cd542ce7a217055782c98043",
     "vascular": "76efad69d3932c0b3d03d64f45c3e16f596cd20dcee2603eff1d48120ece57ab",
-    "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8"
+    "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8",
+    "hra-shared-exterior-r01": "ebe9057e8bf9a43edff94f4a53f607578bdb46e1fe5af528977f8f7093bed453"
   },
-  "standaloneReleaseFilesSha256": "0a22a90eb3d77a467e3dca7a0bb6d0be308bb27e36a8fe6ed3081a1630ac0a12",
+  "standaloneReleaseFilesSha256": "e74b5b3a8f5bdc8b0527e1ec85e2f6c37cd2bf928d34d8f919ed008835447ffc",
   "structuralDecisions": [],
   "surveyReceiptSha256": "46dd65d3bed2abde3c54b7139a95f1bb75069ce7391e2ab7dded023f6453ff05",
   "sweeps": {
@@ -2947,14 +2945,14 @@
         "axillary_node": "anatomy:authored:axilla-ultrasound@r02:axillary-node",
         "axillary_vein": "anatomy:authored:axilla-ultrasound@vessels-r01:axillary-vein",
         "fatty_hilum": "anatomy:authored:axilla-ultrasound@r02:fatty-hilum",
-        "torso": "anatomy:authored:axilla-ultrasound@torso-r01:torso"
+        "torso": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso"
       },
       "track": "axilla-track.json"
     },
     "breast": {
       "family": "Medial and lateral right breast",
       "slots": {
-        "areola": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
+        "areola": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
         "breast_fat": "anatomy:authored:breast-ultrasound@r03:breast-fat",
         "chest_wall": "anatomy:authored:breast-ultrasound@posterior-r01:chest-wall",
         "deep_fat": "exception:diffuse-interface",
@@ -2964,7 +2962,7 @@
         "nipple": "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple",
         "pectoralis": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
         "retromammary_fat": "exception:diffuse-interface",
-        "torso": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso"
+        "torso": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso"
       },
       "track": "breast-track.json"
     },
@@ -2980,7 +2978,7 @@
         "nipple": "anatomy:authored:breast-ultrasound@r02:nipple",
         "pectoralis": "anatomy:authored:breast-ultrasound@pectoralis-r01:pectoralis",
         "retromammary_fat": "exception:diffuse-interface",
-        "torso": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso"
+        "torso": "anatomy:authored:breast-ultrasound@torso-shared-r01:torso"
       },
       "track": "breast-track.json"
     },

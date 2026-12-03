@@ -494,16 +494,6 @@
           ]
         },
         {
-          "sourceId": "source:med-assets:breast-torso-measured-support",
-          "title": "Protected survey torso measured support",
-          "sourceType": "Repository replay evidence",
-          "subject": "hra-breast-right",
-          "license": "Atlas-derived HRA data under CC-BY-4.0",
-          "path": "recipes/torso-survey-r01/inputs.json",
-          "sha256": "e7a53ff8c1a1b6a0f7bb22930f3ef54530249312f67697aa8b74ef202321d7fb",
-          "bytes": 2509
-        },
-        {
           "sourceId": "source:med-assets:b1-nipple-survey-r01",
           "title": "Original breast native nipple protected comparison",
           "sourceType": "Repository replay evidence",
@@ -544,16 +534,6 @@
               "bytes": 19589
             }
           ]
-        },
-        {
-          "sourceId": "source:med-assets:b1-torso-focused-r01",
-          "title": "Original breast-subareolar native torso protected comparison",
-          "sourceType": "Repository replay evidence",
-          "subject": "hra-breast-right",
-          "path": "recipes/torso-focused-r01/inputs.json",
-          "sha256": "402c27df6f0f11019b5ff6b5637ec76964dbf9ce4c2b0afa8895e1627bc04908",
-          "bytes": 1504,
-          "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
         }
       ],
       "parts": [
@@ -792,53 +772,6 @@
           "qualifications": []
         },
         {
-          "revisionId": "areola-survey-r01",
-          "status": "provisional",
-          "recipe": "recipes/areola-adaptive/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/areola-adaptive/inputs.json",
-            "sha256": "4a5030e95fdeb89e6a4dd5b9e962f15e05ef576f7db3ef1b60bde10aef61c178",
-            "bytes": 4692
-          },
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-breast-right",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "recipes/areola-adaptive/inputs.json",
-            "sweep": "breast"
-          },
-          "sourceIds": [
-            "anatomy:hra:breasts",
-            "source:hra:female-skin-v1-3",
-            "source:med-assets:areola-adaptive-replay"
-          ],
-          "partIds": [
-            "areola"
-          ],
-          "exports": [
-            {
-              "id": "areola",
-              "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
-              "bytes": 2203772,
-              "triangles": 60432,
-              "variant": "fitted",
-              "format": "mesh",
-              "partIds": [
-                "areola"
-              ],
-              "localPath": "exports/areola-survey-r01/areola.mesh"
-            }
-          ],
-          "qualifications": []
-        },
-        {
           "revisionId": "areola-focused-r01",
           "status": "provisional",
           "recipe": "recipes/areola-adaptive/rebuild.py",
@@ -880,7 +813,10 @@
               "partIds": [
                 "areola"
               ],
-              "localPath": "exports/areola-focused-r01/areola.mesh"
+              "localPath": "exports/areola-focused-r01/areola.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {}
+              }
             }
           ],
           "qualifications": []
@@ -1068,52 +1004,6 @@
           ]
         },
         {
-          "revisionId": "torso-survey-r01",
-          "status": "provisional",
-          "recipeEvidence": {
-            "path": "recipes/torso-survey-r01/inputs.json",
-            "sha256": "e7a53ff8c1a1b6a0f7bb22930f3ef54530249312f67697aa8b74ef202321d7fb",
-            "bytes": 2509
-          },
-          "sourceIds": [
-            "anatomy:hra:breasts",
-            "source:hra:female-skin-v1-3",
-            "source:med-assets:breast-torso-measured-support"
-          ],
-          "partIds": [
-            "torso"
-          ],
-          "qualifications": [],
-          "exports": [
-            {
-              "sha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
-              "bytes": 2699348,
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "partIds": [
-                "torso"
-              ],
-              "triangles": 149800,
-              "localPath": "exports/torso-survey-r01/torso.mesh"
-            }
-          ],
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-breast-right",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "recipes/torso-survey-r01/inputs.json",
-            "sweep": "breast"
-          }
-        },
-        {
           "revisionId": "nipple-survey-r01",
           "status": "provisional",
           "recipeEvidence": {
@@ -1207,52 +1097,6 @@
           "qualifications": []
         },
         {
-          "revisionId": "torso-focused-r01",
-          "status": "provisional",
-          "recipeEvidence": {
-            "path": "recipes/torso-focused-r01/inputs.json",
-            "sha256": "402c27df6f0f11019b5ff6b5637ec76964dbf9ce4c2b0afa8895e1627bc04908",
-            "bytes": 1504
-          },
-          "sourceIds": [
-            "anatomy:hra:breasts",
-            "source:hra:female-skin-v1-3",
-            "source:med-assets:b1-torso-focused-r01"
-          ],
-          "partIds": [
-            "torso"
-          ],
-          "qualifications": [],
-          "exports": [
-            {
-              "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-              "bytes": 2699348,
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "partIds": [
-                "torso"
-              ],
-              "triangles": 149800,
-              "localPath": "exports/torso-focused-r01/torso.mesh"
-            }
-          ],
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-breast-right",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "recipes/torso-focused-r01/inputs.json",
-            "sweep": "breast-subareolar"
-          }
-        },
-        {
           "revisionId": "ducts-focused-r01",
           "status": "provisional",
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
@@ -1297,6 +1141,63 @@
             }
           ],
           "qualifications": []
+        },
+        {
+          "revisionId": "torso-shared-r01",
+          "status": "provisional",
+          "sourceIds": [
+            "source:hra:female-skin-v1-3"
+          ],
+          "partIds": [
+            "torso"
+          ],
+          "qualifications": [],
+          "exports": [
+            {
+              "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+              "bytes": 2699348,
+              "id": "torso",
+              "format": "mesh",
+              "variant": "normal",
+              "partIds": [
+                "torso"
+              ],
+              "triangles": 149800,
+              "localPath": "exports/torso-shared-r01/torso.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {},
+                "axilla-arm-abduction-r01": {
+                  "right-arm": {
+                    "meshSha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+                    "export": "right-arm",
+                    "encoding": "uint8-normalized"
+                  }
+                }
+              }
+            },
+            {
+              "id": "right-arm",
+              "format": "u8",
+              "role": "rig-channel",
+              "localPath": "exports/torso-shared-r01/axilla-weights.u8",
+              "sha256": "8ead0974c7385e7dfbddf5ee9cc2384e5e8f7a38b2ace362bd3c4a79347be99d",
+              "bytes": 75145
+            }
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-female-skin-ras",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/torso-shared-r01/rebuild.py"
+          },
+          "recipe": "recipes/torso-shared-r01/rebuild.py"
         }
       ],
       "artifacts": [],
@@ -1320,11 +1221,6 @@
           "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
           "bytes": 1873172,
           "localPath": "exports/r04/breast-fat.mesh"
-        },
-        {
-          "sha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
-          "bytes": 2203772,
-          "localPath": "exports/areola-survey-r01/areola.mesh"
         },
         {
           "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
@@ -1352,11 +1248,6 @@
           "localPath": "exports/pectoralis-r01/pectoralis.mesh"
         },
         {
-          "sha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
-          "bytes": 2699348,
-          "localPath": "exports/torso-survey-r01/torso.mesh"
-        },
-        {
           "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
           "bytes": 189896,
           "localPath": "exports/nipple-survey-r01/nipple.mesh"
@@ -1367,14 +1258,19 @@
           "localPath": "exports/ducts-survey-r01/lactiferous-ducts.mesh"
         },
         {
-          "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-          "bytes": 2699348,
-          "localPath": "exports/torso-focused-r01/torso.mesh"
-        },
-        {
           "sha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
           "bytes": 217064,
           "localPath": "exports/ducts-focused-r01/lactiferous-ducts.mesh"
+        },
+        {
+          "localPath": "exports/torso-shared-r01/torso.mesh",
+          "bytes": 2699348,
+          "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
+        },
+        {
+          "localPath": "exports/torso-shared-r01/axilla-weights.u8",
+          "bytes": 75145,
+          "sha256": "8ead0974c7385e7dfbddf5ee9cc2384e5e8f7a38b2ace362bd3c4a79347be99d"
         }
       ],
       "uses": [],

@@ -10,6 +10,8 @@ STANDALONE_FILES = (
     "study.js",
     "study-picker.js",
     "scene.js",
+    "anatomy-pose.js",
+    "anatomy-poses.json",
     "probe-steering.js",
 )
 

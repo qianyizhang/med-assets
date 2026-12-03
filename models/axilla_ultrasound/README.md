@@ -70,6 +70,6 @@ The existing deep muscular plane is an authored oval in the right axillary fold.
 
 Replay with the pinned HRA skin and study Python using `python models/axilla_ultrasound/rebuild_muscle.py HRA_SKIN FRESH_DIR`. These exports support static orientation in the authored model.
 
-## Wave 5A standalone torso
+## Shared torso and arm pose
 
-The articulated right axilla uses a 149,800-face reduction of its native HRA-derived exterior. The exact mesh preserves all 49 saved apertures and the modeled housing and cable clearances. Its assessment covers locating the probe in the fold and following the turn from the long-axis to cross-axis window at frames 12 and 48. [Signed task evidence](../../experiments/ultrasound-sweep/development/asset-reviews/breast-axilla-wave-5a/reviews.json)
+The axilla selects the [shared native HRA torso](../breast_ultrasound/recipes/torso-shared-r01/rebuild.py) and its reviewed arm-abduction pose. The mesh and its vertex-indexed weights belong to the breast ultrasound package. The 49 saved probe apertures remain within the 0.20 mm limit. See [RGC-007](../../records/work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) for the review and the native-frame pivot.

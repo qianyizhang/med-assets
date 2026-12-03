@@ -133,7 +133,18 @@ def check_sweep_mesh_fit(
             or exterior != authored_exterior
             or frame is None
             or frame.convention != "authored-sweep"
-            or frame.case != case
+            or not (
+                frame.case == case
+                or (
+                    frame.case == "hra-female-skin-ras"
+                    and (case, sweep)
+                    in {
+                        ("hra-breast-right", "breast"),
+                        ("hra-breast-right", "breast-subareolar"),
+                        ("hra-right-axilla-teaching", "axilla"),
+                    }
+                )
+            )
             or frame.sweep not in (None, sweep)
             or isinstance(scene_mm_per_unit, bool)
             or frame.millimetres_per_unit != scene_mm_per_unit
@@ -204,6 +215,7 @@ class SweepSceneAssetRef(ExportRef):
     """An exact export with its registration in the sweep scene."""
 
     registration: str = "unknown"
+    pose: str | None = None
 
 
 class ExteriorAtlas(AssetModel):

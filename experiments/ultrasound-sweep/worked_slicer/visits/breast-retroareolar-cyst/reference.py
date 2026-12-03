@@ -26,7 +26,7 @@ BASE = "e4d2b3236c8d852bf07942a893ff6adcd6ef882ae41aba7ccab7a4db108beb49"
 FRAME_IDS = ("breast-cyst-radial", "breast-cyst-anti")
 FREEZE_SHA = "3cf8e7a4caf5b8d75a484f6ef52d2fd2caeb0f6b71f9791f8e328a62b4438191"
 PARTS = {
-    "torso-focused": (CONTEXT, "torso-focused-r01", "torso", "torso-focused.mesh",
+    "torso-focused": (CONTEXT, "torso-shared-r01", "torso", "torso-focused.mesh",
                       "HRA focused torso", "#c58e78", None, 0.32),
     "papilla": (CONTEXT, "r02", "nipple", "nipple-focused.mesh",
                 "Left native papilla", "#dd9d97", "nipple", 0.65),

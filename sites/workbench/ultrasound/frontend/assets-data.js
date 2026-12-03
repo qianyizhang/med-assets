@@ -230,7 +230,7 @@ async function bind(row, skin, config, digest) {
   } catch (error) {
     identityIssue = error.message;
   }
-  const variantId = [identity.assetId, identity.partId, meshDigest ?? ('unavailable/' + rowID(row))].join('/');
+  const variantId = [identity.assetId, identity.partId, meshDigest ?? ('unavailable/' + rowID(row)), ...(row.pose ? [row.pose] : [])].join('/');
   const original = donor && {
     source: 'sweep', case: donor.id, part: row.part, chapter: '', occurrence: 1,
     url: workedURL('index.html?sweep=' + donor.id), label: donor.title, assetId: identity.assetId, assetRevision: identity.assetRevision,
@@ -247,7 +247,8 @@ async function fileParts(source, entry, config, base, chapter) {
     const scale = config.voxelMm ?? 1.5;
     const surfacePart = Boolean(config.surfaceParts?.includes(id));
     const renderOrder = id === 'torso' ? 4 : surfacePart ? 5 + (order - 1) / config.parts.length : order / items.length * 2;
-    return bind({ ...rowBase(source, entry, chapter), part: id, label, occurrence: 1, color, mesh, scale, renderOrder,
+    const use = config.sceneAssets?.[id];
+    return bind({ ...rowBase(source, entry, chapter), ...(use?.pose !== undefined ? {pose: use.pose, ref: use, meshSha256: config.meshSha256?.[id]} : {}), part: id, label, occurrence: 1, color, mesh, scale, renderOrder,
       surfacePart, opacity: surfacePart ? .32 : opacity ?? 1, skin: id === 'torso',
       ...(source === 'sweep' ? { sourceSpace: config.case ?? 's1233' } : {}) },
       id === 'torso', config, fileDigest(mesh, scale, governed(config.sceneAssets?.[id])?.sha256));
@@ -446,7 +447,7 @@ export function rowID(row) {
 export async function isolatedMesh(row, entries) {
   if (row.source === 'requirement') throw Error(row.missingReason);
   if (row.mesh) {
-    const geometry = await loadMesh(row.part, row.mesh, row.meshSha256);
+    const geometry = await loadMesh(row.part, row.mesh, row.meshSha256, row);
     if (row.rasMmFromMesh) geometry.applyMatrix4(new THREE.Matrix4().set(...row.rasMmFromMesh.flat()));
     else geometry.scale(row.scale, row.scale, row.scale);
     return geometry;

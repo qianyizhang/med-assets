@@ -846,6 +846,8 @@ def check_sweep_metadata(repo, tours, consumers, lock, references, *, hydrated=F
                 raise ValueError(f"Protected AssetKit pin regressed: {unit}/{part}")
             pin = source_pins[f"part:{part}"]
             ref = ref_key(declared)
+            if pin.pose != declared.get("pose"):
+                raise ValueError(f"Stale standalone pose: {unit}/{part}")
             actual = (pin.asset_id, pin.revision_id, pin.export_id, pin.registration)
             if actual != tuple(
                 declared.get(key) for key in ("asset", "revision", "export", "registration")
@@ -944,11 +946,19 @@ def check_pancreas_quality_review(decision, reviews, references, pinned):
         raise ValueError("Pancreas quality exception differs from the approved standalone review")
 
 
-def check_review_bindings(repo, worked, receipt, references, pinned, lock, quality, *, hydrated):
+def check_review_bindings(
+    repo, worked, receipt, references, pinned, lock, quality, *, hydrated, tours=()
+):
     rubric_sha, _ = declared_identity(repo, RUBRIC_PATH)
     exports_checked = set()
     below = set()
     root = (repo / STUDY_PATH) / "development/asset-reviews"
+    poses = {
+        (tour["id"], slot): use["pose"]
+        for tour in tours
+        for slot, use in tour["sceneAssets"].items()
+        if "pose" in use
+    }
     sweep_grades = defaultdict(list)
     pancreas_reviews = []
     original_pancreas_seen = False
@@ -998,7 +1008,11 @@ def check_review_bindings(repo, worked, receipt, references, pinned, lock, quali
                     pancreas_reviews.append((name, row))
             if row["source"] == "sweep" and scope in pinned and not row.get("prior"):
                 ref, _ = pinned[scope]
-                if revision in (mesh, ref) and mesh == references[ref][2].sha256:
+                if (
+                    revision in (mesh, ref)
+                    and mesh == references[ref][2].sha256
+                    and row.get("pose") == poses.get(scope)
+                ):
                     evidence = row.get("scoreEvidence", {})
                     scores = {
                         axis: score
@@ -1143,7 +1157,15 @@ def metadata_gate(
     approved = approved_exceptions(exceptions, proposals)
     quality = approved_pancreas_quality_exception(repo, lock)
     needing_review = check_review_bindings(
-        repo, worked, receipt, references, pinned, lock, quality, hydrated=hydrated
+        repo,
+        worked,
+        receipt,
+        references,
+        pinned,
+        lock,
+        quality,
+        hydrated=hydrated,
+        tours=catalog["tours"],
     )
     results = dict(
         pinned=len(pinned),

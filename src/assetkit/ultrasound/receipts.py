@@ -133,6 +133,12 @@ def worked_inputs(repo, *, decision=None, package=None):
         sources.extend(repo_file(repo, relative_path(path)) for path in closeout["recipeInputs"])
         if decision == COMBINED_DECISION:
             sources.extend(
+                (
+                    study / "worked_slicer/reseal_hra.py",
+                    repo / "src/assetkit/ultrasound/poses.py",
+                )
+            )
+            sources.extend(
                 visit_inputs(
                     repo,
                     closeout["compactedPredecessorVisitSha256"].keys() | closeout["visits"].keys(),

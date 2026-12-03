@@ -15,6 +15,7 @@ from med_assets.ultrasound.player import PLAYER_PREFIX, read_player_declaration
 
 from assetkit.registry import AssetRegistry
 from assetkit.ultrasound.receipts import STUDY, discovery_inputs as inputs, identity, read
+from assetkit.ultrasound.poses import prepare_pose_exports
 from assetkit.ultrasound.gallery import worked_geometry_readers
 from assetkit.ultrasound.runtime import STANDALONE_FILES as PLAYER, runtime_file
 
@@ -270,6 +271,7 @@ def prepare_discovery(repo, viewer, public, route_index):
     registry = AssetRegistry.load(repo, include_legacy_adapters=False)
     public.mkdir(parents=True)
     (public / 'geometry').mkdir()
+    prepare_pose_exports(repo, registry, public, tours)
     (public / 'credits.txt').write_text('\n\n'.join(
         name + '\n\n' + repo_file(repo, name).read_text() for name in NOTICES))
     for name in PLAYER:
@@ -339,7 +341,7 @@ def prepare_discovery(repo, viewer, public, route_index):
 
     types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
              '.webp': 'image/webp', '.mesh': 'application/octet-stream', '.json': 'application/json',
-             '.txt': 'text/plain', '': 'text/plain'}
+             '.txt': 'text/plain', '.u8': 'application/octet-stream', '': 'text/plain'}
     routes = {}
     for file in sorted(p for p in public.rglob('*') if p.is_file()):
         url = PLAYER_PREFIX + file.relative_to(public).as_posix()
@@ -347,7 +349,9 @@ def prepare_discovery(repo, viewer, public, route_index):
         row = dict(**identity(file), mediaType=types[file.suffix], name=file.name,
                    immutable=geometry, inline=True)
         if geometry:
-            if file.stem in retained:
+            if file.suffix == '.u8':
+                row['packOwner'] = 'independent'
+            elif file.stem in retained:
                 owner = retained[file.stem][0]
                 row['packOwner'] = 'independent' if owner is None else f'player/sweeps/{owner}'
             else:

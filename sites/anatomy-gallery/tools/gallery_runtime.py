@@ -372,7 +372,7 @@ def bind_issued_source_rows(discovery, aliases):
                 sources.append(source)
             entry['sources'] = sources
     if used != aliases.keys():
-        raise ValueError('Issued Gallery source metadata has an unbound entry')
+        raise ValueError(f'Issued Gallery source metadata has unbound entries: {sorted(aliases.keys() - used)}')
 
 
 def prepare_library_inputs(repo, index, teaching, *, planning=False):

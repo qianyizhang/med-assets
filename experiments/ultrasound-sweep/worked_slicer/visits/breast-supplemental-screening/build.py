@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 from breast_anatomy import AnteriorSurface
+from anatomy_pose import posed_vertices
 from delivery import decode_mesh
 
 from assetkit.registry import AssetRegistry, RecordExportRef
@@ -32,8 +33,8 @@ BANDS = {
     "left": ((301, -40, -83), (261, -42, -86), (239, -49, -77)),
 }
 PARTS = {
-    "torso-survey": ("torso-survey-r01", "torso", "Survey torso", "#ae8170", .32, None),
-    "torso-focused": ("torso-focused-r01", "torso", "Focused torso", "#ae8170", .32, None),
+    "torso-survey": ("torso-shared-r01", "torso", "Survey torso", "#ae8170", .32, None),
+    "torso-focused": ("torso-shared-r01", "torso", "Focused torso", "#ae8170", .32, None),
     "right-survey-fat": ("worked-fat-r01", "right-survey-fat", "Right breast fat", "#e5ce8b", .30, "breast-fat"),
     "left-survey-fat": ("worked-fat-r01", "left-survey-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
     "left-focused-fat": ("worked-fat-r01", "left-focused-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
@@ -63,6 +64,7 @@ def declared_part(part_id):
     ref = {"asset": asset, "record": package, "revision": revision, "export": export_id}
     _, _, export = REGISTRY.require_record_export(RecordExportRef.model_validate(ref))
     return {
+        **({"pose": "breast-supine-r01"} if part_id == "torso-survey" else {}),
         "id": part_id, "file": f"{part_id}-{export.sha256[:16]}.mesh",
         "ref": ref, "sha256": export.sha256, "bytes": export.bytes, "label": label,
         "color": color, "opacity": opacity, "displayOnly": tissue is None, "tissue": tissue,
@@ -80,7 +82,7 @@ def mesh(part_id):
     if len(raw) != part["bytes"] or sha256(raw).hexdigest() != part["sha256"]:
         raise ValueError(f"Wrong governed mesh bytes: {part_id}")
     vertices, triangles = decode_mesh(raw, str(path))
-    return vertices.astype(float), triangles
+    return posed_vertices(REGISTRY, part, vertices.astype(float)), triangles
 
 
 def unit(vector):

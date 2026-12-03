@@ -19,6 +19,7 @@ from med_assets.artifacts import (
 )
 
 from .issued_refs import ISSUED_OWNERS, ISSUED_POSITIONS
+from .poses import pose_definitions, qualified_pose
 
 MODES = {"ct-raster", "runtime-slicer"}
 EXCEPTIONS = {"diffuse-interface", "acoustic-phenomenon", "signal-measurement", "procedural-motion"}
@@ -87,6 +88,10 @@ def binding_path(registry, part, coordinates, *, visit, sweep):
     context = f"{visit}/{part['id']}"
     ref = ExportRef.from_json(raw, context=context)
     export = registry.require_export(ref, expected=BytePin(part["sha256"], part["bytes"]))
+    if "pose" in part:
+        qualified_pose(
+            registry, pose_definitions(registry.repository_root), ref, part["pose"], part["sha256"]
+        )
     grid = export.voxel_grid
     if export.local_path is None:
         raise ValueError(f"Worked playback requires a local mesh for {ref.key}")

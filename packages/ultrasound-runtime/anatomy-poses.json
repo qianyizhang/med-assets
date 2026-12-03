@@ -1,0 +1,20 @@
+{
+  "breast-supine-r01": {
+    "operation": "supine",
+    "frame": "hra-female-skin-ras",
+    "millimetresPerUnit": 1.5,
+    "centerXZ": [76, 290],
+    "radiusXZ": [64, 76],
+    "exponent": 6,
+    "flattening": 0.38,
+    "fascia": [-10.8, -0.0011, -0.0006, 256]
+  },
+  "axilla-arm-abduction-r01": {
+    "operation": "weighted-rotation",
+    "frame": "hra-female-skin-ras",
+    "millimetresPerUnit": 1.5,
+    "channel": "right-arm",
+    "pivot": [137, -55, 359],
+    "rotationVectorDegrees": [8, -36, 0]
+  }
+}

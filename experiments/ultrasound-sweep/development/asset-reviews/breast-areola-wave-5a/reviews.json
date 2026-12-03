@@ -8,8 +8,8 @@
       "part": "areola",
       "meshSha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
       "baseline": "67e044bed45ce28f98e3da934d301db674439215423f8351a1486dfeae1b6699",
-      "revision": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the surface ring around the nipple relative to the adjacent probe at frame 12 of the right breast survey.",
@@ -43,7 +43,9 @@
           "label": "Exact source and all modeled frame and pressure comparisons",
           "href": "asset-reviews/breast-areola-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola"
     },
     {
       "source": "sweep",
@@ -52,7 +54,7 @@
       "meshSha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
       "baseline": "fc64779c14776276716c3e85389a8362788cf0abf0d9f3bfa59960b112022614",
       "revision": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the exposed areolar crescent at the probe footprint at frame 48. Observe the modeled surface seating at frame 12, including its +3 mm display state.",

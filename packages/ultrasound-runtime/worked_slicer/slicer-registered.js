@@ -1,4 +1,5 @@
 // Play a registered scene with CT rasters and runtime mesh sections.
+import { loadWorkedPart } from '../../anatomy-pose.js';
 import * as THREE from '../../vendor/build/three.module.js';
 import { loadMesh, readAsset } from '../../scene.js';
 import { createBModeVolume, createMeshBModeRenderer, drawSectionCalipers } from '../../mesh-bmode.js';
@@ -31,7 +32,7 @@ export async function createAcquisition(record) {
   const missing = new Set();
   const assets = Promise.all(config.parts.map(async part => {
     try {
-      const mesh = await loadMesh(part.label, new URL(part.file, media), part.sha256);
+      const mesh = await loadWorkedPart(part, media, loadMesh, readAsset);
       if (part.meshToVoxel) mesh.applyMatrix4(new THREE.Matrix4().set(...part.meshToVoxel.flat()));
       const shell = part.displayOnly ? null
         : prepareMeshShell(mesh.attributes.position.array, mesh.index.array);
