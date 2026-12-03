@@ -1,5 +1,7 @@
 """Replay the early normal visit against the exact Wave 5B ordinary acquisition."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import subprocess
@@ -71,7 +73,7 @@ def identity(raw):
 def load_part(key):
     owner, version, label, tissue, color, opacity = PARTS[key]
     model = REPO / "models" / OWNERS[owner] / "asset.record.json"
-    record = json.loads(model.read_bytes())
+    record = load_recipe_asset(model)
     export_id = {"bladder": "maternal-bladder"}.get(key, key)
     revision, = (row for row in record["revisions"] if row["revisionId"] == version)
     export, = (row for row in revision["exports"] if row["id"] == export_id)

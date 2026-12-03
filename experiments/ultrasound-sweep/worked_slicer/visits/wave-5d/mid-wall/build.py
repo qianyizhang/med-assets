@@ -1,5 +1,7 @@
 """Replay the abdominal and maternal slices of the three 20-week worked visits."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import base64
 import importlib.util
@@ -118,7 +120,7 @@ def part(key):
     path, revision, name = (
         (NATIVE, *NATIVE_EXPORTS[key]) if key in NATIVE_EXPORTS else (FIT, "r01", key)
     )
-    owner = read(REPO / path)
+    owner = load_recipe_asset(REPO / path)
     row = next(
         e
         for r in owner["revisions"]

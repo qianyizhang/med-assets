@@ -70,7 +70,6 @@
           "label": "Maternal exterior",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "r02",
             "export": "torso"
           },
@@ -88,7 +87,6 @@
           "label": "Modeled vaginal canal",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-limited",
-            "record": "models/pregnancy_early_limited_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "vaginal-canal"
           },
@@ -106,7 +104,6 @@
           "label": "Maternal bladder",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-context",
-            "record": "models/pregnancy_early_ultrasound_context/asset.record.json",
             "revision": "r02",
             "export": "maternal-bladder"
           },
@@ -124,7 +121,6 @@
           "label": "Uterus and cervix",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "uterus"
           },
@@ -142,7 +138,6 @@
           "label": "Gestational sac rim",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "maternal-context-r01",
             "export": "gestational-rim"
           },
@@ -160,7 +155,6 @@
           "label": "Gestational sac",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "gestational-sac"
           },
@@ -178,7 +172,6 @@
           "label": "Amnion",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "amnion"
           },
@@ -196,7 +189,6 @@
           "label": "Yolk sac",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "yolk-sac"
           },
@@ -214,7 +206,6 @@
           "label": "Calibrated embryo",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "record": "models/pregnancy_early_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "embryo"
           },
@@ -232,7 +223,6 @@
           "label": "Embryonic cardiac interface",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "record": "models/pregnancy_early_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "cardiac-region"
           },
@@ -250,7 +240,6 @@
           "label": "Left ovary",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "record": "models/pregnancy_early_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "left-ovary"
           },
@@ -268,7 +257,6 @@
           "label": "Left ovarian follicles",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "record": "models/pregnancy_early_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "left-follicles"
           },
@@ -286,7 +274,6 @@
           "label": "Right ovary",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "record": "models/pregnancy_early_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "right-ovary"
           },
@@ -304,7 +291,6 @@
           "label": "Right ovarian follicles",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "record": "models/pregnancy_early_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "right-follicles"
           },

@@ -32,8 +32,8 @@ def wave_visits(repo, decision, receipt):
         declaration, pin = load_visit(repo_file(repo, source["declaration"]))
         visit = selected[name]
         if (
-            pin != visit["manifestSha256"]
-            or pin != source["sha256"]
+            source["sha256"] != visit["manifestSha256"]
+            or pin != source.get("authoringSha256", source["sha256"])
             or declaration["record"]["id"] != name
             or declaration["baselineManifest"] != decision["baselineManifestSha256"]
             or declaration["workedReceiptSha256"] != decision["baselineWorkedReceiptSha256"]
@@ -311,7 +311,9 @@ def combined_receipt(repo, decision):
     for name in order:
         source = sources[name]
         declaration, digest = load_visit(repo_file(repo, source["declaration"]))
-        visit = declared_visit(declaration, digest)
+        if digest != source.get("authoringSha256", source["sha256"]):
+            raise ValueError(f"Changed authored Worked declaration: {name}")
+        visit = declared_visit(declaration, source["sha256"])
         route = source["route"]
         directory, _, filename = visit["route"].rpartition("/")
         tag, separator, suffix = route.removeprefix(directory + "/").partition(filename)

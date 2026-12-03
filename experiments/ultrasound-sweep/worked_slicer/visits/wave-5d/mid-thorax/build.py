@@ -1,5 +1,7 @@
 """Replay the governed 20-week thorax, cardiac trace, and obscured outflow views."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import base64
 import json
@@ -138,7 +140,7 @@ def read_parts():
         record = OUTFLOW_OWNER if key == "thorax-pulmonary-outflow" else OWNER
         if record == OUTFLOW_OWNER:
             revision = "r01"
-        asset = json.loads((REPO / record).read_bytes())["assetId"]
+        asset = load_recipe_asset(REPO / record)["assetId"]
         ref = dict(record=record, asset=asset, revision=revision, export=port)
         _, _, exported = registry.require_record_export(RecordExportRef.model_validate(ref))
         path = REPO / exported.path

@@ -1,5 +1,7 @@
 """Reopen the frozen Wave 5B ectopic visit and verify the Wave 5D fit."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import math
@@ -157,7 +159,7 @@ def replay_frozen(args, output):
 def part_spec(key):
     label, tissue, tint, opacity = PARTS[key]
     path, revision, export = CONTEXT.get(key, (FIT_RECORD, "r01", key))
-    owner = read(REPO / path)
+    owner = load_recipe_asset(REPO / path)
     (identity,) = (
         row
         for row in next(

@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -10,6 +9,8 @@ import numpy as np
 from build_study import AFFINE, volume
 from scipy import ndimage as nd
 from skimage.measure import marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 MASK_SHA = "c2751ba8bb12ed2091db7e0446f3f333acf47db5d35e8f75c96fab4c6564ab2e"
@@ -98,7 +99,7 @@ def main():
     )
     expected = {}
     if not args.trial:
-        revisions = json.loads((HERE / "asset.record.json").read_text())["revisions"]
+        revisions = load_recipe_asset(HERE / "asset.record.json")["revisions"]
         revision = next(row for row in revisions if row["revisionId"] == "ultrasound-r01")
         expected = {row["id"]: (row["sha256"], row["bytes"]) for row in revision["exports"]}
     for name in CROPS:

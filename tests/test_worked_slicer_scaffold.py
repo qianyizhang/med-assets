@@ -46,8 +46,7 @@ class WorkedSlicerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.declaration, _ = compact.load_visit(THYROID)
-        packages = [part['ref']['record'] for part in cls.declaration['record']['workedSlicer']['parts']]
-        cls.registry = AssetRegistry.load_records(REPO, sorted(set(packages)))
+        cls.registry = AssetRegistry.discover(REPO)
 
     def test_gallery_restore_rejects_a_worked_file_outside_the_catalog(self):
         with TemporaryDirectory() as directory:
@@ -291,8 +290,8 @@ class WorkedSlicerTests(unittest.TestCase):
         def exception(config):
             config['chapters'][0]['exceptions'].append('unapproved')
 
-        for edit, message in [(pose_only, 'pose-only shell'), (unknown, 'Unknown package export'),
-                              (digest, 'differs from the mesh pin'), (exception, 'Undeclared chapter exception')]:
+        for edit, message in [(pose_only, 'pose-only shell'), (unknown, 'Unknown declared export'),
+                              (digest, 'Conflicting byte pin'), (exception, 'Undeclared chapter exception')]:
             with self.subTest(edit=edit.__name__), self.assertRaisesRegex(ValueError, message):
                 trial = deepcopy(self.declaration)
                 edit(trial['record']['workedSlicer'])
@@ -374,7 +373,7 @@ class WorkedSlicerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Missing local trial input bundle'):
                 assemble(root / 'missing')
             with (patch.object(overlay, 'mesh_bytes',
-                               side_effect=lambda _, part, name: schema.mesh_bytes(root, part, name)),
+                               side_effect=lambda _, part, name: schema.mesh_bytes(root, part, Path(name).relative_to(REPO))),
                   self.assertRaisesRegex(ValueError, 'Missing export bytes')):
                 assemble(bundle)
             (bundle / 'sample.raw').write_bytes(b'bad input')

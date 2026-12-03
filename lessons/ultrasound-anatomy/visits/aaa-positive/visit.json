@@ -91,7 +91,6 @@
           "label": "Aneurysm wall",
           "ref": {
             "asset": "anatomy:authored:s1233-aaa-thrombus",
-            "record": "models/aaa_thrombus_s1233/asset.record.json",
             "revision": "r01",
             "export": "aaa-outer-wall"
           },
@@ -108,7 +107,6 @@
           "label": "Posterior mural thrombus",
           "ref": {
             "asset": "anatomy:authored:s1233-aaa-thrombus",
-            "record": "models/aaa_thrombus_s1233/asset.record.json",
             "revision": "r01",
             "export": "mural-thrombus"
           },
@@ -126,7 +124,6 @@
           "label": "Residual patent lumen",
           "ref": {
             "asset": "anatomy:authored:s1233-aaa-thrombus",
-            "record": "models/aaa_thrombus_s1233/asset.record.json",
             "revision": "r01",
             "export": "aaa-lumen"
           },
@@ -143,7 +140,6 @@
           "label": "Inferior vena cava",
           "ref": {
             "asset": "anatomy:s1233:ivc",
-            "record": "models/ivc_s1233/asset.record.json",
             "revision": "screening-r01",
             "export": "screening"
           },
@@ -160,7 +156,6 @@
           "label": "Thoracolumbar vertebrae",
           "ref": {
             "asset": "anatomy:s1233:screening-vertebrae",
-            "record": "models/thoracolumbar_vertebrae_s1233/asset.record.json",
             "revision": "r01",
             "export": "vertebrae"
           },
@@ -177,7 +172,6 @@
           "label": "Fitted screening torso",
           "ref": {
             "asset": "anatomy:bp3d:skin",
-            "record": "models/skin/asset.record.json",
             "revision": "s1233-aortic-screening-fit-r01",
             "export": "torso"
           },
@@ -194,7 +188,6 @@
           "label": "Native aorta",
           "ref": {
             "asset": "anatomy:s1233:aorta",
-            "record": "models/aorta/asset.record.json",
             "revision": "ultrasound-r01",
             "export": "aorta-screening"
           },
@@ -211,7 +204,6 @@
           "label": "Left common iliac artery",
           "ref": {
             "asset": "anatomy:s1233:iliac-arteries",
-            "record": "models/iliac_arteries_s1233/asset.record.json",
             "revision": "r01",
             "export": "iliac-artery-left"
           },
@@ -228,7 +220,6 @@
           "label": "Right common iliac artery",
           "ref": {
             "asset": "anatomy:s1233:iliac-arteries",
-            "record": "models/iliac_arteries_s1233/asset.record.json",
             "revision": "r01",
             "export": "iliac-artery-right"
           },

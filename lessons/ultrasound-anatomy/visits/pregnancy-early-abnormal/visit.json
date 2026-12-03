@@ -62,7 +62,6 @@
           "label": "Maternal exterior",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early",
-            "record": "models/pregnancy_early_ultrasound/asset.record.json",
             "revision": "r02",
             "export": "torso"
           },
@@ -79,7 +78,6 @@
           "label": "Maternal bladder",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-context",
-            "record": "models/pregnancy_early_ultrasound_context/asset.record.json",
             "revision": "r02",
             "export": "maternal-bladder"
           },
@@ -97,7 +95,6 @@
           "label": "Uterus and cervix",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "uterus"
           },
@@ -115,7 +112,6 @@
           "label": "Left ovary",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "left-ovary"
           },
@@ -133,7 +129,6 @@
           "label": "Left ovarian follicles",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "left-follicles"
           },
@@ -151,7 +146,6 @@
           "label": "Right ovary",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "right-ovary"
           },
@@ -169,7 +163,6 @@
           "label": "Right ovarian follicles",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "right-follicles"
           },
@@ -187,7 +180,6 @@
           "label": "Right uterine tube",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "right-tube"
           },
@@ -204,7 +196,6 @@
           "label": "Extraovarian gestational sac wall",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "tubal-wall"
           },
@@ -222,7 +213,6 @@
           "label": "Tubal sac fluid",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "tubal-fluid"
           },
@@ -240,7 +230,6 @@
           "label": "Ectopic yolk-sac rim",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "ectopic-yolk"
           },
@@ -258,7 +247,6 @@
           "label": "Cul-de-sac fluid",
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
-            "record": "models/pregnancy_early_abnormal_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "pouch-fluid"
           },

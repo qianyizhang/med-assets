@@ -75,7 +75,6 @@
           "file": "lv-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "lv-wall"
           },
@@ -92,7 +91,6 @@
           "file": "lv-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "lv-lumen"
           },
@@ -109,7 +107,6 @@
           "file": "la-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "la-wall"
           },
@@ -126,7 +123,6 @@
           "file": "la-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "la-lumen"
           },
@@ -143,7 +139,6 @@
           "file": "rv-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "rv-wall"
           },
@@ -160,7 +155,6 @@
           "file": "rv-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "rv-lumen"
           },
@@ -177,7 +171,6 @@
           "file": "ra-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "ra-wall"
           },
@@ -194,7 +187,6 @@
           "file": "ra-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "ra-lumen"
           },
@@ -211,7 +203,6 @@
           "file": "lvot-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "lvot-wall"
           },
@@ -228,7 +219,6 @@
           "file": "lvot-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "lvot-lumen"
           },
@@ -245,7 +235,6 @@
           "file": "aorta-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "aorta-wall"
           },
@@ -262,7 +251,6 @@
           "file": "aorta-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "aorta-lumen"
           },
@@ -279,7 +267,6 @@
           "file": "rvot-wall.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "rvot-wall"
           },
@@ -296,7 +283,6 @@
           "file": "rvot-lumen.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-chambers",
-            "record": "models/cardiac_echo_chambers/asset.record.json",
             "revision": "r01",
             "export": "rvot-lumen"
           },
@@ -313,7 +299,6 @@
           "file": "mitral-hinge.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "mitral-hinge"
           },
@@ -330,7 +315,6 @@
           "file": "mitral-sheet-a.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "mitral-sheet-a"
           },
@@ -347,7 +331,6 @@
           "file": "mitral-sheet-b.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "mitral-sheet-b"
           },
@@ -364,7 +347,6 @@
           "file": "tricuspid-hinge.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "tricuspid-hinge"
           },
@@ -381,7 +363,6 @@
           "file": "tricuspid-sheet-a.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "tricuspid-sheet-a"
           },
@@ -398,7 +379,6 @@
           "file": "tricuspid-sheet-b.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "tricuspid-sheet-b"
           },
@@ -415,7 +395,6 @@
           "file": "aortic-hinge.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "aortic-hinge"
           },
@@ -432,7 +411,6 @@
           "file": "aortic-cusp-a.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "as-aortic-cusp-a"
           },
@@ -449,7 +427,6 @@
           "file": "aortic-cusp-b.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "as-aortic-cusp-b"
           },
@@ -466,7 +443,6 @@
           "file": "aortic-cusp-c.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "as-aortic-cusp-c"
           },
@@ -483,7 +459,6 @@
           "file": "as-calcific-a.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "as-calcific-a"
           },
@@ -500,7 +475,6 @@
           "file": "as-calcific-b.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "as-calcific-b"
           },
@@ -517,7 +491,6 @@
           "file": "as-calcific-c.mesh",
           "ref": {
             "asset": "anatomy:authored:cardiac-echo-valves",
-            "record": "models/cardiac_echo_valves/asset.record.json",
             "revision": "r01",
             "export": "as-calcific-c"
           },
@@ -534,7 +507,6 @@
           "file": "skin.raw",
           "ref": {
             "asset": "anatomy:bp3d:cardiac-echo-chest",
-            "record": "models/cardiac_echo_chest/asset.record.json",
             "revision": "r01",
             "export": "skin"
           },
@@ -551,7 +523,6 @@
           "file": "bones.raw",
           "ref": {
             "asset": "anatomy:bp3d:cardiac-echo-chest",
-            "record": "models/cardiac_echo_chest/asset.record.json",
             "revision": "r01",
             "export": "bones"
           },
@@ -568,7 +539,6 @@
           "file": "cartilage.raw",
           "ref": {
             "asset": "anatomy:bp3d:cardiac-echo-chest",
-            "record": "models/cardiac_echo_chest/asset.record.json",
             "revision": "r01",
             "export": "cartilage"
           },

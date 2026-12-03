@@ -66,7 +66,7 @@ def report_requirements(kind, chapters):
 
 def abnormal_display(chapters, parts):
     base = {key for key, part in parts.items()
-            if part['ref']['record'] == 'models/pregnancy_mid_ultrasound/asset.record.json'
+            if part['ref']['asset'] == 'anatomy:authored:pregnancy-mid'
             and part['ref']['export'] in ('fetus', 'cord')}
     affected = [chapter for chapter in chapters if base.intersection(chapter['parts'])]
     if not affected:

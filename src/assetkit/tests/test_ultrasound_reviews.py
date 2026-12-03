@@ -240,7 +240,11 @@ def test_mesh_review_rejects_an_unmatched_digest_even_when_revision_matches(tmp_
 
 def test_liver_requires_an_exact_governed_mesh_and_accepts_pointer_identity(tmp_path: Path) -> None:
     root = tmp_path
-    for relative in (LIVER_RECORD, LIVER_TRACK, RUBRIC_PATH):
+    from assetkit.discovery import manifests
+
+    for declaration in manifests(REPO, "asset.record.json"):
+        copy_file(root, str(declaration.relative_to(REPO)))
+    for relative in (LIVER_TRACK, RUBRIC_PATH):
         copy_file(root, relative)
     folder = f"{REVIEW_ROOT}/originals"
     shutil.copytree(REPO / folder, root / folder)

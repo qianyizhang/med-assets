@@ -1029,7 +1029,7 @@ def _record_asset(
                     continue
                 selectors = (
                     ()
-                    if whole_packed and paths is None
+                    if whole_packed
                     else tuple(str(s) for s in prow.get("selectors", []) if isinstance(s, str))
                 )
                 part_tris = None

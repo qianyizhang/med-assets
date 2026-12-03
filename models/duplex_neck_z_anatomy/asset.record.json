@@ -1,599 +1,704 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:z-anatomy:duplex-neck",
-  "title": "Bilateral Duplex cervical context and skin",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/duplex_neck_z_anatomy",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:z-anatomy:duplex-neck",
-      "title": "Pinned Z-Anatomy bilateral Duplex atlas extracts",
-      "sourceType": "external atlas extraction",
-      "path": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json",
-      "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25",
-      "bytes": 3993,
-      "license": "CC BY-SA 4.0. Credit Z-Anatomy \u2013 The libre 3D atlas of anatomy and BodyParts3D \u2013 The Database Center for Life Science (original material CC BY-SA 2.1 Japan).",
-      "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/carotid-survey/extract_atlas.py",
-          "sha256": "65171a05c798d71cd80104bfe09c1d0a44b8577ce4577c2d1dad6b462c7f4425",
-          "bytes": 5267
-        },
-        {
-          "path": "experiments/ultrasound-sweep/carotid-survey/skin-display-faces.json",
-          "sha256": "35655072a4b942ce175b9a5900ae10402276c670373e9322f9989470ecc58e2e",
-          "bytes": 4088
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "experiments/ultrasound-sweep/skin_display.py",
-          "sha256": "34888400b162191508a5b2839aa1995c3bc92bffe3aac3f82b78387af827703e",
-          "bytes": 2151
-        },
-        {
-          "path": "sources/datasets/z-anatomy/salivary-region/License.txt",
-          "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520",
-          "bytes": 2754
-        }
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "c3",
-      "label": "C3 vertebra",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "c4",
-      "label": "C4 vertebra",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "c5",
-      "label": "C5 vertebra",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "c6",
-      "label": "C6 vertebra",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "c7",
-      "label": "C7 vertebra",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-clavicle",
-      "label": "Left clavicle",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-first-rib",
-      "label": "Left first rib",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-jugular",
-      "label": "Left internal jugular vein",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-omohyoid",
-      "label": "Left omohyoid",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-scalene",
-      "label": "Left anterior scalene",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-scm",
-      "label": "Left sternocleidomastoid",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-sternohyoid",
-      "label": "Left sternohyoid",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "left-temporal-bone",
-      "label": "Left temporal bone",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "mandible",
-      "label": "Mandible",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-clavicle",
-      "label": "Right clavicle",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-first-rib",
-      "label": "Right first rib",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-jugular",
-      "label": "Right internal jugular vein",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-omohyoid",
-      "label": "Right omohyoid",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-scalene",
-      "label": "Right anterior scalene",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-scm",
-      "label": "Right sternocleidomastoid",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-sternohyoid",
-      "label": "Right sternohyoid",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "right-temporal-bone",
-      "label": "Right temporal bone",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "skin-contact",
-      "label": "Sealed acquisition skin",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "skin-display",
-      "label": "Open display exterior",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "thyroid",
-      "label": "Thyroid gland",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "thyroid-cartilage",
-      "label": "Thyroid cartilage",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    },
-    {
-      "partId": "trachea",
-      "label": "Trachea",
-      "registration": "native",
-      "sourcePath": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:z-anatomy:duplex-neck",
+      "title": "Bilateral Duplex cervical context and skin",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/duplex_neck_z_anatomy/rebuild.py",
-        "sha256": "555bf1a654aaf7064f817a220a3ac5fca89c9d8ba93c5e8d0eca74e88f6886fc",
-        "bytes": 2895
-      },
-      "sourceIds": [
-        "source:z-anatomy:duplex-neck"
-      ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "z-anatomy-duplex",
-        "sweep": "carotid-survey",
-        "millimetresPerUnit": 1.0,
-        "evidence": "experiments/ultrasound-sweep/carotid-survey/source-manifest.json"
-      },
-      "partIds": [
-        "c3",
-        "c4",
-        "c5",
-        "c6",
-        "c7",
-        "left-clavicle",
-        "left-first-rib",
-        "left-jugular",
-        "left-omohyoid",
-        "left-scalene",
-        "left-scm",
-        "left-sternohyoid",
-        "left-temporal-bone",
-        "mandible",
-        "right-clavicle",
-        "right-first-rib",
-        "right-jugular",
-        "right-omohyoid",
-        "right-scalene",
-        "right-scm",
-        "right-sternohyoid",
-        "right-temporal-bone",
-        "skin-contact",
-        "skin-display",
-        "thyroid",
-        "thyroid-cartilage",
-        "trachea"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "c3",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/c3.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "cce257138d6790459d183621c532178661d5e1c61ef40e79b3f394a3bd28eefb",
-          "bytes": 43880,
-          "triangles": 2440,
-          "partIds": [
-            "c3"
-          ]
-        },
-        {
-          "id": "c4",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/c4.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "089ca1529d12be6a35da6fd212f8dabb3ef665c2fcb290524a5cc2abd8f1309c",
-          "bytes": 34952,
-          "triangles": 1940,
-          "partIds": [
-            "c4"
-          ]
-        },
-        {
-          "id": "c5",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/c5.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "6329a3835c8cac845222f552ec9dccc4b8f3bb00ae8a7904d7c3208c7b2aca2b",
-          "bytes": 42008,
-          "triangles": 2336,
-          "partIds": [
-            "c5"
-          ]
-        },
-        {
-          "id": "c6",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/c6.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "157bcbc676ada121d7d93f98bdd18615834cf582ae5f2cfa8a5f401ed401c33e",
-          "bytes": 41432,
-          "triangles": 2304,
-          "partIds": [
-            "c6"
-          ]
-        },
-        {
-          "id": "c7",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/c7.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "32ed9d1f0e4057288b23e87789c2f92c29d866a706bc1e0fb06d4ada1b4c49b5",
-          "bytes": 38912,
-          "triangles": 2164,
-          "partIds": [
-            "c7"
-          ]
-        },
-        {
-          "id": "left-clavicle",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-clavicle.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "f944713bd29a8b25782265c689373ef91ef7cd337a3665e0b35db95e37837a25",
-          "bytes": 28076,
-          "triangles": 1550,
-          "partIds": [
-            "left-clavicle"
-          ]
-        },
-        {
-          "id": "left-first-rib",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-first-rib.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "992beed85eb96077c5bdef8183dc20723e0676dd22cdf72e4468c7c73fff1d10",
-          "bytes": 57812,
-          "triangles": 3210,
-          "partIds": [
-            "left-first-rib"
-          ]
-        },
-        {
-          "id": "left-jugular",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-jugular.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "69cabe00273fd7243b7dce2941019990371b550567312f6322e0bfe7bb2eef0e",
-          "bytes": 62360,
-          "triangles": 3456,
-          "partIds": [
-            "left-jugular"
-          ]
-        },
-        {
-          "id": "left-omohyoid",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-omohyoid.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "0c212962fa0877b61a7eb6dbb793fcd6a98f7222d1899742f11c6c7d4599a7f4",
-          "bytes": 48740,
-          "triangles": 2706,
-          "partIds": [
-            "left-omohyoid"
-          ]
-        },
-        {
-          "id": "left-scalene",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-scalene.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "e866e583737a5b08fc57b76d4df298bcd8b4acc9dcb6214a4be04607f20cb272",
-          "bytes": 25040,
-          "triangles": 1386,
-          "partIds": [
-            "left-scalene"
-          ]
-        },
-        {
-          "id": "left-scm",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-scm.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "fe4956cc50e2d85693a3fd1219a49cb05716d20e8728626d007f25ecb2634838",
-          "bytes": 89096,
-          "triangles": 4952,
-          "partIds": [
-            "left-scm"
-          ]
-        },
-        {
-          "id": "left-sternohyoid",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-sternohyoid.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "5a95619925815bbb6f3eaca60961a8a7bf92fdaf26b35f77e44dc04ba2e053f0",
-          "bytes": 25100,
-          "triangles": 1394,
-          "partIds": [
-            "left-sternohyoid"
-          ]
-        },
-        {
-          "id": "left-temporal-bone",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/left-temporal-bone.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "4616933b43ffb9e0f512dec962cd64589c316fb1f8611e8a21a955c42c5555d3",
-          "bytes": 253748,
-          "triangles": 14094,
-          "partIds": [
-            "left-temporal-bone"
-          ]
-        },
-        {
-          "id": "mandible",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/mandible.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "ca5165147a7c130768133d1928731d857f94ba22a39886882059ada04baa028a",
-          "bytes": 338720,
-          "triangles": 18838,
-          "partIds": [
-            "mandible"
-          ]
-        },
-        {
-          "id": "right-clavicle",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-clavicle.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "d00fee509842010866a7f5af55f78086cc033d2ff79dbed5a829216c51e548c1",
-          "bytes": 28076,
-          "triangles": 1550,
-          "partIds": [
-            "right-clavicle"
-          ]
-        },
-        {
-          "id": "right-first-rib",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-first-rib.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "c20c896c0d4166d7b4f36367301c5521ba99fe6bd552f8387a6f2120659c041b",
-          "bytes": 57812,
-          "triangles": 3210,
-          "partIds": [
-            "right-first-rib"
-          ]
-        },
-        {
-          "id": "right-jugular",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-jugular.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "ce7eb40fd715f99be7d5250beafec8eaa33f4acc445e571c52127633c563c291",
-          "bytes": 62360,
-          "triangles": 3456,
-          "partIds": [
-            "right-jugular"
-          ]
-        },
-        {
-          "id": "right-omohyoid",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-omohyoid.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "6c69220d204f5eabfe49f35b68d19b3d89944454da50e7c8dff508ac8b49303f",
-          "bytes": 48740,
-          "triangles": 2706,
-          "partIds": [
-            "right-omohyoid"
-          ]
-        },
-        {
-          "id": "right-scalene",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-scalene.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "a320cd87dc7c24df1b6f2e823528543b8c1504882bc59af8ed2671d1818738a6",
-          "bytes": 25040,
-          "triangles": 1386,
-          "partIds": [
-            "right-scalene"
-          ]
-        },
-        {
-          "id": "right-scm",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-scm.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "d82d3a90df9b53d004aaffd5655bd30a3dffdd1a6949df9c058168a3db2cd5b6",
-          "bytes": 89096,
-          "triangles": 4952,
-          "partIds": [
-            "right-scm"
-          ]
-        },
-        {
-          "id": "right-sternohyoid",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-sternohyoid.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "9b86cd1720564dcb9fb2e0dba5c225a9dd979c9c6b9dd7ff47515a4ee417f475",
-          "bytes": 25100,
-          "triangles": 1394,
-          "partIds": [
-            "right-sternohyoid"
-          ]
-        },
-        {
-          "id": "right-temporal-bone",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/right-temporal-bone.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "0b48caaa5feff94cbd37bde6113de9848a326c554bb25bc412df27bf85730e7a",
-          "bytes": 253748,
-          "triangles": 14094,
-          "partIds": [
-            "right-temporal-bone"
-          ]
-        },
-        {
-          "id": "skin-contact",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/skin-contact.mesh",
-          "format": "mesh",
-          "role": "probe-contact-source",
-          "sha256": "7cc7d2a5788a24212e97defe119f88f5c2788f481c698a93715a8cf9d6f3c2f8",
-          "bytes": 390932,
-          "triangles": 22272,
-          "partIds": [
-            "skin-contact"
-          ]
-        },
-        {
-          "id": "skin-display",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/skin-display.mesh",
-          "format": "mesh",
-          "role": "visual-exterior",
-          "sha256": "9e49f67e9cfc534053181f71a65bc1b816c9158fdd568b3f4f5818ef477267f3",
-          "bytes": 159896,
-          "triangles": 8649,
-          "partIds": [
-            "skin-display"
-          ]
-        },
-        {
-          "id": "thyroid",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/thyroid.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "b8b16c60702371fe4679223229a5e76c5d9ef0056b77e22d57dfb12337851b11",
-          "bytes": 46832,
-          "triangles": 2600,
-          "partIds": [
-            "thyroid"
-          ]
-        },
-        {
-          "id": "thyroid-cartilage",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/thyroid-cartilage.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "7e40aea64fe2b28d85499eaf31b780571e0d8b04c165d58f51b15d3dd5ae9eba",
-          "bytes": 80828,
-          "triangles": 4488,
-          "partIds": [
-            "thyroid-cartilage"
-          ]
-        },
-        {
-          "id": "trachea",
-          "path": "models/duplex_neck_z_anatomy/exports/r01/trachea.mesh",
-          "format": "mesh",
-          "role": "scan-context",
-          "sha256": "423c33eacfcbec0e4a15e02c6c4893052e3f8d5ffb3dfa11ec9f000f36a1fea0",
-          "bytes": 85880,
-          "triangles": 4756,
-          "partIds": [
-            "trachea"
+          "sourceId": "source:z-anatomy:duplex-neck",
+          "title": "Pinned Z-Anatomy bilateral Duplex atlas extracts",
+          "sourceType": "external atlas extraction",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25",
+          "bytes": 3993,
+          "license": "CC BY-SA 4.0. Credit Z-Anatomy – The libre 3D atlas of anatomy and BodyParts3D – The Database Center for Life Science (original material CC BY-SA 2.1 Japan).",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "carotid-survey/extract_atlas.py"
+              },
+              "sha256": "65171a05c798d71cd80104bfe09c1d0a44b8577ce4577c2d1dad6b462c7f4425",
+              "bytes": 5267
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "carotid-survey/skin-display-faces.json"
+              },
+              "sha256": "35655072a4b942ce175b9a5900ae10402276c670373e9322f9989470ecc58e2e",
+              "bytes": 4088
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "skin_display.py"
+              },
+              "sha256": "34888400b162191508a5b2839aa1995c3bc92bffe3aac3f82b78387af827703e",
+              "bytes": 2151
+            },
+            {
+              "path": {
+                "owner": "sources/datasets/z-anatomy",
+                "member": "salivary-region/License.txt"
+              },
+              "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520",
+              "bytes": 2754
+            }
           ]
         }
       ],
-      "qualifications": []
+      "parts": [
+        {
+          "partId": "c3",
+          "label": "C3 vertebra",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "c4",
+          "label": "C4 vertebra",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "c5",
+          "label": "C5 vertebra",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "c6",
+          "label": "C6 vertebra",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "c7",
+          "label": "C7 vertebra",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-clavicle",
+          "label": "Left clavicle",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-first-rib",
+          "label": "Left first rib",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-jugular",
+          "label": "Left internal jugular vein",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-omohyoid",
+          "label": "Left omohyoid",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-scalene",
+          "label": "Left anterior scalene",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-scm",
+          "label": "Left sternocleidomastoid",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-sternohyoid",
+          "label": "Left sternohyoid",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "left-temporal-bone",
+          "label": "Left temporal bone",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "mandible",
+          "label": "Mandible",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-clavicle",
+          "label": "Right clavicle",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-first-rib",
+          "label": "Right first rib",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-jugular",
+          "label": "Right internal jugular vein",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-omohyoid",
+          "label": "Right omohyoid",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-scalene",
+          "label": "Right anterior scalene",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-scm",
+          "label": "Right sternocleidomastoid",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-sternohyoid",
+          "label": "Right sternohyoid",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "right-temporal-bone",
+          "label": "Right temporal bone",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "skin-contact",
+          "label": "Sealed acquisition skin",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "skin-display",
+          "label": "Open display exterior",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "thyroid",
+          "label": "Thyroid gland",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "thyroid-cartilage",
+          "label": "Thyroid cartilage",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        },
+        {
+          "partId": "trachea",
+          "label": "Trachea",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "710b674f44f1e41690205452ba0ba3d0f78a249ad3b7a249a0e9e54c3ce180aa",
+            "bytes": 2941
+          },
+          "sourceIds": [
+            "source:z-anatomy:duplex-neck"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "z-anatomy-duplex",
+            "sweep": "carotid-survey",
+            "millimetresPerUnit": 1.0,
+            "evidence": {
+              "owner": "experiments/ultrasound-sweep",
+              "member": "carotid-survey/source-manifest.json"
+            }
+          },
+          "partIds": [
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "left-clavicle",
+            "left-first-rib",
+            "left-jugular",
+            "left-omohyoid",
+            "left-scalene",
+            "left-scm",
+            "left-sternohyoid",
+            "left-temporal-bone",
+            "mandible",
+            "right-clavicle",
+            "right-first-rib",
+            "right-jugular",
+            "right-omohyoid",
+            "right-scalene",
+            "right-scm",
+            "right-sternohyoid",
+            "right-temporal-bone",
+            "skin-contact",
+            "skin-display",
+            "thyroid",
+            "thyroid-cartilage",
+            "trachea"
+          ],
+          "exports": [
+            {
+              "id": "c3",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "cce257138d6790459d183621c532178661d5e1c61ef40e79b3f394a3bd28eefb",
+              "bytes": 43880,
+              "triangles": 2440,
+              "partIds": [
+                "c3"
+              ],
+              "localPath": "exports/r01/c3.mesh"
+            },
+            {
+              "id": "c4",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "089ca1529d12be6a35da6fd212f8dabb3ef665c2fcb290524a5cc2abd8f1309c",
+              "bytes": 34952,
+              "triangles": 1940,
+              "partIds": [
+                "c4"
+              ],
+              "localPath": "exports/r01/c4.mesh"
+            },
+            {
+              "id": "c5",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "6329a3835c8cac845222f552ec9dccc4b8f3bb00ae8a7904d7c3208c7b2aca2b",
+              "bytes": 42008,
+              "triangles": 2336,
+              "partIds": [
+                "c5"
+              ],
+              "localPath": "exports/r01/c5.mesh"
+            },
+            {
+              "id": "c6",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "157bcbc676ada121d7d93f98bdd18615834cf582ae5f2cfa8a5f401ed401c33e",
+              "bytes": 41432,
+              "triangles": 2304,
+              "partIds": [
+                "c6"
+              ],
+              "localPath": "exports/r01/c6.mesh"
+            },
+            {
+              "id": "c7",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "32ed9d1f0e4057288b23e87789c2f92c29d866a706bc1e0fb06d4ada1b4c49b5",
+              "bytes": 38912,
+              "triangles": 2164,
+              "partIds": [
+                "c7"
+              ],
+              "localPath": "exports/r01/c7.mesh"
+            },
+            {
+              "id": "left-clavicle",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "f944713bd29a8b25782265c689373ef91ef7cd337a3665e0b35db95e37837a25",
+              "bytes": 28076,
+              "triangles": 1550,
+              "partIds": [
+                "left-clavicle"
+              ],
+              "localPath": "exports/r01/left-clavicle.mesh"
+            },
+            {
+              "id": "left-first-rib",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "992beed85eb96077c5bdef8183dc20723e0676dd22cdf72e4468c7c73fff1d10",
+              "bytes": 57812,
+              "triangles": 3210,
+              "partIds": [
+                "left-first-rib"
+              ],
+              "localPath": "exports/r01/left-first-rib.mesh"
+            },
+            {
+              "id": "left-jugular",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "69cabe00273fd7243b7dce2941019990371b550567312f6322e0bfe7bb2eef0e",
+              "bytes": 62360,
+              "triangles": 3456,
+              "partIds": [
+                "left-jugular"
+              ],
+              "localPath": "exports/r01/left-jugular.mesh"
+            },
+            {
+              "id": "left-omohyoid",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "0c212962fa0877b61a7eb6dbb793fcd6a98f7222d1899742f11c6c7d4599a7f4",
+              "bytes": 48740,
+              "triangles": 2706,
+              "partIds": [
+                "left-omohyoid"
+              ],
+              "localPath": "exports/r01/left-omohyoid.mesh"
+            },
+            {
+              "id": "left-scalene",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "e866e583737a5b08fc57b76d4df298bcd8b4acc9dcb6214a4be04607f20cb272",
+              "bytes": 25040,
+              "triangles": 1386,
+              "partIds": [
+                "left-scalene"
+              ],
+              "localPath": "exports/r01/left-scalene.mesh"
+            },
+            {
+              "id": "left-scm",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "fe4956cc50e2d85693a3fd1219a49cb05716d20e8728626d007f25ecb2634838",
+              "bytes": 89096,
+              "triangles": 4952,
+              "partIds": [
+                "left-scm"
+              ],
+              "localPath": "exports/r01/left-scm.mesh"
+            },
+            {
+              "id": "left-sternohyoid",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "5a95619925815bbb6f3eaca60961a8a7bf92fdaf26b35f77e44dc04ba2e053f0",
+              "bytes": 25100,
+              "triangles": 1394,
+              "partIds": [
+                "left-sternohyoid"
+              ],
+              "localPath": "exports/r01/left-sternohyoid.mesh"
+            },
+            {
+              "id": "left-temporal-bone",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "4616933b43ffb9e0f512dec962cd64589c316fb1f8611e8a21a955c42c5555d3",
+              "bytes": 253748,
+              "triangles": 14094,
+              "partIds": [
+                "left-temporal-bone"
+              ],
+              "localPath": "exports/r01/left-temporal-bone.mesh"
+            },
+            {
+              "id": "mandible",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "ca5165147a7c130768133d1928731d857f94ba22a39886882059ada04baa028a",
+              "bytes": 338720,
+              "triangles": 18838,
+              "partIds": [
+                "mandible"
+              ],
+              "localPath": "exports/r01/mandible.mesh"
+            },
+            {
+              "id": "right-clavicle",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "d00fee509842010866a7f5af55f78086cc033d2ff79dbed5a829216c51e548c1",
+              "bytes": 28076,
+              "triangles": 1550,
+              "partIds": [
+                "right-clavicle"
+              ],
+              "localPath": "exports/r01/right-clavicle.mesh"
+            },
+            {
+              "id": "right-first-rib",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "c20c896c0d4166d7b4f36367301c5521ba99fe6bd552f8387a6f2120659c041b",
+              "bytes": 57812,
+              "triangles": 3210,
+              "partIds": [
+                "right-first-rib"
+              ],
+              "localPath": "exports/r01/right-first-rib.mesh"
+            },
+            {
+              "id": "right-jugular",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "ce7eb40fd715f99be7d5250beafec8eaa33f4acc445e571c52127633c563c291",
+              "bytes": 62360,
+              "triangles": 3456,
+              "partIds": [
+                "right-jugular"
+              ],
+              "localPath": "exports/r01/right-jugular.mesh"
+            },
+            {
+              "id": "right-omohyoid",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "6c69220d204f5eabfe49f35b68d19b3d89944454da50e7c8dff508ac8b49303f",
+              "bytes": 48740,
+              "triangles": 2706,
+              "partIds": [
+                "right-omohyoid"
+              ],
+              "localPath": "exports/r01/right-omohyoid.mesh"
+            },
+            {
+              "id": "right-scalene",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "a320cd87dc7c24df1b6f2e823528543b8c1504882bc59af8ed2671d1818738a6",
+              "bytes": 25040,
+              "triangles": 1386,
+              "partIds": [
+                "right-scalene"
+              ],
+              "localPath": "exports/r01/right-scalene.mesh"
+            },
+            {
+              "id": "right-scm",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "d82d3a90df9b53d004aaffd5655bd30a3dffdd1a6949df9c058168a3db2cd5b6",
+              "bytes": 89096,
+              "triangles": 4952,
+              "partIds": [
+                "right-scm"
+              ],
+              "localPath": "exports/r01/right-scm.mesh"
+            },
+            {
+              "id": "right-sternohyoid",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "9b86cd1720564dcb9fb2e0dba5c225a9dd979c9c6b9dd7ff47515a4ee417f475",
+              "bytes": 25100,
+              "triangles": 1394,
+              "partIds": [
+                "right-sternohyoid"
+              ],
+              "localPath": "exports/r01/right-sternohyoid.mesh"
+            },
+            {
+              "id": "right-temporal-bone",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "0b48caaa5feff94cbd37bde6113de9848a326c554bb25bc412df27bf85730e7a",
+              "bytes": 253748,
+              "triangles": 14094,
+              "partIds": [
+                "right-temporal-bone"
+              ],
+              "localPath": "exports/r01/right-temporal-bone.mesh"
+            },
+            {
+              "id": "skin-contact",
+              "format": "mesh",
+              "role": "probe-contact-source",
+              "sha256": "7cc7d2a5788a24212e97defe119f88f5c2788f481c698a93715a8cf9d6f3c2f8",
+              "bytes": 390932,
+              "triangles": 22272,
+              "partIds": [
+                "skin-contact"
+              ],
+              "localPath": "exports/r01/skin-contact.mesh"
+            },
+            {
+              "id": "skin-display",
+              "format": "mesh",
+              "role": "visual-exterior",
+              "sha256": "9e49f67e9cfc534053181f71a65bc1b816c9158fdd568b3f4f5818ef477267f3",
+              "bytes": 159896,
+              "triangles": 8649,
+              "partIds": [
+                "skin-display"
+              ],
+              "localPath": "exports/r01/skin-display.mesh"
+            },
+            {
+              "id": "thyroid",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "b8b16c60702371fe4679223229a5e76c5d9ef0056b77e22d57dfb12337851b11",
+              "bytes": 46832,
+              "triangles": 2600,
+              "partIds": [
+                "thyroid"
+              ],
+              "localPath": "exports/r01/thyroid.mesh"
+            },
+            {
+              "id": "thyroid-cartilage",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "7e40aea64fe2b28d85499eaf31b780571e0d8b04c165d58f51b15d3dd5ae9eba",
+              "bytes": 80828,
+              "triangles": 4488,
+              "partIds": [
+                "thyroid-cartilage"
+              ],
+              "localPath": "exports/r01/thyroid-cartilage.mesh"
+            },
+            {
+              "id": "trachea",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "423c33eacfcbec0e4a15e02c6c4893052e3f8d5ffb3dfa11ec9f000f36a1fea0",
+              "bytes": 85880,
+              "triangles": 4756,
+              "partIds": [
+                "trachea"
+              ],
+              "localPath": "exports/r01/trachea.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "uses": [],
+      "unresolved": []
     }
-  ],
-  "uses": [],
-  "unresolved": []
+  ]
 }

@@ -337,7 +337,7 @@ def main():
         parser.error("Use Blender 5.2.3 LTS Release Candidate (fab76e95306d)")
     if sha256(SOURCE.read_bytes()).hexdigest() != SOURCE_SHA:
         raise ValueError("The hydrated governed s1233 donor differs from its recipe pin")
-    owner = json.loads((SOURCE.parents[2] / "asset.record.json").read_text())
+    owner = json.loads((SOURCE.parents[2] / "asset.record.json").read_text())["assets"][0]
     (source,) = [
         row
         for rev in owner["revisions"]

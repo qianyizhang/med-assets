@@ -235,7 +235,7 @@ const replay = join(output, 'replay');
 mkdirSync(output, {recursive: true});
 build(replay);
 const original = import.meta.dirname;
-const record = JSON.parse(readFileSync(join(original, 'asset.record.json')));
+const [record] = JSON.parse(readFileSync(join(original, 'asset.record.json'))).assets;
 assert.deepEqual(readFileSync(join(original, 'asset.record.json')), readFileSync(join(replay, 'asset.record.json')));
 assert.deepEqual(readFileSync(join(original, 'exports/r01/pose.json')), readFileSync(join(replay, 'exports/r01/pose.json')));
 const rests = new Map(record.revisions[0].exports.map(({id, sha256: digest}) => {

@@ -2,12 +2,13 @@
 
 import argparse
 import hashlib
-import json
 import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 LFS_HEADER = b"version https://git-lfs.github.com/spec/v1\n"
 SOURCE_MM = 1.5
@@ -171,7 +172,7 @@ def rebuild_refined(case: Path, blender: Path, candidate: Path) -> Path:
 def main() -> None:
     owner = Path(__file__).resolve().parent
     repo = owner.parents[1]
-    record = json.loads((owner / "asset.record.json").read_text())
+    record = load_recipe_asset(owner / "asset.record.json")
     builder = repo / "experiments/ultrasound-sweep/build_abdomen.py"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", type=Path, default=os.environ.get("S1233_CASE"))

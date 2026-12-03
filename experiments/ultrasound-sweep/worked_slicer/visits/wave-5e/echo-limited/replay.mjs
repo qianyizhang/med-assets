@@ -41,21 +41,21 @@ assert.deepEqual(limited.acquisitions.map(({id}) => id), [...sections, ...signal
 const selected = new Map();
 function choose(scope, ids) {
   const recordPath = `models/cardiac_echo_${scope}/asset.record.json`;
-  const {assetId, revisions, parts} = readJson(join(root, recordPath));
+  const {assetId, revisions, parts} = readJson(join(root, recordPath)).assets[0];
   for (const id of ids) {
     const exportId = scope === 'valves' && /^aortic-cusp-/.test(id) ? 'as-' + id : id;
     const revision = revisions.find(item => item.exports.some(({id}) => id === exportId));
     const row = revision.exports.find(({id}) => id === exportId);
     const label = parts.find(({partId}) => partId === row.partIds[0]).label;
-    const raw = readFileSync(join(root, row.path));
+    const raw = readFileSync(join(root, recordPath, "..", row.localPath));
     assert.equal(raw.length, row.bytes, id);
     assert.equal(digest(raw), row.sha256, id);
     const vertices = raw.readUInt32LE(0), triangles = raw.readUInt32LE(4);
     assert.equal(8 + 12 * (vertices + triangles), raw.length);
     const positions = new Float32Array(raw.buffer, raw.byteOffset + 8, 3 * vertices);
     const indices = new Uint32Array(raw.buffer, raw.byteOffset + 8 + 12 * vertices, 3 * triangles);
-    selected.set(id, {id, exportId, path: row.path, triangles, shape: {positions, indices}, bytes: row.bytes, sha256: row.sha256,
-      ref: {record: recordPath, asset: assetId, revision: revision.revisionId, export: exportId}, label});
+    selected.set(id, {id, exportId, path: join(recordPath, "..", row.localPath), triangles, shape: {positions, indices}, bytes: row.bytes, sha256: row.sha256,
+      ref: {asset: assetId, revision: revision.revisionId, export: exportId}, label});
   }
 }
 

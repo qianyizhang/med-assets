@@ -1,7 +1,6 @@
 """Rebuild the retained s1233 rib locators in native voxel indices."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +9,8 @@ import numpy as np
 from build_abdomen import FIT_RIBS, PINS, mesh_from_mask, rib_names
 from build_study import WORKSHOP, anatomy_surfaces, volume
 from prepare_scenes import mesh_bytes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 PORTS = {
@@ -52,7 +53,7 @@ def main():
     parser.add_argument("--work", type=Path, required=True, help="Fresh output directory")
     parser.add_argument("--sweep", choices=PORTS, action="append")
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     (revision,) = record["revisions"]
     pins = {row["id"]: row for row in revision["exports"]}
     args.work.mkdir(parents=True)

@@ -1,201 +1,222 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:s1233:screening-vertebrae",
-  "title": "s1233 T12–L5 screening display union",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/thoracolumbar_vertebrae_s1233",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:repo:s1233-screening-extraction",
-      "title": "Retained transverse screening label extraction",
-      "sourceType": "repository recipe",
-      "subject": "s1233",
-      "license": "Repository replay code; source masks use CC BY 4.0",
-      "path": "experiments/ultrasound-sweep/build_aortic_screening.py",
-      "sha256": "372e97b9aceec6a80234af43c8a2ab61fc139c55f39f63e873d2728ceda32e6f",
-      "bytes": 13020,
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
-          "bytes": 22560
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-t12",
-      "title": "TotalSegmentator v2.0.1 s1233 vertebrae_T12 mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "c855d908660252decd48d27fe041b63f4807758532f45a1054388adf420443b8",
-      "bytes": 127965
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l1",
-      "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L1 mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "0b334fe58f400a9c47ddbe1584945afa00a22f8daa2e26ebfe794e79bb7878ae",
-      "bytes": 128147
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l2",
-      "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L2 mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "1949021187b4e0c656569ae1e50898834499898ea530f959ebbfb12be9e1ad29",
-      "bytes": 128581
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l3",
-      "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L3 mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "9da23a97c2e5e5c8bddff40337970916ec67421e617976bd9c58c474d853cbf4",
-      "bytes": 128946
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l4",
-      "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L4 mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "c2f6c1106f8305477d06bc09efa6b9e36f2621eddb9b316f6b5f201175cbb8dd",
-      "bytes": 128782
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l5",
-      "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L5 mask",
-      "sourceType": "external segmentation",
-      "subject": "s1233",
-      "license": "CC BY 4.0; retain the Workshop label source notices",
-      "url": "https://zenodo.org/records/10047263",
-      "sha256": "c752e865e613844ae5860105868848d792f511083ff5aedfcfc8cbbd7641b249",
-      "bytes": 128695
-    }
-  ],
-  "parts": [
-    {
-      "partId": "vertebrae",
-      "label": "Thoracolumbar union",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:s1233:screening-vertebrae",
+      "title": "s1233 T12–L5 screening display union",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/thoracolumbar_vertebrae_s1233/rebuild.py",
-        "sha256": "d8dd7acde8e88014ed665898321887c3e1bd92f14ab35f7398dc73562adc2dd4",
-        "bytes": 1415
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json",
-        "sweep": "aortic-screening"
-      },
-      "sourceIds": [
-        "source:repo:s1233-screening-extraction",
-        "source:totalsegmentator-v2.0.1:s1233:vertebrae-t12",
-        "source:totalsegmentator-v2.0.1:s1233:vertebrae-l1",
-        "source:totalsegmentator-v2.0.1:s1233:vertebrae-l2",
-        "source:totalsegmentator-v2.0.1:s1233:vertebrae-l3",
-        "source:totalsegmentator-v2.0.1:s1233:vertebrae-l4",
-        "source:totalsegmentator-v2.0.1:s1233:vertebrae-l5"
-      ],
-      "partIds": [
-        "vertebrae"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "vertebrae",
-          "path": "models/thoracolumbar_vertebrae_s1233/exports/r01/vertebrae.mesh",
-          "format": "mesh",
-          "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
-          "bytes": 1666616,
-          "triangles": 92628,
-          "partIds": [
-            "vertebrae"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "sourceId": "source:repo:s1233-screening-extraction",
+          "title": "Retained transverse screening label extraction",
+          "sourceType": "repository recipe",
+          "subject": "s1233",
+          "license": "Repository replay code; source masks use CC BY 4.0",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "build_aortic_screening.py"
+          },
+          "sha256": "372e97b9aceec6a80234af43c8a2ab61fc139c55f39f63e873d2728ceda32e6f",
+          "bytes": 13020,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+              "bytes": 22560
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-t12",
+          "title": "TotalSegmentator v2.0.1 s1233 vertebrae_T12 mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "c855d908660252decd48d27fe041b63f4807758532f45a1054388adf420443b8",
+          "bytes": 127965
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l1",
+          "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L1 mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "0b334fe58f400a9c47ddbe1584945afa00a22f8daa2e26ebfe794e79bb7878ae",
+          "bytes": 128147
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l2",
+          "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L2 mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "1949021187b4e0c656569ae1e50898834499898ea530f959ebbfb12be9e1ad29",
+          "bytes": 128581
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l3",
+          "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L3 mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "9da23a97c2e5e5c8bddff40337970916ec67421e617976bd9c58c474d853cbf4",
+          "bytes": 128946
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l4",
+          "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L4 mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "c2f6c1106f8305477d06bc09efa6b9e36f2621eddb9b316f6b5f201175cbb8dd",
+          "bytes": 128782
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:vertebrae-l5",
+          "title": "TotalSegmentator v2.0.1 s1233 vertebrae_L5 mask",
+          "sourceType": "external segmentation",
+          "subject": "s1233",
+          "license": "CC BY 4.0; retain the Workshop label source notices",
+          "url": "https://zenodo.org/records/10047263",
+          "sha256": "c752e865e613844ae5860105868848d792f511083ff5aedfcfc8cbbd7641b249",
+          "bytes": 128695
+        }
+      ],
+      "parts": [
+        {
+          "partId": "vertebrae",
+          "label": "Thoracolumbar union",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "117795f856dfa64dda1840040217741c9e8d031ccad70cfeb3afd069638c7cb2",
+            "bytes": 1449
           },
           "frame": {
             "convention": "voxel-index",
             "units": "voxel",
-            "evidence": "assemblies/workshop-s1233/inputs.json",
-            "sweep": "aortic-screening",
-            "slot": "vertebrae"
-          }
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            },
+            "sweep": "aortic-screening"
+          },
+          "sourceIds": [
+            "source:repo:s1233-screening-extraction",
+            "source:totalsegmentator-v2.0.1:s1233:vertebrae-t12",
+            "source:totalsegmentator-v2.0.1:s1233:vertebrae-l1",
+            "source:totalsegmentator-v2.0.1:s1233:vertebrae-l2",
+            "source:totalsegmentator-v2.0.1:s1233:vertebrae-l3",
+            "source:totalsegmentator-v2.0.1:s1233:vertebrae-l4",
+            "source:totalsegmentator-v2.0.1:s1233:vertebrae-l5"
+          ],
+          "partIds": [
+            "vertebrae"
+          ],
+          "exports": [
+            {
+              "id": "vertebrae",
+              "format": "mesh",
+              "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+              "bytes": 1666616,
+              "triangles": 92628,
+              "partIds": [
+                "vertebrae"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "frame": {
+                "convention": "voxel-index",
+                "units": "voxel",
+                "evidence": {
+                  "owner": "assemblies/workshop-s1233",
+                  "member": "inputs.json"
+                },
+                "sweep": "aortic-screening",
+                "slot": "vertebrae"
+              },
+              "localPath": "exports/r01/vertebrae.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
+          "bytes": 1666616,
+          "localPath": "exports/r01/vertebrae.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": []
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/thoracolumbar_vertebrae_s1233/exports/r01/vertebrae.mesh",
-      "sha256": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
-      "bytes": 1666616
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": []
+  ]
 }

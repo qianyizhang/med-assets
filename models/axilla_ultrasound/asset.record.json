@@ -1,653 +1,776 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:axilla-ultrasound",
-  "title": "Right axilla ultrasound teaching node and hilum",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/axilla_ultrasound",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:med-assets:right-axillary-node-model",
-      "title": "Authored axillary anatomy in the right anterior fold",
-      "sourceType": "Repository procedural anatomy",
-      "subject": "hra-right-axilla-teaching",
-      "path": "models/axilla_ultrasound/reference.json",
-      "bytes": 3499,
-      "sha256": "d2bf0199f31a6975c66485d3b0c1ddc9e07bb51b8c0d8ea16e708cc575aa0439",
-      "license": "Repository-authored teaching geometry",
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
-          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
-          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
-        }
-      ],
-      "limitations": [
-        "Modeled 3D orientation of the right cortex exterior around a fatty hilum.",
-        "The HRA female skin sets placement. Node and hilum shell anatomy is authored and provides no patient, pathology or measurement evidence."
-      ]
-    },
-    {
-      "sourceId": "source:hra:female-skin-v1-3",
-      "title": "HRA female skin v1.3, Kristen Browne and Heidi Schlehlein",
-      "sourceType": "Atlas reference context",
-      "subject": "hra-right-axilla-teaching",
-      "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
-      "doi": "10.48539/HBM466.LKPQ.876",
-      "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
-      "license": "CC-BY-4.0",
-      "limitations": [
-        "The atlas skin supplies spatial context and probe contact. The right arm is posed outward."
-      ]
-    },
-    {
-      "sourceId": "anatomy:hra:lymph-node",
-      "title": "HRA lymph-node v1.2 atlas source for right axillary adaptation",
-      "sourceType": "Atlas-derived GLB",
-      "subject": "HRA male lymph-node v1.2 reference, independently placed in an illustrative right axilla",
-      "path": "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb",
-      "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
-      "bytes": 7413900,
-      "license": "CC-BY-4.0",
-      "evidence": [
-        {
-          "path": "models/lymph_node/asset.record.json",
-          "sha256": "55349a4881350bb6022cf50f6ee775ca8569466f92e0eb32a324a8c4f228b43b",
-          "bytes": 5500
-        },
-        {
-          "path": "models/lymph_node/ATTRIBUTION.md",
-          "sha256": "e94d341373dde0fafef080b0e0238c6ded4d27c8b838bb643c9cff038c71295c",
-          "bytes": 584
-        },
-        {
-          "path": "models/lymph_node/recipes/tissue_layers_r01/selection.json",
-          "sha256": "a9d35c329cb1c4899bf9b9a46f1e4e20d0cf91e6e804fbbf0dd1f755d7f11d08",
-          "bytes": 1096
-        }
-      ],
-      "limitations": [
-        "Generic atlas donor. No subject-specific axillary registration, validated in-vivo histological labels, or segmented fatty hilum."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:axilla-hra-r02-placement",
-      "title": "Axillary study teaching pose and authored acoustic envelope",
-      "subject": "hra-right-axilla-teaching",
-      "sourceType": "Authoring and placement recipe",
-      "path": "models/axilla_ultrasound/atlas_reference.json",
-      "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
-      "bytes": 3601,
-      "license": "Repository-authored adaptation of HRA CC BY 4.0 source; attribution retained",
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
-          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
-          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
-        }
-      ],
-      "limitations": [
-        "Regional location and the bright hilar echo volume are authored. The atlas paracortex and medulla remain separate source witnesses."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:right-axillary-vessel-model",
-      "title": "Authored axillary vessels and female-skin placement recipe",
-      "subject": "hra-right-axilla-teaching",
-      "sourceType": "Repository procedural anatomy",
-      "license": "Repository-authored teaching geometry; CC-BY-4.0 skin context credited separately",
-      "path": "models/axilla_ultrasound/rebuild_vessels.py",
-      "sha256": "1ce78d77b59b48fe560f0e579ebe2264b21de0fc40e0c674eaa7d4396e73a4d5",
-      "bytes": 814,
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
-          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
-          "bytes": 7767
-        },
-        {
-          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
-          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
-          "bytes": 6168
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
-          "bytes": 8311
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
-          "bytes": 14018
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
-          "bytes": 3001
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
-          "bytes": 22560
-        }
-      ],
-      "limitations": [
-        "Two illustrative closed local vessel segments placed from the fixed anterior-fold skin anchor.",
-        "HRA female skin supplies frame and anchor; the independent lymph-node source supplies neither vessel.",
-        "Use for relative orientation in the modeled axilla."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:axilla-authored-posterior-context",
-      "title": "Existing authored posterior tissue context",
-      "sourceType": "Repository-authored analytic geometry in HRA placement",
-      "subject": "hra-right-axilla-teaching",
-      "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
-      "path": "models/axilla_ultrasound/muscle_reference.json",
-      "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
-      "bytes": 2657,
-      "evidence": [
-        {
-          "path": "models/axilla_ultrasound/rebuild_muscle.py",
-          "sha256": "4f90aa2332ec5c628d10830419d3fcdd04e1528303bcf6cff992805f006853d1",
-          "bytes": 1157
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_anatomy.py",
-          "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
-          "bytes": 14018
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery_reference_sources.py",
-          "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
-          "bytes": 6027
-        },
-        {
-          "path": "experiments/ultrasound-sweep/gallery-reference-assets.json",
-          "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
-          "bytes": 10089
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/display_body.py",
-          "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
-          "bytes": 8311
-        },
-        {
-          "path": "experiments/ultrasound-sweep/axilla_anatomy.py",
-          "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
-          "bytes": 7767
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_axilla.py",
-          "sha256": "0eeafcd8076b0a17d233ee22cc51f827785382e7cab3c685260d43ac1e82b76d",
-          "bytes": 19741
-        },
-        {
-          "path": "experiments/ultrasound-sweep/breast_compression.py",
-          "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
-          "bytes": 3001
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_abdomen.py",
-          "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
-          "bytes": 22560
-        },
-        {
-          "path": "experiments/ultrasound-sweep/fit_abdomen.py",
-          "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
-          "bytes": 6168
-        }
-      ],
-      "limitations": [
-        "The existing deep muscular plane is an authored oval in the right axillary fold. The v1.3 HRA skin defines its placement. The default shallow frame 12 omits it from the section. Frame 48 reaches the plane under the node and vessels. The original pose, node and vessel sources keep their roles."
-      ]
-    },
-    {
-      "sourceId": "source:med-assets:b1-torso-r01",
-      "title": "Original axilla native torso protected comparison",
-      "sourceType": "Repository replay evidence",
-      "subject": "hra-right-axilla-teaching",
-      "path": "models/axilla_ultrasound/recipes/torso-r01/inputs.json",
-      "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
-      "bytes": 1516,
-      "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
-    }
-  ],
-  "parts": [
-    {
-      "partId": "axillary-node",
-      "label": "Modeled lymph node cortex exterior",
-      "registration": "native"
-    },
-    {
-      "partId": "fatty-hilum",
-      "label": "Modeled fatty hilum",
-      "registration": "native"
-    },
-    {
-      "partId": "axillary-artery",
-      "label": "Modeled axillary artery",
-      "registration": "native"
-    },
-    {
-      "partId": "axillary-vein",
-      "label": "Modeled axillary vein",
-      "registration": "native"
-    },
-    {
-      "partId": "axillary-muscle",
-      "label": "Authored deep axillary muscle plane",
-      "registration": "native"
-    },
-    {
-      "partId": "torso",
-      "label": "Authored torso",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:axilla-ultrasound",
+      "title": "Right axilla ultrasound teaching node and hilum",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/axilla_ultrasound/rebuild.py",
-        "bytes": 2434,
-        "sha256": "0f13d6f92b5b8b656c8aba9eca3fc121cf4f235399aed916037412764cef0701"
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-right-axilla-teaching",
-        "sweep": "axilla",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/axilla_ultrasound/reference.json"
-      },
-      "sourceIds": [
-        "source:med-assets:right-axillary-node-model",
-        "source:hra:female-skin-v1-3"
-      ],
-      "partIds": [
-        "axillary-node",
-        "fatty-hilum"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "axillary-node",
-          "path": "models/axilla_ultrasound/exports/r01/axillary-node.mesh",
-          "bytes": 28832,
-          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
-          "format": "mesh",
-          "triangles": 1600,
-          "partIds": [
-            "axillary-node"
+          "sourceId": "source:med-assets:right-axillary-node-model",
+          "title": "Authored axillary anatomy in the right anterior fold",
+          "sourceType": "Repository procedural anatomy",
+          "subject": "hra-right-axilla-teaching",
+          "path": "reference.json",
+          "bytes": 3499,
+          "sha256": "d2bf0199f31a6975c66485d3b0c1ddc9e07bb51b8c0d8ea16e708cc575aa0439",
+          "license": "Repository-authored teaching geometry",
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "axilla_anatomy.py"
+              },
+              "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "fit_abdomen.py"
+              },
+              "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+            }
+          ],
+          "limitations": [
+            "Modeled 3D orientation of the right cortex exterior around a fatty hilum.",
+            "The HRA female skin sets placement. Node and hilum shell anatomy is authored and provides no patient, pathology or measurement evidence."
           ]
         },
         {
-          "id": "fatty-hilum",
-          "path": "models/axilla_ultrasound/exports/r01/fatty-hilum.mesh",
-          "bytes": 28832,
-          "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
-          "format": "mesh",
-          "triangles": 1600,
+          "sourceId": "source:hra:female-skin-v1-3",
+          "title": "HRA female skin v1.3, Kristen Browne and Heidi Schlehlein",
+          "sourceType": "Atlas reference context",
+          "subject": "hra-right-axilla-teaching",
+          "url": "https://cdn.humanatlas.io/digital-objects/ref-organ/skin-female/v1.3/assets/3d-vh-f-skin.glb",
+          "doi": "10.48539/HBM466.LKPQ.876",
+          "sha256": "0fc377c7a2e7e9644b81d318feda9d0b2c5a38f39bd14e74966f8b6364eb0a78",
+          "license": "CC-BY-4.0",
+          "limitations": [
+            "The atlas skin supplies spatial context and probe contact. The right arm is posed outward."
+          ]
+        },
+        {
+          "sourceId": "anatomy:hra:lymph-node",
+          "title": "HRA lymph-node v1.2 atlas source for right axillary adaptation",
+          "sourceType": "Atlas-derived GLB",
+          "subject": "HRA male lymph-node v1.2 reference, independently placed in an illustrative right axilla",
+          "path": {
+            "asset": "anatomy:hra:lymph-node",
+            "member": "exports/hra-v1.2/NIH_M_Lymph_Node.glb"
+          },
+          "sha256": "7b047002cbb1dc06f37baa441783390d76cdb444b6144d6caa623923707953fd",
+          "bytes": 7413900,
+          "license": "CC-BY-4.0",
+          "evidence": [
+            {
+              "path": {
+                "owner": "records/package-evidence/ff7ca09c",
+                "member": "models--lymph_node--asset.record.json.original"
+              },
+              "sha256": "55349a4881350bb6022cf50f6ee775ca8569466f92e0eb32a324a8c4f228b43b",
+              "bytes": 5500
+            },
+            {
+              "path": {
+                "asset": "anatomy:hra:lymph-node",
+                "member": "ATTRIBUTION.md"
+              },
+              "sha256": "e94d341373dde0fafef080b0e0238c6ded4d27c8b838bb643c9cff038c71295c",
+              "bytes": 584
+            },
+            {
+              "path": {
+                "asset": "anatomy:hra:lymph-node",
+                "member": "recipes/tissue_layers_r01/selection.json"
+              },
+              "sha256": "a9d35c329cb1c4899bf9b9a46f1e4e20d0cf91e6e804fbbf0dd1f755d7f11d08",
+              "bytes": 1096
+            }
+          ],
+          "limitations": [
+            "Generic atlas donor. No subject-specific axillary registration, validated in-vivo histological labels, or segmented fatty hilum."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:axilla-hra-r02-placement",
+          "title": "Axillary study teaching pose and authored acoustic envelope",
+          "subject": "hra-right-axilla-teaching",
+          "sourceType": "Authoring and placement recipe",
+          "path": "atlas_reference.json",
+          "sha256": "13b592da7744e10540c369a1c165ba1e456d8dd8219dfd941d3b15ab91c670f8",
+          "bytes": 3601,
+          "license": "Repository-authored adaptation of HRA CC BY 4.0 source; attribution retained",
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "axilla_anatomy.py"
+              },
+              "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "fit_abdomen.py"
+              },
+              "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b"
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+            }
+          ],
+          "limitations": [
+            "Regional location and the bright hilar echo volume are authored. The atlas paracortex and medulla remain separate source witnesses."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:right-axillary-vessel-model",
+          "title": "Authored axillary vessels and female-skin placement recipe",
+          "subject": "hra-right-axilla-teaching",
+          "sourceType": "Repository procedural anatomy",
+          "license": "Repository-authored teaching geometry; CC-BY-4.0 skin context credited separately",
+          "path": "rebuild_vessels.py",
+          "sha256": "1ce78d77b59b48fe560f0e579ebe2264b21de0fc40e0c674eaa7d4396e73a4d5",
+          "bytes": 814,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "axilla_anatomy.py"
+              },
+              "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
+              "bytes": 7767
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "fit_abdomen.py"
+              },
+              "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+              "bytes": 6168
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+              "bytes": 8311
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+              "bytes": 14018
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+              "bytes": 3001
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+              "bytes": 22560
+            }
+          ],
+          "limitations": [
+            "Two illustrative closed local vessel segments placed from the fixed anterior-fold skin anchor.",
+            "HRA female skin supplies frame and anchor; the independent lymph-node source supplies neither vessel.",
+            "Use for relative orientation in the modeled axilla."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:axilla-authored-posterior-context",
+          "title": "Existing authored posterior tissue context",
+          "sourceType": "Repository-authored analytic geometry in HRA placement",
+          "subject": "hra-right-axilla-teaching",
+          "license": "Repository-authored teaching context, with HRA CC BY 4.0 source credit retained.",
+          "path": "muscle_reference.json",
+          "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
+          "bytes": 2657,
+          "evidence": [
+            {
+              "path": "rebuild_muscle.py",
+              "sha256": "4f90aa2332ec5c628d10830419d3fcdd04e1528303bcf6cff992805f006853d1",
+              "bytes": 1157
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_anatomy.py"
+              },
+              "sha256": "3077ae4d4f6b1a21244f10125d3ed954540ea7f40b0d2f9da76ed0208196bc9d",
+              "bytes": 14018
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery_reference_sources.py"
+              },
+              "sha256": "9a3651b67ca0dd620893d8bb7c54053fadb05699e86eff6cb5f518a533ab4a14",
+              "bytes": 6027
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gallery-reference-assets.json"
+              },
+              "sha256": "69ec074e726559d06d2a1ce6e75844c7fefecc901bd62d2457ee842e91fcd386",
+              "bytes": 10089
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "display_body.py"
+              },
+              "sha256": "f57e003125e238bbaa2d974fae0d2ae494c152161c21f61d925fe7764a4307f6",
+              "bytes": 8311
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "axilla_anatomy.py"
+              },
+              "sha256": "a274f3bdc839009fad97146d6d400cc5585d6b272fefb737f95cdc8f206bdb9a",
+              "bytes": 7767
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_axilla.py"
+              },
+              "sha256": "0eeafcd8076b0a17d233ee22cc51f827785382e7cab3c685260d43ac1e82b76d",
+              "bytes": 19741
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "breast_compression.py"
+              },
+              "sha256": "a705355a0825b1baedd0b4a53e8912c6ce53d42ad38e9f14c4912d11f758c7b1",
+              "bytes": 3001
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_abdomen.py"
+              },
+              "sha256": "bf7e19f0f5aec603c7f5131ba5234b126ed85deaa32e10956055849d53d8cb46",
+              "bytes": 22560
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "fit_abdomen.py"
+              },
+              "sha256": "08bfaa026f8d527f7364607b87fdb51734fc2a46deedc919e8d75bfbbe5e9729",
+              "bytes": 6168
+            }
+          ],
+          "limitations": [
+            "The existing deep muscular plane is an authored oval in the right axillary fold. The v1.3 HRA skin defines its placement. The default shallow frame 12 omits it from the section. Frame 48 reaches the plane under the node and vessels. The original pose, node and vessel sources keep their roles."
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:b1-torso-r01",
+          "title": "Original axilla native torso protected comparison",
+          "sourceType": "Repository replay evidence",
+          "subject": "hra-right-axilla-teaching",
+          "path": "recipes/torso-r01/inputs.json",
+          "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
+          "bytes": 1516,
+          "license": "Repository-authored HRA fit, CC-BY-4.0 with attribution retained"
+        }
+      ],
+      "parts": [
+        {
+          "partId": "axillary-node",
+          "label": "Modeled lymph node cortex exterior",
+          "registration": "native"
+        },
+        {
+          "partId": "fatty-hilum",
+          "label": "Modeled fatty hilum",
+          "registration": "native"
+        },
+        {
+          "partId": "axillary-artery",
+          "label": "Modeled axillary artery",
+          "registration": "native"
+        },
+        {
+          "partId": "axillary-vein",
+          "label": "Modeled axillary vein",
+          "registration": "native"
+        },
+        {
+          "partId": "axillary-muscle",
+          "label": "Authored deep axillary muscle plane",
+          "registration": "native"
+        },
+        {
+          "partId": "torso",
+          "label": "Authored torso",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "bytes": 2434,
+            "sha256": "0f13d6f92b5b8b656c8aba9eca3fc121cf4f235399aed916037412764cef0701"
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-right-axilla-teaching",
+            "sweep": "axilla",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "reference.json"
+          },
+          "sourceIds": [
+            "source:med-assets:right-axillary-node-model",
+            "source:hra:female-skin-v1-3"
+          ],
           "partIds": [
+            "axillary-node",
             "fatty-hilum"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "r02",
-      "status": "provisional",
-      "recipe": "rebuild_atlas.py",
-      "recipeEvidence": {
-        "path": "models/axilla_ultrasound/rebuild_atlas.py",
-        "sha256": "183a4037197a2e567f80c4e4e8b56eeca034364bd82a27fce1d274d4902d0dc4",
-        "bytes": 8431
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-right-axilla-teaching",
-        "sweep": "axilla",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/axilla_ultrasound/atlas_reference.json"
-      },
-      "sourceIds": [
-        "anatomy:hra:lymph-node",
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:axilla-hra-r02-placement"
-      ],
-      "partIds": [
-        "axillary-node",
-        "fatty-hilum"
-      ],
-      "exports": [
-        {
-          "id": "axillary-node",
-          "path": "models/axilla_ultrasound/exports/r02/axillary-node.mesh",
-          "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
-          "bytes": 28832,
-          "format": "mesh",
-          "triangles": 1600,
-          "partIds": [
-            "axillary-node"
-          ]
+          ],
+          "exports": [
+            {
+              "id": "axillary-node",
+              "bytes": 28832,
+              "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+              "format": "mesh",
+              "triangles": 1600,
+              "partIds": [
+                "axillary-node"
+              ],
+              "localPath": "exports/r01/axillary-node.mesh"
+            },
+            {
+              "id": "fatty-hilum",
+              "bytes": 28832,
+              "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+              "format": "mesh",
+              "triangles": 1600,
+              "partIds": [
+                "fatty-hilum"
+              ],
+              "localPath": "exports/r01/fatty-hilum.mesh"
+            }
+          ],
+          "qualifications": []
         },
         {
-          "id": "fatty-hilum",
-          "path": "models/axilla_ultrasound/exports/r02/fatty-hilum.mesh",
-          "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
-          "bytes": 13532,
-          "format": "mesh",
-          "triangles": 750,
+          "revisionId": "r02",
+          "status": "provisional",
+          "recipe": "rebuild_atlas.py",
+          "recipeEvidence": {
+            "path": "rebuild_atlas.py",
+            "sha256": "183a4037197a2e567f80c4e4e8b56eeca034364bd82a27fce1d274d4902d0dc4",
+            "bytes": 8431
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-right-axilla-teaching",
+            "sweep": "axilla",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "atlas_reference.json"
+          },
+          "sourceIds": [
+            "anatomy:hra:lymph-node",
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:axilla-hra-r02-placement"
+          ],
           "partIds": [
+            "axillary-node",
             "fatty-hilum"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "vessels-r01",
-      "status": "provisional",
-      "recipe": "rebuild_vessels.py",
-      "recipeEvidence": {
-        "path": "models/axilla_ultrasound/rebuild_vessels.py",
-        "sha256": "1ce78d77b59b48fe560f0e579ebe2264b21de0fc40e0c674eaa7d4396e73a4d5",
-        "bytes": 814
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-right-axilla-teaching",
-        "sweep": "axilla",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/axilla_ultrasound/reference.json"
-      },
-      "sourceIds": [
-        "source:med-assets:right-axillary-vessel-model",
-        "source:hra:female-skin-v1-3"
-      ],
-      "partIds": [
-        "axillary-artery",
-        "axillary-vein"
-      ],
-      "exports": [
-        {
-          "id": "axillary-artery",
-          "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-artery.mesh",
-          "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
-          "bytes": 46112,
-          "format": "mesh",
-          "triangles": 2560,
-          "partIds": [
-            "axillary-artery"
-          ]
+          ],
+          "exports": [
+            {
+              "id": "axillary-node",
+              "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+              "bytes": 28832,
+              "format": "mesh",
+              "triangles": 1600,
+              "partIds": [
+                "axillary-node"
+              ],
+              "localPath": "exports/r02/axillary-node.mesh"
+            },
+            {
+              "id": "fatty-hilum",
+              "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+              "bytes": 13532,
+              "format": "mesh",
+              "triangles": 750,
+              "partIds": [
+                "fatty-hilum"
+              ],
+              "localPath": "exports/r02/fatty-hilum.mesh"
+            }
+          ],
+          "qualifications": []
         },
         {
-          "id": "axillary-vein",
-          "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-vein.mesh",
-          "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
-          "bytes": 46112,
-          "format": "mesh",
-          "triangles": 2560,
+          "revisionId": "vessels-r01",
+          "status": "provisional",
+          "recipe": "rebuild_vessels.py",
+          "recipeEvidence": {
+            "path": "rebuild_vessels.py",
+            "sha256": "1ce78d77b59b48fe560f0e579ebe2264b21de0fc40e0c674eaa7d4396e73a4d5",
+            "bytes": 814
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-right-axilla-teaching",
+            "sweep": "axilla",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "reference.json"
+          },
+          "sourceIds": [
+            "source:med-assets:right-axillary-vessel-model",
+            "source:hra:female-skin-v1-3"
+          ],
           "partIds": [
+            "axillary-artery",
             "axillary-vein"
-          ]
-        }
-      ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "muscle-r01",
-      "status": "provisional",
-      "recipe": "models/axilla_ultrasound/rebuild_muscle.py",
-      "recipeEvidence": {
-        "path": "models/axilla_ultrasound/muscle_reference.json",
-        "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
-        "bytes": 2657
-      },
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "hra-right-axilla-teaching",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/axilla_ultrasound/muscle_reference.json",
-        "sweep": "axilla"
-      },
-      "sourceIds": [
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:axilla-authored-posterior-context"
-      ],
-      "partIds": [
-        "axillary-muscle"
-      ],
-      "exports": [
+          ],
+          "exports": [
+            {
+              "id": "axillary-artery",
+              "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+              "bytes": 46112,
+              "format": "mesh",
+              "triangles": 2560,
+              "partIds": [
+                "axillary-artery"
+              ],
+              "localPath": "exports/vessels-r01/axillary-artery.mesh"
+            },
+            {
+              "id": "axillary-vein",
+              "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+              "bytes": 46112,
+              "format": "mesh",
+              "triangles": 2560,
+              "partIds": [
+                "axillary-vein"
+              ],
+              "localPath": "exports/vessels-r01/axillary-vein.mesh"
+            }
+          ],
+          "qualifications": []
+        },
         {
-          "id": "axillary-muscle",
-          "format": "mesh",
+          "revisionId": "muscle-r01",
+          "status": "provisional",
+          "recipe": "rebuild_muscle.py",
+          "recipeEvidence": {
+            "path": "muscle_reference.json",
+            "sha256": "32723f0d107e1da320194b3a6f497b10abff67b8fcc6391a02b9e7acf878695a",
+            "bytes": 2657
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "hra-right-axilla-teaching",
+            "millimetresPerUnit": 1.5,
+            "evidence": "muscle_reference.json",
+            "sweep": "axilla"
+          },
+          "sourceIds": [
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:axilla-authored-posterior-context"
+          ],
           "partIds": [
             "axillary-muscle"
           ],
-          "path": "models/axilla_ultrasound/exports/muscle-r01/axillary-muscle.mesh",
-          "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
-          "bytes": 71456,
-          "triangles": 3968
-        }
-      ]
-    },
-    {
-      "revisionId": "torso-r01",
-      "status": "provisional",
-      "recipeEvidence": {
-        "path": "models/axilla_ultrasound/recipes/torso-r01/inputs.json",
-        "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
-        "bytes": 1516
-      },
-      "sourceIds": [
-        "source:hra:female-skin-v1-3",
-        "source:med-assets:b1-torso-r01"
-      ],
-      "partIds": [
-        "torso"
-      ],
-      "qualifications": [],
-      "exports": [
+          "exports": [
+            {
+              "id": "axillary-muscle",
+              "format": "mesh",
+              "partIds": [
+                "axillary-muscle"
+              ],
+              "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+              "bytes": 71456,
+              "triangles": 3968,
+              "localPath": "exports/muscle-r01/axillary-muscle.mesh"
+            }
+          ]
+        },
         {
-          "path": "models/axilla_ultrasound/exports/torso-r01/torso.mesh",
-          "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
-          "bytes": 2699324,
-          "id": "torso",
-          "format": "mesh",
-          "variant": "fitted",
+          "revisionId": "torso-r01",
+          "status": "provisional",
+          "recipeEvidence": {
+            "path": "recipes/torso-r01/inputs.json",
+            "sha256": "6c5d4f7abdc63b18ab605b7cb207bbfb397a5c985eb932f39889ab2fa95ce813",
+            "bytes": 1516
+          },
+          "sourceIds": [
+            "source:hra:female-skin-v1-3",
+            "source:med-assets:b1-torso-r01"
+          ],
           "partIds": [
             "torso"
           ],
-          "triangles": 149800
+          "qualifications": [],
+          "exports": [
+            {
+              "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
+              "bytes": 2699324,
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "partIds": [
+                "torso"
+              ],
+              "triangles": 149800,
+              "localPath": "exports/torso-r01/torso.mesh"
+            }
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-right-axilla-teaching",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "recipes/torso-r01/inputs.json",
+            "sweep": "axilla"
+          }
         }
       ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-right-axilla-teaching",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/axilla_ultrasound/recipes/torso-r01/inputs.json",
-        "sweep": "axilla"
-      }
+      "artifacts": [
+        {
+          "path": "evidence/geometry.json",
+          "bytes": 5430,
+          "sha256": "943feadbf70f53dc6f109fd4d3ff427bda79de2d2dff9ce1842ac2a3a0083a7a"
+        },
+        {
+          "path": "evidence/r02-geometry.json",
+          "sha256": "6ba8ef6216b1783ea175aa2934e5d2846c0762febce064edb4e2fe21ae3e4b4c",
+          "bytes": 7437
+        }
+      ],
+      "exports": [
+        {
+          "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
+          "bytes": 28832,
+          "localPath": "exports/r01/axillary-node.mesh"
+        },
+        {
+          "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
+          "bytes": 28832,
+          "localPath": "exports/r01/fatty-hilum.mesh"
+        },
+        {
+          "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
+          "bytes": 28832,
+          "localPath": "exports/r02/axillary-node.mesh"
+        },
+        {
+          "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
+          "bytes": 13532,
+          "localPath": "exports/r02/fatty-hilum.mesh"
+        },
+        {
+          "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+          "bytes": 46112,
+          "localPath": "exports/vessels-r01/axillary-artery.mesh"
+        },
+        {
+          "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+          "bytes": 46112,
+          "localPath": "exports/vessels-r01/axillary-vein.mesh"
+        },
+        {
+          "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+          "bytes": 71456,
+          "localPath": "exports/muscle-r01/axillary-muscle.mesh"
+        },
+        {
+          "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
+          "bytes": 2699324,
+          "localPath": "exports/torso-r01/torso.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "r02 covers gross capsule and hilar orientation for the matched modeled sweep.",
+        "The HRA node is an independent atlas donor. Its placement, scale and capsule acoustic closure are teaching adaptations.",
+        "The fatty hilar echo envelope is authored. Its geometry does not establish a patient-specific fatty hilum, histological identity, pathology or clinical measurement.",
+        "The original r01 schematic pack remains recoverable for the frozen prior study."
+      ]
     }
-  ],
-  "artifacts": [
-    {
-      "path": "models/axilla_ultrasound/evidence/geometry.json",
-      "bytes": 5430,
-      "sha256": "943feadbf70f53dc6f109fd4d3ff427bda79de2d2dff9ce1842ac2a3a0083a7a"
-    },
-    {
-      "path": "models/axilla_ultrasound/evidence/r02-geometry.json",
-      "sha256": "6ba8ef6216b1783ea175aa2934e5d2846c0762febce064edb4e2fe21ae3e4b4c",
-      "bytes": 7437
-    }
-  ],
-  "exports": [
-    {
-      "path": "models/axilla_ultrasound/exports/r01/axillary-node.mesh",
-      "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
-      "bytes": 28832
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/r01/fatty-hilum.mesh",
-      "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
-      "bytes": 28832
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/r02/axillary-node.mesh",
-      "sha256": "cb3ce959507f0f0f29d5a45b281979fc328ed211972436be697a9311d288264b",
-      "bytes": 28832
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/r02/fatty-hilum.mesh",
-      "sha256": "92e598fee343923009c8a5ae82cdcef13b78d6c38fdd6dceafdc82bc96bb5967",
-      "bytes": 13532
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-artery.mesh",
-      "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
-      "bytes": 46112
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-vein.mesh",
-      "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
-      "bytes": 46112
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/muscle-r01/axillary-muscle.mesh",
-      "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
-      "bytes": 71456
-    },
-    {
-      "path": "models/axilla_ultrasound/exports/torso-r01/torso.mesh",
-      "sha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
-      "bytes": 2699324
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "r02 covers gross capsule and hilar orientation for the matched modeled sweep.",
-    "The HRA node is an independent atlas donor. Its placement, scale and capsule acoustic closure are teaching adaptations.",
-    "The fatty hilar echo envelope is authored. Its geometry does not establish a patient-specific fatty hilum, histological identity, pathology or clinical measurement.",
-    "The original r01 schematic pack remains recoverable for the frozen prior study."
   ]
 }

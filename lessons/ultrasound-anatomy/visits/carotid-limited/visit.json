@@ -97,7 +97,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-arteries",
             "export": "right-cca",
-            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "right-cca.mesh",
@@ -121,7 +120,6 @@
           "ref": {
             "asset": "anatomy:authored:z-anatomy-carotid-fork",
             "export": "right-ica",
-            "record": "models/carotid_fork_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "right-ica.mesh",
@@ -145,7 +143,6 @@
           "ref": {
             "asset": "anatomy:authored:z-anatomy-carotid-fork",
             "export": "right-eca",
-            "record": "models/carotid_fork_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "right-eca.mesh",
@@ -169,7 +166,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-neck",
             "export": "right-jugular",
-            "record": "models/duplex_neck_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "right-jugular.mesh",
@@ -192,7 +188,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-neck",
             "export": "skin-display",
-            "record": "models/duplex_neck_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "skin-display.mesh",
@@ -216,7 +211,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-arteries",
             "export": "right-vertebral",
-            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "right-vertebral.mesh",
@@ -240,7 +234,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-arteries",
             "export": "left-cca",
-            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "left-cca.mesh",
@@ -264,7 +257,6 @@
           "ref": {
             "asset": "anatomy:authored:z-anatomy-carotid-fork",
             "export": "left-ica",
-            "record": "models/carotid_fork_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "left-ica.mesh",
@@ -288,7 +280,6 @@
           "ref": {
             "asset": "anatomy:authored:z-anatomy-carotid-fork",
             "export": "left-eca",
-            "record": "models/carotid_fork_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "left-eca.mesh",
@@ -312,7 +303,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-neck",
             "export": "left-jugular",
-            "record": "models/duplex_neck_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "left-jugular.mesh",
@@ -334,7 +324,6 @@
           "label": "Native atlas mandible",
           "file": "mandible.mesh",
           "ref": {
-            "record": "models/duplex_neck_z_anatomy/asset.record.json",
             "asset": "anatomy:z-anatomy:duplex-neck",
             "revision": "r01",
             "export": "mandible"
@@ -358,7 +347,6 @@
           "ref": {
             "asset": "anatomy:z-anatomy:duplex-arteries",
             "export": "left-vertebral",
-            "record": "models/carotid_duplex_z_anatomy/asset.record.json",
             "revision": "r01"
           },
           "file": "left-vertebral.mesh",

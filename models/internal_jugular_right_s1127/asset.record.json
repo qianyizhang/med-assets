@@ -1,172 +1,196 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:s1127:internal-jugular-right",
-  "title": "s1127 traced right internal jugular display",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/internal_jugular_right_s1127",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
-      "title": "s1127 contrast CT",
-      "subject": "s1127",
-      "sourceType": "external CT",
-      "url": "https://zenodo.org/records/10047263",
-      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
-      "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
-      "bytes": 35459438
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-right",
-      "title": "s1127 right carotid arterial exclusion label",
-      "subject": "s1127",
-      "sourceType": "external segmentation",
-      "url": "https://zenodo.org/records/10047263",
-      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
-      "sha256": "b96238f9bac2dab4a3467d5036816972dfc49529f2ba526fe8659a443c5281e2",
-      "bytes": 136036
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1127:brachiocephalic-vein-right",
-      "title": "s1127 right brachiocephalic label for inferior proximity",
-      "subject": "s1127",
-      "sourceType": "external segmentation",
-      "url": "https://zenodo.org/records/10047263",
-      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
-      "sha256": "fd870129e831239d6b1401529219d22321878852a8531d3e7043227830803451",
-      "bytes": 30658
-    },
-    {
-      "sourceId": "source:repo:s1127:right-jugular-contrast-trace",
-      "title": "Nine axial seeds and retained contrast-column trace",
-      "subject": "s1127",
-      "sourceType": "repository recipe",
-      "license": "Repository trace code; the contrast CT and masks retain source attribution.",
-      "path": "experiments/ultrasound-sweep/carotid_vein.py",
-      "sha256": "f5355665ef649364109bd3b389ae1deae7bd46c24104ed98d08d812c19cbca29",
-      "bytes": 2329,
-      "evidence": [
-        {
-          "path": "experiments/ultrasound-sweep/build_carotid.py",
-          "sha256": "0d9237ffd76a25c12061b5b477bf8a6ba65c2b777d9805af7ec505596a1bbb91",
-          "bytes": 24080
-        },
-        {
-          "path": "experiments/ultrasound-sweep/verify_carotid.py",
-          "sha256": "9f048e49bad9db1a8a6d49232a072869d86f171ba578074d00307d28c3c9d107",
-          "bytes": 7718
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_study.py",
-          "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
-          "bytes": 8947
-        },
-        {
-          "path": "experiments/ultrasound-sweep/build_thyroid.py",
-          "sha256": "cfb1bef678c16d82e5daa8f2fdd6a7a08f394b2b9ecded624810d6c1496cb4de",
-          "bytes": 16557
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        }
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "internal-jugular-vein-right",
-      "label": "Traced right internal jugular region",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:s1127:internal-jugular-right",
+      "title": "s1127 traced right internal jugular display",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "recipeEvidence": {
-        "path": "models/internal_jugular_right_s1127/rebuild.py",
-        "sha256": "ae8856f517b902695b6c18eafaaccc2c277cc19ff9a5f401f444ccde1da67faa",
-        "bytes": 1776
-      },
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "records/campaigns/ultrasound-refinement/wave-2b/carotid-right/frozen.json",
-        "sweep": "carotid-right",
-        "slot": "internal_jugular_vein_right"
-      },
-      "sourceIds": [
-        "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
-        "source:totalsegmentator-v2.0.1:s1127:carotid-right",
-        "source:totalsegmentator-v2.0.1:s1127:brachiocephalic-vein-right",
-        "source:repo:s1127:right-jugular-contrast-trace"
-      ],
-      "partIds": [
-        "internal-jugular-vein-right"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "internal-jugular-vein-right",
-          "path": "models/internal_jugular_right_s1127/exports/r01/internal-jugular-vein-right.mesh",
-          "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
-          "bytes": 53384,
-          "triangles": 2964,
-          "format": "mesh",
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
+          "title": "s1127 contrast CT",
+          "subject": "s1127",
+          "sourceType": "external CT",
+          "url": "https://zenodo.org/records/10047263",
+          "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+          "sha256": "4367b68d8c8e339ef52edbb819b53f199cf807b7475e0693190b5427e3f1c032",
+          "bytes": 35459438
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-right",
+          "title": "s1127 right carotid arterial exclusion label",
+          "subject": "s1127",
+          "sourceType": "external segmentation",
+          "url": "https://zenodo.org/records/10047263",
+          "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+          "sha256": "b96238f9bac2dab4a3467d5036816972dfc49529f2ba526fe8659a443c5281e2",
+          "bytes": 136036
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:brachiocephalic-vein-right",
+          "title": "s1127 right brachiocephalic label for inferior proximity",
+          "subject": "s1127",
+          "sourceType": "external segmentation",
+          "url": "https://zenodo.org/records/10047263",
+          "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+          "sha256": "fd870129e831239d6b1401529219d22321878852a8531d3e7043227830803451",
+          "bytes": 30658
+        },
+        {
+          "sourceId": "source:repo:s1127:right-jugular-contrast-trace",
+          "title": "Nine axial seeds and retained contrast-column trace",
+          "subject": "s1127",
+          "sourceType": "repository recipe",
+          "license": "Repository trace code; the contrast CT and masks retain source attribution.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid_vein.py"
+          },
+          "sha256": "f5355665ef649364109bd3b389ae1deae7bd46c24104ed98d08d812c19cbca29",
+          "bytes": 2329,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_carotid.py"
+              },
+              "sha256": "0d9237ffd76a25c12061b5b477bf8a6ba65c2b777d9805af7ec505596a1bbb91",
+              "bytes": 24080
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "verify_carotid.py"
+              },
+              "sha256": "9f048e49bad9db1a8a6d49232a072869d86f171ba578074d00307d28c3c9d107",
+              "bytes": 7718
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_study.py"
+              },
+              "sha256": "246be46cb81f43151fbb0e729f7ec3aec86395e8e2ff33ba26db37b39755072e",
+              "bytes": 8947
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "build_thyroid.py"
+              },
+              "sha256": "cfb1bef678c16d82e5daa8f2fdd6a7a08f394b2b9ecded624810d6c1496cb4de",
+              "bytes": 16557
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "partId": "internal-jugular-vein-right",
+          "label": "Traced right internal jugular region",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "sha256": "70138856095f2b90fc2c76c322c476e3efa99e40550635a930b0cdcf950ad211",
+            "bytes": 1810
+          },
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "records/campaigns/ultrasound-refinement/wave-2b/carotid-right",
+              "member": "frozen.json"
+            },
+            "sweep": "carotid-right",
+            "slot": "internal_jugular_vein_right"
+          },
+          "sourceIds": [
+            "source:totalsegmentator-v2.0.1:s1127:contrast-ct",
+            "source:totalsegmentator-v2.0.1:s1127:carotid-right",
+            "source:totalsegmentator-v2.0.1:s1127:brachiocephalic-vein-right",
+            "source:repo:s1127:right-jugular-contrast-trace"
+          ],
           "partIds": [
             "internal-jugular-vein-right"
           ],
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
+          "exports": [
+            {
+              "id": "internal-jugular-vein-right",
+              "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+              "bytes": 53384,
+              "triangles": 2964,
+              "format": "mesh",
+              "partIds": [
+                "internal-jugular-vein-right"
               ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/internal-jugular-vein-right.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
+          "bytes": 53384,
+          "localPath": "exports/r01/internal-jugular-vein-right.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": []
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/internal_jugular_right_s1127/exports/r01/internal-jugular-vein-right.mesh",
-      "sha256": "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d",
-      "bytes": 53384
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": []
+  ]
 }

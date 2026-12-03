@@ -6,17 +6,17 @@
   "baselineWorkedMetadataSha256": "d9603aefca2cfca8e3a44f7769c94251c85ae6df8f09c77a42a8530062ad02e8",
   "baselineWorkedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
   "compactedPredecessorVisitSha256": {
-    "abdomen-biliary-stone": "40a6d6ac91261b9688781969c398980410bd42b5b0ac4c4309d6dc3070d656c1",
-    "abdomen-limited-pancreas": "d8adaa2a0965dfd3b49df2d1afed513acad4c4d20068fcae432ef692db68e77d",
-    "abdomen-renal-obstruction": "1642fcee4d7544afae6af9b5b54f5ca8fd4b82d772db299c02e5e66eb93e99bf",
-    "abdomen-survey": "7363a3a473b44be3a6c4d0e5d347ace1da96b209bd711bea3b365e24068521c0",
-    "breast-axillary-node": "e4618c6e7729960233532e625cf12da884d07a8ef4afb73788fcd5fe6fdfb493",
-    "breast-limited": "56be7dbcfd735fabfa4c6c46496e8dd006542993d3b56ab8f2cc578444e4095a",
-    "breast-retroareolar-cyst": "a2f251040279aa89b49c686754b8ab2f810218cf655ccf8cd22a0404be3f3594",
-    "breast-supplemental-screening": "e4d3789a3e42087a4b372f0c95a417901a44fc612defebf25466dee0fb221c15",
-    "thyroid-limited": "6cf926a46297421f18e9e0cc9d69df435808085386996fbe57dd9eed485edd98",
-    "thyroid-nodule": "8dea082ced971593c542b2c6724fd782e756504fdbe2839a318e7379a223f80c",
-    "thyroid-normal": "e553890cb43c3ec0523937b3743becc20e58e18726bcc67481fc82a77947c339"
+    "abdomen-biliary-stone": "d07989a93da0530e6782ef6d16b88abc4463b4893a8348fb66939a9c96e3a230",
+    "abdomen-limited-pancreas": "6de9a5b23d6f1f45d4f330899de483a7e4bf9848751e254abeab60eb58f6ba68",
+    "abdomen-renal-obstruction": "0a223434be799443922176a132f07b3eaa60c9328c184d115829f841a320a7bc",
+    "abdomen-survey": "550e624d81894e456740c87e74328630bd1dd55984a6390b8a0465f0ff26be2d",
+    "breast-axillary-node": "869c519cb5713473a9d5d45544c83cc9663f4d72ce1e12f25583e5e7faaed1ea",
+    "breast-limited": "266e6149271a9f3eccdda1ca4970b5c14d671983b33a7d2966230be8c03e2c1d",
+    "breast-retroareolar-cyst": "9cddd3f8c425e9f2d76e19e779c1ed711b8509b62cf3e733f3e75ddc0fb4c5d3",
+    "breast-supplemental-screening": "7e4afefce82eaf5bfb9ac503eec45ef22cab5731b0e1a78abb5ecfdd5bce5c51",
+    "thyroid-limited": "c87d03547afa5c4e201408eda83e281447c2ea639d20ca35c7c5e8a3e333fc5e",
+    "thyroid-nodule": "edef7f0296d3d011f9b72ae56ad18e3f5ddd0d79c57f29297f17037fa9124a47",
+    "thyroid-normal": "84fdfe3a0f7f6c5bfba54d10c6581d9a1fb8049f46160d913175298a7d597771"
   },
   "decision": "wave-5-combined-lead-authorization-2026-12-02",
   "expected": {
@@ -437,6 +437,7 @@
     "src/assetkit/ultrasound/development.py",
     "src/assetkit/ultrasound/exemplars.py",
     "src/assetkit/ultrasound/gallery.py",
+    "src/assetkit/ultrasound/issued_refs.py",
     "src/assetkit/ultrasound/pathology.py",
     "src/assetkit/ultrasound/receipts.py",
     "src/assetkit/ultrasound/runtime.py",
@@ -686,7 +687,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-indeterminate.html",
-      "sha256": "f73f68f9134797a8a33b76ff40e36f8eebf26cd1d2e8c35e2c97746f5fa515fa"
+      "sha256": "f73f68f9134797a8a33b76ff40e36f8eebf26cd1d2e8c35e2c97746f5fa515fa",
+      "authoringSha256": "adeced7a97e1b1076e518cfc65eef030ceaf4073fa1557fc564ec28edcbdff48"
     },
     "aaa-negative": {
       "declaration": "lessons/ultrasound-anatomy/visits/aaa-negative/visit.json",
@@ -700,7 +702,8 @@
         }
       },
       "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-negative.html",
-      "sha256": "18fc21dfeda45ac6efcac13519668c5ecffba1108ba3d0eb5ea347adff8b026b"
+      "sha256": "18fc21dfeda45ac6efcac13519668c5ecffba1108ba3d0eb5ea347adff8b026b",
+      "authoringSha256": "6eec4848e12ea634744f6c22296f8e5ea05eb934d944dc8497d969e4f91f7b43"
     },
     "aaa-positive": {
       "declaration": "lessons/ultrasound-anatomy/visits/aaa-positive/visit.json",
@@ -724,7 +727,8 @@
         }
       },
       "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-positive.html",
-      "sha256": "92e2a71f670a30f02221831452a1d80b4f168d90a089e4987f9a9e00a340d3da"
+      "sha256": "92e2a71f670a30f02221831452a1d80b4f168d90a089e4987f9a9e00a340d3da",
+      "authoringSha256": "695e430991c3612120256accf5c63bed10c124f50f2dfe22ccc0d32fdf352f31"
     },
     "carotid-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/carotid-limited/visit.json",
@@ -784,7 +788,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-limited.html",
-      "sha256": "ae824427d245d4d76ca09461a06fa51ed73f72d719237fb77dfaff36e36f5c33"
+      "sha256": "ae824427d245d4d76ca09461a06fa51ed73f72d719237fb77dfaff36e36f5c33",
+      "authoringSha256": "486a050fed616533c3d33520df042abf76093b101a75e64737ccae6411e50e7e"
     },
     "carotid-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/carotid-normal/visit.json",
@@ -836,7 +841,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-normal.html",
-      "sha256": "26f3f25d9b80a3041f5bfb01888b016f45049d9beae07a519be724a9976603c8"
+      "sha256": "26f3f25d9b80a3041f5bfb01888b016f45049d9beae07a519be724a9976603c8",
+      "authoringSha256": "31037638655daafaafe9e4023056ac0c713508ec724b6b81cd69be6c689c3b41"
     },
     "carotid-plaque": {
       "declaration": "lessons/ultrasound-anatomy/visits/carotid-plaque/visit.json",
@@ -892,7 +898,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/carotid/wave5c-carotid-plaque.html",
-      "sha256": "24ba1a3e7356b27481d768b761c00e4cc60dd602cf98926968093dcd8f95123f"
+      "sha256": "24ba1a3e7356b27481d768b761c00e4cc60dd602cf98926968093dcd8f95123f",
+      "authoringSha256": "57fd0d2359f2228be41ec40d7a3ee1bb1d82d42789375d86f397ebada80aa21d"
     },
     "echo-aortic-stenosis": {
       "declaration": "lessons/ultrasound-anatomy/visits/echo-aortic-stenosis/visit.json",
@@ -911,7 +918,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-aortic-stenosis.html",
-      "sha256": "5713f68e7deb648ee879a37485d682c9e5f8195bb3ace6008a1db92d0e86c647"
+      "sha256": "5713f68e7deb648ee879a37485d682c9e5f8195bb3ace6008a1db92d0e86c647",
+      "authoringSha256": "bd0ca3ccea851a30bfe5686053f3cfdf81e70242181ccd1ba981d5c1422d2528"
     },
     "echo-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/echo-limited/visit.json",
@@ -943,7 +951,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-limited.html",
-      "sha256": "f57de9c76a03d59a6d3e2171f7995b3f50c68f500fde1fd3096ae3f7f1838ca2"
+      "sha256": "f57de9c76a03d59a6d3e2171f7995b3f50c68f500fde1fd3096ae3f7f1838ca2",
+      "authoringSha256": "0248bd049cf6de32d3478a897b213311062c0e505a1d5d03510aa088ff3a0c3f"
     },
     "echo-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/echo-normal/visit.json",
@@ -1033,14 +1042,16 @@
         }
       },
       "route": "/ultrasound-player/worked/tours/echo/wave5e-echo-normal.html",
-      "sha256": "ea0375df9d78f33d923fcc06af628227c76b67830bd19bd84283ae83835845c8"
+      "sha256": "ea0375df9d78f33d923fcc06af628227c76b67830bd19bd84283ae83835845c8",
+      "authoringSha256": "711a0e53d2cb925144745a2094db0df906a83ad0adcfdd49dbcb00c19ad97fd1"
     },
     "pregnancy-early-abnormal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-abnormal/visit.json",
       "exceptions": [],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-abnormal.html",
-      "sha256": "29b17b5039fa22bd731c2f85d7a0244afdb9022c22992711159dc57e47a48603"
+      "sha256": "29b17b5039fa22bd731c2f85d7a0244afdb9022c22992711159dc57e47a48603",
+      "authoringSha256": "afdb0118b9cdb44b2a0c0ab7bbb054a7c5ace5d18472fb12324152ceeba60e49"
     },
     "pregnancy-early-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-limited/visit.json",
@@ -1058,7 +1069,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-limited.html",
-      "sha256": "0be7429e3ee1f15cc8a5525678191d2f9af56963718414f00921b927db1034a0"
+      "sha256": "0be7429e3ee1f15cc8a5525678191d2f9af56963718414f00921b927db1034a0",
+      "authoringSha256": "e1b1356252e08917c208df931d9f1a95ee781d016142b8ea916db0b7b061d018"
     },
     "pregnancy-early-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-normal/visit.json",
@@ -1084,7 +1096,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-normal.html",
-      "sha256": "0cdfbf4b8a71ab3dd60ba149667daf0b1d1fc8156065860394592064deb0416a"
+      "sha256": "0cdfbf4b8a71ab3dd60ba149667daf0b1d1fc8156065860394592064deb0416a",
+      "authoringSha256": "8a7df5e7d436efbf2f54140e6bb7014bad6729292febccd645181a24a4dd2b73"
     },
     "pregnancy-first-abnormal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/visit.json",
@@ -1110,7 +1123,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-abnormal.html",
-      "sha256": "116ed59c02c58183203778b35d301ab7a7c0f215d60b371a960a5603323375fd"
+      "sha256": "116ed59c02c58183203778b35d301ab7a7c0f215d60b371a960a5603323375fd",
+      "authoringSha256": "0e443b1cb3f59d8a204188cac9dd12b99e4c95ea779e048fccda854263ef9c4b"
     },
     "pregnancy-first-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-limited/visit.json",
@@ -1146,7 +1160,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-limited.html",
-      "sha256": "95fb0f1ff264bc9d9fc936584db7fbe1e94e8aa95e5829e04ec221b7755ac1a4"
+      "sha256": "95fb0f1ff264bc9d9fc936584db7fbe1e94e8aa95e5829e04ec221b7755ac1a4",
+      "authoringSha256": "e4cdb60a5e92c5da2a53217f385e8b02ef1e4b4236470ccfa6150670925101e6"
     },
     "pregnancy-first-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-normal/visit.json",
@@ -1172,7 +1187,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-normal.html",
-      "sha256": "ba90210007a9f8d320b00a319b67796eae918cdd7e54ebd0585042b976e3dfe2"
+      "sha256": "ba90210007a9f8d320b00a319b67796eae918cdd7e54ebd0585042b976e3dfe2",
+      "authoringSha256": "0350e63e126632d0edc2b63799c3bc52cb22727081de0f888b4e390260d91bd9"
     },
     "pregnancy-late-abnormal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-late-abnormal/visit.json",
@@ -1197,7 +1213,8 @@
         }
       },
       "route": "/ultrasound-player/worked/tours/pregnancy-late/wave5d-pregnancy-late-abnormal.html",
-      "sha256": "a2a7958147fbc3134ab2873f240feaed43c8e114152917a37d23c2bfbc9b644e"
+      "sha256": "a2a7958147fbc3134ab2873f240feaed43c8e114152917a37d23c2bfbc9b644e",
+      "authoringSha256": "00b53b7834dcc3e4b82fc4b8d3a32d92e4a1b74244151efb50c82e0b32e7e19c"
     },
     "pregnancy-late-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-late-limited/visit.json",
@@ -1227,7 +1244,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-late/wave5d-pregnancy-late-limited.html",
-      "sha256": "303bef00d8ad72feafe77508996ec27b6b7605b803da71686a9e681579d4ff43"
+      "sha256": "303bef00d8ad72feafe77508996ec27b6b7605b803da71686a9e681579d4ff43",
+      "authoringSha256": "10e99558095792b68c23253c89f8a8f212366df8068de70a6f4cdeb5a159150e"
     },
     "pregnancy-late-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-late-normal/visit.json",
@@ -1244,7 +1262,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-late/wave5d-pregnancy-late-normal.html",
-      "sha256": "ee96e03556b6b44f1592f6e533faadfcafaf2a72e76af163b70a98bb742091d4"
+      "sha256": "ee96e03556b6b44f1592f6e533faadfcafaf2a72e76af163b70a98bb742091d4",
+      "authoringSha256": "688cfafee827155804db6e35d30b2cafac0b1634204c1cb95d06af965172d507"
     },
     "pregnancy-mid-abnormal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-mid-abnormal/visit.json",
@@ -1278,7 +1297,8 @@
         }
       },
       "route": "/ultrasound-player/worked/tours/pregnancy-mid/wave5d-pregnancy-mid-abnormal.html",
-      "sha256": "f3b62b813d163b7b7318a8a9026eef85ba1ff7e1cca832cf4c713727040e8cfd"
+      "sha256": "f3b62b813d163b7b7318a8a9026eef85ba1ff7e1cca832cf4c713727040e8cfd",
+      "authoringSha256": "5b3e7b7fb219f88df08699e3fc01cb9620559ea2f0c3abc529cb962d524ef3c7"
     },
     "pregnancy-mid-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-mid-limited/visit.json",
@@ -1320,7 +1340,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-mid/wave5d-pregnancy-mid-limited.html",
-      "sha256": "1526cfd0a4007f483a187f8abd8447128ea8e3ebbdc61507279a92dae6f70cce"
+      "sha256": "1526cfd0a4007f483a187f8abd8447128ea8e3ebbdc61507279a92dae6f70cce",
+      "authoringSha256": "8bff7db470641ad62d51c9809630c425b1f5f210bf633bb1b097bb5fc5e24cf4"
     },
     "pregnancy-mid-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-mid-normal/visit.json",
@@ -1346,7 +1367,8 @@
       ],
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-mid/wave5d-pregnancy-mid-normal.html",
-      "sha256": "4543b61812a937068a1e0852025c341f9457071e49871991ad1a6b8499624546"
+      "sha256": "4543b61812a937068a1e0852025c341f9457071e49871991ad1a6b8499624546",
+      "authoringSha256": "bff75e65d5841dcd7398c30f188c21d577f6e2df546e086d845654ffe190fcd1"
     }
   },
   "wave": "5C-5E"

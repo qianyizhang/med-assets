@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -10,6 +9,8 @@ import numpy as np
 from build_study import AFFINE, volume
 from scipy import ndimage
 from skimage.measure import euler_number, marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 MASK_SHA = "44504ba513ec6292a4a030c097948f546054ea36fdfbca7b6896103cf1b488e0"
@@ -135,7 +136,7 @@ def main():
         ],
         check=True,
     )
-    revisions = json.loads((HERE / "asset.record.json").read_text())["revisions"]
+    revisions = load_recipe_asset(HERE / "asset.record.json")["revisions"]
     pins = next(row["exports"] for row in revisions if row["revisionId"] == args.revision)
     for pin in pins:
         output = args.work / f"{pin['id']}.mesh"

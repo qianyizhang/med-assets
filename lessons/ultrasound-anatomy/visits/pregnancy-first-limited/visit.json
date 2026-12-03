@@ -77,7 +77,6 @@
           "id": "uterus",
           "label": "Uterus and cervix",
           "ref": {
-            "record": "models/pregnancy_first_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
             "export": "uterus"
@@ -94,7 +93,6 @@
           "id": "amniotic-fluid",
           "label": "Amniotic cavity",
           "ref": {
-            "record": "models/pregnancy_first_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
             "export": "amniotic-fluid"
@@ -111,7 +109,6 @@
           "id": "placenta",
           "label": "Posterior placenta",
           "ref": {
-            "record": "models/pregnancy_first_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
             "export": "placenta"
@@ -128,7 +125,6 @@
           "id": "torso",
           "label": "Maternal exterior",
           "ref": {
-            "record": "models/pregnancy_first_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r03",
             "export": "torso"
@@ -145,7 +141,6 @@
           "id": "umbilical-cord",
           "label": "Umbilical cord",
           "ref": {
-            "record": "models/pregnancy_first_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r02",
             "export": "umbilical-cord"
@@ -162,7 +157,6 @@
           "id": "fetus",
           "label": "Fetal surface",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "fetus"
@@ -179,7 +173,6 @@
           "id": "calvarium",
           "label": "Calvarium",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "calvarium"
@@ -196,7 +189,6 @@
           "id": "falx",
           "label": "Falx",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "falx"
@@ -213,7 +205,6 @@
           "id": "choroid-plexus",
           "label": "Paired choroid plexuses",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "choroid-plexus"
@@ -230,7 +221,6 @@
           "id": "fetal-bladder",
           "label": "Fetal bladder",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "fetal-bladder"
@@ -247,7 +237,6 @@
           "id": "nasal-bone",
           "label": "Nasal bone",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "nasal-bone"
@@ -264,7 +253,6 @@
           "id": "spinal-echoes",
           "label": "Spinal echoes",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "spinal-echoes"
@@ -281,7 +269,6 @@
           "id": "cardiac-region",
           "label": "Cardiac interface",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "cardiac-region"
@@ -299,7 +286,6 @@
           "id": "stomach",
           "label": "Left-sided stomach",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "stomach"
@@ -316,7 +302,6 @@
           "id": "nuchal-fluid",
           "label": "Nuchal fluid",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "nuchal-fluid"
@@ -333,7 +318,6 @@
           "id": "posterior-skin",
           "label": "Posterior fetal skin",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "posterior-skin"
@@ -350,7 +334,6 @@
           "id": "amnion-fold",
           "label": "Adjacent amnion fold",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "amnion-fold"
@@ -367,7 +350,6 @@
           "id": "cervical-canal",
           "label": "Cervical canal and internal os",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "cervical-canal"
@@ -384,7 +366,6 @@
           "id": "right-arm",
           "label": "Right arm",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "right-arm"
@@ -401,7 +382,6 @@
           "id": "left-arm",
           "label": "Left arm",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "left-arm"
@@ -418,7 +398,6 @@
           "id": "right-leg",
           "label": "Right leg",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "right-leg"
@@ -435,7 +414,6 @@
           "id": "left-leg",
           "label": "Left leg",
           "ref": {
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json",
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
             "export": "left-leg"

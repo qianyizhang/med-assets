@@ -91,7 +91,6 @@
           "file": "torso.mesh",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r06",
             "export": "torso"
           },
@@ -108,7 +107,6 @@
           "label": "Uterus",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "maternal-context-r01",
             "export": "uterus"
           },
@@ -126,7 +124,6 @@
           "label": "Amniotic cavity",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "amniotic-cavity"
           },
@@ -144,7 +141,6 @@
           "label": "Fitted upper anterior placenta",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r04",
             "export": "placenta"
           },
@@ -162,7 +158,6 @@
           "label": "Fetus",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r03",
             "export": "fetus"
           },
@@ -180,7 +175,6 @@
           "label": "Cord",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r01",
             "export": "cord"
           },
@@ -198,7 +192,6 @@
           "label": "Cervical canal",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r05",
             "export": "cervical-canal"
           },
@@ -216,7 +209,6 @@
           "label": "Maternal bladder",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r05",
             "export": "maternal-bladder"
           },
@@ -234,7 +226,6 @@
           "label": "Calvarium",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late",
-            "record": "models/pregnancy_late_ultrasound/asset.record.json",
             "revision": "r02",
             "export": "calvarium"
           },
@@ -252,7 +243,6 @@
           "label": "Calibrated calvarial circumference",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "head"
           },
@@ -270,7 +260,6 @@
           "label": "Calibrated abdominal skin",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "abdomen"
           },
@@ -288,7 +277,6 @@
           "label": "Calibrated ossified femoral shaft",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "femur"
           },
@@ -306,7 +294,6 @@
           "label": "Cavum",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "cavum"
           },
@@ -324,7 +311,6 @@
           "label": "Falx",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "falx"
           },
@@ -342,7 +328,6 @@
           "label": "Thalami",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "thalami"
           },
@@ -360,7 +345,6 @@
           "label": "Stomach",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "stomach"
           },
@@ -378,7 +362,6 @@
           "label": "Umbilical vein",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-normal-worked",
-            "record": "models/pregnancy_late_normal_worked/asset.record.json",
             "revision": "r01",
             "export": "umbilical-vein"
           },
@@ -396,7 +379,6 @@
           "label": "Umbilical vein",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-free-loop-artery",
-            "record": "models/pregnancy_late_free_loop_artery/asset.record.json",
             "revision": "r01",
             "export": "vein"
           },
@@ -414,7 +396,6 @@
           "label": "Opposite umbilical artery",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-free-loop-artery",
-            "record": "models/pregnancy_late_free_loop_artery/asset.record.json",
             "revision": "r01",
             "export": "opposite-artery"
           },
@@ -432,7 +413,6 @@
           "label": "Sampled free-loop umbilical artery",
           "ref": {
             "asset": "anatomy:authored:pregnancy-late-free-loop-artery",
-            "record": "models/pregnancy_late_free_loop_artery/asset.record.json",
             "revision": "r01",
             "export": "artery"
           },

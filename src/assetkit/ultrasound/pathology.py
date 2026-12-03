@@ -6,6 +6,7 @@ from hashlib import sha256
 
 from assetkit import AssetRegistry
 from assetkit.blobs import read_verified
+from assetkit.package_records import record_assets
 from assetkit.registry import RecordExportRef
 from med_assets.ultrasound.sweep import validate_mesh
 
@@ -114,9 +115,12 @@ def bind_pathology(repo, destination, evidence, consumer):
         )
         subjects[part] = subject
         if ref.record not in records:
-            records[ref.record] = json.loads((repo / ref.record).read_text())
+            _, rows = record_assets(json.loads((repo / ref.record).read_text()), ref.record)
+            records[ref.record] = {row["assetId"]: row for row in rows}
         revision = next(
-            row for row in records[ref.record]["revisions"] if row["revisionId"] == ref.revision
+            row
+            for row in records[ref.record][ref.asset]["revisions"]
+            if row["revisionId"] == ref.revision
         )
         sources[part] = revision["sourceIds"]
 

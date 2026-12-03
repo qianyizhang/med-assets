@@ -1,5 +1,7 @@
 """Replay the mid-trimester worked biometry and head/limb visit fragments."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import subprocess
@@ -82,7 +84,7 @@ def load_port(key, kind):
         port, owner, rev = key, VARIANT, 'r01'
         tissue, color, opacity = ('wall', '#ffedbf', .84)
     model_path = REPO / 'models' / owner / 'asset.record.json'
-    record = json.loads(model_path.read_bytes())
+    record = load_recipe_asset(model_path)
     revision, = [row for row in record['revisions'] if row['revisionId'] == rev]
     export, = [row for row in revision['exports'] if row['id'] == port]
     path = REPO / export['path']

@@ -1,5 +1,7 @@
 """Replay the first-trimester normal visit from the exact Wave 5B portable player."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import subprocess
@@ -103,7 +105,7 @@ def freeze(manifest, player):
 def load_part(part):
     owner, revision, tissue, color, opacity = PARTS[part]
     record_path = REPO / 'models' / RECORDS[owner] / 'asset.record.json'
-    record = json.loads(record_path.read_bytes())
+    record = load_recipe_asset(record_path)
     rev, = (item for item in record['revisions'] if item['revisionId'] == revision)
     export, = (item for item in rev['exports'] if item['id'] == part)
     if part == 'cervical-canal':

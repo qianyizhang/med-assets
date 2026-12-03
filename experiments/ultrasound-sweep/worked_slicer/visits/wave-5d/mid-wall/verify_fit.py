@@ -1,5 +1,7 @@
 """Check exact ports and physical relationships for the mid-trimester wall slice."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import shutil
@@ -51,7 +53,7 @@ def check_ports(temp, output):
     for key in STYLE:
         spec, body = read_part(key)
         ref = spec["ref"]
-        owner = read(REPO / ref["record"])
+        owner = load_recipe_asset(REPO / ref['record'])
         claim = next(
             e
             for r in owner["revisions"]

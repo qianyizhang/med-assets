@@ -1,13 +1,14 @@
 """Replay the exact T12–L5 screening display union from the native s1233 label set."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 
 from build_abdomen import mesh_from_mask
 from build_aortic_screening import PINS, VERTEBRAE
 from build_study import volume
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 
@@ -23,7 +24,7 @@ def main():
     for level in rest:
         spine |= volume(masks / f"{level}.nii.gz", PINS[level], "u1")
     packed = mesh_from_mask(spine, (117, 237))
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     (revision,) = record["revisions"]
     (port,) = revision["exports"]
     digest = sha256(packed).hexdigest()

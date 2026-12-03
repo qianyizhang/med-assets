@@ -1,5 +1,7 @@
 """Replay late abnormal registered acquisitions, biometry, and physical arterial sites."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import csv
 import importlib.util
@@ -116,7 +118,7 @@ def load_part(key):
         record, revision, name = ARTERY, "r01", key
     else:
         record, revision, name = FIT, "r01", key
-    owner = read(REPO / record)
+    owner = load_recipe_asset(REPO / record)
     export = next(
         e
         for r in owner["revisions"]

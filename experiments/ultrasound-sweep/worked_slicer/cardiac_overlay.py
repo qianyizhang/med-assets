@@ -1,5 +1,7 @@
 """Add the registered standalone cardiac exam to a verified Wave 5D player."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import mimetypes
 from hashlib import sha256
@@ -43,7 +45,7 @@ def bind_geometry(cardiac):
     registered = cardiac / "registered"
     (registered / "meshes").mkdir(parents=True)
     for family, owner in OWNERS.items():
-        record = read(REPO / owner)
+        record = load_recipe_asset(REPO / owner)
         (revision,) = record["revisions"]
         for row in revision["exports"]:
             key = row["id"]

@@ -1,5 +1,7 @@
 """Check the fitted ports, exact contact, insertion, and signed signal."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import shutil
@@ -34,7 +36,7 @@ from worked_slicer.pregnancy_runtime import modules
 def exact_port(part, body):
     ref = part["ref"]
     path = ref["record"]
-    owner = read(REPO / path)
+    owner = load_recipe_asset(REPO / path)
     export = next(
         e
         for r in owner["revisions"]
@@ -161,8 +163,8 @@ def main():
         raise ValueError("Fetal insertion central ray does not cross the cord and abdominal wall")
     if not cord_ends[0] < body_ends[0] < insertion[1] < cord_ends[1] < body_ends[1]:
         raise ValueError("Fetal insertion no longer crosses the anterior abdominal wall")
-    maternal = read(REPO / FIRST)
-    reuse = read(REPO / LIMITED)
+    maternal = load_recipe_asset(REPO / FIRST)
+    reuse = load_recipe_asset(REPO / LIMITED)
     source_frame = maternal["revisions"][0]["frame"]
     canal_frame = reuse["revisions"][0]["frame"]
     if any(

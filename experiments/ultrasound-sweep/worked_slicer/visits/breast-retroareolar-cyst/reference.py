@@ -1,5 +1,7 @@
 """Independent geometric and acoustic sample reference for the two cyst cuts."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import os
@@ -52,7 +54,7 @@ def part_rows():
     rows, exports = [], {}
     for part, (owner, revision, export, file, label, color, tissue, opacity) in PARTS.items():
         record_path = f"{owner}/asset.record.json"
-        asset = json.loads((REPO / record_path).read_bytes())["assetId"]
+        asset = load_recipe_asset(REPO / record_path)["assetId"]
         reference = {"asset": asset, "revision": revision, "export": export, "record": record_path}
         _, _, item = registry.require_record_export(RecordExportRef.model_validate(reference))
         exports[part] = item.path

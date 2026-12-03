@@ -11,6 +11,8 @@ import numpy as np
 from prepare_scenes import mesh_bytes
 from skin_display import exterior_mesh
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 OWNER = Path(__file__).resolve().parent
 REPO = OWNER.parents[1]
 
@@ -25,7 +27,7 @@ def checked_bytes(path: Path, sha256: str) -> bytes:
 def rebuild(atlas_path: Path, output: Path) -> None:
     if output.exists():
         raise FileExistsError(f"Choose a fresh output directory: {output}")
-    record = json.loads((OWNER / "asset.record.json").read_bytes())
+    record = load_recipe_asset(OWNER / "asset.record.json")
     (source,) = record["sources"]
     manifest = json.loads(checked_bytes(REPO / source["path"], source["sha256"]))
     for evidence in source["evidence"]:

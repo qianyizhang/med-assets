@@ -71,12 +71,12 @@ function modulePin(name) {
 function ports() {
   return ['chambers','valves','chest'].flatMap((family) => {
     const owner = 'models/cardiac_echo_' + family + '/asset.record.json';
-    const data = parse(owner);
+    const [data] = parse(owner).assets;
     const [revision] = data.revisions;
     const exterior = family === 'chest';
     return revision.exports.filter(({id}) => !id.startsWith('as-')).map(({id, sha256, bytes}) => ({
       id, label: id.replaceAll('-', ' '), file: id + '.mesh',
-      ref: {record: owner, asset: data.assetId, revision: revision.revisionId, export: id},
+      ref: {asset: data.assetId, revision: revision.revisionId, export: id},
       sha256, bytes, tissue: exterior ? null : 'gland', displayOnly: exterior,
       ...(id === 'skin' && {skin: true}), color: exterior ? '#aaa39a' : '#a95257', opacity: exterior ? .32 : .75,
     }));

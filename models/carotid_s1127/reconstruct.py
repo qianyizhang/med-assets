@@ -148,7 +148,9 @@ def replay(owner, side, mask_sha, shape, affine):
         ],
         check=True,
     )
-    pins = json.loads((owner / "asset.record.json").read_text())["revisions"][0]["exports"]
+    pins = json.loads((owner / "asset.record.json").read_text())["assets"][0]["revisions"][0][
+        "exports"
+    ]
     for pin in pins:
         artifact = args.work / Path(pin["path"]).name
         payload = artifact.read_bytes()

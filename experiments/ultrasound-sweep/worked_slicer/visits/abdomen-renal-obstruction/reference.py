@@ -1,5 +1,7 @@
 """Rebuild the registered renal/bladder acquisition and its independent cuts."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import os
@@ -191,7 +193,7 @@ def inputs(frozen):
 def export_for(identifier):
     model, revision, key, *_ = PARTS[identifier]
     package = Path("models") / model / "asset.record.json"
-    record = json.loads((REPO / package).read_bytes())
+    record = load_recipe_asset(REPO / package)
     version = next(row for row in record["revisions"] if row["revisionId"] == revision)
     export = next(row for row in version["exports"] if row["id"] == key)
     return {

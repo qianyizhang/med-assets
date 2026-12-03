@@ -21,6 +21,12 @@ EXPECTED = (
 
 
 def test_exterior_pins_are_exact_recipe_readers_without_runtime_cost(tmp_path: Path) -> None:
+    from assetkit.discovery import manifests
+
+    for declaration in manifests(REPO, "asset.record.json"):
+        copy = tmp_path / declaration.relative_to(REPO)
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_bytes(declaration.read_bytes())
     atlas = read_exterior_atlas(REPO)
     assert (
         tuple((ref.asset, ref.revision, ref.export, ref.record) for ref in atlas.inputs())
@@ -61,7 +67,9 @@ def test_exterior_pins_are_exact_recipe_readers_without_runtime_cost(tmp_path: P
     unrelated = tmp_path / "unrelated/asset.record.json"
     unrelated.parent.mkdir()
     unrelated.write_text("broken JSON")
-    assert AssetRegistry.load_records(tmp_path, (ref.record for ref in atlas.inputs())) == registry
+    # Both sources now depend on the package index to resolve governed evidence.
+    with pytest.raises(AssetKitError, match="Invalid declaration"):
+        AssetRegistry.load_records(tmp_path, (ref.record for ref in atlas.inputs()))
     wrong_record = atlas.skin.model_copy(update={"record": atlas.skeleton.record})
     with pytest.raises(AssetKitError, match="outside its declared record"):
         registry.require_record_export(wrong_record)

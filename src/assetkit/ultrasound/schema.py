@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from assetkit.blobs import read_verified
-from assetkit.registry import AssetRegistry, BytePin, ExportRef, RecordExportRef
+from assetkit.registry import AssetRegistry, BytePin, ExportRef
 from med_assets.artifacts import (
     HEX64,
     claim_identity,
@@ -17,6 +17,8 @@ from med_assets.artifacts import (
     unique_keys,
     verify_bytes,
 )
+
+from .issued_refs import ISSUED_OWNERS, ISSUED_POSITIONS
 
 MODES = {"ct-raster", "runtime-slicer"}
 EXCEPTIONS = {"diffuse-interface", "acoustic-phenomenon", "signal-measurement", "procedural-motion"}
@@ -29,10 +31,6 @@ ACCURACY_FILES = (
     ("shadowAccuracy", "shadow-witness.json"),
     ("reusedAccuracy", "reused-accuracy.json"),
 )
-# The sealed player embeds this historical field. It has no role in source lookup.
-FROZEN_PLAYER_RECORDS = {
-    ("thyroid-nodule", "thyroid"): "models/thyroid_s1127/asset.record.json",
-}
 
 
 def slug(value):
@@ -76,13 +74,8 @@ def check_pose(pose):
 
 
 def part_registry(repo, parts):
-    """Share one declaration read across all parts, using targeted reads for legacy-only input."""
-    refs = [part["ref"] for part in parts]
-    if any(not isinstance(ref, dict) or "record" not in ref for ref in refs):
-        return AssetRegistry.discover(repo)
-    return AssetRegistry.load_records(
-        repo, sorted({RecordExportRef.from_json(ref, context="Worked part").record for ref in refs})
-    )
+    """Index exports once for the authored visit set."""
+    return AssetRegistry.discover(repo)
 
 
 def visit_parts(declarations):
@@ -92,21 +85,17 @@ def visit_parts(declarations):
 def binding_path(registry, part, coordinates, *, visit, sweep):
     raw = part["ref"]
     context = f"{visit}/{part['id']}"
-    if (
-        isinstance(raw, dict)
-        and "record" in raw
-        and (visit, part["id"]) not in FROZEN_PLAYER_RECORDS
-    ):
-        _, _, export = registry.require_record_export(
-            RecordExportRef.from_json(raw, context=context)
-        )
-        if not export.path or (part["sha256"], part["bytes"]) != (export.sha256, export.bytes):
-            raise ValueError(f"AssetKit identity differs from the mesh pin: {part['id']}")
-        return export.path
-
     ref = ExportRef.from_json(raw, context=context)
     export = registry.require_export(ref, expected=BytePin(part["sha256"], part["bytes"]))
     grid = export.voxel_grid
+    if export.local_path is None:
+        raise ValueError(f"Worked playback requires a local mesh for {ref.key}")
+    if (
+        not coordinates.get("meshUnits")
+        or export.frame is None
+        or export.frame.convention != "voxel-index"
+    ):
+        return export.local_path
     # The migrated lesson consumes native voxel indices directly in its named case.
     identity = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
     if (
@@ -128,20 +117,35 @@ def binding_path(registry, part, coordinates, *, visit, sweep):
         )
     ):
         raise ValueError(f"Incompatible voxel placement for {ref.key} in {context}")
-    export.frame.require_voxel_sweep(sweep)
-    if export.local_path is None:
-        raise ValueError(f"Worked playback requires a local mesh for {ref.key}")
+    # Wave 5B Batch 1 approved this native-grid neighbor in these three
+    # Worked acquisitions. Its standalone carotid slot has a separate scope.
+    reviewed_neighbor = (
+        visit in {"thyroid-normal", "thyroid-nodule", "thyroid-limited"}
+        and part["id"] == "internal-jugular-right"
+        and ref.key == "anatomy:s1127:internal-jugular-right@r01:internal-jugular-vein-right"
+        and export.pin.sha256 == "3b75ca26d2fa1434ec08626e668ae6add45d8e5bea0e48e32b04d6df825b3e4d"
+        and sweep == "thyroid-right"
+        and export.frame.voxel_sweep_scope == ("carotid-right",)
+    )
+    if not reviewed_neighbor:
+        export.frame.require_voxel_sweep(sweep)
     return export.local_path
 
 
 def player_record(record):
-    """Reproduce the embedded record of the sealed player for the migrated binding."""
-    if not any(visit == record["id"] for visit, _ in FROZEN_PLAYER_RECORDS):
+    """Reproduce the issued HTML field order independently of the package checkout."""
+    layout = ISSUED_POSITIONS.get(record["id"])
+    if layout is None:
         return record
+    default, overrides = layout
     result = deepcopy(record)
     for part in result["workedSlicer"]["parts"]:
-        if alias := FROZEN_PLAYER_RECORDS.get((record["id"], part["id"])):
-            part["ref"]["record"] = alias
+        ref = part["ref"]
+        alias = ISSUED_OWNERS.get(ref["asset"])
+        if alias is not None and "record" not in ref:
+            fields = list(ref.items())
+            fields.insert(overrides.get(part["id"], default), ("record", alias))
+            part["ref"] = dict(fields)
     return result
 
 

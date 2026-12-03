@@ -217,7 +217,7 @@ class _Preview:
             if evidence := part.get("registrationEvidence"):
                 self.evidence(evidence, owner, context)
         for concept in row.get("concepts", []):
-            if path := concept.get("evidencePath"):
+            if isinstance(concept, dict) and (path := concept.get("evidencePath")):
                 concept["evidencePath"] = self.member(path, owner, context)
         for use in row.get("uses", []):
             if path := use.get("exportPath"):
@@ -272,6 +272,8 @@ class _Preview:
                 path = Path(source_path(recipe))
                 if not (self.repo / path).is_file():
                     path = old_owner / path
+                if replacement := self.mapping.get("ownedRecipes", {}).get(context, {}).get(recipe):
+                    path = owner / source_path(replacement)
                 path = self.relocated(path)
                 if path.is_relative_to(owner) and path != owner:
                     revision["recipe"] = self.within(path, owner, context)
@@ -361,6 +363,7 @@ def preview_package_migration(repo: Path, mapping: dict[str, Any]) -> dict[str, 
             "producerPins",
             "moves",
             "externalArtifacts",
+            "ownedRecipes",
         }
     ):
         issues.append(f"Unmapped migration field {key}")

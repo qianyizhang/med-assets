@@ -38,8 +38,7 @@ class CompactVisitTests(unittest.TestCase):
             return expanded
 
     def compare_page(self, original, resolved):
-        records = sorted({part['ref']['record'] for part in original['record']['workedSlicer']['parts']})
-        registry = AssetRegistry.load_records(REPO, records)
+        registry = AssetRegistry.discover(REPO)
         expected, expected_exports = schema.visit_data(original, registry)
         actual, exports = schema.visit_data(resolved, registry)
         self.assertEqual(exports, expected_exports)

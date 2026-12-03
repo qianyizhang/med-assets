@@ -1,13 +1,14 @@
 """Replay the separate native left and right screening iliac display meshes."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 
 from build_abdomen import mesh_from_mask
 from build_aortic_screening import PINS
 from build_study import volume
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 SIDES = ("left", "right")
@@ -19,7 +20,7 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--side", choices=SIDES, action="append")
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     (revision,) = record["revisions"]
     ports = {port["id"]: port for port in revision["exports"]}
     args.work.mkdir(parents=True)
@@ -30,7 +31,9 @@ def main():
         packed = mesh_from_mask(mask, (117, 237))
         digest = sha256(packed).hexdigest()
         if (digest, len(packed)) != (port["sha256"], port["bytes"]):
-            raise ValueError(f"{side}: replay does not match the retained screening display identity")
+            raise ValueError(
+                f"{side}: replay does not match the retained screening display identity"
+            )
         output = args.work / f"{port['id']}.mesh"
         with output.open("xb") as stream:
             stream.write(packed)

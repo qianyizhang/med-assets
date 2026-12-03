@@ -1,1309 +1,1376 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:bp3d:skin",
-  "title": "BodyParts3D outer body envelope",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/skin",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:bp3d-4-0:fj2810",
-      "title": "BodyParts3D 4.0 FJ2810 skin OBJ",
-      "sourceType": "external OBJ archive member",
-      "subject": "BodyParts3D 4.0 reference atlas",
-      "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
-      "externalMember": "isa_BP3D_4.0_obj_99/FJ2810.obj",
-      "sha256": "682f402206f15592acdeaae8ffb6b34c3e5c3267fa4685e63d2e4920ef2a80e0",
-      "bytes": 14465502,
-      "license": "BodyParts3D \u00a9 DBCLS, CC BY 4.0; historical OBJ headers retain CC BY-SA 2.1 Japan.",
-      "evidence": [
-        {
-          "path": "models/skin/exports/bp3d-envelope-r01/ATTRIBUTION.md",
-          "sha256": "c126b70825acd2e3bf7ea8a32d1f4755861cb524ce9c6095d6a509542b6c478b"
-        },
-        {
-          "path": "sources/datasets/bp3d-4.0-body-studies/external-source-map.json",
-          "sha256": "b025c166b0e9641be071733d03651558d58eec6f1e53422095dbde5f74ce3484"
-        }
-      ],
-      "limitations": [
-        "One adult male exterior for navigation. Assessment covers the retained body-outline views and recorded limits on hand and foot detail."
-      ]
-    },
-    {
-      "sourceId": "source:skin:teaching-economy-r01",
-      "title": "BodyParts3D 4.0 reference atlas source and replay for teaching-economy-r01",
-      "sourceType": "recipe source or retained provenance",
-      "subject": "BodyParts3D 4.0 reference atlas",
-      "license": "BodyParts3D \u00a9 DBCLS, CC BY 4.0. Historical source headers retain CC BY-SA 2.1 Japan.",
-      "evidence": [
-        {
-          "path": "models/skin/exports/teaching-economy-r01/README.md",
-          "sha256": "54deb8919bdeb473ac7c75c0d63f3796acae808398bc86832b5cd00eda1635c4"
-        },
-        {
-          "path": "models/skin/exports/bp3d-envelope-r01/ATTRIBUTION.md",
-          "sha256": "c126b70825acd2e3bf7ea8a32d1f4755861cb524ce9c6095d6a509542b6c478b"
-        },
-        {
-          "path": "models/skin/recipes/navigation-trial/README.md",
-          "sha256": "bd005671c80986a61675710cb139728e63501498a9ac40e1c92d8ecc07e96eed"
-        },
-        {
-          "path": "reviews/teaching-assessments/target-economy/editions.json",
-          "sha256": "41cf716ed0378889a41f438092e2b182fb43c2de17bcf633ab03f3d76803dc6e"
-        }
-      ],
-      "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
-      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
-      "bytes": 4901132
-    },
-    {
-      "sourceId": "source:bp3d-4-0:fj2810-native-envelope",
-      "title": "Exact native FJ2810 skin envelope input",
-      "sourceType": "AssetKit source export",
-      "subject": "BodyParts3D 4.0 reference atlas",
-      "license": "BodyParts3D \u00a9 DBCLS, CC BY 4.0.",
-      "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
-      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
-      "bytes": 4901132
-    },
-    {
-      "sourceId": "source:bp3d-4-0:s1233-registration-skeleton",
-      "title": "Exact native BodyParts3D skeleton for right-rib alignment",
-      "sourceType": "AssetKit source export",
-      "subject": "BodyParts3D 4.0 reference atlas",
-      "license": "BodyParts3D \u00a9 DBCLS, CC BY 4.0.",
-      "path": "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb",
-      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
-      "bytes": 11048256
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver-window",
-      "title": "s1233 CT and right ribs 6\u201310 contact registration inputs",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1233",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1233-liver-fit-r01/inputs.json",
-          "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
-        },
-        {
-          "path": "assemblies/workshop-s1233/inputs.json",
-          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
-        },
-        {
-          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
-          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows",
-      "title": "s1233 CT and right ribs 6\u201310 for the portal vein, pancreas and aorta contact fits",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1233",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json",
-          "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-          "bytes": 36104
-        },
-        {
-          "path": "models/skin/recipes/s1233-anterior-fits-r01/rebuild.py",
-          "sha256": "91f518467459f78c89a1484427408dbdc4d989b21cbaf3dcf9b30ec045d6edc7",
-          "bytes": 6167
-        },
-        {
-          "path": "models/skin/recipes/s1233-anterior-fits-r01/reduce.py",
-          "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
-          "bytes": 1129
-        },
-        {
-          "path": "models/skin/recipes/s1233-liver-fit-r01/rebuild.py",
-          "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
-          "bytes": 4859
-        },
-        {
-          "path": "models/skin/recipes/s1233-liver-fit-r01/reduce.py",
-          "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
-          "bytes": 2963
-        },
-        {
-          "path": "models/skin/recipes/navigation-trial/build.py",
-          "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
-          "bytes": 6995
-        },
-        {
-          "path": "assemblies/workshop-s1233/inputs.json",
-          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
-        },
-        {
-          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
-          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows",
-      "title": "s1233 CT and right ribs 6\u201310 for the spleen and both kidney flank contact fits",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1233",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1233-flank-fits-r01/inputs.json",
-          "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-          "bytes": 37107
-        },
-        {
-          "path": "models/skin/recipes/s1233-flank-fits-r01/rebuild.py",
-          "sha256": "0f585f73ddc614fc260b4ec43e840b00b359a58f801305afc0f2aa5d2002a8a0",
-          "bytes": 6823
-        },
-        {
-          "path": "models/skin/recipes/s1233-flank-fits-r01/reduce.py",
-          "sha256": "8910b16967dd62995f58c163232da80c3f0d07d2e679e668098a86e5025c588f",
-          "bytes": 1128
-        },
-        {
-          "path": "models/skin/recipes/s1233-liver-fit-r01/rebuild.py",
-          "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
-          "bytes": 4859
-        },
-        {
-          "path": "models/skin/recipes/s1233-liver-fit-r01/reduce.py",
-          "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
-          "bytes": 2963
-        },
-        {
-          "path": "models/skin/recipes/navigation-trial/build.py",
-          "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
-          "bytes": 6995
-        },
-        {
-          "path": "assemblies/workshop-s1233/inputs.json",
-          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
-        },
-        {
-          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
-          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows",
-      "title": "s1233 CT and registration labels for IVC and aortic-screening contact fits",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1233",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/inputs.json",
-          "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
-          "bytes": 26875
-        },
-        {
-          "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/rebuild.py",
-          "sha256": "c9a6e81328e7bc3a3198d906227b0e57efca7111473cfac94d62fe91df13513e",
-          "bytes": 7007
-        },
-        {
-          "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/reduce.py",
-          "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
-          "bytes": 1129
-        },
-        {
-          "path": "models/skin/recipes/s1233-liver-fit-r01/reduce.py",
-          "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
-          "bytes": 2963
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window",
-      "title": "s1233 CT and right ribs 6\u201310 for the gallbladder root contact fit",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1233",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1233-gallbladder-fit-r01/inputs.json",
-          "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
-          "bytes": 14740
-        },
-        {
-          "path": "models/skin/recipes/s1233-gallbladder-fit-r01/rebuild.py",
-          "sha256": "5da2d411659c9c8c1d3979c2ff559916f1d39f9f733aca5e6ebc481167ed9e51",
-          "bytes": 5985
-        },
-        {
-          "path": "models/skin/recipes/s1233-gallbladder-fit-r01/reduce.py",
-          "sha256": "d1f02a4add75081dc4bb103fd413d665ca8935791a3119fee3e4fd3ff667f52d",
-          "bytes": 1080
-        },
-        {
-          "path": "assemblies/workshop-s1233/inputs.json",
-          "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
-        },
-        {
-          "path": "body/anatomy-workshop-r1/docs/licenses/NOTICE.md",
-          "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
-        }
-      ]
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window",
-      "title": "s1127 CT and C7\u2013T4 and first/second rib labels for the bilateral thyroid contact fit",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1127",
-      "url": "https://zenodo.org/records/10047263",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
-          "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
-          "bytes": 7187
-        },
-        {
-          "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
-          "sha256": "a59131fe7bbd70c4416eac195e68369d84d80066d1645486226cdacd4c23061e",
-          "bytes": 8745
-        },
-        {
-          "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/reduce.py",
-          "sha256": "8b5558289795fb355ef24e49076f1807ada9eeaa965c16533ab42e6350e0a765",
-          "bytes": 5178
-        },
-        {
-          "path": "experiments/ultrasound-sweep/thyroid-tracks.json",
-          "sha256": "936cedfb656ca3a9ea7de743ca7245b9cdd1699d5ec6a4e6b3859731c7f74580",
-          "bytes": 3181
-        }
-      ]
-    },
-    {
-      "sourceId": "source:bp3d-4-0:s1127-registration-skeleton",
-      "title": "Exact native BodyParts3D skeleton for upper thoracic and cervical registration in s1127",
-      "sourceType": "AssetKit source export",
-      "subject": "BodyParts3D 4.0 reference atlas",
-      "license": "BodyParts3D \u00a9 DBCLS, CC BY 4.0.",
-      "path": "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb",
-      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
-      "bytes": 11048256
-    },
-    {
-      "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window",
-      "title": "Native s1127 bilateral carotid fitted exterior replay",
-      "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
-      "subject": "s1127",
-      "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
-      "evidence": [
-        {
-          "path": "models/skin/recipes/s1127-carotid-fit-r01/inputs.json",
-          "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
-          "bytes": 8744
-        },
-        {
-          "path": "models/skin/recipes/s1127-carotid-fit-r01/rebuild.py",
-          "sha256": "352814be6d61b5240342a96ee7d2b02e1424e404f95d6e2319d1085a8ec7a31d",
-          "bytes": 5586
-        },
-        {
-          "path": "models/skin/recipes/s1127-carotid-fit-r01/reduce.py",
-          "sha256": "4a301596ff698e8e4d8535f677435a925990b0438ba612c6b841b06eda1f0f48",
-          "bytes": 1904
-        },
-        {
-          "path": "models/skin/recipes/s1127-carotid-fit-r01/protect.py",
-          "sha256": "d54195167e538c217ea10547207b95b32d2d25373576b06324b5b80488c51bd0",
-          "bytes": 4339
-        }
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "skin",
-      "label": "Outer body envelope",
-      "selectors": [
-        "FJ2810 skin"
-      ],
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "bp3d-envelope-r01",
+      "assetId": "anatomy:bp3d:skin",
+      "title": "BodyParts3D outer body envelope",
+      "kind": "model",
       "status": "provisional",
-      "recipeEvidence": {
-        "path": "reviews/skin/2026-10-24-bp3d-envelope-r01-bounded-migration/bounded-record.json",
-        "sha256": "01e2803bd4afe35b3299adec371814e1c861790e4c48a5d941f416cd9ac52ec9"
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810"
-      ],
-      "frame": {
-        "convention": "glb-y-up-m",
-        "units": "m",
-        "axes": [
-          "right-handed",
-          "Y-up",
-          "+X atlas left",
-          "+Y superior",
-          "+Z anterior"
-        ],
-        "evidence": "sources/datasets/bp3d-4.0-body-studies/external-source-map.json"
-      },
-      "partIds": [
-        "skin"
-      ],
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "envelope",
-          "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
+          "sourceId": "source:bp3d-4-0:fj2810",
+          "title": "BodyParts3D 4.0 FJ2810 skin OBJ",
+          "sourceType": "external OBJ archive member",
+          "subject": "BodyParts3D 4.0 reference atlas",
+          "url": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+          "externalMember": "isa_BP3D_4.0_obj_99/FJ2810.obj",
+          "sha256": "682f402206f15592acdeaae8ffb6b34c3e5c3267fa4685e63d2e4920ef2a80e0",
+          "bytes": 14465502,
+          "license": "BodyParts3D © DBCLS, CC BY 4.0; historical OBJ headers retain CC BY-SA 2.1 Japan.",
+          "evidence": [
+            {
+              "path": "exports/bp3d-envelope-r01/ATTRIBUTION.md",
+              "sha256": "c126b70825acd2e3bf7ea8a32d1f4755861cb524ce9c6095d6a509542b6c478b"
+            },
+            {
+              "path": {
+                "owner": "sources/datasets/bp3d-4.0-body-studies",
+                "member": "external-source-map.json"
+              },
+              "sha256": "b025c166b0e9641be071733d03651558d58eec6f1e53422095dbde5f74ce3484"
+            }
+          ],
+          "limitations": [
+            "One adult male exterior for navigation. Assessment covers the retained body-outline views and recorded limits on hand and foot detail."
+          ]
+        },
+        {
+          "sourceId": "source:skin:teaching-economy-r01",
+          "title": "BodyParts3D 4.0 reference atlas source and replay for teaching-economy-r01",
+          "sourceType": "recipe source or retained provenance",
+          "subject": "BodyParts3D 4.0 reference atlas",
+          "license": "BodyParts3D © DBCLS, CC BY 4.0. Historical source headers retain CC BY-SA 2.1 Japan.",
+          "evidence": [
+            {
+              "path": "exports/teaching-economy-r01/README.md",
+              "sha256": "54deb8919bdeb473ac7c75c0d63f3796acae808398bc86832b5cd00eda1635c4"
+            },
+            {
+              "path": "exports/bp3d-envelope-r01/ATTRIBUTION.md",
+              "sha256": "c126b70825acd2e3bf7ea8a32d1f4755861cb524ce9c6095d6a509542b6c478b"
+            },
+            {
+              "path": "recipes/navigation-trial/README.md",
+              "sha256": "bd005671c80986a61675710cb139728e63501498a9ac40e1c92d8ecc07e96eed"
+            },
+            {
+              "path": {
+                "owner": "reviews/teaching-assessments/target-economy",
+                "member": "editions.json"
+              },
+              "sha256": "41cf716ed0378889a41f438092e2b182fb43c2de17bcf633ab03f3d76803dc6e"
+            }
+          ],
           "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
           "bytes": 4901132,
-          "format": "glb",
-          "triangles": 203382,
-          "partIds": [
-            "skin"
+          "ref": {
+            "asset": "anatomy:bp3d:skin",
+            "revision": "bp3d-envelope-r01",
+            "export": "envelope"
+          }
+        },
+        {
+          "sourceId": "source:bp3d-4-0:fj2810-native-envelope",
+          "title": "Exact native FJ2810 skin envelope input",
+          "sourceType": "AssetKit source export",
+          "subject": "BodyParts3D 4.0 reference atlas",
+          "license": "BodyParts3D © DBCLS, CC BY 4.0.",
+          "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+          "bytes": 4901132,
+          "ref": {
+            "asset": "anatomy:bp3d:skin",
+            "revision": "bp3d-envelope-r01",
+            "export": "envelope"
+          }
+        },
+        {
+          "sourceId": "source:bp3d-4-0:s1233-registration-skeleton",
+          "title": "Exact native BodyParts3D skeleton for right-rib alignment",
+          "sourceType": "AssetKit source export",
+          "subject": "BodyParts3D 4.0 reference atlas",
+          "license": "BodyParts3D © DBCLS, CC BY 4.0.",
+          "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+          "bytes": 11048256,
+          "ref": {
+            "asset": "anatomy:bp3d:skeleton",
+            "revision": "teaching-economy-r01",
+            "export": "skeleton"
+          }
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver-window",
+          "title": "s1233 CT and right ribs 6–10 contact registration inputs",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1233",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1233-liver-fit-r01/inputs.json",
+              "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
+            },
+            {
+              "path": {
+                "owner": "assemblies/workshop-s1233",
+                "member": "inputs.json"
+              },
+              "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+            },
+            {
+              "path": {
+                "asset": "anatomy:workshop:s1233-body",
+                "member": "docs/licenses/NOTICE.md"
+              },
+              "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows",
+          "title": "s1233 CT and right ribs 6–10 for the portal vein, pancreas and aorta contact fits",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1233",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1233-anterior-fits-r01/inputs.json",
+              "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
+              "bytes": 36104
+            },
+            {
+              "path": "recipes/s1233-anterior-fits-r01/rebuild.py",
+              "sha256": "91f518467459f78c89a1484427408dbdc4d989b21cbaf3dcf9b30ec045d6edc7",
+              "bytes": 6167
+            },
+            {
+              "path": "recipes/s1233-anterior-fits-r01/reduce.py",
+              "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
+              "bytes": 1129
+            },
+            {
+              "path": "recipes/s1233-liver-fit-r01/rebuild.py",
+              "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
+              "bytes": 4859
+            },
+            {
+              "path": "recipes/s1233-liver-fit-r01/reduce.py",
+              "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+              "bytes": 2963
+            },
+            {
+              "path": {
+                "owner": "records/package-evidence/a46749b2ac",
+                "member": "skin-navigation-build.py.original"
+              },
+              "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
+              "bytes": 6995
+            },
+            {
+              "path": {
+                "owner": "assemblies/workshop-s1233",
+                "member": "inputs.json"
+              },
+              "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+            },
+            {
+              "path": {
+                "asset": "anatomy:workshop:s1233-body",
+                "member": "docs/licenses/NOTICE.md"
+              },
+              "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows",
+          "title": "s1233 CT and right ribs 6–10 for the spleen and both kidney flank contact fits",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1233",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1233-flank-fits-r01/inputs.json",
+              "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
+              "bytes": 37107
+            },
+            {
+              "path": "recipes/s1233-flank-fits-r01/rebuild.py",
+              "sha256": "0f585f73ddc614fc260b4ec43e840b00b359a58f801305afc0f2aa5d2002a8a0",
+              "bytes": 6823
+            },
+            {
+              "path": "recipes/s1233-flank-fits-r01/reduce.py",
+              "sha256": "8910b16967dd62995f58c163232da80c3f0d07d2e679e668098a86e5025c588f",
+              "bytes": 1128
+            },
+            {
+              "path": "recipes/s1233-liver-fit-r01/rebuild.py",
+              "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
+              "bytes": 4859
+            },
+            {
+              "path": "recipes/s1233-liver-fit-r01/reduce.py",
+              "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+              "bytes": 2963
+            },
+            {
+              "path": {
+                "owner": "records/package-evidence/a46749b2ac",
+                "member": "skin-navigation-build.py.original"
+              },
+              "sha256": "47a6a756f2491becc0fa2bd6b68cbc510dcf9f0b5de2e64ce99a031427f02027",
+              "bytes": 6995
+            },
+            {
+              "path": {
+                "owner": "assemblies/workshop-s1233",
+                "member": "inputs.json"
+              },
+              "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+            },
+            {
+              "path": {
+                "asset": "anatomy:workshop:s1233-body",
+                "member": "docs/licenses/NOTICE.md"
+              },
+              "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows",
+          "title": "s1233 CT and registration labels for IVC and aortic-screening contact fits",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1233",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1233-ivc-screening-fits-r01/inputs.json",
+              "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
+              "bytes": 26875
+            },
+            {
+              "path": "recipes/s1233-ivc-screening-fits-r01/rebuild.py",
+              "sha256": "c9a6e81328e7bc3a3198d906227b0e57efca7111473cfac94d62fe91df13513e",
+              "bytes": 7007
+            },
+            {
+              "path": "recipes/s1233-ivc-screening-fits-r01/reduce.py",
+              "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
+              "bytes": 1129
+            },
+            {
+              "path": "recipes/s1233-liver-fit-r01/reduce.py",
+              "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
+              "bytes": 2963
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window",
+          "title": "s1233 CT and right ribs 6–10 for the gallbladder root contact fit",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1233",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1233-gallbladder-fit-r01/inputs.json",
+              "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
+              "bytes": 14740
+            },
+            {
+              "path": "recipes/s1233-gallbladder-fit-r01/rebuild.py",
+              "sha256": "5da2d411659c9c8c1d3979c2ff559916f1d39f9f733aca5e6ebc481167ed9e51",
+              "bytes": 5985
+            },
+            {
+              "path": "recipes/s1233-gallbladder-fit-r01/reduce.py",
+              "sha256": "d1f02a4add75081dc4bb103fd413d665ca8935791a3119fee3e4fd3ff667f52d",
+              "bytes": 1080
+            },
+            {
+              "path": {
+                "owner": "assemblies/workshop-s1233",
+                "member": "inputs.json"
+              },
+              "sha256": "961d6d63dbb22fdf20eafb38fb3914ed3b25953d773c80e26f0c3d88a7d447a0"
+            },
+            {
+              "path": {
+                "asset": "anatomy:workshop:s1233-body",
+                "member": "docs/licenses/NOTICE.md"
+              },
+              "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+            }
+          ]
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window",
+          "title": "s1127 CT and C7–T4 and first/second rib labels for the bilateral thyroid contact fit",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1127",
+          "url": "https://zenodo.org/records/10047263",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
+              "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
+              "bytes": 7187
+            },
+            {
+              "path": "recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
+              "sha256": "a59131fe7bbd70c4416eac195e68369d84d80066d1645486226cdacd4c23061e",
+              "bytes": 8745
+            },
+            {
+              "path": "recipes/s1127-thyroid-bilateral-fit-r01/reduce.py",
+              "sha256": "8b5558289795fb355ef24e49076f1807ada9eeaa965c16533ab42e6350e0a765",
+              "bytes": 5178
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "thyroid-tracks.json"
+              },
+              "sha256": "936cedfb656ca3a9ea7de743ca7245b9cdd1699d5ec6a4e6b3859731c7f74580",
+              "bytes": 3181
+            }
+          ]
+        },
+        {
+          "sourceId": "source:bp3d-4-0:s1127-registration-skeleton",
+          "title": "Exact native BodyParts3D skeleton for upper thoracic and cervical registration in s1127",
+          "sourceType": "AssetKit source export",
+          "subject": "BodyParts3D 4.0 reference atlas",
+          "license": "BodyParts3D © DBCLS, CC BY 4.0.",
+          "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+          "bytes": 11048256,
+          "ref": {
+            "asset": "anatomy:bp3d:skeleton",
+            "revision": "teaching-economy-r01",
+            "export": "skeleton"
+          }
+        },
+        {
+          "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window",
+          "title": "Native s1127 bilateral carotid fitted exterior replay",
+          "sourceType": "TotalSegmentator v2.0.1 case and label identity ledger",
+          "subject": "s1127",
+          "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
+          "evidence": [
+            {
+              "path": "recipes/s1127-carotid-fit-r01/inputs.json",
+              "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
+              "bytes": 8744
+            },
+            {
+              "path": "recipes/s1127-carotid-fit-r01/rebuild.py",
+              "sha256": "352814be6d61b5240342a96ee7d2b02e1424e404f95d6e2319d1085a8ec7a31d",
+              "bytes": 5586
+            },
+            {
+              "path": "recipes/s1127-carotid-fit-r01/reduce.py",
+              "sha256": "4a301596ff698e8e4d8535f677435a925990b0438ba612c6b841b06eda1f0f48",
+              "bytes": 1904
+            },
+            {
+              "path": "recipes/s1127-carotid-fit-r01/protect.py",
+              "sha256": "d54195167e538c217ea10547207b95b32d2d25373576b06324b5b80488c51bd0",
+              "bytes": 4339
+            }
           ]
         }
       ],
-      "qualifications": []
-    },
-    {
-      "revisionId": "teaching-economy-r01",
-      "status": "provisional",
-      "recipeEvidence": {
-        "path": "models/skin/exports/teaching-economy-r01/README.md",
-        "sha256": "54deb8919bdeb473ac7c75c0d63f3796acae808398bc86832b5cd00eda1635c4"
-      },
-      "sourceIds": [
-        "source:skin:teaching-economy-r01"
-      ],
-      "frame": {
-        "convention": "glb-y-up-m",
-        "units": "m",
-        "axes": [
-          "right-handed",
-          "Y-up",
-          "+X atlas left",
-          "+Y superior",
-          "+Z anterior"
-        ],
-        "evidence": "sources/datasets/bp3d-4.0-body-studies/external-source-map.json"
-      },
-      "exports": [
+      "parts": [
         {
-          "id": "envelope",
-          "path": "models/skin/exports/teaching-economy-r01/skin_source_frame.glb",
-          "sha256": "e89de0c33f094e76ba909ba1d5a46a46cf994c0850c080abbf4be43993600b9d",
-          "bytes": 3480472,
-          "triangles": 144188,
-          "format": "glb",
+          "partId": "skin",
+          "label": "Outer body envelope",
+          "selectors": [
+            "FJ2810 skin"
+          ],
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "bp3d-envelope-r01",
+          "status": "provisional",
+          "recipeEvidence": {
+            "path": {
+              "owner": "reviews/skin/2026-10-24-bp3d-envelope-r01-bounded-migration",
+              "member": "bounded-record.json"
+            },
+            "sha256": "01e2803bd4afe35b3299adec371814e1c861790e4c48a5d941f416cd9ac52ec9"
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810"
+          ],
+          "frame": {
+            "convention": "glb-y-up-m",
+            "units": "m",
+            "axes": [
+              "right-handed",
+              "Y-up",
+              "+X atlas left",
+              "+Y superior",
+              "+Z anterior"
+            ],
+            "evidence": {
+              "owner": "sources/datasets/bp3d-4.0-body-studies",
+              "member": "external-source-map.json"
+            }
+          },
+          "partIds": [
+            "skin"
+          ],
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+              "bytes": 4901132,
+              "format": "glb",
+              "triangles": 203382,
+              "partIds": [
+                "skin"
+              ],
+              "localPath": "exports/bp3d-envelope-r01/skin_source_frame.glb"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "teaching-economy-r01",
+          "status": "provisional",
+          "recipeEvidence": {
+            "path": "exports/teaching-economy-r01/README.md",
+            "sha256": "54deb8919bdeb473ac7c75c0d63f3796acae808398bc86832b5cd00eda1635c4"
+          },
+          "sourceIds": [
+            "source:skin:teaching-economy-r01"
+          ],
+          "frame": {
+            "convention": "glb-y-up-m",
+            "units": "m",
+            "axes": [
+              "right-handed",
+              "Y-up",
+              "+X atlas left",
+              "+Y superior",
+              "+Z anterior"
+            ],
+            "evidence": {
+              "owner": "sources/datasets/bp3d-4.0-body-studies",
+              "member": "external-source-map.json"
+            }
+          },
+          "exports": [
+            {
+              "id": "envelope",
+              "sha256": "e89de0c33f094e76ba909ba1d5a46a46cf994c0850c080abbf4be43993600b9d",
+              "bytes": 3480472,
+              "triangles": 144188,
+              "format": "glb",
+              "partIds": [
+                "skin"
+              ],
+              "localPath": "exports/teaching-economy-r01/skin_source_frame.glb"
+            }
+          ],
+          "qualifications": [],
           "partIds": [
             "skin"
           ]
-        }
-      ],
-      "qualifications": [],
-      "partIds": [
-        "skin"
-      ]
-    },
-    {
-      "revisionId": "s1233-liver-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-liver-fit-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-liver-fit-r01/inputs.json",
-        "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:liver-window"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "liver",
-        "evidence": "models/skin/recipes/s1233-liver-fit-r01/inputs.json"
-      },
-      "exports": [
+        },
         {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-liver-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "revisionId": "s1233-liver-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-liver-fit-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-liver-fit-r01/inputs.json",
+            "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
           },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:liver-window"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
-          "bytes": 2625188,
-          "triangles": 145326
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-portal-vein-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-anterior-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json",
-        "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-        "bytes": 36104
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "portal-vein",
-        "evidence": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-portal-vein-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "liver",
+            "evidence": "recipes/s1233-liver-fit-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
+              "bytes": 2625188,
+              "triangles": 145326,
+              "localPath": "exports/s1233-liver-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-portal-vein-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-anterior-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-anterior-fits-r01/inputs.json",
+            "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
+            "bytes": 36104
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
-          "bytes": 2624684,
-          "triangles": 145298
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-pancreas-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-anterior-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json",
-        "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-        "bytes": 36104
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "pancreas",
-        "evidence": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-pancreas-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "portal-vein",
+            "evidence": "recipes/s1233-anterior-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
+              "bytes": 2624684,
+              "triangles": 145298,
+              "localPath": "exports/s1233-portal-vein-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-pancreas-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-anterior-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-anterior-fits-r01/inputs.json",
+            "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
+            "bytes": 36104
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
-          "bytes": 2625764,
-          "triangles": 145358
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-aorta-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-anterior-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json",
-        "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-        "bytes": 36104
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "aorta",
-        "evidence": "models/skin/recipes/s1233-anterior-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-aorta-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "pancreas",
+            "evidence": "recipes/s1233-anterior-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
+              "bytes": 2625764,
+              "triangles": 145358,
+              "localPath": "exports/s1233-pancreas-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-aorta-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-anterior-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-anterior-fits-r01/inputs.json",
+            "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
+            "bytes": 36104
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
-          "bytes": 2628176,
-          "triangles": 145492
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-spleen-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-flank-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-flank-fits-r01/inputs.json",
-        "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-        "bytes": 37107
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "spleen",
-        "evidence": "models/skin/recipes/s1233-flank-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-spleen-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "aorta",
+            "evidence": "recipes/s1233-anterior-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
+              "bytes": 2628176,
+              "triangles": 145492,
+              "localPath": "exports/s1233-aorta-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-spleen-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-flank-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-flank-fits-r01/inputs.json",
+            "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
+            "bytes": 37107
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
-          "bytes": 2620652,
-          "triangles": 145074
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-kidney-left-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-flank-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-flank-fits-r01/inputs.json",
-        "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-        "bytes": 37107
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "kidney-left",
-        "evidence": "models/skin/recipes/s1233-flank-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-kidney-left-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "spleen",
+            "evidence": "recipes/s1233-flank-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
+              "bytes": 2620652,
+              "triangles": 145074,
+              "localPath": "exports/s1233-spleen-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-kidney-left-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-flank-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-flank-fits-r01/inputs.json",
+            "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
+            "bytes": 37107
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
-          "bytes": 2621804,
-          "triangles": 145138
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-kidney-right-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-flank-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-flank-fits-r01/inputs.json",
-        "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-        "bytes": 37107
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "kidney-right",
-        "evidence": "models/skin/recipes/s1233-flank-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-kidney-right-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "kidney-left",
+            "evidence": "recipes/s1233-flank-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
+              "bytes": 2621804,
+              "triangles": 145138,
+              "localPath": "exports/s1233-kidney-left-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-kidney-right-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-flank-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-flank-fits-r01/inputs.json",
+            "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
+            "bytes": 37107
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
-          "bytes": 2622308,
-          "triangles": 145166
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-ivc-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-ivc-screening-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/inputs.json",
-        "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
-        "bytes": 26875
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "ivc",
-        "evidence": "models/skin/recipes/s1233-ivc-screening-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-ivc-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "kidney-right",
+            "evidence": "recipes/s1233-flank-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+              "bytes": 2622308,
+              "triangles": 145166,
+              "localPath": "exports/s1233-kidney-right-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-ivc-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-ivc-screening-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-ivc-screening-fits-r01/inputs.json",
+            "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
+            "bytes": 26875
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
-          "bytes": 2624720,
-          "triangles": 145300
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-aortic-screening-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-ivc-screening-fits-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-ivc-screening-fits-r01/inputs.json",
-        "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
-        "bytes": 26875
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "aortic-screening",
-        "evidence": "models/skin/recipes/s1233-ivc-screening-fits-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-aortic-screening-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "ivc",
+            "evidence": "recipes/s1233-ivc-screening-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
+              "bytes": 2624720,
+              "triangles": 145300,
+              "localPath": "exports/s1233-ivc-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-aortic-screening-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-ivc-screening-fits-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-ivc-screening-fits-r01/inputs.json",
+            "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
+            "bytes": 26875
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
-          "bytes": 2636024,
-          "triangles": 145928
-        }
-      ]
-    },
-    {
-      "revisionId": "s1233-gallbladder-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1233-gallbladder-fit-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1233-gallbladder-fit-r01/inputs.json",
-        "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
-        "bytes": 14740
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweep": "gallbladder",
-        "evidence": "models/skin/recipes/s1233-gallbladder-fit-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1233-gallbladder-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "aortic-screening",
+            "evidence": "recipes/s1233-ivc-screening-fits-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
+              "bytes": 2636024,
+              "triangles": 145928,
+              "localPath": "exports/s1233-aortic-screening-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-gallbladder-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-gallbladder-fit-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-gallbladder-fit-r01/inputs.json",
+            "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
+            "bytes": 14740
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
-          "bytes": 2625944,
-          "triangles": 145368
-        }
-      ]
-    },
-    {
-      "revisionId": "s1127-thyroid-bilateral-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
-        "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
-        "bytes": 7187
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1233-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweeps": [
-          "thyroid-left",
-          "thyroid-right"
-        ],
-        "slot": "torso",
-        "evidence": "models/skin/recipes/s1127-thyroid-bilateral-fit-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1127-thyroid-bilateral-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweep": "gallbladder",
+            "evidence": "recipes/s1233-gallbladder-fit-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
+              "bytes": 2625944,
+              "triangles": 145368,
+              "localPath": "exports/s1233-gallbladder-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1127-thyroid-bilateral-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
+            "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
+            "bytes": 7187
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-          "bytes": 2082536,
-          "triangles": 114544
-        }
-      ]
-    },
-    {
-      "revisionId": "s1127-carotid-fit-r01",
-      "status": "provisional",
-      "recipe": "models/skin/recipes/s1127-carotid-fit-r01/rebuild.py",
-      "recipeEvidence": {
-        "path": "models/skin/recipes/s1127-carotid-fit-r01/inputs.json",
-        "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
-        "bytes": 8744
-      },
-      "sourceIds": [
-        "source:bp3d-4-0:fj2810",
-        "source:bp3d-4-0:fj2810-native-envelope",
-        "source:bp3d-4-0:s1127-registration-skeleton",
-        "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window"
-      ],
-      "partIds": [
-        "skin"
-      ],
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "sweeps": [
-          "carotid-left",
-          "carotid-right"
-        ],
-        "slot": "torso",
-        "evidence": "models/skin/recipes/s1127-carotid-fit-r01/inputs.json"
-      },
-      "exports": [
-        {
-          "id": "torso",
-          "path": "models/skin/exports/s1127-carotid-fit-r01/torso.mesh",
-          "format": "mesh",
-          "variant": "fitted",
-          "voxelGrid": {
-            "case": "s1127",
-            "shape": [
-              275,
-              275,
-              409
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweeps": [
+              "thyroid-left",
+              "thyroid-right"
             ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -191.59765625
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -35.09765625
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                -311.0
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
+            "slot": "torso",
+            "evidence": "recipes/s1127-thyroid-bilateral-fit-r01/inputs.json"
           },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
+              "bytes": 2082536,
+              "triangles": 114544,
+              "localPath": "exports/s1127-thyroid-bilateral-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1127-carotid-fit-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1127-carotid-fit-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1127-carotid-fit-r01/inputs.json",
+            "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
+            "bytes": 8744
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1127-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window"
+          ],
           "partIds": [
             "skin"
           ],
-          "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
-          "bytes": 2204540,
-          "triangles": 121322
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweeps": [
+              "carotid-left",
+              "carotid-right"
+            ],
+            "slot": "torso",
+            "evidence": "recipes/s1127-carotid-fit-r01/inputs.json"
+          },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1127",
+                "shape": [
+                  275,
+                  275,
+                  409
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -191.59765625
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -35.09765625
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    -311.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
+              "bytes": 2204540,
+              "triangles": 121322,
+              "localPath": "exports/s1127-carotid-fit-r01/torso.mesh"
+            }
+          ]
         }
+      ],
+      "uses": [],
+      "unresolved": [
+        "The FJ2810 OBJ-to-GLB build environment is external and its replay is unverified. The bounded record preserves the source association and exact GLB.",
+        "Direct placement into s1233 is unverified. The ultrasound sweep applies its local fit to the contact window.",
+        "The Library teaching edition and the original ultrasound source are distinct exact payloads. The compact edition’s scope is whole-body navigation."
       ]
     }
-  ],
-  "uses": [],
-  "unresolved": [
-    "The FJ2810 OBJ-to-GLB build environment is external and its replay is unverified. The bounded record preserves the source association and exact GLB.",
-    "Direct placement into s1233 is unverified. The ultrasound sweep applies its local fit to the contact window.",
-    "The Library teaching edition and the original ultrasound source are distinct exact payloads. The compact edition\u2019s scope is whole-body navigation."
   ]
 }

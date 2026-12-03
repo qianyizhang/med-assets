@@ -24,3 +24,5 @@ PYTHONPATH=experiments/ultrasound-sweep python models/duplex_neck_z_anatomy/rebu
 ```
 
 The builder verifies the atlas manifest, inputs, and every output identity before installing the replay directory. Use the independent staged scene pins with `assetkit check-port` to verify the owned copies. The full Wave 5C-2 evidence remains in the local ignored bundle, including route bindings, every surface check, all 297 contact comparisons and matched visual diagnostics. [Lane evidence](../../.artifacts/wave-5c-bundles/batch-2/neck/README.md)
+
+The signed [review](review.json) covers the declaration at commit `ff7ca09c`. Its [offline copy](../../records/package-evidence/ff7ca09c/models--duplex_neck_z_anatomy--asset.record.json.original) matches the review’s owner-record digest and byte count. Current recipes resolve the v2 declaration in this package.

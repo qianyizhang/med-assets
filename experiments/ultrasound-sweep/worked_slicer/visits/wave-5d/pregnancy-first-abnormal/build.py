@@ -1,5 +1,7 @@
 """Replay and qualify the first-trimester abnormal Wave 5D visit."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import importlib.util
 import json
@@ -176,7 +178,7 @@ def replay_inputs(args, output):
 
 def part(key):
     path, revision, export = CONTEXT.get(key, (FIT, "r01", key))
-    owner = read(REPO / path)
+    owner = load_recipe_asset(REPO / path)
     row = next(
         e
         for r in owner["revisions"]

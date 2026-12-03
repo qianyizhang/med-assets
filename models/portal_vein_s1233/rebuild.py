@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-import json
 import subprocess
 from pathlib import Path
 
@@ -10,6 +9,8 @@ import numpy as np
 from build_study import AFFINE, volume
 from scipy import ndimage
 from skimage.measure import marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 ORGAN = "portal_vein_and_splenic_vein"
@@ -113,7 +114,7 @@ def main():
     payload = export.read_bytes()
     digest = hashlib.sha256(payload).hexdigest()
     record = HERE / "asset.record.json"
-    revisions = json.loads(record.read_text())["revisions"]
+    revisions = load_recipe_asset(record)["revisions"]
     pin = next(revision for revision in revisions if revision["revisionId"] == args.revision)[
         "exports"
     ][0]

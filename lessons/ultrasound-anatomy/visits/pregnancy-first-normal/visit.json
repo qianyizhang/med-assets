@@ -79,8 +79,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r03",
-            "export": "torso",
-            "record": "models/pregnancy_first_ultrasound/asset.record.json"
+            "export": "torso"
           },
           "file": "torso.mesh",
           "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
@@ -97,8 +96,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
-            "export": "uterus",
-            "record": "models/pregnancy_first_ultrasound/asset.record.json"
+            "export": "uterus"
           },
           "file": "uterus.mesh",
           "sha256": "58f67d9e5156b5fb126420407a92e473b7e982c581996818c071ebfc1fb15b70",
@@ -115,8 +113,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
-            "export": "amniotic-fluid",
-            "record": "models/pregnancy_first_ultrasound/asset.record.json"
+            "export": "amniotic-fluid"
           },
           "file": "amniotic-fluid.mesh",
           "sha256": "bc73905abc1a2543bd6a63bfb65aa6634307b28ce442346056709ed787f4b16f",
@@ -133,8 +130,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
-            "export": "placenta",
-            "record": "models/pregnancy_first_ultrasound/asset.record.json"
+            "export": "placenta"
           },
           "file": "placenta.mesh",
           "sha256": "1ee065f38af106f3e153c8b63ade21a0751dd8a1d0de2d821951692fd5912ecb",
@@ -151,8 +147,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "fetus",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "fetus"
           },
           "file": "fetus.mesh",
           "sha256": "f82736250693f8b382121468b322ad0716069b62926fd1458c26ba575599aa4e",
@@ -169,8 +164,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first",
             "revision": "r02",
-            "export": "umbilical-cord",
-            "record": "models/pregnancy_first_ultrasound/asset.record.json"
+            "export": "umbilical-cord"
           },
           "file": "umbilical-cord.mesh",
           "sha256": "570f24af86bb6bec0abd530c62f130236c00bcbcda9c3defe5818611f8ceff1a",
@@ -187,8 +181,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "calvarium",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "calvarium"
           },
           "file": "calvarium.mesh",
           "sha256": "cc1045f5ccf57cabe0d868b9951833b9db1563aebc8bcd8ba7ea309fb16b269d",
@@ -205,8 +198,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "falx",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "falx"
           },
           "file": "falx.mesh",
           "sha256": "08f840e058044cbe4a3c667eff5f34f1832e94481d4921a3f0cf6d1373bde4c9",
@@ -223,8 +215,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "choroid-plexus",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "choroid-plexus"
           },
           "file": "choroid-plexus.mesh",
           "sha256": "92c09d8a5fe763a725068c8330fd200680f4ed4a2cc156ee7245c2f02397fb6f",
@@ -241,8 +232,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "nasal-bone",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "nasal-bone"
           },
           "file": "nasal-bone.mesh",
           "sha256": "9112c7bce69c560d88696d8fedd3cfbe94c61436c35607c820e0d3e20d3be0bd",
@@ -259,8 +249,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "spinal-echoes",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "spinal-echoes"
           },
           "file": "spinal-echoes.mesh",
           "sha256": "25732a84eb3752ac3f4a750027c7ede35e7f1a24acd98dac03b6d9226220f909",
@@ -277,8 +266,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "fetal-bladder",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "fetal-bladder"
           },
           "file": "fetal-bladder.mesh",
           "sha256": "eebaf3360d00e4636849cb4ad48180d454c7e3bdca5d6366721d0798bb461bfe",
@@ -295,8 +283,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "stomach",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "stomach"
           },
           "file": "stomach.mesh",
           "sha256": "785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f",
@@ -313,8 +300,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "model-heart",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "model-heart"
           },
           "file": "model-heart.mesh",
           "sha256": "9b0bfb121df76cbda8b6c81ce295c4f6e406ddc2c49d49c110dcf10c5a7570a6",
@@ -331,8 +317,7 @@
           "ref": {
             "asset": "anatomy:authored:nuchal-translucency",
             "revision": "r01",
-            "export": "amnion-window",
-            "record": "models/nuchal_translucency_ultrasound/asset.record.json"
+            "export": "amnion-window"
           },
           "file": "amnion-window.mesh",
           "sha256": "c631214aafeda1b956e5ca005db43e27cf3beb2ba18b992299de2ba6876221df",
@@ -349,8 +334,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "posterior-skin",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "posterior-skin"
           },
           "file": "posterior-skin.mesh",
           "sha256": "6769d4553146403a7905aaed23dd3f013cdb498cd11bae5db9f7736c534903c8",
@@ -367,8 +351,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "nt-fluid",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "nt-fluid"
           },
           "file": "nt-fluid.mesh",
           "sha256": "42eb0b564954c5154a5705edc37a68629aeba6743e0aeaaae4286a8e9ac1bdcf",
@@ -385,8 +368,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "right-arm",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "right-arm"
           },
           "file": "right-arm.mesh",
           "sha256": "025ebbfb5a2900b66e701e33aaa632048587e530b52b48a200898ad6f3b9c3e3",
@@ -403,8 +385,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "left-arm",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "left-arm"
           },
           "file": "left-arm.mesh",
           "sha256": "f609070eae0117ceb65d5434b362e4d65d4ae00935a0cd1944fd84bbec7eb94a",
@@ -421,8 +402,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "right-leg",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "right-leg"
           },
           "file": "right-leg.mesh",
           "sha256": "54762c914df6e416ae0e5a784ca569b21fc31c225e8d1a9ae03470882b8109b9",
@@ -439,8 +419,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "left-leg",
-            "record": "models/pregnancy_first_normal_worked/asset.record.json"
+            "export": "left-leg"
           },
           "file": "left-leg.mesh",
           "sha256": "62d6768f30d38145141cc9906ceb38d42c84d7b2348acb98f2972af43cb552a8",
@@ -457,8 +436,7 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-first-limited",
             "revision": "r01",
-            "export": "cervical-canal",
-            "record": "models/pregnancy_first_limited_ultrasound/asset.record.json"
+            "export": "cervical-canal"
           },
           "file": "cervical-canal.mesh",
           "sha256": "43af54e204224a7f5630a81585f43787f812146ced81fa9c99148c202105a408",

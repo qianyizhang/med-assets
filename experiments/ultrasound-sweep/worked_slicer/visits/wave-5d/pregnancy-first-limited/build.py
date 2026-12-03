@@ -1,5 +1,7 @@
 """Replay the frozen limited 12-week visit against registered authored anatomy."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 import subprocess
@@ -138,7 +140,7 @@ def read_parts():
     registry = AssetRegistry.load_records(REPO, sorted(set(records)))
     for key, (owner, revision, label, tissue, color, opacity) in PARTS.items():
         path = f"models/{owner}/asset.record.json"
-        asset = json.loads((REPO / path).read_bytes())["assetId"]
+        asset = load_recipe_asset(REPO / path)["assetId"]
         ref = dict(record=path, asset=asset, revision=revision, export=key)
         _, _, export = registry.require_record_export(RecordExportRef.model_validate(ref))
         source = REPO / export.path

@@ -1,5 +1,7 @@
 """Freeze a shared physical crop and probe seat for each 20-week chapter."""
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 import argparse
 import json
 from pathlib import Path
@@ -19,7 +21,7 @@ TORSO_REVISIONS = {'mid': 'torso-fit-r01', 'late': 'r06'}
 
 def torso_part(stage):
     record = f'models/pregnancy_{stage}_ultrasound/asset.record.json'
-    owner = json.loads(repo_file(REPO, record).read_bytes())
+    owner = load_recipe_asset(repo_file(REPO, record))
     revision, = (row for row in owner['revisions'] if row['revisionId'] == TORSO_REVISIONS[stage])
     mesh, = (row for row in revision['exports'] if row['id'] == 'torso')
     path = repo_file(REPO, mesh['path'])

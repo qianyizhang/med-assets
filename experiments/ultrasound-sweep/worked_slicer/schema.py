@@ -4,7 +4,6 @@ from assetkit.ultrasound.schema import (
     MODES as MODES,
     EXCEPTIONS as EXCEPTIONS,
     ACCURACY_FILES as ACCURACY_FILES,
-    FROZEN_PLAYER_RECORDS as FROZEN_PLAYER_RECORDS,
     slug as slug,
     finite as finite,
     index as index,
