@@ -15,7 +15,7 @@
           "sourceType": "governed export",
           "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
           "bytes": 2699348,
-          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -30,7 +30,7 @@
           "sourceType": "governed export",
           "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
           "bytes": 144056,
-          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -45,7 +45,7 @@
           "sourceType": "governed export",
           "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
           "bytes": 2923556,
-          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -54,17 +54,17 @@
           }
         },
         {
-          "sourceId": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+          "sourceId": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
           "title": "Bilateral HRA native breast-fat envelope",
           "subject": "HRA female atlas",
           "sourceType": "governed export",
-          "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-          "bytes": 1873172,
-          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+          "bytes": 1759880,
+          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
-            "revision": "r04",
+            "revision": "fat-shared-r01",
             "export": "breast-fat"
           }
         }
@@ -98,7 +98,7 @@
             "anatomy:authored:breast-ultrasound@torso-shared-r01:torso",
             "anatomy:authored:breast-ultrasound@r02:nipple",
             "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
-            "anatomy:authored:breast-ultrasound@r04:breast-fat"
+            "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat"
           ],
           "partIds": [
             "simple-cyst"
@@ -106,8 +106,8 @@
           "qualifications": [],
           "recipeEvidence": {
             "path": "rebuild.py",
-            "bytes": 4688,
-            "sha256": "2cff54922d15098a6831ef3abaa1a6f181e11b33ed39656721f0372ea399eaa6"
+            "bytes": 4699,
+            "sha256": "e5bc15f006f39bf12a4e6ce339c6e48426a218efbe8a818a433706199d84fa3c"
           },
           "exports": [
             {

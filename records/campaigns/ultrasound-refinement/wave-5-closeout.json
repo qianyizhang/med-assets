@@ -11,9 +11,9 @@
     "abdomen-renal-obstruction": "4e754bc5a9a4c14f881bf527a3ce5201e9dbe1602384824634fff92061d28aea",
     "abdomen-survey": "f567b20557e61813661c9d3350454c1434de6900748adbd811494bb3301a81fc",
     "breast-axillary-node": "4d1dd2662dac35995d243ba7ee2fd80c14b1d95d9bfa66f5cb76dfaa76c864b4",
-    "breast-limited": "24b77f45686d4ca711377ebb691d0a76d2bc55783130dfee61ee0ad0741d804a",
-    "breast-retroareolar-cyst": "cc690ac9681df9b6efaeb8a67d45ab3a0b08386071925f7fee27dd3d4e9936d1",
-    "breast-supplemental-screening": "fff3f578d574ac7e6b19c46ba08d929c704b102ea813010e0027a573f265c4a5",
+    "breast-limited": "41f1fd06868cd73f40dae950841d67bb659e3a2d9aa12a348cc912e40f45d10b",
+    "breast-retroareolar-cyst": "170218f3eb7517ea495eaa5d6b969c39505964b087fe089590d8c3b144a3037a",
+    "breast-supplemental-screening": "7f8d455af3ec03b81d5f40275bc50470ccf3b727c740ca265a3875d43c69daf5",
     "thyroid-limited": "665c3c2797ac4e05319621c84b75242d5cb4ef65a51f549324ca66f11f0e1ebb",
     "thyroid-nodule": "ac7f0f4f91b952e7b6e63cc4a6f654698e57d20b11241b8fc089a350d2041ac3",
     "thyroid-normal": "c12080ae6f8d44fb3d890917aa351bcc453d135b07ab3661d75cd6f8eec10ea4"
@@ -452,7 +452,8 @@
     "src/med_assets/ultrasound/player.py",
     "src/med_assets/ultrasound/sweep.py",
     "tools/package-record.mjs",
-    "experiments/ultrasound-sweep/worked_slicer/reseal_duplicates.py"
+    "experiments/ultrasound-sweep/worked_slicer/reseal_duplicates.py",
+    "experiments/ultrasound-sweep/worked_slicer/reseal_wave2.py"
   ],
   "routeNamespace": "wave5e-",
   "schemaVersion": 2,

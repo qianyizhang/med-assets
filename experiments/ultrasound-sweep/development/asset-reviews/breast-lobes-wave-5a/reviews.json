@@ -8,7 +8,7 @@
       "part": "mammary_lobes",
       "meshSha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
       "baseline": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
-      "revision": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes",
+      "revision": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
       "reviewer": "Codex Astra \u00b7 independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
@@ -43,7 +43,9 @@
           "label": "Exact source, projected masks, and four saved cut comparisons",
           "href": "asset-reviews/breast-lobes-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:authored:breast-ultrasound@lobes-survey-r01:mammary-lobes"
     },
     {
       "source": "sweep",
@@ -51,7 +53,7 @@
       "part": "mammary_lobes",
       "meshSha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
       "baseline": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
-      "revision": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes",
+      "revision": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
       "reviewer": "Codex Astra \u00b7 independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
@@ -86,7 +88,9 @@
           "label": "Exact source, projected masks, and four saved cut comparisons",
           "href": "asset-reviews/breast-lobes-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:authored:breast-ultrasound@lobes-focused-r01:mammary-lobes"
     }
   ],
   "evidenceSha256": {

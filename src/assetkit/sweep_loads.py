@@ -25,9 +25,13 @@ STUDY_PATH = "experiments/ultrasound-sweep"
 RECORD = "records/campaigns/ultrasound-refinement/wave-5a/standalone-load-budgets.json"
 RECORD_SHA256 = "8f94345f1474b77d64a56215af94b0113b4062867c6fe25711867038c53dcab5"
 # RGC-007 changes standalone player code and adds the checked arm-weight input.
-# Both releases use the same role inventory, geometry rules and pregnancy byte limits.
+# Wave 2 Slice 2A adds two exact mesh qualifications to the pose export table.
+# All three runtimes use the same role inventory, geometry rules and pregnancy byte limits.
 POSE_RUNTIME_SUCCESSORS = {
-    "5962e85b5d23f96edcc3f0bd0774c0d49655278f3086b70680595e69da54577a": "9ed2cd57e884db8d9a8025c0e9451fee6ebaf9cff46e26ec44fb9183dbaa6530",
+    "5962e85b5d23f96edcc3f0bd0774c0d49655278f3086b70680595e69da54577a": (
+        "9ed2cd57e884db8d9a8025c0e9451fee6ebaf9cff46e26ec44fb9183dbaa6530",
+        "5e21e4eceb2f4bc5e875608e451f3dcd6ec033db025ead2dfb598e5cddeff05e",
+    ),
 }
 CAMPAIGN_LOCK = "records/campaigns/ultrasound-refinement/wave-5-metadata.json"
 DESCRIPTOR = "abdomen-tours.js"
@@ -164,7 +168,7 @@ class SweepLoadBudgets(AssetModel):
         }
         if _fingerprint(runtime) not in (
             self.runtime_sha256,
-            POSE_RUNTIME_SUCCESSORS.get(self.runtime_sha256),
+            *POSE_RUNTIME_SUCCESSORS.get(self.runtime_sha256, ()),
         ):
             raise AssetKitError("Unreviewed Wave 5A standalone runtime routes or bytes")
         declaration = [

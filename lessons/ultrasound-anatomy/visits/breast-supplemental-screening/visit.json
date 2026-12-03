@@ -485,23 +485,23 @@
         {"bytes": 93344, "color": "#9a9598", "displayOnly": false, "file": "posterior-wall-2dda4a59a0f5a6ee.mesh", "id": "posterior-wall", "label": "Chest-wall backing", "opacity": 0.44, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "chest-wall", "revision": "posterior-r01"}, "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44", "tissue": "muscle"},
         {"bytes": 380936, "color": "#b98b86", "displayOnly": false, "file": "pectoralis-39d4878de6521969.mesh", "id": "pectoralis", "label": "Pectoralis", "opacity": 0.58, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "pectoralis", "revision": "pectoralis-r01"}, "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d", "tissue": "muscle"},
         {"bytes": 189896, "color": "#a57567", "displayOnly": true, "file": "survey-papilla-26e05a1fbba3b6b6.mesh", "id": "survey-papilla", "label": "Survey papillae", "opacity": 0.92, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "nipple", "revision": "nipple-survey-r01"}, "sha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e", "tissue": null},
-        {"bytes": 2693108, "color": "#ce8273", "displayOnly": true, "file": "survey-lobes-9e58efd8a9faa431.mesh", "id": "survey-lobes", "label": "HRA lobules · pose", "opacity": 0.34, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "mammary-lobes", "revision": "lobes-survey-r01"}, "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069", "tissue": null},
-        {"bytes": 1306628, "color": "#e5ce8b", "displayOnly": false, "file": "right-survey-fat-07e76062cea4f80f.mesh", "id": "right-survey-fat", "label": "Right breast fat", "opacity": 0.3, "ref": {"asset": "anatomy:authored:breast-worked-fat", "export": "right-survey-fat", "revision": "worked-fat-r01"}, "sha256": "07e76062cea4f80f99f9361a19222e2977d408c2b91a2d51b37bc14f455765c3", "tissue": "breast-fat"},
+        {"bytes": 2694440, "color": "#ce8273", "displayOnly": true, "file": "survey-lobes-f80b64c1e5bc33f9.mesh", "id": "survey-lobes", "label": "HRA lobules · pose", "opacity": 0.34, "pose": "breast-supine-r01", "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "mammary-lobes", "revision": "lobes-shared-r01"}, "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645", "tissue": null},
+        {"bytes": 1356296, "color": "#e5ce8b", "displayOnly": false, "file": "right-survey-fat-c36ed32e226bf61a.mesh", "id": "right-survey-fat", "label": "Right breast fat", "opacity": 0.3, "ref": {"asset": "anatomy:authored:breast-worked-fat", "export": "right-survey-fat", "revision": "worked-fat-r02"}, "sha256": "c36ed32e226bf61a12055584318b216da71b7f971ef27927a31c5b799638590d", "tissue": "breast-fat"},
         {"bytes": 93632, "color": "#ce8273", "displayOnly": false, "file": "survey-mantle-b18883942afdb00e.mesh", "id": "survey-mantle", "label": "Modeled right gland mantle", "opacity": 0.65, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "fibroglandular-zone", "revision": "r01"}, "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5", "tissue": "gland"},
-        {"bytes": 401432, "color": "#e5ce8b", "displayOnly": false, "file": "left-survey-fat-f1ca422c972a837d.mesh", "id": "left-survey-fat", "label": "Left breast fat", "opacity": 0.3, "ref": {"asset": "anatomy:authored:breast-worked-fat", "export": "left-survey-fat", "revision": "worked-fat-r01"}, "sha256": "f1ca422c972a837d163a2eb75e3c79e06b8cde120ffb62ce9ac334698817cace", "tissue": "breast-fat"}
+        {"bytes": 400856, "color": "#e5ce8b", "displayOnly": false, "file": "left-survey-fat-7e5f6bd134e0070a.mesh", "id": "left-survey-fat", "label": "Left breast fat", "opacity": 0.3, "ref": {"asset": "anatomy:authored:breast-worked-fat", "export": "left-survey-fat", "revision": "worked-fat-r02"}, "sha256": "7e5f6bd134e0070a2ac0b1ea7d602aca21b3adf55c994deefe6313bba4e011b2", "tissue": "breast-fat"}
       ],
       "runtimeSource": "worked-hra-breast"
     }
   },
   "standaloneSweep": "breast",
   "verification": {
-    "referenceReplaySha256": "5cf578a010ca9a0960cd53468053a2c4ece1d24ad11f1285b2126a9cb55e6c3d",
+    "referenceReplaySha256": "db87feb1a8a1f22cc7b395194e1268163b6a4d925e0fe283262a5766a3a17d20",
     "breastReference": "breastReference",
     "missingMesh": [
       {
         "affected": "breast-screen-right-1",
         "healthy": "breast-screen-left-1",
-        "mesh": "right-survey-fat-07e76062cea4f80f.mesh"
+        "mesh": "right-survey-fat-c36ed32e226bf61a.mesh"
       }
     ]
   },

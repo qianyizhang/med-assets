@@ -1,0 +1,179 @@
+{
+  "left-focused-fat": {
+    "bytes": 400856,
+    "components": 1,
+    "eulerCharacteristic": -52,
+    "maxLoopDiameterMm": 1.6673968171215574,
+    "newFaces": 16,
+    "removedFaces": 33,
+    "removedFoldedSeamPairs": 0,
+    "removedSeamFragments": [
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 1.2197274440461925e-19,
+        "spanMm": 0.6543204188346863
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -2.0430434687773724e-18,
+        "spanMm": 1.2727971076965332
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -6.098637220230962e-20,
+        "spanMm": 1.3895072937011719
+      },
+      {
+        "faces": 4,
+        "kind": "small-inward-tetrahedron",
+        "signedVolumeMm3": -0.002976938341614971,
+        "spanMm": 1.2065216302871704
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 9.75781955236954e-19,
+        "spanMm": 0.8008298277854919
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -1.951563910473908e-18,
+        "spanMm": 1.6266767978668213
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -1.5246593050577406e-20,
+        "spanMm": 0.5770124197006226
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -1.951563910473908e-18,
+        "spanMm": 1.0783458948135376
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 1.951563910473908e-18,
+        "spanMm": 1.1404138803482056
+      }
+    ],
+    "retainedSourceVerticesUnchanged": true,
+    "separatedTouchingFans": 11,
+    "sha256": "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c",
+    "sourceFaces": 22341,
+    "sourcePose": null,
+    "sourceRevision": "fat-shared-r01",
+    "triangleCount": 22304,
+    "volumeMm3": 718191.5706471934
+  },
+  "left-survey-fat": {
+    "bytes": 400856,
+    "components": 1,
+    "eulerCharacteristic": -52,
+    "maxLoopDiameterMm": 1.6673968171215574,
+    "newFaces": 16,
+    "removedFaces": 33,
+    "removedFoldedSeamPairs": 0,
+    "removedSeamFragments": [
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 1.2197274440461925e-19,
+        "spanMm": 0.6543204188346863
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -2.0430434687773724e-18,
+        "spanMm": 1.2727971076965332
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -6.098637220230962e-20,
+        "spanMm": 1.3895072937011719
+      },
+      {
+        "faces": 4,
+        "kind": "small-inward-tetrahedron",
+        "signedVolumeMm3": -0.002976938341614971,
+        "spanMm": 1.2065216302871704
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 9.75781955236954e-19,
+        "spanMm": 0.8008298277854919
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -1.951563910473908e-18,
+        "spanMm": 1.6266767978668213
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -1.5246593050577406e-20,
+        "spanMm": 0.5770124197006226
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": -1.951563910473908e-18,
+        "spanMm": 1.0783458948135376
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 1.951563910473908e-18,
+        "spanMm": 1.1404138803482056
+      }
+    ],
+    "retainedSourceVerticesUnchanged": true,
+    "separatedTouchingFans": 11,
+    "sha256": "7e5f6bd134e0070a2ac0b1ea7d602aca21b3adf55c994deefe6313bba4e011b2",
+    "sourceFaces": 22341,
+    "sourcePose": "breast-supine-r01",
+    "sourceRevision": "fat-shared-r01",
+    "triangleCount": 22304,
+    "volumeMm3": 718183.2792873342
+  },
+  "right-survey-fat": {
+    "bytes": 1356296,
+    "components": 1,
+    "eulerCharacteristic": -256,
+    "maxLoopDiameterMm": 1.1768976750883537,
+    "newFaces": 41,
+    "removedFaces": 50,
+    "removedFoldedSeamPairs": 1,
+    "removedSeamFragments": [
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 0.0,
+        "spanMm": 0.832034707069397
+      },
+      {
+        "faces": 2,
+        "kind": "duplicate-cap-pair",
+        "signedVolumeMm3": 1.8611563782443123e-24,
+        "spanMm": 0.012829158455133438
+      }
+    ],
+    "retainedSourceVerticesUnchanged": true,
+    "separatedTouchingFans": 1,
+    "sha256": "c36ed32e226bf61a12055584318b216da71b7f971ef27927a31c5b799638590d",
+    "sourceFaces": 75535,
+    "sourcePose": "breast-supine-r01",
+    "sourceRevision": "fat-shared-r01",
+    "triangleCount": 75520,
+    "volumeMm3": 463032.7529382895
+  }
+}

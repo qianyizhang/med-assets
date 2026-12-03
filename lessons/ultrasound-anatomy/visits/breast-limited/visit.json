@@ -246,8 +246,8 @@
         {"bytes": 2699348, "color": "#ae8170", "displayOnly": true, "file": "torso-focused-cc5312ccdaee5bae.mesh", "id": "torso-focused", "label": "Focused torso", "opacity": 0.32, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "torso", "revision": "torso-shared-r01"}, "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce", "tissue": null},
         {"bytes": 93344, "color": "#9a9598", "displayOnly": false, "file": "posterior-wall-2dda4a59a0f5a6ee.mesh", "id": "posterior-wall", "label": "Chest-wall backing", "opacity": 0.44, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "chest-wall", "revision": "posterior-r01"}, "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44", "tissue": "muscle"},
         {"bytes": 380936, "color": "#b98b86", "displayOnly": false, "file": "pectoralis-39d4878de6521969.mesh", "id": "pectoralis", "label": "Pectoralis", "opacity": 0.58, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "pectoralis", "revision": "pectoralis-r01"}, "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d", "tissue": "muscle"},
-        {"bytes": 2694152, "color": "#ce8273", "displayOnly": true, "file": "focused-lobes-b5ff8317ed90380f.mesh", "id": "focused-lobes", "label": "HRA lobules · pose", "opacity": 0.34, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "mammary-lobes", "revision": "lobes-focused-r01"}, "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc", "tissue": null},
-        {"bytes": 398192, "color": "#e5ce8b", "displayOnly": false, "file": "left-focused-fat-b6251fb7655e46ff.mesh", "id": "left-focused-fat", "label": "Left breast fat", "opacity": 0.3, "ref": {"asset": "anatomy:authored:breast-worked-fat", "export": "left-focused-fat", "revision": "worked-fat-r01"}, "sha256": "b6251fb7655e46ffa8da321983309b86cdaacedd003296c0c3e7b3379fdfda3a", "tissue": "breast-fat"},
+        {"bytes": 2694440, "color": "#ce8273", "displayOnly": true, "file": "focused-lobes-f80b64c1e5bc33f9.mesh", "id": "focused-lobes", "label": "HRA lobules · pose", "opacity": 0.34, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "mammary-lobes", "revision": "lobes-shared-r01"}, "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645", "tissue": null},
+        {"bytes": 400856, "color": "#e5ce8b", "displayOnly": false, "file": "left-focused-fat-cef66a1197a3bed2.mesh", "id": "left-focused-fat", "label": "Left breast fat", "opacity": 0.3, "ref": {"asset": "anatomy:authored:breast-worked-fat", "export": "left-focused-fat", "revision": "worked-fat-r02"}, "sha256": "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c", "tissue": "breast-fat"},
         {"bytes": 144056, "color": "#a57567", "displayOnly": false, "file": "focused-papilla-516c73cfe9058995.mesh", "id": "focused-papilla", "label": "Papilla", "opacity": 0.94, "ref": {"asset": "anatomy:authored:breast-ultrasound", "export": "nipple", "revision": "r02"}, "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697", "tissue": "nipple"}
       ],
       "runtimeSource": "worked-hra-breast"
@@ -255,7 +255,7 @@
   },
   "standaloneSweep": "breast-subareolar",
   "verification": {
-    "referenceReplaySha256": "8f606ae545508e53151e050501f344ecc244bc5bf99bcd712b00777a058268a0",
+    "referenceReplaySha256": "8a9dffc5147533e1ee56210b0fe15f0e0c4d9f8b3e58049317b02aeac982b876",
     "breastReference": "breastReference",
     "missingMesh": [
       {

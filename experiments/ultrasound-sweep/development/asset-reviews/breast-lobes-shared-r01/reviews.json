@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "mammary_lobes",
+      "meshSha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+      "baseline": "58650710c8d83f0fe02476ead707929fc372f6eeea5fe96bfbaa1d0806f59623",
+      "revision": "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes",
+      "reviewer": "Codex · Wave 2 Slice 2A comparison",
+      "reviewedOn": "2026-12-03",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled lobe mass relative to the upper sector at frame 12 and within the fat mantle above the deeper layers at frame 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The native HRA lobes use the qualified supine pose. The two saved cuts agree with stock within 0.000004 mm.",
+        "form": "All 24 frozen views preserve the openings. The largest boundary departure from stock and the issued export is 0.25 px or less. Indexed topology is unchanged.",
+        "readability": "The oblique frame 12 retains the lobe mass next to the upper sector. The axial frame 48 preserves its position inside the fat mantle and above the deeper layers.",
+        "economy": "A single 149,864-triangle export serves both routes. The pair uses 2,692,820 fewer unique mesh bytes, with a cold-load increase below 2 KiB on either route."
+      },
+      "note": "Static orientation in the named saved 3D views. Diagnostic or lesion interpretation, duct tracing, measurements and clinical pressure mechanics require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique, 65% skin, ordinary contact",
+        "candidate": "asset-reviews/breast-lobes-shared-r01/breast-12-oblique-65.webp",
+        "candidateLabel": "Issued left and shared right",
+        "views": [
+          {
+            "label": "Frame 48 axial, 0% skin, ordinary contact",
+            "candidate": "asset-reviews/breast-lobes-shared-r01/breast-48-axial-0.webp",
+            "candidateLabel": "Issued left and shared right"
+          },
+          {
+            "label": "Isolated Workbench comparison",
+            "candidate": "asset-reviews/breast-lobes-shared-r01/workbench-lobes.webp",
+            "candidateLabel": "Issued left and shared right at matched scale"
+          },
+          {
+            "label": "Matched Worked orientation",
+            "candidate": "asset-reviews/breast-lobes-shared-r01/worked-lobes.webp",
+            "candidateLabel": "Issued left and shared right at the saved chapters"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact export, topology, frozen openings and four saved cuts",
+          "href": "asset-reviews/breast-lobes-shared-r01/measurements.json"
+        }
+      ],
+      "pose": "breast-supine-r01"
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "mammary_lobes",
+      "meshSha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+      "baseline": "0104b0018109c93d9b94b3cfcd001ce8f12f64bd69503b722e25f07e487c52d4",
+      "revision": "anatomy:authored:breast-ultrasound@lobes-shared-r01:mammary-lobes",
+      "reviewer": "Codex · Wave 2 Slice 2A comparison",
+      "reviewedOn": "2026-12-03",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the modeled lobules deep to the papilla at frame 48, and follow their orientation in the across-nipple view at frame 12.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "Both native HRA sides retain their placement. The two saved cuts agree with stock within numerical roundoff.",
+        "form": "All 24 frozen views preserve the openings. The largest boundary departure from stock and the issued export is 0.25 px or less. Indexed topology is unchanged.",
+        "readability": "The lobules remain behind the papilla at the axial frame 48. The oblique frame 12 shows their orientation across the nipple with partial probe occlusion.",
+        "economy": "A single 149,864-triangle export serves both routes. The pair uses 2,692,820 fewer unique mesh bytes, with a cold-load increase below 2 KiB on either route."
+      },
+      "note": "Static orientation in the named saved 3D views. Diagnostic or lesion interpretation, duct tracing, measurements and clinical pressure mechanics require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique, 65% skin, ordinary contact",
+        "candidate": "asset-reviews/breast-lobes-shared-r01/breast-subareolar-12-oblique-65.webp",
+        "candidateLabel": "Issued left and shared right",
+        "views": [
+          {
+            "label": "Frame 48 axial, 0% skin, ordinary contact",
+            "candidate": "asset-reviews/breast-lobes-shared-r01/breast-subareolar-48-axial-0.webp",
+            "candidateLabel": "Issued left and shared right"
+          },
+          {
+            "label": "Isolated Workbench comparison",
+            "candidate": "asset-reviews/breast-lobes-shared-r01/workbench-lobes.webp",
+            "candidateLabel": "Issued left and shared right at matched scale"
+          },
+          {
+            "label": "Matched Worked orientation",
+            "candidate": "asset-reviews/breast-lobes-shared-r01/worked-lobes.webp",
+            "candidateLabel": "Issued left and shared right at the saved chapters"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Exact export, topology, frozen openings and four saved cuts",
+          "href": "asset-reviews/breast-lobes-shared-r01/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "breast-12-oblique-65.webp": "354fbc302507acc42e4e4f534eae3eda5e4836d281f6035fd6a90b3502ca8ddd",
+    "breast-48-axial-0.webp": "40ffaf94485e66465ce10ba8e0856732e53501869585d2d9ad20e74f89fea961",
+    "breast-subareolar-12-oblique-65.webp": "484715858a457cb0a2aa441c563e6d34bdb4070974747557f74958159c086ffc",
+    "breast-subareolar-48-axial-0.webp": "570087f9d8da6354dc1473f26ae7b74bfb4635e217622cc15aafbe990f5a5d18",
+    "workbench-lobes.webp": "2c6331a0d1840ea45a70426012a4b6f92cb9426241ede283fb627e634264adf0",
+    "worked-lobes.webp": "c73f41f9dcd362c392eafb3feee557c1b95e9f5884ca86fb4f2c91a9578314af"
+  },
+  "measurementsSha256": "fb2faac9e0b8607a32408337dbe1f72b7ca1dfef787d14e2d4187d5d3fd25eaf"
+}

@@ -112,9 +112,10 @@
         },
         "mammary_lobes": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "lobes-survey-r01",
+          "revision": "lobes-shared-r01",
           "export": "mammary-lobes",
-          "registration": "native"
+          "registration": "native",
+          "pose": "breast-supine-r01"
         },
         "areola": {
           "asset": "anatomy:authored:breast-ultrasound",
@@ -125,9 +126,10 @@
         },
         "breast_fat": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "r03",
+          "revision": "fat-shared-r01",
           "export": "breast-fat",
-          "registration": "native"
+          "registration": "native",
+          "pose": "breast-supine-r01"
         },
         "fibroglandular_zone": {
           "asset": "anatomy:authored:breast-ultrasound",
@@ -214,7 +216,7 @@
         },
         "mammary_lobes": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "lobes-focused-r01",
+          "revision": "lobes-shared-r01",
           "export": "mammary-lobes",
           "registration": "native"
         },
@@ -226,7 +228,7 @@
         },
         "breast_fat": {
           "asset": "anatomy:authored:breast-ultrasound",
-          "revision": "r04",
+          "revision": "fat-shared-r01",
           "export": "breast-fat",
           "registration": "native"
         },

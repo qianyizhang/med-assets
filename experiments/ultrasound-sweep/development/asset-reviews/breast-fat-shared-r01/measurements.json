@@ -1,0 +1,835 @@
+{
+  "qualificationBase": "1883ad43",
+  "reduction": {
+    "bytes": 1759880,
+    "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+    "faces": 97910,
+    "sourceFaces": 275608,
+    "protectedFaces": 54215,
+    "approvedSurveyDecisions": [
+      16478,
+      14020,
+      11505,
+      9685,
+      8150,
+      6869,
+      5781,
+      4858,
+      4118,
+      3477,
+      2883,
+      2409
+    ],
+    "appliedDecisions": [
+      16271,
+      13833,
+      11348,
+      9543,
+      8028,
+      6767,
+      5687,
+      4764,
+      4038,
+      3405,
+      2811,
+      2354
+    ]
+  },
+  "standalone": {
+    "breast": {
+      "issued": {
+        "topology": {
+          "components": 21,
+          "euler": [
+            -271,
+            -57,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "degenerateFaces": 4,
+          "nonTwoUseEdges": 202,
+          "nonManifoldEdges": 2,
+          "inconsistentWindingEdges": 0
+        },
+        "cuts": {
+          "12": {
+            "samples": [
+              4915,
+              4915
+            ],
+            "maximumMm": 2.0971494044194396e-06
+          },
+          "48": {
+            "samples": [
+              6637,
+              6637
+            ],
+            "maximumMm": 2.718031402082488e-05
+          }
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.0
+        }
+      },
+      "stock": {
+        "topology": {
+          "components": 21,
+          "euler": [
+            -271,
+            -57,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "degenerateFaces": 4,
+          "nonTwoUseEdges": 202,
+          "nonManifoldEdges": 2,
+          "inconsistentWindingEdges": 0
+        },
+        "cuts": {
+          "12": {
+            "samples": [
+              4915,
+              4915
+            ],
+            "maximumMm": 2.0971494044194396e-06
+          },
+          "48": {
+            "samples": [
+              6637,
+              6637
+            ],
+            "maximumMm": 2.718031402082488e-05
+          }
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.0
+        }
+      },
+      "candidateTopology": {
+        "components": 21,
+        "euler": [
+          -271,
+          -57,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "degenerateFaces": 4,
+        "nonTwoUseEdges": 202,
+        "nonManifoldEdges": 2,
+        "inconsistentWindingEdges": 0
+      },
+      "coldPayloadDeltaBytes": 49824
+    },
+    "breast-subareolar": {
+      "issued": {
+        "topology": {
+          "components": 21,
+          "euler": [
+            -271,
+            -57,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "degenerateFaces": 4,
+          "nonTwoUseEdges": 202,
+          "nonManifoldEdges": 2,
+          "inconsistentWindingEdges": 0
+        },
+        "cuts": {
+          "12": {
+            "samples": [
+              1761,
+              1761
+            ],
+            "maximumMm": 0.0
+          },
+          "48": {
+            "samples": [
+              6538,
+              6538
+            ],
+            "maximumMm": 0.0
+          }
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.75
+        }
+      },
+      "stock": {
+        "topology": {
+          "components": 21,
+          "euler": [
+            -271,
+            -57,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "degenerateFaces": 4,
+          "nonTwoUseEdges": 202,
+          "nonManifoldEdges": 2,
+          "inconsistentWindingEdges": 0
+        },
+        "cuts": {
+          "12": {
+            "samples": [
+              1761,
+              1761
+            ],
+            "maximumMm": 0.0
+          },
+          "48": {
+            "samples": [
+              6538,
+              6538
+            ],
+            "maximumMm": 0.0
+          }
+        },
+        "turning": {
+          "views": 24,
+          "pixelsPerMm": 3,
+          "supersample": 4,
+          "maximumDeparturePx": 0.75
+        }
+      },
+      "candidateTopology": {
+        "components": 21,
+        "euler": [
+          -271,
+          -57,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "degenerateFaces": 4,
+        "nonTwoUseEdges": 202,
+        "nonManifoldEdges": 2,
+        "inconsistentWindingEdges": 0
+      },
+      "coldPayloadDeltaBytes": -113292
+    }
+  },
+  "worked": {
+    "geometry": {
+      "right-survey-fat": {
+        "volumeMm3": 463032.7529382895,
+        "sourceFaces": 75535,
+        "removedFaces": 50,
+        "newFaces": 41,
+        "triangleCount": 75520,
+        "maxLoopDiameterMm": 1.1768976750883537,
+        "retainedSourceVerticesUnchanged": true,
+        "separatedTouchingFans": 1,
+        "sha256": "c36ed32e226bf61a12055584318b216da71b7f971ef27927a31c5b799638590d",
+        "bytes": 1356296,
+        "baselineTopology": {
+          "components": 3,
+          "euler": [
+            -256,
+            2,
+            2
+          ],
+          "degenerateFaces": 0,
+          "nonTwoUseEdges": 0,
+          "nonManifoldEdges": 0,
+          "inconsistentWindingEdges": 0
+        },
+        "topology": {
+          "components": 1,
+          "euler": [
+            -256
+          ],
+          "degenerateFaces": 0,
+          "nonTwoUseEdges": 0,
+          "nonManifoldEdges": 0,
+          "inconsistentWindingEdges": 0,
+          "duplicateUnorderedFaces": 0,
+          "disconnectedVertexFans": 0
+        },
+        "components": 1,
+        "eulerCharacteristic": -256,
+        "removedFoldedSeamPairs": 1,
+        "removedSeamFragments": [
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 0.0,
+            "spanMm": 0.832034707069397
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 1.8611563782443123e-24,
+            "spanMm": 0.012829158455133438
+          }
+        ],
+        "sourcePose": "breast-supine-r01",
+        "sourceRevision": "fat-shared-r01"
+      },
+      "left-survey-fat": {
+        "volumeMm3": 718183.2792873342,
+        "sourceFaces": 22341,
+        "removedFaces": 33,
+        "newFaces": 16,
+        "triangleCount": 22304,
+        "maxLoopDiameterMm": 1.6673968171215574,
+        "retainedSourceVerticesUnchanged": true,
+        "separatedTouchingFans": 11,
+        "sha256": "7e5f6bd134e0070a2ac0b1ea7d602aca21b3adf55c994deefe6313bba4e011b2",
+        "bytes": 400856,
+        "baselineTopology": {
+          "components": 10,
+          "euler": [
+            -52,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "degenerateFaces": 0,
+          "nonTwoUseEdges": 0,
+          "nonManifoldEdges": 0,
+          "inconsistentWindingEdges": 0
+        },
+        "topology": {
+          "components": 1,
+          "euler": [
+            -52
+          ],
+          "degenerateFaces": 0,
+          "nonTwoUseEdges": 0,
+          "nonManifoldEdges": 0,
+          "inconsistentWindingEdges": 0,
+          "duplicateUnorderedFaces": 0,
+          "disconnectedVertexFans": 0
+        },
+        "components": 1,
+        "eulerCharacteristic": -52,
+        "removedFoldedSeamPairs": 0,
+        "removedSeamFragments": [
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 1.2197274440461925e-19,
+            "spanMm": 0.6543204188346863
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -2.0430434687773724e-18,
+            "spanMm": 1.2727971076965332
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -6.098637220230962e-20,
+            "spanMm": 1.3895072937011719
+          },
+          {
+            "faces": 4,
+            "kind": "small-inward-tetrahedron",
+            "signedVolumeMm3": -0.002976938341614971,
+            "spanMm": 1.2065216302871704
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 9.75781955236954e-19,
+            "spanMm": 0.8008298277854919
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -1.951563910473908e-18,
+            "spanMm": 1.6266767978668213
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -1.5246593050577406e-20,
+            "spanMm": 0.5770124197006226
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -1.951563910473908e-18,
+            "spanMm": 1.0783458948135376
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 1.951563910473908e-18,
+            "spanMm": 1.1404138803482056
+          }
+        ],
+        "sourcePose": "breast-supine-r01",
+        "sourceRevision": "fat-shared-r01"
+      },
+      "left-focused-fat": {
+        "volumeMm3": 718191.5706471934,
+        "sourceFaces": 22341,
+        "removedFaces": 33,
+        "newFaces": 16,
+        "triangleCount": 22304,
+        "maxLoopDiameterMm": 1.6673968171215574,
+        "retainedSourceVerticesUnchanged": true,
+        "separatedTouchingFans": 11,
+        "sha256": "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c",
+        "bytes": 400856,
+        "baselineTopology": {
+          "components": 10,
+          "euler": [
+            -52,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "degenerateFaces": 0,
+          "nonTwoUseEdges": 0,
+          "nonManifoldEdges": 0,
+          "inconsistentWindingEdges": 0
+        },
+        "topology": {
+          "components": 1,
+          "euler": [
+            -52
+          ],
+          "degenerateFaces": 0,
+          "nonTwoUseEdges": 0,
+          "nonManifoldEdges": 0,
+          "inconsistentWindingEdges": 0,
+          "duplicateUnorderedFaces": 0,
+          "disconnectedVertexFans": 0
+        },
+        "components": 1,
+        "eulerCharacteristic": -52,
+        "removedFoldedSeamPairs": 0,
+        "removedSeamFragments": [
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 1.2197274440461925e-19,
+            "spanMm": 0.6543204188346863
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -2.0430434687773724e-18,
+            "spanMm": 1.2727971076965332
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -6.098637220230962e-20,
+            "spanMm": 1.3895072937011719
+          },
+          {
+            "faces": 4,
+            "kind": "small-inward-tetrahedron",
+            "signedVolumeMm3": -0.002976938341614971,
+            "spanMm": 1.2065216302871704
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 9.75781955236954e-19,
+            "spanMm": 0.8008298277854919
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -1.951563910473908e-18,
+            "spanMm": 1.6266767978668213
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -1.5246593050577406e-20,
+            "spanMm": 0.5770124197006226
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": -1.951563910473908e-18,
+            "spanMm": 1.0783458948135376
+          },
+          {
+            "faces": 2,
+            "kind": "duplicate-cap-pair",
+            "signedVolumeMm3": 1.951563910473908e-18,
+            "spanMm": 1.1404138803482056
+          }
+        ],
+        "sourcePose": null,
+        "sourceRevision": "fat-shared-r01"
+      }
+    },
+    "stations": {
+      "breast-screen-map": {
+        "right-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 3557,
+          "candidateSamples": 3557,
+          "p95Mm": 2.25180773160293e-06,
+          "maxMm": 2.86102295019938e-06,
+          "directionalP95Mm": {
+            "meshToReference": 2.25180773160293e-06,
+            "referenceToMesh": 2.25180773160293e-06
+          }
+        }
+      },
+      "breast-screen-right-0": {
+        "right-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 2197,
+          "candidateSamples": 2197,
+          "p95Mm": 1.146262317622078e-06,
+          "maxMm": 2.005027365706717e-06,
+          "directionalP95Mm": {
+            "meshToReference": 1.146262317622078e-06,
+            "referenceToMesh": 1.146262317622078e-06
+          }
+        }
+      },
+      "breast-screen-right-1": {
+        "right-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 3877,
+          "candidateSamples": 3889,
+          "p95Mm": 0.03350971769663296,
+          "maxMm": 0.35360418101668695,
+          "directionalP95Mm": {
+            "meshToReference": 0.03350971769663296,
+            "referenceToMesh": 0.031534915753120875
+          }
+        }
+      },
+      "breast-screen-right-2": {
+        "right-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 4382,
+          "candidateSamples": 4417,
+          "p95Mm": 2.4327577446772302e-06,
+          "maxMm": 0.46609708537221667,
+          "directionalP95Mm": {
+            "meshToReference": 2.4327577446772302e-06,
+            "referenceToMesh": 2.320646057589655e-06
+          }
+        }
+      },
+      "breast-screen-left-0": {
+        "left-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 2178,
+          "candidateSamples": 2178,
+          "p95Mm": 0.0,
+          "maxMm": 0.0,
+          "directionalP95Mm": {
+            "meshToReference": 0.0,
+            "referenceToMesh": 0.0
+          }
+        }
+      },
+      "breast-screen-left-1": {
+        "left-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 4456,
+          "candidateSamples": 4456,
+          "p95Mm": 0.0,
+          "maxMm": 0.0,
+          "directionalP95Mm": {
+            "meshToReference": 0.0,
+            "referenceToMesh": 0.0
+          }
+        }
+      },
+      "breast-screen-left-2": {
+        "left-survey-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 4414,
+          "candidateSamples": 4414,
+          "p95Mm": 0.0,
+          "maxMm": 0.0,
+          "directionalP95Mm": {
+            "meshToReference": 0.0,
+            "referenceToMesh": 0.0
+          }
+        }
+      },
+      "breast-limited-adjacent": {
+        "left-focused-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 5825,
+          "candidateSamples": 5825,
+          "p95Mm": 0.0,
+          "maxMm": 0.0,
+          "directionalP95Mm": {
+            "meshToReference": 0.0,
+            "referenceToMesh": 0.0
+          }
+        }
+      },
+      "breast-retro-limited": {
+        "left-focused-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 5112,
+          "candidateSamples": 5112,
+          "p95Mm": 0.0,
+          "maxMm": 0.0,
+          "directionalP95Mm": {
+            "meshToReference": 0.0,
+            "referenceToMesh": 0.0
+          }
+        }
+      },
+      "breast-retro-limited-repeat": {
+        "left-focused-fat": {
+          "baselineStatus": "section",
+          "candidateStatus": "section",
+          "pass": true,
+          "referenceSamples": 3439,
+          "candidateSamples": 3439,
+          "p95Mm": 0.0,
+          "maxMm": 0.0,
+          "directionalP95Mm": {
+            "meshToReference": 0.0,
+            "referenceToMesh": 0.0
+          }
+        }
+      }
+    },
+    "seamCleanup": {
+      "savedContours": {
+        "breast-screen-map": {
+          "right-survey-fat": 2.86102295019938e-06
+        },
+        "breast-screen-right-0": {
+          "right-survey-fat": 2.005027365706717e-06
+        },
+        "breast-screen-right-1": {
+          "right-survey-fat": 0.35360418101668695
+        },
+        "breast-screen-right-2": {
+          "right-survey-fat": 0.46609708537221667
+        },
+        "breast-screen-left-0": {
+          "left-survey-fat": 0.0
+        },
+        "breast-screen-left-1": {
+          "left-survey-fat": 0.0
+        },
+        "breast-screen-left-2": {
+          "left-survey-fat": 0.0
+        },
+        "breast-limited-adjacent": {
+          "left-focused-fat": 0.0
+        },
+        "breast-retro-limited": {
+          "left-focused-fat": 0.0
+        },
+        "breast-retro-limited-repeat": {
+          "left-focused-fat": 0.0
+        }
+      },
+      "retroLimited": {
+        "states": {
+          "issued": {
+            "status": "section",
+            "loops": 11
+          },
+          "draft": {
+            "status": "section",
+            "loops": 11
+          },
+          "clean": {
+            "status": "section",
+            "loops": 11
+          }
+        },
+        "visibleRuntimeMaximumMm": 0.0,
+        "unclippedRuntimeMaximumMm": 0.2985757671061644,
+        "visibleTriangleMaximumMm": 0.1529919618777491,
+        "visibleTriangleSamplesInRemovedFragmentWindow": [
+          48,
+          24
+        ],
+        "caliperCount": 0
+      },
+      "screeningUpperRightOutOfField": {
+        "unclippedRuntimeMaximumMm": 0.6270271817462338,
+        "lateralMm": -78.78626314729114,
+        "fieldWidthMm": 48,
+        "draftToCleanUnclippedMaximumMm": 0.0
+      },
+      "selfIntersectionFlaggedTriangles": {
+        "detector": "PyMeshLab 2025.7.post1 compute_selection_by_self_intersections_per_face",
+        "issuedDominantComponents": {
+          "left-focused-fat": 94,
+          "left-survey-fat": 94,
+          "right-survey-fat": 415
+        },
+        "cleanShells": {
+          "left-focused-fat": 94,
+          "left-survey-fat": 94,
+          "right-survey-fat": 423
+        }
+      }
+    }
+  },
+  "cyst-containment": {
+    "issued": {
+      "samples": 294,
+      "minimumAnteriorPosteriorClearanceMm": 4.194803648179075
+    },
+    "candidate": {
+      "samples": 294,
+      "minimumAnteriorPosteriorClearanceMm": 4.194803648179075
+    }
+  },
+  "matchedBrowser": {
+    "standaloneColdLoadDeltaBytes": {
+      "breast": 50033,
+      "breast-subareolar": -113261
+    },
+    "savedStandalonePoseAndMediaHashesIdentical": true
+  }
+}

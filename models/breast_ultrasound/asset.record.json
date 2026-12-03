@@ -190,7 +190,7 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
           "path": "recipes/fat-envelope/inputs.json",
-          "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
+          "sha256": "b76ade22d467253d473a01153efa308dc5974b758bed86888318374a5da9f214",
           "bytes": 5432,
           "evidence": [
             {
@@ -207,6 +207,28 @@
               "path": "recipes/fat-envelope/protect.py",
               "sha256": "a9db73bf724cde0e09687d0eeab5366f933eaae9ef8b573736d4b422dccaec58",
               "bytes": 4490
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:breast-fat-shared-r01",
+          "title": "Native HRA breast fat with survey and focused section protection",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with existing attribution retained",
+          "path": "recipes/fat-envelope/shared-inputs.json",
+          "bytes": 2324,
+          "sha256": "85ee91981fe0e46f927760794a3c5b25862f84065dbd520aa07539a4a6e69723",
+          "evidence": [
+            {
+              "path": "recipes/fat-envelope/rebuild_shared.py",
+              "bytes": 3145,
+              "sha256": "a7987cc8be4071211bc554a68b65ad0b5cc83a04018bdfcd6f2e819da6c242ab"
+            },
+            {
+              "path": "recipes/fat-envelope/reduce_shared.py",
+              "bytes": 5464,
+              "sha256": "9dd9d52592bc22a3b42569473b8c7f1abb265377b9c407b3654d6b3cd184ca4f"
             }
           ]
         },
@@ -239,13 +261,13 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
           "path": "recipes/lobes-protected-r01/inputs.json",
-          "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
+          "sha256": "a92649f2ca806874a17ac197589a8c30d3ffd1047b96736d44d6096123e1aa13",
           "bytes": 6385,
           "evidence": [
             {
               "path": "recipes/lobes-protected-r01/rebuild.py",
-              "sha256": "7d5d3689d70f997f6e80c111b6c560b17ab715efc3206bb9e69731266af4f217",
-              "bytes": 6387
+              "sha256": "a7bdc65deffe69dec42b3fcdb0be7c6414aff683494abfeca41c7c2fdbd77fac",
+              "bytes": 6733
             },
             {
               "path": "recipes/lobes-protected-r01/held.py",
@@ -266,6 +288,28 @@
               "path": "recipes/lobes-protected-r01/breast-subareolar-stars.json",
               "sha256": "a404ddbc71746536bd0513f9453116e42cb0ed9dae08c31a074765fe63653efb",
               "bytes": 10295
+            }
+          ]
+        },
+        {
+          "sourceId": "source:med-assets:lobes-shared-r01",
+          "title": "Shared native HRA mammary lobes with survey and focused section guards",
+          "sourceType": "Repository replay recipe",
+          "subject": "hra-breast-right",
+          "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
+          "path": "recipes/lobes-protected-r01/shared-inputs.json",
+          "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+          "bytes": 998,
+          "evidence": [
+            {
+              "path": "recipes/lobes-protected-r01/rebuild_shared.py",
+              "sha256": "d2a1cac64aa50112b41460f05a01e1f4364be86c5ed77b0bc60bb59daddad47c",
+              "bytes": 3563
+            },
+            {
+              "path": "recipes/lobes-protected-r01/verify_shared.py",
+              "sha256": "08ca21717de4be19c6685213b457604a715c7599453e127de9853708b356e3f8",
+              "bytes": 6242
             }
           ]
         },
@@ -510,7 +554,7 @@
           "subject": "hra-breast-right",
           "license": "Authored display derivative of HRA, CC-BY-4.0 with attribution retained",
           "path": "recipes/ducts-protected-r01/inputs.json",
-          "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
+          "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
           "bytes": 5565,
           "evidence": [
             {
@@ -680,18 +724,18 @@
           "qualifications": []
         },
         {
-          "revisionId": "r03",
+          "revisionId": "fat-shared-r01",
           "status": "provisional",
-          "recipe": "recipes/fat-envelope/rebuild.py",
+          "recipe": "recipes/fat-envelope/rebuild_shared.py",
           "recipeEvidence": {
-            "path": "recipes/fat-envelope/inputs.json",
-            "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
-            "bytes": 5432
+            "path": "recipes/fat-envelope/shared-inputs.json",
+            "bytes": 2324,
+            "sha256": "85ee91981fe0e46f927760794a3c5b25862f84065dbd520aa07539a4a6e69723"
           },
           "frame": {
             "convention": "authored-sweep",
             "units": "scene-unit",
-            "case": "hra-breast-right",
+            "case": "hra-female-skin-ras",
             "millimetresPerUnit": 1.5,
             "axes": [
               "right-handed",
@@ -699,12 +743,12 @@
               "+Y anterior",
               "+Z superior"
             ],
-            "evidence": "recipes/fat-envelope/inputs.json",
-            "sweep": "breast"
+            "evidence": "recipes/fat-envelope/shared-inputs.json"
           },
           "sourceIds": [
             "anatomy:hra:breasts",
-            "source:med-assets:breast-fat-envelope-replay"
+            "source:med-assets:breast-fat-envelope-replay",
+            "source:med-assets:breast-fat-shared-r01"
           ],
           "partIds": [
             "breast-fat"
@@ -712,61 +756,18 @@
           "exports": [
             {
               "id": "breast-fat",
-              "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
-              "bytes": 1710056,
-              "triangles": 95142,
-              "variant": "fitted",
-              "format": "mesh",
-              "partIds": [
-                "breast-fat"
-              ],
-              "localPath": "exports/r03/breast-fat.mesh"
-            }
-          ],
-          "qualifications": []
-        },
-        {
-          "revisionId": "r04",
-          "status": "provisional",
-          "recipe": "recipes/fat-envelope/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/fat-envelope/inputs.json",
-            "sha256": "a442d39452467f3caf176a2012bf02e93beea9df89c586489f3e45c4d25a6cc1",
-            "bytes": 5432
-          },
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-breast-right",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "recipes/fat-envelope/inputs.json",
-            "sweep": "breast-subareolar"
-          },
-          "sourceIds": [
-            "anatomy:hra:breasts",
-            "source:med-assets:breast-fat-envelope-replay"
-          ],
-          "partIds": [
-            "breast-fat"
-          ],
-          "exports": [
-            {
-              "id": "breast-fat",
-              "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-              "bytes": 1873172,
-              "triangles": 104204,
+              "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+              "bytes": 1759880,
+              "triangles": 97910,
               "variant": "normal",
               "format": "mesh",
               "partIds": [
                 "breast-fat"
               ],
-              "localPath": "exports/r04/breast-fat.mesh"
+              "localPath": "exports/fat-shared-r01/breast-fat.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {}
+              }
             }
           ],
           "qualifications": []
@@ -822,18 +823,18 @@
           "qualifications": []
         },
         {
-          "revisionId": "lobes-survey-r01",
+          "revisionId": "lobes-shared-r01",
           "status": "provisional",
-          "recipe": "recipes/lobes-protected-r01/rebuild.py",
+          "recipe": "recipes/lobes-protected-r01/rebuild_shared.py",
           "recipeEvidence": {
-            "path": "recipes/lobes-protected-r01/inputs.json",
-            "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
-            "bytes": 6385
+            "path": "recipes/lobes-protected-r01/shared-inputs.json",
+            "sha256": "c60c668970c8cd8f18a23a0e087cefc7fcc700881b21fa567b669cf402703cf5",
+            "bytes": 998
           },
           "frame": {
             "convention": "authored-sweep",
             "units": "scene-unit",
-            "case": "hra-breast-right",
+            "case": "hra-female-skin-ras",
             "millimetresPerUnit": 1.5,
             "axes": [
               "right-handed",
@@ -841,13 +842,13 @@
               "+Y anterior",
               "+Z superior"
             ],
-            "evidence": "recipes/lobes-protected-r01/inputs.json",
-            "sweep": "breast"
+            "evidence": "recipes/lobes-protected-r01/shared-inputs.json"
           },
           "sourceIds": [
             "anatomy:hra:breasts",
             "source:hra:female-skin-v1-3",
-            "source:med-assets:lobes-protected-r01"
+            "source:med-assets:lobes-protected-r01",
+            "source:med-assets:lobes-shared-r01"
           ],
           "partIds": [
             "mammary-lobes"
@@ -855,62 +856,18 @@
           "exports": [
             {
               "id": "mammary-lobes",
-              "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
-              "bytes": 2693108,
-              "triangles": 149790,
-              "variant": "fitted",
-              "format": "mesh",
-              "partIds": [
-                "mammary-lobes"
-              ],
-              "localPath": "exports/lobes-survey-r01/mammary-lobes.mesh"
-            }
-          ],
-          "qualifications": []
-        },
-        {
-          "revisionId": "lobes-focused-r01",
-          "status": "provisional",
-          "recipe": "recipes/lobes-protected-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/lobes-protected-r01/inputs.json",
-            "sha256": "a7145a981521be7a28661abde160e97b2bd444bc3fcae19e7686b7e19deb25a5",
-            "bytes": 6385
-          },
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-breast-right",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "recipes/lobes-protected-r01/inputs.json",
-            "sweep": "breast-subareolar"
-          },
-          "sourceIds": [
-            "anatomy:hra:breasts",
-            "source:hra:female-skin-v1-3",
-            "source:med-assets:lobes-protected-r01"
-          ],
-          "partIds": [
-            "mammary-lobes"
-          ],
-          "exports": [
-            {
-              "id": "mammary-lobes",
-              "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
-              "bytes": 2694152,
-              "triangles": 149848,
+              "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+              "bytes": 2694440,
+              "triangles": 149864,
               "variant": "normal",
               "format": "mesh",
               "partIds": [
                 "mammary-lobes"
               ],
-              "localPath": "exports/lobes-focused-r01/mammary-lobes.mesh"
+              "localPath": "exports/lobes-shared-r01/mammary-lobes.mesh",
+              "qualifiedPoses": {
+                "breast-supine-r01": {}
+              }
             }
           ],
           "qualifications": []
@@ -1055,7 +1012,7 @@
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
           "recipeEvidence": {
             "path": "recipes/ducts-protected-r01/inputs.json",
-            "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
+            "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
             "bytes": 5565
           },
           "frame": {
@@ -1102,7 +1059,7 @@
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
           "recipeEvidence": {
             "path": "recipes/ducts-protected-r01/inputs.json",
-            "sha256": "c8b64f2f8359fdca1d3c623fdebf5dcfce19486ecbca9ed2ecab179bd39639af",
+            "sha256": "3b963a89a05637b1153c68e5b6f15b73ca301722b9a8f924795105e0d20019eb",
             "bytes": 5565
           },
           "frame": {
@@ -1213,14 +1170,9 @@
           "localPath": "exports/r02/nipple.mesh"
         },
         {
-          "sha256": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
-          "bytes": 1710056,
-          "localPath": "exports/r03/breast-fat.mesh"
-        },
-        {
-          "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-          "bytes": 1873172,
-          "localPath": "exports/r04/breast-fat.mesh"
+          "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+          "bytes": 1759880,
+          "localPath": "exports/fat-shared-r01/breast-fat.mesh"
         },
         {
           "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
@@ -1228,14 +1180,9 @@
           "localPath": "exports/areola-focused-r01/areola.mesh"
         },
         {
-          "sha256": "9e58efd8a9faa431c165f5e4e5ce4cb08052e56d6a6e15e7264645ccf612d069",
-          "bytes": 2693108,
-          "localPath": "exports/lobes-survey-r01/mammary-lobes.mesh"
-        },
-        {
-          "sha256": "b5ff8317ed90380fda9e1d6da5b98da671d66cda33b742f08e4335fe57921bbc",
-          "bytes": 2694152,
-          "localPath": "exports/lobes-focused-r01/mammary-lobes.mesh"
+          "sha256": "f80b64c1e5bc33f90babc61d5356f6a8616b686c2712a6f5af848385356bf645",
+          "bytes": 2694440,
+          "localPath": "exports/lobes-shared-r01/mammary-lobes.mesh"
         },
         {
           "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",

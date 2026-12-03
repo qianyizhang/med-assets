@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "breast",
+      "part": "breast_fat",
+      "meshSha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+      "baseline": "dd992ddce62b0f9a1943120bfb8b0ae389a13b6a2b0e182a759f26fafa95e1f0",
+      "revision": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
+      "reviewer": "Codex · Wave 2 Slice 2A comparison",
+      "reviewedOn": "2026-12-03",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the fat envelope around the modeled glandular mantle above the deeper layers at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shared HRA envelope uses the qualified supine pose. Both in-field sections agree within 0.00003 mm.",
+        "form": "The lobe-facing and outer fat boundaries retain the issued 24-view outlines.",
+        "readability": "The amber envelope still surrounds the glandular mantle above the backing at both named stations.",
+        "economy": "One 97,910-triangle envelope serves both routes. The two standalone meshes use about 1.8 MB fewer unique bytes together."
+      },
+      "note": "The assessment covers locating the fat envelope in the named static orientation task. Fine surface traces, papillary openings, density assessment and measurements require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique at 32% skin and frame 48 axial at 0% skin",
+        "candidate": "asset-reviews/breast-fat-shared-r01/breast-saved.webp",
+        "candidateLabel": "Issued left and shared right",
+        "views": [
+          {
+            "label": "Isolated Workbench comparison",
+            "candidate": "asset-reviews/breast-fat-shared-r01/workbench-fat.webp",
+            "candidateLabel": "Issued left and shared right at matched scale"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Geometry, turning outlines, saved cuts and Worked checks",
+          "href": "asset-reviews/breast-fat-shared-r01/measurements.json"
+        }
+      ],
+      "pose": "breast-supine-r01"
+    },
+    {
+      "source": "sweep",
+      "case": "breast-subareolar",
+      "part": "breast_fat",
+      "meshSha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+      "baseline": "1a13805171d4743dc65964d9682687915134bcf5ce8bbd18a7eed85a6ff94cfc",
+      "revision": "anatomy:authored:breast-ultrasound@fat-shared-r01:breast-fat",
+      "reviewer": "Codex · Wave 2 Slice 2A comparison",
+      "reviewedOn": "2026-12-03",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the fat envelope around the modeled lobules behind the papilla at frames 12 and 48.",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The shared HRA envelope preserves the native placement. Both in-field sections reproduce the issued contours.",
+        "form": "The lobe-facing and outer fat boundaries depart by at most 0.75 px across the 24 frozen views.",
+        "readability": "The amber envelope follows the lobules behind the papilla at both named stations.",
+        "economy": "One 97,910-triangle envelope serves both routes. The two standalone meshes use about 1.8 MB fewer unique bytes together."
+      },
+      "note": "The assessment covers locating the fat envelope in the named static orientation task. Fine surface traces, papillary openings, density assessment and measurements require separate evidence.",
+      "comparison": {
+        "label": "Frame 12 oblique at 32% skin and frame 48 axial at 0% skin",
+        "candidate": "asset-reviews/breast-fat-shared-r01/breast-subareolar-saved.webp",
+        "candidateLabel": "Issued left and shared right",
+        "views": [
+          {
+            "label": "Isolated Workbench comparison",
+            "candidate": "asset-reviews/breast-fat-shared-r01/workbench-fat.webp",
+            "candidateLabel": "Issued left and shared right at matched scale"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Geometry, turning outlines, saved cuts and Worked checks",
+          "href": "asset-reviews/breast-fat-shared-r01/measurements.json"
+        }
+      ]
+    }
+  ],
+  "evidenceSha256": {
+    "breast-saved.webp": "9cfbf21dbe2c3264eaf1e9844ea58e74f5c1c7b0d5f497f5e72ad1e9f064ccdf",
+    "breast-subareolar-saved.webp": "092d6fd3a52dfaaec95d18cf4f0c82462bac374358bc3aaa7177801707ff2182",
+    "workbench-fat.webp": "35b3b3888a035090353613e7551ad5bd8b041b70fcf0cfbae790175a84418de1"
+  },
+  "measurementsSha256": "95d5cfb225f1d7943a7751eca7e6328b02bf3fa0af3bbf0b07d0e25345d4aed2"
+}

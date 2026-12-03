@@ -631,7 +631,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:lobes-protected-r01": {
-    "sha256": "2eed1b1086bb7afe2be633b2d154697a8e7a45803c2642ef69f8e8a70c293916",
+    "sha256": "a55688def4b6fafcd15629f3620688315610ce612d771b77775157fac9da1995",
     "issued": {
       "sourceId": "source:med-assets:lobes-protected-r01",
       "title": "Exact bilateral HRA mammary lobes with frozen projected hole guards",
@@ -696,7 +696,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:breast-fat-envelope-replay": {
-    "sha256": "794bc561405eaf9873aa1d4bad8223a5f893375fc1177786a1f0005db2088e74",
+    "sha256": "cc198f7962ce09c72d4a29d42651c45d3cc7eaf1b9816c986d8965b4aa8dc51f",
     "issued": {
       "sourceId": "source:med-assets:breast-fat-envelope-replay",
       "title": "Exact HRA fat envelope and protected turning and saved-field contraction",
@@ -790,7 +790,7 @@
     }
   },
   "anatomy:authored:breast-ultrasound/source:med-assets:ducts-protected-r01": {
-    "sha256": "dea2eb437433255378193230cb9f3b7f379ea6935404ea67d4b2fa1b460c3124",
+    "sha256": "9e5cd69906e35e08a909abf42a532c0bcc23fa882c5b0daf8a537956b2935618",
     "issued": {
       "sourceId": "source:med-assets:ducts-protected-r01",
       "title": "Topology and projection guarded bilateral HRA duct envelopes",

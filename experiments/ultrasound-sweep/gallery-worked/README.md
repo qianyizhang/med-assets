@@ -6,6 +6,32 @@ Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery c
 
 ## Restore the playback packs
 
+The Wave 2 HRA seal uses the exact Batch 1 Gallery and Worked predecessors.
+From the Slice 2A checkout, hydrate the declared exports and supply the
+predecessor release and its portable `ultrasound-player` directory. Extract the
+Batch 1 Worked receipt, catalog and shards from `1883ad43` or use a verified
+copy of that package. The resealer checks the predecessor pins and each player
+file, then rebinds the selected geometry while checking the saved chapter and
+acquisition data. Compare the resulting receipt, catalog and all three ZIPs
+against this checkout before installing the ZIPs.
+
+```sh
+export PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools
+uv run python -m worked_slicer.reseal_wave2 "$BATCH_1_RELEASE" \
+  18abc90c02031198e696f02c9d6c66c5f3c24369b67c4304a7880bf1cb98cc9e \
+  "$BATCH_1_PLAYER" "$BATCH_1_WORKED" \
+  e3ecd9f90a55abc8a3af8f9511ff26402b31fd9910e152a9699b4bd5d5db9ce1 \
+  "$FRESH_WORKED_OUTPUT" \
+  --predecessor-source 1883ad43 \
+  --discovery-track breast-track.json \
+  --edit breast-supplemental-screening/survey-lobes \
+  --edit breast-supplemental-screening/right-survey-fat \
+  --edit breast-supplemental-screening/left-survey-fat \
+  --edit breast-limited/focused-lobes \
+  --edit breast-limited/left-focused-fat \
+  --edit breast-retroareolar-cyst/breast-fat
+```
+
 RGC-007 issued three successive seals. Replay each at the listed source commit with hydrated Discovery packs, the exact predecessor release, and a fresh output directory. Compare the three archive identities, catalog shards and receipt against the package at that commit.
 
 | Source commit | Seal | Predecessor Gallery manifest SHA-256 |

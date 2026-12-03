@@ -68,7 +68,7 @@ uv run python "$survey" gate-release "$RELEASE" "$RELEASE/manifest.json" --packe
 
 Add `--require-closed` to check whether the wave can close. The hydrated gate requires current task reviews for all pinned standalone uses. Use the same `--packed` input with `preview-lock`. The legacy portable-export inputs remain available for replay. Standalone cardiac and carotid duplex need their own runtime witnesses when those waves change them.
 
-Add `--canonical-worked` to verify the active Worked catalog. For the [combined Wave 5 closeout](../../records/campaigns/ultrasound-refinement/wave-5-closeout.md), pass the sealed combined release, the retained Wave 5B Worked package and the accepted cumulative Wave 5C–5E overlay to the hydrated gate. Use a fresh evidence directory.
+The `gate-release` example above checks the historical Wave 5A Worked catalog. For the active catalog, run `gate-metadata --canonical-worked`. For the [combined Wave 5 closeout](../../records/campaigns/ultrasound-refinement/wave-5-closeout.md), pass the sealed combined release, the retained Wave 5B Worked package and the accepted cumulative Wave 5C–5E overlay to the hydrated gate. Use a fresh evidence directory.
 
 ```sh
 uv run python "$survey" gate-metadata --canonical-worked --require-closed

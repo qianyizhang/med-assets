@@ -40,8 +40,8 @@ PORTS = {
         "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
     ),
     "fat": (
-        "r04/breast-fat.mesh",
-        "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+        "fat-shared-r01/breast-fat.mesh",
+        "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
     ),
 }
 

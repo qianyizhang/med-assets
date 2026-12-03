@@ -11,8 +11,9 @@ import numpy as np
 from breast_anatomy import BreastAnatomy, concatenate, load_reference, mammary_reference, mesh_for
 from breast_layers import survey_supine_profile
 from delivery import decode_mesh
-from med_assets.artifacts import repo_file, verify_bytes, verify_payload
 from prepare_scenes import mesh_bytes
+
+from med_assets.artifacts import repo_file, verify_bytes, verify_payload
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -24,7 +25,7 @@ def identity(raw):
 
 def prepare(work, inputs):
     for path, claim in inputs["sources"].items():
-        verify_payload(repo_file(ROOT, path), claim)
+        verify_payload(repo_file(ROOT, path), {**claim, "path": path})
     donor = inputs["donor"]
     verify_payload(repo_file(ROOT, donor["path"]), donor)
     names = tuple(inputs["nodes"])
@@ -70,11 +71,9 @@ def normals(triangles):
     return cross / np.linalg.norm(cross, axis=1)[:, None]
 
 
-def apply_stars(packed, route, spec):
-    points, faces = decode_mesh(verify_bytes(packed, spec["held"]), route)
-    claim = spec["stars"]
-    stars_raw = verify_bytes((HERE / claim["path"]).read_bytes(), claim)
-    remove, retain = np.array(json.loads(stars_raw)).T
+def read_stars(points, claim):
+    stars = np.array(json.loads(verify_bytes((HERE / claim["path"]).read_bytes(), claim)))
+    remove, retain = stars.T
     if (
         len(remove) != 750
         or len(set(remove) | set(retain)) != 1500
@@ -82,11 +81,16 @@ def apply_stars(packed, route, spec):
         or np.any(np.sign(points[remove, 0]) != np.sign(points[retain, 0]))
     ):
         raise ValueError("Expected the exact bilateral set of independent stars")
+    return stars
+
+
+def contract_stars(points, faces, stars):
+    remove, retain = stars.T
     mapping = np.arange(len(points))
     mapping[remove] = retain
     changed = mapping[faces]
     keep = np.diff(np.sort(changed, axis=1), axis=1).min(1) != 0
-    if np.count_nonzero(~keep) != 1500:
+    if np.count_nonzero(~keep) != 2 * len(stars):
         raise ValueError("The accepted stars must remove exactly two faces per contraction")
     kept_faces = changed[keep]
     affected = (faces[keep] != kept_faces).any(1)
@@ -97,29 +101,29 @@ def apply_stars(packed, route, spec):
     if not np.all(np.isfinite(cosine)) or not degrees < 25:
         raise ValueError("A surviving lobe face exceeds its 25-degree normal guard")
     index, packed_indices = np.unique(kept_faces, return_inverse=True)
-    raw = mesh_bytes(points[index], packed_indices.reshape(-1, 3))
+    return mesh_bytes(points[index], packed_indices.reshape(-1, 3)), degrees, int(affected.sum())
+
+
+def apply_stars(packed, route, spec):
+    points, faces = decode_mesh(verify_bytes(packed, spec["held"]), route)
+    stars = read_stars(points, spec["stars"])
+    raw, degrees, affected = contract_stars(points, faces, stars)
     body = verify_bytes(raw, spec["candidate"])
-    if len(kept_faces) != spec["candidate"]["triangles"]:
+    if len(faces) - 2 * len(stars) != spec["candidate"]["triangles"]:
         raise ValueError(f"Unexpected triangle count for {route}")
-    return body, degrees, int(affected.sum())
+    return body, degrees, affected
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--blender", type=Path, required=True, help="Pinned Blender executable")
-    parser.add_argument("--work", type=Path, required=True, help="Fresh directory for both exports")
-    args = parser.parse_args()
-    inputs = json.loads((HERE / "inputs.json").read_bytes())
+def replay_controls(blender, work, inputs):
     if inputs["blenderCommit"] not in subprocess.check_output(
-        [str(args.blender), "--version"], text=True
+        [str(blender), "--version"], text=True
     ):
         raise ValueError("Use the pinned Blender executable")
-    work = args.work.resolve()
     work.mkdir()
     prepare(work, inputs)
     subprocess.run(
         [
-            str(args.blender),
+            str(blender),
             "--background",
             "--factory-startup",
             "--disable-autoexec",
@@ -132,6 +136,16 @@ def main():
         ],
         check=True,
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--blender", type=Path, required=True, help="Pinned Blender executable")
+    parser.add_argument("--work", type=Path, required=True, help="Fresh directory for both exports")
+    args = parser.parse_args()
+    inputs = json.loads((HERE / "inputs.json").read_bytes())
+    work = args.work.resolve()
+    replay_controls(args.blender, work, inputs)
     results = {}
     for route, spec in inputs["routes"].items():
         raw, angle, affected = apply_stars((work / f"{route}-held.mesh").read_bytes(), route, spec)

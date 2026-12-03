@@ -8,7 +8,7 @@ document_class: coordination
 
 # Asset reconciliation wave 2 · Low-risk cleanup, ultrasound consolidation & staged backup
 
-**Batch 1 completed locally** on `codex/assetkit-v2-finish`. The execution and rollback baseline is `c23d9e03`, which includes the completed Slice 1.1 replay repairs. The [closeout](#batch-1-local-closeout) records the executed [Batch 1 handoff](asset-reconciliation-wave-2-batch-1-handoff.md). The [Batch 2 handoff](asset-reconciliation-wave-2-batch-2-handoff.md) is ready for a separate dispatch.
+**Batch 1 completed locally** on `codex/assetkit-v2-finish`. The execution and rollback baseline is `c23d9e03`, which includes the completed Slice 1.1 replay repairs. The [closeout](#batch-1-local-closeout) records the executed [Batch 1 handoff](asset-reconciliation-wave-2-batch-1-handoff.md). The [Batch 2 handoff](asset-reconciliation-wave-2-batch-2-handoff.md) governs the local execution recorded below.
 
 ## Destination and baseline
 
@@ -138,3 +138,23 @@ The four optional Lane B donors stay hydrated. Workbench reads their local paths
 ## Non-scope future investigation
 
 - **Cloudflare Worker R2-side incremental backup repackaging (out of scope for Wave 2):** Currently `archive_collection.py` builds 32 MiB ZIP archives locally and uploads whole chunks to Object Library. Investigate adding an authenticated, owner-scoped endpoint on the Object Library Cloudflare Worker (using its native R2 bucket binding) so future waves can upload only incremental content-addressed blobs and let the Worker assemble/repackage organized collection archives server-side inside R2 — saving local upload bandwidth while keeping R2 collections tidy and verifiable. Keep this strictly separate from Wave 2 execution.
+
+## Batch 2 local execution
+
+The reviewed starting commit was `1883ad43`. The Batch 1 ledger and all 18 blobs matched their pins. The complete local Gallery predecessor was `18abc90c02031198e696f02c9d6c66c5f3c24369b67c4304a7880bf1cb98cc9e` (1,426,020,265 bytes including the manifest). The assembled playback tree matched all 9,887 ultrasound routes. The HRA donor, skin, two Discovery archives and 13 retained comparison meshes were rehashed before the trials.
+
+### Slice 2A · HRA breast
+
+| Teaching surface | Decision and measured reason |
+| --- | --- |
+| Mammary lobes | One native 149,864-triangle mesh serves both routes. Excluding eight contractions near the two sets of protected cuts reduced frame 48 survey error from 0.149 mm to below 0.000004 mm. The 24 turning views per route kept every projected opening, with at most 0.25 px boundary departure. Worked supplemental screening selects the supine pose. Worked limited uses the native mesh. Both remain display-only. [Replay and comparison](../../models/breast_ultrasound/recipes/lobes-protected-r01/README.md) · [Matched views](../../experiments/ultrasound-sweep/development/asset-reviews/breast-lobes-shared-r01/reviews.json) |
+| Breast fat | The dual-protected native candidate kept the four standalone cuts within 0.000028 mm, the 24-view outlines within 0.75 px, and the ten sectioned Worked stations within 0.467 mm. The cyst retained its 4.195 mm minimum clearance. The first dual-protected trial had passed the standalone cuts but moved one Worked contour by 7.35 mm. Replaying the survey contraction choices outside the focused guard preserved the Worked cuts. |
+| Lactiferous ducts | Keep the two issued 12,000-triangle meshes. The shared trial kept 44 outward closed envelopes, zero detected intersections and section departure below 0.000002 mm. Its survey outline moved 1.25 px against the issued geometry, beyond the strict 1 px limit. The exploratory 18,000-face trial also missed the survey outline. Neither entered playback. [Issued ducts and scope](../../models/breast_ultrasound/recipes/ducts-protected-r01/README.md) |
+
+The Worked fat recipe removed disconnected zero-volume cap pairs and small inward fragments found in independent review. Each shipped mesh has one outward component with closed, consistently wound edges and no duplicate triangles. At the affected focused station the runtime retained 11 loops and the visible contour was identical. Direct triangle cuts in that field changed by up to 0.153 mm. The unrestricted surfaces still contain self-intersections. The two left shells have 94 flagged faces each. The right shell has 423 against 415 previously, all outside the four saved right fields. Qualification covers the named saved fields. [Worked geometry and limits](../../models/breast_worked_fat/README.md)
+
+The seven retired meshes added seven paths and blobs to the verified stage (27 paths, 25 blobs, 59,008,236 unique bytes). Mesh replacement saved 4,464,412 B. The nine comparison plates added 273,726 B, for a net reduction of 4,190,686 B across the complete Git LFS tree. Actual cold-load body sizes changed by +51,592 B on the survey, −112,929 B on the focused route and +436 B on axilla. Survey, axilla and focused maximum probe residuals were 0.184, 0.111 and 0.379 mm, respectively.
+
+The local packed Gallery manifest is `aa5b5b36c2d731cc5947d6fd9a6707a3db2d726d3ff5bfc1490cacb5f9f253b8` (1,421,550,121 B, down 4,470,144 B). All 6,866 saved scan, section and pose routes retained their exact bytes. Two independent Worked seals produced receipt `8c60f8c6e3be584476e7ef5b3874f13e9376fc0eb4248b0eef96cab759d302f1`. The restored player passed all 12 affected chapters. The packed browser checks covered 32 Worked visits and the Library's exact downloads. The [Worked recovery guide](../../experiments/ultrasound-sweep/gallery-worked/README.md) identifies the predecessor. The resealer rejects changes to unrelated acquisition or declaration inputs before producing output.
+
+The Wave 5 metadata lock still described the standalone release from before Batch 1. Batch 1 changed the anatomy references in `abdomen-tours.js`. Slice 2A refreshed the lock against the actual packed release. Among normalized runtime claims the only change from the Batch 1 Gallery was `pose-exports.json` (598 to 959 B), which qualifies the two new shared exports. The historical inventory CSV was reproduced byte-for-byte at `1a4b4f24` using the local Discovery and Worked packs (2,635,829 B, SHA-256 `73a99e566ba18111b72a0144f94e02200ad9474ee706fab302af527af3aa1af9`). Use the canonical Worked catalog for current checks. The historical Wave 5A gate retains its original Worked catalog pin.

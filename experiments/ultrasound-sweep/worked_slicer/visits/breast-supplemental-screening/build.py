@@ -35,16 +35,16 @@ BANDS = {
 PARTS = {
     "torso-survey": ("torso-shared-r01", "torso", "Survey torso", "#ae8170", .32, None),
     "torso-focused": ("torso-shared-r01", "torso", "Focused torso", "#ae8170", .32, None),
-    "right-survey-fat": ("worked-fat-r01", "right-survey-fat", "Right breast fat", "#e5ce8b", .30, "breast-fat"),
-    "left-survey-fat": ("worked-fat-r01", "left-survey-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
-    "left-focused-fat": ("worked-fat-r01", "left-focused-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
+    "right-survey-fat": ("worked-fat-r02", "right-survey-fat", "Right breast fat", "#e5ce8b", .30, "breast-fat"),
+    "left-survey-fat": ("worked-fat-r02", "left-survey-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
+    "left-focused-fat": ("worked-fat-r02", "left-focused-fat", "Left breast fat", "#e5ce8b", .30, "breast-fat"),
     "posterior-wall": ("posterior-r01", "chest-wall", "Chest-wall backing", "#9a9598", .44, "muscle"),
     "pectoralis": ("pectoralis-r01", "pectoralis", "Pectoralis", "#b98b86", .58, "muscle"),
     "survey-papilla": ("nipple-survey-r01", "nipple", "Survey papillae", "#a57567", .92, None),
     "focused-papilla": ("r02", "nipple", "Papilla", "#a57567", .94, "nipple"),
     "survey-mantle": ("r01", "fibroglandular-zone", "Modeled right gland mantle", "#ce8273", .65, "gland"),
-    "survey-lobes": ("lobes-survey-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
-    "focused-lobes": ("lobes-focused-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
+    "survey-lobes": ("lobes-shared-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
+    "focused-lobes": ("lobes-shared-r01", "mammary-lobes", "HRA lobules · pose", "#ce8273", .34, None),
 }
 
 
@@ -60,11 +60,11 @@ def claim(path, root):
 
 def declared_part(part_id):
     revision, export_id, label, color, opacity, tissue = PARTS[part_id]
-    asset = FAT_ASSET if revision == "worked-fat-r01" else ASSET
+    asset = FAT_ASSET if revision == "worked-fat-r02" else ASSET
     ref = ExportRef(asset=asset, revision=revision, export=export_id)
     export = REGISTRY.require_export(ref).pin
     return {
-        **({"pose": "breast-supine-r01"} if part_id == "torso-survey" else {}),
+        **({"pose": "breast-supine-r01"} if part_id in ("torso-survey", "survey-lobes") else {}),
         "id": part_id, "file": f"{part_id}-{export.sha256[:16]}.mesh",
         "ref": ref.model_dump(), "sha256": export.sha256, "bytes": export.bytes, "label": label,
         "color": color, "opacity": opacity, "displayOnly": tissue is None, "tissue": tissue,

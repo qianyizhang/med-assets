@@ -30,7 +30,7 @@ PARTS = {
                       "HRA focused torso", "#c58e78", None, 0.32),
     "papilla": (CONTEXT, "r02", "nipple", "nipple-focused.mesh",
                 "Left native papilla", "#dd9d97", "nipple", 0.65),
-    "breast-fat": (CONTEXT, "r04", "breast-fat", "fat-focused.mesh",
+    "breast-fat": (CONTEXT, "fat-shared-r01", "breast-fat", "fat-focused.mesh",
                     "HRA breast envelope", "#d1a771", None, 0.2),
     "pectoral": (CONTEXT, "pectoralis-r01", "pectoralis", "pectoralis.mesh",
                  "Modeled pectoral plane", "#af575a", "muscle", 0.55),

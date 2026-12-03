@@ -1,0 +1,90 @@
+{
+  "sourceRevision": "1883ad43",
+  "additionalInputs": {
+    "packages/ultrasound-runtime/anatomy-poses.json": {
+      "sha256": "dd1785b2c7d44f6389e8e350aa75936ce77533a958ae0691eb98d6eac7f35914",
+      "bytes": 509
+    },
+    "models/breast_ultrasound/recipes/fat-envelope/rebuild.py": {
+      "sha256": "dd2fa24cdbdd2fc3958ebaa94ce32e429fdecd2770e2508b4942d7613002a2f0",
+      "bytes": 4369
+    },
+    "models/breast_ultrasound/recipes/fat-envelope/reduce_shared.py": {
+      "sha256": "9dd9d52592bc22a3b42569473b8c7f1abb265377b9c407b3654d6b3cd184ca4f",
+      "bytes": 5464
+    }
+  },
+  "focusedFieldMarginMm": 5e-05,
+  "focusedProtectedFaces": 1175,
+  "candidate": {
+    "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
+    "bytes": 1759880,
+    "triangles": 97910
+  },
+  "standaloneAgainstIssued": {
+    "breast": {
+      "turning": {
+        "views": 24,
+        "pixelsPerMm": 3,
+        "supersample": 4,
+        "maximumDeparturePx": 0.0
+      },
+      "savedSections": {
+        "12": {
+          "samples": [
+            4915,
+            4915
+          ],
+          "maximumMm": 2.0971494044194396e-06
+        },
+        "48": {
+          "samples": [
+            6637,
+            6637
+          ],
+          "maximumMm": 2.718031402082488e-05
+        }
+      }
+    },
+    "breast-subareolar": {
+      "turning": {
+        "views": 24,
+        "pixelsPerMm": 3,
+        "supersample": 4,
+        "maximumDeparturePx": 0.75
+      },
+      "savedSections": {
+        "12": {
+          "samples": [
+            1761,
+            1761
+          ],
+          "maximumMm": 0.0
+        },
+        "48": {
+          "samples": [
+            6538,
+            6538
+          ],
+          "maximumMm": 0.0
+        }
+      }
+    }
+  },
+  "workedSavedSectionsMaximumMm": {
+    "breast-screen-map": 2.86102295019938e-06,
+    "breast-screen-right-0": 2.005027365706717e-06,
+    "breast-screen-right-1": 0.35360418101668695,
+    "breast-screen-right-2": 0.46609708537221667,
+    "breast-screen-left-0": 0.0,
+    "breast-screen-left-1": 0.0,
+    "breast-screen-left-2": 0.0,
+    "breast-limited-adjacent": 0.0,
+    "breast-retro-limited": 0.0,
+    "breast-retro-limited-repeat": 0.0
+  },
+  "cystContainment": {
+    "samples": 294,
+    "minimumAnteriorPosteriorClearanceMm": 4.194803648179075
+  }
+}

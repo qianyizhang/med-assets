@@ -177,7 +177,7 @@ def test_campaign_economy_requires_the_exact_approved_record(
     assert "Missing artifact file" in result.output
 
 
-@pytest.mark.parametrize("successor", [False, True])
+@pytest.mark.parametrize("successor", [0, 1, 2])
 def test_release_rechecks_roles_paths_bytes_and_loading_input(successor, monkeypatch) -> None:
     meshes = {role: sha256(role.encode()).hexdigest() for role in ROLES}
     paths = {role: f"geometry/{digest}.mesh" for role, digest in meshes.items()}
@@ -214,12 +214,20 @@ def test_release_rechecks_roles_paths_bytes_and_loading_input(successor, monkeyp
     }
     if successor:
         # Only the exact runtime may change. All the geometry checks below still apply.
-        new_runtime = runtime | {"anatomy-pose.js": {"sha256": DIGEST}}
+        first = {"anatomy-pose.js": {"sha256": DIGEST}}
+        second = first | {"pose-exports.json": {"sha256": DIGEST}}
         monkeypatch.setitem(
-            sweep_loads.POSE_RUNTIME_SUCCESSORS, budgets.runtime_sha256, _fingerprint(new_runtime)
+            sweep_loads.POSE_RUNTIME_SUCCESSORS,
+            budgets.runtime_sha256,
+            (_fingerprint(runtime | first), _fingerprint(runtime | second)),
         )
-        routes["anatomy-pose.js"] = {"sha256": DIGEST}
+        for route, claim in (first if successor == 1 else second).items():
+            routes[route] = dict(claim)
     budgets.verify_release([tour], routes)
+    if successor == 2:
+        changed_pose = routes | {"pose-exports.json": {"sha256": "f" * 64}}
+        with pytest.raises(AssetKitError, match="Unreviewed Wave 5A standalone runtime"):
+            budgets.verify_release([tour], changed_pose)
     for change, message in (
         ("roles", "Unreviewed Wave 5A standalone declaration"),
         ("path", "Invalid packed Wave 5A anatomy mesh"),

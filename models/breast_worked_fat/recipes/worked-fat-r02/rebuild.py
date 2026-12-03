@@ -6,21 +6,28 @@ from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+from anatomy_pose import posed_vertices
+from assetkit.registry import AssetRegistry, ExportRef
 from delivery import decode_mesh
 from prepare_scenes import mesh_bytes
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 HERE = Path(__file__).resolve().parent
-INPUTS = {
-    "r03": "412530c67323463878e57600620f59ab2fc8a5b7a36ebc315a2cfbc7f3225de2",
-    "r04": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-}
+ROOT = HERE.parents[3]
+DONOR = ExportRef(
+    asset="anatomy:authored:breast-ultrasound",
+    revision="fat-shared-r01",
+    export="breast-fat",
+)
+POSE = "breast-supine-r01"
 NATIVE_MM = 1.5
+MAX_SEAM_SPAN_MM = 1.7
+MAX_INWARD_FRAGMENT_VOLUME_MM3 = 0.01
 EXPORTS = {
-    "right-survey-fat": ("r03", 1),
-    "left-survey-fat": ("r03", -1),
-    "left-focused-fat": ("r04", -1),
+    "right-survey-fat": (POSE, 1),
+    "left-survey-fat": (POSE, -1),
+    "left-focused-fat": (None, -1),
 }
 
 
@@ -126,7 +133,7 @@ def cap_rims(vertices, boundary):
     for ring in rings(boundary):
         points = vertices[ring].astype(float)
         diameter = float(np.linalg.norm(np.ptp(points, axis=0)) * NATIVE_MM)
-        if diameter > 1.7:
+        if diameter > MAX_SEAM_SPAN_MM:
             raise ValueError(f"Seam exceeds the local cap bound: {diameter:g} mm")
         spans.append(diameter)
         caps.extend(np.asarray(ring)[triangulate(points)])
@@ -159,6 +166,103 @@ def split_touching_fans(points, triangles):
     if copies:
         points = np.concatenate((points, copies))
     return points, updated, len(copies)
+
+
+def signed_volume(points, faces):
+    center = points[np.unique(faces)].mean(axis=0, dtype=float)
+    triangles = points[faces].astype(float) - center
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    return float(np.einsum("ij,ij->i", triangles[:, 0], normals).sum() / 6 * NATIVE_MM**3)
+
+
+def remove_seam_fragments(points, faces):
+    """Drop only isolated cap pairs and inward tetrahedra at the seam scale."""
+    _, links, _, _ = edges(faces)
+    graph = coo_matrix((np.ones(len(links)), links.T), shape=(len(points), len(points)))
+    _, labels = connected_components(graph, directed=False)
+    groups = labels[faces[:, 0]]
+    clean = np.ones(len(faces), dtype=bool)
+    fragments = []
+    for label in np.unique(groups):
+        selected = groups == label
+        patch = faces[selected]
+        volume = signed_volume(points, patch)
+        unique_faces = np.unique(np.sort(patch, axis=1), axis=0)
+        if len(patch) == 2 and len(unique_faces) == 1:
+            kind = "duplicate-cap-pair"
+        elif len(patch) == 4 and -MAX_INWARD_FRAGMENT_VOLUME_MM3 <= volume < 0:
+            kind = "small-inward-tetrahedron"
+        else:
+            if volume <= MAX_INWARD_FRAGMENT_VOLUME_MM3:
+                raise ValueError("Unexpected nonpositive or sub-resolution shell component")
+            continue
+        span = float(np.linalg.norm(np.ptp(points[patch].reshape(-1, 3), axis=0)) * NATIVE_MM)
+        if span > MAX_SEAM_SPAN_MM:
+            raise ValueError("A detached seam fragment exceeds the local cap bound")
+        fragments.append({"kind": kind, "faces": len(patch), "spanMm": span, "signedVolumeMm3": volume})
+        clean[selected] = False
+    if len(np.unique(groups[clean])) != 1:
+        raise ValueError("The repaired sided shell must have one outward connected component")
+    used, remap = np.unique(faces[clean], return_inverse=True)
+    return points[used], remap.reshape(-1, 3), fragments
+
+
+def join_folded_seam(points, faces):
+    """Remove opposite copies of a seam triangle and weld its coincident tips."""
+    _, aliases = np.unique(points, axis=0, return_inverse=True)
+    unordered = np.sort(aliases[faces], axis=1)
+    _, groups, counts = np.unique(unordered, axis=0, return_inverse=True, return_counts=True)
+    pairs = np.flatnonzero(counts == 2)
+    if np.any(counts > 2):
+        raise ValueError("A folded seam has more than two coincident faces")
+    mapping = np.arange(len(points))
+    keep = np.ones(len(faces), dtype=bool)
+    for pair in pairs:
+        selected = groups == pair
+        triangle, opposite = faces[selected]
+        first = np.setdiff1d(triangle, opposite)
+        second = np.setdiff1d(opposite, triangle)
+        # Both other vertices belong to the same indexed shared edge.
+        if len(first) != 1 or len(second) != 1 or aliases[first[0]] != aliases[second[0]]:
+            raise ValueError("Coincident seam faces lack a shared edge and matching tips")
+        if np.linalg.norm(np.ptp(points[triangle], axis=0)) * NATIVE_MM > MAX_SEAM_SPAN_MM:
+            raise ValueError("A folded seam extends beyond the local cap bound")
+        if mapping[second[0]] != second[0] or mapping[first[0]] != first[0]:
+            raise ValueError("Folded seam repairs overlap")
+        mapping[second[0]] = first[0]
+        keep[selected] = False
+    used, remap = np.unique(mapping[faces[keep]], return_inverse=True)
+    return points[used], remap.reshape(-1, 3), len(pairs)
+
+
+def closed_links(faces):
+    direction, links, ids, counts = edges(faces)
+    if not np.all(counts == 2):
+        raise ValueError("Repaired shell still has an open or nonmanifold edge")
+    if np.any(np.bincount(ids, weights=np.where(direction[:, 0] < direction[:, 1], 1, -1))):
+        raise ValueError("Repaired shell has inconsistent edge winding")
+    return links
+
+
+def validate_shell(points, faces):
+    links = closed_links(faces)
+    _, point_aliases = np.unique(points, axis=0, return_inverse=True)
+    geometric_faces = np.sort(point_aliases[faces], axis=1)
+    if len(np.unique(geometric_faces, axis=0)) != len(faces):
+        raise ValueError("Repaired shell repeats an unordered face")
+    triangles = points[faces].astype(float)
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    if not np.all(np.any(normals != 0, axis=1)):
+        raise ValueError("Repaired shell has a degenerate face")
+    if split_touching_fans(points, faces)[2]:
+        raise ValueError("Repaired shell still has a disconnected vertex fan")
+    graph = coo_matrix((np.ones(len(links)), links.T), shape=(len(points), len(points)))
+    if connected_components(graph, directed=False, return_labels=False) != 1:
+        raise ValueError("Repaired shell must remain one connected component")
+    volume = signed_volume(points, faces)
+    if volume <= MAX_INWARD_FRAGMENT_VOLUME_MM3:
+        raise ValueError("Repaired shell must retain meaningful positive outward volume")
+    return volume, len(points) - len(links) + len(faces)
 
 
 def build(vertices, faces, side):
@@ -207,38 +311,44 @@ def build(vertices, faces, side):
     closed = np.concatenate((intact, caps))
     used, remap = np.unique(closed, return_inverse=True)
     packed = remap.reshape(-1, 3)
-    direction, _, ids, counts = edges(packed)
-    if not np.all(counts == 2):
-        raise ValueError("Repaired shell still has an open or nonmanifold edge")
-    if np.any(np.bincount(ids, weights=np.where(direction[:, 0] < direction[:, 1], 1, -1))):
-        raise ValueError("Repaired shell has inconsistent edge winding")
+    closed_links(packed)
     points, packed, separated = split_touching_fans(vertices[used], packed)
-    triangles = points.astype(float)[packed]
-    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
-    if not np.all(np.any(normals != 0, axis=1)):
-        raise ValueError("Repaired shell has a degenerate face")
-    volume = float(np.einsum("ij,ij->i", triangles[:, 0], normals).sum() / 6 * NATIVE_MM**3)
-    if volume <= 0:
-        raise ValueError("Repaired shell must retain positive outward volume")
+    points, packed, fragments = remove_seam_fragments(points, packed)
+    points, packed, folded = join_folded_seam(points, packed)
+    volume, euler = validate_shell(points, packed)
     return mesh_bytes(points, packed), {
         "volumeMm3": volume, "sourceFaces": len(source), "removedFaces": len(source) - len(intact),
         "newFaces": len(caps), "triangleCount": len(packed), "maxLoopDiameterMm": max_span,
         "retainedSourceVerticesUnchanged": True, "separatedTouchingFans": separated,
+        "removedSeamFragments": fragments, "components": 1, "eulerCharacteristic": euler,
+        "removedFoldedSeamPairs": folded,
     }
 
 
 def regenerate(output):
+    registry = AssetRegistry.load_records(ROOT, ["models/breast_ultrasound/asset.record.json"])
+    resolved = registry.require_export(DONOR)
+    path, pin = resolved.local_path, resolved.pin
+    if path is None:
+        raise ValueError("The Worked fat recipe requires a hydrated native donor")
+    raw = path.read_bytes()
+    if len(raw) != pin.bytes or sha256(raw).hexdigest() != pin.sha256:
+        raise ValueError("Native Worked fat donor differs from its exact pin")
+    native, faces = decode_mesh(raw, str(path))
+    supine = posed_vertices(
+        registry, {"ref": DONOR.model_dump(), "pose": POSE, "sha256": pin.sha256}, native
+    ).astype("<f4")
     output.mkdir(parents=True, exist_ok=False)
-    info = {}
-    for name, (revision, side) in EXPORTS.items():
-        path = HERE.parents[2] / "breast_ultrasound" / "exports" / revision / "breast-fat.mesh"
-        raw = path.read_bytes()
-        if sha256(raw).hexdigest() != INPUTS[revision]:
-            raise ValueError(f"Wrong fat donor bytes for {revision}")
-        mesh, check = build(*decode_mesh(raw, str(path)), side)
+    evidence = {}
+    for name, (pose, side) in EXPORTS.items():
+        points = native if pose is None else supine
+        mesh, check = build(points, faces, side)
         (output / f"{name}.mesh").write_bytes(mesh)
-        info[name] = check | {"sourceRevision": revision, "sha256": sha256(mesh).hexdigest(), "bytes": len(mesh)}
-    (output / "geometry.json").write_text(json.dumps(info, indent=2, sort_keys=True) + "\n")
+        evidence[name] = check | {
+            "sourceRevision": DONOR.revision, "sourcePose": pose,
+            "sha256": sha256(mesh).hexdigest(), "bytes": len(mesh),
+        }
+    (output / "geometry.json").write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":
