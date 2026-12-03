@@ -136,6 +136,10 @@ class VerificationTests(unittest.TestCase):
                 verify.parse_pointer(bad)
 
     def indexed_fixture(self, data):
+        self.track('transport/backup-stage.json', b'{"schemaVersion":1,"entries":[]}')
+        for script in ('archive_collection', 'backup_stage', 'r2_migration', 'restore_collection', 'stage_backup'):
+            name = f'transport/tools/{script}.py'
+            self.track(name, (ROOT / name).read_bytes())
         # Write synthetic Git objects directly: no LFS fetch, clean filter or credentials.
         for name, content in (('.gitattributes', b'*.glb filter=lfs -text\n'), ('asset.glb', data)):
             (self.root / name).write_bytes(content)
@@ -169,13 +173,13 @@ class VerificationTests(unittest.TestCase):
             verify.payload_integrity(self.root, {'asset.glb': (self.digest, len(self.data))})
 
     def test_pointer_identity_is_not_payload_integrity(self):
-        path = self.root / 'asset.glb'
-        path.write_bytes(self.pointer)
+        self.indexed_fixture(self.pointer)
         pointers = {'asset.glb': (self.digest, len(self.data))}
         with self.assertRaisesRegex(ValueError, 'Unresolved LFS pointer'):
             verify.payload_integrity(self.root, pointers)
 
     def test_payload_corruption_fails_after_good_bytes_pass(self):
+        self.indexed_fixture(self.pointer)
         path = self.root / 'asset.glb'
         path.write_bytes(self.data)
         pointers = {'asset.glb': (self.digest, len(self.data))}

@@ -89,6 +89,45 @@ tracked sources in place. Reuse the same reviewed plan after the reported
 provider wait or after resolving the failure. Retirement is a separate change
 that also verifies any migrated readers.
 
+### Stage retired Git LFS payloads for a later collection
+
+Check each reader and document public redistribution rights before removing a
+file. Stage the hydrated original while it still matches both HEAD and the
+index. Use repeated `--path` flags or `--paths-file` with an exact inventory.
+
+```sh
+uv run python transport/tools/stage_backup.py add --batch "$BATCH" \
+  --reason "$REASON" --rights-evidence "path:$PUBLIC_RIGHTS_RECORD" \
+  --paths-file "$PATH_LIST"
+uv run python transport/tools/stage_backup.py verify --blobs
+uv run python transport/tools/stage_backup.py list
+```
+
+The [tracked ledger](backup-stage.json) records each original path, source
+commit, rights evidence and whether the exact payload had a public Gallery
+delivery entry when staged. Keep the ignored
+`.local/recovery/backup-stage/blobs/` directory available through closeout.
+Multiple original paths can share one local blob, and a digest can appear in
+both Gallery and non-Gallery subtotals. The offline gate checks ledger
+metadata in a clean checkout. The payload-integrity gate requires every local
+staged blob. Private, restricted and local-only payloads retain their private
+storage rules.
+
+After committing the removals and ledger, create the consolidated plan.
+
+```sh
+uv run python transport/tools/stage_backup.py plan-flush --collection "$COLLECTION"
+```
+
+Review the original path and rights of each member in the plan. The plan hash
+covers closeout HEAD and the exact staging ledger. After approval of that
+hash, run the `archive_collection.py apply` command from the plan. Apply
+checks the historical pointers and local blobs, then reads the archive back
+anonymously and restores every original path to a fresh directory. It writes
+the verified catalog, member manifests and receipt before clearing the ledger.
+If apply is interrupted before the ledger clears, keep the staged bytes and
+retry the same approved plan once the failure is resolved.
+
 ### Restore an archived collection
 
 ```sh

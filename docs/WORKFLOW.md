@@ -121,10 +121,10 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 | When | Gate | Acceptance |
 | --- | --- | --- |
-| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery Node suites, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, Wave 5A sweep metadata against its lock, and indexed LFS identities and policy. Runs in a shallow LFS-pointer checkout. |
+| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery Node suites, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, Wave 5A sweep metadata against its lock, and indexed LFS identities, policy and backup-stage ledger metadata. Runs in a shallow LFS-pointer checkout. |
 | Python style, lint & types | `uv run pre-commit run` (`ruff` + `ty` + hygiene hooks) | Enforces formatting, imports, lint, and static type checks defined in `pyproject.toml` and `.pre-commit-config.yaml`. |
 | AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
-| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and the Workshop and Cardiac texture checks. Unresolved pointers fail. |
+| Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and staged backup blob, and the Workshop and Cardiac texture checks. Unresolved pointers and missing staged blobs fail. |
 | UFF dental changes | `uv run python tools/verify.py dental` | Separate suite including the actual pinned GLB hash. Use an isolated environment with [UFF requirements](../models/dental_specimens/uff_tomo1b/recipes/requirements-uff.txt). Missing dependencies leave coverage unavailable. |
 | Changed recipes, consumers or recovery | Owning recipe and stable entry points | Representative source → export → clean reimport, consumer behavior and changed failure paths. Major refactors and releases need full applicable checks. |
 
