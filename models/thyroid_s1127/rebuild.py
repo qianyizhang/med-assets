@@ -119,7 +119,7 @@ def main():
     parser.add_argument("--case", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path, help="Fresh output directory")
     parser.add_argument("--blender", type=Path)
-    parser.add_argument("--revision", choices=("r01", "r02", "r03", "r04"), default="r04")
+    parser.add_argument("--revision", choices=("r01", "r03", "r04"), default="r04")
     args = parser.parse_args()
     if args.revision != "r01" and args.blender is None:
         parser.error("--blender is required for a shaped revision")

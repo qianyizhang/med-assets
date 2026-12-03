@@ -31,8 +31,8 @@
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
-            "sha256": "88eff7d77b4a8c2a8e3e4ea8273a92f2f5b0bdb27992004435b57ecc4d27093c",
-            "bytes": 5339
+            "sha256": "939d40da2fae66e428e25df298d8ce44c72fca3dd9a1c49cb4932cea159217d4",
+            "bytes": 5397
           },
           "frame": {
             "convention": "voxel-index",
@@ -49,51 +49,6 @@
             "trachea"
           ],
           "exports": [
-            {
-              "id": "trachea",
-              "sha256": "6f5731a0bb259e8d3136e0916473903b20efb0247540c51469be24de52730948",
-              "bytes": 68432,
-              "format": "mesh",
-              "triangles": 3800,
-              "partIds": [
-                "trachea"
-              ],
-              "voxelGrid": {
-                "case": "s1127",
-                "shape": [
-                  275,
-                  275,
-                  409
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -191.59765625
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -35.09765625
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    -311.0
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "localPath": "exports/r01/trachea.mesh"
-            },
             {
               "id": "thyroid",
               "sha256": "d72633f2240dddf7b9702a7e97374b784e5272573911426fd58ba923e80e7e41",

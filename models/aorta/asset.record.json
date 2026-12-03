@@ -139,51 +139,6 @@
           ],
           "exports": [
             {
-              "id": "aorta",
-              "sha256": "1281e1a409ec60515c8c5c70ffea1b25a49accf38361675fdf73f3eaff05e16f",
-              "bytes": 107780,
-              "format": "mesh",
-              "triangles": 5986,
-              "partIds": [
-                "aorta-exterior"
-              ],
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "localPath": "exports/ultrasound-r01/aorta.mesh"
-            },
-            {
               "id": "aorta-abdomen",
               "sha256": "071cc21f07050b02fe860f133f9b46f0111d7e5fd7cc9dd2e523ace072c2824a",
               "bytes": 104252,

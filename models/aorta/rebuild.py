@@ -74,11 +74,17 @@ def main():
     parser.add_argument("--blender", required=True, type=Path)
     parser.add_argument("--trial", action="store_true", help="Build without an accepted digest")
     args = parser.parse_args()
+    expected = {}
+    if not args.trial:
+        revisions = load_recipe_asset(HERE / "asset.record.json")["revisions"]
+        revision = next(row for row in revisions if row["revisionId"] == "ultrasound-r01")
+        expected = {row["id"]: (row["sha256"], row["bytes"]) for row in revision["exports"]}
+    names = CROPS if args.trial else expected
     mask = volume(args.case / "segmentations/aorta.nii.gz", MASK_SHA, "u1")
     field, axial, origin = aortic_field(mask)
     args.work.mkdir(parents=True)
-    for name, crop in CROPS.items():
-        vertices, faces = surface(field, axial, origin, crop)
+    for name in names:
+        vertices, faces = surface(field, axial, origin, CROPS[name])
         np.savez(args.work / f"{name}-dense.npz", vertices=vertices, faces=faces, affine=AFFINE)
 
     subprocess.run(
@@ -93,16 +99,11 @@ def main():
             str(HERE / "retopology.py"),
             "--",
             str(args.work),
-            *CROPS,
+            *names,
         ],
         check=True,
     )
-    expected = {}
-    if not args.trial:
-        revisions = load_recipe_asset(HERE / "asset.record.json")["revisions"]
-        revision = next(row for row in revisions if row["revisionId"] == "ultrasound-r01")
-        expected = {row["id"]: (row["sha256"], row["bytes"]) for row in revision["exports"]}
-    for name in CROPS:
+    for name in names:
         export = args.work / f"{name}.mesh"
         payload = export.read_bytes()
         actual = hashlib.sha256(payload).hexdigest(), len(payload)

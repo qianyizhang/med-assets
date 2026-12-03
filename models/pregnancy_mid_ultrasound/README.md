@@ -73,7 +73,7 @@ python models/pregnancy_mid_ultrasound/check_geometry.py \
 
 The [geometry receipt](geometry.json) records two byte-identical clean replays, between 3,000 and 8,000 triangles per port, and a largest 24-view silhouette departure of 1 pixel at 3 px/mm. The worst conservative 3D bound is 0.94 mm and the largest sampled displacement in the saved and adjacent planes is 0.38 mm. All six exports have outward winding and no open or nonmanifold edges, degenerate triangles, or intersecting nonincident pairs. The higher-resolution placental rim removes visible coarse-grid perforations and keeps the hook at its modeled margin.
 
-To replay `r02:heart`, hydrate the exact adult teaching GLB and add point-cloud-utils 0.34.0 to the study environment above. Each command derives the mesh from the same immutable GLB and authored fields. The receipt checker reimports the two packed outputs and uses the previously hydrated `r01` route for the original geometry, named probe poses, and exact neighboring meshes.
+To replay `r02:heart`, hydrate the exact adult teaching GLB and add point-cloud-utils 0.34.0 to the study environment above. Each command derives the mesh from the same immutable GLB and authored fields. The receipt checker reimports the two packed outputs and requires `$R01_SWEEPS/pregnancy-mid-heart` for the historical geometry, named probe poses and exact neighboring meshes. To regenerate the historical r01 schematic mesh in scratch, pass `--only heart` to the replay command above. Current playback binds the r02 heart.
 
 ```sh
 python models/pregnancy_mid_ultrasound/rebuild_heart.py .artifacts/mid-heart-replay-a --reference

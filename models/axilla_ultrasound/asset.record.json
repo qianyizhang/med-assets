@@ -429,71 +429,9 @@
           "partId": "axillary-muscle",
           "label": "Authored deep axillary muscle plane",
           "registration": "native"
-        },
-        {
-          "partId": "torso",
-          "label": "Authored torso",
-          "registration": "native"
         }
       ],
       "revisions": [
-        {
-          "revisionId": "r01",
-          "status": "provisional",
-          "recipe": "rebuild.py",
-          "recipeEvidence": {
-            "path": "rebuild.py",
-            "bytes": 2434,
-            "sha256": "0f13d6f92b5b8b656c8aba9eca3fc121cf4f235399aed916037412764cef0701"
-          },
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "case": "hra-right-axilla-teaching",
-            "sweep": "axilla",
-            "millimetresPerUnit": 1.5,
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "evidence": "reference.json"
-          },
-          "sourceIds": [
-            "source:med-assets:right-axillary-node-model",
-            "source:hra:female-skin-v1-3"
-          ],
-          "partIds": [
-            "axillary-node",
-            "fatty-hilum"
-          ],
-          "exports": [
-            {
-              "id": "axillary-node",
-              "bytes": 28832,
-              "sha256": "fce7adea37cbb4051399972847fa9a3bc56f433641abd5ed5908a44b7c64f705",
-              "format": "mesh",
-              "triangles": 1600,
-              "partIds": [
-                "axillary-node"
-              ],
-              "localPath": "exports/r01/axillary-node.mesh"
-            },
-            {
-              "id": "fatty-hilum",
-              "bytes": 28832,
-              "sha256": "7c7fc5c2d94698782f08d9039ea274e80c1cee72a27810e0f1e75fb948ddaf21",
-              "format": "mesh",
-              "triangles": 1600,
-              "partIds": [
-                "fatty-hilum"
-              ],
-              "localPath": "exports/r01/fatty-hilum.mesh"
-            }
-          ],
-          "qualifications": []
-        },
         {
           "revisionId": "r02",
           "status": "provisional",

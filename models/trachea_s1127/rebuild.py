@@ -110,8 +110,12 @@ def main():
     args = parser.parse_args()
     mask = volume(args.case / "segmentations/trachea.nii.gz", MASK_SHA, "u1", SHAPE, AFFINE)
     args.work.mkdir(parents=True)
+    pins = load_recipe_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
+    surfaces = reconstruct(mask)
     paths = []
-    for name, (vertices, faces) in reconstruct(mask).items():
+    for pin in pins:
+        name = pin["id"]
+        vertices, faces = surfaces[name]
         dense = args.work / f"{name}.npz"
         packed = args.work / f"{name}.mesh"
         np.savez(dense, vertices=vertices, faces=faces, affine=AFFINE)
@@ -131,7 +135,6 @@ def main():
         ],
         check=True,
     )
-    pins = load_recipe_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
     for pin in pins:
         output = args.work / f"{pin['id']}.mesh"
         payload = output.read_bytes()

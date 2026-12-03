@@ -88,7 +88,7 @@ def main():
     parser.add_argument("--case", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path, help="Fresh replay directory")
     parser.add_argument("--blender", required=True, type=Path)
-    parser.add_argument("--revision", choices=("r01", "r02"), default="r02")
+    parser.add_argument("--revision", choices=("r02",), default="r02")
     args = parser.parse_args()
     mask = volume(args.case / "segmentations" / f"{ORGAN}.nii.gz", MASK_SHA, "u1")
     vertices, faces = reconstruct(mask, args.revision)
