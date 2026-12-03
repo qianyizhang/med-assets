@@ -8,7 +8,7 @@ document_class: coordination
 
 # Asset reconciliation wave 2 · Low-risk cleanup, ultrasound consolidation & staged backup
 
-**First dispatch:** Slice 1.0 on `codex/assetkit-v2-finish`. The execution and rollback baseline is `c23d9e03`, which includes the completed Slice 1.1 replay repairs. Use the [Batch 1 handoff](asset-reconciliation-wave-2-batch-1-handoff.md) now and the [Batch 2 handoff](asset-reconciliation-wave-2-batch-2-handoff.md) after Batch 1 closeout.
+**Batch 1 completed locally** on `codex/assetkit-v2-finish`. The execution and rollback baseline is `c23d9e03`, which includes the completed Slice 1.1 replay repairs. The [closeout](#batch-1-local-closeout) records the executed [Batch 1 handoff](asset-reconciliation-wave-2-batch-1-handoff.md). The [Batch 2 handoff](asset-reconciliation-wave-2-batch-2-handoff.md) is ready for a separate dispatch.
 
 ## Destination and baseline
 
@@ -63,6 +63,71 @@ For ultrasound slices (1.2, 1.3, 2A–2C), also run:
 ```sh
 npm --prefix packages/ultrasound-runtime test
 ```
+
+## Batch 1 local closeout
+
+The branch retired **20 LFS paths** and reduced its unique LFS footprint by **46,592,352 B (44.4 MiB)**. The tracked tree went from **2,684 paths, 2,620 OIDs and 1,157,635,446 B** at `c23d9e03` to **2,664 paths, 2,610 OIDs and 1,111,043,094 B** at the final asset commit. Those figures count the OIDs reachable from each tree once, before any Git LFS cache or history cleanup.
+
+| Slice | Exact commit | LFS paths retired | Unique LFS bytes saved |
+| --- | --- | ---: | ---: |
+| 1.0 · Backup stage | `e307c691bd88fbfeb2e47dfc0b02cd3ebe39ebbd` | 0 | 0 |
+| 1.1 · Completed replay repairs and rollback baseline | `c23d9e03276e786f892660d44db61506c58a54fd` | 0 | 0 |
+| Pointer-only CI prerequisite | `21c5e9e46eb6c2ccc1720146dc79468c656279f0` | 0 | 0 |
+| 1.2 · Exact mesh duplicates | `107e997c39b0d41fcc39a65ad1c3494a7d71a2ae` | 10 | 0 |
+| 1.3 · Ultrasound stragglers | `ebc68d00656ec292fd8100eb40c567c817135abb` | 7 | 511,148 |
+| 1.4a · Trachea metadata alternative | `d656454e167d8dc0b77ef024e220d4d9ec46c016` | 1 | 2,858,536 |
+| 1.4b · Muscle and skeleton recovery controls | `846d30c86fb0e7da1c5dcde2dc74db5d4152ccd2` | 2 | 43,222,668 |
+
+### Recovery and delivery
+
+Every retired path matches its historical LFS pointer and a verified local blob. The [backup-stage ledger](../../transport/backup-stage.json) has **20 original paths, 18 distinct blobs and 47,931,496 unique staged bytes**. Its SHA-256 is `87f01350689079a8f7e46eaa4a29f2b3fe5a1eb6ab846c563deeda5b98521d75`. Three paths were in the Gallery delivery index when staged (**46,081,204 B**). The other 17 account for **1,850,292 B**. The eight mesh digests staged in Slice 1.2 remain reachable through the canonical owners.
+
+The bytes remain in the checkout's ignored `.local/recovery/backup-stage/blobs/` cache. Batch 1 ran **zero production Object Library uploads, Gallery Site writes or Gallery Site deletions**. The fixture used a fake Object Library. Public Gallery checks were anonymous reads. Batch 2 can start its qualification work from this branch. The consolidated upload remains governed by the exact-plan approval in Slice 2D.
+
+### Verification
+
+- All six repository gates and independent Astra High Go passed for each executed slice on the local Mac with Python 3.12 and Node 24.21.0. The ultrasound runtime passed in Slices 1.2 and 1.3.
+- Slice 1.0 exercised the real plan, apply, anonymous readback, member manifest and fresh restore with a fake remote after two committed removals. Three original names restored from two blobs. An interrupted readback and a retry before clearing the ledger preserved the approved plan. A matching legacy catalog row without a member manifest was refused before any request. The pointer-only CI repairs preserve the assembled echo pose-import and hydrated thyroid checks. The full offline gate passed in a depth-one checkout with a nonempty staging ledger and no blobs. Payload integrity identified the missing staged blob.
+- Slice 1.2 resolved all eight duplicate groups. All 11,392 Gallery routes survived, with identical digest and size for all 1,061 ultrasound mesh routes, including 757 Worked routes. The seven-week torso has its own frame qualification and reads the same physical mesh as the first-pregnancy torso. The exact Worked reseal, Library and ultrasound browser checks, renal eight-chapter replay, and thyroid and nuchal witnesses passed.
+- Slice 1.3 reproduced the current aortic, portal-vein, thyroid and trachea recipe outputs and the exact retired mid-heart mesh. Availability of the complete historical mid-heart comparison sweep remains unverified. The packed Gallery manifest remains `444880e1a4b392dc1e707df25cfb6598f5d74e925997f6cb749911c4fcea092b`, byte-identical to Slice 1.2.
+- Slice 1.4a regenerated the exact retired trachea GLB from the original Workshop source and metadata patch. The local pack removed that one download and retained both accepted airway views. All 11,391 surviving routes and members matched. The original production address returned HTTP 200 with the expected size and digest header.
+- Slice 1.4b recovered muscle (30,517,312 B) and skeleton (12,705,356 B) through their declared immutable Gallery routes with both original GLBs absent and an empty cache. An independent depth-one checkout also recovered both exact files. A separate depth-one fixture passed the full offline gate with neither original path, delivery cache nor backup-stage blobs. Missing and corrupt cache tests refused replay. Each economy recipe reproduced its accepted export. The two fresh Body Systems scenes produced four exact issued plates. The full display export matched all 132 issued WebPs using the fresh affected renders and the pinned receipts for other scenes. The Library and lesson browser checks passed. Final Gallery manifest `18abc90c02031198e696f02c9d6c66c5f3c24369b67c4304a7880bf1cb98cc9e` retains 11,391 routes. Two hash-addressed README evidence routes changed, and all common route metadata and model bytes matched.
+
+The local verification logs and exact LFS accounting are under `.artifacts/wave2-batch1/`. The Slice 1.0 fixture and pointer-only prerequisite logs are under `.artifacts/asset-reconciliation-wave-2-batch-1/`.
+
+### Qualified keeps
+
+All 591 import-ledger members and the import ledger itself were checked against the baseline. The five sole-Gallery GLBs, Heart static and animated replay inputs, bronchial chain, skin and skeleton working donors, and HRA breast donors retain their baseline paths and bytes.
+
+| Slice 1.3 candidates kept hydrated | Active reader |
+| --- | --- |
+| Liver s1233 r01 | Current Library alternative, exact Worked portal-vein scene and Workbench original. |
+| Thyroid s1127 r01 and r03 | Exact inputs to the maintained r04 neighbor comparison. |
+| Pancreas s1233 r01 | Exact input to the maintained r02 cut comparison. |
+| IVC s1233 r01 | Typed screening-r01 source and issued Workbench comparison. |
+| Carotid duplex r01 left and right ICA and ECA | Exact carotid-fork sources. Right ICA also supplies the plaque recipe. |
+| Late-pregnancy r01 placenta and fetus | Placenta serves the exact native Worked view. Fetus supplies the maintained r03 correction recipe. |
+
+| Slice 1.4 Lane A candidates kept hydrated | Active reader or qualification limit |
+| --- | --- |
+| Adrenal study r03 and r04 | r03 supplies exact reassessment and Library coverage. r04 supplies Gallery Compare and Body Systems refinements. |
+| Bladder HRA female context r03 | Exact pelvic-selection input and maintained comparison. |
+| Lymph-node HRA tissue layers r01 | Exact tissue-color repack source and accepted evidence. |
+| Nose and sinuses NIH3D airspace r01 | Exact index-pack source and Body Systems input. |
+| Parotid source candidate 02 | Maintained matched review scripts consume the exact prior envelopes. |
+| Pharynx/larynx r03 | Economy replay, Body Systems job and One Breath need the original. |
+| Salivary native scoped r02, both GLBs | Both supply exact shared-source comparisons. The isolated GLB also supplies Body Systems. |
+| Spinal cord relationships r03 and roots r04 | r03 supplies the named static review. r04 supplies the economy recipe, assemblies and published comparison. |
+| Stomach metadata-cleanup r01 | Exact teaching-economy r02 source and comparison evidence. |
+| Thyroid s0189 illustrative exterior r01 | Exact input for illustrative exterior r02. |
+| Tongue authored p11 | Exact economy-recipe and Body Systems input. |
+| Trachea host-conforming C-bands r05 | Exact input to the maintained shared-shell and lumen checks. |
+| Eye anterior segment HRA v1.3 r01 | Current detail comparison and verifier read its exact HRA geometry. |
+| Prostate HRA v1.1 | Economy replay, atlas replay and Body Systems use the native input. |
+| Small intestine source candidate v4 | Economy replay, digestive assembly and Body Systems use the exact input. |
+| s1233 spleen metadata-cleanup r01 | Accepted evidence binds this exact asset. The maintained HRA spleen uses another source. |
+
+The four optional Lane B donors stay hydrated. Workbench reads their local paths and omits a missing optional donor. Ovary-tubal r01 also supplies ectopic and teaching-ovoid builds. Pancreas HRA context r04 supplies regional and duct context and endocrine assembly. Placenta HRA r02 supplies the late-pregnancy replay. Vagina context r02 supplies female-pelvis styling and reproductive assembly.
 
 ## Non-scope future investigation
 
