@@ -1056,7 +1056,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-abnormal.html",
       "sha256": "29b17b5039fa22bd731c2f85d7a0244afdb9022c22992711159dc57e47a48603",
-      "authoringSha256": "00a27975073ff6f6eba4ef6029d2fbcd8745526f7d90a2744a86bfc9844fef2d"
+      "authoringSha256": "5c0b719360aab029fb1046a4b62b8397e6c3d1e5cb1029c5054282fc79a172da"
     },
     "pregnancy-early-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-limited/visit.json",
@@ -1075,7 +1075,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-limited.html",
       "sha256": "0be7429e3ee1f15cc8a5525678191d2f9af56963718414f00921b927db1034a0",
-      "authoringSha256": "9c20f19cdbc6c66ea1e66ef56f6b125c377b3e6dd5bffb3d747a2b45f2a7556d"
+      "authoringSha256": "a61424632bf4c2f6b427ebfee76521eb7cc5a622731e168564f53ff156552fd3"
     },
     "pregnancy-early-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-normal/visit.json",
@@ -1102,7 +1102,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-normal.html",
       "sha256": "0cdfbf4b8a71ab3dd60ba149667daf0b1d1fc8156065860394592064deb0416a",
-      "authoringSha256": "6a523d141a85bfa024a027c245ccbe5e60f8a8ad154b1cb9c9122e882fc85bb6"
+      "authoringSha256": "002348ff381c1bc27422454d698b1f7f09f6854c96ac7aee1d7bb85c588092ff"
     },
     "pregnancy-first-abnormal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/visit.json",
@@ -1129,7 +1129,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-abnormal.html",
       "sha256": "116ed59c02c58183203778b35d301ab7a7c0f215d60b371a960a5603323375fd",
-      "authoringSha256": "0e443b1cb3f59d8a204188cac9dd12b99e4c95ea779e048fccda854263ef9c4b"
+      "authoringSha256": "7aa75c17fedd440c7d2bc75f020486b615a583f1b6d7529f1648ea8a0f463dec"
     },
     "pregnancy-first-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-limited/visit.json",
@@ -1166,7 +1166,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-first/wave5d-pregnancy-first-limited.html",
       "sha256": "95fb0f1ff264bc9d9fc936584db7fbe1e94e8aa95e5829e04ec221b7755ac1a4",
-      "authoringSha256": "e4cdb60a5e92c5da2a53217f385e8b02ef1e4b4236470ccfa6150670925101e6"
+      "authoringSha256": "423b7c4e405a1a2918b035766ada1dd7799a1ceb919d6eb593842f7ef5dd18b1"
     },
     "pregnancy-first-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-normal/visit.json",

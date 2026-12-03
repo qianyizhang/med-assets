@@ -269,24 +269,30 @@
           "id": "cardiac-region",
           "label": "Cardiac interface",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-first-limited",
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "cardiac-region"
+            "export": "model-heart"
           },
           "file": "cardiac-region.mesh",
           "displayOnly": false,
           "tissue": "wall",
           "color": "#e19883",
           "opacity": 0.9,
-          "sha256": "b8e0e353a6bd88dcc6c8aae9576d7095a81f857513b65fb248d6b4590c7c7acd",
+          "sha256": "9b0bfb121df76cbda8b6c81ce295c4f6e406ddc2c49d49c110dcf10c5a7570a6",
           "bytes": 23072,
-          "tint": [230, 135, 125]
+          "tint": [230, 135, 125],
+          "meshToVoxel": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, -4.768371579070655e-08],
+            [0.0, 0.0, 1.0, -0.12380979628789983],
+            [0.0, 0.0, 0.0, 1.0]
+          ]
         },
         {
           "id": "stomach",
           "label": "Left-sided stomach",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-first-limited",
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
             "export": "stomach"
           },
@@ -295,8 +301,14 @@
           "tissue": "fluid",
           "color": "#83badf",
           "opacity": 0.85,
-          "sha256": "764da9d6030ed605ea8020ed39b39f058b4263385001afed638d07eba4d0aa73",
-          "bytes": 23072
+          "sha256": "785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f",
+          "bytes": 23072,
+          "meshToVoxel": [
+            [1.0, 0.0, 0.0, -5.66244124181973e-08],
+            [0.0, 1.0, 0.0, -5.7617823401301393e-08],
+            [0.0, 0.0, 1.0, 0.030687929555852495],
+            [0.0, 0.0, 0.0, 1.0]
+          ]
         },
         {
           "id": "nuchal-fluid",

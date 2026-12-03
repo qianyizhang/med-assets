@@ -1,6 +1,6 @@
 # Early pregnancy · Right tubal ectopic pregnancy
 
-Run the offline authoring commands below from revision `23465228` with the recorded input bundles.
+The offline replay below accepts the original Wave 5B inputs in the current checkout.
 
 The Wave 5D overlay uses the six original saved chapter links at frame 8. It keeps the modeled empty intrauterine cavity, right tubal pregnancy, and posterior fluid. The original saved sac width is 18 mm. The registered width rounds to 18.0 mm. CRL and embryonic rate remain unassigned.
 
@@ -13,7 +13,7 @@ The Wave 5D overlay uses the six original saved chapter links at frame 8. It kee
 | `tubal-measure` | The original oblique screen chord follows maternal +X through the centre of the sac. Both caliper tips match their independent authored endpoints. |
 | `posterior-pelvis` | The posterior cul-de-sac fluid retains its local relationship to the cervix. |
 
-The [fitted package](../../../../models/pregnancy_early_abnormal_ultrasound/README.md) traces the exact r01 donor and early stage inputs. The bladder and native torso use their existing governed exports. The fitted ovary and sac have a 0.57 mm separating gap in 3D. Their saved sections remain separate in both planes and on adjacent frames. The tube is 3D locator context because the original sampler lacks a separately labeled tube contour.
+The [fitted package](../../../../models/pregnancy_early_abnormal_ultrasound/README.md) traces the exact r01 donor and early stage inputs. The right ovary and follicles use the corresponding left source meshes translated 78 mm right in the maternal frame. The bladder and native torso use their existing governed exports. The fitted ovary and sac have a 0.57 mm separating gap in 3D. Their saved sections remain separate in both planes and on adjacent frames. The tube is 3D locator context because the original sampler lacks a separately labeled tube contour.
 
 The largest saved authored contour p95 is 0.154 mm. The separate outer sac endpoint errors are 0.004 and 0.011 mm. The new material labels agree with 99% of the original categorical pixels at each saved section. The stored labels use the original precedence where tissues overlap.
 
@@ -25,10 +25,10 @@ Run from the repository root in the pinned Wave 5 ultrasound environment with Py
 
 ```sh
 VISIT=experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-abnormal
+export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools:${PYTHONPATH:-}"
 python "$VISIT/build.py" "$WAVE_5B_MANIFEST" "$WAVE_5B_PORTABLE/ultrasound-player" \
   "$BATCH_BUNDLE" --visit "$BATCH_BUNDLE/early-abnormal-visit.json"
 python "$VISIT/verify_fit.py" "$BATCH_BUNDLE/abnormal"
-cmp "$VISIT/visit.json" "$BATCH_BUNDLE/early-abnormal-visit.json"
 ```
 
-The bundle contains the frame and mesh accuracy report, original label samples, matched label witnesses and the probe, lesion and donor fit checks. Verify the browser acquisition, mode toggle, report and missing-layer retry in the assembled Wave 5D candidate before qualification.
+Compare the replayed parts and acquisition with [visit.json](visit.json). Check the `abnormal/accuracy.json` SHA-256 against `verification.referenceReplaySha256`. The bundle also contains the original label samples, matched label witnesses and the probe, lesion and donor fit checks. Verify the browser acquisition, mode toggle, report and missing-layer retry in the assembled candidate before qualification.

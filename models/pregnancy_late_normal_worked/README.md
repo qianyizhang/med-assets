@@ -14,3 +14,7 @@ Use the pinned Python 3.12 ultrasound environment with NumPy 2.2.6, SciPy 1.16.1
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:${PYTHONPATH:-}"
 python models/pregnancy_late_normal_worked/rebuild.py "$FRESH_MODEL_OUTPUT"
 ```
+
+## Wave 2 placement audit
+
+Keep all eight `r01` ports. The five indexed intracranial and abdominal landmarks match their donors with affine scales of 0.9724–1.0458 and at most 0.000008 mm maximum affine residual. The best proper rigid fits leave 0.20–1.37 mm residuals. The head, abdomen and femur use separately built measurement surfaces.

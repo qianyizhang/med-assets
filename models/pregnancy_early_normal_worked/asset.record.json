@@ -70,16 +70,6 @@
           "partId": "left-follicles",
           "label": "Left follicles",
           "registration": "synthetic"
-        },
-        {
-          "partId": "right-ovary",
-          "label": "Right ovary",
-          "registration": "synthetic"
-        },
-        {
-          "partId": "right-follicles",
-          "label": "Right follicles",
-          "registration": "synthetic"
         }
       ],
       "revisions": [
@@ -109,9 +99,7 @@
             "embryo",
             "cardiac-region",
             "left-ovary",
-            "left-follicles",
-            "right-ovary",
-            "right-follicles"
+            "left-follicles"
           ],
           "exports": [
             {
@@ -157,28 +145,6 @@
                 "left-follicles"
               ],
               "localPath": "exports/r01/left-follicles.mesh"
-            },
-            {
-              "id": "right-ovary",
-              "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
-              "bytes": 23072,
-              "format": "mesh",
-              "triangles": 1280,
-              "partIds": [
-                "right-ovary"
-              ],
-              "localPath": "exports/r01/right-ovary.mesh"
-            },
-            {
-              "id": "right-follicles",
-              "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-              "bytes": 46136,
-              "format": "mesh",
-              "triangles": 2560,
-              "partIds": [
-                "right-follicles"
-              ],
-              "localPath": "exports/r01/right-follicles.mesh"
             }
           ],
           "qualifications": []
@@ -209,18 +175,6 @@
           "bytes": 46136,
           "triangles": 2560,
           "localPath": "exports/r01/left-follicles.mesh"
-        },
-        {
-          "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
-          "bytes": 23072,
-          "triangles": 1280,
-          "localPath": "exports/r01/right-ovary.mesh"
-        },
-        {
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-          "bytes": 46136,
-          "triangles": 2560,
-          "localPath": "exports/r01/right-follicles.mesh"
         }
       ],
       "uses": [],

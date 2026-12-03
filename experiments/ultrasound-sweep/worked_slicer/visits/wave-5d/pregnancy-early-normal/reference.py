@@ -187,8 +187,11 @@ def runtime_cuts(chapters, paths, parts, study, repo, output):
     wanted = {part for row in chapters for part in row["parts"] if not parts[part]["displayOnly"]}
     request = {
         "mmPerUnit": MM,
-        "meshes": [{"id": part, "path": paths[part].relative_to(repo).as_posix(), "sha256": parts[part]["sha256"]}
-                   for part in sorted(wanted)],
+        "meshes": [
+            {"id": part, "path": paths[part].relative_to(repo).as_posix(), "sha256": parts[part]["sha256"]}
+            | ({"meshToVoxel": parts[part]["meshToVoxel"]} if "meshToVoxel" in parts[part] else {})
+            for part in sorted(wanted)
+        ],
         "chapters": [{"id": item["id"], "pose": item["pose"], "marks": [],
                       "parts": [part for part in item["parts"] if part in wanted]} for item in chapters],
     }

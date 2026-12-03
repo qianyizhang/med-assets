@@ -139,15 +139,21 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
             "revision": "r01",
-            "export": "right-ovary"
+            "export": "left-ovary"
           },
           "file": "right-ovary.mesh",
           "displayOnly": false,
           "tissue": "gland",
           "color": "#d6866f",
           "opacity": 0.83,
-          "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
-          "bytes": 23072
+          "sha256": "bb2065a812870ba0b63988dc746a1446be564be8e0a6df8d58e2cee3b3fc6d6d",
+          "bytes": 23072,
+          "meshToVoxel": [
+            [1, 0, 0, 52],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1]
+          ]
         },
         {
           "id": "right-follicles",
@@ -155,15 +161,21 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
             "revision": "r01",
-            "export": "right-follicles"
+            "export": "left-follicles"
           },
           "file": "right-follicles.mesh",
           "displayOnly": false,
           "tissue": "fluid",
           "color": "#8cdde0",
           "opacity": 0.89,
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-          "bytes": 46136
+          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+          "bytes": 46136,
+          "meshToVoxel": [
+            [1, 0, 0, 52],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1]
+          ]
         },
         {
           "id": "vaginal-canal",
@@ -1448,6 +1460,7 @@
         "affected": "tv-location",
         "healthy": "left-adnexa"
       }
-    ]
+    ],
+    "referenceReplaySha256": "7d108bdf553a0065455862963d8e21ea693ecd38fbe37bcd0b3ef42d3facedd5"
   }
 }

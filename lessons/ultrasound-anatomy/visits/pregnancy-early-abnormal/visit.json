@@ -147,16 +147,22 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-abnormal",
             "revision": "r01",
-            "export": "right-ovary"
+            "export": "left-ovary"
           },
           "file": "right-ovary.mesh",
-          "sha256": "bbf62dc958f8b4fa53caa5ec0b92d32857ab7dd007fd1c0103a963d25ae5006e",
+          "sha256": "a2ebd7e36e70bd07f039384aab129bb9d1bde13639ca0203ead629e54b0c6b83",
           "bytes": 29552,
           "displayOnly": false,
           "tissue": "gland",
           "color": "#da96a8",
           "opacity": 0.7,
-          "tint": [218, 150, 168]
+          "tint": [218, 150, 168],
+          "meshToVoxel": [
+            [1, 0, 0, 52],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1]
+          ]
         },
         {
           "id": "right-follicles",
@@ -164,16 +170,22 @@
           "ref": {
             "asset": "anatomy:authored:pregnancy-early-normal-worked",
             "revision": "r01",
-            "export": "right-follicles"
+            "export": "left-follicles"
           },
           "file": "right-follicles.mesh",
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
+          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
           "bytes": 46136,
           "displayOnly": false,
           "tissue": "fluid",
           "color": "#8bb7e8",
           "opacity": 0.74,
-          "tint": [139, 183, 232]
+          "tint": [139, 183, 232],
+          "meshToVoxel": [
+            [1, 0, 0, 52],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1]
+          ]
         },
         {
           "id": "right-tube",
@@ -1501,6 +1513,7 @@
         "affected": "right-adnexa",
         "healthy": "tv-location"
       }
-    ]
+    ],
+    "referenceReplaySha256": "8f519b48ecec0102e06a1eb74353a80aeec9ba798724b29316c753bfd7c4ea2f"
   }
 }

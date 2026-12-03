@@ -2,20 +2,63 @@
 
 import json
 import shutil
+import struct
 import sys
 import unittest
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, 'path', [str(ROOT / 'experiments/ultrasound-sweep'),
                                 str(ROOT / 'sites/anatomy-gallery/tools'), *sys.path]):
-    from worked_slicer import portable, pretrial
+    from worked_slicer import portable, pretrial, reseal_wave2
 
 
 class WorkedPortableTests(unittest.TestCase):
+    def test_pregnancy_placement_preserves_size_position_and_oriented_faces(self):
+        vertices = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)]
+        faces = [(0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)]
+
+        def write(path, points, triangles):
+            path.write_bytes(struct.pack('<2I', len(points), len(triangles)) +
+                             b''.join(struct.pack('<3f', *point) for point in points) +
+                             b''.join(struct.pack('<3I', *face) for face in triangles))
+
+        frame = SimpleNamespace(convention='authored-sweep', millimetres_per_unit=1.5)
+        registry = SimpleNamespace(require_export=lambda _: SimpleNamespace(frame=frame))
+        coordinates = {'voxelMm': 1.5, 'rasMmFromVoxel': [
+            [1.5, 0, 0, 0], [0, 1.5, 0, 0], [0, 0, 1.5, 0], [0, 0, 0, 1],
+        ]}
+        target = {'id': 'right-ovary', 'file': 'right-ovary.mesh', 'ref': {
+            'asset': 'anatomy:authored:pregnancy-early-normal-worked',
+            'revision': 'r01', 'export': 'right-ovary',
+        }}
+        donor = dict(target, ref=dict(target['ref'], export='left-ovary'))
+        with TemporaryDirectory() as folder:
+            old = Path(folder) / 'old.mesh'
+            new = Path(folder) / 'new.mesh'
+            write(old, [(x + 52, y, z) for x, y, z in vertices], faces)
+            write(new, vertices, [(b, c, a) for a, b, c in reversed(faces)])
+
+            def check(scale=1, offset=52):
+                matrix = [[scale, 0, 0, offset], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+                reseal_wave2.verify_placement(old, new, target, dict(donor, meshToVoxel=matrix),
+                                             coordinates, registry)
+
+            check()
+            with self.assertRaisesRegex(ValueError, 'physical size and handedness'):
+                check(scale=1 / 1.5)
+            with self.assertRaisesRegex(ValueError, 'physical size and handedness'):
+                check(scale=-1)
+            with self.assertRaisesRegex(ValueError, 'misses the frozen surface'):
+                check(offset=51)
+            write(new, vertices, [(a, c, b) for a, b, c in faces])
+            with self.assertRaisesRegex(ValueError, 'topology or winding'):
+                check()
+
     def test_echo_overlay_stages_its_pose_import_on_an_older_baseline(self):
         source = ROOT / 'lessons/ultrasound-anatomy/visits/echo-normal'
         pose_route = 'worked/anatomy-pose.js'

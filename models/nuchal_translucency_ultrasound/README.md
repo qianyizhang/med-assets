@@ -28,3 +28,7 @@ cmp models/pregnancy_first_ultrasound/exports/r01/fetus.mesh "$REPLAY_A/fetal-pr
 ```
 
 Compare each rendered input with the corresponding AssetKit export or donor. The recipe checks directed edges, Euler characteristic, volume, degenerate triangles, nonadjacent intersections and contact between the exact surfaces. All three are closed shells. The smallest sampled distance is about 0.32 mm between the authored pocket and skin and 3.9 mm between the window and fetus. The sampled window departs from the donor posterior cavity by at most 0.14 mm in the anterior–posterior direction. These are checks on the model, with no clinical interpretation.
+
+## Wave 2 placement audit
+
+The Worked bindings already reference `r01:amnion-window` directly. Keep it as the local thickened posterior window. Pinned Blender reproduced its 3,456 oriented triangles and a maximum posterior departure of 0.140 mm relative to the full cavity. The current owner record pins the replay and witness scripts that read the governed fetal-profile donor directly.

@@ -15,8 +15,8 @@
           "subject": "authored-pregnancy-12-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "rebuild.py",
-          "sha256": "c2d53733eafa6e4f35acc57218bf4f3e473b0b166d80cecef6ab6b8bf8bb3fae",
-          "bytes": 6767,
+          "sha256": "5b757e392f223eeb15af00ff51cb82ffed93b6dea96678737d703677e09e9442",
+          "bytes": 6833,
           "evidence": [
             {
               "path": {
@@ -129,6 +129,14 @@
               },
               "sha256": "5b62a01c9e48d78866c1bff5ea5d2af592597810991ebcdade9846a655e9152f",
               "bytes": 36056
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "worked_slicer/first_trimester_placement.py"
+              },
+              "bytes": 2367,
+              "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
             }
           ],
           "limitations": [
@@ -136,6 +144,34 @@
             "The nuchal study models failed views with skin, subcutaneous fluid and an amnion fold.",
             "The cervical canal and isolated external limb landmarks are schematic."
           ]
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first-normal-worked@r01:model-heart",
+          "title": "First-normal model-heart for rigid placement",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "model-heart"
+          },
+          "sha256": "9b0bfb121df76cbda8b6c81ce295c4f6e406ddc2c49d49c110dcf10c5a7570a6",
+          "bytes": 23072
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first-normal-worked@r01:stomach",
+          "title": "First-normal stomach for rigid placement",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "stomach"
+          },
+          "sha256": "785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f",
+          "bytes": 23072
         }
       ],
       "parts": [
@@ -172,16 +208,6 @@
         {
           "partId": "spinal-echoes",
           "label": "Spinal echoes",
-          "registration": "native"
-        },
-        {
-          "partId": "cardiac-region",
-          "label": "Cardiac region",
-          "registration": "native"
-        },
-        {
-          "partId": "stomach",
-          "label": "Stomach",
           "registration": "native"
         },
         {
@@ -244,7 +270,9 @@
             "evidence": "README.md"
           },
           "sourceIds": [
-            "source:authored:pregnancy-first-limited"
+            "source:authored:pregnancy-first-limited",
+            "anatomy:authored:pregnancy-first-normal-worked@r01:model-heart",
+            "anatomy:authored:pregnancy-first-normal-worked@r01:stomach"
           ],
           "partIds": [
             "fetus",
@@ -254,8 +282,6 @@
             "fetal-bladder",
             "nasal-bone",
             "spinal-echoes",
-            "cardiac-region",
-            "stomach",
             "nuchal-fluid",
             "posterior-skin",
             "amnion-fold",
@@ -287,17 +313,6 @@
                 "calvarium"
               ],
               "localPath": "exports/r01/calvarium.mesh"
-            },
-            {
-              "id": "cardiac-region",
-              "sha256": "b8e0e353a6bd88dcc6c8aae9576d7095a81f857513b65fb248d6b4590c7c7acd",
-              "bytes": 23072,
-              "format": "mesh",
-              "triangles": 1280,
-              "partIds": [
-                "cardiac-region"
-              ],
-              "localPath": "exports/r01/cardiac-region.mesh"
             },
             {
               "id": "cervical-canal",
@@ -441,17 +456,6 @@
                 "spinal-echoes"
               ],
               "localPath": "exports/r01/spinal-echoes.mesh"
-            },
-            {
-              "id": "stomach",
-              "sha256": "764da9d6030ed605ea8020ed39b39f058b4263385001afed638d07eba4d0aa73",
-              "bytes": 23072,
-              "format": "mesh",
-              "triangles": 1280,
-              "partIds": [
-                "stomach"
-              ],
-              "localPath": "exports/r01/stomach.mesh"
             }
           ]
         }

@@ -125,30 +125,12 @@
           "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
           "bytes": 46136,
           "license": "Project-authored teaching geometry. No separate public reuse license is declared."
-        },
-        {
-          "sourceId": "anatomy:authored:pregnancy-early-normal-worked@r01:right-follicles",
-          "title": "right-follicles",
-          "sourceType": "governed exact export",
-          "ref": {
-            "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "revision": "r01",
-            "export": "right-follicles"
-          },
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-          "bytes": 46136,
-          "license": "Project-authored teaching geometry. No separate public reuse license is declared."
         }
       ],
       "parts": [
         {
           "partId": "uterus",
           "label": "Empty uterine cavity and cervix",
-          "registration": "native"
-        },
-        {
-          "partId": "right-ovary",
-          "label": "Right ovary",
           "registration": "native"
         },
         {
@@ -201,8 +183,7 @@
             "authored:pregnancy-early-abnormal:worked-sampler",
             "authored:pregnancy-early-abnormal:worked-chapters",
             "authored:pregnancy-early-abnormal:worked-acquisition",
-            "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles",
-            "anatomy:authored:pregnancy-early-normal-worked@r01:right-follicles"
+            "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles"
           ],
           "frame": {
             "convention": "authored-sweep",
@@ -219,7 +200,6 @@
           },
           "partIds": [
             "uterus",
-            "right-ovary",
             "left-ovary",
             "right-tube",
             "tubal-wall",
@@ -238,17 +218,6 @@
                 "uterus"
               ],
               "localPath": "exports/r01/uterus.mesh"
-            },
-            {
-              "id": "right-ovary",
-              "format": "mesh",
-              "sha256": "bbf62dc958f8b4fa53caa5ec0b92d32857ab7dd007fd1c0103a963d25ae5006e",
-              "bytes": 29552,
-              "triangles": 1640,
-              "partIds": [
-                "right-ovary"
-              ],
-              "localPath": "exports/r01/right-ovary.mesh"
             },
             {
               "id": "left-ovary",
@@ -327,12 +296,6 @@
           "bytes": 98096,
           "triangles": 5448,
           "localPath": "exports/r01/uterus.mesh"
-        },
-        {
-          "sha256": "bbf62dc958f8b4fa53caa5ec0b92d32857ab7dd007fd1c0103a963d25ae5006e",
-          "bytes": 29552,
-          "triangles": 1640,
-          "localPath": "exports/r01/right-ovary.mesh"
         },
         {
           "sha256": "a2ebd7e36e70bd07f039384aab129bb9d1bde13639ca0203ead629e54b0c6b83",

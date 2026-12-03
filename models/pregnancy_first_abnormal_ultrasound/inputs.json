@@ -137,5 +137,15 @@
     "path": "experiments/ultrasound-sweep/pregnancy_anatomy.py",
     "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
     "bytes": 9634
+  },
+  "first-normal-placement": {
+    "sourceId": "source:authored:first-normal-placement",
+    "title": "Verified rigid placement of first-normal ellipsoids",
+    "sourceType": "project-authored replay recipe",
+    "subject": "authored-pregnancy-12-weeks",
+    "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+    "path": "experiments/ultrasound-sweep/worked_slicer/first_trimester_placement.py",
+    "bytes": 2367,
+    "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
   }
 }

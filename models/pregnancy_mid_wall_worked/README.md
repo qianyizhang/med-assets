@@ -15,3 +15,7 @@ python models/pregnancy_mid_wall_worked/rebuild.py "$FRESH_EXPORTS"
 ```
 
 Compare the generated identities with the [owner record](asset.record.json). The [worked slice replay](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-wall/README.md) checks the saved contours, individual caliper tips, tissue anchors and model relationships. These exports model teaching anatomy in the named acquisitions.
+
+## Wave 2 placement audit
+
+Keep `r01:native-cord` and `r01:altered-cord` at their 9,000-triangle Worked resolution. The 6,952-triangle governed display comparison has different sampling, and the altered variant also changes the apical attachment. The same revision keeps the open fetus, neck, rim, bowel, membrane and fluid. These fields preserve the defect and have no full correspondence to the intact stage anatomy.

@@ -32,6 +32,29 @@ uv run python -m worked_slicer.reseal_wave2 "$BATCH_1_RELEASE" \
   --edit breast-retroareolar-cyst/breast-fat
 ```
 
+The Wave 2 pregnancy seal uses the verified Slice 2A Gallery and Worked
+package that remained active at `90e3c581`. From the Slice 2C checkout,
+hydrate the donor exports and verify the predecessor release, portable
+player and complete Worked package. The resealer reads the outgoing meshes
+from that player, checks the authored placements against their indexed
+surfaces in RAS millimetres and checks the unchanged acquisition inputs.
+Compare the resulting receipt, catalog shards and all three ZIPs to the
+accepted package before installing the ZIPs.
+
+```sh
+export PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools
+uv run python -m worked_slicer.reseal_wave2 "$CT_CLOSEOUT_RELEASE" \
+  aa5b5b36c2d731cc5947d6fd9a6707a3db2d726d3ff5bfc1490cacb5f9f253b8 \
+  "$CT_CLOSEOUT_PLAYER" "$CT_CLOSEOUT_WORKED" \
+  8c60f8c6e3be584476e7ef5b3874f13e9376fc0eb4248b0eef96cab759d302f1 \
+  "$FRESH_WORKED_OUTPUT" --predecessor-source 90e3c581 \
+  --edit pregnancy-early-normal/right-ovary --edit pregnancy-early-normal/right-follicles \
+  --edit pregnancy-early-limited/right-ovary --edit pregnancy-early-limited/right-follicles \
+  --edit pregnancy-early-abnormal/right-ovary --edit pregnancy-early-abnormal/right-follicles \
+  --edit pregnancy-first-abnormal/heart-interface --edit pregnancy-first-abnormal/stomach \
+  --edit pregnancy-first-limited/cardiac-region --edit pregnancy-first-limited/stomach
+```
+
 RGC-007 issued three successive seals. Replay each at the listed source commit with hydrated Discovery packs, the exact predecessor release, and a fresh output directory. Compare the three archive identities, catalog shards and receipt against the package at that commit.
 
 | Source commit | Seal | Predecessor Gallery manifest SHA-256 |

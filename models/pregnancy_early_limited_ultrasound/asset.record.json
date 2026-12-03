@@ -15,8 +15,8 @@
           "subject": "authored-pregnancy-7-weeks",
           "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
           "path": "rebuild.py",
-          "bytes": 4544,
-          "sha256": "46bef1dd2dfca99e78e2778986f8bf54969aef59bf81669bf45ec688b0289dfd",
+          "bytes": 5283,
+          "sha256": "be046c4eb5309b7838ba602bcf257415e5472391d55ec87f1c2752d7df54545e",
           "evidence": [
             {
               "path": {
@@ -94,19 +94,6 @@
           "license": "Project-authored teaching geometry. No separate public reuse license is declared."
         },
         {
-          "sourceId": "anatomy:authored:pregnancy-early-normal-worked@r01:right-ovary",
-          "title": "right-ovary",
-          "sourceType": "governed exact export",
-          "ref": {
-            "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "revision": "r01",
-            "export": "right-ovary"
-          },
-          "sha256": "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229",
-          "bytes": 23072,
-          "license": "Project-authored teaching geometry. No separate public reuse license is declared."
-        },
-        {
           "sourceId": "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles",
           "title": "left-follicles",
           "sourceType": "governed exact export",
@@ -116,19 +103,6 @@
             "export": "left-follicles"
           },
           "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
-          "bytes": 46136,
-          "license": "Project-authored teaching geometry. No separate public reuse license is declared."
-        },
-        {
-          "sourceId": "anatomy:authored:pregnancy-early-normal-worked@r01:right-follicles",
-          "title": "right-follicles",
-          "sourceType": "governed exact export",
-          "ref": {
-            "asset": "anatomy:authored:pregnancy-early-normal-worked",
-            "revision": "r01",
-            "export": "right-follicles"
-          },
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
           "bytes": 46136,
           "license": "Project-authored teaching geometry. No separate public reuse license is declared."
         }
@@ -171,9 +145,7 @@
           "sourceIds": [
             "source:authored:pregnancy-early-limited",
             "anatomy:authored:pregnancy-early-normal-worked@r01:left-ovary",
-            "anatomy:authored:pregnancy-early-normal-worked@r01:right-ovary",
-            "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles",
-            "anatomy:authored:pregnancy-early-normal-worked@r01:right-follicles"
+            "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles"
           ],
           "partIds": [
             "uterus",

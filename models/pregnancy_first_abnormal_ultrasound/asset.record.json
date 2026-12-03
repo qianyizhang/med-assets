@@ -185,6 +185,47 @@
           },
           "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
           "bytes": 9634
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first-normal-worked@r01:model-heart",
+          "title": "First-normal model-heart for rigid placement",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "model-heart"
+          },
+          "sha256": "9b0bfb121df76cbda8b6c81ce295c4f6e406ddc2c49d49c110dcf10c5a7570a6",
+          "bytes": 23072
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-first-normal-worked@r01:stomach",
+          "title": "First-normal stomach for rigid placement",
+          "sourceType": "governed exact export",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "stomach"
+          },
+          "sha256": "785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f",
+          "bytes": 23072
+        },
+        {
+          "sourceId": "source:authored:first-normal-placement",
+          "title": "Verified rigid placement of first-normal ellipsoids",
+          "sourceType": "project-authored replay recipe",
+          "subject": "authored-pregnancy-12-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "worked_slicer/first_trimester_placement.py"
+          },
+          "bytes": 2367,
+          "sha256": "cbad751f0c551853ac254443a22309920fdf4aade90176145fbe596781066e53"
         }
       ],
       "parts": [
@@ -221,16 +262,6 @@
         {
           "partId": "spinal-echoes",
           "label": "Spinal echoes",
-          "registration": "native"
-        },
-        {
-          "partId": "heart-interface",
-          "label": "Frame-locked cardiac interface",
-          "registration": "native"
-        },
-        {
-          "partId": "stomach",
-          "label": "Stomach",
           "registration": "native"
         },
         {
@@ -271,8 +302,8 @@
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
-            "sha256": "658d0ba163d0102d97ef8dead87ecbef01b191dbcbc7b7b300ba5c47be93d88c",
-            "bytes": 8333
+            "sha256": "f5e4e25f88cd20c0181fbf4ffc673641a73aa0f0e6e5da08850ad7b7a293d55f",
+            "bytes": 8490
           },
           "sourceIds": [
             "anatomy:authored:pregnancy-first@r01:fetus",
@@ -287,7 +318,10 @@
             "source:authored:first-abnormal-playable-model",
             "source:authored:first-abnormal-playable-chapters",
             "source:authored:first-abnormal-playable",
-            "source:authored:first-abnormal-limb-envelopes"
+            "source:authored:first-abnormal-limb-envelopes",
+            "anatomy:authored:pregnancy-first-normal-worked@r01:model-heart",
+            "anatomy:authored:pregnancy-first-normal-worked@r01:stomach",
+            "source:authored:first-normal-placement"
           ],
           "partIds": [
             "fetus",
@@ -297,8 +331,6 @@
             "fetal-bladder",
             "nasal-bone",
             "spinal-echoes",
-            "heart-interface",
-            "stomach",
             "nuchal-fluid",
             "posterior-skin",
             "right-arm",
@@ -396,28 +428,6 @@
                 "spinal-echoes"
               ],
               "localPath": "exports/r01/spinal-echoes.mesh"
-            },
-            {
-              "id": "heart-interface",
-              "format": "mesh",
-              "sha256": "50d51ac55cec17401793a2bd8ae64017f14920f1743709b4772b95e46856ea02",
-              "bytes": 23072,
-              "triangles": 1280,
-              "partIds": [
-                "heart-interface"
-              ],
-              "localPath": "exports/r01/heart-interface.mesh"
-            },
-            {
-              "id": "stomach",
-              "format": "mesh",
-              "sha256": "f0dae913712f34cc8e1140df4a5d4746a3a148d5fd092fa3da2ef7cb53d0de74",
-              "bytes": 23072,
-              "triangles": 1280,
-              "partIds": [
-                "stomach"
-              ],
-              "localPath": "exports/r01/stomach.mesh"
             },
             {
               "id": "nuchal-fluid",
@@ -532,18 +542,6 @@
           "bytes": 36236,
           "triangles": 1998,
           "localPath": "exports/r01/spinal-echoes.mesh"
-        },
-        {
-          "sha256": "50d51ac55cec17401793a2bd8ae64017f14920f1743709b4772b95e46856ea02",
-          "bytes": 23072,
-          "triangles": 1280,
-          "localPath": "exports/r01/heart-interface.mesh"
-        },
-        {
-          "sha256": "f0dae913712f34cc8e1140df4a5d4746a3a148d5fd092fa3da2ef7cb53d0de74",
-          "bytes": 23072,
-          "triangles": 1280,
-          "localPath": "exports/r01/stomach.mesh"
         },
         {
           "sha256": "dd81edf3fdd02af3dea3c7a2da123afb4c37e5d423efd7e2782636fe4f65637e",

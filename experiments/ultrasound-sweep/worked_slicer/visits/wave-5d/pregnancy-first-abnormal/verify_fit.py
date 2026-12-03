@@ -25,6 +25,7 @@ from build import (
 )
 from build import part as checked_part
 from fit_abdomen import outer_contact_offsets
+from prepare_scenes import mesh_bytes
 from worked_slicer.pregnancy_runtime import modules
 
 from assetkit.recipe_inputs import load_recipe_asset
@@ -126,7 +127,12 @@ def parts_and_replay(output, temp):
             and (replay / spec["file"]).read_bytes() != source.read_bytes()
         ):
             raise ValueError(f"Replay differs for {key}")
-        shutil.copyfile(source, temp / spec["file"])
+        target = temp / spec["file"]
+        if "meshToVoxel" in spec:
+            # CPU mode verification uses the already registered geometry as a diagnostic input.
+            target.write_bytes(mesh_bytes(body.vertices / UNIT_MM, body.faces))
+        else:
+            shutil.copyfile(source, target)
         bodies[key] = body
         port_results[key] = {"identity": port_result, "topology": topology(body)}
     (output / "ports.json").write_text(json.dumps(port_results, indent=2) + "\n")

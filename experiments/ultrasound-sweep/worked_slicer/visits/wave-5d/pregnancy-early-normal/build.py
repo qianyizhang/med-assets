@@ -12,6 +12,7 @@ import numpy as np
 from delivery import decode_mesh
 from med_assets.artifacts import verify_bytes
 from worked_slicer.compact import encoded
+from worked_slicer.early_adnexa import SOURCES, placement
 
 import reference
 
@@ -75,14 +76,13 @@ def load_part(key):
     owner, version, label, tissue, color, opacity = PARTS[key]
     model = REPO / "models" / OWNERS[owner] / "asset.record.json"
     record = load_recipe_asset(model)
-    export_id = {"bladder": "maternal-bladder"}.get(key, key)
+    export_id = {"bladder": "maternal-bladder", **SOURCES}.get(key, key)
     revision, = (row for row in record["revisions"] if row["revisionId"] == version)
     export, = (row for row in revision["exports"] if row["id"] == export_id)
     path = REPO / export["path"]
     raw = verify_bytes(path.read_bytes(), export)
     ref = {
         "asset": record["assetId"],
-        "record": model.relative_to(REPO).as_posix(),
         "revision": version,
         "export": export_id,
     }
@@ -91,15 +91,20 @@ def load_part(key):
         "displayOnly": tissue is None, "tissue": tissue, "color": color, "opacity": opacity,
         "tint": [int(color[start : start + 2], 16) for start in (1, 3, 5)],
     }
-    return part, path, decode_mesh(raw, path)
+    vertices, triangles = decode_mesh(raw, path)
+    transform = placement(key)
+    if transform:
+        vertices = vertices + np.array(transform["meshToVoxel"])[:3, 3]
+        part.update(transform)
+    return part, path, (vertices, triangles)
 
 
-def freeze(manifest, player):
+def freeze(manifest, player, worked_receipt):
     raw = manifest.read_bytes()
     if sha256(raw).hexdigest() != MANIFEST:
         raise ValueError("The visit requires the exact Wave 5B release manifest")
     release = json.loads(raw)
-    receipt = (STUDY / "gallery-worked/receipt.json").read_bytes()
+    receipt = worked_receipt.read_bytes()
     if sha256(receipt).hexdigest() != WORKED:
         raise ValueError("The canonical Worked receipt differs from Wave 5B")
     cases = STUDY / "cases/pregnancy/cases.json"
@@ -238,8 +243,9 @@ def main():
     parser.add_argument("portable_player", type=Path)
     parser.add_argument("output", type=Path, help="Fresh visit bundle directory")
     parser.add_argument("--visit", type=Path, default=HERE / "visit.json")
+    parser.add_argument("--worked-receipt", type=Path, default=STUDY / "gallery-worked/receipt.json")
     args = parser.parse_args()
-    frozen, sources = freeze(args.manifest, args.portable_player)
+    frozen, sources = freeze(args.manifest, args.portable_player, args.worked_receipt)
     args.output.mkdir(parents=True)
     parts, paths, meshes = {}, {}, {}
     for key in PARTS:

@@ -13,8 +13,10 @@ from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 from skimage.measure import marching_cubes
 from trimesh import Trimesh
-from trimesh.creation import icosphere
 from trimesh.intersections import mesh_plane
+from worked_slicer.first_trimester_placement import place_ellipsoid
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -100,12 +102,6 @@ def apply_longitudinal(body, fit):
     return body
 
 
-def analytic_ellipsoid(center, radii):
-    shape = icosphere(subdivisions=3)
-    shape.vertices = center + shape.vertices * radii
-    return shape
-
-
 def saved_heart_center():
     # Anchor the front wall to the frozen phase-zero centerline. The ordinary
     # sampler applies a local tapered displacement to the modeled chamber.
@@ -115,6 +111,16 @@ def saved_heart_center():
         lambda depth: depth - frozen_motion * max(0, 1 - (depth / 6) ** 2) + radius, -6, -radius
     )
     return HEART - np.array([0, front + radius, 0])
+
+
+def placements(record):
+    return {
+        key: place_ellipsoid(REPO, record, donor, center, radii)
+        for key, donor, center, radii in (
+            ("heart-interface", "model-heart", saved_heart_center(), CARDIAC_RADII),
+            ("stomach", "stomach", STOMACH, STOMACH_RADII),
+        )
+    }
 
 
 def nuchal_fields(xyz):
@@ -206,12 +212,11 @@ def limb_mesh(index, fit):
 
 def write(output):
     output.mkdir(parents=True, exist_ok=True)
+    placements(load_recipe_asset(HERE / "asset.record.json"))
     donor = sources()
     fit = fetal_longitudinal_fit(donor["fetus"])
     registered = {name: apply_longitudinal(donor[name], fit) for name in ("fetus", *FETAL_SURFACES)}
     registered |= {
-        "heart-interface": analytic_ellipsoid(saved_heart_center(), CARDIAC_RADII),
-        "stomach": analytic_ellipsoid(STOMACH, STOMACH_RADII),
         **{name: limb_mesh(i, fit) for i, name in enumerate(LIMBS)},
         **nuchal_meshes(donor["donor-fluid"]),
     }

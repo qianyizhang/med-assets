@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import math
 import re
 import shutil
+import struct
 import subprocess
 from collections import defaultdict
 from hashlib import sha256
@@ -12,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 from ultrasound_worked import freeze_playback
 
-from assetkit.registry import AssetRegistry
+from assetkit.registry import AssetRegistry, ExportRef
 from assetkit.ultrasound.compact import load_visit
 from assetkit.ultrasound.poses import prepare_pose_exports
 from assetkit.ultrasound.receipts import (
@@ -35,6 +37,17 @@ GEOMETRY_KEYS = ("bytes", "file", "meshToVoxel", "pose", "sha256")
 CHAPTER_BINDINGS = ("parts", "requiredParts")
 DISCOVERY_RECEIPT = "experiments/ultrasound-sweep/gallery-discovery/receipt.json"
 RESEALER = "experiments/ultrasound-sweep/worked_slicer/reseal_wave2.py"
+PREGNANCY_PREDECESSOR = "90e3c5819858638db41cd349016cd5cd779aa51c"
+PREGNANCY_MANIFEST_SHA256 = "aa5b5b36c2d731cc5947d6fd9a6707a3db2d726d3ff5bfc1490cacb5f9f253b8"
+PREGNANCY_RECEIPT_SHA256 = "8c60f8c6e3be584476e7ef5b3874f13e9376fc0eb4248b0eef96cab759d302f1"
+PREDECESSOR_RESEALER_SHA256 = "244d01d16bb18ce20e2ebd50c8238559be741bf4c36745dc13fe6c3d4cec4a20"
+PLACEMENT_EDITS = {
+    **{f"pregnancy-early-{kind}": {"right-ovary", "right-follicles"}
+       for kind in ("normal", "limited", "abnormal")},
+    "pregnancy-first-abnormal": {"heart-interface", "stomach"},
+    "pregnancy-first-limited": {"cardiac-region", "stomach"},
+}
+PLACEMENT_LIMIT_MM = 0.0001
 
 
 def predecessor_file(repo, revision, path, pins):
@@ -59,12 +72,13 @@ def verify_selected_declaration(before, after, old_files, new_files, selected):
         old_files[part]: new_files[part] for part in selected & old_files.keys() & new_files.keys()
     }
     for missing in before["verification"].get("missingMesh", ()):
-        missing["mesh"] = file_edits.get(missing["mesh"], missing["mesh"])
+        if missing.get("mesh") in file_edits:
+            missing["mesh"] = file_edits[missing["mesh"]]
     if before != after:
         raise ValueError("Selected alteration changes nongeometry Worked declaration metadata")
 
 
-def verify_reseal_inputs(repo, receipt, revision, edits, discovery_tracks):
+def verify_reseal_inputs(repo, receipt, revision, edits, discovery_tracks, placement=False):
     decision_path = receipt["closeoutDecision"]
     if decision_path != COMBINED_DECISION:
         raise ValueError("Use the combined canonical Worked decision for a Wave 2 reseal")
@@ -74,7 +88,7 @@ def verify_reseal_inputs(repo, receipt, revision, edits, discovery_tracks):
     expected = visit_paths | {decision_path}
     if discovery_tracks:
         expected.add(DISCOVERY_RECEIPT)
-    if RESEALER not in old_pins:
+    if RESEALER not in old_pins or placement:
         expected.add(RESEALER)
     changed = {
         path
@@ -168,7 +182,76 @@ def compare_chapters(old, new, changed):
     return result
 
 
-def retarget(repo, worked, visit, declaration, prior_declaration, registry, selected):
+def packed_mesh(path):
+    raw = path.read_bytes()
+    if len(raw) < 8:
+        raise ValueError(f"Incomplete packed mesh: {path}")
+    vertices, faces = struct.unpack_from("<2I", raw)
+    split = 8 + 12 * vertices
+    if not vertices or not faces or len(raw) != split + 12 * faces:
+        raise ValueError(f"Invalid packed mesh size: {path}")
+    data = memoryview(raw)
+    return vertices, faces, data[8:split], data[split:]
+
+
+def oriented_faces(data, vertices):
+    faces = []
+    for a, b, c in struct.iter_unpack("<3I", data):
+        if max(a, b, c) >= vertices or len({a, b, c}) != 3:
+            raise ValueError("Invalid packed face indices")
+        faces.append(min((a, b, c), (b, c, a), (c, a, b)))
+    return sorted(faces)
+
+
+def verify_placement(old_mesh, new_mesh, before, after, coordinates, registry):
+    part_id = before["id"]
+    if (
+        after["file"] != before["file"]
+        or "meshToVoxel" in before
+        or "pose" in before
+        or "pose" in after
+        or "meshToVoxel" not in after
+    ):
+        raise ValueError(f"Expected a placed donor at the unchanged Worked alias: {part_id}")
+    old_ref = ExportRef.from_json(normalized(before)["ref"], context=part_id)
+    donor_ref = ExportRef.from_json(normalized(after)["ref"], context=part_id)
+    if part_id.startswith("right-"):
+        donor = old_ref.model_copy(update={"export": part_id.replace("right-", "left-", 1)})
+    else:
+        donor = ExportRef(asset="anatomy:authored:pregnancy-first-normal-worked", revision="r01",
+                          export="stomach" if part_id == "stomach" else "model-heart")
+    if donor != donor_ref:
+        raise ValueError(f"Unexpected placement donor: {part_id}")
+
+    frame = registry.require_export(donor_ref).frame
+    voxel_mm = coordinates["voxelMm"]
+    if (
+        frame is None
+        or frame.convention != "authored-sweep"
+        or frame.millimetres_per_unit != voxel_mm
+        or any(row[:3] != [voxel_mm if i == j else 0 for j in range(3)]
+               for i, row in enumerate(coordinates["rasMmFromVoxel"][:3]))
+    ):
+        raise ValueError(f"Expected matching authored RAS scene units: {part_id}")
+    matrix = after["meshToVoxel"]
+    rows = [row[:3] for row in matrix[:3]]
+    a, b, c = rows
+    determinant = sum(a[i] * (b[i - 2] * c[i - 1] - b[i - 1] * c[i - 2]) for i in range(3))
+    if not math.isclose(determinant, 1, rel_tol=0, abs_tol=1e-6):
+        raise ValueError(f"Worked placement must preserve physical size and handedness: {part_id}")
+
+    old_v, old_f, old_points, old_faces = packed_mesh(old_mesh)
+    new_v, new_f, new_points, new_faces = packed_mesh(new_mesh)
+    if (old_v, old_f) != (new_v, new_f) or oriented_faces(old_faces, old_v) != oriented_faces(new_faces, new_v):
+        raise ValueError(f"Worked placement changes indexed topology or winding: {part_id}")
+    for old, new in zip(struct.iter_unpack("<3f", old_points), struct.iter_unpack("<3f", new_points), strict=True):
+        placed = [sum(row[i] * new[i] for i in range(3)) + row[3] for row in matrix[:3]]
+        distance = math.dist(old, placed) * voxel_mm
+        if not math.isfinite(distance) or distance > PLACEMENT_LIMIT_MM:
+            raise ValueError(f"Worked placement misses the frozen surface by {distance:.6g} mm: {part_id}")
+
+
+def retarget(repo, worked, visit, declaration, prior_declaration, registry, selected, *, placement):
     page, prefix, old, suffix = read_page(worked, visit)
     expected, files = visit_data(declaration, registry)
     before, after = old["workedSlicer"], expected["workedSlicer"]
@@ -185,6 +268,8 @@ def retarget(repo, worked, visit, declaration, prior_declaration, registry, sele
         raise ValueError(
             f"Unplanned binding set for {visit['id']}: expected {sorted(selected)}, found {sorted(changed)}"
         )
+    if placement and (base_rows.keys() != rows.keys() or before["chapters"] != after["chapters"]):
+        raise ValueError(f"Worked placement changes chapter or part IDs: {visit['id']}")
     verify_selected_declaration(
         prior_declaration,
         read(repo_file(repo, declaration_path(visit["id"]))),
@@ -222,6 +307,10 @@ def retarget(repo, worked, visit, declaration, prior_declaration, registry, sele
         occupying = identity(target) if target.exists() else None
         if occupying is not None and occupying != pin and retired.get(target) != occupying:
             raise ValueError(f"Unexpected payload already occupies a Worked mesh path: {target}")
+        if placement:
+            if occupying != retired[target]:
+                raise ValueError(f"Missing outgoing placed part: {target}")
+            verify_placement(target, mesh, base_rows[part], row, after["coordinates"], registry)
         if occupying != pin:
             shutil.copyfile(mesh, target)
         new_bindings.append((mesh, pin))
@@ -262,7 +351,16 @@ def reseal(
         cwd=repo,
         text=True,
     ).strip()
-    old_pins, new_pins = verify_reseal_inputs(repo, receipt, prior_revision, edits, tracks)
+    placement = receipt["inputs"].get(RESEALER) == PREDECESSOR_RESEALER_SHA256
+    if placement and (
+        prior_revision != PREGNANCY_PREDECESSOR
+        or manifest_sha256 != PREGNANCY_MANIFEST_SHA256
+        or receipt_sha256 != PREGNANCY_RECEIPT_SHA256
+        or edits != PLACEMENT_EDITS
+        or tracks
+    ):
+        raise ValueError("The Slice 2C producer update requires the reviewed pregnancy placement scope")
+    old_pins, new_pins = verify_reseal_inputs(repo, receipt, prior_revision, edits, tracks, placement)
     catalog = load_catalog(package, receipt)
     metadata = {
         key: catalog[key]
@@ -302,7 +400,8 @@ def reseal(
         for visit, parts in edits.items():
             prior = predecessor_file(repo, prior_revision, declaration_path(visit), old_pins)
             removed, bindings = retarget(
-                repo, worked, rows[visit], declarations[visit], prior, registry, parts
+                repo, worked, rows[visit], declarations[visit], prior, registry, parts,
+                placement=placement,
             )
             retired.update(removed)
             for mesh, pin in bindings:

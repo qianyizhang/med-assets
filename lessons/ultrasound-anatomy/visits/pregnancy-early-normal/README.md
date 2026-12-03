@@ -1,6 +1,6 @@
 # Early normal pregnancy · Wave 5D opt-in visit
 
-Run the offline authoring commands below from revision `23465228` with the recorded input bundles.
+The offline replay below accepts the original Wave 5B inputs in the current checkout.
 
 Seven chapters reopen their ordinary saved planes. The modeled finding remains a single intrauterine pregnancy at 7 weeks with embryonic cardiac activity. The registered CRL is 9.987 mm and displays as 10.0 mm. The saved dating calculation uses `8.052 × √CRL + 23.73` and rounds to 49 days (7 wk 0 d). The M-line traverses the registered internal cardiac interface and the modeled trace yields 144 bpm over three cycles in 1.25 s. The report requires the registered localization, CRL and cardiac evidence. The two requested exceptions for the procedure and signal remain proposed for lead approval.
 
@@ -19,13 +19,15 @@ The locator uses the same physical plane as the B-mode crop. The transabdominal 
 
 ## Replay
 
-Run from the repository root with Node 24 and the pinned Python 3.12 ultrasound dependencies. `WAVE_5B_MANIFEST` names the build’s exact manifest. `WAVE_5B_PLAYER` is its verified `ultrasound-player` directory, or a cumulative portable player containing the same pinned ordinary routes. `FRESH_BUNDLE` names a new output root.
+Run from the repository root with Node 24 and the pinned Python 3.12 ultrasound dependencies. `WAVE_5B_MANIFEST` and `WAVE_5B_PLAYER` name the exact manifest and verified player from the [Wave 5B delivery](../../../../records/campaigns/ultrasound-refinement/wave-5b/README.md). `FRESH_BUNDLE` names a new output root. Recover the historical Worked receipt directly from Git.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools:${PYTHONPATH:-}"
+mkdir -p "$FRESH_BUNDLE"
+git show 7f6ccef1:experiments/ultrasound-sweep/gallery-worked/receipt.json > "$FRESH_BUNDLE/wave-5b-worked.json"
 python experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnancy-early-normal/build.py \
   "$WAVE_5B_MANIFEST" "$WAVE_5B_PLAYER" "$FRESH_BUNDLE/normal" \
-  --visit "$FRESH_BUNDLE/replayed-visit.json"
+  --visit "$FRESH_BUNDLE/replayed-visit.json" --worked-receipt "$FRESH_BUNDLE/wave-5b-worked.json"
 ```
 
-Compare `replayed-visit.json` with [visit.json](visit.json). The bundle retains the independent [accuracy receipt](../../../../.artifacts/wave-5d-bundles/batch-1/normal/accuracy.json), including both endpoint errors, categorical comparison, seven physical trajectories and the positive and off-interface M-line samples. The [surface package](../../../../models/pregnancy_early_normal_worked/README.md) independently replays its six case-specific ports.
+Compare the replayed parts and acquisition with [visit.json](visit.json). Check the `normal/accuracy.json` SHA-256 against `verification.referenceReplaySha256`. The report contains both endpoint errors, categorical comparison, seven physical trajectories and the positive and off-interface M-line samples. The [surface package](../../../../models/pregnancy_early_normal_worked/README.md) independently replays the case geometry and the original right-side payloads. The current right ovary and follicles use the left source meshes translated 78 mm right, with their original learner labels and acquisition.

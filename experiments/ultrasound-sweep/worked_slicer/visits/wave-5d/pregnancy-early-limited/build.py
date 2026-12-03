@@ -18,6 +18,7 @@ from scipy.ndimage import distance_transform_edt
 from skimage.measure import find_contours
 from verify_mesh_slicer import PITCH_MM, contour_error, grid, loop_segments, sampled_segments
 from worked_slicer.compact import encoded
+from worked_slicer.early_adnexa import SOURCES, placement
 
 from assetkit.registry import AssetRegistry, RecordExportRef
 from models.pregnancy_early_limited_ultrasound.rebuild import (
@@ -79,11 +80,11 @@ def claim(path):
     return {"path": f"limited/{path.name}", "bundle": "batch", **identity(path.read_bytes())}
 
 
-def frozen_data(manifest_path, player):
+def frozen_data(manifest_path, player, worked_receipt):
     manifest = manifest_path.read_bytes()
     if identity(manifest)["sha256"] != MANIFEST_SHA:
         raise ValueError("The Worked manifest differs from the independent Wave 5B pin")
-    receipt = (STUDY / "gallery-worked/receipt.json").read_bytes()
+    receipt = worked_receipt.read_bytes()
     if identity(receipt)["sha256"] != RECEIPT_SHA:
         raise ValueError("The canonical Worked receipt differs from the Wave 5B pin")
     routes = json.loads(manifest)["routes"]
@@ -112,8 +113,9 @@ def read_parts():
     for key, (owner, revision, label, tissue, color, opacity) in PARTS.items():
         path = f"models/{owner}/asset.record.json"
         asset = load_recipe_asset(REPO / path)["assetId"]
-        ref = dict(record=path, asset=asset, revision=revision, export=key)
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(ref))
+        ref = dict(asset=asset, revision=revision, export=SOURCES.get(key, key))
+        lookup = RecordExportRef.model_validate(dict(record=path, **ref))
+        _, _, export = registry.require_record_export(lookup)
         source = REPO / export.path
         pin = {"sha256": export.sha256, "bytes": export.bytes}
         verify_bytes(source.read_bytes(), {"path": export.path, **pin})
@@ -127,6 +129,7 @@ def read_parts():
             color=color,
             opacity=opacity,
             **pin,
+            **placement(key),
         )
         paths[key] = source
     return parts, paths
@@ -283,6 +286,7 @@ def verify_cuts(chapters, poses, parts, paths, out):
         mmPerUnit=VOXEL_MM,
         meshes=[
             dict(id=key, path=paths[key].relative_to(REPO).as_posix(), sha256=parts[key]["sha256"])
+            | ({"meshToVoxel": parts[key]["meshToVoxel"]} if "meshToVoxel" in parts[key] else {})
             for key in sorted(cut_parts)
         ],
         chapters=[
@@ -414,10 +418,10 @@ def interior_samples(mask, x, y):
     return np.column_stack((x[rows, cols], y[rows, cols])).round(4).tolist()
 
 
-def author(manifest, player, batch):
+def author(manifest, player, batch, visit, worked_receipt):
     out = batch / "limited"
     out.mkdir(parents=True, exist_ok=True)
-    frozen, sources = frozen_data(manifest, player)
+    frozen, sources = frozen_data(manifest, player, worked_receipt)
     parts, paths = read_parts()
     torso = decode_mesh(paths["torso"].read_bytes(), paths["torso"])
     chapters, poses, contacts = [], {}, {}
@@ -497,7 +501,7 @@ def author(manifest, player, batch):
     payload = encoded(declaration)
     if len(payload) > 250_000 or len(payload.splitlines()) > 2500:
         raise ValueError("Compact declaration exceeds the Wave 5D budget")
-    (HERE / "visit.json").write_bytes(payload)
+    visit.write_bytes(payload)
 
 
 def main():
@@ -505,8 +509,10 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("player", type=Path)
     parser.add_argument("batch", type=Path)
+    parser.add_argument("--visit", type=Path, default=HERE / "visit.json")
+    parser.add_argument("--worked-receipt", type=Path, default=STUDY / "gallery-worked/receipt.json")
     args = parser.parse_args()
-    author(args.manifest, args.player, args.batch)
+    author(args.manifest, args.player, args.batch, args.visit, args.worked_receipt)
 
 
 if __name__ == "__main__":

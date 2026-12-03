@@ -14,3 +14,7 @@ Use Python 3.12, NumPy 2.2.6, SciPy 1.16.1, scikit-image 0.25.2 and Trimesh 5.2.
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:${PYTHONPATH:-}"
 python models/pregnancy_first_normal_worked/rebuild.py "$FRESH_MODEL_OUTPUT"
 ```
+
+## Wave 2 placement audit
+
+Keep the `r01` fetus and six fetal landmarks at the saved 60 mm crown–rump length. The calvarium, falx, choroid plexus, bladder, nasal bone and spinal echoes recover a 0.952381 axial scale. The closest rigid fit among these still misses the nasal bone by 0.069 mm. The whole fetus also needs the local crown and rump taper, leaving a 1.03 mm maximum fit residual even with a full affine. The separate nuchal and limb fields use their case recipes. The amnion and cervical canal already use exact shared exports. This owner supplies the governed `r01:model-heart` and `r01:stomach` ellipsoids for the abnormal and limited visits. Those visits retain their distinct translations, acquisition fields and signed timing.

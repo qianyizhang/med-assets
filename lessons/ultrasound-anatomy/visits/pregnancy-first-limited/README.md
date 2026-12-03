@@ -28,3 +28,7 @@ uv run python experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/pregnanc
 ```
 
 The recipe rebuilds [visit.json](visit.json) and writes `limited/authored-accuracy.json`, `limited/shadow-witness.json`, and the runtime section evidence into the supplied batch bundle. The independent stage gate owns browser acceptance and scan timing.
+
+### Current placement replay
+
+Use the same [exact Wave 5B manifest and portable player](../../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) with the current builder. Include `sites/anatomy-gallery/tools` on `PYTHONPATH`. Supply `--worked-receipt "$WAVE_5B_WORKED_RECEIPT"` for the exact historical receipt and `--visit "$WAVE_5D_BATCH_BUNDLE/first-limited-visit.json"` for scratch output. The replay compares the placed meshes against the authored contours and checks the existing CRL, shadow and M-mode gates.

@@ -22,3 +22,9 @@ python models/pregnancy_early_abnormal_ultrasound/rebuild.py \
 ```
 
 Compare the outputs with the owned exports and follicle source pins in [the owner record](asset.record.json). The worked replay checks the saved anatomy in both adnexal planes, confirms independent caliper endpoints, and records the fitted clearances. The ports are provisional until independent review of the composed visit.
+
+## Wave 2 placement audit
+
+Keep the case-specific `r01` ectopic geometry. The atlas-adapted donor uses 1.0 mm per unit and the Worked frame uses 1.5 mm. After conversion, the fitted wall and yolk rim still miss a proper rigid fit by 6.85 and 1.37 mm. The fitted ovary and tube change topology from their atlas donors. The fluid uses a separately fitted inner shell with reversed winding. The uterus keeps the exact outer component and drops the original sac boundary. The separate pouch-fluid field has no corresponding stage mesh.
+
+The right ovary reuses the fitted left ovarian export with a 52-scene-unit translation along maternal +X (78 mm). Its indexed winding is preserved and the maximum physical vertex departure is 0.000003 mm. The right follicles use the same placement on the normal package's left follicle export. The original right ovarian mesh is still reproduced by the authored recipe. Its exact 29,552-byte output has SHA-256 `bbf62dc958f8b4fa53caa5ec0b92d32857ab7dd007fd1c0103a963d25ae5006e`.

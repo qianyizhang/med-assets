@@ -32,6 +32,10 @@ DONORS = {
     "cardiac-region": REPO
     / "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
 }
+HISTORICAL_OUTPUTS = {
+    "right-ovary": (23072, "473b2788e985adbe2848627af3fe1d0431b03c7c7487a79a8ddcee1c0bd75229"),
+    "right-follicles": (46136, "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504"),
+}
 
 
 def calibrated_points(points):
@@ -75,6 +79,10 @@ def main():
         mesh = meshes[part]
         if len(mesh) != pin["bytes"] or sha256(mesh).hexdigest() != pin["sha256"]:
             raise ValueError(f"Replay output differs from the registered export: {part}")
+    for part, (size, digest) in HISTORICAL_OUTPUTS.items():
+        mesh = meshes[part]
+        if len(mesh) != size or sha256(mesh).hexdigest() != digest:
+            raise ValueError(f"Replay output differs from the historical export: {part}")
     args.output.mkdir(parents=True)
     for part, mesh in meshes.items():
         (args.output / (part + ".mesh")).write_bytes(mesh)

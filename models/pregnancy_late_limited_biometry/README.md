@@ -13,3 +13,7 @@ uv run python models/pregnancy_late_limited_biometry/rebuild.py "$FRESH_EXPORT_D
 ```
 
 The replay checks the source pins, generated geometry and exact export bytes.
+
+## Wave 2 placement audit
+
+Keep all nine `r01` ports. The five indexed donor fits require scales of 0.9524–1.0531 and leave 0.35–1.93 mm maximum proper rigid residuals. The two contour walls, intracranial volume and femoral shaft use separately built geometry that preserves this visit’s measurements and limitations.

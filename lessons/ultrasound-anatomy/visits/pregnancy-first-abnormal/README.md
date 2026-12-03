@@ -26,3 +26,7 @@ cmp "$VISIT/visit.json" "$BATCH_BUNDLE/first-abnormal-visit.json"
 ```
 
 The local bundle stores the exact saved record and frame samples, contour and measurement checks, native port checks and the CPU mode-availability checks. The NT checks withhold the measurement when the plane is oblique or when the loaded skin or amnion departs from its saved boundary. Browser playback, failure recovery and timing belong to the assembled stage gate.
+
+### Current placement replay
+
+Use the same [exact Wave 5B manifest and portable player](../../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) with the current builder. Set `PYTHONPATH` to the repository root, `experiments/ultrasound-sweep` and `sites/anatomy-gallery/tools`. Write the rebuilt visit to the scratch bundle with `--visit`. Pass the maintained [visit declaration](visit.json) to `verify_fit.py --visit` to confirm the signed poses and cardiac depth using the placed source meshes. The regenerated editor output has a cardiac depth within 0.00000007 mm of that signed value.

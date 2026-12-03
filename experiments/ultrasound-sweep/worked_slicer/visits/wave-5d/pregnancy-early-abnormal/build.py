@@ -19,6 +19,7 @@ from skimage.measure import find_contours
 from trimesh.intersections import mesh_plane
 from verify_mesh_slicer import contour_error, sampled_segments
 from worked_slicer.compact import encoded, load_visit
+from worked_slicer.early_adnexa import SOURCES, placement
 from worked_slicer.schema import visit_data
 
 from assetkit.registry import AssetRegistry
@@ -47,7 +48,6 @@ CONTEXT = {
     "bladder": (BLADDER, "r02", "maternal-bladder"),
     "torso": (TORSO, "early-torso-r02", "torso"),
     "left-follicles": (FOLLICLES, "r01", "left-follicles"),
-    "right-follicles": (FOLLICLES, "r01", "right-follicles"),
 }
 PARTS = {
     "torso": ("Maternal exterior", None, [187, 141, 118], 0.26),
@@ -164,7 +164,8 @@ def replay_frozen(args, output):
 
 def part_spec(key):
     label, tissue, tint, opacity = PARTS[key]
-    path, revision, export = CONTEXT.get(key, (FIT_RECORD, "r01", key))
+    source = SOURCES.get(key, key)
+    path, revision, export = CONTEXT.get(source, (FIT_RECORD, "r01", source))
     owner = load_recipe_asset(REPO / path)
     (identity,) = (
         row
@@ -179,7 +180,7 @@ def part_spec(key):
     spec = dict(
         id=key,
         label=label,
-        ref=dict(asset=owner["assetId"], record=path, revision=revision, export=export),
+        ref=dict(asset=owner["assetId"], revision=revision, export=export),
         file=key + ".mesh",
         **claim(body),
         displayOnly=tissue is None,
@@ -189,7 +190,12 @@ def part_spec(key):
     )
     if tissue:
         spec["tint"] = tint
-    return spec, fitted.read_mesh(body)
+    model = fitted.read_mesh(body)
+    transform = placement(key)
+    if transform:
+        model.apply_transform(np.array(transform["meshToVoxel"]))
+        spec.update(transform)
+    return spec, model
 
 
 def crop_pose(plane, raster):
@@ -515,7 +521,7 @@ def make_visit(args, data, specs, chapters, evidence, output):
     if len(raw) > 250_000 or raw.count(b"\n") > 2_500:
         raise ValueError("Visit exceeds the compact declaration budget")
     args.visit.write_bytes(raw)
-    registry = AssetRegistry.load_records(REPO, [FIT_RECORD, BLADDER, TORSO])
+    registry = AssetRegistry.load_records(REPO, [FIT_RECORD, BLADDER, TORSO, FOLLICLES])
     visit_data(load_visit(args.visit)[0], registry)
 
 

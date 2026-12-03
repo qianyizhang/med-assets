@@ -301,35 +301,47 @@
           "id": "stomach",
           "label": "Fetal stomach",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
             "export": "stomach"
           },
           "file": "stomach.mesh",
-          "sha256": "f0dae913712f34cc8e1140df4a5d4746a3a148d5fd092fa3da2ef7cb53d0de74",
+          "sha256": "785e6ea990a375dc8edc207cfa87a1c3af4ce6e0cebd8dc66750fcfe618fe46f",
           "bytes": 23072,
           "displayOnly": false,
           "tissue": "fluid",
           "color": "#81c7d8",
           "opacity": 0.81,
-          "tint": [129, 199, 216]
+          "tint": [129, 199, 216],
+          "meshToVoxel": [
+            [1.0, 0.0, 0.0, -5.66244124181973e-08],
+            [0.0, 1.0, 0.0, -5.7617823401301393e-08],
+            [0.0, 0.0, 1.0, -0.06137556250763924],
+            [0.0, 0.0, 0.0, 1.0]
+          ]
         },
         {
           "id": "heart-interface",
           "label": "Modeled cardiac interface",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-first-abnormal",
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
             "revision": "r01",
-            "export": "heart-interface"
+            "export": "model-heart"
           },
           "file": "heart-interface.mesh",
-          "sha256": "50d51ac55cec17401793a2bd8ae64017f14920f1743709b4772b95e46856ea02",
+          "sha256": "9b0bfb121df76cbda8b6c81ce295c4f6e406ddc2c49d49c110dcf10c5a7570a6",
           "bytes": 23072,
           "displayOnly": false,
           "tissue": "wall",
           "color": "#ef8b7a",
           "opacity": 0.82,
-          "tint": [239, 139, 122]
+          "tint": [239, 139, 122],
+          "meshToVoxel": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.6562018272871725],
+            [0.0, 0.0, 1.0, 0.2476187751406703],
+            [0.0, 0.0, 0.0, 1.0]
+          ]
         },
         {
           "id": "nuchal-fluid",

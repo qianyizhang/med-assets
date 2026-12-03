@@ -13,3 +13,7 @@ uv run python models/pregnancy_first_limited_ultrasound/rebuild.py "$FRESH_EXPOR
 ```
 
 The recipe verifies source bytes, mesh closure and winding, and exact export identities. The visit replay checks measured contour agreement, CRL endpoints, cardiac motion, and the two distinct nuchal windows. The fetal poses, cardiac motion and contact landmarks represent modeled teaching anatomy.
+
+## Wave 2 placement audit
+
+Keep the `r01` calibrated fetus and six landmarks for the 59 mm dating measurement. The nasal bone, fetal bladder, choroid plexus and spinal echoes recover a 0.936508 axial scale. The tapered whole fetus leaves 1.38 mm maximum affine and 4.29 mm maximum rigid residuals. The other `r01` exports retain the separate limb, cervical and nuchal fields. The cardiac interface and stomach use the [normal owner’s exact ellipsoids](../pregnancy_first_normal_worked/asset.record.json) at the 59 mm case’s authored centers. The existing limited probe, shadow, CRL and M-mode authoring checks qualify these translations.

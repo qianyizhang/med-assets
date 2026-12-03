@@ -11,3 +11,7 @@ uv run python models/pregnancy_mid_thorax_outflow/rebuild.py "$FRESH_EXPORT_DIRE
 ```
 
 The recipe verifies source identities and packs a closed shell with consistent outward winding. The [Worked thorax comparison](../../experiments/ultrasound-sweep/worked_slicer/visits/wave-5d/mid-thorax/README.md) tests raw registered contours and acoustic visibility independently. The export represents the modeled anatomic course and cross-sectional landmarks.
+
+## Wave 2 placement audit
+
+Keep `r01:pulmonary-outflow` as the 6,500-triangle Worked shell. The 2,000-triangle standalone source has no complete topology correspondence and misses the frame-6 grazing cut.

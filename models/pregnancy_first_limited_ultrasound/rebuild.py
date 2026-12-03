@@ -18,6 +18,7 @@ from pregnancy_anatomy import (
 )
 from prepare_scenes import mesh_bytes
 from skimage.measure import marching_cubes
+from worked_slicer.first_trimester_placement import place_ellipsoid
 
 from assetkit.recipe_inputs import load_recipe_asset
 from med_assets.artifacts import verify_bytes
@@ -105,9 +106,14 @@ def limb_field(key, xyz):
     return smooth_union(smooth_union(a, b, 1.5), c, 1.5)
 
 
-def ellipsoid_mesh(centre, radii):
-    mesh = trimesh.creation.icosphere(subdivisions=3)
-    return mesh.vertices * radii + centre, mesh.faces
+def placements(record):
+    return {
+        key: place_ellipsoid(REPO, record, donor, center, radii)
+        for key, donor, center, radii in (
+            ("cardiac-region", "model-heart", HEART_CENTRE, HEART_RADII),
+            ("stomach", "stomach", STOMACH_CENTRE, STOMACH_RADII),
+        )
+    }
 
 
 def field_mesh(field, lo, hi, pitch, budget):
@@ -136,11 +142,6 @@ def outputs(owner):
         source = REPO / claim["path"]
         points, faces = decode_mesh(verify_bytes(source.read_bytes(), claim), source)
         yield key, fit_xyz(points * VOXEL_MM), faces
-    for key, centre, radii in (
-        ("cardiac-region", HEART_CENTRE, HEART_RADII),
-        ("stomach", STOMACH_CENTRE, STOMACH_RADII),
-    ):
-        yield key, *ellipsoid_mesh(centre, radii)
     for name in ("nuchal-fluid", "posterior-skin", "amnion-fold"):
         yield (
             name,
@@ -163,9 +164,10 @@ def build(destination, owner, record=None):
     pins = {}
     if record:
         for source in record["sources"]:
-            for claim in (source, *source["evidence"]):
+            for claim in (source, *source.get("evidence", [])):
                 verify_bytes((REPO / claim["path"]).read_bytes(), claim)
         pins = {row["id"]: row for row in record["revisions"][0]["exports"]}
+        placements(record)
     destination.mkdir(parents=True, exist_ok=True)
     for key, points, faces in outputs(owner):
         mesh = trimesh.Trimesh(points, faces, process=False)
