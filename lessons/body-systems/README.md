@@ -15,7 +15,14 @@ Omit `--from-zip` to retrieve the pinned archive. Add `--output DIRECTORY` for a
 
 ## Rebuild and verify the display
 
-Use the [jobs](jobs.json) and [systems](systems.json) declarations, the restored teaching-media archive and the [Workshop build](../../assemblies/workshop-s1233/README.md#source-and-build). Seven native GLBs have exact AssetKit recipe pins. Twelve archived models have teaching-media member pins. The two s1233 Workshop GLBs have exact geometry byte pins. Ordinary Gallery assembly verifies the issued display with a hydrated checkout.
+Use the [jobs](jobs.json) and [systems](systems.json) declarations, the restored teaching-media archive and the [Workshop build](../../assemblies/workshop-s1233/README.md#source-and-build). Seven native GLBs have exact AssetKit recipe pins. Twelve archived models have teaching-media member pins. The two s1233 Workshop GLBs have exact geometry byte pins. Ordinary Gallery assembly verifies the issued display independently of reconstructing the plates.
+
+Fetch the exact native muscle and skeleton controls from their declared immutable Gallery routes before replay. The commands verify the Gallery delivery identity and populate the local delivery cache. The renderer and exporter keep the original input identities in their receipts.
+
+```sh
+uv run python transport/tools/fetch_asset.py --recovery models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb
+uv run python transport/tools/fetch_asset.py --recovery models/skeleton/exports/source-candidate-03/skeleton_source_frame.glb
+```
 
 Use the Workshop build's `replay` and `WORKSHOP` directories. The full lesson renders go in `renders`, and the optional two-scene Workshop preview goes in `workshop-preview`. For a new run, choose a new `replay` directory. Render with Blender 5.2.3. On macOS follow the repository's headless Blender approval instruction for the first run.
 

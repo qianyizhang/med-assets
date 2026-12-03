@@ -63,7 +63,11 @@
           ],
           "limitations": [
             "Static illustrative surfaces in the Z-Anatomy native frame. The atlas is independent of CT and BodyParts3D coordinates."
-          ]
+          ],
+          "recovery": {
+            "kind": "gallery",
+            "route": "/assets/7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7/muscle_z_native_frame.glb"
+          }
         }
       ],
       "parts": [
@@ -143,7 +147,11 @@
                 "descending-trapezius",
                 "latissimus-dorsi"
               ],
-              "localPath": "exports/z-anatomy-r02/muscle_z_native_frame.glb"
+              "localPath": "exports/z-anatomy-r02/muscle_z_native_frame.glb",
+              "recovery": {
+                "kind": "gallery",
+                "route": "/assets/7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7/muscle_z_native_frame.glb"
+              }
             }
           ],
           "qualifications": []
@@ -154,7 +162,7 @@
           "recipe": "recipes/teaching-economy-r02.json",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r02/README.md",
-            "sha256": "e7023a95a7b1265e11b939bc0d2d53a79ed050017700f7f691b9efff9285ec33"
+            "sha256": "f0b840ae775845152f3863a6872e8139c33a4c4643907e70494793f59f6e2dba"
           },
           "sourceIds": [
             "source:z-anatomy:muscle-z-anatomy-r02"

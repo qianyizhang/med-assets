@@ -14,6 +14,7 @@ import numpy as np
 
 from med_assets.blender_scene import scene_import
 from med_assets.triangle_geometry import edges, neighbors, oriented, preserves_faces
+from .gallery_recovery import replay_input
 from .glb import decode, encode
 from .glb_selection import identity
 
@@ -461,7 +462,7 @@ def verify_streams(control, candidate, replacement_keys, rebindings):
 
 
 def contract(row, folder, camera_views=None, candidate_name="candidate.glb"):
-    path = ROOT / row["path"]
+    path = replay_input(ROOT, row)
     data = path.read_bytes()
     if identity(data) != {"sha256": row["sha256"], "bytes": row["bytes"]}:
         raise ValueError(f"Wrong or unhydrated control {path}")

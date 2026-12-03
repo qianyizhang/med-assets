@@ -20,7 +20,7 @@ from .delivery import ImpactResult
 from .errors import AssetKitError
 from .models import AssetModel
 from .package_records import ASSET_ID, RECORD, PackagePaths, record_assets
-from .recovery import observe_export_recovery, record_recoveries
+from .recovery import observe_export_recovery, parse_recovery, record_recoveries
 from .registry import (
     AssetRegistry,
     CoordinateFrame,
@@ -259,7 +259,10 @@ def _verify_edition_recipe(
             return path_for(row["path"]), row.get("sha256"), row.get("bytes")
         return None
 
-    if not any(source_identity(row) == (source_file, *source_pin) for row in sources):
+    declared_source = next(
+        (row for row in sources if source_identity(row) == (source_file, *source_pin)), None
+    )
+    if declared_source is None:
         raise AssetKitError(
             f"Portable recipe source differs from declared revision sources: {recipe.path}"
         )
@@ -274,7 +277,10 @@ def _verify_edition_recipe(
         raise AssetKitError(
             f"Portable recipe output differs from declared revision exports: {recipe.path}"
         )
-    return _observe(repo, source_file, source), _observe(repo, output_file, output)
+    source_observation = referenced.get(declared_source["sourceId"])
+    if source_observation is None:
+        source_observation = _observe(repo, source_file, source)
+    return source_observation, _observe(repo, output_file, output)
 
 
 def _check_source(row: dict[str, Any], unresolved: tuple[str, ...]) -> None:
@@ -452,7 +458,9 @@ def _read_asset(
             recipe = _observe(repo, recipe_path, {})
             verified_recipes.append(recipe)
             verified_recipes.extend(
-                _verify_edition_recipe(repo, recipe, rev_sources, export_rows, paths, referenced)
+                _verify_edition_recipe(
+                    repo, recipe, rev_sources, export_rows, paths, {**recovered, **referenced}
+                )
             )
         seen_paths: set[str] = set()
         for row in export_rows:
@@ -506,7 +514,7 @@ def _read_asset(
             inventory_paths.add(entry.path)
         merged = claims.setdefault(entry.path, {})
         _identity_claim(entry.row, entry.path)
-        for key in ("sha256", "bytes", "triangles"):
+        for key in ("sha256", "bytes", "triangles", "recovery"):
             if key not in entry.row:
                 continue
             value = entry.row[key]
@@ -518,7 +526,14 @@ def _read_asset(
                 )
             merged[key] = value
 
-    inputs = [_observe(repo, p, row) for p, row in claims.items()]
+    inputs = []
+    for location, row in claims.items():
+        if "recovery" in row:
+            identity = claim_identity(row | {"path": location})
+            locator = parse_recovery(row["recovery"], location, sha256=identity[0])
+            inputs.append(observe_export_recovery(repo, locator, location, location, identity))
+        else:
+            inputs.append(_observe(repo, location, row))
     inputs.extend(
         recovered[row["sourceId"]] if "recovery" in row else _observe(repo, p, row)
         for p, row in dependencies

@@ -4,7 +4,9 @@ import ast
 import json
 from pathlib import PurePosixPath
 
-from .artifacts import declared_identity, repo_file
+from .artifacts import claim_identity, declared_identity, repo_file
+from .delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX
+from .gallery_recovery import gallery_claim
 
 FORBIDDEN = {"reviews", "experiments", "sites"}
 REPOSITORY_ROOTS = {"assemblies", "body", "heart", "lessons", "src", "models", "sources", "tools"}
@@ -67,6 +69,9 @@ def dependency_path(owner, value):
         parts = parts[1:]
     if not parts:
         return None
+    if owner == "src/med_assets/delivery_catalog.py" and value in {DELIVERY_INDEX, DELIVERY_CACHE}:
+        # This module defines metadata and cache locations. Their bytes are verified by the recovery reader.
+        return None
     if parts[0] in FORBIDDEN:
         raise ValueError(f"{owner} depends on historical or site material: {value}")
     if len(parts) > 1 and parts[0] in REPOSITORY_ROOTS:
@@ -113,6 +118,12 @@ def python_dependencies(root, owner, source):
                     yield path
 
 
+def recipe_identity(root, path):
+    local = repo_file(root, path, exists=False)
+    recovery = gallery_claim(root, path) if not local.exists() else None
+    return claim_identity(recovery) if recovery is not None else declared_identity(root, path)
+
+
 def json_dependencies(root, owner, value):
     if isinstance(value, dict):
         path = value.get("path") or value.get("source") or value.get("canonicalPayload")
@@ -121,7 +132,7 @@ def json_dependencies(root, owner, value):
             and dependency_path(owner, path)
             and "sha256" in value
             and "bytes" in value
-            and declared_identity(root, path) != (value["sha256"], value["bytes"])
+            and recipe_identity(root, path) != (value["sha256"], value["bytes"])
         ):
             raise ValueError(f"{owner} has a stale input or output identity: {path}")
         for item in value.values():
@@ -148,8 +159,12 @@ def verify_graph(root, entries):
             if (root / owner).resolve() != root / owner:
                 raise ValueError(f"Linked recipe input: {owner}")
             continue
-        path = repo_file(root, owner)
+        path = repo_file(root, owner, exists=False)
         checked.add(owner)
+        if not path.exists():
+            if path.suffix != ".glb" or gallery_claim(root, owner) is None:
+                raise ValueError(f"Missing maintained recipe input: {owner}")
+            continue
         if path.suffix == ".py":
             pending.extend(python_dependencies(root, owner, path.read_text()))
         if path.suffix == ".json":

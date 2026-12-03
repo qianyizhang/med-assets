@@ -6,6 +6,7 @@ import pytest
 
 from assetkit import AssetKitError, AssetRegistry, CurationStore, DeliveryGraph
 from assetkit.ultrasound import EXTERIOR_ATLAS_CONFIG, read_exterior_atlas
+from med_assets.delivery_catalog import DELIVERY_INDEX
 
 REPO = Path(__file__).resolve().parents[3]
 READER = "ultrasound:recipe:exterior-atlas"
@@ -32,7 +33,11 @@ def test_exterior_pins_are_exact_recipe_readers_without_runtime_cost(tmp_path: P
         tuple((ref.asset, ref.revision, ref.export, ref.record) for ref in atlas.inputs())
         == EXPECTED
     )
-    for relative in (EXTERIOR_ATLAS_CONFIG, *(ref.record for ref in atlas.inputs())):
+    for relative in (
+        DELIVERY_INDEX,
+        EXTERIOR_ATLAS_CONFIG,
+        *(ref.record for ref in atlas.inputs()),
+    ):
         path = tmp_path / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((REPO / relative).read_bytes())

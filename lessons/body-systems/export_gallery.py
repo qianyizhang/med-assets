@@ -16,6 +16,7 @@ from med_assets.body_systems_replay import (
     verify_scene_receipt,
 )
 from med_assets.delivery_catalog import assets_by_path
+from med_assets.gallery_recovery import replay_input
 
 DELIVERY = "sites/anatomy-gallery/app/src/content/assets/delivery-index.json"
 REVIEWED_STOPS = "lessons/body-systems/reviewed-stops.json"
@@ -60,8 +61,8 @@ def _scene_receipts(bindings, workshop, fresh_renders):
                     f"Body Systems mesh differs from its issued identity: {name}/{pin.path}"
                 )
             if actual["path"] not in verified:
-                path = repo_file(REPO, actual["path"])
-                verify_payload(path, {"path": str(path), "sha256": pin.sha256, "bytes": pin.bytes})
+                claim = {"path": actual["path"], "sha256": pin.sha256, "bytes": pin.bytes}
+                verify_payload(replay_input(REPO, claim), claim)
                 verified.add(actual["path"])
         location = (
             (REPO / approved.receipt.path) if historical else fresh_renders / name / "renders.json"

@@ -16,11 +16,12 @@ from gallery_plan import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from med_assets.body_systems_material import material
+from med_assets.gallery_recovery import replay_input
 from med_assets.rendering import configure_scene, render_pair, sha256
 
 
 def import_source(source):
-    path = REPO / source["path"]
+    path = replay_input(REPO, source)
     if sha256(path) != source["sha256"]:
         raise ValueError(f"Gallery source differs from pin: {path}")
     before = set(bpy.context.scene.objects)

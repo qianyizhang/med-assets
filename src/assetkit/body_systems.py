@@ -15,6 +15,7 @@ from med_assets.teaching import CurrentTeaching
 from .blobs import inspect_mesh, safe_path, verify
 from .errors import AssetKitError
 from .models import AssetModel
+from .recovery import GalleryRecovery, observe_export_recovery
 from .registry import AssetRegistry, Export, RecordExportRef
 
 DISPLAY_INDEX = "lessons/body-systems/display/index.json"
@@ -205,8 +206,15 @@ def _resolve(repo: Path, registry: AssetRegistry, ref: RecordExportRef) -> Expor
         or export.frame.units != "m"
     ):
         raise AssetKitError(f"Body Systems GLB frame differs for {export.path}")
-    checked = verify(repo, export.path, export.sha256, export.bytes)
-    if checked.status not in {"verified", "pointer-match"}:
+    accepted = {"verified", "pointer-match"}
+    if isinstance(export.recovery, GalleryRecovery) and export.sha256 and export.bytes:
+        checked = observe_export_recovery(
+            repo, export.recovery, ref.export, export.path, (export.sha256, export.bytes)
+        )
+        accepted.add("recoverable")
+    else:
+        checked = verify(repo, export.path, export.sha256, export.bytes)
+    if checked.status not in accepted:
         raise AssetKitError(
             f"Body Systems GLB identity differs for {export.path}: {checked.status}"
         )

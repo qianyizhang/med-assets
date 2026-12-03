@@ -19,6 +19,7 @@ from .blobs import verify
 from .errors import AssetKitError
 from .models import AssetModel
 from .package_records import PackagePaths, record_assets
+from .recovery import GalleryRecovery, observe_export_recovery
 from .registry import AssetRegistry, BytePin, Export, ExportRef
 
 ADMISSION = "sites/anatomy-gallery/library-admission.json"
@@ -119,6 +120,26 @@ def _native_exports(registry: AssetRegistry) -> dict[str, list[tuple[ExportRef, 
     return exports
 
 
+def _available_native_export(registry: AssetRegistry, path: str, export: Export) -> bool:
+    if export.storage_status in {"verified", "pointer-match"}:
+        return True
+    if (
+        export.storage_status == "missing"
+        and isinstance(export.recovery, GalleryRecovery)
+        and export.sha256
+        and export.bytes
+    ):
+        observed = observe_export_recovery(
+            registry.repository_root,
+            export.recovery,
+            path,
+            export.path,
+            (export.sha256, export.bytes),
+        )
+        return observed.status == "recoverable"
+    return False
+
+
 class NativeExport(TypedDict):
     ref: dict[str, str]
     path: str
@@ -158,7 +179,7 @@ def export_native_catalog(
             if (
                 not export.sha256
                 or not export.bytes
-                or export.storage_status not in {"verified", "pointer-match"}
+                or not _available_native_export(registry, alias, export)
             ):
                 continue
             key = ref.key
@@ -213,7 +234,7 @@ def _bind_admission(
         if export.path != path:
             # Issued aliases can survive a move of a package with strict ownership.
             registry.require_export(row.ref, expected=BytePin(sha256=row.sha256, bytes=row.bytes))
-        if verify_storage and export.storage_status not in {"verified", "pointer-match"}:
+        if verify_storage and not _available_native_export(registry, path, export):
             raise AssetKitError(f"Gallery native export storage is {export.storage_status}: {path}")
 
 

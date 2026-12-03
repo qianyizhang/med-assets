@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from med_assets import glb_projection, glb_repack
-from med_assets.artifacts import repo_file, verify_bytes
+from med_assets.artifacts import verify_bytes
+from med_assets.gallery_recovery import replay_input
 from med_assets.glb import decode
 from med_assets.glb_selection import select
 from med_assets.native_blend import recompress
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def payload(pinned):
-    return verify_bytes(repo_file(ROOT, pinned["path"]).read_bytes(), pinned)
+    return verify_bytes(replay_input(ROOT, pinned).read_bytes(), pinned)
 
 
 def build(recipe):

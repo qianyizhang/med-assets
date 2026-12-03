@@ -39,7 +39,11 @@
           ],
           "limitations": [
             "Reduced-resolution static atlas with 271 representation meshes, including cartilage, discs, and 28 dental context meshes. The representation count carries no anatomical completeness claim."
-          ]
+          ],
+          "recovery": {
+            "kind": "gallery",
+            "route": "/assets/d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e/skeleton_source_frame.glb"
+          }
         },
         {
           "sourceId": "source:bp3d-4-0:skeletal-obj-members",
@@ -161,7 +165,11 @@
                 "right-ninth-rib",
                 "right-tenth-rib"
               ],
-              "localPath": "exports/source-candidate-03/skeleton_source_frame.glb"
+              "localPath": "exports/source-candidate-03/skeleton_source_frame.glb",
+              "recovery": {
+                "kind": "gallery",
+                "route": "/assets/d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e/skeleton_source_frame.glb"
+              }
             }
           ],
           "qualifications": []
@@ -172,7 +180,7 @@
           "recipe": "recipes/teaching-economy-r01.json",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "60a0147346f2ab87ed300fc604859bd11faaeb7664365f6beb984b2d1276ad0b"
+            "sha256": "df7a51281571a9bcdfa2986bcf554b8812e6511caa37cfed6f952e0a68b14ac1"
           },
           "sourceIds": [
             "source:bp3d-4-0:skeleton-source-candidate-03"

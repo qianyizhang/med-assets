@@ -3,6 +3,7 @@
 from .artifacts import source_path
 
 DELIVERY_INDEX = "sites/anatomy-gallery/app/src/content/assets/delivery-index.json"
+DELIVERY_CACHE = "sites/anatomy-gallery/.local/recovery/delivery"
 
 
 def current_paths(asset: dict) -> list[str]:

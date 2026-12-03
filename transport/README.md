@@ -221,7 +221,9 @@ uv run python transport/tools/fetch_asset.py \
   --cache-dir sites/anatomy-gallery/.local/recovery/delivery
 ```
 
-For a removed path with a verified Gallery copy, select the last tracked
+For a package export with a declared `GalleryRecovery`, use `--recovery` with its original repository-relative path. The fetcher matches the declaration to the public delivery index and installs the verified bytes in the Gallery delivery cache. Replay reads the cache without recreating the original tracked path. [Body Systems examples](../lessons/body-systems/README.md#rebuild-and-verify-the-display)
+
+For other removed paths with a verified Gallery copy, select the last tracked
 revision with `--commit` to restore into the cache while its URL is served.
 Use `--hydrate` for a matching Git LFS pointer. For Cardiac Atlas JSON,
 `--hydrate` verifies and expands the tracked gzip source locally. The
