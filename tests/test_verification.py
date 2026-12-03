@@ -105,9 +105,9 @@ class VerificationTests(unittest.TestCase):
         self.offline_checkout()
         self.track('transport/collection-archives.json', b'{}')
         self.track('models/fixture/asset.record.json', json.dumps({
-            'sources': [{
+            'schemaVersion': 2, 'assets': [{'assetId': 'anatomy:fixture:model', 'sources': [{
                 'sourceId': 'prior',
-                'path': 'models/fixture/old.glb',
+                'path': 'old.glb',
                 'sha256': self.digest,
                 'bytes': len(self.data),
                 'license': 'CC BY 4.0',
@@ -116,7 +116,7 @@ class VerificationTests(unittest.TestCase):
                     'collection': 'unknown',
                     'member': 'models/fixture/old.glb',
                 },
-            }],
+            }]}],
         }).encode())
         with self.assertRaisesRegex(ValueError, 'Unknown recovery collection'):
             verify.offline(self.root)

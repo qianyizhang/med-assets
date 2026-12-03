@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import runpy
 import struct
 import sys
 from collections import Counter
@@ -12,6 +13,10 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
 
 PACKAGE = Path(__file__).resolve().parent
 REPO = PACKAGE.parents[1]
@@ -227,7 +232,7 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if bpy.app.build_hash != b"fab76e95306d":
         parser.error("Use Blender 5.2.3 LTS Release Candidate (fab76e95306d)")
-    donor_record = json.loads((DONOR.parents[2] / "asset.record.json").read_text())["assets"][0]
+    donor_record = single_asset(DONOR.parents[2] / "asset.record.json")
     (donor_row,) = [
         item
         for rev in donor_record["revisions"]

@@ -295,7 +295,7 @@ def _check_replay_source(repo: Path, path: str, row: Admission, evidence: str) -
         raise AssetKitError(
             f"Gallery replay-only file needs its package source declaration: {path}"
         )
-    version, assets = record_assets(_document(repo, evidence), evidence)
+    _, assets = record_assets(_document(repo, evidence), evidence)
     members = PackagePaths(repo.resolve(), (repo / evidence).resolve().parent, frozenset())
     for owner in assets:
         used_sources = {
@@ -304,7 +304,7 @@ def _check_replay_source(repo: Path, path: str, row: Admission, evidence: str) -
         for claim in owner.get("sources", []):
             if claim.get("sourceId") not in used_sources or claim.get("path") is None:
                 continue
-            member = members.member(claim["path"]) if version == 2 else claim["path"]
+            member = members.member(claim["path"])
             if (member, claim.get("sha256"), claim.get("bytes")) == (path, row.sha256, row.bytes):
                 return
     raise AssetKitError(f"Gallery replay-only file differs from its package source: {path}")

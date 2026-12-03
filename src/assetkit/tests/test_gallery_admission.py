@@ -193,13 +193,26 @@ def test_native_catalog_checks_payloads_without_blocking_unrelated_exports(
     (tmp_path / record).write_text(
         json.dumps(
             {
-                "assetId": "anatomy:fixture:demo",
-                "revisions": [
+                "schemaVersion": 2,
+                "assets": [
                     {
-                        "revisionId": "r01",
-                        "exports": [
-                            {"id": name, "path": path, "sha256": digest, "bytes": len(payload)}
-                            for name, path in (("valid", valid_path), ("broken", broken_path))
+                        "assetId": "anatomy:fixture:demo",
+                        "revisions": [
+                            {
+                                "revisionId": "r01",
+                                "exports": [
+                                    {
+                                        "id": name,
+                                        "localPath": Path(path).name,
+                                        "sha256": digest,
+                                        "bytes": len(payload),
+                                    }
+                                    for name, path in (
+                                        ("valid", valid_path),
+                                        ("broken", broken_path),
+                                    )
+                                ],
+                            }
                         ],
                     }
                 ],

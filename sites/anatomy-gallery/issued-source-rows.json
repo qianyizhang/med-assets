@@ -2260,7 +2260,7 @@
     }
   },
   "anatomy:s1233:ivc/anatomy:s1233:ivc@r01:ivc": {
-    "sha256": "8dba017ad77238756c7260a4721e6872861b676e13bf5e50855408f830033706",
+    "sha256": "166a839aa0eab92bff8665ab69e7298b99ef69dca079713961b47c941b024192",
     "issued": {
       "sourceId": "anatomy:s1233:ivc@r01:ivc",
       "title": "Native r01 full IVC exterior for same-field comparison",

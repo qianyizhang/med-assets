@@ -689,11 +689,11 @@
         {
           "revisionId": "r06",
           "status": "provisional",
-          "recipe": "recipes/authored-torso-r03/rebuild.py",
+          "recipe": "recipes/authored-torso-r06/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r06/inputs.json",
-            "sha256": "af9a1d365d207c447cae79359f0ef88d44425ae69a1b16f92de5908f6b1e0aa5",
-            "bytes": 2573
+            "sha256": "8b8c980c6c7ee93f832082fda7646db03c75889f1e780b37fc4a488139c78483",
+            "bytes": 2735
           },
           "frame": {
             "convention": "authored-sweep",

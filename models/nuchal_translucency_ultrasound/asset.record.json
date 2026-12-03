@@ -131,8 +131,8 @@
           "qualifications": [],
           "recipeEvidence": {
             "path": "rebuild.py",
-            "sha256": "8a2d55f1a012bde68e6deefe003ad3cab38e2fc1a9125994a0e5f35da4eb7a1a",
-            "bytes": 9530
+            "sha256": "4b62289078a088639078a0f9592c26451b4f258b870749c604be7a673be5d321",
+            "bytes": 9657
           }
         }
       ],
@@ -140,8 +140,8 @@
         {
           "role": "witness-recipe",
           "path": "witness.py",
-          "sha256": "6d987d2a75f791f7ee75bdec01858ffce53a9540b0a785903d426d5739597174",
-          "bytes": 6256
+          "sha256": "54a8088f523f2b27fcd43167edf76f0031d071286d6cbd88dba8a88b09fdef04",
+          "bytes": 6369
         }
       ],
       "exports": [

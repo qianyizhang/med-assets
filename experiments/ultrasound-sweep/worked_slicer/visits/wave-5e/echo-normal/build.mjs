@@ -1,3 +1,4 @@
+import { singlePackageAsset } from '../../../../../../tools/package-record.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
@@ -71,7 +72,7 @@ function modulePin(name) {
 function ports() {
   return ['chambers','valves','chest'].flatMap((family) => {
     const owner = 'models/cardiac_echo_' + family + '/asset.record.json';
-    const [data] = parse(owner).assets;
+    const data = singlePackageAsset(parse(owner));
     const [revision] = data.revisions;
     const exterior = family === 'chest';
     return revision.exports.filter(({id}) => !id.startsWith('as-')).map(({id, sha256, bytes}) => ({

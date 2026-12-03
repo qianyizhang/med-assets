@@ -1,21 +1,16 @@
 """Check the fitted ports, exact contact, insertion, and signed signal."""
 
-from assetkit.recipe_inputs import load_recipe_asset
-
 import argparse
 import json
 import shutil
 import subprocess
 from pathlib import Path
 
-from assetkit.ultrasound.runtime import runtime_file
-
 import numpy as np
 import pregnancy_anatomy as native
 import pymeshlab
 from build import (
     FIRST,
-    FIT,
     HERE,
     LIMITED,
     OS,
@@ -31,6 +26,9 @@ from build import (
 from build import part as checked_part
 from fit_abdomen import outer_contact_offsets
 from worked_slicer.pregnancy_runtime import modules
+
+from assetkit.recipe_inputs import load_recipe_asset
+from assetkit.ultrasound.runtime import runtime_file
 
 
 def exact_port(part, body):
@@ -124,7 +122,7 @@ def parts_and_replay(output, temp):
         spec, body = checked_part(key)
         source, port_result = exact_port(spec, body)
         if (
-            spec["ref"]["record"] == FIT
+            spec["ref"]["asset"] == "anatomy:authored:pregnancy-first-abnormal"
             and (replay / spec["file"]).read_bytes() != source.read_bytes()
         ):
             raise ValueError(f"Replay differs for {key}")

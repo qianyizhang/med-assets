@@ -431,6 +431,7 @@
     "packages/ultrasound-runtime/worked_slicer/pregnancy-scan.js",
     "packages/ultrasound-runtime/worked_slicer/worked-echo.js",
     "sites/anatomy-gallery/tools/ultrasound_discovery.py",
+    "src/assetkit/recipe_inputs.py",
     "src/assetkit/ultrasound/__init__.py",
     "src/assetkit/ultrasound/cases.py",
     "src/assetkit/ultrasound/compact.py",
@@ -446,9 +447,11 @@
     "src/assetkit/ultrasound/visits.py",
     "src/assetkit/ultrasound/worked_scope.py",
     "src/med_assets/artifacts.py",
+    "src/med_assets/package_declarations.py",
     "src/med_assets/ultrasound/catalog.py",
     "src/med_assets/ultrasound/player.py",
-    "src/med_assets/ultrasound/sweep.py"
+    "src/med_assets/ultrasound/sweep.py",
+    "tools/package-record.mjs"
   ],
   "routeNamespace": "wave5e-",
   "schemaVersion": 2,

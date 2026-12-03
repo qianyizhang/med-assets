@@ -212,7 +212,7 @@ class ChapterSurveyTests(unittest.TestCase):
                 sha256="a" * 64,
                 storage_status="pointer-match",
             )
-            for version in (1, 2):
+            for include_sibling in (False, True):
                 for source_fields in ({}, {"sourceIds": ["missing"]}, {"sourceIds": ["donor"]}):
                     declared = {
                         "assetId": asset.id,
@@ -227,9 +227,9 @@ class ChapterSurveyTests(unittest.TestCase):
                         "revisions": [{"revisionId": revision.id, "sourceIds": ["missing"]}],
                         "sources": [{"sourceId": "missing"}],
                     }
-                    package = declared if version == 1 else {"assets": [sibling, declared]}
-                    path.write_text(json.dumps({"schemaVersion": version, **package}))
-                    with self.subTest(version=version, source_fields=source_fields):
+                    package = {"assets": [sibling, declared] if include_sibling else [declared]}
+                    path.write_text(json.dumps({"schemaVersion": 2, **package}))
+                    with self.subTest(include_sibling=include_sibling, source_fields=source_fields):
                         if source_fields == {"sourceIds": ["donor"]}:
                             survey.check_export(root, asset, revision, export, export.sha256, hydrated=False)
                         else:

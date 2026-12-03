@@ -86,13 +86,11 @@ def public_index(repo, *, history=(), path=SOURCE, sha=DIGEST, size=SIZE, delive
 def record(repo, locator, *, identity=None, license="CC BY 4.0"):
     write(repo, OUTPUT, b"active export")
     doc = {
-        "schemaVersion": 1,
         "assetId": "anatomy:fixture:study",
-        "owner": OWNER,
         "sources": [
             {
                 "sourceId": "predecessor",
-                "path": SOURCE,
+                "path": "exports/old/old.glb",
                 "license": license,
                 "recovery": locator,
                 **(CLAIM if identity is None else identity),
@@ -102,11 +100,18 @@ def record(repo, locator, *, identity=None, license="CC BY 4.0"):
             {
                 "revisionId": "current",
                 "sourceIds": ["predecessor"],
-                "exports": [{"id": "default", "path": OUTPUT}],
+                "exports": [
+                    {
+                        "id": "default",
+                        "localPath": "exports/current/model.glb",
+                        "sha256": sha256(b"active export").hexdigest(),
+                        "bytes": 13,
+                    }
+                ],
             }
         ],
     }
-    write_json(repo, RECORD, doc)
+    write_json(repo, RECORD, {"schemaVersion": 2, "assets": [doc]})
     return doc
 
 
@@ -144,7 +149,10 @@ def test_source_accepts_offline_pin_and_matching_checkout_bytes(tmp_path, locato
     ("locator", "message"),
     [
         ({**COLLECTION, "collection": "unknown"}, "Unknown recovery collection"),
-        ({**COLLECTION, "member": "models/other/old.glb"}, "member must name"),
+        (
+            {**COLLECTION, "member": "models/other/old.glb"},
+            "Missing or mismatched recovery collection member",
+        ),
         ({**COLLECTION, "member": "../escape.glb"}, "exact repository-relative file path"),
         ({**COLLECTION, "route": GALLERY_ROUTE}, "Invalid recovery locator"),
         ({**GALLERY, "route": GALLERY_ROUTE + "?alias=bad"}, "Malformed immutable Gallery"),
@@ -238,24 +246,27 @@ def test_gallery_requires_exact_unambiguous_existing_public_provenance(tmp_path,
         doc = json.loads((tmp_path / DELIVERY_INDEX).read_bytes())
         doc["assets"] *= 2
         write_json(tmp_path, DELIVERY_INDEX, doc)
+    if category == "source-path":
+        check_asset_recoveries(tmp_path)  # A v2 recovery route survives a package move.
+        return
     with pytest.raises(AssetKitError, match="public Gallery|published identity"):
         check_asset_recoveries(tmp_path)
 
 
-@pytest.mark.parametrize("location", ["artifact", "output", "source-evidence", "recipe-evidence"])
+@pytest.mark.parametrize("location", ["artifact", "revision", "source-evidence", "recipe-evidence"])
 def test_recovery_is_a_direct_source_property_only(tmp_path, location):
     public_index(tmp_path)
     doc = record(tmp_path, GALLERY)
     ext = {"path": SOURCE, **CLAIM, "recovery": GALLERY}
     if location == "artifact":
         doc["artifacts"] = [ext]
-    elif location == "output":
-        doc["revisions"][0]["exports"][0]["recovery"] = GALLERY
+    elif location == "revision":
+        doc["revisions"][0]["recovery"] = GALLERY
     elif location == "source-evidence":
         doc["sources"][0]["evidence"] = [ext]
     else:
         doc["revisions"][0]["recipeEvidence"] = ext
-    write_json(tmp_path, RECORD, doc)
+    write_json(tmp_path, RECORD, {"schemaVersion": 2, "assets": [doc]})
     with pytest.raises(AssetKitError, match="allowed only on an asset record source"):
         AssetRegistry.load_records(tmp_path, [RECORD])
 
@@ -345,11 +356,8 @@ def test_v2_teaching_archive_source_needs_exact_member_size(tmp_path):
     }
     locator = {"kind": "collection", "collection": "teaching-media", "member": SOURCE}
     asset = record(tmp_path, locator)
-    asset.pop("schemaVersion")
-    asset.pop("owner")
     asset["sources"][0].pop("path")
     export = asset["revisions"][0]["exports"][0]
-    export.pop("path")
     export.update(
         localPath="exports/current/model.glb", bytes=13, sha256=sha256(b"active export").hexdigest()
     )

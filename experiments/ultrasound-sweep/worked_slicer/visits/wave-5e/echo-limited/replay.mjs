@@ -1,3 +1,4 @@
+import { singlePackageAsset } from '../../../../../../tools/package-record.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -41,7 +42,7 @@ assert.deepEqual(limited.acquisitions.map(({id}) => id), [...sections, ...signal
 const selected = new Map();
 function choose(scope, ids) {
   const recordPath = `models/cardiac_echo_${scope}/asset.record.json`;
-  const {assetId, revisions, parts} = readJson(join(root, recordPath)).assets[0];
+  const {assetId, revisions, parts} = singlePackageAsset(readJson(join(root, recordPath)));
   for (const id of ids) {
     const exportId = scope === 'valves' && /^aortic-cusp-/.test(id) ? 'as-' + id : id;
     const revision = revisions.find(item => item.exports.some(({id}) => id === exportId));

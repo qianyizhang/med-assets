@@ -20,11 +20,14 @@
           "sourceId": "anatomy:s1233:ivc@r01:ivc",
           "title": "Native r01 full IVC exterior for same-field comparison",
           "sourceType": "governed CT-derived exterior",
-          "record": "models/ivc_s1233/asset.record.json",
-          "path": "exports/r01/ivc.mesh",
           "sha256": "940ae26a817491395d6d85c7b9c4cfe6034ee7aaaf13662cd8c3950e9a51e5bf",
           "bytes": 104396,
-          "license": "CC BY 4.0; retain the Workshop label-source notices"
+          "license": "CC BY 4.0; retain the Workshop label-source notices",
+          "ref": {
+            "asset": "anatomy:s1233:ivc",
+            "revision": "r01",
+            "export": "ivc"
+          }
         }
       ],
       "parts": [

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from med_assets.artifacts import source_path, unique_keys
+from med_assets.package_declarations import package_assets
 
 from .blobs import safe_path
 from .discovery import manifests
@@ -38,30 +39,10 @@ def _package_path(value: object) -> str:
 
 
 def record_assets(document: object, context: Path | str) -> tuple[int, list[dict[str, Any]]]:
-    if (
-        not isinstance(document, dict)
-        or type(version := document.get("schemaVersion", 1)) is not int
-    ):
-        raise AssetKitError(f"Expected an AssetKit package record in {context}")
-    if version == 1:
-        assets = [document]
-    elif version == 2:
-        assets = document.get("assets")
-        if "assetId" in document or not isinstance(assets, list) or not assets:
-            raise AssetKitError(
-                f"Schema v2 requires nonempty assets and forbids top-level assetId in {context}"
-            )
-        if "recovery" in document:
-            raise AssetKitError(
-                f"Recovery belongs on a source or export, outside the package envelope in {context}"
-            )
-    else:
-        raise AssetKitError(f"Unsupported package schema version {version} in {context}")
-    for asset in assets:
-        asset_id = asset.get("assetId") if isinstance(asset, dict) else None
-        if not isinstance(asset_id, str) or not asset_id.strip():
-            raise AssetKitError(f"Missing assetId in package record: {context}")
-    return version, assets
+    try:
+        return package_assets(document, context)
+    except ValueError as exc:
+        raise AssetKitError(str(exc)) from exc
 
 
 @dataclass(frozen=True)
@@ -150,6 +131,8 @@ class PackagePaths:
         self, value: object, *, field: str | None = None, parent: str | None = None
     ) -> None:
         """Check local file claims while leaving recovery and export locators intact."""
+        if field == "record" and parent == "sources":
+            raise AssetKitError("Use a three-field export ref for a governed source")
         if field in {"path", "sourcePath"} or field == "evidence" and not isinstance(value, list):
             if value is None:
                 return

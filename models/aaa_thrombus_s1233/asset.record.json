@@ -47,8 +47,8 @@
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
-            "sha256": "2b6a2fc0a4eb1b91a1880db66eb0fb9f9ef5cd615a29bdecdaaff1424cf6a995",
-            "bytes": 12851
+            "sha256": "34118b2b0fb4becea08bc889a00e2bb625018cd8aa732a514661b3f1115038cd",
+            "bytes": 12955
           },
           "frame": {
             "convention": "voxel-index",
@@ -209,8 +209,8 @@
       "artifacts": [
         {
           "path": "witness.py",
-          "sha256": "1097df39376aeb26486ec5f6a4a52a59f8e1063fb4a0a0b4e63c02dd60acaa1f",
-          "bytes": 5741
+          "sha256": "a87715f4fb006868af37c7430c8d502a9d7295605d3485fe323120be00b92845",
+          "bytes": 5840
         },
         {
           "path": "section_plate.py",

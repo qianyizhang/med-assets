@@ -38,9 +38,13 @@
       "sha256": "3b0b9a2b40a857b6e2e81c9b1e64e2ce22bdbbe71a1232dd2047b9ea2dd6bc23",
       "bytes": 19648
     },
-    "models/pregnancy_first_ultrasound/recipes/authored-torso-r03/rebuild.py": {
-      "sha256": "527966907800a4e1c17000667c57932114527c05ab952cb3050fb7e305856fbf",
-      "bytes": 8962
+    "models/pregnancy_late_ultrasound/recipes/authored-torso-r06/rebuild.py": {
+      "sha256": "1a7edf25733b1259547f7b0a07c67f6008ef5e69ad510d0be633ce01f65150bd",
+      "bytes": 243
+    },
+    "src/med_assets/ultrasound/authored_torso.py": {
+      "sha256": "df51d236d7c4c64dcbd673c1f0338fef7c813dd69645fb381b609542b294a755",
+      "bytes": 8887
     }
   },
   "stock": {

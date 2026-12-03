@@ -301,19 +301,21 @@ def test_rejects_unsafe_export_and_ancillary_paths(tmp_path, bad):
         AssetRegistry.discover(tmp_path)
 
 
-def test_v1_outside_owner_remains_visible_to_legacy_reader(tmp_path):
-    doc = package()["assets"][0] | {"schemaVersion": 1}
-    export = doc["revisions"][0]["exports"][0]
-    export["path"] = "other/mesh.glb"
-    export.pop("localPath")
-    write_record(tmp_path, "package", doc)
-    key = ("anatomy:test:mesh", "r01", "mesh")
-    assert AssetRegistry.load_records(tmp_path, ["package/asset.record.json"]).resolve_export(*key)
-    registry = AssetRegistry.discover(tmp_path)
-    with pytest.raises(
-        AssetKitError, match="Unsupported package layout for anatomy:test:mesh@r01:mesh"
+@pytest.mark.parametrize("envelope", [{"schemaVersion": 1}, {}, {"schemaVersion": True}])
+def test_active_readers_reject_unversioned_and_v1_declarations(tmp_path, envelope):
+    from assetkit.build import plan_record_sync
+
+    document = package()["assets"][0] | envelope
+    target = "package/asset.record.json"
+    write_record(tmp_path, "package", document)
+    for read in (
+        lambda: AssetRegistry.discover(tmp_path),
+        lambda: AssetRegistry.load_records(tmp_path, [target]),
+        lambda: plan_record_sync(tmp_path, target),
+        lambda: check_asset_recoveries(tmp_path),
     ):
-        registry.require_export(ExportRef(asset=key[0], revision=key[1], export=key[2]))
+        with pytest.raises(AssetKitError, match="schemaVersion"):
+            read()
 
 
 def test_discovery_checks_recovery_shape_without_opening_catalogs(tmp_path):

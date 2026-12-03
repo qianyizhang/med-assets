@@ -1,5 +1,6 @@
 """Legacy discovery keeps unported paths visible beside canonical package exports."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -20,22 +21,28 @@ def test_legacy_projection_excludes_exact_native_exports_and_keeps_other_paths(t
 
     for owner, name, payload in ((parent, "parent", owned), (child, "child", nested_owned)):
         record = {
-            "schemaVersion": 1,
             "assetId": f"anatomy:fixture:{name}",
             "status": "provisional",
-            "owner": owner,
-            "sources": [{"sourceId": "base", "path": legacy}],
-            "exports": [{"path": legacy}],
+            "sources": [{"sourceId": "base", "title": "fixture"}],
             "revisions": [
                 {
                     "revisionId": "r01",
                     "status": "provisional",
                     "sourceIds": ["base"],
-                    "exports": [{"id": "main", "path": payload}],
+                    "exports": [
+                        {
+                            "id": "main",
+                            "localPath": Path(payload).name,
+                            "sha256": hashlib.sha256(b"fixture").hexdigest(),
+                            "bytes": 7,
+                        }
+                    ],
                 }
             ],
         }
-        (tmp_path / owner / "asset.record.json").write_text(json.dumps(record))
+        (tmp_path / owner / "asset.record.json").write_text(
+            json.dumps({"schemaVersion": 2, "assets": [record]})
+        )
 
     workspace = Workspace.load(tmp_path)
     legacy_view = workspace.show(legacy)

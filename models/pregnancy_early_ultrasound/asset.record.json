@@ -256,11 +256,11 @@
         {
           "revisionId": "r02",
           "status": "provisional",
-          "recipe": "recipes/authored-torso-r03/rebuild.py",
+          "recipe": "recipes/authored-torso-r02/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r02/inputs.json",
-            "sha256": "c5b95c1cf4f5afb25d692803bed39f4d99662401daca54390254295d91710c40",
-            "bytes": 2559
+            "sha256": "b6e9c207cf5e9adeb745ad9c309f08a39b5581777af416230d5a259aaaefbd37",
+            "bytes": 2722
           },
           "frame": {
             "convention": "authored-sweep",

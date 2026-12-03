@@ -20,13 +20,11 @@ def load_recipe_asset(
     if record.name != RECORD:
         raise AssetKitError(f"Expected {RECORD}, got {record}")
     document = json.loads(record.read_bytes(), object_pairs_hook=unique_keys)
-    version, rows = record_assets(document, record)
+    _, rows = record_assets(document, record)
     matches = [row for row in rows if asset_id is None or row["assetId"] == asset_id]
     if len(matches) != 1:
         raise AssetKitError(f"Select one asset in {record}: {asset_id!r}")
     asset = matches[0]
-    if version == 1:
-        return asset
     if repo is None:
         repo = next((p for p in record.parents if (p / "pyproject.toml").is_file()), None)
         if repo is None:

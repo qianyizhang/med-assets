@@ -23,7 +23,7 @@ from verify_mesh_slicer import (
     sampled_segments,
 )
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, BytePin, ExportRef
 from assetkit.ultrasound import read_s1233_voxel_grid
 
 HERE = Path(__file__).resolve().parent
@@ -92,17 +92,17 @@ def make_pose(body, supine, roll, *, transverse):
 
 
 def load_parts(config):
-    registry = AssetRegistry.load_records(
-        REPO, sorted({row["ref"]["record"] for row in config["parts"]})
-    )
+    registry = AssetRegistry.discover(REPO)
     native_grid = read_s1233_voxel_grid(REPO)
     mesh_info = {}
     meshes = {}
     for part in config["parts"]:
-        _, _, export = registry.require_record_export(RecordExportRef.model_validate(part["ref"]))
+        export = registry.require_export(ExportRef.from_json(part["ref"], context=part["id"]), expected=BytePin(part["sha256"], part["bytes"]))
         if export.voxel_grid != native_grid:
             raise ValueError(f"Wrong registered frame for the biliary part: {part['id']}")
-        path = REPO / export.path
+        path = export.local_path
+        if path is None:
+            raise ValueError(f"Section requires local mesh bytes for {export.ref.key}")
         if (digest(path), path.stat().st_size) != (part["sha256"], part["bytes"]):
             raise ValueError(f"Mesh bytes differ from the declaration: {part['id']}")
         vertices, faces = packed_reference(path)

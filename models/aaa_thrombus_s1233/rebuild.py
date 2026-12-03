@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import runpy
 import struct
 import sys
 from pathlib import Path
@@ -10,6 +11,10 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils.bvhtree import BVHTree
+
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -314,9 +319,7 @@ def main():
         print(name, receipt["exports"][name], flush=True)
     receipt["pairedInterfaces"] = check_interfaces(meshes)
     if not args.trial:
-        expected = json.loads((HERE / "asset.record.json").read_text())["assets"][0]["revisions"][
-            0
-        ]["exports"]
+        expected = single_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
         for row in expected:
             actual = receipt["exports"][row["id"]]
             if any(actual[field] != row[field] for field in ("sha256", "bytes", "triangles")):

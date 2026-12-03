@@ -10,6 +10,10 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 PACKAGE = Path(__file__).resolve().parent
 
 
@@ -87,7 +91,7 @@ def main():
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     repo = recipe["REPO"]
     rendering = runpy.run_path(str(repo / "src/med_assets/rendering.py"))
-    record = json.loads((PACKAGE / "asset.record.json").read_text())["assets"][0]
+    record = single_asset(PACKAGE / "asset.record.json")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     rendering["configure_scene"](scene)

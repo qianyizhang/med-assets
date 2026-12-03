@@ -12,6 +12,10 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+single_asset = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "src/med_assets/package_declarations.py")
+)["single_asset"]
+
 PACKAGE = Path(__file__).resolve().parent
 CLAY = (0.66, 0.62, 0.56, 1)
 SECTION_COLORS = {
@@ -104,7 +108,7 @@ def main():
     imported = helpers["imported_geometry"]
     native = [("right-ovary", *imported(helpers["OVARY_NODE"]))]
     native.extend((node, *imported(node)) for node in helpers["TUBE_NODES"])
-    record = json.loads((PACKAGE / "asset.record.json").read_text())["assets"][0]
+    record = single_asset(PACKAGE / "asset.record.json")
     meshes = {}
     for row in record["revisions"][0]["exports"]:
         name = row["id"]

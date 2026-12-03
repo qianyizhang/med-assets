@@ -90,11 +90,7 @@ def binding_path(registry, part, coordinates, *, visit, sweep):
     grid = export.voxel_grid
     if export.local_path is None:
         raise ValueError(f"Worked playback requires a local mesh for {ref.key}")
-    if (
-        not coordinates.get("meshUnits")
-        or export.frame is None
-        or export.frame.convention != "voxel-index"
-    ):
+    if not coordinates.get("meshUnits"):
         return export.local_path
     # The migrated lesson consumes native voxel indices directly in its named case.
     identity = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]

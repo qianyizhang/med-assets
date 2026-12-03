@@ -47,7 +47,7 @@ def write_economy_fixture(repo: Path, roles: tuple[str, ...], *, grow: int = 0):
         mesh.write_bytes(payload)
         export = {
             "id": role,
-            "path": mesh.relative_to(repo).as_posix(),
+            "localPath": mesh.name,
             "bytes": len(payload),
             "sha256": sha256(payload).hexdigest(),
             "triangles": 150_001 if role == ROLES[-1] else 2,
@@ -66,9 +66,14 @@ def write_economy_fixture(repo: Path, roles: tuple[str, ...], *, grow: int = 0):
     write_json(
         repo / "models/asset.record.json",
         {
-            "assetId": "fixture",
-            "parts": [{"partId": TORSO_SLOT}],
-            "revisions": [{"revisionId": "r01", "exports": exports}],
+            "schemaVersion": 2,
+            "assets": [
+                {
+                    "assetId": "fixture",
+                    "parts": [{"partId": TORSO_SLOT}],
+                    "revisions": [{"revisionId": "r01", "exports": exports}],
+                }
+            ],
         },
     )
     sweep = {

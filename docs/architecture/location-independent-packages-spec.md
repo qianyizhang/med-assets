@@ -1,6 +1,6 @@
 # Location-independent packages and export resolution
 
-**Mixed-version rollout · 2026-12-03.** Of 136 package declarations, 49 use v2 and 87 still require v1. The [in-place migration](#repository-wide-migration) follows the four representative slices. The declaration registry resolves the thyroid nodule binding in a temporary tree where the package has moved. The Worked playback seal retains the exact catalog, route and member identities. The representative migration covers a shared assembly, a bundle with exact source exports, and an archived source. Gallery builds from a generated projection of export, admission and maintained task bindings. The terminal-airspace package now has a stable directory for its revisions. The [compaction campaign](../../records/campaigns/repository-compaction.md) records the migration baseline.
+**V2-only cutover · 2026-12-03.** All 130 active package declarations use schema version 2. They retain the full set of 596 export identities. Nine former declarations share three family roots. The [migration record](#repository-wide-migration) gives the original and resulting counts, historical tool revisions and release checks.
 
 The thyroid nodule lesson displays the r04 thyroid mesh from subject s1127. Moving its package should change where the builder opens the file. The lesson should still select the same geometry, check the same bytes, and deliver the same player member. Changing the geometry is a different operation: the author issues a revision and the lesson owner decides whether to adopt it. [Current lesson binding](../../lessons/ultrasound-anatomy/visits/thyroid-nodule/visit.json) · [Thyroid asset record](../../models/thyroid_s1127/asset.record.json)
 
@@ -120,7 +120,7 @@ A direct source with an immutable recovery locator may omit its local path.
 
 Safe local paths forbid absolute paths, parent traversal, symlink escape and crossing into a nested package’s ownership. Apply the rule to recipe evidence, reviews and ancillary files as well as exports. Historical path strings retain their meaning in the checkout or archive where they were recorded.
 
-**Mixed-version rule.** Read v1 paths with their original repository-relative meaning. The strict interface can return a v1 export with a complete pin and a locator contained by its owner. Report an unsupported layout when a v1 export falls outside that root. Its existing reader continues to work until its owner migrates. An automatic conversion must surface that case for review. It must also preserve source IDs referenced by revisions, even where their inputs have no export ref of their own.
+**Active reader contract.** Discovery, validation, build and sync require an explicit v2 envelope. For a historical v1 record, use the checkout that issued it. The original record and its repository-relative paths retain their meaning there.
 
 ## Consumers and delivery
 
@@ -157,29 +157,20 @@ retain their original evidence.
 
 ## Repository-wide migration
 
-The [runtime handoff](../../records/campaigns/runtime-consolidation-handoff.md) at `d4e0ba05` is the baseline. Its 136 discovered declarations comprised four v2 and 132 v1 records. The [in-place mapping](location-independent-packages-in-place.json) converts 45 declarations with 63 revisions and 66 exports at their existing locations. It also binds the L3 vertebra's governed input to the Workshop's exact vertebra export. The target hashes cover complete declarations. Each of the ten evidence updates records both hashes, covering nine READMEs and the regional teaching trial script. Historical reviews retain their original pins.
+The [runtime handoff](../../records/campaigns/runtime-consolidation-handoff.md) began with 136 declarations. Four already used v2. The [first in-place conversion](location-independent-packages-in-place.json) at `b72146ae` migrated 45 more. The final cutover was based on `754e9881`, which includes the accepted [universal-atlas policy](../adr/0003-universal-atlas-base-and-reuse.md).
 
-Run the following from the migrated checkout. A successful repeat returns empty inputs, writes, retirements and issues. To reproduce the initial proposal, run the migrated CLI with `--repo` pointing to an unpacked `d4e0ba05` tree and pass the **absolute** path of the mapping in the migrated checkout.
+| Batch | Local revision | Result |
+| --- | --- | --- |
+| [In-place readers](location-independent-packages-batch-1.json) | `06b4921e` | 41 declarations converted. An asset-scoped ancillary locator follows the provider when it moves. Gallery binds the issued source metadata to the current source row. |
+| [Structural moves](location-independent-packages-batch-2.json) | `44373fd4` | 13 declarations became seven. The skeletal teaching, joints and peripheral nerve families own three multi-asset records. The [cardiac exterior](../../heart/exterior-presentation/) owns both revisions. Signed assessments keep their issued paths and resolved byte identities. |
+| [Digest-pinned readers](location-independent-packages-batch-3.json) | `df59c5d2` | 33 declarations converted. The s1233 spleen owns its historical GLB, and the three pregnancy owners use a shared torso implementation. All 32 maintained Worked visits select three-field export refs. |
+| Reader retirement | Current checkout | Discovery, build, validation, sync and the recipe reader reject v1 and absent versions. The one-time converter and its CLI remain available at the batch revisions above. |
 
-```sh
-uv run assetkit migration-preview docs/architecture/location-independent-packages-in-place.json
-```
+The mappings record proposed results **at their batch commits**. To repeat a historical preview, check out its batch commit and run `uv run assetkit migration-preview` with the corresponding mapping path. New packages use the [v2 format](../../src/assetkit/README.md#package-format).
 
-All 45 declarations passed strict registration and sync proposed zero export changes. All 596 exact exports retained their keys, resolved file identities, frames, voxel grids, parts and provenance. In pointer-only trees the consumer and curation indexes, reverse lookups for every export and Gallery bindings matched the handoff. The hydrated candidate reproduced the full Gallery manifest `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09` and all 1,685 packs.
+The ordinary Gallery manifest remains `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09`. This covers the HTML, all 11,406 routes and all 1,685 packs. Worked replay retains catalog `b61e6487af581861734e10b14bfa062a4a471895447f46ed5a843022dd8424b4`, three exact ZIPs, 9,901 routes and 2,700 archive members. Delivery uses the issued source aliases and embedded ref field order while authoring resolves the current exports. The retired EXT1 experiment is recorded in historical Git. Active exterior changes follow ADR 0003.
 
-### Remaining ownership and reader work
-
-Keep the v1 reader available for all 87 outstanding records. The provisional in-place preview separates them into three groups. Qualify a group together with the readers that observe its declaration bytes or fields.
-
-| Records | Evidence from the remaining declarations | What closes the group |
-| ---: | --- | --- |
-| 55 | The preview reports an unmapped field or a file outside its permitted owner. Twelve exports span package boundaries across 11 declarations. Two pregnancy packages also share an executable recipe in a third package. | Agree the ownership mapping for split lineages. Map non-export records, rights and review files to an explicit source identity. Validate recipe and ancillary paths and repeat the preview with zero issues. |
-| 20 | Another package, an issued review, the Wave 5 metadata lock or the current Worked receipt cites the exact declaration digest. | Preserve the cited declaration at its historical revision, migrate each live reader and qualify any new current receipt against the existing catalog and member bytes. |
-| 12 | Their declarations have a prospective v2 mapping. Worked visits still cite the owner path, or the owning recipe or witness reads v1 fields. | Migrate the authoring references and reader together. Preserve each issued player's embedded reference, placement and payload, and rerun the normal recipe or witness. |
-
-For the parallel skeletal, joint and peripheral-nerve layouts, the common assembly or family directory is a candidate multi-asset root, following the marrow example. The s1233 spleen needs a different mapping. Its historical GLB sits inside the HRA owner's directory and its current mesh sits in its own package. Move the historical member into the s1233 package while preserving the issued alias, subject to the physical-move checks above. The cardiac exterior similarly needs one maintained root for its two revision directories. The early and late pregnancy owners need local recipe entry points or a shared implementation with owned entry points. These mappings remain proposals.
-
-For the breast and axilla pilot, the [breast declaration](../../models/breast_ultrasound/asset.record.json) cites the HRA breast declaration and attribution evidence. The [axilla declaration](../../models/axilla_ultrasound/asset.record.json) cites the HRA lymph-node declaration, attribution and selection evidence. An export ref identifies the mesh. These ancillary evidence files still need stable locators before those declaration bytes can change.
+For the three thyroid Worked visits, [Wave 5B Batch 1](../../records/campaigns/ultrasound-refinement/wave-5b/batch-1.md) approved the existing right internal jugular neighbor in its native voxel grid. That exemption is bound to those exact visits, export and bytes. The [provider](../../models/internal_jugular_right_s1127/README.md) retains its standalone carotid slot. The [duplex review](../../models/duplex_neck_z_anatomy/review.json) retains its signed declaration at `ff7ca09c`, with a [hash-verifiable offline copy](../../records/package-evidence/ff7ca09c/models--duplex_neck_z_anatomy--asset.record.json.original).
 
 ## Terminal airspace package move
 
