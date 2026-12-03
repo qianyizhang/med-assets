@@ -9,7 +9,7 @@
       "concepts": [],
       "sources": [
         {
-          "sourceId": "anatomy:authored:nuchal-translucency@r01:fetal-profile",
+          "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
           "title": "fetal profile",
           "sourceType": "governed exact export",
           "subject": "authored-pregnancy-12-weeks",
@@ -17,9 +17,9 @@
           "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
           "bytes": 144032,
           "ref": {
-            "asset": "anatomy:authored:nuchal-translucency",
+            "asset": "anatomy:authored:pregnancy-first",
             "revision": "r01",
-            "export": "fetal-profile"
+            "export": "fetus"
           }
         },
         {
@@ -275,7 +275,7 @@
             "bytes": 8333
           },
           "sourceIds": [
-            "anatomy:authored:nuchal-translucency@r01:fetal-profile",
+            "anatomy:authored:pregnancy-first@r01:fetus",
             "anatomy:authored:nuchal-translucency@r01:posterior-neck-fluid",
             "anatomy:authored:nuchal-translucency@r01:amnion-window",
             "anatomy:authored:pregnancy-first@calvarium-r01:calvarium",

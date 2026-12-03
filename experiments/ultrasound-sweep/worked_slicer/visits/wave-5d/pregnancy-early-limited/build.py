@@ -38,6 +38,7 @@ MANIFEST_SHA = "18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0
 RECEIPT_SHA = "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1"
 LIMIT_MM = 0.5
 VARIANT = "pregnancy_early_limited_ultrasound"
+ADNEXA = "pregnancy_early_normal_worked"
 CHAPTER_PARTS = {
     "ta-orientation": ("uterus", "empty-cavity", "maternal-bladder", "torso"),
     "tv-location": ("uterus", "empty-cavity", "vaginal-canal", "torso"),
@@ -57,12 +58,12 @@ PARTS = {
         "#70acd8",
         0.44,
     ),
-    "left-ovary": (VARIANT, "r01", "Left ovary", "gland", "#d6866f", 0.83),
-    "left-follicles": (VARIANT, "r01", "Left ovarian follicles", "fluid", "#8cdde0", 0.89),
-    "right-ovary": (VARIANT, "r01", "Right ovary", "gland", "#d6866f", 0.83),
-    "right-follicles": (VARIANT, "r01", "Right ovarian follicles", "fluid", "#8cdde0", 0.89),
+    "left-ovary": (ADNEXA, "r01", "Left ovary", "gland", "#d6866f", 0.83),
+    "left-follicles": (ADNEXA, "r01", "Left ovarian follicles", "fluid", "#8cdde0", 0.89),
+    "right-ovary": (ADNEXA, "r01", "Right ovary", "gland", "#d6866f", 0.83),
+    "right-follicles": (ADNEXA, "r01", "Right ovarian follicles", "fluid", "#8cdde0", 0.89),
     "vaginal-canal": (VARIANT, "r01", "Modeled vaginal canal", None, "#bb8eaa", 0.23),
-    "torso": ("pregnancy_early_ultrasound", "r02", "Maternal exterior", None, "#d7aa8e", 0.12),
+    "torso": ("pregnancy_first_ultrasound", "early-torso-r02", "Maternal exterior", None, "#d7aa8e", 0.12),
 }
 
 

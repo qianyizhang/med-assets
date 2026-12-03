@@ -2,11 +2,11 @@
 
 Open either dedicated thyroid-nodule view. The superior survey opens on the gland above the lesion, and the right longitudinal survey shows the smooth nodule within the whole lobe. In transverse view the smooth right mid-lobe nodule is deeper than it is wide. The longitudinal view shows its long axis. Select **Comparison · irregular margin and punctate foci** to inspect the earlier variant at the same camera scale. The worked exercise supplies the ultrasound appearance, calipers and feature score.
 
-The [smooth-nodule recipe](worked_nodule.py) places an ellipsoid with the worked section dimensions (8 mm transverse, 11 mm AP and 14 mm longitudinal) inside the same governed right lobe. The teaching shape uses the two author-defined sections from the [case generator](../../experiments/ultrasound-sweep/cases/organs/build.py). It has one closed component and about 1.2 mm minimum sampled clearance inside the lobe. The smooth state uses the r01 thyroid exterior and `worked-r01/worked-nodule.mesh`.
+The [smooth-nodule recipe](worked_nodule.py) places an ellipsoid with the worked section dimensions (8 mm transverse, 11 mm AP and 14 mm longitudinal) inside the same governed right lobe. The teaching shape uses the two author-defined sections from the [case generator](../../experiments/ultrasound-sweep/cases/organs/build.py). It has one closed component and about 1.2 mm minimum sampled clearance inside the lobe. The smooth state uses the shared r04 thyroid exterior and `worked-r01/worked-nodule.mesh`.
 
-| r01 export | Teaching use | Triangles |
+| Surface | Teaching use | Triangles |
 | --- | --- | ---: |
-| `thyroid-lobe-shell` | The exact bilateral r04 exterior and isthmus, shown translucent for right-lobe orientation | 5,900 |
+| Shared `thyroid-lobe-shell` | The exact [bilateral r04 exterior and isthmus](../thyroid_s1127/asset.record.json), shown translucent for right-lobe orientation | 5,900 |
 | `tr5-nodule` | Authored solid right mid-lobe lesion with irregular lobulations, recessed margins and short spicules | 5,120 |
 | `echogenic-foci` | Seven authored punctate solids embedded at different depths in the lesion | 2,240 |
 
@@ -32,6 +32,8 @@ for replay in replay-a replay-b; do
   for mesh in "$package"/exports/r01/*.mesh; do
     cmp "$mesh" "$work/$replay/${mesh##*/}" || exit
   done
+  cmp models/thyroid_s1127/exports/r04/thyroid_gland.mesh \
+    "$work/$replay/thyroid-lobe-shell.mesh" || exit
 done
 "$blender" --background --factory-startup --python-exit-code 1 \
   --python "$package/witness.py" -- --output "$work/witness"

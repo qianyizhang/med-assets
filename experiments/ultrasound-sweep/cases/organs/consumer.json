@@ -767,13 +767,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1233-renal-obstruction",
-          "revision": "renal-r01",
-          "export": "kidney-cortex-shell",
+          "asset": "anatomy:s1233:kidney-right",
+          "revision": "r01",
+          "export": "kidney-right",
           "registration": "native",
           "requirement": "part:kidney-cortex-shell",
           "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
-          "record": "models/renal_obstruction_s1233/asset.record.json"
+          "record": "models/kidney_right_s1233/asset.record.json"
         },
         {
           "asset": "anatomy:authored:s1233-renal-obstruction",
@@ -837,13 +837,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1233-renal-obstruction",
-          "revision": "renal-r01",
-          "export": "kidney-cortex-shell",
+          "asset": "anatomy:s1233:kidney-right",
+          "revision": "r01",
+          "export": "kidney-right",
           "registration": "native",
           "requirement": "part:kidney-cortex-shell",
           "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
-          "record": "models/renal_obstruction_s1233/asset.record.json"
+          "record": "models/kidney_right_s1233/asset.record.json"
         },
         {
           "asset": "anatomy:authored:s1233-renal-obstruction",
@@ -1189,13 +1189,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1127-thyroid-nodule",
-          "revision": "r01",
-          "export": "thyroid-lobe-shell",
+          "asset": "anatomy:s1127:thyroid",
+          "revision": "r04",
+          "export": "thyroid",
           "registration": "native",
           "requirement": "part:thyroid-lobe-shell",
           "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-          "record": "models/thyroid_nodule_s1127/asset.record.json"
+          "record": "models/thyroid_s1127/asset.record.json"
         },
         {
           "asset": "anatomy:authored:s1127-thyroid-nodule",
@@ -1309,13 +1309,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1127-thyroid-nodule",
-          "revision": "r01",
-          "export": "thyroid-lobe-shell",
+          "asset": "anatomy:s1127:thyroid",
+          "revision": "r04",
+          "export": "thyroid",
           "registration": "native",
           "requirement": "part:thyroid-lobe-shell",
           "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-          "record": "models/thyroid_nodule_s1127/asset.record.json"
+          "record": "models/thyroid_s1127/asset.record.json"
         },
         {
           "asset": "anatomy:authored:s1127-thyroid-nodule",
@@ -1488,13 +1488,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1233-renal-obstruction",
-          "revision": "renal-r01",
-          "export": "kidney-cortex-shell",
+          "asset": "anatomy:s1233:kidney-right",
+          "revision": "r01",
+          "export": "kidney-right",
           "registration": "native",
           "requirement": "part:kidney-cortex-shell",
           "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
-          "record": "models/renal_obstruction_s1233/asset.record.json"
+          "record": "models/kidney_right_s1233/asset.record.json"
         },
         {
           "asset": "anatomy:authored:s1233-renal-obstruction",
@@ -1742,13 +1742,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1127-thyroid-nodule",
-          "revision": "r01",
-          "export": "thyroid-lobe-shell",
+          "asset": "anatomy:s1127:thyroid",
+          "revision": "r04",
+          "export": "thyroid",
           "registration": "native",
           "requirement": "part:thyroid-lobe-shell",
           "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-          "record": "models/thyroid_nodule_s1127/asset.record.json"
+          "record": "models/thyroid_s1127/asset.record.json"
         }
       ]
     },
@@ -1803,13 +1803,13 @@
       ],
       "pins": [
         {
-          "asset": "anatomy:authored:s1127-thyroid-nodule",
-          "revision": "r01",
-          "export": "thyroid-lobe-shell",
+          "asset": "anatomy:s1127:thyroid",
+          "revision": "r04",
+          "export": "thyroid",
           "registration": "native",
           "requirement": "part:thyroid-lobe-shell",
           "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-          "record": "models/thyroid_nodule_s1127/asset.record.json"
+          "record": "models/thyroid_s1127/asset.record.json"
         },
         {
           "asset": "anatomy:authored:s1127-thyroid-nodule",

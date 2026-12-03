@@ -20,6 +20,7 @@ REPO = HERE.parents[5]
 STUDY = REPO / "experiments/ultrasound-sweep"
 OWNERS = {
     "early": "pregnancy_early_ultrasound",
+    "early-torso": "pregnancy_first_ultrasound",
     "context": "pregnancy_early_ultrasound_context",
     "worked": "pregnancy_early_normal_worked",
     "canal": "pregnancy_early_limited_ultrasound",
@@ -30,7 +31,7 @@ WORKED = "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1"
 MM = 1.5
 PROBE_FIELDS = ["contact", "width", "beam"]
 PARTS = {
-    "torso": ("early", "r02", "Maternal exterior", None, "#b88e76", .18),
+    "torso": ("early-torso", "early-torso-r02", "Maternal exterior", None, "#b88e76", .18),
     "vaginal-canal": ("canal", "r01", "Modeled vaginal canal", None, "#bb8eaa", .23),
     "bladder": ("context", "r02", "Maternal bladder", "fluid", "#68b5c4", .57),
     "uterus": ("early", "r01", "Uterus and cervix", "gland", "#bd778d", .25),

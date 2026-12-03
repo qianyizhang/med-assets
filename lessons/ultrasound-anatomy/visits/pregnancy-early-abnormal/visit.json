@@ -61,8 +61,8 @@
           "id": "torso",
           "label": "Maternal exterior",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-early",
-            "revision": "r02",
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "early-torso-r02",
             "export": "torso"
           },
           "file": "torso.mesh",
@@ -128,7 +128,7 @@
           "id": "left-follicles",
           "label": "Left ovarian follicles",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-early-abnormal",
+            "asset": "anatomy:authored:pregnancy-early-normal-worked",
             "revision": "r01",
             "export": "left-follicles"
           },
@@ -162,7 +162,7 @@
           "id": "right-follicles",
           "label": "Right ovarian follicles",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-early-abnormal",
+            "asset": "anatomy:authored:pregnancy-early-normal-worked",
             "revision": "r01",
             "export": "right-follicles"
           },

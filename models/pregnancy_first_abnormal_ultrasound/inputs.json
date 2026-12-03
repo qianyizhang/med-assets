@@ -1,12 +1,12 @@
 {
   "fetus": {
-    "sourceId": "anatomy:authored:nuchal-translucency@r01:fetal-profile",
+    "sourceId": "anatomy:authored:pregnancy-first@r01:fetus",
     "title": "fetal profile",
     "sourceType": "governed exact export",
     "subject": "authored-pregnancy-12-weeks",
-    "record": "models/nuchal_translucency_ultrasound/asset.record.json",
+    "record": "models/pregnancy_first_ultrasound/asset.record.json",
     "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-    "path": "models/nuchal_translucency_ultrasound/exports/r01/fetal-profile.mesh",
+    "path": "models/pregnancy_first_ultrasound/exports/r01/fetus.mesh",
     "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
     "bytes": 144032
   },

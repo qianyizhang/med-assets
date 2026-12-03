@@ -6,7 +6,7 @@ The frame uses 1.5 mm per scene unit. Positive axes point right, anterior and su
 
 - The fitted lesion retains the donor sac and yolk-sac topology. Separate inner and outer boundaries follow the saved 18 mm lesion and its modeled contents.
 - The tube is a worked-case authoring derived from the pinned donor topology and longitudinal extent. The donor has one connected hollow wall with closed annular rims. Its fitted replacement uses a monotone centreline so the medial wall clears the worked ovary and the widened ampulla surrounds the sac. The original donor surface remains available in the companion.
-- Both worked ovaries fit the donor right ovarian topology to the authored bilateral ovarian boundaries. Separate follicle surfaces retain the original interior labels.
+- Both worked ovaries fit the donor right ovarian topology to the authored bilateral ovarian boundaries. The [normal early Worked package](../pregnancy_early_normal_worked/asset.record.json) owns the exact reused follicle surfaces, with their original interior labels.
 - The empty uterus uses the outer connected surface of the early stage uterus and omits the inner cavity of the intrauterine gestational sac. The original nonnormal sampler assigns that region uterine tissue.
 - The posterior fluid follows the worked sampler’s authored pocket. The visit binds the governed early stage torso directly and seats the external probe on its original surface.
 
@@ -21,4 +21,4 @@ python models/pregnancy_early_abnormal_ultrasound/rebuild.py \
   "$BATCH_BUNDLE/abnormal/ordinary/frozen.json" "$FRESH_EXPORTS"
 ```
 
-Compare the outputs with the exact exports in [the owner record](asset.record.json). The worked replay checks the saved anatomy in both adnexal planes, confirms independent caliper endpoints, and records the fitted clearances. The ports are provisional until independent review of the composed visit.
+Compare the outputs with the owned exports and follicle source pins in [the owner record](asset.record.json). The worked replay checks the saved anatomy in both adnexal planes, confirms independent caliper endpoints, and records the fitted clearances. The ports are provisional until independent review of the composed visit.

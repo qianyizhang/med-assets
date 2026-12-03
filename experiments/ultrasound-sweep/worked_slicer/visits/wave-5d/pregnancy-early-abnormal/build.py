@@ -41,8 +41,14 @@ PITCH_MM = 0.07
 LIMIT_MM = 0.5
 BLADDER = "models/pregnancy_early_ultrasound_context/asset.record.json"
 FIT_RECORD = FIT.relative_to(REPO).as_posix() + "/asset.record.json"
-TORSO = "models/pregnancy_early_ultrasound/asset.record.json"
-CONTEXT = {"bladder": (BLADDER, "r02", "maternal-bladder"), "torso": (TORSO, "r02", "torso")}
+TORSO = "models/pregnancy_first_ultrasound/asset.record.json"
+FOLLICLES = "models/pregnancy_early_normal_worked/asset.record.json"
+CONTEXT = {
+    "bladder": (BLADDER, "r02", "maternal-bladder"),
+    "torso": (TORSO, "early-torso-r02", "torso"),
+    "left-follicles": (FOLLICLES, "r01", "left-follicles"),
+    "right-follicles": (FOLLICLES, "r01", "right-follicles"),
+}
 PARTS = {
     "torso": ("Maternal exterior", None, [187, 141, 118], 0.26),
     "bladder": ("Maternal bladder", "fluid", [128, 179, 224], 0.56),

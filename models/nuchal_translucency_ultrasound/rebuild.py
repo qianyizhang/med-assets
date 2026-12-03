@@ -69,7 +69,7 @@ def donors():
     answer = {}
     for name, expected in DONOR_SHA.items():
         export = paths[name]
-        raw = (HERE / export["localPath"]).read_bytes()
+        raw = (DONOR_RECORD.parent / export["localPath"]).read_bytes()
         if export["sha256"] != expected or sha256(raw).hexdigest() != expected:
             raise ValueError(f"Unexpected exact donor export: {name}")
         if len(raw) != export["bytes"]:

@@ -23,6 +23,19 @@ uv run python -m worked_slicer.reseal_ct s1233 "$HRA_RELEASE" "$FRESH_ABDOMINAL_
 uv run python -m worked_slicer.reseal_ct s1127 "$ABDOMINAL_RELEASE" "$FRESH_NECK_OUTPUT"
 ```
 
+The exact-mesh reconciliation seal advances four Worked declarations from the
+verified `21c5e9e4` playback packages. Assemble the baseline player and its route
+index from that commit using the standard Discovery and Worked preparation,
+including the standalone fetal exterior controls. The [resealer](../worked_slicer/reseal_duplicates.py)
+verifies that index, every served file and the unchanged pathology scenes before
+writing the refreshed archives. The canonical meshes retain the original
+disposition, placement, paths and bytes in playback.
+
+```sh
+uv run python -m worked_slicer.reseal_duplicates "$BASELINE_PLAYER" \
+  "$BASELINE_ROUTE_INDEX" "$FRESH_WORKED_OUTPUT"
+```
+
 For the earlier combined local seal at its source revision, use the package in the [Wave 5 closeout bundle](../../../records/campaigns/ultrasound-refinement/wave-5-closeout.md). Match its catalog and catalog shards against the tracked files and verify the three archive identities against the current tracked receipt before copying the ZIPs into this directory. The current receipt records the relocated source inputs. The Wave 5 receipt and its source paths remain available at `23465228` (compact landing) and `bc7685d4` (Wave 5 branch). The Gallery build verifies each ZIP and its entries again. Keep the complete [Wave 5B checkpoint](../../../records/campaigns/ultrasound-refinement/wave-5b/README.md) available for rollback.
 
 The earlier Wave 5A context uses the pinned archival collection through its pre-closeout source revision. From that checkout, restore the [Object Library collection](../../../transport/collection-archives.json).

@@ -13,12 +13,19 @@ from .receipts import STUDY, discovery_inputs, read
 
 DISCOVERY_PACKAGE = "gallery-discovery"
 REVIEW_ROOT = f"{STUDY}/development/asset-reviews"
+EARLY_TORSO = "anatomy:authored:pregnancy-first@early-torso-r02:torso"
+ISSUED_EARLY_TORSO = "anatomy:authored:pregnancy-early@r02:torso"
 
 
-def native_library_entry(repo, asset, revision, export):
+def owner_record(repo, asset):
     path = repo_file(repo, asset.source_manifest)
     _, declarations = record_assets(read(path), path)
     (owner,) = (row for row in declarations if row["assetId"] == asset.id)
+    return owner
+
+
+def native_library_entry(repo, asset, revision, export):
+    owner = owner_record(repo, asset)
     rev = next(row for row in owner["revisions"] if row["revisionId"] == revision)
     sources = [row for row in owner["sources"] if row["sourceId"] in rev["sourceIds"]]
     return dict(
@@ -87,6 +94,29 @@ def discovery_metadata(repo, registry, admission, worked_selections):
             if export.sha256 != tour["meshSha256"][slot]:
                 raise ValueError(f"Assembled slot differs from its exact export: {slug}/{slot}")
             key = f"{aid}@{rid}:{eid}"
+            if key == EARLY_TORSO:
+                # The seven-week track keeps its issued Library address and attribution.
+                # Its qualified export now shares the first-pregnancy package's mesh.
+                issued = registry.get("anatomy:authored:pregnancy-early")
+                owner = owner_record(repo, issued)
+                (source,) = (
+                    row
+                    for row in owner["sources"]
+                    if row["sourceId"] == "source:authored:gestational-model-early"
+                )
+                assets[ISSUED_EARLY_TORSO] = {
+                    "asset": issued.id,
+                    "title": issued.title,
+                    "revision": "r02",
+                    "port": "torso",
+                    "path": export.path,
+                    "sha256": export.sha256,
+                    "bytes": export.bytes,
+                    "sources": [source],
+                    "status": "provisional",
+                }
+                uses.append(ISSUED_EARLY_TORSO)
+                continue
             uses.append(key)
             if key in assets:
                 continue
@@ -119,7 +149,11 @@ def discovery_metadata(repo, registry, admission, worked_selections):
         for path, row in admission.items()
         if row.get("ref")
     ]
-    families = {ref.asset: row["readers"][0]["family"] for _, row, ref in native}
+    families = {}
+    for _, row, ref in native:
+        readers = [reader["family"] for reader in row["readers"]]
+        native_family = ref.asset.replace(":", "-")
+        families[ref.asset] = native_family if native_family in readers else readers[0]
     aliases = {ref.key: path for path, _, ref in native}
     active = {digest for tour in tours for digest in tour["meshSha256"].values()}
     already_archived = catalog.get("retainedGeometry", {})
@@ -177,16 +211,29 @@ def worked_library(repo, registry, study, selections):
         scores = {(r["case"], r["chapter"], r["revision"]): r for r in package["records"]}
         if len(scores) != len(package["records"]):
             raise ValueError(f"Duplicate worked Library assessment: {slug}")
+        companions = {
+            ref.key: ref
+            for ref in map(RecordExportRef.model_validate, card.get("companionExports", ()))
+        }
         for revision in revisions:
             (rev,) = (r for r in owner["revisions"] if r["revisionId"] == revision)
             sources = [s for s in owner["sources"] if s["sourceId"] in rev["sourceIds"]]
-            for port in rev["exports"]:
-                ref = RecordExportRef.model_validate(
+            refs = {
+                port["id"]: RecordExportRef.model_validate(
                     {**card["exportRef"], "revision": revision, "export": port["id"]}
                 )
-                asset, _, export = registry.require_record_export(ref)
-                key = f"{asset.id}@{revision}:{export.id}"
-                if asset.id != owner["assetId"] or key in assets or export.format != "mesh":
+                for port in rev["exports"]
+            }
+            for port, source in card.get("sharedLibraryExports", {}).get(revision, {}).items():
+                if port in refs or source not in companions:
+                    raise ValueError(
+                        f"Invalid shared worked Library companion: {slug}/{revision}:{port}"
+                    )
+                refs[port] = companions[source]
+            for port, ref in refs.items():
+                _, _, export = registry.require_record_export(ref)
+                key = f"{owner['assetId']}@{revision}:{port}"
+                if key in assets or export.format != "mesh":
                     raise ValueError(f"Conflicting worked Library selection: {key}")
                 mesh = f"pathology/meshes/{export.sha256}.mesh"
                 obj = catalog["objects"].get(export.sha256, {})
@@ -201,6 +248,7 @@ def worked_library(repo, registry, study, selections):
                         for pin in consumer["pins"]
                         if (pin["asset"], pin["revision"], pin["export"])
                         == (ref.asset, ref.revision, ref.export)
+                        and (port == ref.export or pin["requirement"] == f"part:{port}")
                     ]
                     if not pins:
                         continue
@@ -225,7 +273,7 @@ def worked_library(repo, registry, study, selections):
                         label=consumer["scene"]["parts"][part]["label"],
                         url=f"/ultrasound-player/worked/{visit['route']}?chapter={chapter}&frame={consumer['workedFrame']}#exam",
                     )
-                    if review := scores.get((case, chapter, key)):
+                    if review := scores.get((case, chapter, ref.key)):
                         if (
                             review["part"] != part
                             or review["meshSha256"] != export.sha256
@@ -255,10 +303,10 @@ def worked_library(repo, registry, study, selections):
                 if not uses:
                     raise ValueError(f"Worked Library export has no chapter reader: {key}")
                 assets[key] = dict(
-                    asset=asset.id,
-                    title=asset.title,
+                    asset=owner["assetId"],
+                    title=owner["title"],
                     revision=revision,
-                    port=export.id,
+                    port=port,
                     path=export.path,
                     sha256=export.sha256,
                     bytes=export.bytes,

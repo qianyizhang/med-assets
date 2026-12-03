@@ -69,8 +69,8 @@
           "id": "torso",
           "label": "Maternal exterior",
           "ref": {
-            "asset": "anatomy:authored:pregnancy-early",
-            "revision": "r02",
+            "asset": "anatomy:authored:pregnancy-first",
+            "revision": "early-torso-r02",
             "export": "torso"
           },
           "file": "torso.mesh",

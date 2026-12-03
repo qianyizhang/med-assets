@@ -42,9 +42,9 @@ PELVIC_MASKS = {
 # One file per exact export. Chapter selections keep the two pelvic states exclusive.
 PARTS = {
     "right-kidney": (
-        "renal_obstruction_s1233",
-        "renal-r01",
-        "kidney-cortex-shell",
+        "kidney_right_s1233",
+        "r01",
+        "kidney-right",
         "kidney-right.mesh",
         "Right renal exterior",
         "#c47a66",

@@ -6,7 +6,7 @@
     "breast-track.json": "c35327c7e0cf3eed76afb24a717bb86812cd94daea9c62767c4517aa0a09ba99",
     "carotid-survey/sources.json": "7bb6111e691a65cff5c90d84fd843881b1acd8e9aafa66952c814e1323f1ef46",
     "carotid-tracks.json": "062bd13dbe2b070b55a14c7980ddaa41821ffb5c9d9155d38aadbddd15328551",
-    "early-pregnancy-track.json": "7d4550648e830a9b80eee5763dcd068727c5e1d795cf67c78809bb675e23c550",
+    "early-pregnancy-track.json": "3b844237034b0cb638d40d5e3ccf61a94bcdd9fd78daffa7db721abdacfaf60d",
     "gestational-tracks.json": "e560062ee134cf14000031e1220fdf3d80dd4903197d1ef6be1393a47816d87a",
     "pregnancy-stages.json": "f7695f5472c9ac29f1876d6642440d24a0a6334ec50145a0f51a65f1eaf81316",
     "pregnancy-tracks.json": "2bcc03fff364e2eb102e5587654ab2064796ce8c636c7f13d42fcec4a29a0585",
@@ -142,7 +142,7 @@
     }
   },
   "catalog": {
-    "sha256": "f6a52c1fe93d5be4b28659a45d929a8c53ebcb4af0cd2450f9622379a8c85a72",
-    "bytes": 244659
+    "sha256": "5788f58ed8889ad8877da092f2c4472b90776e0a6e36db4e2fc4e1a8f1d4ce81",
+    "bytes": 244671
   }
 }

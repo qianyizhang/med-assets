@@ -17,6 +17,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   function indexedRoutes(rows) {
     const records = new Map();
     const indexed = new Map();
+    const sharedReaders = [];
     for (const row of rows) {
       const history = row.history.length ? row.history : [{ library: row.path, exports: row.media ?? [], assessment: row.assessment }];
       for (const record of history) {
@@ -24,8 +25,20 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
         assert.ok(!records.has(record.library), record.library);
         records.set(record.library, record);
         for (const file of record.exports) {
-          assert.ok(!indexed.has(file.path), file.path + ' has multiple revision owners');
-          indexed.set(file.path, { file, route: exactExportPath(record, file), record });
+          const entry = { file, route: exactExportPath(record, file), record };
+          const prior = indexed.get(file.path);
+          if (!prior) {
+            indexed.set(file.path, entry);
+            continue;
+          }
+          const pin = admission.paths[file.path];
+          const allowed = new Set(pin?.readers.map((reader) => reader.route));
+          assert.ok(pin?.ref && prior.record.library !== record.library
+            && allowed.has(prior.record.library) && allowed.has(record.library), file.path + ' has an undeclared shared reader');
+          assert.equal(file.sha256, prior.file.sha256, file.path);
+          assert.equal(file.bytes, prior.file.bytes, file.path);
+          sharedReaders.push(prior, entry);
+          if (record.sweepAsset === pin.ref.asset) indexed.set(file.path, entry);
         }
       }
     }
@@ -49,7 +62,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       assert.ok(!file.startsWith('sources/datasets/hra/') &&
         file !== 'sources/datasets/marrow-comparison-v1/BP3D-FJ3365.obj', file);
     }
-    return { records, indexed, counts };
+    return { records, indexed, counts, sharedReaders };
   }
 
   const seed = await readFile(path.join(repo, 'sites/anatomy-gallery/app/src/data.json'));
@@ -65,7 +78,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     'library/bronchial_tree/authored-central-fairing-r13': [4, 2, 3, 2],
     'library/esophagus_wall/authored-cutaway-r01': [3, 3, 3, 3],
   });
-  const { records, indexed, counts } = indexedRoutes(rows);
+  const { records, indexed, counts, sharedReaders } = indexedRoutes(rows);
   let page = await browser.newPage();
   let visits = 0;
   async function startBrowserBatch() {
@@ -116,6 +129,19 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       assert.equal(await page.getByText(file.sha256, { exact: true }).isVisible(), true, route);
       assert.equal(await page.getByText(file.unavailable, { exact: true }).isVisible(), true, route);
     }
+  }
+
+  for (const { file, route } of sharedReaders) {
+    await startBrowserBatch();
+    await go(route);
+    const href = await page.getByRole('link', { name: 'Download exact packed mesh' }).getAttribute('href');
+    assert.equal(href, file.url, route);
+    const response = await page.request.get(base + href);
+    assert.equal(response.status(), 200, route);
+    const bytes = await response.body();
+    assert.equal(bytes.length, file.bytes, route);
+    assert.equal(digest(bytes), file.sha256, route);
+    await response.dispose();
   }
 
   for (const expected of admitted.filter((file) => !file.unavailable && isGeometry(file.path))) {

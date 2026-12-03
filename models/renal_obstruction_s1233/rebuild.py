@@ -167,6 +167,7 @@ def main():
     )
     rows = read_json(work / "geometry.json")["exports"]
     pins = {row["id"]: row for rev in record["revisions"] for row in rev["exports"]}
+    pins["kidney-cortex-shell"] = kidney_pin
     for part, digest in rows.items():
         for key in ("sha256", "bytes", "triangles"):
             if pins[part][key] != digest[key]:

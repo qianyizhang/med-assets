@@ -156,11 +156,6 @@
           "registration": "native"
         },
         {
-          "partId": "torso",
-          "label": "Seven-week maternal torso",
-          "registration": "native"
-        },
-        {
           "partId": "gestational-rim",
           "label": "Modeled gestational rim",
           "registration": "native"
@@ -254,49 +249,6 @@
           "qualifications": []
         },
         {
-          "revisionId": "r02",
-          "status": "provisional",
-          "recipe": "recipes/authored-torso-r02/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/authored-torso-r02/inputs.json",
-            "sha256": "b6e9c207cf5e9adeb745ad9c309f08a39b5581777af416230d5a259aaaefbd37",
-            "bytes": 2722
-          },
-          "frame": {
-            "convention": "authored-sweep",
-            "units": "scene-unit",
-            "axes": [
-              "right-handed",
-              "+X right",
-              "+Y anterior",
-              "+Z superior"
-            ],
-            "case": "authored-pregnancy-7-weeks",
-            "millimetresPerUnit": 1.5,
-            "evidence": "recipes/authored-torso-r02/inputs.json"
-          },
-          "sourceIds": [
-            "source:authored:gestational-model-early"
-          ],
-          "partIds": [
-            "torso"
-          ],
-          "qualifications": [],
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "partIds": [
-                "torso"
-              ],
-              "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
-              "bytes": 864032,
-              "triangles": 48000,
-              "localPath": "exports/r02/torso.mesh"
-            }
-          ]
-        },
-        {
           "revisionId": "maternal-context-r01",
           "status": "provisional",
           "recipe": "recipes/maternal-context-r01/rebuild.py",
@@ -367,11 +319,6 @@
           "sha256": "97564206b37992b71f76dfd8c177c5f25386febd662894f209934d86c43e320b",
           "bytes": 54032,
           "localPath": "exports/r01/embryo.mesh"
-        },
-        {
-          "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
-          "bytes": 864032,
-          "localPath": "exports/r02/torso.mesh"
         },
         {
           "bytes": 179156,

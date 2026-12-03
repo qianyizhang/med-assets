@@ -76,7 +76,9 @@ def main():
     rendering = runpy.run_path(str(recipe["REPO"] / "src/med_assets/rendering.py"))
     record = single_asset(PACKAGE / "asset.record.json")
     (exported,) = record["revisions"]
-    parts, identities = {}, {}
+    donor = recipe["donors"]()["fetus"]
+    parts = {"fetal-profile": recipe["read_mesh"](donor)}
+    identities = {"fetal-profile": sha256(donor).hexdigest()}
     for entry in exported["exports"]:
         name = entry["id"]
         raw = (args.replay / f"{name}.mesh").read_bytes()

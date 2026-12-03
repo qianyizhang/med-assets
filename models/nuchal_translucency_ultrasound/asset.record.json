@@ -51,11 +51,6 @@
       ],
       "parts": [
         {
-          "partId": "fetal-profile",
-          "label": "Modeled fetal skin and profile",
-          "registration": "native"
-        },
-        {
           "partId": "posterior-neck-fluid",
           "label": "Authored posterior subcutaneous fluid",
           "registration": "native"
@@ -89,22 +84,10 @@
             "anatomy:authored:pregnancy-first@r01:amniotic-fluid"
           ],
           "partIds": [
-            "fetal-profile",
             "posterior-neck-fluid",
             "amnion-window"
           ],
           "exports": [
-            {
-              "id": "fetal-profile",
-              "format": "mesh",
-              "partIds": [
-                "fetal-profile"
-              ],
-              "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
-              "bytes": 144032,
-              "triangles": 8000,
-              "localPath": "exports/r01/fetal-profile.mesh"
-            },
             {
               "id": "posterior-neck-fluid",
               "format": "mesh",
@@ -145,11 +128,6 @@
         }
       ],
       "exports": [
-        {
-          "sha256": "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
-          "bytes": 144032,
-          "localPath": "exports/r01/fetal-profile.mesh"
-        },
         {
           "sha256": "9bcf1db4347c630e656b442353dd7818686000d2ac76c67aa002c32b20bb6cf2",
           "bytes": 62240,

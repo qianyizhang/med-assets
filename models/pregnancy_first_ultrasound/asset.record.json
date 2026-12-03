@@ -734,6 +734,50 @@
             }
           ],
           "qualifications": []
+        },
+        {
+          "revisionId": "early-torso-r02",
+          "status": "provisional",
+          "recipe": "recipes/authored-torso-r03/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/authored-torso-r03/inputs.json",
+            "sha256": "1e12fbd7fe359631fcc1d94d831c2439ff33a8053d3b761121028936c5597f9d",
+            "bytes": 2723
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-7-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "source:gestation:first-field",
+            "source:gestation:scene-scale"
+          ],
+          "partIds": [
+            "torso"
+          ],
+          "qualifications": [],
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "partIds": [
+                "torso"
+              ],
+              "sha256": "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+              "bytes": 864032,
+              "triangles": 48000,
+              "localPath": "exports/r03/torso.mesh"
+            }
+          ]
         }
       ],
       "artifacts": [

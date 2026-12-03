@@ -47,11 +47,6 @@
       ],
       "parts": [
         {
-          "partId": "kidney-cortex-shell",
-          "label": "Right kidney exterior (cortex shell)",
-          "registration": "native"
-        },
-        {
           "partId": "dilated-collecting-system",
           "label": "Dilated renal pelvis and calyces",
           "registration": "native"
@@ -88,55 +83,9 @@
             }
           },
           "partIds": [
-            "kidney-cortex-shell",
             "dilated-collecting-system"
           ],
           "exports": [
-            {
-              "id": "kidney-cortex-shell",
-              "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
-              "bytes": 86432,
-              "triangles": 4800,
-              "format": "mesh",
-              "partIds": [
-                "kidney-cortex-shell"
-              ],
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "localPath": "exports/renal-r01/kidney-cortex-shell.mesh"
-            },
             {
               "id": "dilated-collecting-system",
               "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
@@ -242,12 +191,6 @@
       ],
       "artifacts": [],
       "exports": [
-        {
-          "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
-          "bytes": 86432,
-          "triangles": 4800,
-          "localPath": "exports/renal-r01/kidney-cortex-shell.mesh"
-        },
         {
           "sha256": "33f1111858ef5cb8db0732bce4469d086432f8320e14f0bc8c6f63a10a8c3bbf",
           "bytes": 104432,

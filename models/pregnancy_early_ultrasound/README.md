@@ -12,7 +12,7 @@ Use the seven-week stage model to identify the anteverted uterus and locate the 
 
 The [analytical fields](../../experiments/ultrasound-sweep/build_early_pregnancy.py) and their [shared primitives](../../experiments/ultrasound-sweep/pregnancy_anatomy.py) define the reference. The [owner record](asset.record.json) pins their identities and coordinate evidence. The refined ports preserve the separate inner and outer surfaces of the uterus, yolk sac and amnion. Material winding faces outward on each exterior and toward the enclosed cavity on each interior. The existing acquisition continues to sample its original fields.
 
-The static exterior supports orientation and comparison with the saved transabdominal slice. The worked transvaginal exercise owns its acquisition, crown–rump calipers and interpretation. Dating, cardiac activity, pathology and clinical qualification are outside this export's scope.
+The static exterior supports orientation and comparison with the saved transabdominal slice. The [first-trimester package](../pregnancy_first_ultrasound/asset.record.json) owns its exact torso bytes and the `early-torso-r02` qualification for this seven-week frame. The worked transvaginal exercise owns its acquisition, crown–rump calipers and interpretation. Dating, cardiac activity, pathology and clinical qualification are outside this export's scope.
 
 ## Replay and verification
 

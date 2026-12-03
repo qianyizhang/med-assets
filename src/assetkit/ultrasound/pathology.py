@@ -10,6 +10,8 @@ from assetkit.package_records import record_assets
 from assetkit.registry import RecordExportRef
 from med_assets.ultrasound.sweep import validate_mesh
 
+from .issued_refs import ISSUED_OWNERS, ISSUED_PATHOLOGY_PARTS
+
 RUNTIME = ("pathology/index.html", "pathology/companion.js", "pathology/companion.css", "scene.js")
 VIEWS = {"oblique", "coronal", "axial", "superior", "sagittal"}
 
@@ -76,6 +78,15 @@ def bind_pathology(repo, destination, evidence, consumer):
             {key: pin[key] for key in ("record", "asset", "revision", "export")}
         )
         _, _, export = registry.require_record_export(ref)
+        subject = requirement["subject"]
+        issued, source_subject, source_part = ref, subject, part
+        if reused := ISSUED_PATHOLOGY_PARTS.get((case, part)):
+            key, sha, native_subject, asset, revision = reused
+            if ref.key == key and export.sha256 == sha:
+                issued = RecordExportRef(
+                    record=ISSUED_OWNERS[asset], asset=asset, revision=revision, export=part
+                )
+                source_subject, source_part = native_subject, export.id
         if (
             pin["registration"] != "native"
             or pin.get("transform") is not None
@@ -84,11 +95,10 @@ def bind_pathology(repo, destination, evidence, consumer):
             or export.format != "mesh"
             or export.sha256 != pin["sha256"]
             or len(export.parts) != 1
-            or export.parts[0].id != part
+            or export.parts[0].id != source_part
         ):
             raise ValueError(f"{where}: invalid governed pathology mesh pin for {part}")
-        subject = requirement["subject"]
-        matrix = placement(export, subject)
+        matrix = placement(export, source_subject)
         style = styles[part]
         label, color, opacity = style["label"], style["color"], style.get("opacity", 1)
         if (
@@ -111,16 +121,16 @@ def bind_pathology(repo, destination, evidence, consumer):
             path=path,
             meshSha256=export.sha256,
             rasMmFromMesh=matrix,
-            export=ref.model_dump(by_alias=True),
+            export=issued.model_dump(by_alias=True),
         )
         subjects[part] = subject
-        if ref.record not in records:
-            _, rows = record_assets(json.loads((repo / ref.record).read_text()), ref.record)
-            records[ref.record] = {row["assetId"]: row for row in rows}
+        if issued.record not in records:
+            _, rows = record_assets(json.loads((repo / issued.record).read_text()), issued.record)
+            records[issued.record] = {row["assetId"]: row for row in rows}
         revision = next(
             row
-            for row in records[ref.record][ref.asset]["revisions"]
-            if row["revisionId"] == ref.revision
+            for row in records[issued.record][issued.asset]["revisions"]
+            if row["revisionId"] == issued.revision
         )
         sources[part] = revision["sourceIds"]
 

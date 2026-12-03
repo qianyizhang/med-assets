@@ -194,3 +194,29 @@ ISSUED_POSITIONS = {
     "thyroid-nodule": (3, {}),
     "thyroid-normal": (3, {}),
 }
+
+# Local source ref and exact bytes, native source frame, then the public scene ref.
+# The original labels and scene identities keep existing companion URLs valid.
+ISSUED_PATHOLOGY_PARTS = {
+    ("pregnancy-first-abnormal", "fetal-profile"): (
+        "anatomy:authored:pregnancy-first@r01:fetus",
+        "f4d9ccac105be229e2dcbf10e19f25f4b0c6b4011be48232b5cacf1e909bb23d",
+        "authored-pregnancy-12-weeks",
+        "anatomy:authored:nuchal-translucency",
+        "r01",
+    ),
+    ("abdomen-renal-obstruction", "kidney-cortex-shell"): (
+        "anatomy:s1233:kidney-right@r01:kidney-right",
+        "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+        "s1233",
+        "anatomy:authored:s1233-renal-obstruction",
+        "renal-r01",
+    ),
+    ("thyroid-nodule", "thyroid-lobe-shell"): (
+        "anatomy:s1127:thyroid@r04:thyroid",
+        "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+        "s1127",
+        "anatomy:authored:s1127-thyroid-nodule",
+        "r01",
+    ),
+}

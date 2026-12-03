@@ -1,7 +1,5 @@
 # Registered renal and bladder visit
 
-Run the offline authoring commands below from revision `23465228` with the recorded input bundles.
-
 Eight saved chapters pair the native s1233 CT material with governed kidney outlines, an authored dilated collecting system and the two authored bladder filling states. Both right-long acquisitions cut the same kidney and collecting system in the same plane. The linked impression preserves the original worked-case findings and identifies the scope of the registered anatomy.
 
 | Saved chapter | Registered evidence | Limit |
@@ -24,16 +22,18 @@ Independent native CT contour p95 was at most 1.12 mm. Both endpoints of the lef
 
 ## Replay
 
-Use the [common pinned Batch 2 inputs](../../../../.artifacts/wave-5b-bundles/batch-2/common/frozen-s1233.json) and the [sweep Python environment](../../../../experiments/ultrasound-sweep/README.md#replay). Set `S1233_CASE` to the verified TotalSegmentator s1233 case if it is stored outside the default local path. The native reference recipe verifies the NIfTI bytes and affine before it selects the neck, cuts, contour references and left endpoint pair.
+Use the maintained declaration with the pinned s1233 freeze, its companion `s1233-material.raw` file and the pinned renal reference. The local RGC-007 replay review retains those inputs. The [sweep Python environment](../../../../experiments/ultrasound-sweep/README.md#replay) supplies the analysis dependencies. Set `S1233_CASE` to the verified TotalSegmentator s1233 case if it is stored outside the default local path. The recipe verifies the native NIfTI bytes and affine before selecting the neck, contours and endpoints. The renal cortex opens directly from the [canonical right kidney export](../../../../models/kidney_right_s1233/asset.record.json).
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/sites/anatomy-gallery/tools"
-batch=.artifacts/wave-5b-bundles/batch-2
-visit=experiments/ultrasound-sweep/worked_slicer/visits/abdomen-renal-obstruction
+replay=.artifacts/rgc-007/replay-review
+recipe=experiments/ultrasound-sweep/worked_slicer/visits/abdomen-renal-obstruction/reference.py
+visit=lessons/ultrasound-anatomy/visits/abdomen-renal-obstruction/visit.json
 uv run --with numpy==2.2.6 --with Pillow==11.3.0 --with scipy==1.16.1 \
-  --with scikit-image==0.25.2 --with trimesh==5.2.0 python "$visit/reference.py" \
-  --visit "$visit/visit.json" --freeze "$batch/common/frozen-s1233.json" \
-  --reference "$batch/renal/renal-reference.json" --output "$FRESH_OUTPUT"
+  --with scikit-image==0.25.2 --with trimesh==5.2.0 python "$recipe" \
+  --visit "$visit" --freeze "$replay/abd-inputs/frozen-s1233.json" \
+  --reference "$replay/gate-abdomen-renal-obstruction/renal-reference.json" \
+  --output "$FRESH_OUTPUT"
 ```
 
-Use `--portable` with a verified Wave 5A player export and `--batch-bundle` with the batch root to reconstruct the declaration and the initial reference witness. A fresh replay reproduced both byte-for-byte, and the gate rejected an altered left endpoint. The [saved reference](../../../../.artifacts/wave-5b-bundles/batch-2/renal/renal-reference.json) pins the exact poses, sampled contours and left endpoints. [Registration declaration](visit.json) · [Native check](../../../../.artifacts/wave-5b-bundles/batch-2/renal/exact-replay/abdomen-accuracy.json) · [Altered-reference check](../../../../.artifacts/wave-5b-bundles/batch-2/renal/wrong-ref-replay.log)
+The historical Wave 5B authoring replay remains available from revision `23465228` with its original Wave 5A player export and batch bundle. That replay reproduced the initial declaration and reference witness byte-for-byte, and the gate rejected an altered left endpoint. [Registration declaration](visit.json) · [Retained reference and native check](../../../../.artifacts/rgc-007/replay-review/gate-abdomen-renal-obstruction/)

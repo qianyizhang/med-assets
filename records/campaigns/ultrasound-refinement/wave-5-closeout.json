@@ -8,7 +8,7 @@
   "compactedPredecessorVisitSha256": {
     "abdomen-biliary-stone": "6ea17924f8a872f46c0cd53a133234490efb4ca15a8af799af68addb99c11522",
     "abdomen-limited-pancreas": "6836e397a0771a2ad31d49092da1d260e054e049597331c26ac9d2ec18b74778",
-    "abdomen-renal-obstruction": "a9e7747806eaf825183f353715610f153f0d8ceeea4f6c5131df301bf24346c6",
+    "abdomen-renal-obstruction": "4e754bc5a9a4c14f881bf527a3ce5201e9dbe1602384824634fff92061d28aea",
     "abdomen-survey": "f567b20557e61813661c9d3350454c1434de6900748adbd811494bb3301a81fc",
     "breast-axillary-node": "4d1dd2662dac35995d243ba7ee2fd80c14b1d95d9bfa66f5cb76dfaa76c864b4",
     "breast-limited": "24b77f45686d4ca711377ebb691d0a76d2bc55783130dfee61ee0ad0741d804a",
@@ -451,7 +451,8 @@
     "src/med_assets/ultrasound/catalog.py",
     "src/med_assets/ultrasound/player.py",
     "src/med_assets/ultrasound/sweep.py",
-    "tools/package-record.mjs"
+    "tools/package-record.mjs",
+    "experiments/ultrasound-sweep/worked_slicer/reseal_duplicates.py"
   ],
   "routeNamespace": "wave5e-",
   "schemaVersion": 2,
@@ -1054,7 +1055,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-abnormal.html",
       "sha256": "29b17b5039fa22bd731c2f85d7a0244afdb9022c22992711159dc57e47a48603",
-      "authoringSha256": "afdb0118b9cdb44b2a0c0ab7bbb054a7c5ace5d18472fb12324152ceeba60e49"
+      "authoringSha256": "00a27975073ff6f6eba4ef6029d2fbcd8745526f7d90a2744a86bfc9844fef2d"
     },
     "pregnancy-early-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-limited/visit.json",
@@ -1073,7 +1074,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-limited.html",
       "sha256": "0be7429e3ee1f15cc8a5525678191d2f9af56963718414f00921b927db1034a0",
-      "authoringSha256": "e1b1356252e08917c208df931d9f1a95ee781d016142b8ea916db0b7b061d018"
+      "authoringSha256": "9c20f19cdbc6c66ea1e66ef56f6b125c377b3e6dd5bffb3d747a2b45f2a7556d"
     },
     "pregnancy-early-normal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-early-normal/visit.json",
@@ -1100,7 +1101,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/pregnancy-early/wave5d-pregnancy-early-normal.html",
       "sha256": "0cdfbf4b8a71ab3dd60ba149667daf0b1d1fc8156065860394592064deb0416a",
-      "authoringSha256": "8a7df5e7d436efbf2f54140e6bb7014bad6729292febccd645181a24a4dd2b73"
+      "authoringSha256": "6a523d141a85bfa024a027c245ccbe5e60f8a8ad154b1cb9c9122e882fc85bb6"
     },
     "pregnancy-first-abnormal": {
       "declaration": "lessons/ultrasound-anatomy/visits/pregnancy-first-abnormal/visit.json",

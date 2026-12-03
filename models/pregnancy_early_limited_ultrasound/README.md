@@ -4,7 +4,7 @@ Use this modeled pelvis in the [pregnancy-of-unknown-location visit](../../lesso
 
 All exports use the native right-handed maternal frame at 1.5 mm per scene unit. The model contains no gestational sac, embryo, cardiac region, ectopic gestation, or cul-de-sac fluid. The acoustic limitation belongs to the visit and does not remove anatomy from these meshes. The cavity and vaginal canal are schematic teaching geometry.
 
-The [asset record](asset.record.json) pins the seven export payloads, source fields, and recipe. Run from the repository root with the study’s Python 3.12 environment and NumPy 2.2.6, SciPy 1.16.1, scikit-image 0.25.2, Trimesh 5.2.0 and PyMeshLab 2025.7.post1.
+The [asset record](asset.record.json) pins three local exports, the four exact ovarian and follicle surfaces reused from the [normal early Worked package](../pregnancy_early_normal_worked/asset.record.json), the source fields and the recipe. Run from the repository root with the study’s Python 3.12 environment and NumPy 2.2.6, SciPy 1.16.1, scikit-image 0.25.2, Trimesh 5.2.0 and PyMeshLab 2025.7.post1.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/ultrasound-sweep"

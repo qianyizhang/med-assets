@@ -491,11 +491,16 @@ def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(
     assert len({m["asset"] for m in models.values()}) == 9
     assert len({(m["asset"], m["revision"]) for m in models.values()}) == 11
     assert len(models) == 33
+    shared = {
+        "anatomy:authored:nuchal-translucency@r01:fetal-profile": "anatomy:authored:pregnancy-first@r01:fetus",
+        "anatomy:authored:s1233-renal-obstruction@renal-r01:kidney-cortex-shell": "anatomy:s1233:kidney-right@r01:kidney-right",
+        "anatomy:authored:s1127-thyroid-nodule@r01:thyroid-lobe-shell": "anatomy:s1127:thyroid@r04:thyroid",
+    }
     for key, model in models.items():
         assert model["workedUses"]
         assert any(use.get("review") for use in model["workedUses"])
         path = admitted[model["path"]]
-        assert path.ref and f"{path.ref.asset}@{path.ref.revision}:{path.ref.export}" == key
+        assert path.ref and path.ref.key == shared.get(key, key)
         assert path.sha256 == model["sha256"] and path.bytes == model["bytes"]
         assert any(reader.route.endswith("/" + model["revision"]) for reader in path.readers)
         assert all(

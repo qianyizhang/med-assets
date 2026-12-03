@@ -16,6 +16,8 @@ The model covers gross exterior orientation and placement of authored landmarks.
 
 The [r02 cord recipe](recipes/shared-context-r02/README.md) replays the exact shared cord.
 
+The `r03` and `early-torso-r02` revisions share `exports/r03/torso.mesh`. The [seven-week torso controls](../pregnancy_early_ultrasound/recipes/authored-torso-r02/inputs.json) and [matched views](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-torsos-wave-5a/reviews.json) pin the same mesh SHA-256, maternal origin, right/anterior/superior axes and scale of 1.5 mm per scene unit. The seven-week revision keeps its own native case qualification and uses the exact surface for maternal exterior orientation. The original seven-week Library revision continues to open that surface.
+
 ## Replay and measure r01
 
 Use the [sweep Python environment](../../experiments/ultrasound-sweep/README.md#replay) and Blender 5.2.3 LTS Release Candidate `fab76e95306d`. Run from the repository root with `experiments/ultrasound-sweep` on `PYTHONPATH`. Use fresh scratch output and report paths.

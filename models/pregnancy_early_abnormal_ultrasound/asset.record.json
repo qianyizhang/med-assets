@@ -112,6 +112,32 @@
           "sha256": "3577d5ece44c07456680ed92641789685013743dd60f54c0aed09b17386b3047",
           "bytes": 24005,
           "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles",
+          "title": "left-follicles",
+          "sourceType": "governed exact export",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-early-normal-worked",
+            "revision": "r01",
+            "export": "left-follicles"
+          },
+          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
+          "bytes": 46136,
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared."
+        },
+        {
+          "sourceId": "anatomy:authored:pregnancy-early-normal-worked@r01:right-follicles",
+          "title": "right-follicles",
+          "sourceType": "governed exact export",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-early-normal-worked",
+            "revision": "r01",
+            "export": "right-follicles"
+          },
+          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
+          "bytes": 46136,
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared."
         }
       ],
       "parts": [
@@ -126,18 +152,8 @@
           "registration": "native"
         },
         {
-          "partId": "right-follicles",
-          "label": "Right ovarian follicles",
-          "registration": "native"
-        },
-        {
           "partId": "left-ovary",
           "label": "Left ovary",
-          "registration": "native"
-        },
-        {
-          "partId": "left-follicles",
-          "label": "Left ovarian follicles",
           "registration": "native"
         },
         {
@@ -184,7 +200,9 @@
             "anatomy:authored:pregnancy-early@r01:uterus",
             "authored:pregnancy-early-abnormal:worked-sampler",
             "authored:pregnancy-early-abnormal:worked-chapters",
-            "authored:pregnancy-early-abnormal:worked-acquisition"
+            "authored:pregnancy-early-abnormal:worked-acquisition",
+            "anatomy:authored:pregnancy-early-normal-worked@r01:left-follicles",
+            "anatomy:authored:pregnancy-early-normal-worked@r01:right-follicles"
           ],
           "frame": {
             "convention": "authored-sweep",
@@ -202,9 +220,7 @@
           "partIds": [
             "uterus",
             "right-ovary",
-            "right-follicles",
             "left-ovary",
-            "left-follicles",
             "right-tube",
             "tubal-wall",
             "tubal-fluid",
@@ -235,17 +251,6 @@
               "localPath": "exports/r01/right-ovary.mesh"
             },
             {
-              "id": "right-follicles",
-              "format": "mesh",
-              "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-              "bytes": 46136,
-              "triangles": 2560,
-              "partIds": [
-                "right-follicles"
-              ],
-              "localPath": "exports/r01/right-follicles.mesh"
-            },
-            {
               "id": "left-ovary",
               "format": "mesh",
               "sha256": "a2ebd7e36e70bd07f039384aab129bb9d1bde13639ca0203ead629e54b0c6b83",
@@ -255,17 +260,6 @@
                 "left-ovary"
               ],
               "localPath": "exports/r01/left-ovary.mesh"
-            },
-            {
-              "id": "left-follicles",
-              "format": "mesh",
-              "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
-              "bytes": 46136,
-              "triangles": 2560,
-              "partIds": [
-                "left-follicles"
-              ],
-              "localPath": "exports/r01/left-follicles.mesh"
             },
             {
               "id": "right-tube",
@@ -341,22 +335,10 @@
           "localPath": "exports/r01/right-ovary.mesh"
         },
         {
-          "sha256": "3963bae56bb9e0dc2baf370daebd09f48080e200eca0edc4d227c91b3d196504",
-          "bytes": 46136,
-          "triangles": 2560,
-          "localPath": "exports/r01/right-follicles.mesh"
-        },
-        {
           "sha256": "a2ebd7e36e70bd07f039384aab129bb9d1bde13639ca0203ead629e54b0c6b83",
           "bytes": 29552,
           "triangles": 1640,
           "localPath": "exports/r01/left-ovary.mesh"
-        },
-        {
-          "sha256": "cd742b31d26c9c87bb74a328bb2bb1fe21c2b15df09c433ae942b06bfec4090c",
-          "bytes": 46136,
-          "triangles": 2560,
-          "localPath": "exports/r01/left-follicles.mesh"
         },
         {
           "sha256": "cfbaa690a747fb01bda0639cffcb5b249900634c712e92ee58db7fded87953a9",

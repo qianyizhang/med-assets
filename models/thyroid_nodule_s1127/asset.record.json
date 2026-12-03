@@ -29,11 +29,6 @@
       ],
       "parts": [
         {
-          "partId": "thyroid-lobe-shell",
-          "label": "s1127 bilateral thyroid exterior",
-          "registration": "native"
-        },
-        {
           "partId": "tr5-nodule",
           "label": "Authored irregular right mid-lobe nodule",
           "registration": "native"
@@ -66,57 +61,11 @@
             "anatomy:s1127:thyroid@r04:thyroid"
           ],
           "partIds": [
-            "thyroid-lobe-shell",
             "tr5-nodule",
             "echogenic-foci"
           ],
           "qualifications": [],
           "exports": [
-            {
-              "id": "thyroid-lobe-shell",
-              "format": "mesh",
-              "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-              "bytes": 106232,
-              "triangles": 5900,
-              "partIds": [
-                "thyroid-lobe-shell"
-              ],
-              "voxelGrid": {
-                "case": "s1127",
-                "shape": [
-                  275,
-                  275,
-                  409
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -191.59765625
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -35.09765625
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    -311.0
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "localPath": "exports/r01/thyroid-lobe-shell.mesh"
-            },
             {
               "id": "tr5-nodule",
               "format": "mesh",
@@ -289,11 +238,6 @@
       ],
       "artifacts": [],
       "exports": [
-        {
-          "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
-          "bytes": 106232,
-          "localPath": "exports/r01/thyroid-lobe-shell.mesh"
-        },
         {
           "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
           "bytes": 92192,

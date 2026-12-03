@@ -106,9 +106,10 @@ def build(destination, record=None):
     pins = {}
     if record:
         for source in record["sources"]:
-            for claim in [source, *source["evidence"]]:
+            for claim in [source, *source.get("evidence", [])]:
                 verify_bytes((REPO / claim["path"]).read_bytes(), claim)
         pins = {export["id"]: export for export in record["revisions"][0]["exports"]}
+        pins.update({source["ref"]["export"]: source for source in record["sources"] if "ref" in source})
     destination.mkdir(parents=True, exist_ok=True)
     for name, mesh in parts():
         if not mesh.is_watertight or not mesh.is_winding_consistent or mesh.volume <= 0:
