@@ -8,8 +8,8 @@
       "part": "torso",
       "meshSha256": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
       "baseline": "eb0cbc8338566dd811753e6dbe6135de45c8cbc311969410591da160e8963e37",
-      "revision": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the posterolateral probe seat beneath the displaced arm and orient the field relative to the spleen at frames 12 and 48.",
@@ -27,12 +27,12 @@
       },
       "note": "The assessment covers static exterior probe seating and field orientation at the named stops. Whole-body morphology, clinical contour tracing, measurements and tissue motion remain outside this assessment.",
       "comparison": {
-        "label": "Splenic long axis \u00b7 frame 12",
+        "label": "Splenic long axis · frame 12",
         "candidate": "asset-reviews/flank-torso-wave-5a/spleen-frame-12.webp",
         "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
         "views": [
           {
-            "label": "Splenic short axis \u00b7 frame 48",
+            "label": "Splenic short axis · frame 48",
             "candidate": "asset-reviews/flank-torso-wave-5a/spleen-frame-48.webp",
             "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
           }
@@ -43,7 +43,9 @@
           "label": "Contact and matched view measurements",
           "href": "asset-reviews/flank-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso"
     },
     {
       "source": "sweep",
@@ -51,8 +53,8 @@
       "part": "torso",
       "meshSha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
       "baseline": "0946cdd997ad471e534f248ce962ab64932aff2010d61d0dd069a1a086a9a204",
-      "revision": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the left flank probe seat and orient the field relative to the left kidney at frames 12 and 48.",
@@ -70,12 +72,12 @@
       },
       "note": "The assessment covers static exterior probe seating and field orientation at the named stops. Whole-body morphology, clinical contour tracing, measurements and tissue motion remain outside this assessment.",
       "comparison": {
-        "label": "Left renal long axis \u00b7 frame 12",
+        "label": "Left renal long axis · frame 12",
         "candidate": "asset-reviews/flank-torso-wave-5a/kidney-left-frame-12.webp",
         "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
         "views": [
           {
-            "label": "Left renal short axis \u00b7 frame 48",
+            "label": "Left renal short axis · frame 48",
             "candidate": "asset-reviews/flank-torso-wave-5a/kidney-left-frame-48.webp",
             "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
           }
@@ -86,7 +88,9 @@
           "label": "Contact and matched view measurements",
           "href": "asset-reviews/flank-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso"
     },
     {
       "source": "sweep",
@@ -94,8 +98,8 @@
       "part": "torso",
       "meshSha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
       "baseline": "dd936b67047d91846d5b3fd5a19c7b2cdeaf0025580de53b4d313ff14a5370a3",
-      "revision": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso",
-      "reviewer": "Codex Astra \u00b7 independent agent assessment",
+      "revision": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
+      "reviewer": "Codex Astra · independent agent assessment",
       "reviewedOn": "2026-12-01",
       "rubric": "docs/guides/asset-quality.md",
       "task": "Locate the right flank probe seat and orient the field relative to the right kidney below the liver at frames 12 and 48.",
@@ -113,12 +117,12 @@
       },
       "note": "The assessment covers static exterior probe seating and field orientation at the named stops. Whole-body morphology, clinical contour tracing, measurements and tissue motion remain outside this assessment.",
       "comparison": {
-        "label": "Right renal long axis \u00b7 frame 12",
+        "label": "Right renal long axis · frame 12",
         "candidate": "asset-reviews/flank-torso-wave-5a/kidney-right-frame-12.webp",
         "candidateLabel": "Retained and reduced exterior at matched cameras and opacity",
         "views": [
           {
-            "label": "Right renal short axis \u00b7 frame 48",
+            "label": "Right renal short axis · frame 48",
             "candidate": "asset-reviews/flank-torso-wave-5a/kidney-right-frame-48.webp",
             "candidateLabel": "Retained and reduced exterior at matched cameras and opacity"
           }
@@ -129,7 +133,9 @@
           "label": "Contact and matched view measurements",
           "href": "asset-reviews/flank-torso-wave-5a/measurements.json"
         }
-      ]
+      ],
+      "prior": true,
+      "supersededRef": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso"
     }
   ],
   "evidenceSha256": {

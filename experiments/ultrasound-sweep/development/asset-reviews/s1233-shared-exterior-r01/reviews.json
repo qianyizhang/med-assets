@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "records": [
+    {
+      "source": "sweep",
+      "case": "portal-vein",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate external probe contact and compare field orientation relative to the portal vein and liver at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.034 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate external probe contact and compare field orientation relative to the portal vein and liver at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/portal-vein.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "pancreas",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate external probe contact and compare field orientation relative to the pancreatic body and head at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.507 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate external probe contact and compare field orientation relative to the pancreatic body and head at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/pancreas.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "aorta",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate external probe contact and distinguish the long and transverse field directions relative to the aorta at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.418 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate external probe contact and distinguish the long and transverse field directions relative to the aorta at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/aorta.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "spleen",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the posterolateral probe seat beneath the displaced arm and orient the field relative to the spleen at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.061 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the posterolateral probe seat beneath the displaced arm and orient the field relative to the spleen at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/spleen.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "kidney-left",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the left flank probe seat and orient the field relative to the left kidney at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.135 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the left flank probe seat and orient the field relative to the left kidney at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/kidney-left.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "kidney-right",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the right flank probe seat and orient the field relative to the right kidney below the liver at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.000 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the right flank probe seat and orient the field relative to the right kidney below the liver at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/kidney-right.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "gallbladder",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the anterior probe seat and orient its field relative to the gallbladder and adjacent liver at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.327 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the anterior probe seat and orient its field relative to the gallbladder and adjacent liver at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/gallbladder.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "ivc",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the right subcostal probe seat and orient the long-axis and transverse IVC fields at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.020 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the right subcostal probe seat and orient the long-axis and transverse IVC fields at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/ivc.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "aortic-screening",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the anterior probe seat and orient the saved field relative to the aorta and posterior spine at frames 12, 30 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.505 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the anterior probe seat and orient the saved field relative to the aorta and posterior spine at frames 12, 30 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/aortic-screening.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    },
+    {
+      "source": "sweep",
+      "case": "liver",
+      "part": "torso",
+      "revision": "anatomy:bp3d:skin@s1233-shared-r01:torso",
+      "meshSha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+      "reviewer": "Codex · RGC-007 saved-view and contact assessment",
+      "reviewedOn": "2026-12-03",
+      "task": "Locate the external probe contact and relate its field to the liver in the oblique and sagittal views at frames 12 and 48.",
+      "rubric": "docs/guides/asset-quality.md",
+      "scores": {
+        "fidelity": 3,
+        "form": 3,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "fidelity": "The saved CT probe paths and scans retain their registered placement. The maximum center residual for this sweep is 0.178 mm.",
+        "form": "The paired saved frames show the shared exterior and the seated probe in the authored teaching view.",
+        "readability": "Locate the external probe contact and relate its field to the liver in the oblique and sagittal views at frames 12 and 48.",
+        "economy": "This subject uses one packed torso across its qualified standalone and Worked acquisitions."
+      },
+      "note": "Saved-frame assessment of the shared CT-fitted exterior.",
+      "evidenceFrames": [
+        12,
+        48
+      ],
+      "comparison": {
+        "label": "Issued and shared exteriors at saved frames",
+        "candidate": "asset-reviews/s1233-shared-exterior-r01/liver.webp",
+        "candidateLabel": "Matched Gallery camera at frames 12 and 48"
+      }
+    }
+  ],
+  "evidenceSha256": {
+    "portal-vein.webp": "54be90565e145fd899206d3f2d80b9550cdfebda7022ddb52d0a3cae5a0bb92c",
+    "pancreas.webp": "634f1d49aaf7ecc319119dec9abfe7538e6dd2d33befb4bbb72e7b540a7f0469",
+    "aorta.webp": "915f38120d225a1ea5bf35aea38cc44c25a558825a63f61bd9daea68c53e7bbb",
+    "spleen.webp": "b4db0457fe32be02dc823f6501436a08894aa5e368eb3ac62bbc1ba6971a08e7",
+    "kidney-left.webp": "a1479245b088f6cbc895c29e9b1e6d2a8fec78b24785b53962f4fa180b2d8835",
+    "kidney-right.webp": "9c46e15ff88883fe5740f72a43860f5de1e50a759ac8d5df76543d1c83452f0c",
+    "gallbladder.webp": "1cd114c2c47308f9c00a84acd980fef4673cca2b7714e0472a2ec789db0a097b",
+    "ivc.webp": "7af60bba9cfb53926b37cc8ef0d77f343943cbe5bfbd050743c22eb1bcc17d72",
+    "aortic-screening.webp": "672411331a2df3af11483fb3c272bd8099661d49b403628c4fa5c48d9ea7fd98",
+    "liver.webp": "e7f17b8165d0a388dcdd9fa4cb42e512a2d98818f3aa465f232aec55ee9b0cea"
+  }
+}

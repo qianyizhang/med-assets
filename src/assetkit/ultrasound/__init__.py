@@ -23,6 +23,20 @@ S1233_CASE_CONFIG = "assemblies/workshop-s1233/inputs.json"
 THYROID_TRACK_CONFIG = "experiments/ultrasound-sweep/thyroid-tracks.json"
 THYROID_TORSO_SWEEPS = frozenset({"thyroid-left", "thyroid-right"})
 CAROTID_TORSO_SWEEPS = frozenset({"carotid-left", "carotid-right"})
+ABDOMINAL_TORSO_SWEEPS = frozenset(
+    {
+        "gallbladder",
+        "liver",
+        "portal-vein",
+        "pancreas",
+        "spleen",
+        "kidney-left",
+        "kidney-right",
+        "aorta",
+        "ivc",
+        "aortic-screening",
+    }
+)
 TORSO_SLOT = "torso"
 _AUTHORED_TORSO_EXTERIORS = {
     "hra-breast-right": "hra-breast",
@@ -179,7 +193,12 @@ def check_sweep_mesh_fit(
             f"{sweep}: torso requires exact native {case or 'case'} voxel coordinates"
         )
     if case == "s1233":
-        if export.frame.sweep is None:
+        shared = (
+            export.path == "models/skin/exports/s1233-shared-r01/torso.mesh"
+            and frozenset(export.frame.voxel_sweep_scope) == ABDOMINAL_TORSO_SWEEPS
+            and export.frame.slot == TORSO_SLOT
+        )
+        if export.frame.sweep is None and not shared:
             raise AssetKitError(f"{sweep}: torso requires a fitted export scoped to that sweep")
         grid = read_s1233_voxel_grid(repo)
     elif case == "s1127":

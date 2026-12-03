@@ -109,7 +109,7 @@
           "marks": [],
           "measurement": "Continuous pole-to-pole caliper unavailable",
           "observation": "Follow the branching fluid space from the dilated pelvis into the calyces. Trace the exterior poles for orientation. The source plane crosses the medial recess.",
-          "parts": ["right-kidney", "right-collecting", "right-torso"],
+          "parts": ["right-kidney", "right-collecting", "torso"],
           "pathology": {
             "observation": "Trace the authored pelvis and calyces inside the s1233 right kidney. Both worked views use the same teaching geometry for persistent dilation. The worked acquisition supplies the comparison after voiding.",
             "sceneSha256": "3239adccb4924edc3397fb8b739e54e05049915cf0b14d51eb8862606fec88ff"
@@ -136,7 +136,7 @@
           "marks": [],
           "measurement": "",
           "observation": "Locate the dilated pelvis and calyceal branches inside the right renal exterior.",
-          "parts": ["right-kidney", "right-collecting", "right-torso"],
+          "parts": ["right-kidney", "right-collecting", "torso"],
           "pathology": {
             "observation": "Look down the right kidney toward the hilum. Hide the exterior to follow the dilated pelvis into its branches. The worked short-axis scan supplies the section.",
             "sceneSha256": "e3cee61282bba7ed574f836f1b38606fb6cb51f39fe77b322a9bbae91bf9c2ac"
@@ -171,7 +171,7 @@
           ],
           "measurement": "Continuous long-axis chord 97.9 mm",
           "observation": "Trace both poles along the longest continuous chord in this registered section.",
-          "parts": ["left-kidney", "left-torso"],
+          "parts": ["left-kidney", "torso"],
           "pose": {
             "beam": [0.9862829084439753, -0.13083344703848648, 0.10064111310652807],
             "contact": [33.12791562782241, 143.6156846616154, 178.9110117987574],
@@ -194,7 +194,7 @@
           "marks": [],
           "measurement": "",
           "observation": "Compare the native opposite-side renal outline and central echoes with the modeled right collecting system.",
-          "parts": ["left-kidney", "left-torso"],
+          "parts": ["left-kidney", "torso"],
           "pose": {
             "beam": [0.9862829084439753, -0.13083344703848637, 0.10064111310652835],
             "contact": [33.12791562782241, 143.61568466161538, 179.9110117987574],
@@ -295,7 +295,7 @@
           "marks": [],
           "measurement": "Continuous pole-to-pole caliper unavailable",
           "observation": "The dilation persists after voiding. Compare the same registered renal plane and the same authored collecting system with the prevoid view.",
-          "parts": ["right-kidney", "right-collecting", "right-torso"],
+          "parts": ["right-kidney", "right-collecting", "torso"],
           "pathology": {
             "observation": "Trace the authored pelvis and calyces inside the s1233 right kidney. Both worked views use the same teaching geometry for persistent dilation. The worked acquisition supplies the comparison after voiding.",
             "sceneSha256": "6ccf3719970c16c3451cd473e5d908686121c12b95814cf30deef9892b050ca5"
@@ -340,8 +340,7 @@
         {"bytes": 86432, "color": "#c78872", "displayOnly": false, "file": "kidney-left.mesh", "id": "left-kidney", "label": "Left renal exterior", "opacity": 0.7, "ref": {"asset": "anatomy:s1233:kidney-left", "export": "kidney-left", "revision": "r01"}, "sha256": "a991e63e71cc712ee749e5accffe4d561992e88f6f59311323625fb838d95f21", "tissue": "renal-parenchyma"},
         {"bytes": 93632, "color": "#82c7ee", "displayOnly": false, "file": "bladder-prevoid.mesh", "id": "bladder-prevoid", "label": "Prevoid bladder lumen", "meshToVoxel": [[0.6666666666666666, 0.0, 0.0, 123.2], [0.0, 0.6666666666666666, 0.0, 122.13333333333334], [0.0, 0.0, 0.6666666666666666, 41.5], [0.0, 0.0, 0.0, 1.0]], "opacity": 0.65, "ref": {"asset": "anatomy:authored:s1233-renal-obstruction", "export": "bladder-prevoid", "revision": "bladder-r01"}, "sha256": "ae1747630353b14d9ec438a86102b18af8484d4eddaf586460bfca559a651ef5", "tissue": "fluid"},
         {"bytes": 93632, "color": "#82c7ee", "displayOnly": false, "file": "bladder-postvoid.mesh", "id": "bladder-postvoid", "label": "Postvoid bladder lumen", "meshToVoxel": [[0.6666666666666666, 0.0, 0.0, 123.2], [0.0, 0.6666666666666666, 0.0, 122.13333333333334], [0.0, 0.0, 0.6666666666666666, 41.5], [0.0, 0.0, 0.0, 1.0]], "opacity": 0.65, "ref": {"asset": "anatomy:authored:s1233-renal-obstruction", "export": "bladder-postvoid", "revision": "bladder-r01"}, "sha256": "3eae10c3ac9915a21b9ea0cfc5084661fbef65239953e681ddc73559ca20955e", "tissue": "fluid"},
-        {"bytes": 2622308, "color": "#bc8c75", "displayOnly": true, "file": "renal-right-torso.mesh", "id": "right-torso", "label": "Right flank fitted exterior", "opacity": 0.3, "ref": {"asset": "anatomy:bp3d:skin", "export": "torso", "revision": "s1233-kidney-right-fit-r01"}, "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0", "tissue": null},
-        {"bytes": 2621804, "color": "#bc8c75", "displayOnly": true, "file": "renal-left-torso.mesh", "id": "left-torso", "label": "Left flank fitted exterior", "opacity": 0.3, "ref": {"asset": "anatomy:bp3d:skin", "export": "torso", "revision": "s1233-kidney-left-fit-r01"}, "sha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94", "tissue": null}
+        {"bytes": 2651036, "color": "#bc8c75", "displayOnly": true, "file": "s1233-torso.mesh", "id": "torso", "label": "Skin context", "opacity": 0.3, "ref": {"asset": "anatomy:bp3d:skin", "revision": "s1233-shared-r01", "export": "torso"}, "sha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897", "tissue": null}
       ],
       "runtimeSource": "runtime-s1233"
     }

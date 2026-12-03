@@ -482,735 +482,6 @@
           ]
         },
         {
-          "revisionId": "s1233-liver-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-liver-fit-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-liver-fit-r01/inputs.json",
-            "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:liver-window"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "liver",
-            "evidence": "recipes/s1233-liver-fit-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
-              "bytes": 2625188,
-              "triangles": 145326,
-              "localPath": "exports/s1233-liver-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-portal-vein-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-anterior-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-anterior-fits-r01/inputs.json",
-            "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-            "bytes": 36104
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "portal-vein",
-            "evidence": "recipes/s1233-anterior-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
-              "bytes": 2624684,
-              "triangles": 145298,
-              "localPath": "exports/s1233-portal-vein-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-pancreas-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-anterior-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-anterior-fits-r01/inputs.json",
-            "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-            "bytes": 36104
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "pancreas",
-            "evidence": "recipes/s1233-anterior-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
-              "bytes": 2625764,
-              "triangles": 145358,
-              "localPath": "exports/s1233-pancreas-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-aorta-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-anterior-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-anterior-fits-r01/inputs.json",
-            "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-            "bytes": 36104
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "aorta",
-            "evidence": "recipes/s1233-anterior-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
-              "bytes": 2628176,
-              "triangles": 145492,
-              "localPath": "exports/s1233-aorta-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-spleen-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-flank-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-flank-fits-r01/inputs.json",
-            "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-            "bytes": 37107
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "spleen",
-            "evidence": "recipes/s1233-flank-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
-              "bytes": 2620652,
-              "triangles": 145074,
-              "localPath": "exports/s1233-spleen-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-kidney-left-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-flank-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-flank-fits-r01/inputs.json",
-            "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-            "bytes": 37107
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "kidney-left",
-            "evidence": "recipes/s1233-flank-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
-              "bytes": 2621804,
-              "triangles": 145138,
-              "localPath": "exports/s1233-kidney-left-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-kidney-right-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-flank-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-flank-fits-r01/inputs.json",
-            "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-            "bytes": 37107
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "kidney-right",
-            "evidence": "recipes/s1233-flank-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
-              "bytes": 2622308,
-              "triangles": 145166,
-              "localPath": "exports/s1233-kidney-right-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-ivc-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-ivc-screening-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-ivc-screening-fits-r01/inputs.json",
-            "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
-            "bytes": 26875
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "ivc",
-            "evidence": "recipes/s1233-ivc-screening-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
-              "bytes": 2624720,
-              "triangles": 145300,
-              "localPath": "exports/s1233-ivc-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-aortic-screening-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-ivc-screening-fits-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-ivc-screening-fits-r01/inputs.json",
-            "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
-            "bytes": 26875
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "aortic-screening",
-            "evidence": "recipes/s1233-ivc-screening-fits-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
-              "bytes": 2636024,
-              "triangles": 145928,
-              "localPath": "exports/s1233-aortic-screening-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
-          "revisionId": "s1233-gallbladder-fit-r01",
-          "status": "provisional",
-          "recipe": "recipes/s1233-gallbladder-fit-r01/rebuild.py",
-          "recipeEvidence": {
-            "path": "recipes/s1233-gallbladder-fit-r01/inputs.json",
-            "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
-            "bytes": 14740
-          },
-          "sourceIds": [
-            "source:bp3d-4-0:fj2810",
-            "source:bp3d-4-0:fj2810-native-envelope",
-            "source:bp3d-4-0:s1233-registration-skeleton",
-            "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window"
-          ],
-          "partIds": [
-            "skin"
-          ],
-          "frame": {
-            "convention": "voxel-index",
-            "units": "voxel",
-            "sweep": "gallbladder",
-            "evidence": "recipes/s1233-gallbladder-fit-r01/inputs.json"
-          },
-          "exports": [
-            {
-              "id": "torso",
-              "format": "mesh",
-              "variant": "fitted",
-              "voxelGrid": {
-                "case": "s1233",
-                "shape": [
-                  265,
-                  265,
-                  401
-                ],
-                "rasMmFromVoxel": [
-                  [
-                    1.5,
-                    0.0,
-                    0.0,
-                    -215.611328125
-                  ],
-                  [
-                    0.0,
-                    1.5,
-                    0.0,
-                    -37.111328125
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    1.5,
-                    41.20000076293945
-                  ],
-                  [
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
-                  ]
-                ]
-              },
-              "partIds": [
-                "skin"
-              ],
-              "sha256": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
-              "bytes": 2625944,
-              "triangles": 145368,
-              "localPath": "exports/s1233-gallbladder-fit-r01/torso.mesh"
-            }
-          ]
-        },
-        {
           "revisionId": "s1127-thyroid-bilateral-fit-r01",
           "status": "provisional",
           "recipe": "recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
@@ -1361,6 +632,95 @@
               "bytes": 2204540,
               "triangles": 121322,
               "localPath": "exports/s1127-carotid-fit-r01/torso.mesh"
+            }
+          ]
+        },
+        {
+          "revisionId": "s1233-shared-r01",
+          "status": "provisional",
+          "recipe": "recipes/s1233-shared-r01/rebuild.py",
+          "recipeEvidence": {
+            "path": "recipes/s1233-shared-r01/inputs.json",
+            "sha256": "910444bd557fc14bfa2a8ef365ce5351fc9bc948559d253781e6d61cb4fb6d41",
+            "bytes": 2778
+          },
+          "sourceIds": [
+            "source:bp3d-4-0:fj2810",
+            "source:bp3d-4-0:fj2810-native-envelope",
+            "source:bp3d-4-0:s1233-registration-skeleton",
+            "source:totalsegmentator-v2.0.1:s1233:liver-window",
+            "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows",
+            "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows",
+            "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows",
+            "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window"
+          ],
+          "partIds": [
+            "skin"
+          ],
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "sweeps": [
+              "gallbladder",
+              "liver",
+              "portal-vein",
+              "pancreas",
+              "spleen",
+              "kidney-left",
+              "kidney-right",
+              "aorta",
+              "ivc",
+              "aortic-screening"
+            ],
+            "slot": "torso",
+            "evidence": "recipes/s1233-shared-r01/inputs.json"
+          },
+          "exports": [
+            {
+              "id": "torso",
+              "format": "mesh",
+              "variant": "fitted",
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "partIds": [
+                "skin"
+              ],
+              "sha256": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897",
+              "bytes": 2651036,
+              "triangles": 146762,
+              "localPath": "exports/s1233-shared-r01/torso.mesh"
             }
           ]
         }

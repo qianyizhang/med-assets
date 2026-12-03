@@ -230,10 +230,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -371,10 +371,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -387,10 +387,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -403,10 +403,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -435,10 +435,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -451,10 +451,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -467,10 +467,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -509,10 +509,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -525,10 +525,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -541,10 +541,10 @@
     },
     {
       "fields": {
-        "assetkit_ref": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso",
+        "assetkit_ref": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "assetkit_relation": "variant",
         "economy": "3",
-        "fidelity": "4",
+        "fidelity": "3",
         "form": "3",
         "rating_status": "qualified",
         "readability": "3",
@@ -2645,7 +2645,7 @@
       "unit": "pregnancy-late-presentation"
     }
   ],
-  "discoveryReceiptSha256": "165f1c107faa4852cb570625546e4a03500657c422722dd7b9b216c91abfd851",
+  "discoveryReceiptSha256": "4fb0c98f5e8979af1c121ab57b3419ed36daf377dd5d7d9f53fbde0f0bb6d28a",
   "exceptionDecisions": "records/campaigns/ultrasound-refinement/wave-5a/exceptions.json",
   "exceptionDecisionsSha256": "2d88195977dc739caadb624fc127d4905b6592ea70c5cd7eb0abd822a2b7a1c0",
   "outOfWave": {
@@ -2688,7 +2688,7 @@
     "models/pregnancy_late_ultrasound/asset.record.json": "e93fc4d610b203734db3754622608659f3687d01c3d8ba784d194f51928dac8c",
     "models/pregnancy_mid_ultrasound/asset.record.json": "89580762a682d9e3ce169cd62c6a642eeba7716889dc83738724b322e4813a1e",
     "models/ribs_s1233/asset.record.json": "5bb5093059739f29bf99240576c7c45c46b4379430fc5574dbbc00ebb4b77373",
-    "models/skin/asset.record.json": "b46622a0ead2c11205814128f27287aa19e6e928b223ce82cee239623ba4c85d",
+    "models/skin/asset.record.json": "df18b3338223f9dfd7ae7a560eca4c3263000f87bb581ceca4340af9888d8787",
     "models/spleen_s1233/asset.record.json": "e931281885dee8c3bbf48faac6c039b4d3b8e71d785af968041fe53ca392db51",
     "models/thoracolumbar_vertebrae_s1233/asset.record.json": "12fc322d01f783ea3a3b2e068b0503746843295afb0fc0a2ece90285c9180827",
     "models/thyroid_s1127/asset.record.json": "f9634df72cb9a2a29f5473c93786862942d2294b77dbeeb5e0906b635787dcac",
@@ -2794,16 +2794,6 @@
     "anatomy:authored:pregnancy-mid@torso-fit-r01:torso": "45751ee264048e112cbbb53f03e413c156f8a381dac77cf152d1b45d70848db9",
     "anatomy:bp3d:skin@s1127-carotid-fit-r01:torso": "ddf4f05c22a59125973c3a497eda51706d617b8bdc4b6ea1637df7fec8356621",
     "anatomy:bp3d:skin@s1127-thyroid-bilateral-fit-r01:torso": "f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9",
-    "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso": "7cf85549881bee83c207e30adda11af12671ac9b67ee40b21e37de22acb0a232",
-    "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso": "fc631bceb1f3776d21fd6a8fc63c5db2f2e72b6d95f40a17b0e5cae4c1a06033",
-    "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso": "181f5a38e0aa46d56e729691a93d30c1bc4347192aa7595fa1398f20b8ce3ef9",
-    "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso": "f6734f0a2e18791a04c79009fb3cef02456884019a9ce5bae9dd5b36fe3f13f7",
-    "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso": "fc35a8768682c6c68130132bed2a760c5beab6b7ec2ec7704ac40dea3adb6e94",
-    "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso": "b274c632de632509c64c776f443477a44926860a03416d3b0abc24ae8fc9f5c0",
-    "anatomy:bp3d:skin@s1233-liver-fit-r01:torso": "44cb1c3e67d5b9eb47bd12d19b8a23cbd947c19bca23ce302170ddc93aeb050f",
-    "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso": "1a8312c7aa36138311b1bc8448ccbe71e9d121eebfd3ba9bf9a3276a83c55cd2",
-    "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso": "e79c305e41d6a5dc2bcf56103926d30b056d695e35a5fe2bccfb3d85ff252768",
-    "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso": "7c3ffef05c231be156ed80c5cb0475b7490352857e7c8d760d28d6952f7f4bc2",
     "anatomy:s1127:carotid-left@r01:carotid": "272c8fb5002da9d9d834223cc2c63584050e17786bb8cbdbe7fa0a48688a7bd4",
     "anatomy:s1127:carotid-left@r01:neck": "48298238a7f6adcf2f9e260a7f004fd848f0e4c46d6b313ab241f7a00635603d",
     "anatomy:s1127:carotid-right@r01:carotid": "b86a6c92ef56ae03fcb8d8b3d784424125a2acd145f60d27ace4f69419b82c98",
@@ -2831,13 +2821,14 @@
     "anatomy:s1233:ribs@r01:spleen-left-7-12": "9f726c2fd2cea4859ef5d63a1bd90560727a14c02157e20f7039e711563a5197",
     "anatomy:s1233:screening-vertebrae@r01:vertebrae": "747d35a3b82956324cbd6bc5086fbf9dcd291da1ea962d430772899595ff5c53",
     "anatomy:s1233:spleen@r01:spleen": "76e01c95fe395952d2bfae3333fb9d228b75ff2016e736a5ebe67bd1a02b5a03",
-    "anatomy:authored:breast-ultrasound@torso-shared-r01:torso": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
+    "anatomy:authored:breast-ultrasound@torso-shared-r01:torso": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+    "anatomy:bp3d:skin@s1233-shared-r01:torso": "b6ccd3f6aa11884cc49d784fb34eb303ee215f77fb80900fde2f9cf1bc994897"
   },
   "protectedReviews": {
     "aaa-thrombus-wave-4a": "f52781fc0cb39c5d06a8f3152e8bae161fc9fca7912df5207d09f7ebd3d6e925",
     "adult-standalone-final-wave-5a": "3c1f93bbae1f670824db4ff5f4521521bfe02162047691773ecf3c371fc451cb",
     "adult-standalone-orientation-wave-5a": "fe258a76590c99d8fa36cd45952e5583ee3d5d73568d8f0e6f32423bdfcb4ae7",
-    "anterior-torso-wave-5a": "5d4cc68009eb473ecf99db6e059835ee2279c17d190f75f3e8caf193b56021ea",
+    "anterior-torso-wave-5a": "96b3e1fafdc36fde453534cc5950611346944d5439ff26085e18cbaf46c2088d",
     "aorta-wave-2b": "eed60e23ddcea9e932a94e166429876ecb867dc9854bb43515a78bc87f5b98c8",
     "atrioventricular-leaflets-wave-4b": "ea99753cfd887edf00ccd395e9d29e30af159a3402a5bfa08cb0c5a676ddc50c",
     "axilla-vessels-wave-5a": "a292f56964a10beb03635c21d2ad478b268a3167a89a0fd1ae99d771d407022b",
@@ -2856,20 +2847,20 @@
     "early-pregnancy-context-wave-5a": "999d5ed7df2042b8778c9309306a83fc026123a89fed408b331a1ed53812c004",
     "echo": "247ad2002822449d2b26bdf1a30f4cd48ed9842ebe96dca64768a8189b821947",
     "ectopic-pregnancy-wave-4b": "cb0b95429a73e0b066529b70dce8530b335c51e9ac7af6cf62d89d43047d5fb4",
-    "flank-torso-wave-5a": "f693837168f127bc0a1943ee5e4b0ccf83ea38c898c711e92285d8bdf852e375",
-    "gallbladder-torso-wave-5a": "dbdc0d6f0ddb46a4a7f010a692678acb78c46a60b1dd140f495bafeeded406bb",
+    "flank-torso-wave-5a": "82b923e0a2275283fe9e2b73745de08aa0817717b17a4c9254baaf0f5ca583ba",
+    "gallbladder-torso-wave-5a": "dcbafffaeabf3933d2431358afa094dd83a8153e20da8a59ff1c9c7cf12526f2",
     "gallbladder-wave-2a": "b9efc7d02525384f71349a75eb996851891d737a0b994ed894564690b5dfe572",
     "gallbladder-wave-4a": "7e38c6db9920a468da8ce7c981562acd53caa34a4ad7ebcdd0f0683befc9d0d3",
     "hepatic-veins-wave-4a": "572d890558dcfce22cbff2317f6ac79a412b573a47447aed5eed5229664ed70e",
     "hepatobiliary-context-wave-5a": "5c502e35ca4e39540740a208709a6f5c902160d99e2064106504dc4867742957",
-    "ivc-screening-torso-wave-5a": "3f1b5c9436bbe30e6a4b2c58dd65627621faa6208a1c1a6097112927620b7032",
+    "ivc-screening-torso-wave-5a": "1feae2cdce00d26c6c212034b08bcbcb93dc24f3bdeb171de1eecd522c6b01f3",
     "ivc-wave-2b": "5262ea419d4b4f77c8b30b184206f24babaf090717381fadd208fa944edca6b0",
     "kidney-left-wave-2a": "7194fbd757a40c1116fdbd831c9b2a86c60590decf60744b1499d66c7165bb8e",
     "kidney-wave-1b": "eefc585dd4fc42f4f54c28779c55a3e3fce1e7ac12b1b4b1e090a83bd460b7fd",
     "left-context-wave-5a": "2d195df3a9648966f925816c572a4f62b362a36a8260a7af5a47bcd113790ead",
     "left-kidney-standalone-wave-5a": "bde615aefe798f18807f339615b934276500157d9053c49d1b8e7b8f69d74025",
     "liver-context-wave-5a": "4f680da1dc95743805a73fe15ab0e28608cd77c076f3c7f4748fbe3d237b0c3b",
-    "liver-torso-wave-5a": "0df394fc80555ee41f76431bedb6ae1a06dca2cd9b270469077b5112c9382a31",
+    "liver-torso-wave-5a": "c554c8970f4a262a7ea00a8e32f369ea0d82c05086c6d74c589b452620e31ab3",
     "liver-wave-2a": "0b53af647681642ebf1afa688d6c0dd52fca4c90b710f78a9ffb8295c39a8db4",
     "nuchal-translucency-wave-4b": "7754fde673a7f91ef8d40ef1184281f6b57c99c4a90f11d1ec5f74b8b141becb",
     "organs": "7d68df0abdd2a25e6a8a31d14c811d9b4aad6296e21dcc53051f62f572a30320",
@@ -2910,9 +2901,10 @@
     "trachea-wave-2b": "25a7bdbabf482d4ac3738efbdfd8004e5f441632cd542ce7a217055782c98043",
     "vascular": "76efad69d3932c0b3d03d64f45c3e16f596cd20dcee2603eff1d48120ece57ab",
     "vessel-context-wave-5a": "7e816f17bcaaad2546a61009c47ecdbbc1f69c2354ee190e4488eb9287d542d8",
-    "hra-shared-exterior-r01": "ebe9057e8bf9a43edff94f4a53f607578bdb46e1fe5af528977f8f7093bed453"
+    "hra-shared-exterior-r01": "ebe9057e8bf9a43edff94f4a53f607578bdb46e1fe5af528977f8f7093bed453",
+    "s1233-shared-exterior-r01": "26aa0e3131821aea9684feb80104317220070316dd9744b7d5dbca5c751598a0"
   },
-  "standaloneReleaseFilesSha256": "e74b5b3a8f5bdc8b0527e1ec85e2f6c37cd2bf928d34d8f919ed008835447ffc",
+  "standaloneReleaseFilesSha256": "b1e48cbf5f6a168028e75e59eeaaf7e43ed9c9d083a4c8388c2f1799f5f0852b",
   "structuralDecisions": [],
   "surveyReceiptSha256": "46dd65d3bed2abde3c54b7139a95f1bb75069ce7391e2ab7dded023f6453ff05",
   "sweeps": {
@@ -2921,7 +2913,7 @@
       "slots": {
         "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
-        "torso": "anatomy:bp3d:skin@s1233-aorta-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -2932,7 +2924,7 @@
         "iliac_artery_left": "anatomy:s1233:iliac-arteries@r01:iliac-artery-left",
         "iliac_artery_right": "anatomy:s1233:iliac-arteries@r01:iliac-artery-right",
         "inferior_vena_cava": "anatomy:s1233:ivc@screening-r01:screening",
-        "torso": "anatomy:bp3d:skin@s1233-aortic-screening-fit-r01:torso",
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso",
         "vertebrae": "anatomy:s1233:screening-vertebrae@r01:vertebrae"
       },
       "track": "aortic-screening-track.json"
@@ -3009,7 +3001,7 @@
         "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
         "liver": "anatomy:s1233:liver-window@r02:liver",
         "ribs": "anatomy:s1233:ribs@r01:gallbladder-right-6-10",
-        "torso": "anatomy:bp3d:skin@s1233-gallbladder-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3019,7 +3011,7 @@
         "aorta": "anatomy:s1233:aorta@ultrasound-r01:aorta-abdomen",
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
         "liver": "anatomy:s1233:liver-window@r02:liver",
-        "torso": "anatomy:bp3d:skin@s1233-ivc-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3029,7 +3021,7 @@
         "kidney_left": "anatomy:s1233:kidney-left@r01:kidney-left",
         "ribs": "anatomy:s1233:ribs@r01:kidney-left-9-12",
         "spleen": "anatomy:s1233:spleen@r01:spleen",
-        "torso": "anatomy:bp3d:skin@s1233-kidney-left-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3039,7 +3031,7 @@
         "kidney_right": "anatomy:s1233:kidney-right@r01:kidney-right",
         "liver": "anatomy:s1233:liver-window@right-renal-r01:liver",
         "ribs": "anatomy:s1233:ribs@r01:kidney-right-9-12",
-        "torso": "anatomy:bp3d:skin@s1233-kidney-right-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3050,7 +3042,7 @@
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
         "liver": "anatomy:s1233:liver-window@r02:liver",
         "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
-        "torso": "anatomy:bp3d:skin@s1233-liver-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3061,7 +3053,7 @@
         "inferior_vena_cava": "anatomy:s1233:ivc@r01:abdominal",
         "pancreas": "anatomy:s1233:pancreas@r02:pancreas",
         "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
-        "torso": "anatomy:bp3d:skin@s1233-pancreas-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3071,7 +3063,7 @@
         "gallbladder": "anatomy:s1233:gallbladder@r01:gallbladder",
         "liver": "anatomy:s1233:liver-window@r02:liver",
         "portal_vein_and_splenic_vein": "anatomy:s1233:portal-splenic-vein@r02:portal-splenic-vein",
-        "torso": "anatomy:bp3d:skin@s1233-portal-vein-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },
@@ -3278,7 +3270,7 @@
         "kidney_left": "anatomy:s1233:kidney-left@r01:kidney-left",
         "ribs": "anatomy:s1233:ribs@r01:spleen-left-7-12",
         "spleen": "anatomy:s1233:spleen@r01:spleen",
-        "torso": "anatomy:bp3d:skin@s1233-spleen-fit-r01:torso"
+        "torso": "anatomy:bp3d:skin@s1233-shared-r01:torso"
       },
       "track": "abdomen-tracks.json"
     },

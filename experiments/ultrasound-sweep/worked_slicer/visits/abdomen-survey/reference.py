@@ -12,7 +12,7 @@ from scipy import ndimage
 from skimage.measure import find_contours
 from verify_mesh_slicer import contour_error, loop_segments
 
-from assetkit.registry import AssetRegistry, RecordExportRef
+from assetkit.registry import AssetRegistry, ExportRef
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[2]
@@ -131,15 +131,14 @@ def cut_request(visit, output):
     by_id = {row["id"]: row for row in config["parts"]}
     meshes = []
     wanted = {part for check in verification.values() for part in check["parts"]}
-    records = {by_id[part]["ref"]["record"] for part in wanted}
-    registry = AssetRegistry.load_records(REPO, sorted(records))
+    registry = AssetRegistry.discover(REPO)
     for part in sorted(wanted):
         row = by_id[part]
-        ref = RecordExportRef.model_validate(row["ref"])
-        _, _, asset = registry.require_record_export(ref)
-        if (asset.sha256, asset.bytes) != (row["sha256"], row["bytes"]):
+        ref = ExportRef.model_validate(row["ref"])
+        asset = registry.require_export(ref)
+        if (asset.pin.sha256, asset.pin.bytes) != (row["sha256"], row["bytes"]):
             raise ValueError(f"Native source changed for {part}")
-        meshes.append({"id": part, "path": str(asset.path), "sha256": asset.sha256})
+        meshes.append({"id": part, "path": str(asset.local_path), "sha256": asset.pin.sha256})
     chapters = [
         {"id": c["id"], "pose": c["pose"], "marks": c["marks"], "parts": verification[c["id"]]["parts"]}
         for c in config["chapters"]

@@ -36,7 +36,7 @@
   ],
   "overlayParts": ["aorta", "inferior_vena_cava", "vertebrae"],
   "sceneAssets": {
-    "torso": {"asset": "anatomy:bp3d:skin", "revision": "s1233-aortic-screening-fit-r01", "export": "torso", "registration": "native"},
+    "torso": {"asset": "anatomy:bp3d:skin", "revision": "s1233-shared-r01", "export": "torso", "registration": "native"},
     "vertebrae": {
       "asset": "anatomy:s1233:screening-vertebrae",
       "revision": "r01",

@@ -90,36 +90,18 @@ PARTS = {
         "fluid",
         0.65,
     ),
-    "right-torso": (
-        "skin",
-        "s1233-kidney-right-fit-r01",
-        "torso",
-        "renal-right-torso.mesh",
-        "Right flank fitted exterior",
-        "#bc8c75",
-        None,
-        0.30,
-    ),
-    "left-torso": (
-        "skin",
-        "s1233-kidney-left-fit-r01",
-        "torso",
-        "renal-left-torso.mesh",
-        "Left flank fitted exterior",
-        "#bc8c75",
-        None,
-        0.30,
-    ),
+    "torso": ("skin", "s1233-shared-r01", "torso", "s1233-torso.mesh",
+              "Skin context", "#bc8c75", None, 0.30),
 }
 CHAPTERS = {
-    "renal-right-hydro": ("right-kidney", "right-collecting", "right-torso"),
-    "renal-right-hydro-trans": ("right-kidney", "right-collecting", "right-torso"),
-    "abd-left-kidney": ("left-kidney", "left-torso"),
-    "abd-left-kidney-trans": ("left-kidney", "left-torso"),
+    "renal-right-hydro": ("right-kidney", "right-collecting", "torso"),
+    "renal-right-hydro-trans": ("right-kidney", "right-collecting", "torso"),
+    "abd-left-kidney": ("left-kidney", "torso"),
+    "abd-left-kidney-trans": ("left-kidney", "torso"),
     "renal-bladder": ("bladder-prevoid",),
     "renal-bladder-sagittal": ("bladder-prevoid",),
     "bladder-postvoid": ("bladder-postvoid",),
-    "renal-right-postvoid": ("right-kidney", "right-collecting", "right-torso"),
+    "renal-right-postvoid": ("right-kidney", "right-collecting", "torso"),
 }
 OBSERVATIONS = {
     "renal-right-hydro": (
@@ -200,7 +182,6 @@ def export_for(identifier):
         "asset": record["assetId"],
         "revision": revision,
         "export": key,
-        "record": str(package),
     }, export
 
 

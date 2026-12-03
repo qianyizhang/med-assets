@@ -1,0 +1,86 @@
+{
+  "case": "s1233",
+  "caseCtSha256": "5352376d8fd9c0ab582a7fca1443f28762a66b9782d59c645b976771587c0cfc",
+  "voxelGrid": {
+    "case": "s1233",
+    "shape": [
+      265,
+      265,
+      401
+    ],
+    "rasMmFromVoxel": [
+      [
+        1.5,
+        0.0,
+        0.0,
+        -215.611328125
+      ],
+      [
+        0.0,
+        1.5,
+        0.0,
+        -37.111328125
+      ],
+      [
+        0.0,
+        0.0,
+        1.5,
+        41.20000076293945
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "registeredDonors": [
+    {
+      "path": "models/skin/exports/bp3d-envelope-r01/skin_source_frame.glb",
+      "sha256": "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+      "bytes": 4901132
+    },
+    {
+      "path": "models/skeleton/exports/teaching-economy-r01/skeleton_source_frame.glb",
+      "sha256": "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+      "bytes": 11048256
+    }
+  ],
+  "registrationMaskSha256": {
+    "rib_right_6": "ccd2618fba7e03a27cb13ba3a8831845506fb793d0fa9482b171860ada3db245",
+    "rib_right_7": "5e49c1e34e589ad4fbad36007f5de92c096bd447120226701da4a72e42e6d146",
+    "rib_right_8": "fa9b541b26c497791b10cf5157474ba8db97735d93b4cfe0f962a615e32b5679",
+    "rib_right_9": "42770e3afda885c96082860e4e3144da3a94a60365840f722140a7303e90a9da",
+    "rib_right_10": "1a957a8e6e4c5b68c7e52d5d1cc2d192dc269ba2688bf9c21ed4d20179f47a15"
+  },
+  "tools": {
+    "python": "3.12",
+    "numpy": "2.2.6",
+    "scipy": "1.16.1",
+    "scikitImage": "0.25.2",
+    "pillow": "11.3.0",
+    "blenderCommit": "fab76e95306d"
+  },
+  "budget": {
+    "hardTriangles": 150000,
+    "hardBytes": 4000000,
+    "softTriangles": 50000,
+    "softBytes": 1500000
+  },
+  "poseMembers": {
+    "gallbladder": "c319859a8f57233e5200e3ea79a1d8e599865237b26a918bc6db0becd781e78f",
+    "liver": "dd854c910282acf1907e2d7ed8da89e1aa23ad6e5f1fe7bd3e3b1ecbba965024",
+    "portal-vein": "91f963b73a2855b046bf0b726e4225fbf480fb17b656a23ff7b089f0a05700c3",
+    "pancreas": "2144fd3942722ced28d012775e594f902a91d7765fadced0cfaa16e0faec7eaa",
+    "spleen": "99ef288564d02930afefa75a78ed92fb9bd9aa405628a3c05ebf50c7a71e7686",
+    "kidney-left": "feb7e8f204b4144b34b9f1096d7ce43a85a0528be24a27e72a1395dada09c683",
+    "kidney-right": "03cfe23df7b9723f536994aedb84173f34e84fa59e1062243d3e712ddcf379e6",
+    "aorta": "ed7f114ba9fa693504e0424d254b17ba27d10bf1ba9dc8666ea88275c8a6e58d",
+    "ivc": "917b5bcb1ecdf4d62bba67eb63b6eeea8a140908a0efe2ab1260eae297a93378",
+    "aortic-screening": "037ba208919af4a15f95ec4856e0a01d64385e60acd213b153cf8424e3e0878a"
+  },
+  "gallbladderControlSha256": "8dec8993c4e6ed9bd7796719dd93b1638b117e8a73030097f9db24c98b95c73b",
+  "maximumCenterMm": 1.0,
+  "maximumDecimationChangeMm": 0.05
+}

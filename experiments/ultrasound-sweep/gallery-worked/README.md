@@ -1,5 +1,13 @@
 # Offline worked-exam playback
 
+The abdominal CT migration starts from the exact HRA Gallery release `10387b04165d97e777ece7b78b6c00eead1cc3d376f2c83f4af5b109a39ec850`. Replay the seven registered visits using the source revision of this checkpoint.
+
+```sh
+PYTHONPATH=src:experiments/ultrasound-sweep:sites/anatomy-gallery/tools \
+  uv run python -m worked_slicer.reseal_ct s1233 "$HRA_RELEASE" "$FRESH_OUTPUT"
+```
+
+
 Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery candidate. The 32 visits include 388 registered chapters and 22 chapters on ordinary playback. The packed Gallery serves the worked routes under `/ultrasound-player/worked/` through both the Worker and the local preview. The Worked index links the 18 standalone duplex stations and 17 standalone cardiac views. [Restore the release or export the portable player](../../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to use the same visits without replaying the study assembly. Noncommercial comparisons appear as source and rights citations.
 
 [Catalog](catalog.json) lists the visits and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The catalog pins the compact `catalog-objects-*.json` and `catalog-standalone-routes-*.json` files, which declare the media backings and standalone route claims. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the Worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. `standalone-additions.zip` holds the duplex and cardiac namespaces and their supporting resources. The Gallery reader restores those files before resolving the Worked aliases that reuse them.

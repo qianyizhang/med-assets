@@ -1,5 +1,7 @@
 # s1233 gallbladder root torso
 
+This is the historical per-sweep fit. Replay it at `ea73309e`. The current ten-window export uses the [shared abdominal recipe](../s1233-shared-r01/README.md).
+
 This whole-skin variant preserves the static external probe seat and field direction at gallbladder frames 12 and 48. The stock root fitter aligns the FJ2810 BodyParts3D skin to the registered skeleton and s1233 right ribs 6–10, then fits the local anterior CT surface. The native voxel grid is shared with the case and the fit belongs to the gallbladder sweep.
 
 Run from the repository root. Set `S1233_CASE` to the pinned case folder and `TORSO_REPLAY` to a fresh output directory. Use Blender build `fab76e95306d`.

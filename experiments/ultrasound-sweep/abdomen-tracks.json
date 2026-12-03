@@ -118,7 +118,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-gallbladder-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -131,7 +131,7 @@
       "sceneAssets": {
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-liver-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         },
@@ -250,7 +250,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-portal-vein-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -313,7 +313,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-pancreas-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -369,7 +369,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-spleen-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -400,7 +400,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-kidney-right-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -475,7 +475,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-kidney-left-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -527,7 +527,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-aorta-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }
@@ -588,7 +588,7 @@
         },
         "torso": {
           "asset": "anatomy:bp3d:skin",
-          "revision": "s1233-ivc-fit-r01",
+          "revision": "s1233-shared-r01",
           "export": "torso",
           "registration": "native"
         }

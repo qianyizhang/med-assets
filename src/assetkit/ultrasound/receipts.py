@@ -135,6 +135,7 @@ def worked_inputs(repo, *, decision=None, package=None):
             sources.extend(
                 (
                     study / "worked_slicer/reseal_hra.py",
+                    study / "worked_slicer/reseal_ct.py",
                     repo / "src/assetkit/ultrasound/poses.py",
                 )
             )

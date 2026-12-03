@@ -6,10 +6,10 @@
   "baselineWorkedMetadataSha256": "d9603aefca2cfca8e3a44f7769c94251c85ae6df8f09c77a42a8530062ad02e8",
   "baselineWorkedReceiptSha256": "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1",
   "compactedPredecessorVisitSha256": {
-    "abdomen-biliary-stone": "d07989a93da0530e6782ef6d16b88abc4463b4893a8348fb66939a9c96e3a230",
-    "abdomen-limited-pancreas": "6de9a5b23d6f1f45d4f330899de483a7e4bf9848751e254abeab60eb58f6ba68",
-    "abdomen-renal-obstruction": "0a223434be799443922176a132f07b3eaa60c9328c184d115829f841a320a7bc",
-    "abdomen-survey": "550e624d81894e456740c87e74328630bd1dd55984a6390b8a0465f0ff26be2d",
+    "abdomen-biliary-stone": "6ea17924f8a872f46c0cd53a133234490efb4ca15a8af799af68addb99c11522",
+    "abdomen-limited-pancreas": "6836e397a0771a2ad31d49092da1d260e054e049597331c26ac9d2ec18b74778",
+    "abdomen-renal-obstruction": "a9e7747806eaf825183f353715610f153f0d8ceeea4f6c5131df301bf24346c6",
+    "abdomen-survey": "f567b20557e61813661c9d3350454c1434de6900748adbd811494bb3301a81fc",
     "breast-axillary-node": "78f644283f7ea677c1055a37bfe64471f23a5a9b7b4586acd38744c5d68b11b2",
     "breast-limited": "6221b85011ebdb22feecb0ce07dd4517611d1592453cc80a3fd03c968a80d8ac",
     "breast-retroareolar-cyst": "cc690ac9681df9b6efaeb8a67d45ab3a0b08386071925f7fee27dd3d4e9936d1",
@@ -691,7 +691,7 @@
       "originalPlayback": {},
       "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-indeterminate.html",
       "sha256": "f73f68f9134797a8a33b76ff40e36f8eebf26cd1d2e8c35e2c97746f5fa515fa",
-      "authoringSha256": "adeced7a97e1b1076e518cfc65eef030ceaf4073fa1557fc564ec28edcbdff48"
+      "authoringSha256": "bfb7e9e49d0cedaf60ea09b3bf2e461ed17cd59a48f1ceb351b9313ee65f956b"
     },
     "aaa-negative": {
       "declaration": "lessons/ultrasound-anatomy/visits/aaa-negative/visit.json",
@@ -706,7 +706,7 @@
       },
       "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-negative.html",
       "sha256": "18fc21dfeda45ac6efcac13519668c5ecffba1108ba3d0eb5ea347adff8b026b",
-      "authoringSha256": "6eec4848e12ea634744f6c22296f8e5ea05eb934d944dc8497d969e4f91f7b43"
+      "authoringSha256": "f19b3a6d8b80bed5611e16ff40ae4514ddd3100233f1d0b19309a4b719ce69b7"
     },
     "aaa-positive": {
       "declaration": "lessons/ultrasound-anatomy/visits/aaa-positive/visit.json",
@@ -731,7 +731,7 @@
       },
       "route": "/ultrasound-player/worked/tours/aaa/wave5c-aaa-positive.html",
       "sha256": "92e2a71f670a30f02221831452a1d80b4f168d90a089e4987f9a9e00a340d3da",
-      "authoringSha256": "695e430991c3612120256accf5c63bed10c124f50f2dfe22ccc0d32fdf352f31"
+      "authoringSha256": "bdff11c49bd803cb220c86bb02fa789a24e5cbf50bacc5ea8dfabcc19230302e"
     },
     "carotid-limited": {
       "declaration": "lessons/ultrasound-anatomy/visits/carotid-limited/visit.json",
