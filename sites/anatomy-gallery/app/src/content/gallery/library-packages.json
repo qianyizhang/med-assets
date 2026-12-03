@@ -2196,13 +2196,6 @@
         {
           "ref": {
             "asset": "anatomy:s1233:trachea",
-            "revision": "metadata-cleanup-r01",
-            "export": "surface"
-          }
-        },
-        {
-          "ref": {
-            "asset": "anatomy:s1233:trachea",
             "revision": "open-airway-r06",
             "export": "cutaway"
           }
@@ -2215,21 +2208,7 @@
           }
         }
       ],
-      "revisions": [
-        {
-          "family": "trachea",
-          "revision": "metadata-cleanup-r01",
-          "library": "library/trachea/metadata-cleanup-r01",
-          "title": "Trachea / Y-airway · metadata-cleanup-r01",
-          "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
-          "limit": "",
-          "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/trachea/2026-10-23-metadata-cleanup-r01/record.json",
-          "exports": [
-            "models/trachea/exports/metadata-cleanup-r01/trachea.glb"
-          ]
-        }
-      ]
+      "revisions": []
     },
     {
       "id": "urethra_male",
