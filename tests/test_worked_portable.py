@@ -39,9 +39,11 @@ class WorkedPortableTests(unittest.TestCase):
                 for name in ('acquisition.js', *visit['modules']):
                     shutil.copyfile(source / name, root / name)
                 output = root / 'output'
-                # This test exercises additive module staging. Page templates and
-                # the historical overnight review are independent of the import.
-                with patch.object(pretrial, 'overnight_visit', return_value={}), patch.object(pretrial, 'pilot_pages', return_value={}):
+                # Exercise additive module staging without requiring hydrated meshes
+                # or the historical review bundle in an offline checkout.
+                with (patch.object(pretrial, 'overnight_visit', return_value={}),
+                      patch.object(pretrial, 'pilot_pages', return_value={}),
+                      patch.object(pretrial, 'mesh_bytes', return_value=b'synthetic mesh payload')):
                     def assemble():
                         return pretrial.assemble(root, pin, [root / 'visit.json'], root, output,
                                                  portable=player, overnight=True, tag='wave5e-')

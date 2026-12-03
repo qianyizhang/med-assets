@@ -11,9 +11,10 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from assetkit import AssetRegistry, BytePin, ExportRef
+from assetkit import AssetKitError, AssetRegistry, BytePin, ExportRef
 from assetkit.ultrasound import receipts
 from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, runtime_file
+from med_assets.artifacts import POINTER_PREFIX, parse_pointer
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / 'experiments/ultrasound-sweep'
@@ -190,11 +191,18 @@ class WorkedSlicerTests(unittest.TestCase):
                              declaration['record']['workedSlicer']['coordinates'])
             self.assertEqual(next(p for p in record['workedSlicer']['parts'] if p['id'] == 'thyroid'), thyroid)
 
-            if before.local_path.read_bytes().startswith(b'version https://git-lfs.github.com/spec/'):
-                self.skipTest('Hydrate the pinned thyroid mesh to exercise exact playback bytes')
-            raw = schema.mesh_bytes(repo, thyroid, paths['thyroid'])
-            self.assertEqual(raw, schema.mesh_bytes(REPO, thyroid, before.local_path))
-            self.assertEqual(identity(raw), {'bytes': THYROID_PIN.bytes, 'sha256': THYROID_PIN.sha256})
+            original = before.local_path.read_bytes()
+            if original.startswith(POINTER_PREFIX):
+                self.assertEqual(parse_pointer(original), (THYROID_PIN.sha256, THYROID_PIN.bytes))
+                self.assertEqual(paths['thyroid'].read_bytes(), original)
+                with self.assertRaisesRegex(AssetKitError, 'needs LFS hydration'):
+                    schema.mesh_bytes(REPO, thyroid, before.local_path)
+                with self.assertRaisesRegex(AssetKitError, 'needs LFS hydration'):
+                    schema.mesh_bytes(repo, thyroid, paths['thyroid'])
+            else:
+                raw = schema.mesh_bytes(repo, thyroid, paths['thyroid'])
+                self.assertEqual(raw, schema.mesh_bytes(REPO, thyroid, before.local_path))
+                self.assertEqual(identity(raw), {'bytes': THYROID_PIN.bytes, 'sha256': THYROID_PIN.sha256})
 
     def test_thyroid_binding_refuses_legacy_field_and_bad_placement(self):
         declaration, _ = compact.load_visit(NODULE)
