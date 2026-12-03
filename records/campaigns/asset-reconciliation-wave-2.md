@@ -2,13 +2,13 @@
 description: Two-batch follow-up asset reconciliation and LFS compaction wave extending ADR 0003 reuse, lean GLB unpinning, and staged consolidated Object Library backup.
 scope: post-RGC-007 asset reconciliation, backup staging, and LFS compaction
 status: stable
-last_update: 2026-12-03
+last_update: 2026-12-04
 document_class: coordination
 ---
 
 # Asset reconciliation wave 2 · Low-risk cleanup, ultrasound consolidation & staged backup
 
-**Batch 1 completed locally** on `codex/assetkit-v2-finish`. The execution and rollback baseline is `c23d9e03`, which includes the completed Slice 1.1 replay repairs. The [closeout](#batch-1-local-closeout) records the executed [Batch 1 handoff](asset-reconciliation-wave-2-batch-1-handoff.md). The [Batch 2 handoff](asset-reconciliation-wave-2-batch-2-handoff.md) governs the local execution recorded below.
+**Both batches' asset changes are committed locally** on `codex/assetkit-v2-finish` through Slice 2C at `5fa45cad`. The [consolidated Object Library backup](#slice-2d--consolidated-recovery-preparation) is at pre-upload review. The rollback baseline is `c23d9e03`, which includes the Slice 1.1 replay repairs. [Batch 1 handoff](asset-reconciliation-wave-2-batch-1-handoff.md) · [Batch 2 handoff](asset-reconciliation-wave-2-batch-2-handoff.md)
 
 ## Destination and baseline
 
@@ -198,3 +198,24 @@ The existing Worked validator accepts its documented native-unit conversion. A c
 All 14 retained owners replayed their exact mesh identities. The early-limited owner still pinned the rebuild script from before the Batch 1 sharing change in `107e997c`. Updating that source pin reproduced its three owned and four reused meshes exactly through the normal entry point. The nuchal donor’s rebuild and witness pins also lagged the Batch 1 sharing change. The pinned Blender replay reproduced the exact governed meshes, and the witness read them successfully before the pins were refreshed. These pin repairs affect the owner records. The Worked reseal binds the selected placements while retaining all 195 registered chapter rows and their 31 measurement mark objects. The existing left-foot verifier reproduced zero intersecting faces and all 15 saved and adjacent runtime cuts, with a worst contour p95 of 0.094 mm. The saved evidence and its signed history remain available at their original identities.
 
 The original Wave 5B authoring release was rebuilt from `7f6ccef1` using the locally verified packs and embedded cardiac textures. Its manifest reproduced `18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0`. All five affected visit builders ran with their original inputs. The first-abnormal builder recalculated the M-mode depth 0.000000067 mm deeper than its issued value. The delivered chapter retained the exact signed depth. The final Worked receipt is `13d77e5651bd7cbe89696d8794300f0d7de11cd816486fe695518f4dc072ebee`. The two seals matched byte-for-byte. In the fresh restore, all ten replaced aliases supplied the qualified donor bytes and all five affected pages supplied the intended placement matrices. Actual browser playback matched every pixel in 98 sampled frames, including the donor controls. The ectopic sac caliper remained 18.0 mm, and both affected first-trimester M-modes retained 150 bpm over three cycles in 1.20 s. The final Gallery manifest `9e0c209677303e702396121a6986e74cb0da1c630cbcbd319a25a7ad80bbbcf0` covers all 11,389 previous routes. Fifteen changed. Across the seven retired meshes, Git LFS usage fell by 191,048 B. The packed release fell by 192,464 B. The complete per-binding table, original controls, paired browser frames, replay comparisons and negative tests are retained in `.artifacts/wave-2/`.
+
+### Slice 2D · Consolidated recovery preparation
+
+The local preflight reconciled the committed ledger, Git index and staged blobs at `5fa45cad`. The upload decision is pending. The per-member receipt is retained locally at `.artifacts/wave-2/2d/preflight.json`.
+
+All 34 retired LFS paths match their historical Git pointers and their staged copies. The 30 distinct blobs total 59,130,076 bytes. The 34 named archive members total 59,291,556 payload bytes before ZIP overhead. The ledger SHA-256 is `fb04693a0d8ed26e8e4958531e18392ea5d2e1a02a62acbdbbf3d659fbe36140`.
+
+| Retirement | Source | Removal | Original paths |
+| --- | --- | --- | ---: |
+| Exact duplicate meshes | `21c5e9e4` | `107e997c` | 10 |
+| Ultrasound stragglers | `107e997c` | `ebc68d00` | 7 |
+| Trachea metadata edition | `ebc68d00` | `d656454e` | 1 |
+| Muscle and skeleton controls | `d656454e` | `846d30c8` | 2 |
+| HRA lobes and fat | `1883ad43` | `04270a5b` | 7 |
+| Rigid pregnancy placements | `90e3c581` | `5fa45cad` | 7 |
+
+The 34 paths and digests have no matches in the protected import or documented restricted inventories at their source commits or the audited tip. All 591 import paths retain their exact entries. Historical owner records bind each staged export. The ten duplicate paths match the source-era canonical pointers and exact baseline Gallery routes. The two canonical copies later retired in Slice 2C have separate staged recovery entries. All seven Slice 2C rights notes match the exact public Worked routes in the checked Slice 2A Gallery. Three GLBs had exact public Gallery delivery entries at staging. The HRA entries retain the pinned source attribution. The collection includes project-authored meshes whose notes declare no separate public reuse license. Those exact copies are included for an owner-controlled backup after approval of the exact plan. Existing reuse terms and credits apply.
+
+Unique LFS reachability fell from **1,157,635,446 B** at `c23d9e03` to **1,106,661,360 B** at `5fa45cad`, saving **50,974,086 B**. These totals count each reachable OID once and exclude cache cleanup. The verified local Gallery changed from `68f6f712a48b573c3569327539bcb4669928479a9916086a27afc0a34645841f` (11,392 routes, 1,673 packs, 1,428,881,318 B) to `9e0c209677303e702396121a6986e74cb0da1c630cbcbd319a25a7ad80bbbcf0` (11,389 routes, 1,663 packs, 1,421,357,657 B). The complete local release including its manifest saved **7,523,661 B**. All 6,866 checked poses, scans and sections retained identical hashes and sizes.
+
+The destination is Object Library, collection `asset-reconciliation-wave-2`, under `library/med-assets/collections/`. Obtain independent Astra review and explicit approval of the exact plan hash before applying it. After approval, anonymously read back every chunk and restore every historical path to a fresh directory. Verify the pinned archive catalog and empty stage before local closeout.
