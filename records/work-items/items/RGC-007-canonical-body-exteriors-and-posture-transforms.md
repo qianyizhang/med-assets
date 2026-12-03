@@ -88,3 +88,35 @@ The retained-path check found a Gallery Library reader and a sweep reader for ea
 ### Local gates
 
 Offline verification passed with 303 Python tests and seven Gallery Node suites. Payload integrity verified 2,680 local LFS files and both embedded texture checks. All 202 AssetKit tests and all 17 ultrasound runtime tests passed. Checkpoint projection reproduced every baseline player route and rejected a missing or altered pilot field. The isolated Workbench build passed its review and playback gates.
+
+### Proposed first physical retirement
+
+Start with the **survey areola**. At `72355c93` it has one current LFS pointer, one 2,203,772-byte Gallery pack, a reproducible upstream recipe and no exact Worked alias. The focused areola remains a canonical input. A one-slot build against the ordinary baseline would replace that pack with a 364,716-byte field, saving 1,839,056 release payload bytes before shared code and manifest overhead. Generating the field saves 2,203,772 bytes from a fresh checkout of current LFS. Storing the field in LFS instead would save 1,839,056 bytes. Historical commits and existing LFS storage have separate retention.
+
+#### Readers at the pilot commit
+
+All seven targets are admitted Gallery Library downloads. [The Library](../../../sites/anatomy-gallery/app/src/content/gallery/sweep-library.js) constructs their exact geometry URLs. [Discovery assembly](../../../sites/anatomy-gallery/tools/ultrasound_discovery.py) reads the hydrated exports before [pilot preparation](../../../sites/anatomy-gallery/tools/exterior_pilot.py) checks for both input and result routes. The [field compiler](../../../models/breast_ultrasound/recipes/exterior-bindings/build.py) reads both mesh files for each delta. Workbench uses the result paths for [review scenes](../../../sites/workbench/ultrasound/frontend/assets-data.js) and [snapshot contexts](../../../sites/workbench/ultrasound/snapshot.py). The [checkpoint](../../../src/assetkit/ultrasound/chapter_survey.py) and [load-budget verifier](../../../src/assetkit/sweep_loads.py) check physical release claims. Exact review digests and teaching uses still identify the decoded geometry.
+
+| Baked target | Further dependency found beyond those shared readers |
+| --- | --- |
+| Survey areola | Standalone areola review and the lobe comparison's pinned scene context. The packed manifest has only the standalone geometry route for this digest. |
+| Survey fat | The [Worked fat package](../../../models/breast_worked_fat/asset.record.json) and its compiler read the survey mesh as donor for a different output. |
+| Survey ducts | The [survey torso evidence](../../../models/breast_ultrasound/recipes/torso-survey-r01/inputs.json) pins the ducts and nipple as signed context. |
+| Survey torso, nipple and lobes | [Breast supplemental screening](../../../lessons/ultrasound-anatomy/visits/breast-supplemental-screening/visit.json) uses all three through separate Worked URLs. |
+| Axilla torso | [Breast axillary node](../../../lessons/ultrasound-anatomy/visits/breast-axillary-node/visit.json) uses the exact articulated torso through a Worked URL. |
+
+Each old target occupies a distinct single-member pack. The extra Worked aliases share the member. Removing an alias alone saves zero pack bytes.
+
+#### One-slot change and acceptance
+
+1. Make the survey areola an exact recipe-backed export under its existing AssetKit identity. Resolve its bytes in build scratch when a reader needs them. Run the [adaptive recipe](../../../models/breast_ultrasound/recipes/areola-adaptive/README.md) from the pinned HRA donor, saved poses, stock geometry and frozen code. Feed that result to the field compiler. The breast declaration hash is pinned in Wave 5 metadata. Preserve the historical declaration and its HRA evidence locators if a current reader needs a new declaration.
+2. Enable only this binding in the ordinary candidate. Teach Discovery, pilot preparation and the checkpoint to accept its verified reconstruction as the result. Serve the Library's exact download from that reconstruction and use it for Workbench review, context and portable verification. A scratch decoded copy is sufficient for a file-based reader. Preserve the exact output hash and saved review. Verify a missing or corrupt field fails explicitly.
+3. Rehearse in a fresh checkout with the survey areola pointer absent. Require the ordinary build, exact Library download, Workbench witness, saved contact and section replay, browser checks and repository gates to pass. Inspect the new manifest and every pack for the old result digest. Compare full release bytes with the ordinary baseline, count current LFS pointers separately, and verify the original Worked routes. Remove that one pointer after the rehearsal. The rest of the pilot stays opt-in.
+
+Against the full seven-field pilot, removing only this pack would still leave the release about 2.05 MiB above the ordinary baseline. A one-slot candidate isolates the saving. For all seven, the upper bound on fresh-checkout LFS savings is 12,412,544 bytes if all fields are generated and the seven targets can retire. The pilot measured 7.69 MiB net across distinct playback bytes including runtime overhead.
+
+#### Rollback rehearsal
+
+The baseline seal `7fce3641dfef26d953d8b9ca285186bb13b910e053b922d26b3b5ccaf008ab09` restored into an empty directory with `gallery_release.mjs restore --from` using the local AssetKit final Gallery release. All seven recovered members matched their result digests. The baseline preview served HTTP 200 and exact bytes at all seven geometry URLs and all four Worked aliases. The pre-retirement Git pointer at `72355c93` also restored the exact survey areola through local LFS. These checks cover local rollback.
+
+The [Discovery collection](../../../transport/collection-archives.json) `ultrasound-gallery-discovery-01` restored both required acquisition ZIPs from the local recovery archive. A fresh run of the pinned areola recipe reproduced both meshes. Compiling from those scratch results reproduced field `c2c47a8d0ac5dbc9ba7edbedda8b040643b77c6aed890e3bbe648d8313417db1`. On 2026-12-03 the public Gallery returned 404 for each of the seven standalone digest URLs while its changelog returned 200. Public access logs, remote LFS retention and a fresh remote disaster restore were outside the rehearsal.
