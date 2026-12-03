@@ -376,3 +376,30 @@ def test_explicit_file_owner_only_applies_to_shared_inputs_and_evidence(tmp_path
     write_record(tmp_path, "consumer", document)
     with pytest.raises(AssetKitError):
         AssetRegistry.discover(tmp_path)
+
+
+def test_asset_scoped_evidence_follows_provider_and_rejects_nested_members(tmp_path):
+    provider = write_record(tmp_path, "old-provider", package("anatomy:test:provider")).parent
+    consumer = package()
+    ref = {"asset": "anatomy:test:provider", "member": "credit.txt"}
+    rev = consumer["assets"][0]["revisions"][0]
+    rev["frame"] = {"convention": "blender-z-up-m", "evidence": ref}
+    path = write_record(tmp_path, "consumer", consumer)
+    (provider / "credit.txt").write_text("Attribution")
+    moved = tmp_path / "relocated"
+    provider.rename(moved)
+    registry = AssetRegistry.discover(tmp_path)
+    result = registry.require_export(
+        ExportRef(asset="anatomy:test:mesh", revision="r01", export="mesh")
+    )
+    assert result.frame is not None and result.frame.evidence == "relocated/credit.txt"
+    write_record(tmp_path, "relocated/child", package("anatomy:test:child"))
+    for value in (
+        {"asset": "anatomy:test:missing", "member": "credit.txt"},
+        {"asset": "anatomy:test:provider", "member": "../consumer/asset.record.json"},
+        {"asset": "anatomy:test:provider", "member": "child/details.txt"},
+    ):
+        rev["frame"]["evidence"] = value
+        path.write_text(json.dumps(consumer))
+        with pytest.raises(AssetKitError):
+            AssetRegistry.discover(tmp_path)

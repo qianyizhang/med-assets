@@ -1,164 +1,177 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:ectopic-pregnancy-ultrasound",
-  "title": "Right tubal ectopic pregnancy · HRA-adapted teaching model",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/ectopic_pregnancy_ultrasound",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
-      "title": "Native right ovary and tube · Human Reference Atlas",
-      "sourceType": "governed export",
-      "subject": "HRA female reference atlas",
-      "path": "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb",
-      "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
-      "bytes": 681552,
-      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
-      "url": "https://doi.org/10.48539/HBM952.XJJV.857",
-      "evidence": [
+      "assetId": "anatomy:authored:ectopic-pregnancy-ultrasound",
+      "title": "Right tubal ectopic pregnancy · HRA-adapted teaching model",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
         {
-          "path": "sources/datasets/hra/ovary-tubal-context/ATTRIBUTION.md",
-          "sha256": "a87db1d8094e1621d82a2be08465a08dac13db4c00d52173b59a28f644b3ac49"
+          "sourceId": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+          "title": "Native right ovary and tube · Human Reference Atlas",
+          "sourceType": "governed export",
+          "subject": "HRA female reference atlas",
+          "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+          "bytes": 681552,
+          "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+          "url": "https://doi.org/10.48539/HBM952.XJJV.857",
+          "evidence": [
+            {
+              "path": {
+                "owner": "sources/datasets/hra",
+                "member": "ovary-tubal-context/ATTRIBUTION.md"
+              },
+              "sha256": "a87db1d8094e1621d82a2be08465a08dac13db4c00d52173b59a28f644b3ac49"
+            },
+            {
+              "path": {
+                "owner": "sources/datasets/hra",
+                "member": "ovary-tubal-context/frame-evidence.json"
+              },
+              "sha256": "356fa9dee0abd8541e94cb91ab39ebe4cdc88f77fdf8ebb607a8e6f05b476b73"
+            }
+          ],
+          "ref": {
+            "asset": "anatomy:hra:ovaries",
+            "revision": "hra-ovary-tubal-r01",
+            "export": "reference"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "partId": "right-ovary",
+          "label": "Right ovary",
+          "registration": "native"
         },
         {
-          "path": "sources/datasets/hra/ovary-tubal-context/frame-evidence.json",
-          "sha256": "356fa9dee0abd8541e94cb91ab39ebe4cdc88f77fdf8ebb607a8e6f05b476b73"
+          "partId": "right-uterine-tube",
+          "label": "Right tube · isthmus and widened ampulla",
+          "registration": "native"
+        },
+        {
+          "partId": "tubal-gestational-sac",
+          "label": "Tubal gestational sac",
+          "registration": "native"
+        },
+        {
+          "partId": "yolk-sac",
+          "label": "Yolk sac",
+          "registration": "native"
         }
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "right-ovary",
-      "label": "Right ovary",
-      "registration": "native"
-    },
-    {
-      "partId": "right-uterine-tube",
-      "label": "Right tube · isthmus and widened ampulla",
-      "registration": "native"
-    },
-    {
-      "partId": "tubal-gestational-sac",
-      "label": "Tubal gestational sac",
-      "registration": "native"
-    },
-    {
-      "partId": "yolk-sac",
-      "label": "Yolk sac",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
-      "status": "provisional",
-      "recipe": "rebuild.py",
-      "sourceIds": [
-        "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference"
       ],
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/ectopic_pregnancy_ultrasound/README.md",
-        "case": "ectopic-teaching",
-        "millimetresPerUnit": 1.0
-      },
-      "partIds": [
-        "right-ovary",
-        "right-uterine-tube",
-        "tubal-gestational-sac",
-        "yolk-sac"
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "sourceIds": [
+            "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md",
+            "case": "ectopic-teaching",
+            "millimetresPerUnit": 1.0
+          },
+          "partIds": [
+            "right-ovary",
+            "right-uterine-tube",
+            "tubal-gestational-sac",
+            "yolk-sac"
+          ],
+          "exports": [
+            {
+              "id": "right-ovary",
+              "format": "mesh",
+              "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
+              "bytes": 7412,
+              "triangles": 410,
+              "partIds": [
+                "right-ovary"
+              ],
+              "localPath": "exports/r01/right-ovary.mesh"
+            },
+            {
+              "id": "right-uterine-tube",
+              "format": "mesh",
+              "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
+              "bytes": 117008,
+              "triangles": 6500,
+              "partIds": [
+                "right-uterine-tube"
+              ],
+              "localPath": "exports/r01/right-uterine-tube.mesh"
+            },
+            {
+              "id": "tubal-gestational-sac",
+              "format": "mesh",
+              "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
+              "bytes": 66296,
+              "triangles": 3680,
+              "partIds": [
+                "tubal-gestational-sac"
+              ],
+              "localPath": "exports/r01/tubal-gestational-sac.mesh"
+            },
+            {
+              "id": "yolk-sac",
+              "format": "mesh",
+              "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
+              "bytes": 34328,
+              "triangles": 1904,
+              "partIds": [
+                "yolk-sac"
+              ],
+              "localPath": "exports/r01/yolk-sac.mesh"
+            }
+          ],
+          "qualifications": []
+        }
       ],
+      "artifacts": [],
       "exports": [
         {
-          "id": "right-ovary",
-          "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-ovary.mesh",
-          "format": "mesh",
           "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
           "bytes": 7412,
           "triangles": 410,
-          "partIds": [
-            "right-ovary"
-          ]
+          "localPath": "exports/r01/right-ovary.mesh"
         },
         {
-          "id": "right-uterine-tube",
-          "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-uterine-tube.mesh",
-          "format": "mesh",
           "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
           "bytes": 117008,
           "triangles": 6500,
-          "partIds": [
-            "right-uterine-tube"
-          ]
+          "localPath": "exports/r01/right-uterine-tube.mesh"
         },
         {
-          "id": "tubal-gestational-sac",
-          "path": "models/ectopic_pregnancy_ultrasound/exports/r01/tubal-gestational-sac.mesh",
-          "format": "mesh",
           "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
           "bytes": 66296,
           "triangles": 3680,
-          "partIds": [
-            "tubal-gestational-sac"
-          ]
+          "localPath": "exports/r01/tubal-gestational-sac.mesh"
         },
         {
-          "id": "yolk-sac",
-          "path": "models/ectopic_pregnancy_ultrasound/exports/r01/yolk-sac.mesh",
-          "format": "mesh",
           "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
           "bytes": 34328,
           "triangles": 1904,
-          "partIds": [
-            "yolk-sac"
-          ]
+          "localPath": "exports/r01/yolk-sac.mesh"
         }
       ],
-      "qualifications": []
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "The governed HRA atlas supplies right ovarian and tubal exterior context. The widened ampulla, gestational sac and yolk sac are authored teaching geometry in the donor frame.",
+        "The model shows the relative location of the sac and the distinct ovary. The distal tube ends at the native ampullary seam and the medial and distal cut rims are editorial closures.",
+        "The worked acquisition supplies the saved measurement, sweep, and diagnostic context. The companion has no patient registration, motion, flow, embryo, or clinical grading."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-ovary.mesh",
-      "sha256": "5284c6349d70a1152dedb86ad27baa705608e69a95d0c770e008ede408b83bd3",
-      "bytes": 7412,
-      "triangles": 410
-    },
-    {
-      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/right-uterine-tube.mesh",
-      "sha256": "15cb31304fb6e53c83dbd146d8ad4a57758effbf17aaca980286b914e8117e3f",
-      "bytes": 117008,
-      "triangles": 6500
-    },
-    {
-      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/tubal-gestational-sac.mesh",
-      "sha256": "f41fad33c14f23a3d24a4f63da0c63d06b6c0072dd8e49ba05c85dd21643380b",
-      "bytes": 66296,
-      "triangles": 3680
-    },
-    {
-      "path": "models/ectopic_pregnancy_ultrasound/exports/r01/yolk-sac.mesh",
-      "sha256": "1de2731e7f65048d8766d564c3c340b6cb7ce84e845f38a2f9f7ea110565735b",
-      "bytes": 34328,
-      "triangles": 1904
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "The governed HRA atlas supplies right ovarian and tubal exterior context. The widened ampulla, gestational sac and yolk sac are authored teaching geometry in the donor frame.",
-    "The model shows the relative location of the sac and the distinct ovary. The distal tube ends at the native ampullary seam and the medial and distal cut rims are editorial closures.",
-    "The worked acquisition supplies the saved measurement, sweep, and diagnostic context. The companion has no patient registration, motion, flow, embryo, or clinical grading."
   ]
 }

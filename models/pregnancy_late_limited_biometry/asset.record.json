@@ -1,265 +1,304 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:pregnancy-late-limited-biometry",
-  "title": "Modeled late-trimester limited biometry",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/pregnancy_late_limited_biometry",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "source:authored:pregnancy-late-limited-biometry",
-      "title": "Frozen 32-week limited Worked biometry and exact native donor meshes",
-      "sourceType": "project-authored fitted anatomy",
-      "subject": "authored-pregnancy-32-weeks",
-      "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
-      "path": "models/pregnancy_late_limited_biometry/rebuild.py",
-      "sha256": "1e283acece72977213e2dd0d0e3006ba9d7d745edafde12e4e7b8d24cab38a3d",
-      "bytes": 7378,
-      "evidence": [
+      "assetId": "anatomy:authored:pregnancy-late-limited-biometry",
+      "title": "Modeled late-trimester limited biometry",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
         {
-          "path": "experiments/ultrasound-sweep/gestational_anatomy.py",
-          "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
-          "bytes": 28489
-        },
-        {
-          "path": "experiments/ultrasound-sweep/geometry.py",
-          "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
-          "bytes": 1475
-        },
-        {
-          "path": "experiments/ultrasound-sweep/prepare_scenes.py",
-          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
-          "bytes": 5064
-        },
-        {
-          "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-model.js",
-          "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
-          "bytes": 12659
-        },
-        {
-          "path": "experiments/ultrasound-sweep/cases/pregnancy/playable-chapters.js",
-          "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
-          "bytes": 24502
-        },
-        {
-          "path": "experiments/ultrasound-sweep/cases/pregnancy/cases.json",
-          "sha256": "e4efe163b4fa7facafc3c8215a55c9f7f62c56c0b20bc773adee05926a29ce8e",
-          "bytes": 39299
-        },
-        {
-          "path": "models/pregnancy_late_ultrasound/asset.record.json",
-          "sha256": "3535f6f08f8c575317d035aa789af292ae7f7f1bb357155ac9c1e72ea3475c73",
-          "bytes": 31474
-        },
-        {
-          "path": "models/pregnancy_late_ultrasound/exports/r05/cavum.mesh",
-          "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
-          "bytes": 47984
-        },
-        {
-          "path": "models/pregnancy_late_ultrasound/exports/fetal-tail-r01/falx.mesh",
-          "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
-          "bytes": 36032
-        },
-        {
-          "path": "models/pregnancy_late_ultrasound/exports/r05/thalami.mesh",
-          "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
-          "bytes": 159464
-        },
-        {
-          "path": "models/pregnancy_late_ultrasound/exports/r05/stomach.mesh",
-          "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
-          "bytes": 107168
-        },
-        {
-          "path": "models/pregnancy_late_ultrasound/exports/r05/umbilical-vein.mesh",
-          "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
-          "bytes": 118400
+          "sourceId": "source:authored:pregnancy-late-limited-biometry",
+          "title": "Frozen 32-week limited Worked biometry and exact native donor meshes",
+          "sourceType": "project-authored fitted anatomy",
+          "subject": "authored-pregnancy-32-weeks",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "path": "rebuild.py",
+          "sha256": "2d8535b1237334ea52a09757d87eec4f178bf42999cda75bf994f0dd4adc31fa",
+          "bytes": 7404,
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "gestational_anatomy.py"
+              },
+              "sha256": "607aa617bbecc5f60af4b0095e92e029872dddd5e3c5077c7eb83346a4fd2104",
+              "bytes": 28489
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "geometry.py"
+              },
+              "sha256": "ae5fdc741c5aabfc2f8f76f3c8d532a4d46e877287aa89f4a30236472555c01b",
+              "bytes": 1475
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "cases/pregnancy/playable-model.js"
+              },
+              "sha256": "b7b1e8cf728ab23a6eb3632f15fb6e898cbd539c88c7627ceedb939e29c35576",
+              "bytes": 12659
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "cases/pregnancy/playable-chapters.js"
+              },
+              "sha256": "032cc06b7cbc853475b4da93c9aac6488444e856c8568afc742e57ffe338bfa3",
+              "bytes": 24502
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "cases/pregnancy/cases.json"
+              },
+              "sha256": "e4efe163b4fa7facafc3c8215a55c9f7f62c56c0b20bc773adee05926a29ce8e",
+              "bytes": 39299
+            },
+            {
+              "path": {
+                "owner": "records/package-evidence/ff7ca09c",
+                "member": "models--pregnancy_late_ultrasound--asset.record.json.original"
+              },
+              "sha256": "3535f6f08f8c575317d035aa789af292ae7f7f1bb357155ac9c1e72ea3475c73",
+              "bytes": 31474
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:pregnancy-late",
+                "member": "exports/r05/cavum.mesh"
+              },
+              "sha256": "ad858f799a24cf499d9faed9971b18e732a662c26b583f011ba90c1df194bc79",
+              "bytes": 47984
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:pregnancy-late",
+                "member": "exports/fetal-tail-r01/falx.mesh"
+              },
+              "sha256": "40632cb0160e89bd874ecc72abd7accd9ea01b01502ac5aada9e1c1fd1be271a",
+              "bytes": 36032
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:pregnancy-late",
+                "member": "exports/r05/thalami.mesh"
+              },
+              "sha256": "078b9b5b29aa1caabf38414331e37bc4979a655adc53b1c87bf255dd62184046",
+              "bytes": 159464
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:pregnancy-late",
+                "member": "exports/r05/stomach.mesh"
+              },
+              "sha256": "1c814351239544531abe21d929035fe38761d6c4c113bf8a598b31050d4bb4d7",
+              "bytes": 107168
+            },
+            {
+              "path": {
+                "asset": "anatomy:authored:pregnancy-late",
+                "member": "exports/r05/umbilical-vein.mesh"
+              },
+              "sha256": "6eb10a3f9dac4e031e48830569f0355620efea64566280ce1c984dd89858a8a5",
+              "bytes": 118400
+            }
+          ],
+          "limitations": [
+            "Calibrated outer head and ossified shaft geometry supports the named modeled planes. The abdominal skin shell provides a shadowed positive control and supplies no retained AC measurement."
+          ]
         }
       ],
-      "limitations": [
-        "Calibrated outer head and ossified shaft geometry supports the named modeled planes. The abdominal skin shell provides a shadowed positive control and supplies no retained AC measurement."
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "abdomen",
-      "label": "Abdomen",
-      "registration": "native"
-    },
-    {
-      "partId": "cavum",
-      "label": "Cavum",
-      "registration": "native"
-    },
-    {
-      "partId": "falx",
-      "label": "Falx",
-      "registration": "native"
-    },
-    {
-      "partId": "femur",
-      "label": "Femur",
-      "registration": "native"
-    },
-    {
-      "partId": "head",
-      "label": "Head",
-      "registration": "native"
-    },
-    {
-      "partId": "stomach",
-      "label": "Stomach",
-      "registration": "native"
-    },
-    {
-      "partId": "thalami",
-      "label": "Thalami",
-      "registration": "native"
-    },
-    {
-      "partId": "umbilical-vein",
-      "label": "Umbilical vein",
-      "registration": "native"
-    },
-    {
-      "partId": "intracranial-tissue",
-      "label": "Modeled intracranial tissue",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
-      "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "case": "authored-pregnancy-32-weeks",
-        "millimetresPerUnit": 1.5,
-        "evidence": "models/pregnancy_late_limited_biometry/README.md"
-      },
-      "sourceIds": [
-        "source:authored:pregnancy-late-limited-biometry"
+      "parts": [
+        {
+          "partId": "abdomen",
+          "label": "Abdomen",
+          "registration": "native"
+        },
+        {
+          "partId": "cavum",
+          "label": "Cavum",
+          "registration": "native"
+        },
+        {
+          "partId": "falx",
+          "label": "Falx",
+          "registration": "native"
+        },
+        {
+          "partId": "femur",
+          "label": "Femur",
+          "registration": "native"
+        },
+        {
+          "partId": "head",
+          "label": "Head",
+          "registration": "native"
+        },
+        {
+          "partId": "stomach",
+          "label": "Stomach",
+          "registration": "native"
+        },
+        {
+          "partId": "thalami",
+          "label": "Thalami",
+          "registration": "native"
+        },
+        {
+          "partId": "umbilical-vein",
+          "label": "Umbilical vein",
+          "registration": "native"
+        },
+        {
+          "partId": "intracranial-tissue",
+          "label": "Modeled intracranial tissue",
+          "registration": "native"
+        }
       ],
-      "partIds": [
-        "abdomen",
-        "cavum",
-        "falx",
-        "femur",
-        "head",
-        "stomach",
-        "thalami",
-        "umbilical-vein",
-        "intracranial-tissue"
-      ],
-      "exports": [
+      "revisions": [
         {
-          "id": "abdomen",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/abdomen.mesh",
-          "sha256": "ec27e61aa9e74e86b9ee1b9babde81bde481ff81e51be80dbee40ce3949b1281",
-          "bytes": 147512,
-          "format": "mesh",
-          "triangles": 8192,
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-32-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "sourceIds": [
+            "source:authored:pregnancy-late-limited-biometry"
+          ],
           "partIds": [
-            "abdomen"
-          ]
-        },
-        {
-          "id": "cavum",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/cavum.mesh",
-          "sha256": "dfa2b2b80de9ad849dee049ed639e556c098997db7261358068959966822937c",
-          "bytes": 47984,
-          "format": "mesh",
-          "triangles": 2664,
-          "partIds": [
-            "cavum"
-          ]
-        },
-        {
-          "id": "falx",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/falx.mesh",
-          "sha256": "4a0464cf799bef39bf30fba75a1ccd66acc294fb8891ad8af2f04fae7c9aa793",
-          "bytes": 36032,
-          "format": "mesh",
-          "triangles": 2000,
-          "partIds": [
-            "falx"
-          ]
-        },
-        {
-          "id": "femur",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/femur.mesh",
-          "sha256": "88dcf4e9ea5848cf1e8f90b4f7aa8505def81c15dbdf3157cd5e505d5f8c1c3a",
-          "bytes": 9248,
-          "format": "mesh",
-          "triangles": 512,
-          "partIds": [
-            "femur"
-          ]
-        },
-        {
-          "id": "head",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/head.mesh",
-          "sha256": "a1d5cea0a99f37a8a1b3b03ca2082389eba6794f1ef4add8a2f9282e42945232",
-          "bytes": 138296,
-          "format": "mesh",
-          "triangles": 7680,
-          "partIds": [
-            "head"
-          ]
-        },
-        {
-          "id": "stomach",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/stomach.mesh",
-          "sha256": "bf430a64d1a0a5641fa04896d33c5b55b1dd1c556f19ab841de50fa26eb0cb85",
-          "bytes": 107168,
-          "format": "mesh",
-          "triangles": 5952,
-          "partIds": [
-            "stomach"
-          ]
-        },
-        {
-          "id": "thalami",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/thalami.mesh",
-          "sha256": "97f56decfdb8ff079cbc8493c1d3b9e6b2456843502ff56c480a9f1befee7455",
-          "bytes": 159464,
-          "format": "mesh",
-          "triangles": 8856,
-          "partIds": [
-            "thalami"
-          ]
-        },
-        {
-          "id": "umbilical-vein",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/umbilical-vein.mesh",
-          "sha256": "c2b3007a89f434258a014256605282d93b2bcd7038186407ad9df6fa646718e5",
-          "bytes": 118400,
-          "format": "mesh",
-          "triangles": 6576,
-          "partIds": [
-            "umbilical-vein"
-          ]
-        },
-        {
-          "id": "intracranial-tissue",
-          "path": "models/pregnancy_late_limited_biometry/exports/r01/intracranial-tissue.mesh",
-          "sha256": "24ff5724271305daf566c5e12bf93d254f9a54693e5153ee689e538bda6e984a",
-          "bytes": 69152,
-          "format": "mesh",
-          "triangles": 3840,
-          "partIds": [
+            "abdomen",
+            "cavum",
+            "falx",
+            "femur",
+            "head",
+            "stomach",
+            "thalami",
+            "umbilical-vein",
             "intracranial-tissue"
+          ],
+          "exports": [
+            {
+              "id": "abdomen",
+              "sha256": "ec27e61aa9e74e86b9ee1b9babde81bde481ff81e51be80dbee40ce3949b1281",
+              "bytes": 147512,
+              "format": "mesh",
+              "triangles": 8192,
+              "partIds": [
+                "abdomen"
+              ],
+              "localPath": "exports/r01/abdomen.mesh"
+            },
+            {
+              "id": "cavum",
+              "sha256": "dfa2b2b80de9ad849dee049ed639e556c098997db7261358068959966822937c",
+              "bytes": 47984,
+              "format": "mesh",
+              "triangles": 2664,
+              "partIds": [
+                "cavum"
+              ],
+              "localPath": "exports/r01/cavum.mesh"
+            },
+            {
+              "id": "falx",
+              "sha256": "4a0464cf799bef39bf30fba75a1ccd66acc294fb8891ad8af2f04fae7c9aa793",
+              "bytes": 36032,
+              "format": "mesh",
+              "triangles": 2000,
+              "partIds": [
+                "falx"
+              ],
+              "localPath": "exports/r01/falx.mesh"
+            },
+            {
+              "id": "femur",
+              "sha256": "88dcf4e9ea5848cf1e8f90b4f7aa8505def81c15dbdf3157cd5e505d5f8c1c3a",
+              "bytes": 9248,
+              "format": "mesh",
+              "triangles": 512,
+              "partIds": [
+                "femur"
+              ],
+              "localPath": "exports/r01/femur.mesh"
+            },
+            {
+              "id": "head",
+              "sha256": "a1d5cea0a99f37a8a1b3b03ca2082389eba6794f1ef4add8a2f9282e42945232",
+              "bytes": 138296,
+              "format": "mesh",
+              "triangles": 7680,
+              "partIds": [
+                "head"
+              ],
+              "localPath": "exports/r01/head.mesh"
+            },
+            {
+              "id": "stomach",
+              "sha256": "bf430a64d1a0a5641fa04896d33c5b55b1dd1c556f19ab841de50fa26eb0cb85",
+              "bytes": 107168,
+              "format": "mesh",
+              "triangles": 5952,
+              "partIds": [
+                "stomach"
+              ],
+              "localPath": "exports/r01/stomach.mesh"
+            },
+            {
+              "id": "thalami",
+              "sha256": "97f56decfdb8ff079cbc8493c1d3b9e6b2456843502ff56c480a9f1befee7455",
+              "bytes": 159464,
+              "format": "mesh",
+              "triangles": 8856,
+              "partIds": [
+                "thalami"
+              ],
+              "localPath": "exports/r01/thalami.mesh"
+            },
+            {
+              "id": "umbilical-vein",
+              "sha256": "c2b3007a89f434258a014256605282d93b2bcd7038186407ad9df6fa646718e5",
+              "bytes": 118400,
+              "format": "mesh",
+              "triangles": 6576,
+              "partIds": [
+                "umbilical-vein"
+              ],
+              "localPath": "exports/r01/umbilical-vein.mesh"
+            },
+            {
+              "id": "intracranial-tissue",
+              "sha256": "24ff5724271305daf566c5e12bf93d254f9a54693e5153ee689e538bda6e984a",
+              "bytes": 69152,
+              "format": "mesh",
+              "triangles": 3840,
+              "partIds": [
+                "intracranial-tissue"
+              ],
+              "localPath": "exports/r01/intracranial-tissue.mesh"
+            }
           ]
         }
       ]

@@ -1,0 +1,192 @@
+{
+  "anatomy:authored:s1233-aaa-thrombus/anatomy:s1233:aorta@ultrasound-r01:aorta-screening": {
+    "sha256": "3fd9534d75dd1616cb8620a0dc0671f41d0f757777ea14c2e62ca83cac2c0e73",
+    "issued": {
+      "sourceId": "anatomy:s1233:aorta@ultrasound-r01:aorta-screening",
+      "title": "s1233 aortic screening exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/aorta/asset.record.json",
+      "path": "models/aorta/exports/ultrasound-r01/aorta-screening.mesh",
+      "sha256": "b86b0ddf676f06fdec365a92d569eaaec2947cb4dbb3fefd26f0e47faa7fed6d",
+      "bytes": 89852,
+      "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop label-source notices.",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  },
+  "anatomy:authored:atrioventricular-leaflets/anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full": {
+    "sha256": "ac55afc52a2e1e375c00fc3779eeffefbb23a0f6cebc145e73be588da0db03b7",
+    "issued": {
+      "sourceId": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "title": "Governed Cardiac Atlas static ED full export",
+      "sourceType": "governed project-authored cardiac atlas",
+      "record": "heart/Cardiac_Atlas/asset.record.json",
+      "subject": "cardiac-av-teaching",
+      "path": "heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb",
+      "sha256": "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+      "bytes": 4864488,
+      "license": "Project-authored analytic Cardiac Atlas. No separate public reuse license is declared.",
+      "evidence": [
+        {
+          "path": "heart/Cardiac_Atlas/exports/EXPORT_CONTRACT.json"
+        },
+        {
+          "path": "heart/Cardiac_Atlas/docs/README.md"
+        }
+      ],
+      "limitations": [
+        "Illustrative annular paths and leaflet profile references. The atlas is not a clinical image or patient-derived specimen."
+      ]
+    }
+  },
+  "anatomy:authored:s1127-carotid-plaque/anatomy:s1127:carotid-right@r01:neck": {
+    "sha256": "f85273377ebef2d5446a7238afa80d09427823175fdc601ec41846da9aae6160",
+    "issued": {
+      "sourceId": "anatomy:s1127:carotid-right@r01:neck",
+      "title": "Governed s1127 right common carotid neck crop",
+      "subject": "s1127",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/carotid_right_s1127/asset.record.json",
+      "path": "models/carotid_right_s1127/exports/r01/neck.mesh",
+      "sha256": "5b4f14f95cabc4e5049e642eba979e0fea32971541eec4ff13dcfe6814835862",
+      "bytes": 29732,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263",
+      "limitations": [
+        "The neck crop resolves the external right common carotid course and contains no separated internal/external branches or focal plaque."
+      ]
+    }
+  },
+  "anatomy:authored:ectopic-pregnancy-ultrasound/anatomy:hra:ovaries@hra-ovary-tubal-r01:reference": {
+    "sha256": "8ce6c3b61713aaff0cf8e98764732d167354b05f5c3e113f939c0eda37101128",
+    "issued": {
+      "sourceId": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+      "title": "Native right ovary and tube · Human Reference Atlas",
+      "sourceType": "governed export",
+      "subject": "HRA female reference atlas",
+      "path": "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb",
+      "sha256": "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+      "bytes": 681552,
+      "license": "CC BY 4.0 · Kristen Browne and Heidi Schlehlein, HuBMAP / HRA",
+      "url": "https://doi.org/10.48539/HBM952.XJJV.857",
+      "evidence": [
+        {
+          "path": "sources/datasets/hra/ovary-tubal-context/ATTRIBUTION.md",
+          "sha256": "a87db1d8094e1621d82a2be08465a08dac13db4c00d52173b59a28f644b3ac49"
+        },
+        {
+          "path": "sources/datasets/hra/ovary-tubal-context/frame-evidence.json",
+          "sha256": "356fa9dee0abd8541e94cb91ab39ebe4cdc88f77fdf8ebb607a8e6f05b476b73"
+        }
+      ]
+    }
+  },
+  "anatomy:authored:s1233-gallbladder-calculus/anatomy:s1233:gallbladder@r01:gallbladder": {
+    "sha256": "a7b114a29d82f9e8b50e10fc63f6d887cd1b27f02a8ed7065be4303a7181748a",
+    "issued": {
+      "sourceId": "anatomy:s1233:gallbladder@r01:gallbladder",
+      "title": "Governed s1233 gallbladder r01 exterior",
+      "subject": "s1233",
+      "sourceType": "governed export",
+      "path": "models/gallbladder_s1233/exports/r01/gallbladder.mesh",
+      "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+      "bytes": 34952,
+      "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
+      "evidence": [
+        {
+          "path": "models/gallbladder_s1233/asset.record.json",
+          "sha256": "1b4ade18db2a966855ccd5ffe7325c8741309ec52cac0ce6f4e94e1b64ad053d"
+        }
+      ],
+      "limitations": [
+        "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy."
+      ]
+    }
+  },
+  "anatomy:authored:s1233-hepatic-veins/anatomy:s1233:liver-window@r02:liver": {
+    "sha256": "67b265d2019da9685aa99618677f01189ad976224877013316d7d811bc16005a",
+    "issued": {
+      "sourceId": "anatomy:s1233:liver-window@r02:liver",
+      "title": "s1233 liver exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/liver_s1233/asset.record.json",
+      "path": "models/liver_s1233/exports/r02/liver.mesh",
+      "sha256": "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1",
+      "bytes": 216032,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  },
+  "anatomy:authored:s1233-hepatic-veins/anatomy:s1233:ivc@r01:abdominal": {
+    "sha256": "d9168aa8e79b8a5a6a0e65d667449277da7c1d24320b708b479aa856560d584f",
+    "issued": {
+      "sourceId": "anatomy:s1233:ivc@r01:abdominal",
+      "title": "s1233 abdominal inferior vena cava exterior",
+      "sourceType": "governed CT-derived exterior",
+      "record": "models/ivc_s1233/asset.record.json",
+      "path": "models/ivc_s1233/exports/r01/abdominal.mesh",
+      "sha256": "0ccc3c04dc2528ce211cde5119140a6450ae28172ef5f2b6d02178a786ef3ea0",
+      "bytes": 108032,
+      "license": "CC BY 4.0; retain the Workshop label-source notices",
+      "url": "https://zenodo.org/records/10047263"
+    }
+  },
+  "anatomy:authored:s1233-renal-obstruction/anatomy:s1233:kidney-right@r01:kidney-right": {
+    "sha256": "432de9577db202e17110564a821253d87483380e2d291735570d8d48f65957ab",
+    "issued": {
+      "sourceId": "anatomy:s1233:kidney-right@r01:kidney-right",
+      "title": "Governed s1233 right kidney r01 exterior",
+      "sourceType": "governed upstream export",
+      "subject": "s1233",
+      "path": "models/kidney_right_s1233/exports/r01/kidney-right.mesh",
+      "sha256": "1b6ac9eed1ae01c2fdff12d203dd82b00dea06f76ffe379be71468eaa7681208",
+      "bytes": 86432,
+      "license": "CC BY 4.0. Retain the Workshop label-source notices.",
+      "evidence": [
+        {
+          "path": "models/kidney_right_s1233/asset.record.json"
+        }
+      ],
+      "limitations": [
+        "Normal case exterior, including the medial hilar recess. The CT label resolves the exterior."
+      ]
+    }
+  },
+  "anatomy:authored:s1233-renal-obstruction/anatomy:hra:bladder@pelvic-base-r01:reference": {
+    "sha256": "f5a6836b26d75a5667c2e21153cc65774a45405b4bd16df3050b72c921331739",
+    "issued": {
+      "sourceId": "anatomy:hra:bladder@pelvic-base-r01:reference",
+      "title": "Governed HRA female bladder base r01",
+      "sourceType": "governed upstream export",
+      "subject": "HRA United Female v1.10 atlas",
+      "path": "models/bladder/exports/pelvic-base-r01/bladder-pelvic-base.glb",
+      "sha256": "07de72fc8f3b152291be30f24e24369a08af1232bb1a18f1cb90cdd2440aa15a",
+      "bytes": 1271856,
+      "license": "Kristen Browne and Heidi Schlehlein, HRA, CC BY 4.0.",
+      "evidence": [
+        {
+          "path": "models/bladder/asset.record.json"
+        }
+      ],
+      "limitations": [
+        "Original fill state is unknown. Rim and seam surfaces provide exterior landmarks."
+      ]
+    }
+  },
+  "anatomy:authored:s1127-thyroid-nodule/anatomy:s1127:thyroid@r04:thyroid": {
+    "sha256": "a39f345f1df7f465cc53781ef9c301ef6bef388f322ae367130e30f685dd91e3",
+    "issued": {
+      "sourceId": "anatomy:s1127:thyroid@r04:thyroid",
+      "title": "Governed s1127 bilateral thyroid r04 exterior",
+      "subject": "s1127",
+      "sourceType": "governed export",
+      "path": "models/thyroid_s1127/exports/r04/thyroid_gland.mesh",
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "bytes": 106232,
+      "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
+      "url": "https://zenodo.org/records/10047263",
+      "limitations": [
+        "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications."
+      ]
+    }
+  }
+}

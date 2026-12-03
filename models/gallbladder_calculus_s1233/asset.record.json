@@ -1,286 +1,291 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:s1233-gallbladder-calculus",
-  "title": "s1233 gallbladder with a mobile teaching calculus",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/gallbladder_calculus_s1233",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:s1233:gallbladder@r01:gallbladder",
-      "title": "Governed s1233 gallbladder r01 exterior",
-      "subject": "s1233",
-      "sourceType": "governed export",
-      "path": "models/gallbladder_s1233/exports/r01/gallbladder.mesh",
-      "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
-      "bytes": 34952,
-      "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
-      "evidence": [
+      "assetId": "anatomy:authored:s1233-gallbladder-calculus",
+      "title": "s1233 gallbladder with a mobile teaching calculus",
+      "kind": "model",
+      "status": "provisional",
+      "concepts": [],
+      "sources": [
         {
-          "path": "models/gallbladder_s1233/asset.record.json",
-          "sha256": "1b4ade18db2a966855ccd5ffe7325c8741309ec52cac0ce6f4e94e1b64ad053d"
+          "sourceId": "anatomy:s1233:gallbladder@r01:gallbladder",
+          "title": "Governed s1233 gallbladder r01 exterior",
+          "subject": "s1233",
+          "sourceType": "governed export",
+          "sha256": "81c30eed83a085371ec5ce2468743cf4197fc3d73753e1548203e1c0f61200b8",
+          "bytes": 34952,
+          "license": "TotalSegmentator v2.0.1 by Jakob Wasserthal and contributors, University Hospital Basel, CC BY 4.0. Retain the Workshop label-source notices.",
+          "evidence": [],
+          "limitations": [
+            "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy."
+          ],
+          "ref": {
+            "asset": "anatomy:s1233:gallbladder",
+            "revision": "r01",
+            "export": "gallbladder"
+          }
         }
       ],
-      "limitations": [
-        "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy."
-      ]
-    }
-  ],
-  "parts": [
-    {
-      "partId": "gallbladder-wall",
-      "label": "Gallbladder wall cutaway",
-      "registration": "native"
-    },
-    {
-      "partId": "gallbladder-lumen",
-      "label": "Gallbladder lumen",
-      "registration": "native"
-    },
-    {
-      "partId": "calculus-supine",
-      "label": "Gallstone in supine position",
-      "registration": "native"
-    },
-    {
-      "partId": "calculus-decubitus",
-      "label": "Gallstone in left lateral decubitus",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
-      "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "voxel-index",
-        "units": "voxel",
-        "evidence": "assemblies/workshop-s1233/inputs.json"
-      },
-      "sourceIds": [
-        "anatomy:s1233:gallbladder@r01:gallbladder"
+      "parts": [
+        {
+          "partId": "gallbladder-wall",
+          "label": "Gallbladder wall cutaway",
+          "registration": "native"
+        },
+        {
+          "partId": "gallbladder-lumen",
+          "label": "Gallbladder lumen",
+          "registration": "native"
+        },
+        {
+          "partId": "calculus-supine",
+          "label": "Gallstone in supine position",
+          "registration": "native"
+        },
+        {
+          "partId": "calculus-decubitus",
+          "label": "Gallstone in left lateral decubitus",
+          "registration": "native"
+        }
       ],
-      "partIds": [
-        "gallbladder-wall",
-        "gallbladder-lumen",
-        "calculus-supine",
-        "calculus-decubitus"
-      ],
-      "exports": [
+      "revisions": [
         {
-          "id": "gallbladder-wall",
-          "path": "models/gallbladder_calculus_s1233/exports/r01/gallbladder-wall.mesh",
-          "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
-          "bytes": 47984,
-          "format": "mesh",
-          "triangles": 2664,
-          "partIds": [
-            "gallbladder-wall"
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "voxel-index",
+            "units": "voxel",
+            "evidence": {
+              "owner": "assemblies/workshop-s1233",
+              "member": "inputs.json"
+            }
+          },
+          "sourceIds": [
+            "anatomy:s1233:gallbladder@r01:gallbladder"
           ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "gallbladder-lumen",
-          "path": "models/gallbladder_calculus_s1233/exports/r01/gallbladder-lumen.mesh",
-          "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
-          "bytes": 34880,
-          "format": "mesh",
-          "triangles": 1936,
           "partIds": [
-            "gallbladder-lumen"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "calculus-supine",
-          "path": "models/gallbladder_calculus_s1233/exports/r01/calculus-supine.mesh",
-          "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
-          "bytes": 34880,
-          "format": "mesh",
-          "triangles": 1936,
-          "partIds": [
-            "calculus-supine"
-          ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
-              ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
-              ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
-              ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
-        },
-        {
-          "id": "calculus-decubitus",
-          "path": "models/gallbladder_calculus_s1233/exports/r01/calculus-decubitus.mesh",
-          "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
-          "bytes": 34880,
-          "format": "mesh",
-          "triangles": 1936,
-          "partIds": [
+            "gallbladder-wall",
+            "gallbladder-lumen",
+            "calculus-supine",
             "calculus-decubitus"
           ],
-          "voxelGrid": {
-            "case": "s1233",
-            "shape": [
-              265,
-              265,
-              401
-            ],
-            "rasMmFromVoxel": [
-              [
-                1.5,
-                0.0,
-                0.0,
-                -215.611328125
+          "exports": [
+            {
+              "id": "gallbladder-wall",
+              "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+              "bytes": 47984,
+              "format": "mesh",
+              "triangles": 2664,
+              "partIds": [
+                "gallbladder-wall"
               ],
-              [
-                0.0,
-                1.5,
-                0.0,
-                -37.111328125
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/gallbladder-wall.mesh"
+            },
+            {
+              "id": "gallbladder-lumen",
+              "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+              "bytes": 34880,
+              "format": "mesh",
+              "triangles": 1936,
+              "partIds": [
+                "gallbladder-lumen"
               ],
-              [
-                0.0,
-                0.0,
-                1.5,
-                41.20000076293945
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/gallbladder-lumen.mesh"
+            },
+            {
+              "id": "calculus-supine",
+              "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+              "bytes": 34880,
+              "format": "mesh",
+              "triangles": 1936,
+              "partIds": [
+                "calculus-supine"
               ],
-              [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-              ]
-            ]
-          }
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/calculus-supine.mesh"
+            },
+            {
+              "id": "calculus-decubitus",
+              "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+              "bytes": 34880,
+              "format": "mesh",
+              "triangles": 1936,
+              "partIds": [
+                "calculus-decubitus"
+              ],
+              "voxelGrid": {
+                "case": "s1233",
+                "shape": [
+                  265,
+                  265,
+                  401
+                ],
+                "rasMmFromVoxel": [
+                  [
+                    1.5,
+                    0.0,
+                    0.0,
+                    -215.611328125
+                  ],
+                  [
+                    0.0,
+                    1.5,
+                    0.0,
+                    -37.111328125
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.5,
+                    41.20000076293945
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ]
+              },
+              "localPath": "exports/r01/calculus-decubitus.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
-      "qualifications": []
+      "artifacts": [],
+      "exports": [
+        {
+          "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
+          "bytes": 47984,
+          "localPath": "exports/r01/gallbladder-wall.mesh"
+        },
+        {
+          "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
+          "bytes": 34880,
+          "localPath": "exports/r01/gallbladder-lumen.mesh"
+        },
+        {
+          "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
+          "bytes": 34880,
+          "localPath": "exports/r01/calculus-supine.mesh"
+        },
+        {
+          "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
+          "bytes": 34880,
+          "localPath": "exports/r01/calculus-decubitus.mesh"
+        }
+      ],
+      "uses": [],
+      "retirement": null,
+      "unresolved": [
+        "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy.",
+        "The organ remains fixed in both teaching states. Regional seats show the worked displacement without predicting stone dynamics, patient motion or an acoustic shadow.",
+        "The window, illustrative wall thickness and small display clearances are editorial choices. The model has no cystic duct and supports no caliper or diagnostic claim."
+      ]
     }
-  ],
-  "artifacts": [],
-  "exports": [
-    {
-      "path": "models/gallbladder_calculus_s1233/exports/r01/gallbladder-wall.mesh",
-      "sha256": "8eeae24e0686bea9a7b27bc06a431a369bef8aad7338d7cf7c18c8cf59d01b10",
-      "bytes": 47984
-    },
-    {
-      "path": "models/gallbladder_calculus_s1233/exports/r01/gallbladder-lumen.mesh",
-      "sha256": "24ca7677c8d2727c19f0c96c11a1fecc9f299a5b2d59ec69bea0d6063be48bc7",
-      "bytes": 34880
-    },
-    {
-      "path": "models/gallbladder_calculus_s1233/exports/r01/calculus-supine.mesh",
-      "sha256": "c3c05706329dd653d77de08d8b773bb595efbb1f70b7ccfa61c8dda8bf6ac019",
-      "bytes": 34880
-    },
-    {
-      "path": "models/gallbladder_calculus_s1233/exports/r01/calculus-decubitus.mesh",
-      "sha256": "136f18d9e5e5a5b9fdcaafaa42e78bc49dfa7dbb841b328e20f96c17ecafde8e",
-      "bytes": 34880
-    }
-  ],
-  "uses": [],
-  "retirement": null,
-  "unresolved": [
-    "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy.",
-    "The organ remains fixed in both teaching states. Regional seats show the worked displacement without predicting stone dynamics, patient motion or an acoustic shadow.",
-    "The window, illustrative wall thickness and small display clearances are editorial choices. The model has no cystic duct and supports no caliper or diagnostic claim."
   ]
 }

@@ -314,7 +314,9 @@ def main():
         print(name, receipt["exports"][name], flush=True)
     receipt["pairedInterfaces"] = check_interfaces(meshes)
     if not args.trial:
-        expected = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
+        expected = json.loads((HERE / "asset.record.json").read_text())["assets"][0]["revisions"][
+            0
+        ]["exports"]
         for row in expected:
             actual = receipt["exports"][row["id"]]
             if any(actual[field] != row[field] for field in ("sha256", "bytes", "triangles")):

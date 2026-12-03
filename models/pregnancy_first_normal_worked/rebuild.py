@@ -1,7 +1,6 @@
 """Replay the case-scaled and separately authored first-trimester normal meshes."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 
@@ -14,28 +13,32 @@ from prepare_scenes import mesh_bytes
 from scipy.optimize import brentq
 from skimage.measure import marching_cubes
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-NATIVE = REPO / 'models/pregnancy_first_ultrasound/exports'
+NATIVE = REPO / "models/pregnancy_first_ultrasound/exports"
 SCALE = 60 / 63
 CRL_COORDS = [-15.6, 47.4]
 NT_Z = 21.5 * SCALE
 NT_INNER = -10.9
 NT_SPAN = 1.5
-NT_SKIN_OFFSET = .22
-NT_SKIN_HALF = .25
+NT_SKIN_OFFSET = 0.22
+NT_SKIN_HALF = 0.25
 DONORS = {
-    'fetus': 'r01/fetus.mesh', 'calvarium': 'calvarium-r01/calvarium.mesh',
-    'nasal-bone': 'fetal-detail-surfaces-r01/nasal-bone.mesh', 'falx': 'fetal-detail-surfaces-r01/falx.mesh',
-    'spinal-echoes': 'fetal-detail-surfaces-r01/spinal-echoes.mesh',
-    'choroid-plexus': 'choroid-plexus-r01/choroid-plexus.mesh',
-    'fetal-bladder': 'fetal-landmarks-r01/fetal-bladder.mesh',
+    "fetus": "r01/fetus.mesh",
+    "calvarium": "calvarium-r01/calvarium.mesh",
+    "nasal-bone": "fetal-detail-surfaces-r01/nasal-bone.mesh",
+    "falx": "fetal-detail-surfaces-r01/falx.mesh",
+    "spinal-echoes": "fetal-detail-surfaces-r01/spinal-echoes.mesh",
+    "choroid-plexus": "choroid-plexus-r01/choroid-plexus.mesh",
+    "fetal-bladder": "fetal-landmarks-r01/fetal-bladder.mesh",
 }
 ELLIPSOIDS = {
-    'model-heart': ((0, -1.2, 11.7 * SCALE), (3.75, 3.4, 3.65)),
-    'stomach': ((-3.3, 3.8, -2.9 * SCALE), (2.9, 2.8, 3.6)),
+    "model-heart": ((0, -1.2, 11.7 * SCALE), (3.75, 3.4, 3.65)),
+    "stomach": ((-3.3, 3.8, -2.9 * SCALE), (2.9, 2.8, 3.6)),
 }
-LIMBS = {'right-arm': 0, 'left-arm': 1, 'right-leg': 2, 'left-leg': 3}
+LIMBS = {"right-arm": 0, "left-arm": 1, "right-leg": 2, "left-leg": 3}
 
 
 def landmarks():
@@ -77,16 +80,18 @@ def limb_field(xyz, index):
     radii = source.LIMB_RADII[index]
     result = np.full(np.broadcast(x, y, z).shape, np.inf)
     for i in range(len(points) - 1):
-        part = source.tapered_segment((x, y, z / SCALE), points[i], points[i + 1], radii[i], radii[i + 1])
+        part = source.tapered_segment(
+            (x, y, z / SCALE), points[i], points[i + 1], radii[i], radii[i + 1]
+        )
         result = source.smooth_union(result, part, 1.5)
     return result
 
 
 def march(field, low, high, pitch):
     axes = [np.arange(a, b + pitch, pitch) for a, b in zip(low, high, strict=True)]
-    samples = field(np.meshgrid(*axes, indexing='ij', sparse=True))
+    samples = field(np.meshgrid(*axes, indexing="ij", sparse=True))
     if any(np.min(np.take(samples, [0, -1], axis=axis)) <= 0 for axis in range(3)):
-        raise ValueError('A worked field reaches its extraction bbox')
+        raise ValueError("A worked field reaches its extraction bbox")
     points, faces, _, _ = marching_cubes(samples, 0, spacing=(pitch,) * 3, allow_degenerate=False)
     return mesh_bytes((points + low) / VOXEL_MM, faces)
 
@@ -111,8 +116,15 @@ def nuchal_mesh(skin):
                 indices = layers[0]
             else:
                 indices = np.arange(len(vertices), len(vertices) + len(angles))
-                vertices.extend(np.column_stack([6 * radius * np.cos(angles),
-                                                 np.full(len(angles), y), NT_Z + 7 * radius * np.sin(angles)]))
+                vertices.extend(
+                    np.column_stack(
+                        [
+                            6 * radius * np.cos(angles),
+                            np.full(len(angles), y),
+                            NT_Z + 7 * radius * np.sin(angles),
+                        ]
+                    )
+                )
             next_ids = np.roll(indices, -1)
             if previous is None:
                 faces.extend(zip(np.full(len(angles), centre), indices, next_ids, strict=True))
@@ -128,7 +140,7 @@ def nuchal_mesh(skin):
     mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
     mesh.fix_normals()
     if not mesh.is_watertight or not mesh.is_winding_consistent or mesh.volume <= 0:
-        raise ValueError('Intersectable nuchal shell did not close')
+        raise ValueError("Intersectable nuchal shell did not close")
     return mesh_bytes(mesh.vertices / VOXEL_MM, mesh.faces)
 
 
@@ -154,7 +166,7 @@ def packed_meshes():
         path = NATIVE / name
         vertices, faces = decode_mesh(path.read_bytes(), path)
         vertices = vertices.astype(float)
-        if part == 'fetus':
+        if part == "fetus":
             native, worked = fetal_z_map(donor_crl(vertices, faces))
             vertices[:, 2] = np.interp(vertices[:, 2] * VOXEL_MM, native, worked) / VOXEL_MM
         else:
@@ -163,32 +175,39 @@ def packed_meshes():
     for part, (centre, radii) in ELLIPSOIDS.items():
         mesh = trimesh.creation.icosphere(subdivisions=3)
         yield part, mesh_bytes((mesh.vertices * radii + centre) / VOXEL_MM, mesh.faces)
-    for part, is_skin in (('nt-fluid', False), ('posterior-skin', True)):
+    for part, is_skin in (("nt-fluid", False), ("posterior-skin", True)):
         yield part, nuchal_mesh(is_skin)
     for part, index in LIMBS.items():
         points = np.array(source.LIMB_COORDS[index]) * [1, 1, SCALE]
-        yield part, march(lambda xyz: limb_field(xyz, index), points.min(axis=0) - 6,
-                          points.max(axis=0) + 6, .55)
+        yield (
+            part,
+            march(
+                lambda xyz: limb_field(xyz, index),
+                points.min(axis=0) - 6,
+                points.max(axis=0) + 6,
+                0.55,
+            ),
+        )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('output', type=Path)
+    parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    record = json.loads((HERE / 'asset.record.json').read_text())
-    for claim in record['sources']:
-        raw = (REPO / claim['path']).read_bytes()
-        if len(raw) != claim['bytes'] or sha256(raw).hexdigest() != claim['sha256']:
+    record = load_recipe_asset(HERE / "asset.record.json")
+    for claim in record["sources"]:
+        raw = (REPO / claim["path"]).read_bytes()
+        if len(raw) != claim["bytes"] or sha256(raw).hexdigest() != claim["sha256"]:
             raise ValueError(f"Source differs from the exact pin: {claim['path']}")
     meshes = dict(packed_meshes())
-    for claim in record['revisions'][0]['exports']:
-        raw = meshes[claim['id']]
-        if len(raw) != claim['bytes'] or sha256(raw).hexdigest() != claim['sha256']:
+    for claim in record["revisions"][0]["exports"]:
+        raw = meshes[claim["id"]]
+        if len(raw) != claim["bytes"] or sha256(raw).hexdigest() != claim["sha256"]:
             raise ValueError(f"Named replay differs from the exact pin: {claim['id']}")
     args.output.mkdir(parents=True)
     for part, raw in meshes.items():
-        (args.output / (part + '.mesh')).write_bytes(raw)
+        (args.output / (part + ".mesh")).write_bytes(raw)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

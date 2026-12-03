@@ -168,10 +168,12 @@ class WorkedSlicerTests(unittest.TestCase):
             initial = repo / THYROID_OWNER
             initial.parent.mkdir()
             copytree(REPO / THYROID_OWNER, initial)
-            for relative in {part['ref']['record'] for part in parts if 'record' in part['ref']}:
-                target = repo / relative
+            from assetkit.discovery import manifests
+
+            for record in manifests(REPO, 'asset.record.json'):
+                target = repo / record.relative_to(REPO)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                copyfile(REPO / relative, target)
+                copyfile(record, target)
             moved = repo / 'packages/neck/thyroid_s1127'
             moved.parent.mkdir(parents=True)
             initial.rename(moved)

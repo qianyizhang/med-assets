@@ -1,7 +1,6 @@
 """Replay the normal seven-week worked embryo, cardiac and ovarian surfaces."""
 
 import argparse
-import json
 from hashlib import sha256
 from pathlib import Path
 
@@ -9,6 +8,8 @@ import numpy as np
 import trimesh
 from delivery import decode_mesh
 from prepare_scenes import mesh_bytes
+
+from assetkit.recipe_inputs import load_recipe_asset
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -28,7 +29,8 @@ for side, x in (("left", -39), ("right", 39)):
 
 DONORS = {
     "embryo": REPO / "models/pregnancy_early_ultrasound/exports/r01/embryo.mesh",
-    "cardiac-region": REPO / "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
+    "cardiac-region": REPO
+    / "models/pregnancy_early_ultrasound_context/exports/r01/cardiac-region.mesh",
 }
 
 
@@ -64,7 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_text())
+    record = load_recipe_asset(HERE / "asset.record.json")
     for source in record["sources"]:
         verify(REPO / source["path"], source)
     meshes = packed_meshes()

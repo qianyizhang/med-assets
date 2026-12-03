@@ -1,109 +1,128 @@
 {
-  "schemaVersion": 1,
-  "assetId": "anatomy:authored:hra-left-retroareolar-cyst",
-  "title": "Authored left retroareolar simple cyst",
-  "kind": "model",
-  "status": "provisional",
-  "owner": "models/breast_cyst_hra",
-  "concepts": [],
-  "sources": [
+  "schemaVersion": 2,
+  "assets": [
     {
-      "sourceId": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
-      "title": "HRA native-focused torso surface",
-      "subject": "HRA female atlas",
-      "sourceType": "governed export",
-      "path": "models/breast_ultrasound/exports/torso-focused-r01/torso.mesh",
-      "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-      "bytes": 2699348,
-      "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
-      "url": "https://humanatlas.io/"
-    },
-    {
-      "sourceId": "anatomy:authored:breast-ultrasound@r02:nipple",
-      "title": "Bilateral HRA native-focused papilla",
-      "subject": "HRA female atlas",
-      "sourceType": "governed export",
-      "path": "models/breast_ultrasound/exports/r02/nipple.mesh",
-      "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
-      "bytes": 144056,
-      "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
-      "url": "https://humanatlas.io/"
-    },
-    {
-      "sourceId": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
-      "title": "HRA focused areola and tubercles",
-      "subject": "HRA female atlas",
-      "sourceType": "governed export",
-      "path": "models/breast_ultrasound/exports/areola-focused-r01/areola.mesh",
-      "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
-      "bytes": 2923556,
-      "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
-      "url": "https://humanatlas.io/"
-    },
-    {
-      "sourceId": "anatomy:authored:breast-ultrasound@r04:breast-fat",
-      "title": "Bilateral HRA native breast-fat envelope",
-      "subject": "HRA female atlas",
-      "sourceType": "governed export",
-      "path": "models/breast_ultrasound/exports/r04/breast-fat.mesh",
-      "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
-      "bytes": 1873172,
-      "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
-      "url": "https://humanatlas.io/"
-    }
-  ],
-  "parts": [
-    {
-      "partId": "simple-cyst",
-      "label": "Authored left retroareolar cyst envelope",
-      "registration": "native"
-    }
-  ],
-  "revisions": [
-    {
-      "revisionId": "r01",
+      "assetId": "anatomy:authored:hra-left-retroareolar-cyst",
+      "title": "Authored left retroareolar simple cyst",
+      "kind": "model",
       "status": "provisional",
-      "recipe": "rebuild.py",
-      "frame": {
-        "convention": "authored-sweep",
-        "units": "scene-unit",
-        "case": "hra-breast-left-worked",
-        "millimetresPerUnit": 1.5,
-        "axes": [
-          "right-handed",
-          "+X right",
-          "+Y anterior",
-          "+Z superior"
-        ],
-        "evidence": "models/breast_cyst_hra/rebuild.py"
-      },
-      "sourceIds": [
-        "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
-        "anatomy:authored:breast-ultrasound@r02:nipple",
-        "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
-        "anatomy:authored:breast-ultrasound@r04:breast-fat"
-      ],
-      "partIds": [
-        "simple-cyst"
-      ],
-      "qualifications": [],
-      "recipeEvidence": {
-        "path": "models/breast_cyst_hra/rebuild.py",
-        "bytes": 4689,
-        "sha256": "edd4f1fb09338ab0a85de20fbdc2fe000fe2f35d79b8dbeeaf807880fdafe122"
-      },
-      "exports": [
+      "concepts": [],
+      "sources": [
         {
-          "id": "simple-cyst",
-          "format": "mesh",
-          "variant": "simple-cyst",
-          "triangles": 1280,
+          "sourceId": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
+          "title": "HRA native-focused torso surface",
+          "subject": "HRA female atlas",
+          "sourceType": "governed export",
+          "sha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
+          "bytes": 2699348,
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "url": "https://humanatlas.io/",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "torso-focused-r01",
+            "export": "torso"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:breast-ultrasound@r02:nipple",
+          "title": "Bilateral HRA native-focused papilla",
+          "subject": "HRA female atlas",
+          "sourceType": "governed export",
+          "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
+          "bytes": 144056,
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "url": "https://humanatlas.io/",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "r02",
+            "export": "nipple"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
+          "title": "HRA focused areola and tubercles",
+          "subject": "HRA female atlas",
+          "sourceType": "governed export",
+          "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
+          "bytes": 2923556,
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "url": "https://humanatlas.io/",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "areola-focused-r01",
+            "export": "areola"
+          }
+        },
+        {
+          "sourceId": "anatomy:authored:breast-ultrasound@r04:breast-fat",
+          "title": "Bilateral HRA native breast-fat envelope",
+          "subject": "HRA female atlas",
+          "sourceType": "governed export",
+          "sha256": "772aca5dfb58fdf3857dab7eb20335bc85764513007c26da33d9652c3767168a",
+          "bytes": 1873172,
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
+          "url": "https://humanatlas.io/",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "r04",
+            "export": "breast-fat"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "partId": "simple-cyst",
+          "label": "Authored left retroareolar cyst envelope",
+          "registration": "native"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "provisional",
+          "recipe": "rebuild.py",
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-left-worked",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "rebuild.py"
+          },
+          "sourceIds": [
+            "anatomy:authored:breast-ultrasound@torso-focused-r01:torso",
+            "anatomy:authored:breast-ultrasound@r02:nipple",
+            "anatomy:authored:breast-ultrasound@areola-focused-r01:areola",
+            "anatomy:authored:breast-ultrasound@r04:breast-fat"
+          ],
           "partIds": [
             "simple-cyst"
           ],
-          "path": "models/breast_cyst_hra/exports/r01/cyst.mesh",
-          "bytes": 23072,
-          "sha256": "e0bd584e60ed89bc3921c14acdb86a25b0607e34cfa49be1334c746181ba518a"
+          "qualifications": [],
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "bytes": 4689,
+            "sha256": "edd4f1fb09338ab0a85de20fbdc2fe000fe2f35d79b8dbeeaf807880fdafe122"
+          },
+          "exports": [
+            {
+              "id": "simple-cyst",
+              "format": "mesh",
+              "variant": "simple-cyst",
+              "triangles": 1280,
+              "partIds": [
+                "simple-cyst"
+              ],
+              "bytes": 23072,
+              "sha256": "e0bd584e60ed89bc3921c14acdb86a25b0607e34cfa49be1334c746181ba518a",
+              "localPath": "exports/r01/cyst.mesh"
+            }
+          ]
         }
       ]
     }

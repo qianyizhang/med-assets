@@ -5,21 +5,36 @@ import io
 import json
 import mimetypes
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 from itertools import chain
+from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 
 from med_assets.artifacts import (
-    POINTER_PREFIX, claim_identity, install_verified, parse_pointer, repo_file, unique_keys, verify_bytes,
+    POINTER_PREFIX,
+    claim_identity,
+    install_verified,
+    parse_pointer,
+    repo_file,
+    unique_keys,
+    verify_bytes,
 )
 from med_assets.delivery_catalog import assets_by_path
-from med_assets.derivatives import AssessmentIdentities, display_derivatives, tracked_display_identity
-from med_assets.teaching import CurrentTeaching, check_promotion_journal, locked_store, validate_teaching_axes
+from med_assets.derivatives import (
+    AssessmentIdentities,
+    display_derivatives,
+    tracked_display_identity,
+)
+from med_assets.teaching import (
+    CurrentTeaching,
+    check_promotion_journal,
+    locked_store,
+    validate_teaching_axes,
+)
 from med_assets.teaching_archive import checksum_members
 
 SITE = Path(__file__).resolve().parents[1]
@@ -86,7 +101,7 @@ def prepare_display_images(repo, by_path, *, offline=True):
 
 def encoder_available(pillow):
     try:
-        from PIL import features, __version__
+        from PIL import __version__, features
     except ImportError:
         return False
     return (__version__, features.version('webp')) == (pillow, DISPLAY_ENCODERS[pillow])
@@ -115,7 +130,7 @@ def generate_display(source, target, original, display, pillow='11.3.0'):
     libwebp = DISPLAY_ENCODERS[pillow]
     requirement = f'Preparing review WebPs requires Pillow {pillow} with libwebp {libwebp}.'
     try:
-        from PIL import Image, features, __version__
+        from PIL import Image, __version__, features
     except ImportError:
         raise ValueError(requirement) from None
     if (__version__, features.version('webp')) != (pillow, libwebp):
@@ -340,6 +355,26 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
         shutil.copyfile(repo / original, teaching / name)
 
 
+def bind_issued_source_rows(discovery, aliases):
+    """Reproduce issued source metadata after verifying the live declaration it describes."""
+    used = set()
+    for group in ('assets', 'workedAssets'):
+        for entry in discovery[group].values():
+            sources = []
+            for source in entry['sources']:
+                key = entry['asset'] + '/' + source['sourceId']
+                if key in aliases:
+                    raw = json.dumps(source, sort_keys=True, separators=(',', ':')).encode()
+                    if hashlib.sha256(raw).hexdigest() != aliases[key]['sha256']:
+                        raise ValueError(f'Gallery source metadata changed for {key}')
+                    source = aliases[key]['issued']
+                    used.add(key)
+                sources.append(source)
+            entry['sources'] = sources
+    if used != aliases.keys():
+        raise ValueError('Issued Gallery source metadata has an unbound entry')
+
+
 def prepare_library_inputs(repo, index, teaching, *, planning=False):
     from assetkit.gallery import prepare_library_bindings
     from assetkit.registry import AssetRegistry
@@ -354,6 +389,9 @@ def prepare_library_inputs(repo, index, teaching, *, planning=False):
         object_pairs_hook=unique_keys,
     )
     discovery = discovery_metadata(repo, registry, bindings['admission'], packages['workedAnatomy'])
+    aliases = json.loads((repo / 'sites/anatomy-gallery/issued-source-rows.json').read_bytes(),
+                         object_pairs_hook=unique_keys)
+    bind_issued_source_rows(discovery, aliases)
     (teaching / 'ultrasound-discovery.json').write_bytes(encode(discovery))
     accepted_pins = prepare_teaching_assessments(repo, index, teaching)
     digest = hashlib.sha256((teaching / 'teaching-assessments.json').read_bytes())

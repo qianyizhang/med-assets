@@ -104,7 +104,7 @@ def main():
     imported = helpers["imported_geometry"]
     native = [("right-ovary", *imported(helpers["OVARY_NODE"]))]
     native.extend((node, *imported(node)) for node in helpers["TUBE_NODES"])
-    record = json.loads((PACKAGE / "asset.record.json").read_text())
+    record = json.loads((PACKAGE / "asset.record.json").read_text())["assets"][0]
     meshes = {}
     for row in record["revisions"][0]["exports"]:
         name = row["id"]

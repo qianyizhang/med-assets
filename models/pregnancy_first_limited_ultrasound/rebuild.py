@@ -1,7 +1,6 @@
 """Fit the 12-week first-trimester source anatomy to the limited visit."""
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +8,6 @@ import pymeshlab
 import trimesh
 from delivery import decode_mesh
 from geometry import VOXEL_MM
-from med_assets.artifacts import verify_bytes
 from pregnancy_anatomy import (
     FIELDS,
     LIMB_COORDS,
@@ -20,6 +18,9 @@ from pregnancy_anatomy import (
 )
 from prepare_scenes import mesh_bytes
 from skimage.measure import marching_cubes
+
+from assetkit.recipe_inputs import load_recipe_asset
+from med_assets.artifacts import verify_bytes
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -180,8 +181,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
-    owner = json.loads((HERE.parent / "pregnancy_first_ultrasound/asset.record.json").read_bytes())
-    build(args.destination, owner, json.loads((HERE / "asset.record.json").read_bytes()))
+    owner = load_recipe_asset(HERE.parent / "pregnancy_first_ultrasound/asset.record.json")
+    build(args.destination, owner, load_recipe_asset(HERE / "asset.record.json"))
 
 
 if __name__ == "__main__":

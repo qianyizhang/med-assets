@@ -87,7 +87,7 @@ def main():
     recipe = runpy.run_path(str(PACKAGE / "rebuild.py"))
     repo = recipe["REPO"]
     rendering = runpy.run_path(str(repo / "src/med_assets/rendering.py"))
-    record = json.loads((PACKAGE / "asset.record.json").read_text())
+    record = json.loads((PACKAGE / "asset.record.json").read_text())["assets"][0]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     rendering["configure_scene"](scene)
@@ -110,7 +110,7 @@ def main():
         smooth = next(export for export in revisions["worked-r01"] if export["id"] == nodule)
         exports = [exterior, smooth]
     for export in exports:
-        path = repo / export["path"]
+        path = PACKAGE / export["localPath"]
         actual = recipe["digest"](path)
         if actual != export["sha256"]:
             raise ValueError(f"Witness input differs from its record: {path}")

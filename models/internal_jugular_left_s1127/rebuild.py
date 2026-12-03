@@ -17,6 +17,8 @@ from scipy.spatial import cKDTree
 from skimage.draw import polygon
 from verify_carotid import verify_levelset
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 HERE = Path(__file__).resolve().parent
 ARTERY = "common_carotid_artery_left"
 BRACHIOCEPHALIC = "brachiocephalic_vein_left"
@@ -175,7 +177,7 @@ def main():
     )
     parser.add_argument("--work", type=Path, required=True, help="Fresh output directory")
     args = parser.parse_args()
-    record = json.loads((HERE / "asset.record.json").read_bytes())
+    record = load_recipe_asset(HERE / "asset.record.json")
     (revision,) = record["revisions"]
     (port,) = revision["exports"]
     packed, trace = rebuild(args.case)

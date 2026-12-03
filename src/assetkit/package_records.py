@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from med_assets.artifacts import source_path
+from med_assets.artifacts import source_path, unique_keys
 
 from .blobs import safe_path
+from .discovery import manifests
 from .errors import AssetKitError
 
 RECORD = "asset.record.json"
@@ -21,7 +24,7 @@ _LOCAL_FIELDS = {
     "exportPath",
     "recipe",
     "evidence",
-    "transformEvidence",
+    "evidencePath",
 }
 
 
@@ -62,15 +65,52 @@ def record_assets(document: object, context: Path | str) -> tuple[int, list[dict
 
 
 @dataclass(frozen=True)
+class PackageOwners:
+    """Locate assets in the supplied tree, including untracked package declarations."""
+
+    repo: Path
+    records: tuple[Path, ...] | None = None
+
+    @cached_property
+    def directories(self) -> dict[str, Path]:
+        result = {}
+        files = self.records if self.records is not None else manifests(self.repo, RECORD)
+        for record in files:
+            document = json.loads(record.read_bytes(), object_pairs_hook=unique_keys)
+            _, assets = record_assets(document, record)
+            for asset in assets:
+                key = asset["assetId"]
+                if key in result:
+                    raise AssetKitError(
+                        f"Duplicate asset {key} in {result[key] / RECORD} and {record}"
+                    )
+                result[key] = record.parent
+        return result
+
+
+@dataclass(frozen=True)
 class PackagePaths:
     repo: Path
     owner: Path
     owners: frozenset[Path]
+    catalog: PackageOwners | None = None
+
+    @cached_property
+    def asset_owners(self) -> PackageOwners:
+        return self.catalog or PackageOwners(self.repo)
 
     def member(self, value: object) -> str:
         """Resolve an owned member or a file named within another explicit owner."""
         if not isinstance(value, dict):
             return self.relative(value)
+        if set(value) == {"asset", "member"}:
+            asset = value["asset"]
+            if not isinstance(asset, str) or asset not in self.asset_owners.directories:
+                raise AssetKitError(f"Unknown ancillary file owner {asset!r}")
+            owner = self.asset_owners.directories[asset]
+            return PackagePaths(self.repo, owner, self.owners, self.catalog).relative(
+                value["member"]
+            )
         if set(value) != {"owner", "member"}:
             raise AssetKitError(f"Expected owner and member in file locator: {value!r}")
         try:

@@ -3,6 +3,7 @@
 import argparse
 import json
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
@@ -65,7 +66,21 @@ def main():
     rendering = runpy.run_path(str(REPO / "src/med_assets/rendering.py"))
     decode = runpy.run_path(str(HERE / "blender_recipe.py"))["decode"]
     sha = rendering["sha256"]
-    record = json.loads((HERE / "asset.record.json").read_text())
+    # Blender uses its own Python. Resolve the source ref in the installed repository environment.
+    record = json.loads(
+        subprocess.check_output(
+            [
+                "uv",
+                "run",
+                "--offline",
+                "python",
+                "-m",
+                "assetkit.recipe_inputs",
+                str(HERE / "asset.record.json"),
+            ],
+            cwd=REPO,
+        )
+    )
     donor = record["sources"][0]
     if sha(REPO / donor["path"]) != donor["sha256"]:
         raise ValueError("The neck source differs from the pin")

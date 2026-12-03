@@ -15,6 +15,8 @@ from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
+from assetkit.recipe_inputs import load_recipe_asset
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 DONOR_RECORD = REPO / "models/carotid_right_s1127/asset.record.json"
@@ -244,7 +246,7 @@ def sha(path):
 
 
 def replay(output, blender, apply):
-    source_record = json.loads(DONOR_RECORD.read_text())
+    source_record = load_recipe_asset(DONOR_RECORD)
     source = next(row for row in source_record["revisions"][0]["exports"] if row["id"] == "neck")
     donor = REPO / source["path"]
     if (
@@ -253,7 +255,7 @@ def replay(output, blender, apply):
         or donor.stat().st_size != source["bytes"]
     ):
         raise ValueError("The pinned s1127 right neck donor changed or its mesh is not hydrated")
-    exports = json.loads((HERE / "asset.record.json").read_text())["revisions"][0]["exports"]
+    exports = load_recipe_asset(HERE / "asset.record.json")["revisions"][0]["exports"]
     if tuple(row["id"] for row in exports) != PARTS or any(
         row["voxelGrid"] != source["voxelGrid"] or row["partIds"] != [row["id"]] for row in exports
     ):

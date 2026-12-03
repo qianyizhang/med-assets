@@ -18,7 +18,7 @@ from .blobs import HEX64, inspect_mesh, normalize_path, safe_path, verify
 from .discovery import SKIP_DIRS, declarations
 from .errors import AssetKitError
 from .models import AssetModel
-from .package_records import RECORD, PackagePaths, record_assets
+from .package_records import RECORD, PackageOwners, PackagePaths, record_assets
 from .recovery import (
     CollectionRecovery,
     GalleryRecovery,
@@ -430,6 +430,7 @@ class AssetRegistry:
             root,
             (p for p in files if p.name == RECORD),
             owners,
+            catalog=PackageOwners(root, tuple(p for p in files if p.name == RECORD)),
             inspect_glbs=inspect_glbs,
             declaration_only=declaration_only,
         )
@@ -852,15 +853,19 @@ def _load_asset_records(
     inspect_glbs: bool,
     declaration_only: bool = False,
     observe_payloads: bool = True,
+    catalog: PackageOwners | None = None,
 ) -> tuple[list[Asset], list[tuple[ExportRef, BytePin | None, str]]]:
     assets: list[Asset] = []
     dependencies: list[tuple[ExportRef, BytePin | None, str]] = []
+    catalog = catalog or PackageOwners(repo)
     for record_path in record_paths:
         owner = _rel(repo, record_path)
         try:
             document = json.loads(record_path.read_bytes(), object_pairs_hook=unique_keys)
             version, rows = record_assets(document, owner)
-            paths = PackagePaths(repo, record_path.parent, owners) if version == 2 else None
+            paths = (
+                PackagePaths(repo, record_path.parent, owners, catalog) if version == 2 else None
+            )
             if paths:
                 paths.validate(document)
                 dependencies.extend(
@@ -1052,7 +1057,9 @@ def _record_asset(
                         provenance=_parse_provenance(prow["provenance"])
                         if "provenance" in prow
                         else Provenance(
-                            source=paths.member(prow["sourcePath"])
+                            source=ExportRef.from_json(prow["sourceRef"], context=asset_id).key
+                            if paths and "sourceRef" in prow
+                            else paths.member(prow["sourcePath"])
                             if paths and prow.get("sourcePath")
                             else prow.get("sourcePath"),
                             registration=reg_state,
