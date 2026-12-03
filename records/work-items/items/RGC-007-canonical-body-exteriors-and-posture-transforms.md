@@ -70,6 +70,18 @@ Start from the reconciled AssetKit v2-only branch (`codex/assetkit-v2-finish`, b
    - The survey fat export (`anatomy:authored:breast-ultrasound@r03:breast-fat`, package path `exports/r03/breast-fat.mesh`) remains the build input for the two sectioned survey fat parts in [breast_worked_fat](../../../models/breast_worked_fat/asset.record.json).
 3. **Retire the three old torsos and the survey areola after migration.** The new torso replaces `torso-focused-r01`, `torso-survey-r01` and the axilla `torso-r01`. The reviewed focused areola replaces `areola-survey-r01`. Verify zero live readers for every retirement path. Keep the recipes needed to rebuild all retained exports.
 
+### Per-part pose on a use
+
+Each standalone sweep part, Worked visit part and Workbench part-use witness may carry an optional `pose` field containing a pose ID. The field belongs to the use. The [AssetKit export reference](../../../docs/architecture/location-independent-packages-spec.md#repository-wide-migration) continues to identify the source by asset, revision and export. Omission selects the stored geometry: native meshes stay native and already-posed survey exports keep their stored posture.
+
+| Standalone use | Parts selecting a pose | Other parts |
+| --- | --- | --- |
+| Breast survey (`breast`) | Shared torso and shared areola select the supine pose. | Omit `pose`, including on survey fat, papilla, lobes and ducts. |
+| Focused breast (`breast-subareolar`) | None. | Omit `pose` on every part. |
+| Axilla (`axilla`) | Shared torso selects arm abduction. | Omit `pose` on every other part. |
+
+Apply the same selections to the corresponding parts that actually exist in each Worked visit. Workbench reviews identify the pose of the specific use under review. A review of a native use and one of a posed use can therefore name the same source export. An explicitly supplied unknown pose ID, missing required pose input or input whose digest differs from its pin must produce an explicit failure. Only omission selects stored placement.
+
 ## Slice 2 candidate evaluation · 2026-12-03
 
 The [shared torso recipe](../../../models/breast_ultrasound/recipes/torso-shared-r01/rebuild.py) produced one native torso from the pinned HRA skin. The mesh has 149,800 triangles, 75,145 vertices and 2,699,348 bytes. A fresh replay from the three pinned pose ZIP members reproduced the evaluation mesh and weights byte for byte. The torso SHA-256 is `cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce`. The coordinate-only arm blend creased the axillary fold. The selected blend uses one byte per native vertex (4,802 bytes gzipped) and retains the fixed contact patch.
@@ -107,7 +119,7 @@ PYTHONPATH=src:experiments/ultrasound-sweep uv run --with-requirements models/br
 
 - [ ] **Slice 1 (`s1233` + `s1127`):** `10→1` `s1233` torso and `2→1` `s1127` torso qualified and retired independently (assess the combined `>= 22 MiB` savings gate after both land), zero runtime deformation code, all 14 standalone tours + 10 Worked visits migrated and passing contact/visual/playback checks, and superseded baked `torso.mesh` files deleted.
 - [ ] **Slice 2 (HRA breast & axilla):** `3→1` native HRA torso and five shell decisions recorded, with an ADR 0003 teaching/contact finding for each retained duplicate. Target `10→5` shells and `>= 10 MiB` net LFS reduction with full sharing. Report the actual saving and explained shortfall for qualified exceptions. Require **zero** binary vertex/index diff files, runtime supine (`breast`) and arm-abduction (`axilla`) poses verified on contact aperture (`verify_breast_contact.py`), section-cut tolerance (geometry/tolerance check, not legacy float32 byte identity), frame timing (`<= 16 ms` p95), visual comparison in Gallery & Workbench, and every superseded baked export deleted.
-- [ ] **Negative / failure checks:** Missing or hash-mismatched canonical mesh or invalid pose parameters fail explicitly in runtime tests (`npm --prefix packages/ultrasound-runtime test`) and browser checks.
+- [ ] **Negative / failure checks:** Exercise an omitted pose on both a native and an already-posed survey export. Reject an unknown pose ID, invalid pose parameters, a missing or hash-mismatched canonical mesh, and missing or hash-mismatched required pose inputs (including axilla weights). Verify explicit failures in runtime tests (`npm --prefix packages/ultrasound-runtime test`) and browser checks.
 - [ ] **Repository gates pass on each slice:**
   - `uv run python tools/verify.py offline`
   - `uv run python tools/verify.py payload-integrity`
