@@ -82,6 +82,10 @@ Each standalone sweep part, Worked visit part and Workbench part-use witness may
 
 Apply the same selections to the corresponding parts that actually exist in each Worked visit. Workbench reviews identify the pose of the specific use under review. A review of a native use and one of a posed use can therefore name the same source export. An explicitly supplied unknown pose ID, missing required pose input or input whose digest differs from its pin must produce an explicit failure. Only omission selects stored placement.
 
+A reviewed pose ID has fixed meaning. Keep the ID for implementation changes that reproduce the same geometry. Issue a new pose ID for changes to its formula, pivot or reviewed blend weights. Workbench identifies a reviewed use by its exact export pin and pose selection.
+
+Validate the export–pose pairing during assembly and playback. A recognized ID still requires qualification for that exact export. Reject supine on the already-posed survey fat and arm abduction on a torso whose digest differs from the mesh used to generate its weights. Equal vertex counts alone cannot establish vertex order.
+
 ## Slice 2 candidate evaluation · 2026-12-03
 
 The [shared torso recipe](../../../models/breast_ultrasound/recipes/torso-shared-r01/rebuild.py) produced one native torso from the pinned HRA skin. The mesh has 149,800 triangles, 75,145 vertices and 2,699,348 bytes. A fresh replay from the three pinned pose ZIP members reproduced the evaluation mesh and weights byte for byte. The torso SHA-256 is `cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce`. The coordinate-only arm blend creased the axillary fold. The selected blend uses one byte per native vertex (4,802 bytes gzipped) and retains the fixed contact patch.
