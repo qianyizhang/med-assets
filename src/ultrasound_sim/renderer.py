@@ -314,6 +314,7 @@ def render(
     labels = np.zeros((nz, nx), dtype=np.uint8)
     labels[(depth >= 0.55) & (depth < 1.25)] = 1
     labels[(depth >= 1.25) & (depth < 6.2)] = 2
+    labels[(depth >= 6.2) & (depth < 10.0)] = 3
     if scene.mesh_section is None:
         for shape in scene.structures:
             mask = _ellipsoid_mask(shape, acquisition.plane_x_mm, lateral, depth)
@@ -479,7 +480,12 @@ def render(
             "case_id": scene.case_id,
             "source_asset": scene.source,
             "view": "right thyroid lobe longitudinal section",
-            "plane": {"normal_axis": "patient_x", "x_mm": acquisition.plane_x_mm},
+            "plane": {
+                "normal_axis": "RAS_X",
+                "x_mm": scene.mesh_section.plane_ras_x_mm if scene.mesh_section else acquisition.plane_x_mm,
+                "lateral_axis": "RAS_Z",
+                "depth_axis": "negative_RAS_Y" if scene.mesh_section else "patient_Y",
+            },
             "fov": {
                 "width_mm": acquisition.width_mm,
                 "depth_mm": acquisition.depth_mm,
