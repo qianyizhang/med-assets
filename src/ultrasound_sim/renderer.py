@@ -336,8 +336,13 @@ def render(
 
     # Short anisotropic coherence cells produce fine, resolved speckle rather than
     # the previous multi-millimetre lateral blur.
+    scatter_depth = (
+        scene.mesh_section.depth_surface_ras_y_mm - depth
+        if scene.mesh_section is not None
+        else depth
+    )
     raw = _hash_complex_field(
-        acquisition.plane_x_mm, lateral, depth, acquisition.pixel_mm, seed
+        acquisition.plane_x_mm, lateral, scatter_depth, acquisition.pixel_mm, seed
     )
     frequency = probe.center_frequency_mhz
     sigma_lateral_mm = 0.15 + 0.010 * np.abs(depth_axis - probe.focus_depth_mm)
@@ -367,7 +372,7 @@ def render(
 
     lobular = gaussian_filter(
         _hash_complex_field(
-            acquisition.plane_x_mm + 0.37, lateral, depth, 1.2, seed + 19
+            acquisition.plane_x_mm + 0.37, lateral, scatter_depth, 1.2, seed + 19
         ).real,
         sigma=(7.0, 9.0),
     )
