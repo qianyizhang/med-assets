@@ -109,8 +109,8 @@
     "focus_depth_mm": 22
   },
   "acquisition": {
-    "plane_x_mm": -15,
-    "lateral_center_z_mm": 0,
+    "plane_x_mm": 20.2,
+    "lateral_center_z_mm": 267.3,
     "width_mm": 48,
     "depth_mm": 40,
     "pixel_mm": 0.15,
@@ -151,7 +151,7 @@
     ],
     "plane_ras_x_mm": 20.2,
     "lateral_center_ras_z_mm": 267.3,
-    "depth_surface_offset_mm": 1.5,
+    "depth_surface_offset_mm": 10,
     "coordinate_convention": "RAS millimetres; lateral +Z; depth travels from anterior +Y toward posterior -Y"
   }
 }
