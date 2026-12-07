@@ -53,7 +53,8 @@ def test_checked_in_scene_config_loads_with_pose_and_fov():
     assert scene.case_id == "thyroid-nodule"
     assert probe.kind == "linear"
     assert probe.center_frequency_mhz == 12.0
-    assert acquisition.plane_x_mm == -15.0
+    assert acquisition.plane_x_mm == 20.2
+    assert acquisition.lateral_center_z_mm == 267.3
     assert acquisition.width_mm == 48.0
     assert acquisition.depth_mm == 40.0
     assert seed == 42
