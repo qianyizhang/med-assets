@@ -1,16 +1,10 @@
 # B-mode simulation pilot: thyroid nodule, right longitudinal view
 
-This experiment is the first executable slice of \`ultrasound_sim\`. It uses the existing
-authored thyroid teaching geometry as input and renders a reproducible B-mode-like image
-for a specified probe plane and field of view.
+This experiment renders a reproducible B-mode-like image from the existing authored thyroid teaching geometry. Version 0.2 refines the image texture, tissue hierarchy, superficial layers and scanner-style display against a licensed acquired reference.
 
-## Source anatomy and selected view
+## Selected anatomy, pose and FOV
 
-Source: [\`playable-neck-breast.js\`](../ultrasound-sweep/cases/organs/playable-neck-breast.js),
-specifically \`thyroidVolume()\` and \`thyroidChapters()\` for the \`thyroid-nodule\` case.
-
-The source primitives are preserved in [\`configs/thyroid-nodule-long.json\`](configs/thyroid-nodule-long.json)
-with their original patient-space centers and radii. The selected acquisition is:
+Source: [\`playable-neck-breast.js\`](../ultrasound-sweep/cases/organs/playable-neck-breast.js), using the \`thyroid-nodule\` case and the right longitudinal thyroid view.
 
 | Parameter | Value |
 |---|---:|
@@ -19,21 +13,53 @@ with their original patient-space centers and radii. The selected acquisition is
 | Image plane | Patient X = -15 mm |
 | Image lateral axis | Patient +Z |
 | Image depth axis | Patient +Y |
-| Field of view | 40 mm lateral × 46 mm depth |
+| FOV | 48 mm lateral × 40 mm depth |
 | Pixel spacing | 0.15 mm |
-| Probe | Linear, 10 MHz center frequency |
+| Probe | Linear, 12 MHz |
 | Aperture / focus | 38 mm / 22 mm |
 | Seed | 42 |
-| Output | 267 × 307 grayscale pixels |
+| Output | 320 × 267 grayscale pixels |
 
-The plane intersects the right thyroid lobe and the existing hypoechoic nodule
-(center \`[-15, 20, -8]\` mm; radii \`[4, 5.5, 7]\` mm). The renderer adds a superficial
-near-field layer for image formation; this layer is explicitly not part of the source
-anatomical geometry.
+The plane intersects the existing right thyroid lobe and hypoechoic nodule. Geometry remains sourced from the existing teaching case; it is not redrawn from the reference image.
 
-## Run
+## Visual reference
 
-From the repository root:
+The qualitative appearance target is [Thyroid ultrasound 110322134324 1347260.jpg](https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg), an acquired longitudinal thyroid-nodule image by **Nevit Dilmen**, published under **CC BY-SA 3.0**. The reference shows a 12 MHz linear-probe image.
+
+![Licensed acquired thyroid ultrasound reference](https://upload.wikimedia.org/wikipedia/commons/9/99/Thyroid_ultrasound_110322134324_1347260.jpg)
+
+Attribution: © Nevit Dilmen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+The reference is used only to guide qualitative appearance and viewport layout. Its pixels are not copied, sampled as a texture, used as training data or composited into the generated image. Machine-readable provenance and use limitations are in [references/thyroid-nodule.json](references/thyroid-nodule.json).
+
+## Refined rendering result
+
+**Scanner-style display**
+
+![v0.2 thyroid B-mode display](results/thyroid-right-long-nodule/display-v0.2-preview.webp)
+
+**Raw B-mode image**
+
+![v0.2 raw B-mode pixels](results/thyroid-right-long-nodule/bmode-v0.2-preview.webp)
+
+The original [v0.1 preview](results/thyroid-right-long-nodule/bmode-preview.png) is retained for comparison. The v0.2 output is independently rendered from the same anatomical scene with the revised engine.
+
+## What changed in v0.2
+
+- Replaced the previous broad lateral blur with a short anisotropic coherence kernel, producing finer speckle.
+- Kept the stochastic field locked to patient-space coordinates so nearby views share a stable scatter realization.
+- Added separate effective scattering and attenuation profiles for skin, fat, muscle, thyroid, nodule and background.
+- Added layered near-field echoes, subcutaneous fascia and a darker strap-muscle layer.
+- Made interface echoes depend on impedance contrast and interface orientation rather than drawing a bright outline at every label boundary.
+- Added a restrained posterior thyroid capsule response and low-contrast intrathyroidal texture.
+- Removed the artificial posterior-enhancement effect from the solid nodule. Enhancement is appropriate to selected low-attenuation fluid scenarios, not a generic solid-nodule effect.
+- Added a scanner-style display export with black surround, depth ruler, grayscale bar and acquisition metadata. The raw B-mode pixels remain separately available.
+
+The renderer is still an educational approximation. The 2D complex speckle field and PSF are not generated from calibrated transducer element RF signals.
+
+## Evaluation
+
+Run from the repository root:
 
 \`\`\`sh
 uv venv --python 3.12 .work/venv
@@ -42,52 +68,34 @@ PYTHONPATH=src .work/venv/bin/python experiments/ultrasound-simulation/render_th
 PYTHONPATH=src .work/venv/bin/python -m pytest -q src/ultrasound_sim/tests/test_renderer.py
 \`\`\`
 
-The renderer writes \`bmode.png\`, \`segmentation.npy\`, \`metadata.json\`, and \`metrics.json\`
-under \`results/thyroid-right-long-nodule/\`.
+The current deterministic smoke evaluation reports:
 
-## Rendered result
+| ROI / metric | Result |
+|---|---:|
+| Mean strap-muscle display intensity | 105.36 |
+| Mean thyroid display intensity | 142.93 |
+| Mean nodule display intensity | 112.87 |
+| Nodule / thyroid intensity ratio | 0.7897 |
+| Thyroid / muscle intensity ratio | 1.3566 |
+| Thyroid envelope coefficient of variation | 0.7256 |
+| Nodule envelope coefficient of variation | 0.6619 |
 
-![Simulated right thyroid lobe longitudinal B-mode](results/thyroid-right-long-nodule/bmode-preview.png)
+The eight local renderer tests cover deterministic replay, seed variation, anatomy labels, tissue intensity hierarchy, gain response, configuration loading and display export. These checks establish internal behavior, not agreement with a calibrated acoustic reference or clinical performance.
 
-The committed preview is palette-quantized for compact repository storage. Re-running
-the renderer writes the full 8-bit grayscale \`bmode.png\`; benchmark hashes refer to
-that full-resolution grayscale pixel array.
-
-The saved run reports a mean displayed intensity of 49.044 in the nodule ROI and
-69.565 in the surrounding thyroid-label ROI (ratio 0.705). These are renderer
-smoke measurements, not calibrated acoustic contrast values.
-
-## What this renderer does
-
-- Builds a 2D label map by intersecting the source analytic ellipsoids with the declared
-  image plane.
-- Generates a deterministic complex stochastic field from quantized patient-space
-  coordinates and applies a spatially correlated point-spread approximation.
-- Assigns tissue-dependent effective backscatter amplitudes.
-- Adds echoes at label transitions.
-- Applies depth-dependent two-way attenuation.
-- Applies focal gain and log compression to produce an 8-bit grayscale image.
+The full grayscale output and provenance are generated under \`results/thyroid-right-long-nodule/\` when the runner executes. The committed preview is a compact WebP derivative for review.
 
 ## Limitations
 
-This is a **native approximate educational renderer**, not an RF simulator or a full-wave
-acoustic solver. It does not currently model calibrated transducer element delays,
-refraction, heterogeneous wave propagation, nonlinear effects, harmonic imaging,
-Doppler, or patient-specific acoustic properties. The current PSF is a simplified
-depth-dependent smoothing model. Material values are illustrative effective parameters,
-not validated measurements.
+- The source anatomy is an authored ellipsoid teaching scene, not a patient-specific segmented thyroid surface. Its regular gland contour is a visible geometry limitation.
+- Skin and subcutaneous layers are procedural additions because they are not present in the source scene.
+- Effective scattering, attenuation and display parameters are illustrative; they are not calibrated tissue measurements.
+- The renderer does not model RF channel data, element delays, full-wave propagation, refraction, nonlinear effects, harmonic imaging or Doppler.
+- No sonographer review or clinical validation is claimed.
+- A single acquired reference image cannot provide pixel-aligned ground truth. Similarity metrics such as SSIM/PSNR would not establish acoustic authenticity.
 
-The benchmark metrics are smoke checks for reproducibility and expected qualitative
-behavior. They do not establish clinical fidelity or quantitative acoustic calibration.
-No clinical diagnostic claim is made. The output is a development artifact and should
-not be promoted as a clinically validated reference image.
+## Next refinements
 
-## Next engineering steps
-
-1. Replace the depth-varying smoothing approximation with an explicit, calibrated 2D
-   beam/PSF model and measure point-target FWHM.
-2. Make scatterer density and amplitude parameters independently controllable.
-3. Add cyst, layered-medium, and bone-shadow phantom scenes.
-4. Compare selected point-target and layered-medium cases against Field II/MUST or k-Wave.
-5. Add a shared anatomy interchange format so the Gallery and Python renderer consume
-   one source of geometry rather than duplicating authored primitives.
+1. Replace the analytic ellipsoid slice with the repository's registered thyroid and nodule mesh/segmentation inputs when their LFS payloads are hydrated and their coordinate registration is verified.
+2. Add point-target, cyst and layered-tissue phantoms with measured resolution and contrast metrics.
+3. Compare the native PSF against Field II/MUST or k-Wave reference simulations.
+4. Obtain blinded sonographer review of tissue hierarchy, nodule appearance and artifact plausibility before promoting any output to maintained teaching content.
