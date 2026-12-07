@@ -1,10 +1,31 @@
 {
-  "benchmark":"thyroid-nodule-longitudinal-smoke-v0.1",
-  "checks":{"display_range_valid":true,"finite_image":true,"nodule_darker_than_parenchyma":true,"nodule_present":true},
-  "display_intensity_mean":{"nodule":49.044,"nodule_to_thyroid_ratio":0.705,"thyroid":69.565},
-  "image_sha256":"5c16d6b63544de656227dd155582cfe3649143723446bf100baa13125ae7c312",
-  "image_shape_depth_lateral":[307,267],
-  "interpretation":"Smoke/evidence metrics for a deterministic educational render; not a calibrated acoustic or clinical fidelity score.",
-  "seed":42,
-  "segmentation_pixels":{"muscle":7013,"nodule":5374,"thyroid":17768}
+  "benchmark": "thyroid-nodule-longitudinal-smoke-v0.2",
+  "checks": {
+    "display_range_valid": true,
+    "finite_image": true,
+    "nodule_hypoechoic": true,
+    "nodule_present": true,
+    "nonzero_texture_variance": true,
+    "thyroid_more_echogenic_than_muscle": true
+  },
+  "display_intensity_mean": {
+    "muscle": 105.357,
+    "nodule": 112.868,
+    "nodule_to_thyroid_ratio": 0.7897,
+    "thyroid": 142.926,
+    "thyroid_to_muscle_ratio": 1.3566
+  },
+  "image_sha256": "fd8e52fa99610f659860905b782d389f49910d4d847601d96655abf539d08184",
+  "image_shape_depth_lateral": [267, 320],
+  "interpretation": "Qualitative renderer regression checks; not calibrated acoustic measurements or clinical validation.",
+  "seed": 42,
+  "segmentation_pixels": {
+    "muscle": 7914,
+    "nodule": 5377,
+    "thyroid": 19749
+  },
+  "texture": {
+    "nodule_envelope_cv": 0.6619,
+    "thyroid_envelope_cv": 0.7256
+  }
 }
