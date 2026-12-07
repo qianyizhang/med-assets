@@ -32,3 +32,7 @@ jobs:
         run: uv run --offline --no-sync python tools/verify.py offline
       - name: AssetKit contracts including Liver and Cardiac Atlas
         run: uv run --offline --no-sync pytest src/assetkit/tests
+      - name: Ultrasound mesh geometry and renderer tests
+        run: |
+          uv pip install --python .venv/bin/python -r experiments/ultrasound-simulation/requirements.txt
+          uv run --offline --no-sync pytest -q src/ultrasound_sim/tests
