@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "case_id": "thyroid-nodule",
+  "source": "experiments/ultrasound-sweep/cases/organs/playable-neck-breast.js :: thyroidVolume() / thyroidChapters()",
+  "structures": [
+    {
+      "id": "strap-muscle",
+      "center_mm": [
+        0,
+        10,
+        0
+      ],
+      "radii_mm": [
+        31,
+        2.5,
+        31
+      ],
+      "material": "muscle"
+    },
+    {
+      "id": "right-thyroid-lobe",
+      "center_mm": [
+        -15,
+        20,
+        0
+      ],
+      "radii_mm": [
+        10.35,
+        7.5,
+        24
+      ],
+      "material": "thyroid"
+    },
+    {
+      "id": "left-thyroid-lobe",
+      "center_mm": [
+        15,
+        20,
+        0
+      ],
+      "radii_mm": [
+        9.5,
+        7,
+        22
+      ],
+      "material": "thyroid"
+    },
+    {
+      "id": "isthmus",
+      "center_mm": [
+        0,
+        16,
+        0
+      ],
+      "radii_mm": [
+        9,
+        1.5,
+        13
+      ],
+      "material": "thyroid"
+    },
+    {
+      "id": "tracheal-air-interface",
+      "center_mm": [
+        0,
+        25,
+        0
+      ],
+      "radii_mm": [
+        8,
+        7,
+        35
+      ],
+      "material": "background"
+    },
+    {
+      "id": "right-carotid",
+      "center_mm": [
+        -29,
+        23,
+        0
+      ],
+      "radii_mm": [
+        3.5,
+        3.5,
+        44
+      ],
+      "material": "background"
+    },
+    {
+      "id": "thyroid-nodule",
+      "center_mm": [
+        -15,
+        20,
+        -8
+      ],
+      "radii_mm": [
+        4,
+        5.5,
+        7
+      ],
+      "material": "nodule"
+    }
+  ],
+  "probe": {
+    "kind": "linear",
+    "center_frequency_mhz": 12,
+    "aperture_mm": 38,
+    "focus_depth_mm": 22
+  },
+  "acquisition": {
+    "plane_x_mm": 20.2,
+    "lateral_center_z_mm": 267.3,
+    "width_mm": 48,
+    "depth_mm": 40,
+    "pixel_mm": 0.15,
+    "gain_db": 0,
+    "dynamic_range_db": 60
+  },
+  "seed": 42,
+  "view_description": "Right thyroid lobe longitudinal section; 12 MHz linear probe; image lateral axis follows patient +Z; depth follows patient +Y.",
+  "mesh_geometry": {
+    "thyroid": "models/thyroid_s1127/exports/r04/thyroid_gland.mesh",
+    "nodule": "models/thyroid_nodule_s1127/exports/r01/tr5-nodule.mesh",
+    "foci": "models/thyroid_nodule_s1127/exports/r01/echogenic-foci.mesh",
+    "ras_mm_from_voxel": [
+      [
+        1.5,
+        0,
+        0,
+        -191.59765625
+      ],
+      [
+        0,
+        1.5,
+        0,
+        -35.09765625
+      ],
+      [
+        0,
+        0,
+        1.5,
+        -311
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "plane_ras_x_mm": 20.2,
+    "lateral_center_ras_z_mm": 267.3,
+    "depth_surface_offset_mm": 10,
+    "coordinate_convention": "RAS millimetres; lateral +Z; depth travels from anterior +Y toward posterior -Y"
+  }
+}

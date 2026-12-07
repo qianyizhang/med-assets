@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "thyroid-nodule-linear-12mhz",
+  "role": "qualitative_visual_reference",
+  "title": "Thyroid ultrasound 110322134324 1347260.jpg",
+  "author": "Nevit Dilmen",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg",
+  "original_image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Thyroid_ultrasound_110322134324_1347260.jpg",
+  "license": "CC BY-SA 3.0",
+  "attribution": "© Nevit Dilmen, via Wikimedia Commons",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "observed_reference_settings": {
+    "probe_frequency_mhz": 12,
+    "probe_type": "linear",
+    "display_depth_cm": 4,
+    "gain_display": "58%",
+    "probe_preset_label": "PRC 15-3-L"
+  },
+  "visual_targets": [
+    "black scanner surround with a rectangular grayscale B-mode field",
+    "thin bright superficial skin/interface echoes",
+    "layered subcutaneous tissue with fine irregular echoes and fascial interfaces",
+    "relatively hypoechoic strap muscle superficial to the thyroid",
+    "homogeneous fine-grained thyroid parenchyma that is more echogenic than strap muscle",
+    "hypoechoic nodule with granular internal echoes and non-cartoon-like margins",
+    "depth ruler and restrained grayscale scanner annotations"
+  ],
+  "use_policy": {
+    "pixels_embedded_in_simulator": false,
+    "pixels_used_as_texture_or_training_data": false,
+    "purpose": "qualitative appearance and display-layout reference only",
+    "modifications": "No modification of the reference image. The simulator output is independently generated."
+  },
+  "limitations": [
+    "The reference is a single acquired image with incomplete scanner post-processing and acoustic settings.",
+    "Its display gain percentage is device-specific and is not numerically equivalent to the simulator gain in dB.",
+    "It is not a pixel-aligned ground truth for the authored teaching scene.",
+    "Visual resemblance does not establish acoustic calibration or clinical validity."
+  ]
+}

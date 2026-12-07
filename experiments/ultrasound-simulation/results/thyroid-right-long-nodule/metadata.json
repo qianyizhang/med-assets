@@ -1,0 +1,67 @@
+{
+  "acquisition": {
+    "depth_mm": 40,
+    "dynamic_range_db": 60,
+    "gain_db": 0,
+    "lateral_center_z_mm": 0,
+    "pixel_mm": 0.15,
+    "plane_x_mm": -15,
+    "width_mm": 48
+  },
+  "backend": "native_approximate",
+  "backend_version": "0.2.6",
+  "case_id": "thyroid-nodule",
+  "clinical_validation": false,
+  "config_sha256": "dcd8734df213a3a18dd6bd6b52908b9cf909bfa7178be4a3720a68dd30468f2d",
+  "envelope_representation": "relative linear envelope before log compression",
+  "fov": {
+    "depth_mm": 40,
+    "width_mm": 48
+  },
+  "label_names": {
+    "0": "background",
+    "1": "skin",
+    "2": "fat",
+    "3": "muscle",
+    "4": "thyroid",
+    "5": "nodule"
+  },
+  "limitations": [
+    "Educational image-formation approximation; not an RF channel or full-wave acoustic solver.",
+    "Source anatomy is an authored ellipsoid teaching scene; superficial tissue layers are procedural.",
+    "Effective material and display parameters are illustrative, not calibrated patient tissue measurements.",
+    "No refraction, nonlinear propagation, harmonic imaging, Doppler or clinical validation."
+  ],
+  "pixel_spacing_mm": 0.15,
+  "plane": {
+    "normal_axis": "patient_x",
+    "x_mm": -15
+  },
+  "probe": {
+    "aperture_mm": 38,
+    "center_frequency_mhz": 12,
+    "focus_depth_mm": 22,
+    "kind": "linear"
+  },
+  "rf_available": false,
+  "scatter_field": "patient-coordinate hash lattice with anisotropic coherence kernel",
+  "scene_sha256": "ab9862fd4e22fdd0c8b48c4e184fc2ef88836332f6efc41a99f2a0585a29b4c2",
+  "schema_version": 2,
+  "seed": 42,
+  "shape_depth_lateral": [
+    267,
+    320
+  ],
+  "source_asset": "experiments/ultrasound-sweep/cases/organs/playable-neck-breast.js :: thyroidVolume() / thyroidChapters()",
+  "view": "right thyroid lobe longitudinal section",
+  "visual_reference": {
+    "author": "Nevit Dilmen",
+    "license": "CC BY-SA 3.0",
+    "title": "Thyroid ultrasound 110322134324 1347260.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg",
+    "use": "Qualitative visual target only; reference pixels are not used in rendering."
+  },
+  "status": "superseded_by_mesh_geometry_migration",
+  "geometry_backend": "analytic_ellipsoid_fallback",
+  "note": "Historical v0.2 ellipsoid render. Not evidence for the registered mesh-backed renderer. See geometry-migration.json."
+}
