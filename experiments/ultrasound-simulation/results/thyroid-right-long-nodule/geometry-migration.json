@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "mesh_backend_implemented_render_pending",
+  "reason": "The connected GitHub reader exposes the Git LFS pointer metadata but not the hydrated binary payload bytes. The renderer intentionally refuses to fall back when mesh_geometry is required.",
+  "selected_view": {
+    "case_id": "thyroid-nodule",
+    "plane_ras_x_mm": 20.2,
+    "lateral_center_ras_z_mm": 267.3,
+    "lateral_axis": "RAS +Z",
+    "depth_axis": "RAS +Y to -Y",
+    "fov_mm": [48.0, 40.0],
+    "pixel_spacing_mm": 0.15,
+    "depth_surface_offset_mm": 10.0,
+    "probe": {
+      "kind": "linear",
+      "center_frequency_mhz": 12.0,
+      "aperture_mm": 38.0,
+      "focus_depth_mm": 22.0
+    }
+  },
+  "inputs": [
+    {
+      "path": "models/thyroid_s1127/exports/r04/thyroid_gland.mesh",
+      "sha256": "ae8733964ac06a2e1eab11cd1198e15d2e6375e88716db493909fcd5826b3da5",
+      "bytes": 106232,
+      "triangles": 5900,
+      "role": "CT-derived thyroid exterior"
+    },
+    {
+      "path": "models/thyroid_nodule_s1127/exports/r01/tr5-nodule.mesh",
+      "sha256": "91d952db73ee77f98814fef1b250aa5930df9b4ffac30c15576ede013d418321",
+      "bytes": 92192,
+      "triangles": 5120,
+      "role": "authored irregular teaching nodule"
+    },
+    {
+      "path": "models/thyroid_nodule_s1127/exports/r01/echogenic-foci.mesh",
+      "sha256": "909fc5cafa86f7869b89ed84517f179841070a408fc91a7c9948aefd9c86d283",
+      "bytes": 40496,
+      "triangles": 2240,
+      "role": "authored intranodular foci"
+    }
+  ],
+  "coordinate_transform_ras_mm_from_voxel": [
+    [1.5, 0.0, 0.0, -191.59765625],
+    [0.0, 1.5, 0.0, -35.09765625],
+    [0.0, 0.0, 1.5, -311.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "implemented": [
+    "packed .mesh binary reader with exact-size and index validation",
+    "voxel-index to RAS-mm transformation",
+    "triangle-plane intersection",
+    "closed-contour stitching",
+    "even-odd contour rasterization",
+    "thyroid/nodule/foci label integration",
+    "mesh payload SHA-256 provenance in render metadata"
+  ],
+  "not_yet_verified": [
+    "actual LFS payload hydration and SHA-256 readback",
+    "actual thyroid cross-section contour and nodule inclusion",
+    "mesh-backed B-mode output image and quantitative metrics",
+    "visual comparison against the licensed acquired thyroid reference"
+  ],
+  "next_action": "Hydrate the three exact Git LFS inputs, run the render script and test suite, inspect the generated section masks and B-mode image, then tune the scan origin and superficial tissue thickness from the observed geometry."
+}
