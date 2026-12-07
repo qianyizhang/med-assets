@@ -14,6 +14,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, maximum_filter
 
+from .geometry import MeshSection, load_thyroid_mesh_section
+
 
 @dataclass(frozen=True)
 class Ellipsoid:
@@ -28,6 +30,7 @@ class Scene:
     structures: tuple[Ellipsoid, ...]
     source: str
     case_id: str
+    mesh_section: MeshSection | None = None
 
 
 @dataclass(frozen=True)
@@ -132,8 +135,8 @@ MATERIALS: dict[str, dict[str, float]] = {
     "fat": {"scatter": 0.05, "attenuation_db_cm_mhz": 0.48, "impedance_mrayl": 1.38},
     "background": {"scatter": 0.04, "attenuation_db_cm_mhz": 0.55, "impedance_mrayl": 1.50},
 }
-LABEL_NAMES = {0: "background", 1: "skin", 2: "fat", 3: "muscle", 4: "thyroid", 5: "nodule"}
-LABEL_MATERIAL = {1: "skin", 2: "fat", 3: "muscle", 4: "thyroid", 5: "nodule"}
+LABEL_NAMES = {0: "background", 1: "skin", 2: "fat", 3: "muscle", 4: "thyroid", 5: "nodule", 6: "echogenic_foci"}
+LABEL_MATERIAL = {1: "skin", 2: "fat", 3: "muscle", 4: "thyroid", 5: "nodule", 6: "nodule"}
 
 
 def thyroid_nodule_scene() -> Scene:
@@ -154,7 +157,9 @@ def thyroid_nodule_scene() -> Scene:
     )
 
 
-def load_scene(path: str | Path) -> tuple[Scene, Probe, Acquisition, int]:
+def load_scene(
+    path: str | Path, *, load_mesh_geometry: bool = False
+) -> tuple[Scene, Probe, Acquisition, int]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported scene schema version")
@@ -174,10 +179,38 @@ def load_scene(path: str | Path) -> tuple[Scene, Probe, Acquisition, int]:
         for item in structures
     ):
         raise ValueError("Scene references an unknown material")
+    probe = Probe(**data["probe"])
+    acquisition = Acquisition(**data["acquisition"])
+    mesh_section = None
+    if load_mesh_geometry:
+        mesh_config = data.get("mesh_geometry")
+        if not mesh_config:
+            raise ValueError("load_mesh_geometry=True requires mesh_geometry in the scene config")
+        repo_root = Path(path).resolve().parents[3]
+        def resolve_mesh(key: str) -> Path:
+            mesh_path = repo_root / mesh_config[key]
+            if not mesh_path.is_file():
+                raise FileNotFoundError(
+                    f"Required governed mesh is not hydrated: {mesh_path}. "
+                    "Run git lfs pull for the thyroid mesh inputs."
+                )
+            return mesh_path
+        mesh_section = load_thyroid_mesh_section(
+            thyroid_path=resolve_mesh("thyroid"),
+            nodule_path=resolve_mesh("nodule"),
+            foci_path=resolve_mesh("foci") if mesh_config.get("foci") else None,
+            ras_mm_from_voxel=mesh_config["ras_mm_from_voxel"],
+            plane_x_ras_mm=float(mesh_config["plane_x_ras_mm"]),
+            lateral_center_ras_z_mm=float(mesh_config["lateral_center_ras_z_mm"]),
+            width_mm=acquisition.width_mm,
+            depth_mm=acquisition.depth_mm,
+            pixel_mm=acquisition.pixel_mm,
+            depth_surface_offset_mm=float(mesh_config.get("depth_surface_offset_mm", 1.5)),
+        )
     return (
-        Scene(structures, data["source"], data["case_id"]),
-        Probe(**data["probe"]),
-        Acquisition(**data["acquisition"]),
+        Scene(structures, data["source"], data["case_id"], mesh_section),
+        probe,
+        acquisition,
         int(data.get("seed", 42)),
     )
 
@@ -281,11 +314,24 @@ def render(
     labels = np.zeros((nz, nx), dtype=np.uint8)
     labels[(depth >= 0.55) & (depth < 1.25)] = 1
     labels[(depth >= 1.25) & (depth < 6.2)] = 2
-    for shape in scene.structures:
-        mask = _ellipsoid_mask(shape, acquisition.plane_x_mm, lateral, depth)
-        value = {"muscle": 3, "thyroid": 4, "nodule": 5, "background": 0}[shape.material]
-        if value:
-            labels[mask] = value
+    if scene.mesh_section is None:
+        for shape in scene.structures:
+            mask = _ellipsoid_mask(shape, acquisition.plane_x_mm, lateral, depth)
+            value = {"muscle": 3, "thyroid": 4, "nodule": 5, "background": 0}[shape.material]
+            if value:
+                labels[mask] = value
+    else:
+        mesh_masks = scene.mesh_section.masks
+        expected_shape = labels.shape
+        if any(mask.shape != expected_shape for mask in mesh_masks.values()):
+            raise ValueError(
+                f"Mesh section shape mismatch; expected {expected_shape}, "
+                f"got { {key: mask.shape for key, mask in mesh_masks.items()} }"
+            )
+        labels[mesh_masks["thyroid"]] = 4
+        labels[mesh_masks["nodule"]] = 5
+        if "foci" in mesh_masks:
+            labels[mesh_masks["foci"]] = 6
 
     # Short anisotropic coherence cells produce fine, resolved speckle rather than
     # the previous multi-millimetre lateral blur.
@@ -316,6 +362,7 @@ def render(
     )
     for label, material in LABEL_MATERIAL.items():
         amplitude[labels == label] = MATERIALS[material]["scatter"]
+    amplitude[labels == 6] = 1.05
 
     lobular = gaussian_filter(
         _hash_complex_field(
@@ -347,6 +394,7 @@ def render(
     envelope = np.abs(field) * amplitude * attenuation
 
     envelope += _interface_echo(labels, acquisition.pixel_mm) * 0.22
+    envelope[labels == 6] += 0.30
     skin_line = np.exp(-0.5 * ((depth - 0.72) / 0.16) ** 2)
     superficial_fascia = np.exp(-0.5 * ((depth - 1.65) / 0.20) ** 2)
     fascia_1 = np.exp(
@@ -450,6 +498,17 @@ def render(
             "config_sha256": config_hash,
             "scene_sha256": scene_hash,
             "scatter_field": "patient-coordinate hash lattice with anisotropic coherence kernel",
+            "geometry_backend": "registered_mesh_section" if scene.mesh_section else "analytic_ellipsoid_fallback",
+            "mesh_geometry": (
+                {
+                    "source_hashes": scene.mesh_section.source_hashes,
+                    "plane_ras_x_mm": scene.mesh_section.plane_ras_x_mm,
+                    "lateral_center_ras_z_mm": scene.mesh_section.lateral_center_ras_z_mm,
+                    "depth_surface_ras_y_mm": scene.mesh_section.depth_surface_ras_y_mm,
+                }
+                if scene.mesh_section
+                else None
+            ),
             "visual_reference": {
                 "title": "Thyroid ultrasound 110322134324 1347260.jpg",
                 "author": "Nevit Dilmen",
