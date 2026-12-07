@@ -1,0 +1,10 @@
+{
+  "benchmark":"thyroid-nodule-longitudinal-smoke-v0.1",
+  "checks":{"display_range_valid":true,"finite_image":true,"nodule_darker_than_parenchyma":true,"nodule_present":true},
+  "display_intensity_mean":{"nodule":49.044,"nodule_to_thyroid_ratio":0.705,"thyroid":69.565},
+  "image_sha256":"5c16d6b63544de656227dd155582cfe3649143723446bf100baa13125ae7c312",
+  "image_shape_depth_lateral":[307,267],
+  "interpretation":"Smoke/evidence metrics for a deterministic educational render; not a calibrated acoustic or clinical fidelity score.",
+  "seed":42,
+  "segmentation_pixels":{"muscle":7013,"nodule":5374,"thyroid":17768}
+}

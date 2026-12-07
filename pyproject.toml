@@ -33,7 +33,7 @@ default = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["med_assets", "med_assets.*", "assetkit", "assetkit.*"]
+include = ["med_assets", "med_assets.*", "assetkit", "assetkit.*", "ultrasound_sim", "ultrasound_sim.*"]
 namespaces = false
 
 [tool.ruff]
