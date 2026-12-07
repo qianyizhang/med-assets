@@ -1,22 +1,64 @@
 {
-  "acquisition":{"depth_mm":46.0,"dynamic_range_db":60.0,"gain_db":0.0,"lateral_center_z_mm":0.0,"pixel_mm":0.15,"plane_x_mm":-15.0,"width_mm":40.0},
-  "backend":"native_approximate",
-  "case_id":"thyroid-nodule",
-  "clinical_validation":false,
-  "config_sha256":"e72de6b98b466380872ec01ccb41955b211537a7fadeb5a92d2d1b3ab6b08b21",
-  "envelope_reference_scale":0.65,
-  "fov":{"depth_mm":46.0,"width_mm":40.0},
-  "label_names":{"0":"background","1":"skin","2":"muscle","3":"thyroid","4":"nodule"},
-  "limitations":["Empirical complex-speckle and PSF approximation; not a pulse-echo RF solver.","Single 2D section through authored ellipsoidal teaching primitives.","Skin layer is an illustrative near-field addition, not part of the source geometry.","No refraction, realistic transducer element delays, nonlinear propagation or calibrated tissue constants."],
-  "pixel_spacing_mm":0.15,
-  "plane":{"normal_axis":"patient_x","x_mm":-15.0},
-  "probe":{"aperture_mm":38.0,"center_frequency_mhz":10.0,"focus_depth_mm":22.0,"kind":"linear"},
-  "rf_available":false,
-  "scatter_field":"patient-coordinate hash lattice",
-  "scene_sha256":"ab9862fd4e22fdd0c8b48c4e184fc2ef88836332f6efc41a99f2a0585a29b4c2",
-  "schema_version":1,
-  "seed":42,
-  "shape_depth_lateral":[307,267],
-  "source_asset":"experiments/ultrasound-sweep/cases/organs/playable-neck-breast.js :: thyroidVolume() / thyroidChapters()",
-  "view":"right thyroid lobe longitudinal section"
+  "acquisition": {
+    "depth_mm": 40.0,
+    "dynamic_range_db": 60.0,
+    "gain_db": 0.0,
+    "lateral_center_z_mm": 0.0,
+    "pixel_mm": 0.15,
+    "plane_x_mm": -15.0,
+    "width_mm": 48.0
+  },
+  "backend": "native_approximate",
+  "backend_version": "0.2.6",
+  "case_id": "thyroid-nodule",
+  "clinical_validation": false,
+  "config_sha256": "dcd8734df213a3a18dd6bd6b52908b9cf909bfa7178be4a3720a68dd30468f2d",
+  "envelope_representation": "relative linear envelope before log compression",
+  "fov": {
+    "depth_mm": 40.0,
+    "width_mm": 48.0
+  },
+  "label_names": {
+    "0": "background",
+    "1": "skin",
+    "2": "fat",
+    "3": "muscle",
+    "4": "thyroid",
+    "5": "nodule"
+  },
+  "limitations": [
+    "Educational image-formation approximation; not an RF channel or full-wave acoustic solver.",
+    "Source anatomy is an authored ellipsoid teaching scene; superficial tissue layers are procedural.",
+    "Effective material and display parameters are illustrative, not calibrated patient tissue measurements.",
+    "No refraction, nonlinear propagation, harmonic imaging, Doppler or clinical validation."
+  ],
+  "pixel_spacing_mm": 0.15,
+  "plane": {
+    "normal_axis": "patient_x",
+    "x_mm": -15.0
+  },
+  "probe": {
+    "aperture_mm": 38.0,
+    "center_frequency_mhz": 12.0,
+    "focus_depth_mm": 22.0,
+    "kind": "linear"
+  },
+  "rf_available": false,
+  "scatter_field": "patient-coordinate hash lattice with anisotropic coherence kernel",
+  "scene_sha256": "ab9862fd4e22fdd0c8b48c4e184fc2ef88836332f6efc41a99f2a0585a29b4c2",
+  "schema_version": 2,
+  "seed": 42,
+  "shape_depth_lateral": [
+    267,
+    320
+  ],
+  "source_asset": "experiments/ultrasound-sweep/cases/organs/playable-neck-breast.js :: thyroidVolume() / thyroidChapters()",
+  "view": "right thyroid lobe longitudinal section",
+  "visual_reference": {
+    "author": "Nevit Dilmen",
+    "license": "CC BY-SA 3.0",
+    "title": "Thyroid ultrasound 110322134324 1347260.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg",
+    "use": "Qualitative visual target only; reference pixels are not used in rendering."
+  }
 }
