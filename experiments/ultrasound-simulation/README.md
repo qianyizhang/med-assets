@@ -18,13 +18,13 @@ Source: [\`playable-neck-breast.js\`](../ultrasound-sweep/cases/organs/playable-
 | Probe | Linear, 12 MHz |
 | Aperture / focus | 38 mm / 22 mm |
 | Seed | 42 |
-| Output | 320 × 267 grayscale pixels |
+| Full output | 320 × 267 grayscale pixels |
 
 The plane intersects the existing right thyroid lobe and hypoechoic nodule. Geometry remains sourced from the existing teaching case; it is not redrawn from the reference image.
 
 ## Visual reference
 
-The qualitative appearance target is [Thyroid ultrasound 110322134324 1347260.jpg](https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg), an acquired longitudinal thyroid-nodule image by **Nevit Dilmen**, published under **CC BY-SA 3.0**. The reference shows a 12 MHz linear-probe image.
+The qualitative appearance target is [Thyroid ultrasound 110322134324 1347260.jpg](https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg), an acquired thyroid image by **Nevit Dilmen**, published under **CC BY-SA 3.0**. The reference visibly identifies a 12 MHz linear probe and 4 cm imaging depth.
 
 ![Licensed acquired thyroid ultrasound reference](https://upload.wikimedia.org/wikipedia/commons/9/99/Thyroid_ultrasound_110322134324_1347260.jpg)
 
@@ -34,15 +34,11 @@ The reference is used only to guide qualitative appearance and viewport layout. 
 
 ## Refined rendering result
 
-**Scanner-style display**
+The following is a compact, quantized vector thumbnail derived from the v0.2 scanner-style display. It is intentionally not a substitute for the full-resolution output.
 
-![v0.2 thyroid B-mode display](results/thyroid-right-long-nodule/display-v0.2-preview.webp)
+![v0.2 thyroid B-mode display preview](results/thyroid-right-long-nodule/display-v0.2-preview.svg)
 
-**Raw B-mode image**
-
-![v0.2 raw B-mode pixels](results/thyroid-right-long-nodule/bmode-v0.2-preview.webp)
-
-The original [v0.1 preview](results/thyroid-right-long-nodule/bmode-preview.png) is retained for comparison. The v0.2 output is independently rendered from the same anatomical scene with the revised engine.
+The replay command generates full-resolution \`display.png\`, raw \`bmode.png\`, \`envelope.npy\`, segmentation, metadata and metrics under the run directory.
 
 ## What changed in v0.2
 
@@ -80,9 +76,9 @@ The current deterministic smoke evaluation reports:
 | Thyroid envelope coefficient of variation | 0.7256 |
 | Nodule envelope coefficient of variation | 0.6619 |
 
-The eight local renderer tests cover deterministic replay, seed variation, anatomy labels, tissue intensity hierarchy, gain response, configuration loading and display export. These checks establish internal behavior, not agreement with a calibrated acoustic reference or clinical performance.
+The local renderer tests cover deterministic replay, seed variation, anatomy labels, tissue intensity hierarchy, gain response, configuration loading and display export. These checks establish internal behavior, not agreement with a calibrated acoustic reference or clinical performance.
 
-The full grayscale output and provenance are generated under \`results/thyroid-right-long-nodule/\` when the runner executes. The committed preview is a compact WebP derivative for review.
+The committed preview is a compact SVG so the repository does not add ungoverned binary media. Full-resolution output is generated locally by the replay command.
 
 ## Limitations
 
