@@ -454,6 +454,8 @@ def render(
         "case_id": scene.case_id,
         "source": scene.source,
         "structures": [asdict(structure) for structure in scene.structures],
+        "mesh_source_hashes": scene.mesh_section.source_hashes if scene.mesh_section else None,
+        "mesh_plane_ras_x_mm": scene.mesh_section.plane_ras_x_mm if scene.mesh_section else None,
     }
     scene_hash = hashlib.sha256(
         json.dumps(scene_record, sort_keys=True).encode()
@@ -464,7 +466,7 @@ def render(
         "acquisition": asdict(acquisition),
         "seed": seed,
         "backend": "native_approximate",
-        "backend_version": "0.2.6",
+        "backend_version": "0.3.0",
     }
     config_hash = hashlib.sha256(
         json.dumps(config, sort_keys=True).encode()
@@ -524,7 +526,7 @@ def render(
             },
             "limitations": [
                 "Educational image-formation approximation; not an RF channel or full-wave acoustic solver.",
-                "Source anatomy is an authored ellipsoid teaching scene; superficial tissue layers are procedural.",
+                "Mesh-backed anatomy uses the governed CT-derived thyroid exterior and authored teaching nodule/foci; superficial tissue layers remain procedural.",
                 "Effective material and display parameters are illustrative, not calibrated patient tissue measurements.",
                 "No refraction, nonlinear propagation, harmonic imaging, Doppler or clinical validation.",
             ],
