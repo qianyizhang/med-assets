@@ -1,12 +1,12 @@
 {
   "acquisition": {
-    "depth_mm": 40.0,
-    "dynamic_range_db": 60.0,
-    "gain_db": 0.0,
-    "lateral_center_z_mm": 0.0,
+    "depth_mm": 40,
+    "dynamic_range_db": 60,
+    "gain_db": 0,
+    "lateral_center_z_mm": 0,
     "pixel_mm": 0.15,
-    "plane_x_mm": -15.0,
-    "width_mm": 48.0
+    "plane_x_mm": -15,
+    "width_mm": 48
   },
   "backend": "native_approximate",
   "backend_version": "0.2.6",
@@ -15,8 +15,8 @@
   "config_sha256": "dcd8734df213a3a18dd6bd6b52908b9cf909bfa7178be4a3720a68dd30468f2d",
   "envelope_representation": "relative linear envelope before log compression",
   "fov": {
-    "depth_mm": 40.0,
-    "width_mm": 48.0
+    "depth_mm": 40,
+    "width_mm": 48
   },
   "label_names": {
     "0": "background",
@@ -35,12 +35,12 @@
   "pixel_spacing_mm": 0.15,
   "plane": {
     "normal_axis": "patient_x",
-    "x_mm": -15.0
+    "x_mm": -15
   },
   "probe": {
-    "aperture_mm": 38.0,
-    "center_frequency_mhz": 12.0,
-    "focus_depth_mm": 22.0,
+    "aperture_mm": 38,
+    "center_frequency_mhz": 12,
+    "focus_depth_mm": 22,
     "kind": "linear"
   },
   "rf_available": false,
@@ -60,5 +60,8 @@
     "title": "Thyroid ultrasound 110322134324 1347260.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Thyroid_ultrasound_110322134324_1347260.jpg",
     "use": "Qualitative visual target only; reference pixels are not used in rendering."
-  }
+  },
+  "status": "superseded_by_mesh_geometry_migration",
+  "geometry_backend": "analytic_ellipsoid_fallback",
+  "note": "Historical v0.2 ellipsoid render. Not evidence for the registered mesh-backed renderer. See geometry-migration.json."
 }
