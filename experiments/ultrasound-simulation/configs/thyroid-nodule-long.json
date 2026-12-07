@@ -11,8 +11,21 @@
     {"id":"right-carotid","center_mm":[-29,23,0],"radii_mm":[3.5,3.5,44],"material":"background"},
     {"id":"thyroid-nodule","center_mm":[-15,20,-8],"radii_mm":[4,5.5,7],"material":"nodule"}
   ],
-  "probe": {"kind":"linear","center_frequency_mhz":10.0,"aperture_mm":38.0,"focus_depth_mm":22.0},
-  "acquisition": {"plane_x_mm":-15.0,"lateral_center_z_mm":0.0,"width_mm":40.0,"depth_mm":46.0,"pixel_mm":0.15,"gain_db":0.0,"dynamic_range_db":60.0},
+  "probe": {
+    "kind": "linear",
+    "center_frequency_mhz": 12.0,
+    "aperture_mm": 38.0,
+    "focus_depth_mm": 22.0
+  },
+  "acquisition": {
+    "plane_x_mm": -15.0,
+    "lateral_center_z_mm": 0.0,
+    "width_mm": 48.0,
+    "depth_mm": 40.0,
+    "pixel_mm": 0.15,
+    "gain_db": 0.0,
+    "dynamic_range_db": 60.0
+  },
   "seed": 42,
-  "view_description": "Right thyroid lobe longitudinal section; image lateral axis follows patient +Z; depth follows patient +Y."
+  "view_description": "Right thyroid lobe longitudinal section; 12 MHz linear probe; image lateral axis follows patient +Z; depth follows patient +Y."
 }
