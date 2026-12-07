@@ -8,7 +8,7 @@ CONFIG = HERE / "configs" / "thyroid-nodule-long.json"
 
 
 def main() -> None:
-    scene, probe, acquisition, seed = load_scene(CONFIG)
+    scene, probe, acquisition, seed = load_scene(CONFIG, load_mesh_geometry=True)
     result = render(scene, probe, acquisition, seed=seed)
     result.save(OUT)
     metrics = write_evaluation(OUT, seed=seed, scene=scene, probe=probe, acquisition=acquisition)
