@@ -190,6 +190,10 @@ def load_thyroid_mesh_section(*, thyroid_path: str | Path, nodule_path: str | Pa
         width_mm=width_mm, depth_mm=depth_mm, pixel_mm=pixel_mm,
         depth_surface_ras_y_mm=section_surface,
     )
+    if not thyroid_mask.any() or not nodule_mask.any():
+        raise ValueError("The selected acquisition plane must intersect both thyroid and nodule")
+    if np.any(nodule_mask & ~thyroid_mask):
+        raise ValueError("The rasterized nodule section extends outside the thyroid section")
     masks = {"thyroid": thyroid_mask, "nodule": nodule_mask}
     hashes = {"thyroid": thyroid.sha256, "nodule": nodule.sha256}
     if foci_path is not None:
@@ -200,6 +204,8 @@ def load_thyroid_mesh_section(*, thyroid_path: str | Path, nodule_path: str | Pa
             width_mm=width_mm, depth_mm=depth_mm, pixel_mm=pixel_mm,
             depth_surface_ras_y_mm=section_surface,
         )
+        if foci_mask.any() and np.any(foci_mask & ~nodule_mask):
+            raise ValueError("The rasterized echogenic foci extend outside the nodule section")
         masks["foci"] = foci_mask
         hashes["foci"] = foci.sha256
     return MeshSection(
