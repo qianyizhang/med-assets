@@ -11,9 +11,9 @@ These terms apply to [offline review decks](DESIGN.md). Use **deck view** when t
 | Variant reference | A copyable image reference with the view ID, panel role, variant ID, link and image hash. It includes the layer hash when labels are visible. The ID stays the same as the sequence changes. |
 | Overlay | An optional layer tied to a particular image. In Slice 3 this can be a labeled scan or a registered target mask. |
 | Inspector | The area for what to check, limitations, supporting details, private notes and triage marks. |
-| Triage mark | A private status saved locally for one deck and view. Use **Reviewed**, **Flagged** or **Revisit** to organize the queue. Marks have no effect on qualification. |
+| Triage mark | A private status saved locally for one deck and view. Use **Reviewed**, **Flagged** or **Revisit** to organize the queue. A mark creates neither a saved Gallery review nor a Workbench qualification decision. Avoid **Pass**, **Issue**, **Hold** and **ruling** as deck status labels. |
 | Queue | The ordered list of views available after applying the current scope, search and status filter. |
-| Control | A variant explicitly paired with the selected image. Hold Space to swap the two when shortcuts are enabled. **Identical file** means the paired images have the same bytes. |
+| Control | A variant explicitly paired with the selected image. The pair shares its overlay setting. Hold Space to swap the two when shortcuts are enabled. **Identical file** means the paired images have the same bytes. |
 | Reference | An image supplied as comparison evidence, with its own credit and limits. |
 | Target | An image showing the intended result or spatial relationship. Its stated limits determine what it can support. |
 | Focal | A layout that emphasizes the primary image and keeps the reference and target alongside it. |
