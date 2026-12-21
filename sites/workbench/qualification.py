@@ -19,6 +19,16 @@ from sites.workbench.serve import WorkbenchServer
 from sites.workbench.volumetric import RegionalBundle
 
 REPO = Path(__file__).resolve().parents[2]
+VIEWER = Path("sites/anatomy-gallery/.local/recovery/viewer-inputs")
+
+
+def viewer_files(viewer: Path) -> dict[str, bytes]:
+    lock = read(repo_file(REPO, "sites/anatomy-gallery/viewer.lock.json").read_bytes())
+    return {
+        item["path"]: verify_bytes(repo_file(viewer, item["path"]).read_bytes(), item)
+        for item in lock["resources"]
+        if item["path"].startswith("vendor/build/")
+    }
 
 
 def image_type(raw: bytes) -> str:
@@ -64,11 +74,8 @@ class Workbench:
         validate("WorkbenchSession", session)
         assets["api/session"] = encode(session)
         assets["api/qualification"] = assets["api/export"] = report
-        lock = read(repo_file(REPO, "sites/anatomy-gallery/viewer.lock.json").read_bytes())
-        for item in lock["resources"]:
-            name = item["path"]
-            if name.startswith("vendor/build/"):
-                assets["viewer/" + name] = verify_bytes(repo_file(viewer, name).read_bytes(), item)
+        for name, data in viewer_files(viewer).items():
+            assets["viewer/" + name] = data
         return cls(assets, paths, volume)
 
     def resource(self, name: str) -> tuple[str, bytes]:
@@ -127,7 +134,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("report", "serve"))
     parser.add_argument(
-        "--inputs", type=Path, required=True, help="Local lesson and verifier checkout"
+        "--inputs",
+        type=Path,
+        required=True,
+        help="Prepared input directory or local lesson checkout",
     )
     mount = parser.add_mutually_exclusive_group()
     mount.add_argument("--baseline", type=Path, help="Adopted installation")
@@ -153,7 +163,7 @@ def main():
             return
         app = Workbench.mount(
             APP_DIST,
-            inputs / "sites/anatomy-gallery/.local/recovery/viewer-inputs",
+            inputs / VIEWER,
             report,
             paths,
             volume,
