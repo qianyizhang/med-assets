@@ -1,9 +1,11 @@
 """Read one verified qualification snapshot or inspect it in the local Workbench."""
 
 import argparse
+import csv
 import mimetypes
+import sys
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from functools import partial
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
@@ -12,7 +14,8 @@ from urllib.parse import unquote, urlsplit
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.contracts import validate
 from med_assets.ultrasound.qualification.assembly import assemble
-from med_assets.ultrasound.qualification.ledger import digest, encode, read
+from med_assets.ultrasound.qualification.checks import list_checks
+from med_assets.ultrasound.qualification.ledger import Row, digest, encode, read
 from med_assets.ultrasound.qualification.report import qualify
 from sites.workbench.baseline import open_baseline
 from sites.workbench.frontend_bundle import APP_DIST, compiled_app
@@ -131,13 +134,44 @@ class Handler(BaseHTTPRequestHandler):
         self.send_error(403, "Read-only Workbench")
 
 
+def print_report(report: Row, *, gate: str | None, only_blocking: bool, as_csv: bool) -> bool:
+    """Filter observations after evaluation. Keep the original snapshot and gate outcomes."""
+    rows = []
+    blocked = False
+    for row in report["views"]:
+        checks = [c for c in row["checks"] if not gate or c["gate"] == gate]
+        problems = [c for c in checks if c["status"] not in ("PASS", "NA", "EXEMPT")]
+        blocked |= bool(problems)
+        if not only_blocking or problems:
+            rows.append(dict(row, checks=problems if only_blocking else checks))
+    if as_csv:
+        columns = ("gate", "id", "status", "observation", "action")
+        writer = csv.writer(sys.stdout)
+        writer.writerow(("snapshot", "profile", "viewId", "chapter", "scope", "capture", *columns))
+        for row in rows:
+            for check in row["checks"]:
+                writer.writerow(
+                    (
+                        report["snapshot"],
+                        report["profile"],
+                        row["viewId"],
+                        row["chapter"],
+                        row["scope"],
+                        row["selection"]["identity"],
+                        *(check[k] for k in columns),
+                    )
+                )
+    else:
+        print(encode(dict(report, views=rows)).decode())
+    return blocked
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("report", "serve"))
     parser.add_argument(
         "--inputs",
         type=Path,
-        required=True,
         help="Prepared input directory or local lesson checkout",
     )
     mount = parser.add_mutually_exclusive_group()
@@ -145,9 +179,30 @@ def main():
     mount.add_argument("--volume", type=Path, help="Read-only study for the scanner")
     parser.add_argument("--view", help="Report only this view or its historical alias")
     parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--gate", choices=sorted({c.gate for c in list_checks()}))
+    parser.add_argument("--only-blocking", action="store_true")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 on unresolved checks")
+    parser.add_argument("--csv", action="store_true")
+    parser.add_argument("--list-checks", action="store_true")
     args = parser.parse_args()
-    if args.action == "serve" and args.view:
-        parser.error("--view applies to reports only")
+    if args.list_checks:
+        if args.action != "report" or any(
+            (args.baseline, args.volume, args.view, args.csv, args.strict, args.only_blocking)
+        ):
+            parser.error("--list-checks describes requirements without a mounted report")
+        print(
+            encode(
+                [asdict(c) for c in list_checks() if not args.gate or args.gate == c.gate]
+            ).decode()
+        )
+        return
+    if not args.inputs:
+        parser.error("--inputs is required")
+
+    if args.action != "report" and any(
+        (args.view, args.gate, args.only_blocking, args.strict, args.csv)
+    ):
+        parser.error("Check filters and CSV apply to reports only")
     if args.action == "report" and args.volume:
         parser.error("--volume supplies the scanner only. Use --baseline for a mounted report.")
     inputs = args.inputs.resolve()
@@ -158,14 +213,18 @@ def main():
         elif args.volume:
             volume = RegionalBundle(args.volume)
         snapshot, paths = assemble(REPO, inputs, store, media)
-        report = encode(qualify(snapshot, view_id=args.view))
+        report = qualify(snapshot, view_id=args.view)
         if args.action == "report":
-            print(report.decode())
+            blocked = print_report(
+                report, gate=args.gate, only_blocking=args.only_blocking, as_csv=args.csv
+            )
+            if args.strict and blocked:
+                raise SystemExit(1)
             return
         app = Workbench.mount(
             APP_DIST,
             inputs / VIEWER,
-            report,
+            encode(report),
             paths,
             volume,
         )
