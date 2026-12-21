@@ -60,6 +60,19 @@ To verify the combined v0.3 study, serve it with `--volume`. With Playwright and
 
 On the same sealed study, run `node sites/workbench/tests/probe-sweep.mjs "$URL"` to check both guided probe paths. It verifies the 49 chest and 41 pelvic stations in order, the reduced-motion opening, the pelvic full-sector view and closer inspection, and the return to the saved preset. It also checks that switching views stops playback and releases the scanner resources. The test keeps frames in memory.
 
+## Find unresolved checks
+
+Use `--view` for one Protocol View and `--gate` for one gate. The report evaluates the full snapshot first. Filtering keeps the snapshot and selected capture identities. JSON is the default. CSV includes one row per check.
+
+```sh
+WB=sites/workbench/workbench
+"$WB" qualification report --list-checks --gate G6
+"$WB" qualification report --inputs "$INPUTS" --baseline "$BASELINE" --only-blocking --csv
+"$WB" qualification report --inputs "$INPUTS" --baseline "$BASELINE" --view carotid-normal--right-cca-gray --gate G6 --strict
+```
+
+With `--strict`, unresolved selected checks exit 1 after printing the report. Passing, exempt and inapplicable checks do not block. Invalid requests exit 2.
+
 ## Build and serve
 
 Use Python 3.12 with the installed `med-assets` package and Pillow, plus Node 24, ffmpeg and Playwright. Set `WORKBENCH_PYTHON` to that interpreter when needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations. The [replay environment](../../experiments/ultrasound-sweep/README.md#replay) also supports regenerating the underlying acquisitions.
