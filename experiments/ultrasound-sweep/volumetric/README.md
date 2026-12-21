@@ -81,3 +81,18 @@ run_volume_check "$V/stage_checks.py" "$STUDY/sealed" "$BUNDLE" "$RECIPE"
 ```
 
 The [source reader](stage_sources.py) restores the normal donors in maternal millimetres. The [stage check](stage_checks.py) verifies variant routing, native display meshes, the coarse label grids and the three fine fields. It tests the original and seated head sections, the abdominal cuts, cord attachments and nuchal protection. The source and seated head stacks each have 23 planes. The reported spans describe the synthetic geometry only.
+
+## Recompute the complete physics report
+
+Use the same issued bundle, sealed study, recipe, private physics controls and freshly generated browser pairs as above. Run this from the repository root in the prepared scientific environment.
+
+```sh
+uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
+  --with scikit-image==0.26.0 --with trimesh==5.2.0 --with pillow==13.0.0 \
+  python -B "$V/verify_regional_physics.py" "$STUDY/sealed" --bundle "$BUNDLE" \
+  --pairs "$PAIRS" --controls "$CONTROLS" --inputs "$RECIPE"
+```
+
+The [report command](verify_regional_physics.py) runs both sets of checks, verifies the renal and thyroid variants, and measures the carotid lumen, cranial structures, aortic shadow and superficial neck interfaces. It reads the aortic image directly from the verified study. It prints one JSON report on success. Keep the output local. No teaching decisions or installation files change.
+
+The [selected-settings replay](../../../sites/workbench/README.md#read-only-qualification) is a separate check. A saved preset can differ from the settings chosen for an accepted scan.
