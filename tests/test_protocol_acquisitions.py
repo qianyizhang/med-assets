@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 
 from med_assets.ultrasound.modeled_acquisition import modeled_acquisition
 from med_assets.ultrasound.protocol_specs import SPECS, ProtocolSpecs, require_rubric_versions
+from med_assets.ultrasound.qualification.inputs import OWNER, lesson_files
+from med_assets.ultrasound.qualification.proofs import VERIFIER_ROOT, VERIFIER_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +25,7 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
             for item in json.loads((ROOT / "packages/contracts/fixtures.json").read_bytes())
             if item["valid"]
         }
+        self.overlay = examples["TargetTissueOverlay"]
         self.index = examples["ProtocolViewIndex"]
         self.family = examples["ProtocolViewFamily"]
         self.row = self.family["views"][0]
@@ -41,6 +44,55 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
         self.write("breast", self.family)
         self.write("references", self.catalog)
         return ProtocolSpecs(self.repo, v02=v02)
+
+    def test_select_only_declared_catalogs_and_targets(self):
+        self.refs["targetTissueOverlay"] = self.overlay
+        self.index["referenceCatalogs"] = ["panels"]
+        self.write("panels", self.catalog)
+        self.write("retired", {"history": "irrelevant"})
+        self.load()
+        paths = lesson_files(self.repo, baseline=False)
+        self.assertEqual(
+            {p.relative_to(SPECS).as_posix() for p in paths if p.is_relative_to(SPECS)},
+            {
+                "index.json",
+                "breast.json",
+                "panels.json",
+                "exemptions.json",
+                f"targets/{self.view}.svg",
+            },
+        )
+        self.assertFalse(any(p.name in {"rulings.ndjson", "adoption.json"} for p in paths))
+        self.assertFalse(any(p.is_relative_to(VERIFIER_ROOT) for p in paths))
+
+    def test_baseline_adds_only_issued_inputs(self):
+        self.load()
+        self.write("v02-index", self.index)
+        current = lesson_files(self.repo, baseline=False)
+        issued = lesson_files(self.repo, baseline=True)
+        self.assertEqual(
+            issued - current,
+            {
+                SPECS / "v02-index.json",
+                *(VERIFIER_ROOT / name for name in VERIFIER_SOURCES),
+                *(
+                    OWNER / name
+                    for name in (
+                        "scope-v1.json",
+                        "candidate-v02.json",
+                        "adoption.json",
+                        "pilot-reviews-v02.json",
+                        "rulings.ndjson",
+                    )
+                ),
+            },
+        )
+
+    def test_linked_catalog_cannot_be_selected(self):
+        self.index["referenceCatalogs"] = ["panels"]
+        (self.repo / SPECS / "panels.json").symlink_to("references.json")
+        with self.assertRaisesRegex(ValueError, "Linked artifact"):
+            self.load()
 
     def test_representative_and_explicit_repeat(self):
         specs = self.load()
@@ -64,6 +116,7 @@ class ProtocolAcquisitionsTest(unittest.TestCase):
         self.write("v02-index", dict(self.index, viewOrder=[self.view, old["id"]]))
         self.row["aliases"] = [old["id"]]
         specs = self.load()
+        self.assertIn(SPECS / "v02-breast.json", lesson_files(self.repo, baseline=False))
         replay = modeled_acquisition(specs, old["id"])
         self.assertEqual((replay.view_id, replay.chapter_ref), (self.view, self.other))
         del self.row["aliases"]

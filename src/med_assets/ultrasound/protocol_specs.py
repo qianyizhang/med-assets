@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any, cast
 
+from med_assets.artifacts import repo_file
 from med_assets.contracts import validate
 from med_assets.contracts.generated import (
     ClinicalCompanion,
@@ -24,17 +25,26 @@ SPECS = LESSON / "protocol-views"
 class ProtocolSpecs:
     def __init__(self, repo: Path, *, v02: bool = False) -> None:
         root = repo / SPECS
-        index, families, previous = read_catalog(root, v02=v02)
+        documents: set[Path] = set()
+
+        def load(path: Path) -> dict[str, Any]:
+            relative = path.relative_to(repo)
+            data = read_json(repo_file(repo, relative.as_posix()))
+            documents.add(relative)
+            return data
+
+        index, families, previous = read_catalog(root, v02=v02, load=load)
         self.v02 = v02
         self.aliases = alias_owners(families, index["viewOrder"], previous)
         self.legacy = {key: previous[key] for key in self.aliases}
         self.sources: dict[str, Any] = {}
         for name in index.get("referenceCatalogs", ["references"]):
-            catalog = read_json(root / f"{name}.json")
+            catalog = load(root / f"{name}.json")
             validate("ReferenceCatalog", catalog)
             if self.sources.keys() & catalog["sources"].keys():
                 raise ValueError(f"Duplicate reference source in {name}")
             self.sources.update(catalog["sources"])
+        self.documents = frozenset(documents)
         self.inventory_sha256: str = index["inventorySha256"]
         self.families: dict[str, Any] = {}
         self.comparisons: dict[str, Any] = {}
