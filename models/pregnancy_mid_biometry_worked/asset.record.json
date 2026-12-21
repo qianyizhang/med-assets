@@ -286,7 +286,15 @@
         },
         {"sourceId": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur", "title": "r02 normal-femur", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "c1d20ad4a54b5c5e43550c87c78e839d0b65c0001e6e5cc42768ce6a9a1d1b0b", "bytes": 114080, "ref": {"asset": "anatomy:authored:pregnancy-mid-biometry-worked", "revision": "r02", "export": "normal-femur"}},
         {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus", "title": "trunk-fit-r01 fetus", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b", "bytes": 590432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "fetus"}},
-        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity", "title": "trunk-fit-r01 amniotic-cavity", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27", "bytes": 716432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "amniotic-cavity"}}
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity", "title": "trunk-fit-r01 amniotic-cavity", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27", "bytes": 716432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "amniotic-cavity"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r02:fetus", "title": "trunk-fit-r02 fetus", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a", "bytes": 590432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r02", "export": "fetus"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:normal-femur", "title": "thigh-fit-r01 normal-femur", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "5931adb8262484ed3815b120a07b09c8cc6dc2209e033d29eee3af58f7a05594", "bytes": 62960, "ref": {"asset": "anatomy:authored:pregnancy-mid-biometry-worked", "revision": "thigh-fit-r01", "export": "normal-femur"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:distal-femoral-cartilage", "title": "thigh-fit-r01 distal-femoral-cartilage", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "14784371a9fa96d6000a9f0c85bb2009de0bd8bc705c8fc08c988be4fd9edd6e", "bytes": 28760, "ref": {"asset": "anatomy:authored:pregnancy-mid-biometry-worked", "revision": "thigh-fit-r01", "export": "distal-femoral-cartilage"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:proximal-femoral-cartilage", "title": "thigh-fit-r01 proximal-femoral-cartilage", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "92b92b0e1ea46757a147c8f9555ce82fdc24310c80eb931f9e15eca30f54f7c1", "bytes": 31784, "ref": {"asset": "anatomy:authored:pregnancy-mid-biometry-worked", "revision": "thigh-fit-r01", "export": "proximal-femoral-cartilage"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:spine", "title": "trunk-fit-r01 spine", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "15006523475e9c7a64ca4afab5018416d3cdad91671ba146a446970e8e59f2f7", "bytes": 399104, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "spine"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:thigh-muscle", "title": "thigh-fit-r01 thigh-muscle", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab", "bytes": 175352, "ref": {"asset": "anatomy:authored:pregnancy-mid-biometry-worked", "revision": "thigh-fit-r01", "export": "thigh-muscle"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder", "title": "fetal-tail-r01 fetal-bladder", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "fetal-tail-r01", "export": "fetal-bladder"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries", "title": "r04 umbilical-arteries", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59", "bytes": 217280, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r04", "export": "umbilical-arteries"}}
       ],
       "parts": [
         {
@@ -1049,6 +1057,55 @@
             ],
             "teachingGap": "A rigid placement of the measured shaft cannot supply a fitted cortical contour, the two separate cartilaginous ends and surrounding muscle needed for a moving section. These draft parts preserve the issued exercise separately."
           }
+        },
+        {
+          "revisionId": "thigh-fit-r02",
+          "status": "provisional",
+          "recipe": "thigh-fit-r02.json",
+          "recipeEvidence": {
+            "path": "thigh-fit-r02.json",
+            "sha256": "7e747e5af2a160e3be44857fe79393b2d50bb51ed8a718a5397326d7a0321904",
+            "bytes": 1451
+          },
+          "sourceIds": [
+            "anatomy:authored:pregnancy-mid@trunk-fit-r02:fetus",
+            "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:normal-femur",
+            "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:distal-femoral-cartilage",
+            "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:proximal-femoral-cartilage",
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:spine",
+            "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:thigh-muscle",
+            "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder",
+            "anatomy:authored:pregnancy-mid@r04:umbilical-arteries"
+          ],
+          "frame": {
+            "convention": "packed-mesh-mm",
+            "units": "mm",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "thigh-muscle"
+          ],
+          "exports": [
+            {"id": "thigh-muscle", "format": "mesh", "partIds": ["thigh-muscle"], "triangles": 14678, "sha256": "c2f173f1267d355cd98697e2f2e30bb7aee0c6eed6d47c0f6897f75706be9867", "bytes": 264260, "localPath": "exports/thigh-fit-r02/thigh-muscle.mesh"}
+          ],
+          "qualifications": [],
+          "geometryVariant": {
+            "ref": {
+              "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+              "revision": "thigh-fit-r01",
+              "export": "thigh-muscle"
+            },
+            "affectedParts": [
+              "thigh-muscle"
+            ],
+            "teachingGap": "Clear the fitted pelvic landmarks from the muscle envelope while preserving the measured shaft and its two cartilage ends. Build jointly with pelvis-fit-r01."
+          }
         }
       ],
       "artifacts": [],
@@ -1230,7 +1287,8 @@
         {"sha256": "5931adb8262484ed3815b120a07b09c8cc6dc2209e033d29eee3af58f7a05594", "bytes": 62960, "localPath": "exports/thigh-fit-r01/normal-femur.mesh"},
         {"sha256": "92b92b0e1ea46757a147c8f9555ce82fdc24310c80eb931f9e15eca30f54f7c1", "bytes": 31784, "localPath": "exports/thigh-fit-r01/proximal-femoral-cartilage.mesh"},
         {"sha256": "14784371a9fa96d6000a9f0c85bb2009de0bd8bc705c8fc08c988be4fd9edd6e", "bytes": 28760, "localPath": "exports/thigh-fit-r01/distal-femoral-cartilage.mesh"},
-        {"sha256": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab", "bytes": 175352, "localPath": "exports/thigh-fit-r01/thigh-muscle.mesh"}
+        {"sha256": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab", "bytes": 175352, "localPath": "exports/thigh-fit-r01/thigh-muscle.mesh"},
+        {"sha256": "c2f173f1267d355cd98697e2f2e30bb7aee0c6eed6d47c0f6897f75706be9867", "bytes": 264260, "localPath": "exports/thigh-fit-r02/thigh-muscle.mesh"}
       ],
       "uses": [],
       "retirement": null,

@@ -80,3 +80,66 @@ def load_scene(group, *, corrected=False):
             meshes[name] = fixed
     scene["parts"].pop("amniotic-cavity")
     return scene, meshes
+
+
+def fitted_surfaces(*, extended=False):
+    """Check method identities, parent assignments and the new draft exports."""
+    inputs = json.loads(
+        repo_file(ROOT, TRUNK + "/recipes/registered-fits/inputs.json").read_bytes(),
+        object_pairs_hook=unique_keys,
+    )
+    result = {}
+    hidden = {"thorax-aortic-outflow", "thorax-pulmonary-outflow", "thorax-superior-vena-cava"}
+    versions = [
+        (
+            TRUNK,
+            "arch-fit-r01",
+            hidden
+            | {
+                "fetal-heart-wall",
+                "cardiac-blood-space",
+                "thorax-lungs",
+                "fetal-airway-lumen",
+                "thorax-trachea",
+                "thymus",
+            },
+        ),
+        (TRUNK, "pelvis-fit-r01", {"wall-umbilical-arteries", "iliac-wings"}),
+        (OWNERS["mid-thigh"][0], "thigh-fit-r02", {"thigh-muscle"}),
+    ]
+    if extended:
+        versions.append(
+            (
+                TRUNK,
+                "arch-fit-r02",
+                {
+                    "fetal-heart-wall",
+                    "cardiac-blood-space",
+                    "thorax-aortic-outflow",
+                    "thorax-pulmonary-outflow",
+                },
+            )
+        )
+    for owner, revision, roles in versions:
+        exports = {}
+        doc = _revision(owner, revision, exports)
+        if doc["parts"].keys() != roles or len(exports) != len(roles):
+            raise ValueError("Incomplete fit " + revision)
+        for method in doc["methods"]:
+            _read(method["path"], method)
+        for role, pin in doc["parts"].items():
+            if pin["draw"] != (role not in hidden):
+                raise ValueError("Changed branch visibility")
+            if role in inputs:
+                if pin["reference"] != inputs[role]["export"]:
+                    raise ValueError("Mismatched parent for " + role)
+            elif pin.get("authored") is not True:
+                raise ValueError("Unassigned new part " + role)
+            name = role.removeprefix("thorax-").removeprefix("wall-")
+            if pin["export"].split("@")[1] != revision + ":" + name:
+                raise ValueError("Mismatched role " + role)
+            raw = _mesh(exports, pin)
+            if len(raw) != pin["bytes"] or struct.unpack_from("<I", raw, 4)[0] != pin["triangles"]:
+                raise ValueError("Unexpected topology for " + role)
+            result[role] = raw
+    return result
