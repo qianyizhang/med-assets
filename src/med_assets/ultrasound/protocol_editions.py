@@ -1,6 +1,7 @@
 """Read current view membership or restore the originally issued v0.2 catalog."""
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -14,19 +15,21 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
 
 
-def read_catalog(root: Path, *, v02: bool) -> tuple[Row, dict[str, Row], dict[str, Row]]:
+def read_catalog(
+    root: Path, *, v02: bool, load: Callable[[Path], Row] = read_json
+) -> tuple[Row, dict[str, Row], dict[str, Row]]:
     """Share unchanged rows, restoring only the original definitions affected by merges.
 
     Regional replay also reads the archived titles and preset families. The live index,
     never a directory scan, determines which definitions are current.
     """
-    index = read_json(root / ("v02-index.json" if v02 else "index.json"))
+    index = load(root / ("v02-index.json" if v02 else "index.json"))
     validate("ProtocolViewIndex", index)
     order = index["viewOrder"]
     specs: dict[str, Row] = {}
     previous: dict[str, Row] = {}
     for family in index["families"]:
-        spec = read_json(root / f"{family}.json")
+        spec = load(root / f"{family}.json")
         validate("ProtocolViewFamily", spec)
         if spec["family"] != family:
             raise ValueError(f"Unexpected protocol family: {family}")
@@ -34,7 +37,7 @@ def read_catalog(root: Path, *, v02: bool) -> tuple[Row, dict[str, Row], dict[st
         archive = root / f"v02-{family}.json"
         if not archive.exists():
             continue
-        delta = read_json(archive)
+        delta = load(archive)
         if delta["family"] != family:
             raise ValueError(f"Unexpected archived family: {family}")
         for row in delta["views"]:

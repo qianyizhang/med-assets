@@ -20,24 +20,25 @@ PILOTS = {
 RENDERER = "632831074c6e0e259112a4b654b729ca49a1b02ea5d72fd8df198a36027c1bb9"
 
 
+VERIFIER_ROOT = Path("experiments/ultrasound-sweep/volumetric")
+VERIFIER_SOURCES = (
+    "realism/pilot_evidence.py",
+    "realism/metrics.py",
+    "realism/boundary.py",
+    "realism/qualification_sweep.py",
+    "realism/capture.mjs",
+    "bake_regional_volumes.py",
+    "acquisitions.py",
+    "regional_inputs.py",
+    "crossings.c",
+)
+
+
 def verifier_digest(inputs: Path) -> str:
     """Hash the measurement sources without importing or executing the input checkout."""
-    root = inputs / "experiments/ultrasound-sweep/volumetric"
+    root = inputs / VERIFIER_ROOT
     return digest(
-        {
-            name: digest(repo_file(root, name).read_bytes())
-            for name in (
-                "realism/pilot_evidence.py",
-                "realism/metrics.py",
-                "realism/boundary.py",
-                "realism/qualification_sweep.py",
-                "realism/capture.mjs",
-                "bake_regional_volumes.py",
-                "acquisitions.py",
-                "regional_inputs.py",
-                "crossings.c",
-            )
-        }
+        {name: digest(repo_file(root, name).read_bytes()) for name in VERIFIER_SOURCES}
         | {"topology": digest((Path(__file__).parents[1] / "slicer_topology.py").read_bytes())}
     )
 
