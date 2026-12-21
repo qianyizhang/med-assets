@@ -19,6 +19,7 @@ from med_assets.ultrasound.qualification.ledger import Row, digest, encode, read
 from med_assets.ultrasound.qualification.report import qualify
 from sites.workbench.baseline import open_baseline
 from sites.workbench.frontend_bundle import APP_DIST, compiled_app
+from sites.workbench.preview import fork, open_preview, preview_path
 from sites.workbench.serve import WorkbenchServer
 from sites.workbench.volumetric import RegionalBundle
 
@@ -168,7 +169,7 @@ def print_report(report: Row, *, gate: str | None, only_blocking: bool, as_csv: 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("report", "serve"))
+    parser.add_argument("action", choices=("report", "serve", "fork"))
     parser.add_argument(
         "--inputs",
         type=Path,
@@ -177,6 +178,7 @@ def main():
     mount = parser.add_mutually_exclusive_group()
     mount.add_argument("--baseline", type=Path, help="Adopted installation")
     mount.add_argument("--volume", type=Path, help="Read-only study for the scanner")
+    parser.add_argument("--preview", type=Path, help="Local fork of the adopted selection")
     parser.add_argument("--view", help="Report only this view or its historical alias")
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--gate", choices=sorted({c.gate for c in list_checks()}))
@@ -187,7 +189,15 @@ def main():
     args = parser.parse_args()
     if args.list_checks:
         if args.action != "report" or any(
-            (args.baseline, args.volume, args.view, args.csv, args.strict, args.only_blocking)
+            (
+                args.baseline,
+                args.volume,
+                args.preview,
+                args.view,
+                args.csv,
+                args.strict,
+                args.only_blocking,
+            )
         ):
             parser.error("--list-checks describes requirements without a mounted report")
         print(
@@ -203,6 +213,10 @@ def main():
         (args.view, args.gate, args.only_blocking, args.strict, args.csv)
     ):
         parser.error("Check filters and CSV apply to reports only")
+    if args.action == "fork" and not args.preview:
+        parser.error("fork requires --preview")
+    if args.preview and not args.baseline:
+        parser.error("--preview requires --baseline")
     if args.action == "report" and args.volume:
         parser.error("--volume supplies the scanner only. Use --baseline for a mounted report.")
     inputs = args.inputs.resolve()
@@ -210,6 +224,13 @@ def main():
     try:
         if args.baseline:
             volume, store, media = open_baseline(inputs, args.baseline.resolve())
+            if args.preview:
+                target = preview_path(REPO, args.preview, inputs, args.baseline)
+                if args.action == "fork":
+                    fork(store, target)
+                    print(target)
+                    return
+                store = open_preview(store, inputs, target)
         elif args.volume:
             volume = RegionalBundle(args.volume)
         snapshot, paths = assemble(REPO, inputs, store, media)

@@ -60,6 +60,19 @@ To verify the combined v0.3 study, serve it with `--volume`. With Playwright and
 
 On the same sealed study, run `node sites/workbench/tests/probe-sweep.mjs "$URL"` to check both guided probe paths. It verifies the 49 chest and 41 pelvic stations in order, the reduced-motion opening, the pelvic full-sector view and closer inspection, and the return to the saved preset. It also checks that switching views stops playback and releases the scanner resources. The test keeps frames in memory.
 
+## Fork the baseline selection
+
+Use the baseline inputs and adopted installation from above. Choose an unused path inside this checkout’s ignored `.artifacts` directory. Keep the fork private.
+
+```sh
+WB=sites/workbench/workbench
+PREVIEW=.artifacts/workbench-previews/practice
+"$WB" qualification fork --inputs "$INPUTS" --baseline "$BASELINE" --preview "$PREVIEW"
+"$WB" qualification report --inputs "$INPUTS" --baseline "$BASELINE" --preview "$PREVIEW" --only-blocking
+```
+
+The [fork](preview.py) copies the selected Standard scans and their capture ledger. Reopening verifies the original ledger prefix against the installation and checks each selection against the current lesson. It reuses the volume and reference media read-only. The preview has no authority to carry over pilot approvals, issue rulings or replace the baseline. A separate v0.3 study cannot be used as a fork.
+
 ## Find unresolved checks
 
 Use `--view` for one Protocol View and `--gate` for one gate. The report evaluates the full snapshot first. Filtering keeps the snapshot and selected capture identities. JSON is the default. CSV includes one row per check.
