@@ -1,0 +1,112 @@
+{
+  "torso": {
+    "path": "models/breast_ultrasound/exports/torso-shared-r01/torso.mesh",
+    "ref": {
+      "asset": "anatomy:authored:breast-ultrasound",
+      "revision": "torso-shared-r01",
+      "export": "torso"
+    },
+    "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+    "bytes": 2699348
+  },
+  "gland": {
+    "path": "models/breast_ultrasound/volumetric_poc/exports/gland-r01/left-gland.mesh",
+    "ref": {
+      "asset": "anatomy:authored:volumetric-breast-poc",
+      "revision": "gland-r01",
+      "export": "left-gland"
+    },
+    "sha256": "6f7998f6b052be4beb40230c2a2725a7ce5db8e07f80566b176f3908d606f839",
+    "bytes": 116600
+  },
+  "fat": {
+    "path": "models/breast_worked_fat/exports/worked-fat-r02/left-focused-fat.mesh",
+    "ref": {
+      "asset": "anatomy:authored:breast-worked-fat",
+      "revision": "worked-fat-r02",
+      "export": "left-focused-fat"
+    },
+    "sha256": "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c",
+    "bytes": 400856
+  },
+  "right-tail": {
+    "path": "models/breast_axillary_tail_trial/exports/r01/extended-survey-mantle.mesh",
+    "ref": {
+      "asset": "anatomy:authored:breast-axillary-tail-trial",
+      "revision": "r01",
+      "export": "extended-survey-mantle"
+    },
+    "sha256": "070ff193bd158427ac1d81857ef6600ecd637595822bf8c298fd4f81886a9838",
+    "bytes": 93632
+  },
+  "vein": {
+    "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-vein.mesh",
+    "ref": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "vessels-r01",
+      "export": "axillary-vein"
+    },
+    "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994",
+    "bytes": 46112
+  },
+  "artery": {
+    "path": "models/axilla_ultrasound/exports/vessels-r01/axillary-artery.mesh",
+    "ref": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "vessels-r01",
+      "export": "axillary-artery"
+    },
+    "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db",
+    "bytes": 46112
+  },
+  "muscle": {
+    "path": "models/axilla_ultrasound/exports/muscle-r01/axillary-muscle.mesh",
+    "ref": {
+      "asset": "anatomy:authored:axilla-ultrasound",
+      "revision": "muscle-r01",
+      "export": "axillary-muscle"
+    },
+    "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635",
+    "bytes": 71456
+  },
+  "capsule": {
+    "path": "models/axillary_nodes_worked/exports/r01/left-capsule.mesh",
+    "ref": {
+      "asset": "anatomy:authored:axillary-worked",
+      "revision": "r01",
+      "export": "left-capsule"
+    },
+    "sha256": "b124e7ef5e825d7e215ea2feb2ec9f5ef4f389fdb72ec05feed5c4d6e5ecaf30",
+    "bytes": 28832
+  },
+  "hilum": {
+    "path": "models/axillary_nodes_worked/exports/r01/left-hilum.mesh",
+    "ref": {
+      "asset": "anatomy:authored:axillary-worked",
+      "revision": "r01",
+      "export": "left-hilum"
+    },
+    "sha256": "e548cca63bd45555655a9a4676aace12784370cc70427f24c5be5a9dc40f70c7",
+    "bytes": 13532
+  },
+  "pectoralis": {
+    "path": "models/breast_ultrasound/exports/pectoralis-r01/pectoralis.mesh",
+    "ref": {
+      "asset": "anatomy:authored:breast-ultrasound",
+      "revision": "pectoralis-r01",
+      "export": "pectoralis"
+    },
+    "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d",
+    "bytes": 380936
+  },
+  "wall": {
+    "path": "models/breast_ultrasound/exports/posterior-r01/chest-wall.mesh",
+    "ref": {
+      "asset": "anatomy:authored:breast-ultrasound",
+      "revision": "posterior-r01",
+      "export": "chest-wall"
+    },
+    "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44",
+    "bytes": 93344
+  }
+}
