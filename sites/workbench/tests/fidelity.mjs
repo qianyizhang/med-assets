@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import companions from '../app/src/companions.json' with {type:'json'};
 import consolidated from '../app/src/consolidated.json' with {type:'json'};
 const {chromium}=await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
 const [url,out]=process.argv.slice(2);
@@ -38,24 +39,39 @@ try {
     const scanner=page.locator(`.volume-scanner[data-preset="${id}"][data-drawn="true"]`);
     await scanner.waitFor();
     report.switches.push({id,ms:Math.round(performance.now()-start)});
-    if(Object.hasOwn(consolidated.fullSectorOpenings,id)){
-      const select=page.getByRole('combobox',{name:'Scan comparison',exact:true});
-      assert.equal(await select.inputValue(),'sector');
-      const sector=await read();
-      await page.getByRole('button',{name:'C · Closer inspection'}).click();
-      await scanner.waitFor();
-      await wait();
-      assert.equal(await select.inputValue(),'detail');
-      const detail=await read();
-      assert.notEqual(detail,sector);
-      await page.getByRole('button',{name:'B · Full sector'}).click();
-      await scanner.waitFor();
-      await wait();
-      assert.equal(await read(),sector);
+    const select=page.getByRole('combobox',{name:'Scan comparison',exact:true});
+    if(i<2){
+      assert.ok(Object.hasOwn(consolidated.fullSectorOpenings,id),id);
+      const expected={...companions.views[id].images,...consolidated.fullSectorOpenings[id]};
+      const check=async mode=>{
+        await scanner.waitFor();
+        await wait();
+        assert.equal(await select.inputValue(),mode);
+        const hash=await read();
+        assert.equal(hash,expected[mode],id+' '+mode);
+        return hash;
+      };
+      const switchTo=async (name,mode)=>{
+        await page.getByRole('button',{name,exact:true}).press('Space');
+        return check(mode);
+      };
+      const sector=await check('sector');
+      await switchTo('Show A · original settings','saved');
+      await switchTo('Show B · 7 MHz','sector');
+      const detail=await switchTo('C · Closer inspection','detail');
+      await switchTo('Compare 4 MHz','crop');
+      await switchTo('Compare 7 MHz','detail');
       report.openings[id]={sector,detail};
-      await select.selectOption('saved');
-      await scanner.waitFor();
+
+      await page.getByLabel('Tilt',{exact:true}).fill('1');
       await wait();
+      assert.equal(await select.inputValue(),'adjusted');
+      assert.ok(await page.getByRole('button',{name:/^Show [AB] ·/}).isDisabled());
+      await switchTo('B · Full sector','sector');
+      await select.selectOption('saved');
+      await check('saved');
+    }else{
+      assert.equal(await select.count(),0,'Unregistered comparison: '+id);
     }
     const active=await read();
     if(preset.capture)assert.equal(active,preset.capture.sha256);
