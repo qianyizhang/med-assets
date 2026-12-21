@@ -25,3 +25,18 @@ Run `run_volume_check "$V/mid_pregnancy.py" "$BUNDLE"` in the same shell with th
 The [grid sampler](detail_grid.py) uses a 0.15 mm thigh grid and 0.20 mm chest and pelvic grids. The [local tissue corrections](thigh_context.json) select 345 cells by index and prior material on the exact issued field. They affect only the thigh mask. Protected cells retain the issued background. The pelvic grid owns the shared boundary with the chest. The vessel selectors remain internal to the field.
 
 This replay checks registration and material assignment. Measurements and teaching approval remain separate.
+
+## Assemble the combined preview
+
+Start in a clean checkout with the same environment and all three sets of registered surfaces hydrated. Set `PLAN` to the original opening plan and `INPUTS` to the local root containing the relative image paths in that plan. Keep the plan, 76 controls and installed volume private. The public source alone cannot reproduce them.
+
+```sh
+mkdir -p .artifacts
+STUDY=$(mktemp -d "$PWD/.artifacts/regional.XXXXXXXX")
+run_volume_check "$V/rebuild.py" --bundle "$BUNDLE" --plan "$PLAN" \
+  --inputs "$INPUTS" --output "$STUDY/volume"
+```
+
+The [builder](rebuild.py) validates the issued bundle and opening controls, rebuilds the three changed regions and keeps the prior scans as controls. It installs a fresh directory only if the full pre-capture manifest matches the registered digest and every payload verifies. The manifest retains its original generator identity. The command prints the actual checkout revision separately.
+
+The resulting volume has no new captures or assessments. It does not change the adopted installation.
