@@ -2,6 +2,7 @@
 
 import argparse
 import mimetypes
+import webbrowser
 from dataclasses import dataclass
 from functools import partial
 from http.server import BaseHTTPRequestHandler
@@ -170,8 +171,15 @@ def main():
         )
     except (ValueError, OSError, KeyError, RuntimeError) as error:
         parser.error(str(error))
-    with WorkbenchServer(("127.0.0.1", args.port), partial(Handler, workbench=app)) as server:
-        print(f"http://127.0.0.1:{server.server_port}/", flush=True)
+    serve(app, args.port)
+
+
+def serve(app: Workbench, port: int = 0, *, route: str = "", open_browser: bool = False):
+    with WorkbenchServer(("127.0.0.1", port), partial(Handler, workbench=app)) as server:
+        url = f"http://127.0.0.1:{server.server_port}/{route}"
+        print(url, flush=True)
+        if open_browser:
+            webbrowser.open(url)
         server.serve_forever()
 
 
