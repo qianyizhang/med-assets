@@ -1,0 +1,206 @@
+{
+  "amniotic-cavity": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity",
+    "sha256": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27",
+    "bytes": 716432,
+    "mmPerUnit": 1.0
+  },
+  "bio-fetus": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r02:fetus",
+    "sha256": "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a",
+    "bytes": 590432,
+    "mmPerUnit": 1.0
+  },
+  "bio-normal-femur": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:normal-femur",
+    "sha256": "5931adb8262484ed3815b120a07b09c8cc6dc2209e033d29eee3af58f7a05594",
+    "bytes": 62960,
+    "mmPerUnit": 1.0
+  },
+  "bio-right-foot": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@r01:right-foot",
+    "sha256": "4eb13d11c2958ab15bd2004c5f2df30d91576014e8baf45fe3ecc74be0ac2990",
+    "bytes": 127088,
+    "mmPerUnit": 1.5
+  },
+  "bio-right-forearm": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@r01:right-forearm",
+    "sha256": "8e41961af80aeded1c6c18a2d05497eb7a276da5e147923a90cae5bae656b1de",
+    "bytes": 62120,
+    "mmPerUnit": 1.5
+  },
+  "bio-right-hand": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@r01:right-hand",
+    "sha256": "4c2772aa02a7ff040fa6839f31bb26b6588dd2ff7553d6addb461980d19db1cd",
+    "bytes": 180944,
+    "mmPerUnit": 1.5
+  },
+  "cardiac-blood-space": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:cardiac-blood-space",
+    "sha256": "9ec443a25181c141cb530e806829405f4ffc697b09b4e56f7c8055018ee35bbe",
+    "bytes": 367856,
+    "mmPerUnit": 1.0
+  },
+  "distal-femoral-cartilage": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:distal-femoral-cartilage",
+    "sha256": "14784371a9fa96d6000a9f0c85bb2009de0bd8bc705c8fc08c988be4fd9edd6e",
+    "bytes": 28760,
+    "mmPerUnit": 1.0
+  },
+  "fetal-airway-lumen": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-airway-lumen",
+    "sha256": "1e54b94d77bc8533de2b2daaf2ecc49ac0c9b1167a9a0c016ae43f8a2e3056ef",
+    "bytes": 26600,
+    "mmPerUnit": 1.0
+  },
+  "fetal-heart-wall": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-heart-wall",
+    "sha256": "30ac0b29e0e86b84514093f453a174d5a446daa9f7e0b2c3a3915cd9bbaf1349",
+    "bytes": 985892,
+    "mmPerUnit": 1.0
+  },
+  "fetal-liver": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-liver",
+    "sha256": "03b89182b4d9a073646531e61de9a72c5fce4fab9ed217420297e168bac124da",
+    "bytes": 259556,
+    "mmPerUnit": 1.0
+  },
+  "left-fetal-ribs": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:left-fetal-ribs",
+    "sha256": "b2a599558d528029daa7222c4a216e1f3ccd49610057fcdc869c5cd6edb6d1fc",
+    "bytes": 311336,
+    "mmPerUnit": 1.0
+  },
+  "mitral-plane": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r02:mitral-plane",
+    "sha256": "7a83f43e468f353ed05e0577156694c59df1b51a537608df18102a6da8b205e2",
+    "bytes": 44228,
+    "mmPerUnit": 1.0
+  },
+  "oval-foramen-flap": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:oval-foramen-flap",
+    "sha256": "a4d1dea13c7e24d66559e6550d592a3b2437db4a4466a2461732c74581fce58a",
+    "bytes": 18572,
+    "mmPerUnit": 1.0
+  },
+  "proximal-femoral-cartilage": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:proximal-femoral-cartilage",
+    "sha256": "92b92b0e1ea46757a147c8f9555ce82fdc24310c80eb931f9e15eca30f54f7c1",
+    "bytes": 31784,
+    "mmPerUnit": 1.0
+  },
+  "pulmonary-branches": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:pulmonary-branches",
+    "sha256": "f7ca363a1cb20108661daf59fcfda937a28bfe0d348aca063c5c452e468cc863",
+    "bytes": 64652,
+    "mmPerUnit": 1.0
+  },
+  "right-fetal-ribs": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:right-fetal-ribs",
+    "sha256": "17d45ebd19c455abeeba51c2630439471a911c60481d3a8975c48cf003feb7f6",
+    "bytes": 311336,
+    "mmPerUnit": 1.0
+  },
+  "spinal-centers": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:spine",
+    "sha256": "15006523475e9c7a64ca4afab5018416d3cdad91671ba146a446970e8e59f2f7",
+    "bytes": 399104,
+    "mmPerUnit": 1.0
+  },
+  "thigh-muscle": {
+    "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:thigh-muscle",
+    "sha256": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab",
+    "bytes": 175352,
+    "mmPerUnit": 1.0
+  },
+  "thorax-aortic-outflow": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:aortic-outflow",
+    "sha256": "cfcfed082b4344bfcc93d5aaf3ab642463c02c0cb86949e91956fb50869bf556",
+    "bytes": 144032,
+    "mmPerUnit": 1.0
+  },
+  "thorax-diaphragm": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:diaphragm",
+    "sha256": "2e3160d8bf27f4311d2de91e589ea6a8d51fadae7e87592cd2f7caa7a9547d7e",
+    "bytes": 720032,
+    "mmPerUnit": 1.0
+  },
+  "thorax-lungs": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:lungs",
+    "sha256": "8b4b29cd054661a95eb6c3382ef655cdb2cb6a0abf91283945fae776a669d6a3",
+    "bytes": 428456,
+    "mmPerUnit": 1.0
+  },
+  "thorax-pulmonary-outflow": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:pulmonary-outflow",
+    "sha256": "c31f992e76af6c4774da359323655f8f71ae51a8a2dbf8acb4d622265a1d2e51",
+    "bytes": 468032,
+    "mmPerUnit": 1.0
+  },
+  "thorax-superior-vena-cava": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:superior-vena-cava",
+    "sha256": "c75c68cba6a9c2148d35aef81e5aa78c81c8f174f512b4a18b8893fb0dc21b39",
+    "bytes": 144032,
+    "mmPerUnit": 1.0
+  },
+  "thorax-trachea": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:trachea",
+    "sha256": "d6236771bfd9e80ff10798ac5e4dcd41ade93349a5b7a1b3e8850f11ff5736f6",
+    "bytes": 170624,
+    "mmPerUnit": 1.0
+  },
+  "tricuspid-plane": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r02:tricuspid-plane",
+    "sha256": "a7cbbd3891e7a3f7e557374f5d559f2440cd92b16ec30e0bc5a3a8e07e4e3531",
+    "bytes": 59912,
+    "mmPerUnit": 1.0
+  },
+  "ventricular-septum": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:ventricular-septum",
+    "sha256": "d62c7f614f67e01169e5443fdfe8f019c73b3edd7a858b1476800d60dd1bc91e",
+    "bytes": 94532,
+    "mmPerUnit": 1.0
+  },
+  "wall-fetal-bladder": {
+    "export": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder",
+    "sha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59",
+    "bytes": 36032,
+    "mmPerUnit": 1.5
+  },
+  "wall-kidneys": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:kidneys",
+    "sha256": "5c6d4389885ab03786a02e3400db6ea3abf0274c8ac3eafe095be93a48e25a94",
+    "bytes": 94124,
+    "mmPerUnit": 1.0
+  },
+  "wall-native-cord": {
+    "export": "anatomy:authored:pregnancy-mid-wall@r01:native-cord",
+    "sha256": "8478548ac5871c49b3ce91ee34fc85961c967b65dddf69a9fc084b0737b9919f",
+    "bytes": 162032,
+    "mmPerUnit": 1.5
+  },
+  "wall-renal-pelves": {
+    "export": "anatomy:authored:pregnancy-mid@r04:renal-pelves",
+    "sha256": "aa9722c2eb804e1e027702a5d0616461ea9c840f2eef731c9a7deec072356c82",
+    "bytes": 45272,
+    "mmPerUnit": 1.5
+  },
+  "wall-stomach": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:stomach",
+    "sha256": "66f999f686033336d6dc8dde60973301f3b63265323b586b6ad5f49aa09b206a",
+    "bytes": 209984,
+    "mmPerUnit": 1.0
+  },
+  "wall-umbilical-arteries": {
+    "export": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries",
+    "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59",
+    "bytes": 217280,
+    "mmPerUnit": 1.5
+  },
+  "wall-umbilical-vein": {
+    "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:umbilical-vein",
+    "sha256": "2bce3072ccf5b3f9df7ff6e486b718abe1465d158d7ab78de17d3e682b6f719f",
+    "bytes": 232016,
+    "mmPerUnit": 1.0
+  }
+}

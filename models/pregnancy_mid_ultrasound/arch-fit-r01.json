@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "case": "authored-pregnancy-20-weeks",
+  "scope": "A rigid shift cannot change the distal confluence while keeping the original lower cardiac connections. Fit the two arches, airway, upper lungs and anterior thymic tissue together for the three-vessel and trachea comparison.",
+  "methods": [
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/build.py",
+      "sha256": "8d2822fafe124bec0df92b030130b01d2457e51af35a018571b24f05076a1120",
+      "bytes": 2783
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/fit_surface.py",
+      "sha256": "f6a3f7e8cdfbe1995c6448a0b505597d90c6d2e5361e0253fe4580df35d23dcc",
+      "bytes": 2255
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/inputs.json",
+      "sha256": "37f60a3f7a88772cc7f14d14536057e76986059f17dd6322b3a5d0540fa4623f",
+      "bytes": 7872
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/arch_fit.py",
+      "sha256": "9605b8fc7d16fde1d33ae9aa0e495f85fdc2344674c1efd67e6707cd6bd6069b",
+      "bytes": 7511
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/thoracic_context.py",
+      "sha256": "867b40bcbec17560bb1f588859bc38c46ea9c7c4ec97006a4e4e5e0933289320",
+      "bytes": 2665
+    }
+  ],
+  "parts": {
+    "fetal-heart-wall": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:fetal-heart-wall",
+      "sha": "417b346a021a707bbf2995f9507618b24f7b0d4962f74b216f888d49d3ccec24",
+      "bytes": 1293584,
+      "triangles": 71864,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-heart-wall"
+    },
+    "cardiac-blood-space": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:cardiac-blood-space",
+      "sha": "a7a340a4766869908cd64957482d62729bda98e0526d7d816bbc60ee97ed24bd",
+      "bytes": 526076,
+      "triangles": 29226,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:cardiac-blood-space"
+    },
+    "thorax-aortic-outflow": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:aortic-outflow",
+      "sha": "f7e52823424b06e03b612fa4c2764078fa6f00cf2e2cd4272e7282deeb42497c",
+      "bytes": 189788,
+      "triangles": 10542,
+      "draw": false,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:aortic-outflow"
+    },
+    "thorax-pulmonary-outflow": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:pulmonary-outflow",
+      "sha": "b8806235a8d4b88d5fed44f749353f367df99bd18c77bea4f865053bcd7acb32",
+      "bytes": 358304,
+      "triangles": 19904,
+      "draw": false,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:pulmonary-outflow"
+    },
+    "thorax-superior-vena-cava": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:superior-vena-cava",
+      "sha": "fdae327a9faf6db23d9fcef822fae6d480d5ed3d748181ca2151dfaf96bcd749",
+      "bytes": 168980,
+      "triangles": 9386,
+      "draw": false,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:superior-vena-cava"
+    },
+    "thorax-trachea": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:trachea",
+      "sha": "3cbd4c5ff60aa04eda53005340c5644a96fbe049575f02085f78a2c92f0f64aa",
+      "bytes": 170624,
+      "triangles": 9476,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:trachea"
+    },
+    "fetal-airway-lumen": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:fetal-airway-lumen",
+      "sha": "57d1c180925f1f7197de162bf000eea6ce8b20eb84d868f7003e4fd50312c7b6",
+      "bytes": 26600,
+      "triangles": 1476,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-airway-lumen"
+    },
+    "thorax-lungs": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:lungs",
+      "sha": "4c250a0f657e466768ccbbe979fb4dd031e1e72b4e5df50466a86eb81d255da9",
+      "bytes": 523244,
+      "triangles": 29066,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:lungs"
+    },
+    "thymus": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r01:thymus",
+      "sha": "e2675be02bcb99c2131af7f503562575f1cdad1ade7044cb59bdaeadce2c024b",
+      "bytes": 79520,
+      "triangles": 4416,
+      "draw": true,
+      "authored": true
+    }
+  }
+}

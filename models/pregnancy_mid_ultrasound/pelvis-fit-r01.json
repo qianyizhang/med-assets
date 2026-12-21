@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "case": "authored-pregnancy-20-weeks",
+  "scope": "The original paired channels intersect the vein near the cord. Preserve the bladder and provide a distinct paired arterial course and skeletal orientation at the pelvic level.",
+  "methods": [
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/build.py",
+      "sha256": "8d2822fafe124bec0df92b030130b01d2457e51af35a018571b24f05076a1120",
+      "bytes": 2783
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/fit_surface.py",
+      "sha256": "f6a3f7e8cdfbe1995c6448a0b505597d90c6d2e5361e0253fe4580df35d23dcc",
+      "bytes": 2255
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/inputs.json",
+      "sha256": "37f60a3f7a88772cc7f14d14536057e76986059f17dd6322b3a5d0540fa4623f",
+      "bytes": 7872
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/pelvic_fit.py",
+      "sha256": "882a7a4b4456fa758893e8a00e371415c493d428bf2f57a442e276e5434c095e",
+      "bytes": 3569
+    }
+  ],
+  "parts": {
+    "wall-umbilical-arteries": {
+      "export": "anatomy:authored:pregnancy-mid@pelvis-fit-r01:umbilical-arteries",
+      "sha": "e4d7f606639f3a1ff4398e9d47a81af8f693eeba7470c0e45a7a497626e96d89",
+      "bytes": 217280,
+      "triangles": 12068,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries"
+    },
+    "iliac-wings": {
+      "export": "anatomy:authored:pregnancy-mid@pelvis-fit-r01:iliac-wings",
+      "sha": "f69e1c8584ea14bc81c729f26ec5ead54f68e6db173d92020bc97d0f25084d36",
+      "bytes": 131384,
+      "triangles": 7296,
+      "draw": true,
+      "authored": true
+    }
+  }
+}

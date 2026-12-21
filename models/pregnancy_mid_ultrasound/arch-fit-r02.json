@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "case": "authored-pregnancy-20-weeks",
+  "scope": "The short distal arch makes the common descending segment hard to track. Refit both upper channels together while preserving the original roots and the airway, vena cava, lungs and thymus from arch-fit-r01.",
+  "methods": [
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/build.py",
+      "sha256": "8d2822fafe124bec0df92b030130b01d2457e51af35a018571b24f05076a1120",
+      "bytes": 2783
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/fit_surface.py",
+      "sha256": "f6a3f7e8cdfbe1995c6448a0b505597d90c6d2e5361e0253fe4580df35d23dcc",
+      "bytes": 2255
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/inputs.json",
+      "sha256": "37f60a3f7a88772cc7f14d14536057e76986059f17dd6322b3a5d0540fa4623f",
+      "bytes": 7872
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/arch_fit.py",
+      "sha256": "9605b8fc7d16fde1d33ae9aa0e495f85fdc2344674c1efd67e6707cd6bd6069b",
+      "bytes": 7511
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/extend.py",
+      "sha256": "5744125fc77279d7469d66ecf3032f0de4d39bc2c2345716215cdd5ff40f33dd",
+      "bytes": 1401
+    }
+  ],
+  "parts": {
+    "fetal-heart-wall": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r02:fetal-heart-wall",
+      "sha": "7498cc622b2d6c3b79ee2c47afe88d495c68390e6a520419c7fabd2bde4cf319",
+      "bytes": 1278860,
+      "triangles": 71046,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-heart-wall"
+    },
+    "cardiac-blood-space": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r02:cardiac-blood-space",
+      "sha": "c64ba1f41a165682be7bede0a9b74f78ea801e8716475cfc2fd23362f6671440",
+      "bytes": 518300,
+      "triangles": 28794,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:cardiac-blood-space"
+    },
+    "thorax-aortic-outflow": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r02:aortic-outflow",
+      "sha": "7b3f72ef7a4eb45db0d628d79ffba7de3c531f16dced950e254aae7ad4360d80",
+      "bytes": 188348,
+      "triangles": 10462,
+      "draw": false,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:aortic-outflow"
+    },
+    "thorax-pulmonary-outflow": {
+      "export": "anatomy:authored:pregnancy-mid@arch-fit-r02:pulmonary-outflow",
+      "sha": "53940ff2b233a70a08afd63e2402f50ab372f126c0113d89c8306c4c0762d853",
+      "bytes": 356180,
+      "triangles": 19786,
+      "draw": false,
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:pulmonary-outflow"
+    }
+  }
+}

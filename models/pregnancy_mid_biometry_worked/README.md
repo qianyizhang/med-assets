@@ -36,3 +36,5 @@ Run the [shared recipe](recipes/volumetric_biometry.py) with the input record an
 ## Workbench comparison
 
 The [thigh assembly](thigh-fit-r01.json) uses the [shared fetal envelope and cavity](../pregnancy_mid_ultrasound/trunk-fit.md) in maternal RAS millimetres. The fitted shaft, cartilage and muscle are provisional. Shaft endpoints and measurement remain on hold. The existing teaching selections stay unchanged.
+
+[Thigh muscle clearance](thigh-fit-r02.json) is generated with the [pelvic fit](../pregnancy_mid_ultrasound/registered-fits.md). The existing shaft and cartilage stay fixed.

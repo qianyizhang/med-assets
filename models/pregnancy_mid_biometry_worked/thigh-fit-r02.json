@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "case": "authored-pregnancy-20-weeks",
+  "scope": "Clear the fitted pelvic landmarks from the muscle envelope while preserving the measured shaft and its two cartilage ends. Build jointly with pelvis-fit-r01.",
+  "methods": [
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/build.py",
+      "sha256": "8d2822fafe124bec0df92b030130b01d2457e51af35a018571b24f05076a1120",
+      "bytes": 2783
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/fit_surface.py",
+      "sha256": "f6a3f7e8cdfbe1995c6448a0b505597d90c6d2e5361e0253fe4580df35d23dcc",
+      "bytes": 2255
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/inputs.json",
+      "sha256": "37f60a3f7a88772cc7f14d14536057e76986059f17dd6322b3a5d0540fa4623f",
+      "bytes": 7872
+    },
+    {
+      "path": "models/pregnancy_mid_ultrasound/recipes/registered-fits/pelvic_fit.py",
+      "sha256": "882a7a4b4456fa758893e8a00e371415c493d428bf2f57a442e276e5434c095e",
+      "bytes": 3569
+    }
+  ],
+  "parts": {
+    "thigh-muscle": {
+      "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r02:thigh-muscle",
+      "sha": "c2f173f1267d355cd98697e2f2e30bb7aee0c6eed6d47c0f6897f75706be9867",
+      "bytes": 264260,
+      "triangles": 14678,
+      "draw": true,
+      "reference": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:thigh-muscle"
+    }
+  }
+}
