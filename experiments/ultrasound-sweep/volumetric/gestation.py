@@ -96,7 +96,7 @@ def vault_interior(skull, fetus):
     return (votes >= 2) & ~skull & fetus
 
 
-def field(meshes, meta, raster):
+def materials(meshes, meta, raster, layers=LAYERS):
     parts = {k: unpack(raw, k) for k, raw in meshes.items()}
     grid = np.array(meta["origin"]), np.array(meta["spacing"]), meta["dims"]
     body, skin = raster.mask(*parts.pop("torso"), *grid, surface=True)
@@ -105,10 +105,17 @@ def field(meshes, meta, raster):
         masks[role] = raster.mask(*parts[role], *grid)
     if "maternal-bladder" in masks:
         masks["vault-interior"] = vault_interior(masks["calvarium"], masks["fetus"])
+    if "bio-calvarium" in masks:
+        masks["vault-interior"] = vault_interior(masks["bio-calvarium"], masks["bio-fetus"])
     labels = body.astype("u1")
-    for role in sorted(masks, key=lambda k: LAYERS[k][1]):
-        labels[masks[role] & body] = LAYERS[role][0]
+    for role in sorted(masks, key=lambda k: layers[k][1]):
+        labels[masks[role] & body] = layers[role][0]
     labels[skin] = 19
+    return labels
+
+
+def field(meshes, meta, raster):
+    labels = materials(meshes, meta, raster)
     properties = np.zeros((256, 3), np.float32)
     for t in meta["tissues"]:
         properties[t["id"]] = [t["impedance"], t["attenuation"], t["scatter"]]

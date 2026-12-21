@@ -1,6 +1,6 @@
 # Regional volume replay
 
-Use the repository root, Python 3.12, a C compiler and the prepared scientific cache. Hydrate the two pregnancy owners and their source meshes with Git LFS. Set `BUNDLE` to the installed v0.2 bundle directory containing `manifest.json`. All checks read local inputs.
+Use the repository root, Python 3.12, a C compiler and the prepared scientific cache. Hydrate the pregnancy owners and source meshes for the stages you are checking with Git LFS. Set `BUNDLE` to the installed v0.2 bundle directory containing `manifest.json`. All checks read local inputs.
 
 ```sh
 V=experiments/ultrasound-sweep/volumetric
@@ -71,3 +71,13 @@ uv run --offline --no-sync --with numpy==2.5.5 --with pillow==13.0.0 \
 ```
 
 The [browser check](../../../sites/workbench/tests/physics-controls.mjs) switches each patch off and back on and checks both repeated images. The [measurement check](physics_controls.py) verifies the sealed scan bindings, measures probe contact, compares the two inflow windows and tests head containment across 23 planes. The [mask projection](breast-masks.mjs) uses the registered patch and beam geometry for the breast and axillary comparisons. These are controls on synthetic images and geometry. They provide no new clinical assessment.
+
+## Verify the three pregnancy stages
+
+Use the same shell and `run_volume_check` function as above. Set `RECIPE` to the private regional recovery directory containing the pinned `recipe.json` and its native mesh inputs. Use the issued v0.2 bundle as `BUNDLE` and the separate combined study as the first argument.
+
+```sh
+run_volume_check "$V/stage_checks.py" "$STUDY/sealed" "$BUNDLE" "$RECIPE"
+```
+
+The [source reader](stage_sources.py) restores the normal donors in maternal millimetres. The [stage check](stage_checks.py) verifies variant routing, native display meshes, the coarse label grids and the three fine fields. It tests the original and seated head sections, the abdominal cuts, cord attachments and nuchal protection. The source and seated head stacks each have 23 planes. The reported spans describe the synthetic geometry only.
