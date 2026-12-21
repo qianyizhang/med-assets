@@ -59,3 +59,15 @@ uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
 ```
 
 The [sealer](seal.py) checks the renderer, image membership, file hashes, decoded pixels and registered manifest. PNG encoding can vary by browser version. If a comparison fails, retain the private results for inspection. The sealed directory is a local replay. It adds no rulings and does not replace the installed baseline.
+
+## Check the sealed scanner controls
+
+Serve the sealed study with the [read-only Workbench](../../../sites/workbench/README.md#read-only-qualification). Use its loopback address as `URL`. Set `CONTROLS` to the private physics directory containing `controls.json`, six compressed head stacks and `rv-targets.json`. Use a new path for `PAIRS`. Keep the generated images and measurements local.
+
+```sh
+node sites/workbench/tests/physics-controls.mjs "$URL" "$PAIRS"
+uv run --offline --no-sync --with numpy==2.5.5 --with pillow==13.0.0 \
+  python -B "$V/physics_controls.py" "$STUDY/sealed" "$PAIRS" "$CONTROLS"
+```
+
+The [browser check](../../../sites/workbench/tests/physics-controls.mjs) switches each patch off and back on and checks both repeated images. The [measurement check](physics_controls.py) verifies the sealed scan bindings, measures probe contact, compares the two inflow windows and tests head containment across 23 planes. The [mask projection](breast-masks.mjs) uses the registered patch and beam geometry for the breast and axillary comparisons. These are controls on synthetic images and geometry. They provide no new clinical assessment.
