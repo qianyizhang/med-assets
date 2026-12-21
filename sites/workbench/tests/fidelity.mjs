@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import companions from '../app/src/companions.json' with {type:'json'};
 import consolidated from '../app/src/consolidated.json' with {type:'json'};
 const {chromium}=await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
 const [url,out]=process.argv.slice(2);
@@ -42,7 +41,9 @@ try {
     const select=page.getByRole('combobox',{name:'Scan comparison',exact:true});
     if(i<2){
       assert.ok(Object.hasOwn(consolidated.fullSectorOpenings,id),id);
-      const expected={...companions.views[id].images,...consolidated.fullSectorOpenings[id]};
+      const expected=consolidated.fullSectorOpenings[id].images;
+      assert.deepEqual(await select.locator('option').evaluateAll(items=>items.map(item=>item.value)),
+        ['saved','crop','sector','detail']);
       const check=async mode=>{
         await scanner.waitFor();
         await wait();

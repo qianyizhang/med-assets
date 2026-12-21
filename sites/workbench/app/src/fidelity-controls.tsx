@@ -1,56 +1,43 @@
 import type {VolumetricPreset, VolumetricSettings} from '@med-assets/contracts';
 import {ProbeSweep, registeredPath} from './probe-sweep';
-import study from './companions.json';
 import consolidated from './consolidated.json';
-import paths from './probe-paths.json';
 
 export function previewName(bundle?: string) {
   if (bundle === consolidated.bundle) return 'v0.3 · Candidate 2 · Combined';
-  if (bundle === study.bundle) return 'v0.3 · Candidate 1';
-  if (bundle === paths.bundle) return 'v0.3 · Fetal study';
   return 'v0.3 · Unregistered preview';
 }
 
-type Companion = {
-  windowMm: number[];
-  limit: string;
-  scout?: VolumetricSettings['pose'];
-};
-const views: Record<string, Companion> = study.views;
+type Comparison = {windowMm: number[]; limit: string};
+const views: Record<string, Comparison> = consolidated.fullSectorOpenings;
+
+function comparison(bundle: string | undefined, id: string) {
+  return bundle === consolidated.bundle && Object.hasOwn(views, id) ? views[id] : undefined;
+}
 
 const options = [
   ['saved', 'Saved preset'],
   ['crop', 'Crop only'],
   ['sector', '7 MHz · full sector'],
   ['detail', '7 MHz · detail'],
-  ['scoutStandard', 'Scout · original console'],
-  ['scoutSector', 'Scout · 7 MHz sector'],
-  ['turn24move3', 'Scout · 7 MHz detail'],
 ] as const;
 
 type Arm = typeof options[number][0];
 
-function hasFullSectorOpening(bundle: string | undefined, id: string) {
-  return bundle === consolidated.bundle && Object.hasOwn(consolidated.fullSectorOpenings, id);
-}
-
 export function openingConsole(bundle: string | undefined, preset: VolumetricPreset) {
-  return hasFullSectorOpening(bundle, preset.id) ? {...preset.console, ...study.console} : preset.console;
+  return comparison(bundle, preset.id) ? {...preset.console, ...consolidated.comparisonConsole} : preset.console;
 }
 
-function setting(preset: VolumetricPreset, entry: Companion, arm: Arm) {
-  const focused = arm === 'detail' || arm === 'crop' || arm === 'turn24move3';
-  const scout = arm === 'scoutStandard' || arm === 'scoutSector' || arm === 'turn24move3';
-  const tuned = arm !== 'saved' && arm !== 'crop' && arm !== 'scoutStandard';
+function setting(preset: VolumetricPreset, entry: Comparison, arm: Arm) {
+  const focused = arm === 'detail' || arm === 'crop';
+  const tuned = arm !== 'saved' && arm !== 'crop';
   return {
-    pose: scout ? entry.scout! : preset.pose,
+    pose: preset.pose,
     windowMm: focused ? entry.windowMm : preset.windowMm,
-    console: tuned ? {...preset.console, ...study.console} : preset.console,
+    console: tuned ? {...preset.console, ...consolidated.comparisonConsole} : preset.console,
   };
 }
 
-// Companions are registered against sealed studies. Restore the entire
-// reference plane on selection so a prior tilt cannot move a matched cut.
+// Restore the reference plane so a prior tilt cannot move a matched cut.
 export function FidelityControls({bundle, preset, settings, moved, disabled, drawn, apply}: {
   bundle?: string; preset: VolumetricPreset; settings: VolumetricSettings;
   moved: boolean; disabled: boolean; drawn: boolean;
@@ -58,11 +45,9 @@ export function FidelityControls({bundle, preset, settings, moved, disabled, dra
 }) {
   const path = registeredPath(bundle, preset.id);
   if (path) return <ProbeSweep {...{path, preset, settings, moved, disabled, drawn, apply}}/>;
-  const entry = views[preset.id];
-  const paired = hasFullSectorOpening(bundle, preset.id);
-  if ((!paired && bundle !== study.bundle) || !entry) return null;
-  const choices = options.slice(0, entry.scout ? options.length : 4);
-  const active = moved ? undefined : choices.find(([arm]) => {
+  const entry = comparison(bundle, preset.id);
+  if (!entry) return null;
+  const active = moved ? undefined : options.find(([arm]) => {
     const target = setting(preset, entry, arm);
     return settings.pose === target.pose && settings.windowMm.join() === target.windowMm.join() &&
       Object.entries(target.console).every(([k, v]) =>
@@ -73,24 +58,23 @@ export function FidelityControls({bundle, preset, settings, moved, disabled, dra
   return <div className="study-strip fidelity-options">
     <label>Scan comparison <select disabled={disabled} value={active?.[0] ?? 'adjusted'}
       onChange={event => {
-        const choice = choices.find(([arm]) => arm === event.target.value);
+        const choice = options.find(([arm]) => arm === event.target.value);
         if (choice) apply(setting(preset, entry, choice[0]));
       }}>
       {!active && <option disabled value="adjusted">Adjusted</option>}
-      {choices.map(([arm, label]) => <option key={arm} value={arm}>{label}</option>)}
+      {options.map(([arm, label]) => <option key={arm} value={arm}>{label}</option>)}
     </select></label>
-    {paired && <button type="button" disabled={disabled || !active}
+    <button type="button" disabled={disabled || !active}
       onClick={() => apply(setting(preset, entry,
         cropped ? (tuned ? 'crop' : 'detail') : (tuned ? 'saved' : 'sector')))}>
       {cropped ? (tuned ? 'Compare 4 MHz' : 'Compare 7 MHz')
         : tuned ? 'Show A · original settings' : 'Show B · 7 MHz'}
-    </button>}
-    {paired && <button type="button" disabled={disabled}
+    </button>
+    <button type="button" disabled={disabled}
       onClick={() => apply(setting(preset, entry, cropped || !active ? 'sector' : 'detail'))}>
       {cropped || !active ? 'B · Full sector' : 'C · Closer inspection'}
-    </button>}
+    </button>
     <span>{settings.console.frequency} MHz · {settings.console.elevation} mm elevation</span>
-    {entry.scout && <span>Scout · +3 mm, 24°</span>}
     <span>{entry.limit}</span>
   </div>;
 }

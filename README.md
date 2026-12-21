@@ -18,7 +18,7 @@ Open the [live Gallery](https://med-assets-model-survey.landy123007.chatgpt.site
 
 ## Local checkout
 
-Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), Node.js 24 with npm and a C11 compiler available as `cc` for the commands below. The first check runs on LFS pointers.
+Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), the [pinned Node.js version](.nvmrc) with npm and a C11 compiler available as `cc`. With nvm, run `nvm use` in the checkout before installing dependencies or running checks. The first check runs on LFS pointers.
 
 ```sh
 git lfs install
