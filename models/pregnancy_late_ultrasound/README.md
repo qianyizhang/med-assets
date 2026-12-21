@@ -90,3 +90,18 @@ Use the pinned sweep Python environment and PyMeshLab `2025.7.post1` with `exper
 python models/pregnancy_late_ultrasound/rebuild_placenta.py "$REPLAY"
 python models/pregnancy_late_ultrasound/verify_placenta.py "$REPLAY" "$BASELINE_SWEEPS" "$REPORT"
 ```
+
+## Draft maternal bladder fit for the regional scanner
+
+[bladder-fit-r01](maternal_bladder.py) fits a schematic shallow bladder to the actual
+maternal-context-r01 uterine wall and r06 torso. The smooth fit follows the varying wall
+depth. A rigid shift cannot follow both envelopes while preserving this contour. The
+recipe retains the native RAS origin and 1.5 mm units. The [r05 orientation review](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-late-context-wave-5a/reviews.json)
+and issued presentation sweep keep their original export.
+
+The scratch reuse comparison against r05 found distinct geometry (view overlap 0.818).
+The isolated candidate clears both uterine wall and cavity and restores 926 wall
+samples previously labeled fluid. Treat the bladder as a supplemental maternal cue.
+The presenting pole, canal and spine still need their own evidence.
+
+[Rebuild the registered meshes and regional fields](../../experiments/ultrasound-sweep/volumetric/README.md).

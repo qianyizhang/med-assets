@@ -131,6 +131,19 @@
           },
           "sha256": "eb00fbc5e91112191e86ba3a0e443cb2701994ea992efee78de9cda9c965cf15",
           "bytes": 9634
+        },
+        {
+          "sourceId": "spinal-fit-r01-spinal-echoes",
+          "title": "r01 registered spinal-echoes",
+          "sourceType": "governed exact export",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-first-normal-worked",
+            "revision": "r01",
+            "export": "spinal-echoes"
+          },
+          "sha256": "25732a84eb3752ac3f4a750027c7ede35e7f1a24acd98dac03b6d9226220f909",
+          "bytes": 36236
         }
       ],
       "parts": [
@@ -424,6 +437,44 @@
             }
           ],
           "qualifications": []
+        },
+        {
+          "revisionId": "spinal-fit-r01",
+          "status": "provisional",
+          "recipe": "spinal_echoes.py",
+          "sourceIds": [
+            "spinal-fit-r01-spinal-echoes"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-12-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "spinal-echoes"
+          ],
+          "exports": [
+            {
+              "id": "spinal-echoes",
+              "format": "mesh",
+              "partIds": [
+                "spinal-echoes"
+              ],
+              "sha256": "1ffb65fc60ede0b76450b0872f2fc56b9c546d99fe99515cd2fc34999bb312dd",
+              "bytes": 144128,
+              "triangles": 7992,
+              "localPath": "exports/spinal-fit-r01/spinal-echoes.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
       "artifacts": [],
@@ -517,6 +568,12 @@
           "bytes": 126896,
           "triangles": 7048,
           "localPath": "exports/r01/left-leg.mesh"
+        },
+        {
+          "sha256": "1ffb65fc60ede0b76450b0872f2fc56b9c546d99fe99515cd2fc34999bb312dd",
+          "bytes": 144128,
+          "triangles": 7992,
+          "localPath": "exports/spinal-fit-r01/spinal-echoes.mesh"
         }
       ],
       "uses": [],
