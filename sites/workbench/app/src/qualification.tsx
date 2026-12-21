@@ -117,6 +117,8 @@ function Inspect({row,params,report}:{row:QualificationView;params:URLSearchPara
       <a href={href(params,{panel:'history',part:''})} aria-current={params.get('panel')==='history'?'page':undefined}>Rulings</a>
       <span>Chapter · {row.chapter}</span>
     </header>
+    {reviewSession?.writable && row.selection.state==='current' && row.selection.identity &&
+      params.get('capture')===row.selection.identity && <p role="status">Candidate saved to this preview.</p>}
     <h1>{row.title}</h1><p>{row.question}</p>
     {row.modeledAcquisition && <p className="q-realization">Modeled acquisition · {row.modeledAcquisition.split('/').join(' · ')} · Capture {row.selection.state}</p>}
     {row.aliases?.map(alias=><p key={alias} className="q-realization">
@@ -183,7 +185,7 @@ export default function Qualification() {
   const row=filtered.find(item=>item.viewId===view || item.aliases?.includes(view))??filtered[0];
   const qualified=report.views.filter(r=>r.gates.G8==='PASS').length;
   return <main className="q-page" data-snapshot={report.snapshot}>
-    <header className="q-nav"><strong>Ultrasound Workbench</strong> {report.revision.split(' · ')[0]} · {report.profile === 'baseline' ? 'Local development baseline' : report.profile} · {qualified ? qualified+' qualified' : 'No qualification issued'}
+    <header className="q-nav"><strong>Ultrasound Workbench</strong> {report.revision.split(' · ')[0]} · {report.profile === 'baseline' ? 'Local development baseline' : report.profile === 'preview' ? 'Private preview' : report.profile} · {qualified ? qualified+' qualified' : 'No qualification issued'}
       <button onClick={()=>reload(retry+1)}>Refresh</button>
       <button onClick={()=>{
         const url=URL.createObjectURL(new Blob([JSON.stringify(report)],{type:'application/json'}));

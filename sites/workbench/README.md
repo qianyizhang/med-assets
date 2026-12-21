@@ -81,6 +81,8 @@ Serving the fork is read-only by default. Start a separate authoring session exp
 "$WB" qualification serve --inputs "$INPUTS" --baseline "$BASELINE" --preview "$PREVIEW" --author
 ```
 
+Open an active Protocol View and choose **Replay scan** to start from the selected settings or **Open scanner** to adjust the acquisition. **Save candidate** always records Standard B-mode, even when inspecting an overlay. Workbench returns to the view and confirms the saved selection. Reopen **Replay scan** to inspect it.
+
 Only this session accepts a same-origin Standard scan at `/api/volumetric/candidate`. The server checks the latest selection and lesson binding before appending a receipt. A second tab with outdated settings must reload first. Both the report and export read the current fork. Rulings stay disabled.
 
 ## Find unresolved checks
