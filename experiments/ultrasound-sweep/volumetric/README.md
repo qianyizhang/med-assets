@@ -74,7 +74,15 @@ The [browser check](../../../sites/workbench/tests/physics-controls.mjs) switche
 
 ## Verify the three pregnancy stages
 
-Use the same shell and `run_volume_check` function as above. Set `RECIPE` to the private regional recovery directory containing the pinned `recipe.json` and its native mesh inputs. Use the issued v0.2 bundle as `BUNDLE` and the separate combined study as the first argument.
+Use the same shell and `run_volume_check` function as above. Set `RECIPE` to the private regional recovery directory or a smaller copy prepared below. Use the issued v0.2 bundle as `BUNDLE` and the separate combined study as the first argument.
+
+To prepare a smaller copy, set `RECOVERY` to the original private directory and choose an unused `RECIPE` path outside it. The [source reader](stage_sources.py) checks the original recipe and each required mesh before installing the copy.
+
+```sh
+run_volume_check "$V/stage_sources.py" "$RECOVERY" "$RECIPE"
+```
+
+Keep this directory private. The original `recipe.json` is retained byte for byte, including references to files outside the stage checks. The smaller copy supports these checks and the complete physics report only. Keep the original recovery directory for other uses.
 
 ```sh
 run_volume_check "$V/stage_checks.py" "$STUDY/sealed" "$BUNDLE" "$RECIPE"
