@@ -265,6 +265,7 @@ def ray_clearance(root, manifest, browser, receipt, controls):
         control = receipt["controls"].get(view_id)
         if (
             not control
+            or not result
             or not result["renderedControlSha256"]
             or result["renderedControlSha256"] != control["initial"]["sha256"]
         ):
