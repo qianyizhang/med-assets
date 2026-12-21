@@ -28,6 +28,8 @@ jobs:
           version: '0.11.8'
       - name: Install locked Python environment
         run: uv sync --locked
+      - name: Offline review deck
+        run: node --test packages/review-deck/build.test.mjs
       - name: Offline tests and metadata integrity (no media-byte claim)
         run: uv run --offline --no-sync python tools/verify.py offline
       - name: AssetKit contracts including Liver and Cardiac Atlas
