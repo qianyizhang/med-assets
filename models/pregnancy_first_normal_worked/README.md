@@ -18,3 +18,20 @@ python models/pregnancy_first_normal_worked/rebuild.py "$FRESH_MODEL_OUTPUT"
 ## Wave 2 placement audit
 
 Keep the `r01` fetus and six fetal landmarks at the saved 60 mm crown–rump length. The calvarium, falx, choroid plexus, bladder, nasal bone and spinal echoes recover a 0.952381 axial scale. The closest rigid fit among these still misses the nasal bone by 0.069 mm. The whole fetus also needs the local crown and rump taper, leaving a 1.03 mm maximum fit residual even with a full affine. The separate nuchal and limb fields use their case recipes. The amnion and cervical canal already use exact shared exports. This owner supplies the governed `r01:model-heart` and `r01:stomach` ellipsoids for the abnormal and limited visits. Those visits retain their distinct translations, acquisition fields and signed timing.
+
+## Draft spinal fit for the regional scanner
+
+[spinal-fit-r01](spinal_echoes.py) refines the normal 60 mm case's eleven disconnected
+components and moves the upper centers up to 1.86 mm anteriorly. The lower row stays
+registered to the same donor. A rigid shift of the whole row would also move the lower
+centers. The original r01 Worked selection and the separate abnormal and limited
+donors remain pinned. The visual aim is to distinguish the upper echoes from skin and
+nuchal fluid. The candidate supplies neither a whole-spine assessment nor a measurement.
+
+The scratch reuse comparison against r01 found distinct geometry (view overlap 0.079).
+At the native regional spacing, 35 voxels switch between the soft-tissue and bone
+labels. The isolated study found no remaining surface crossings with the original skin
+and fluid. The earlier [donor assessment](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-first-fetal-landmarks-wave-5a/reviews.json)
+applies only to its reviewed bytes and task.
+
+[Rebuild the registered meshes and regional fields](../../experiments/ultrasound-sweep/volumetric/README.md).

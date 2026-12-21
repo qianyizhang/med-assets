@@ -263,6 +263,45 @@
           "limitations": [
             "Static orientation in the originating authored maternal RAS frame."
           ]
+        },
+        {
+          "sourceId": "bladder-fit-r01-maternal-bladder",
+          "title": "r05 registered maternal-bladder",
+          "sourceType": "governed exact export",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-late",
+            "revision": "r05",
+            "export": "maternal-bladder"
+          },
+          "sha256": "57c77505bc69ad8261a465edbfe6bc4724634ecb69a12c43de81b31a78f77017",
+          "bytes": 123008
+        },
+        {
+          "sourceId": "bladder-fit-r01-torso",
+          "title": "r06 registered torso",
+          "sourceType": "governed exact export",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-late",
+            "revision": "r06",
+            "export": "torso"
+          },
+          "sha256": "59748eae1f90478511deba7ef108ddf363659e999e81a9908c5c79c911acc13d",
+          "bytes": 864032
+        },
+        {
+          "sourceId": "bladder-fit-r01-uterus",
+          "title": "maternal-context-r01 registered uterus",
+          "sourceType": "governed exact export",
+          "license": "Project-authored teaching geometry. No separate public reuse license is declared.",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-late",
+            "revision": "maternal-context-r01",
+            "export": "uterus"
+          },
+          "sha256": "c9f7b6e8695d92eb563c60f53cb879815c68adefac6832f9ae25b5622bbe7267",
+          "bytes": 178820
         }
       ],
       "parts": [
@@ -833,6 +872,46 @@
             }
           ],
           "qualifications": []
+        },
+        {
+          "revisionId": "bladder-fit-r01",
+          "status": "provisional",
+          "recipe": "maternal_bladder.py",
+          "sourceIds": [
+            "bladder-fit-r01-maternal-bladder",
+            "bladder-fit-r01-torso",
+            "bladder-fit-r01-uterus"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "authored-pregnancy-32-weeks",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "maternal-bladder"
+          ],
+          "exports": [
+            {
+              "id": "maternal-bladder",
+              "format": "mesh",
+              "partIds": [
+                "maternal-bladder"
+              ],
+              "sha256": "52521f347bbf354abde709bf0d12d28d18710640c23be146c869ba288a6ee4e6",
+              "bytes": 109832,
+              "triangles": 6100,
+              "localPath": "exports/bladder-fit-r01/maternal-bladder.mesh"
+            }
+          ],
+          "qualifications": []
         }
       ],
       "artifacts": [
@@ -945,6 +1024,12 @@
           "sha256": "c1746ffc0d01ffd7e7e1b026183b35079e5fbc1a6f6d3310a0a8a777430ada66",
           "bytes": 90056,
           "localPath": "exports/fetal-tail-r01/femur.mesh"
+        },
+        {
+          "sha256": "52521f347bbf354abde709bf0d12d28d18710640c23be146c869ba288a6ee4e6",
+          "bytes": 109832,
+          "triangles": 6100,
+          "localPath": "exports/bladder-fit-r01/maternal-bladder.mesh"
         }
       ],
       "uses": [],
