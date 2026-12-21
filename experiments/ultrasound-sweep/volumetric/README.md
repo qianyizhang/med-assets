@@ -1,6 +1,8 @@
 # Regional volume replay
 
-Use the repository root, Python 3.12, a C compiler and the prepared scientific cache. Hydrate the pregnancy owners and source meshes for the stages you are checking with Git LFS. Set `BUNDLE` to the installed v0.2 bundle directory containing `manifest.json`. All checks read local inputs.
+After [checkout setup](../../../README.md#local-checkout), `uv run python tools/verify.py offline` includes the native raster tests. To run only those tests, use `uv run --offline --script experiments/ultrasound-sweep/volumetric/test_raster.py`. They use an isolated NumPy and trimesh environment, a C11 compiler and a synthetic box. The fixture needs no Workbench installation or mesh downloads.
+
+For full replay, use the repository root, Python 3.12, a C compiler and the prepared scientific cache. Hydrate the pregnancy owners and source meshes for the stages you are checking with Git LFS. Set `BUNDLE` to the installed v0.2 bundle directory containing `manifest.json`. All checks read local inputs.
 
 ```sh
 V=experiments/ultrasound-sweep/volumetric
@@ -10,7 +12,6 @@ run_volume_check() {
   uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
     --with scikit-image==0.26.0 --with trimesh==5.2.0 python -B "$@"
 }
-run_volume_check "$V/test_raster.py"
 run_volume_check "$V/gestation.py" "$BUNDLE"
 ```
 

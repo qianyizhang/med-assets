@@ -1,4 +1,8 @@
-"""Local scientific checks for the two mesh sampling conventions."""
+# /// script
+# requires-python = ">=3.12,<3.13"
+# dependencies = ["numpy==2.5.5", "trimesh==5.2.0"]
+# ///
+"""Native raster checks for the two mesh sampling conventions."""
 
 import unittest
 

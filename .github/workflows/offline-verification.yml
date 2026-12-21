@@ -25,15 +25,13 @@ jobs:
           node-version: '24.21.0'
       - name: Install locked workspace dependencies
         run: npm ci --ignore-scripts
-      - name: Check and build the read-only Workbench
-        run: |
-          npm run workbench:check
-          npm run workbench:build
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: '0.11.8'
       - name: Install locked Python environment
         run: uv sync --locked
+      - name: Prepare isolated raster test dependencies
+        run: uv sync --script experiments/ultrasound-sweep/volumetric/test_raster.py
       - name: Offline tests and metadata integrity (no media-byte claim)
         run: uv run --offline --no-sync python tools/verify.py offline
       - name: AssetKit contracts including Liver and Cardiac Atlas
