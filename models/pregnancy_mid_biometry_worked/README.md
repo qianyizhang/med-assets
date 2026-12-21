@@ -32,3 +32,7 @@ Keep the `r01` case-calibrated ports, measured shafts and separate digit parts. 
 Three measured femora use the projected anterior bow. Three calvaria preserve the original outer triangles and have matched intracranial-tissue exports. The [r02 input record](volumetric-r02-inputs.json) pins the r01 source geometry and the 1.5 mm scene scale. The revised forms are schematic away from the saved planes.
 
 Run the [shared recipe](recipes/volumetric_biometry.py) with the input record and a fresh output directory. Use Python 3.12 with the versions in the input record and the project packages importable. The r02 ports are provisional for the local PoC. The established Worked visit continues to use its issued r01 geometry.
+
+## Workbench comparison
+
+The [thigh assembly](thigh-fit-r01.json) uses the [shared fetal envelope and cavity](../pregnancy_mid_ultrasound/trunk-fit.md) in maternal RAS millimetres. The fitted shaft, cartilage and muscle are provisional. Shaft endpoints and measurement remain on hold. The existing teaching selections stay unchanged.

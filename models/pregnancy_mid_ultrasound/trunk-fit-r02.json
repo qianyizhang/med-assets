@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "case": "authored-pregnancy-20-weeks",
+  "parts": {
+    "mitral-plane": {
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:mitral-plane",
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r02:mitral-plane",
+      "sha": "7a83f43e468f353ed05e0577156694c59df1b51a537608df18102a6da8b205e2",
+      "crossingPairs": [
+        [
+          469,
+          2134
+        ],
+        [
+          469,
+          2135
+        ]
+      ],
+      "plane": 469,
+      "vertex": 366,
+      "positionMm": [
+        9.996785163879395,
+        34.76655197143555,
+        113.67646026611328
+      ],
+      "displacementMm": 0.001071577
+    },
+    "tricuspid-plane": {
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:tricuspid-plane",
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r02:tricuspid-plane",
+      "sha": "a7cbbd3891e7a3f7e557374f5d559f2440cd92b16ec30e0bc5a3a8e07e4e3531",
+      "crossingPairs": [
+        [
+          802,
+          806
+        ],
+        [
+          806,
+          807
+        ]
+      ],
+      "plane": 806,
+      "vertex": 869,
+      "positionMm": [
+        8.008406639099121,
+        36.196781158447266,
+        103.88380432128906
+      ],
+      "displacementMm": 0.003819739
+    },
+    "bio-fetus": {
+      "reference": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus",
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r02:fetus",
+      "sha": "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a",
+      "crossingPairs": [
+        [
+          7488,
+          7565
+        ],
+        [
+          7564,
+          7565
+        ]
+      ],
+      "plane": 7565,
+      "vertex": 3761,
+      "positionMm": [
+        -27.82274627685547,
+        69.20194244384766,
+        77.12865447998047
+      ],
+      "displacementMm": 0.01162564
+    }
+  }
+}

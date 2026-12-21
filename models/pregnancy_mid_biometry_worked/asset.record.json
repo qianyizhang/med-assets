@@ -283,7 +283,10 @@
           },
           "sha256": "3d0a2cda42c542148b6b6343f076d856288291e2aafbb1685a884070ca51d806",
           "bytes": 159008
-        }
+        },
+        {"sourceId": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur", "title": "r02 normal-femur", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "c1d20ad4a54b5c5e43550c87c78e839d0b65c0001e6e5cc42768ce6a9a1d1b0b", "bytes": 114080, "ref": {"asset": "anatomy:authored:pregnancy-mid-biometry-worked", "revision": "r02", "export": "normal-femur"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus", "title": "trunk-fit-r01 fetus", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b", "bytes": 590432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "fetus"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity", "title": "trunk-fit-r01 amniotic-cavity", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27", "bytes": 716432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "amniotic-cavity"}}
       ],
       "parts": [
         {
@@ -460,7 +463,10 @@
           "partId": "limited-intracranial-tissue",
           "label": "Limited intracranial tissue",
           "registration": "synthetic"
-        }
+        },
+        {"partId": "proximal-femoral-cartilage", "label": "Proximal femoral cartilage", "registration": "synthetic"},
+        {"partId": "distal-femoral-cartilage", "label": "Distal femoral cartilage", "registration": "synthetic"},
+        {"partId": "thigh-muscle", "label": "Thigh muscle", "registration": "synthetic"}
       ],
       "revisions": [
         {
@@ -993,6 +999,56 @@
             }
           ],
           "qualifications": []
+        },
+        {
+          "revisionId": "thigh-fit-r01",
+          "status": "provisional",
+          "recipe": "thigh-fit-r01.json",
+          "recipeEvidence": {
+            "path": "thigh-fit-r01.json",
+            "bytes": 4087,
+            "sha256": "63121e0af76d80e6c76e4ea7db46e3cff3434d00d3a16bcfd1edb9f25c31206b"
+          },
+          "sourceIds": [
+            "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur",
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus",
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity"
+          ],
+          "frame": {
+            "convention": "packed-mesh-mm",
+            "units": "mm",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "normal-femur",
+            "proximal-femoral-cartilage",
+            "distal-femoral-cartilage",
+            "thigh-muscle"
+          ],
+          "exports": [
+            {"id": "normal-femur", "format": "mesh", "partIds": ["normal-femur"], "sha256": "5931adb8262484ed3815b120a07b09c8cc6dc2209e033d29eee3af58f7a05594", "bytes": 62960, "triangles": 3496, "localPath": "exports/thigh-fit-r01/normal-femur.mesh"},
+            {"id": "proximal-femoral-cartilage", "format": "mesh", "partIds": ["proximal-femoral-cartilage"], "sha256": "92b92b0e1ea46757a147c8f9555ce82fdc24310c80eb931f9e15eca30f54f7c1", "bytes": 31784, "triangles": 1764, "localPath": "exports/thigh-fit-r01/proximal-femoral-cartilage.mesh"},
+            {"id": "distal-femoral-cartilage", "format": "mesh", "partIds": ["distal-femoral-cartilage"], "sha256": "14784371a9fa96d6000a9f0c85bb2009de0bd8bc705c8fc08c988be4fd9edd6e", "bytes": 28760, "triangles": 1596, "localPath": "exports/thigh-fit-r01/distal-femoral-cartilage.mesh"},
+            {"id": "thigh-muscle", "format": "mesh", "partIds": ["thigh-muscle"], "sha256": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab", "bytes": 175352, "triangles": 9736, "localPath": "exports/thigh-fit-r01/thigh-muscle.mesh"}
+          ],
+          "qualifications": [],
+          "geometryVariant": {
+            "ref": {
+              "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+              "revision": "r02",
+              "export": "normal-femur"
+            },
+            "affectedParts": [
+              "normal-femur"
+            ],
+            "teachingGap": "A rigid placement of the measured shaft cannot supply a fitted cortical contour, the two separate cartilaginous ends and surrounding muscle needed for a moving section. These draft parts preserve the issued exercise separately."
+          }
         }
       ],
       "artifacts": [],
@@ -1170,13 +1226,18 @@
           "bytes": 107156,
           "triangles": 5946,
           "localPath": "exports/r01/left-foot.mesh"
-        }
+        },
+        {"sha256": "5931adb8262484ed3815b120a07b09c8cc6dc2209e033d29eee3af58f7a05594", "bytes": 62960, "localPath": "exports/thigh-fit-r01/normal-femur.mesh"},
+        {"sha256": "92b92b0e1ea46757a147c8f9555ce82fdc24310c80eb931f9e15eca30f54f7c1", "bytes": 31784, "localPath": "exports/thigh-fit-r01/proximal-femoral-cartilage.mesh"},
+        {"sha256": "14784371a9fa96d6000a9f0c85bb2009de0bd8bc705c8fc08c988be4fd9edd6e", "bytes": 28760, "localPath": "exports/thigh-fit-r01/distal-femoral-cartilage.mesh"},
+        {"sha256": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab", "bytes": 175352, "localPath": "exports/thigh-fit-r01/thigh-muscle.mesh"}
       ],
       "uses": [],
       "retirement": null,
       "unresolved": [
         "The local biometry surfaces model the saved sections. Clinical measurement and coverage remain outside the static asset qualification.",
-        "The axial abdominal contour in the abnormal visit is interrupted by the authored omphalocele and has no fitted circumference surface."
+        "The axial abdominal contour in the abnormal visit is interrupted by the authored omphalocele and has no fitted circumference surface.",
+        "thigh-fit-r01 is a local benchmark for femur inspection. Shaft endpoints and measurement remain on hold. Use trunk-fit-r02 for corrected fetal context."
       ]
     }
   ]

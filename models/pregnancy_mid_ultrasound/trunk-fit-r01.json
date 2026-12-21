@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "group": "mid-chest",
+  "case": "authored-pregnancy-20-weeks",
+  "frame": [
+    [
+      9.642952128429009,
+      35.0,
+      106.4257974507163
+    ],
+    [
+      [
+        0.29237170472273666,
+        0.0,
+        0.9563047559630354
+      ],
+      [
+        0.0,
+        0.9999999999999999,
+        0.0
+      ],
+      [
+        -0.9563047559630354,
+        0.0,
+        0.29237170472273666
+      ]
+    ]
+  ],
+  "parts": {
+    "spinal-centers": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:spine",
+      "sha": "15006523475e9c7a64ca4afab5018416d3cdad91671ba146a446970e8e59f2f7",
+      "reference": "anatomy:authored:pregnancy-mid@r01:spine",
+      "studySource": "597ae681ea885085",
+      "role": "spinal-centers",
+      "material": 63,
+      "draw": true,
+      "replaces": [
+        "bio-spine"
+      ],
+      "new": true
+    },
+    "left-fetal-ribs": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:left-fetal-ribs",
+      "sha": "b2a599558d528029daa7222c4a216e1f3ccd49610057fcdc869c5cd6edb6d1fc",
+      "reference": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "role": "left-fetal-ribs",
+      "material": 64,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "right-fetal-ribs": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:right-fetal-ribs",
+      "sha": "17d45ebd19c455abeeba51c2630439471a911c60481d3a8975c48cf003feb7f6",
+      "reference": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "role": "right-fetal-ribs",
+      "material": 64,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "thorax-diaphragm": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:diaphragm",
+      "sha": "2e3160d8bf27f4311d2de91e589ea6a8d51fadae7e87592cd2f7caa7a9547d7e",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm",
+      "studySource": "a7ea33428f81e228",
+      "role": "thorax-diaphragm",
+      "material": 66,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "thorax-lungs": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:lungs",
+      "sha": "8b4b29cd054661a95eb6c3382ef655cdb2cb6a0abf91283945fae776a669d6a3",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs",
+      "studySource": "10f0096af81a37a2",
+      "role": "thorax-lungs",
+      "material": 65,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "ventricular-septum": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:ventricular-septum",
+      "sha": "d62c7f614f67e01169e5443fdfe8f019c73b3edd7a858b1476800d60dd1bc91e",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+      "studySource": "d7eeab7266421e08",
+      "role": "ventricular-septum",
+      "material": 69,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "fetal-heart-wall": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-heart-wall",
+      "sha": "30ac0b29e0e86b84514093f453a174d5a446daa9f7e0b2c3a3915cd9bbaf1349",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+      "studySource": "c6fe3aacf4159965",
+      "role": "fetal-heart-wall",
+      "material": 67,
+      "draw": true,
+      "replaces": [
+        "thorax-left-ventricle",
+        "thorax-right-ventricle",
+        "thorax-left-atrium",
+        "thorax-right-atrium",
+        "thorax-aortic-outflow",
+        "thorax-pulmonary-outflow",
+        "thorax-superior-vena-cava"
+      ],
+      "new": true
+    },
+    "cardiac-blood-space": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:cardiac-blood-space",
+      "sha": "9ec443a25181c141cb530e806829405f4ffc697b09b4e56f7c8055018ee35bbe",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle",
+      "role": "cardiac-blood-space",
+      "material": 68,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "mitral-plane": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:mitral-plane",
+      "sha": "325487285f24caba281de49f56a087c1ea32d7caa0b0bb96de07ccd2c0572a5e",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium",
+      "studySource": "d767a05c3fa95d07",
+      "role": "mitral-plane",
+      "material": 70,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "tricuspid-plane": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:tricuspid-plane",
+      "sha": "9c509cffd7634a02a799050a2850bca6aac9dd6a2cffb9e93255609e09b88eb8",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+      "studySource": "4cdbec2030156131",
+      "role": "tricuspid-plane",
+      "material": 71,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "oval-foramen-flap": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:oval-foramen-flap",
+      "sha": "a4d1dea13c7e24d66559e6550d592a3b2437db4a4466a2461732c74581fce58a",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+      "role": "oval-foramen-flap",
+      "material": 72,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "thorax-aortic-outflow": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:aortic-outflow",
+      "sha": "cfcfed082b4344bfcc93d5aaf3ab642463c02c0cb86949e91956fb50869bf556",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
+      "studySource": "94ef29d2bbca8e07",
+      "role": "thorax-aortic-outflow",
+      "material": 73,
+      "draw": false,
+      "replaces": [],
+      "new": true
+    },
+    "thorax-pulmonary-outflow": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:pulmonary-outflow",
+      "sha": "c31f992e76af6c4774da359323655f8f71ae51a8a2dbf8acb4d622265a1d2e51",
+      "reference": "anatomy:authored:pregnancy-mid-thorax-outflow@r01:pulmonary-outflow",
+      "studySource": "e53ba4e229a8f745",
+      "role": "thorax-pulmonary-outflow",
+      "material": 74,
+      "draw": false,
+      "replaces": [],
+      "new": true
+    },
+    "thorax-superior-vena-cava": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:superior-vena-cava",
+      "sha": "c75c68cba6a9c2148d35aef81e5aa78c81c8f174f512b4a18b8893fb0dc21b39",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava",
+      "studySource": "b2f9ce8ae16bf841",
+      "role": "thorax-superior-vena-cava",
+      "material": 75,
+      "draw": false,
+      "replaces": [],
+      "new": true
+    },
+    "pulmonary-branches": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:pulmonary-branches",
+      "sha": "f7ca363a1cb20108661daf59fcfda937a28bfe0d348aca063c5c452e468cc863",
+      "reference": "anatomy:authored:pregnancy-mid-thorax-outflow@r01:pulmonary-outflow",
+      "role": "pulmonary-branches",
+      "material": 76,
+      "draw": false,
+      "replaces": [],
+      "new": true
+    },
+    "thorax-trachea": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:trachea",
+      "sha": "d6236771bfd9e80ff10798ac5e4dcd41ade93349a5b7a1b3e8850f11ff5736f6",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+      "studySource": "5fc33b69ea809ae2",
+      "role": "thorax-trachea",
+      "material": 77,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "fetal-airway-lumen": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-airway-lumen",
+      "sha": "1e54b94d77bc8533de2b2daaf2ecc49ac0c9b1167a9a0c016ae43f8a2e3056ef",
+      "reference": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+      "studySource": "1e54b94d77bc8533",
+      "role": "fetal-airway-lumen",
+      "material": 78,
+      "draw": true,
+      "replaces": [],
+      "new": false
+    },
+    "fetal-liver": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetal-liver",
+      "sha": "03b89182b4d9a073646531e61de9a72c5fce4fab9ed217420297e168bac124da",
+      "reference": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "studySource": "67c4d32fa1179d87",
+      "role": "fetal-liver",
+      "material": 79,
+      "draw": false,
+      "replaces": [],
+      "new": true
+    },
+    "wall-stomach": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:stomach",
+      "sha": "66f999f686033336d6dc8dde60973301f3b63265323b586b6ad5f49aa09b206a",
+      "reference": "anatomy:authored:pregnancy-mid@r04:stomach",
+      "studySource": "900b3a3f6f23bd05",
+      "role": "wall-stomach",
+      "material": 80,
+      "draw": false,
+      "replaces": [],
+      "new": false
+    },
+    "wall-umbilical-vein": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:umbilical-vein",
+      "sha": "2bce3072ccf5b3f9df7ff6e486b718abe1465d158d7ab78de17d3e682b6f719f",
+      "reference": "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+      "studySource": "a08ea1cf76f818a2",
+      "role": "wall-umbilical-vein",
+      "material": 81,
+      "draw": false,
+      "replaces": [],
+      "new": false
+    },
+    "wall-kidneys": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:kidneys",
+      "sha": "5c6d4389885ab03786a02e3400db6ea3abf0274c8ac3eafe095be93a48e25a94",
+      "reference": "anatomy:authored:pregnancy-mid@r04:kidneys",
+      "studySource": "bae0f283fab70157",
+      "role": "wall-kidneys",
+      "material": 82,
+      "draw": false,
+      "replaces": [],
+      "new": false
+    },
+    "bio-fetus": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus",
+      "sha": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b",
+      "reference": "anatomy:authored:pregnancy-mid@r01:fetus",
+      "studySource": "dcb12ada4f6ef634",
+      "role": "bio-fetus",
+      "material": 60,
+      "draw": false,
+      "replaces": [],
+      "new": false
+    },
+    "amniotic-cavity": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity",
+      "sha": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27",
+      "reference": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity"
+    }
+  },
+  "tissues": [
+    {
+      "id": 60,
+      "name": "Fetal soft tissue",
+      "color": "#a98b7e",
+      "impedance": 1.586,
+      "attenuation": 0.57,
+      "scatter": 0.36,
+      "display": "#a98b7e"
+    },
+    {
+      "id": 61,
+      "name": "Fetal skin",
+      "color": "#e8ac90",
+      "impedance": 1.76,
+      "attenuation": 0.55,
+      "scatter": 0.61,
+      "display": "#e8ac90"
+    },
+    {
+      "id": 62,
+      "name": "Amniotic fluid",
+      "color": "#5c9f89",
+      "impedance": 1.48,
+      "attenuation": 0.02,
+      "scatter": 0.007,
+      "display": "#5c9f89"
+    },
+    {
+      "id": 63,
+      "name": "Ossified vertebral centers",
+      "color": "#fff0c8",
+      "impedance": 3.52,
+      "attenuation": 5.6,
+      "scatter": 0.77,
+      "display": "#fff0c8"
+    },
+    {
+      "id": 64,
+      "name": "Fetal costal bone",
+      "color": "#f4dcb6",
+      "impedance": 3.25,
+      "attenuation": 3.9,
+      "scatter": 0.74,
+      "display": "#f4dcb6"
+    },
+    {
+      "id": 65,
+      "name": "Fetal lung",
+      "color": "#c89998",
+      "impedance": 1.65,
+      "attenuation": 0.5,
+      "scatter": 0.59,
+      "display": "#d59088"
+    },
+    {
+      "id": 66,
+      "name": "Diaphragm",
+      "color": "#dd9c7f",
+      "impedance": 1.71,
+      "attenuation": 0.58,
+      "scatter": 0.54,
+      "display": "#dd9c7f"
+    },
+    {
+      "id": 67,
+      "name": "Myocardium",
+      "color": "#ae5749",
+      "impedance": 1.607,
+      "attenuation": 0.535,
+      "scatter": 0.236,
+      "display": "#a1473b"
+    },
+    {
+      "id": 68,
+      "name": "Chamber blood",
+      "color": "#566e91",
+      "impedance": 1.49,
+      "attenuation": 0.12,
+      "scatter": 0.032,
+      "display": "#723b46"
+    },
+    {
+      "id": 69,
+      "name": "Ventricular septum",
+      "color": "#c86f59",
+      "impedance": 1.742,
+      "attenuation": 0.54,
+      "scatter": 0.628,
+      "display": "#c86f59"
+    },
+    {
+      "id": 70,
+      "name": "Mitral leaflets",
+      "color": "#eee0a1",
+      "impedance": 2.07,
+      "attenuation": 0.665,
+      "scatter": 0.892,
+      "display": "#eee0a1"
+    },
+    {
+      "id": 71,
+      "name": "Tricuspid leaflets",
+      "color": "#d2d8ae",
+      "impedance": 2.07,
+      "attenuation": 0.665,
+      "scatter": 0.892,
+      "display": "#d2d8ae"
+    },
+    {
+      "id": 72,
+      "name": "Foramen flap",
+      "color": "#e5b091",
+      "impedance": 1.78,
+      "attenuation": 0.62,
+      "scatter": 0.64,
+      "display": "#e5b091"
+    },
+    {
+      "id": 73,
+      "name": "Aorta",
+      "color": "#cd6b52",
+      "impedance": 1.49,
+      "attenuation": 0.12,
+      "scatter": 0.032,
+      "display": "#cd6b52"
+    },
+    {
+      "id": 74,
+      "name": "Pulmonary outflow",
+      "color": "#6295b2",
+      "impedance": 1.49,
+      "attenuation": 0.12,
+      "scatter": 0.032,
+      "display": "#6295b2"
+    },
+    {
+      "id": 75,
+      "name": "Superior vena cava",
+      "color": "#719bce",
+      "impedance": 1.49,
+      "attenuation": 0.12,
+      "scatter": 0.032,
+      "display": "#719bce"
+    },
+    {
+      "id": 76,
+      "name": "Lung arterial branches",
+      "color": "#4b93a8",
+      "impedance": 1.49,
+      "attenuation": 0.12,
+      "scatter": 0.032,
+      "display": "#4b93a8"
+    },
+    {
+      "id": 77,
+      "name": "Tracheal wall",
+      "color": "#edd4a6",
+      "impedance": 2.05,
+      "attenuation": 0.62,
+      "scatter": 0.91,
+      "display": "#edd4a6"
+    },
+    {
+      "id": 78,
+      "name": "Airway fluid",
+      "color": "#51c4c0",
+      "impedance": 1.48,
+      "attenuation": 0.04,
+      "scatter": 0.016,
+      "display": "#51c4c0"
+    },
+    {
+      "id": 79,
+      "name": "Fetal liver",
+      "color": "#b16759",
+      "impedance": 1.636,
+      "attenuation": 0.51,
+      "scatter": 0.53,
+      "display": "#945348"
+    },
+    {
+      "id": 80,
+      "name": "Stomach fluid",
+      "color": "#63a494",
+      "impedance": 1.47,
+      "attenuation": 0.029,
+      "scatter": 0.016,
+      "display": "#63a494"
+    },
+    {
+      "id": 81,
+      "name": "Umbilical and portal turn",
+      "color": "#778dcd",
+      "impedance": 1.49,
+      "attenuation": 0.12,
+      "scatter": 0.032,
+      "display": "#778dcd"
+    },
+    {
+      "id": 82,
+      "name": "Fetal renal tissue",
+      "color": "#9f5b51",
+      "impedance": 1.617,
+      "attenuation": 0.55,
+      "scatter": 0.32,
+      "display": "#9f5b51"
+    },
+    {
+      "id": 83,
+      "name": "Stomach boundary",
+      "color": "#c5946c",
+      "impedance": 1.69,
+      "attenuation": 0.54,
+      "scatter": 0.469,
+      "display": "#c5946c"
+    },
+    {
+      "id": 84,
+      "name": "Portal wall",
+      "color": "#bba996",
+      "impedance": 1.782,
+      "attenuation": 0.57,
+      "scatter": 0.65,
+      "display": "#bba996"
+    },
+    {
+      "id": 85,
+      "name": "Great vessel wall",
+      "color": "#c07661",
+      "impedance": 1.746,
+      "attenuation": 0.61,
+      "scatter": 0.657,
+      "display": "#c07661"
+    },
+    {
+      "id": 86,
+      "name": "Epicardial interface",
+      "color": "#d38d71",
+      "impedance": 1.779,
+      "attenuation": 0.49,
+      "scatter": 0.765,
+      "display": "#d38d71"
+    }
+  ]
+}
