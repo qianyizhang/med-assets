@@ -180,6 +180,11 @@ def check_backup_stage(root, *, blobs):
     subprocess.run([sys.executable, 'transport/tools/stage_backup.py', 'verify', mode], cwd=root, check=True)
 
 
+def check_contracts(root):
+    subprocess.run([sys.executable, 'tools/generate_workbench_contracts.py', '--check'], cwd=root, check=True)
+    subprocess.run(['npm', '--offline', 'test', '--workspace', '@med-assets/contracts'], cwd=root, check=True)
+
+
 def offline(root):
     suites = selected_files(root, 'tests/test_*.py')
     require(suites, 'No offline test suites found; full checkout required')
@@ -197,6 +202,7 @@ def offline(root):
         metadata += ' and canonical Worked metadata'
     subprocess.run(command, cwd=root, check=True)
     count = sum(run_suite(path) for path in suites)
+    check_contracts(root)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
