@@ -1,0 +1,110 @@
+{
+  "millimetresPerUnit": 1.5,
+  "parts": [
+    {
+      "kind": "femur",
+      "source": {
+        "path": "exports/r01/normal-femur.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+          "revision": "r01",
+          "export": "normal-femur"
+        },
+        "sha256": "8a7b751beca3be2040324fe0613e42837e904e3d7458f9aa23bc3e32f451f526",
+        "bytes": 6944
+      },
+      "outputs": [
+        "normal-femur"
+      ]
+    },
+    {
+      "kind": "head",
+      "source": {
+        "path": "exports/r01/normal-head.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+          "revision": "r01",
+          "export": "normal-head"
+        },
+        "sha256": "e17a2a576fd88b404cd5ecc0f2e550f2693cc1d01e2e4e21fd405ffa16a9bb8b",
+        "bytes": 159008
+      },
+      "outputs": [
+        "normal-calvarium",
+        "normal-intracranial-tissue"
+      ]
+    },
+    {
+      "kind": "femur",
+      "source": {
+        "path": "exports/r01/abnormal-femur.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+          "revision": "r01",
+          "export": "abnormal-femur"
+        },
+        "sha256": "bd499fb53d05e070df4b2fff9822fbc27e64af6d4d9246ab3ac8b71760867de3",
+        "bytes": 6944
+      },
+      "outputs": [
+        "abnormal-femur"
+      ]
+    },
+    {
+      "kind": "head",
+      "source": {
+        "path": "exports/r01/abnormal-head.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+          "revision": "r01",
+          "export": "abnormal-head"
+        },
+        "sha256": "c3029cf2127199ef65224a6939f421f2346e2ac684a991b91b49534cbda10c92",
+        "bytes": 159008
+      },
+      "outputs": [
+        "abnormal-calvarium",
+        "abnormal-intracranial-tissue"
+      ]
+    },
+    {
+      "kind": "femur",
+      "source": {
+        "path": "exports/r01/limited-femur.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+          "revision": "r01",
+          "export": "limited-femur"
+        },
+        "sha256": "cd12e9975dcb722fec35e3e6e405a2301ade46fc3b734984270c371197669f32",
+        "bytes": 6944
+      },
+      "outputs": [
+        "limited-femur"
+      ]
+    },
+    {
+      "kind": "head",
+      "source": {
+        "path": "exports/r01/limited-head.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+          "revision": "r01",
+          "export": "limited-head"
+        },
+        "sha256": "3d0a2cda42c542148b6b6343f076d856288291e2aafbb1685a884070ca51d806",
+        "bytes": 159008
+      },
+      "outputs": [
+        "limited-calvarium",
+        "limited-intracranial-tissue"
+      ]
+    }
+  ],
+  "runtime": {
+    "python": "3.12",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0"
+  }
+}

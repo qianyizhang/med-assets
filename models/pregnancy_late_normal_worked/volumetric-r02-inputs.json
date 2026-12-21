@@ -1,0 +1,44 @@
+{
+  "millimetresPerUnit": 1.5,
+  "parts": [
+    {
+      "kind": "femur",
+      "source": {
+        "path": "exports/r01/femur.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-late-normal-worked",
+          "revision": "r01",
+          "export": "femur"
+        },
+        "sha256": "257137f18fb155b3ebb2393d6683e097c38a17c09643c0477a4687c3f752d1d9",
+        "bytes": 6944
+      },
+      "outputs": [
+        "femur"
+      ]
+    },
+    {
+      "kind": "head",
+      "source": {
+        "path": "exports/r01/head.mesh",
+        "ref": {
+          "asset": "anatomy:authored:pregnancy-late-normal-worked",
+          "revision": "r01",
+          "export": "head"
+        },
+        "sha256": "87cd15290907fd4b03330dcbbd33d62e53c4af2b307bcc5c8a1b61c89fd319bd",
+        "bytes": 145184
+      },
+      "outputs": [
+        "calvarium",
+        "intracranial-tissue"
+      ]
+    }
+  ],
+  "runtime": {
+    "python": "3.12",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0"
+  }
+}

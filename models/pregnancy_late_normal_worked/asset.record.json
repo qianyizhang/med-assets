@@ -129,6 +129,80 @@
           },
           "sha256": "1ae47f5251a79d2530874a9ce47eca04153ab584e39238be2507c9d324a48ad1",
           "bytes": 307652
+        },
+        {
+          "sourceId": "volumetric-r02-method-1",
+          "title": "volumetric_biometry.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "member": "recipes/volumetric_biometry.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 2526,
+          "sha256": "6ff4738f93fe2eb51b7f2ca872911205320218d684eebb110d7d4d272544a1b2"
+        },
+        {
+          "sourceId": "volumetric-r02-method-2",
+          "title": "biometry_shape.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "biometry_shape.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 2809,
+          "sha256": "ba46318c79938edaa5568ec4cd0c6b816bb8627f0631f9a2ba6fb2eda228bf1d"
+        },
+        {
+          "sourceId": "volumetric-r02-method-3",
+          "title": "delivery.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "delivery.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "sourceId": "volumetric-r02-method-4",
+          "title": "prepare_scenes.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "prepare_scenes.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "sourceId": "volumetric-r02-femur",
+          "title": "femur",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-late-normal-worked",
+            "revision": "r01",
+            "export": "femur"
+          },
+          "sha256": "257137f18fb155b3ebb2393d6683e097c38a17c09643c0477a4687c3f752d1d9",
+          "bytes": 6944
+        },
+        {
+          "sourceId": "volumetric-r02-head",
+          "title": "head",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-late-normal-worked",
+            "revision": "r01",
+            "export": "head"
+          },
+          "sha256": "87cd15290907fd4b03330dcbbd33d62e53c4af2b307bcc5c8a1b61c89fd319bd",
+          "bytes": 145184
         }
       ],
       "parts": [
@@ -170,6 +244,16 @@
         {
           "partId": "umbilical-vein",
           "label": "Umbilical vein",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "calvarium",
+          "label": "Calvarium",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "intracranial-tissue",
+          "label": "Intracranial tissue",
           "registration": "synthetic"
         }
       ],
@@ -300,6 +384,77 @@
                 "umbilical-vein"
               ],
               "localPath": "exports/r01/umbilical-vein.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "r02",
+          "status": "draft",
+          "recipeEvidence": {
+            "path": "volumetric-r02-inputs.json",
+            "bytes": 1011,
+            "sha256": "216bc9f8ca41d564241c14b4f829adc9dee7d7233ea652fdfa15a614978997b6"
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-32-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "volumetric-r02-inputs.json"
+          },
+          "sourceIds": [
+            "volumetric-r02-method-1",
+            "volumetric-r02-method-2",
+            "volumetric-r02-method-3",
+            "volumetric-r02-method-4",
+            "volumetric-r02-femur",
+            "volumetric-r02-head"
+          ],
+          "partIds": [
+            "femur",
+            "calvarium",
+            "intracranial-tissue"
+          ],
+          "exports": [
+            {
+              "id": "femur",
+              "format": "mesh",
+              "triangles": 6336,
+              "partIds": [
+                "femur"
+              ],
+              "localPath": "exports/r02/femur.mesh",
+              "bytes": 114080,
+              "sha256": "f5940704f8d8a14de36df9977fa4ce51208effa74a0dc60885943422079c4a6e"
+            },
+            {
+              "id": "calvarium",
+              "format": "mesh",
+              "triangles": 16128,
+              "partIds": [
+                "calvarium"
+              ],
+              "localPath": "exports/r02/calvarium.mesh",
+              "bytes": 290360,
+              "sha256": "b89f0485deb993c63b8f28aa96d0b7640237a2aedf872f3118f2971e4d97b49a"
+            },
+            {
+              "id": "intracranial-tissue",
+              "format": "mesh",
+              "triangles": 8064,
+              "partIds": [
+                "intracranial-tissue"
+              ],
+              "localPath": "exports/r02/intracranial-tissue.mesh",
+              "bytes": 145184,
+              "sha256": "b9caef212af8ad2ba53fed6a71c090ba14210518a5bad6c9a659c034c2ed2252"
             }
           ],
           "qualifications": []

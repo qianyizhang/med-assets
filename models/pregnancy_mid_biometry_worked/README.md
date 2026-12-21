@@ -26,3 +26,9 @@ python models/pregnancy_mid_biometry_worked/rebuild.py "$FRESH_MODEL_OUTPUT"
 ## Wave 2 placement audit
 
 Keep the `r01` case-calibrated ports, measured shafts and separate digit parts. The named AP/lateral landmark fits have principal scales from 1.000 to 1.1724 and at most 0.000008 mm affine residual. A proper rigid fit misses by up to 4.05 mm. The head and abdominal contours are separate local closed surfaces, and the measured shafts have their own extents. The right and left hands and right foot match the original oriented triangles after selecting a side. The full donor exports include the opposite side. The left foot also removes one folded vertex and two net triangles. The owner check reproduced the repair and all 15 saved and neighboring cuts.
+
+## Volumetric geometry r02
+
+Three measured femora use the projected anterior bow. Three calvaria preserve the original outer triangles and have matched intracranial-tissue exports. The [r02 input record](volumetric-r02-inputs.json) pins the r01 source geometry and the 1.5 mm scene scale. The revised forms are schematic away from the saved planes.
+
+Run the [shared recipe](recipes/volumetric_biometry.py) with the input record and a fresh output directory. Use Python 3.12 with the versions in the input record and the project packages importable. The r02 ports are provisional for the local PoC. The established Worked visit continues to use its issued r01 geometry.

@@ -18,3 +18,9 @@ python models/pregnancy_late_normal_worked/rebuild.py "$FRESH_MODEL_OUTPUT"
 ## Wave 2 placement audit
 
 Keep all eight `r01` ports. The five indexed intracranial and abdominal landmarks match their donors with affine scales of 0.9724–1.0458 and at most 0.000008 mm maximum affine residual. The best proper rigid fits leave 0.20–1.37 mm residuals. The head, abdomen and femur use separately built measurement surfaces.
+
+## Volumetric geometry r02
+
+The measured femur uses the projected anterior bow. The calvarium preserves the original outer triangles and has matching intracranial tissue. The [r02 input record](volumetric-r02-inputs.json) pins the r01 source geometry and the 1.5 mm scene scale. The revised forms are schematic away from the saved planes.
+
+Run the [shared recipe](../pregnancy_mid_biometry_worked/recipes/volumetric_biometry.py) with the input record and a fresh output directory. Use Python 3.12 with the versions in the input record and the project packages importable. The r02 ports are provisional for the local PoC. The established Worked visit continues to use its issued r01 geometry.
