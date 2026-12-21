@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Review deck</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#stage" id="skip">Skip to comparison</a>
+<div id="app">
+<header></header>
+<div class="shell">
+<nav id="queue" aria-label="Review queue"></nav>
+<main id="stage" tabindex="-1" aria-label="Comparison stage"></main>
+<aside id="inspector" aria-label="Review inspector"></aside>
+</div>
+</div>
+<dialog aria-labelledby="dlgtitle"></dialog>
+<div id="announce" class="sr" role="status"></div>
+<div id="toast" role="status"></div>
+<script type="application/json" id="deck">/*DATA*/</script>
+<script>
+'use strict';
+/*SCRIPT*/
+</script>
+</body>
+</html>

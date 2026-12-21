@@ -1,0 +1,18 @@
+# Review deck glossary
+
+These terms apply to [offline review decks](DESIGN.md). Use **deck view** when the surrounding text also discusses a [Gallery view](../../../GLOSSARY.md#gallery-presentation) or an [ultrasound protocol view](../../../GLOSSARY.md#ultrasound-acquisition).
+
+| Term | Meaning |
+| --- | --- |
+| Deck | The complete collection of review subjects and their evidence. |
+| View | One review subject with a stable ID, a question and the images needed to judge it. A Slice 3 view corresponds to a protocol view. |
+| Panel | A place on the comparison stage for an image in a particular role, such as Simulation or Clinical. Its role can stay the same as the image changes. |
+| Variant | One selectable image in a panel’s sequence. Its ID identifies the choice within the view. Its position tells the reviewer where they are in the sequence. |
+| Overlay | An optional layer tied to a particular image. In Slice 3 this can be a labeled scan or a registered target mask. |
+| Inspector | The area for what to check, limitations, supporting details, notes and review marks. |
+| Queue | The ordered list of views available after applying the current scope, search and status filter. |
+| Control | The specific variant paired with the selected variant for comparison. |
+| Reference | An image supplied as comparison evidence, with its own credit and limits. |
+| Target | An image showing the intended result or spatial relationship. Its stated limits determine what it can support. |
+
+In the Slice 3 **ICA plaque · transverse** view, **Simulation** is a panel and **Coarse wall** is a variant. To report a problem, copy the image ID. The resulting reference includes the view ID and `simulation#wall`, so the recipient can identify the image even if its position changes.
