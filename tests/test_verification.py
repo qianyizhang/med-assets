@@ -95,7 +95,7 @@ class VerificationTests(unittest.TestCase):
             return run(command, **kwargs)
 
         with (patch.object(verify, 'check_teaching'), patch.object(verify, 'check_recipe_dependencies'),
-              patch.object(verify, 'run_gallery_suites'), patch.object(verify, 'check_contracts'),
+              patch.object(verify, 'run_gallery_suites'), patch.object(verify, 'check_workbench'),
               patch.object(verify.subprocess, 'run', side_effect=run_fixture)):
             self.assert_retirement('tests/test_retired.py',
                                    b'import unittest\nclass Retired(unittest.TestCase):\n def test_pass(self): pass\n',

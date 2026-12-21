@@ -121,7 +121,7 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 | When | Gate | Acceptance |
 | --- | --- | --- |
-| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery Node suites, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, Wave 5A sweep metadata against its lock, and indexed LFS identities, policy and backup-stage ledger metadata. Runs in a shallow LFS-pointer checkout. |
+| Every change | `uv run python tools/verify.py offline` | Active Python regressions, Gallery and review deck Node suites, generated Workbench contracts, regional reader lint, formatting and types, the maintained recipe graph, accepted teaching assessments and generated register and scorecard, Wave 5A sweep metadata against its lock, and indexed LFS identities, policy and backup-stage ledger metadata. Runs in a shallow LFS-pointer checkout. |
 | Python style, lint & types | `uv run pre-commit run` (`ruff` + `ty` + hygiene hooks) | Enforces formatting, imports, lint, and static type checks defined in `pyproject.toml` and `.pre-commit-config.yaml`. |
 | AssetKit tests | `uv run pytest src/assetkit/tests` | Offline CI runs these alongside the repository gate. Liver verifies the exact dependency, build plan and grid. Cardiac Atlas verifies linked exports, accepted assessments, and provisional adoptions. Both checks support LFS pointers. |
 | Broad changes with hydrated LFS | `uv run python tools/verify.py payload-integrity` | Offline gate plus SHA-256 and byte counts for every indexed LFS file and staged backup blob, and the Workshop and Cardiac texture checks. Unresolved pointers and missing staged blobs fail. |

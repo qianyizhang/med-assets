@@ -182,7 +182,12 @@ def check_backup_stage(root, *, blobs):
     subprocess.run([sys.executable, 'transport/tools/stage_backup.py', 'verify', mode], cwd=root, check=True)
 
 
-def check_contracts(root):
+def check_workbench(root):
+    subprocess.run(['node', '--test', 'packages/review-deck/build.test.mjs'], cwd=root, check=True)
+    reader = ['sites/workbench/volumetric.py', 'src/med_assets/ultrasound/receipt.py']
+    subprocess.run(['ruff', 'check', *reader], cwd=root, check=True)
+    subprocess.run(['ruff', 'format', '--check', *reader], cwd=root, check=True)
+    subprocess.run(['ty', 'check', *reader], cwd=root, check=True)
     subprocess.run([sys.executable, 'tools/generate_workbench_contracts.py', '--check'], cwd=root, check=True)
     subprocess.run(['npm', '--offline', 'test', '--workspace', '@med-assets/contracts'], cwd=root, check=True)
 
@@ -204,11 +209,11 @@ def offline(root):
         metadata += ' and canonical Worked metadata'
     subprocess.run(command, cwd=root, check=True)
     count = sum(run_suite(path) for path in suites)
-    check_contracts(root)
+    check_workbench(root)
     gallery_suites = run_gallery_suites(root)
     check_teaching(root)
     check_recipe_dependencies(root)
-    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; accepted teaching, '
+    print(f'PASS offline: {count} Python tests; {gallery_suites} Gallery Node suites; review deck, regional reader and contracts; accepted teaching, '
           f'maintained register and scorecard; maintained recipe graph; AssetKit source recovery; {metadata}; '
           f'backup-stage ledger; {len(pointers)} LFS pointer identities and indexed repository hygiene.',
           flush=True)
