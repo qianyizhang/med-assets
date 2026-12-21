@@ -9,6 +9,14 @@ Open the [local Workbench](http://127.0.0.1:8874/development/) to see which swee
 
 Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
 
+## Open a prepared Workbench on macOS
+
+After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. Stop the server with Control–C.
+
+The launchers use this checkout’s `.artifacts` directory. To use another prepared directory, pass `--data /absolute/path/to/.artifacts` or set `WORKBENCH_DATA`. Keep the installation at `ultrasound-workbench/0.2.0-candidate.1` and the study at `ultrasound-regional-volumes/v03-consolidation/0.3.0-candidate.2`. Prepare the two input directories described below as `inputs/baseline` and `inputs/review` beside the study.
+
+Use `--check` to verify the selected installation, inputs and viewer without opening a browser or listening on a port. Use `--no-open` to print the local address and run the server. Set `WORKBENCH_PYTHON` to an installed interpreter with Pillow or prepare the offline uv cache with Pillow 13.0.0. A missing or mismatched study stops startup.
+
 ## Read-only qualification
 
 Run `qualification report` to print the full JSON report or select a Protocol View with `--view`. Run `qualification serve` to inspect the same snapshot in the read-only viewer. The launcher prints a loopback URL. Restart it to pick up changed evidence.
