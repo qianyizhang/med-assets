@@ -1,5 +1,9 @@
 """Reconstruct only the normal donor assemblies from the pinned local regional recipe."""
 
+import argparse
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import numpy as np
 from bake_regional_volumes import unpack
 
@@ -98,11 +102,15 @@ def assemble(region, groups):
     return all_parts
 
 
-def recipe(root):
+def recipe_bytes(root):
     raw = repo_file(root, "recipe.json").read_bytes()
     if digest(raw) != RECIPE:
         raise ValueError("Regional recipe drift")
-    return read(raw)["groups"]
+    return raw
+
+
+def recipe(root):
+    return read(recipe_bytes(root))["groups"]
 
 
 def pose_for(row):
@@ -132,19 +140,63 @@ def group_for(row):
     return None
 
 
-def collect(root, rows):
-    groups = {None: {}}
+def native_parts(root, rows):
+    """Use the same first occurrence of each part per group for both replay and copying."""
+    seen = set()
     for row in rows:
         if "-abnormal--" in row["id"]:
             continue
-        parts = groups.setdefault(group_for(row), {})
+        group = group_for(row)
         for part in row["parts"]:
             name = part["id"]
-            if name in parts or name in {"bio-normal-abdomen", "abdomen", "fitted-skin"}:
+            if (group, name) in seen or name in {"bio-normal-abdomen", "abdomen", "fitted-skin"}:
                 continue
+            seen.add((group, name))
             raw = repo_file(root, part["file"]).read_bytes()
             if digest(raw) != part["sourceSha256"] or part.get("meshToVoxel"):
                 raise ValueError(f"Different native input for {name}")
-            points, faces = unpack(raw, name)
-            parts[name] = (part, np.asarray(points * row["unit"], "<f4"), faces)
+            yield group, part, row["unit"], raw
+
+
+def collect(root, rows):
+    groups = {None: {}}
+    for group, part, unit, raw in native_parts(root, rows):
+        name = part["id"]
+        points, faces = unpack(raw, name)
+        groups.setdefault(group, {})[name] = (part, np.asarray(points * unit, "<f4"), faces)
     return groups
+
+
+def prepare(source, output):
+    """Copy the pinned recipe and just the meshes used by the pregnancy checks."""
+    if output.exists() or output.is_symlink() or output.resolve().is_relative_to(source.resolve()):
+        raise ValueError("Choose a new directory outside the original recipe")
+    raw = recipe_bytes(source)
+    rows = read(raw)["groups"]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        staged = Path(tmp) / "inputs"
+        staged.mkdir(mode=0o700)
+        (staged / "recipe.json").write_bytes(raw)
+        copied = set()
+        for age in (FIRST, MID, LATE):
+            for _, part, _, data in native_parts(source, rows[age]):
+                name = part["file"]
+                if name in copied:
+                    continue
+                target = repo_file(staged, name, exists=False)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                copied.add(name)
+        if output.exists() or output.is_symlink():
+            raise ValueError("Destination appeared during preparation")
+        staged.rename(output)
+    return len(copied)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=prepare.__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    print("Prepared one private recipe and", prepare(args.source, args.output), "mesh files")
