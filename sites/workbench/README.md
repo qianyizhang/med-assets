@@ -9,6 +9,26 @@ Open the [local Workbench](http://127.0.0.1:8874/development/) to see which swee
 
 Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
 
+## Read-only qualification
+
+Run `qualification report` to print the full JSON report or select a Protocol View with `--view`. Run `qualification serve` to inspect the same snapshot in a prepared local Workbench. The launcher prints a loopback URL. Restart it to pick up changed evidence.
+
+Use Python 3.12 with the project installed. Set `WORKBENCH_PYTHON` to an interpreter with Pillow for mounted evidence. Set `INPUTS` to a trusted local checkout containing the authored lesson catalog under `lessons/ultrasound-anatomy` and the original measurement verifier sources under `experiments/ultrasound-sweep/volumetric`. The public checkout alone does not include these inputs.
+
+```sh
+sites/workbench/workbench qualification report --inputs "$INPUTS" --view "$VIEW"
+sites/workbench/workbench qualification serve --inputs "$INPUTS" --baseline "$BASELINE"
+sites/workbench/workbench qualification serve --inputs "$INPUTS" --volume "$STUDY"
+```
+
+Serving also requires the compiled application and its build receipt at `$INPUTS/sites/workbench/app/dist` and the locked viewer dependencies at `$INPUTS/sites/anatomy-gallery/.local/recovery/viewer-inputs`. The server checks the application receipt, viewer bytes and mounted renderer before listening.
+
+- With no mount, the report describes the current catalog with no selected scans.
+- Set `BASELINE` to the adopted installation to replay its selected scans and rulings. Both commands accept `--baseline`.
+- Set `STUDY` to a separate regional bundle to inspect it in the scanner. This mode keeps the qualification report unmounted and does not transfer baseline rulings.
+
+These commands cannot save a scan, submit a ruling or change the adopted installation.
+
 ## Build and serve
 
 Use Python 3.12 with the installed `med-assets` package and Pillow, plus Node 24, ffmpeg and Playwright. Set `WORKBENCH_PYTHON` to that interpreter when needed. The browser checks accept `MODEL_SURVEY_PLAYWRIGHT_MODULE` and `MODEL_SURVEY_BROWSER` for external installations. The [replay environment](../../experiments/ultrasound-sweep/README.md#replay) also supports regenerating the underlying acquisitions.
