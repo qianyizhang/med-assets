@@ -20,8 +20,10 @@ REPO = HERE.parents[1]
 def geometry(path):
     raw = path.read_bytes()
     nv, nf = struct.unpack_from("<II", raw)
-    points = [tuple(c * 1.5 for c in point) for point in struct.iter_unpack("<fff", raw[8:8 + nv * 12])]
-    faces = list(struct.iter_unpack("<III", raw[8 + nv * 12:]))
+    points = [
+        tuple(c * 1.5 for c in point) for point in struct.iter_unpack("<fff", raw[8 : 8 + nv * 12])
+    ]
+    faces = list(struct.iter_unpack("<III", raw[8 + nv * 12 :]))
     assert len(faces) == nf
     return points, faces, BVHTree.FromPolygons(points, faces, all_triangles=True)
 
@@ -46,7 +48,9 @@ def ray_inside(point, tree, direction):
 
 
 def closed_surface_samples(inner, outer):
-    directions = [Vector(d).normalized() for d in ((1, .37, .61), (.23, 1, .53), (.79, .29, 1))]
+    directions = [
+        Vector(d).normalized() for d in ((1, 0.37, 0.61), (0.23, 1, 0.53), (0.79, 0.29, 1))
+    ]
     bounds = [(min(axis), max(axis)) for axis in zip(*outer[0], strict=True)]
     inside = 0
     for vertex in inner[0]:
@@ -58,32 +62,43 @@ def closed_surface_samples(inner, outer):
 
 def enclosed(inner, outer):
     inside, clearance = closed_surface_samples(inner, outer)
-    return {"intersectingFaces": intersections(inner, outer),
-            "sampledClearanceMm": clearance, "outsideVertices": len(inner[0]) - inside}
+    return {
+        "intersectingFaces": intersections(inner, outer),
+        "sampledClearanceMm": clearance,
+        "outsideVertices": len(inner[0]) - inside,
+    }
 
 
 def disjoint(first, second):
     inside_first, clearance_first = closed_surface_samples(first, second)
     inside_second, clearance_second = closed_surface_samples(second, first)
-    return {"intersectingFaces": intersections(first, second),
-            "sampledClearanceMm": min(clearance_first, clearance_second),
-            "nestedVertices": inside_first + inside_second}
+    return {
+        "intersectingFaces": intersections(first, second),
+        "sampledClearanceMm": min(clearance_first, clearance_second),
+        "nestedVertices": inside_first + inside_second,
+    }
 
 
 def verify(exports):
     inputs = json.loads((HERE / "inputs.json").read_text())
-    donors = {key: geometry(REPO / inputs[key]["path"])
-              for key in ("torso", "pectoralis", "wall", "capsule", "hilum")}
+    donors = {
+        key: geometry(REPO / inputs[key]["path"])
+        for key in ("torso", "pectoralis", "wall", "capsule", "hilum")
+    }
     new = {path.stem: geometry(path) for path in sorted(exports.glob("*.mesh"))}
     if len(new) != 6:
         raise ValueError(f"Expected six trial meshes under {exports}")
     self_hits = {}
     for name, (_, faces, tree) in new.items():
-        self_hits[name] = sum(i < j and not set(faces[i]).intersection(faces[j])
-                              for i, j in tree.overlap(tree))
-    skin = {name: enclosed(part, donors["torso"])
-            for name, part in (new | {"normal-capsule": donors["capsule"],
-                                      "normal-hilum": donors["hilum"]}).items()}
+        self_hits[name] = sum(
+            i < j and not set(faces[i]).intersection(faces[j]) for i, j in tree.overlap(tree)
+        )
+    skin = {
+        name: enclosed(part, donors["torso"])
+        for name, part in (
+            new | {"normal-capsule": donors["capsule"], "normal-hilum": donors["hilum"]}
+        ).items()
+    }
     contacts = {}
     common = {name: part for name, part in new.items() if "abnormal" not in name}
     hilar = {}
@@ -98,13 +113,17 @@ def verify(exports):
         gland = new["left-extended-gland"]
         contacts[f"left-extended-gland/{key}"] = {
             "intersectingFaces": intersections(gland, donors[key]),
-            "sampledClearanceMm": min(surface_distance(gland, donors[key]),
-                                      surface_distance(donors[key], gland)),
+            "sampledClearanceMm": min(
+                surface_distance(gland, donors[key]), surface_distance(donors[key], gland)
+            ),
         }
     result = {"selfIntersections": self_hits, "skin": skin, "pairs": contacts, "hilum": hilar}
     print(json.dumps(result, indent=2), flush=True)
     if any(self_hits.values()) or any(
-        v["intersectingFaces"] or v["sampledClearanceMm"] <= 0 or v.get("outsideVertices", 0) or v.get("nestedVertices", 0)
+        v["intersectingFaces"]
+        or v["sampledClearanceMm"] <= 0
+        or v.get("outsideVertices", 0)
+        or v.get("nestedVertices", 0)
         for v in (skin | contacts | hilar).values()
     ):
         raise ValueError("Geometry is not strictly separated or contained")
