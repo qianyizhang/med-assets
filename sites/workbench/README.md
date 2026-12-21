@@ -13,7 +13,17 @@ Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-c
 
 Run `qualification report` to print the full JSON report or select a Protocol View with `--view`. Run `qualification serve` to inspect the same snapshot in the read-only viewer. The launcher prints a loopback URL. Restart it to pick up changed evidence.
 
-Use Python 3.12 with the project installed. Set `WORKBENCH_PYTHON` to an interpreter with Pillow for mounted evidence. Set `INPUTS` to a trusted local checkout containing the authored lesson catalog under `lessons/ultrasound-anatomy` and the original measurement verifier sources under `experiments/ultrasound-sweep/volumetric`. The public checkout alone does not include these inputs.
+Use Python 3.12 with the project installed. Set `WORKBENCH_PYTHON` to an interpreter with Pillow for mounted evidence. A trusted local lesson checkout can be used directly as `INPUTS`. To work independently of that checkout, prepare a new directory from it first. The public repository does not include the source catalog or private decisions.
+
+```sh
+# Choose one command and an unused local output path.
+sites/workbench/workbench prepare --inputs "$SOURCE" --output "$INPUTS"
+sites/workbench/workbench prepare --inputs "$SOURCE" --output "$INPUTS" --baseline "$BASELINE"
+```
+
+The first command copies the live lesson definitions, required aliases and overlays, scope documents and locked viewer files. It is sufficient for the unmounted report and a separate scanner study. The second also checks the adopted installation and includes the issued index, measurement verifier sources and local decision records. Keep that directory private. Neither command copies scans, regional volumes or the compiled application. Keep the separate installation for baseline replay.
+
+Use a source with the authored catalogs under `lessons/ultrasound-anatomy`, the viewer files below and, for baseline replay, the original verifier sources under `experiments/ultrasound-sweep/volumetric`. Preparation checks the staged inputs before installing them. It refuses existing destinations. Prepare a new directory to pick up a catalog or decision change.
 
 ```sh
 sites/workbench/workbench qualification report --inputs "$INPUTS" --view "$VIEW"

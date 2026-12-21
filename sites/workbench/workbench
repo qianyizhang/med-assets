@@ -6,7 +6,7 @@ repo=$(CDPATH='' cd -- "$site/../.." && pwd)
 command=${1:-}
 if [ "$#" -gt 0 ]; then shift; fi
 case "$command" in
-    build|serve|qualification)
+    build|serve|prepare|qualification)
         export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
         exec "${WORKBENCH_PYTHON:-python3.12}" -m "sites.workbench.$command" "$@"
         ;;
@@ -20,7 +20,7 @@ case "$command" in
         exec node "$site/tests/assets.mjs" "$url" "${WORKBENCH_SCREENSHOT_DIR:-}"
         ;;
     *)
-        echo 'Usage: sites/workbench/workbench {build|serve|qualification|check|check-assets} [arguments]' >&2
+        echo 'Usage: sites/workbench/workbench {build|serve|prepare|qualification|check|check-assets} [arguments]' >&2
         exit 2
         ;;
 esac
