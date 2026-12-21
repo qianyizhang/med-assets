@@ -17,6 +17,12 @@ The launchers use this checkout’s `.artifacts` directory. To use another prepa
 
 Use `--check` to verify the selected installation, inputs and viewer without opening a browser or listening on a port. Use `--no-open` to print the local address and run the server. Set `WORKBENCH_PYTHON` to an installed interpreter with Pillow or prepare the offline uv cache with Pillow 13.0.0. A missing or mismatched study stops startup.
 
+### Check both launchers
+
+With a built viewer, Node 24, Playwright and Chrome, run `node sites/workbench/tests/prepared.mjs`. It starts both launchers on loopback, checks the accepted scans, selected settings and guided sweeps, then stops the servers. Set `WORKBENCH_DATA` for a separate prepared directory.
+
+Add `--preview` to test authoring with `WORKBENCH_PYTHON` set to the project interpreter with Pillow. The check makes its own temporary fork inside this checkout’s `.artifacts`, adjusts gain, saves from the overlay and rejects a stale submission. It reopens the fork read-only, compares Standard B-mode bytes and removes the test directory. It accepts no existing preview or server address.
+
 ## Read-only qualification
 
 Run `qualification report` to print the full JSON report or select a Protocol View with `--view`. Run `qualification serve` to inspect the same snapshot in the read-only viewer. The launcher prints a loopback URL. Restart it to pick up changed evidence.
