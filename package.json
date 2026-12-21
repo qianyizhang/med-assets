@@ -1,0 +1,5 @@
+{
+  "name": "med-assets-workspace",
+  "private": true,
+  "workspaces": ["packages/*"]
+}
