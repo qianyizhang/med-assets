@@ -5,8 +5,8 @@ import consolidated from './consolidated.json';
 
 type Scan = Pick<VolumetricSettings, 'pose' | 'windowMm' | 'console'>;
 type Step = Pick<Scan['pose'], 'contact' | 'width' | 'beam'> & Pick<Scan, 'windowMm'>;
-type Sweep = {target: number; console: Partial<Scan['console']>; steps: Step[]; opening?: string};
-const pathsByView: Record<string, Sweep> = paths.views;
+type Sweep = {target: number; console: Partial<Scan['console']>; steps: Step[]; opening: string};
+const pathsByView: Record<string, Omit<Sweep, 'opening'>> = paths.views;
 const openings: Record<string, string> = consolidated.sweepOpenings;
 type Landmarks = {label: string; materials: Record<string, number>};
 const chest: Landmarks = {label: 'Arch channels and airway',
@@ -21,8 +21,9 @@ export function landmarkGroup(bundle: string | undefined, id: string) {
 
 export function registeredPath(bundle: string | undefined, id: string) {
   const path = pathsByView[id];
-  if (!path || (bundle !== paths.bundle && bundle !== consolidated.bundle)) return;
-  return {...path, opening: bundle === consolidated.bundle ? openings[id] : undefined};
+  const opening = openings[id];
+  if (bundle !== consolidated.bundle || !path || !opening) return;
+  return {...path, opening};
 }
 
 function station(preset: VolumetricPreset, path: Sweep, {windowMm, ...pose}: Step): Scan {
