@@ -5,7 +5,10 @@ export let reviewSession: WorkbenchSession | undefined;
 
 export async function loadSession() {
   const session = await fetchContract('WorkbenchSession', '/api/session');
-  if (session.mode !== 'qualification' || session.writable) throw Error('Expected a read-only qualification session');
+  if (session.mode !== 'qualification') throw Error('Expected a qualification session');
+  if (session.writable && (!session.volumetric || session.player !== import.meta.env.VITE_VOLUMETRIC_RENDERER)) {
+    throw Error('Expected a preview of the installed renderer');
+  }
   reviewSession = session;
   return reviewSession;
 }

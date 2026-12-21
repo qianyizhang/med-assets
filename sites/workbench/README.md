@@ -73,6 +73,16 @@ PREVIEW=.artifacts/workbench-previews/practice
 
 The [fork](preview.py) copies the selected Standard scans and their capture ledger. Reopening verifies the original ledger prefix against the installation and checks each selection against the current lesson. It reuses the volume and reference media read-only. The preview has no authority to carry over pilot approvals, issue rulings or replace the baseline. A separate v0.3 study cannot be used as a fork.
 
+### Allow candidate saves
+
+Serving the fork is read-only by default. Start a separate authoring session explicitly.
+
+```sh
+"$WB" qualification serve --inputs "$INPUTS" --baseline "$BASELINE" --preview "$PREVIEW" --author
+```
+
+Only this session accepts a same-origin Standard scan at `/api/volumetric/candidate`. The server checks the latest selection and lesson binding before appending a receipt. A second tab with outdated settings must reload first. Both the report and export read the current fork. Rulings stay disabled.
+
 ## Find unresolved checks
 
 Use `--view` for one Protocol View and `--gate` for one gate. The report evaluates the full snapshot first. Filtering keeps the snapshot and selected capture identities. JSON is the default. CSV includes one row per check.
