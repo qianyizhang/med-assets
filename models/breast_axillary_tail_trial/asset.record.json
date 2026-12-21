@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "assetId": "anatomy:authored:breast-axillary-tail-trial",
+      "title": "Experimental right upper-outer mantle extension",
+      "kind": "model",
+      "concepts": [],
+      "parts": [
+        {
+          "partId": "extended-survey-mantle",
+          "label": "Authored upper-outer fibroglandular mantle",
+          "registration": "same supine right breast native RAS frame"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "source:repo:axillary-tail-torso",
+          "sourceType": "repository mesh",
+          "title": "Original breast survey torso",
+          "license": "HRA-derived teaching geometry. See the upstream breast owner and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "torso-shared-r01",
+            "export": "torso"
+          },
+          "bytes": 2699348,
+          "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
+        },
+        {
+          "sourceId": "source:repo:axillary-tail-mantle",
+          "sourceType": "repository mesh",
+          "title": "Original breast survey mantle",
+          "license": "HRA-derived teaching geometry. See the upstream breast owner and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "r01",
+            "export": "fibroglandular-zone"
+          },
+          "bytes": 93632,
+          "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "draft",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "bytes": 4208,
+            "sha256": "257ecae35de5570dd2d277c9b4061cc9dd6ea17af0a5c1d33b165d662cacc299"
+          },
+          "sourceIds": [
+            "source:repo:axillary-tail-torso",
+            "source:repo:axillary-tail-mantle"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-right",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "inputs.json"
+          },
+          "partIds": [
+            "extended-survey-mantle"
+          ],
+          "exports": [
+            {
+              "id": "extended-survey-mantle",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/extended-survey-mantle.mesh",
+              "triangles": 5200,
+              "partIds": [
+                "extended-survey-mantle"
+              ],
+              "bytes": 93632,
+              "sha256": "070ff193bd158427ac1d81857ef6600ecd637595822bf8c298fd4f81886a9838"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "retirement": null
+    }
+  ]
+}

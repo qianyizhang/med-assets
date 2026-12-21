@@ -1,0 +1,23 @@
+{
+  "torso": {
+    "path": "models/breast_ultrasound/exports/torso-shared-r01/torso.mesh",
+    "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
+    "bytes": 2699348,
+    "ref": {
+      "asset": "anatomy:authored:breast-ultrasound",
+      "revision": "torso-shared-r01",
+      "export": "torso"
+    },
+    "posedVerticesSha256": "f5c0988216114a24f588f4575ce603c9141b337051ed129c9e1b1cd6a78e2ed9"
+  },
+  "mantle": {
+    "path": "models/breast_ultrasound/exports/r01/fibroglandular-zone.mesh",
+    "sha256": "b18883942afdb00ee46965743b804c7cf0885dcb897172ea869358cc924905e5",
+    "bytes": 93632,
+    "ref": {
+      "asset": "anatomy:authored:breast-ultrasound",
+      "revision": "r01",
+      "export": "fibroglandular-zone"
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "assetId": "anatomy:authored:breast-left-axilla-trial",
+      "title": "Provisional left breast and axillary anatomy",
+      "kind": "model",
+      "concepts": [],
+      "parts": [
+        {
+          "partId": "left-extended-gland",
+          "label": "Left fibroglandular mantle and axillary tail",
+          "registration": "Unposed left HRA native RAS"
+        },
+        {
+          "partId": "left-axillary-vein",
+          "label": "Left axillary vein",
+          "registration": "Unposed left HRA native RAS"
+        },
+        {
+          "partId": "left-axillary-artery",
+          "label": "Left axillary artery",
+          "registration": "Unposed left HRA native RAS"
+        },
+        {
+          "partId": "left-deep-muscle",
+          "label": "Left deep axillary muscle plane",
+          "registration": "Unposed left HRA native RAS"
+        },
+        {
+          "partId": "left-abnormal-capsule",
+          "label": "Left-seated focally thickened node capsule",
+          "registration": "Unposed left HRA native RAS"
+        },
+        {
+          "partId": "left-abnormal-hilum",
+          "label": "Left-seated displaced fatty hilum",
+          "registration": "Unposed left HRA native RAS"
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "source:repo:torso",
+          "sourceType": "governed exact export",
+          "title": "torso",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "torso-shared-r01",
+            "export": "torso"
+          },
+          "bytes": 2699348,
+          "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce"
+        },
+        {
+          "sourceId": "source:repo:gland",
+          "sourceType": "governed exact export",
+          "title": "left-gland",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:volumetric-breast-poc",
+            "revision": "gland-r01",
+            "export": "left-gland"
+          },
+          "bytes": 116600,
+          "sha256": "6f7998f6b052be4beb40230c2a2725a7ce5db8e07f80566b176f3908d606f839"
+        },
+        {
+          "sourceId": "source:repo:fat",
+          "sourceType": "governed exact export",
+          "title": "left-focused-fat",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-worked-fat",
+            "revision": "worked-fat-r02",
+            "export": "left-focused-fat"
+          },
+          "bytes": 400856,
+          "sha256": "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c"
+        },
+        {
+          "sourceId": "source:repo:right-tail",
+          "sourceType": "governed exact export",
+          "title": "extended-survey-mantle",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-axillary-tail-trial",
+            "revision": "r01",
+            "export": "extended-survey-mantle"
+          },
+          "bytes": 93632,
+          "sha256": "070ff193bd158427ac1d81857ef6600ecd637595822bf8c298fd4f81886a9838"
+        },
+        {
+          "sourceId": "source:repo:vein",
+          "sourceType": "governed exact export",
+          "title": "axillary-vein",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:axilla-ultrasound",
+            "revision": "vessels-r01",
+            "export": "axillary-vein"
+          },
+          "bytes": 46112,
+          "sha256": "f51f6a3e2e4b00d49faf09d36159a58f49b5168fb7483ba00e4a5159ed63e994"
+        },
+        {
+          "sourceId": "source:repo:artery",
+          "sourceType": "governed exact export",
+          "title": "axillary-artery",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:axilla-ultrasound",
+            "revision": "vessels-r01",
+            "export": "axillary-artery"
+          },
+          "bytes": 46112,
+          "sha256": "cc9872ddaefb22e04f00e3de3d2f7210237f7e255d408bc98108fda33e3785db"
+        },
+        {
+          "sourceId": "source:repo:muscle",
+          "sourceType": "governed exact export",
+          "title": "axillary-muscle",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:axilla-ultrasound",
+            "revision": "muscle-r01",
+            "export": "axillary-muscle"
+          },
+          "bytes": 71456,
+          "sha256": "2285348202890d307de6bea863532e1ce43eb5a21c11c0a7e0595232a307b635"
+        },
+        {
+          "sourceId": "source:repo:capsule",
+          "sourceType": "governed exact export",
+          "title": "left-capsule",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:axillary-worked",
+            "revision": "r01",
+            "export": "left-capsule"
+          },
+          "bytes": 28832,
+          "sha256": "b124e7ef5e825d7e215ea2feb2ec9f5ef4f389fdb72ec05feed5c4d6e5ecaf30"
+        },
+        {
+          "sourceId": "source:repo:hilum",
+          "sourceType": "governed exact export",
+          "title": "left-hilum",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:axillary-worked",
+            "revision": "r01",
+            "export": "left-hilum"
+          },
+          "bytes": 13532,
+          "sha256": "e548cca63bd45555655a9a4676aace12784370cc70427f24c5be5a9dc40f70c7"
+        },
+        {
+          "sourceId": "source:repo:pectoralis",
+          "sourceType": "governed exact export",
+          "title": "pectoralis",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "pectoralis-r01",
+            "export": "pectoralis"
+          },
+          "bytes": 380936,
+          "sha256": "39d4878de6521969fc676950fb964cccaf7c323c7d1f66a5df27a3da4fb7a42d"
+        },
+        {
+          "sourceId": "source:repo:wall",
+          "sourceType": "governed exact export",
+          "title": "chest-wall",
+          "license": "HRA-derived teaching geometry. See the upstream model and HRA attribution.",
+          "ref": {
+            "asset": "anatomy:authored:breast-ultrasound",
+            "revision": "posterior-r01",
+            "export": "chest-wall"
+          },
+          "bytes": 93344,
+          "sha256": "2dda4a59a0f5a6ee323bac3749429a9b234b6826513621487bc75ae3819e1d44"
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r01",
+          "status": "draft",
+          "recipe": "rebuild.py",
+          "recipeEvidence": {
+            "path": "rebuild.py",
+            "bytes": 5184,
+            "sha256": "e189c38d8780f5d84fc4ba2816ece73b3bd82e48283b0f6f5b9aac82e6e89183"
+          },
+          "sourceIds": [
+            "source:repo:torso",
+            "source:repo:gland",
+            "source:repo:fat",
+            "source:repo:right-tail",
+            "source:repo:vein",
+            "source:repo:artery",
+            "source:repo:muscle",
+            "source:repo:capsule",
+            "source:repo:hilum",
+            "source:repo:pectoralis",
+            "source:repo:wall"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "case": "hra-breast-left",
+            "millimetresPerUnit": 1.5,
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "inputs.json"
+          },
+          "partIds": [
+            "left-extended-gland",
+            "left-axillary-vein",
+            "left-axillary-artery",
+            "left-deep-muscle",
+            "left-abnormal-capsule",
+            "left-abnormal-hilum"
+          ],
+          "exports": [
+            {
+              "id": "left-extended-gland",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/left-extended-gland.mesh",
+              "triangles": 6476,
+              "partIds": [
+                "left-extended-gland"
+              ],
+              "bytes": 116600,
+              "sha256": "bee5dd7ab62f470ff7d8b1b2a10613e8c732b123cf662d32eb08ecbaaabb3d5b"
+            },
+            {
+              "id": "left-axillary-vein",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/left-axillary-vein.mesh",
+              "triangles": 2560,
+              "partIds": [
+                "left-axillary-vein"
+              ],
+              "bytes": 46112,
+              "sha256": "9316c3426e0d8582b78d59fb242b89424301bf85acdaa53226dab9c3a2a33ff9"
+            },
+            {
+              "id": "left-axillary-artery",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/left-axillary-artery.mesh",
+              "triangles": 2560,
+              "partIds": [
+                "left-axillary-artery"
+              ],
+              "bytes": 46112,
+              "sha256": "8e27e4d3774e460946e06595114c0ed84911b8f853524e245eb9dad21da2ef21"
+            },
+            {
+              "id": "left-deep-muscle",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/left-deep-muscle.mesh",
+              "triangles": 3968,
+              "partIds": [
+                "left-deep-muscle"
+              ],
+              "bytes": 71456,
+              "sha256": "814729fe4a263105fb4fa0aaf5693ec721c3fc9d354a0c058ef9e4f57b59f944"
+            },
+            {
+              "id": "left-abnormal-capsule",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/left-abnormal-capsule.mesh",
+              "triangles": 1600,
+              "partIds": [
+                "left-abnormal-capsule"
+              ],
+              "bytes": 28832,
+              "sha256": "803685df08b27099d88758db8ea6324bb611a7a3dfd34251eb3a09daceffd274"
+            },
+            {
+              "id": "left-abnormal-hilum",
+              "format": "mesh",
+              "role": "scan-context",
+              "localPath": "exports/r01/left-abnormal-hilum.mesh",
+              "triangles": 750,
+              "partIds": [
+                "left-abnormal-hilum"
+              ],
+              "bytes": 13532,
+              "sha256": "6e5eb57683e62466012adeb665204784a54abd652fbca32c625eaf384d96a109"
+            }
+          ],
+          "qualifications": []
+        }
+      ],
+      "retirement": null
+    }
+  ]
+}
