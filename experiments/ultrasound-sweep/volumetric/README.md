@@ -4,7 +4,7 @@ Use the repository root, Python 3.12, a C compiler and the prepared scientific c
 
 ```sh
 V=experiments/ultrasound-sweep/volumetric
-export PYTHONPATH="$PWD"
+export PYTHONPATH="$PWD:$PWD/$V"
 export UV_CACHE_DIR="${US_SCIENTIFIC_CACHE:-$HOME/.cache/uv}"
 run_volume_check() {
   uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
@@ -12,6 +12,13 @@ run_volume_check() {
 }
 run_volume_check "$V/test_raster.py"
 run_volume_check "$V/gestation.py" "$BUNDLE"
+```
+
+To check just the two owner exports without an installed bundle, use the same environment and hydrated owner meshes. Each command verifies the rebuilt bytes and prints the role and SHA-256. Run the full gestation check above to verify placement and field bytes as well.
+
+```sh
+run_volume_check models/pregnancy_first_normal_worked/spinal_echoes.py
+run_volume_check models/pregnancy_late_ultrasound/maternal_bladder.py
 ```
 
 The [raster tests](test_raster.py) check axis order, the exterior boundary, triangle distance and invalid input rejection. The [gestation check](gestation.py) regenerates [spinal echoes](../../../models/pregnancy_first_normal_worked/spinal_echoes.py) and the [maternal bladder](../../../models/pregnancy_late_ultrasound/maternal_bladder.py). It verifies each registered export in scene units, checks the original placement in millimetres and requires each native field to reproduce the issued bytes before applying its replacement. It prints the new mesh, volume and metadata hashes without writing into the installation.

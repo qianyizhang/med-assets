@@ -52,7 +52,7 @@ LAYERS = {
 }
 
 
-def replacement(family, raster, original):
+def _verified_mesh(family, raster, original):
     recipe, revision = RECIPES[family]
     package = Path(recipe.__file__).parent
     owner = load_recipe_asset(package / "asset.record.json")
@@ -70,7 +70,7 @@ def replacement(family, raster, original):
         raw = verify_bytes(repo_file(ROOT, claim["path"]).read_bytes(), claim)
         points, faces = unpack(raw, name)
         inputs[name] = (points * scale, faces)
-        if packed(*inputs[name]) != original[name]:
+        if original is not None and packed(*inputs[name]) != original[name]:
             raise ValueError(f"Regional placement differs from owner {name}")
     points, faces = recipe.build(inputs, raster)
     data = packed(points / scale, faces)
@@ -81,7 +81,13 @@ def replacement(family, raster, original):
     points, faces = unpack(data, role)
     if not trimesh.Trimesh(points, faces, process=False).is_volume:
         raise ValueError(f"Open or inverted candidate {role}")
-    return role, packed(points * scale, faces)
+    return role, data, packed(points * scale, faces)
+
+
+def verify_recipe(family):
+    """Replay the owner export alone without requiring the full installed volume."""
+    role, raw, _ = _verified_mesh(family, Raster(), None)
+    print(role, digest(raw))
 
 
 def vault_interior(skull, fetus):
@@ -136,7 +142,7 @@ def rebuild(source, region, raster):
     family, stem = region["id"], region["volumeStem"]
     meta = read(source.read(stem + ".json"))
     original = {m["role"]: source.read(m["path"]) for m in region["displayMeshes"]}
-    role, data = replacement(family, raster, original)
+    role, _, data = _verified_mesh(family, raster, original)
     control = field(original, meta, raster)
     if control != source.read(stem + ".bin") or meta["sha256"] != digest(control):
         raise ValueError(f"Native control differs for {family}")

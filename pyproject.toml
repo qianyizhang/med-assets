@@ -48,14 +48,26 @@ extend-exclude = [
 select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+# The pinned recipe sets the study search path before importing its surface.
+"models/breast_left_axilla_trial/rebuild.py" = ["E402"]
+
 [tool.ruff.format]
+# Owner records pin the source bytes of these two recipes.
+exclude = [
+  "models/breast_left_axilla_trial/rebuild.py",
+  "models/pregnancy_mid_biometry_worked/recipes/volumetric_biometry.py",
+]
 quote-style = "double"
 indent-style = "space"
 
 [tool.ty.environment]
 python-version = "3.12"
 root = ["./src"]
-extra-paths = [".", "experiments/ultrasound-sweep/volumetric"]
+extra-paths = [
+  ".", "experiments/ultrasound-sweep/volumetric", "experiments/ultrasound-sweep",
+  "models/pregnancy_mid_ultrasound", "models/pregnancy_mid_ultrasound/recipes/registered-fits",
+]
 
 # The offline gate also passes these maintained sources to Ruff.
 [tool.ty.src]
@@ -69,6 +81,17 @@ include = [
   "src/med_assets/ultrasound/receipt.py",
   "src/med_assets/ultrasound/slicer_topology.py",
   "experiments/ultrasound-sweep/volumetric",
+  "models/breast_axillary_tail_trial/rebuild.py",
+  "models/breast_left_axilla_trial/rebuild.py",
+  "models/breast_left_axilla_trial/verify.py",
+  "models/breast_ultrasound/volumetric_poc/rebuild_gland.py",
+  "models/duplex_neck_jugular_volume/cap_jugular.py",
+  "models/pregnancy_first_normal_worked/spinal_echoes.py",
+  "models/pregnancy_late_ultrasound/maternal_bladder.py",
+  "models/pregnancy_mid_biometry_worked/recipes/volumetric_biometry.py",
+  "models/pregnancy_mid_ultrasound/check_trunk_fit.py",
+  "models/pregnancy_mid_ultrasound/owner_inputs.py",
+  "models/pregnancy_mid_ultrasound/recipes/registered-fits",
 ]
 
 # These modules use the separate scientific replay environment.
@@ -81,6 +104,14 @@ allowed-unresolved-imports = ["numpy", "PIL", "scipy.**", "skimage.measure", "tr
 include = ["sites/workbench/ultrasound/compare_renders.py"]
 [tool.ty.overrides.analysis]
 allowed-unresolved-imports = ["PIL"]
+
+# Blender and the scientific recipe runtimes provide these external libraries.
+[[tool.ty.overrides]]
+include = ["models"]
+[tool.ty.overrides.analysis]
+allowed-unresolved-imports = [
+  "manifold3d", "mathutils.**", "numpy", "pymeshlab", "scipy.**", "skimage.measure", "trimesh",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["src/assetkit/tests"]

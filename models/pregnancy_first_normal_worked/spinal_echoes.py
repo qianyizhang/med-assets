@@ -78,6 +78,6 @@ def build(inputs, _library):
 
 
 if __name__ == "__main__":
-    from fidelity.gestation_pilot import verify_recipe
+    from gestation import verify_recipe
 
     verify_recipe("pregnancy-first")

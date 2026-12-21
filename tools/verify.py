@@ -188,7 +188,7 @@ def check_workbench(root):
     with (root / 'pyproject.toml').open('rb') as config:
         sources = tomllib.load(config)['tool']['ty']['src']['include']
     subprocess.run(['ruff', 'check', *sources], cwd=root, check=True)
-    subprocess.run(['ruff', 'format', '--check', *sources], cwd=root, check=True)
+    subprocess.run(['ruff', 'format', '--check', '--force-exclude', *sources], cwd=root, check=True)
     subprocess.run(['ty', 'check'], cwd=root, check=True)
     subprocess.run([sys.executable, 'tools/generate_workbench_contracts.py', '--check'], cwd=root, check=True)
     subprocess.run(['npm', '--offline', 'test', '--workspace', '@med-assets/contracts'], cwd=root, check=True)

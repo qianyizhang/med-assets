@@ -71,7 +71,7 @@ def crossings(v, f, *, witness=False):
     x, y = ids[i], ids[j]
     hits = penetrates(x, y) | penetrates(y, x)
     pairs = set(zip(x[hits].tolist(), y[hits].tolist(), strict=True))
-    result = dict(flagged=len(ids), transversePairs=len(pairs))
+    result: dict[str, int | list[list[int]]] = dict(flagged=len(ids), transversePairs=len(pairs))
     if witness:
         incidence = csr_matrix(
             (np.ones(f.size, dtype=np.int8), f.ravel(), np.arange(0, f.size + 1, 3)),
