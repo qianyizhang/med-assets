@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "group": "mid-thigh",
+  "case": "authored-pregnancy-20-weeks",
+  "frame": [
+    [
+      -50.893604674752396,
+      46.0,
+      70.14115482583725
+    ],
+    [
+      [
+        -0.6333282288317179,
+        0.43844767798347617,
+        -0.6376981952583661
+      ],
+      [
+        0.5692099788303084,
+        0.8221921915359753,
+        -1.3314277675757769e-05
+      ],
+      [
+        -0.5243046390838814,
+        0.362992608531039,
+        0.7702863179279202
+      ]
+    ]
+  ],
+  "parts": {
+    "bio-normal-femur": {
+      "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:normal-femur",
+      "sha": "5931adb8262484ed3815b120a07b09c8cc6dc2209e033d29eee3af58f7a05594",
+      "reference": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur",
+      "studySource": "b586be37186c9c2e",
+      "role": "bio-normal-femur",
+      "material": 40,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "proximal-femoral-cartilage": {
+      "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:proximal-femoral-cartilage",
+      "sha": "92b92b0e1ea46757a147c8f9555ce82fdc24310c80eb931f9e15eca30f54f7c1",
+      "reference": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur",
+      "role": "proximal-femoral-cartilage",
+      "material": 41,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "distal-femoral-cartilage": {
+      "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:distal-femoral-cartilage",
+      "sha": "14784371a9fa96d6000a9f0c85bb2009de0bd8bc705c8fc08c988be4fd9edd6e",
+      "reference": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur",
+      "role": "distal-femoral-cartilage",
+      "material": 42,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "thigh-muscle": {
+      "export": "anatomy:authored:pregnancy-mid-biometry-worked@thigh-fit-r01:thigh-muscle",
+      "sha": "221bab9b0a1c0e5ad823c1e1ba481a9e787242b3d9d961c5673b6c85df7fa8ab",
+      "reference": "anatomy:authored:pregnancy-mid-biometry-worked@r02:normal-femur",
+      "role": "thigh-muscle",
+      "material": 43,
+      "draw": true,
+      "replaces": [],
+      "new": true
+    },
+    "bio-fetus": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus",
+      "sha": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b",
+      "role": "bio-fetus",
+      "material": 44,
+      "draw": false,
+      "replaces": [],
+      "new": false
+    },
+    "amniotic-cavity": {
+      "export": "anatomy:authored:pregnancy-mid@trunk-fit-r01:amniotic-cavity",
+      "sha": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27"
+    }
+  },
+  "tissues": [
+    {
+      "id": 40,
+      "name": "Ossified femoral shaft",
+      "color": "#f3d9a0",
+      "impedance": 3.54,
+      "attenuation": 8.75,
+      "scatter": 0.78,
+      "display": "#ebd7b6"
+    },
+    {
+      "id": 41,
+      "name": "Proximal cartilage",
+      "color": "#85c7ce",
+      "impedance": 1.54,
+      "attenuation": 0.43,
+      "scatter": 0.125,
+      "display": "#aac8c4"
+    },
+    {
+      "id": 42,
+      "name": "Distal cartilage",
+      "color": "#60aabb",
+      "impedance": 1.54,
+      "attenuation": 0.43,
+      "scatter": 0.125,
+      "display": "#a1c1c0"
+    },
+    {
+      "id": 43,
+      "name": "Thigh muscle",
+      "color": "#b3695e",
+      "impedance": 1.62,
+      "attenuation": 0.55,
+      "scatter": 0.33,
+      "display": "#a7655b"
+    },
+    {
+      "id": 44,
+      "name": "Fetal soft tissue",
+      "color": "#a98b7e",
+      "impedance": 1.59,
+      "attenuation": 0.56,
+      "scatter": 0.42,
+      "display": "#a98b7e"
+    },
+    {
+      "id": 45,
+      "name": "Fetal skin",
+      "color": "#e5ad94",
+      "impedance": 1.69,
+      "attenuation": 0.61,
+      "scatter": 0.47,
+      "display": "#e5ad94"
+    },
+    {
+      "id": 46,
+      "name": "Amniotic fluid",
+      "color": "#5c9f89",
+      "impedance": 1.48,
+      "attenuation": 0.02,
+      "scatter": 0.007,
+      "display": "#5c9f89"
+    }
+  ]
+}

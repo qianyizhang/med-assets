@@ -566,7 +566,26 @@
           "limitations": [
             "Static orientation in the originating authored maternal RAS frame."
           ]
-        }
+        },
+        {"sourceId": "anatomy:authored:pregnancy-mid@r01:spine", "title": "r01 spine", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "0c494f4fb31d028fa115242558f142a080e0c2a062176fa72eadd4f2ad98d11f", "bytes": 144752, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r01", "export": "spine"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@r01:fetus", "title": "r01 fetus", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "a73b9028db7af41f7d4955d59d2209cc49cb020b7d905373f0b79a5726715ef4", "bytes": 144032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r01", "export": "fetus"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm", "title": "cardiac-landmarks-r01 diaphragm", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "b5bcfe9a19fcc147da3c7a190e35813a18d86f3988630c9f6a3f4f8e9068ecec", "bytes": 180032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "diaphragm"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs", "title": "cardiac-landmarks-r01 lungs", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "bf82c9fa89447652021865d9958f75c4f51331dabe62827331e679842378ffaa", "bytes": 180056, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "lungs"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle", "title": "cardiac-landmarks-r01 left-ventricle", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "b0eb028d11d7034c41ebbbaa8f9cdc915fb3417ab98c81c218635a561ff94f21", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "left-ventricle"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle", "title": "cardiac-landmarks-r01 right-ventricle", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "eefa4af18b6f2018ed407f46482ea6200bc82ba02d9b5f95b8cd798cfefe5a0a", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "right-ventricle"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium", "title": "cardiac-landmarks-r01 left-atrium", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "e864de153bb4d55eb0e6dafc623d1e0472e80a0ce92f21ace851b5e2f475ba0b", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "left-atrium"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium", "title": "cardiac-landmarks-r01 right-atrium", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "708af38aaaa2d70947bb24628c2bf61a842a89d0bd17ba62068bf9f2e2a52fa7", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "right-atrium"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow", "title": "cardiac-landmarks-r01 aortic-outflow", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "2669261dd7ab2cb4c6111b68df51b29745d670c093cd5d1c932a8a42b77c7da8", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "aortic-outflow"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid-thorax-outflow@r01:pulmonary-outflow", "title": "r01 pulmonary-outflow", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "5491b68d7d7835066e3514688e99fc3d358b9e5dca822537c58c8eb4d7bb3e2e", "bytes": 117032, "ref": {"asset": "anatomy:authored:pregnancy-mid-thorax-outflow", "revision": "r01", "export": "pulmonary-outflow"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava", "title": "cardiac-landmarks-r01 superior-vena-cava", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "2afe084609be04e5dd51a89aca3198502d171acc752d51ef506df5e673220af4", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "superior-vena-cava"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea", "title": "cardiac-landmarks-r01 trachea", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "a808fae45edcc4787595cae027358da5211c1da2bdbd298bdb0b930f366ea9ab", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "cardiac-landmarks-r01", "export": "trachea"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@r04:stomach", "title": "r04 stomach", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "95184a1b3d86424de11a92aa90021ba8cbffb90d2ae496cc1adcd7467eb1c58a", "bytes": 107168, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r04", "export": "stomach"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@r04:umbilical-vein", "title": "r04 umbilical-vein", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "e485d39ca61ab88dbed621b7747c4e2ab2d47841a5fdeac78acca5abc7a17f2a", "bytes": 118400, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r04", "export": "umbilical-vein"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@r04:kidneys", "title": "r04 kidneys", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "e4e57a406e0ca97855c824b55f19d42a341094e3d561c3711ef0f60e9fcce7b2", "bytes": 192080, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r04", "export": "kidneys"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@r06:amniotic-cavity", "title": "r06 amniotic-cavity", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "50a14185572c594e4fc92f14ae59236972cf96040e5a0e6c1245cabf6cd03ec1", "bytes": 179132, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r06", "export": "amniotic-cavity"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:mitral-plane", "title": "trunk-fit-r01 mitral-plane", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "325487285f24caba281de49f56a087c1ea32d7caa0b0bb96de07ccd2c0572a5e", "bytes": 44228, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "mitral-plane"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:tricuspid-plane", "title": "trunk-fit-r01 tricuspid-plane", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "9c509cffd7634a02a799050a2850bca6aac9dd6a2cffb9e93255609e09b88eb8", "bytes": 59912, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "tricuspid-plane"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus", "title": "trunk-fit-r01 fetus", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b", "bytes": 590432, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "fetus"}}
       ],
       "parts": [
         {
@@ -773,7 +792,18 @@
           "partId": "feet",
           "label": "Modeled foot ossification landmarks",
           "registration": "native"
-        }
+        },
+        {"partId": "left-fetal-ribs", "label": "Left fetal ribs", "registration": "synthetic"},
+        {"partId": "right-fetal-ribs", "label": "Right fetal ribs", "registration": "synthetic"},
+        {"partId": "ventricular-septum", "label": "Ventricular septum", "registration": "synthetic"},
+        {"partId": "fetal-heart-wall", "label": "Fetal heart wall", "registration": "synthetic"},
+        {"partId": "cardiac-blood-space", "label": "Cardiac blood space", "registration": "synthetic"},
+        {"partId": "mitral-plane", "label": "Mitral plane", "registration": "synthetic"},
+        {"partId": "tricuspid-plane", "label": "Tricuspid plane", "registration": "synthetic"},
+        {"partId": "oval-foramen-flap", "label": "Oval foramen flap", "registration": "synthetic"},
+        {"partId": "pulmonary-branches", "label": "Pulmonary branches", "registration": "synthetic"},
+        {"partId": "fetal-airway-lumen", "label": "Fetal airway lumen", "registration": "synthetic"},
+        {"partId": "fetal-liver", "label": "Fetal liver", "registration": "synthetic"}
       ],
       "revisions": [
         {
@@ -1646,6 +1676,145 @@
             }
           ],
           "qualifications": []
+        },
+        {
+          "revisionId": "trunk-fit-r01",
+          "status": "provisional",
+          "recipe": "trunk-fit-r01.json",
+          "recipeEvidence": {
+            "path": "trunk-fit-r01.json",
+            "bytes": 15394,
+            "sha256": "1624fbddaecd95a73d8e81f1ff39bdb4cf2eca122fbbd11fb8ecc249a7cfd78f"
+          },
+          "sourceIds": [
+            "anatomy:authored:pregnancy-mid@r01:spine",
+            "anatomy:authored:pregnancy-mid@r01:fetus",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:diaphragm",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:lungs",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-ventricle",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-ventricle",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:left-atrium",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:right-atrium",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:aortic-outflow",
+            "anatomy:authored:pregnancy-mid-thorax-outflow@r01:pulmonary-outflow",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:superior-vena-cava",
+            "anatomy:authored:pregnancy-mid@cardiac-landmarks-r01:trachea",
+            "anatomy:authored:pregnancy-mid@r04:stomach",
+            "anatomy:authored:pregnancy-mid@r04:umbilical-vein",
+            "anatomy:authored:pregnancy-mid@r04:kidneys",
+            "anatomy:authored:pregnancy-mid@r06:amniotic-cavity"
+          ],
+          "frame": {
+            "convention": "packed-mesh-mm",
+            "units": "mm",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "spine",
+            "left-fetal-ribs",
+            "right-fetal-ribs",
+            "diaphragm",
+            "lungs",
+            "ventricular-septum",
+            "fetal-heart-wall",
+            "cardiac-blood-space",
+            "mitral-plane",
+            "tricuspid-plane",
+            "oval-foramen-flap",
+            "aortic-outflow",
+            "pulmonary-outflow",
+            "superior-vena-cava",
+            "pulmonary-branches",
+            "trachea",
+            "fetal-airway-lumen",
+            "fetal-liver",
+            "stomach",
+            "umbilical-vein",
+            "kidneys",
+            "fetus",
+            "amniotic-cavity"
+          ],
+          "exports": [
+            {"id": "spine", "format": "mesh", "partIds": ["spine"], "sha256": "15006523475e9c7a64ca4afab5018416d3cdad91671ba146a446970e8e59f2f7", "bytes": 399104, "triangles": 22080, "localPath": "exports/trunk-fit-r01/spine.mesh"},
+            {"id": "left-fetal-ribs", "format": "mesh", "partIds": ["left-fetal-ribs"], "sha256": "b2a599558d528029daa7222c4a216e1f3ccd49610057fcdc869c5cd6edb6d1fc", "bytes": 311336, "triangles": 17280, "localPath": "exports/trunk-fit-r01/left-fetal-ribs.mesh"},
+            {"id": "right-fetal-ribs", "format": "mesh", "partIds": ["right-fetal-ribs"], "sha256": "17d45ebd19c455abeeba51c2630439471a911c60481d3a8975c48cf003feb7f6", "bytes": 311336, "triangles": 17280, "localPath": "exports/trunk-fit-r01/right-fetal-ribs.mesh"},
+            {"id": "diaphragm", "format": "mesh", "partIds": ["diaphragm"], "sha256": "2e3160d8bf27f4311d2de91e589ea6a8d51fadae7e87592cd2f7caa7a9547d7e", "bytes": 720032, "triangles": 40000, "localPath": "exports/trunk-fit-r01/diaphragm.mesh"},
+            {"id": "lungs", "format": "mesh", "partIds": ["lungs"], "sha256": "8b4b29cd054661a95eb6c3382ef655cdb2cb6a0abf91283945fae776a669d6a3", "bytes": 428456, "triangles": 23800, "localPath": "exports/trunk-fit-r01/lungs.mesh"},
+            {"id": "ventricular-septum", "format": "mesh", "partIds": ["ventricular-septum"], "sha256": "d62c7f614f67e01169e5443fdfe8f019c73b3edd7a858b1476800d60dd1bc91e", "bytes": 94532, "triangles": 5250, "localPath": "exports/trunk-fit-r01/ventricular-septum.mesh"},
+            {"id": "fetal-heart-wall", "format": "mesh", "partIds": ["fetal-heart-wall"], "sha256": "30ac0b29e0e86b84514093f453a174d5a446daa9f7e0b2c3a3915cd9bbaf1349", "bytes": 985892, "triangles": 54770, "localPath": "exports/trunk-fit-r01/fetal-heart-wall.mesh"},
+            {"id": "cardiac-blood-space", "format": "mesh", "partIds": ["cardiac-blood-space"], "sha256": "9ec443a25181c141cb530e806829405f4ffc697b09b4e56f7c8055018ee35bbe", "bytes": 367856, "triangles": 20436, "localPath": "exports/trunk-fit-r01/cardiac-blood-space.mesh"},
+            {"id": "mitral-plane", "format": "mesh", "partIds": ["mitral-plane"], "sha256": "325487285f24caba281de49f56a087c1ea32d7caa0b0bb96de07ccd2c0572a5e", "bytes": 44228, "triangles": 2454, "localPath": "exports/trunk-fit-r01/mitral-plane.mesh"},
+            {"id": "tricuspid-plane", "format": "mesh", "partIds": ["tricuspid-plane"], "sha256": "9c509cffd7634a02a799050a2850bca6aac9dd6a2cffb9e93255609e09b88eb8", "bytes": 59912, "triangles": 3324, "localPath": "exports/trunk-fit-r01/tricuspid-plane.mesh"},
+            {"id": "oval-foramen-flap", "format": "mesh", "partIds": ["oval-foramen-flap"], "sha256": "a4d1dea13c7e24d66559e6550d592a3b2437db4a4466a2461732c74581fce58a", "bytes": 18572, "triangles": 1030, "localPath": "exports/trunk-fit-r01/oval-foramen-flap.mesh"},
+            {"id": "aortic-outflow", "format": "mesh", "partIds": ["aortic-outflow"], "sha256": "cfcfed082b4344bfcc93d5aaf3ab642463c02c0cb86949e91956fb50869bf556", "bytes": 144032, "triangles": 8000, "localPath": "exports/trunk-fit-r01/aortic-outflow.mesh"},
+            {"id": "pulmonary-outflow", "format": "mesh", "partIds": ["pulmonary-outflow"], "sha256": "c31f992e76af6c4774da359323655f8f71ae51a8a2dbf8acb4d622265a1d2e51", "bytes": 468032, "triangles": 26000, "localPath": "exports/trunk-fit-r01/pulmonary-outflow.mesh"},
+            {"id": "superior-vena-cava", "format": "mesh", "partIds": ["superior-vena-cava"], "sha256": "c75c68cba6a9c2148d35aef81e5aa78c81c8f174f512b4a18b8893fb0dc21b39", "bytes": 144032, "triangles": 8000, "localPath": "exports/trunk-fit-r01/superior-vena-cava.mesh"},
+            {"id": "pulmonary-branches", "format": "mesh", "partIds": ["pulmonary-branches"], "sha256": "f7ca363a1cb20108661daf59fcfda937a28bfe0d348aca063c5c452e468cc863", "bytes": 64652, "triangles": 3590, "localPath": "exports/trunk-fit-r01/pulmonary-branches.mesh"},
+            {"id": "trachea", "format": "mesh", "partIds": ["trachea"], "sha256": "d6236771bfd9e80ff10798ac5e4dcd41ade93349a5b7a1b3e8850f11ff5736f6", "bytes": 170624, "triangles": 9476, "localPath": "exports/trunk-fit-r01/trachea.mesh"},
+            {"id": "fetal-airway-lumen", "format": "mesh", "partIds": ["fetal-airway-lumen"], "sha256": "1e54b94d77bc8533de2b2daaf2ecc49ac0c9b1167a9a0c016ae43f8a2e3056ef", "bytes": 26600, "triangles": 1476, "localPath": "exports/trunk-fit-r01/fetal-airway-lumen.mesh"},
+            {"id": "fetal-liver", "format": "mesh", "partIds": ["fetal-liver"], "sha256": "03b89182b4d9a073646531e61de9a72c5fce4fab9ed217420297e168bac124da", "bytes": 259556, "triangles": 14418, "localPath": "exports/trunk-fit-r01/fetal-liver.mesh"},
+            {"id": "stomach", "format": "mesh", "partIds": ["stomach"], "sha256": "66f999f686033336d6dc8dde60973301f3b63265323b586b6ad5f49aa09b206a", "bytes": 209984, "triangles": 11664, "localPath": "exports/trunk-fit-r01/stomach.mesh"},
+            {"id": "umbilical-vein", "format": "mesh", "partIds": ["umbilical-vein"], "sha256": "2bce3072ccf5b3f9df7ff6e486b718abe1465d158d7ab78de17d3e682b6f719f", "bytes": 232016, "triangles": 12888, "localPath": "exports/trunk-fit-r01/umbilical-vein.mesh"},
+            {"id": "kidneys", "format": "mesh", "partIds": ["kidneys"], "sha256": "5c6d4389885ab03786a02e3400db6ea3abf0274c8ac3eafe095be93a48e25a94", "bytes": 94124, "triangles": 5226, "localPath": "exports/trunk-fit-r01/kidneys.mesh"},
+            {"id": "fetus", "format": "mesh", "partIds": ["fetus"], "sha256": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b", "bytes": 590432, "triangles": 32800, "localPath": "exports/trunk-fit-r01/fetus.mesh"},
+            {"id": "amniotic-cavity", "format": "mesh", "partIds": ["amniotic-cavity"], "sha256": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27", "bytes": 716432, "triangles": 39800, "localPath": "exports/trunk-fit-r01/amniotic-cavity.mesh"}
+          ],
+          "qualifications": [],
+          "geometryVariant": {
+            "ref": {
+              "asset": "anatomy:authored:pregnancy-mid",
+              "revision": "r01",
+              "export": "fetus"
+            },
+            "affectedParts": [
+              "fetus"
+            ],
+            "teachingGap": "The stage silhouette cannot express the fitted internal walls, blood spaces, ribs or inferred tissue interfaces needed to test the same oblique and neighboring cuts through the trunk. The recipe records the closer per-part references and exact maternal context."
+          },
+          "retentionReason": "Frozen V2 benchmark inputs for independent byte replay and comparison against the trunk-fit-r02 crossing corrections."
+        },
+        {
+          "revisionId": "trunk-fit-r02",
+          "status": "provisional",
+          "recipe": "trunk-fit-r02.json",
+          "recipeEvidence": {
+            "path": "trunk-fit-r02.json",
+            "bytes": 1850,
+            "sha256": "937b4749c9fef30d5c623e3f87cfc8b0028203b8b0ba340319cff0292039d297"
+          },
+          "sourceIds": [
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:mitral-plane",
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:tricuspid-plane",
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus"
+          ],
+          "frame": {
+            "convention": "packed-mesh-mm",
+            "units": "mm",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "mitral-plane",
+            "tricuspid-plane",
+            "fetus"
+          ],
+          "exports": [
+            {"id": "mitral-plane", "format": "mesh", "partIds": ["mitral-plane"], "sha256": "7a83f43e468f353ed05e0577156694c59df1b51a537608df18102a6da8b205e2", "bytes": 44228, "triangles": 2454, "localPath": "exports/trunk-fit-r02/mitral-plane.mesh"},
+            {"id": "tricuspid-plane", "format": "mesh", "partIds": ["tricuspid-plane"], "sha256": "a7cbbd3891e7a3f7e557374f5d559f2440cd92b16ec30e0bc5a3a8e07e4e3531", "bytes": 59912, "triangles": 3324, "localPath": "exports/trunk-fit-r02/tricuspid-plane.mesh"},
+            {"id": "fetus", "format": "mesh", "partIds": ["fetus"], "sha256": "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a", "bytes": 590432, "triangles": 32800, "localPath": "exports/trunk-fit-r02/fetus.mesh"}
+          ],
+          "qualifications": []
         }
       ],
       "artifacts": [],
@@ -1859,12 +2028,39 @@
           "sha256": "8cefe94772e55ae4e429a9f47f6ed000ebf2aaaa95d308d81a387193cf5097d3",
           "bytes": 234272,
           "localPath": "exports/feet-q12-r01/feet.mesh"
-        }
+        },
+        {"sha256": "15006523475e9c7a64ca4afab5018416d3cdad91671ba146a446970e8e59f2f7", "bytes": 399104, "localPath": "exports/trunk-fit-r01/spine.mesh"},
+        {"sha256": "b2a599558d528029daa7222c4a216e1f3ccd49610057fcdc869c5cd6edb6d1fc", "bytes": 311336, "localPath": "exports/trunk-fit-r01/left-fetal-ribs.mesh"},
+        {"sha256": "17d45ebd19c455abeeba51c2630439471a911c60481d3a8975c48cf003feb7f6", "bytes": 311336, "localPath": "exports/trunk-fit-r01/right-fetal-ribs.mesh"},
+        {"sha256": "2e3160d8bf27f4311d2de91e589ea6a8d51fadae7e87592cd2f7caa7a9547d7e", "bytes": 720032, "localPath": "exports/trunk-fit-r01/diaphragm.mesh"},
+        {"sha256": "8b4b29cd054661a95eb6c3382ef655cdb2cb6a0abf91283945fae776a669d6a3", "bytes": 428456, "localPath": "exports/trunk-fit-r01/lungs.mesh"},
+        {"sha256": "d62c7f614f67e01169e5443fdfe8f019c73b3edd7a858b1476800d60dd1bc91e", "bytes": 94532, "localPath": "exports/trunk-fit-r01/ventricular-septum.mesh"},
+        {"sha256": "30ac0b29e0e86b84514093f453a174d5a446daa9f7e0b2c3a3915cd9bbaf1349", "bytes": 985892, "localPath": "exports/trunk-fit-r01/fetal-heart-wall.mesh"},
+        {"sha256": "9ec443a25181c141cb530e806829405f4ffc697b09b4e56f7c8055018ee35bbe", "bytes": 367856, "localPath": "exports/trunk-fit-r01/cardiac-blood-space.mesh"},
+        {"sha256": "325487285f24caba281de49f56a087c1ea32d7caa0b0bb96de07ccd2c0572a5e", "bytes": 44228, "localPath": "exports/trunk-fit-r01/mitral-plane.mesh"},
+        {"sha256": "9c509cffd7634a02a799050a2850bca6aac9dd6a2cffb9e93255609e09b88eb8", "bytes": 59912, "localPath": "exports/trunk-fit-r01/tricuspid-plane.mesh"},
+        {"sha256": "a4d1dea13c7e24d66559e6550d592a3b2437db4a4466a2461732c74581fce58a", "bytes": 18572, "localPath": "exports/trunk-fit-r01/oval-foramen-flap.mesh"},
+        {"sha256": "cfcfed082b4344bfcc93d5aaf3ab642463c02c0cb86949e91956fb50869bf556", "bytes": 144032, "localPath": "exports/trunk-fit-r01/aortic-outflow.mesh"},
+        {"sha256": "c31f992e76af6c4774da359323655f8f71ae51a8a2dbf8acb4d622265a1d2e51", "bytes": 468032, "localPath": "exports/trunk-fit-r01/pulmonary-outflow.mesh"},
+        {"sha256": "c75c68cba6a9c2148d35aef81e5aa78c81c8f174f512b4a18b8893fb0dc21b39", "bytes": 144032, "localPath": "exports/trunk-fit-r01/superior-vena-cava.mesh"},
+        {"sha256": "f7ca363a1cb20108661daf59fcfda937a28bfe0d348aca063c5c452e468cc863", "bytes": 64652, "localPath": "exports/trunk-fit-r01/pulmonary-branches.mesh"},
+        {"sha256": "d6236771bfd9e80ff10798ac5e4dcd41ade93349a5b7a1b3e8850f11ff5736f6", "bytes": 170624, "localPath": "exports/trunk-fit-r01/trachea.mesh"},
+        {"sha256": "1e54b94d77bc8533de2b2daaf2ecc49ac0c9b1167a9a0c016ae43f8a2e3056ef", "bytes": 26600, "localPath": "exports/trunk-fit-r01/fetal-airway-lumen.mesh"},
+        {"sha256": "03b89182b4d9a073646531e61de9a72c5fce4fab9ed217420297e168bac124da", "bytes": 259556, "localPath": "exports/trunk-fit-r01/fetal-liver.mesh"},
+        {"sha256": "66f999f686033336d6dc8dde60973301f3b63265323b586b6ad5f49aa09b206a", "bytes": 209984, "localPath": "exports/trunk-fit-r01/stomach.mesh"},
+        {"sha256": "2bce3072ccf5b3f9df7ff6e486b718abe1465d158d7ab78de17d3e682b6f719f", "bytes": 232016, "localPath": "exports/trunk-fit-r01/umbilical-vein.mesh"},
+        {"sha256": "5c6d4389885ab03786a02e3400db6ea3abf0274c8ac3eafe095be93a48e25a94", "bytes": 94124, "localPath": "exports/trunk-fit-r01/kidneys.mesh"},
+        {"sha256": "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b", "bytes": 590432, "localPath": "exports/trunk-fit-r01/fetus.mesh"},
+        {"sha256": "4ab2edbcb4bdcb8a1e2e42f450e1c374a1a2c49bd781da2590e78508efde7e27", "bytes": 716432, "localPath": "exports/trunk-fit-r01/amniotic-cavity.mesh"},
+        {"sha256": "7a83f43e468f353ed05e0577156694c59df1b51a537608df18102a6da8b205e2", "bytes": 44228, "localPath": "exports/trunk-fit-r02/mitral-plane.mesh"},
+        {"sha256": "a7cbbd3891e7a3f7e557374f5d559f2440cd92b16ec30e0bc5a3a8e07e4e3531", "bytes": 59912, "localPath": "exports/trunk-fit-r02/tricuspid-plane.mesh"},
+        {"sha256": "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a", "bytes": 590432, "localPath": "exports/trunk-fit-r02/fetus.mesh"}
       ],
       "uses": [],
       "retirement": null,
       "unresolved": [
-        "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification."
+        "Separate worked acquisitions own biometry, Doppler, pathology, and grading. This stage model has no patient-specific registration or clinical qualification.",
+        "trunk-fit-r01 contains six transverse face pairs at shared vertices. Only the bounded trunk-fit-r02 repair is a candidate for further review. Both drafts remain unqualified for teaching."
       ]
     }
   ]
