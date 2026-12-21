@@ -2,6 +2,8 @@
 
 Shared terms for the public gallery, storage and recovery, and the anatomical relationships it presents.
 
+For offline comparisons and private triage, use the [review deck glossary](.agents/skills/build-review-deck/GLOSSARY.md). Deck notes and marks stay separate from Workbench qualification decisions.
+
 ## Gallery and surfaces
 
 **Anatomy Gallery** is the unified public teaching-asset Site. A **Gallery destination**, also called a **surface**, is a place within it. **Model Survey** is the dated catalogue imported by Anatomy Gallery and retained in its archive.
@@ -97,6 +99,7 @@ arm abduction, or supine flattening.
 
 | Term | Meaning |
 | --- | --- |
+| Adverse control | A deliberate change used to test whether verification catches a problem. For example, replace an image while keeping its old receipt and check that verification rejects it. For a protected comparison, change the simulation and check that the protected pixels stay identical. |
 | Probe pose | Position and orientation of the transducer relative to the patient, including its contact point and indicator direction. Orbiting the viewing camera preserves the probe pose. |
 | Scan plane | The two-dimensional slice through the anatomy defined by the beam direction and the lateral axis of the probe. |
 | Imaging field | The part of the scan plane sampled by the probe. In the thyroid tour a linear array samples parallel lines across a rectangle of specified width and depth. |
