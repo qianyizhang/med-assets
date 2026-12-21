@@ -157,6 +157,132 @@
           },
           "sha256": "c47a8b7f420118409d88869c4605547aaa893632ca70beb2fc4f6fe7d6cdc779",
           "bytes": 254558
+        },
+        {
+          "sourceId": "volumetric-r02-method-1",
+          "title": "volumetric_biometry.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "member": "recipes/volumetric_biometry.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 2526,
+          "sha256": "6ff4738f93fe2eb51b7f2ca872911205320218d684eebb110d7d4d272544a1b2"
+        },
+        {
+          "sourceId": "volumetric-r02-method-2",
+          "title": "biometry_shape.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "biometry_shape.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 2809,
+          "sha256": "ba46318c79938edaa5568ec4cd0c6b816bb8627f0631f9a2ba6fb2eda228bf1d"
+        },
+        {
+          "sourceId": "volumetric-r02-method-3",
+          "title": "delivery.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "delivery.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 3982,
+          "sha256": "c8132571cd9ed12e934e7345e73588ace1a5fcda0a38967ea38060f4974c2946"
+        },
+        {
+          "sourceId": "volumetric-r02-method-4",
+          "title": "prepare_scenes.py",
+          "sourceType": "pinned procedural input",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "prepare_scenes.py"
+          },
+          "license": "Repository-authored implementation",
+          "bytes": 5064,
+          "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0"
+        },
+        {
+          "sourceId": "volumetric-r02-normal-femur",
+          "title": "normal-femur",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "revision": "r01",
+            "export": "normal-femur"
+          },
+          "sha256": "8a7b751beca3be2040324fe0613e42837e904e3d7458f9aa23bc3e32f451f526",
+          "bytes": 6944
+        },
+        {
+          "sourceId": "volumetric-r02-normal-head",
+          "title": "normal-head",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "revision": "r01",
+            "export": "normal-head"
+          },
+          "sha256": "e17a2a576fd88b404cd5ecc0f2e550f2693cc1d01e2e4e21fd405ffa16a9bb8b",
+          "bytes": 159008
+        },
+        {
+          "sourceId": "volumetric-r02-abnormal-femur",
+          "title": "abnormal-femur",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "revision": "r01",
+            "export": "abnormal-femur"
+          },
+          "sha256": "bd499fb53d05e070df4b2fff9822fbc27e64af6d4d9246ab3ac8b71760867de3",
+          "bytes": 6944
+        },
+        {
+          "sourceId": "volumetric-r02-abnormal-head",
+          "title": "abnormal-head",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "revision": "r01",
+            "export": "abnormal-head"
+          },
+          "sha256": "c3029cf2127199ef65224a6939f421f2346e2ac684a991b91b49534cbda10c92",
+          "bytes": 159008
+        },
+        {
+          "sourceId": "volumetric-r02-limited-femur",
+          "title": "limited-femur",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "revision": "r01",
+            "export": "limited-femur"
+          },
+          "sha256": "cd12e9975dcb722fec35e3e6e405a2301ade46fc3b734984270c371197669f32",
+          "bytes": 6944
+        },
+        {
+          "sourceId": "volumetric-r02-limited-head",
+          "title": "limited-head",
+          "sourceType": "governed exact r01 export",
+          "license": "Project-authored teaching geometry",
+          "ref": {
+            "asset": "anatomy:authored:pregnancy-mid-biometry-worked",
+            "revision": "r01",
+            "export": "limited-head"
+          },
+          "sha256": "3d0a2cda42c542148b6b6343f076d856288291e2aafbb1685a884070ca51d806",
+          "bytes": 159008
         }
       ],
       "parts": [
@@ -303,6 +429,36 @@
         {
           "partId": "left-foot",
           "label": "Left foot",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "normal-calvarium",
+          "label": "Normal calvarium",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "normal-intracranial-tissue",
+          "label": "Normal intracranial tissue",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "abnormal-calvarium",
+          "label": "Abnormal calvarium",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "abnormal-intracranial-tissue",
+          "label": "Abnormal intracranial tissue",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "limited-calvarium",
+          "label": "Limited calvarium",
+          "registration": "synthetic"
+        },
+        {
+          "partId": "limited-intracranial-tissue",
+          "label": "Limited intracranial tissue",
           "registration": "synthetic"
         }
       ],
@@ -687,6 +843,153 @@
                 "left-foot"
               ],
               "localPath": "exports/r01/left-foot.mesh"
+            }
+          ],
+          "qualifications": []
+        },
+        {
+          "revisionId": "r02",
+          "status": "draft",
+          "recipeEvidence": {
+            "path": "volumetric-r02-inputs.json",
+            "bytes": 2889,
+            "sha256": "710f813c3f5dbc64cfbb3bc1172383c78eac490a07c41193cb98e42f6e6ae01e"
+          },
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "authored-pregnancy-20-weeks",
+            "millimetresPerUnit": 1.5,
+            "evidence": "volumetric-r02-inputs.json"
+          },
+          "sourceIds": [
+            "volumetric-r02-method-1",
+            "volumetric-r02-method-2",
+            "volumetric-r02-method-3",
+            "volumetric-r02-method-4",
+            "volumetric-r02-normal-femur",
+            "volumetric-r02-normal-head",
+            "volumetric-r02-abnormal-femur",
+            "volumetric-r02-abnormal-head",
+            "volumetric-r02-limited-femur",
+            "volumetric-r02-limited-head"
+          ],
+          "partIds": [
+            "normal-femur",
+            "normal-calvarium",
+            "normal-intracranial-tissue",
+            "abnormal-femur",
+            "abnormal-calvarium",
+            "abnormal-intracranial-tissue",
+            "limited-femur",
+            "limited-calvarium",
+            "limited-intracranial-tissue"
+          ],
+          "exports": [
+            {
+              "id": "normal-femur",
+              "format": "mesh",
+              "triangles": 6336,
+              "partIds": [
+                "normal-femur"
+              ],
+              "localPath": "exports/r02/normal-femur.mesh",
+              "bytes": 114080,
+              "sha256": "c1d20ad4a54b5c5e43550c87c78e839d0b65c0001e6e5cc42768ce6a9a1d1b0b"
+            },
+            {
+              "id": "normal-calvarium",
+              "format": "mesh",
+              "triangles": 17664,
+              "partIds": [
+                "normal-calvarium"
+              ],
+              "localPath": "exports/r02/normal-calvarium.mesh",
+              "bytes": 318008,
+              "sha256": "c620b97abf44f395c3c21be104c0e175ad0b39d004fd30f865f9ed5d985ccb6a"
+            },
+            {
+              "id": "normal-intracranial-tissue",
+              "format": "mesh",
+              "triangles": 8832,
+              "partIds": [
+                "normal-intracranial-tissue"
+              ],
+              "localPath": "exports/r02/normal-intracranial-tissue.mesh",
+              "bytes": 159008,
+              "sha256": "e574422a54e99ce67cc2a656e3fe8582c906d8de24c2b5300c01af013a65a2c1"
+            },
+            {
+              "id": "abnormal-femur",
+              "format": "mesh",
+              "triangles": 6336,
+              "partIds": [
+                "abnormal-femur"
+              ],
+              "localPath": "exports/r02/abnormal-femur.mesh",
+              "bytes": 114080,
+              "sha256": "dcf92ff481fda6ffb8b6a4ef6265e808b88e9e71b1e9d0a1ac5924cb0a690b49"
+            },
+            {
+              "id": "abnormal-calvarium",
+              "format": "mesh",
+              "triangles": 17664,
+              "partIds": [
+                "abnormal-calvarium"
+              ],
+              "localPath": "exports/r02/abnormal-calvarium.mesh",
+              "bytes": 318008,
+              "sha256": "f220d54cf4920330e9d8e1d9c6f0e6ca317b1753b9c487bee3a5a96985edbbb4"
+            },
+            {
+              "id": "abnormal-intracranial-tissue",
+              "format": "mesh",
+              "triangles": 8832,
+              "partIds": [
+                "abnormal-intracranial-tissue"
+              ],
+              "localPath": "exports/r02/abnormal-intracranial-tissue.mesh",
+              "bytes": 159008,
+              "sha256": "4b3b4e270cd02d52ad93553260c897c8927450280331d9da57d31172622afdb4"
+            },
+            {
+              "id": "limited-femur",
+              "format": "mesh",
+              "triangles": 6336,
+              "partIds": [
+                "limited-femur"
+              ],
+              "localPath": "exports/r02/limited-femur.mesh",
+              "bytes": 114080,
+              "sha256": "7562371d65f64899c92366fac09e27f6ad3ea4e8eb9f55c2f5b39c24c7601381"
+            },
+            {
+              "id": "limited-calvarium",
+              "format": "mesh",
+              "triangles": 17664,
+              "partIds": [
+                "limited-calvarium"
+              ],
+              "localPath": "exports/r02/limited-calvarium.mesh",
+              "bytes": 318008,
+              "sha256": "6d43fb66c9c128b49ed9b2681058a83ade09d78d150b74db28e9121e1c8f129c"
+            },
+            {
+              "id": "limited-intracranial-tissue",
+              "format": "mesh",
+              "triangles": 8832,
+              "partIds": [
+                "limited-intracranial-tissue"
+              ],
+              "localPath": "exports/r02/limited-intracranial-tissue.mesh",
+              "bytes": 159008,
+              "sha256": "9fff518d8b8869c2d0ad8a16aee80f5eff0e41b4cecc42cedd1f567c309820b8"
             }
           ],
           "qualifications": []
