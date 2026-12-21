@@ -14,10 +14,11 @@ from urllib.parse import unquote, urlsplit
 
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.contracts import validate
+from med_assets.contracts.generated import QualificationReport, QualificationView
 from med_assets.ultrasound.qualification.assembly import assemble
 from med_assets.ultrasound.qualification.captures import CaptureStore
 from med_assets.ultrasound.qualification.checks import list_checks
-from med_assets.ultrasound.qualification.ledger import Row, digest, encode, read
+from med_assets.ultrasound.qualification.ledger import digest, encode, read
 from med_assets.ultrasound.qualification.report import qualify
 from sites.workbench.baseline import open_baseline
 from sites.workbench.frontend_bundle import APP_DIST, compiled_app
@@ -207,16 +208,18 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
 
-def print_report(report: Row, *, gate: str | None, only_blocking: bool, as_csv: bool) -> bool:
+def print_report(
+    report: QualificationReport, *, gate: str | None, only_blocking: bool, as_csv: bool
+) -> bool:
     """Filter observations after evaluation. Keep the original snapshot and gate outcomes."""
-    rows = []
+    rows: list[QualificationView] = []
     blocked = False
     for row in report["views"]:
         checks = [c for c in row["checks"] if not gate or c["gate"] == gate]
         problems = [c for c in checks if c["status"] not in ("PASS", "NA", "EXEMPT")]
         blocked |= bool(problems)
         if not only_blocking or problems:
-            rows.append(dict(row, checks=problems if only_blocking else checks))
+            rows.append({**row, "checks": problems if only_blocking else checks})
     if as_csv:
         columns = ("gate", "id", "status", "observation", "action")
         writer = csv.writer(sys.stdout)

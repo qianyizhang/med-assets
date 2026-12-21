@@ -303,7 +303,8 @@ def inspect(candidate, issued, inputs):
             raise ValueError(f"Acoustic labels differ from registered {age} anatomy")
         del rebuilt
         mask = sample(c, parts, region)
-        row = dict(views=len(presets), parts=len(parts), materialCounts={})
+        counts: dict[str, list[int]] = {}
+        row = dict(views=len(presets), parts=len(parts), materialCounts=counts)
         result[age] = row
         if age != FIRST:
             p = next(p for p in presets if p["id"].endswith("--biometry-head"))
@@ -402,7 +403,7 @@ def inspect(candidate, issued, inputs):
             occupied = mask(name)
             total = int(occupied.sum())
             matching = int(np.sum(labels[occupied] == material))
-            row["materialCounts"][name] = [matching, total]
+            counts[name] = [matching, total]
             if not matching:
                 raise ValueError(f"Lost {name} in {age}")
     return result

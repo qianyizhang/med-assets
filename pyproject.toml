@@ -39,7 +39,10 @@ namespaces = false
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = [".artifacts", "node_modules", "sites"]
+extend-exclude = [
+  ".artifacts", "node_modules", "sites/anatomy-gallery",
+  "sites/workbench/build.py", "sites/workbench/ultrasound",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
@@ -52,6 +55,32 @@ indent-style = "space"
 [tool.ty.environment]
 python-version = "3.12"
 root = ["./src"]
+extra-paths = [".", "experiments/ultrasound-sweep/volumetric"]
+
+# The offline gate also passes these maintained sources to Ruff.
+[tool.ty.src]
+include = [
+  "src/assetkit",
+  "sites/workbench",
+  "src/med_assets/ultrasound/qualification",
+  "src/med_assets/ultrasound/modeled_acquisition.py",
+  "src/med_assets/ultrasound/protocol_editions.py",
+  "src/med_assets/ultrasound/protocol_specs.py",
+  "src/med_assets/ultrasound/receipt.py",
+  "src/med_assets/ultrasound/slicer_topology.py",
+  "experiments/ultrasound-sweep/volumetric",
+]
+
+# These modules use the separate scientific replay environment.
+[[tool.ty.overrides]]
+include = ["experiments/ultrasound-sweep/volumetric"]
+[tool.ty.overrides.analysis]
+allowed-unresolved-imports = ["numpy", "PIL", "scipy.**", "skimage.measure", "trimesh.**"]
+
+[[tool.ty.overrides]]
+include = ["sites/workbench/ultrasound/compare_renders.py"]
+[tool.ty.overrides.analysis]
+allowed-unresolved-imports = ["PIL"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/assetkit/tests"]
