@@ -1,0 +1,22 @@
+{
+  "bundle": "269b883a7929d68a1bd9782e88de54b15d0f80059a912f06abbad7b5054e9500",
+  "questions": {
+    "pregnancy-mid-normal--four-chamber": "Locate the spine, then count the four chambers. Use the close-up to inspect where they meet.",
+    "pregnancy-mid-normal--biometry-femur": "Can you distinguish both ends of the bright shaft from the darker cartilage?",
+    "pregnancy-mid-normal--3vt": "Follow the sweep from the four chambers. Can you locate the airway beside the arch junction on the review plane?",
+    "pregnancy-mid-normal--bladder": "Can you locate the bladder using the bony landmarks behind it?"
+  },
+  "sweepOpenings": {
+    "pregnancy-mid-normal--3vt": "guided",
+    "pregnancy-mid-normal--bladder": "full-sector"
+  },
+  "fullSectorOpenings": {
+    "pregnancy-mid-normal--four-chamber": {},
+    "pregnancy-mid-normal--biometry-femur": {
+      "saved": "dd76d094d8d6d6a627d7debaf71697c34ad5dae4587777f16da918bad05c1947",
+      "crop": "8aff09ff61877c53c2b8b04c5f0c0fe120362e72e6f9680ce9a3b521f3db7885",
+      "sector": "94c099ba7c64d528bb8f1837656aa15953c5ecf4c1ff065963fb3b232bcbc648",
+      "detail": "3b4740aea6a5a08c695b0fda2d22383fbf6afa5def1a6c56f30c3a2984f8306c"
+    }
+  }
+}

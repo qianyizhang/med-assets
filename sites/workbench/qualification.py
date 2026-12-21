@@ -14,7 +14,7 @@ from med_assets.ultrasound.qualification.assembly import assemble
 from med_assets.ultrasound.qualification.ledger import digest, encode, read
 from med_assets.ultrasound.qualification.report import qualify
 from sites.workbench.baseline import open_baseline
-from sites.workbench.frontend_bundle import compiled_app
+from sites.workbench.frontend_bundle import APP_DIST, compiled_app
 from sites.workbench.serve import WorkbenchServer
 from sites.workbench.volumetric import RegionalBundle
 
@@ -152,7 +152,7 @@ def main():
             print(report.decode())
             return
         app = Workbench.mount(
-            inputs / "sites/workbench/app/dist",
+            APP_DIST,
             inputs / "sites/anatomy-gallery/.local/recovery/viewer-inputs",
             report,
             paths,

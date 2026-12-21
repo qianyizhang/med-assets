@@ -11,23 +11,30 @@ Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-c
 
 ## Read-only qualification
 
-Run `qualification report` to print the full JSON report or select a Protocol View with `--view`. Run `qualification serve` to inspect the same snapshot in a prepared local Workbench. The launcher prints a loopback URL. Restart it to pick up changed evidence.
+Run `qualification report` to print the full JSON report or select a Protocol View with `--view`. Run `qualification serve` to inspect the same snapshot in the read-only viewer. The launcher prints a loopback URL. Restart it to pick up changed evidence.
 
 Use Python 3.12 with the project installed. Set `WORKBENCH_PYTHON` to an interpreter with Pillow for mounted evidence. Set `INPUTS` to a trusted local checkout containing the authored lesson catalog under `lessons/ultrasound-anatomy` and the original measurement verifier sources under `experiments/ultrasound-sweep/volumetric`. The public checkout alone does not include these inputs.
 
 ```sh
 sites/workbench/workbench qualification report --inputs "$INPUTS" --view "$VIEW"
+
+# Build the viewer in this checkout with Node 24 before serving.
+npm ci --ignore-scripts
+npm run workbench:check
+npm run workbench:build
 sites/workbench/workbench qualification serve --inputs "$INPUTS" --baseline "$BASELINE"
 sites/workbench/workbench qualification serve --inputs "$INPUTS" --volume "$STUDY"
 ```
 
-Serving also requires the compiled application and its build receipt at `$INPUTS/sites/workbench/app/dist` and the locked viewer dependencies at `$INPUTS/sites/anatomy-gallery/.local/recovery/viewer-inputs`. The server checks the application receipt, viewer bytes and mounted renderer before listening.
+The server loads the app and build receipt from this checkout’s `sites/workbench/app/dist`. Keep the locked viewer dependencies at `$INPUTS/sites/anatomy-gallery/.local/recovery/viewer-inputs`. The server checks the application receipt, viewer bytes and mounted renderer before listening.
 
 - With no mount, the report describes the current catalog with no selected scans.
 - Set `BASELINE` to the adopted installation to replay its selected scans and rulings. Both commands accept `--baseline`.
 - Set `STUDY` to a separate regional bundle to inspect it in the scanner. This mode keeps the qualification report unmounted and does not transfer baseline rulings.
 
 These commands cannot save a scan, submit a ruling or change the adopted installation.
+
+To verify the combined v0.3 study, serve it with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` using the printed URL and a fresh local directory. The test replays the registered comparisons, verifies full-sector and close-up behavior and checks the return to the starting image. Keep its screenshots and timing report local.
 
 ## Build and serve
 
