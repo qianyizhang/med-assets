@@ -44,6 +44,8 @@ The server loads the app and build receipt from this checkout’s `sites/workben
 
 These commands cannot save a scan, submit a ruling or change the adopted installation.
 
+To check the mounted baseline, serve it with `--baseline` and run `node sites/workbench/tests/qualification.mjs "$URL"` with the printed URL, Playwright and Chrome. For each Protocol View with an existing G8 pass, the test checks the displayed settings and compares the Standard B-mode replay with the verified saved scan. It keeps scan bytes in memory and records no rulings.
+
 To verify the combined v0.3 study, serve it with `--volume`. With Playwright and Chrome available, run `node sites/workbench/tests/fidelity.mjs "$URL" "$NEW_OUTPUT"` using the printed URL and a fresh local directory. The test replays the registered comparisons, verifies full-sector and close-up behavior and checks the return to the starting image. Keep its screenshots and timing report local.
 
 ## Build and serve
