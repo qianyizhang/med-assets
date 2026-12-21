@@ -18,13 +18,15 @@ Open the [live Gallery](https://med-assets-model-survey.landy123007.chatgpt.site
 
 ## Local checkout
 
-Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`) and Node.js 24 for the commands below. The first check runs on LFS pointers.
+Use Git LFS, `uv` (defaulting to Python 3.12 via `.python-version`), Node.js 24 with npm and a C11 compiler available as `cc` for the commands below. The first check runs on LFS pointers.
 
 ```sh
 git lfs install
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/qianyizhang/med-assets.git
 cd med-assets
-uv sync
+npm ci --ignore-scripts
+uv sync --locked
+uv sync --script experiments/ultrasound-sweep/volumetric/test_raster.py
 uv run pre-commit install
 uv run python tools/verify.py offline
 uv run pytest src/assetkit/tests
