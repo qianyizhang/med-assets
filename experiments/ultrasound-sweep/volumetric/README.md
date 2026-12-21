@@ -40,3 +40,22 @@ run_volume_check "$V/rebuild.py" --bundle "$BUNDLE" --plan "$PLAN" \
 The [builder](rebuild.py) validates the issued bundle and opening controls, rebuilds the three changed regions and keeps the prior scans as controls. It installs a fresh directory only if the full pre-capture manifest matches the registered digest and every payload verifies. The manifest retains its original generator identity. The command prints the actual checkout revision separately.
 
 The resulting volume has no new captures or assessments. It does not change the adopted installation.
+
+## Reproduce the registered scans
+
+Use the [read-only Workbench](../../../sites/workbench/README.md#read-only-qualification) with the built viewer and a prepared review directory in `LESSONS`. In a second terminal, serve the pre-capture directory with the paths from the build.
+
+```sh
+sites/workbench/workbench qualification serve --inputs "$LESSONS" --volume "$STUDY/volume"
+```
+
+In the build shell set `URL` to the printed loopback address. Use Chrome and Playwright as described in the Workbench instructions. The [browser check](../../../sites/workbench/tests/capture-volume.mjs) writes the saved acquisition for every preset. Stop the server after capture.
+
+```sh
+node sites/workbench/tests/capture-volume.mjs "$URL" "$STUDY/scans"
+uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
+  --with scikit-image==0.26.0 --with trimesh==5.2.0 --with pillow==13.0.0 \
+  python -B "$V/seal.py" "$STUDY/volume" "$STUDY/scans" "$STUDY/sealed"
+```
+
+The [sealer](seal.py) checks the renderer, image membership, file hashes, decoded pixels and registered manifest. PNG encoding can vary by browser version. If a comparison fails, retain the private results for inspection. The sealed directory is a local replay. It adds no rulings and does not replace the installed baseline.
