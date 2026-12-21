@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "kind": "model",
+      "concepts": [],
+      "assetId": "anatomy:authored:z-anatomy-right-jugular-volume",
+      "title": "Provisional right jugular",
+      "parts": [
+        {
+          "partId": "right-jugular",
+          "label": "Right internal jugular vein",
+          "registration": "native",
+          "sourcePath": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "source:z-anatomy:duplex-neck",
+          "title": "Pinned Z-Anatomy bilateral Duplex atlas extracts",
+          "sourceType": "external atlas extraction",
+          "path": {
+            "owner": "experiments/ultrasound-sweep",
+            "member": "carotid-survey/source-manifest.json"
+          },
+          "sha256": "45d90f6b75563607c41a7eb78c750e8f15d86f559c32a23b0f5cc62ec68a1a25",
+          "bytes": 3993,
+          "license": "CC BY-SA 4.0. Credit Z-Anatomy – The libre 3D atlas of anatomy and BodyParts3D – The Database Center for Life Science (original material CC BY-SA 2.1 Japan).",
+          "url": "https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/c08bde5325e35a46404d86a6bd458c484297cc2d/Z-Anatomy.zip",
+          "evidence": [
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "carotid-survey/extract_atlas.py"
+              },
+              "sha256": "65171a05c798d71cd80104bfe09c1d0a44b8577ce4577c2d1dad6b462c7f4425",
+              "bytes": 5267
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "carotid-survey/skin-display-faces.json"
+              },
+              "sha256": "35655072a4b942ce175b9a5900ae10402276c670373e9322f9989470ecc58e2e",
+              "bytes": 4088
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "prepare_scenes.py"
+              },
+              "sha256": "534a0cf260d93e5a32e68db6e2bb69f55ae44e25baa43e92f74a7ec6fd73b8f0",
+              "bytes": 5064
+            },
+            {
+              "path": {
+                "owner": "experiments/ultrasound-sweep",
+                "member": "skin_display.py"
+              },
+              "sha256": "34888400b162191508a5b2839aa1995c3bc92bffe3aac3f82b78387af827703e",
+              "bytes": 2151
+            },
+            {
+              "path": {
+                "owner": "sources/datasets/z-anatomy",
+                "member": "salivary-region/License.txt"
+              },
+              "sha256": "196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520",
+              "bytes": 2754
+            }
+          ]
+        },
+        {
+          "sourceId": "source:repo:z-anatomy-right-jugular-r01",
+          "sourceType": "repository mesh",
+          "title": "Native right internal jugular terminal rings",
+          "license": "CC BY-SA 4.0",
+          "sha256": "ce7eb40fd715f99be7d5250beafec8eaa33f4acc445e571c52127633c563c291",
+          "bytes": 62360,
+          "ref": {
+            "asset": "anatomy:z-anatomy:duplex-neck",
+            "revision": "r01",
+            "export": "right-jugular"
+          }
+        }
+      ],
+      "revisions": [
+        {
+          "revisionId": "r02",
+          "status": "draft",
+          "recipe": "cap_jugular.py",
+          "recipeEvidence": {
+            "path": "cap_jugular.py",
+            "sha256": "56fd0619a2ac5ffcbd8bd07aeb2e31ae1ae2f6665f705d372603636e521fdbed",
+            "bytes": 2509
+          },
+          "sourceIds": [
+            "source:z-anatomy:duplex-neck",
+            "source:repo:z-anatomy-right-jugular-r01"
+          ],
+          "frame": {
+            "convention": "authored-sweep",
+            "units": "scene-unit",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "case": "z-anatomy-duplex",
+            "sweep": "carotid-survey",
+            "millimetresPerUnit": 1.0,
+            "evidence": {
+              "owner": "experiments/ultrasound-sweep",
+              "member": "carotid-survey/source-manifest.json"
+            }
+          },
+          "partIds": [
+            "right-jugular"
+          ],
+          "exports": [
+            {
+              "id": "right-jugular",
+              "format": "mesh",
+              "role": "scan-context",
+              "sha256": "2c2c0bd037dc45d334a3f8431df3c72750e7ff19c773b3637ac07564be738573",
+              "bytes": 62672,
+              "triangles": 3480,
+              "partIds": [
+                "right-jugular"
+              ],
+              "localPath": "exports/r02/right-jugular.mesh"
+            }
+          ],
+          "qualifications": []
+        }
+      ]
+    }
+  ]
+}
