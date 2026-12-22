@@ -19,9 +19,9 @@
   },
   "body/2d-v4/whole-body-anatomy-v4-spatial/README.md": {
     "importSha256": "ef1bc9a5bcf78f42c020cb57570d4d21dd23721eff6afd38038fdf4f32c0d42e",
-    "currentSha256": "d9fd58cda838af0f3d981766bdf8ec2f299ef7ef9a5b6f90215149d8c29421d3",
-    "changeCommit": "5f5cb448f1cc8a5a3c8485f184afbcd33b703647",
-    "reason": "Link the current import ledger under sources/imports and distinguish canonical previews from the retained review."
+    "currentSha256": "cc945744f32d1a88dd85682facc183dd377fd162de4f86db012500af4b919054",
+    "changeCommit": "3ea58e16b6ade88f340604c98466bc36d537226a",
+    "reason": "Link the current import ledger under sources/imports and distinguish canonical previews from the retained review. Point to the original spatial review, sheets and checksum list in the import revision."
   },
   "body/2d-v4/whole-body-anatomy-v4-spatial/manifest.json": {
     "importSha256": "46577d1fb15b9dc9235e4caca59c062711af1eac109d08121b9bbe024ebbe55d",
@@ -31,9 +31,9 @@
   },
   "body/anatomy-workshop-r1/README.md": {
     "importSha256": "901b2eea01402cda9fc3fac02c751db0a3256020bf19c15bd0b55c3d9a56b987",
-    "currentSha256": "5a52373f78a34b4a79d161c67fb5978e8dd73dfc785a63bee31de4b98a34efd5",
-    "changeCommit": "0ee4bb6b3bfefb874609ee97f7aff3f2019b5edb",
-    "reason": "Identify shared corrected Workshop meshes and the recovery route for original patch inputs. Document on-demand recovery of the original Blender scene."
+    "currentSha256": "fd71fa53fa35132145a65c7aeeb9db3415ba050a4a048d9508fb1b38bf8214bf",
+    "changeCommit": "3ea58e16b6ade88f340604c98466bc36d537226a",
+    "reason": "Identify shared corrected Workshop meshes and the recovery route for original patch inputs. Document on-demand recovery of the original Blender scene. Describe exact UV layout replay from the compact Workshop scene."
   },
   "body/anatomy-workshop-r1/body-3d-assets/build_collection.py": {
     "importSha256": "e237e564267b23f2232cd12057adcf37b7e8f2c68273735e9b511e1908b59d8c",
@@ -85,21 +85,21 @@
   },
   "heart/Cardiac_Atlas/create_teaching_plates.py": {
     "importSha256": "304224ba859d513581f00e0e7dee62dc740267814bcab68484e30c3788601b7d",
-    "currentSha256": "0f20c9a3a13b92082d39cdaf2141712edf70944459d386e582a2113447087d59",
-    "changeCommit": "f005cb2a94baf510ecb617a88f0cf9aee71f848d",
-    "reason": "Restore missing external base-color and normal maps from the verified package GLBs."
+    "currentSha256": "a96829bd78a9509ca18ec2079d78370900f582a836f1bd69afb742bdb3f67752",
+    "changeCommit": "3ea58e16b6ade88f340604c98466bc36d537226a",
+    "reason": "Restore missing external base-color and normal maps from the verified package GLBs. Check for the regenerated UV layout before building the texture plate."
   },
   "heart/Cardiac_Atlas/docs/README.md": {
     "importSha256": "123845eb681078c61f813c5d8ee0eb54570b13c038b8dd5ffa88a4263abb13a8",
-    "currentSha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d",
-    "changeCommit": "0ee4bb6b3bfefb874609ee97f7aff3f2019b5edb",
-    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging. Document on-demand recovery of the original Blender scene."
+    "currentSha256": "d7158c4cee91ce408e0ac81c2a63ce9032c9d5bd37acc5c82a0fced2e1dd7311",
+    "changeCommit": "3ea58e16b6ade88f340604c98466bc36d537226a",
+    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging. Document on-demand recovery of the original Blender scene. Require the restored original atlas and regenerated UV layout for a complete package."
   },
   "heart/Cardiac_Atlas/package_deliverables.py": {
     "importSha256": "a9efbe569f28df5e0206b73905628914850210ddd3dff8d6276267aa8e6714b0",
-    "currentSha256": "d808f52425b4ccd3616ad2cfc119caacf9676d88169bc3881efe922369c33900",
-    "changeCommit": "fcb63fd93cec29ffa5a678ccd454bbbbbd27063f",
-    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging."
+    "currentSha256": "e2cecf34ec22212b256effbf1aa32b214b9946872c4c4428e00711c6486f37e4",
+    "changeCommit": "3ea58e16b6ade88f340604c98466bc36d537226a",
+    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging. Refuse incomplete model packages missing the scene or the UV layout."
   },
   "heart/Cardiac_Atlas/render_normal_diagnostic.py": {
     "importSha256": "4bd8c13e13ccef32627c79f5869ced34daee24fa464dd7c253f6968b338d23f6",
@@ -154,5 +154,11 @@
     "currentSha256": "06c623498a9661d85ab0cd2e8dc8441ac545d83b312c652f8bd979d2c6a1d69d",
     "changeCommit": "3feeb801a108582e1894d31b7a809b5759ef434f",
     "reason": "Export the nine synthetic heart volume formats on demand from the original NPZ and verify their imported identities."
+  },
+  "body/2d-v4/whole-body-anatomy-v4-spatial/validation.json": {
+    "importSha256": "8216564e14b00aa4b20f098533bbd7592afa8dc4c3647327acd7142826f9653e",
+    "currentSha256": "ad36bb8fdd99ee3938e97439e876cc06eaed5dc7ddebe22d9f249ef7bc437f8a",
+    "changeCommit": "3ea58e16b6ade88f340604c98466bc36d537226a",
+    "reason": "Retain dated findings and measurements after retiring the contact sheet inventory."
   }
 }
