@@ -9,6 +9,8 @@ Open the [local Workbench](http://127.0.0.1:8874/development/) to see which swee
 
 Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review) defines the assessments. The [sealed review packages](../../experiments/ultrasound-sweep/development/asset-reviews/) retain their authored paths and evidence.
 
+The separate [guided player](guides/README.md) uses the registered cardiac study for local scanning across mid-trimester pregnancy, adult abdomen and adult heart.
+
 ## Open a prepared Workbench on macOS
 
 After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. The registered combined study and the separate [articulated fetal heart study](../../experiments/ultrasound-sweep/volumetric/README.md#rebuild-the-articulated-fetal-heart) enable paired comparisons and guided sweeps. The launcher keeps the frozen combined study. The previous registered heart study retains its original guided paths. Other unregistered previews lack these controls. Stop the server with Control–C.

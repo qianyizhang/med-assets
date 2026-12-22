@@ -100,6 +100,10 @@ arm abduction, or supine flattening.
 | Term | Meaning |
 | --- | --- |
 | Adverse control | A deliberate change used to test whether verification catches a problem. For example, replace an image while keeping its old receipt and check that verification rejects it. For a protected comparison, change the simulation and check that the protected pixels stay identical. |
+| Scan region | A scannable anatomical area or pregnancy stage in the player. A **regional volume** supplies its coordinate frame, contact surfaces, acoustic field and display meshes. Several guides can share the same volume. |
+| Guided action | A learning task with an objective and one or more steps. A step can use a sweep, a saved probe position or an anatomy comparison. The player calls a guided action a **guide**. |
+| Guide step | A named stop with a cue and a target, such as a protocol view. The same step supports demonstration (**Watch**), an attempt with positioning hints (**Practice**) and free scanning (**Explore**). Moving independently retains the selected stop for return. |
+| Protocol View | A reusable acquisition target with its required landmarks. Different cases and probe poses can illustrate the same target. A saved preset records one specific acquisition. |
 | Probe pose | Position and orientation of the transducer relative to the patient, including its contact point and indicator direction. Orbiting the viewing camera preserves the probe pose. |
 | Scan plane | The two-dimensional slice through the anatomy defined by the beam direction and the lateral axis of the probe. |
 | Imaging field | The part of the scan plane sampled by the probe. In the thyroid tour a linear array samples parallel lines across a rectangle of specified width and depth. |

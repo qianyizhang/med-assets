@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Ultrasound · Guided scanning</title>
+  </head>
+  <body>
+    <aside id="rail">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M15 5q3 2 6 0M12 10q6 4 12 0M9 15q9 6 18 0M6 21q12 8 24 0M3 27q15 10 30 0" /></svg
+        ><strong>Ultrasound</strong
+        ><button
+          id="collapse"
+          title="Collapse navigation"
+          aria-label="Collapse navigation"
+          aria-expanded="true"
+          data-icon="side"
+        ></button>
+      </div>
+      <div class="browse">
+        <h2>Scan regions</h2>
+        <nav id="regions" aria-label="Scan regions"></nav>
+        <div class="guideList">
+          <h2>Guides</h2>
+          <nav id="guides" aria-label="Guides"></nav>
+        </div>
+      </div>
+      <div class="about">
+        <button id="about" data-icon="info" title="Player help" aria-label="Player help">
+          <span>How to scan</span>
+        </button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div class="crumb">
+          <span id="area"></span><span class="separator">/</span><strong id="guide"></strong>
+        </div>
+        <div class="switch modes" aria-label="Learning mode">
+          <button id="watch" data-icon="play">Watch</button
+          ><button id="practice" data-icon="target">Practice</button
+          ><button id="explore" data-icon="orbit">Explore</button>
+        </div>
+        <button
+          title="Expand workspace"
+          aria-label="Expand workspace"
+          id="expand"
+          data-icon="expand"
+        ></button>
+      </header>
+      <div id="studio">
+        <section id="world" aria-label="Interactive 3D anatomy">
+          <canvas
+            id="twin"
+            tabindex="0"
+            aria-label="3D anatomy and probe. Drag, or use arrows with the selected tool."
+          ></canvas>
+          <div class="intro">
+            <div class="eyebrow" id="step"></div>
+            <h1 id="heading"></h1>
+            <p id="cue"></p>
+          </div>
+          <div id="viewtools">
+            <button id="zin" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button
+            ><button id="zout" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button
+            ><button id="home" title="Reset camera" aria-label="Reset camera" data-icon="reset"></button>
+          </div>
+          <select id="echoPhase" aria-label="Adult cardiac phase" hidden></select>
+          <div id="phase" class="switch">
+            <button id="eject">Ejection</button><button id="fill">Filling</button
+            ><button
+              id="cycle"
+              data-icon="cycle"
+              aria-label="Alternate valve positions"
+              title="Alternate valve positions"
+            ></button>
+          </div>
+          <div id="names"></div>
+          <div id="lower">
+            <div id="picked" hidden>
+              <strong id="part"></strong><button id="isolate">Isolate</button
+              ><button
+                id="clear"
+                data-icon="close"
+                title="Clear selection"
+                aria-label="Clear selection"
+              ></button>
+            </div>
+            <div id="views">
+              <button
+                id="focus"
+                title="Focus anatomy"
+                hidden
+                data-icon="target"
+                aria-label="Focus anatomy"
+              ></button
+              ><select id="scope" aria-label="Anatomy view"></select
+              ><select id="inspect" aria-label="Inspect a structure"></select
+              ><button id="plane" aria-pressed="true" data-icon="layers">Plane</button>
+            </div>
+            <div id="tools" class="switch">
+              <button id="orbit" data-icon="orbit">Orbit</button
+              ><button id="move" data-icon="move">Move probe</button
+              ><button id="tilt" data-icon="tilt">Tilt</button
+              ><button id="roll" data-icon="rotate">Rotate</button>
+            </div>
+            <div id="hint">Drag to orbit · Scroll to zoom · Shift-drag to pan</div>
+          </div>
+          <div id="notice" role="status" hidden></div>
+        </section>
+        <section id="monitor" aria-label="Ultrasound and reference">
+          <div class="panelbar">
+            <h3><i></i>Simulation</h3>
+            <div class="switch">
+              <button id="gray" aria-pressed="true">B-mode</button><button id="overlay">Overlay</button>
+            </div>
+          </div>
+          <div class="screen">
+            <canvas id="scan" width="500" height="350" aria-label="Live simulated ultrasound"></canvas>
+          </div>
+          <div class="instrument">
+            <span id="frequency"></span><span id="context"></span><button id="zoom">Full sector</button>
+          </div>
+          <div class="panelbar">
+            <div class="switch">
+              <button id="reference" aria-pressed="true">Reference</button
+              ><button id="anatomy">Anatomy</button>
+            </div>
+            <a id="source" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <button id="still" aria-label="Enlarge reference and compare with simulation">
+            <img id="ref" alt="" /><span id="refCaption"></span>
+          </button>
+          <div id="section" hidden>
+            <canvas
+              id="map"
+              width="500"
+              height="350"
+              aria-label="Tissue map in the current scan plane"
+            ></canvas>
+            <div id="key"></div>
+          </div>
+        </section>
+        <div id="loading" role="status">
+          <span id="loadText">Opening the study…</span><button id="retry" hidden>Retry</button>
+        </div>
+      </div>
+      <footer>
+        <div id="practiceHint" hidden></div>
+        <div class="transport">
+          <button id="play" data-icon="play">Play guide</button
+          ><button id="previous" data-icon="prev" aria-label="Previous stop" title="Previous stop"></button
+          ><button id="next" data-icon="next" aria-label="Next stop" title="Next stop"></button>
+        </div>
+        <div class="track">
+          <input type="range" id="slider" min="0" value="0" aria-label="Guide position" />
+          <div id="stops"></div>
+        </div>
+        <output id="position"></output>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="panelbar">
+        <h3 id="dialogTitle"></h3>
+        <button id="close" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="dialogContent"></div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
