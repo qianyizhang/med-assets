@@ -329,6 +329,11 @@ class Revision(AssetModel):
     release_version: str | None = Field(default=None, pattern=RELEASE_VERSION)
     retention_reason: str | None = None
     geometry_variant: GeometryVariant | None = None
+    source_refs: tuple[ExportRef, ...] = ()
+
+    @property
+    def upstream(self) -> tuple[ExportRef, ...]:
+        return self.source_refs + ((self.geometry_variant.ref,) if self.geometry_variant else ())
 
     def validate_invariants(self, asset_id: str) -> None:
         if not self.id.strip():

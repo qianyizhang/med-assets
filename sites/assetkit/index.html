@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AssetKit · Local library</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/similar.css" />
+    <link rel="icon" href="data:," />
+    <script type="importmap">
+      { "imports": { "three": "/vendor/build/three.module.js" } }
+    </script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#"
+        ><svg
+          width="28"
+          height="28"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        >
+          <path d="M16 2 30 10 16 18 2 10Z" fill="#b2ded2" />
+          <path d="m2 16 14 8 14-8M2 22l14 8 14-8" /></svg
+        >AssetKit</a
+      >
+      <nav aria-label="Main">
+        <a href="#" data-page="library">Library</a
+        ><a href="#relationships" data-page="relationships">Relationships</a
+        ><a href="#similar" data-page="similar">Similar assets</a
+        ><a href="#maintenance" data-page="maintenance">Maintenance</a>
+      </nav>
+      <div class="spacer"></div>
+      <span class="local">Local · Review</span
+      ><button id="refresh" title="Refresh repository data" aria-label="Refresh repository data">
+        ↻
+      </button>
+    </header>
+    <div id="notice" role="status"></div>
+    <main id="main"><p class="empty">Reading asset records…</p></main>
+  </body>
+</html>

@@ -286,6 +286,7 @@ def test_inventory_detects_exact_and_near_duplicates() -> None:
     assert torso.active_exports == 2
     assert torso.asset_count == 2
     assert torso.total_bytes == 7_800_000
+    assert torso.checkout_bytes == 0  # Unverified in-memory declarations.
     assert torso.donors == ("HRA female skin v1.3",)
     assert torso.frames == ("authored-sweep",)
 
@@ -337,3 +338,76 @@ def test_cli_inventory_live_repo_json() -> None:
     assert payload["summary"]["assets"] > 0
     assert any(c["key"] == "torso" for c in payload["nearDuplicates"])
     assert all(c["assetCount"] >= 2 for c in payload["nearDuplicates"])
+
+
+def test_inventory_separates_aliases_pointers_recovery_and_missing_inputs() -> None:
+    from assetkit.recovery import GalleryRecovery
+
+    def export(name: str, size: int, status: str, *, recovery: bool = False) -> Export:
+        digest = name[0] * 64
+        return Export(
+            id=name,
+            path=f"models/test/{name}.glb",
+            format="glb",
+            sha256=digest,
+            bytes=size,
+            storage_status=status,
+            recovery=GalleryRecovery(kind="gallery", route=f"/assets/{digest}/{name}.glb")
+            if recovery
+            else None,
+        )
+
+    original = export("a", 11, "verified")
+    retained = (
+        export("b", 17, "pointer-match"),
+        export("c", 23, "missing", recovery=True),
+        export("d", 29, "missing"),
+        export("e", 31, "mismatch", recovery=True),
+    )
+    asset = Asset(
+        id="anatomy:test",
+        title="Test",
+        kind="model",
+        owner_dir="models/test",
+        revisions=(
+            Revision(id="first", status="maintained", exports=(original,)),
+            Revision(id="alias", status="maintained", exports=(original,)),
+            Revision(id="comparison", status="retained", exports=retained),
+        ),
+    )
+    registry = AssetRegistry(assets=(asset,))
+    report = build_inventory(registry, DeliveryGraph())
+    summary = report.summary
+    assert summary.exports == 6 and not report.exact_duplicates
+    assert summary.footprint.paths == 5
+    assert summary.total_bytes == summary.footprint.declared_bytes == 122
+    assert summary.footprint.unique_hash_bytes == 111
+    assert summary.footprint.hydrated_bytes == 11
+    assert summary.footprint.pointer_bytes == 17
+    assert summary.footprint.recovery_only_bytes == 23
+    assert summary.footprint.unverified_bytes == 60
+    assert summary.by_storage == {"hydrated": 2, "pointer": 1, "recovery-only": 1, "unverified": 2}
+    assert summary.footprint.checkout_bytes == 28
+    assert summary.footprint.to_dict()["checkoutBytes"] == 28
+    assert report.heaviest_assets[0].checkout_bytes == 28
+    assert summary.footprint_by_lifecycle["maintained"].exports == 2
+    control = build_inventory(registry, DeliveryGraph(), lifecycle="retained")
+    assert control.summary.footprint == summary.footprint_by_lifecycle["retained"]
+    assert control.summary.by_lifecycle == {"retained": 1}
+    assert control.heaviest_assets[0].checkout_bytes == 17
+    assert "Recovery only" in format_inventory_report(control)
+
+
+def test_inventory_filters_by_revision_and_counts_only_matching_readers() -> None:
+    registry, delivery = _sample_registry_and_delivery()
+    filtered = build_inventory(registry, delivery, lifecycle="maintained", query="ovary-copy-r01")
+    assert filtered.summary.exports == 1
+    assert filtered.heaviest_assets[0].consumer_count == 0
+    assert build_inventory(registry, delivery, lifecycle="draft").summary.exports == 3
+    assert build_inventory(registry, delivery, lifecycle="retired").summary.exports == 0
+
+
+def test_cli_inventory_rejects_unknown_lifecycle() -> None:
+    result = CliRunner().invoke(app, ["--repo", str(REPO), "inventory", "--lifecycle", "stale"])
+    assert result.exit_code == 2
+    assert "Unknown lifecycle" in result.output

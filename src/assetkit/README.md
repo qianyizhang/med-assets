@@ -63,6 +63,14 @@ Gallery Library entries and recipe inputs appear in `impact`. A candidate Librar
 
 Search with `assetkit find liver` to see declared models, parts, consumers and matching `undeclared_files` in one response. File results show the path, role and availability. Only package declarations supply revision IDs and export pins. Use `assetkit validate --strict` before adopting a dependency.
 
+## Local library
+
+Run `uv run assetkit serve` for the [local viewer](../../sites/assetkit/README.md). Use `uv run assetkit library` for JSON, `uv run assetkit audit` for unregistered files and findings, and `uv run assetkit inventory --lifecycle retained` for stored revisions. Declared bytes count export keys. Checkout bytes count each local path once.
+
+## Check reuse before registration
+
+Use `uv run assetkit reuse <repository-relative-file>` with a GLB or packed mesh. Add `--base <asset>@<revision>:<export>` to include a known donor. Inspect [similarity evidence](../../reviews/asset-similarity/README.md) before deciding whether to reuse a named part or create a variant.
+
 ## Inspect a teaching review
 
 Use the export key to see the task, scores and evidence attached to the exact file.

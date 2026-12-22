@@ -1,0 +1,1281 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "left": "anatomy:authored:breast-worked-fat@worked-fat-r02:left-focused-fat",
+      "right": "anatomy:authored:breast-worked-fat@worked-fat-r02:left-survey-fat",
+      "choice": "Variant",
+      "note": "The left focused visit uses the native placement and the survey uses a supine pose. The two issued meshes differ and both visits still bind them.",
+      "hashes": [
+        "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c",
+        "7e5f6bd134e0070a2ac0b1ea7d602aca21b3adf55c994deefe6313bba4e011b2"
+      ],
+      "evidence": "53774f4e9f6758f67e2dd850f1be85f64ebbf7f1f67601e3091514154543edd3"
+    },
+    {
+      "left": "anatomy:authored:breast-worked-fat@worked-fat-r02:left-focused-fat",
+      "right": "anatomy:authored:breast-worked-fat@worked-fat-r03:left-fat",
+      "choice": "Investigate",
+      "note": "Keep focused r02 in issued visits. One left r03 shell can serve the focused and survey tasks. The 250-position player comparison passed, but the anterior tip still has pits and the deep boundary is hard to follow in grayscale. Reassess those views and the exact pose before adoption. See the independent breast fat review.",
+      "hashes": [
+        "cef66a1197a3bed2e8c767bf90360028fc1ccdff14e7da012dd9516b797c1b7c",
+        "ed1b558b58510f0db67239da76ca6b37e43b99b7ffe8b3eeeedeb9bf6eaec4a6"
+      ],
+      "evidence": "91b3295e574e95ec08f5740a5e92a1314f2589eb0d48c1360dd5d61e875a5d41"
+    },
+    {
+      "left": "anatomy:authored:breast-worked-fat@worked-fat-r02:left-survey-fat",
+      "right": "anatomy:authored:breast-worked-fat@worked-fat-r03:left-fat",
+      "choice": "Investigate",
+      "note": "Keep the issued survey placement and pose. Removing the trial pose matched all 75 tested positions, while moving the native shell 1 mm changed both image layers at all 75. Shared left geometry is viable. Resolve the tip defects and weak grayscale boundary before switching the survey.",
+      "hashes": [
+        "7e5f6bd134e0070a2ac0b1ea7d602aca21b3adf55c994deefe6313bba4e011b2",
+        "ed1b558b58510f0db67239da76ca6b37e43b99b7ffe8b3eeeedeb9bf6eaec4a6"
+      ],
+      "evidence": "fce94dec1b0e361f58646d23de2b08c68a051354542fe42307a6d6df252c6988"
+    },
+    {
+      "left": "anatomy:authored:breast-worked-fat@worked-fat-r02:right-survey-fat",
+      "right": "anatomy:authored:breast-worked-fat@worked-fat-r03:right-survey-fat",
+      "choice": "Investigate",
+      "note": "Keep the issued right survey on r02. Reject r03 for changed placements. Float32 repacking produced 22 strict crossings at +10 mm and 28 at +16 mm. Keep r03 as the pinned input and control for r04. The isolated repair cleared 32 additional stress draws. Adoption still needs form and grayscale review.",
+      "hashes": [
+        "c36ed32e226bf61a12055584318b216da71b7f971ef27927a31c5b799638590d",
+        "9f9e7b27c4e73231f7b2bd11f4523566cc92b078a4883898297878fd3ea46cc0"
+      ],
+      "evidence": "45ed34de0104208dbf5c5cabf8b278122cb6849388112c92ae51d4635d530783"
+    },
+    {
+      "left": "anatomy:authored:pregnancy-first@early-torso-r02:torso",
+      "right": "anatomy:authored:pregnancy-first@r03:torso",
+      "choice": "Variant",
+      "note": "The early and placental sweeps already share one 48,000-triangle torso file. Keep both runtime bindings. There is no second payload to retire.",
+      "hashes": [
+        "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a",
+        "39f34ff00f9d02eef0f9ddf2c45a41137b37fe388106fd0d145865beb1fdb12a"
+      ],
+      "evidence": "4d688b5a2b3b0abcf2091e06ac8d887c9eebf3e4381ebfef4e164e5646bfc1ac"
+    },
+    {
+      "left": "anatomy:authored:pregnancy-late@r01:fetus",
+      "right": "anatomy:authored:pregnancy-late@r03:fetus",
+      "choice": "Variant",
+      "note": "The fetal surfaces differ. Keep the original input to the correction recipe and the later presentation mesh used by the late-pregnancy sweep.",
+      "hashes": [
+        "8729365bcfc5d7061acc960dd26bf499b615b61773787554f34ec7e49f286705",
+        "a43f3158564cd085034cc187b4330bdb812c1f22875092454cb8ac3faf54471c"
+      ],
+      "evidence": "9a84e0423acd84ac05b59dd446fdab616293f77b7b74dad3f2bbc739a3aa5c81"
+    },
+    {
+      "left": "anatomy:authored:spinal-roots@authored-roots-r04:relationships",
+      "right": "anatomy:authored:spinal-roots@teaching-economy-r02:relationships",
+      "choice": "Variant",
+      "note": "The 104 surfaces match. The lighter edition repacks normals. Keep the exact authored model for the packing recipe and the landmark control. Its separate redistribution rights are unresolved.",
+      "hashes": [
+        "a37783fbd1ad25ba9a2bcfbed1419a2d3f655b42cec643bf32a77266ca82a9d0",
+        "eba3e49c05e2f1a4f2c08b107eefa48eb32d14796dd1ce5bac9413138b404ca9"
+      ],
+      "evidence": "124596d11078124fb47cf44e8280fc06497056d468225daf5a187b6c5a21ee59"
+    },
+    {
+      "left": "anatomy:authored:z-anatomy-carotid-fork@r01:left-eca",
+      "right": "anatomy:authored:z-anatomy-carotid-fork@r01:right-eca",
+      "choice": "Unrelated",
+      "note": "The left and right external carotid artery occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "7834506c26b1a58a99b6744f42150e886a335036206545ecfde0c98fb7b939e3",
+        "1550c10be52bc43a6a18cb916b8289dd48324358b44fe02d9cf5b649682d68db"
+      ],
+      "evidence": "c7785bdc8de1d7d991d0e3e57e95908d9e1963a14db8341df613387bdfabe2bd"
+    },
+    {
+      "left": "anatomy:authored:z-anatomy-carotid-fork@r01:left-ica",
+      "right": "anatomy:authored:z-anatomy-carotid-fork@r01:right-ica",
+      "choice": "Unrelated",
+      "note": "The left and right internal carotid artery occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "da958b3aba6ceb0b96b3383e891a543d24e7c4004ebfa2c3be9e1af342b91fee",
+        "81f5b155a4d3e01fcab7043dc0d6a52c324307f8ce25aa23d948ac995c78706f"
+      ],
+      "evidence": "b8f7bd1a146477c6e82c0b08fb7524239716add4a3dead595b081b35af3d7f66"
+    },
+    {
+      "left": "anatomy:bp3d:adrenals@atlas-locator-r02:teaching",
+      "right": "assembly:s1233:adrenal-locator@r05:regional",
+      "choice": "Alternative",
+      "note": "The BP3D and s1233 adrenal studies come from different subjects and frames. Their relative positions cannot be exchanged.",
+      "hashes": [
+        "de52cd888b8e169e2b729376d749975db05fa4cbca13a65a5e2f943aaf233afa",
+        "20ad1b99a09e13dbbe240ed122bf70e648d8f2c526a79030040fee58472ff118"
+      ],
+      "evidence": "920ff238769bd2ae3b7e6c3ff3caff0871acd9f627423f347454d64ed500ec94"
+    },
+    {
+      "left": "anatomy:bp3d:femoral-marrow-cutaway@teaching-economy-r01:teaching",
+      "right": "assembly:bp3d:marrow-container@illustrative-r03:container",
+      "choice": "Alternative",
+      "note": "The femoral cutaway exposes the trabecular network. The comparison container teaches the opened rim. Neither the shape nor the supported selection matches.",
+      "hashes": [
+        "98c2e5ababce25387867803659b77f04ff1849d29c48fab65ad09b387e75b3d7",
+        "17d3b2a45d4bc369cbb3ca770a48c550e0bf5438f8112b7a7bd31d2cbd12a02c"
+      ],
+      "evidence": "65745520875d68c72f7fe1ba5cf6fed26726be7f5241aeb73e3f8eb8579203e2"
+    },
+    {
+      "left": "anatomy:bp3d:pharynx-larynx@r03:regional",
+      "right": "anatomy:bp3d:pharynx-larynx@teaching-economy-r01:regional",
+      "choice": "Variant",
+      "note": "The lighter pharynx and larynx study changes six meshes. Keep the full regional source for contraction replay. Close fiber study is outside the compact task.",
+      "hashes": [
+        "d691a60f12d448b9b36d362270429c672c01c7fae0f10a8789ef188dd4c08530",
+        "6145abfa541670441bdc7b61978121dc4f5d2730731b873a76b9fff1428d7bff"
+      ],
+      "evidence": "942ce80422925f9da8f711ab54003afbc20a78000edecbf535daadd7ec0b9a22"
+    },
+    {
+      "left": "anatomy:bp3d:skeleton@source-candidate-03:skeleton",
+      "right": "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "choice": "Variant",
+      "note": "The compact skeleton changes 23 of 271 objects. Keep the original for the skeletal recipe and its exact plates. The complete input is already in Gallery recovery.",
+      "hashes": [
+        "d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e",
+        "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c"
+      ],
+      "evidence": "8743cd234e77f0dade85b036b686117a8a25a5944dd642e3f8e51597baf56c92"
+    },
+    {
+      "left": "anatomy:bp3d:skeleton@source-candidate-03:skeleton",
+      "right": "assembly:bp3d:l3-l4-disc@l3-l4-disc-2026-10-23:context",
+      "choice": "Variant",
+      "note": "The original skeleton contains the three lumbar context objects. Reuse the current skeleton preset for orientation. The disc exercise remains an independent selection.",
+      "hashes": [
+        "d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e",
+        "d476f7efe89cea84fa3a7670b505e557c328ddae10526cc4083e4c95313b80d5"
+      ],
+      "evidence": "a5b0a02bf39decffeb6fc1a54452a3635984b0f74ad8edf6dd0a17b4251ad659"
+    },
+    {
+      "left": "anatomy:bp3d:skeleton@source-candidate-03:skeleton",
+      "right": "assembly:bp3d:second-costal@second-costal-2026-10-23:context",
+      "choice": "Variant",
+      "note": "All nine costal context objects occur on the original skeleton. The compact skeleton changes both second ribs. Preserve the original for the exact cartilage exercise.",
+      "hashes": [
+        "d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e",
+        "181d3e175e93702bb52f98535f2ebfe1d9387425dd432f19318161db7db99f05"
+      ],
+      "evidence": "bbdbb7cd5be46eecbad18dfc6ef574623dcd341c3678d0fd6d1450a494610981"
+    },
+    {
+      "left": "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "right": "assembly:bp3d:l3-l4-disc@l3-l4-disc-2026-10-23:context",
+      "choice": "Presentation",
+      "note": "All three lumbar context objects occur in the compact skeleton. Reuse that view for orientation and retain the separately assessed disc exercise.",
+      "preferred": "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "hashes": [
+        "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+        "d476f7efe89cea84fa3a7670b505e557c328ddae10526cc4083e4c95313b80d5"
+      ],
+      "evidence": "4f3b2da3f44a20beb0ac37cff54cb8f7e775217c83e355a431bee783ce85c6c2"
+    },
+    {
+      "left": "anatomy:bp3d:skeleton@teaching-economy-r01:skeleton",
+      "right": "assembly:bp3d:second-costal@second-costal-2026-10-23:context",
+      "choice": "Variant",
+      "note": "Seven context bones match the compact skeleton. Both second ribs fail the exact corner match. Preserve the costal landmarks beside the sternum and use the skeleton for whole-body orientation.",
+      "hashes": [
+        "ca10c44878ec836c63882855b9af29193e637773059dbc33b15daff044c2bb3c",
+        "181d3e175e93702bb52f98535f2ebfe1d9387425dd432f19318161db7db99f05"
+      ],
+      "evidence": "1175b47a6f18dbc0ebddc3e7d31cdcb991c4b9bc3ca81a7a2f58eddaac56c1e9"
+    },
+    {
+      "left": "anatomy:bp3d:skin@bp3d-envelope-r01:envelope",
+      "right": "anatomy:bp3d:skin@teaching-economy-r01:envelope",
+      "choice": "Variant",
+      "note": "The two skin envelopes use different tessellation. The original drives the BP3D replay and the lighter surface has its own teaching assessment.",
+      "hashes": [
+        "d86719833a17dc7b45c8eb970498f1e2feefd352b5812942f4b147a9ffcfbe4f",
+        "e89de0c33f094e76ba909ba1d5a46a46cf994c0850c080abbf4be43993600b9d"
+      ],
+      "evidence": "02313a9694f45ac4c1b2f59c1bae8506cb4bb69ae72e510f9b659625d276f987"
+    },
+    {
+      "left": "anatomy:bp3d:small-intestine@source-candidate-v4:surface",
+      "right": "anatomy:bp3d:small-intestine@teaching-economy-r01:surface",
+      "choice": "Variant",
+      "note": "The 96,240-triangle input and its 86,616-triangle teaching derivative have different topology. Keep the input for replay and the lighter export for the attachment exercise.",
+      "hashes": [
+        "a9459afc67cb13c28084b518615fdbb5e05c135a47eafa3036908139aece94da",
+        "b5bb67aae18a3fa305cbf29f7d1464cdfdc9d9d22b8dbb6de6c48efb03f0b190"
+      ],
+      "evidence": "29643dc54128dcb2abd5b0c8402b39079045eaaf3a583dbb0dea8daedcc47cb3"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f"
+      ],
+      "evidence": "233cdd689b357a398956f1d68ee3053507ca646daf8847173ed748e2a82474af"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "choice": "Variant",
+      "note": "The older economy Atlas changed the tessellation of four chamber walls. Preserve the exact great-vessel control. A related exterior, cutaway or moving scene cannot stand in for that file.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813"
+      ],
+      "evidence": "86862ea9de4badaf88fa9f1b0c0c0b2f466e0848dc1fd49498a7b63324cdae88"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263"
+      ],
+      "evidence": "17bfc825cf29c4d56036e793bb34ba8bd69413faa5b509304f989bfa3a33e116"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "choice": "Variant",
+      "note": "The 142 cutaway surfaces agree at rest. One import is a fixed end-diastolic cutaway and the other carries a 0.8-second cycle. Both are native inputs.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f"
+      ],
+      "evidence": "78b55b9d0bc5d0c64c76af9d397469372a47ba379354cc59d78120146255063c"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1"
+      ],
+      "evidence": "1cc631f0e9d580f75f2e4b35af1875747b0925f43967b77ba53461d0b0c40e5d"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480"
+      ],
+      "evidence": "93380e465da4a0ddba8f9743d2d3a81d9fa9ffcc3db0fcc191388f25ad0fe8f1"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-cutaway",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "The cutaway has its own section geometry and frame. The combined Workshop fit is a different delivery with its own visibility rule. A direct isolated fit was not confirmed.",
+      "hashes": [
+        "ca35a510737041d538a43cb24f494a1463605bf6b9bd511a01abf52c15bed12a",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "a64b148f9af8b18c00dc7e2ab4b7486a444d7e0b5585bdf8bf5130a0c6993dde"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "choice": "Variant",
+      "note": "The economy control contracts four chamber walls and preserves 243 other objects. Retain the full import for replay and the smaller control for the signed before-and-after comparison.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813"
+      ],
+      "evidence": "6744bb25300dea4dcfe21a3298047e4befe4ad22de969965962e3a698f6e8fd6"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "choice": "Variant",
+      "note": "The resting clinical surfaces agree. Keep the 0.8-second animated source for motion and the static edition for the end-diastolic vessel task.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263"
+      ],
+      "evidence": "1083ab6fe680db9c63cc7f1e96c33e6f23bef25a3c6af9b89883715992023823"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f"
+      ],
+      "evidence": "ba761b82401a8dba5cacd641b36e814a13bf42d725510e1cc2fa880b4d9da00b"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "choice": "Variant",
+      "note": "The tissue model adds textured materials and a 0.8-second cardiac cycle to the shared resting anatomy. A static clinical view cannot replay it.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1"
+      ],
+      "evidence": "80eac8ecbf7d930b6ce12d0b8b90b6ccf110e0ff28cf5554dce119ecf2e2adbc"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "choice": "Variant",
+      "note": "The 247 resting surfaces match. Use the shared Atlas for great-vessel teaching. The original full ED import feeds the Workshop build and the original assessment.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480"
+      ],
+      "evidence": "c68727ceff1c363ab529bb28729746c7c6ae24b5fbe158e9ff4c0acc1736cb18"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:heart:opaque-exterior@static-r02:exterior",
+      "choice": "Variant",
+      "note": "The original full ED file supplies 124 exterior objects after a change of scale and placement. The shared Atlas already has the exterior preset. Keep this import for Workshop replay.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
+      ],
+      "evidence": "4c0e919697685f8d61731ade1acd90d0807d30a3b0585b07a869a5c1f7ab29ac"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "All 247 Atlas meshes occur in the larger fitted Workshop model. Workshop includes another 142 objects and a different placement. Keep the fitted input for exterior generation.",
+      "hashes": [
+        "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "47f90db6f5466401298c979e0cc8c67bffa574a273b55fc14c90f68411cc8325"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "choice": "Variant",
+      "note": "The older economy Atlas changed the tessellation of four chamber walls. Preserve the exact great-vessel control. A related exterior, cutaway or moving scene cannot stand in for that file.",
+      "hashes": [
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263"
+      ],
+      "evidence": "9cc964c7799de32ecc7b5dff5b847d718023cdfdfbc9d24d33c9e96f2b39d10f"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "choice": "Variant",
+      "note": "The older economy Atlas changed the tessellation of four chamber walls. Preserve the exact great-vessel control. A related exterior, cutaway or moving scene cannot stand in for that file.",
+      "hashes": [
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f"
+      ],
+      "evidence": "ccea07d0d66cbcc8f95a56ed5bafaab22206af57f2158d061e44b269b7b3a30f"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "choice": "Variant",
+      "note": "The older economy Atlas changed the tessellation of four chamber walls. Preserve the exact great-vessel control. A related exterior, cutaway or moving scene cannot stand in for that file.",
+      "hashes": [
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1"
+      ],
+      "evidence": "f12ad436dc2754cee63f92c540c32be1f02afb565da381a07a37acfae6c3a104"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "choice": "Variant",
+      "note": "The shared static Atlas restores native tessellation on four chamber walls. The smaller triangle count belongs to the older great-vessel control used in the matched review.",
+      "hashes": [
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480"
+      ],
+      "evidence": "5e5e926732282f23590bea8010382d2fd719f05825f60ede53bd5dde88eec44e"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "right": "anatomy:heart:opaque-exterior@static-r02:exterior",
+      "choice": "Variant",
+      "note": "The older economy Atlas changed the tessellation of four chamber walls. Preserve the exact great-vessel control. A related exterior, cutaway or moving scene cannot stand in for that file.",
+      "hashes": [
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
+        "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
+      ],
+      "evidence": "46553b102eaac9f16a5e7826b0673c8f91748e3b17d4731e1bbcfd40b6a9bd80"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "The older economy Atlas changed the tessellation of four chamber walls. Preserve the exact great-vessel control. A related exterior, cutaway or moving scene cannot stand in for that file.",
+      "hashes": [
+        "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "145a19e4f5bfa54fd871203ec783213a6e9f3056e877f458d574b432dd204159"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f"
+      ],
+      "evidence": "c968193bbeee33a116473d519ccc199350900d6ef892cd99d329ab4707d743e0"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "choice": "Presentation",
+      "note": "Use Clinical for the motion. The offline tissue-r01 recipe applies the static wall atlas to the four complete walls, retaining 222,336 triangles and 228 animation channels. The regenerated Tissue GLB matches the issued SHA-256, loop and Blender roundtrip. Recover the issued file from the Gallery when needed.",
+      "preferred": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1"
+      ],
+      "evidence": "80fa9e2e494856ef0e6dccfc9378ac4bacc56a4cf5fc0b02c35676c38b90d1dc"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "choice": "Variant",
+      "note": "The resting clinical surfaces agree. Keep the 0.8-second animated source for motion and the static edition for the end-diastolic vessel task.",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480"
+      ],
+      "evidence": "4cbc23702294f8c8145a8d7c54fdba6d11d7da5101a1fcfad7749d7c8dd4a139"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:ventricular-wall-motion",
+      "choice": "Presentation",
+      "note": "The LV wall and aorta occur in the clinical animation. Inspect them together here. The focused motion download is much smaller and has its own 25-sample assessment.",
+      "preferred": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "9c6ac294f4080165770824b61d2d813b6a7f537261d80c7177fc387336866413"
+      ],
+      "evidence": "a8398b77b04ec312710b14f8c7c5e7841a5900ef89ff403e051f2c0f685f8d17"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:heart:cardiac-atlas@wall-motion-r01:ventricular-wall-motion",
+      "choice": "Variant",
+      "note": "The prior two-part clip isolates LV wall and aorta from the 247-object animation. The compact successor uses that same task and the prior export remains its exact motion control.",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "a57fc0eec4cb8d26dfc50ff0db9360fea346a12096236b64f9d4492695c72905"
+      ],
+      "evidence": "be827f26ae558239d5e54a8a16d70eb26aa9c53b6cedd2f6c60668a3e851db80"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:heart:opaque-exterior@static-r02:exterior",
+      "choice": "Presentation",
+      "note": "All 124 exterior objects match at rest after one scale and translation. Preview those on the animated clinical source. The preset retains its own materials and motion. The separate static teaching export still carries the Workshop fit.",
+      "preferred": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
+      ],
+      "evidence": "4548bb459ccbfee6d47cf4b070cd7392d083832073b46369eb6a7a94bcfcdb12"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "The Workshop fit contains the resting Atlas objects plus additional anatomy. Preserve the independent animated clip and the fitted static recipe input.",
+      "hashes": [
+        "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "a056050b2e5481ab9d6cbc4e916e43d0c4f0b1f5654baa09aae3bc3d8a6ea54d"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "right": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f",
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1"
+      ],
+      "evidence": "16846cb092f04654521dc875fd0a637986cc2f75c2420de9b06ce43304aa652d"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "choice": "Variant",
+      "note": "The cutaway and whole Atlas share 138 objects. Four cutaway meshes have no full-model match. Preserve the section geometry and the complete surfaces for their respective tasks.",
+      "hashes": [
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f",
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480"
+      ],
+      "evidence": "7eac992a1e61270f94a9d5aeb4368c5023051aa5f92232ba6a45915c784679a6"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:cutaway",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "The cutaway has its own section geometry and frame. The combined Workshop fit is a different delivery with its own visibility rule. A direct isolated fit was not confirmed.",
+      "hashes": [
+        "98523f91fd04e2a801b8024a3f36039675832a2d2e1d163c6f053d849be4902f",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "55907f9acffa525666710e74ca0959c60167861397dab510e3dfc342785dccf4"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "right": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "choice": "Variant",
+      "note": "The tissue model adds textured materials and a 0.8-second cardiac cycle to the shared resting anatomy. A static clinical view cannot replay it.",
+      "hashes": [
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1",
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480"
+      ],
+      "evidence": "ccb706d68ae95eabe3a22ad4bbc9c549198c1a827aeca3348fdd5d864ca89e0b"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "right": "anatomy:heart:opaque-exterior@static-r02:exterior",
+      "choice": "Variant",
+      "note": "The tissue variant contains the exterior at rest but uses its own textures and cardiac cycle. Use the clinical Atlas visibility preset for the exterior task.",
+      "hashes": [
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1",
+        "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
+      ],
+      "evidence": "6990ab6540f55c8607df94f61a6faf646379a09b7ade28193ac4550b9f821bd6"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "The Workshop fit contains the resting Atlas objects plus additional anatomy. Preserve the independent animated clip and the fitted static recipe input.",
+      "hashes": [
+        "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "65a94768fc4aee9ff1c26396dc47fd30c14d0f7f3f2118574e19812563b892fa"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "right": "anatomy:heart:opaque-exterior@static-r02:exterior",
+      "choice": "Presentation",
+      "note": "The opaque exterior matches the visible subset of the complete Atlas after uniform scale and translation. Use the Atlas as the source for an exterior preset. Preserve the Workshop placement and test both vessel tasks and Gallery routes before migrating readers.",
+      "preferred": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "hashes": [
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480",
+        "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
+      ],
+      "evidence": "305703e5721849ca417992f8d64059be29b215eb458d4ff06e8c0e00fdc3e7ac"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "All 247 Atlas meshes occur in the larger fitted Workshop model. Workshop includes another 142 objects and a different placement. Keep the fitted input for exterior generation.",
+      "hashes": [
+        "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "49f9b23ca6e8a6dfd43ba448c4a80df270879de271917dd461b74c42a3c5e9fc"
+    },
+    {
+      "left": "anatomy:heart:cardiac-atlas@shared-source-r01:ventricular-wall-motion",
+      "right": "anatomy:heart:cardiac-atlas@wall-motion-r01:ventricular-wall-motion",
+      "choice": "Variant",
+      "note": "Keep the shared wall-motion selection and the exact prior control for the 25-sample comparison. The wall and aorta agree across those samples. The signed review still depends on both files.",
+      "hashes": [
+        "9c6ac294f4080165770824b61d2d813b6a7f537261d80c7177fc387336866413",
+        "a57fc0eec4cb8d26dfc50ff0db9360fea346a12096236b64f9d4492695c72905"
+      ],
+      "evidence": "ec3f32ed6c47ccc2fcbf2260655b89c9038e01acdbd8c263e4db9cc09d74316b"
+    },
+    {
+      "left": "anatomy:heart:opaque-exterior@static-r02:exterior",
+      "right": "anatomy:workshop:s1233-body@r1:heart-detailed",
+      "choice": "Variant",
+      "note": "Keep the 124-object opaque exterior for its signed teaching task. The 389-object Workshop model includes internal and section geometry, supplies the exterior build and keeps its assembly placement. A 152,216-triangle subset cannot replace that input. The shared Atlas already supplies a separate exterior visibility preset.",
+      "hashes": [
+        "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5",
+        "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
+      ],
+      "evidence": "ced2a19edf1a85c979ec8d2bf1b3dab935a394b1979aa82ca9c6df82eee0b79b"
+    },
+    {
+      "left": "anatomy:hra-hybrid:tongue@authored-p11:hybrid",
+      "right": "anatomy:hra-hybrid:tongue@teaching-economy-r01:hybrid",
+      "choice": "Variant",
+      "note": "Three hybrid tongue objects agree. The compact version reduces the fourth. Preserve the high-detail authored input for the reduction and provenance checks.",
+      "hashes": [
+        "efabd58b235b72682f067113cf079e3f70fbaceac47062f2b937f09540c1ee1a",
+        "44ece7903283ba0eadf045b588bcfb3fb02dba86566d4468c760e36352af7a8f"
+      ],
+      "evidence": "8c6dd825307d3c35fa286086a9ef710420e099504984533a4f56290c4be7780d"
+    },
+    {
+      "left": "anatomy:hra:bladder@hra-female-context-r03:pelvic-context",
+      "right": "anatomy:hra:bladder@pelvic-base-r01:reference",
+      "choice": "Variant",
+      "note": "The eight-part bladder base is the maintained assembly input. The older 21-object atlas view keeps the original pelvic context for the matched control.",
+      "hashes": [
+        "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9",
+        "07de72fc8f3b152291be30f24e24369a08af1232bb1a18f1cb90cdd2440aa15a"
+      ],
+      "evidence": "497378b83198bdfeb0f1254378e193f7a6e53cb85e2892c79ce93527fa3a7afa"
+    },
+    {
+      "left": "anatomy:hra:bladder@hra-female-context-r03:pelvic-context",
+      "right": "anatomy:hra:uterus@hra-v1-1-r02:exterior",
+      "choice": "Variant",
+      "note": "The uterus study isolates eight exterior objects from a wider set of same-atlas pelvic neighbors. Fundus orientation and the surrounding pelvic relationships need distinct selections.",
+      "hashes": [
+        "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9",
+        "627f169a5e02f95102af994f7346cd0f85e454651231867c6829618ef1b0c356"
+      ],
+      "evidence": "3ff864f86d35e91d320f9e27d345a0280c3e1d089cde140f053681c1143ffc38"
+    },
+    {
+      "left": "anatomy:hra:bladder@hra-female-context-r03:pelvic-context",
+      "right": "anatomy:hra:vagina@context-r02:reference",
+      "choice": "Variant",
+      "note": "Eighteen pelvic objects match. Three bladder and five vaginal context objects remain specific to the studies. Preserve the distinct reference sets.",
+      "hashes": [
+        "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9",
+        "c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037"
+      ],
+      "evidence": "06b674298801adfa842999713b4226d000f9ebcd3464038e701f98d3d14e5b66"
+    },
+    {
+      "left": "anatomy:hra:bladder@hra-female-context-r03:pelvic-context",
+      "right": "anatomy:hra:vagina@teaching-context-r03:teaching",
+      "choice": "Variant",
+      "note": "The seven-object vaginal study is contained in the earlier bladder context. Use the reviewed teaching crop for the cervix relationship and preserve the old bladder control.",
+      "hashes": [
+        "91f04d1c831a61944da116184f389461517587c90c91fd94e199fba1619aa6b9",
+        "9147a3872fdceae2d351cd6ca069befbb82be880b770d9ef111b647ee001cd5d"
+      ],
+      "evidence": "e81c9111edbda752443d0a61b2300f28b7d26686fb9632f6d4c10d39f3f60620"
+    },
+    {
+      "left": "anatomy:hra:bladder@pelvic-base-r01:reference",
+      "right": "anatomy:hra:vagina@context-r02:reference",
+      "choice": "Variant",
+      "note": "Six neighboring surfaces match. The bladder-base assembly and vaginal reference need different remaining structures, camera targets and consumers.",
+      "hashes": [
+        "07de72fc8f3b152291be30f24e24369a08af1232bb1a18f1cb90cdd2440aa15a",
+        "c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037"
+      ],
+      "evidence": "0aaba2bafba8dcb2f74f8cae79446d211c40989079de6b7611ba042809c4ef5f"
+    },
+    {
+      "left": "anatomy:hra:eye-anterior-segment@eye-order-r01:teaching",
+      "right": "anatomy:hra:eye-anterior-segment@hra-v1-3-r01:diagnostic",
+      "choice": "Presentation",
+      "note": "The three-object order study isolates cornea, iris and lens from the seven-part diagnostic control. Use this visibility preset for comparison only. The extra ciliary structures remain outside the teaching claim.",
+      "preferred": "anatomy:hra:eye-anterior-segment@hra-v1-3-r01:diagnostic",
+      "hashes": [
+        "f19ee7388a85d9661f8cad7cec7a1033d5406e2fda3ee8e4b98597572d8ba2da",
+        "457b08b1edab5fc39db3b49e09635091721847e06262b7cb937fd006223c6750"
+      ],
+      "evidence": "3d31deb26771051a371d123e36a7fabef9b4f0731b385b98960f561111fd45e2"
+    },
+    {
+      "left": "anatomy:hra:kidney-left@teaching-economy-r01:reference",
+      "right": "anatomy:hra:kidney-right@teaching-economy-r01:reference",
+      "choice": "Unrelated",
+      "note": "The left and right kidney occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "e000c2b4408caf1bbbbf2a5649c5e0e3ceaf94b3c2bf794da3a2f30587bb3778",
+        "fdddbde55104ab9af2b5ebafea7e52692dad7f94aad85d93a2237cbdd371e3eb"
+      ],
+      "evidence": "2be097243570a5e0bab3e205e7ee87eeb2ddf171dfc4bd0e2e45add2da792468"
+    },
+    {
+      "left": "anatomy:hra:lymph-node@hra-tissue-layers-r01:teaching",
+      "right": "anatomy:hra:lymph-node@tissue-color-pack-r02:reference",
+      "choice": "Variant",
+      "note": "The same four layer surfaces use different color packing. Keep the original as the replay and capture control. Use the compact version to compare capsule and internal layers.",
+      "hashes": [
+        "bf4ffa85c96459f2666949196915244697f3f5e33ebf485482c8223ba1fcb23e",
+        "d0b8ac731f187c10e1c7f23a15d6f4ec285b7727cc98bf9feed26fb97e5ee692"
+      ],
+      "evidence": "77702203ab48be61e5d10cb3a13de8743ee5b08b4f088664d9a84364a03d0c61"
+    },
+    {
+      "left": "anatomy:hra:ovaries@hra-ovary-tubal-r01:reference",
+      "right": "anatomy:hra:ovaries@teaching-ovoid-r02:teaching",
+      "choice": "Variant",
+      "note": "The eight tubal context objects match. Both ovarian surfaces were redrawn for the ovoid study. Keep the original donor for reference replay and the illustration for orientation.",
+      "hashes": [
+        "465a44b18df91ece95a236372a8cbe3e1a0de0207525955290e6b0fa519195d1",
+        "a12171dbb34190eff127a2a4dd743a31db1db9b51f7f801780225be3b3d3ae61"
+      ],
+      "evidence": "abbda4ebfa4e2c598ed192b2c05d64874c91aefe76dc4a685e8d83ee88fbd2e4"
+    },
+    {
+      "left": "anatomy:hra:pancreas@gross-locator-r05:teaching",
+      "right": "anatomy:hra:pancreas@hra-female-context-r04:reference",
+      "choice": "Variant",
+      "note": "The locator adds a gross pancreatic envelope. The other model retains separate pancreatic and duct structures for reference replay. Eleven neighboring surfaces agree.",
+      "hashes": [
+        "ac79b7138619462dbeaf28dda592aa93fc770d53d49eecbc125074594971667b",
+        "aa15f9248027c248886a9cf8d4f5f401b2753176c800851f648b03d88d97ebed"
+      ],
+      "evidence": "fe437bf2a51d249ecd6c94dda3449bd8bda28c15b83df3e949ed3a39f7dbad07"
+    },
+    {
+      "left": "anatomy:hra:pancreas@gross-locator-r05:teaching",
+      "right": "anatomy:hra:spleen@hra-female-v1-10-r03:exterior",
+      "choice": "Presentation",
+      "note": "The pancreas locator contains all five HRA spleen regions. Isolate them for tail-to-spleen orientation. Keep the separate hilum study and its reviewed material and normals.",
+      "preferred": "anatomy:hra:pancreas@gross-locator-r05:teaching",
+      "hashes": [
+        "ac79b7138619462dbeaf28dda592aa93fc770d53d49eecbc125074594971667b",
+        "4e2637cf6c844aef85ab77c2c1049d4e7647348a13c34d784795b98825f7c8c7"
+      ],
+      "evidence": "6d6524f1287de8e4412489789e7162f9fb555889b6402675105c3d9bf161767a"
+    },
+    {
+      "left": "anatomy:hra:pancreas@hra-female-context-r04:reference",
+      "right": "anatomy:hra:spleen@hra-female-v1-10-r03:exterior",
+      "choice": "Variant",
+      "note": "The five exterior spleen regions also occur in the older pancreas context. Keep the parent for reference replay and the separate hilum study. The current locator already offers isolation.",
+      "hashes": [
+        "aa15f9248027c248886a9cf8d4f5f401b2753176c800851f648b03d88d97ebed",
+        "4e2637cf6c844aef85ab77c2c1049d4e7647348a13c34d784795b98825f7c8c7"
+      ],
+      "evidence": "e981687ff5c593451fd133de3c486d9372130de57b380111e1d8e07985de8038"
+    },
+    {
+      "left": "anatomy:hra:placenta@hra-v1-1-r02:reference",
+      "right": "anatomy:hra:placenta@teaching-economy-r01:teaching",
+      "choice": "Variant",
+      "note": "The compact placenta keeps five of eight objects and omits separate cord vessels. The complete source is still a recipe input for the reference study.",
+      "hashes": [
+        "7f9f215f810003fddc76ede225f051dc7014c67216e804403a4632d628ad82aa",
+        "1c7fbe97548e365c40b886e31a97d3068e611efd79aef543cf49b9d3208ecf4f"
+      ],
+      "evidence": "b73b89d8545e55fc960972d980501d397ab7bdb9fd70bf85c26d86ff201f8ebd"
+    },
+    {
+      "left": "anatomy:hra:prostate@hra-v1-1:prostate",
+      "right": "anatomy:hra:prostate@teaching-economy-r01:prostate",
+      "choice": "Variant",
+      "note": "Three of the 18 prostate objects change in the compact version. Keep the unchanged HRA source for exact replay and its landmarks. Use the lighter study for the selected task.",
+      "hashes": [
+        "ec1023e0a1b81f71865872bb720404abc7bb6378a54ac71fa9f24579b097f48a",
+        "b46de84b02283254f06855274831657641dbd8c3e94f558f3677ecaa8255c700"
+      ],
+      "evidence": "9a6423c92507e7b004324d88073ee18391264146a05f4b5823f881afb8858ce8"
+    },
+    {
+      "left": "anatomy:hra:uterus@hra-v1-1-r02:exterior",
+      "right": "anatomy:hra:vagina@context-r02:reference",
+      "choice": "Variant",
+      "note": "The uterus study isolates eight exterior objects from a wider set of same-atlas pelvic neighbors. Fundus orientation and the surrounding pelvic relationships need distinct selections.",
+      "hashes": [
+        "627f169a5e02f95102af994f7346cd0f85e454651231867c6829618ef1b0c356",
+        "c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037"
+      ],
+      "evidence": "2aca4724259badcf6cd4562fa6018d0568eafa1c1497128334635286dac62599"
+    },
+    {
+      "left": "anatomy:hra:vagina@context-r02:reference",
+      "right": "anatomy:hra:vagina@teaching-context-r03:teaching",
+      "choice": "Variant",
+      "note": "The seven-object teaching view reduces the 23-part reference context. Keep the complete atlas for reference replay and the reduced view for the pelvic task.",
+      "hashes": [
+        "c649de4db766ba00020315029c922de1d018061c1a34bd95c850a05255ab3037",
+        "9147a3872fdceae2d351cd6ca069befbb82be880b770d9ef111b647ee001cd5d"
+      ],
+      "evidence": "c93845ab23696decf45e0402d21428c51adf4db27dc3b4d4e644552348987095"
+    },
+    {
+      "left": "anatomy:nih3d:nasal-airspace@index-pack-r02:cast",
+      "right": "anatomy:nih3d:nasal-airspace@nih3d-airspace-r01:cast",
+      "choice": "Variant",
+      "note": "The compact cast preserves the corners of all 198,408 triangles by reindexing two draws. Recover the original cast for verification and exact replay. Use the compact edition for the section plates.",
+      "hashes": [
+        "49a5253df26078a4cb8241788352bc6f142b95ff34266bb699a7f6edceceae50",
+        "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be"
+      ],
+      "evidence": "3436582bfa4d5441becc954665aea4807618493cb3b973fbed43aace6caaef9c"
+    },
+    {
+      "left": "anatomy:s0189:thyroid@illustrative-exterior-r01:exterior",
+      "right": "anatomy:s0189:thyroid@illustrative-exterior-r02:exterior",
+      "choice": "Variant",
+      "note": "The two thyroid envelopes do not match. Preserve r01 as the bridge-contour control for the reviewed r02 revision and the active thyroid work.",
+      "hashes": [
+        "4c2dee513f713fd8d649e7d1928ba3859ce1d25e81468e707b65a5fbeeee216a",
+        "6bc4f4da8bc91a058da8f9c78fca8618e3ace90580cac499adf48981bc18608e"
+      ],
+      "evidence": "f58609d83fe1957044a58a35ad44728f07646532a56a5b1f9d21b3cae81da9e0"
+    },
+    {
+      "left": "anatomy:s1233:gallbladder-display@metadata-cleanup-r01:teaching",
+      "right": "anatomy:workshop:s1233-body@r1:gallbladder",
+      "choice": "Variant",
+      "note": "The three-part gallbladder teaching export adds four seconds of descent. The stationary Workshop source is required by both the motion recipe and thorax assembly.",
+      "hashes": [
+        "faa06e38130b3f63cc0094914eeb9adfb874ba2a2dc78da49e1c255c1f740227",
+        "97f24edd4a5770629d959e11ff74d50d0be5d92866a3e937cd44a3f9510d4bad"
+      ],
+      "evidence": "e9fe6b86819ab54cdfd155ff6633d90b9a28cc84d3809d2cc75f909828a47f63"
+    },
+    {
+      "left": "anatomy:s1233:heart-body-shell@texture-pack-r02:teaching",
+      "right": "anatomy:workshop:s1233-body@r1:heart",
+      "choice": "Variant",
+      "note": "The Workshop body heart drives the moving shell. The teaching version adds the four-second respiratory shift and repacks its texture. This is separate from cardiac wall motion.",
+      "hashes": [
+        "3e98b4c78ecc561d8ba1a80135ece91f23cabdd68837b2db4a8c23f6cd3c33f3",
+        "8c2ac314c97400f3989dbc5e706827dd5134814ae9b6793768fac60b20198a7e"
+      ],
+      "evidence": "03c0606a454b4ec47124efeb288411a9dac6a0f9d6ddb2583f3aca739dfe6a13"
+    },
+    {
+      "left": "anatomy:s1233:left-lung-display@teaching-economy-r01:teaching",
+      "right": "anatomy:s1233:right-lung-display@metadata-cleanup-r01:teaching",
+      "choice": "Unrelated",
+      "note": "The left and right lung occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "4cb7524a3843fda941d50adc060d2a3c9d08135bea6cddc99d03284d25bb683c",
+        "3f8476ddd9d04448f4c1f63e85408860d7957f099e87170e8099efe635c16a78"
+      ],
+      "evidence": "5787b95863f0c206e555aabd15a2d59e1950e33ae2f6e3a6a7280b89d3227693"
+    },
+    {
+      "left": "anatomy:s1233:left-lung-display@teaching-economy-r01:teaching",
+      "right": "anatomy:workshop:s1233-body@r1:lung-left",
+      "choice": "Variant",
+      "note": "The two left lobes match at rest. Preserve the original Workshop inputs for deformation and the compact four-second animation for teaching.",
+      "hashes": [
+        "4cb7524a3843fda941d50adc060d2a3c9d08135bea6cddc99d03284d25bb683c",
+        "6ec2acc585e59f4d11dcc11bbf6bbfdf880a171c8733587bb858fe72476dba9c"
+      ],
+      "evidence": "569a8b02e47bc8f8c95983f3ecf0b32ccfbbc8db94ee559032c3913a4a42b340"
+    },
+    {
+      "left": "anatomy:s1233:right-lung-display@metadata-cleanup-r01:teaching",
+      "right": "anatomy:workshop:s1233-body@r1:lung-right",
+      "choice": "Variant",
+      "note": "The Workshop right lung drives the three-lobe breathing clip. Identical resting surfaces do not capture the lobe deformation. Keep the static input and the corrected motion export.",
+      "hashes": [
+        "3f8476ddd9d04448f4c1f63e85408860d7957f099e87170e8099efe635c16a78",
+        "232166f23bff9c4c7142147e4e5f51cdb4519bc183c5aeb81ed1b264659f9b8f"
+      ],
+      "evidence": "126b6b6e91083bd7df7a09db0f79fc5110acaac026d4ebc4b40e97e493772512"
+    },
+    {
+      "left": "anatomy:s1233:stomach@metadata-cleanup-r01:teaching",
+      "right": "anatomy:s1233:stomach@teaching-economy-r02:teaching",
+      "choice": "Variant",
+      "note": "Both stomach exports keep 13 parts, 60,456 triangles and a four-second clip. Use the losslessly repacked textures. The signed original now lives in verified recovery for exact replay.",
+      "hashes": [
+        "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6",
+        "1afedcb4412b0833e07eded5276913250b37d82bbffda578d2e18110021d2452"
+      ],
+      "evidence": "98edbe3aa35713dc68a172f2ee5a17cf292aaec880cdde3a58201e2a54e8227f"
+    },
+    {
+      "left": "anatomy:s1233:stomach@metadata-cleanup-r01:teaching",
+      "right": "anatomy:workshop:s1233-body@r1:stomach",
+      "choice": "Variant",
+      "note": "The resting Workshop stomach supplies all 13 objects for the breathing recipe. The teaching scene adds four seconds of translation. Preserve the input separately from motion.",
+      "hashes": [
+        "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6",
+        "cc4a9c4bee03d921b9985fa39b8a96021e31dade3237a285a2cac20ff670a8a6"
+      ],
+      "evidence": "6030e81df1337bde13e07e13d630b1b5ae2c0f6932607e42a25d0292522235d7"
+    },
+    {
+      "left": "anatomy:s1233:stomach@teaching-economy-r02:teaching",
+      "right": "anatomy:workshop:s1233-body@r1:stomach",
+      "choice": "Variant",
+      "note": "The resting Workshop stomach supplies all 13 objects for the breathing recipe. The teaching scene adds four seconds of translation. Preserve the input separately from motion.",
+      "hashes": [
+        "1afedcb4412b0833e07eded5276913250b37d82bbffda578d2e18110021d2452",
+        "cc4a9c4bee03d921b9985fa39b8a96021e31dade3237a285a2cac20ff670a8a6"
+      ],
+      "evidence": "941a4240e5f30582dbd36f13250cec57fb5e9b2d4f8c8af4f1707a52f63be82a"
+    },
+    {
+      "left": "anatomy:s1233:trachea@host-conforming-cbands-r05:host",
+      "right": "anatomy:s1233:trachea@open-airway-r06:cutaway",
+      "choice": "Variant",
+      "note": "The closed r05 cast underlies the cutaway. Preserve the source for construction of the authored wall and use the cutaway to show that wall.",
+      "hashes": [
+        "af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d",
+        "42b25a9e3de950db1a083da3802d4bb982c9084c425f768824c8973dc08be283"
+      ],
+      "evidence": "4250c23f5923b2f13aeb95752945c3f92a48880edc985c00bef367c52e604512"
+    },
+    {
+      "left": "anatomy:s1233:trachea@host-conforming-cbands-r05:host",
+      "right": "anatomy:s1233:trachea@open-airway-r06:open",
+      "choice": "Variant",
+      "note": "Sixteen illustrative bands match the host cast. Two terminal bands and the open shell differ. Preserve the closed input to the open-airway recipe.",
+      "hashes": [
+        "af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d",
+        "eb3ce52962aacc4d109a9840685aa172ca1d97bfc835367f4e36fd32de6b6cbb"
+      ],
+      "evidence": "c3b460d93e24feebee6b4bd54425b724e7a6793501da58a451b0ed4370019722"
+    },
+    {
+      "left": "anatomy:s1233:trachea@host-conforming-cbands-r05:host",
+      "right": "anatomy:s1233:trachea@teaching-economy-r02:open",
+      "choice": "Variant",
+      "note": "Sixteen illustrative bands match the host cast. Two terminal bands and the open shell differ. Preserve the closed input to the open-airway recipe.",
+      "hashes": [
+        "af54ca254e47910ded53c6b690b475ab17236ba47d314fbdd5357dc67849bf4d",
+        "814dff70dee2f62b7dcb13ee2a3fcde36b6579e440ab10bc38a758be347e97c8"
+      ],
+      "evidence": "93fe74ffe4569ceef56d61f7b466df77e5da51a38e4a127b726a65347c7bd9e5"
+    },
+    {
+      "left": "anatomy:s1233:trachea@open-airway-r06:cutaway",
+      "right": "anatomy:s1233:trachea@open-airway-r06:open",
+      "choice": "Variant",
+      "note": "The cutaway removes a wall section. The open shell preserves the airway path. One Breath and Airway Review depend on different openings.",
+      "hashes": [
+        "42b25a9e3de950db1a083da3802d4bb982c9084c425f768824c8973dc08be283",
+        "eb3ce52962aacc4d109a9840685aa172ca1d97bfc835367f4e36fd32de6b6cbb"
+      ],
+      "evidence": "ba9410fa54f98804791f1b97eaa3e766e17723cc0f9b9329e5c6ed71f0f9c75d"
+    },
+    {
+      "left": "anatomy:s1233:trachea@open-airway-r06:cutaway",
+      "right": "anatomy:s1233:trachea@teaching-economy-r02:open",
+      "choice": "Variant",
+      "note": "The cutaway shows wall depth and the compact open shell preserves the outlets. The tasks use different geometry and distinct camera targets.",
+      "hashes": [
+        "42b25a9e3de950db1a083da3802d4bb982c9084c425f768824c8973dc08be283",
+        "814dff70dee2f62b7dcb13ee2a3fcde36b6579e440ab10bc38a758be347e97c8"
+      ],
+      "evidence": "50a258be6b0ee3cb7ebf73c5fd9b3beb27f6daf4c747118264b6cb39bcc077e5"
+    },
+    {
+      "left": "anatomy:s1233:trachea@open-airway-r06:open",
+      "right": "anatomy:s1233:trachea@teaching-economy-r02:open",
+      "choice": "Variant",
+      "note": "All 19 surfaces match. Keep the full open airway beside its paired cutaway and as the replay control. The compact open model serves the outlet task.",
+      "hashes": [
+        "eb3ce52962aacc4d109a9840685aa172ca1d97bfc835367f4e36fd32de6b6cbb",
+        "814dff70dee2f62b7dcb13ee2a3fcde36b6579e440ab10bc38a758be347e97c8"
+      ],
+      "evidence": "c96148d1fc21ddcbcd9f202b112f7d9b5f626432a05ab45effa305d68eee4c9c"
+    },
+    {
+      "left": "anatomy:workshop:s1233-body@compact-r1:editable",
+      "right": "anatomy:workshop:s1233-body@native-r1:editable",
+      "choice": "Variant",
+      "note": "The maintained compact file and original compression decode to the same 71,556,820-byte Blender scene. Use compact for editing. The earlier Library release and exact repack read the original from Gallery recovery. All three material modes and both cutaway states worked from compact.",
+      "hashes": [
+        "8903a92dbae60c24a0c9933724d1ec8078628fcf6f3d170fa589371b158077ba",
+        "c773480a49471e697e12ca1a710a4c93314217a8683e6ab224b3fa83d9a12fbc"
+      ],
+      "evidence": "91da8432b501f275958531e7a0489f611f0fddf4c6a95563c03d0d364c5450f7"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-arteries@r01:left-eca",
+      "right": "anatomy:z-anatomy:duplex-arteries@r01:right-eca",
+      "choice": "Unrelated",
+      "note": "The left and right external carotid artery occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "4a0fd3164c48d8cbdd3949cc1e4097ed5879e92a3a466c27895e7bc995385785",
+        "294fd1bdc1b9ff9ad7e253d1eb66c2b8ec7b557e185a49d9b425509d209032ad"
+      ],
+      "evidence": "95d5bd099410dfe227d5402f5e82e92a193b87b53af681206d2d235991378ff1"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-arteries@r01:left-ica",
+      "right": "anatomy:z-anatomy:duplex-arteries@r01:right-ica",
+      "choice": "Unrelated",
+      "note": "The left and right internal carotid artery occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "aa5d14bd1c850732debc3ab0a3cf43afd6546b7abafa2e1fcc964b7b1a749cd9",
+        "f28c70f237f43963d47de7238de7427d7776e4185ae7f9310d3858f2f6c2cd63"
+      ],
+      "evidence": "8f23566eeb604c3dfa6aaa28388af044003a796b8778d1e08ea5bb5cea13e997"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-arteries@r01:left-vertebral",
+      "right": "anatomy:z-anatomy:duplex-arteries@r01:right-vertebral",
+      "choice": "Unrelated",
+      "note": "The left and right vertebral artery occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "9ce4e8171e3c64b42434bf30c1c5151965d36a6ae1032e0306c86b692b3cd166",
+        "20dda18b1426704b0c400d3b51c7e69ed5a943b2ff3459a10ed1311b91100228"
+      ],
+      "evidence": "6796ff678a713d5de59e6e44a163f16f29c141c274ab43bde44d6568d5ee77bd"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-clavicle",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-clavicle",
+      "choice": "Unrelated",
+      "note": "The left and right clavicle occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "f944713bd29a8b25782265c689373ef91ef7cd337a3665e0b35db95e37837a25",
+        "d00fee509842010866a7f5af55f78086cc033d2ff79dbed5a829216c51e548c1"
+      ],
+      "evidence": "e2e4a774fafe6f4a1a5a154c5223b30b030484775ca89cd6156aafe6958a1d8b"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-first-rib",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-first-rib",
+      "choice": "Unrelated",
+      "note": "The left and right first rib occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "992beed85eb96077c5bdef8183dc20723e0676dd22cdf72e4468c7c73fff1d10",
+        "c20c896c0d4166d7b4f36367301c5521ba99fe6bd552f8387a6f2120659c041b"
+      ],
+      "evidence": "fc0bf99635b4180d4db8885b0a057eeb5b4920104fafe4b483ceadc0a5390e89"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-jugular",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-jugular",
+      "choice": "Unrelated",
+      "note": "The left and right jugular vein occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "69cabe00273fd7243b7dce2941019990371b550567312f6322e0bfe7bb2eef0e",
+        "ce7eb40fd715f99be7d5250beafec8eaa33f4acc445e571c52127633c563c291"
+      ],
+      "evidence": "701984f2520cf49dcb800de46a8bf3425f56a3f21b978de15ee226b18e3f7ebd"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-omohyoid",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-omohyoid",
+      "choice": "Unrelated",
+      "note": "The left and right omohyoid occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "0c212962fa0877b61a7eb6dbb793fcd6a98f7222d1899742f11c6c7d4599a7f4",
+        "6c69220d204f5eabfe49f35b68d19b3d89944454da50e7c8dff508ac8b49303f"
+      ],
+      "evidence": "df414dfdc3fb8be4a005a7acd86f689b13032e6d0388651d1c57a32bb3c3bc0d"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-scalene",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-scalene",
+      "choice": "Unrelated",
+      "note": "The left and right scalene occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "e866e583737a5b08fc57b76d4df298bcd8b4acc9dcb6214a4be04607f20cb272",
+        "a320cd87dc7c24df1b6f2e823528543b8c1504882bc59af8ed2671d1818738a6"
+      ],
+      "evidence": "ce09d6ff047fc89989f584e5e8be62648de41828f2d93552d057341644ce5741"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-scm",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-scm",
+      "choice": "Unrelated",
+      "note": "The left and right sternocleidomastoid occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "fe4956cc50e2d85693a3fd1219a49cb05716d20e8728626d007f25ecb2634838",
+        "d82d3a90df9b53d004aaffd5655bd30a3dffdd1a6949df9c058168a3db2cd5b6"
+      ],
+      "evidence": "bbf05f710eff682920cc4c55bca8c06898dc4608feb79a74da79252ef159d81d"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-sternohyoid",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-sternohyoid",
+      "choice": "Unrelated",
+      "note": "The left and right sternohyoid occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "5a95619925815bbb6f3eaca60961a8a7bf92fdaf26b35f77e44dc04ba2e053f0",
+        "9b86cd1720564dcb9fb2e0dba5c225a9dd979c9c6b9dd7ff47515a4ee417f475"
+      ],
+      "evidence": "c90bd705ca5c15d0ecdbd2d011d48000ff4b4033b5f2bda0b3d0fa0422c702d9"
+    },
+    {
+      "left": "anatomy:z-anatomy:duplex-neck@r01:left-temporal-bone",
+      "right": "anatomy:z-anatomy:duplex-neck@r01:right-temporal-bone",
+      "choice": "Unrelated",
+      "note": "The left and right temporal bone occupy different locations and their triangles differ. Preserve both sides and their native frames.",
+      "hashes": [
+        "4616933b43ffb9e0f512dec962cd64589c316fb1f8611e8a21a955c42c5555d3",
+        "0b48caaa5feff94cbd37bde6113de9848a326c554bb25bc412df27bf85730e7a"
+      ],
+      "evidence": "25564d657cd3d4e545bd56fa35c682585e99694c84141ab919fb7b068ae57c37"
+    },
+    {
+      "left": "anatomy:z-anatomy:major-salivary-glands@z-native-scoped-r02:glands-and-ducts",
+      "right": "anatomy:z-anatomy:major-salivary-glands@z-native-scoped-r02:gross-context",
+      "choice": "Variant",
+      "note": "All eight gland and duct objects occur in the larger jaw view. Keep the signed exercise controls until the lesson moves. The regional view adds seven context structures.",
+      "hashes": [
+        "a53134ec91195f5c42b8be4cde3536343e62857a7ecf5ab5d11bf3eba6ead515",
+        "1764c63011e698b9047d1abe79c647b8b609b7d8f9b18b740b17cdc65db930f8"
+      ],
+      "evidence": "57a4b51d8e930eea7f2f7674eb0b9da42d584ca771e6a56b30b9ea8660371962"
+    },
+    {
+      "left": "anatomy:z-anatomy:major-salivary-glands@z-native-scoped-r02:glands-and-ducts",
+      "right": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+      "choice": "Consolidate",
+      "note": "Use the shared native selection for the isolated three-pair and duct exercise. Both duct surfaces retain their world vertices and oriented faces. The maintained practice selection and its matched context use one evaluated source. Recover scoped r02 for the earlier evidence and frozen release.",
+      "preferred": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+      "hashes": [
+        "a53134ec91195f5c42b8be4cde3536343e62857a7ecf5ab5d11bf3eba6ead515",
+        "ef588f09db83560185c486a15dacbba929967bfefda0cbee4a0dc16495ce16da"
+      ],
+      "evidence": "8277c8313a17b579a809e9ab0ccf64c3d9673a3cf93e9d43f77a94b67dea0d5a"
+    },
+    {
+      "left": "anatomy:z-anatomy:major-salivary-glands@z-native-scoped-r02:glands-and-ducts",
+      "right": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+      "choice": "Variant",
+      "note": "All eight gland and duct objects occur in the larger jaw view. Keep the signed exercise controls until the lesson moves. The regional view adds seven context structures.",
+      "hashes": [
+        "a53134ec91195f5c42b8be4cde3536343e62857a7ecf5ab5d11bf3eba6ead515",
+        "22406f58d0d2852a7cc5dee93f307a5240ca2004d4eb34259cb46749cb630501"
+      ],
+      "evidence": "7a05e3a138fb0927dec890d66933bda7868bdc6349182788884870191de959a3"
+    },
+    {
+      "left": "anatomy:z-anatomy:major-salivary-glands@z-native-scoped-r02:gross-context",
+      "right": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+      "choice": "Variant",
+      "note": "All eight gland and duct objects occur in the larger jaw view. Keep the signed exercise controls until the lesson moves. The regional view adds seven context structures.",
+      "hashes": [
+        "1764c63011e698b9047d1abe79c647b8b609b7d8f9b18b740b17cdc65db930f8",
+        "ef588f09db83560185c486a15dacbba929967bfefda0cbee4a0dc16495ce16da"
+      ],
+      "evidence": "8099c7410c8a2901477b99758d25029949244b0c60620c6f96e881076e4ef6cd"
+    },
+    {
+      "left": "anatomy:z-anatomy:major-salivary-glands@z-native-scoped-r02:gross-context",
+      "right": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+      "choice": "Consolidate",
+      "note": "Use the shared jaw context for practice with the isolated selection. All eight primary surfaces agree across the two shared exports. Clean import preserves the 18,834 oriented mandible faces despite different UV splits. The source duct crossing stays excluded. Keep r02 as a recoverable control.",
+      "preferred": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+      "hashes": [
+        "1764c63011e698b9047d1abe79c647b8b609b7d8f9b18b740b17cdc65db930f8",
+        "22406f58d0d2852a7cc5dee93f307a5240ca2004d4eb34259cb46749cb630501"
+      ],
+      "evidence": "51f8fbac2a21cfcbf52c4ce5ce2a7a04ac13779ee69dff904999ec3b323a9ea0"
+    },
+    {
+      "left": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:glands-and-ducts",
+      "right": "anatomy:z-anatomy:major-salivary-glands@z-native-shared-r01:gross-context",
+      "choice": "Variant",
+      "note": "Keep both signed selections from one shared salivary source. The isolated gland and duct lesson needs 116,896 bytes. Loading the 654,988-byte jaw context solely to hide its landmarks would increase the isolated download 5.6 times. Reuse the loaded context when it is already present.",
+      "hashes": [
+        "ef588f09db83560185c486a15dacbba929967bfefda0cbee4a0dc16495ce16da",
+        "22406f58d0d2852a7cc5dee93f307a5240ca2004d4eb34259cb46749cb630501"
+      ],
+      "evidence": "e6bea3da14bbdbf37bd40cdb129699079d5522441b8dc669ca8914a003217516"
+    },
+    {
+      "left": "anatomy:z-anatomy:male-urethral-context@z-native-context-r01:context",
+      "right": "anatomy:z-anatomy:penile-components@z-native-components-r04:components",
+      "choice": "Presentation",
+      "note": "The three component meshes are a complete subset of the urethral context. The isolated component task and the route through the bladder and prostate have separate selections.",
+      "preferred": "anatomy:z-anatomy:male-urethral-context@z-native-context-r01:context",
+      "hashes": [
+        "d2d88c936287f4ea5978aba1f17e86975c587a102e498595dd7a58aa07c269e7",
+        "c44d35e13be11d2fb35141747d819d4609a45ca0a5527c89e1015618d17cab70"
+      ],
+      "evidence": "851176c6197cc1bbcf66fc476da35d23649c7cc6e5ddcb459a3fbe60f1697843"
+    },
+    {
+      "left": "anatomy:z-anatomy:muscle@teaching-economy-r02:muscle",
+      "right": "anatomy:z-anatomy:muscle@z-anatomy-r02:muscle",
+      "choice": "Variant",
+      "note": "All 509 muscle objects match at rest. Keep the native source in Gallery recovery for replay and the muscle plate. Use the compact edition for browsing.",
+      "hashes": [
+        "5bd6e93d1daee826f05f9578a036f06480203517f5c3817127277b8e5c934ac3",
+        "7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7"
+      ],
+      "evidence": "7f0212bc843868f6dd44c663bc2f602c17c66a48e3ef07221a56d0d746037d97"
+    },
+    {
+      "left": "anatomy:z-anatomy:parathyroids@z-localization-r01:glands",
+      "right": "anatomy:z-anatomy:parathyroids@z-localization-r01:thyroid-context",
+      "choice": "Variant",
+      "note": "Keep the four-gland selection for its independent assessment and the thyroid companion for posterior localization. The isolated file is 11,544 bytes versus 59,456 bytes for context. Both tasks share their source. Retiring the focused file would increase its cold download fivefold.",
+      "hashes": [
+        "b6fbbabfa7efd12b8c377f5bc56193bd81776daab999a8c1ac8286f693b85b45",
+        "7759008c5682ac76e77f39f68f5cd421ea42cfe5252cebe9bd82ecc54dc04345"
+      ],
+      "evidence": "88085e9c047df375b2f365b3f385c4738e74904c5ad63d90c1fd420019a80af9"
+    },
+    {
+      "left": "anatomy:z-anatomy:parotid-pair@source-candidate-02:pair",
+      "right": "anatomy:z-anatomy:parotid-pair@source-shared-r01:pair",
+      "choice": "Consolidate",
+      "note": "Use the shared pair and reuse its parotid surfaces in the two salivary selections. The left control uses the other diagonal on 852 quads. Matched world vertices agree within 0.00024 mm and the source edit propagates through all three exports. Preserve the earlier pin for the comparison.",
+      "preferred": "anatomy:z-anatomy:parotid-pair@source-shared-r01:pair",
+      "hashes": [
+        "fc21df4c24bad92c3fb11873adf601ebf5bad066365b60be6e4366aced731d34",
+        "d0ee5a98c2668ab9159ae94f9a00c27e207fa541e611d71decc688bd7c482c3e"
+      ],
+      "evidence": "a722e6bfcc87b39f3418da779d854f310a468abf10bfc7a5f925215598f786a3"
+    },
+    {
+      "left": "anatomy:z-anatomy:ulnar-elbow@ulnar-elbow-r01:regional",
+      "right": "anatomy:z-anatomy:ulnar-elbow@ulnar-elbow-r02:regional",
+      "choice": "Variant",
+      "note": "All 9,136 triangles match. Use the current four-part shared-arm lesson. Recover the signed r01 file for the original bilingual sheet and matched review.",
+      "hashes": [
+        "94a7bde3f8a2882cc632082301d7701a737a769e1d1afe0f55629ecac3013ac3",
+        "18dee1b0333b31f04dc07b52d4d4c58ec94f8c65108475c0f02467b06dd2cc83"
+      ],
+      "evidence": "67db97e36e95af13ad283dcc571d526788392752450d0b70f526971c4070d534"
+    },
+    {
+      "left": "assembly:s1233:adrenal-locator@r03:regional",
+      "right": "assembly:s1233:adrenal-locator@r04:regional",
+      "choice": "Variant",
+      "note": "The earlier r03 adrenal locator is the pinned input for r04. The later edited glands change the surfaces. Preserve the source for the correction chain.",
+      "hashes": [
+        "e2bcc2e93a73c027480418109e4db06ce38ea7923b671e5dfe53cfd7d288caa4",
+        "892a803078e586d6886da23a0435f35ec3792ed604a3acd85cea448ec10b8489"
+      ],
+      "evidence": "1e18e17ff6176f811f7457cbc4868766bc2c8f70590ce2801eabad75b77f3b89"
+    },
+    {
+      "left": "assembly:s1233:adrenal-locator@r03:regional",
+      "right": "assembly:s1233:adrenal-locator@r05:regional",
+      "choice": "Variant",
+      "note": "The earlier r03 adrenal locator is the pinned input for r04. The later edited glands change the surfaces. Preserve the source for the correction chain.",
+      "hashes": [
+        "e2bcc2e93a73c027480418109e4db06ce38ea7923b671e5dfe53cfd7d288caa4",
+        "20ad1b99a09e13dbbe240ed122bf70e648d8f2c526a79030040fee58472ff118"
+      ],
+      "evidence": "5a69c58cec7b21ab843d43fbd8d184f66e9ddbd310163086ece7ff47558e3fe5"
+    },
+    {
+      "left": "assembly:s1233:adrenal-locator@r04:regional",
+      "right": "assembly:s1233:adrenal-locator@r05:regional",
+      "choice": "Variant",
+      "note": "Three neighboring structures match. The two adrenal surfaces changed. The regional study uses r05 and its comparison still shows r04.",
+      "hashes": [
+        "892a803078e586d6886da23a0435f35ec3792ed604a3acd85cea448ec10b8489",
+        "20ad1b99a09e13dbbe240ed122bf70e648d8f2c526a79030040fee58472ff118"
+      ],
+      "evidence": "33ec9a73fbdfa773109f555ee865fef2566593656a328d934c0764051cbaf982"
+    }
+  ]
+}

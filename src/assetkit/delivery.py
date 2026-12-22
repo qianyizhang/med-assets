@@ -234,12 +234,21 @@ class AffectedConsumer(AssetModel):
     owner_path: str
 
 
+class DerivedRevision(AssetModel):
+    """A package revision whose declared inputs include the queried export."""
+
+    asset_id: str
+    revision_id: str
+    record: str
+
+
 class ImpactResult(AssetModel):
     target: str
     found: bool
     status: Literal["ok", "unknown-target"]
     matched_assets: tuple[str, ...] = ()
     matched_export_paths: tuple[str, ...] = ()
+    derived_revisions: tuple[DerivedRevision, ...] = ()
     consumers: tuple[AffectedConsumer, ...] = ()
     adoptions: tuple[Adoption, ...] = ()
     reviews: tuple[ExportReview, ...] = ()
@@ -682,6 +691,13 @@ class DeliveryGraph:
             status="ok",
             matched_assets=tuple(sorted(matched_assets)),
             matched_export_paths=tuple(sorted(matched_paths)),
+            derived_revisions=tuple(
+                DerivedRevision(asset_id=asset.id, revision_id=rev.id, record=asset.source_manifest)
+                for asset in registry.assets
+                if asset.source_manifest
+                for rev in asset.revisions
+                if any((ref.asset, ref.revision, ref.export) in export_keys for ref in rev.upstream)
+            ),
             consumers=tuple(affected_consumers),
             adoptions=curation.adoptions_for(matched_paths, whole_assets),
             reviews=(*reviews, *extra_reviews),

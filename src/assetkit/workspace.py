@@ -284,6 +284,7 @@ class Workspace:
         self,
         *,
         query: str | None = None,
+        lifecycle: str | None = None,
         min_cluster_bytes: int = 0,
         cross_asset_only: bool = False,
     ) -> InventoryReport:
@@ -291,6 +292,7 @@ class Workspace:
             self.registry,
             self.delivery,
             query=query,
+            lifecycle=lifecycle,
             min_cluster_bytes=min_cluster_bytes,
             cross_asset_only=cross_asset_only,
             repo=self.repository,

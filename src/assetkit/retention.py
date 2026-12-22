@@ -78,6 +78,8 @@ def explain(root, paths):
         impact = workspace.impact(path)
         if path not in impact.matched_export_paths:
             continue
+        for rev in impact.derived_revisions:
+            add(path, f"Source for {rev.asset_id}@{rev.revision_id}", rev.record)
         for reader in impact.consumers:
             add(path, f"AssetKit 3D dependency · {reader.consumer_id}", reader.owner_path)
         for adoption in impact.adoptions:

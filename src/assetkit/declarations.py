@@ -378,6 +378,11 @@ def _record_asset(
                 release_version=rev_row.get("releaseVersion"),
                 retention_reason=rev_row.get("retentionReason"),
                 geometry_variant=rev_row.get("geometryVariant"),
+                source_refs=tuple(
+                    ExportRef.from_json(sources_by_id[sid]["ref"], context=asset_id)
+                    for sid in src_ids
+                    if "ref" in sources_by_id.get(sid, {})
+                ),
             )
         )
 

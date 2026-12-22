@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .delivery import DeliveryGraph
 from .models import AssetModel
-from .registry import Asset, AssetRegistry, Export, Revision
+from .registry import REVISION_STATUSES, Asset, AssetRegistry, Export, Revision
 
 MESH_FORMATS = frozenset({"mesh", "glb", "gltf", "obj", "stl"})
 GENERIC_EXPORT_IDS = frozenset(
@@ -41,6 +41,9 @@ class InventoryExportEntry(AssetModel):
     asset_id: str
     revision_id: str
     export_id: str
+    lifecycle: str
+    storage_status: str
+    recovery_kind: str | None = None
     owner_dir: str
     path: str
     format: str
@@ -52,6 +55,16 @@ class InventoryExportEntry(AssetModel):
     subject: str | None = None
     consumer_count: int = 0
     stages: tuple[str, ...] = ()
+
+    @property
+    def storage_bucket(self) -> str:
+        if self.storage_status in {"verified", "hydrated"}:
+            return "hydrated"
+        if self.storage_status in {"pointer-match", "pointer"}:
+            return "pointer"
+        if self.storage_status in {"missing", "recoverable"} and self.recovery_kind:
+            return "recovery-only"
+        return "unverified"
 
 
 class ExactDuplicateGroup(AssetModel):
@@ -73,6 +86,7 @@ class NearDuplicateCluster(AssetModel):
     active_exports: int
     asset_count: int
     total_bytes: int
+    checkout_bytes: int
     min_bytes: int
     max_bytes: int
     assets: tuple[str, ...] = ()
@@ -82,8 +96,46 @@ class NearDuplicateCluster(AssetModel):
     exports: tuple[InventoryExportEntry, ...] = ()
 
 
+class PayloadFootprint(AssetModel):
+    """Declarations count export keys. Storage buckets count distinct paths."""
+
+    exports: int
+    paths: int
+    declared_bytes: int
+    unique_hash_bytes: int
+    hydrated_bytes: int
+    pointer_bytes: int
+    recovery_only_bytes: int
+    unverified_bytes: int
+    checkout_bytes: int
+
+
+def _footprint(entries: Sequence[InventoryExportEntry]) -> PayloadFootprint:
+    # A logical revision may reuse a path. Its cache is outside the working checkout.
+    paths: dict[str, InventoryExportEntry] = {}
+    hashes: dict[str, int] = {}
+    for entry in entries:
+        paths.setdefault(entry.path, entry)
+        if entry.sha256:
+            hashes[entry.sha256] = entry.bytes
+    sizes: dict[str, int] = defaultdict(int)
+    for entry in paths.values():
+        sizes[entry.storage_bucket] += entry.bytes
+    return PayloadFootprint(
+        exports=len(entries),
+        paths=len(paths),
+        declared_bytes=sum(e.bytes for e in entries),
+        unique_hash_bytes=sum(hashes.values()),
+        hydrated_bytes=sizes["hydrated"],
+        pointer_bytes=sizes["pointer"],
+        recovery_only_bytes=sizes["recovery-only"],
+        unverified_bytes=sizes["unverified"],
+        checkout_bytes=sizes["hydrated"] + sizes["pointer"],
+    )
+
+
 class AssetFootprint(AssetModel):
-    """Aggregate size and revision count for one maintained Asset."""
+    """Aggregate size and revision count over the matching export keys."""
 
     asset_id: str
     owner_dir: str
@@ -93,6 +145,8 @@ class AssetFootprint(AssetModel):
     exports: int
     unique_hashes: int
     total_bytes: int
+    checkout_bytes: int
+    recovery_only_bytes: int
     consumer_count: int
 
 
@@ -112,12 +166,15 @@ class InventorySummary(AssetModel):
     by_usage: dict[str, int]
     by_lifecycle: dict[str, int]
     by_storage: dict[str, int]
+    footprint: PayloadFootprint
+    footprint_by_lifecycle: dict[str, PayloadFootprint]
 
 
 class InventoryReport(AssetModel):
     """Complete inventory, duplicate, and package-footprint report."""
 
     filter: str | None = None
+    lifecycle: str | None = None
     summary: InventorySummary
     exact_duplicates: tuple[ExactDuplicateGroup, ...] = ()
     near_duplicates: tuple[NearDuplicateCluster, ...] = ()
@@ -178,23 +235,12 @@ def _matches_filter(needle: str, asset: Asset, rev: Revision, exp: Export) -> bo
     return needle in haystack
 
 
-def _consumer_counts(delivery: DeliveryGraph) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
-    by_export: dict[str, set[str]] = defaultdict(set)
-    by_asset: dict[str, set[str]] = defaultdict(set)
-    for consumer in delivery.consumers:
-        for pin in consumer.pins:
-            by_asset[pin.asset_id].add(consumer.id)
-            if pin.revision_id and pin.export_id:
-                key = f"{pin.asset_id}@{pin.revision_id}:{pin.export_id}"
-                by_export[key].add(consumer.id)
-    return by_export, by_asset
-
-
 def build_inventory(
     registry: AssetRegistry,
     delivery: DeliveryGraph,
     *,
     query: str | None = None,
+    lifecycle: str | None = None,
     min_cluster_bytes: int = 0,
     cross_asset_only: bool = False,
     repo: Path | None = None,
@@ -202,14 +248,19 @@ def build_inventory(
     """Analyze registry exports for footprint, exact duplicates, and near-duplicate clusters."""
     from collections import Counter
 
+    if lifecycle is not None and lifecycle not in REVISION_STATUSES:
+        raise ValueError(
+            f"Unknown lifecycle {lifecycle!r}. Choose from {sorted(REVISION_STATUSES)}"
+        )
     stages: dict[str, set[str]] = defaultdict(set)
+    by_export_consumers: dict[str, set[str]] = defaultdict(set)
     for c in delivery.consumers:
         for pin in c.pins:
-            stages[f"{pin.asset_id}@{pin.revision_id}:{pin.export_id}"].add(pin.stage or "runtime")
-    lifecycle: Counter[str] = Counter()
-    storage: Counter[str] = Counter()
+            key = f"{pin.asset_id}@{pin.revision_id}:{pin.export_id}"
+            stages[key].add(pin.stage or "runtime")
+            by_export_consumers[key].add(c.id)
+    revisions_by_state: Counter[str] = Counter()
     needle = (query or "").strip().lower()
-    by_export_consumers, by_asset_consumers = _consumer_counts(delivery)
 
     entries: list[InventoryExportEntry] = []
     seen_export_keys: set[tuple[str, str, str, str]] = set()
@@ -221,7 +272,10 @@ def build_inventory(
     for asset in sorted(registry.assets, key=lambda a: (a.owner_dir, a.id)):
         asset_entries: list[InventoryExportEntry] = []
         asset_revs: set[str] = set()
+        matched_consumers: set[str] = set()
         for rev in asset.revisions:
+            if lifecycle is not None and rev.status != lifecycle:
+                continue
             for exp in rev.exports:
                 if not _matches_filter(needle, asset, rev, exp):
                     continue
@@ -237,12 +291,15 @@ def build_inventory(
                 size = size or 0
                 frame = exp.frame or rev.frame
                 pin_key = f"{asset.id}@{rev.id}:{exp.id}"
-                storage[exp.storage_status] += 1
+                matched_consumers.update(by_export_consumers.get(pin_key, ()))
                 entry = InventoryExportEntry(
                     stages=tuple(sorted(stages[pin_key])),
                     asset_id=asset.id,
                     revision_id=rev.id,
                     export_id=exp.id,
+                    lifecycle=rev.status,
+                    storage_status=exp.storage_status,
+                    recovery_kind=exp.recovery.kind if exp.recovery else None,
                     owner_dir=asset.owner_dir,
                     path=exp.path,
                     format=exp.format,
@@ -264,7 +321,8 @@ def build_inventory(
                     by_cluster[ckey].append(entry)
 
         if asset_entries:
-            lifecycle.update(r.status for r in asset.revisions if r.id in asset_revs)
+            footprint = _footprint(asset_entries)
+            revisions_by_state.update(r.status for r in asset.revisions if r.id in asset_revs)
             matched_revisions += len(asset_revs)
             unique_hashes = len({e.sha256 for e in asset_entries if e.sha256})
             asset_footprints.append(
@@ -276,8 +334,10 @@ def build_inventory(
                     revisions=len(asset_revs),
                     exports=len(asset_entries),
                     unique_hashes=unique_hashes,
-                    total_bytes=sum(e.bytes for e in asset_entries),
-                    consumer_count=len(by_asset_consumers.get(asset.id, ())),
+                    total_bytes=footprint.declared_bytes,
+                    checkout_bytes=footprint.checkout_bytes,
+                    recovery_only_bytes=footprint.recovery_only_bytes,
+                    consumer_count=len(matched_consumers),
                 )
             )
 
@@ -325,6 +385,7 @@ def build_inventory(
                 active_exports=sum(1 for e in ordered if "runtime" in e.stages),
                 asset_count=len(asset_ids),
                 total_bytes=total,
+                checkout_bytes=_footprint(group).checkout_bytes,
                 min_bytes=min(sizes),
                 max_bytes=max(sizes),
                 assets=asset_ids,
@@ -334,20 +395,28 @@ def build_inventory(
                 exports=ordered,
             )
         )
-    near_clusters.sort(key=lambda c: (-c.total_bytes, -c.export_count, c.key))
+    near_clusters.sort(key=lambda c: (-c.checkout_bytes, -c.total_bytes, c.key))
 
-    heaviest = sorted(asset_footprints, key=lambda a: (-a.total_bytes, -a.exports, a.asset_id))
+    heaviest = sorted(
+        asset_footprints, key=lambda a: (-a.checkout_bytes, -a.total_bytes, a.asset_id)
+    )
     multi_rev = [a for a in heaviest if a.revisions > 1 and a.exports > 1]
 
+    footprint = _footprint(entries)
     summary = InventorySummary(
+        footprint=footprint,
+        footprint_by_lifecycle={
+            state: _footprint([e for e in entries if e.lifecycle == state])
+            for state in sorted(revisions_by_state)
+        },
         assets=len(asset_footprints),
         by_usage=dict(Counter(stage for e in entries for stage in e.stages)),
-        by_lifecycle=dict(lifecycle),
-        by_storage=dict(storage),
+        by_lifecycle=dict(revisions_by_state),
+        by_storage=dict(Counter(e.storage_bucket for e in entries)),
         revisions=matched_revisions,
         exports=len(entries),
         unique_hashes=len({e.sha256 for e in entries if e.sha256}),
-        total_bytes=sum(e.bytes for e in entries),
+        total_bytes=footprint.declared_bytes,
         exact_duplicate_groups=len(exact_groups),
         exact_duplicate_redundant_bytes=sum(g.redundant_bytes for g in exact_groups),
         near_duplicate_clusters=len(near_clusters),
@@ -356,6 +425,7 @@ def build_inventory(
     )
     return InventoryReport(
         filter=query.strip() if query and query.strip() else None,
+        lifecycle=lifecycle,
         summary=summary,
         exact_duplicates=tuple(exact_groups),
         near_duplicates=tuple(near_clusters),
@@ -415,6 +485,8 @@ def format_inventory_report(
     """Render an InventoryReport as a concise, human-readable terminal table."""
     s = report.summary
     title = "AssetKit Inventory"
+    if report.lifecycle:
+        title += f" ({report.lifecycle})"
     if report.filter:
         title += f" (filter: {report.filter!r})"
     out: list[str] = [
@@ -422,10 +494,9 @@ def format_inventory_report(
         "=" * len(title),
         f"Revision lifecycle: {s.by_lifecycle}",
         f"Export uses (overlap): {s.by_usage}",
-        f"Local storage: {s.by_storage}",
         (
             f"Assets: {s.assets}  Revisions: {s.revisions}  Exports: {s.exports}  "
-            f"Unique hashes: {s.unique_hashes}  Total: {_fmt_bytes(s.total_bytes)}"
+            f"Unique hashes: {s.unique_hashes} ({_fmt_bytes(s.footprint.unique_hash_bytes)})"
         ),
         (
             f"Exact hash duplicates: {s.exact_duplicate_groups} groups "
@@ -435,6 +506,38 @@ def format_inventory_report(
             f"Multi-revision assets: {s.multi_revision_assets}"
         ),
     ]
+
+    totals = [*s.footprint_by_lifecycle.items(), ("All", s.footprint)]
+    out.append("")
+    out.extend(
+        _fmt_table(
+            (
+                "Lifecycle",
+                "Exports",
+                "Declared",
+                "Paths",
+                "Hydrated",
+                "Pointers",
+                "Recovery only",
+                "Unverified",
+            ),
+            [
+                (
+                    label,
+                    str(f.exports),
+                    _fmt_bytes(f.declared_bytes),
+                    str(f.paths),
+                    _fmt_bytes(f.hydrated_bytes),
+                    _fmt_bytes(f.pointer_bytes),
+                    _fmt_bytes(f.recovery_only_bytes),
+                    _fmt_bytes(f.unverified_bytes),
+                )
+                for label, f in totals
+            ],
+            set(range(1, 8)),
+        )
+    )
+    out.append("Declared counts export keys. Storage counts paths once and excludes caches.")
 
     def _slice[T](seq: tuple[T, ...]) -> tuple[T, ...]:
         return seq if limit <= 0 else seq[:limit]
@@ -472,6 +575,7 @@ def format_inventory_report(
                 f"{c.active_exports}/{c.export_count}",
                 str(c.asset_count),
                 _fmt_bytes(c.total_bytes),
+                _fmt_bytes(c.checkout_bytes),
                 _compact_list(c.frames, 2),
                 _compact_list(c.owner_dirs, 3),
             )
@@ -485,12 +589,13 @@ def format_inventory_report(
                     "Hashes",
                     "Runtime",
                     "Assets",
-                    "Total",
+                    "Declared",
+                    "Checkout",
                     "Frames",
                     "Packages",
                 ),
                 rows,
-                {1, 2, 3, 4, 5},
+                {1, 2, 3, 4, 5, 6},
             )
         )
         if verbose or report.filter:
@@ -501,70 +606,41 @@ def format_inventory_report(
                     frame = exp.frame or "-"
                     out.append(
                         f"    - {exp.asset_id}@{exp.revision_id}:{exp.export_id}  "
-                        f"{_fmt_bytes(exp.bytes)}  {sha}  {frame}  [{exp.consumer_count} uses]"
+                        f"{_fmt_bytes(exp.bytes)}  {sha}  {frame}  "
+                        f"[{exp.lifecycle}, {exp.storage_bucket}, {exp.consumer_count} uses]"
                     )
         if limit > 0 and len(report.near_duplicates) > limit:
             out.append(f"  ... {len(report.near_duplicates) - limit} more clusters (use --limit 0)")
 
     if not dupes_only:
-        out.append("")
-        out.append("Heaviest Assets")
-        if not report.heaviest_assets:
-            out.append("  None.")
-        else:
-            shown = _slice(report.heaviest_assets)
+        for heading, assets in (
+            ("Heaviest Assets by checkout size", report.heaviest_assets),
+            ("Multi-Revision Assets", report.multi_revision_assets),
+        ):
+            out.extend(["", heading])
+            if not assets:
+                out.append("  None.")
+                continue
             rows = [
                 (
                     a.asset_id,
-                    a.owner_dir,
                     str(a.revisions),
                     str(a.exports),
-                    str(a.unique_hashes),
                     str(a.consumer_count),
                     _fmt_bytes(a.total_bytes),
+                    _fmt_bytes(a.checkout_bytes),
+                    _fmt_bytes(a.recovery_only_bytes),
                 )
-                for a in shown
+                for a in _slice(assets)
             ]
             out.extend(
                 _fmt_table(
-                    ("Asset", "Dir", "Revs", "Exports", "Hashes", "Uses", "Total"),
+                    ("Asset", "Revs", "Exports", "Uses", "Declared", "Checkout", "Recovery only"),
                     rows,
-                    {2, 3, 4, 5, 6},
+                    set(range(1, 7)),
                 )
             )
-            if limit > 0 and len(report.heaviest_assets) > limit:
-                out.append(
-                    f"  ... {len(report.heaviest_assets) - limit} more assets (use --limit 0)"
-                )
-
-        out.append("")
-        out.append("Multi-Revision Assets (revisions > 1)")
-        if not report.multi_revision_assets:
-            out.append("  None.")
-        else:
-            shown = _slice(report.multi_revision_assets)
-            rows = [
-                (
-                    a.asset_id,
-                    a.owner_dir,
-                    str(a.revisions),
-                    str(a.exports),
-                    str(a.unique_hashes),
-                    str(a.consumer_count),
-                    _fmt_bytes(a.total_bytes),
-                )
-                for a in shown
-            ]
-            out.extend(
-                _fmt_table(
-                    ("Asset", "Dir", "Revs", "Exports", "Hashes", "Uses", "Total"),
-                    rows,
-                    {2, 3, 4, 5, 6},
-                )
-            )
-            if limit > 0 and len(report.multi_revision_assets) > limit:
-                out.append(
-                    f"  ... {len(report.multi_revision_assets) - limit} more assets (use --limit 0)"
-                )
+            if limit > 0 and len(assets) > limit:
+                out.append(f"  ... {len(assets) - limit} more assets (use --limit 0)")
 
     return "\n".join(out) + "\n"

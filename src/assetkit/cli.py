@@ -241,6 +241,12 @@ def inventory(
             help="Case-insensitive substring filter across asset, dir, part, concept, frame, or donor",
         ),
     ] = None,
+    lifecycle: Annotated[
+        str | None,
+        typer.Option(
+            "--lifecycle", help="Select a revision state (maintained, retained, draft, retired)"
+        ),
+    ] = None,
     dupes: Annotated[
         bool,
         typer.Option("--dupes", help="Show only exact hash duplicates and near-duplicate clusters"),
@@ -259,7 +265,7 @@ def inventory(
     min_bytes: Annotated[
         int,
         typer.Option(
-            "--min-bytes", help="Minimum combined bytes for a near-duplicate cluster to appear"
+            "--min-bytes", help="Minimum declared bytes for a near-duplicate cluster to appear"
         ),
     ] = 0,
     verbose: Annotated[
@@ -281,6 +287,7 @@ def inventory(
             .load()
             .inventory(
                 query=filter_query,
+                lifecycle=lifecycle,
                 min_cluster_bytes=min_bytes,
                 cross_asset_only=cross_asset,
             )
@@ -438,6 +445,101 @@ def compile_target(
         return {"items": [item.to_dict() for item in ws.plan_r2_sync()]}
 
     _run(_op)
+
+
+@app.command()
+def library(ctx: typer.Context) -> None:
+    """Export the complete dashboard inventory, usage and findings as JSON."""
+    from .library import inspect_library
+
+    _run(lambda: inspect_library(_state(ctx).repo))
+
+
+@app.command()
+def audit(ctx: typer.Context) -> None:
+    """Identify unregistered material and maintenance issues without modifying it."""
+    from .library import inspect_library
+
+    def report():
+        result = inspect_library(_state(ctx).repo)
+        return {
+            "unregistered": result["unregistered"],
+            "findings": {
+                item["id"]: item["findings"] for item in result["items"] if item["findings"]
+            },
+        }
+
+    _run(report)
+
+
+@app.command()
+def serve(ctx: typer.Context, port: Annotated[int, typer.Option(min=0, max=65535)] = 8891) -> None:
+    """Serve the local library and similarity review ledger on IPv4 loopback."""
+    from .server import serve as start
+
+    start(_state(ctx).repo, port)
+
+
+@app.command()
+def reuse(
+    ctx: typer.Context,
+    candidate: Annotated[
+        str,
+        typer.Argument(help="Repository-relative GLB or packed mesh, including scratch outputs"),
+    ],
+    base: Annotated[
+        str | None,
+        typer.Option(help="Always include this exact export key, even after substantial edits"),
+    ] = None,
+) -> None:
+    """Find existing owners and affected uses before registering or polishing a mesh."""
+    from .library import inspect_library
+    from .reuse import check_reuse
+
+    repo = _state(ctx).repo.resolve()
+    _run(lambda: check_reuse(repo, inspect_library(repo), candidate, base=base))
+
+
+@app.command()
+def similar(
+    ctx: typer.Context,
+    left: Annotated[str | None, typer.Argument()] = None,
+    right: Annotated[str | None, typer.Argument()] = None,
+    verify: Annotated[
+        bool,
+        typer.Option("--verify", help="Check triangle correspondence for all shortlisted pairs."),
+    ] = False,
+) -> None:
+    """Screen the library or compare two exact export keys."""
+    from .library import inspect_library
+    from .similarity import detail, entries, queue
+
+    def report():
+        repo = _state(ctx).repo.resolve()
+        if bool(left) != bool(right):
+            raise ValueError("Provide both export keys or neither")
+        index = entries(repo, inspect_library(repo), screen=True)
+        return (
+            detail(repo, index, left, right)
+            if left and right
+            else queue(repo, index, verify=verify)
+        )
+
+    _run(report)
+
+
+@app.command()
+def curate(ctx: typer.Context, submission: Path) -> None:
+    """Save one reviewed pair from JSON with the current comparison token."""
+    from .library import inspect_library, read
+    from .similarity import Submission, entries, save
+
+    def apply():
+        repo = _state(ctx).repo.resolve()
+        decision = Submission.model_validate(read(submission))
+        return save(repo, entries(repo, inspect_library(repo), screen=False), decision)
+
+    _run(apply)
 
 
 def main() -> None:
