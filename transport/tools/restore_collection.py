@@ -4,9 +4,9 @@ import io
 import json
 import stat
 from pathlib import Path
-from urllib.parse import urlencode
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zipfile import ZipFile
+
+from object_library import ObjectLibrary
 
 from med_assets.artifacts import (
     install_verified_bytes,
@@ -22,12 +22,6 @@ from med_assets.teaching_archive import checksum_members
 ROOT = Path(__file__).resolve().parents[2]
 
 CATALOG = ROOT / "transport/collection-archives.json"
-ENDPOINT = "https://r2-object-library.landy123007.chatgpt.site/download"
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
 
 
 def manifest(archive, row, repo):
@@ -73,13 +67,9 @@ def restore(row, root, local_zip=None, *, subset=None, repo=ROOT):
             raise ValueError(f'Unknown collection subset: {subset}')
         prefix = source_path(prefix) + '/'
     if local_zip:
-        data = local_zip.read_bytes()
+        data = verify_bytes(local_zip.read_bytes(), {**row, 'path': row['file']})
     else:
-        url = ENDPOINT + "?" + urlencode({"key": row["key"]})
-        request = Request(url, headers={"User-Agent": "ObjectLibraryCLI/1.1"})
-        with build_opener(NoRedirect()).open(request, timeout=180) as response:
-            data = response.read(row["bytes"] + 1)
-    verify_bytes(data, {**row, 'path': row['file']})
+        data = ObjectLibrary().download(row)
     with ZipFile(io.BytesIO(data)) as archive:
         members = manifest(archive, row, repo)
         selected = 0

@@ -132,8 +132,12 @@ Pin the byte count, SHA-256 and verified collection member in the owning
 package's source and export records.
 
 Review `.artifacts/r2-backup-plans/<collection>/plan.md` with its matching
-`plan.json`. The plan records source and rights identities, retained readers
-and exact ZIP identities. Each ZIP is at most 32 MiB, including its metadata.
+`plan.json`. Version 2 stores readers once under `retainedReport`. It lists
+only new catalog entries under `proposedCatalogEntries` and pins every ZIP,
+source and rights record. Regenerate old plans against the current checkout
+and obtain approval of the new hash before applying them.
+
+Each ZIP is at most 32 MiB, including its metadata.
 A member too large to store as-is is tested as a separate compressed ZIP.
 
 Record approval of the exact plan hash before running the `apply` command
@@ -145,8 +149,9 @@ tracked copy of the exact ZIP member manifest in `transport/collection-members/`
 When a selected ultrasound review image matches its package's committed
 `evidenceSha256`, the planner groups it with other bound images and records
 the `ultrasound-review` role in the plan and catalog. Workbench uses that
-role to locate images named by current reviews. An archive member alone never creates a Workbench route. General recovery files remain in
-separate chunks when a plan selects both.
+role to locate images named by current reviews. An archive member alone
+never creates a Workbench route. General recovery files stay in separate chunks.
+
 AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction.
 
 A resumable failure leaves the tracked sources in place. Reuse the same reviewed plan after the reported

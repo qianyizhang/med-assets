@@ -137,7 +137,7 @@ class VerificationTests(unittest.TestCase):
 
     def indexed_fixture(self, data):
         self.track('transport/backup-stage.json', b'{"schemaVersion":1,"entries":[]}')
-        for script in ('archive_collection', 'backup_stage', 'r2_migration', 'restore_collection', 'stage_backup'):
+        for script in ('archive_collection', 'backup_stage', 'object_library', 'r2_migration', 'restore_collection', 'stage_backup'):
             name = f'transport/tools/{script}.py'
             self.track(name, (ROOT / name).read_bytes())
         # Write synthetic Git objects directly: no LFS fetch, clean filter or credentials.

@@ -64,7 +64,8 @@ def local_references(markdown, owner):
     yield from CODE_PATH.findall(markdown)
 
 
-def explain(root, paths):
+def explain(root, paths, *, archive_catalog=None):
+    """Trace retained uses against the checkout or a planner's input catalog."""
     wanted = dict.fromkeys(source_path(path) for path in paths)
     matches = defaultdict(set)
     gaps = []
@@ -219,7 +220,9 @@ def explain(root, paths):
                         owner,
                     )
 
-    for archive, record in read_json(root, ARCHIVES).items():
+    if archive_catalog is None:
+        archive_catalog = read_json(root, ARCHIVES)
+    for archive, record in archive_catalog.items():
         if "checksumList" in record:
             checksums = record["checksumList"]["path"]
             add(checksums, f"Archive membership checksums · {archive}", ARCHIVES)

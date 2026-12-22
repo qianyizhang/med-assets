@@ -13,7 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from test_archive_collection import OfflineLibrary, archive, sha
+from test_archive_collection import OfflineLibrary, archive, object_library, sha
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT / "transport/tools"), *sys.path]):
@@ -99,7 +99,8 @@ class BackupStageTests(unittest.TestCase):
         with (self.repo / ".gitattributes").open("ab") as attributes:
             attributes.write(b"\n/sources/backup-stage-fixture/*.mesh filter=lfs diff=lfs merge=lfs -text\n")
         for name in ("tools/verify.py", "transport/tools/archive_collection.py", "transport/tools/backup_stage.py",
-                     "transport/tools/stage_backup.py", ".gitignore"):
+                     "transport/tools/stage_backup.py", "transport/tools/object_library.py",
+                     "transport/tools/restore_collection.py", ".gitignore"):
             shutil.copyfile(ROOT / name, self.repo / name)
             changes.append(name)
         for name, raw in self.files.items():
@@ -125,7 +126,7 @@ class BackupStageTests(unittest.TestCase):
         self.ledger = self.repo / backup_stage.LEDGER
         self.catalog = self.repo / archive.ARCHIVES
         self.fake = InterruptedLibrary()
-        opener = patch.object(archive, "build_opener", return_value=self.fake)
+        opener = patch.object(object_library, "build_opener", return_value=self.fake)
         opener.start()
         self.addCleanup(opener.stop)
         return scratch

@@ -46,13 +46,31 @@ class CollectionRestoreTests(unittest.TestCase):
 
     def test_download_uses_the_object_library_client(self):
         row = {**self.row, "key": "library/med-assets/collections/test.zip"}
-        with patch("restore_collection.build_opener") as opener:
+        with patch("object_library.build_opener") as opener:
             read = opener.return_value.open
-            read.return_value = io.BytesIO(self.archive.read_bytes())
+            response = read.return_value.__enter__.return_value
+            response.status = 200
+            response.headers = {}
+            response.read.return_value = self.archive.read_bytes()
             self.assertEqual(restore(row, self.output), 2)
             request = read.call_args.args[0]
             self.assertEqual(request.get_header("User-agent"), "ObjectLibraryCLI/1.1")
+            self.assertEqual(request.get_header("Accept-encoding"), "identity")
+            self.assertIsNone(request.get_header("X-upload-password"))
+            response.read.assert_called_once_with(self.row["bytes"] + 1)
             self.assertEqual(request.full_url, "https://r2-object-library.landy123007.chatgpt.site/download?key=library%2Fmed-assets%2Fcollections%2Ftest.zip")
+
+    def test_rejects_unexpected_http_response_before_restoring(self):
+        row = {**self.row, "key": "library/med-assets/collections/test.zip"}
+        for status, headers, expected in [(206, {}, "HTTP 206"), (200, {"Content-Encoding": "gzip"}, "encoding")]:
+            with self.subTest(status=status), patch("object_library.build_opener") as opener:
+                response = opener.return_value.open.return_value.__enter__.return_value
+                response.status = status
+                response.headers = headers
+                with self.assertRaisesRegex(ValueError, expected):
+                    restore(row, self.output)
+                response.read.assert_not_called()
+                self.assertFalse(self.output.exists())
 
     def test_conflict_prevents_partial_write(self):
         folder = self.output / "sources"

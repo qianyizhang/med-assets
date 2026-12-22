@@ -12,21 +12,17 @@ import shlex
 import stat
 import subprocess
 import sys
-import time
 from contextlib import contextmanager
-from email.utils import parsedate_to_datetime
 from hashlib import new as hash_new
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, build_opener
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 import backup_stage
 from r2_migration import tree_entries
-from restore_collection import ENDPOINT, NoRedirect, restore
+from object_library import ObjectLibrary, upload_password
+from restore_collection import restore
 
 from med_assets.artifacts import (
     HEX64,
@@ -40,7 +36,7 @@ from med_assets.artifacts import (
     verify_bytes,
     verify_payload,
 )
-from med_assets.collection_members import COLLECTION_ID_PATTERN, member_manifest_pin
+from med_assets.collection_members import COLLECTION_ID_PATTERN, COLLECTION_NAMESPACE, member_manifest_pin
 from med_assets.delivery_catalog import DELIVERY_INDEX, assets_by_path
 from med_assets.governance import sync_directory, write_atomic
 from med_assets.teaching_archive import checksum_members
@@ -51,15 +47,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ARCHIVES = Path("transport/collection-archives.json")
 IMPORTS = Path("sources/imports/SHA256SUMS")
 PLAN_ROOT = Path(".artifacts/r2-backup-plans")
-FOLDER = "med-assets/collections"
-NAMESPACE = f"library/{FOLDER}/"
-ORIGIN = ENDPOINT.removesuffix("/download")
-PASSWORD = "OBJECT_LIBRARY_UPLOAD_PASSWORD"
 MIB = 1024 * 1024
 MAX_MIB = 32
-UPLOAD_INTERVAL = 61
-RATE_WINDOW = 600
-MAX_UPLOAD_ATTEMPTS = 3
 COLLECTION = re.compile(COLLECTION_ID_PATTERN)
 PRIVATE_PART = re.compile(r"(?:^|[._-])(?:private|restricted|local[-_]?only)(?:$|[._-])", re.I)
 RESTRICTED_ROOTS = (
@@ -84,7 +73,7 @@ RIGHTS_CONTROLS = (*DELIVERY_DOCUMENTS, ACQUIRED_REFERENCES, CARDIAC_REFERENCES,
                    CAROTID_REFERENCES, *RESEARCH_REFERENCES, GREAT_VESSEL_SOURCES, ORGANS_REVIEW)
 JSON_MEMBER = "members.json"
 MEMBER_MANIFESTS = Path("transport/collection-members")
-GAP_SUFFIX = " lists members inside its ZIP. That member list was not inspected."
+PLAN_VERSION = 2
 
 
 def git(root: Path, *args: str, data: bytes | None = None) -> bytes:
@@ -548,10 +537,10 @@ def collect_staged_members(root: Path, revision: str, ledger: backup_stage.Stage
     return [{**entry, "lfs": True} for entry in entries]
 
 
-def retained_report(root: Path, names: list[str]):
+def retained_report(root: Path, names: list[str], catalog: dict):
     from assetkit.retention import explain
 
-    readers, gaps = explain(root, names)
+    readers, gaps = explain(root, names, archive_catalog=catalog)
     return {name: [list(row) for row in readers[name]] for name in names}, gaps
 
 
@@ -676,7 +665,6 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
         members = collect_staged_members(root, revision, ledger, restrictions)
         names = [member["path"] for member in members]
         source = {"sourceMode": "backup-stage", "backupStageSha256": ledger.sha256}
-    readers, gaps = retained_report(root, names)
     groups = collection_groups(root, revision, members, rights, max_mib * MIB)
     mounted = ReviewArchives.read(root).members if any(role for _, _, role in groups) else {}
     chunks = []
@@ -688,13 +676,14 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
         sha = digest(raw)
         row = {"file": filename, "bytes": len(raw), "sha256": sha, "payloads": len(group),
                "payloadBytes": sum(member["bytes"] for member in group),
-               "key": f"{NAMESPACE}{sha}--{filename}"}
+               "key": f"{COLLECTION_NAMESPACE}{sha}--{filename}"}
         if role:
             for member in group:
                 owner = mounted.get(root / member["path"])
                 if owner and owner[0] != archive:
                     raise ValueError(f"Review witness is already mounted by {owner[0]}: {member['path']}")
             row["role"] = role
+        proposed = archive not in catalog or (previous is not None and archive in previous["proposedCatalogEntries"])
         if archive in catalog:
             existing = catalog[archive]
             identity = {key: value for key, value in existing.items()
@@ -702,9 +691,11 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
             if identity != row:
                 raise ValueError(f"Collection catalog already pins different bytes: {archive}")
             pin = member_manifest_pin(existing)
-            if ledger is not None and pin is None:
-                raise ValueError(f"Staged flush cannot reuse a catalog entry without a pinned member manifest: {archive}")
+            if pin is None and (ledger is not None or proposed):
+                raise ValueError(f"Cannot resume a catalog entry without a pinned member manifest: {archive}")
             if pin is not None:
+                if proposed and pin["path"] != (MEMBER_MANIFESTS / f"{archive}.json").as_posix():
+                    raise ValueError(f"Unexpected member manifest path for resumed collection: {archive}")
                 with ZipFile(io.BytesIO(raw)) as packed:
                     verify_bytes(packed.read(JSON_MEMBER), pin)
                 verify_payload(repo_file(root, pin["path"]), pin)
@@ -712,25 +703,12 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
             (stage / filename).write_bytes(raw)
         chunks.append({"id": archive, **row, "members": [member["path"] for member in group],
                        "compression": "deflate" if compression == ZIP_DEFLATED else "stored"})
-        proposals[archive] = row
-    if previous is not None:
-        # Resume the same plan after its own catalog entries add recovery readers or gaps.
-        previous_gaps = previous["retainedReport"]["coverageGaps"]
-        own_gaps = {archive + GAP_SUFFIX for archive in proposals if archive in catalog}
-        gaps = [gap for gap in gaps if gap not in own_gaps or gap in previous_gaps]
-        previous_readers = previous["retainedReport"]["readers"]
-        own_readers = {
-            (f"Declared recovery member · {archive}", pin["path"])
-            for archive in proposals if (pin := member_manifest_pin(catalog.get(archive, {})))
-        }
-        readers = {
-            name: [match for match in matches
-                   if tuple(match) not in own_readers or list(match) in previous_readers[name]]
-            for name, matches in readers.items()
-        }
-    for row in members:
-        row["retainedReaders"] = readers[row["path"]]
-    return {"schemaVersion": 1, "baseCommit": revision, "collection": collection, **source,
+        if proposed:
+            proposals[archive] = row
+    # A resumed apply can see its own newly installed entries. Trace the readers
+    # of the original inputs, including any collection that predated this plan.
+    readers, gaps = retained_report(root, names, {k: v for k, v in catalog.items() if k not in proposals})
+    return {"schemaVersion": PLAN_VERSION, "baseCommit": revision, "collection": collection, **source,
             "maxZipMiB": max_mib, "rightsEvidence": rights, "rightsControlsSha256": control_pins,
             "members": members,
             "retainedReport": {"readers": readers, "coverageGaps": gaps},
@@ -830,129 +808,6 @@ def apply_lock(folder: Path):
         os.close(descriptor)
 
 
-def upload_password(root: Path) -> str:
-    secret = os.environ.get(PASSWORD)
-    env_file = root / ".env.local"
-    if not secret and (env_file.exists() or env_file.is_symlink()):
-        try:
-            lines = repo_file(root, ".env.local").read_text().splitlines()
-        except UnicodeError:
-            raise ValueError("The .env.local file is not valid UTF-8") from None
-        for line in lines:
-            key, _, value = line.strip().removeprefix("export ").partition("=")
-            if key.strip() == PASSWORD:
-                try:
-                    parts = shlex.split(value, comments=True)
-                except ValueError:
-                    raise ValueError(f"Invalid {PASSWORD} setting in .env.local") from None
-                if len(parts) != 1:
-                    raise ValueError(f"Invalid {PASSWORD} setting in .env.local")
-                secret = parts[0]
-                break
-    if not secret or secret.strip() != secret or any(ord(char) < 32 or ord(char) > 126 for char in secret):
-        raise ValueError(f"Set {PASSWORD} in .env.local or the process environment")
-    return secret
-
-
-def retry_delay(error: HTTPError, fallback: int) -> float:
-    value = error.headers.get("Retry-After", "")
-    if value.isascii() and value.isdecimal() and len(value) <= 12:
-        return float(value)
-    try:
-        return max(0.0, parsedate_to_datetime(value).timestamp() - time.time())
-    except (ValueError, OverflowError, OSError):
-        return float(fallback)
-
-
-class ObjectLibrary:
-    """The readback always uses anonymous GET and never follows redirects."""
-
-    def __init__(self, root: Path):
-        self.root = root
-        self.opener = build_opener(NoRedirect())
-        self.rate_file = local_path(root, PLAN_ROOT / ".upload-rate.json")
-
-    def request(self, url: str, *, limit: int, data: bytes | None = None, headers=None) -> bytes:
-        request = Request(url, data=data, headers={
-            "User-Agent": "ObjectLibraryCLI/1.1", "Accept-Encoding": "identity", **(headers or {}),
-        })
-        try:
-            with self.opener.open(request, timeout=180) as response:
-                expected = {200} if data is None else {200, 201}
-                if response.status not in expected:
-                    raise ValueError(f"Unexpected Object Library HTTP {response.status}")
-                if response.headers.get("Content-Encoding", "identity") != "identity":
-                    raise ValueError("Unexpected Object Library transport encoding")
-                raw = response.read(limit + 1)
-        except HTTPError:
-            raise
-        except URLError:
-            raise ValueError("Object Library request failed before a verified response") from None
-        if len(raw) > limit:
-            raise ValueError("Object Library response exceeds the expected byte bound")
-        return raw
-
-    def download(self, row: dict, *, absent_ok: bool = False) -> bytes | None:
-        try:
-            raw = self.request(ENDPOINT + "?" + urlencode({"key": row["key"]}), limit=row["bytes"])
-        except HTTPError as error:
-            if absent_ok and error.code == 404:
-                return None
-            wait = f"; retry after {int(retry_delay(error, RATE_WINDOW))} seconds" if (
-                error.code in (429, 503) and "Retry-After" in error.headers) else ""
-            raise ValueError(f"Anonymous Object Library readback failed (HTTP {error.code}){wait}") from None
-        return verify_bytes(raw, {**row, "path": row["file"]})
-
-    def limit_uploads(self, path: Path, delay: float) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        write_atomic(path, json.dumps({"notBefore": time.time() + delay}) + "\n")
-
-    def wait_to_upload(self) -> None:
-        journal = regular_path(self.rate_file, exists=False)
-        if journal.exists():
-            deadline = read_json(journal)["notBefore"]
-            if type(deadline) not in (int, float) or not 0 <= deadline < 10**13:
-                raise ValueError("Invalid Object Library upload rate journal")
-            if (remaining := deadline - time.time()) > 0:
-                time.sleep(remaining)
-        # Record before issuing the request so interruption and failed attempts count.
-        self.limit_uploads(journal, UPLOAD_INTERVAL)
-
-    def upload(self, row: dict, data: bytes, secret: str) -> None:
-        url = ORIGIN + "/api/upload?" + urlencode({"folder": FOLDER, "name": row["file"]})
-        for attempt in range(MAX_UPLOAD_ATTEMPTS):
-            self.wait_to_upload()
-            try:
-                receipt = json.loads(self.request(url, limit=64 * 1024, data=data, headers={
-                    "Content-Type": "application/octet-stream", "Content-Length": str(len(data)),
-                    "x-upload-password": secret, "x-content-sha256": row["sha256"],
-                }), object_pairs_hook=unique_keys)
-            except HTTPError as error:
-                code = error.code
-                if code == 403:
-                    if error.headers.get_content_type() == "application/json":
-                        raise ValueError("Object Library API denied the upload (HTTP 403); check upload authorization") from None
-                    raise ValueError("Object Library edge/client block (HTTP 403; non-JSON response)") from None
-                if code == 429:
-                    wait = max(RATE_WINDOW, retry_delay(error, RATE_WINDOW))
-                    self.limit_uploads(self.rate_file, wait)
-                    raise ValueError(f"Object Library rate limit (HTTP 429); retry after {int(wait)} seconds") from None
-                if code != 503:
-                    raise ValueError(f"Object Library upload refused (HTTP {code})") from None
-                wait = max(UPLOAD_INTERVAL, retry_delay(error, UPLOAD_INTERVAL))
-                self.limit_uploads(self.rate_file, wait)
-                if attempt == MAX_UPLOAD_ATTEMPTS - 1:
-                    raise ValueError(f"Object Library upload refused (HTTP 503); retry after {int(wait)} seconds") from None
-                if self.download(row, absent_ok=True) is not None:
-                    return
-                continue
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                raise ValueError("Object Library upload returned an invalid receipt") from None
-            if not isinstance(receipt, dict) or receipt.get("key") != row["key"]:
-                raise ValueError("Object Library upload returned a key outside the approved content identity")
-            return
-
-
 def load_approved_plan(root: Path, path: Path, expected: str) -> tuple[dict, dict]:
     if not HEX64.fullmatch(expected):
         raise ValueError("--plan-sha256 must be the exact lowercase SHA-256 from the reviewed plan")
@@ -962,8 +817,8 @@ def load_approved_plan(root: Path, path: Path, expected: str) -> tuple[dict, dic
     body = {key: value for key, value in plan.items() if key != "planSha256"}
     if plan.get("planSha256") != expected or digest(encoded(body)) != expected:
         raise ValueError("Collection plan does not match its approved SHA-256")
-    if type(body.get("schemaVersion")) is not int or body["schemaVersion"] != 1:
-        raise ValueError("Unsupported collection plan schema")
+    if type(body.get("schemaVersion")) is not int or body["schemaVersion"] != PLAN_VERSION:
+        raise ValueError("Unsupported collection plan schema. Generate a new plan for approval.")
     if body["baseCommit"] != git(root, "rev-parse", "HEAD").decode().strip():
         raise ValueError("Git HEAD differs from the approved collection plan")
     if body.get("sourceMode") not in (None, "backup-stage"):
@@ -1000,7 +855,7 @@ def restore_readbacks(root: Path, body: dict, stage: Path, zipped: Path,
         if raw is None:
             source = repo_file(zipped, row["file"])
             payload = verify_bytes(source.read_bytes(), {**row, "path": row["file"]})
-            library.upload(row, payload, upload_password(root))
+            library.upload(row, payload, upload_password(root), local_path(root, PLAN_ROOT / ".upload-rate.json"))
             raw = library.download(row)
             transfer = "uploaded"
         if raw is None:
@@ -1060,7 +915,7 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
                 os.link(stage / target.name, target)
         if ledger is not None:
             check_approved_stage(root, body)
-        results, manifests = restore_readbacks(root, reviewed, stage, zip_dir, ObjectLibrary(root))
+        results, manifests = restore_readbacks(root, reviewed, stage, zip_dir, ObjectLibrary())
         if catalog_file.read_bytes() != catalog_bytes:
             raise ValueError("Collection archive catalog changed during readback")
         if reviewed["baseCommit"] != git(root, "rev-parse", "HEAD").decode().strip():
@@ -1068,21 +923,19 @@ def apply_plan(root: Path, path: Path, expected: str) -> dict:
         if ledger is not None:
             check_approved_stage(root, body)
         update = dict(catalog)
-        for row in reviewed["chunks"]:
-            collection = row["id"]
-            entry = catalog.get(collection, reviewed["proposedCatalogEntries"][collection])
-            if member_manifest_pin(entry) is None and collection not in catalog:
-                raw = manifests[collection]
-                relative = (MEMBER_MANIFESTS / f"{collection}.json").as_posix()
-                target = repo_file(root, relative, exists=False)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                pin = {"path": relative, "sha256": digest(raw), "bytes": len(raw)}
-                install_verified_bytes(raw, target, pin)
-                with target.open("rb") as stream:
-                    os.fsync(stream.fileno())
-                sync_directory(target.parent)
-                entry = {**entry, "membersManifest": pin}
-            update[collection] = entry
+        for collection, entry in reviewed["proposedCatalogEntries"].items():
+            if collection in catalog:
+                continue
+            raw = manifests[collection]
+            relative = (MEMBER_MANIFESTS / f"{collection}.json").as_posix()
+            target = repo_file(root, relative, exists=False)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            pin = {"path": relative, "sha256": digest(raw), "bytes": len(raw)}
+            install_verified_bytes(raw, target, pin)
+            with target.open("rb") as stream:
+                os.fsync(stream.fileno())
+            sync_directory(target.parent)
+            update[collection] = {**entry, "membersManifest": pin}
         if update != catalog:
             write_atomic(catalog_file, json.dumps(update, indent=2, ensure_ascii=False) + "\n")
         receipt = {"schemaVersion": 1, "collection": plan["collection"], "baseCommit": plan["baseCommit"],

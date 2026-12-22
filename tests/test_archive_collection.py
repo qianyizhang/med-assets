@@ -18,6 +18,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT / "transport/tools"), *sys.path]):
     import archive_collection as archive
+    import object_library
 
 
 def sha(raw):
@@ -55,7 +56,7 @@ class OfflineLibrary:
 
     def open(self, request, *, timeout):
         parsed = urlsplit(request.full_url)
-        assert parsed.netloc == urlsplit(archive.ORIGIN).netloc
+        assert parsed.netloc == urlsplit(object_library.ORIGIN).netloc
         query = parse_qs(parsed.query)
         headers = {key.lower(): value for key, value in request.header_items()}
         method = request.get_method()
@@ -77,7 +78,7 @@ class OfflineLibrary:
         assert headers["content-type"] == "application/octet-stream"
         if self.upload_errors:
             self.error(request, *self.upload_errors.pop(0))
-        key = archive.NAMESPACE + f"{sha(request.data)}--{query['name'][0]}"
+        key = "library/med-assets/collections/" + f"{sha(request.data)}--{query['name'][0]}"
         self.objects[key] = request.data
         return Reply(json.dumps({"key": "wrong/key" if self.bad_received_key else key}).encode(), 201)
 
@@ -130,15 +131,15 @@ class ArchiveCollectionTests(unittest.TestCase):
         self.files = ["sources/first.txt", "sources/second.lfs", "sources/third.txt"]
         self.output = self.repo / ".artifacts/r2-backup-plans/review-fixture"
         self.fake = OfflineLibrary()
-        opener = patch.object(archive, "build_opener", return_value=self.fake)
+        opener = patch.object(object_library, "build_opener", return_value=self.fake)
         self.opener = opener.start()
         self.addCleanup(opener.stop)
         retained = patch.object(archive, "retained_report", side_effect=self.retained)
         retained.start()
         self.addCleanup(retained.stop)
         self.now, self.delays = 1_000_000, []
-        clock = patch.object(archive.time, "time", side_effect=lambda: self.now)
-        sleeper = patch.object(archive.time, "sleep", side_effect=self.sleep)
+        clock = patch.object(object_library.time, "time", side_effect=lambda: self.now)
+        sleeper = patch.object(object_library.time, "sleep", side_effect=self.sleep)
         clock.start()
         sleeper.start()
         self.addCleanup(clock.stop)
@@ -167,19 +168,19 @@ class ArchiveCollectionTests(unittest.TestCase):
     def pointer(self, raw):
         return f"version https://git-lfs.github.com/spec/v1\noid sha256:{sha(raw)}\nsize {len(raw)}\n".encode()
 
-    def retained(self, root, names):
+    def retained(self, root, names, catalog):
         readers = {name: [] for name in names}
         if "sources/first.txt" in readers:
             readers["sources/first.txt"] = [["Example teaching reader", "recipes/example.py"]]
         gaps = []
         from med_assets.collection_members import collection_members
-        for key, entry in json.loads(self.catalog.read_bytes()).items():
+        for key, entry in catalog.items():
             if pin := entry.get("membersManifest"):
                 for name in collection_members(root, key, entry):
                     if name in readers:
                         readers[name].append([f"Declared recovery member · {key}", pin["path"]])
             else:
-                gaps.append(key + archive.GAP_SUFFIX)
+                gaps.append(f"No inventory for {key}")
         return readers, gaps
 
     def plan(self, *, names=None, size=32, rights="path:reviewed.txt", output=None):
@@ -204,7 +205,10 @@ class ArchiveCollectionTests(unittest.TestCase):
         self.assertEqual(self.catalog.read_bytes(), self.original_catalog)
         self.assertIn(first["planSha256"], console.getvalue())
         self.assertEqual(first["totals"]["lfsFiles"], 1)
-        self.assertEqual(first["members"][0]["retainedReaders"], [["Example teaching reader", "recipes/example.py"]])
+        self.assertEqual(first["schemaVersion"], 2)
+        self.assertTrue(all("retainedReaders" not in member for member in first["members"]))
+        self.assertEqual(first["retainedReport"]["readers"]["sources/first.txt"],
+                         [["Example teaching reader", "recipes/example.py"]])
         report = (self.output / "plan.md").read_text()
         self.assertIn("--plan-sha256 " + first["planSha256"], report)
         self.assertIn("Example teaching reader", report)
@@ -455,6 +459,42 @@ class ArchiveCollectionTests(unittest.TestCase):
             self.apply(plan, expected=changed)
         self.opener.assert_not_called()
 
+    def test_old_plan_requires_fresh_review_before_transport(self):
+        old = self.plan()
+        old.pop("planSha256")
+        old["schemaVersion"] = 1
+        changed = sha(archive.encoded(old))
+        (self.output / "plan.json").write_bytes(archive.encoded({**old, "planSha256": changed}))
+        with self.assertRaisesRegex(ValueError, "Generate a new plan for approval"):
+            self.apply(old, expected=changed)
+        self.opener.assert_not_called()
+
+    def test_resume_distinguishes_new_outputs_from_existing_readers(self):
+        plan = self.plan()
+        self.apply(plan)
+        catalog = archive.read_json(self.catalog)
+        entry = catalog["review-fixture"]
+        again = self.plan(output=self.output.parent / "already-backed-up")
+        self.assertEqual(again["proposedCatalogEntries"], {})
+        self.assertIn(["Declared recovery member · review-fixture", entry["membersManifest"]["path"]],
+                      again["retainedReport"]["readers"][self.files[0]])
+        result = archive.apply_plan(self.repo, self.output.parent / "already-backed-up/plan.json",
+                                    again["planSha256"])
+        self.assertEqual(result["chunks"][0]["transfer"], "existing verified object")
+        self.assertEqual(len(self.fake.posts), 1)
+        before = list(self.fake.requests)
+        self.catalog.write_bytes(archive.encoded(plan["proposedCatalogEntries"]))
+        with self.assertRaisesRegex(ValueError, "without a pinned member manifest"):
+            self.apply(plan)
+        moved = {**entry, "membersManifest": {**entry["membersManifest"], "path": "other.json"}}
+        self.catalog.write_bytes(archive.encoded({"review-fixture": moved}))
+        with self.assertRaisesRegex(ValueError, "Unexpected member manifest path"):
+            self.apply(plan)
+        self.catalog.write_bytes(archive.encoded({**catalog, "unrelated": {}}))
+        with self.assertRaisesRegex(ValueError, "retained readers differ"):
+            self.apply(plan)
+        self.assertEqual(self.fake.requests, before)
+
     def test_round_trip_and_idempotency_require_fresh_anonymous_readback(self):
         plan = self.plan()
         first = self.apply(plan)
@@ -486,7 +526,7 @@ class ArchiveCollectionTests(unittest.TestCase):
         self.assertEqual(len(self.fake.posts), 1)
         self.assertEqual(json.loads(self.catalog.read_bytes()), record)
         self.assertEqual(self.opener.call_count, 2)
-        self.assertIsInstance(self.opener.call_args.args[0], archive.NoRedirect)
+        self.assertIsInstance(self.opener.call_args.args[0], object_library.NoRedirect)
         (self.repo / pin["path"]).write_bytes(b"corrupt member manifest")
         with self.assertRaisesRegex(ValueError, "recorded size or SHA-256"):
             self.apply(plan)
