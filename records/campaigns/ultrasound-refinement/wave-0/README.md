@@ -14,7 +14,7 @@ The eleven pregnancy inputs restore the pregnancy family fingerprint in the firs
 
 Of the 71 retained review rows, 59 have observations for all four axes. Eleven organ reviews lack readability observations. The pregnancy Fluid pocket boundary lacks a fidelity observation. All 12 stay incomplete at their matching identities. The 80 additional uses remain on their authored assessments. Case-level bindings carry their own scope in the ledger. A case-level result is distinct from an assessment of the saved chapter. The 15 top scores apply to their stated tasks and evidence. [Review records](../../../../experiments/ultrasound-sweep/development/asset-reviews/) · [Rubric](../../../../docs/guides/asset-quality.md)
 
-At the saved frames, **283 of 410 chapters** instantiate at least one analytic primitive or coarse voxel surface. The total comprises 86 chapters with primitives and 197 with coarse voxel surfaces. These counts include context anatomy and identify candidates for task-specific review. A further 70 vascular chapters instantiate modeled vessel lofts. The [right-kidney brief](right-kidney-brief.md) follows one measured primitive from its 3D scene to its scan and calipers.
+At the saved frames, **283 of 410 chapters** instantiate at least one analytic primitive or coarse voxel surface. The total comprises 86 chapters with primitives and 197 with coarse voxel surfaces. These counts include context anatomy and identify candidates for task-specific review. A further 70 vascular chapters instantiate modeled vessel lofts. For the right-kidney example, see the [frame-12 decision](../wave-1b/README.md) and [historical replay](../historical-script-replay.md).
 
 ## Reading the ledger
 

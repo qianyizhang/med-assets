@@ -1,10 +1,10 @@
 # Wave 1 · Right-kidney long axis
 
-**Proposed disposition · Hold pending lead review.** The existing s1233 surface rendered both poles at frame 12. Its superior and inferior extrema each moved about 3 mm from the frozen half-label endpoints, above the 1.5 mm limit. The survey still teaches the 107 mm schematic measurement. [Wave 0 brief](../wave-0/right-kidney-brief.md)
+**Wave 1 held the original measurement claim.** At frame 12 both poles were visible, but each extremum shifted about 3 mm from the frozen half-label endpoint, above the 1.5 mm limit. The original survey used a 107 mm schematic. [Wave 1B](../wave-1b/README.md) adopted r01 for orientation and held the continuous-tissue caliper claim. See the [original brief](https://github.com/qianyizhang/med-assets/blob/46a2ccdececaa5dd943b8c880361efb4645634e7/records/campaigns/ultrasound-refinement/wave-0/right-kidney-brief.md) and [historical replay](../historical-script-replay.md).
 
 ![Gold half-label and cyan mesh cuts on the saved plane and the two parallel planes](protected-planes.webp)
 
-The saved half-label chord is **104.3 mm**. Both endpoints fall inside the 133 mm sector. About **62 mm** of the straight line lies outside the label within the medial recess visible in this section. The corresponding mesh-extrema chord is **103.5 mm**. The 3 mm shifts are predominantly along the contour. The outlines stay close and the poles remain visible, so the evidence does not justify a local surface refinement. The lead can judge the suitability of this plane and these landmarks for the named teaching task. [Matched surface views](matched-surfaces.webp) · [Live frame 12](live-frame-12.webp)
+The saved half-label chord is **104.3 mm**. Both endpoints fall inside the 133 mm sector. About **62 mm** of the straight line lies outside the label within the medial recess visible in this section. The corresponding mesh-extrema chord is **103.5 mm**. The 3 mm shifts are predominantly along the contour. The outlines stay close and the poles remain visible, so the evidence does not justify a local surface refinement. [Matched surface views](matched-surfaces.webp) · [Live frame 12](live-frame-12.webp)
 
 ## Measurements
 
