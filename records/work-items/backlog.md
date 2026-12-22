@@ -22,7 +22,7 @@ rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 
 ## Pending backup decision
 
-The [Wave 2 preflight](../campaigns/asset-reconciliation-wave-2.md#slice-2d--consolidated-recovery-preparation) predates later retirements. Prepare and review a fresh plan against the [current stage](../../transport/backup-stage.json) before seeking upload approval. Keep staged copies local until verified recovery.
+The [Wave 2 backup decision](../campaigns/asset-reconciliation-wave-2.md#slice-2d--consolidated-recovery-preparation) covers only the muscle and skeleton replay inputs. Keep the [staged copies](../../transport/backup-stage.json) until independent review, exact plan approval and verified recovery.
 
 ## Deferred
 

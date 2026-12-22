@@ -69,7 +69,7 @@ To replay `r02:heart`, hydrate the exact adult teaching GLB and add point-cloud-
 | --- | --- |
 | `sweep.js` and 11 neighbor meshes | Copy the pose file and the named neighbors other than `fetus` from `ultrasound-player/worked/sweeps/pregnancy-mid-heart/` in the retained Worked player with baseline manifest `18ec1207cd34654a1fbc279b304881554bb21e7a632129e85e56a0d49bc486c0`. Preserve the `scenes/` paths. |
 | `scenes/fetus.mesh` | Use this package’s [r01 fetus](exports/r01/fetus.mesh). |
-| `scenes/heart.mesh` | Regenerate the r01 schematic in scratch with `rebuild.py FRESH_DIRECTORY --only heart`, or restore its exact retired bytes from the Wave 2 backup. |
+| `scenes/heart.mesh` | Regenerate the r01 schematic in scratch with `rebuild.py FRESH_DIRECTORY --only heart`. |
 
 Check each file against `savedCuts.poses`, `neighbors` or `r01` in the [reference receipt](heart-fit.json). Current playback uses the r02 heart. The comparison replay below reproduced the entire reference receipt byte for byte with those inputs.
 
