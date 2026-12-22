@@ -19,9 +19,9 @@
   },
   "body/2d-v4/whole-body-anatomy-v4-spatial/README.md": {
     "importSha256": "ef1bc9a5bcf78f42c020cb57570d4d21dd23721eff6afd38038fdf4f32c0d42e",
-    "currentSha256": "34076fdb37d9e0cf1ccec470205fcfb7bf9f9f08e6808af7434e8f3c2e3f94df",
-    "changeCommit": "d21ebf39edfb4792816354d06d7d87ca27724494",
-    "reason": "Describe canonical SVG previews and separate current SVG identities from retained 2026-10-21 review evidence; source artwork and original import records unchanged."
+    "currentSha256": "d9fd58cda838af0f3d981766bdf8ec2f299ef7ef9a5b6f90215149d8c29421d3",
+    "changeCommit": "5f5cb448f1cc8a5a3c8485f184afbcd33b703647",
+    "reason": "Link the current import ledger under sources/imports and distinguish canonical previews from the retained review."
   },
   "body/2d-v4/whole-body-anatomy-v4-spatial/manifest.json": {
     "importSha256": "46577d1fb15b9dc9235e4caca59c062711af1eac109d08121b9bbe024ebbe55d",
@@ -31,9 +31,9 @@
   },
   "body/anatomy-workshop-r1/README.md": {
     "importSha256": "901b2eea01402cda9fc3fac02c751db0a3256020bf19c15bd0b55c3d9a56b987",
-    "currentSha256": "44ecc5254f65866b8b8cf7d16d3cd7b7b309a3753a3dfdfdc74b30eaca51049f",
-    "changeCommit": "ea29d928dd85e2168de1b9536125f6286b96cc73",
-    "reason": "Point compact Workshop replay to its package-owned declaration and verified native compression operation."
+    "currentSha256": "94ca7cbd3a8e3d330e5344bcdda3447d96c3e5458858b3976b130aa1278bef90",
+    "changeCommit": "5f5cb448f1cc8a5a3c8485f184afbcd33b703647",
+    "reason": "Identify shared corrected Workshop meshes and the recovery route for original patch inputs."
   },
   "body/anatomy-workshop-r1/body-3d-assets/build_collection.py": {
     "importSha256": "e237e564267b23f2232cd12057adcf37b7e8f2c68273735e9b511e1908b59d8c",
@@ -43,9 +43,9 @@
   },
   "body/breathing/README.md": {
     "importSha256": "d737b1ae88d4f51ac6b1032b9d27abecdbe04a65278c38d86bfef18fd8918152",
-    "currentSha256": "f784c5296b6117569227551c2fe46c932bdee32f6e2b516f96a92ec16111fca8",
-    "changeCommit": "a4fc834fba4c3e84bc9fa1503c9ee27427ced5c3",
-    "reason": "Link the reviewed editable diaphragm, lungs and liver teaching edition. Retain the existing replay instructions and motion scope."
+    "currentSha256": "3c4d14f86ef5c01adcfd9083d72e663d8025339dabae4793f192d1c87962f739",
+    "changeCommit": "5f5cb448f1cc8a5a3c8485f184afbcd33b703647",
+    "reason": "Generate organ motion from canonical Workshop exports in scratch and keep the authored diaphragm for the thorax lesson."
   },
   "body/breathing/NOTICE.md": {
     "importSha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94",
@@ -55,15 +55,15 @@
   },
   "body/breathing/build_motion.py": {
     "importSha256": "6d380c77ef6fe883ec0efec608a294dd4c3f073848bcdb47634959656282b38c",
-    "currentSha256": "0a2a2e12ce7d2b395a676b5a7a83bf012964916b520c8d640f535c78e4185591",
-    "changeCommit": "25b063b815b4da1e11bc6c8bd2e7aecdf3be32cd",
-    "reason": "Resolve pinned Workshop inputs and write the same motion recipe to a fresh caller-selected directory."
+    "currentSha256": "5af728aae8ddb8503ca702f3e65762bda6fa60cbbf659d35f03cc12750b737b9",
+    "changeCommit": "57f306d749868739d9990f753e6c9d602a200fce",
+    "reason": "Require exact motion clip identities before handing generated files to readers."
   },
   "body/breathing/native_assembly.py": {
     "importSha256": "500d1d667da5f39291f281685caad44909a52dfcab90dd9bdfa8e9bb716d6d11",
-    "currentSha256": "e7e5a2785c845d4e8b34af0745aff1aff7d9e21f02930917c4667804c777a232",
-    "changeCommit": "25b063b815b4da1e11bc6c8bd2e7aecdf3be32cd",
-    "reason": "Reimport the eleven named clips into a fresh caller-selected Blender file."
+    "currentSha256": "1a8217d59e625bd0cb097ac15818df686e4de43f017db4aa372ae101dd30ad3d",
+    "changeCommit": "5f5cb448f1cc8a5a3c8485f184afbcd33b703647",
+    "reason": "Require an explicit clip directory when importing the regenerated motion into Blender."
   },
   "body/anatomy-workshop-r1/REBUILD.md": {
     "importSha256": "a50d9d6546825c016a46132bff0ce799b4c59181d3060de91fab0428868ea524",
