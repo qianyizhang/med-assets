@@ -10,8 +10,8 @@ For example, the [Body Systems pelvic exercise](../gallery/use-cases/body-system
 
 ## Revisions and editable masters
 
-- **Default.** Maintain one revision per model lineage by default. One revision can supply different exports for viewing, editing or a particular task. The package identifies the maintained revision and the Library identifies its recommended starting point.
-- **Older revisions.** Retain an older revision for a named user or dependent consumer, a teaching or review use pinned to that revision, a required rebuild, or a designated rollback. Record the reason and what must remain available with the owning package or release. Verify any recoverable copy before retiring its working copy or address. [Retention and verification](../WORKFLOW.md#retention)
+- **Active revision.** Default to one maintained revision per model lineage. Use one active revision for each purpose. A single revision can supply several exports for viewing, editing and teaching. The package identifies the maintained revision and the Library recommends the starting file.
+- **Alternatives.** For each additional revision, name the distinct purpose or consumer, the exact inputs it needs and what would allow retirement. Examples include a pinned lesson, a failing regression control, a required rebuild or a designated rollback. Keep the justification with the package or release. Once readers migrate, verify recovery and retire the superseded copy under [retention](../WORKFLOW.md#retention).
 - **Editable masters.** An owner may offer the exact editable master as an on-demand download where rights permit. Keep its source, attribution, recovery instructions and byte identity with the asset. Confirm a fresh restore matches that identity before relying on archived recovery. The normal teaching view uses its reviewed delivery export. Public master downloads follow the [transport policy](../../transport/README.md#public-r2-downloads).
 
 ## Idle experiments

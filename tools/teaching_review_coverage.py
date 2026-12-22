@@ -30,7 +30,7 @@ ASSEMBLIES = {
     ),
     "body/breathing/Breathing_Assembly.blend": (
         "The replay checks the assembly and clips. A named learner action in the assembly needs a rubric assessment.",
-        "records/work-items/items/AG-GAL-024-retire-builds-and-replay-breathing.md",
+        "body/breathing/README.md",
     ),
 }
 GAPS = {

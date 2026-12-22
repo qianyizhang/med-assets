@@ -6,7 +6,7 @@ The first-fork comparison stays beside this review. The eight supplementary shee
 135,604 triangles** (30.5% each). At the existing teaching scale, the eye can
 still follow the trunk into both main branches. The closest reviewed evidence
 of a cost is a 1.41-pixel outline shift at a distal foreground crossing.
-[AG-GAL-021](../../../records/work-items/items/AG-GAL-021-simplify-bronchial-distal-sampling.md)
+[AG-GAL-021](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-021-simplify-bronchial-distal-sampling.md)
 
 | Export | Bytes | Vertices | Triangles | SHA-256 |
 | --- | ---: | ---: | ---: | --- |

@@ -3,7 +3,7 @@
 The teaching task is to trace the first fork of the authored exterior from the
 trunk into both main branches. This trial compares the exact r13 GLB with one
 lighter derivative at the views used in the
-[Library assessment](../../../../records/work-items/items/AG-GAL-018-reconcile-library-revisions.md#teaching-assessment-pilot).
+[Library assessment](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-018-reconcile-library-revisions.md#teaching-assessment-pilot).
 
 ## Comparison defined before the build
 

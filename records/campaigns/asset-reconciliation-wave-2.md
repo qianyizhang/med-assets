@@ -2,17 +2,17 @@
 description: Two-batch follow-up asset reconciliation and LFS compaction wave extending ADR 0003 reuse, lean GLB unpinning, and staged consolidated Object Library backup.
 scope: post-RGC-007 asset reconciliation, backup staging, and LFS compaction
 status: stable
-last_update: 2026-12-04
+last_update: 2026-12-22
 document_class: coordination
 ---
 
 # Asset reconciliation wave 2 · Low-risk cleanup, ultrasound consolidation & staged backup
 
-**Both batches' asset changes are integrated on local `main`.** The last asset change was Slice 2C at `5fa45cad`. The [consolidated Object Library backup](#slice-2d--consolidated-recovery-preparation) still requires approval of a plan pinned to the integrated commit. The rollback baseline is `c23d9e03`, which includes the Slice 1.1 replay repairs.
+**Both batches' asset changes are integrated on local `main`.** The last asset change in this campaign was Slice 2C at `5fa45cad`. The [consolidated Object Library backup](#slice-2d--consolidated-recovery-preparation) still requires approval of a plan pinned to the integrated commit. The rollback baseline is `c23d9e03`, which includes the Slice 1.1 replay repairs.
 
 ## Destination and baseline
 
-Reduce the number of maintained asset paths and the unique LFS bytes required by the current revision while preserving teaching views, rebuild inputs and recovery. Stage every retired LFS path locally, including Gallery-backed files. At closeout, submit one consolidated Object Library collection for approval. [Retention](../../docs/WORKFLOW.md#retention) · [Storage and delivery](../../transport/README.md)
+The two batches reduced maintained asset paths and checkout bytes while preserving teaching views, rebuild inputs and recovery. See the [first batch](#batch-1-local-closeout), [second batch](#batch-2-local-execution) and [pending backup decision](#slice-2d--consolidated-recovery-preparation).
 
 | Inventory at `c23d9e03` | Value |
 | --- | ---: |
@@ -26,43 +26,11 @@ The earlier inventory at `21fe4134` has the same LFS totals. Count unique bytes 
 
 ## Decisions and execution order
 
-1. **Batch split (Q1).** Batch 1 covers backup tooling, identical mesh exports, unused ultrasound exports and GLBs. Batch 2 qualifies HRA and CT replacements, audits pregnancy reuse and closes out the backup. Immutable [import-ledger paths](../../sources/imports/SHA256SUMS) remain under [AG-ATL-001](../work-items/items/AG-ATL-001-rehome-imported-atlases.md).
-2. **GLB retirement (Q2, Q6).** Lane A candidates need a replacement assessed for the same teaching task and a disposition for every active reader. Keep both heart r01 exports. Static r01 supplies the r02 repack, and animated r01 supplies Gallery family media. Keep the bronchial r07 → r09 → r13 → r14 → r15 replay chain, the five sole-Gallery GLBs and active rebuild donors. Lane B may move an exact control to `GalleryRecovery` only after verified recovery and replay through its consuming application. Muscle and skeleton stay hydrated until Body Systems passes the Batch 1 clean-checkout test. [Heart repack](../../heart/exterior-presentation/README.md#static-repack-candidate) · [Gallery admissions](../../sites/anatomy-gallery/library-admission.json) · [Bronchial source chain](../../reviews/bronchial_tree/README.md#source-chain-and-technical-limits)
-3. **Staging (Q3, Q8).** Implement `add`, `list`, `verify` and `plan-flush` using the tracked `transport/backup-stage.json` ledger and ignored `.local/recovery/backup-stage/blobs/<sha256>`. Verify each hydrated file against HEAD and the index before removing it. Preserve each original path, source commit, public rights evidence, size and digest. The offline gate validates the ledger in a clean checkout. Payload integrity verifies all required local blobs. Before any campaign retirement, prove that the real plan, approved apply, readback and restore paths work across committed deletions. [Archive implementation](../../transport/tools/archive_collection.py) · [Backup staging tests](../../tests/test_backup_stage.py)
-4. **Closeout upload (Q4).** Use the staged source mode to build deterministic ZIP chunks of at most 32 MiB. Obtain independent review and explicit human approval of the exact plan hash before the single Object Library apply. Clear the covered entries only after verified readback, fresh restore of every original path and catalog update.
-5. **Pregnancy reuse (Q7).** Audit general affine fits. Migrate only physically dimension-preserving placements that pass the current Worked validator and visit-specific teaching checks. Retain size-changing gestational or pathological geometry as independently replayable AssetKit variants. Zero new runtime JS. [Worked validator](../../src/assetkit/ultrasound/schema.py) · [Ultrasound ownership contract](../../docs/ultrasound/refinement-spec.md#wave-5-primary-acquisition) · [ADR 0003](../../docs/adr/0003-universal-atlas-base-and-reuse.md)
-6. **Branch and authority (Q5).** Commit locally after independent `astra-high` review returns `Go`. Uploads, Gallery Site writes or deletions, pushing, re-sorting commits, and merging require their applicable explicit authorization.
+The [batch plan](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/campaigns/asset-reconciliation-wave-2.md#decisions-and-execution-order) and [verification commands](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/campaigns/asset-reconciliation-wave-2.md#required-repository-gates-every-slice) describe the original work. Use the [current gates](../../docs/WORKFLOW.md#verification) for new changes.
 
-| Slice | Work | Acceptance |
-| --- | --- | --- |
-| **1.0 · Backup stage** | Implement and exercise staging in an isolated fixture. | Real approved-plan reconstruction after deletion. Every original path restores. Only the remote service is faked. |
-| **1.1 · Complete at baseline** | `c23d9e03` repaired renal and HRA Worked replay and pinned the verified controls. | Carry the repair and its regression coverage forward. |
-| **1.2 · Exact duplicates** | Consolidate eight mesh groups onto one owner per digest. | Ten fewer paths, **0 B unique LFS savings**, identical served mesh bytes. |
-| **1.3 · Unused meshes** | Check the named ultrasound candidates against every retained reader. | Exercise migrated readers and preserve active rebuild donors. |
-| **1.4 · GLBs** | Qualify each Lane A and Lane B candidate separately. | Gallery teaching views pass. Body Systems replay passes for any migrated control. Record retained candidates. |
-| **2A · HRA** | Qualify shared mammary lobes, breast fat and lactiferous ducts on both routes. Keep the nipple variant. | Preserve contact, cuts and outlines, rebuild Worked fat, review matched views and re-seal. |
-| **2B · CT** | Qualify shared s1233 liver and ribs and s1127 trachea. | Preserve sections, shadows, Worked replay and cold-load limits. |
-| **2C · Pregnancy** | Audit 12 Worked visits and migrate qualifying placements. | Pass schema, calipers, contours and playback. A documented zero-migration result is valid. |
-| **2D · Backup** | Audit the exact staged plan, obtain approval and apply once. | Verify anonymous chunk readback, member-by-member fresh restore, catalog and empty ledger. |
-
-## Required repository gates (every slice)
-
-Run all six gates before committing any slice (record exact commit SHA, unique LFS byte delta, and staged backup count):
-
-```sh
-uv run python tools/verify.py offline
-uv run python tools/verify.py payload-integrity
-uv run pytest src/assetkit/tests -q
-uv run assetkit validate
-uv run assetkit review check
-uv run pre-commit run --all-files
-```
-
-For ultrasound slices (1.2, 1.3, 2A–2C), also run:
-
-```sh
-npm --prefix packages/ultrasound-runtime test
-```
+- Check every reader before retiring an export. Verify a replacement against the same task and restore recoverable controls through their consuming application.
+- Retain a control while it supplies a required rebuild. Wave 2 kept both heart r01 exports. The [current recipe](../../heart/exterior-presentation/README.md#reproduce-and-check) now regenerates both in scratch. The local Gallery uses the static r02 repack.
+- Reuse a placement only when it preserves physical dimensions and passes the visit checks. Record a failed fit even when no files can be retired.
 
 ## Batch 1 local closeout
 
@@ -201,7 +169,7 @@ The original Wave 5B authoring release was rebuilt from `7f6ccef1` using the loc
 
 ### Slice 2D · Consolidated recovery preparation
 
-The local preflight reconciled the committed ledger, Git index and staged blobs at `5fa45cad`. The upload decision is pending. The per-member receipt is retained locally at `.artifacts/wave-2/2d/preflight.json`.
+The local preflight reconciled the committed ledger, Git index and staged blobs at `5fa45cad`. The upload decision is pending. The figures below describe that revision only. Three later retirements changed the [stage](../../transport/backup-stage.json). Generate a new [hash-pinned plan](../../transport/README.md#stage-retired-git-lfs-payloads-for-a-later-collection) against the full ledger before seeking approval. The per-member receipt is retained locally at `.artifacts/wave-2/2d/preflight.json`.
 
 All 34 retired LFS paths match their historical Git pointers and their staged copies. The 30 distinct blobs total 59,130,076 bytes. The 34 named archive members total 59,291,556 payload bytes before ZIP overhead. The ledger SHA-256 is `fb04693a0d8ed26e8e4958531e18392ea5d2e1a02a62acbdbbf3d659fbe36140`.
 

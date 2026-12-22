@@ -4,7 +4,7 @@ Codex inspected the ten starting files in the [maintained register](../../../doc
 
 | Starting file | Scores | Decision and open evidence |
 | --- | --- | --- |
-| Breathing assembly | 3 / 3 / 2 / 2 | Keep for illustrative gross motion. The [side-view supplement](../../../records/work-items/items/TAQ-003-test-respiratory-improvement.md#breathing-view-trial--2026-11-22) exposes flattening. The exact assembly inventory identifies the cost of motion and context beyond these seven teaching parts. |
+| Breathing assembly | 3 / 3 / 2 / 2 | Keep for illustrative gross motion. The [side-view supplement](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-003-test-respiratory-improvement.md#breathing-view-trial--2026-11-22) exposes flattening. The exact assembly inventory identifies the cost of motion and context beyond these seven teaching parts. |
 | [Bronchial first fork](views-1.jpg) | 4 / 2 / 3 / 4 | Keep r14 for the first fork. The protected junction retains its angular underside and right collar/pocket. Look again before extending the close-up task to the junction surface. |
 | [Static diaphragm](views-2.jpg) | 3 / 2 / 3 / 2 | Keep for gross dome shape. Verify the source openings and descending projections before teaching named anatomy. Test whether the broad static dome can be lighter while keeping the thin rims. |
 | [Left lung](views-3.jpg) | 3 / 3 / 3 / 2 | Keep for the two lobes and their oblique fissure. Locate the lower-lobe satellite and explain its origin before attempting removal or simplifying the base. |

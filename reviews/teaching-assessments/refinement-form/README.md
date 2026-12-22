@@ -1,6 +1,6 @@
 # Form and surface refinement
 
-The 13 exact starting files in [controls.json](controls.json) are the rows at `7b07c7d` with form below 3 and fidelity and teaching readability at least 3. Use the plates to repeat each original learner task. The [accepted record](accepted.json) binds the reviewed outcomes to the original exports and plates. [TAQ-011](../../../records/work-items/items/TAQ-011-refine-form.md) records delivery.
+The 13 exact starting files in [controls.json](controls.json) are the rows at `7b07c7d` with form below 3 and fidelity and teaching readability at least 3. Use the plates to repeat each original learner task. The [accepted record](accepted.json) binds the reviewed outcomes to the original exports and plates. [TAQ-011](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-011-refine-form.md) records delivery.
 
 ## Inspected relationships
 

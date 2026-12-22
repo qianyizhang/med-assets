@@ -5,14 +5,16 @@ At `7b07c7d`, the [maintained-file review](teaching-asset-review/lead-review.md)
 | Work item | Reason to open it | Acceptance |
 | --- | --- | --- |
 | [TAQ-010 · Teaching risk](../work-items/items/TAQ-010-refine-teaching-risks.md) | 10 revisions with fidelity or readability below target | Try to perform the same task in the current and proposed teaching experience. Test the change against the specific false inference or hidden landmark. |
-| [TAQ-011 · Form](../work-items/items/TAQ-011-refine-form.md) | 13 further revisions with distracting or misleading surface features | Inspect the implicated feature against the source. Compare a justified geometry edit, source-backed presentation, or bounded use at the intended zoom. |
-| [TAQ-012 · Economy](../work-items/items/TAQ-012-test-mesh-economy.md) | 23 further revisions with economy as the only low axis | Measure the same-scope control and candidate, inspect the vulnerable feature, and retain, reject or qualify the lighter delivery. |
+| [TAQ-011 · Form](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-011-refine-form.md) | 13 further revisions with distracting or misleading surface features | Inspect the implicated feature against the source. Compare a justified geometry edit, source-backed presentation, or bounded use at the intended zoom. |
+| [TAQ-012 · Economy](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-012-test-mesh-economy.md) | 23 further revisions with economy as the only low axis | Measure the same-scope control and candidate, inspect the vulnerable feature, and retain, reject or qualify the lighter delivery. |
 | [TAQ-014 · Tissue-only lymph node](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/TAQ-014-lymph-node-tissue-layers.md) | Highest-priority source contradiction remained in the downloadable mesh | Produce a scoped four-tissue derivative, independently check its retained data and render it at the same cameras. |
 | [TAQ-013 · Lead review and pruning](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/TAQ-013-review-and-prune.md) | Compare the whole set and simplify its working tree | Open the before and after for each revision. Correct unsupported claims, expose useful changes through the ordinary Gallery, and verify recovery and compatibility for removed material. |
 
 Sol-high owns the three refinement batches. The campaign lead owns the rubric, implementation shared by the batches, final review and cleanup. Source limitations and inadequate candidates remain visible. Public cutover has a separate delivery process.
 
 ## Final review
+
+TAQ-011 selected thyroid r02 for its scoped task. TAQ-012 found 12 local options among 23 economy comparisons. Test lighter files at teaching zoom and keep the original control until an explicit selection. A successful reimport alone does not authorize publication.
 
 The lead reviewer inspected all 46 original/proposed pairs and accepted nine score changes on the original exact exports. Eight readability scores rose from 2 to 3. The vaginal exterior's form score rose from 2 to 3 after matched isolation and a neutral opposite view exposed its contour. Two independently assessed local recommendations now open on newer exports. At the close of this round the maintained register had **34 at target, 44 below target and one partial**. The [next review](teaching-asset-target.md) owns the current decisions. In that snapshot, the reported totals count selected files. The local-scene alternatives below remain separately identified.
 

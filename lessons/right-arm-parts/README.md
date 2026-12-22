@@ -1,6 +1,6 @@
 # Right-arm practice and answer plates
 
-Compare the elbow capsule with the ulnar nerve in the same posteromedial view. At the shoulder, switch between the exposed glenoid and the rotator cuff with the scapula fixed. The Gallery shows four unlabeled practice images and two annotated answers. [Gallery lesson acceptance](../../records/work-items/items/AG-GAL-029-right-arm-part-lessons.md)
+Compare the elbow capsule with the ulnar nerve in the same posteromedial view. At the shoulder, switch between the exposed glenoid and the rotator cuff with the scapula fixed. The Gallery shows four unlabeled practice images and two annotated answers. [Gallery lesson acceptance](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-029-right-arm-part-lessons.md)
 
 [Layer selections](arm-lesson-layers.json) name the four exact GLBs, selected nodes and cameras. The Gallery build copies this file into its project. [Landmark coordinates](anchors.json) are in Blender world axes and come from the reviewed posteromedial nerve and anterior/posterior cuff views. The glenoid, labral rim and capsule labels use pixels placed on the approved clean-import renders. [Nerve bindings](../../reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v2/raw-128/bindings.json) · [Cuff checks](../../reviews/joints/2026-10-30-rotator-cuff-r01/checks.json)
 

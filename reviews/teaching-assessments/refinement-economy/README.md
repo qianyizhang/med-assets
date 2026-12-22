@@ -1,6 +1,6 @@
 # Lighter meshes for established teaching views
 
-[Accepted decisions](accepted.json) · [Exact source, candidate and view measurements](measurements.json) · [Trial settings](trials.json) · [Work item](../../../records/work-items/items/TAQ-012-test-mesh-economy.md)
+[Accepted decisions](accepted.json) · [Exact source, candidate and view measurements](measurements.json) · [Trial settings](trials.json) · [Work item](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-012-test-mesh-economy.md)
 
 The baseline is `7b07c7dd45fec6e1b51a6f6de1d0d3924216c42d`. This review covers all 23 rows in the four 2026-11-22 campaign batches with fidelity, form and readability of at least 3 and economy below 3. Use an option listed in the accepted decisions for its named teaching task. The geometry and byte counts apply to each candidate's own identity. The default exports and their assessment identities still point to the original files.
 

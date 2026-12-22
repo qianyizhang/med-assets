@@ -1,6 +1,6 @@
 # Replay the r01 form review captures
 
-The [ovary](../../ovaries/2026-11-21-form-assessment-r01/README.md) and [esophageal wall](../../esophagus_wall/2026-11-21-form-assessment-r01/README.md) records own the judgments and plates. The [original pilot record](../../../records/work-items/items/AG-GAL-018-reconcile-library-revisions.md#teaching-assessment-pilot) preserves the observations before this follow-up.
+The [ovary](../../ovaries/2026-11-21-form-assessment-r01/README.md) and [esophageal wall](../../esophagus_wall/2026-11-21-form-assessment-r01/README.md) records own the judgments and plates. The [original pilot record](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-018-reconcile-library-revisions.md#teaching-assessment-pilot) preserves the observations before this follow-up.
 
 Run from the repository root with both exact GLBs hydrated and Blender 5.2.3 LTS Release Candidate `fab76e95306d`.
 

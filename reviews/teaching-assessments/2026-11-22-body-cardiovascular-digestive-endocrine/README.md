@@ -1,6 +1,6 @@
 # Body, cardiovascular, digestive and endocrine teaching review
 
-Codex Sol, 2026-11-22. The [assessment record](campaign-assessments.json) contains learner tasks, four axis observations, exact identities, attributable evidence and decisions for the 24 maintained starting files. The [work item](../../../records/work-items/items/TAQ-005-review-body-cardiac-digestive-endocrine.md) records the scope and disposition.
+Codex Sol, 2026-11-22. The [assessment record](campaign-assessments.json) contains learner tasks, four axis observations, exact identities, attributable evidence and decisions for the 24 maintained starting files. The [work item](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-005-review-body-cardiac-digestive-endocrine.md) records the scope and disposition.
 
 ## Keep the exterior and teaching section in separate views
 

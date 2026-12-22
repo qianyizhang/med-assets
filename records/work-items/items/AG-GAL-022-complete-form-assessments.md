@@ -22,7 +22,7 @@ residual_items: none
 
 ## Assessment
 
-On 2026-11-21 Codex (agent review) followed up the [original pilot](AG-GAL-018-reconcile-library-revisions.md#teaching-assessment-pilot) with the same [rubric revision](../../../docs/guides/asset-quality.md), SHA-256 `76965de563c60a29f5c27a53f8a29081ee25dc4c5e0b6713c567243b1d5e0e4e`. The [active Gallery assessments](../../../reviews/teaching-assessments/2026-11-21-library-pilot/assessments.json) bind the exact file, unchanged task and ordered views. Each review records the neutral material, angles, camera, light and plate identities from the fresh GLB reimport.
+On 2026-11-21 Codex (agent review) followed up the [original pilot](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-018-reconcile-library-revisions.md#teaching-assessment-pilot) with the same [rubric revision](../../../docs/guides/asset-quality.md), SHA-256 `76965de563c60a29f5c27a53f8a29081ee25dc4c5e0b6713c567243b1d5e0e4e`. The [active Gallery assessments](../../../reviews/teaching-assessments/2026-11-21-library-pilot/assessments.json) bind the exact file, unchanged task and ordered views. Each review records the neutral material, angles, camera, light and plate identities from the fresh GLB reimport.
 
 | Exact Library route | Teaching action | Fidelity | Form | Readability | Economy | Teaching total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

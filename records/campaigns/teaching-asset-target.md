@@ -5,11 +5,13 @@ The November 22 starting register at `c179a58` has 34 families at target, 44 wit
 | Work item | Owner | Acceptance |
 | --- | --- | --- |
 | TAQ-017 ([nine risk cases](../../reviews/teaching-assessments/target-risk/decisions.json)) · Correct teaching risks | Sol-high | Make the thyroid context the parathyroid starting view. Protect the implicated spatial relationships, source-bound structures and motion in the other risk cases. |
-| [TAQ-016](../work-items/items/TAQ-016-resolve-visible-form.md) · Resolve visible form | Sol-high | Test surface changes at intended zoom. Reassess the ovary's visible contour and preserve uncertainty about the specimen. |
+| [TAQ-016](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-016-resolve-visible-form.md) · Resolve visible form | Sol-high | Test surface changes at intended zoom. Reassess the ovary's visible contour and preserve uncertainty about the specimen. |
 | TAQ-015 ([23 economy controls](../../reviews/teaching-assessments/target-economy/decisions.json)) · Qualify lighter models | Sol-high | Check all four axes for each recommended file, reimport it and compare its vulnerable features with the full delivery. |
 | [TAQ-018](https://github.com/qianyizhang/med-assets/blob/234652280d69b56e7e8f54cb0f982f980d21ccde/records/work-items/items/TAQ-018-review-teaching-target.md) · Review tasks, integrate and prune | Campaign lead | Review matched evidence across the set. Bind starting files, assessments and collection checks to the normal local Gallery. Record justified exceptions and verify the four-axis target across all 79. |
 
 ## Lead review
+
+TAQ-016 checked form at the intended zoom. Keep unresolved specimen contours when the source cannot justify a correction. The [file decisions](../../reviews/teaching-assessments/target-form/decisions.json) identify the controls and limits.
 
 At the close of this round, all 79 families had four numeric scores. **59 met every target and 20 had an approved exception.** The [subsequent recheck](teaching-exemption-recheck.md) owns the current exemption decisions. Each of the 45 reopened learner actions passed at its documented scope. The 34 controls retain their exact task, file and assessment. The 25 exceptions cover 14 form scores and 11 economy scores. Fidelity and teaching readability reach 3 in every family. [Full scorecard by anatomical group](teaching-asset-review/current-coverage.md)
 

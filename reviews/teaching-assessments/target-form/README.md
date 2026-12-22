@@ -1,6 +1,6 @@
 # Teaching form at the original task scale
 
-[Thirteen task decisions](decisions.json) · [Exact candidate assessments](campaign-assessments.json) · [TAQ-016](../../../records/work-items/items/TAQ-016-resolve-visible-form.md)
+[Thirteen task decisions](decisions.json) · [Exact candidate assessments](campaign-assessments.json) · [TAQ-016](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/TAQ-016-resolve-visible-form.md)
 
 The two local teaching editions address the authored bronchial first fork and the source-preserving pelvic focus. Eleven original exports retain their teaching uses with specific limits. This pass uses the sixteen-point rubric at `9e6e490` and starts from the exact maintained editions at `c179a58`. Thyroid r02 already met the target and retains its earlier acceptance.
 
