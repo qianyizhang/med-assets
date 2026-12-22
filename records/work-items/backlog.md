@@ -12,6 +12,8 @@ Use the [work items](items/) for status, dependencies and acceptance. New items 
 
 ## Ready
 
+[RGC-010 · Retire superseded compatibility paths](items/RGC-010-retire-compatibility-paths.md) covers Gallery comparisons, bronchial Stage presets, Workbench review frames and Worked playback verification.
+
 The [six form investigations](../campaigns/teaching-exemption-recheck.md#approved-queue) cover FDI31 root seating, lymph node clefts, the nasal cast margin, the distal glans rim, parathyroid form and the UFF open channel. Check the [current scorecard](../campaigns/teaching-asset-review/current-coverage.md) before selecting an export.
 
 ```sh
