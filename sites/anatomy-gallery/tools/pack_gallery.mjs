@@ -1,11 +1,13 @@
 // Seal the verified route declarations before the framework builds the client.
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { mkdir, mkdtemp, open, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assetRoute, assetsByRoute, HASH } from '../app/src/content/shared/asset-index.mjs';
 import { packKey } from '../app/src/content/shared/packed-release.mjs';
 import { createPayloadReader, sha256 } from './gallery_payloads.mjs';
+import { buildWorkedDelivery } from './worked_delivery.mjs';
 import { checkManifest, clonePack, verifyPack, routeParts, readJson } from '../../../transport/tools/gallery_release_files.mjs';
 
 export const PACK_LIMIT = 32 * 1024 * 1024;
@@ -260,6 +262,7 @@ async function bindWorkedModelOwnership(repo, playerFiles) {
   for (const file of Object.values(playerFiles)) {
     if (objects.get(file.sha256)?.native) file.packOwner = 'independent';
   }
+  return catalog.visits;
 }
 
 async function build(project, player, site, cache) {
@@ -268,7 +271,21 @@ async function build(project, player, site, cache) {
   const release = await readJson(join(assets, 'gallery-release.json'));
   const publicIndex = await readJson(join(assets, 'delivery-index.json'));
   const playerFiles = player ? await readJson(join(assets, 'ultrasound-player.json')) : {};
-  if (player) await bindWorkedModelOwnership(repo, playerFiles);
+  async function readPlayer(url) {
+    const file = join(player, ...routeParts(url).slice(1));
+    if (file !== await realpath(file)) throw Error('Unsafe staged player path: ' + url);
+    return readFile(file);
+  }
+  let delivery;
+  if (player) {
+    const visits = await bindWorkedModelOwnership(repo, playerFiles);
+    delivery = await buildWorkedDelivery(visits, playerFiles, readPlayer);
+    const lock = await readJson(join(site, 'worked-delivery.lock.json'));
+    if (!isDeepStrictEqual(lock, delivery.pins)) {
+      throw Error('Review changed Worked delivery before sealing:\n' + JSON.stringify(delivery.pins, null, 2));
+    }
+    Object.assign(playerFiles, delivery.claims);
+  }
   const bindings = await readJson(join(project, 'src/content/gallery/teaching-inputs/assetkit-exports.json'));
   const read = await createPayloadReader(repo, release.previewSnapshotSha256, bindings.checkoutPaths);
   const recovery = {
@@ -280,11 +297,7 @@ async function build(project, player, site, cache) {
     const claims = [];
     for (const { claim, source, url } of entry.sources) {
       if (source === 'repo') claims.push(claim);
-      else {
-        const file = join(player, ...routeParts(url).slice(1));
-        if (file !== await realpath(file)) throw Error('Unsafe staged player path: ' + entry.url);
-        return readFile(file);
-      }
+      else return delivery.bodies.get(url) ?? readPlayer(url);
     }
     return read(claims, { allowLfs: true });
   });

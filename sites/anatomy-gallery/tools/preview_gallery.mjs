@@ -114,6 +114,11 @@ const server = http.createServer(async (req, res) => {
         status: home ? 200 : 404, headers: { 'content-type': 'text/html; charset=utf-8' },
       });
     }
+    // A tab can leave while a pack is being verified. Release its slice before starting a pipe.
+    if (res.destroyed) {
+      await response.body?.cancel();
+      return;
+    }
     res.writeHead(response.status, Object.fromEntries(response.headers));
     if (response.body) await pipeline(Readable.fromWeb(response.body), res);
     else res.end();

@@ -40,3 +40,13 @@ Browser playback and controls are verified separately by the Site integration ow
 
 ## Limits
 Procedural educational idealization, not patient-specific, diagnostic, biomechanical, CFD, or clinical validation. Anatomy and junctions are simplified. Blue is a teaching convention for circulation categories, not literal blood color. This update preserves the source deformation recipe rather than asserting physiological accuracy. Tissue maps cover four complete walls, not every small structure. Cutaway is a presentation section. See original asset documentation for detailed anatomy and source scope.
+
+## Replay the Tissue presentation
+
+The [material recipe](recipes/tissue-r01.json) preserves the Clinical animation and applies the four baked wall materials from the static Atlas. Hydrate both inputs and replay to a fresh directory from the repository root.
+
+```sh
+uv run python tools/rebuild_asset.py heart/Cardiac_Atlas_Animated/recipes/tissue-r01.json .artifacts/tissue-replay
+```
+
+Compare the issued file hash and size with the recipe. The editable source and issued Tissue export remain available locally.

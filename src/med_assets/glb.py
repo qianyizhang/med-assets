@@ -35,13 +35,13 @@ def decode_single_buffer(data):
     return document, binary
 
 
-def encode(document, binary, *, pad_binary=True):
+def encode(document, binary, *, pad_binary=True, ensure_ascii=False):
     """Encode compact UTF-8 JSON; retain BIN bytes, optionally adding zero padding."""
     if not isinstance(document, dict):
         raise ValueError('GLB JSON must be an object')
     if not pad_binary and len(binary) % 4:
         raise ValueError('Unaligned buffer')
-    text = json.dumps(document, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    text = json.dumps(document, ensure_ascii=ensure_ascii, separators=(',', ':')).encode('utf-8')
     text += b' ' * (-len(text) % 4)
     binary = bytes(binary) + b'\0' * (-len(binary) % 4)
     return (struct.pack('<4sII', b'glTF', 2, 28 + len(text) + len(binary))

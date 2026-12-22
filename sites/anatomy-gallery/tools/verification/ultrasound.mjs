@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { checkWorkedDelivery } from './worked-delivery.mjs';
 
 const tour = '/#/use-cases/ultrasound-abdomen/gallbladder';
 const assets = '/#/use-cases/ultrasound-assets';
@@ -124,6 +125,7 @@ export async function checkWorkedExams({ browser, base, capture, builtApp }) {
       ['pregnancy-first-abnormal', 'nt'],
       ['aaa-positive', 'sac-maximum'],
     ]);
+    const sweeps = new Map();
     let missing;
     for (const visit of visits) {
       const chapter = newRoutes.get(visit.id);
@@ -131,6 +133,8 @@ export async function checkWorkedExams({ browser, base, capture, builtApp }) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await page.locator('.chapters a[data-chapter]').first().waitFor({ state: 'attached' });
       assert.equal(await page.locator('.chapters a[data-chapter]').count(), visit.chapters, visit.id);
+      const target = await page.locator('[data-sweep-url]').getAttribute('data-sweep-url');
+      sweeps.set(visit.id, new URL(target, route).href);
       const player = page.frameLocator('#player iframe');
       await player.locator('#scan, #scanCanvas').waitFor();
       const chapterPanel = page.locator('.chapter:not([hidden])');
@@ -173,6 +177,7 @@ export async function checkWorkedExams({ browser, base, capture, builtApp }) {
     await disclosure.locator('summary').click();
     await disclosure.frameLocator('iframe').locator('#status').filter({ hasText: '3D anatomy unavailable' }).waitFor();
     await page.frameLocator('#player iframe').locator('#scan, #scanCanvas').waitFor();
+    await checkWorkedDelivery({ browser, base, capture, routes, prefix, sweeps });
     console.log(`PASS offline Gallery worked exams: ${visits.length} visits, ${visits.reduce((count, visit) => count + visit.chapters, 0)} chapter links, source-only media and missing companion recovery.`);
   } finally {
     await page.close();

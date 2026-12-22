@@ -14,6 +14,33 @@ import recommendations from './library-recommendations.json' with { type: 'json'
 const { sourceRoot: surveySource, indexedDate } = declarations.survey;
 const refFields = ['asset', 'revision', 'export'];
 
+// Both practice stops switch layers in the same source frame.
+function salivarySelection(campaign) {
+  const tasks = {
+    'duct-course': 'major-salivary-glands-gland-pairs-and-duct',
+    location: 'major-salivary-glands-gross-context',
+  };
+  const selections = {};
+  let route;
+  for (const [stop, file] of Object.entries(salivary.lessonFiles)) {
+    const rows = campaign.filter(row => row.maintained?.taskId === tasks[stop]);
+    if (rows.length !== 1) throw Error('Expected one maintained salivary selection for ' + stop);
+    const { export: model, route: library } = rows[0];
+    const edition = library.split('/').at(-1);
+    if (library !== 'library/' + salivary.family + '/' + edition || (route && route !== library) ||
+        model.path !== 'models/' + salivary.family + '/exports/' + edition + '/' + file) {
+      throw Error('Salivary layers must share one assessed edition: ' + stop);
+    }
+    route = library;
+    selections[file] = { path: model.path, library: library + '?file=' + model.sha256 };
+  }
+  return selections;
+}
+
+export function selectLessonFiles(campaign) {
+  return { [salivary.lesson]: salivarySelection(campaign) };
+}
+
 export function resolveExport(ref, assetkitExports) {
   if (!ref || Object.keys(ref).length !== refFields.length
     || !refFields.every(field => Object.hasOwn(ref, field) && typeof ref[field] === 'string' && ref[field].trim())) {

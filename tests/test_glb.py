@@ -4,6 +4,7 @@ import unittest
 
 from med_assets.glb import buffer_view_bytes, decode, encode, pack_buffer_view
 from med_assets.glb import accessor_view, decode_single_buffer
+from med_assets.glb_material import present
 
 
 def container(json_bytes=b'{}  ', binary=b'abcd', *, kinds=(0x4E4F534A, 0x004E4942)):
@@ -112,3 +113,51 @@ class GLBTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Empty accessor buffer view'):
             accessor_view({'accessors': [{'bufferView': 0}], 'bufferViews': [{'buffer': 0, 'byteLength': 0}]},
                           b'1234', 0)
+
+
+class MaterialPresentationTests(unittest.TestCase):
+    def setUp(self):
+        self.scene = {
+            "asset": {"version": "2.0"}, "scene": 0, "scenes": [], "nodes": [],
+            "animations": [{"channels": [{"sampler": 0}]}],
+            "materials": [{"name": "Original"}],
+            "meshes": [{"name": name, "primitives": [{
+                "attributes": {"TEXCOORD_1": 0}, "indices": 1, "material": 0,
+            }]} for name in ("Wall", "Valve")],
+            "accessors": [{"bufferView": i} for i in range(3)],
+            "bufferViews": [{"buffer": 0, "byteOffset": i * 4, "byteLength": 4} for i in range(3)],
+            "buffers": [{"byteLength": 12}],
+        }
+        self.donor = {
+            "extensionsUsed": [], "textures": [{"source": i} for i in range(3)], "samplers": [],
+            "materials": [{"name": "Baked", "normalTexture": {"index": 0}, "pbrMetallicRoughness": {
+                "baseColorTexture": {"index": 1}, "metallicRoughnessTexture": {"index": 2}}}],
+            "images": [{"bufferView": i} for i in range(3)],
+            "bufferViews": [{"buffer": 0, "byteOffset": i * 4, "byteLength": 3} for i in range(3)],
+            "buffers": [{"byteLength": 12}],
+        }
+
+    def present(self, target="Wall", uv=1):
+        return present(encode(self.scene, b"UVs IndxPose"), encode(self.donor, b"norXrgbXpbrX"),
+                       meshes=[target], tex_coord=uv)
+
+    def test_maps_only_change_named_surfaces_and_leave_motion_bytes_intact(self):
+        output, measurements = self.present()
+        result, binary = decode_single_buffer(output)
+        self.assertEqual(binary, b"UVs Indxnor\0rgb\0pbr\0Pose")
+        self.assertEqual(result["animations"], self.scene["animations"])
+        self.assertEqual(measurements["animationChannels"], 1)
+        self.assertEqual(accessor_view(result, binary, 2)[-1], b"Pose")
+        self.assertEqual([image["bufferView"] for image in result["images"]], [2, 3, 4])
+        self.assertEqual(result["materials"][0]["normalTexture"]["texCoord"], 1)
+        self.assertEqual(result["materials"][1], self.scene["materials"][0])
+        self.assertEqual([m["primitives"][0]["material"] for m in result["meshes"]], [0, 1])
+
+    def test_rejects_unmatched_surfaces_missing_uvs_and_external_maps(self):
+        with self.assertRaisesRegex(ValueError, "Missing material targets"):
+            self.present(target="Missing")
+        with self.assertRaisesRegex(ValueError, "UV set missing"):
+            self.present(uv=2)
+        self.donor["images"][0] = {"uri": "external.png"}
+        with self.assertRaisesRegex(ValueError, "embedded image"):
+            self.present()

@@ -4,7 +4,7 @@ import ast
 import json
 from pathlib import PurePosixPath
 
-from .artifacts import claim_identity, declared_identity, repo_file
+from .artifacts import claim_identity, declared_identity, repo_file, unique_keys
 from .delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX
 from .gallery_recovery import gallery_claim
 
@@ -172,6 +172,33 @@ def verify_graph(root, entries):
     return checked
 
 
+def portable_inputs(recipe):
+    yield recipe["source"]
+    if recipe["operation"] == "material-presentation":
+        yield recipe["material"]
+
+
+def portable_recipes(root, package):
+    """Share the owner recipe boundary with AssetKit's usage index."""
+    directory = package / "recipes"
+    if directory.is_symlink():
+        raise ValueError(f"Linked recipe folder: {directory}")
+    for path in sorted(directory.glob("*.json")):
+        if path.is_symlink():
+            raise ValueError(f"Linked recipe declaration: {path}")
+        recipe = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
+        if not isinstance(recipe, dict) or "operation" not in recipe:
+            continue
+        output = recipe["output"]
+        for pin in (*portable_inputs(recipe), output):
+            if any(field not in pin for field in ("path", "bytes", "sha256")):
+                raise ValueError(f"{path} has an incomplete source or output pin")
+        owner = package.relative_to(root).as_posix()
+        if not output["path"].startswith(owner + "/"):
+            raise ValueError(f"{path} describes another package's output: {output['path']}")
+        yield path, recipe
+
+
 def owner_configs(root):
     packages = [
         package
@@ -182,19 +209,8 @@ def owner_configs(root):
     configs = set()
     documented = set()
     for package in packages:
-        for path in sorted((package / "recipes").glob("*.json")):
-            recipe = json.loads(path.read_text())
-            if not isinstance(recipe, dict) or "operation" not in recipe:
-                continue
-            relative = path.relative_to(root).as_posix()
-            owner = package.relative_to(root).as_posix()
-            source, output = recipe["source"], recipe["output"]
-            if not output["path"].startswith(owner + "/"):
-                raise ValueError(f"{relative} describes another package's output: {output['path']}")
-            for pin in (source, output):
-                if any(field not in pin for field in ("path", "bytes", "sha256")):
-                    raise ValueError(f"{relative} has an incomplete source or output pin")
-            configs.add(relative)
+        for path, _ in portable_recipes(root, package):
+            configs.add(path.relative_to(root).as_posix())
         readmes = [package / "README.md", *package.glob("exports/*/README.md")]
         for path in readmes:
             if not path.is_file():

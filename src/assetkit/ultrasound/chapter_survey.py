@@ -28,7 +28,7 @@ from med_assets.artifacts import (
     verify_payload,
 )
 from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
-from med_assets.ultrasound.catalog import verify_worked_files
+from med_assets.ultrasound.delivery import verify_worked_release
 from med_assets.ultrasound.player import (
     PLAYER_PREFIX,
     file_claims_sha256,
@@ -1220,7 +1220,7 @@ def check_release_files(
         player.verify()
     else:
         verify_player_directory(player, routes)
-    verify_worked_files(worked, routes)
+    verify_worked_release(repo, worked, routes)
     approved = approved_standalone_routes(repo, worked)
     wave_routes = {
         url: claim

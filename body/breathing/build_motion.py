@@ -200,7 +200,12 @@ def replay(source, output):
                 document, source_binary = decode(raw)
                 binary = bytearray(source_binary)
             report[organ] = add_motion(document, binary, organ)
-            write_glb(staged / Path(asset['file']).name, document, binary)
+            clip = staged / Path(asset['file']).name
+            write_glb(clip, document, binary)
+            if organ != 'diaphragm':
+                raw = clip.read_bytes()
+                if len(raw) != asset['bytes'] or hashlib.sha256(raw).hexdigest() != asset['sha256']:
+                    raise ValueError(f'Motion differs from the reviewed clip: {clip.name}')
         (staged / 'validation.json').write_text(json.dumps(report, indent=2))
         # Reserve the destination exclusively, including against an empty directory.
         output.mkdir()

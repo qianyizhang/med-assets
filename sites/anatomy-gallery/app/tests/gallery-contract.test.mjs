@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGalleryDelivery } from '../src/content/shared/release-delivery.js';
 import { baseView, localView, readView, stagePath } from '../src/content/gallery/presets.js';
-import { byPath, ratingProfile, studies } from '../src/content/gallery/catalog.js';
+import { byPath, ratingProfile, salivary, studies } from '../src/content/gallery/catalog.js';
 import { bronchialExterior, cardiacExterior, firstForkPath } from '../src/content/gallery/local-models.js';
-import { libraryRows } from '../src/content/gallery/library-compiler.js';
+import { libraryRows, selectLessonFiles } from '../src/content/gallery/library-compiler.js';
 import { selectLibraryRow } from '../src/content/gallery/library-view.js';
 
 test('rubric and study links work without a bucket or write access', async () => {
@@ -161,4 +161,28 @@ test('Library compiler binds each export and recommendation by stable identity',
   assert.equal(replaced.recommended.library, old.library);
   assert.deepEqual(replaced.history.map(record => record.library), [multi.library, old.library]);
   assert.throws(() => compileLibrary([row(old, [multi])]), /outside its family history/);
+});
+
+test('salivary practice follows the two maintained tasks in a single assessed frame', () => {
+  const entry = (task, file, version = 'z-native-shared-r01') => ({
+    maintained: { taskId: 'major-salivary-glands-' + task },
+    route: 'library/salivary_glands/' + version,
+    export: { path: 'models/salivary_glands/exports/' + version + '/' + file, sha256: 'f'.repeat(64) },
+  });
+  const isolated = entry('gland-pairs-and-duct', 'glands-and-parotid-ducts.glb');
+  const context = entry('gross-context', 'same-source-context.glb');
+  const history = { ...context, maintained: undefined };
+  const selected = selectLessonFiles([history, isolated, context])[salivary.lesson];
+  for (const row of [isolated, context]) {
+    assert.deepEqual(selected[row.export.path.split('/').at(-1)], {
+      path: row.export.path, library: row.route + '?file=' + row.export.sha256,
+    });
+  }
+  for (const incomplete of [[history, isolated], [isolated, isolated, context]]) {
+    assert.throws(() => selectLessonFiles(incomplete), /one maintained salivary selection/);
+  }
+  const mixed = entry('gross-context', 'same-source-context.glb', 'other-edition');
+  for (const wrong of [mixed, { ...context, export: isolated.export }]) {
+    assert.throws(() => selectLessonFiles([isolated, wrong]), /share one assessed edition/);
+  }
 });

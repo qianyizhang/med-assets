@@ -108,6 +108,8 @@ and the [route and API contract](../../docs/gallery/routes-and-api.md).
 
 ### Packed ultrasound checks
 
+The [Worked mesh reader](../../packages/ultrasound-runtime/worked-delivery/README.md) groups shared geometry during packing. The original model routes remain available. The test checks the pinned delivery and recovery from corrupt cached groups.
+
 Build a fresh candidate with bootstrap. Compatible builds reuse verified packs and npm installs from `.local/build-cache/`. Each build checks its own dependency copy before Vite can write to it. Bootstrap rebuilds a missing or damaged npm seed from the lockfile. Use `--clean-build` for a fresh npm install and seal from pinned inputs. Set `MED_ASSETS_GALLERY_BUILD_CACHE` to one local directory to share the cache across isolated worktrees. The cache is local scratch and may be retired when its builders have stopped.
 
 Set the browser environment from [Recipes and checks](#recipes-and-checks), then run the maintained ultrasound checks through a pinned loopback preview.
@@ -278,7 +280,7 @@ python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v
 node sites/anatomy-gallery/.local/gallery-candidate/scripts/verify-protected-runtime.mjs
 node --test sites/anatomy-gallery/app/tests/r2-assets.test.mjs
 node --test sites/anatomy-gallery/app/tests/fdi31-download.test.mjs
-node --test sites/anatomy-gallery/tools/pack_gallery.test.mjs
+node --test sites/anatomy-gallery/tools/pack_gallery.test.mjs sites/anatomy-gallery/tools/worked_delivery.test.mjs
 node --test sites/anatomy-gallery/tools/preview_gallery.test.mjs
 node sites/anatomy-gallery/tools/verify_gallery.mjs --authoring
 node sites/anatomy-gallery/tools/verify_gallery.mjs

@@ -1,4 +1,3 @@
-import { salivary } from './catalog.js';
 import views from './salivary-views.json';
 import jaw from './part-images/salivary-jaw.webp';
 import floor from './part-images/salivary-floor.webp';
@@ -41,16 +40,14 @@ const prompts = {
   },
 };
 
-export const salivaryLocalEdition = 'z-native-shared-r01';
-
-export function salivaryTask(stop, localPreview) {
+export function salivaryTask(stop, selection) {
   const view = views[stop];
-  const edition = localPreview ? salivaryLocalEdition : salivary.revision;
   return {
     ...prompts[stop],
     camera: view.camera,
     layers: view.layers.map(({ id, file, nodes }) => ({
-      ...stages[id], nodes, path: `models/${salivary.family}/exports/${edition}/${file}`,
+      ...stages[id], nodes,
+      path: selection[file].path,
     })),
   };
 }

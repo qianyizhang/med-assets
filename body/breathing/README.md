@@ -20,6 +20,8 @@ Each clip is four seconds long, with peak inspiration at 1.6 seconds and matchin
 
 ## Replay and verify
 
+Run `uv run assetkit impact anatomy:workshop:s1233-body@r1:liver` to trace the Workshop input to the breathing recipe. The builder checks the ten Workshop-derived clips against their issued sizes and hashes before writing the output directory. The diaphragm has its own authored source.
+
 Hydrate the [Workshop meshes](../anatomy-workshop-r1/meshes/) and the delivered Breathing GLBs and Blender file through Git LFS. Run from the repository root with Python and NumPy plus Blender. The tested combination was Python 3.13 with NumPy 2.3.4 and Blender 5.2.3 Release Candidate. An explicit `--source` for the first command selects a directory containing the same manifest-pinned static meshes. Assembly accepts any directory with the eleven animated GLB filenames, and defaults to this package's delivered clips.
 
 ```sh

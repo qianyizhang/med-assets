@@ -10,7 +10,8 @@ from typing import Any
 from .delivery import Consumer, DeliveryGraph, Pin, Requirement
 from .discovery import manifests
 from .errors import AssetKitError
-from .registry import AssetRegistry, RecordExportRef
+from .portable import portable_consumers
+from .registry import AssetRegistry, BytePin, ExportRef, RecordExportRef
 from .ultrasound import (
     EXTERIOR_ATLAS_CONFIG,
     GALLERY_REFERENCE_CONFIG,
@@ -94,6 +95,44 @@ def _body_systems_consumers(repo: Path, registry: AssetRegistry | None) -> Itera
                 ),
             ),
         )
+
+
+def _respiratory_motion(repo: Path, registry: AssetRegistry | None) -> Iterable[Consumer]:
+    """Project the Workshop recipe's existing input pins, without registering its clips."""
+    owner = "body/breathing/animation-manifest.json"
+    if not (repo / owner).is_file():
+        return
+    registry = registry or AssetRegistry.load(repo)
+    pins = []
+    for row in _read_json(repo / owner)["assets"]:
+        if row["id"] == "diaphragm":
+            continue
+        source = row["staticExport"]
+        ref = ExportRef(
+            asset="anatomy:workshop:s1233-body", revision="r1", export=row["id"].replace("_", "-")
+        )
+        base = registry.require_export(ref, expected=BytePin(source["sha256"], source["bytes"]))
+        asset = registry.get(ref.asset)
+        assert asset is not None
+        if base.local_path != repo / asset.owner_dir / source["file"]:
+            raise AssetKitError(f"Workshop recipe file differs from {ref.key}")
+        pins.append(
+            Pin(
+                asset_id=ref.asset,
+                revision_id=ref.revision,
+                export_id=ref.export,
+                stage="recipe",
+                sha256=source["sha256"],
+                record=asset.source_manifest,
+            )
+        )
+    yield Consumer(
+        id="workshop:recipe:breathing",
+        title="Workshop respiratory motion",
+        kind="other",
+        owner_path=owner,
+        pins=tuple(pins),
+    )
 
 
 def _gallery_consumers(repo: Path, registry: AssetRegistry | None) -> Iterable[Consumer]:
@@ -317,6 +356,8 @@ ConsumerReader = Callable[[Path, AssetRegistry | None], Iterable[Consumer]]
 READERS: tuple[ConsumerReader, ...] = (
     _study_consumers,
     _body_systems_consumers,
+    _respiratory_motion,
+    portable_consumers,
     _gallery_consumers,
 )
 

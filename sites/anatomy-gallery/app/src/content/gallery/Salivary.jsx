@@ -3,8 +3,8 @@ import { salivary } from './catalog.js';
 import { Evidence } from './Evidence.jsx';
 import { Heading, Link, Missing } from './GalleryUI.jsx';
 import { PartLesson } from './PartLesson.jsx';
-import { salivaryLocalEdition, salivaryTask } from './salivary-tasks.js';
-import { teachingReview } from './selected-library.js';
+import { salivaryTask } from './salivary-tasks.js';
+import { lessonFiles } from './selected-library.js';
 import { oralSpacesPath } from './teaching-data.js';
 
 const stops = {
@@ -42,10 +42,10 @@ function SalivaryEvidence({ names }) {
 export function SalivaryLesson({ stop = 'location', query, localPreview }) {
   if (!Object.hasOwn(stops, stop)) return <Missing />;
   const view = stops[stop];
-  const localLibrary = 'library/' + salivary.family + '/' + salivaryLocalEdition;
-  const current = localPreview && teachingReview.campaign.find((row) => row.maintained &&
-    row.route === localLibrary && row.export.path.endsWith('/' + salivary.lessonFiles[stop]));
-  const library = current ? current.route + '?file=' + current.export.sha256 : salivary.library;
+  const files = localPreview ? lessonFiles[salivary.lesson] : Object.fromEntries(
+    salivary.exports.map(file => [file.name, { path: file.path, library: salivary.library }]),
+  );
+  const library = files[salivary.lessonFiles[stop]].library;
   const chinese = new URLSearchParams(query).get('oral') === 'zh';
   const language = chinese ? '?oral=zh' : '';
   const cutaway = oralSpacesPath + (chinese ? '/zh' : '/en') + (stop === 'duct-course' ? '?from=duct-course' : '');
@@ -62,7 +62,7 @@ export function SalivaryLesson({ stop = 'location', query, localPreview }) {
         </Link>
       </nav>
       <h2>{view.title}</h2>
-      <PartLesson key={stop} task={salivaryTask(stop, Boolean(current))} />
+      <PartLesson key={stop} task={salivaryTask(stop, files)} />
       {stop === 'duct-course' && (
         <section>
           <h3>The submandibular crossing remains unresolved</h3>

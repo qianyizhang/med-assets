@@ -71,6 +71,39 @@ async function fixtureCheckout(t, prefix) {
   return { checkout, script };
 }
 
+test('a disconnect during verification cancels the unread response body', async t => {
+  const { checkout, script } = await fixtureCheckout(t, 'preview-disconnect-');
+  // Delay the delivery response until the client has gone away, without a timing race.
+  await writeFile(path.join(checkout, 'src/content/shared/release-delivery.js'), `
+    export function createGalleryDelivery() {
+      const started = Promise.withResolvers(), release = Promise.withResolvers(), result = Promise.withResolvers();
+      return async request => {
+        switch (new URL(request.url).pathname) {
+          case '/rubric': return Response.redirect(new URL('/#/rubric', request.url));
+          case '/started': await started.promise; return new Response();
+          case '/release': release.resolve(); return new Response(await result.promise);
+          default:
+            started.resolve();
+            await release.promise;
+            return new Response(new ReadableStream({
+              pull(controller) { result.resolve('read'); controller.close(); },
+              cancel() { result.resolve('cancelled'); },
+            }, { highWaterMark: 0 }));
+        }
+      };
+    }
+  `);
+  await withPreview(script, checkout, async origin => {
+    const controller = new AbortController();
+    const waiting = fetch(origin + '/group.bin', { signal: controller.signal });
+    await fetch(origin + '/started', { signal: AbortSignal.timeout(5000) });
+    controller.abort();
+    await assert.rejects(waiting, { name: 'AbortError' });
+    const response = await fetch(origin + '/release', { signal: AbortSignal.timeout(5000) });
+    assert.equal(await response.text(), 'cancelled');
+  });
+});
+
 test('a real build reached through a symlink still serves verified player files', async (t) => {
   const { checkout, script } = await fixtureCheckout(t, 'preview-player-test-');
   await release(checkout);
@@ -178,6 +211,7 @@ test('a frozen index resolves an older font path from the verified shared font',
 
 test('local model delivery rejects missing or corrupt bytes and retains exact routes after recovery', async (t) => {
   const { checkout, script } = await fixtureCheckout(t, 'model-preview-restore-test-');
+  const { retainedFiles } = JSON.parse(await readFile(path.join(repo, 'reviews/teaching-assessments/current-assessments.json')));
 
   await release(checkout);
   await withPreview(script, checkout, async (origin) => {
@@ -201,7 +235,8 @@ test('local model delivery rejects missing or corrupt bytes and retains exact ro
       await mkdir(path.dirname(restored), { recursive: true });
       await writeFile(restored, Buffer.alloc(asset.bytes));
       assert.equal((await fetch(url)).status, 503);
-      const bytes = await readFile(path.join(repo, asset.path));
+      // The fixture restores the issued name from its verified location in this checkout.
+      const bytes = await readFile(path.join(repo, retainedFiles[asset.path]?.path ?? asset.path));
       assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256);
       await writeFile(restored, bytes);
       const response = await fetch(url);

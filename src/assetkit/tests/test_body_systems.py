@@ -162,3 +162,23 @@ def test_body_systems_rejects_false_reader_bindings(
     monkeypatch.setattr(systems, "_json", read)
     with pytest.raises(AssetKitError, match=message):
         systems.read_body_systems(REPO)
+
+
+def test_respiratory_motion_uses_only_workshop_inputs_and_the_authored_diaphragm():
+    ws = Workspace.load(REPO)
+    folder = REPO / "body/breathing"
+    manifest = json.loads((folder / "animation-manifest.json").read_text())
+    recipe = "workshop:recipe:breathing"
+    clips = [c for c in manifest["assets"] if "staticExport" in c]
+    assert len(clips) == 10 and ws.bundle(recipe).total_bytes == 0
+    for clip in clips:
+        export = clip["id"].replace("_", "-")
+        key = f"anatomy:workshop:s1233-body@r1:{export}"
+        assert recipe in {c.consumer_id for c in ws.impact(key).consumers}
+        declared = ws.registry.resolve_export("assembly:workshop:breathing", "r1", export)
+        assert declared is not None and declared[2].sha256 == clip["sha256"]
+        patch = json.loads(
+            (REPO / "models" / clip["id"] / "recipes/metadata/approved-patch.json").read_text()
+        )
+        assert (patch["sourceSha256"], patch["sourceBytes"]) == (clip["sha256"], clip["bytes"])
+    assert ws.registry.resolve_export("assembly:workshop:breathing", "r1", "diaphragm")

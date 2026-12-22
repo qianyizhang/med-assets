@@ -1,0 +1,32 @@
+{
+  "operation": "material-presentation",
+  "source": {
+    "path": "heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb",
+    "sha256": "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
+    "bytes": 8180224
+  },
+  "material": {
+    "path": "heart/Cardiac_Atlas/exports/Cardiac_Walls_Baked_PBR_ED.glb",
+    "sha256": "b157375af19ff503580b67004d5b9c342266beb68f249ef86ecbc47061b4d945",
+    "bytes": 8642164,
+    "ref": {
+      "asset": "anatomy:heart:cardiac-atlas-static",
+      "revision": "static-ed-r01",
+      "export": "wall-pbr"
+    }
+  },
+  "output": {
+    "path": "heart/Cardiac_Atlas_Animated/Heart_Tissue_Animated.glb",
+    "sha256": "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1",
+    "bytes": 14657880
+  },
+  "parameters": {
+    "meshes": [
+      "LV | complete wall mesh",
+      "RV | complete wall mesh",
+      "LA | complete wall mesh",
+      "RA | complete wall mesh"
+    ],
+    "tex_coord": 1
+  }
+}

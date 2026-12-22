@@ -139,7 +139,7 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
   const read = async (file) => JSON.parse(await readFile(join(gallery, file), 'utf8'));
   const readTeaching = async (file) => JSON.parse(await readFile(
     join(planInputs ?? join(gallery, 'teaching-inputs'), file), 'utf8'));
-  const { libraryRows, resolveExport } = await import(pathToFileURL(join(gallery, candidate ? 'library-compiler.js' : 'library-data.js')));
+  const { libraryRows, resolveExport, selectLessonFiles } = await import(pathToFileURL(join(gallery, candidate ? 'library-compiler.js' : 'library-data.js')));
   const { studies } = await import(pathToFileURL(join(gallery, 'catalog.js')));
   const reviewInput = await readFile(join(planInputs ?? join(gallery, 'teaching-inputs'), 'teaching-assessments.json'));
   const rawReview = JSON.parse(reviewInput);
@@ -194,6 +194,7 @@ async function build(project, selection, previewSnapshotSha256, mode = '--offlin
   }
   const selected = compileLibrary(rows, candidate ? review : undefined);
   if (candidate) {
+    selected.lessonFiles = selectLessonFiles(review.campaign);
     checkMembership(selected, publicIndex, resources);
     const observed = candidateReaders(selected, assetkitExports, [byPath, assetsByPath(localDelivery)]);
     if (planInputs) await planCandidateAdmission(observed, mode === '--offline');

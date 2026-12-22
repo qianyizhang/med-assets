@@ -153,6 +153,7 @@ class FrameworkTests(unittest.TestCase):
         (gallery / 'catalog.js').write_text('export const studies = {lessons: []};')
         (gallery / 'sweep-library.js').write_text('export function addSweepRevisions() {}\nexport const sweepLesson = null;')
         (gallery / 'library-compiler.js').write_text('''
+export function selectLessonFiles() { return {}; }
 export function resolveExport(ref, catalog) {
   return catalog.byRef[`${ref.asset}@${ref.revision}:${ref.export}`];
 }

@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from med_assets import glb_projection, glb_repack
+from med_assets import glb_material, glb_projection, glb_repack
 from med_assets.artifacts import verify_bytes
 from med_assets.gallery_recovery import replay_input
 from med_assets.glb import decode
@@ -26,6 +26,13 @@ def build(recipe):
     parameters = recipe.get("parameters", {})
     operation = recipe["operation"]
 
+    if operation == "material-presentation":
+        from assetkit.portable import check_recipe_pin
+        from assetkit.registry import AssetRegistry, ExportRef
+
+        material = recipe["material"]
+        check_recipe_pin(AssetRegistry.discover(ROOT), ExportRef.model_validate(material["ref"]), material)
+        return glb_material.present(data, payload(material), **parameters)
     if operation == "scene-selection":
         return select(data, {**parameters, "source": source["path"],
                              "sha256": source["sha256"], "file": Path(output["path"]).name})
@@ -70,6 +77,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / Path(expected["path"]).name).write_bytes(result)
     receipt = {"source": recipe["source"], "edition": expected, "measurements": measurements}
+    if "material" in recipe:
+        receipt["material"] = recipe["material"]
     (args.output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(f"Exact reviewed output: {expected['path']}")
 
