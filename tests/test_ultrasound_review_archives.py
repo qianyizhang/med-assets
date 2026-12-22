@@ -64,21 +64,15 @@ class ReviewArchivesTests(unittest.TestCase):
     def read_review(self):
         return validate_reviews(self.review, archives=ReviewArchives.read(self.repo))
 
-    def test_legacy_review_members_remain_readable(self):
-        self.entry["reviewMembers"] = self.entry.pop("membersManifest")
-        del self.entry["role"]
-        self.catalog.write_text(json.dumps({"example": self.entry}))
-        self.assertEqual(self.read_review(), self.document)
-
     def test_absent_witness_keeps_review_and_cache_recovers_same_route(self):
         archives = ReviewArchives.read(self.repo)
         self.assertEqual(self.read_review(), self.document)
         with self.assertRaisesRegex(ValueError, "Restore archived review collection example"):
-            archives.materialize(self.package, self.stage)
+            archives.materialize(self.package, self.stage, self.document["evidenceSha256"])
         self.cache.parent.mkdir(parents=True)
         self.cache.write_bytes(self.raw)
-        archives.materialize(self.package, self.stage)
-        archives.materialize(self.package, self.stage)
+        archives.materialize(self.package, self.stage, self.document["evidenceSha256"])
+        archives.materialize(self.package, self.stage, self.document["evidenceSha256"])
         self.assertEqual((self.stage / self.witness.name).read_bytes(), self.raw)
         self.assertFalse(self.witness.exists())
 
@@ -99,10 +93,10 @@ class ReviewArchivesTests(unittest.TestCase):
         self.cache.parent.mkdir(parents=True)
         self.cache.write_bytes(b"wrong")
         with self.assertRaisesRegex(ValueError, "SHA-256"):
-            archives.materialize(self.package, self.stage)
+            archives.materialize(self.package, self.stage, self.document["evidenceSha256"])
         self.cache.write_bytes(b"version https://git-lfs.github.com/spec/v1\n")
         with self.assertRaisesRegex(ValueError, "Unhydrated archived review witness"):
-            archives.materialize(self.package, self.stage)
+            archives.materialize(self.package, self.stage, self.document["evidenceSha256"])
         self.assertFalse((self.stage / self.witness.name).exists())
 
     def test_member_pin_and_catalog_zip_identity_are_required(self):
@@ -131,12 +125,15 @@ class ReviewArchivesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid recovery collection ID"):
             self.read_review()
 
-    def test_member_in_wrong_package_or_unreferenced_member_is_refused(self):
-        self.witness.write_bytes(self.raw)
-        self.witnesses = {self.path.replace("witness.webp", "unbound.webp"): self.claim}
-        self.write_catalog()
-        with self.assertRaisesRegex(ValueError, "Unbound archived review witness"):
-            self.read_review()
+    def test_retired_member_is_not_mounted_even_if_cached(self):
+        self.cache.parent.mkdir(parents=True)
+        self.cache.write_bytes(self.raw)
+        self.review.unlink()
+        archives = ReviewArchives.read(self.repo)
+        archives.materialize(self.package, self.stage, {})
+        self.assertFalse(list(self.stage.iterdir()))
+
+    def test_member_outside_review_scope_is_refused(self):
         self.witnesses = {"another/owner/witness.webp": self.claim}
         self.write_catalog()
         with self.assertRaisesRegex(ValueError, "Outside the archived review image scope"):

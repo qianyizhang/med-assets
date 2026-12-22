@@ -451,9 +451,7 @@
     "src/med_assets/ultrasound/catalog.py",
     "src/med_assets/ultrasound/player.py",
     "src/med_assets/ultrasound/sweep.py",
-    "tools/package-record.mjs",
-    "experiments/ultrasound-sweep/worked_slicer/reseal_duplicates.py",
-    "experiments/ultrasound-sweep/worked_slicer/reseal_wave2.py"
+    "tools/package-record.mjs"
   ],
   "routeNamespace": "wave5e-",
   "schemaVersion": 2,

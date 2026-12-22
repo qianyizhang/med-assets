@@ -12,7 +12,6 @@ from assetkit.ultrasound_reviews import (
     ECHO_CASES,
     ECHO_REVIEW_ID,
     LIVER_REVIEW_ID,
-    LIVER_TRACK,
     REVIEW_ROOT,
     load_ultrasound_reviews,
 )
@@ -27,8 +26,8 @@ from med_assets.ultrasound.review_archives import COLLECTIONS
 
 REPO = Path(__file__).resolve().parents[3]
 LIVER_RECORD = "models/liver_s1233/asset.record.json"
-LIVER_MESH = "models/liver_s1233/exports/r01/liver.mesh"
-LIVER_HASH = "27862cad9d34d1d7a7b86a1ce8d92014f5d7db534788c45cb4ef9fd1cce20089"
+LIVER_MESH = "models/liver_s1233/exports/r02/liver.mesh"
+LIVER_HASH = "711014c7f2fe14381640a98abe46155fa2fec541bab773ab10c9d72370ecb9a1"
 KIDNEY_FOLDER = f"{REVIEW_ROOT}/kidney-wave-1b"
 KIDNEY_RECORD = "models/kidney_right_s1233/asset.record.json"
 KIDNEY_MESH = "models/kidney_right_s1233/exports/r01/kidney-right.mesh"
@@ -105,27 +104,25 @@ def test_worked_review_rejects_malformed_or_mixed_identity(tmp_path: Path, wrong
         validate_reviews(path)
 
 
-def test_pilot_reads_existing_workbench_reviews_without_generated_delivery() -> None:
+def test_reads_current_workbench_reviews_without_generated_delivery() -> None:
     registry = AssetRegistry.load_records(REPO, (LIVER_RECORD,))
     by_id = {review.id: review for review in load_ultrasound_reviews(REPO, registry)}
     liver, echo = by_id[LIVER_REVIEW_ID], by_id[ECHO_REVIEW_ID]
     assert liver.id == LIVER_REVIEW_ID
-    assert liver.owner_path == f"{REVIEW_ROOT}/originals/reviews.json"
+    assert liver.owner_path == f"{REVIEW_ROOT}/adult-standalone-orientation-wave-5a/reviews.json"
     assert liver.binding_owner == liver.owner_path
     assert liver.export_ref is not None
     assert liver.export_ref.record == LIVER_RECORD
-    assert liver.export_ref.revision == "r01"
+    assert liver.export_ref.revision == "r02"
     assert liver.export_ref.export == "liver"
     assert liver.export_path == LIVER_MESH
     assert liver.mesh_sha256 == LIVER_HASH
     assert (liver.case, liver.chapter, liver.part) == ("liver", None, "liver")
-    assert liver.score_total == 14 and liver.score_maximum == 16
-    assert liver.scores == {"fidelity": 3, "form": 3, "readability": 4, "economy": 4}
-    assert "0.66 mm" in liver.score_evidence["fidelity"]
-    assert "broad right lobe" in liver.task
-    assert liver.reviewer == "Codex · agent assessment"
-    assert liver.reviewed_on == "2026-11-26"
-    assert liver.rubric == f"{RUBRIC_PATH} @ 964ad706"
+    assert liver.score_total == 12 and liver.score_maximum == 16
+    assert liver.scores == {"fidelity": 3, "form": 3, "readability": 3, "economy": 3}
+    assert "frame 48" in liver.task
+    assert liver.rubric == RUBRIC_PATH
+    assert load_ultrasound_reviews(REPO, registry, target=LIVER_REVIEW_ID) == (liver,)
     assert liver.rubric_sha256 == RUBRIC_HASH
     assert all("liver-" in image.path for image in liver.images)
     assert liver.recipe_sha256 is None
@@ -253,25 +250,21 @@ def test_liver_requires_an_exact_governed_mesh_and_accepts_pointer_identity(tmp_
 
     for declaration in manifests(REPO, "asset.record.json"):
         copy_file(root, str(declaration.relative_to(REPO)))
-    for relative in (LIVER_TRACK, RUBRIC_PATH):
-        copy_file(root, relative)
-    folder = f"{REVIEW_ROOT}/originals"
-    shutil.copytree(REPO / folder, root / folder)
-    witness = f"{folder}/liver-native-oblique.webp"
-    for relative in (LIVER_MESH, witness):
-        digest, length = declared_identity(REPO, relative)
-        blob = root / relative
-        blob.parent.mkdir(parents=True, exist_ok=True)
-        blob.write_text(
-            f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {length}\n"
-        )
+    folder = f"{REVIEW_ROOT}/adult-standalone-orientation-wave-5a"
+    copy_file(root, f"{folder}/reviews.json")
+    digest, length = declared_identity(REPO, LIVER_MESH)
+    blob = root / LIVER_MESH
+    blob.parent.mkdir(parents=True, exist_ok=True)
+    blob.write_text(
+        f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {length}\n"
+    )
     registry = AssetRegistry.load_records(root, (LIVER_RECORD,))
-    archived = f"{folder}/liver-trial-reverse.webp"
+    archived = f"{folder}/liver-view-1.webp"
     assert not (root / archived).exists()
     with pytest.raises(AssetKitError, match="Missing or unpinned archived review witness"):
         load_ultrasound_reviews(root, registry, target=LIVER_REVIEW_ID)
 
-    collection = "ultrasound-development-originals-trials"
+    collection = "gallery-replay-and-wave5a-06"
     entry = json.loads((REPO / COLLECTIONS).read_bytes())[collection]
     manifest = copy_file(root, entry["membersManifest"]["path"])
     (root / COLLECTIONS).write_text(json.dumps({collection: entry}))
@@ -279,15 +272,10 @@ def test_liver_requires_an_exact_governed_mesh_and_accepts_pointer_identity(tmp_
     assert result.binding_status == "recorded" and result.mesh_sha256 == LIVER_HASH
     images = {image.path: image.sha256 for image in result.images}
     assert images[archived] == json.loads(manifest.read_bytes())[archived]["sha256"]
-    track_path = root / LIVER_TRACK
-    text = track_path.read_text()
-    track_path.write_text(text.replace("anatomy:s1233:liver-window", "anatomy:hra:liver"))
-    assert load_ultrasound_reviews(root, registry, target=LIVER_REVIEW_ID) == ()
-    track_path.write_text(text)
     (root / LIVER_MESH).write_bytes(b"different mesh")
     assert load_ultrasound_reviews(root, registry, target=LIVER_REVIEW_ID) == ()
-    (root / witness).write_bytes(b"different reviewed image")
-    with pytest.raises(AssetKitError, match="review evidence identity mismatch"):
+    (root / archived).write_bytes(b"different reviewed image")
+    with pytest.raises(AssetKitError, match="unpinned archived review witness"):
         load_ultrasound_reviews(root, registry, target=LIVER_REVIEW_ID)
     assert load_ultrasound_reviews(root, registry, target=ECHO_REVIEW_ID) == ()
 

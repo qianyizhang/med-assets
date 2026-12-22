@@ -14,44 +14,6 @@
     {
       "source": "sweep",
       "case": "breast",
-      "part": "torso",
-      "revision": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
-      "meshSha256": "84d9da0978d6fcd45719e71706566d92682f00141d8d665a239925b569a620ec",
-      "baseline": "7d63f83815ca32867f10b01bddb08b04f14535a326ab07a6e5ceb02d67b29ada",
-      "reviewer": "Astra High · independent agent assessment",
-      "reviewedOn": "2026-12-01",
-      "rubric": "docs/guides/asset-quality.md",
-      "task": "Follow the probe across the upper and lower right breast windows on the native supine model.",
-      "scores": {
-        "fidelity": 4,
-        "form": 3,
-        "readability": 3,
-        "economy": 3
-      },
-      "scoreEvidence": {
-        "fidelity": "All 21,021 saved aperture rays and 18,816 independent interleaved rays had zero torso-induced drift. All 98,293 protected facets survive and the sampled bidirectional maximum is 0.205 mm.",
-        "form": "The crop and probe-side contour keep their original shape. The opposite breast and adjacent chest show larger polygon highlights under neutral light.",
-        "readability": "The frame-12 oblique view locates upper probe placement. At frame 48 the axial view at 65% shows the lower approach and depth. The housing partly covers the contact patch.",
-        "economy": "314,288 to 149,800 faces and 5,660,132 to 2,699,348 bytes. The hard limits pass. The protected region is denser than the soft recommendations."
-      },
-      "note": "This assessment covers a static learner action in an authored atlas-derived sweep. The Q5 construction keeps the earlier R2 torso hold and the separate acquired and Worked inputs.",
-      "comparison": {
-        "label": "Saved upper and lower survey views",
-        "candidate": "asset-reviews/breast-axilla-wave-5a/q5-survey-context.webp",
-        "candidateLabel": "Independently reviewed matched views"
-      },
-      "links": [
-        {
-          "label": "Exact assembly, reviewed uses and signed evidence",
-          "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
-        }
-      ],
-      "prior": true,
-      "supersededRef": "anatomy:authored:breast-ultrasound@torso-survey-r01:torso"
-    },
-    {
-      "source": "sweep",
-      "case": "breast",
       "part": "nipple",
       "revision": "anatomy:authored:breast-ultrasound@nipple-survey-r01:nipple",
       "meshSha256": "26e05a1fbba3b6b630f70cceaf60b495a2cfd79cb81d80364ea82908d88f0f1e",
@@ -138,44 +100,6 @@
     {
       "source": "sweep",
       "case": "breast-subareolar",
-      "part": "torso",
-      "revision": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-      "meshSha256": "fd049aa5cbabca45b91830b302815d9352d1f2da665e53653d7087a4828f6ac6",
-      "baseline": "569acb8c60e9982d657f68d29df51ae842ff2ecb1cd4bf905f0db4ee7f49e7c2",
-      "reviewer": "Astra High · independent agent assessment",
-      "reviewedOn": "2026-12-01",
-      "rubric": "docs/guides/asset-quality.md",
-      "task": "Orient the native exterior and probe in the two focused subareolar windows.",
-      "scores": {
-        "fidelity": 4,
-        "form": 3,
-        "readability": 3,
-        "economy": 3
-      },
-      "scoreEvidence": {
-        "fidelity": "All 49 aperture grids match at 0 and +3 mm. Whole-body sampled departure is 0.1263 mm and the five outlines shift by at most 1 px.",
-        "form": "Two neutral directions preserve the broad curvature. The turning contour has patches of coarser highlights in the reduction.",
-        "readability": "Frame 12 places the housing on the right breast. The frame-48 axial 65% view exposes the angle toward the modeled subareolar branches.",
-        "economy": "198,270 to 149,800 faces and 3,571,808 to 2,699,348 bytes. The lighter R1 failed both full-body shape bounds."
-      },
-      "note": "This assessment covers a static learner action in an authored atlas-derived sweep. The focused route keeps the atlas-native profile and original focused papilla. The saved exterior task is assessed at the two stated windows.",
-      "comparison": {
-        "label": "Two focused subareolar views",
-        "candidate": "asset-reviews/breast-axilla-wave-5a/survey-papilla-r2.webp",
-        "candidateLabel": "Independently reviewed matched views"
-      },
-      "links": [
-        {
-          "label": "Exact assembly, reviewed uses and signed evidence",
-          "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
-        }
-      ],
-      "prior": true,
-      "supersededRef": "anatomy:authored:breast-ultrasound@torso-focused-r01:torso"
-    },
-    {
-      "source": "sweep",
-      "case": "breast-subareolar",
       "part": "lactiferous_ducts",
       "revision": "anatomy:authored:breast-ultrasound@ducts-focused-r01:lactiferous-ducts",
       "meshSha256": "6f01f195335b9c45210ae13c06d388fef170b1a3be1674659d46ed3bcd239b2f",
@@ -215,44 +139,6 @@
           "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
         }
       ]
-    },
-    {
-      "source": "sweep",
-      "case": "axilla",
-      "part": "torso",
-      "revision": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
-      "meshSha256": "54796b1c84e8bd40712d9e11c01ed54b3b2e557da4389017d0b7bbe62fd5c4bc",
-      "baseline": "7926871418f3bcb2f23c5ed37de8507fa77666c08d5458a93e80303334a1c343",
-      "reviewer": "Astra High · independent agent assessment",
-      "reviewedOn": "2026-12-01",
-      "rubric": "docs/guides/asset-quality.md",
-      "task": "Locate the probe in the articulated axillary fold and follow the long-to-cross-axis turn.",
-      "scores": {
-        "fidelity": 4,
-        "form": 3,
-        "readability": 3,
-        "economy": 3
-      },
-      "scoreEvidence": {
-        "fidelity": "All 49 probe apertures match with zero drift. Housing and cable minima are 1.137 and 83.997 mm. The maximum full-body departure is 0.1115 mm.",
-        "form": "Two neutral views preserve the fold and sloping wall, with the same broad atlas-derived local contour.",
-        "readability": "The opaque frame-12 oblique view locates the housing in the fold. The frame-48 coronal view at 65% shows the turn and inner field.",
-        "economy": "186,552 to 149,800 faces and 3,360,860 to 2,699,324 bytes. The lighter R1 failed both full-body shape bounds."
-      },
-      "note": "This assessment covers a static learner action in an authored atlas-derived sweep. This use covers the exterior fold and the two saved probe windows.",
-      "comparison": {
-        "label": "Axillary fold and turn",
-        "candidate": "asset-reviews/breast-axilla-wave-5a/survey-papilla-r2.webp",
-        "candidateLabel": "Independently reviewed matched views"
-      },
-      "links": [
-        {
-          "label": "Exact assembly, reviewed uses and signed evidence",
-          "href": "asset-reviews/breast-axilla-wave-5a/measurements.json"
-        }
-      ],
-      "prior": true,
-      "supersededRef": "anatomy:authored:axilla-ultrasound@torso-r01:torso"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { teachingReview, candidate } from './selected-library.js';
+import { teachingReview } from './selected-library.js';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { byPath } from './catalog.js';
 import { fetchModelBytes } from './model-bytes.js';
@@ -6,7 +6,7 @@ import { loadScene } from './scene.js';
 
 function lessonFile(path) {
   const published = byPath.get(path);
-  if (published || !candidate) return published;
+  if (published) return published;
   const file = teachingReview.campaign.find((row) => row.maintained && row.export.path === path)?.export;
   return file && { ...file, name: path.split('/').at(-1) };
 }

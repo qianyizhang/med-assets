@@ -32,7 +32,6 @@ from med_assets.ultrasound.delivery import verify_worked_release
 from med_assets.ultrasound.player import (
     PLAYER_PREFIX,
     file_claims_sha256,
-    fingerprint,
     parse_player_declaration,
     standalone_namespace,
     verify_player_directory,
@@ -65,7 +64,7 @@ PANCREAS_SCOPE = ("pancreas", "pancreas")
 PANCREAS_QUALITY_LOCK = "pancreasQualityExceptionSha256"
 PANCREAS_QUALITY_SHA256 = "e167ceea04d0591ce62b5b4d9194c99bca2992336562e359ba47c352ce0ae68e"
 PANCREAS_QUALITY_DISPOSITION = "approved-donor-limited-quality-exception"
-ORIGINAL_PANCREAS_REVIEW = "32f42807002ae76cd6a2fbe580e5b2823264aa0b497b7743779a7e489ff5f51f"
+
 WAVES = dict(organs="5B", aaa="5C", vascular="5C", pregnancy="5D", echo="5E")
 FIELDS = (
     "surface",
@@ -961,7 +960,6 @@ def check_review_bindings(
     }
     sweep_grades = defaultdict(list)
     pancreas_reviews = []
-    original_pancreas_seen = False
     current = current_chapter_pins(repo, worked, references)
     archives = ReviewArchives.read(repo)
     check_membership(
@@ -997,15 +995,7 @@ def check_review_bindings(
             mesh = row.get("meshSha256")
             scope = row["case"], row["part"]
             if quality and row["source"] == "sweep" and scope == PANCREAS_SCOPE:
-                # The protected originals package predates the current r02 task.
-                if (
-                    name == "originals"
-                    and not original_pancreas_seen
-                    and fingerprint(row) == ORIGINAL_PANCREAS_REVIEW
-                ):
-                    original_pancreas_seen = True
-                else:
-                    pancreas_reviews.append((name, row))
+                pancreas_reviews.append((name, row))
             if row["source"] == "sweep" and scope in pinned and not row.get("prior"):
                 ref, _ = pinned[scope]
                 if (

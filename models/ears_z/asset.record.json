@@ -46,10 +46,15 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "d3679ee1256e63228c4def652b1a10a584740cf25f3e9087ce18c270f64b9f01"
+              "sha256": "dacd526d2b25ffe5b725b595bdadf4bce83adb5d45160f2dbeb598fa7eeca255"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/ears_z/exports/r04/ears_z.glb"
+          }
         }
       ],
       "parts": [
@@ -73,7 +78,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "d3679ee1256e63228c4def652b1a10a584740cf25f3e9087ce18c270f64b9f01"
+            "sha256": "dacd526d2b25ffe5b725b595bdadf4bce83adb5d45160f2dbeb598fa7eeca255"
           },
           "frame": {
             "convention": "glb-y-up-m",

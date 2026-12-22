@@ -39,12 +39,10 @@ function SalivaryEvidence({ names }) {
   );
 }
 
-export function SalivaryLesson({ stop = 'location', query, localPreview }) {
+export function SalivaryLesson({ stop = 'location', query }) {
   if (!Object.hasOwn(stops, stop)) return <Missing />;
   const view = stops[stop];
-  const files = localPreview ? lessonFiles[salivary.lesson] : Object.fromEntries(
-    salivary.exports.map(file => [file.name, { path: file.path, library: salivary.library }]),
-  );
+  const files = lessonFiles[salivary.lesson];
   const library = files[salivary.lessonFiles[stop]].library;
   const chinese = new URLSearchParams(query).get('oral') === 'zh';
   const language = chinese ? '?oral=zh' : '';

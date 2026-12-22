@@ -17,4 +17,4 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep:$PWD/src" \
 
 Expect the [governed torso](../../exports/s1127-thyroid-bilateral-fit-r01/torso.mesh) SHA-256 `f4f2dae1c06883d70a34b3b0858d93f8803effda00447530afda9bb6b7b78cb9`. The recipe compares all 17 aperture hits for each of 49 poses on both sides and writes the decoded displayed-body measurement beside the exact export. The ordinary thyroid build measures the same emitted body for governed pins and keeps the original fit diagnostics for legacy inputs. The worked left and right readers keep the original `8757b666833f9df2f44611af5f5b1b78122481165dfe3b91d7263c195e9c0e60` mesh from the thyroid-right Discovery archive.
 
-[Matched saved views and contact evidence](../../../../experiments/ultrasound-sweep/development/asset-reviews/thyroid-torso-wave-5a/reviews.json)
+[Matched saved views and contact evidence](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/experiments/ultrasound-sweep/development/asset-reviews/thyroid-torso-wave-5a/reviews.json)

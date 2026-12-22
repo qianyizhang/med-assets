@@ -6,11 +6,27 @@
 1. Begin with `start_here_same_slice.png`, then look at `labels_orthogonal_and_cardiac_planes.png`: LV/RV are the left/right lower pumping chambers; LA/RA are the left/right upper receiving chambers. The surrounding darker material is the chamber wall.
 2. Compare the exact same position in `ct_orthogonal_and_cardiac_planes.png` and `mri_orthogonal_and_cardiac_planes.png`. Color labels become a deliberately simple grayscale contrast preset. Both presets make the chamber contents brighter than their walls; their intensities are arbitrary.
 3. `ultrasound_style_fan.png` shows a different plane convention: a fan expanding from a virtual apex-side probe. `ultrasound_labeled_fan.png` overlays the same structure labels. The speckle-like texture is only a graphic effect. This is not an acquired echocardiogram or acoustic simulation.
-4. The interactive viewer can sample the supplied raw volumes at any position and map the same plane into the 3D model. Its moving slice is always at reference frame 1, not a phase-varying cine scan.
+4. The Gallery uses the static same-slice figure. The earlier interactive viewer sampled raw volumes at reference frame 1. Those volumes are available on demand.
 
 An anatomical slice cuts the three-dimensional shape: a hollow chamber becomes a bright oval surrounded by a darker wall. Moving through the shape changes that cross-section. The grayscale teaching presets preserve this geometric relationship without claiming diagnostic appearance.
 
 ## Files and reproducibility
+
+Keep the NPZ as the array source. With Python 3.12 and NumPy, export the three
+NIfTI, three NRRD and three raw files into a fresh directory from the repository root.
+
+```sh
+package=heart/synthetic-imaging/beating-heart/imaging
+python3.12 "$package/volume_io.py" .artifacts/heart-volumes
+```
+
+The exporter verifies the NPZ and all nine outputs against the immutable
+[import ledger](../../../../sources/imports/SHA256SUMS) before installing them.
+Use the original LFS objects at `470bbfe4` if a different gzip implementation
+cannot reproduce the recorded bytes. The format and registration check
+`validate_samples.py` exports temporary copies. The full generator rebuilds
+the arrays, metadata and figures separately.
+
 - `generate_samples.py`: run with Python, NumPy, SciPy and Matplotlib. Reads the Cardiac Atlas [chamber geometry](../../../Cardiac_Atlas/heart_geometry.py) and [vessel geometry](../../../Cardiac_Atlas/vessel_geometry.json) through `occupancy.py`; uses no downloaded or AI-generated unrelated anatomy.
 - `volume_io.py`: dependency-light NIfTI-1 and NRRD writers.
 - `render_examples.py`: reslices volumes and generates comparison figures and geometric ultrasound-style fan.
@@ -21,7 +37,7 @@ An anatomical slice cuts the three-dimensional shape: a hollow chamber becomes a
 - `slice_planes.json`: plane origins, bases and sampling conventions for every figure, including the fan.
 - `web/manifest.json` and three `.uint8.raw` files: browser-friendly 3D arrays. Raw arrays use x/i fastest indexing: `i + nx*(j + ny*k)`. The manifest gives all dimensions and transforms.
 
-From the package root: `python imaging/generate_samples.py`.
+From the package root, run `python imaging/generate_samples.py` only when rebuilding the source arrays and figures.
 
 ## Orientation and registration contract
 The model has +X patient-left, +Y posterior, +Z superior, and 1 Blender unit = 25 mm. Thus RAS millimeters = (-25 X, -25 Y, +25 Z). This is a declared idealized coordinate frame, not a patient scanner origin. Volume indices map to RAS voxel centers through the affine in the metadata. All example images are frame 1, reference end-diastole. Screen left is explicitly labeled and is not assumed to be patient left. `start_here_same_slice.png` places patient left on image left; `start_here_radiological_display.png` mirrors this same slice into conventional axial radiological display, with patient right on image left. This is only a display flip: array data and spatial affine are unchanged. RAS-to-LPS negates the first two coordinates only.

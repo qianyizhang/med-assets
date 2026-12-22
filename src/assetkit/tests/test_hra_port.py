@@ -15,6 +15,7 @@ from typer.testing import CliRunner, Result
 from assetkit import AssetKitError, Workspace, inspect_mesh, verify
 from assetkit.cli import app
 from assetkit.curation import Review
+from assetkit.records import load_record
 from assetkit.registry import ExportRef, VoxelGrid
 from assetkit.ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID, UltrasoundReview
 from med_assets.teaching import ASSESSMENTS, SELECTIONS, CurrentTeaching
@@ -132,8 +133,11 @@ def test_native_owner_exact_export_and_source_replay_pin() -> None:
     )
     assert recipe["source"]["path"] == SOURCE
     assert recipe["output"] == EXPORT_PIN
-    source_identity = verify(REPO, SOURCE, source["sha256"], source["bytes"])
-    assert source_identity.status in {"verified", "pointer-match"}
+    source_identity = next(
+        item for item in load_record(REPO, RECORD, strict=True).recipe_inputs if item.path == SOURCE
+    )
+    assert (source_identity.sha256, source_identity.bytes) == (source["sha256"], source["bytes"])
+    assert source_identity.status in {"verified", "pointer-match", "recoverable"}
     replay = record["revisions"][0]["recipeEvidence"]
     assert (Path(replay["path"]["owner"]) / replay["path"]["member"]).as_posix() == REPLAY
     assert verify(REPO, REPLAY, replay["sha256"]).status == "verified"
@@ -207,11 +211,12 @@ def test_owned_selection_round_trip_and_s1233_placement_rejection() -> None:
         "ultrasound:sweep:abdomen-tracks:ivc": "experiments/ultrasound-sweep/abdomen-tracks.json",
         "ultrasound:sweep:abdomen-tracks:portal-vein": "experiments/ultrasound-sweep/abdomen-tracks.json",
     }
-    (sweep_review,) = s1233.reviews
+    assert not s1233.reviews
+    (sweep_review,) = (item for item in current.reviews if item.id == LIVER_REVIEW_ID)
     assert isinstance(sweep_review, UltrasoundReview)
     assert (
         sweep_review.id == LIVER_REVIEW_ID
-        and sweep_review.export_path in s1233.matched_export_paths
+        and sweep_review.export_path in current.matched_export_paths
     )
     assert sweep_review.id != ASSESSMENT_DIGEST
     assert not s1233.selections
@@ -240,6 +245,11 @@ def test_native_show_can_find_recipe_bound_echo_review_by_key() -> None:
 def test_hydrated_replay_matches_exact_export(tmp_path: Path) -> None:
     recipe = json.loads((REPO / RECIPE).read_text())
     source = recipe["source"]
+    source_identity = next(
+        item for item in load_record(REPO, RECORD, strict=True).recipe_inputs if item.path == SOURCE
+    )
+    if source_identity.status == "recoverable":
+        pytest.skip(f"Restore the archived HRA input for geometry replay: {source['path']}")
     identities = (
         verify(REPO, SOURCE, source["sha256"], source["bytes"]),
         verify(REPO, EXPORT, DIGEST, SIZE),
@@ -298,7 +308,12 @@ def test_checked_in_record_sync_is_already_current() -> None:
 @pytest.fixture
 def hra_copy(tmp_path: Path) -> Path:
     shutil.copytree(REPO / "models/liver", tmp_path / "models/liver")
+    catalog = "transport/collection-archives.json"
+    owner = json.loads((REPO / RECORD).read_text())["assets"][0]
+    collection = owner["sources"][0]["recovery"]["collection"]
     for relative in (
+        catalog,
+        json.loads((REPO / catalog).read_text())[collection]["membersManifest"]["path"],
         REPLAY,
         "sources/datasets/hra/united-female-v1.10/external-source.json",
     ):

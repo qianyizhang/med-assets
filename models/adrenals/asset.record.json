@@ -50,7 +50,12 @@
               "sha256": "9e7dcb5d7527406343f5aca723da50258279b0ee7a106d55444895ce9ae4717e"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-01",
+            "member": "models/adrenals/exports/source-candidate-01/adrenals_source_frame.glb"
+          }
         }
       ],
       "parts": [

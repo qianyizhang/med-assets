@@ -9,7 +9,6 @@ import numpy as np
 from scipy.ndimage import gaussian_filter
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from occupancy import SOURCE, hg, sample_labels
-from volume_io import write_nifti,write_nrrd
 from render_examples import render_all
 OUT=ROOT/'imaging'; WEB=OUT/'web';WEB.mkdir(exist_ok=True)
 # 1 mm isotropic voxels covering the entire stylized heart and great-vessel field.
@@ -25,13 +24,7 @@ ct_lut=np.array([0,.82,.82,.82,.82,.43,.43,.43,.43,.43,.43,.82,.82,.82,.82],np.f
 mri_lut=np.array([0,.91,.91,.91,.91,.29,.29,.29,.29,.29,.29,.91,.91,.91,.91],np.float32)
 ct=gaussian_filter(ct_lut[labels],.55).astype(np.float32);mri=gaussian_filter(mri_lut[labels],.9).astype(np.float32)
 # Presets deliberately avoid noise that could look like acquired scanner evidence.
-for name,arr in [('structure_labels',labels),('ct_like_arbitrary_contrast',ct),('mri_like_bright_blood',mri)]:
-    write_nifti(OUT/f'{name}.nii.gz',arr,affine)
-    write_nrrd(OUT/f'{name}.nrrd',arr,affine)
 np.savez_compressed(OUT/'synthetic_volumes.npz',labels=labels,ct_like=ct,mri_like=mri,voxel_to_RAS_mm=affine)
-for name,arr in [('labels',labels),('ct',np.rint(ct*255).astype(np.uint8)),('mri',np.rint(mri*255).astype(np.uint8))]:
-    # X is fastest, same ordering as NIfTI/NRRD and JS i + nx*(j+ny*k).
-    (WEB/f'{name}.uint8.raw').write_bytes(arr.tobytes(order='F'))
 params=hg.CHAMBERS['LV']['inner'];lv_apex=np.array(hg.point(params,0,0))*[-25,-25,25];lv_base=np.array(hg.point(params,1,0))*[-25,-25,25]
 counts={str(k):int((labels==k).sum()) for k in np.unique(labels)}
 meta={'status':'SYNTHETIC ILLUSTRATIVE ONLY; not acquired CT/MRI/US, not a validated scanner simulation','source':'Cardiac Atlas heart_geometry.py exact analytic chambers and curved ventricular septum, plus ellipsoid atrial septum; vessel_geometry.json centerline tube approximation. Vessel cross-section transport/curvature and voxelization can differ near edges.','source_sha256':hashlib.sha256((SOURCE/'heart_geometry.py').read_bytes()).hexdigest(),'vessel_sha256':hashlib.sha256((SOURCE/'vessel_geometry.json').read_bytes()).hexdigest(),'shape_ijk':shape,'spacing_mm':[1,1,1],'voxel_center_to_RAS_mm':affine.tolist(),'Blender_to_RAS_mm':spec['coordinates']['RAS_mm_from_blender'],'array_axis_order':['R+','A+','S+'],'raw_storage':'uint8; i fastest; index=i+nx*(j+ny*k); length=nx*ny*nz bytes','raw_files':{'labels':'labels.uint8.raw','ct':'ct.uint8.raw','mri':'mri.uint8.raw'},'phase':{'frame':1,'name':'reference end-diastole'},'labels':definitions,'present_label_voxel_counts':counts,'absent_defined_labels':[int(k) for k in definitions if k not in counts],'intensity':{'units':'arbitrary normalized teaching units [0,1]; web uint8 is value*255','ct_like_LUT':ct_lut.tolist(),'mri_like_LUT':mri_lut.tolist(),'gaussian_sigma_voxels':{'ct':.55,'mri':.9},'physics':'none; no HU, T1/T2, pulse sequence, X-ray projection/reconstruction or acoustic propagation'},'LV_apex_RAS_mm':lv_apex.tolist(),'LV_base_RAS_mm':lv_base.tolist(),'registration':'Identity in model RAS reference space only. Not registration to any patient or real scan. Real data requires its own affine, segmentation and phase-aware registration.'}

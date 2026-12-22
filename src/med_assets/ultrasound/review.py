@@ -254,8 +254,6 @@ def validate_reviews(path, *, allow_lfs_pointers=False, archives=None):
                 if archives is not None and media in archives.members:
                     archives.digest(media, expected.get(name), size)
                 files[media] = digest
-    if archives is not None:
-        archives.check_package(folder, files)
     actual = {media.relative_to(folder).as_posix(): digest for media, digest in files.items()}
     if expected != actual:
         raise ValueError(f"Asset review evidence identity mismatch: {path}")

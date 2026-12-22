@@ -43,10 +43,15 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r02/README.md",
-              "sha256": "205fb8a0cbd6b036b54d75da17830f89a151b4ba3170f72564fcfd20d35946db"
+              "sha256": "f24dc4dd31827b0f377d2bfe34a1078f23d23a7ca122b79677a026b5c873859c"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-01",
+            "member": "models/brain/exports/bodyparts3d-4.0-atlas-r2/brain-source-frame.glb"
+          }
         }
       ],
       "parts": [
@@ -109,7 +114,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/teaching-economy-r02/README.md",
-            "sha256": "205fb8a0cbd6b036b54d75da17830f89a151b4ba3170f72564fcfd20d35946db"
+            "sha256": "f24dc4dd31827b0f377d2bfe34a1078f23d23a7ca122b79677a026b5c873859c"
           },
           "frame": {
             "convention": "glb-y-up-m",

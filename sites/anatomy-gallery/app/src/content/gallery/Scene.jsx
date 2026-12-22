@@ -1,4 +1,4 @@
-import { teachingReview, candidate } from './selected-library.js';
+import { teachingReview } from './selected-library.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { adrenalScene } from './adrenal-study.js';
 import { portrait, route } from './catalog.js';
@@ -100,7 +100,7 @@ export function Scene({ initial, origin, stage = false, auto = false, file = nul
       setStatus(e.message);
     }
   }
-  const showReview = model && candidate
+  const showReview = model
     && (origin === model.library || model.scene.posterPath || model.lesson === origin);
   const assessment = showReview ? teachingReview.campaign.find((entry) =>
     entry.export.path === model.exports[0].path && entry.export.sha256 === model.exports[0].sha256) : undefined;

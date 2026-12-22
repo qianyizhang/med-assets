@@ -5,8 +5,8 @@ import json
 from pathlib import PurePosixPath
 
 from .artifacts import claim_identity, declared_identity, repo_file, unique_keys
-from .delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX
-from .gallery_recovery import gallery_claim
+from .delivery_catalog import ADMISSION, DELIVERY_CACHE, DELIVERY_INDEX
+from .gallery_recovery import replay_claim
 
 FORBIDDEN = {"reviews", "experiments", "sites"}
 REPOSITORY_ROOTS = {"assemblies", "body", "heart", "lessons", "src", "models", "sources", "tools"}
@@ -69,7 +69,7 @@ def dependency_path(owner, value):
         parts = parts[1:]
     if not parts:
         return None
-    if owner == "src/med_assets/delivery_catalog.py" and value in {DELIVERY_INDEX, DELIVERY_CACHE}:
+    if owner == "src/med_assets/delivery_catalog.py" and value in {ADMISSION, DELIVERY_INDEX, DELIVERY_CACHE}:
         # This module defines metadata and cache locations. Their bytes are verified by the recovery reader.
         return None
     if parts[0] in FORBIDDEN:
@@ -120,7 +120,7 @@ def python_dependencies(root, owner, source):
 
 def recipe_identity(root, path):
     local = repo_file(root, path, exists=False)
-    recovery = gallery_claim(root, path) if not local.exists() else None
+    recovery = replay_claim(root, path) if not local.exists() else None
     return claim_identity(recovery) if recovery is not None else declared_identity(root, path)
 
 
@@ -162,7 +162,7 @@ def verify_graph(root, entries):
         path = repo_file(root, owner, exists=False)
         checked.add(owner)
         if not path.exists():
-            if path.suffix != ".glb" or gallery_claim(root, owner) is None:
+            if path.suffix != ".glb" or replay_claim(root, owner) is None:
                 raise ValueError(f"Missing maintained recipe input: {owner}")
             continue
         if path.suffix == ".py":

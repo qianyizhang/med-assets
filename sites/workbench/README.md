@@ -121,18 +121,18 @@ sites/workbench/workbench check-assets
 
 For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers the build code, shared player package, lesson visit inputs, study illustrations and specific asset records and recipes used by the builder. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
 
-Study assembly and Workbench refresh stage archived witnesses at the original
-review URLs. Restore the [original sweep trial collection](../../transport/collection-archives.json)
-to the local review cache before rebuilding. With a verified local ZIP, the
-restore and subsequent builds run offline.
+Study assembly and Workbench refresh stage only images named by retained reviews.
+Restore the [two Wave 5A collections](../../transport/collection-archives.json)
+to the local review cache before rebuilding.
 
 ```sh
-uv run python transport/tools/restore_collection.py ultrasound-development-originals-trials \
-  --from-zip "$VERIFIED_COLLECTION_ZIP" --output .artifacts/ultrasound-review-cache
+for collection in gallery-replay-and-wave5a-06 gallery-replay-and-wave5a-07; do
+  uv run python transport/tools/restore_collection.py "$collection" --output .artifacts/ultrasound-review-cache || break
+done
 ```
 
-To populate the cache from Object Library, run the same restore command without
-`--from-zip`. Metadata verification reads the pinned member manifest in Git and
+For an offline restore, add `--from-zip` with the matching verified ZIP.
+Metadata verification reads the pinned member manifest in Git and
 runs without the cache. Builds that display the witnesses require their verified
 bytes.
 

@@ -420,3 +420,33 @@ def test_sync_observes_reference_to_recovery_only_export(tmp_path):
     collection(tmp_path, claim={**CLAIM, "bytes": SIZE + 1})
     with pytest.raises(AssetKitError, match="mismatched recovery"):
         plan_record_sync(tmp_path, target)
+
+
+def test_archived_library_model_requires_its_exact_member_and_restore(tmp_path: Path) -> None:
+    from med_assets.derivatives import AssessmentIdentities
+    from med_assets.gallery_recovery import replay_input
+    from med_assets.recipe_dependencies import verify_graph
+
+    collection(tmp_path)
+    claim = dict(CLAIM, path=SOURCE)
+    row = dict(CLAIM, disposition={"kind": "historical", "collection": "example"})
+    write_json(tmp_path, ADMISSION, {"paths": {SOURCE: row}})
+    assert SOURCE in verify_graph(tmp_path, [SOURCE])
+    assert AssessmentIdentities(tmp_path).check(claim) == (DIGEST, SIZE)
+    with pytest.raises(ValueError, match="Restore example"):
+        replay_input(tmp_path, claim)
+    with pytest.raises(ValueError, match="differs from the replay pin"):
+        replay_input(tmp_path, dict(claim, bytes=SIZE + 1))
+    collection(tmp_path, member="models/other.glb")
+    with pytest.raises(ValueError, match="Archive differs"):
+        verify_graph(tmp_path, [SOURCE])
+    collection(tmp_path)
+    write(tmp_path, MEMBERS, b"{}")
+    with pytest.raises(ValueError, match="differs from its recorded size or SHA-256"):
+        AssessmentIdentities(tmp_path).check(claim)
+    collection(tmp_path)
+    write(tmp_path, SOURCE, b"corrupt")
+    with pytest.raises(ValueError, match="Identity mismatch"):
+        AssessmentIdentities(tmp_path).check(claim)
+    write(tmp_path, SOURCE, PAYLOAD)
+    assert replay_input(tmp_path, claim).read_bytes() == PAYLOAD

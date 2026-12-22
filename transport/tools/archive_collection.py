@@ -680,9 +680,7 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
         if archive in catalog:
             existing = catalog[archive]
             identity = {key: value for key, value in existing.items()
-                        if key not in {"membersManifest", "reviewMembers"}}
-            if "reviewMembers" in existing:
-                identity.setdefault("role", REVIEW_ROLE)
+                        if key != "membersManifest"}
             if identity != row:
                 raise ValueError(f"Collection catalog already pins different bytes: {archive}")
             pin = member_manifest_pin(existing)

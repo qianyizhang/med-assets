@@ -12,7 +12,6 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from assetkit import AssetKitError, AssetRegistry, BytePin, ExportRef
-from assetkit.ultrasound import receipts
 from assetkit.ultrasound.runtime import RUNTIME_PACKAGE, runtime_file
 from med_assets.artifacts import POINTER_PREFIX, parse_pointer
 
@@ -270,20 +269,20 @@ class WorkedSlicerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Accepted Worked declaration changed: thyroid-normal'):
                 canonical.wave_5b_declarations(repo, historical, compacted=current)
 
-    def test_exact_legacy_replay_refuses_current_sources_before_output(self):
+    def test_canonical_replay_requires_reviewed_decision_before_output(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+
         with TemporaryDirectory() as directory:
-            repo = Path(directory).resolve()
-            package = repo / 'legacy-package'
-            package.mkdir()
-            sources = dict.fromkeys((*ultrasound_worked.FREEZER_SOURCES, 'historical-visit/visit.json'), 'a' * 64)
-            raw = json.dumps({'inputs': sources}).encode()
-            (package / 'receipt.json').write_bytes(raw)
-            output = repo / 'new-directory' / 'legacy'
-            with patch.object(receipts, 'WAVE_5B_RECEIPT', sha256(raw).hexdigest()):
-                with self.assertRaisesRegex(ValueError, 'Replay the exact Wave 5B receipt from its recorded source checkout'):
-                    canonical.freeze(repo / 'overlay', repo / 'release', repo / 'predecessor',
-                                     output, repo=repo, historical_package=package)
-            self.assertFalse(output.parent.exists())
+            output = Path(directory) / 'new-directory' / 'package'
+            for extra in ([], ['--decision', 'decision.json'], ['--review', 'review.json'],
+                          ['--decision', 'decision.json', '--review', 'review.json',
+                           '--legacy-wave-5b-package', 'old']):
+                args = ['canonical', 'overlay', 'release', 'predecessor', str(output), *extra]
+                with patch.object(sys, 'argv', args), redirect_stderr(StringIO()), self.assertRaises(SystemExit) as error:
+                    canonical.main()
+                self.assertEqual(error.exception.code, 2)
+                self.assertFalse(output.parent.exists())
 
     def test_refuses_invalid_mesh_roles_refs_digests_and_exceptions(self):
         def pose_only(config):

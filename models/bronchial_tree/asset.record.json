@@ -19,14 +19,19 @@
           "evidence": [
             {
               "path": "exports/distal-sampling-r14/README.md",
-              "sha256": "fa0a9c382f40f02ea9aabb2cdb6aab5c0ac93f7ef44f81f1be76aa9893b44e52"
+              "sha256": "73077c2b7488d6a2696051225c5b56446731509fa023439bbf8a91a65a6d2951"
             },
             {
               "path": "exports/authored-central-fairing-r13/ATTRIBUTION.md",
               "sha256": "2388fe1975b0232881ed76f6022e8011bd8714c7b38a2b0e04861afd85224aed"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/bronchial_tree/exports/distal-sampling-r14/bronchial_distal_sampling.glb"
+          }
         }
       ],
       "parts": [

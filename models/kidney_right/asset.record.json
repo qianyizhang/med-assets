@@ -52,7 +52,12 @@
           ],
           "limitations": [
             "The source exterior is organ-local. Renal pelvis, calyces, ureter and vasculature are absent."
-          ]
+          ],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/kidney_right/exports/hra-female-v1.3-r02/kidney_right.glb"
+          }
         }
       ],
       "parts": [
@@ -88,7 +93,7 @@
           "recipe": "recipes/teaching-economy-r01.json",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "a77711200360a837d407e1e5c7b3ed9d54cca88ad8d47397dd27e576193eff3e"
+            "sha256": "0797855d4b0d4cdfdf473eeb9f20b521b7993433919b8870c96c76adf0f8d3c0"
           },
           "sourceIds": [
             "source:hra-kidney-female-right-v1-3:matte-r02"

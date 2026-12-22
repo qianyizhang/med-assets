@@ -13,7 +13,6 @@ from med_assets.artifacts import repo_file, unique_keys
 from med_assets.ultrasound import (
     AXES,
     MAX_AXIS_SCORE,
-    RUBRIC_PATH,
     recipe_hashes,
     review_images,
     validate_reviews,
@@ -25,16 +24,13 @@ from .errors import AssetKitError
 from .evidence import ReviewImage
 from .evidence import UltrasoundReview as UltrasoundReview
 from .registry import RecordExportRef
-from .ultrasound import SweepSceneAssetRef
 
 if TYPE_CHECKING:
     from .registry import Asset, AssetRegistry, Export, Revision
 
 SWEEP_ROOT = "experiments/ultrasound-sweep"
 REVIEW_ROOT = f"{SWEEP_ROOT}/development/asset-reviews"
-LIVER_TRACK = f"{SWEEP_ROOT}/abdomen-tracks.json"
 ECHO_CASES = f"{SWEEP_ROOT}/cases/echo/cases.json"
-LIVER_REVIEW_ASSET = "anatomy:s1233:liver-window"
 LIVER_REVIEW_ID = "ultrasound:sweep:liver:liver"
 ECHO_REVIEW_ID = "ultrasound:case:echo-aortic-stenosis:psax-av-section:aortic-valve-cusp-1"
 
@@ -103,26 +99,6 @@ def _mesh_review_id(record) -> str:
     )
 
 
-def _liver_binding(repo: Path, package, record) -> SweepSceneAssetRef | None:
-    """Retain the pilot's original track and rubric check for its digest-only review."""
-    track_file = safe_path(repo, LIVER_TRACK)
-    rubric = safe_path(repo, RUBRIC_PATH)
-    if not track_file.is_file() or not rubric.is_file():
-        return None
-    if sha256(rubric.read_bytes()).hexdigest() != package["rubricHash"]:
-        return None
-    tracks = [
-        track for track in _read_json(track_file)["sweeps"] if track.get("id") == record["case"]
-    ]
-    if len(tracks) != 1:
-        return None
-    raw_ref = tracks[0].get("sceneAssets", {}).get(record["part"])
-    if not raw_ref or record["part"] not in tracks[0].get("parts", []):
-        return None
-    ref = SweepSceneAssetRef.model_validate(raw_ref)
-    return ref if ref.asset == LIVER_REVIEW_ASSET else None
-
-
 def _mesh_review(
     repo: Path, path: Path, package, record, match: tuple[Asset, Revision, Export]
 ) -> UltrasoundReview | None:
@@ -137,24 +113,6 @@ def _mesh_review(
         return None
     review_id = _mesh_review_id(record)
     binding_owner = path.relative_to(repo).as_posix()
-    if path.parent.name == "originals" and review_id == LIVER_REVIEW_ID:
-        track_ref = _liver_binding(repo, package, record)
-        if (
-            track_ref is None
-            or Path(owner).name != "asset.record.json"
-            or (track_ref.asset, track_ref.export) != (ref.asset, ref.export)
-            or not any(
-                rev.id == track_ref.revision
-                and any(exp.id == track_ref.export for exp in rev.exports)
-                for rev in asset.revisions
-            )
-            or record["revision"] != mesh_hash
-            or record["part"] not in {part.id for part in export.parts}
-        ):
-            return None
-        # An earlier export keeps its own review when the active sweep moves forward.
-        if ref.revision == track_ref.revision:
-            binding_owner = LIVER_TRACK
     blob = verify(repo, export.path, mesh_hash, export.bytes)
     if blob.status not in ("verified", "pointer-match"):
         return None

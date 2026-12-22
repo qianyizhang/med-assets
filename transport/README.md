@@ -46,26 +46,22 @@ fresh GitHub download against its size and SHA-256 before merge.
 
 ### On-demand Gallery revisions
 
-In a fresh [pointer checkout](../README.md#local-checkout), keep the historical
-and replay-only GLBs as pointers while hydrating other working files. The
-[Gallery ledger](../sites/anatomy-gallery/library-admission.json) owns these
-dispositions. Use a one-time exclusion so subsequent restores work normally.
+The [Gallery admission ledger](../sites/anatomy-gallery/library-admission.json)
+names the recovery collection for each archived historical or replay-only GLB.
+Restore the relevant collection before running a recipe. Restore all five
+before a full Gallery build on a fresh checkout. These files return to their
+original, ignored paths. The public model URLs and download identities stay fixed.
 
 ```sh
-older=$(node -e '
-  const { paths } = require("./sites/anatomy-gallery/library-admission.json")
-  console.log(Object.keys(paths).filter(p => p.endsWith(".glb") &&
-    ["historical", "replay-only"].includes(paths[p].disposition?.kind)).join(","))
-')
-git lfs pull --exclude="$older"
+for suffix in 01 02 03 04 05; do
+  uv run python transport/tools/restore_collection.py "gallery-replay-and-wave5a-$suffix" || break
+done
 ```
 
-For a full Gallery seal, fetch the retained bytes into the LFS cache with
-`git lfs fetch --include="$older" origin HEAD`. For a recipe that opens one
-original directly, run `git lfs pull --include="PATH"` with its exact repository
-path. With the object already cached, `git lfs checkout -- PATH` works offline.
-Use `git lfs pull` before the full payload-integrity gate. A pointer saves
-working-tree bytes only. It retains the LFS identity, public route and history.
+For offline restore, supply the corresponding verified ZIP with `--from-zip`.
+[Workbench](../sites/workbench/README.md) uses the two separate review collections
+in its local review cache. The offline metadata gate checks pinned member
+manifests without fetching or installing these payloads.
 
 ## Artifact backups
 
@@ -105,7 +101,7 @@ tracked copy of the exact ZIP member manifest in `transport/collection-members/`
 When a selected ultrasound review image matches its package's committed
 `evidenceSha256`, the planner groups it with other bound images and records
 the `ultrasound-review` role in the plan and catalog. Workbench uses that
-role to discover witnesses after restore. General recovery files remain in
+role to locate images named by current reviews. An archive member alone never creates a Workbench route. General recovery files remain in
 separate chunks when a plan selects both.
 AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction. A resumable failure leaves the
 tracked sources in place. Reuse the same reviewed plan after the reported

@@ -1,6 +1,6 @@
 # Bronchial tree distal sampling r14
 
-The loopback Anatomy Gallery uses [bronchial_distal_sampling.glb](bronchial_distal_sampling.glb) to teach tracing the first fork from the trunk into both main branches. This is the exact [AG-GAL-021 trial export](../../../../reviews/bronchial_tree/2026-11-21-distal-simplification-trial/README.md), adopted as-is under a durable filename and Library revision.
+The loopback Anatomy Gallery uses [bronchial_distal_sampling.glb](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/models/bronchial_tree/exports/distal-sampling-r14/bronchial_distal_sampling.glb) to teach tracing the first fork from the trunk into both main branches. This is the exact [AG-GAL-021 trial export](../../../../reviews/bronchial_tree/2026-11-21-distal-simplification-trial/README.md), adopted as-is under a durable filename and Library revision.
 
 | Export | Bytes | Triangles | SHA-256 |
 | --- | ---: | ---: | --- |
@@ -11,13 +11,9 @@ The derivative reduces bytes and triangles by 30.5%. The central Y, both lobar n
 
 ## Recover the exact export
 
-Run from the repository root. If this path contains a pointer and the local object is present, hydrate it with:
+[Restore the archived models](../../../../transport/README.md#on-demand-gallery-revisions) for the r07 → r09 → r13 → r14 source chain. For r14 alone run `uv run python transport/tools/restore_collection.py gallery-replay-and-wave5a-04` from the repository root.
 
-```sh
-git lfs checkout models/bronchial_tree/exports/distal-sampling-r14/bronchial_distal_sampling.glb
-```
-
-If the local object is absent, use the [distal simplification recipe](../../recipes/distal-simplification-trial/README.md#replay) with the exact hydrated r13 control and a fresh output directory. Verify that the recipe's `bronchial_distal_trial.glb` matches the r14 size and SHA-256 above. Copy those verified bytes to the r14 export path when it is absent or holds its original pointer. The preview serves the restored bytes at the existing asset URL. **Retry 3D** opens them from the first-fork stop. The [review ledger](../../../../reviews/bronchial_tree/README.md#source-chain-and-technical-limits) retains the r07 → r09 → r13 replay chain.
+If the local object is absent, use the [distal simplification recipe](../../recipes/distal-simplification-trial/README.md#replay) with the exact hydrated r13 control and a fresh output directory. Verify that the recipe's `bronchial_distal_trial.glb` matches the r14 size and SHA-256 above. Copy those verified bytes to the r14 export path when it is absent. The preview serves the restored bytes at the existing asset URL. **Retry 3D** opens them from the first-fork stop. The [review ledger](../../../../reviews/bronchial_tree/README.md#source-chain-and-technical-limits) retains the r07 → r09 → r13 replay chain.
 
 ## Attribution and delivery
 

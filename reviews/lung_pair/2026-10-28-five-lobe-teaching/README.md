@@ -40,7 +40,7 @@ Kristen Browne and Heidi Schlehlein, 2023,
 [HRA female lung v1.3](https://doi.org/10.48539/HBM794.PKQV.978),
 [CC BY 4.0](../../../sources/datasets/hra/lung-female-v1.3/bounded-migration-2026-10-24/CC-BY-4.0.txt).
 This material and label adaptation builds on the retained NORMAL-only r02
-[baseline](../../../models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb),
+[baseline](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb),
 with the existing [source attribution](../../../sources/datasets/hra/lung-female-v1.3/bounded-migration-2026-10-24/ATTRIBUTION.md)
 and [source crosswalk](../../../sources/datasets/hra/lung-female-v1.3/bounded-migration-2026-10-24/crosswalk.csv).
 The untouched external raw HRA source remains referenced by its existing hash;

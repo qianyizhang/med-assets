@@ -15,6 +15,7 @@ from unittest.mock import patch
 from assetkit.delivery import Consumer, Pin, Requirement
 from assetkit.registry import Asset, CoordinateFrame, Export, Revision
 from assetkit.ultrasound import chapter_survey as survey
+from med_assets.ultrasound.player import fingerprint
 
 REPO = Path(__file__).resolve().parents[1]
 STUDY = REPO / survey.STUDY_PATH
@@ -286,7 +287,7 @@ class ChapterSurveyTests(unittest.TestCase):
             manifest.write_bytes(raw)
             digest = sha256(raw).hexdigest()
             worked = {"objects": {hashes["worked/view.html"]: {"bytes": 4, "paths": ["view.html"]}}}
-            standalone_sha = survey.fingerprint(
+            standalone_sha = fingerprint(
                 {"abdomen-tours.js": [hashes["abdomen-tours.js"], 4]}
             )
             self.assertEqual(
@@ -574,34 +575,21 @@ class ChapterSurveyTests(unittest.TestCase):
         lock, quality, pinned, review = self.pancreas_quality_inputs()
         export = Export(id="pancreas", format="mesh", path="test.mesh", sha256=review["meshSha256"])
         refs = {review["revision"]: (None, None, export)}
-        original = survey.read_json(STUDY / "development/asset-reviews/originals/reviews.json")
-        old = next(row for row in original["records"] if row["case"] == row["part"] == "pancreas")
         name = quality["reviewPackage"]
         lock["protectedReviews"] = {}
         receipt = {"below_target_reviews": []}
         declared_identity = survey.declared_identity
-        validate_reviews = survey.validate_reviews
 
         def fixture_identity(root, part):
             if part == survey.RUBRIC_PATH:
                 return "a" * 64, 1
             return declared_identity(root, part)
 
-        def fixture_reviews(path, *, allow_lfs_pointers, archives):
-            if path.parent.name == "originals":
-                # The retained images may be LFS pointers in the offline checkout.
-                return survey.read_json(path)
-            return validate_reviews(path, allow_lfs_pointers=allow_lfs_pointers)
-
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             review_root = root / survey.STUDY_PATH / "development/asset-reviews"
-            for package, records in (("originals", [old]), (name, [review])):
-                path = review_root / package / "reviews.json"
-                path.parent.mkdir(parents=True)
-                path.write_text(json.dumps(dict(version=1, rubricHash="a" * 64, records=records)))
-                lock["protectedReviews"][package] = sha256(path.read_bytes()).hexdigest()
             path = review_root / name / "reviews.json"
+            path.parent.mkdir(parents=True)
             for records, error in (
                 ([review], ""),
                 ([], "requires one exact current standalone review"),
@@ -643,8 +631,6 @@ class ChapterSurveyTests(unittest.TestCase):
                 with (
                     self.subTest(error=error, records=records),
                     patch.object(survey, "declared_identity", side_effect=fixture_identity),
-                    patch.object(survey, "validate_reviews", side_effect=fixture_reviews),
-                    patch.object(survey.ReviewArchives, "read"),
                     patch.object(survey, "current_chapter_pins", return_value={}),
                     patch.object(survey, "check_export"),
                 ):

@@ -46,10 +46,15 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "520bc58314cb4a493591b9310a660fb945d086235b2cfdd9fdd7672b674bc936"
+              "sha256": "7f646d093a3c5112931834d958827214a8fa4da42e796d70a79e5a107d6c4fdf"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/large-intestine/exports/source-candidate-v4/large-intestine.glb"
+          }
         }
       ],
       "parts": [
@@ -73,7 +78,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "520bc58314cb4a493591b9310a660fb945d086235b2cfdd9fdd7672b674bc936"
+            "sha256": "7f646d093a3c5112931834d958827214a8fa4da42e796d70a79e5a107d6c4fdf"
           },
           "frame": {
             "convention": "glb-y-up-m",

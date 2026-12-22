@@ -20,7 +20,7 @@ REVIEW_ROLE = "ultrasound-review"
 
 
 def is_review_archive(entry):
-    return entry.get("role") == REVIEW_ROLE or "reviewMembers" in entry
+    return entry.get("role") == REVIEW_ROLE
 
 
 def review_image_owner(name):
@@ -40,7 +40,6 @@ def review_archive_members(repo, collection, entry):
         owner = review_image_owner(name)
         if owner is None:
             raise ValueError(f"Outside the archived review image scope: {name}")
-        repo_file(repo, (owner / "reviews.json").as_posix())
         claims[repo / name] = record | {"path": name}
     return claims
 
@@ -67,11 +66,6 @@ class ReviewArchives:
                     members[path] = (collection, claim)
         return cls(repo, members)
 
-    def check_package(self, folder, bindings):
-        for path in self.members:
-            if path.is_relative_to(folder) and path not in bindings:
-                raise ValueError(f"Unbound archived review witness: {path.relative_to(self.repo)}")
-
     def digest(self, path, expected, size=None):
         member = self.members.get(path)
         if member is None or member[1]["sha256"] != expected or (
@@ -80,13 +74,16 @@ class ReviewArchives:
             raise ValueError(f"Missing or unpinned archived review witness: {path}")
         return member[1]["sha256"]
 
-    def materialize(self, folder, stage):
-        """Keep original Workbench routes, from verified local bytes only."""
+    def materialize(self, folder, stage, evidence):
+        """Only current package bindings may request bytes from an immutable archive."""
         cache = self.repo / REVIEW_CACHE
-        for path, (collection, claim) in self.members.items():
-            if not path.is_relative_to(folder):
+        for name, expected in evidence.items():
+            path = repo_file(folder, name, exists=False)
+            if path not in self.members:
                 continue
-            target = repo_file(stage, path.relative_to(folder).as_posix(), exists=False)
+            collection, claim = self.members[path]
+            self.digest(path, expected)
+            target = repo_file(stage, name, exists=False)
             if target.exists():
                 verify_payload(target, claim)
                 continue

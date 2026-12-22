@@ -4,6 +4,7 @@ import re
 
 from .artifacts import claim_identity, source_path
 
+ADMISSION = "sites/anatomy-gallery/library-admission.json"
 DELIVERY_INDEX = "sites/anatomy-gallery/app/src/content/assets/delivery-index.json"
 DELIVERY_CACHE = "sites/anatomy-gallery/.local/recovery/delivery"
 GALLERY_ROUTE = re.compile(r"/assets/([0-9a-f]{64})/([A-Za-z0-9_.-]+)")

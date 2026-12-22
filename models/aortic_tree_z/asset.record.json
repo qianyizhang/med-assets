@@ -46,10 +46,15 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "3ccc3c3bafb228e6e09f97ea3c10062c754200cd2532a2cf4e51b4512194eff5"
+              "sha256": "85400d716d328331152c985ca9ceb75a5723fec69583a4c3d6ffa4999be427cd"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-01",
+            "member": "models/aortic_tree_z/exports/r02/aortic_tree_z_source_frame.glb"
+          }
         }
       ],
       "parts": [
@@ -102,7 +107,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "3ccc3c3bafb228e6e09f97ea3c10062c754200cd2532a2cf4e51b4512194eff5"
+            "sha256": "85400d716d328331152c985ca9ceb75a5723fec69583a4c3d6ffa4999be427cd"
           },
           "frame": {
             "convention": "glb-y-up-m",

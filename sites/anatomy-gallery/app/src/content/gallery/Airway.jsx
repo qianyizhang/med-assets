@@ -11,9 +11,9 @@ import { Scene } from './Scene.jsx';
 const forkReview = teachingReview.campaign.find((item) => item.export.path === bronchialExterior.exports[0].path);
 const forkPoster = forkReview?.views.find((item) => item.path === forkReview.teachingView)?.url;
 
-export function AirwayCards({ localPreview = false }) {
+export function AirwayCards({ lesson = false }) {
   return airway.slice(0, 3).reverse().map((study) => {
-    const teaching = localPreview && study.id === 'bronchial-r13';
+    const teaching = lesson && study.id === 'bronchial-r13';
     return (
       <Link className="ga-feature" to={teaching ? firstForkPath : study.compare} key={study.id}>
         <img src={teaching ? forkPoster : assetUrl(study.portrait.asset)} alt="" loading="lazy" />
@@ -27,14 +27,14 @@ export function AirwayCards({ localPreview = false }) {
   });
 }
 
-export function AirwayLesson({ localPreview }) {
+export function AirwayLesson() {
   return (
     <>
       <Link to="use-cases">← Use Cases</Link>
       <Heading title="Airway Review">
         Trace airway regions from the nose to the bronchial fork using three separate studies.
       </Heading>
-      <AirwayCards localPreview={localPreview} />
+      <AirwayCards lesson />
       <div className="ga-related">
         <Link to="use-cases/systems/respiratory">See the respiratory assembly in Body Systems →</Link>
       </div>

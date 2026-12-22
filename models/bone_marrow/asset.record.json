@@ -29,7 +29,12 @@
               "sha256": "a2a09099df7f46ea92a80523efca670b21a5502c43c69fa14ef67c574dcdb642"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-01",
+            "member": "models/bone_marrow/exports/authored-source-cutaway-r05/marrow_cutaway.glb"
+          }
         }
       ],
       "parts": [

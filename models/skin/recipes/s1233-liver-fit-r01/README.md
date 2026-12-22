@@ -15,6 +15,6 @@ PYTHONPATH="$PWD/experiments/ultrasound-sweep" \
   --blender /Applications/Blender.app/Contents/MacOS/Blender
 ```
 
-The recipe rebuilds the original fit and saved poses, then uses the skin owner’s existing six-pass [navigation contraction](../navigation-trial/README.md). It locks the contact patch, protected atlas anatomy and fit extents. It verifies the exact final SHA-256, triangle count and all 343 protected probe rays. See the [registered port](../../asset.record.json) and the [scoped teaching evidence](../../../../experiments/ultrasound-sweep/development/asset-reviews/liver-torso-wave-5a/reviews.json). The worked player retains the original fitted mesh bytes.
+The recipe rebuilds the original fit and saved poses, then uses the skin owner’s existing six-pass [navigation contraction](../navigation-trial/README.md). It locks the contact patch, protected atlas anatomy and fit extents. It verifies the exact final SHA-256, triangle count and all 343 protected probe rays. See the [registered port](../../asset.record.json) and the [scoped teaching evidence](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/experiments/ultrasound-sweep/development/asset-reviews/liver-torso-wave-5a/reviews.json). The worked player retains the original fitted mesh bytes.
 
 BodyParts3D © DBCLS, CC BY 4.0. [Attribution](../../exports/bp3d-envelope-r01/ATTRIBUTION.md) · [TotalSegmentator label-source notices](../../../../body/anatomy-workshop-r1/docs/licenses/NOTICE.md)

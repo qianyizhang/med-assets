@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from med_assets.gallery_recovery import archived_model
+
 TOOL = Path(__file__).resolve().parents[1] / 'tools/patch_scene_metadata.py'
 ROOT = TOOL.parent.parent
 HEART_PATCH = ROOT / 'models/heart/recipes/metadata/approved-patch.json'
@@ -95,7 +97,7 @@ class SceneMetadataTests(unittest.TestCase):
 class HeartMetadataContractTests(unittest.TestCase):
     """Bind the additive correction in an offline text/pointer checkout."""
 
-    def test_exact_recipe_input_and_derivative_pointer_identities(self):
+    def test_exact_recipe_input_and_archived_derivative_identities(self):
         patch = json.loads(HEART_PATCH.read_text())
         manifest = json.loads((ROOT / 'body/breathing/animation-manifest.json').read_text())
         heart = next(row for row in manifest['assets'] if row['id'] == 'heart')
@@ -103,10 +105,9 @@ class HeartMetadataContractTests(unittest.TestCase):
         target = 'models/heart/exports/metadata-cleanup-r01/heart.glb'
         digest = '50c86dcab55701ca1418e16cd269ded70027663d58d02270ec6df0c8afd488fb'
         self.assertEqual((patch['targetBytes'], patch['targetSha256']), (2037228, digest))
-        pointer = subprocess.check_output(['git', 'show', ':'+target], cwd=ROOT)
-        self.assertEqual(pointer, (
-            f'version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize 2037228\n'
-        ).encode())
+        claim = archived_model(ROOT, target)
+        self.assertIsNotNone(claim)
+        self.assertEqual((claim['bytes'], claim['sha256']), (2037228, digest))
         self.assertFalse(heart['cutawaySupport'])
         self.assertEqual(heart['animation']['durationSeconds'], 4)
 

@@ -1,6 +1,6 @@
 # Combined HRA female lung study · bounded migration
 
-One existing scoped study, not two lung assets. Exact unchanged [GLB](../../../models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb) plus three current selected WebPs. This migration adds no model count or quality gate. It is not a fresh anatomy review, runtime pass or portable rebuild.
+One existing scoped study, not two lung assets. Exact unchanged [GLB](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb) plus three current selected WebPs. This migration adds no model count or quality gate. It is not a fresh anatomy review, runtime pass or portable rebuild.
 
 ## Scope and retained limitations
 

@@ -24,10 +24,6 @@
       "maxBytes": 42393708,
       "reason": "Gallery Library animation source and great-vessels comparison dependency."
     },
-    "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb": {
-      "maxBytes": 37499672,
-      "reason": "Retained Gallery and accepted teaching comparison source."
-    },
     "models/breasts_hra/exports/teaching-economy-r01/breasts_hra_native_frame.glb": {
       "maxBytes": 32567624,
       "reason": "Active teaching-economy HRA breast export."
@@ -35,10 +31,6 @@
     "models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb": {
       "maxBytes": 20434544,
       "reason": "Active UFF dental display export pinned by dental verification suite."
-    },
-    "models/lung_pair/exports/hra-female-normals-r02/lung_female_hra_normals_r02.glb": {
-      "maxBytes": 23253972,
-      "reason": "Active HRA lung export."
     },
     "models/muscle/exports/teaching-economy-r02/muscle_z_native_frame.glb": {
       "maxBytes": 22558848,

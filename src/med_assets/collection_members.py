@@ -10,12 +10,10 @@ COLLECTION_ID_PATTERN = r'[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?'
 
 
 def member_manifest_pin(entry):
-    pins = [entry[key] for key in ('membersManifest', 'reviewMembers') if key in entry]
-    if any(not isinstance(pin, dict) or set(pin) != {'path', 'sha256', 'bytes'} for pin in pins):
+    pin = entry.get('membersManifest')
+    if pin is not None and (not isinstance(pin, dict) or set(pin) != {'path', 'sha256', 'bytes'}):
         raise ValueError('Invalid collection member manifest pin')
-    if len(pins) == 2 and pins[0] != pins[1]:
-        raise ValueError('Conflicting collection member manifest pins')
-    return pins[0] if pins else None
+    return pin
 
 
 def collection_members(repo, collection, entry):

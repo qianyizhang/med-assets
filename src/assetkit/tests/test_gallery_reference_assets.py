@@ -1,5 +1,6 @@
 """Check the exact native workbench and mammary recipe dependency edges."""
 
+import json
 from pathlib import Path
 
 from assetkit import AssetRegistry, CurationStore
@@ -32,7 +33,16 @@ def test_reference_donors_are_recipe_reads_and_mammary_has_both_readers(tmp_path
     assert sum(len(donor.nodes) for donor in config.donors) == 43
     assert all(donor.ref.export == "reference" for donor in config.donors)
     records = tuple(donor.ref.record for donor in config.donors)
-    for relative in (GALLERY_REFERENCE_CONFIG, *records):
+    catalog = "transport/collection-archives.json"
+    archives = json.loads((REPO / catalog).read_text())
+    manifests = {
+        archives[source["recovery"]["collection"]]["membersManifest"]["path"]
+        for record in records
+        for owner in json.loads((REPO / record).read_text())["assets"]
+        for source in owner.get("sources", [])
+        if "collection" in source.get("recovery", {})
+    }
+    for relative in (GALLERY_REFERENCE_CONFIG, *records, catalog, *manifests):
         path = tmp_path / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((REPO / relative).read_bytes())

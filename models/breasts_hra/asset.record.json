@@ -31,7 +31,12 @@
           ],
           "limitations": [
             "Sculpted atlas tissue shapes support gross orientation. Original component openings and nonmanifold areas remain."
-          ]
+          ],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-02",
+            "member": "models/breasts_hra/exports/source-candidate-02/breasts_hra_native_frame.glb"
+          }
         }
       ],
       "parts": [

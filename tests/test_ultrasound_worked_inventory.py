@@ -12,7 +12,7 @@ from types import SimpleNamespace
 from zipfile import ZipFile
 
 from assetkit.ultrasound import chapter_survey as survey
-from med_assets.ultrasound.player import parse_player_declaration
+from med_assets.ultrasound.player import fingerprint, parse_player_declaration
 
 STUDY = Path(__file__).resolve().parents[1] / "experiments/ultrasound-sweep"
 GALLERY_TOOLS = STUDY.parents[1] / "sites/anatomy-gallery/tools"
@@ -117,11 +117,11 @@ class WorkedInventoryTests(unittest.TestCase):
         }
         standalone_files = {path: [claim["sha256"], claim["bytes"]] for path, claim in claims.items()}
         routes = {prefix + paths[0]: claims[paths[0]], **approved}
-        legacy_pin = survey.fingerprint({paths[0]: standalone_files[paths[0]]})
+        legacy_pin = fingerprint({paths[0]: standalone_files[paths[0]]})
         decision = {
-            "standaloneRoutesSha256": survey.fingerprint(approved),
+            "standaloneRoutesSha256": fingerprint(approved),
             "standaloneReleaseFilesSha256": {
-                path.split("/", 1)[0]: survey.fingerprint({path: standalone_files[path]}) for path in paths[1:]
+                path.split("/", 1)[0]: fingerprint({path: standalone_files[path]}) for path in paths[1:]
             },
         }
         worked = {"objects": {}, "registeredAcquisitions": {"waves": {inventory.COMBINED_WAVE: {}}},
@@ -178,7 +178,7 @@ class WorkedInventoryTests(unittest.TestCase):
                      "directory does not match its index"),
                 ):
                     # A new route digest still has to satisfy the independent checks.
-                    resealed = decision | {"standaloneRoutesSha256": survey.fingerprint(changed)}
+                    resealed = decision | {"standaloneRoutesSha256": fingerprint(changed)}
                     approval.write_text(json.dumps(resealed))
                     with self.subTest(error=error):
                         target = root / "rejected"

@@ -1,6 +1,4 @@
-import { candidate } from './selected-library.js';
 import React from 'react';
-import { byPath } from './catalog.js';
 import { Heading, Link, Missing } from './GalleryUI.jsx';
 import { PartLesson } from './PartLesson.jsx';
 import selections from './arm-lesson-layers.json';
@@ -26,12 +24,10 @@ const copy = {
     layers: {
       capsule: {
         label: 'Joint capsule',
-        publicSource: 'models/joints/exports/z-elbow-r01/elbow_z_native.glb',
         image: { src: elbowCapsule, alt: 'Posteromedial right elbow. A tinted sheet follows the joint surfaces between the upper arm and forearm bones.' },
       },
       nerve: {
         label: 'Ulnar nerve',
-        publicSource: 'models/peripheral_nerves/exports/ulnar-elbow-r01/right-ulnar-elbow.glb',
         image: { src: elbowNerve, alt: 'Same elbow view. Trace the thin yellow strand as it passes the two bony prominences.' },
       },
     },
@@ -50,7 +46,6 @@ const copy = {
     layers: {
       glenoid: {
         label: 'Glenoid and labrum',
-        publicSource: 'models/joints/exports/z-shoulder-r01/shoulder_z_native.glb',
         image: { src: shoulderGlenoid, alt: 'Rear-oblique right shoulder blade. A colored rim borders the shallow socket at its outer edge.' },
       },
       cuff: {
@@ -69,11 +64,9 @@ function armTask(id) {
 }
 
 function AssetLinks({ layers }) {
-  return <ul>{layers.map(({ label, route, path, publicSource }) => {
-    if (candidate || byPath.has(path)) return <li key={route}><Link to={route}>{label} · exact Library revision</Link></li>;
-    const related = byPath.get(publicSource);
-    return related?.source ? <li key={route}><a href={related.source}>{label} · earlier source revision</a></li> : null;
-  })}</ul>;
+  return <ul>{layers.map(({ label, route }) => (
+    <li key={route}><Link to={route}>{label} · exact Library revision</Link></li>
+  ))}</ul>;
 }
 
 export function ArmLessons({ id = 'elbow' }) {

@@ -1,7 +1,6 @@
 """Freeze an accepted, digest-pinned Worked overlay into the canonical package."""
 
 import argparse
-import re
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,7 +8,7 @@ from tempfile import TemporaryDirectory
 from med_assets.artifacts import repo_file, verify_payload
 from med_assets.copy_tree import copy_tree
 from med_assets.ultrasound import load_catalog
-from ultrasound_worked import CLOSEOUT, freeze_playback, read, standalone_files, wave_5b_replay_receipt
+from ultrasound_worked import CLOSEOUT, freeze_playback, read, standalone_files
 
 from .overlay import (
     PREFIX,
@@ -21,7 +20,6 @@ from .overlay import (
     verify_tree,
 )
 from assetkit.ultrasound.worked_scope import (
-    registered_acquisitions as registered_acquisitions,
     wave_5b_declarations as wave_5b_declarations,
     wave_catalog as wave_catalog,
     wave_visits as wave_visits,
@@ -162,85 +160,20 @@ def prepare_wave(overlay, release, baseline_package, output, decision_path, revi
         stage.rename(output)
 
 
-def remove_drawers(player, decisions, visits, routes):
-    chapters = {visit['id']: (visit['route'], {chapter['id'] for chapter in visit['chapters']}) for visit in visits}
-    retired = []
-    seen = set()
-    for row in decisions:
-        route, active = chapters[row['visit']]
-        chapter = row['chapter']
-        if chapter not in active or (route, chapter) in seen:
-            raise ValueError(f'Invalid or repeated drawer retirement: {chapter}')
-        seen.add((route, chapter))
-        path = repo_file(player, file_route(route))
-        raw = path.read_bytes()
-        document = raw.decode()
-        pattern = r'<section class="chapter" id="' + re.escape(chapter) + r'"[^>]*>.*?</section>'
-        panel, = re.findall(pattern, document, flags=re.DOTALL)
-        drawers = re.findall(r'<details class="ct-exemplar(?: pathology-exemplar)?">.*?</details>', panel, re.DOTALL)
-        drawer, = [candidate for candidate in drawers if digest(candidate.encode()) == row['drawerSha256']]
-        body = replace_once(document, panel, replace_once(panel, drawer, '')).encode()
-        path.write_bytes(body)
-        retired.append(dict(visit=row['visit'], chapter=chapter, route=route,
-                            beforeSha256=digest(raw), afterSha256=digest(body)))
-        routes[route] = {**routes[route], 'bytes': len(body), 'sha256': digest(body)}
-    return retired
-
-
-def freeze(overlay, release, baseline_package, output, *, repo=REPO, historical_package=None):
-    if output.exists() or output.is_symlink():
-        raise ValueError('Choose a fresh canonical Worked package directory.')
-    if historical_package is not None:
-        wave_5b_replay_receipt(repo, historical_package, required=True)
-    decision = read(repo / CLOSEOUT)
-    if decision['schemaVersion'] != 1:
-        raise ValueError('Unsupported canonical Worked decision version')
-    receipt, routes = accepted_overlay(overlay, release, decision)
-    baseline_receipt = read_pinned(baseline_package / 'receipt.json', decision['baselineWorkedReceiptSha256'])
-    verify_payload(baseline_package / 'catalog.json', dict(path='catalog.json', **baseline_receipt['catalog']))
-    legacy = read_pinned(baseline_package / 'catalog.json', decision['baselineWorkedCatalogSha256'])
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix='.canonical-worked-', dir=output.parent) as work:
-        work = Path(work)
-        player = work / 'ultrasound-player'
-        copy_tree(overlay / 'ultrasound-player', player)
-        retired = remove_drawers(player, decision['retiredDrawers'], receipt['visits'], routes)
-        verify_tree(player, routes)
-        metadata = {key: legacy[key] for key in ('visits', 'chapterMeshBindings')}
-        metadata['registeredAcquisitions'] = registered_acquisitions(repo, decision, receipt, retired)
-        stage = work / 'package'
-        freeze_playback(repo, player / 'worked', player, stage, metadata, historical_package=historical_package)
-        check_pack(stage, routes)
-        if output.exists() or output.is_symlink():
-            raise ValueError('Output appeared while freezing the canonical Worked package.')
-        stage.rename(output)
-    return metadata['registeredAcquisitions']
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('overlay', type=Path, help='Accepted cumulative overlay with verification')
     parser.add_argument('release', type=Path, help='Pinned predecessor packed release')
     parser.add_argument('baseline_package', type=Path, help='Retained predecessor Worked package')
     parser.add_argument('output', type=Path, help='Fresh local output')
-    parser.add_argument('--decision', help='Repository-relative per-wave preparation decision')
-    parser.add_argument('--review', type=Path, help='Independent wave review bound by the decision')
-    parser.add_argument('--legacy-wave-5b-package', type=Path, help='Retained Wave 5B pack for exact legacy replay')
+    parser.add_argument('--decision', required=True, help='Repository-relative per-wave preparation decision')
+    parser.add_argument('--review', required=True, type=Path, help='Independent review bound by the decision')
     args = parser.parse_args()
-    if bool(args.decision) != bool(args.review):
-        parser.error('--decision and --review must be supplied together')
-    if args.decision and args.legacy_wave_5b_package:
-        parser.error('--legacy-wave-5b-package is for the legacy Wave 5B replay')
     try:
-        if args.decision:
-            prepare_wave(args.overlay, args.release, args.baseline_package, args.output, args.decision, args.review)
-            print(f'Prepared canonical replay in {args.output}')
-            return
-        result = freeze(args.overlay, args.release, args.baseline_package, args.output,
-                        historical_package=args.legacy_wave_5b_package)
+        prepare_wave(args.overlay, args.release, args.baseline_package, args.output, args.decision, args.review)
     except (OSError, ValueError, KeyError, TypeError) as error:
-        parser.exit(1, f'Canonical Worked freeze failed: {error}\n')
-    print(f"Froze {len(result['visits'])} canonical Worked visits with {len(result['retiredDrawers'])} retired drawers")
+        parser.exit(1, f'Canonical Worked preparation failed: {error}\n')
+    print(f'Prepared canonical replay in {args.output}')
 
 
 if __name__ == '__main__':

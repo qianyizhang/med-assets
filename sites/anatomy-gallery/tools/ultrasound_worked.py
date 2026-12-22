@@ -25,12 +25,9 @@ from ultrasound_discovery import (
 from assetkit.registry import AssetRegistry
 from assetkit.ultrasound.receipts import (
     CLOSEOUT as CLOSEOUT,
-    FREEZER_SOURCES as FREEZER_SOURCES,
     STUDY,
-    WAVE_5B_RECEIPT as WAVE_5B_RECEIPT,
     WORKED_PACKAGE as PACKAGE,
     relative_path,
-    wave_5b_replay_receipt as wave_5b_replay_receipt,
     worked_inputs as inputs,
 )
 
@@ -133,7 +130,7 @@ def restore_standalone(standalone, routes, archive, declarations, decision):
         routes[PLAYER_PREFIX + name] = claim
 
 
-def freeze_playback(repo, assembled, standalone, destination, metadata, *, decision=None, historical_package=None):
+def freeze_playback(repo, assembled, standalone, destination, metadata, *, decision=None):
     if destination.exists() or destination.is_symlink():
         raise ValueError('Choose a fresh worked-exam package directory.')
     existing = {}
@@ -141,20 +138,8 @@ def freeze_playback(repo, assembled, standalone, destination, metadata, *, decis
         relative = path.relative_to(standalone)
         if relative.parts[0] != 'worked' and path.is_file():
             existing[identity(path)['sha256']] = relative.as_posix()
-    package = historical_package if historical_package is not None else repo / PACKAGE
-    historical = (wave_5b_replay_receipt(repo, package, required=historical_package is not None)
-                  if decision is None else None)
-    if decision is not None and historical_package is not None:
-        raise ValueError('Legacy replay requires the exact Wave 5B package.')
-    if historical is None:
-        registry = AssetRegistry.load(repo)
-        native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
-    else:
-        # Later AssetKit exports must not change the archive layout of the old seal.
-        catalog_path = repo_file(package, 'catalog.json')
-        verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **historical['catalog']))
-        native = {digest: row['native'] for digest, row in read(catalog_path)['objects'].items()
-                  if 'native' in row}
+    registry = AssetRegistry.load(repo)
+    native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as temporary, ExitStack() as stack:
         staged = Path(temporary) / 'pkg'
@@ -192,7 +177,7 @@ def freeze_playback(repo, assembled, standalone, destination, metadata, *, decis
         else:
             (staged / 'catalog.json').write_bytes(encoded(catalog))
         receipt = dict(
-            version=1, inputs=inputs(repo, decision=decision, package=historical_package),
+            version=1, inputs=inputs(repo, decision=decision),
             catalog=identity(staged / 'catalog.json'),
             archives={name: identity(staged / name) for name in archive_names},
         )

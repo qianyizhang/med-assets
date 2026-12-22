@@ -11,10 +11,12 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from assetkit.ultrasound.poses import verify_placement
+
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, 'path', [str(ROOT / 'experiments/ultrasound-sweep'),
                                 str(ROOT / 'sites/anatomy-gallery/tools'), *sys.path]):
-    from worked_slicer import portable, pretrial, reseal_wave2
+    from worked_slicer import portable, pretrial
 
 
 class WorkedPortableTests(unittest.TestCase):
@@ -45,8 +47,8 @@ class WorkedPortableTests(unittest.TestCase):
 
             def check(scale=1, offset=52):
                 matrix = [[scale, 0, 0, offset], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
-                reseal_wave2.verify_placement(old, new, target, dict(donor, meshToVoxel=matrix),
-                                             coordinates, registry)
+                verify_placement(old, new, target, dict(donor, meshToVoxel=matrix),
+                                coordinates, registry)
 
             check()
             with self.assertRaisesRegex(ValueError, 'physical size and handedness'):

@@ -132,5 +132,98 @@
       "sha256": "55b83410f5317f406ea9e069c4795fe47fbba0bb30647eb774f6744dd027a9cb",
       "bytes": 1665
     }
+  },
+  "gallery-replay-and-wave5a-01": {
+    "file": "gallery-replay-and-wave5a-01.zip",
+    "bytes": 17647463,
+    "sha256": "1f2941d0f3953911be7891e40b314f1b872b238f8773957c70c153885d550e2b",
+    "payloads": 5,
+    "payloadBytes": 17643008,
+    "key": "library/med-assets/collections/1f2941d0f3953911be7891e40b314f1b872b238f8773957c70c153885d550e2b--gallery-replay-and-wave5a-01.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-01.json",
+      "sha256": "51b02629b8797b262d72f91f4564c1f3c3e6d5de8c82756398d056c84ccf01f9",
+      "bytes": 3251
+    }
+  },
+  "gallery-replay-and-wave5a-02": {
+    "file": "gallery-replay-and-wave5a-02.zip",
+    "bytes": 16074861,
+    "sha256": "0c009ce18dc03f8b94ae2b2e24407845a6963810e9a2810470e8859bd7e98809",
+    "payloads": 1,
+    "payloadBytes": 37499672,
+    "key": "library/med-assets/collections/0c009ce18dc03f8b94ae2b2e24407845a6963810e9a2810470e8859bd7e98809--gallery-replay-and-wave5a-02.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-02.json",
+      "sha256": "e7a9c4ae8626bce9e7e96fb9aa3051e98285a0d8b125c181cc30fb00427d8bdc",
+      "bytes": 658
+    }
+  },
+  "gallery-replay-and-wave5a-03": {
+    "file": "gallery-replay-and-wave5a-03.zip",
+    "bytes": 31970358,
+    "sha256": "1a26c9f2d7fd50b85019c8b05ef290aa96346cb338027683d254b7d3a14de1f2",
+    "payloads": 3,
+    "payloadBytes": 31967456,
+    "key": "library/med-assets/collections/1a26c9f2d7fd50b85019c8b05ef290aa96346cb338027683d254b7d3a14de1f2--gallery-replay-and-wave5a-03.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-03.json",
+      "sha256": "54a525d45b0abc981bb50a48af68592ab1af10785ed4425895b432f64d5ad5c8",
+      "bytes": 2014
+    }
+  },
+  "gallery-replay-and-wave5a-04": {
+    "file": "gallery-replay-and-wave5a-04.zip",
+    "bytes": 28932573,
+    "sha256": "fc50a96c4f51ffd141d08f35a45f060e7f36e045a4b061dbcc56a300113886ab",
+    "payloads": 12,
+    "payloadBytes": 28922388,
+    "key": "library/med-assets/collections/fc50a96c4f51ffd141d08f35a45f060e7f36e045a4b061dbcc56a300113886ab--gallery-replay-and-wave5a-04.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-04.json",
+      "sha256": "2b2b6ea07a4459349fa2972c06ef6b797c26b0cee3331c140cb7f16cbcad9cb4",
+      "bytes": 7689
+    }
+  },
+  "gallery-replay-and-wave5a-05": {
+    "file": "gallery-replay-and-wave5a-05.zip",
+    "bytes": 30682069,
+    "sha256": "a323348579b963b2a1f40a69eb462d853d2ed6c6b552e55752ab8fed19797cd8",
+    "payloads": 3,
+    "payloadBytes": 30679348,
+    "key": "library/med-assets/collections/a323348579b963b2a1f40a69eb462d853d2ed6c6b552e55752ab8fed19797cd8--gallery-replay-and-wave5a-05.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-05.json",
+      "sha256": "336ba63a30f54a1ede00c2d71f066a906d745854968690e3763f511a1c688147",
+      "bytes": 1951
+    }
+  },
+  "gallery-replay-and-wave5a-06": {
+    "file": "gallery-replay-and-wave5a-06.zip",
+    "bytes": 33396339,
+    "sha256": "318eb90fe724aa11ac6599de0617471a8fb31a5fc15e3fbd527d2a4132e04e0f",
+    "payloads": 283,
+    "payloadBytes": 33112767,
+    "key": "library/med-assets/collections/318eb90fe724aa11ac6599de0617471a8fb31a5fc15e3fbd527d2a4132e04e0f--gallery-replay-and-wave5a-06.zip",
+    "role": "ultrasound-review",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-06.json",
+      "sha256": "09828856959a1cb2fd06ea5780c4f868497480fc89a20b2987a8d4367fd50db5",
+      "bytes": 196444
+    }
+  },
+  "gallery-replay-and-wave5a-07": {
+    "file": "gallery-replay-and-wave5a-07.zip",
+    "bytes": 4171999,
+    "sha256": "44e44d4a314413ccb4c97151d27e6f7f8edd5bba1337600bd98eb8a26db08435",
+    "payloads": 30,
+    "payloadBytes": 4142578,
+    "key": "library/med-assets/collections/44e44d4a314413ccb4c97151d27e6f7f8edd5bba1337600bd98eb8a26db08435--gallery-replay-and-wave5a-07.zip",
+    "role": "ultrasound-review",
+    "membersManifest": {
+      "path": "transport/collection-members/gallery-replay-and-wave5a-07.json",
+      "sha256": "6a4fbac844cd7fb2cf5fed474b3c69c5f40aaff6c2848c9da5c77ce9628c9a7f",
+      "bytes": 20581
+    }
   }
 }

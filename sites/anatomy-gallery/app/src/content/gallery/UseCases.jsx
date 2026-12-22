@@ -13,7 +13,7 @@ import { ultrasoundCollection } from './ultrasound-data.js';
 import './use-cases.css';
 import checks from './teaching-inputs/use-case-checks.json';
 
-export function UseCases({ localPreview }) {
+export function UseCases() {
   return (
     <>
       <Heading title="Use Cases">
@@ -34,15 +34,15 @@ export function UseCases({ localPreview }) {
         <Link to="use-cases/airway">Airway Review →</Link>
         <p>Follow nasal airspace, the open trachea and the bronchial junction.</p>
       </section>
-      {localPreview && <div className="ga-collection-link">
+      <div className="ga-collection-link">
         <Link to={ultrasoundCollection}>Ultrasound Anatomy →</Link>
         <p>Open a sweep at a named probe view and find the exact anatomy behind the modeled scan.</p>
-      </div>}
+      </div>
       <div className="ga-related">
         <Link to="use-cases/lessons">Lessons →</Link>
         <Link to="archive">Experiments &amp; Archive →</Link>
       </div>
-      {localPreview && <details>
+      <details>
         <summary>Teaching checks · {checks.filter((c) => c.status === 'passed').length} passed · {checks.filter((c) => c.status === 'blocked').length} blocked</summary>
         {Array.from(new Set(checks.map((c) => c.collection)), (collection) => <section key={collection}>
           <h2>{collection}</h2>
@@ -51,7 +51,7 @@ export function UseCases({ localPreview }) {
           </li>)}</ul>
         </section>)}
         <Link to="use-cases/systems">Review the eleven Body Systems checks →</Link>
-      </details>}
+      </details>
     </>
   );
 }

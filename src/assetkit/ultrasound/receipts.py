@@ -20,15 +20,6 @@ CLOSEOUT = "records/campaigns/ultrasound-refinement/wave-5b/closeout.json"
 COMBINED_DECISION = "records/campaigns/ultrasound-refinement/wave-5-closeout.json"
 
 
-WAVE_5B_RECEIPT = "1087c2bbe46dad8c8ce389f6a842a2dbda34042b646b8ce5a5fee5783f518cd1"
-
-
-FREEZER_SOURCES = (
-    "sites/anatomy-gallery/tools/ultrasound_worked.py",
-    f"{STUDY}/worked_slicer/canonical.py",
-)
-
-
 def read(path):
     return json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
 
@@ -46,24 +37,6 @@ def discovery_inputs(study):
         study / "carotid-survey/sources.json",
     ]
     return {p.relative_to(study).as_posix(): identity(p)["sha256"] for p in sorted(paths)}
-
-
-def installed_wave_5b_receipt(package):
-    receipt = package / "receipt.json"
-    if receipt.is_file() and identity(receipt)["sha256"] == WAVE_5B_RECEIPT:
-        return read(receipt)
-    return None
-
-
-def wave_5b_replay_receipt(repo, package, *, required=False):
-    """Validate the exact legacy receipt against the recorded source checkout."""
-    historical = installed_wave_5b_receipt(package)
-    if historical is None:
-        if required:
-            raise ValueError("Legacy replay requires the exact Wave 5B package.")
-    elif worked_inputs(repo, package=package) != historical["inputs"]:
-        raise ValueError("Replay the exact Wave 5B receipt from its recorded source checkout.")
-    return historical
 
 
 def worked_inputs(repo, *, decision=None, package=None):
@@ -132,13 +105,7 @@ def worked_inputs(repo, *, decision=None, package=None):
         closeout = read(decision_source)
         sources.extend(repo_file(repo, relative_path(path)) for path in closeout["recipeInputs"])
         if decision == COMBINED_DECISION:
-            sources.extend(
-                (
-                    study / "worked_slicer/reseal_hra.py",
-                    study / "worked_slicer/reseal_ct.py",
-                    repo / "src/assetkit/ultrasound/poses.py",
-                )
-            )
+            sources.append(repo / "src/assetkit/ultrasound/poses.py")
             sources.extend(
                 visit_inputs(
                     repo,
@@ -154,11 +121,6 @@ def worked_inputs(repo, *, decision=None, package=None):
         for p in sorted(set(sources))
         if p.is_file() and not p.name.startswith("verify-")
     }
-    historical = installed_wave_5b_receipt(package) if decision is None else None
-    if historical is not None:
-        # These producer scripts describe the historical seal. Its exact receipt pins
-        # their old bytes. Playback sources still have to match the current checkout.
-        pins.update({path: historical["inputs"][path] for path in FREEZER_SOURCES})
     return pins
 
 

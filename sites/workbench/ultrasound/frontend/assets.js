@@ -1541,12 +1541,13 @@ function evidenceView(row) {
     }
     return;
   }
+  if (record.prior) return;
   const task = make('p', record.task);
   const by = [record.reviewer, record.reviewedOn, record.revision].filter(Boolean).join(' · ');
   section.append(task, make('p', by, 'muted'));
   const sets = [record.comparison, ...(record.comparison?.views ?? [])];
   for (const set of sets) {
-    const frames = Object.entries({ baseline: 'Baseline', candidate: record.prior ? 'Reviewed candidate' : 'Candidate', original: 'Original sweep' })
+    const frames = Object.entries({ baseline: 'Baseline', candidate: 'Candidate', original: 'Original sweep' })
       .map(([name, label]) => evidenceImage(set, name, set?.[name + 'Label'] ?? label)).filter(Boolean);
     if (!frames.length) continue;
     const view = make('div', undefined, 'comparison');
@@ -1555,7 +1556,6 @@ function evidenceView(row) {
     section.append(view);
   }
   if (record.note) section.append(make('p', record.note));
-  if (record.prior) section.append(make('p', 'This record refers to an earlier geometry recipe.', 'muted'));
   const scale = make('dl', undefined, 'scores');
   for (const [key, label] of axes) {
     const rating = assessmentScore(record, key);

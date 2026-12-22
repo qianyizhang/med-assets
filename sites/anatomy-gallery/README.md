@@ -56,7 +56,7 @@ From **Use Cases → Airway Review → Trace the first bronchial fork**, select 
 | `framework.lock.json` | Pinned external framework and frozen ZIP URL/size/hash. |
 | `viewer.lock.json` | Official Three.js r180 module and MIT license URLs, sizes and SHA-256 values. |
 | `snapshot-reference.json` | `livePublication` binds the current product release to its Site build, HTML, snapshot and API response. `previousChangelogPublication` pins the build 15 rollback. `previousPackedPublication` pins build 14 and its pack archive. `frozenV10Publication` and `surveySeedPublication` retain the earlier rollback and recovery pins. |
-| `tools/` | Survey reproduction, local preview and framework assembly. |
+| `tools/` | Seed recovery, local preview and framework assembly. |
 | [Transport tools](../../transport/tools/) | Seed and collection restore, delivery manifest preparation, fetch and upload. |
 | `.local/publication/` | Ignored publishing Git checkout; retain its remote ancestry. |
 | `.local/gallery-candidate/` | Default location for the candidate preview and browser checks. Bootstrap assembles the generated project from the `app/` overlays. |
@@ -81,7 +81,7 @@ the release that passed Chrome readback for the index, Balanced GLB and framewor
 
 ## Restore and build locally
 
-Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media and [restore the exact original image cache](#restore-original-review-pngs) when needed. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
+Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media, [restore the archived models](../../transport/README.md#on-demand-gallery-revisions) and [restore the exact original image cache](#restore-original-review-pngs) when needed. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
 uv run python sites/anatomy-gallery/tools/bootstrap.py \
@@ -272,13 +272,11 @@ planner writes only its proposal to standard output.
 
 ## Recipes and checks
 
-`build_survey.py` refreshes reviewed rows from indexed repository sources;
-`add_previews.py` embeds retained previews; `render_previews.py` uses exact hydrated
-GLBs. These change survey content and require review.
+Restore the fixed Survey seed through [bootstrap](#restore-and-build-locally).
+Use [AssetKit](../../src/assetkit/README.md#quickstart) for current discovery.
+The original Survey generators and viewer checks remain with their historical revision.
 
-Pillow, Blender, Sharp and Playwright/browser are recipe-specific dependencies.
-`MED_ASSETS_REPO` selects another checkout; optional host overrides are
-`MODEL_SURVEY_NODE`, `MODEL_SURVEY_SHARP_MODULE`,
+The browser checks use Playwright. Optional host overrides include
 `MODEL_SURVEY_PLAYWRIGHT_MODULE`, `MODEL_SURVEY_BROWSER` and
 `MODEL_SURVEY_PREVIEW_URL`. The Gallery browser runner prints results and saves
 captures and any case receipts in case directories under `.artifacts/gallery-verification/`.

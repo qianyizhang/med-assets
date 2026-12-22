@@ -4,51 +4,6 @@
   "records": [
     {
       "source": "sweep",
-      "case": "breast",
-      "part": "areola",
-      "meshSha256": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
-      "baseline": "67e044bed45ce28f98e3da934d301db674439215423f8351a1486dfeae1b6699",
-      "revision": "caf97e2fced19be25ec0bf513e69b4f2e30f00253b7aed6f4a450b01c4e9d9c3",
-      "reviewer": "Codex Astra · independent agent assessment",
-      "reviewedOn": "2026-12-01",
-      "rubric": "docs/guides/asset-quality.md",
-      "task": "Locate the surface ring around the nipple relative to the adjacent probe at frame 12 of the right breast survey.",
-      "scores": {
-        "fidelity": 3,
-        "form": 3,
-        "readability": 3,
-        "economy": 4
-      },
-      "scoreEvidence": {
-        "fidelity": "All four HRA areola and tubercle nodes keep their native triangles and original supine placement. Maximum modeled contact displacement difference was 0.0234 mm across 49 poses.",
-        "form": "The ring and tubercle relief remain recognizable in oblique and coronal views. The maximum bilateral outline departure across 24 views was 0.25 px.",
-        "readability": "At frame 12 the oblique view puts the ring just below the probe. The coronal view confirms the ring on the same breast surface.",
-        "economy": "The matching bilateral display falls from 482,902 faces and 10,883,060 bytes to 60,432 faces and 2,203,772 bytes. Both hard budgets pass."
-      },
-      "note": "Static 3D orientation and modeled seating at the named stops. The focused probe covers most of the ring. Full-ring tracing, contour measurement, diagnosis and physical compliance require separate evidence.",
-      "comparison": {
-        "label": "Frame 12 oblique, 65% skin, ordinary contact",
-        "candidate": "asset-reviews/breast-areola-wave-5a/breast-12-oblique-65.webp",
-        "candidateLabel": "Retained stock left and accepted adaptive display right",
-        "views": [
-          {
-            "label": "Frame 12 coronal, 100% skin, ordinary contact",
-            "candidate": "asset-reviews/breast-areola-wave-5a/breast-12-coronal-100.webp",
-            "candidateLabel": "Retained stock left and accepted adaptive display right"
-          }
-        ]
-      },
-      "links": [
-        {
-          "label": "Exact source and all modeled frame and pressure comparisons",
-          "href": "asset-reviews/breast-areola-wave-5a/measurements.json"
-        }
-      ],
-      "prior": true,
-      "supersededRef": "anatomy:authored:breast-ultrasound@areola-survey-r01:areola"
-    },
-    {
-      "source": "sweep",
       "case": "breast-subareolar",
       "part": "areola",
       "meshSha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
@@ -97,8 +52,6 @@
     }
   ],
   "evidenceSha256": {
-    "breast-12-oblique-65.webp": "52e93c7e3c18876ce5bb69634b3cef73d0f3884917a6230c3cc120cb79dc5779",
-    "breast-12-coronal-100.webp": "4875a16b08fb9e72d82ab782b723aade01310c7612f9406eb3c5d834a6e7b5b0",
     "breast-subareolar-48-coronal-100.webp": "d3d30041b0cba99ca3ca01bb70883198775d7cb27b809224cd059d3663625cb1",
     "breast-subareolar-12-oblique-65.webp": "bccc348ad5978f64ee3bd6ad775cf2251ed338266ac0cf6fa88f18c52f88d2b0",
     "breast-subareolar-12-oblique-65-pressed.webp": "d7b13f1113605120bac0ac96d129ce0f9281b8fa6f595002d4110ba210162848"

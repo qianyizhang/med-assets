@@ -57,7 +57,12 @@
               "sha256": "de5d6fd6e19017a9a085d94d3db4fe805a435dde9bbd64d3031e78002c9cf60d"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/heart/exports/metadata-cleanup-r01/heart.glb"
+          }
         }
       ],
       "parts": [

@@ -11,7 +11,9 @@ from typing import Annotated, Any, Literal, TypedDict
 from pydantic import Field, model_validator
 
 from med_assets.artifacts import claim_identity, repo_file, source_path, unique_keys
+from med_assets.delivery_catalog import ADMISSION as ADMISSION
 from med_assets.delivery_catalog import DELIVERY_INDEX
+from med_assets.gallery_recovery import archived_model
 from med_assets.governance import encode_ledger
 from med_assets.teaching import CurrentTeaching
 
@@ -22,7 +24,6 @@ from .package_records import PackagePaths, record_assets
 from .recovery import GalleryRecovery, observe_export_recovery
 from .registry import AssetRegistry, BytePin, Export, ExportRef
 
-ADMISSION = "sites/anatomy-gallery/library-admission.json"
 CANDIDATE_READER = "sites/anatomy-gallery/app/src/content/gallery/library-compiler.js"
 Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
 
@@ -42,6 +43,7 @@ class Disposition(AssetModel):
     kind: Literal["replay-only", "historical", "frozen", "unavailable", "delivery-only"]
     evidence: str
     reason: str = Field(min_length=1)
+    collection: str | None = Field(default=None, min_length=1)
 
 
 class LibraryFile(AssetModel):
@@ -292,6 +294,8 @@ def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
         if disposition is None:
             continue
         repo_file(repo, disposition.evidence)
+        if disposition.collection is not None and not archived_model(repo, path, row.to_dict()):
+            raise AssetKitError(f"Missing Gallery archive declaration: {path}")
         if disposition.kind == "delivery-only":
             if (path, row.sha256, row.bytes) not in delivery_only:
                 raise AssetKitError(
@@ -305,6 +309,8 @@ def _check_dispositions(repo: Path, admission: LibraryAdmission) -> None:
         if disposition.kind == "replay-only":
             _check_replay_source(repo, path, row, disposition.evidence)
         blob = verify(repo, path, row.sha256, row.bytes)
+        if blob.status == "missing" and disposition.collection is not None:
+            continue
         if blob.status not in {"verified", "pointer-match"}:
             raise AssetKitError(
                 f"Gallery checkout differs from the Library admission ({blob.status}): {path}"

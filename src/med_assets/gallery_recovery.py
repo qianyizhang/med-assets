@@ -14,7 +14,8 @@ from .artifacts import (
     unique_keys,
     verify_payload,
 )
-from .delivery_catalog import DELIVERY_CACHE, DELIVERY_INDEX, verify_gallery_route
+from .collection_members import collection_members
+from .delivery_catalog import ADMISSION, DELIVERY_CACHE, DELIVERY_INDEX, verify_gallery_route
 
 
 def gallery_claim(repo: Path, name: str) -> dict | None:
@@ -49,6 +50,35 @@ def gallery_claim(repo: Path, name: str) -> dict | None:
     return {**claim, "route": route}
 
 
+def archived_model(repo: Path, name: str, row: dict | None = None) -> dict | None:
+    """Only a declared historical model with a matching archive member can be absent."""
+    if not name.endswith(".glb"):
+        return None
+    if row is None:
+        admission = repo_file(repo, ADMISSION, exists=False)
+        if not admission.exists():
+            return None
+        row = json.loads(admission.read_bytes(), object_pairs_hook=unique_keys)["paths"].get(name, {})
+    disposition = row.get("disposition", {})
+    collection = disposition.get("collection")
+    if collection is None:
+        return None
+    if disposition["kind"] not in {"replay-only", "historical"}:
+        raise ValueError(f"Invalid archived model disposition: {name}")
+    catalog = repo_file(repo, "transport/collection-archives.json")
+    entry = json.loads(catalog.read_bytes(), object_pairs_hook=unique_keys).get(collection)
+    if entry is None:
+        raise ValueError(f"Unknown model archive: {collection}")
+    member = collection_members(repo, collection, entry).get(name)
+    if member is None or claim_identity(member | {"path": name}) != claim_identity(row | {"path": name}):
+        raise ValueError(f"Archive differs from the admitted model: {name}")
+    return {"path": name, "collection": collection, "sha256": member["sha256"], "bytes": member["bytes"]}
+
+
+def replay_claim(repo: Path, name: str) -> dict | None:
+    return gallery_claim(repo, name) or archived_model(repo, name)
+
+
 def replay_input(repo: Path, pin: dict) -> Path:
     """Resolve a logical input path without fetching or overwriting local files."""
     name = pin["path"]
@@ -60,7 +90,7 @@ def replay_input(repo: Path, pin: dict) -> Path:
                 return source
             stream.seek(0)
             pointer = parse_pointer(stream.read(1025))
-    claim = gallery_claim(repo, name)
+    claim = replay_claim(repo, name)
     if claim is None:
         return repo_file(repo, name)
     identity = claim_identity(claim)
@@ -68,6 +98,8 @@ def replay_input(repo: Path, pin: dict) -> Path:
         raise ValueError(f"Gallery recovery differs from the replay pin: {name}")
     if pointer is not None and pointer != identity:
         raise ValueError(f"Local Gallery pointer differs from the replay pin: {name}")
+    if "collection" in claim:
+        raise ValueError(f"Restore {claim['collection']} with transport/tools/restore_collection.py for {name}")
     cached = repo_file(repo, f"{DELIVERY_CACHE}/{identity[0]}", exists=False)
     if not cached.is_file():
         raise ValueError(

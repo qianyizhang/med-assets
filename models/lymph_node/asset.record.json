@@ -28,7 +28,12 @@
               "path": "ATTRIBUTION.md",
               "sha256": "e94d341373dde0fafef080b0e0238c6ded4d27c8b838bb643c9cff038c71295c"
             }
-          ]
+          ],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-05",
+            "member": "models/lymph_node/exports/hra-v1.2/NIH_M_Lymph_Node.glb"
+          }
         },
         {
           "sourceId": "source:hra:lymph-node-four-tissue-selection",

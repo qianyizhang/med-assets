@@ -143,7 +143,7 @@ def write_asset_inventory(repo: Path, destination, grouped, families, evidence, 
         relative = path.parent.relative_to(source.parent)
         package = target / relative
         shutil.copytree(path.parent, package, dirs_exist_ok=True)
-        archives.materialize(path.parent, package)
+        archives.materialize(path.parent, package, document.get("evidenceSha256", {}))
         (package / path.name).write_text(json.dumps(document, separators=(",", ":")) + "\n")
         reviews.append((relative / path.name).as_posix())
     shutil.copyfile(rubric, target / "asset-rubric.md")

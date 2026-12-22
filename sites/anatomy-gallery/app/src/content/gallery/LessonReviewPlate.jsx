@@ -1,9 +1,9 @@
-import { teachingReview, candidate } from './selected-library.js';
+import { teachingReview } from './selected-library.js';
 import React, { useState } from 'react';
 
 export function LessonReviewPlate({ exportPath, title, children }) {
   const [status, setStatus] = useState('loading');
-  if (!candidate || status === 'failed') return null;
+  if (status === 'failed') return null;
 
   const assessment = teachingReview.campaign?.find((entry) => entry.maintained &&
     [entry.export.path, entry.target?.baseline, entry.target?.familyBaseline].includes(exportPath))

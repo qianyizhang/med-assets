@@ -38,7 +38,12 @@
           ],
           "limitations": [
             "The native static diaphragm retains four source boundary edges. Central tendon and muscle fibres are undifferentiated."
-          ]
+          ],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/diaphragm/exports/z-native-static-r01/diaphragm_z_native_static.glb"
+          }
         }
       ],
       "parts": [

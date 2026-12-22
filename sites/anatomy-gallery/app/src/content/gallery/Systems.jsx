@@ -67,7 +67,7 @@ function SystemSources({ system, pelvicTask }) {
   );
 }
 
-export function Systems({ id, query, localPreview }) {
+export function Systems({ id, query }) {
   if (!id)
     return (
       <>
@@ -83,7 +83,7 @@ export function Systems({ id, query, localPreview }) {
                 <span className="ga-classification">{s.status}</span>
                 <h2>{s.name}</h2>
                 <p>{s.function}</p>
-                {localPreview && <small>Required teaching check · {s.check.status}</small>}
+                <small>Required teaching check · {s.check.status}</small>
               </div>
             </Link>
           ))}
@@ -96,14 +96,14 @@ export function Systems({ id, query, localPreview }) {
   const details = system.plates.filter((p) => p.kind === 'detail');
   const params = new URLSearchParams(query);
   const selected = params.get('detail');
-  const development = localPreview && params.get('view') === 'development';
+  const development = params.get('view') === 'development';
   const plate = selected && details.find((p) => p.id === selected);
   const pelvicTask = Object.hasOwn(pelvicTasks, selected) ? pelvicTasks[selected] : null;
   if (selected && !plate) return <Missing />;
   const isOvary = selected === ovaryPickupDetail;
   const teachingHref = plate ? address + '?detail=' + encodeURIComponent(plate.id) : address;
   const developmentHref = teachingHref + (plate ? '&' : '?') + 'view=development';
-  const views = localPreview && (
+  const views = (
     <nav className="ga-tabs" aria-label="Body Systems views">
       <Link to={teachingHref} aria-current={!development ? 'page' : undefined}>Teaching</Link>
       <Link to={developmentHref} aria-current={development ? 'page' : undefined}>Development</Link>
@@ -199,7 +199,7 @@ export function Systems({ id, query, localPreview }) {
               <PartLesson key={selected} task={pelvicTask} />
               <p>{pelvicTask.limit}</p>
               <div className="ga-related">
-                {localPreview && <Link to={pelvicTask.exactLibrary}>Open this export in Asset Library →</Link>}
+                <Link to={pelvicTask.exactLibrary}>Open this export in Asset Library →</Link>
                 <Link to={pelvicTask.historicalLibrary}>Open the wider atlas view in Asset Library →</Link>
               </div>
               <details>
@@ -227,12 +227,12 @@ export function Systems({ id, query, localPreview }) {
       ) : (
         system.plates.filter((p) => p.kind === 'assembly').map((p) => <Plate key={p.title} plate={p} />)
       )}
-      {localPreview && <details>
+      <details>
         <summary>Required teaching check · {system.check.status}</summary>
         <p>{system.check.action}</p>
         <p>{system.check.observation}</p>
         <Link to={reviewedDetail}>Open the reviewed detail →</Link>
-      </details>}
+      </details>
       <h2>Scope and limits</h2>
       <p>{system.limit}</p>
       <div className="ga-related">

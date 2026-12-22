@@ -30,7 +30,12 @@
               "sha256": "6716b6d66443a10cd4bbda7c4daa24df55b185d1f90f5b48eeaa698cef76b4d8"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-05",
+            "member": "models/lymph-collecting-routes/source-context-r01/selected-source-routes.glb"
+          }
         }
       ],
       "parts": [

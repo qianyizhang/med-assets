@@ -1,4 +1,4 @@
-import { teachingReview, candidate, rows } from './selected-library.js';
+import { teachingReview, rows } from './selected-library.js';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   route, libraryId, studyId, reviewId, bodyPartsAdrenal, comparePath, bodyPartsReviewPath, assetUrl, byPath, portrait,
@@ -175,22 +175,22 @@ export function Gallery() {
       } else if (row && (exact || !revision)) {
         const detail = exact?.family === 'cartilage-assembly' ? skeletalDetail(query) : '';
         page = <><CollectionEntry row={row} exact={exact} lessonQuery={detail ? '?from=' + detail : ''} />
-          {candidate && <SweepFamilyLinks id={row.id} />}</>;
+          <SweepFamilyLinks id={row.id} /></>;
       }
     } else if (surface === 'use-cases' && (!id || id === studyId))
-      page = id ? <Lesson stop={revision || adrenalLesson.stops[0].id} /> : <UseCases localPreview={candidate} />;
+      page = id ? <Lesson stop={revision || adrenalLesson.stops[0].id} /> : <UseCases />;
     else if (surface === 'use-cases' && id === 'right-arm') page = <ArmLessons id={revision || 'elbow'} />;
-    else if (surface === 'use-cases' && id === 'systems') page = <Systems id={revision} query={query} localPreview={candidate} />;
-    else if (candidate && surface === 'use-cases' && id?.startsWith('sweep-'))
+    else if (surface === 'use-cases' && id === 'systems') page = <Systems id={revision} query={query} />;
+    else if (surface === 'use-cases' && id?.startsWith('sweep-'))
       page = <DiscoverySweep id={id.slice(6)} frameId={revision} />;
-    else if (candidate && path === '/' + ultrasoundCollection) page = <UltrasoundCollection />;
-    else if (candidate && surface + '/' + id === ultrasoundDevelopment && (!revision || hasUltrasoundProgressRevision(revision)))
+    else if (path === '/' + ultrasoundCollection) page = <UltrasoundCollection />;
+    else if (surface + '/' + id === ultrasoundDevelopment && (!revision || hasUltrasoundProgressRevision(revision)))
       page = <UltrasoundDevelopment revision={revision} />;
-    else if (candidate && surface + '/' + id === abdomenTourPath) page = <UltrasoundTour stopId={revision} />;
-    else if (candidate && surface + '/' + id === ultrasoundAssets) page = <UltrasoundAssetReview partId={revision} query={query} />;
-    else if (surface === 'use-cases' && id === 'head-and-neck') page = <SalivaryLesson stop={revision} query={query} localPreview={candidate} />;
-    else if (surface === 'use-cases' && id === 'airway' && !revision) page = <AirwayLesson localPreview={candidate} />;
-    else if (path === '/' + firstForkPath && candidate) page = <FirstForkLesson />;
+    else if (surface + '/' + id === abdomenTourPath) page = <UltrasoundTour stopId={revision} />;
+    else if (surface + '/' + id === ultrasoundAssets) page = <UltrasoundAssetReview partId={revision} query={query} />;
+    else if (surface === 'use-cases' && id === 'head-and-neck') page = <SalivaryLesson stop={revision} query={query} />;
+    else if (surface === 'use-cases' && id === 'airway' && !revision) page = <AirwayLesson />;
+    else if (path === '/' + firstForkPath) page = <FirstForkLesson />;
     else if (path === '/' + heartSlicePath) page = <HeartSlice />;
     else if (path === '/' + oneBreathPath) page = <OneBreath />;
     else if (path === '/' + dentalLayersPath) page = <DentalLayers />;
@@ -201,9 +201,9 @@ export function Gallery() {
       page = <DentalArch arch={revision} />;
     else if (surface === 'use-cases' && Object.hasOwn(pathways, id))
       page = <PathwayLesson key={id} id={id} lang={revision} query={query} />;
-    else if (path === '/compare/teaching-target' && candidate)
+    else if (path === '/compare/teaching-target')
       page = <TeachingTarget assessments={teachingReview.campaign} query={query} />;
-    else if (path === '/compare/teaching-refinements' && candidate)
+    else if (path === '/compare/teaching-refinements')
       page = <Refinements assessments={teachingReview.campaign} query={query} />;
     else if (surface === 'compare' && staticReview) page = <StaticReview key={path} study={staticReview} chapter={revision} />;
     else if (surface === 'compare' && !revision && airwayReview) page = <AirwayReview study={airwayReview} />;
@@ -211,8 +211,8 @@ export function Gallery() {
     else if (surface === 'compare' && !revision && id === bodyPartsAdrenal.id)
       page = <BodyPartsReview />;
     else if (surface === 'compare' && !revision && (!id || id === reviewId))
-      page = <Compare detail={!!id} query={query} refinements={candidate && teachingReview.campaign.some((row) => row.refinement)} />;
-    else if (surface === 'stage' && !revision) page = <Stage key={raw} id={id} query={query} localPreview={candidate} />;
+      page = <Compare detail={!!id} query={query} refinements={teachingReview.campaign.some((row) => row.refinement)} />;
+    else if (surface === 'stage' && !revision) page = <Stage key={raw} id={id} query={query} />;
     else if (surface === 'rubric' && !id) page = <Rubric />;
     else if (surface === 'archive' && !id) page = <Archive />;
     else if (path === '/' + dentalShotsPath) page = <DentalShotStudies />;

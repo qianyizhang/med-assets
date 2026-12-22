@@ -707,6 +707,7 @@ async function verifyAssessments(browser, manifest) {
   currentRecipe = 'stale-recipe-fixture';
   await fixture.reload();
   await rating('Unrated · prior review');
+  assert.equal(await evidence.locator('.comparison, .scores').count(), 0);
 
   await fixture.goto(useURL(gallbladder));
   await ready(fixture, gallbladder);
@@ -743,6 +744,7 @@ async function verifyAssessments(browser, manifest) {
   candidate.meshSha256 = thyroidHash;
   await fixture.goto(useURL(gallbladder));
   await rating('Unrated · prior review');
+  assert.equal(await evidence.locator('.comparison, .scores').count(), 0);
   await expectCount('exemplar', 0);
 
   await fixture.goto(useURL(left));

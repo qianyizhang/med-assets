@@ -31,7 +31,12 @@
           ],
           "limitations": [
             "Exterior representation with open source annotation patches and illustrative materials."
-          ]
+          ],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/liver/exports/hra-female-v1.10-r02/liver.glb"
+          }
         }
       ],
       "parts": [

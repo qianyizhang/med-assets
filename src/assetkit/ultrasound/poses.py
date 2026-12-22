@@ -2,6 +2,7 @@
 
 import json
 import math
+import struct
 from pathlib import Path
 
 from assetkit.registry import AssetRegistry, ExportRef
@@ -126,3 +127,91 @@ def prepare_pose_exports(
     (destination / "pose-exports.json").write_text(
         json.dumps(bindings, separators=(",", ":")) + "\n"
     )
+
+
+PLACEMENT_LIMIT_MM = 0.0001
+
+
+def packed_mesh(path):
+    raw = path.read_bytes()
+    if len(raw) < 8:
+        raise ValueError(f"Incomplete packed mesh: {path}")
+    vertices, faces = struct.unpack_from("<2I", raw)
+    split = 8 + 12 * vertices
+    if not vertices or not faces or len(raw) != split + 12 * faces:
+        raise ValueError(f"Invalid packed mesh size: {path}")
+    data = memoryview(raw)
+    return vertices, faces, data[8:split], data[split:]
+
+
+def oriented_faces(data, vertices):
+    faces = []
+    for a, b, c in struct.iter_unpack("<3I", data):
+        if max(a, b, c) >= vertices or len({a, b, c}) != 3:
+            raise ValueError("Invalid packed face indices")
+        faces.append(min((a, b, c), (b, c, a), (c, a, b)))
+    return sorted(faces)
+
+
+def verify_placement(old_mesh, new_mesh, before, after, coordinates, registry):
+    """Compare a placed donor with the frozen surface in the same physical frame."""
+
+    def normalized(binding):
+        return {key: value for key, value in binding["ref"].items() if key != "record"}
+
+    part_id = before["id"]
+    if (
+        after["file"] != before["file"]
+        or "meshToVoxel" in before
+        or "pose" in before
+        or "pose" in after
+        or "meshToVoxel" not in after
+    ):
+        raise ValueError(f"Expected a placed donor at the unchanged Worked alias: {part_id}")
+    old_ref = ExportRef.from_json(normalized(before), context=part_id)
+    donor_ref = ExportRef.from_json(normalized(after), context=part_id)
+    if part_id.startswith("right-"):
+        donor = old_ref.model_copy(update={"export": part_id.replace("right-", "left-", 1)})
+    else:
+        donor = ExportRef(
+            asset="anatomy:authored:pregnancy-first-normal-worked",
+            revision="r01",
+            export="stomach" if part_id == "stomach" else "model-heart",
+        )
+    if donor != donor_ref:
+        raise ValueError(f"Unexpected placement donor: {part_id}")
+
+    frame = registry.require_export(donor_ref).frame
+    voxel_mm = coordinates["voxelMm"]
+    if (
+        frame is None
+        or frame.convention != "authored-sweep"
+        or frame.millimetres_per_unit != voxel_mm
+        or any(
+            row[:3] != [voxel_mm if i == j else 0 for j in range(3)]
+            for i, row in enumerate(coordinates["rasMmFromVoxel"][:3])
+        )
+    ):
+        raise ValueError(f"Expected matching authored RAS scene units: {part_id}")
+    matrix = after["meshToVoxel"]
+    rows = [row[:3] for row in matrix[:3]]
+    a, b, c = rows
+    determinant = sum(a[i] * (b[i - 2] * c[i - 1] - b[i - 1] * c[i - 2]) for i in range(3))
+    if not math.isclose(determinant, 1, rel_tol=0, abs_tol=1e-6):
+        raise ValueError(f"Worked placement must preserve physical size and handedness: {part_id}")
+
+    old_v, old_f, old_points, old_faces = packed_mesh(old_mesh)
+    new_v, new_f, new_points, new_faces = packed_mesh(new_mesh)
+    if (old_v, old_f) != (new_v, new_f) or oriented_faces(old_faces, old_v) != oriented_faces(
+        new_faces, new_v
+    ):
+        raise ValueError(f"Worked placement changes indexed topology or winding: {part_id}")
+    for old, new in zip(
+        struct.iter_unpack("<3f", old_points), struct.iter_unpack("<3f", new_points), strict=True
+    ):
+        placed = [sum(row[i] * new[i] for i in range(3)) + row[3] for row in matrix[:3]]
+        distance = math.dist(old, placed) * voxel_mm
+        if not math.isfinite(distance) or distance > PLACEMENT_LIMIT_MM:
+            raise ValueError(
+                f"Worked placement misses the frozen surface by {distance:.6g} mm: {part_id}"
+            )

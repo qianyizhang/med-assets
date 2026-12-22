@@ -40,10 +40,15 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "22c9d901d347aa22e8e29c8c988208eaa3bcef5c0432f995433aa2bf2da49f8b"
+              "sha256": "256d55a6cf40ad8993c347c2876333e89347b59984a888c31dc683a95ca42413"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-01",
+            "member": "models/blood_cell_study/exports/authored-r05/blood-cell-authored-study-r05.glb"
+          }
         }
       ],
       "parts": [
@@ -88,7 +93,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "22c9d901d347aa22e8e29c8c988208eaa3bcef5c0432f995433aa2bf2da49f8b"
+            "sha256": "256d55a6cf40ad8993c347c2876333e89347b59984a888c31dc683a95ca42413"
           },
           "frame": {
             "convention": "unverified-frame",

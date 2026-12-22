@@ -57,10 +57,15 @@
           "evidence": [
             {
               "path": "exports/teaching-economy-r01/README.md",
-              "sha256": "2d600b01071cb8c7c6e79b35754a0b8576b8de8e18b7ff41e3eef0eabcd353aa"
+              "sha256": "97cb5effb895a0709da4c0375e1261e662d316117c7a34a4be54ae67c60144f2"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "gallery-replay-and-wave5a-04",
+            "member": "models/lung_left/exports/metadata-cleanup-r01/lung_left.glb"
+          }
         }
       ],
       "parts": [
@@ -100,7 +105,7 @@
           ],
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
-            "sha256": "2d600b01071cb8c7c6e79b35754a0b8576b8de8e18b7ff41e3eef0eabcd353aa"
+            "sha256": "97cb5effb895a0709da4c0375e1261e662d316117c7a34a4be54ae67c60144f2"
           },
           "frame": {
             "convention": "glb-y-up-m",

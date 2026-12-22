@@ -12,7 +12,7 @@ from .artifacts import (
 )
 
 from .delivery_catalog import DELIVERY_CACHE
-from .gallery_recovery import gallery_claim
+from .gallery_recovery import replay_claim
 
 DISPLAY_DERIVATIVES = 'sources/display-derivatives.json'
 
@@ -105,7 +105,7 @@ class AssessmentIdentities:
         else:
             checkout_path = self.checkout_paths.get(path, path)
             local = repo_file(self.repo, checkout_path, exists=False)
-            recovery = gallery_claim(self.repo, checkout_path) if not local.exists() else None
+            recovery = replay_claim(self.repo, checkout_path) if not local.exists() else None
             digest, size = (claim_identity(recovery) if recovery is not None
                             else declared_identity(self.repo, checkout_path))
         if digest != claim.get('sha256') or (claim.get('bytes') is not None and size != claim['bytes']):
