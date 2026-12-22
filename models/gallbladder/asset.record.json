@@ -9,19 +9,19 @@
       "sources": [
         {
           "sourceId": "source:workshop:gallbladder-breathing-r1",
-          "title": "Exact Workshop-held gallbladder motion input",
+          "title": "Workshop gallbladder with respiratory motion recipe",
           "subject": "Workshop s1233 frame",
-          "sourceType": "retained source or source receipt",
+          "sourceType": "governed export",
           "license": "Jakob Wasserthal and TotalSegmentator contributors, University Hospital Basel. TotalSegmentator v2.0.1, CC BY 4.0. Retain the Apache-2.0 label-source notice.",
-          "sha256": "5c403eeb19149ae9989dd3f26b63f002359c1184a9d22bffd868ac0be45cff4f",
-          "bytes": 2125208,
+          "sha256": "97f24edd4a5770629d959e11ff74d50d0be5d92866a3e937cd44a3f9510d4bad",
+          "bytes": 2120780,
           "evidence": [
             {
               "path": {
                 "asset": "assembly:workshop:breathing",
                 "member": "README.md"
               },
-              "sha256": "f784c5296b6117569227551c2fe46c932bdee32f6e2b516f96a92ec16111fca8"
+              "sha256": "3c4d14f86ef5c01adcfd9083d72e663d8025339dabae4793f192d1c87962f739"
             },
             {
               "path": {
@@ -35,7 +35,7 @@
                 "asset": "anatomy:workshop:s1233-body",
                 "member": "README.md"
               },
-              "sha256": "996c4e624ad959770311045ffd4db2678832fcf9e999a1f1e351dca837834e0c"
+              "sha256": "94ca7cbd3a8e3d330e5344bcdda3447d96c3e5458858b3976b130aa1278bef90"
             },
             {
               "path": "recipes/metadata/approved-patch.json",
@@ -44,7 +44,7 @@
           ],
           "limitations": [],
           "ref": {
-            "asset": "assembly:workshop:breathing",
+            "asset": "anatomy:workshop:s1233-body",
             "revision": "r1",
             "export": "gallbladder"
           }

@@ -95,24 +95,18 @@ class SceneMetadataTests(unittest.TestCase):
 class HeartMetadataContractTests(unittest.TestCase):
     """Bind the additive correction in an offline text/pointer checkout."""
 
-    def test_exact_source_and_derivative_pointer_identities(self):
+    def test_exact_recipe_input_and_derivative_pointer_identities(self):
         patch = json.loads(HEART_PATCH.read_text())
-        expected = (
-            ('source', 'body/breathing/heart_breathing.glb', 2037364,
-             '3894d51df42a6e5941f0d2b076992d5359279f5e3ddb3b6d4ff6c00f58328086'),
-            ('target', 'models/heart/exports/metadata-cleanup-r01/heart.glb', 2037228,
-             '50c86dcab55701ca1418e16cd269ded70027663d58d02270ec6df0c8afd488fb'),
-        )
-        for prefix, path, size, digest in expected:
-            with self.subTest(artifact=prefix):
-                self.assertEqual((patch[prefix+'Bytes'], patch[prefix+'Sha256']), (size, digest))
-                pointer = subprocess.check_output(['git', 'show', ':'+path], cwd=ROOT)
-                self.assertEqual(pointer, (
-                    f'version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {size}\n'
-                ).encode())
         manifest = json.loads((ROOT / 'body/breathing/animation-manifest.json').read_text())
         heart = next(row for row in manifest['assets'] if row['id'] == 'heart')
-        self.assertEqual((heart['bytes'], heart['sha256']), expected[0][2:])
+        self.assertEqual((heart['bytes'], heart['sha256']), (patch['sourceBytes'], patch['sourceSha256']))
+        target = 'models/heart/exports/metadata-cleanup-r01/heart.glb'
+        digest = '50c86dcab55701ca1418e16cd269ded70027663d58d02270ec6df0c8afd488fb'
+        self.assertEqual((patch['targetBytes'], patch['targetSha256']), (2037228, digest))
+        pointer = subprocess.check_output(['git', 'show', ':'+target], cwd=ROOT)
+        self.assertEqual(pointer, (
+            f'version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize 2037228\n'
+        ).encode())
         self.assertFalse(heart['cutawaySupport'])
         self.assertEqual(heart['animation']['durationSeconds'], 4)
 

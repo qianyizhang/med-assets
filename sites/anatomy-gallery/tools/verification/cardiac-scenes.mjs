@@ -7,7 +7,6 @@ import { cardiacExterior } from '../../app/src/content/gallery/local-models.js';
 import { assetUrl } from '../../app/src/content/gallery/catalog.js';
 
 export async function checkCardiacScenes({ browser, base, capture }) {
-  const old = 'library/cardiac-exterior/static-opaque-exterior';
   const current = cardiacExterior.library;
   const model = assetUrl(cardiacExterior.exports[0]);
   const url = (route) => galleryRoute(base, route);
@@ -87,18 +86,9 @@ export async function checkCardiacScenes({ browser, base, capture }) {
 
   await page.goto(url('library/cardiac-exterior'));
   await exactHeading(page).waitFor();
-  await page.getByRole('link', { name: 'Static opaque exterior · Workshop derivative' }).click();
-  assert.equal(new URL(page.url()).hash, '#/' + old);
-  await page.reload();
-  const oldLink = page.getByRole('link', { name: 'static-opaque-exterior.glb ↓', exact: true });
-  const oldResponse = await page.request.get(base + await oldLink.getAttribute('href'));
-  assert.equal(oldResponse.status(), 200);
-  const oldBytes = await oldResponse.body();
-  assert.equal(oldBytes.length, review.baseline.bytes);
-  assert.equal(digest(oldBytes), review.baseline.sha256);
-  await page.goto(url('library/cardiac-exterior/animated-source-opaque-exterior'));
-  const animated = page.getByRole('link', { name: 'animated-source-opaque-exterior.glb ↓' });
-  assert.match(await animated.getAttribute('href'), new RegExp(review.r01_controls.animated_source_sha256));
+  for (const name of ['static-opaque-exterior.glb', 'animated-source-opaque-exterior.glb']) {
+    assert.equal(await page.locator('a[download="' + name + '"]').count(), 0);
+  }
   await page.goto(url('library/cardiac-animated/fitted-canonical'));
   await page.getByText('Exact fitted GLB unavailable in the Library.', { exact: false }).waitFor();
   assert.equal(await page.locator('a[download]').count(), 0);
@@ -115,8 +105,8 @@ export async function checkCardiacScenes({ browser, base, capture }) {
   await writeFile(path.join(capture, 'heart-exterior.json'), JSON.stringify({
     browser: browser.version(), recordLink, shared, part, selectableObjects: names.length, namesSha256,
     candidate: { bytes: bytes.length, sha256: digest(bytes) },
-    original: { bytes: oldBytes.length, sha256: digest(oldBytes) },
+    retiredIntermediatesAbsent: true,
     failedFetchAndRetry: '503 then successful retry of the same exact export',
   }, null, 2) + '\n');
-  console.log('PASS static heart discovery, WebGL structure selection, exact download, shared view reload, original delivery and retry');
+  console.log('PASS static heart discovery, WebGL structure selection, exact download, shared view reload, retirement and retry');
 }

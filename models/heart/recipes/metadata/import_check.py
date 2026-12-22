@@ -9,7 +9,7 @@ import sys
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify import SOURCE, TARGET, decode, require
+from verify import TARGET, decode, require, source_argument
 
 
 def plain(value):
@@ -47,7 +47,8 @@ def imported(path):
     for action in bpy.data.actions:
         curves = [(curve.data_path, curve.array_index,
                    [(list(key.co), key.interpolation) for key in curve.keyframe_points])
-                  for curve in action.fcurves]
+                  for layer in action.layers for strip in layer.strips
+                  for bag in strip.channelbags for curve in bag.fcurves]
         actions.append({'name': action.name, 'curves': curves})
     require(len(actions) == 1 and len(actions[0]['curves']) == 3
             and all(path == 'location' and len(keys) == 81 for path, _, keys in actions[0]['curves']),
@@ -70,7 +71,8 @@ def imported(path):
 
 
 if __name__ == '__main__':
-    baseline, corrected = imported(SOURCE), imported(TARGET)
+    source = source_argument(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    baseline, corrected = imported(source), imported(TARGET)
     require(baseline == corrected, 'Native imported data/state changed')
     report = {
         'blender': bpy.app.version_string, 'sourceAndTargetImportPassed': True,

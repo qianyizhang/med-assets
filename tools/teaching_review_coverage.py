@@ -354,11 +354,11 @@ def historical_report(repo, baseline):
     lines += [
         "## Alternate, historical and hosted revisions", "",
         "The bronchial r13 assessment covers the retained hosted first-fork export.",
-        "The hosted static heart r01 has a local recorded identity of "
+        "The retired static heart r01 has a recorded identity of "
         "`595380d0aff153db4494fc5f9e8ffba062d0732c2bf0886242ebe1a188d3806f` · 8,951,936 bytes. "
-        "The r01–r02 packaging comparison covers a verified repack. The two files need separate teaching assessments.",
-        f"See {link('static heart r01 export', 'heart/exterior-presentation/exports/static-opaque-exterior.glb')} and "
-        f"{link('r01 to r02 adoption', 'records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md')}.", "",
+        "The r01–r02 packaging comparison covers a verified repack. The r02 assessment does not cover r01.",
+        f"See {link('static heart r01 recipe', 'heart/exterior-presentation/README.md')} and "
+        f"{link('reviewed r02 export', 'heart/exterior-presentation/r02/README.md')}.", "",
         "At the campaign baseline, the adrenal r03 overview and Gallery give Form 3. The later r04 close-up review gives the same r03 bytes Form 2 "
         "at closer teaching scale. Both findings retain their own task and evidence. The current r05 has its own assessment.",
         "", "The original adrenal, airspace and nail reviews record the identity of the then-reviewed input. An input",

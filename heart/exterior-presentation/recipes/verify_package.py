@@ -7,7 +7,9 @@ PACKAGE=ROOT/'heart/exterior-presentation'
 REVIEW=ROOT/'reviews/heart_exterior/2026-10-30-native-visibility-r01'
 spec=importlib.util.spec_from_file_location('pair',Path(__file__).with_name('verify_pair.py'))
 pair=importlib.util.module_from_spec(spec);spec.loader.exec_module(pair)
-p=argparse.ArgumentParser();p.add_argument('--source-repo',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--source-repo',type=Path,required=True)
+p.add_argument('--candidates',type=Path,required=True)
+a=p.parse_args()
 visibility=json.loads((PACKAGE/'visibility-spec.json').read_text())
 names=set(visibility['opaque_exterior_hidden_names'])
 for fn,source in zip(['native-visibility-contract.json','animated-native-visibility-contract.json'],visibility['native_sources']):
@@ -25,7 +27,7 @@ results={}
 for kind,source,prefix in [
     ('static','body/anatomy-workshop-r1/meshes/heart_detailed.glb','static'),
     ('animated-source','heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb','animated-source')]:
-    candidate=PACKAGE/'exports'/(kind+'-opaque-exterior.glb')
+    candidate=a.candidates/kind/(kind+'-opaque-exterior.glb')
     result=pair.verify(a.source_repo/source,candidate,PACKAGE/'visibility-spec.json')
     retained=json.loads((REVIEW/'checks'/(kind+'-verify.json')).read_text())
     assert result==retained

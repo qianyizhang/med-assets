@@ -9,8 +9,8 @@
       "sources": [
         {
           "sourceId": "source:stomach:metadata-cleanup-r01",
-          "title": "TotalSegmentator v2.0.1 case s1233 and authored teaching section source and replay for metadata-cleanup-r01",
-          "sourceType": "recipe source or retained provenance",
+          "title": "Workshop stomach with respiratory motion recipe",
+          "sourceType": "governed export",
           "subject": "TotalSegmentator v2.0.1 case s1233 and authored teaching section",
           "license": "CC BY 4.0. Retain the TotalSegmentator data and label-source notices.",
           "evidence": [
@@ -31,14 +31,21 @@
                 "member": "docs/licenses/NOTICE.md"
               },
               "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
+            },
+            {
+              "path": {
+                "asset": "assembly:workshop:breathing",
+                "member": "animation-manifest.json"
+              },
+              "sha256": "79e105f7b003ff3d9e8c727c620f907aace641f394833d82419285af09ca768f"
             }
           ],
-          "sha256": "f1e8dfe7918361822503e9f6e5232204960f8c74b45bf9b294556c10d024ca82",
-          "bytes": 3402440,
-          "url": {
-            "url": "https://heart-anatomy-imaging-lab.landy123007.chatgpt.site/body/3d/assets/motion/stomach_breathing.glb",
-            "sha256": "f1e8dfe7918361822503e9f6e5232204960f8c74b45bf9b294556c10d024ca82",
-            "bytes": 3402440
+          "sha256": "cc4a9c4bee03d921b9985fa39b8a96021e31dade3237a285a2cac20ff670a8a6",
+          "bytes": 3385504,
+          "ref": {
+            "asset": "anatomy:workshop:s1233-body",
+            "revision": "r1",
+            "export": "stomach"
           }
         },
         {
@@ -252,7 +259,8 @@
             "sha256": "09658f9b955c865b609b69204f64aa12b2f3f6a444bef3ca10b6defe632d1e00"
           },
           "sourceIds": [
-            "source:stomach:teaching-economy-r02"
+            "source:stomach:teaching-economy-r02",
+            "source:stomach:metadata-cleanup-r01"
           ],
           "frame": {
             "convention": "glb-y-up-m",

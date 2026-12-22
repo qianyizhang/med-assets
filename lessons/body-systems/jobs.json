@@ -361,8 +361,8 @@
     "title": "Pulmonary venous surface",
     "inputs": [
       {
-        "path": "body/anatomy-workshop-r1/meshes/pulmonary_vein.glb",
-        "sha256": "9dcafbb0fcc625ad7952443e0b6274d200e4a97c9792ccecaa3645bd80214355",
+        "path": "models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb",
+        "sha256": "9e0454c0a920bcd9292d1aced370ff781b97aa8fb87b0439eb1f0ac21517a593",
         "role": "vein",
         "surfaceOnly": true
       }
@@ -384,14 +384,14 @@
         "surfaceOnly": true
       },
       {
-        "path": "body/anatomy-workshop-r1/meshes/aorta.glb",
-        "sha256": "1a20d6322cefb6c6c85c7c8ed95295e8314e568a12420434ccda40beb4f8cc31",
+        "path": "models/aorta/exports/metadata-cleanup-r01/aorta.glb",
+        "sha256": "f3c68980cbdbfbc1142751062e79d15f96e4d0dc6690e12d42d294c9d4d3b4ef",
         "role": "artery",
         "surfaceOnly": true
       },
       {
-        "path": "body/anatomy-workshop-r1/meshes/pulmonary_vein.glb",
-        "sha256": "9dcafbb0fcc625ad7952443e0b6274d200e4a97c9792ccecaa3645bd80214355",
+        "path": "models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb",
+        "sha256": "9e0454c0a920bcd9292d1aced370ff781b97aa8fb87b0439eb1f0ac21517a593",
         "role": "vein",
         "surfaceOnly": true
       }
@@ -566,14 +566,14 @@
     "title": "Lungs and diaphragm in the breathing assembly",
     "inputs": [
       {
-        "path": "body/breathing/lung_left_breathing.glb",
-        "sha256": "e3439ed20ea7e5f022b71accd9d474e5bd0a8625498d1398ada402d0c035cee0",
+        "path": "body/anatomy-workshop-r1/meshes/lung_left.glb",
+        "sha256": "6ec2acc585e59f4d11dcc11bbf6bbfdf880a171c8733587bb858fe72476dba9c",
         "role": "lung",
         "surfaceOnly": true
       },
       {
-        "path": "body/breathing/lung_right_breathing.glb",
-        "sha256": "450f49c0733697d3d05f16c4a1f24a28b1ae5f9b09b77f3bf470a00a4386e9b4",
+        "path": "body/anatomy-workshop-r1/meshes/lung_right.glb",
+        "sha256": "232166f23bff9c4c7142147e4e5f51cdb4519bc183c5aeb81ed1b264659f9b8f",
         "role": "lung",
         "surfaceOnly": true
       },

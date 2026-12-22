@@ -4,7 +4,7 @@ The recommended static exterior in the local Anatomy Gallery is [`exports/static
 
 | Export | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [Original static r01](../exports/static-opaque-exterior.glb) | 8,951,936 | `595380d0aff153db4494fc5f9e8ffba062d0732c2bf0886242ebe1a188d3806f` |
+| [Generated static r01](../README.md#reproduce-and-check) | 8,951,936 | `595380d0aff153db4494fc5f9e8ffba062d0732c2bf0886242ebe1a188d3806f` |
 | Static r02 | 3,408,256 | `221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5` |
 
 ## Local recovery
@@ -13,6 +13,6 @@ Use `git lfs checkout heart/exterior-presentation/r02/exports/static-opaque-exte
 
 ## Scope and delivery
 
-The model depicts the project-authored analytic Cardiac Atlas. The [r01 attribution and limits](../README.md#attribution-and-limits) still apply. Vessel joins, surface gaps and internal anatomy have the same presentation limits. The r01 static delivery, repository-source animation and unavailable fitted animation retain their own identities and Gallery records.
+The model depicts the project-authored analytic Cardiac Atlas. The [r01 attribution and limits](../README.md#attribution-and-limits) still apply. Vessel joins, surface gaps and internal anatomy have the same presentation limits. Use the source recipe for the two retired r01 files. The separate fitted animation retains its own historical identity.
 
 The r02 route is local-only. Public delivery requires publication of the exact Git LFS object, authorized R2 upload and verification, and a Gallery release with public route and browser readback. [AG-GAL-020](../../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md)

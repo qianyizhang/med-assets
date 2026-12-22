@@ -2668,7 +2668,7 @@
   },
   "pancreasQualityExceptionSha256": "e167ceea04d0591ce62b5b4d9194c99bca2992336562e359ba47c352ce0ae68e",
   "pinnedOwnerRecords": {
-    "models/aorta/asset.record.json": "94e6e58308ebe0739f2331b6d873470291e13abfcbbebbe9ba157533cc533517",
+    "models/aorta/asset.record.json": "773a8392d1f802d92ceac2ded6f98c20b0d7336ebbbe33be3f58fc3670cc391f",
     "models/axilla_ultrasound/asset.record.json": "ed4126913c5365d69bc70dd9b3744fab636b750713eeca9d9f392bb3cbf6f006",
     "models/breast_ultrasound/asset.record.json": "42e0bdb8d53ac85c22fb6610ed5abdc3453457a77f4b02c7960b8bfa0088dfc4",
     "models/carotid_left_s1127/asset.record.json": "0d1c1e49c87dfc7c2d166e485e495afca8b59e88684022e7831ac606b303fd44",
@@ -2689,7 +2689,7 @@
     "models/pregnancy_mid_ultrasound/asset.record.json": "5096d4a17e27fa24bfc913355eaa76262e9e98b57578e262b882bbc90666a0f4",
     "models/ribs_s1233/asset.record.json": "e1c7d4ecd49dffa9a7767a336440ef18d52104476a37d644a3a8d01feb65c290",
     "models/skin/asset.record.json": "b13ea6cedfcdf92024505087b689f7eddb0c099bbc805edb7b92e7936f26658c",
-    "models/spleen_s1233/asset.record.json": "aa8077eb630333cbd5bfa27dc704dbb886ecf10ecea2c893001aba38f991bd58",
+    "models/spleen_s1233/asset.record.json": "ce84f6040194d7434b92ad90791e78f900b2d499018307b235ea1a797017c84a",
     "models/thoracolumbar_vertebrae_s1233/asset.record.json": "bc86cbd31a1104e5773c9724e70e8e35fa4d02f887fd45618f6af1964250a5b2",
     "models/thyroid_s1127/asset.record.json": "4ed335238eea6fe3a773960c85dcd29e9ff4f1eaac1d5d9f7fff80399224c958",
     "models/trachea_s1127/asset.record.json": "079717561f2eb719974b477bbffde1c5d123015ca3d5cde221b38bc9ef6b3c39"

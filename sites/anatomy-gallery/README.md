@@ -37,11 +37,11 @@ To add a card, place a `gallery-card.json` beside its workbench `reviews.json`, 
 
 The Static Cardiac Atlas entry attaches the ten RAS-mm STL exports and editable Blender file to its [static ED delivery](../../docs/gallery/routes-and-api.md#page-links). The original **All indexed files** disclosure is available on the family overview. For the original texture study, use the [retained UV layout and texture maps](../../heart/Cardiac_Atlas/textures/), [normal-map measurements](../../heart/Cardiac_Atlas/textures/Normal_QA.json) and [diagnostic render recipe](../../heart/Cardiac_Atlas/render_normal_diagnostic.py). The imported guide’s render paths refer to its original distribution.
 
-The Breathing delivery groups its editable assembly with the eleven animated GLBs. The GLBs sit beside the [animation manifest](../../body/breathing/animation-manifest.json). Their [static inputs](../../body/anatomy-workshop-r1/meshes/) and [attribution](../../body/breathing/NOTICE.md) are in the checkout. The [portable replay](../../body/breathing/README.md#replay-and-verify) rebuilds the clips from those meshes.
+The Breathing collection includes the editable assembly and the authored diaphragm clip. The [replay recipe](../../body/breathing/README.md#replay-and-verify) regenerates the ten organ clips from Workshop meshes and checks them against the [animation manifest](../../body/breathing/animation-manifest.json). Keep the [attribution](../../body/breathing/NOTICE.md) with the clips.
 
 ### Static opaque heart exterior
 
-Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The static r01 and repository-source animation are in the same revision history. The [r02 package](../../heart/exterior-presentation/r02/README.md) owns replay and recovery. The recommended revision and its shareable 3D preset belong to the candidate build. Public release is tracked separately in [AG-GAL-020](../../records/work-items/items/AG-GAL-020-adopt-static-heart-repack.md#public-release).
+Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The [source recipe](../../heart/exterior-presentation/README.md) generates the old static and animated exterior views on demand. The [r02 package](../../heart/exterior-presentation/r02/README.md) owns replay and recovery. The [publication record](snapshot-reference.json) owns the live release.
 
 ### First bronchial fork
 

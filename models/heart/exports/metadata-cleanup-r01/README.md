@@ -3,7 +3,7 @@
 Local correctness maintenance under [collection #150](https://github.com/qianyizhang/med-assets/issues/150).
 This separate derivative corrects inherited cardiac descriptions on the retained
 source-heart surface. It is **not a geometric asset improvement or a new approved
-study**. The original `body/breathing/heart_breathing.glb` remains the source for the breathing manifest. The later [compact teaching edition](../texture-pack-r02/README.md) derives from this metadata correction and opens the local Gallery shell study.
+study**. Use the [breathing recipe](../../../../body/breathing/README.md#replay-and-verify) to generate the exact source clip from the Workshop heart. The later [compact teaching edition](../texture-pack-r02/README.md) derives from this metadata correction and opens the local Gallery shell study.
 
 The exact source has one node, `Heart | source surface`, one mesh/material and
 24,000 triangles. Its one clip, `Illustrative breathing · 4 seconds`, contains one
@@ -80,18 +80,21 @@ records scoped checks. No duplicate screenshots or copied source payloads are ad
 
 ## Reproduce locally
 
-With the retained GLB payloads available, from repository root:
+With hydrated Workshop meshes and the corrected heart, run from the repository root using Blender 5.2.3.
 
 ```sh
-python3 tools/patch_scene_metadata.py --patch models/heart/recipes/metadata/approved-patch.json body/breathing/heart_breathing.glb /tmp/heart-metadata-replay.glb
-python3 models/heart/recipes/metadata/verify.py
-blender --background --factory-startup --python-exit-code 1 --python models/heart/recipes/metadata/import_check.py
-python3 tools/verify.py offline
+replay_dir="$(mktemp -d)"
+uv run python body/breathing/build_motion.py --output "$replay_dir/clips"
+source_clip="$replay_dir/clips/heart_breathing.glb"
+uv run python tools/patch_scene_metadata.py --patch models/heart/recipes/metadata/approved-patch.json "$source_clip" "$replay_dir/heart.glb"
+uv run python models/heart/recipes/metadata/verify.py "$source_clip"
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python models/heart/recipes/metadata/import_check.py -- "$source_clip"
+make ci
 ```
 
 The replay output must not already exist. The shared patcher rejects changed
 input, old values, paths outside scene extras and unreviewed output identities;
-it never overwrites an existing output. Offline tests bind both LFS index
-identities and source attribution without requiring hydrated media. The scoped
+it never overwrites an existing output. Offline tests bind the manifest input, corrected LFS
+identity and source attribution without requiring hydrated media. The scoped
 verifier checks actual payloads; the Blender check is a separate native import
 gate. No download, browser, render, upload or publication is performed.

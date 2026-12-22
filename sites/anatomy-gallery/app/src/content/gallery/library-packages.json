@@ -1865,13 +1865,6 @@
             "revision": "hra-female-v1-10-r03",
             "export": "exterior"
           }
-        },
-        {
-          "ref": {
-            "asset": "anatomy:s1233:spleen",
-            "revision": "metadata-cleanup-r01",
-            "export": "surface"
-          }
         }
       ],
       "revisions": [
@@ -1885,19 +1878,6 @@
           "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/spleen/2026-10-23-hra-female-v1.10-r03/record.json",
           "exports": [
             "models/spleen/exports/hra-female-v1.10-r03/spleen.glb"
-          ]
-        },
-        {
-          "family": "spleen",
-          "revision": "metadata-cleanup-r01",
-          "library": "library/spleen/metadata-cleanup-r01",
-          "title": "Spleen · metadata-cleanup-r01",
-          "finding": "Metadata correction of the original package export. Geometry and animation payload are retained.",
-          "limit": "",
-          "status": "Metadata-only alternative",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/reviews/spleen/2026-10-23-metadata-cleanup-r01/record.json",
-          "exports": [
-            "models/spleen/exports/metadata-cleanup-r01/spleen.glb"
           ]
         }
       ]
@@ -2365,9 +2345,9 @@
       "media": [
         {
           "ref": {
-            "asset": "anatomy:workshop:s1233-body",
-            "revision": "r1",
-            "export": "aorta"
+            "asset": "anatomy:s1233:aorta",
+            "revision": "metadata-cleanup-r01",
+            "export": "teaching"
           }
         },
         {
@@ -2456,9 +2436,9 @@
         },
         {
           "ref": {
-            "asset": "anatomy:workshop:s1233-body",
-            "revision": "r1",
-            "export": "pulmonary-vein"
+            "asset": "anatomy:s1233:pulmonary-vein",
+            "revision": "metadata-cleanup-r01",
+            "export": "surface"
           }
         },
         {
@@ -2484,9 +2464,9 @@
         },
         {
           "ref": {
-            "asset": "anatomy:workshop:s1233-body",
-            "revision": "r1",
-            "export": "vertebrae-l3"
+            "asset": "anatomy:s1233:l3-vertebra",
+            "revision": "metadata-cleanup-r01",
+            "export": "surface"
           }
         },
         {
@@ -2504,11 +2484,11 @@
           "revision": "workshop-r1",
           "library": "library/body-atlas/workshop-r1",
           "title": "Workshop r1 · original delivery",
-          "finding": "Original independently viewable Workshop components and the shared editable scene. The components keep their imported attribution and coordinates.",
+          "finding": "Workshop surfaces with the corrected aorta, L3 and pulmonary vein shared from their owning packages. The editable assembly keeps the original fit.",
           "limit": "",
           "record": "https://github.com/qianyizhang/med-assets/blob/main/body/anatomy-workshop-r1/README.md",
           "exports": [
-            "body/anatomy-workshop-r1/meshes/aorta.glb",
+            "models/aorta/exports/metadata-cleanup-r01/aorta.glb",
             "body/anatomy-workshop-r1/meshes/bladder.glb",
             "body/anatomy-workshop-r1/meshes/brain.glb",
             "body/anatomy-workshop-r1/meshes/bronchial_tree.glb",
@@ -2521,11 +2501,11 @@
             "body/anatomy-workshop-r1/meshes/lung_left.glb",
             "body/anatomy-workshop-r1/meshes/lung_right.glb",
             "body/anatomy-workshop-r1/meshes/pancreas.glb",
-            "body/anatomy-workshop-r1/meshes/pulmonary_vein.glb",
+            "models/pulmonary_vein/exports/metadata-cleanup-r01/pulmonary_vein.glb",
             "body/anatomy-workshop-r1/meshes/spleen.glb",
             "body/anatomy-workshop-r1/meshes/stomach.glb",
             "body/anatomy-workshop-r1/meshes/trachea.glb",
-            "body/anatomy-workshop-r1/meshes/vertebrae_L3.glb",
+            "models/vertebrae_L3/exports/metadata-cleanup-r01/vertebrae_L3.glb",
             "body/anatomy-workshop-r1/Anatomy_Workshop.blend"
           ]
         }
@@ -2537,7 +2517,7 @@
       "system": "Respiratory",
       "purpose": "Motion & imaging",
       "state": "Illustrative motion",
-      "use": "11 animated GLBs: lung morphs, diaphragm and organ translations",
+      "use": "Editable breathing assembly and diaphragm clip. Rebuild organ motion from Workshop meshes.",
       "limit": "CPU/Blender evidence; not measured physiology or complete browser acceptance",
       "evidence": {
         "path": "body/breathing/README.md"
@@ -2554,76 +2534,6 @@
           }
         },
         {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "gallbladder"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "heart"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "kidney-left"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "kidney-right"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "liver"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "lung-left"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "lung-right"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "pancreas"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "spleen"
-          }
-        },
-        {
-          "ref": {
-            "asset": "assembly:workshop:breathing",
-            "revision": "r1",
-            "export": "stomach"
-          }
-        },
-        {
           "deliveryOnly": true,
           "ref": {
             "asset": "assembly:workshop:breathing",
@@ -2637,22 +2547,12 @@
           "family": "breathing",
           "revision": "breathing-assembly",
           "library": "library/breathing/breathing-assembly",
-          "title": "Breathing · original delivery",
-          "finding": "Eleven independently delivered clips and their shared editable assembly. The four-second movement is illustrative.",
+          "title": "Breathing · full assembly",
+          "finding": "The editable assembly combines five lung lobes, diaphragm deformation and organ translations in a four-second cycle.",
           "limit": "",
           "record": "https://github.com/qianyizhang/med-assets/blob/main/body/breathing/README.md",
           "exports": [
             "body/breathing/diaphragm_breathing.glb",
-            "body/breathing/gallbladder_breathing.glb",
-            "body/breathing/heart_breathing.glb",
-            "body/breathing/kidney_left_breathing.glb",
-            "body/breathing/kidney_right_breathing.glb",
-            "body/breathing/liver_breathing.glb",
-            "body/breathing/lung_left_breathing.glb",
-            "body/breathing/lung_right_breathing.glb",
-            "body/breathing/pancreas_breathing.glb",
-            "body/breathing/spleen_breathing.glb",
-            "body/breathing/stomach_breathing.glb",
             "body/breathing/Breathing_Assembly.blend"
           ]
         }
@@ -2840,58 +2740,16 @@
       "system": "Cardiovascular",
       "purpose": "Exterior reference",
       "state": "Limited supplement",
-      "use": "Two opaque derivatives; later exact fitted correspondence check passed with limits",
-      "limit": "Presentation fix only; no fitted derivative exported, wall healing or live WebGL pass",
+      "use": "124 exterior objects in the compact Workshop fit. Generate the animated exterior from the clinical Atlas.",
+      "limit": "Illustrative exterior only. Vessel joins and visible gaps remain.",
       "evidence": {
-        "path": "reviews/heart_exterior/2026-11-01-fitted-applicability/README.md"
+        "path": "heart/exterior-presentation/r02/README.md"
       },
       "product": true,
       "image": "/assets/e4e685a987509968b9d438cd0add12915179b943c20c0e7b30adbce4b4751899/preview.webp",
       "detailImage": "/assets/6b47efcb8a3f533f192278be07d213c69f3b031110e43473b3970a6f069fe21d/preview.webp",
-      "media": [
-        {
-          "ref": {
-            "asset": "anatomy:heart:opaque-exterior",
-            "revision": "animated-source-r01",
-            "export": "exterior"
-          }
-        },
-        {
-          "ref": {
-            "asset": "anatomy:heart:opaque-exterior",
-            "revision": "static-r01",
-            "export": "exterior"
-          }
-        }
-      ],
-      "revisions": [
-        {
-          "family": "cardiac-exterior",
-          "revision": "animated-source-opaque-exterior",
-          "library": "library/cardiac-exterior/animated-source-opaque-exterior",
-          "title": "Animated opaque exterior · repository-source derivative",
-          "finding": "Opaque visibility correction derived from Heart_Clinical_Animated.glb. Retains the authored loop and 109 exterior channels.",
-          "limit": "The separate fitted Site animation has a different identity.",
-          "status": "Repository-source animation",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/heart/exterior-presentation-r01/README.md",
-          "exports": [
-            "heart/exterior-presentation-r01/exports/animated-source-opaque-exterior.glb"
-          ]
-        },
-        {
-          "family": "cardiac-exterior",
-          "revision": "static-opaque-exterior",
-          "library": "library/cardiac-exterior/static-opaque-exterior",
-          "title": "Static opaque exterior · Workshop derivative",
-          "finding": "Opaque visibility correction derived from Workshop heart_detailed.glb. The source-tagged internal and cutaway nodes are excluded from the displayed scene.",
-          "limit": "Presentation correction only. Vessel joins and visible gaps remain.",
-          "status": "Original static delivery · r01",
-          "record": "https://github.com/qianyizhang/med-assets/blob/main/heart/exterior-presentation-r01/README.md",
-          "exports": [
-            "heart/exterior-presentation-r01/exports/static-opaque-exterior.glb"
-          ]
-        }
-      ]
+      "media": [],
+      "revisions": []
     },
     {
       "id": "synthetic-imaging",

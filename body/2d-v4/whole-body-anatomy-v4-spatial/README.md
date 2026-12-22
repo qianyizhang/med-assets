@@ -54,7 +54,7 @@ No reference-image directory is bundled.
 2026-10-21 review of primary, variant and regional drawings. They are historical
 evidence, not a fresh review of later edits. `SHA256SUMS.txt` and the manifest's
 `sourceInputSHA256` retain that original snapshot. Current import exceptions are
-recorded in [current-import-overrides.json](../../../metadata/current-import-overrides.json).
+recorded in [current-import-overrides.json](../../../sources/imports/current-import-overrides.json).
 The current manifest binds edited head, abdomen and urinary SVGs to their current
 bytes; their original derivation and review identities remain unchanged.
 

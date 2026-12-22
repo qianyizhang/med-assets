@@ -175,10 +175,47 @@ def test_respiratory_motion_uses_only_workshop_inputs_and_the_authored_diaphragm
         export = clip["id"].replace("_", "-")
         key = f"anatomy:workshop:s1233-body@r1:{export}"
         assert recipe in {c.consumer_id for c in ws.impact(key).consumers}
-        declared = ws.registry.resolve_export("assembly:workshop:breathing", "r1", export)
-        assert declared is not None and declared[2].sha256 == clip["sha256"]
+        assert ws.registry.resolve_export("assembly:workshop:breathing", "r1", export) is None
         patch = json.loads(
             (REPO / "models" / clip["id"] / "recipes/metadata/approved-patch.json").read_text()
         )
         assert (patch["sourceSha256"], patch["sourceBytes"]) == (clip["sha256"], clip["bytes"])
     assert ws.registry.resolve_export("assembly:workshop:breathing", "r1", "diaphragm")
+
+
+def test_workshop_polish_reaches_dependent_packages():
+    from assetkit.library import inspect_library
+
+    data = inspect_library(REPO)
+    descendants = {
+        ref["export"]
+        for asset in data["items"]
+        for output in asset["exports"]
+        for ref in output.get("upstream", [])
+        if ref["asset"] == "anatomy:workshop:s1233-body" and ref["revision"] == "r1"
+    }
+    assert {
+        "heart",
+        "heart-detailed",
+        "lung-left",
+        "lung-right",
+        "gallbladder",
+        "stomach",
+    } <= descendants
+    rows = {e["key"]: e for asset in data["items"] for e in asset["exports"]}
+    # The scan surface comes from the original mask. Motion still reads the Workshop rest pose.
+    assert "anatomy:s1233:spleen@metadata-cleanup-r01:surface" not in rows
+    assert not rows["anatomy:s1233:spleen@r01:spleen"]["upstream"]
+    assert "workshop:recipe:breathing" in {
+        u["id"] for u in rows["anatomy:workshop:s1233-body@r1:spleen"]["uses"]
+    }
+    for retired, corrected in (
+        ("aorta", "aorta@metadata-cleanup-r01:teaching"),
+        ("pulmonary-vein", "pulmonary-vein@metadata-cleanup-r01:surface"),
+        ("vertebrae-l3", "l3-vertebra@metadata-cleanup-r01:surface"),
+    ):
+        assert f"anatomy:workshop:s1233-body@r1:{retired}" not in rows
+        model = rows[f"anatomy:s1233:{corrected}"]
+        assert "gallery:candidate:library/body-atlas/workshop-r1" in {
+            u["id"] for u in model["uses"]
+        }

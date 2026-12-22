@@ -35,6 +35,42 @@
       "evidence": "9a84e0423acd84ac05b59dd446fdab616293f77b7b74dad3f2bbc739a3aa5c81"
     },
     {
+      "left": "anatomy:authored:pregnancy-mid@trunk-fit-r01:fetus",
+      "right": "anatomy:authored:pregnancy-mid@trunk-fit-r02:fetus",
+      "choice": "Variant",
+      "note": "Use r02 for further fetal envelope tests. Moving vertex 3761 by 0.011626 mm cleared two crossing pairs without changing the index buffer. Keep r01 only as the failing control for check_trunk_fit.py. Both are drafts.",
+      "preferred": "anatomy:authored:pregnancy-mid@trunk-fit-r02:fetus",
+      "hashes": [
+        "f81e15291590cdc140420c67e195784aceaceaba2f817c2a2e4906b72763754b",
+        "5aef8fa7a2950725e2a738767e39ce4b8ef11ed433297682159b45dc1d8a4d3a"
+      ],
+      "evidence": "8f5f5e053f74b055cd0d4849acdae77444b11d55a2f3d351557d973b7c50d745"
+    },
+    {
+      "left": "anatomy:authored:pregnancy-mid@trunk-fit-r01:mitral-plane",
+      "right": "anatomy:authored:pregnancy-mid@trunk-fit-r02:mitral-plane",
+      "choice": "Variant",
+      "note": "Use r02 for further mitral plane tests. Moving vertex 366 by 0.001072 mm cleared two crossing pairs without changing the index buffer. Keep r01 only as the failing control for check_trunk_fit.py. Both are drafts.",
+      "preferred": "anatomy:authored:pregnancy-mid@trunk-fit-r02:mitral-plane",
+      "hashes": [
+        "325487285f24caba281de49f56a087c1ea32d7caa0b0bb96de07ccd2c0572a5e",
+        "7a83f43e468f353ed05e0577156694c59df1b51a537608df18102a6da8b205e2"
+      ],
+      "evidence": "5bc0c80527979dbd7306d1db92b5c5729d247e6fe2c717b5e989863d8e7e5907"
+    },
+    {
+      "left": "anatomy:authored:pregnancy-mid@trunk-fit-r01:tricuspid-plane",
+      "right": "anatomy:authored:pregnancy-mid@trunk-fit-r02:tricuspid-plane",
+      "choice": "Variant",
+      "note": "Use r02 for further tricuspid plane tests. Moving vertex 869 by 0.003820 mm cleared two crossing pairs without changing the index buffer. Keep r01 only as the failing control for check_trunk_fit.py. Both are drafts.",
+      "preferred": "anatomy:authored:pregnancy-mid@trunk-fit-r02:tricuspid-plane",
+      "hashes": [
+        "9c509cffd7634a02a799050a2850bca6aac9dd6a2cffb9e93255609e09b88eb8",
+        "a7cbbd3891e7a3f7e557374f5d559f2440cd92b16ec30e0bc5a3a8e07e4e3531"
+      ],
+      "evidence": "a9249f6d6c7ab71c8d174aa7b03ab36a5a1affd7ec094d025be13472c40656e1"
+    },
+    {
       "left": "anatomy:authored:spinal-roots@authored-roots-r04:relationships",
       "right": "anatomy:authored:spinal-roots@teaching-economy-r02:relationships",
       "choice": "Variant",
@@ -319,7 +355,7 @@
         "32802a9a36963c2f8935f632f28ba3602d1ce004919e5e203ff87bbdcb52fa2f",
         "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
       ],
-      "evidence": "76acf69e605f988b9200318350b6f8a13400032021205267a097f63cfa15bad5"
+      "evidence": "4c0e919697685f8d61731ade1acd90d0807d30a3b0585b07a869a5c1f7ab29ac"
     },
     {
       "left": "anatomy:heart:cardiac-atlas-static@static-ed-r01:clinical-full",
@@ -385,7 +421,7 @@
         "342e445b8d460458d322a7e5db875d462867b1e7f99043c711bce73c34c9a813",
         "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
       ],
-      "evidence": "bfcc07312f47f69a05485ad89876e07d11b255b90f8da9c72c3fa1b3c77a2b98"
+      "evidence": "46553b102eaac9f16a5e7826b0673c8f91748e3b17d4731e1bbcfd40b6a9bd80"
     },
     {
       "left": "anatomy:heart:cardiac-atlas-static@teaching-economy-r01:clinical-full",
@@ -465,7 +501,7 @@
         "6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263",
         "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
       ],
-      "evidence": "ad30d2145c1ce5a110d3ffe895114b337660f43f4902e9a79956401ad9624c9c"
+      "evidence": "4548bb459ccbfee6d47cf4b070cd7392d083832073b46369eb6a7a94bcfcdb12"
     },
     {
       "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:clinical",
@@ -531,7 +567,7 @@
         "b167fddf2ede85db82306b37d7455db51148c0f81b386e7c4d2e7edf01f52cb1",
         "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
       ],
-      "evidence": "d7b7a370cd979b21f0673a6a1296fbc73cb30c52c13b6fdb1574891a8c542d24"
+      "evidence": "6990ab6540f55c8607df94f61a6faf646379a09b7ade28193ac4550b9f821bd6"
     },
     {
       "left": "anatomy:heart:cardiac-atlas@portable-motion-r01:tissue",
@@ -554,7 +590,7 @@
         "cd392e97d472c10fc4ab0b6f8679b3496f09d27ce527f257e434b1dc998e4480",
         "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5"
       ],
-      "evidence": "fbbb013c18b58516683b5b2355768989c020bd929fe608599b31bcfd3a3c9d01"
+      "evidence": "305703e5721849ca417992f8d64059be29b215eb458d4ff06e8c0e00fdc3e7ac"
     },
     {
       "left": "anatomy:heart:cardiac-atlas@shared-source-r01:cardiac-static-ed",
@@ -587,7 +623,7 @@
         "221c8be48c44f49ebbc4a52b2ce4094a5c4b15ea1be01db39038ac8a8f4a52b5",
         "83dd48731d0cc67e8aa61abbd7b03163fb01bcba78f501e9d2c939927aaecf6e"
       ],
-      "evidence": "a36e3e5d806245d2258bc98d8ad197884f7f9cb005563179ea2697b2ca10636e"
+      "evidence": "ced2a19edf1a85c979ec8d2bf1b3dab935a394b1979aa82ca9c6df82eee0b79b"
     },
     {
       "left": "anatomy:hra-hybrid:tongue@authored-p11:hybrid",
@@ -809,7 +845,7 @@
         "faa06e38130b3f63cc0094914eeb9adfb874ba2a2dc78da49e1c255c1f740227",
         "97f24edd4a5770629d959e11ff74d50d0be5d92866a3e937cd44a3f9510d4bad"
       ],
-      "evidence": "7047e61084c7c4b827ecd7c8d69fb5dbdebb696f4c83589aaa24d1f6549c4af5"
+      "evidence": "e9fe6b86819ab54cdfd155ff6633d90b9a28cc84d3809d2cc75f909828a47f63"
     },
     {
       "left": "anatomy:s1233:heart-body-shell@texture-pack-r02:teaching",
@@ -820,7 +856,7 @@
         "3e98b4c78ecc561d8ba1a80135ece91f23cabdd68837b2db4a8c23f6cd3c33f3",
         "8c2ac314c97400f3989dbc5e706827dd5134814ae9b6793768fac60b20198a7e"
       ],
-      "evidence": "0a5a8a47569c5deffd22bfcebdbd95d26c57411429d09e269d8e6dfa4dd4723b"
+      "evidence": "03c0606a454b4ec47124efeb288411a9dac6a0f9d6ddb2583f3aca739dfe6a13"
     },
     {
       "left": "anatomy:s1233:left-lung-display@teaching-economy-r01:teaching",
@@ -831,7 +867,7 @@
         "4cb7524a3843fda941d50adc060d2a3c9d08135bea6cddc99d03284d25bb683c",
         "3f8476ddd9d04448f4c1f63e85408860d7957f099e87170e8099efe635c16a78"
       ],
-      "evidence": "820729a207225015b30164ea175812fecfcb4b2d50a8e7aa42fbc593ca20e56a"
+      "evidence": "5787b95863f0c206e555aabd15a2d59e1950e33ae2f6e3a6a7280b89d3227693"
     },
     {
       "left": "anatomy:s1233:left-lung-display@teaching-economy-r01:teaching",
@@ -842,7 +878,7 @@
         "4cb7524a3843fda941d50adc060d2a3c9d08135bea6cddc99d03284d25bb683c",
         "6ec2acc585e59f4d11dcc11bbf6bbfdf880a171c8733587bb858fe72476dba9c"
       ],
-      "evidence": "5c5bc6cbf6cf22ee76dabe03eb43b257c556142f6684b881149a4f0c5957ca8b"
+      "evidence": "569a8b02e47bc8f8c95983f3ecf0b32ccfbbc8db94ee559032c3913a4a42b340"
     },
     {
       "left": "anatomy:s1233:right-lung-display@metadata-cleanup-r01:teaching",
@@ -853,7 +889,7 @@
         "3f8476ddd9d04448f4c1f63e85408860d7957f099e87170e8099efe635c16a78",
         "232166f23bff9c4c7142147e4e5f51cdb4519bc183c5aeb81ed1b264659f9b8f"
       ],
-      "evidence": "d3258344a00b851adade83f89cde2bd168f56cf718ef7c708929fe8a715bd139"
+      "evidence": "126b6b6e91083bd7df7a09db0f79fc5110acaac026d4ebc4b40e97e493772512"
     },
     {
       "left": "anatomy:s1233:stomach@metadata-cleanup-r01:teaching",
@@ -864,7 +900,7 @@
         "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6",
         "1afedcb4412b0833e07eded5276913250b37d82bbffda578d2e18110021d2452"
       ],
-      "evidence": "aae024f49e2451dd3455db25eb646c521f4cbe9ab50a94da6027e92175d5a9c4"
+      "evidence": "98edbe3aa35713dc68a172f2ee5a17cf292aaec880cdde3a58201e2a54e8227f"
     },
     {
       "left": "anatomy:s1233:stomach@metadata-cleanup-r01:teaching",
@@ -875,7 +911,7 @@
         "ad0876f37f92945171750d31d9c53165535a697e60a3d2ac8a3f3f78667fdec6",
         "cc4a9c4bee03d921b9985fa39b8a96021e31dade3237a285a2cac20ff670a8a6"
       ],
-      "evidence": "7bef6246cdf3a60a93673a2ede3871b420ba6bfe44fc561dd8ae94104e9bda26"
+      "evidence": "6030e81df1337bde13e07e13d630b1b5ae2c0f6932607e42a25d0292522235d7"
     },
     {
       "left": "anatomy:s1233:stomach@teaching-economy-r02:teaching",
@@ -886,7 +922,7 @@
         "1afedcb4412b0833e07eded5276913250b37d82bbffda578d2e18110021d2452",
         "cc4a9c4bee03d921b9985fa39b8a96021e31dade3237a285a2cac20ff670a8a6"
       ],
-      "evidence": "3206900f22a0c77f414d7eaa7f963b44419cdbe97faa795af4d62a23e3801ce3"
+      "evidence": "941a4240e5f30582dbd36f13250cec57fb5e9b2d4f8c8af4f1707a52f63be82a"
     },
     {
       "left": "anatomy:s1233:trachea@host-conforming-cbands-r05:host",

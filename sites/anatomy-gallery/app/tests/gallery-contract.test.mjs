@@ -54,11 +54,8 @@ test('a shared view pins the model, part, appearance and finite camera', () => {
   assert.equal(readView('view=' + 'x'.repeat(1700)), null);
 });
 
-test('the candidate recommendation leaves the original and public catalogue routes intact', () => {
-  const original = byPath.get('heart/exterior-presentation-r01/exports/static-opaque-exterior.glb');
-  const packages = [{ id: 'cardiac-exterior', media: [original], revisions: [
-    { family: 'cardiac-exterior', revision: 'static-opaque-exterior', library: 'library/cardiac-exterior/static-opaque-exterior', exports: [original.path] },
-  ] }];
+test('the exterior recommendation exposes only the repacked file', () => {
+  const packages = [{ id: 'cardiac-exterior', media: [], revisions: [] }];
   const selected = { 'cardiac-exterior': cardiacExterior.library };
   const find = (localPreview = false) => libraryRows(undefined, { localPreview, packages, selected }).find(row => row.id === 'cardiac-exterior');
   const publicRow = find();
@@ -67,18 +64,18 @@ test('the candidate recommendation leaves the original and public catalogue rout
   assert.equal(publicRow.history.some((record) => record.library === cardiacExterior.library), false);
   assert.equal(local.path, cardiacExterior.library);
   assert.deepEqual(local.history.slice(1), publicRow.history);
-  assert.equal(selectLibraryRow(local, original.sha256).path, 'library/cardiac-exterior/static-opaque-exterior');
+  assert.deepEqual(local.history.flatMap(record => record.exports), cardiacExterior.exports);
   const cardiacView = localView(cardiacExterior);
   assert.equal(selectLibraryRow(local, cardiacView.sha256).path, cardiacExterior.library);
   const [stage, query] = stagePath(cardiacView, cardiacExterior.library).split('?');
   assert.equal(stage, 'stage/cardiac-exterior-v1');
   assert.deepEqual(readView(query), cardiacView);
-  const wrong = new URLSearchParams({ view: JSON.stringify({ ...cardiacView, sha256: original.sha256 }) });
+  const wrong = new URLSearchParams({ view: JSON.stringify({ ...cardiacView, sha256: '0'.repeat(64) }) });
   assert.equal(readView(wrong), null);
 });
 
 test('a newer payload at the same delivery path cannot take over Survey media evidence', () => {
-  const delivered = byPath.get('heart/exterior-presentation-r01/exports/static-opaque-exterior.glb');
+  const delivered = byPath.get('heart/Cardiac_Atlas/exports/Cardiac_Atlas_Clinical_Full_ED.glb');
   const recorded = { path: delivered.path, bytes: delivered.bytes - 1, sha256: 'e'.repeat(64),
     url: 'https://github.com/qianyizhang/med-assets/blob/main/' + delivered.path };
   const packages = [{ id: 'fixture', media: [recorded] }];

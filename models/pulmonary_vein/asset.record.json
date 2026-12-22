@@ -10,7 +10,7 @@
         {
           "sourceId": "source:pulmonary-vein:metadata-cleanup-r01",
           "title": "TotalSegmentator v2.0.1 case s1233 source and replay for metadata-cleanup-r01",
-          "sourceType": "recipe source or retained provenance",
+          "sourceType": "historical Workshop input",
           "subject": "TotalSegmentator v2.0.1 case s1233",
           "license": "CC BY 4.0. Retain the TotalSegmentator data and label-source notices.",
           "evidence": [
@@ -35,11 +35,13 @@
           ],
           "sha256": "9dcafbb0fcc625ad7952443e0b6274d200e4a97c9792ccecaa3645bd80214355",
           "bytes": 1719172,
-          "ref": {
-            "asset": "anatomy:workshop:s1233-body",
-            "revision": "r1",
-            "export": "pulmonary-vein"
-          }
+          "recovery": {
+            "kind": "gallery",
+            "route": "/assets/9dcafbb0fcc625ad7952443e0b6274d200e4a97c9792ccecaa3645bd80214355/pulmonary_vein.glb"
+          },
+          "limitations": [
+            "Original scene extras contain unrelated cardiac metadata. Use the corrected export for all display and texture reads."
+          ]
         }
       ],
       "parts": [

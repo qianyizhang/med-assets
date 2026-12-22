@@ -1,6 +1,6 @@
 # Source-defined opaque heart exterior
 
-These separate derivatives restore the native model's opaque-exterior visibility rule. They keep 124 exterior mesh nodes and exclude the 123 source endocardium/valve/support nodes from the displayed scene. The static derivative also excludes its 142 source-tagged cutaway duplicates. Originals, cutaways and native sources remain unchanged.
+Use the [compact static r02](r02/README.md) for the Workshop placement. For the animated view, use the clinical Atlas with the exterior preset or generate the clip on demand. Both original exterior files are now scratch outputs. The visibility rule keeps 124 exterior mesh nodes and excludes the 123 internal nodes. The static recipe also removes the 142 cutaway duplicates.
 
 This is a presentation correction for the shared seam concern in #150. It is not a correction of the RV inlet, valve, papillary or chordal geometry. The visible gaps, separate vessel joins and schematic surface remain. Do not teach complete anatomical containment, lumen continuity or physiology from these derivatives.
 
@@ -8,7 +8,7 @@ This is a presentation correction for the shared seam concern in #150. It is not
 
 `heart/Cardiac_Atlas/build_heart.py:509–514` hides collections 02 and 03 when `cut < .5 and mode < 1.5`. Independent inspection of both native `.blend` sources confirmed all 123 nodes are hidden in tissue and clinical opaque exterior states, and available in cutaway/transparent states. The static and animated portable export recipes remove visibility drivers and select these internal collections for their full exports. That export-to-native difference explains the unwanted cord/leaflet presentation.
 
-`visibility-spec.json` records the exact native member names and native source hashes. The builder accepts only the two exact existing repository exports. The canonical fitted animated asset `17b26d1459c0fbbbc71d051452c4074d1237683ffe02c1a8021d7ac83583857a` is a different, 8,180,452-byte artifact and was not available here. The animated derivative below is explicitly from the repository's original authored source, not a replacement certified for that fitted canonical artifact. All 912 retained canonical morph samples agree with the repository source; [identity, provenance and the remaining exact-byte gap](../../reviews/heart_exterior/2026-10-30-native-visibility-r01/provenance-and-applicability.md) explain the limited claim.
+`visibility-spec.json` records the exact native member names and native source hashes. The builder accepts only the exact Workshop and original clinical Atlas inputs. The separate fitted animation has its own identity. The [later fitted-artifact check](../../reviews/heart_exterior/2026-11-01-fitted-applicability/README.md) established visibility correspondence in memory. Neither a fitted export nor a registration claim follows from it.
 
 | Derivative | Source SHA256 | Result SHA256 |
 |---|---|---|
@@ -19,18 +19,17 @@ The operation filters node participation, remaps scene/child indices and removes
 
 ## Reproduce and check
 
-Use Python 3.11+ and actual hydrated source GLBs and native `.blend` files (the package checker verifies their provenance). From the repository root:
+Use hydrated Workshop and Atlas sources from the repository root. The verifier checks both generated clips against their retained native and review evidence.
 
 ```sh
-python3 heart/exterior-presentation/build.py --repo . --kind static --output /tmp/heart-static-new
-python3 heart/exterior-presentation/build.py --repo . --kind animated-source --output /tmp/heart-animated-new
-python3 heart/exterior-presentation/recipes/verify_pair.py --source body/anatomy-workshop-r1/meshes/heart_detailed.glb --candidate /tmp/heart-static-new/static-opaque-exterior.glb --spec heart/exterior-presentation/visibility-spec.json --output /tmp/heart-static-check-new.json
-python3 heart/exterior-presentation/recipes/verify_pair.py --source heart/Cardiac_Atlas_Animated/Heart_Clinical_Animated.glb --candidate /tmp/heart-animated-new/animated-source-opaque-exterior.glb --spec heart/exterior-presentation/visibility-spec.json --output /tmp/heart-animated-check-new.json
-python3 heart/exterior-presentation/recipes/verify_package.py --source-repo .
-python3 tools/verify.py offline
+scratch="$(mktemp -d)"
+uv run python heart/exterior-presentation/build.py --repo . --kind static --output "$scratch/static"
+uv run python heart/exterior-presentation/build.py --repo . --kind animated-source --output "$scratch/animated-source"
+uv run python heart/exterior-presentation/recipes/verify_package.py --source-repo . --candidates "$scratch"
+uv run python heart/exterior-presentation/recipes/regression.py --source-repo . --candidates "$scratch" --output "$scratch/regression.json"
 ```
 
-All builder outputs and verification receipt paths must be new. `regression.py` takes a directory containing `static/` and `animated-source/` outputs and checks deterministic replay, no overwrite, source identity and candidate corruption rejection. It is a scoped actual-media check, not part of ordinary offline CI.
+The regression check covers deterministic replay, overwrite protection and rejection of changed sources and candidates.
 
 Use Blender 4.3.2 to reproduce the original r01 import and render evidence. The later [static repack comparison](../../reviews/heart_exterior/2026-11-21-static-repack/README.md) used Blender 5.2.3 LTS Release Candidate for both imports and both sides of each matched view. The former compares all 124 retained objects after clean import at every authored sample; use `--animated` for the 25-frame clip. The latter takes a source/candidate GLB, a new output directory and `--match` with a retained original binding record. Logical `view` names preserve cameras after evidence file relocation. Render whole/front detail/neutral as needed; label outputs `Original` or `Updated`. Source static state hides explicit cutaway duplicates. These are offline renders, not browser screenshots.
 
@@ -38,20 +37,14 @@ Use Blender 4.3.2 to reproduce the original r01 import and render evidence. The 
 
 ## Static repack candidate
 
-`repack_static.py` takes only the exact hydrated static r01 GLB above. It drops unreachable meshes, materials, accessors and buffer views, then copies the retained views into a new aligned BIN chunk. The output path must be new and its parent directory must exist. The original export remains the input and comparison control.
-
-From the repository root, choose a fresh directory under `.artifacts/`:
+Rebuild the compact export from the generated intermediate in the same scratch directory. The repack copies only reachable objects and buffer views. The [review](../../reviews/heart_exterior/2026-11-21-static-repack/README.md) binds both files to their import and pixel checks.
 
 ```sh
-evidence=.artifacts/heart-static-repack-replay
-mkdir -p "$evidence"
-source_glb=heart/exterior-presentation/exports/static-opaque-exterior.glb
-candidate_glb="$evidence/static-opaque-exterior-repacked.glb"
-python3.12 heart/exterior-presentation/repack_static.py --source "$source_glb" --output "$candidate_glb"
-python3.12 heart/exterior-presentation/verify_repack.py --source "$source_glb" --candidate "$candidate_glb"
+source_glb="$scratch/static/static-opaque-exterior.glb"
+candidate_glb="$scratch/static-opaque-exterior-repacked.glb"
+uv run python heart/exterior-presentation/repack_static.py --source "$source_glb" --output "$candidate_glb"
+uv run python heart/exterior-presentation/verify_repack.py --source "$source_glb" --candidate "$candidate_glb"
 ```
-
-The [static repack review](../../reviews/heart_exterior/2026-11-21-static-repack/README.md) records the exact result and the paired Blender checks. The verified result is tracked in the [r02 package](r02/README.md) and is the recommended static export in the local Gallery.
 
 ## Attribution and limits
 

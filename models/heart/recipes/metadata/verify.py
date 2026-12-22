@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check the exact hydrated source-heart correction; no rendering or network."""
+import argparse
 import copy
 import hashlib
 import json
@@ -11,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'tools'))
 from patch_scene_metadata import patch_bytes, require
 
-SOURCE = ROOT / 'body/breathing/heart_breathing.glb'
 TARGET = ROOT / 'models/heart/exports/metadata-cleanup-r01/heart.glb'
 PATCH = Path(__file__).with_name('approved-patch.json')
 
@@ -54,9 +54,20 @@ def clip_arrays(document, binary):
     return times, translations
 
 
-def verify():
+def source_argument(args):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path, help='Replayed Workshop heart clip')
+    path = parser.parse_args(args).source
     patch = json.loads(PATCH.read_text())
-    source, target = SOURCE.read_bytes(), TARGET.read_bytes()
+    raw = path.read_bytes()
+    require((len(raw), hashlib.sha256(raw).hexdigest()) == (patch['sourceBytes'], patch['sourceSha256']),
+            'Unexpected respiratory source')
+    return path
+
+
+def verify(source_path):
+    patch = json.loads(PATCH.read_text())
+    source, target = source_path.read_bytes(), TARGET.read_bytes()
     require(patch_bytes(source, patch) == target, 'Retained output differs from exact replay')
     old, before = decode(source)
     new, after = decode(target)
@@ -111,7 +122,7 @@ def verify():
             raise ValueError('Accepted '+label)
     return {
         'scope': 'Source-heart metadata correctness; no geometry or approval change',
-        'source': {'file': SOURCE.relative_to(ROOT).as_posix(), 'bytes': len(source),
+        'source': {'file': source_path.name, 'bytes': len(source),
                    'sha256': hashlib.sha256(source).hexdigest()},
         'target': {'file': TARGET.relative_to(ROOT).as_posix(), 'bytes': len(target),
                    'sha256': hashlib.sha256(target).hexdigest()},
@@ -124,4 +135,4 @@ def verify():
 
 
 if __name__ == '__main__':
-    print(json.dumps(verify(), indent=2, ensure_ascii=False))
+    print(json.dumps(verify(source_argument(sys.argv[1:])), indent=2, ensure_ascii=False))

@@ -42,7 +42,7 @@
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "996c4e624ad959770311045ffd4db2678832fcf9e999a1f1e351dca837834e0c"
+              "sha256": "94ca7cbd3a8e3d330e5344bcdda3447d96c3e5458858b3976b130aa1278bef90"
             },
             {
               "path": "body-3d-assets/author_clean_sections.py",
@@ -529,17 +529,6 @@
           "registration": "native"
         },
         {
-          "partId": "aorta-surface",
-          "label": "Aorta | source surface",
-          "selectors": [
-            "Aorta | source surface"
-          ],
-          "sourcePath": "body-3d-source/tb3/presentation/task-explorer/anatomy/aorta.json",
-          "sourceFrame": "s1233 RAS millimetres",
-          "frame": "Workshop GLB metres",
-          "registration": "native"
-        },
-        {
           "partId": "trachea-surface",
           "label": "Trachea | source surface",
           "selectors": [
@@ -573,28 +562,6 @@
           "sourceFrame": "Pedagogic placement in Workshop",
           "frame": "Workshop GLB metres",
           "registration": "illustrative"
-        },
-        {
-          "partId": "pulmonary-vein-surface",
-          "label": "Pulmonary Vein | source surface",
-          "selectors": [
-            "Pulmonary Vein | source surface"
-          ],
-          "sourcePath": "body-3d-source/tb3/presentation/task-explorer/anatomy/pulmonary_vein.json",
-          "sourceFrame": "s1233 RAS millimetres",
-          "frame": "Workshop GLB metres",
-          "registration": "native"
-        },
-        {
-          "partId": "vertebrae-l3-surface",
-          "label": "Vertebrae L3 | source surface",
-          "selectors": [
-            "Vertebrae L3 | source surface"
-          ],
-          "sourcePath": "body-3d-source/tb3/presentation/task-explorer/anatomy/vertebrae_L3.json",
-          "sourceFrame": "s1233 RAS millimetres",
-          "frame": "Workshop GLB metres",
-          "registration": "native"
         },
         {
           "partId": "distal-tracheal-axis",
@@ -1016,11 +983,8 @@
             "right-lower-lobe",
             "right-middle-lobe",
             "right-upper-lobe",
-            "aorta-surface",
             "trachea-surface",
             "tracheal-cartilage",
-            "pulmonary-vein-surface",
-            "vertebrae-l3-surface",
             "distal-tracheal-axis",
             "right-main-bronchus",
             "left-main-bronchus",
@@ -1196,18 +1160,6 @@
               "localPath": "meshes/lung_right.glb"
             },
             {
-              "id": "aorta",
-              "sha256": "1a20d6322cefb6c6c85c7c8ed95295e8314e568a12420434ccda40beb4f8cc31",
-              "bytes": 1189864,
-              "format": "glb",
-              "role": "teaching-mesh",
-              "partIds": [
-                "aorta-surface"
-              ],
-              "triangles": 9600,
-              "localPath": "meshes/aorta.glb"
-            },
-            {
               "id": "trachea",
               "sha256": "5390537c1e27e9630ec93d4d5437d29081c26f88e87889834091e3fca47ccd45",
               "bytes": 2858964,
@@ -1219,30 +1171,6 @@
               ],
               "triangles": 54440,
               "localPath": "meshes/trachea.glb"
-            },
-            {
-              "id": "pulmonary-vein",
-              "sha256": "9dcafbb0fcc625ad7952443e0b6274d200e4a97c9792ccecaa3645bd80214355",
-              "bytes": 1719172,
-              "format": "glb",
-              "role": "teaching-mesh",
-              "partIds": [
-                "pulmonary-vein-surface"
-              ],
-              "triangles": 9600,
-              "localPath": "meshes/pulmonary_vein.glb"
-            },
-            {
-              "id": "vertebrae-l3",
-              "sha256": "823ab88a4cc7d3f9b7ee58a2039521d8fdc41367bb0913fe034133334d99fec4",
-              "bytes": 2035060,
-              "format": "glb",
-              "role": "teaching-mesh",
-              "partIds": [
-                "vertebrae-l3-surface"
-              ],
-              "triangles": 9600,
-              "localPath": "meshes/vertebrae_L3.glb"
             },
             {
               "id": "bronchial-tree",

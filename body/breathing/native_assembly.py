@@ -8,7 +8,7 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_motion import PACKAGE, decode, manifest_assets
+from build_motion import decode, manifest_assets
 
 
 def assemble(source, output):
@@ -45,7 +45,7 @@ def assemble(source, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, default=PACKAGE, help='Directory with the eleven animated GLBs')
+    parser.add_argument('--source', type=Path, required=True, help='Directory with the eleven animated GLBs')
     parser.add_argument('--output', type=Path, required=True, help='Fresh .blend filename under an existing parent')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
     try:

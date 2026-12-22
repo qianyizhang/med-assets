@@ -9,12 +9,12 @@
       "sources": [
         {
           "sourceId": "source:workshop:right-lung-breathing-r1",
-          "title": "Exact Workshop right lung morph source",
+          "title": "Workshop lung right with respiratory motion recipe",
           "subject": "Workshop s1233 frame",
-          "sourceType": "retained source or source receipt",
+          "sourceType": "governed export",
           "license": "Jakob Wasserthal and TotalSegmentator contributors, University Hospital Basel. TotalSegmentator v2.0.1, CC BY 4.0. Retain the Apache-2.0 label-source notice.",
-          "sha256": "450f49c0733697d3d05f16c4a1f24a28b1ae5f9b09b77f3bf470a00a4386e9b4",
-          "bytes": 2653988,
+          "sha256": "232166f23bff9c4c7142147e4e5f51cdb4519bc183c5aeb81ed1b264659f9b8f",
+          "bytes": 2384572,
           "evidence": [
             {
               "path": {
@@ -40,7 +40,7 @@
           ],
           "limitations": [],
           "ref": {
-            "asset": "assembly:workshop:breathing",
+            "asset": "anatomy:workshop:s1233-body",
             "revision": "r1",
             "export": "lung-right"
           }

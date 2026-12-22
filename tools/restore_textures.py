@@ -18,6 +18,10 @@ PACKAGES = {
 }
 
 
+# These metadata corrections preserve the original texture buffer views.
+WORKSHOP_DISPLAY_OWNERS = frozenset({"aorta", "vertebrae_L3", "pulmonary_vein"})
+
+
 def texture_sources(package):
     owner = PACKAGES[package]
     size = "1K" if package == "workshop" else "2K"
@@ -31,7 +35,10 @@ def texture_sources(package):
             if path.name.endswith(suffix):
                 mesh = (Path("meshes") / (path.name.removesuffix(suffix) + ".glb")
                         if package == "workshop" else Path("exports/Cardiac_Walls_Baked_PBR_ED.glb"))
-                sources[ROOT / owner / mesh][path.name] = digest
+                donor = ROOT / owner / mesh
+                if package == "workshop" and mesh.stem in WORKSHOP_DISPLAY_OWNERS:
+                    donor = ROOT / "models" / mesh.stem / "exports/metadata-cleanup-r01" / mesh.name
+                sources[donor][path.name] = digest
     if not sources:
         raise ValueError(f"No import pins for {package}")
     return sources

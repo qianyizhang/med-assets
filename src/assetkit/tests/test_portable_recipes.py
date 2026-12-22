@@ -23,9 +23,11 @@ def test_impact_indexes_both_tissue_inputs_without_charging_a_runtime_load() -> 
         assert all(pin.stage == "recipe" and pin.sha256 for pin in usage.pins)
     assert workspace.bundle(reader).items == ()
     workshop = workspace.impact("anatomy:workshop:s1233-body@r1:heart-detailed")
-    assert ("anatomy:heart:opaque-exterior", "static-r01") in {
-        (rev.asset_id, rev.revision_id) for rev in workshop.derived_revisions
-    }
+    assert {
+        rev.revision_id
+        for rev in workshop.derived_revisions
+        if rev.asset_id == "anatomy:heart:opaque-exterior"
+    } == {"static-r02"}
     assert workspace.impact("anatomy:workshop:s1233-body@r1:brain").derived_revisions == ()
 
 

@@ -38,11 +38,14 @@ try {
     await ready(n)
   }
   await page.goto(base + '#similar')
-  await page.locator('.review-state').waitFor()
   const report = await (await page.request.get(base + '/similarity.json')).json()
   const fresh = report.pairs.filter((p) => p.shortlist && /^(Open|Reopened)$/.test(p.state))
   const deferred = report.pairs.filter((p) => p.state === 'Investigate')
-  const entry = fresh.length ? 'pending' : 'investigate'
+  const entry = !fresh.length && deferred.length ? 'investigate' : 'pending'
+  const initial = fresh.length || deferred.length
+    ? page.locator('.review-state')
+    : page.getByText(/No pending pairs on the shortlist/)
+  await initial.waitFor()
   assert.equal(await page.locator('#scope').inputValue(), entry)
   if (deferred.length) {
     await page.locator('#scope').selectOption('investigate')
@@ -90,7 +93,7 @@ try {
   await shot('laptop')
   await page.locator('nav a[data-page="similar"]').click()
   await page.waitForFunction(() => document.querySelector('#findPair')?.value === '')
-  await page.locator('.review-state').waitFor()
+  await initial.waitFor()
   await page.locator('#scope option[value="' + entry + '"]:checked').waitFor({ state: 'attached' })
   await page.locator('#scope').selectOption('shortlist')
   await page.locator('#findPair').fill('kidney')
@@ -140,7 +143,7 @@ try {
   )
   await page.getByText(/no longer registered/).waitFor()
   await page.getByRole('link', { name: 'Open pending reviews →' }).click()
-  await page.locator('.review-state').waitFor()
+  await initial.waitFor()
   assert.deepEqual(errors, [])
   console.log('Similarity browser checks passed')
 } finally {

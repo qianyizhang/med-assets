@@ -8,6 +8,20 @@
 
 ## Metadata-only replay
 
+The Workshop aorta, pulmonary vein and L3 use their corrected GLBs everywhere in the working library. The three original patch inputs remain as digest-pinned Gallery recovery sources in the corresponding model records. Use a fresh directory for replay. This example selects L3. For the other two use `aorta` or `pulmonary_vein`.
+
+```sh
+organ=vertebrae_L3
+patch="models/$organ/recipes/metadata/approved-patch.json"
+scratch="$(mktemp -d)"
+sha="$(uv run python -c 'import json,sys; print(json.load(open(sys.argv[1]))["sourceSha256"])' "$patch")"
+uv run python transport/tools/fetch_asset.py "body/anatomy-workshop-r1/meshes/$organ.glb" --commit fac25c20277005f2ee9ffde90d2f0ee0a4ff5870 --cache-dir "$scratch"
+uv run python tools/patch_scene_metadata.py --patch "$patch" "$scratch/$sha" "$scratch/verified.glb"
+cmp "$scratch/verified.glb" "models/$organ/exports/metadata-cleanup-r01/$organ.glb"
+```
+
+Generate respiratory inputs with the [breathing recipe](../../../body/breathing/README.md). Keep the original source and result identities with the dated review.
+
 - **Outcome** · Corrected scene extras. Original baseline, geometry, materials, transforms, source-node attribution, BIN and animation data retained. No new study approval or browser/hosted CI claim.
 - **Inputs** · Exact original GLB bytes and the asset's approved patch. Python standard library and a fresh output path.
 - **Acceptance** · Patcher verifies pinned source/target hash and size and reviewed old/new values. Record validator checks the bound evidence. Current visual scope comes from the linked review, with deferred native comparisons identified there.
@@ -36,7 +50,7 @@ uv run python tools/verify.py offline
 | [lung_right](../../../models/lung_right/exports/metadata-cleanup-r01/) | [Patch](../../../models/lung_right/recipes/metadata/approved-patch.json) | [Review](../../lung_right/2026-10-23-metadata-cleanup-r01/record.json) |
 | [pancreas](https://med-assets-model-survey.landy123007.chatgpt.site/assets/e1c2e335e183df5b588fd7ca1af68110a2d710219bbc5548f738065175df8833/pancreas.glb) | [Patch](../../../models/pancreas/recipes/metadata/approved-patch.json) | [Review](../../pancreas/2026-10-23-metadata-cleanup-r01/record.json) |
 | [pulmonary_vein](../../../models/pulmonary_vein/exports/metadata-cleanup-r01/) | [Patch](../../../models/pulmonary_vein/recipes/metadata/approved-patch.json) | [Review](../../pulmonary_vein/2026-10-23-metadata-cleanup-r01/record.json) |
-| [spleen](../../../models/spleen/exports/metadata-cleanup-r01/) | [Patch](../../../models/spleen/recipes/metadata/approved-patch.json) | [Review](../../spleen/2026-10-23-metadata-cleanup-r01/record.json) |
+| [spleen replay](../../../models/spleen_s1233/README.md) | [Patch](../../../models/spleen/recipes/metadata/approved-patch.json) | [Review](../../spleen/2026-10-23-metadata-cleanup-r01/record.json) |
 | [stomach](../../../models/stomach/exports/metadata-cleanup-r01/) | [Patch](../../../models/stomach/recipes/metadata/approved-patch.json) | [Review](../../stomach/2026-10-23-metadata-cleanup-r01/record.json) |
 | [trachea](../../../models/trachea/exports/metadata-cleanup-r01/) | [Patch](../../../models/trachea/recipes/metadata/approved-patch.json) | [Review](../../trachea/2026-10-23-metadata-cleanup-r01/record.json) |
 

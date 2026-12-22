@@ -49,15 +49,16 @@ def diaphragm_difference(expected, actual, document):
 def check_clip(asset, clips, baseline):
     organ = asset['id']
     name = Path(asset['file']).name
-    expected = (baseline / name).read_bytes()
     raw = (clips / name).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    require(len(expected) == asset['bytes'] and hashlib.sha256(expected).hexdigest() == asset['sha256'],
-            f'Delivered baseline differs from the manifest: {name}')
+    exact = len(raw) == asset['bytes'] and digest == asset['sha256']
+    report = {'sha256': digest, 'byteExact': exact}
+    require(exact or organ == 'diaphragm', f'Replay bytes differ: {name}')
     document, binary = decode(raw)
-    report = {'sha256': digest, 'byteExact': raw == expected}
-    if raw != expected:
-        require(organ == 'diaphragm', f'Replay bytes differ: {name}')
+    if not exact:
+        expected = (baseline / name).read_bytes()
+        require(len(expected) == asset['bytes'] and hashlib.sha256(expected).hexdigest() == asset['sha256'],
+                f'Diaphragm baseline differs from the manifest: {name}')
         report.update(diaphragm_difference(expected, raw, document))
 
     animations = document['animations']

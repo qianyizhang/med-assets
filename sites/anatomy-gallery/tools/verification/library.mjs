@@ -131,11 +131,15 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
     }
   }
 
-  for (const { file, route } of sharedReaders) {
+  for (const { file, route, record } of sharedReaders) {
     await startBrowserBatch();
     await go(route);
-    const href = await page.getByRole('link', { name: 'Download exact packed mesh' }).getAttribute('href');
-    assert.equal(href, file.url, route);
+    const expected = record.sweepAsset ? file.url : assetUrl(file);
+    const link = record.sweepAsset
+      ? page.getByRole('link', { name: 'Download exact packed mesh' })
+      : page.locator('a[href="' + expected + '"]').first();
+    const href = await link.getAttribute('href');
+    assert.equal(href, expected, route);
     const response = await page.request.get(base + href);
     assert.equal(response.status(), 200, route);
     const bytes = await response.body();
@@ -387,7 +391,7 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
       historical,
       ...review.assessments.map((assessment) => assessment.export.path),
       'models/dental_specimens/uff_tomo1b/exports/r01/uff-tomo1b-display.glb',
-      'heart/exterior-presentation-r01/exports/static-opaque-exterior.glb',
+      'heart/exterior-presentation-r02/exports/static-opaque-exterior-repacked.glb',
     ].includes(file))).map(({ path: file }) => file));
   for (const file of parathyroidFiles) samples.add(file);
   samples.add('reviews/swirendo_fdi31/2026-10-27-interface-locked/media/A_1_31_T2_SEG_na__layered.glb');

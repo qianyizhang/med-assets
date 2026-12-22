@@ -212,9 +212,9 @@ def check_local_delivery(repo: Path, index: Path):
         if path.resolve(strict=True) != path or not path.is_relative_to(repo):
             raise ValueError(f'Invalid release receipt path: {path}')
         verify_bytes(path.read_bytes(), receipt)
-    check_delivery_identity(public, {
-        **heart['baseline'], 'path': 'heart/exterior-presentation-r01/exports/static-opaque-exterior.glb',
-    })
+    retired = {heart['baseline']['sha256'], heart['r01_controls']['animated_source_sha256']}
+    if any(asset['sha256'] in retired for asset in [*public.values(), *local.values()]):
+        raise ValueError('Regenerate the exterior intermediates in scratch, outside delivery.')
     check_delivery_identity(local, {
         **heart['candidate'], 'path': 'heart/exterior-presentation-r02/exports/static-opaque-exterior-repacked.glb',
     })

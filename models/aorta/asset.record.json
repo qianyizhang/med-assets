@@ -11,7 +11,7 @@
           "sourceId": "source:workshop:s1233-aorta",
           "title": "Original Workshop s1233 aorta",
           "subject": "s1233",
-          "sourceType": "retained source or source receipt",
+          "sourceType": "historical Workshop input",
           "license": "Jakob Wasserthal and TotalSegmentator contributors, University Hospital Basel. TotalSegmentator v2.0.1, CC BY 4.0. Retain the Apache-2.0 label-source notice.",
           "sha256": "1a20d6322cefb6c6c85c7c8ed95295e8314e568a12420434ccda40beb4f8cc31",
           "bytes": 1189864,
@@ -31,11 +31,12 @@
               "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
             }
           ],
-          "limitations": [],
-          "ref": {
-            "asset": "anatomy:workshop:s1233-body",
-            "revision": "r1",
-            "export": "aorta"
+          "limitations": [
+            "Original scene extras contain unrelated cardiac metadata. Use the corrected export for all display and texture reads."
+          ],
+          "recovery": {
+            "kind": "gallery",
+            "route": "/assets/1a20d6322cefb6c6c85c7c8ed95295e8314e568a12420434ccda40beb4f8cc31/aorta.glb"
           }
         },
         {

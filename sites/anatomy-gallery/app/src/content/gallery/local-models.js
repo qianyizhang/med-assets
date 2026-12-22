@@ -20,7 +20,7 @@ export const cardiacExterior = {
   finding: 'Compact Workshop derivative with 124 selectable exterior objects. The repack preserves their geometry, materials and placement.',
   limit: 'Exterior reference. Vessel joins and visible gaps remain.',
   status: 'Recommended static export · Local preview',
-  record: REPO_BLOB_ROOT + 'heart/exterior-presentation-r01/README.md#attribution-and-limits',
+  record: REPO_BLOB_ROOT + 'heart/exterior-presentation/README.md#attribution-and-limits',
   verification: {
     href: '/reviews/heart_exterior/2026-11-21-static-repack/checks.json',
     label: 'Repack verification (JSON)',

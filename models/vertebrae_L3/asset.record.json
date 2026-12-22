@@ -10,13 +10,13 @@
         {
           "sourceId": "source:vertebrae-l3:metadata-cleanup-r01",
           "title": "TotalSegmentator v2.0.1 case s1233 source and replay for metadata-cleanup-r01",
-          "sourceType": "recipe source or retained provenance",
+          "sourceType": "historical Workshop input",
           "subject": "TotalSegmentator v2.0.1 case s1233",
           "license": "CC BY 4.0. Retain the TotalSegmentator data and label-source notices.",
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "bfc44b01c6f1d5be167595aa54d5d2a999f5511a739df77c4fb28d91ad372487"
+              "sha256": "0156c54b485d64e0b778f66b1607524886c178b38874267677ce9f27a840abba"
             },
             {
               "path": "recipes/metadata/approved-patch.json",
@@ -29,11 +29,13 @@
           ],
           "sha256": "823ab88a4cc7d3f9b7ee58a2039521d8fdc41367bb0913fe034133334d99fec4",
           "bytes": 2035060,
-          "ref": {
-            "asset": "anatomy:workshop:s1233-body",
-            "revision": "r1",
-            "export": "vertebrae-l3"
-          }
+          "recovery": {
+            "kind": "gallery",
+            "route": "/assets/823ab88a4cc7d3f9b7ee58a2039521d8fdc41367bb0913fe034133334d99fec4/vertebrae_L3.glb"
+          },
+          "limitations": [
+            "Original scene extras contain unrelated cardiac metadata. Use the corrected export for all display and texture reads."
+          ]
         }
       ],
       "parts": [
@@ -52,7 +54,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
-            "sha256": "bfc44b01c6f1d5be167595aa54d5d2a999f5511a739df77c4fb28d91ad372487"
+            "sha256": "0156c54b485d64e0b778f66b1607524886c178b38874267677ce9f27a840abba"
           },
           "sourceIds": [
             "source:vertebrae-l3:metadata-cleanup-r01"
