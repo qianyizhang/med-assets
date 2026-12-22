@@ -206,7 +206,9 @@ Keep one ignored `.artifacts/<outcome>/` workspace per campaign outcome. Record 
 
 Reuse a verified Gallery seal when the selection and all build inputs match. Rebuild when those inputs change or when an independent clean rebuild is itself the check. Record the resulting manifest identity.
 
-At closeout, check active readers, symlink targets and recovery before removing disposable outputs. Preserve unique evidence, designated rollback inputs and the local recovery cache. Review remaining bundles within 30 days. For each extension, record the active use and next review date.
+At closeout, verify the inputs and replay path, then check current readers, running previews and symlink targets. A pointer left by a completed test does not establish a current use. Remove obsolete pointers with their targets and check the retained workflows.
+
+Delete superseded reproducible builds, caches and trial outputs outright. Do not compress them, create recovery inventories or keep restore scripts solely for them. Record the lesson in the owning closeout. Keep the active version and only the unique sources, evidence, controls or rollback material needed for a named use. Protect required recovery data under the [backup policy](../transport/README.md#artifact-backups). Review exceptions within 30 days and record the next review date for any extension.
 
 ## Contribution and delivery
 

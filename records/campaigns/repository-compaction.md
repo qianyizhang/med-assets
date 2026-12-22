@@ -139,8 +139,11 @@ and verification are in the [local follow-up evidence](../../.artifacts/compacti
 The source change applies to ordinary candidate builds. Hosted releases and
 previously published packs retain their separate publication and recovery records.
 
-Five historical build directories were retired after full reconstruction
-from the sealed RGC-006 control and a 215 MiB recovery bundle. Net historical
-scratch directory usage fell about 8.4 GiB. The [recovery map](../../.artifacts/compaction-expanded/scratch/README.md)
-supersedes the earlier duplicate-build locations and includes verified restore
-commands. The control and Worked replay inputs remain available.
+### Scratch closeout · 2026-12-22
+
+The five historical Gallery builds replayed against the sealed RGC-006 control.
+Retired their recovery map, two build archives and the superseded player, replay
+and dependency copies. Test runs had left their own `current` links. Check which
+launcher or receipt actually uses a build before keeping it. The active Workbench,
+its reference baseline and both Wave 5B delivery controls remain available.
+Use the [scratch policy](../../docs/WORKFLOW.md#scratch-workspaces) for the next run.
