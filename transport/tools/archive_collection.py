@@ -499,6 +499,18 @@ def require_committed_stage(root: Path, revision: str, ledger: backup_stage.Stag
         raise ValueError("The plan requires the complete committed backup-stage ledger in HEAD, index and checkout")
 
 
+def historical_controls(root: Path, commit: str) -> dict[Path, dict]:
+    # Staged source commits can predate the retirement of the organ review viewer.
+    paths = (ORGANS_REVIEW, ORGANS_REVIEW.with_name("reviews.json"))
+    matches = named_tree_entries(root, commit, [path.as_posix() for path in paths])
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one organ rights record at {commit}")
+    organs = Path(next(iter(matches)))
+    return {path: json.loads(committed_control(root, commit, organs if path == ORGANS_REVIEW else path),
+                             object_pairs_hook=unique_keys)
+            for path in RIGHTS_CONTROLS}
+
+
 def collect_staged_members(root: Path, revision: str, ledger: backup_stage.StageLedger, restrictions) -> list[dict]:
     entries = ledger.entries
     names = check_names([entry["path"] for entry in entries])
@@ -517,8 +529,7 @@ def collect_staged_members(root: Path, revision: str, ledger: backup_stage.Stage
             cwd=root, capture_output=True,
         ).returncode:
             raise ValueError(f"Backup-stage source commit is not an ancestor of HEAD: {commit}")
-        controls = {path: json.loads(committed_control(root, commit, path), object_pairs_hook=unique_keys)
-                    for path in RIGHTS_CONTROLS}
+        controls = historical_controls(root, commit)
         catalog = json.loads(committed_control(root, commit, ARCHIVES), object_pairs_hook=unique_keys)
         restricted, restricted_digests = documented_restrictions(root, commit, catalog, controls)
         imported = parse_import_paths(committed_control(root, commit, IMPORTS))

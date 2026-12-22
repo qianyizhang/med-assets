@@ -131,6 +131,41 @@ class BackupStageTests(unittest.TestCase):
         self.addCleanup(opener.stop)
         return scratch
 
+    def test_flush_uses_the_rights_record_at_each_source_commit(self):
+        self.setup_repo()
+        first = next(iter(self.files))
+        current = archive.ORGANS_REVIEW
+        original = current.with_name("reviews.json")
+        current_bytes = (self.repo / current).read_bytes()
+        self.git("rm", "--quiet", "--", str(current))
+        missing = self.commit("fixture: no rights record", first)
+        self.put(original, archive.encoded({"records": [{"comparison": {"source": {
+            "license": "CC BY-NC 4.0", "sha256": sha(self.files[first]),
+        }}}]}))
+        restricted = self.commit("fixture: restricted comparison under original name", str(original))
+        self.put(original, current_bytes)
+        allowed = self.commit("fixture: allowed source before rename", str(original))
+        self.put(current, current_bytes)
+        ambiguous = self.commit("fixture: conflicting rights records", str(current))
+        self.git("rm", "--quiet", "--", str(original))
+        self.commit("fixture: current findings only", first)
+        self.add(first)
+        self.git("rm", "--quiet", "--", first)
+        document = archive.read_json(self.ledger)
+        for commit, message in [(missing, "exactly one organ rights record"),
+                                (ambiguous, "exactly one organ rights record"),
+                                (restricted, "restricted or localOnly content at the source commit")]:
+            with self.subTest(commit=commit):
+                document["entries"][0]["sourceCommit"] = commit
+                self.ledger.write_bytes(archive.encoded(document))
+                self.commit("fixture: pin historical source", backup_stage.LEDGER)
+                self.refuses(lambda: self.stage_cli("plan-flush", "--collection", "fixture-rights"), message)
+        document["entries"][0]["sourceCommit"] = allowed
+        self.ledger.write_bytes(archive.encoded(document))
+        self.commit("fixture: approved source before rename", backup_stage.LEDGER)
+        self.assertIn("Dry-run plan", self.stage_cli("plan-flush", "--collection", "fixture-rights"))
+        self.assertEqual(self.fake.requests, [])
+
     def test_apply_restores_aliases_after_two_committed_retirements_and_resumes(self):
         scratch = self.setup_repo()
         first, second, third = self.files

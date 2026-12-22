@@ -190,9 +190,13 @@ uv run python transport/tools/stage_backup.py plan-flush --collection "$COLLECTI
 
 Review the original path and rights of each member in the plan. The plan hash
 covers closeout HEAD and the exact staging ledger. After approval of that
-hash, run the `archive_collection.py apply` command from the plan. Apply
-checks the historical pointers and local blobs, then reads the archive back
-anonymously and restores every original path to a fresh directory. It writes
+hash, run the `archive_collection.py apply` command from the plan.
+
+Planning and apply check historical pointers, local blobs and rights at both
+HEAD and each source commit. For commits before the organ review ledger was
+renamed, the planner checks the original record. Missing or ambiguous records
+block the operation. Apply reads the archive back anonymously and restores
+every original path to a fresh directory. It writes
 the verified catalog, member manifests and receipt before clearing the ledger.
 If apply is interrupted before the ledger clears, keep the staged bytes and
 retry the same approved plan once the failure is resolved.
