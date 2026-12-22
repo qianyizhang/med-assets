@@ -15,3 +15,7 @@ PYTHONPATH=experiments/ultrasound-sweep uv run \
 ```
 
 The two left meshes have about 22,000 triangles each and the right survey mesh has about 76,000. Across the ten saved breast screening and focused-left stations, the largest measured contour departure from the predecessors is 0.466 mm. [Shared fat qualification](../breast_ultrasound/recipes/fat-envelope/shared-inputs.json)
+
+## Retired r03 trial
+
+Keep the three r02 placements. The two r03 trial meshes reproduced all ten saved scans and overlays, but the shared left shell retained surface pits and a hard-to-see deep boundary. Moving and repacking the right shell introduced triangle crossings. Check every proposed placement after float32 packing, including the visible boundary in grayscale. The three historical comparisons are in `reviews/asset-similarity/decisions.json` at `534cfe28`.
