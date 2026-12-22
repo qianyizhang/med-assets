@@ -24,8 +24,7 @@ surfaces are not a complete collecting system. PR #7's rejected columns+medulla
 mode remains excluded. See the unchanged
 [source proof, checks and scope](../../../lessons/kidney-location/README.md).
 
-Retain these three PNGs (461,811 bytes total) as the canonical repository copies
-needed for immutable inline PR evidence. Original local and Space review evidence
+Retain these three PNGs (461,811 bytes total) as immutable PR evidence. The updated capture is tracked. [Restore the other two](#restore-archived-figures) from the review archive. Original local and Space review evidence
 remains preserved; no extra crop, alternate encoding, source image or GLB copy is
 added here. Existing source/crop, keyboard, language, narrow-layout and failure
 recovery results remain applicable because the prototype and source bytes are

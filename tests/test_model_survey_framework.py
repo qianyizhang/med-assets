@@ -169,7 +169,7 @@ from pathlib import Path
 assert importlib.util.find_spec('assetkit') is None
 assert importlib.util.find_spec('pydantic') is None
 from framework import compile_library
-compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
+compile_library(Path(sys.argv[1]), Path(sys.argv[2]))
 '''
         bin_path = repo / 'compiler-bin'
         bin_path.mkdir()
@@ -187,6 +187,7 @@ compile_library(Path(sys.argv[1]), Path(sys.argv[2]), 'candidate')
         self.assertEqual(result.returncode, 0, result.stderr)
         compiled = gallery / 'selected-library.json'
         previous = compiled.read_bytes()
+        self.assertNotIn('planning', json.loads(previous))
         self.assertEqual(json.loads(previous)['rows'][0]['media'][0]['path'], alias)
 
         valid = bindings.pop('admission')

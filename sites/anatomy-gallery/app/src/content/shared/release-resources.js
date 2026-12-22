@@ -1,9 +1,8 @@
 import { assetRoute, assetsByRoute, HASH } from './asset-index.mjs';
 
-export function compileResources({ selection, publicIndex, localDelivery, archive, reviews }) {
+export function compileResources({ publicIndex, localDelivery, archive, reviews }) {
   const published = assetsByRoute(publicIndex);
   const resources = new Map();
-  if (selection === 'published') return [];
   function add(file, options = {}) {
     const { name = file.path.split('/').at(-1), sha256, bytes, mediaType } = file;
     const url = options.url ?? assetRoute({ sha256, name });

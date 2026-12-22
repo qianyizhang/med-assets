@@ -147,3 +147,28 @@ and dependency copies. Test runs had left their own `current` links. Check which
 launcher or receipt actually uses a build before keeping it. The active Workbench,
 its reference baseline and both Wave 5B delivery controls remain available.
 Use the [scratch policy](../../docs/WORKFLOW.md#scratch-workspaces) for the next run.
+
+### Gallery history and recovery · 2026-12-22
+
+The candidate retires the [Survey planning report and kidney trial](../../docs/gallery/use-cases/archive.md#retired-gallery-pages).
+Use [Earlier revisions](../../docs/gallery/asset-library.md#browsing) for 22 superseded
+revisions across 18 families. The blood cell edition still exposes its editable master.
+Keep review and model identities separate from search visibility. Changing a
+filename search must leave exact evidence, recipe inputs and downloads intact.
+
+- **Checkout** · A fresh GitHub LFS fetch matched 24 original GLBs (146,711,872
+  bytes). [On-demand hydration](../../transport/README.md#on-demand-gallery-revisions)
+  restored all 24. The final local checkout uses their original pointers. This
+  preserves remote storage and public URLs.
+- **Rollback** · Replaced the source adapter with the [frozen v10 rehearsal](../../sites/anatomy-gallery/README.md#replay-frozen-v10).
+  The restored app passed Worker and Chrome checks on both test origins. All
+  1,246 indexed assets resolved locally. The archive depends on the delivery
+  and LFS caches.
+- **Verification** · Base `f0993fdd`, implementation diff SHA-256
+  `95c2c1a59250222ddb3665f1f344761113224e095f9b639e21d7ad8c3cdd186a`
+  before this closeout. Payload integrity, AssetKit and the Gallery Library,
+  collection and bronchial checks passed locally. After removing 771 MB of
+  superseded pack cache entries, two compact builds agreed on HTML and manifest
+  `c48c13cf9753c581f08259f873505f9396a52393b010ef1ba2bde4029d711835`.
+  Replay with the [candidate builder and browser checks](../../sites/anatomy-gallery/README.md#restore-and-build-locally).
+  No deployment or new teaching acceptance.

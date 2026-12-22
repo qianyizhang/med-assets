@@ -61,9 +61,26 @@ export function revisionStatus(record, recommended) {
   return status;
 }
 
-export function selectLibraryRow(row, search) {
-  if (!search) return row;
-  const needle = search.toLowerCase();
+function browseLibraryRow(row, search) {
+  if (!row.archived) return row;
+  const archived = new Set(row.archived);
+  const hidden = new Set();
+  const history = row.history.filter(record => {
+    if (!archived.has(record.library)) return true;
+    if (record.exports.some(file => file.path.toLowerCase() === search || file.sha256 === search)) return true;
+    for (const file of record.exports) hidden.add(file.path);
+    return false;
+  });
+  const media = row.media.filter(file => !hidden.has(file.path));
+  const paths = new Set([...media, ...history.flatMap(record => record.exports)]
+    .filter(file => !file.unavailable).map(file => file.path));
+  return { ...row, media, history, fileCount: paths.size };
+}
+
+export function selectLibraryRow(family, search) {
+  const needle = search?.toLowerCase() ?? '';
+  const row = browseLibraryRow(family, needle);
+  if (!needle) return row;
   const shortRevision = /^r[0-9]+$/.test(needle);
   const matches = row.history.filter((record) => record.revision.toLowerCase() === needle
     || (shortRevision && record.revision.toLowerCase().endsWith('-' + needle))

@@ -1,4 +1,4 @@
-"""Restore verified Gallery inputs and build a fresh candidate or published rehearsal."""
+"""Restore verified Gallery inputs and build a fresh candidate."""
 
 import argparse
 import fcntl
@@ -19,7 +19,6 @@ from framework import (
     build_cache,
     cache_path,
     prepare,
-    prepare_published,
     read_seed,
     verified_framework_revision,
 )
@@ -140,13 +139,10 @@ def install_dependencies(project, cache, *, offline):
         os.close(descriptor)
 
 
-def bootstrap(site, output, *, selection, source=None, seed_input=None,
+def bootstrap(site, output, *, source=None, seed_input=None,
               viewer_inputs=None, backup=None, offline=False, clean_build=False):
     if present(output):
         raise ValueError('Output already exists; choose a fresh build directory.')
-    if selection == 'published' and source is None:
-        raise ValueError('Published rehearsal needs --source pointing to the exact Site Git checkout.')
-
     output.parent.mkdir(parents=True, exist_ok=True)
     cache = site / '.local/bootstrap'
     with tempfile.TemporaryDirectory(prefix='gallery-build-', dir=output.parent) as temporary:
@@ -173,28 +169,24 @@ def bootstrap(site, output, *, selection, source=None, seed_input=None,
             restore_backup(site, backup, scratch, framework=source_recovery, seed=seed_recovery)
 
         project = scratch / 'app'
-        if selection == 'published':
-            prepare_published(site, source, project, seed_path=seed)
-        else:
-            inputs = site / '.local/recovery/viewer-inputs' if viewer_inputs is None else viewer_inputs
-            if not present(inputs):
-                if offline:
-                    raise ValueError('Missing pinned viewer inputs in offline mode. Run without --offline to restore them.')
-                # Resolve local prerequisites before downloading viewer inputs.
-                verified_framework_revision(site, source)
-                reference = json.loads((site / 'snapshot-reference.json').read_text())
-                read_seed(site, reference, seed)
-                restore_viewer(site, inputs)
-            prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build)
+        inputs = site / '.local/recovery/viewer-inputs' if viewer_inputs is None else viewer_inputs
+        if not present(inputs):
+            if offline:
+                raise ValueError('Missing pinned viewer inputs in offline mode. Run without --offline to restore them.')
+            # Resolve local prerequisites before downloading viewer inputs.
+            verified_framework_revision(site, source)
+            reference = json.loads((site / 'snapshot-reference.json').read_text())
+            read_seed(site, reference, seed)
+            restore_viewer(site, inputs)
+        prepare(site, source, project, inputs, seed_path=seed, offline=offline, use_pack_cache=not clean_build)
 
         dependency_cache = None if clean_build else build_cache(site) / 'npm'
         install_dependencies(project, dependency_cache, offline=offline)
         subprocess.run(['npm', 'run', 'build'], cwd=project, check=True)
         if not (project / 'dist/index.html').is_file():
             raise ValueError('Gallery build did not produce dist/index.html.')
-        if selection == 'candidate':
-            subprocess.run(['node', str(site / 'tools/pack_gallery.mjs'), str(project), '--finish'],
-                           check=True)
+        subprocess.run(['node', str(site / 'tools/pack_gallery.mjs'), str(project), '--finish'],
+                       check=True)
         if present(output):
             raise ValueError('Output was created meanwhile; refusing to replace it.')
         project.rename(output)
@@ -203,21 +195,18 @@ def bootstrap(site, output, *, selection, source=None, seed_input=None,
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--selection', choices=('candidate', 'published'), default='candidate')
     parser.add_argument('--output', type=Path, required=True, help='Fresh directory for the built app')
-    parser.add_argument('--source', type=Path, help='Local Git repository holding the pinned framework or exact publication')
+    parser.add_argument('--source', type=Path, help='Local Git repository holding the pinned framework')
     parser.add_argument('--viewer-inputs', type=Path, help='Pinned viewer input directory for the candidate')
     parser.add_argument('--seed', type=Path, help='Verified source seed or immutable snapshot')
     parser.add_argument('--backup', type=Path, help='Frozen ZIP from framework.lock.json for missing framework or seed')
     parser.add_argument('--offline', action='store_true', help='Use verified local inputs and populated npm and uv caches')
     parser.add_argument('--clean-build', action='store_true', help='Run an independent seal and npm ci.')
     args = parser.parse_args()
-    if args.selection == 'published' and args.viewer_inputs is not None:
-        parser.error('--viewer-inputs applies to the candidate build.')
     try:
-        result = bootstrap(SITE, args.output, selection=args.selection, source=args.source,
+        result = bootstrap(SITE, args.output, source=args.source,
                            seed_input=args.seed, viewer_inputs=args.viewer_inputs, backup=args.backup,
                            offline=args.offline, clean_build=args.clean_build)
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         parser.exit(1, f'Gallery bootstrap failed: {error}\n')
-    print(f'Built Anatomy Gallery {args.selection}: {result}')
+    print(f'Built Anatomy Gallery candidate: {result}')

@@ -6,13 +6,10 @@ import {
 } from './catalog.js';
 import { adrenalLesson, adrenalLibrary } from './adrenal-study.js';
 import { FDI31_ID } from '../shared/fdi31-download.js';
-import { useDataApp } from '../../data-app-public.jsx';
-import { componentPermalinkId, componentPermalinkShortId, readComponentPermalink } from '../../chart-permalink.js';
 import { Library, Revision, CollectionEntry } from './Library.jsx';
 import { libraryAliases, selectExactExport } from './library-view.js';
 import { firstForkPath } from './local-models.js';
 import { UseCases, LessonsIndex, Lesson } from './UseCases.jsx';
-import { Planning, surveyCoverageId } from './Planning.jsx';
 import { ArmLessons } from './ArmLessons.jsx';
 import { Systems } from './Systems.jsx';
 import { UltrasoundAssetReview, UltrasoundCollection, UltrasoundTour } from './Ultrasound.jsx';
@@ -28,7 +25,6 @@ import {
   DentalLayers, DentalShotStudies, HeartSlice, OneBreath,
   dentalLayersPath, dentalShotsPath, heartSlicePath, oneBreathPath,
 } from './SpecialistStills.jsx';
-import { KidneyTrial } from './KidneyTrial.jsx';
 import { DentalArch } from './DentalArch.jsx';
 import { PathwayLesson } from './Pathways.jsx';
 import { pathways } from './pathway-data.js';
@@ -57,12 +53,6 @@ function currentRoute() {
     return fragment;
   }
   if (location.pathname === '/rubric') return '/rubric';
-  const link = readComponentPermalink(location);
-  if (link?.kind === 'component' && [
-    surveyCoverageId,
-    componentPermalinkShortId(location, surveyCoverageId),
-    componentPermalinkId(location, surveyCoverageId),
-  ].includes(link.id)) return '/archive/planning/coverage';
   return '/';
 }
 
@@ -131,7 +121,6 @@ function Header({ surface }) {
 }
 
 export function Gallery() {
-  const { snapshot } = useDataApp();
   const raw = useRoute();
   const [path, query = ''] = raw.split('?'),
     [surface, id, revision, ...extra] = (path.replace(/^\//, '') || 'home').split('/');
@@ -227,11 +216,7 @@ export function Gallery() {
     else if (surface === 'rubric' && !id) page = <Rubric />;
     else if (surface === 'archive' && !id) page = <Archive />;
     else if (path === '/' + dentalShotsPath) page = <DentalShotStudies />;
-    else if (surface === 'archive' && id === 'kidney-outline-trial' && !revision)
-      page = <KidneyTrial query={query} />;
     else if (surface + '/' + id === image26ArchivePath) page = <Image26Films id={revision} />;
-    else if (surface === 'archive' && id === 'planning')
-      page = <Planning snapshot={snapshot} section={revision || 'overlaps'} />;
   }
   return (
     <article className="report-content ga-gallery">

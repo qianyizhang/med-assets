@@ -516,7 +516,7 @@ async function checkCollections(p, dest, repo, dir) {
   await checkLymph(p, dest, dir);
   await checkSkeletal(p, dest, dir, delivery);
   await checkDentalArch(p, dest, dir, delivery);
-  await checkArchive(p, dest, dir, delivery);
+  await checkArchive(p, dest, dir);
   await checkSpecialistStills(p, dest, dir);
   await p.goto(dest + '/#/use-cases/systems/endocrine?detail=absent');
   await p.getByRole('heading', { name: 'View unavailable' }).waitFor();
@@ -607,11 +607,6 @@ async function checkCollections(p, dest, repo, dir) {
     await p.getByRole('status').filter({ hasText: 'Download unavailable.' }).waitFor();
     await p.unroute(balancedRoute);
   }
-  await p.goto(dest + '/#/archive/planning');
-  await p.getByRole('heading', { name: 'Survey planning report' }).waitFor();
-  await p.getByRole('link', { name: 'Overlaps', exact: true }).waitFor();
-  await p.getByRole('link', { name: 'Gaps', exact: true }).click();
-  await p.getByRole('heading', { name: 'Clinical/anatomical review' }).waitFor();
   await p.goto(dest + '/#/stage/adrenal-v1?view=bad');
   await p.getByRole('heading', { name: 'View unavailable' }).waitFor();
   await p.goto(dest + '/#/stage');

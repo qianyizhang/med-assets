@@ -443,7 +443,6 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
         node,
         str(SITE / "tools/compile_library.mjs"),
         str(project),
-        "candidate",
         "test",
         "--offline",
     ]

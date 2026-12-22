@@ -11,11 +11,11 @@ See [release versioning](../../docs/gallery/README.md#release-versioning) for pr
 
 ## Gallery entry points
 
-The public Site opens on the Anatomy Gallery landing page. Asset Library opens its searchable list, and Use Cases leads to the teaching collections, Lessons and Experiments & Archive. The frozen 0.2.0 rollback (Site build 10) opens directly on Asset Library. Its list, tree and cards share metadata, filters and rating-aware sort. Body Systems opens an eleven-system teaching collection under Use Cases. The s1233 adrenal study runs through Use Cases, Compare and 3D Stage. The separate BodyParts3D review opens in Compare and returns to the selected family. Head & Neck uses retained salivary views in Use Cases and Compare and links the two exact r02 exports in Library. Airway Review opens the nasal, tracheal and bronchial studies. Its local first-fork teaching stop opens r15 and links the original r13 comparison. Old family bookmarks and the planning survey remain available. See the [canonical routes and API](../../docs/gallery/routes-and-api.md). The [publication record](snapshot-reference.json) identifies the live Gallery and its rollback point.
+The public Site opens on the Anatomy Gallery landing page. Asset Library opens its searchable list, and Use Cases leads to the teaching collections, Lessons and Experiments & Archive. The frozen 0.2.0 rollback (Site build 10) opens directly on Asset Library. Its list, tree and cards share metadata, filters and rating-aware sort. Body Systems opens an eleven-system teaching collection under Use Cases. The s1233 adrenal study runs through Use Cases, Compare and 3D Stage. The separate BodyParts3D review opens in Compare and returns to the selected family. Head & Neck uses retained salivary views in Use Cases and Compare and links the two exact r02 exports in Library. Airway Review opens the nasal, tracheal and bronchial studies. Its local first-fork teaching stop opens r15 and links the original r13 comparison. Old family bookmarks remain available. Use [AssetKit](../../src/assetkit/README.md#quickstart) for current inventory and gaps. See the [canonical routes and API](../../docs/gallery/routes-and-api.md). The [publication record](snapshot-reference.json) identifies the live Gallery and its rollback point.
 
 Use Cases also opens the bilingual oral-spaces cutaways and four regional locators. The local preview serves their owner-held WebPs and retained PNG fallback through the asset index. Each regional stop links the exact source GLB, and the oral lesson links the original vectors. See [Head & Neck](../../docs/gallery/use-cases/head-and-neck.md) and [Regional locators](../../docs/gallery/use-cases/regional-locators.md).
 
-The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the left kidney outline trial and both dental film collections. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
+The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the dental film and shot studies. The [kidney trial](../../lessons/kidney-location/README.md) remains a local experiment. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
 
 ### Ultrasound Anatomy
 
@@ -84,7 +84,7 @@ the release that passed Chrome readback for the index, Balanced GLB and framewor
 Run the [bootstrap](tools/bootstrap.py) from the repository root with Python 3.12, uv, Git, Node 24 and npm. Hydrate the tracked media and [restore the exact original image cache](#restore-original-review-pngs) when needed. Follow the restore instructions for the [standalone sweep packs](../../experiments/ultrasound-sweep/gallery-discovery/README.md#restore-the-playback-packs) and [worked-exam packs](../../experiments/ultrasound-sweep/gallery-worked/README.md#restore-the-playback-packs). Supply the frozen ZIP from the [framework lock](framework.lock.json) if the pinned framework checkout or Survey seed is missing.
 
 ```sh
-uv run python sites/anatomy-gallery/tools/bootstrap.py --selection candidate \
+uv run python sites/anatomy-gallery/tools/bootstrap.py \
   --backup "$SURVEY_BACKUP_ZIP" --output sites/anatomy-gallery/.local/gallery-candidate
 node sites/anatomy-gallery/tools/preview_gallery.mjs sites/anatomy-gallery/.local/gallery-candidate 8858
 ```
@@ -94,7 +94,6 @@ Use `--offline` for subsequent fresh outputs with the pinned viewer files, npm p
 - **Framework and seed** · Bootstrap can use the existing `.local/publication` checkout and `app/src/data.json`, or recover missing inputs from the verified ZIP into `.local/bootstrap`. Supply another pinned checkout with `--source` and an exact seed or immutable snapshot with `--seed`. The restored Model Survey seed keeps its recorded bytes. The assembled app uses the Anatomy Gallery title.
 - **Viewer inputs** · Bootstrap verifies the sizes and hashes in [the viewer lock](viewer.lock.json) from `.local/recovery/viewer-inputs/` by default. Use `--viewer-inputs` to point at another copy. To recover from a corrupt cache, restore into a fresh path with [the viewer command](tools/gallery_runtime.py) and use that directory.
 - **Review displays** · [Display bindings](../../sources/display-derivatives.json) pin the original PNG and the lossless WebP at inspection resolution. Bootstrap verifies displays marked `outputTracked` against Git LFS. It generates the remaining displays with Pillow 11.3.0 and libwebp 1.5.0 or Pillow 12.2.0 and libwebp 1.6.0. The lossless WebP settings preserve exact decoded RGBA.
-- **Frozen v10 rehearsal** · Use `--selection published --source /path/to/site-checkout` and a fresh `--output`. The selected checkout must contain the exact `frozenV10Publication` commit in [the publication record](snapshot-reference.json). Bootstrap verifies the seed-derived snapshot before building the rehearsal.
 
 The candidate build writes the manifest and pack files below `release/`. The
 generated Worker uses route, member and pack tables generated from that manifest under
@@ -147,10 +146,30 @@ select a Gallery entry ID. [Candidate Library admission](#candidate-library-admi
 binds each selection to its file identity. The `deliveryOnly` flag omits the
 archived Survey source link.
 
-The v10 rehearsal uses the frozen publication source and a catalog adapter so its
-selection is independent of preview hostname. Retain the adapter while v10
-requires source reconstruction. Once a compatible immutable release bundle
-replays the UI, API and resource routes, retire the source patch for that release.
+### Replay frozen v10
+
+Use the archived rehearsal for historical route checks. The current builder only
+assembles the candidate. The [publication record](snapshot-reference.json) pins
+the original Site source at `ae6c41ffe395e7f4cb9bf21eb7aec52e081d39f9`. The local
+rehearsal ZIP (3,091,864 bytes) contains the compiled HTML, Worker source and
+catalog with the origin-independent Library selection. It uses the existing
+delivery cache and Git LFS for asset bytes. Its HTML differs from the deployed HTML.
+
+From the repository root with the local recovery cache present, run
+
+```sh
+archive=sites/anatomy-gallery/.local/recovery/v10-ae6c41ff-rehearsal.zip
+printf '%s  %s\n' b119d12031aad366c3791f61cde83ec363e87e524e9c81230b14a2ece58fddc3 "$archive" | shasum -a 256 -c - &&
+  restored="$(mktemp -d)" &&
+  unzip -q "$archive" -d "$restored" &&
+  node sites/anatomy-gallery/tools/preview_gallery.mjs "$restored" 8859
+```
+
+For a fresh reconstruction, the [historical builder](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/sites/anatomy-gallery/tools/bootstrap.py)
+takes `--selection published --source PATH --output FRESH` in that revision
+with the original seed and a Site checkout containing the pinned commit.
+Use `tools/verify_release_builds.mjs` with the candidate and restored loopback
+URLs followed by their project directories and the browser environment below.
 
 For legacy catalogue thumbnails and portraits, the loopback preview can also read
 the exact original snapshot from `.local/recovery/previews/snapshot.<sourceSnapshotSha256>.json`.
@@ -273,7 +292,7 @@ Bind each review to the exact export's path, size and SHA-256. Use a local sourc
 The [first target review](../../records/campaigns/teaching-asset-target.md), [reopened exemptions](../../records/campaigns/teaching-exemption-recheck.md), and [refinement review](../../records/campaigns/teaching-asset-refinement.md) retain the earlier decisions and comparison evidence. The scorecard links to the explicit historical audit.
 
 The focused authoring run uses the same loopback runner as the full Gallery check. It exercises the real s1233 study through all four surfaces, including an unavailable comparison witness, the exact Library download, and a Stage shared view and its WebP.
-Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. Archive playback requires the restored teaching-media selection. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for a separate published rehearsal to check what is included there. The packaged bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
+Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. Archive playback requires the restored teaching-media selection. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for the restored v10 preview to check what is included there. The packaged family bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
 
 ```sh
 python3.12 -m unittest discover -s tests -p 'test_model_survey_*.py' -v

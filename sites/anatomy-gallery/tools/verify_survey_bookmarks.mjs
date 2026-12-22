@@ -6,12 +6,7 @@ import { pathToFileURL } from 'node:url';
 import delivery from '../app/src/content/assets/delivery-index.json' with { type: 'json' };
 import publication from '../snapshot-reference.json' with { type: 'json' };
 
-const coverage = 'survey-coverage';
-const bookmark = (id) => '/_data/components/' + id;
 const publicOrigin = new URL(publication.siteUrl).origin;
-// Existing shared URLs must survive a change in how new short IDs are generated.
-const publishedShortId = 'Rdo55Ten';
-
 export const balanced = delivery.assets.find((asset) => asset.name === 'FDI31-balanced.glb');
 
 export async function checkBalancedDownload(page) {
@@ -25,32 +20,10 @@ export async function checkBalancedDownload(page) {
 }
 
 
-export async function checkSurveyBookmarks(page, origin, shortId, homeTitle) {
+export async function checkSurveyBookmarks(page, origin, homeTitle) {
   const home = page.getByRole('heading', { name: homeTitle, exact: true, level: 1 });
-  const survey = page.getByRole('navigation', { name: 'Planning sections' });
-  const target = page.locator(`[data-component-id="${coverage}"][data-permalink-target="true"]`);
-  const checkTarget = async () => {
-    await target.getByText('Collection at a glance', { exact: true }).waitFor();
-    await page.waitForFunction((element) => element === document.activeElement, await target.elementHandle());
-  };
   await page.goto(origin);
   await home.waitFor();
-
-  for (const id of [coverage, origin === publicOrigin ? publishedShortId : shortId(origin, coverage)]) {
-    const url = origin + bookmark(id);
-    assert.equal((await page.goto(url)).status(), 200);
-    await checkTarget();
-    assert.equal(new URL(page.url()).pathname, bookmark(id));
-    assert.equal((await page.reload()).status(), 200);
-    await checkTarget();
-    await page.getByRole('link', { name: /Anatomy Gallery/ }).click();
-    await home.waitFor();
-    assert.equal(new URL(page.url()).pathname, '/');
-    await page.goBack();
-    await survey.waitFor();
-    await target.waitFor();
-    assert.equal(new URL(page.url()).pathname, bookmark(id));
-  }
 
   for (const [fragment, catalogueId, action] of [
     ['family-adrenals', 'adrenals', 'Review this version'],
@@ -90,7 +63,6 @@ if (import.meta.main) {
   const { candidate } = JSON.parse(await readFile(path.join(project, 'src/content/gallery/selected-library.json'), 'utf8'));
   const homeTitle = candidate ? 'Anatomy Gallery' : 'Asset Library';
   const { default: worker } = await import(pathToFileURL(path.join(project, 'dist/server/index.js')));
-  const { componentPermalinkShortId } = await import(pathToFileURL(path.join(project, 'src/chart-permalink.js')));
   const read = (name) => readFile(path.join(project, '.data-app-assets', name));
   const { assets } = JSON.parse(await read('manifest.json'));
   const html = await read('html.html');
@@ -142,12 +114,9 @@ if (import.meta.main) {
       });
     });
     for (const origin of [publicOrigin, testOrigin]) {
-      await checkSurveyBookmarks(page, origin, componentPermalinkShortId, homeTitle);
+      await checkSurveyBookmarks(page, origin, homeTitle);
     }
-    await page.goto(testOrigin + bookmark(publishedShortId));
-    await page.getByRole('heading', { name: homeTitle, exact: true, level: 1 }).waitFor();
-    assert.equal(await page.getByRole('navigation', { name: 'Planning sections' }).count(), 0);
-    console.log('PASS authored and origin-specific Survey bookmarks, focus and reload, Back, Gallery home, family links and exact FDI31 download, and wrong-origin rejection.');
+    console.log('PASS Gallery home, family bookmarks, Back and exact FDI31 download.');
   } finally {
     await browser.close();
   }

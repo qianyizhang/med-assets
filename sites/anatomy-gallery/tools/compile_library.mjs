@@ -131,83 +131,65 @@ async function planCandidateAdmission(observed, offline) {
   });
 }
 
-async function build(project, selection, previewSnapshotSha256, mode = '--offline', planInputs) {
-  if (!['candidate', 'published'].includes(selection)) throw Error('Select candidate or published.');
-  const candidate = selection === 'candidate';
-  if (planInputs && !candidate) throw Error('The Gallery admission plan applies to the candidate.');
+async function build(project, previewSnapshotSha256, mode = '--offline', planInputs) {
   const gallery = resolve(project, 'src/content/gallery');
   const read = async (file) => JSON.parse(await readFile(join(gallery, file), 'utf8'));
   const readTeaching = async (file) => JSON.parse(await readFile(
     join(planInputs ?? join(gallery, 'teaching-inputs'), file), 'utf8'));
-  const { libraryRows, resolveExport, selectLessonFiles } = await import(pathToFileURL(join(gallery, candidate ? 'library-compiler.js' : 'library-data.js')));
+  const { libraryRows, resolveExport, selectLessonFiles } = await import(pathToFileURL(join(gallery, 'library-compiler.js')));
   const { studies } = await import(pathToFileURL(join(gallery, 'catalog.js')));
   const reviewInput = await readFile(join(planInputs ?? join(gallery, 'teaching-inputs'), 'teaching-assessments.json'));
   const rawReview = JSON.parse(reviewInput);
   const publicIndex = await read('../assets/delivery-index.json');
   const byPath = assetsByPath(publicIndex);
-  const review = candidate ? { ...rawReview, assessments: rawReview.assessments.map(assessment => ({
+  const review = { ...rawReview, assessments: rawReview.assessments.map(assessment => ({
     ...assessment,
     views: assessment.views.map(view => {
       const asset = byPath.get(view.path);
       if (!asset) throw Error('Missing assessed view delivery: ' + view.path);
       return { ...view, url: assetRoute(asset) };
     }),
-  })) } : rawReview;
-  const frozenSurvey = candidate ? undefined : await read('../../data.json');
-  const assetkitExports = candidate ? await readTeaching('assetkit-exports.json') : undefined;
-  if (candidate) {
-    const maps = ['byRef', 'byPath', 'admission', 'selections'];
-    if (assetkitExports?.schemaVersion !== 2 || !maps.every(key => assetkitExports[key]
-      && typeof assetkitExports[key] === 'object' && !Array.isArray(assetkitExports[key]))) {
-      throw Error('Missing Gallery bindings or unsupported AssetKit export catalog.');
-    }
-    const digest = createHash('sha256').update(reviewInput);
-    if (!planInputs || Object.keys(assetkitExports.selections).length) {
-      for (const row of rawReview.campaign.filter(row => row.maintained)) {
-        const pin = assetkitExports.selections[row.export.path]?.assessmentSha256;
-        if (typeof pin !== 'string' || !HASH.test(pin)) {
-          throw Error('Missing maintained assessment pin: ' + row.export.path);
-        }
-        digest.update(Buffer.from(pin, 'hex'));
+  })) };
+  const assetkitExports = await readTeaching('assetkit-exports.json');
+  const maps = ['byRef', 'byPath', 'admission', 'selections'];
+  if (assetkitExports?.schemaVersion !== 2 || !maps.every(key => assetkitExports[key]
+    && typeof assetkitExports[key] === 'object' && !Array.isArray(assetkitExports[key]))) {
+    throw Error('Missing Gallery bindings or unsupported AssetKit export catalog.');
+  }
+  const digest = createHash('sha256').update(reviewInput);
+  if (!planInputs || Object.keys(assetkitExports.selections).length) {
+    for (const row of rawReview.campaign.filter(row => row.maintained)) {
+      const pin = assetkitExports.selections[row.export.path]?.assessmentSha256;
+      if (typeof pin !== 'string' || !HASH.test(pin)) {
+        throw Error('Missing maintained assessment pin: ' + row.export.path);
       }
-    }
-    if (digest.digest('hex') !== assetkitExports.reviewBindingSha256) {
-      throw Error('Gallery assessments differ from the prepared bindings.');
+      digest.update(Buffer.from(pin, 'hex'));
     }
   }
-  const localDelivery = candidate ? await read('../assets/local-delivery.json') : undefined;
-  const rows = candidate
-    ? libraryRows(review, { assetkitExports })
-    : libraryRows(frozenSurvey, review, { localPreview: false });
+  if (digest.digest('hex') !== assetkitExports.reviewBindingSha256) {
+    throw Error('Gallery assessments differ from the prepared bindings.');
+  }
+  const localDelivery = await read('../assets/local-delivery.json');
+  const rows = libraryRows(review, { assetkitExports });
   const resources = compileResources({
-    selection, publicIndex, reviews: review,
-    ...(candidate && { localDelivery, archive: await readTeaching('image26-media.json') }),
+    publicIndex, reviews: review, localDelivery, archive: await readTeaching('image26-media.json'),
   });
-  let studyCatalog = studies;
-  if (candidate) {
-    const discovery = await readTeaching('ultrasound-discovery.json');
-    const { addSweepRevisions, sweepLesson } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
-    addSweepRevisions(rows, discovery);
-    studyCatalog = { ...studies, lessons: [...studies.lessons, ...discovery.tours.map(tour => ({
-      id: sweepLesson(tour.id), title: tour.title, stops: tour.stops.map(stop => stop.id),
-    }))] };
-  }
-  const selected = compileLibrary(rows, candidate ? review : undefined);
-  if (candidate) {
-    selected.lessonFiles = selectLessonFiles(review.campaign);
-    checkMembership(selected, publicIndex, resources);
-    const observed = candidateReaders(selected, assetkitExports, [byPath, assetsByPath(localDelivery)]);
-    if (planInputs) await planCandidateAdmission(observed, mode === '--offline');
-    else checkCandidateAdmission(observed, assetkitExports, resolveExport);
-  }
-  if (planInputs) return;
-  // Planning describes the historical Survey, using the corresponding family links.
-  const planning = (candidate ? libraryRows(undefined, { localPreview: false, assetkitExports }) : libraryRows(frozenSurvey))
-    .map(({ id, label, path }) => ({ id, label, path }));
-  await writeFile(join(gallery, 'selected-library.json'), JSON.stringify({ candidate, ...selected, planning }));
-  const changelog = candidate ? await readFile(new URL('../changelog.md', import.meta.url), 'utf8') : undefined;
+  const discovery = await readTeaching('ultrasound-discovery.json');
+  const { addSweepRevisions, sweepLesson } = await import(pathToFileURL(join(gallery, 'sweep-library.js')));
+  addSweepRevisions(rows, discovery);
+  const studyCatalog = { ...studies, lessons: [...studies.lessons, ...discovery.tours.map(tour => ({
+    id: sweepLesson(tour.id), title: tour.title, stops: tour.stops.map(stop => stop.id),
+  }))] };
+  const selected = compileLibrary(rows, review);
+  selected.lessonFiles = selectLessonFiles(review.campaign);
+  checkMembership(selected, publicIndex, resources);
+  const observed = candidateReaders(selected, assetkitExports, [byPath, assetsByPath(localDelivery)]);
+  if (planInputs) return planCandidateAdmission(observed, mode === '--offline');
+  checkCandidateAdmission(observed, assetkitExports, resolveExport);
+  await writeFile(join(gallery, 'selected-library.json'), JSON.stringify({ candidate: true, ...selected }));
+  const changelog = await readFile(new URL('../changelog.md', import.meta.url), 'utf8');
   await writeFile(join(gallery, '../assets/gallery-release.json'),
-    JSON.stringify({ selection, studies: studyCatalog, previewSnapshotSha256, resources, changelog }));
+    JSON.stringify({ selection: 'candidate', studies: studyCatalog, previewSnapshotSha256, resources, changelog }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

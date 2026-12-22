@@ -5,7 +5,7 @@ import { baseView, localView, readView, stagePath } from '../src/content/gallery
 import { byPath, ratingProfile, salivary, studies } from '../src/content/gallery/catalog.js';
 import { bronchialExterior, cardiacExterior, firstForkPath } from '../src/content/gallery/local-models.js';
 import { libraryRows, selectLessonFiles } from '../src/content/gallery/library-compiler.js';
-import { selectLibraryRow } from '../src/content/gallery/library-view.js';
+import { librarySearchText, selectLibraryRow } from '../src/content/gallery/library-view.js';
 
 test('rubric and study links work without a bucket or write access', async () => {
   const handle = createGalleryDelivery({ assets: [] }, () => false, { resources: [], studies });
@@ -57,13 +57,8 @@ test('a shared view pins the model, part, appearance and finite camera', () => {
 test('the exterior recommendation exposes only the repacked file', () => {
   const packages = [{ id: 'cardiac-exterior', media: [], revisions: [] }];
   const selected = { 'cardiac-exterior': cardiacExterior.library };
-  const find = (localPreview = false) => libraryRows(undefined, { localPreview, packages, selected }).find(row => row.id === 'cardiac-exterior');
-  const publicRow = find();
-  const local = find(true);
-  assert.equal(publicRow.path, 'library/cardiac-exterior');
-  assert.equal(publicRow.history.some((record) => record.library === cardiacExterior.library), false);
+  const local = libraryRows(undefined, { packages, selected }).find(row => row.id === 'cardiac-exterior');
   assert.equal(local.path, cardiacExterior.library);
-  assert.deepEqual(local.history.slice(1), publicRow.history);
   assert.deepEqual(local.history.flatMap(record => record.exports), cardiacExterior.exports);
   const cardiacView = localView(cardiacExterior);
   assert.equal(selectLibraryRow(local, cardiacView.sha256).path, cardiacExterior.library);
@@ -93,13 +88,19 @@ test('bronchial recommendation and assessment bind to their own revisions', () =
     views: [{ path: 'reviews/bronchial_tree/2026-10-26-authored-central-fairing-r13/evidence/after-whole.png' }],
   };
   const selected = { bronchial_tree: bronchialExterior.library };
-  const find = (localPreview = false) => libraryRows({ assessments: [assessment] }, { packages, selected, localPreview })
+  const assetkitExports = { byPath: {}, admission: { [source.path]: { disposition: { kind: 'historical' } } } };
+  const local = libraryRows({ assessments: [assessment] }, { packages, selected, assetkitExports })
     .find(row => row.id === 'bronchial_tree');
-  const publicRow = find();
-  const local = find(true);
-  assert.equal(publicRow.path, route);
-  assert.equal(publicRow.ratingLabel, '11/16');
-  assert.deepEqual(local.history.filter((record) => !record.scene), publicRow.history);
+  assert.ok(local.archived.includes(route));
+  const visible = selectLibraryRow(local, '');
+  assert.ok(!librarySearchText(visible).includes(source.name));
+  assert.equal(visible.fileCount, local.fileCount - 1);
+  assert.equal(selectLibraryRow(local, source.sha256.toUpperCase()).path, route);
+  assert.equal(selectLibraryRow(local, 'r13').path, bronchialExterior.library);
+  assert.equal(selectLibraryRow(local, source.name).path, bronchialExterior.library);
+  assert.equal(selectLibraryRow(local, source.path).path, route);
+  assert.equal(selectLibraryRow(local, source.sha256).path, route);
+  assert.equal(local.history.find(record => record.library === route).assessment, assessment);
   const earlier = local.history.find((record) => record.revision === 'distal-sampling-r14');
   const olderView = localView(earlier);
   const [olderStage, olderQuery] = stagePath(olderView, firstForkPath).split('?');

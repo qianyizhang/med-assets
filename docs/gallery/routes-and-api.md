@@ -2,7 +2,7 @@
 
 Anatomy Gallery uses the existing Site and serves one HTML application. A page link identifies where a visitor was working. An asset URL identifies exact bytes. An API response supplies data. Preserve these three contracts independently when adding a collection or migrating a host.
 
-Assembly selects the candidate or the last approved public release. The Library, study API and read routes use that build’s selections at every origin. The candidate Worker and loopback preview use the same pack resolver for player assets, models, evidence and byte-pinned receipts. The published rehearsal reproduces the recorded v10 source and its delivery declarations. [Build and preview](../../sites/anatomy-gallery/README.md#restore-and-build-locally)
+Assembly builds the candidate. The [frozen v10 rehearsal](../../sites/anatomy-gallery/README.md#replay-frozen-v10) runs from its own archive. The Library, study API and read routes use that build’s selections at every origin. The candidate Worker and loopback preview use the same pack resolver for player assets, models, evidence and byte-pinned receipts. The published rehearsal reproduces the recorded v10 source and its delivery declarations. [Build and preview](../../sites/anatomy-gallery/README.md#restore-and-build-locally)
 
 Both selections serve the exact tracheal cutaway GLB. In v10 One Breath opens its storyboard. The candidate adds interactive tracheal Stage presets and retains the storyboard. A v10 visitor can still use the adrenal Stage.
 
@@ -40,7 +40,7 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | `/#/compare` | Discover saved reviews by collection. The static batch opens at stable finding IDs listed in the [review ledger](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-015-verify-static-reviews.md). |
 | `/#/compare/polish-appendix`, `…/parathyroids`, `…/bronchial`, `…/esophagus` | Read the original appendix in section order or reopen one section directly. Each section provides its own exact Library handoff. |
 | `/#/compare/fdi31-interface-locked`, `/#/compare/fdi31-source-layers-r03` | Inspect the interface candidate or the earlier source-layer plate. The Balanced specimen remains on `/#/library/swirendo_fdi31`. |
-| `/#/library/<family>/<revision>` | Open a named revision or package delivery. Search the filename or full path to reach its record, or follow the family’s revision history. The record gives the byte count and SHA-256 and links the owning evidence. An unavailable export shows its recorded identity and availability. |
+| `/#/library/<family>/<revision>` | Open a named revision or package delivery. Search the full path or SHA-256, or expand **Earlier revisions** in the family’s revision history. The record gives the byte count and SHA-256 and links the owning evidence. An unavailable export shows its recorded identity and availability. |
 | `/#/library/cardiac-exterior`, `…/static-opaque-exterior-r02` | The candidate Gallery opens the recommended static r02 export. Both earlier exterior routes retired. The [recipe](../../heart/exterior-presentation/README.md) reproduces their exact outputs. |
 | `/#/library/uff_tomo1b/r01`, `/#/library/dental_specimens` | Open the same UFF Tomo1B revision. Either catalogue ID finds the one Library entry. |
 | `/#/library/cardiac-atlas/great-vessels-ed-r01`, `…/wall-motion-shared-r01` | In the candidate Gallery, inspect two studies from one editable Cardiac Atlas. Both original static and animated families retain their exact-revision bookmarks. |
@@ -57,15 +57,16 @@ Open the fragment on the Site root, for example `/#/library/s1233-adrenal/r05`. 
 | `/#/stage/cardiac-exterior-v1?view=<encoded JSON>` | Restore the candidate-only static r02 model, selected structure and camera. An optional encoded `from` returns to its exact Library record. |
 | `/#/stage/bronchial-first-fork-v1?view=<encoded JSON>`, `…/bronchial-first-fork-v2?view=<encoded JSON>` | Restore the candidate r14 model with v1 or r15 with v2, including its shared camera and appearance. The optional encoded `from` returns to the first-fork lesson or exact Library record. |
 | `/rubric` | Stable public rubric address. GET or HEAD returns 302 to `/#/rubric`. The build reads the [canonical rubric](../guides/asset-quality.md). |
-| `/#/archive/kidney-outline-trial` | Compare the HRA female left-kidney exterior and isolated shapes. Start with `view=exterior\|internal\|paired`, `outline=0\|1` and `lang=en\|zh` in the fragment query. |
 | `/#/archive/dental-image26`, `…/combined`, `…/<story-id>` | Open the combined film or a named Image 2.6 story. The preview uses the verified teaching backup members. The transcript and provenance are available if playback fails. |
 | `/#/archive/dental-shot-studies` | Inspect the authored FDI31 poses and schematic caries and periodontal posters. Follow links to the original packages or the related Image 2.6 films. |
-| `/#/archive/planning` | Open the dated survey with Overlaps selected and Coverage and Gaps available. Discover it from **Use Cases → Experiments & Archive**. |
 | `/?view=1#swirendo_fdi31`, `/#family-<id>` | Open the selected family in the ordinary Asset Library. The FDI31 bookmark still offers the verified Balanced download. |
-| `/_data/components/survey-coverage`, `/_data/components/<origin-specific short ID>` | Open the dated Survey coverage page and focus **Collection at a glance**. The framework generates the short ID from this Site's origin. |
 | `/#family-adrenals`, `/#candidate-adrenals__source-candidate-01`, `/#refinement-surface-adrenal` | Open the BodyParts3D family in the Library, exact BodyParts3D review, and related s1233 comparison, respectively. The two reviews each link back to the selected family. |
 
 The released Head & Neck and Airway handoffs map the [salivary fragments](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-003-migrate-head-and-neck.md#2026-11-22-release-rehearsal) and [Airway bookmarks](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#airway-legacy-entries). The old bronchial bookmark opens the exact r13 review in either Gallery mode. The separate first-fork teaching lesson belongs to the candidate build. [Public readback](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#public-release-and-readback)
+
+The candidate retires the [Survey planning report and kidney trial](use-cases/archive.md).
+Their old fragments open **View unavailable**. Survey coverage component links
+no longer select a Gallery page. Asset and family bookmarks retain their identities.
 
 ### Legacy page handoffs
 
@@ -83,7 +84,7 @@ Keep page and file mappings independently restorable. After a failed handoff, re
 | `GET /assets/<sha256>/<name>` | Exact file bytes. HEAD, byte ranges, ETag and conditional reads follow the [asset handler](../../sites/anatomy-gallery/app/src/content/shared/r2-assets.js). An unknown route returns 404. A declared object with absent or mismatched storage metadata returns 503. The shared scene also checks byte length and SHA-256 before decoding. |
 | `PUT /assets/<sha256>/<name>` | Existing guarded upload flow. Requires owner or time-limited upload authorization and checks the declared size and digest. [Storage policy](../../transport/README.md) |
 
-The protected framework owns snapshot, presentation and deployment endpoints. The Survey seed supplies the dated Planning and Archive data. The [read-only local preview](../../sites/anatomy-gallery/tools/preview_gallery.mjs) supplies verified local bytes to the selected build’s read handler. Restored Image 2.6 films use optional local storage. Static dental reviews use the admitted Gallery witnesses. The public index declares which digest and filename pairs are eligible for owner upload.
+The protected framework owns snapshot, presentation and deployment endpoints. The protected shell retains the pinned Survey snapshot. The [read-only local preview](../../sites/anatomy-gallery/tools/preview_gallery.mjs) supplies verified local bytes to the selected build’s read handler. Restored Image 2.6 films use optional local storage. Static dental reviews use the admitted Gallery witnesses. The public index declares which digest and filename pairs are eligible for owner upload.
 
 The candidate read handler serves the [static heart r02 GLB](../../heart/exterior-presentation/r02/README.md) from its exact pack. A range is relative to the requested member. Missing packs and identity mismatches return 503. Run the [release restore](../../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player) to recover exact bytes in a running preview.
 

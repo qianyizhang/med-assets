@@ -44,6 +44,29 @@ objects with `uv run python tools/verify.py payload-integrity`.
 For authorized pointer delivery, push only the reviewed OID and verify a
 fresh GitHub download against its size and SHA-256 before merge.
 
+### On-demand Gallery revisions
+
+In a fresh [pointer checkout](../README.md#local-checkout), keep the historical
+and replay-only GLBs as pointers while hydrating other working files. The
+[Gallery ledger](../sites/anatomy-gallery/library-admission.json) owns these
+dispositions. Use a one-time exclusion so subsequent restores work normally.
+
+```sh
+older=$(node -e '
+  const { paths } = require("./sites/anatomy-gallery/library-admission.json")
+  console.log(Object.keys(paths).filter(p => p.endsWith(".glb") &&
+    ["historical", "replay-only"].includes(paths[p].disposition?.kind)).join(","))
+')
+git lfs pull --exclude="$older"
+```
+
+For a full Gallery seal, fetch the retained bytes into the LFS cache with
+`git lfs fetch --include="$older" origin HEAD`. For a recipe that opens one
+original directly, run `git lfs pull --include="PATH"` with its exact repository
+path. With the object already cached, `git lfs checkout -- PATH` works offline.
+Use `git lfs pull` before the full payload-integrity gate. A pointer saves
+working-tree bytes only. It retains the LFS identity, public route and history.
+
 ## Artifact backups
 
 The [archive catalog](collection-archives.json) pins each Object Library ZIP

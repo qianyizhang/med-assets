@@ -515,13 +515,6 @@
 .ga-tools div a {
   padding: 5px 8px;
 }
-.ga-planning {
-  padding: 18px 0;
-  border-top: 1px solid var(--ga-line);
-}
-.ga-planning h2 {
-  margin: 8px 0;
-}
 .ga-gallery {
   --ga-accent-wash: light-dark(#e9edff, #343e61);
 }

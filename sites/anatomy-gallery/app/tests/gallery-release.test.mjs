@@ -17,7 +17,7 @@ const inputs = { publicIndex, localDelivery: { assets: [model], receipts: [recei
   archive: [archive], reviews: { campaign: [{ sources: [], views: [evidence] }] } };
 
 test('a selected release combines pin-verified reads while leaving public listing and write admission independent', async () => {
-  const resources = compileResources({ selection: 'candidate', ...inputs });
+  const resources = compileResources({ ...inputs });
   const studies = { version: 1, lessons: [{ id: 'fixture' }] };
   const handle = createGalleryDelivery(publicIndex, () => true, { resources, studies });
   const instances = resources.filter(resource => !resource.localOnly);
@@ -51,8 +51,7 @@ test('a selected release combines pin-verified reads while leaving public listin
   assert.equal((await fetch('/assets/' + sha256 + '/excluded.glb')).status, 404);
   assert.deepEqual(await (await fetch('/assets/index.json')).json(), publicIndex);
   assert.deepEqual(await (await fetch('/api/gallery/v1/studies')).json(), studies);
-  assert.deepEqual(compileResources({ selection: 'published', ...inputs }), []);
-  assert.throws(() => compileResources({ selection: 'candidate', ...inputs,
+  assert.throws(() => compileResources({ ...inputs,
     localDelivery: { assets: [model], receipts: [{ ...receipt, bytes: undefined }] } }), /verified identity/);
 });
 

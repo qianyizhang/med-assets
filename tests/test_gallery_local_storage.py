@@ -149,7 +149,7 @@ class GalleryLocalStorageTests(unittest.TestCase):
             patch.object(bootstrap, 'install_dependencies') as install,
             patch.object(bootstrap.subprocess, 'run'),
         ):
-            bootstrap.bootstrap(site, output, selection='candidate', source=site, viewer_inputs=viewer,
+            bootstrap.bootstrap(site, output, source=site, viewer_inputs=viewer,
                                 offline=True, clean_build=True)
         self.assertIsNone(install.call_args.args[1])
         self.assertTrue((output / 'dist/index.html').is_file())

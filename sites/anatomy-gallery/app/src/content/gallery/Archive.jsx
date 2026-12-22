@@ -45,17 +45,13 @@ export function Archive() {
   return (
     <>
       <Link to="use-cases">← Use Cases</Link>
-      <Heading title="Experiments &amp; Archive">Retained studies and planning records.</Heading>
-      <ArchiveLink to="archive/kidney-outline-trial" title="Left kidney outline trial">
-        Compare a dashed exterior outline with the equal-scale side-by-side control.
-      </ArchiveLink>
+      <Heading title="Experiments &amp; Archive">Explore dental films and specimen studies.</Heading>
       <ArchiveLink to={image26ArchivePath} title="Dental Image 2.6 stories">
         Watch five original generative-media studies and the combined film.
       </ArchiveLink>
       <ArchiveLink to={dentalShotsPath} title="Dental shot studies">
         Compare the original specimen poses with the separately authored caries and gum pocket storyboards.
       </ArchiveLink>
-      <Link to="archive/planning">Model Survey · Overlaps and Gaps →</Link>
     </>
   );
 }

@@ -343,7 +343,6 @@ def prepare_gallery(site: Path, inputs: Path, target: Path, *, offline=True):
         (teaching / original.name).write_bytes(raw)
     prepare_retained_lesson(repo, teaching, 'arch-identification', ('ui.mjs', 'plate.mjs'))
     shutil.copyfile(repo / 'docs/dental-atlas/set-coverage.json', teaching / 'arch-identification/set-coverage.json')
-    prepare_retained_lesson(repo, teaching, 'kidney-location', ('source.js', 'view.js'))
     dental_stills = {
         'lessons/dental-layer-controls/media/control-review-sheet.jpg': 'control-review-sheet.jpg',
         'lessons/dental-animation/fdi31-layer-reveal/source-pose.jpg': 'source-pose.jpg',

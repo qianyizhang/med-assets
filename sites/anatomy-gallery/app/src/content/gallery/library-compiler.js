@@ -123,7 +123,7 @@ function assessmentForFile(campaign, file) {
   return entry && entry.export.sha256 === file.sha256 && entry.export.bytes === file.bytes ? entry : undefined;
 }
 
-function collectionRow(row, authoredReviews, campaign, replacements, localPreview, selectedRoute, assetkitExports) {
+function collectionRow(row, authoredReviews, campaign, replacements, selectedRoute, assetkitExports) {
   const { media: entries = [], revisions = [], ...family } = row;
   const media = entries.map(file => {
     const asset = byPath.get(file.path);
@@ -133,7 +133,7 @@ function collectionRow(row, authoredReviews, campaign, replacements, localPrevie
     return sameIdentity(asset, file) ? { ...file, ...asset } : file;
   });
   const label = row.id === 'adrenals' ? 'Adrenal pair · BodyParts3D' : row.label;
-  const local = localPreview && localModels.find((model) => model.family === row.id);
+  const local = localModels.find((model) => model.family === row.id);
   const records = [
     ...exactLibraryRecords.filter(record => record.family === row.id),
     ...revisions.map(record => ({ ...record, exports: record.exports.map(path => declaredAsset(path, assetkitExports)) })),
@@ -169,7 +169,7 @@ function collectionRow(row, authoredReviews, campaign, replacements, localPrevie
     paths.add(path);
   }
   const history = records.map((original) => {
-    const study = localPreview && teachingScenes.find((model) => model.family === row.id && model.revision === original.revision
+    const study = teachingScenes.find((model) => model.family === row.id && model.revision === original.revision
       && original.exports.some((file) => file.path === model.exports[0].path && file.sha256 === model.exports[0].sha256));
     const record = study
       ? { ...original, scene: study.scene, exports: [study.exports[0], ...original.exports.filter((f) => f.path !== study.exports[0].path)] }
@@ -201,10 +201,20 @@ function collectionRow(row, authoredReviews, campaign, replacements, localPrevie
   const editorial = selectedRoute && history.find(record => record.library === selectedRoute);
   if (selectedRoute && !editorial) throw Error('Missing recommended Library revision: ' + selectedRoute);
   const recommended = maintained.length === 1 ? maintained[0] : editorial || undefined;
+  // Keep exact links and assessment pins while excluding older inputs from browsing.
+  const archive = new Set();
+  for (const record of history) {
+    if (!recommended || record === recommended || maintained.includes(record) || !record.exports.length) continue;
+    if (record.exports.every(file =>
+      ['historical', 'replay-only'].includes(assetkitExports.admission?.[file.path]?.disposition?.kind))) {
+      archive.add(record.library);
+    }
+  }
   const assessed = history.find((record) => record.assessment);
   const files = [...new Map([...media, ...history.flatMap((record) => record.exports)].map((file) => [file.path, file])).values()];
   return {
     ...family, label, media, history, recommended,
+    ...(archive.size && { archived: [...archive] }),
     state: recommended?.status ?? row.state,
     aliases: row.id === 'uff_tomo1b' ? ['dental_specimens'] : [],
     kind: row.product ? 'Product or study' : 'Model family',
@@ -219,55 +229,53 @@ function collectionRow(row, authoredReviews, campaign, replacements, localPrevie
 }
 
 export function libraryRows(teachingReview, {
-  localPreview = true, assetkitExports = { byRef: {}, byPath: {} },
+  assetkitExports = { byRef: {}, byPath: {} },
   packages = surveyPackages(assetkitExports), selected = recommendations,
 } = {}) {
   const authoredReviews = new Map(teachingReview?.assessments.map((assessment) => [assessment.route, assessment]));
-  const campaign = new Map((localPreview ? teachingReview?.campaign ?? [] : [])
+  const campaign = new Map((teachingReview?.campaign ?? [])
     .map((assessment) => [assessment.export.path, assessment]));
   const replacements = [...campaign.values()].filter(entry => entry.route || editionsByPath[entry.export.path]);
   const adrenalAssessment = (revision) => assessmentForFile(campaign, revisions[revision]);
   const collections = [...packages, ...additionalLibraryRows]
     .map(row => collectionRow(
-      row, authoredReviews, campaign, replacements, localPreview, localPreview && selected[row.id], assetkitExports,
+      row, authoredReviews, campaign, replacements, selected[row.id], assetkitExports,
     ));
-  if (localPreview) {
-    for (const family of Object.keys(selected)) {
-      if (family !== 'cardiac-atlas' && !collections.some(row => row.id === family)) {
-        throw Error('Missing recommended Library family: ' + family);
-      }
+  for (const family of Object.keys(selected)) {
+    if (family !== 'cardiac-atlas' && !collections.some(row => row.id === family)) {
+      throw Error('Missing recommended Library family: ' + family);
     }
-    const sharedLessons = new Map();
-    for (const row of collections) {
-      for (const record of row.history) {
-        const selection = record.assessment?.maintained;
-        if (!selection?.sharedOwner) continue;
-        if (!sharedLessons.has(selection.sharedOwner)) sharedLessons.set(selection.sharedOwner, []);
-        const lessons = sharedLessons.get(selection.sharedOwner);
-        lessons.push({ library: record.library, title: selection.label });
-        record.sharedLessons = lessons;
-      }
+  }
+  const sharedLessons = new Map();
+  for (const row of collections) {
+    for (const record of row.history) {
+      const selection = record.assessment?.maintained;
+      if (!selection?.sharedOwner) continue;
+      if (!sharedLessons.has(selection.sharedOwner)) sharedLessons.set(selection.sharedOwner, []);
+      const lessons = sharedLessons.get(selection.sharedOwner);
+      lessons.push({ library: record.library, title: selection.label });
+      record.sharedLessons = lessons;
     }
-    const still = collections.find((row) => row.id === 'cardiac-static');
-    const motion = collections.find((row) => row.id === 'cardiac-animated');
-    if (still && motion) {
-      const history = [...still.history, ...motion.history];
-      const lessons = history.filter((record) => record.assessment?.maintained?.familyId === 'cardiac-atlas');
-      if (lessons.length === 2) {
-        const recommended = lessons.find(record => record.library === selected['cardiac-atlas']);
-        if (!recommended) throw Error('Missing recommended shared Cardiac Atlas revision.');
-        collections.splice(collections.indexOf(motion), 1);
-        collections[collections.indexOf(still)] = {
-          ...still, id: 'cardiac-atlas', label: lessons[0].assessment.maintained.family,
-          aliases: [still.id, motion.id], history,
-          lessons, path: recommended.library, recommended, selectedRevision: recommended.revision,
-          state: recommended.status ?? still.state, image: recommended.preview ?? still.image,
-          ...ratingProfile(recommended.axes),
-          media: [...still.media, ...motion.media], fileCount: still.fileCount + motion.fileCount,
-          formats: [...new Set([...still.formats, ...motion.formats])],
-          use: 'Distinguish the great vessels at end diastole or scrub the ventricular wall against the fixed aorta.',
-        };
-      }
+  }
+  const still = collections.find((row) => row.id === 'cardiac-static');
+  const motion = collections.find((row) => row.id === 'cardiac-animated');
+  if (still && motion) {
+    const history = [...still.history, ...motion.history];
+    const lessons = history.filter((record) => record.assessment?.maintained?.familyId === 'cardiac-atlas');
+    if (lessons.length === 2) {
+      const recommended = lessons.find(record => record.library === selected['cardiac-atlas']);
+      if (!recommended) throw Error('Missing recommended shared Cardiac Atlas revision.');
+      collections.splice(collections.indexOf(motion), 1);
+      collections[collections.indexOf(still)] = {
+        ...still, id: 'cardiac-atlas', label: lessons[0].assessment.maintained.family,
+        aliases: [still.id, motion.id], history,
+        lessons, path: recommended.library, recommended, selectedRevision: recommended.revision,
+        state: recommended.status ?? still.state, image: recommended.preview ?? still.image,
+        ...ratingProfile(recommended.axes),
+        media: [...still.media, ...motion.media], fileCount: still.fileCount + motion.fileCount,
+        formats: [...new Set([...still.formats, ...motion.formats])],
+        use: 'Distinguish the great vessels at end diastole or scrub the ventricular wall against the fixed aorta.',
+      };
     }
   }
   return [

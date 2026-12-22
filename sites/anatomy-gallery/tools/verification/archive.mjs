@@ -15,65 +15,6 @@ const retiredAssets = {
   'storyboard.jpg': 'd56f4cdaa135011f59adeb6d005e113d10291c9e080a69f2cc5bf52e5da10265',
 };
 
-async function checkKidney(page, dest, dir, delivery) {
-  const kidneyPath = dest + '/#/archive/kidney-outline-trial';
-  const exterior = page.locator('#exterior-panel');
-  const internal = page.locator('#internal-panel');
-  const outline = page.locator('#outline');
-  const locator = page.locator('#locator');
-  const ready = () => internal.locator('image[href^="blob:"]').waitFor({ state: 'attached' });
-  await page.goto(dest + '/#/use-cases');
-  await page.getByRole('link', { name: 'Experiments & Archive →' }).click();
-  await page.getByRole('link', { name: 'Left kidney outline trial →' }).press('Enter');
-  await ready();
-  assert.ok(await outline.isVisible());
-  await page.screenshot({ path: dir + 'kidney-outlined.png', fullPage: true });
-  await locator.press('Space');
-  assert.ok(await outline.isHidden());
-  await page.screenshot({ path: dir + 'kidney-original.png', fullPage: true });
-  await page.getByRole('radio', { name: 'Internal shapes', exact: true }).press('ArrowRight');
-  assert.ok(await page.getByRole('radio', { name: 'Side by side', exact: true }).isChecked());
-  const bounds = async () => {
-    const a = await exterior.locator('svg').boundingBox();
-    const b = await internal.locator('svg').boundingBox();
-    assert.ok(a.x < b.x && a.y === b.y);
-    assert.equal(a.width, b.width);
-    assert.equal(a.height, b.height);
-  };
-  await bounds();
-  await page.screenshot({ path: dir + 'kidney-paired.png', fullPage: true });
-  await page.getByLabel('Language').selectOption('zh');
-  assert.ok(await page.getByRole('radio', { name: '并排对照', exact: true }).isChecked());
-  assert.ok(await outline.isHidden());
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await bounds();
-  await page.screenshot({ path: dir + 'kidney-paired-zh.png', fullPage: true });
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(kidneyPath + '?view=exterior&outline=0');
-  await ready();
-  assert.ok(await page.getByRole('radio', { name: 'Exterior', exact: true }).isChecked());
-  assert.ok(await locator.isDisabled());
-
-  const asset = delivery.assets.find(({ path }) => path ===
-    'reviews/kidney_left/2026-10-23-hra-female-v1.3-r02/display/contact.webp');
-  const url = '/assets/' + asset.sha256 + '/' + asset.name;
-  assert.equal(hash(await (await page.request.get(dest + url)).body()), asset.sha256);
-  const route = '**' + url;
-  for (const data of [{ status: 503 }, { status: 200, body: 'wrong image bytes' }]) {
-    await page.route(route, (request) => request.fulfill(data));
-    await page.reload();
-    await page.getByText(/source image could not be verified/).waitFor();
-    assert.ok(await page.getByRole('heading', { name: 'Provisional finding' }).isVisible());
-    assert.ok(await page.getByRole('link', { name: /Trial record/ }).isVisible());
-    await page.unroute(route);
-  }
-  await page.reload();
-  await ready();
-  await page.getByRole('link', { name: '← Experiments & Archive' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Experiments & Archive' }).waitFor();
-  console.log('PASS kidney controls, paired equal scale, language and direct states, exact bytes, corrupt/missing rejection and recovery.');
-}
-
 async function checkFilms(page, dest, dir) {
   const collections = JSON.parse(await readFile(new URL('transport/collection-archives.json', repo), 'utf8'));
   const members = await readFile(new URL(collections['teaching-media'].checksumList.path, repo), 'utf8');
@@ -158,8 +99,18 @@ async function checkRetiredTreatments(page, dest) {
   console.log('PASS retired dental treatment bookmarks and exact download addresses are unavailable.');
 }
 
-export async function checkArchive(page, dest, dir, delivery) {
-  await checkKidney(page, dest, dir, delivery);
+export async function checkArchive(page, dest, dir) {
+  await page.goto(dest + '/#/use-cases');
+  await page.getByRole('link', { name: 'Experiments & Archive →' }).press('Enter');
+  await page.getByRole('heading', { name: 'Experiments & Archive', exact: true }).waitFor();
+  for (const path of ['kidney-outline-trial', 'planning', 'planning/coverage', 'planning/gaps']) {
+    const fragment = '#/archive/' + path;
+    assert.equal(await page.locator('a[href="' + fragment + '"]').count(), 0);
+    await page.goto(dest + '/' + fragment);
+    await page.getByRole('heading', { name: 'View unavailable' }).waitFor();
+    await page.goBack();
+    await page.getByRole('heading', { name: 'Experiments & Archive', exact: true }).waitFor();
+  }
   await checkFilms(page, dest, dir);
   await checkRetiredTreatments(page, dest);
 }

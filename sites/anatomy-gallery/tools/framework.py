@@ -57,9 +57,9 @@ def extract_project(source, commit, output, *, omit_overlay=False):
                 target.chmod(member.mode & 0o777)
 
 
-def compile_library(site, project, selection, *, offline=True, plan_inputs=None):
+def compile_library(site, project, *, offline=True, plan_inputs=None):
     reference = json.loads((site / 'snapshot-reference.json').read_text())
-    subprocess.run(['node', str(site / 'tools/compile_library.mjs'), str(project), selection,
+    subprocess.run(['node', str(site / 'tools/compile_library.mjs'), str(project),
                     reference['sourceSnapshotSha256'], '--offline' if offline else '--online',
                     *([str(plan_inputs)] if plan_inputs else [])], check=True)
 
@@ -71,7 +71,7 @@ def plan_gallery_admission(site):
         teaching = Path(temporary) / 'teaching-inputs'
         index = site / 'app/src/content/assets/delivery-index.json'
         prepare_library_inputs(site.parents[1], index, teaching, planning=True)
-        compile_library(site, site / 'app', 'candidate', plan_inputs=teaching)
+        compile_library(site, site / 'app', plan_inputs=teaching)
 
 
 def read_seed(site, reference, seed_path):
@@ -83,55 +83,6 @@ def read_seed(site, reference, seed_path):
     if json.loads(raw).get('id') != reference['artifactId']:
         raise ValueError('Snapshot belongs to another artifact.')
     return raw
-
-
-def prepare_published(site, source, output, *, seed_path=None):
-    """Rehearse the approved Site source with its public catalog on any preview origin."""
-    reference = json.loads((site / 'snapshot-reference.json').read_text())
-    release = reference.get('frozenV10Publication') or reference['livePublication']
-    seed = json.loads(read_seed(site, reference, seed_path))
-    commit = release['publicationCommit']
-    if not re.fullmatch('[0-9a-f]{40}', commit):
-        raise ValueError('Published Gallery needs an exact Site source revision.')
-    if output.exists() or output.is_symlink():
-        raise ValueError('Output already exists; choose a fresh build directory.')
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='published-gallery-', dir=output.parent) as temp:
-        project = Path(temp) / 'app'
-        project.mkdir()
-        extract_project(source, commit, project)
-        seed['title'] = 'Anatomy Gallery'
-        compact = json.dumps(seed, ensure_ascii=False, separators=(',', ':')).encode()
-        pinned = release['snapshot']
-        if len(compact) != pinned['bytes'] or hashlib.sha256(compact).hexdigest() != pinned['sha256']:
-            raise ValueError('Frozen Survey seed does not reproduce the published snapshot.')
-        (project / 'src/data.json').write_text(json.dumps(seed, ensure_ascii=False, indent=2) + '\n')
-        gallery = project / 'src/content/gallery'
-        compile_library(site, project, 'published')
-        for name in ('selected-library.js', 'decode-library.js'):
-            shutil.copyfile(site / 'app/src/content/gallery' / name, gallery / name)
-        # The v10 source has one host switch. Adapt only its catalog reads for local rehearsal.
-        replacements = {
-            'Gallery.jsx': [
-                ('const localPreview = isLoopbackGallery(location.hostname);', 'const localPreview = false;'),
-                ('const rows = libraryRows(snapshot, teachingReview, { localPreview });', ''),
-            ],
-            'Planning.jsx': [("const rows = section === 'overlaps' ? libraryRows(snapshot) : [];",
-                              "const rows = planning;")],
-        }
-        for name, changes in replacements.items():
-            file = gallery / name
-            body = file.read_text()
-            for old, new in changes:
-                if body.count(old) != 1:
-                    raise ValueError(f'Published Gallery source needs a reviewed catalog adapter: {name}')
-                body = body.replace(old, new)
-            symbol = 'rows' if name == 'Gallery.jsx' else 'planning'
-            file.write_text(f"import {{ {symbol} }} from './selected-library.js';\n" + body)
-        if output.exists() or output.is_symlink():
-            raise ValueError('Output was created meanwhile; refusing to replace it.')
-        project.rename(output)
-    return output
 
 
 def verified_framework_revision(site, source):
@@ -216,7 +167,7 @@ def prepare(site, source, output, viewer_inputs=None, *, seed_path=None, offline
             raw = (json.dumps(seed, ensure_ascii=False, indent=2) + '\n').encode()
         (staged / 'src/data.json').write_bytes(raw)
         if gallery.is_dir():
-            compile_library(site, staged, 'candidate', offline=offline)
+            compile_library(site, staged, offline=offline)
             packer = site / 'tools/pack_gallery.mjs'
             if (gallery.parent / 'shared/r2-assets.js').is_file():
                 pack_cache = [str(build_cache(site) / 'packs')] if use_pack_cache else []
@@ -237,19 +188,13 @@ if __name__ == '__main__':
     parser.add_argument('--source', type=Path, default=SITE / '.local/publication')
     parser.add_argument('--output', type=Path, default=SITE / '.local/app')
     parser.add_argument('--viewer-inputs', type=Path, help='Directory restored by tools/gallery_runtime.py')
-    parser.add_argument('--selection', choices=('candidate', 'published'), default='candidate')
-    parser.add_argument('--publication-source', type=Path, help='Owner Site Git checkout containing the approved release')
     parser.add_argument('--plan-library-admission', action='store_true',
                         help='Print proposed candidate Library admission without writing a build or modifying the catalog')
     args = parser.parse_args()
     try:
         if args.plan_library_admission:
-            if args.selection != 'candidate':
-                parser.error('--plan-library-admission applies to the candidate.')
             plan_gallery_admission(SITE)
             sys.exit(0)
-        elif args.selection == 'published':
-            result = prepare_published(SITE, args.publication_source or args.source, args.output)
         else:
             result = prepare(SITE, args.source, args.output, args.viewer_inputs)
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as error:

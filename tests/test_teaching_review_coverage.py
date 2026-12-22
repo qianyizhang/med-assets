@@ -562,7 +562,7 @@ class TeachingPromotionTests(unittest.TestCase):
                 const selected = libraryRows(reviews, { packages, selected: {} }).filter(row => row.id === 'fixture-family');
                 const catalog = compileLibrary(selected, reviews);
                 const publicIndex = { assets: [] };
-                const resources = compileResources({ selection: 'candidate', publicIndex, reviews,
+                const resources = compileResources({ publicIndex, reviews,
                   localDelivery: { assets: [], receipts: [] }, archive: [] });
                 checkMembership(catalog, publicIndex, resources);
                 const { rows: [row] } = decodeLibrary(catalog);

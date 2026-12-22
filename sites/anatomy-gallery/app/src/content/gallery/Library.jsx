@@ -339,6 +339,24 @@ function TeachingAssessment({ assessment, previous = false }) {
   );
 }
 
+function RevisionLinks({ records, recommended, exact, lessonQuery }) {
+  return (
+    <ul>
+      {records.map((study) => {
+        const status = revisionStatus(study, recommended);
+        return (
+          <li key={study.library}>
+            <Link to={study.library + lessonQuery} aria-current={study.library === exact?.library ? 'page' : undefined}>
+              {study.title}
+            </Link>
+            {status && ' · ' + status}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function CollectionEntry({ row, exact, lessonQuery = '' }) {
   const file = exact?.selectedFile ?? exact?.exports.find((entry) => entry.path === exact.assessment?.export.path) ?? exact?.exports[0] ?? row.media?.[0];
   const salivaryStop = exact?.family === salivary.family && Object.keys(salivary.lessonFiles)
@@ -466,19 +484,15 @@ export function CollectionEntry({ row, exact, lessonQuery = '' }) {
         <nav aria-label="Revision history">
           <h2>Revision history</h2>
           {exact && !row.recommended && !row.exactLibrary && exact.library !== salivary.library && <Link to={'library/' + row.id}>Overview · {row.label}</Link>}
-          <ul>
-            {row.history.map((study) => {
-              const status = revisionStatus(study, row.recommended);
-              return (
-                <li key={study.library}>
-                  <Link to={study.library + lessonQuery} aria-current={study.library === exact?.library ? 'page' : undefined}>
-                    {study.title}
-                  </Link>
-                  {status && ' · ' + status}
-                </li>
-              );
-            })}
-          </ul>
+          <RevisionLinks records={row.history.filter(record => !row.archived?.includes(record.library))}
+            recommended={row.recommended} exact={exact} lessonQuery={lessonQuery} />
+          {row.archived && (
+            <details key={row.id} open={row.archived.includes(exact?.library)}>
+              <summary>Earlier revisions ({row.archived.length})</summary>
+              <RevisionLinks records={row.history.filter(record => row.archived.includes(record.library))}
+                recommended={row.recommended} exact={exact} lessonQuery={lessonQuery} />
+            </details>
+          )}
         </nav>
       )}
       {exact && (

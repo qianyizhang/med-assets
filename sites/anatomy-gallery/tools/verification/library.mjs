@@ -186,7 +186,11 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   await page.waitForURL((url) => url.hash === '#/' + context.route);
 
   const r13Route = 'library/bronchial_tree/authored-central-fairing-r13';
-  for (const term of ['R13', 'authored-central-fairing-r13', 'bronchial_central_fairing.glb']) {
+  const sourcePath = 'models/bronchial_tree/exports/authored-central-fairing-r13/bronchial_central_fairing.glb';
+  await go('library?q=bronchial_central_fairing.glb');
+  await page.waitForFunction(() => document.querySelector('input[type=search]')?.value === 'bronchial_central_fairing.glb');
+  assert.equal(await page.locator('.ga-asset[href="#/' + r13Route + '"]').count(), 0);
+  for (const term of [sourcePath, indexed.get(sourcePath).file.sha256]) {
     const r13 = await search(term, r13Route);
     assert.equal(await r13.locator('.ga-asset-status').innerText(), 'Reviewed for teaching task');
     assert.equal(await r13.locator('.ga-rating').innerText(), '11/16');
@@ -206,7 +210,11 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   await fresh.reload();
   await fresh.getByRole('link', { name: 'bronchial_tree.glb ↓', exact: true }).waitFor();
   await fresh.close();
-  await page.getByRole('link', { name: /authored-central-fairing-r13|r13/ }).first().click();
+  const earlier = page.locator('nav[aria-label="Revision history"] details');
+  const sourceLink = earlier.locator('a[href="#/' + r13Route + '"]');
+  assert.ok(await sourceLink.isHidden());
+  await earlier.locator('summary').press('Enter');
+  await sourceLink.click();
   await page.getByRole('link', { name: 'bronchial_central_fairing.glb ↓' }).waitFor();
   assert.equal(await page.getByRole('link', { name: 'bronchial_tree.glb ↓' }).count(), 0);
   await page.goBack();
@@ -360,8 +368,8 @@ export async function checkLibrary({ browser, base, capture, builtApp }) {
   console.log('Checked current and earlier Library assessments and exact evidence');
 
   for (const [route, file] of [
-    ['library/bronchial_tree/authored-lobar-fairing-r09', 'bronchial_lobar_fairing.glb'],
-
+    ['library/bronchial_tree/authored-lobar-fairing-r09',
+      'models/bronchial_tree/exports/authored-lobar-fairing-r09/bronchial_lobar_fairing.glb'],
     ['library/thyroid_ct_s0189/source-candidate-02', 'thyroid_ct_s0189_source_frame.glb'],
   ]) {
     await go('library?rating=unrated&q=' + file);

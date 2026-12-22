@@ -7,7 +7,9 @@ unchanged internal tile makes its projected location easier to see.
 
 ## Decision and iteration
 
-Retain the outline candidate for independent review. The outline makes the
+The Gallery trial closed on 2026-12-22 without adopting the outline as a teaching default. Keep the standalone comparison for independent review. The existing control and source checks answer the layout question without maintaining another Gallery page. The [review](../../reviews/kidney_left/2026-10-30-location-prototype/README.md) pins all three captures. The original and paired control were verified in `.artifacts/recovery-cache/historical-reviews-2026-01.zip` (25,480,609 bytes, SHA-256 `d1c91172a7ec3be1e0631c6e3f9f2e2aa93a8e4f3068c35d023dd4a67ab0c7af`). The outlined capture remains tracked.
+
+The outline makes the
 top/bottom margins and the position of the internal clusters relative to the
 projected exterior visible in one frame. The plain paired control shows the
 same two 420-pixel tiles at equal scale; it remains available. Switching between
