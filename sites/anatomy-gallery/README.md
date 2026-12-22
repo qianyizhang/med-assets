@@ -4,48 +4,35 @@
 [Public asset index](https://med-assets-model-survey.landy123007.chatgpt.site/assets/index.json) ·
 [Changelog](changelog.md) ([Site endpoint](https://med-assets-model-survey.landy123007.chatgpt.site/changelog.md))
 
-- **Model Survey archive** · The dated catalogue records 62 asset families, 31 products and 141 GLB paths at `e63006dca598031d58bdf66485fed24a24194558`. 92 preview rows use 153 image pairs. Asset directories and review records own current status. Fetus is recipe-only, the FDI31/46 pilot preview is FDI31, and neutral renders remain unreviewed.
+The [publication record](snapshot-reference.json) identifies the live release and rollback point.
+The [frozen v10 rehearsal](#replay-frozen-v10) opens directly on Asset Library.
+Use [AssetKit](../../src/assetkit/README.md#quickstart) for current inventory.
 
 Use the [Gallery authoring guide](../../docs/gallery/README.md#author-a-gallery-entry) to add a Library record, lesson, comparison or Stage view.
 See [release versioning](../../docs/gallery/README.md#release-versioning) for product versions, Site builds and the 1.0.0 acceptance scope.
 
 ## Gallery entry points
 
-The public Site opens on the Anatomy Gallery landing page. Asset Library opens its searchable list, and Use Cases leads to the teaching collections, Lessons and Experiments & Archive. The frozen 0.2.0 rollback (Site build 10) opens directly on Asset Library. Its list, tree and cards share metadata, filters and rating-aware sort. Body Systems opens an eleven-system teaching collection under Use Cases. The s1233 adrenal study runs through Use Cases, Compare and 3D Stage. The separate BodyParts3D review opens in Compare and returns to the selected family. Head & Neck uses retained salivary views in Use Cases and Compare and links the two exact r02 exports in Library. Airway Review opens the nasal, tracheal and bronchial studies. Its local first-fork teaching stop opens r15 and links the original r13 comparison. Old family bookmarks remain available. Use [AssetKit](../../src/assetkit/README.md#quickstart) for current inventory and gaps. See the [canonical routes and API](../../docs/gallery/routes-and-api.md). The [publication record](snapshot-reference.json) identifies the live Gallery and its rollback point.
-
-Use Cases also opens the bilingual oral-spaces cutaways and four regional locators. The local preview serves their owner-held WebPs and retained PNG fallback through the asset index. Each regional stop links the exact source GLB, and the oral lesson links the original vectors. See [Head & Neck](../../docs/gallery/use-cases/head-and-neck.md) and [Regional locators](../../docs/gallery/use-cases/regional-locators.md).
-
-The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the dental film and shot studies. The kidney outline trial closed without adoption. Its [review record](../../reviews/kidney_left/2026-10-30-location-prototype/README.md) preserves the controls. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
+Use the [route and API contract](../../docs/gallery/routes-and-api.md) for bookmarks
+and the [collection guide](../../docs/gallery/use-cases/README.md) for visitor flows.
+Package owners maintain replay for the [static heart exterior](../../heart/exterior-presentation/r02/README.md),
+[first bronchial fork](../../models/bronchial_tree/exports/first-fork-fairing-r15/README.md)
+and [imported Blender scenes](../../transport/README.md#editable-blender-sources).
 
 ### Ultrasound Anatomy
 
-Open **Use Cases → Ultrasound Anatomy** and choose a named view. The candidate includes all 28 standalone sweeps and the original fixed gallbladder exercise. A sweep links to each native export in its 3D scene. From **Asset Library**, search for an anatomical model, exact export path or SHA-256, then follow its sweep links. The HRA breast family links to its adapted ultrasound exports. The stage-specific pregnancy entries identify their modeled subject and their source revisions.
-
-The [retained acquisition package](../../experiments/ultrasound-sweep/gallery-discovery/README.md) supplies the source playback inputs. Run the [packed preview](#restore-and-build-locally) for the Gallery or [export the portable player](#recover-a-release-or-export-the-player) for a static HTTP server. The [discovery work item](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-032-ultrasound-asset-discovery.md) records the approved grouping and holds.
-
-Open **Worked exams** in the same collection to browse the 32 visits by exam family. Each tour has named chapters and links to the worked findings and report. The [worked-exam package](../../experiments/ultrasound-sweep/gallery-worked/README.md) adds playback under `/ultrasound-player/worked/` to the same digest-bound Worker manifest. The local candidate serves both players with the study server stopped. Restricted acquired comparisons appear as citations.
-
-The local Wave 5 candidate also links bilateral carotid duplex and adult echocardiography from the Worked index. The [combined closeout](../../records/campaigns/ultrasound-refinement/wave-5-closeout.md) pins those standalone routes and the retained Wave 5B rollback.
+[Standalone sweeps](../../experiments/ultrasound-sweep/gallery-discovery/README.md)
+and [Worked exams](../../experiments/ultrasound-sweep/gallery-worked/README.md)
+share the [packed preview](#packed-ultrasound-checks) and [portable player](#recover-a-release-or-export-the-player).
+The [combined closeout](../../records/campaigns/ultrasound-refinement/wave-5-closeout.md)
+pins the duplex and echo routes and Wave 5B rollback.
 
 ### Ultrasound Development
 
-**Use Cases → Ultrasound Anatomy → Development** shows independent reviews of sweep refinements and worked-chapter anatomy companions, including held trials. Open a card for its views, review and exact mesh downloads. The chapter counter counts distinct worked chapters with native runtime pins against the 410 audited chapters. Several chapters can use one asset. Savings count each selected previous/current sweep export pair once. The cards work with the study server stopped. [Wave 2B ports and chapter decisions](../../records/campaigns/ultrasound-refinement/wave-2b/README.md) · [Pancreas 3D orientation and held scan-section claim](../../records/campaigns/ultrasound-refinement/wave-2a/pancreas/orientation-r02/README.md)
+Follow [Development review](../../docs/gallery/use-cases/ultrasound-anatomy.md#development-review)
+for evidence and limits. Cards must work with the study server stopped.
 
 To add a card, place a `gallery-card.json` beside its workbench `reviews.json`, pinned `measurements.json` and WebPs. Use a unique slug, an exact native export reference and a case, chapter and part selector. Set `adopted` when the chapter has an exact runtime pin. For an added companion, set `previousSweep` to null in the measurements and list additional reviewed ports from the same package under `companionExports` in the card. List the lead figure first, followed by the witnesses to show under the disclosure. The build discovers these declarations and generates `ultrasound-progress/index.json`, with each card's record and payloads in its slug folder. [Right kidney declaration](../../experiments/ultrasound-sweep/development/asset-reviews/kidney-wave-1b/gallery-card.json)
-
-### Files in the imported atlas packages
-
-The Static Cardiac Atlas entry attaches the ten RAS-mm STL exports and editable Blender file to its [static ED delivery](../../docs/gallery/routes-and-api.md#page-links). The original **All indexed files** disclosure is available on the family overview. For the original texture study, use the [UV layout replay](../../transport/README.md#uv-layouts), [texture maps](../../heart/Cardiac_Atlas/textures/), [normal-map measurements](../../heart/Cardiac_Atlas/textures/Normal_QA.json) and [diagnostic render recipe](../../heart/Cardiac_Atlas/render_normal_diagnostic.py). The imported guide’s render paths refer to its original distribution.
-
-The Breathing collection includes the editable assembly and the authored diaphragm clip. The [replay recipe](../../body/breathing/README.md#replay-and-verify) regenerates the ten organ clips from Workshop meshes and checks them against the [animation manifest](../../body/breathing/animation-manifest.json). Keep the [attribution](../../body/breathing/NOTICE.md) with the clips.
-
-### Static opaque heart exterior
-
-Search for **Cardiac opaque exteriors** in the candidate Gallery to open static r02. **Inspect in 3D** opens the exact model with individual structure selection. **Exact exports** offers the pinned GLB download. The [source recipe](../../heart/exterior-presentation/README.md) generates the old static and animated exterior views on demand. The [r02 package](../../heart/exterior-presentation/r02/README.md) owns replay and recovery. The [publication record](snapshot-reference.json) owns the live release.
-
-### First bronchial fork
-
-From **Use Cases → Airway Review → Trace the first bronchial fork**, select **Inspect in 3D** in the candidate build to load the faired r15 at the central Y. The [r15 package](../../models/bronchial_tree/exports/first-fork-fairing-r15/README.md) owns replay. Revision history retains the r14 distal simplification and r13 source comparison, including their exact downloads and saved Stage presets.
 
 ## Owners
 
@@ -67,17 +54,10 @@ From **Use Cases → Airway Review → Trace the first bronchial fork**, select 
 
 ## FDI31 prepared specimen
 
-The [FDI31 entry](https://med-assets-model-survey.landy123007.chatgpt.site/?view=1#swirendo_fdi31)
-opens the Library specimen with its preview, review, limitations and Balanced GLB.
-The download checks the published manifest and verifies the file size and
-SHA-256 before saving. The card also links to the GitHub export.
-
-The former standalone focus review was handed off to Gallery in public version 7 on
-2026-11-19. Its archived deployment was `appgdep_6afea201fdb4819185df77820acaa74a`
-at source `75c28214f68cec33cf7a83abcab7bcdcee2d543a`. The original review and
-its evidence remain in [the specimen package](../../reviews/swirendo_fdi31/2026-10-28-balanced-focus/README.md).
-The [November 19 publication and recovery pins](snapshot-reference.json) bind
-the release that passed Chrome readback for the index, Balanced GLB and framework ZIP.
+The [FDI31 specimen](https://med-assets-model-survey.landy123007.chatgpt.site/?view=1#swirendo_fdi31)
+checks the Balanced GLB against the published manifest, size and SHA-256.
+See the [specimen package](../../reviews/swirendo_fdi31/2026-10-28-balanced-focus/README.md)
+and [publication record](snapshot-reference.json) for the archived standalone review.
 
 ## Restore and build locally
 
@@ -121,15 +101,17 @@ The command starts a disposable preview of the built app, checks the independent
 
 ### Recover a release or export the player
 
-Use the SHA-256 in the release receipt. Follow the [Object Library archive
-recovery procedure](../../transport/README.md#gallery-release-recovery) to
-download and verify a published backup. To install or repair the release from
-that verified directory, supply `--from`. The command checks the manifest and
-every member slice. An interrupted restore can resume.
+Follow [Gallery release recovery](../../transport/README.md#gallery-release-recovery)
+to verify or repair the release. Set `RELEASE` to the verified directory and
+`RELEASE_SHA256` to its manifest pin. Run the preview in its own terminal.
 
 ```sh
-node transport/tools/gallery_release.mjs restore "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --from "$VERIFIED_BACKUP"
 node sites/anatomy-gallery/tools/preview_gallery.mjs "$RELEASE" 8858
+```
+
+To export a standalone player and serve it locally, run
+
+```sh
 node transport/tools/gallery_release.mjs export "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --output "$PORTABLE"
 python3.12 -m http.server 8859 --bind 127.0.0.1 --directory "$PORTABLE"
 ```
@@ -138,13 +120,6 @@ Open `http://127.0.0.1:8859/ultrasound-player/` for the standalone player or
 `http://127.0.0.1:8859/ultrasound-player/worked/tours/` for the worked tours. The
 export includes the shared runtime, credits and licenses. When preview logs a
 missing or corrupt pack, run its restore command and retry the same route.
-
-The [Library package declarations](app/src/content/gallery/library-packages.json)
-record the Survey source revision and date for the catalogued families. Native
-3D media entries select an asset, revision and export. Retained media entries
-select a Gallery entry ID. [Candidate Library admission](#candidate-library-admission)
-binds each selection to its file identity. The `deliveryOnly` flag omits the
-archived Survey source link.
 
 ### Replay frozen v10
 
@@ -227,20 +202,14 @@ GLB bodies are in the ignored private recovery ZIP
 
 ## Candidate Library admission
 
-Repository-side preparation resolves [Library admission](library-admission.json)
-against package declarations and accepted teaching evidence. Each governed row
-pins an asset, revision and export ID with the SHA-256 and size. Each retained
-row supplies a stable Gallery entry ID, disposition and evidence. The ledger's
-path keys are issued delivery aliases. Keep an alias when its package moves.
-The packer reads the current files from the prepared bindings while retaining
-the public names and identities in the release.
+The [package declarations](app/src/content/gallery/library-packages.json) record the
+Survey revision and date. [Admission](library-admission.json) maps issued aliases to
+native asset, revision and export IDs or retained entry IDs. Preserve public names
+through package moves. `deliveryOnly` omits the archived Survey source link.
 
-The isolated Node compiler checks its routes, available downloads and
-maintained assessment bindings against the generated
-`teaching-inputs/assetkit-exports.json` and delivery indexes. The projection
-binds the accepted assessment digest without changing the signed review.
-AssetKit `impact` traces the governed refs to their Library routes. Those pins
-carry zero runtime bundle weight.
+The compiler checks routes, byte pins and accepted assessment digests against
+`teaching-inputs/assetkit-exports.json` and delivery indexes. Use AssetKit `impact`
+to trace an export to its routes.
 
 After updating a package, selection or Library route, use the current compiler
 to plan the admission refresh. Run from the repository root with Node 24, uv
@@ -272,10 +241,6 @@ planner writes only its proposal to standard output.
 
 ## Recipes and checks
 
-Restore the fixed Survey seed through [bootstrap](#restore-and-build-locally).
-Use [AssetKit](../../src/assetkit/README.md#quickstart) for current discovery.
-The original Survey generators and viewer checks remain with their historical revision.
-
 The browser checks use Playwright. Optional host overrides include
 `MODEL_SURVEY_PLAYWRIGHT_MODULE`, `MODEL_SURVEY_BROWSER` and
 `MODEL_SURVEY_PREVIEW_URL`. The Gallery browser runner prints results and saves
@@ -283,13 +248,12 @@ captures and any case receipts in case directories under `.artifacts/gallery-ver
 Set `MODEL_SURVEY_CAPTURE_DIR` for a dedicated run. Set `MODEL_SURVEY_APP_DIR` to the preview's generated app
 directory when it differs from `.local/gallery-candidate`. The Library verifier checks the built catalog against current admission and
 delivery records, exact downloads and retained rubric evidence.
-The build assembles the dated pilot, owner-held `reviews/<asset>/<review>/teaching-assessment.json` files and the [current teaching assessments](../../reviews/teaching-assessments/current-assessments.json). Each current record pins its base assessment and carries accepted changes and reviewer attribution. The [maintained selections](../../docs/gallery/maintained-selections.json) bind each export and stable learner task ID to that accepted record. The [shared resolver](../../src/med_assets/teaching.py) supplies those records to the Gallery and [scorecard](../../records/campaigns/teaching-asset-review/current-coverage.md). Run `uv run assetkit review` from the repository root to print the generated Markdown to stdout. Its tracked destination is the [Teaching register](../../docs/gallery/maintained-models.md). Run `uv run assetkit review check` to validate all accepted tasks and verify the register and scorecard. Use the [promotion workflow](../../docs/guides/teaching-assessments.md) to update the accepted state.
 
-Bind each review to the exact export's path, size and SHA-256. Use a local source path or HTTPS reference and give every reviewed image a digest and size. An optional `teachingView` selects one image for the learner. Preview verifies evidence bytes before delivery. An accepted local review can declare its exact `library/<family>/<revision>` route. Files that share a route keep their own tasks, views and scores. When a refinement candidate matches a maintained export in SHA-256 and size, the download uses that export's filename and verified bytes.
+Use the [promotion workflow](../../docs/guides/teaching-assessments.md) and
+`uv run assetkit review check` for accepted tasks, register and scorecard.
+Preview verifies file and image identities. A `teachingView` selects a learner image.
+Each export retains its own scores and tasks even when files share a Library route.
 
-The [first target review](../../records/campaigns/teaching-asset-target.md), [reopened exemptions](../../records/campaigns/teaching-exemption-recheck.md), and [refinement review](../../records/campaigns/teaching-asset-refinement.md) retain the earlier decisions and comparison evidence. The [campaign record](../../records/campaigns/teaching-asset-review.md) links to the historical coverage audit.
-
-The focused authoring run uses the same loopback runner as the full Gallery check. It exercises the real s1233 study through all four surfaces, including an unavailable comparison witness, the exact Library download, and a Stage shared view and its WebP.
 Run the browser suites against the local candidate preview with hydrated media. The default run exercises authoring, collections and the shared ovary lesson. Selecting `collections` includes the ovary lesson. Archive playback requires the restored teaching-media selection. The lesson-plates case also uses `MODEL_SURVEY_PUBLISHED_PREVIEW_URL` for the restored v10 preview to check what is included there. The packaged family bookmark replay uses the exact public and a test origin in a disposable browser. Pass the packaged project directory to `verify_survey_bookmarks.mjs`.
 
 ```sh
@@ -299,7 +263,7 @@ node --test sites/anatomy-gallery/app/tests/r2-assets.test.mjs
 node --test sites/anatomy-gallery/app/tests/fdi31-download.test.mjs
 node --test sites/anatomy-gallery/tools/pack_gallery.test.mjs sites/anatomy-gallery/tools/worked_delivery.test.mjs
 node --test sites/anatomy-gallery/tools/preview_gallery.test.mjs
-node sites/anatomy-gallery/tools/verify_gallery.mjs --authoring
+node sites/anatomy-gallery/tools/verify_gallery.mjs --case authoring
 node sites/anatomy-gallery/tools/verify_gallery.mjs
 node sites/anatomy-gallery/tools/verify_gallery.mjs --list
 node sites/anatomy-gallery/tools/verify_gallery.mjs --suite catalog --suite scenes
@@ -308,21 +272,20 @@ node sites/anatomy-gallery/tools/verify_gallery.mjs --case library
 node sites/anatomy-gallery/tools/verify_gallery.mjs --all
 ```
 
+Use `--case ovary` for bilingual entries and image recovery, `--case refinement-scenes`
+for both [shared Cardiac Atlas](../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/)
+lessons and `--case layer-lessons` for landmark marking, camera retention, rejection,
+retry and WebGL fallback. Hydrate the [right-arm](../../lessons/right-arm-parts/plates/),
+[salivary](../../lessons/salivary-practice/plates/) and [pelvic](app/src/content/gallery/part-images/)
+plates before assembly.
+
 ## Retention
 
-Keep the frozen ZIP and its delivery entry while the pinned framework or survey
-depends on it. Keep source/data/license references, publishing history,
-the authoring Git bundle and unique deployment
-archives in the existing ignored recovery locations. The ZIP is never added to
-Git. Historical source recovery also remains in the original publication manifest
-under `.local/recovery/` and publication commit
-`f69d31708d87500f761b430de1a0113294ffb1d3`.
+Keep the frozen ZIP and its delivery entry while the framework or Survey depends
+on it. Preserve source and license records, publishing ancestry, the authoring
+Git bundle and unique deployment archives in their ignored recovery locations.
+The original publication manifest in `.local/recovery/` and commit
+`f69d31708d87500f761b430de1a0113294ffb1d3` preserve historical source recovery.
 
-Stop preview users before moving their directory. Review scratch renders/captures
-by 2026-12-06; no background update or deletion is scheduled. Existing eye,
-trabecular-spacing and heart-applicability disagreements remain in the survey
-with proposed corrections; no anatomy/clinical/WebGL acceptance is implied.
-
-Exercise the two bilingual ovary entries and image recovery with `node sites/anatomy-gallery/tools/verify_gallery.mjs --ovary` using the browser settings above. The [shared Cardiac Atlas](../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/) is exercised by the `refinement-scenes` case through both ordinary Library lessons.
-
-Run `node sites/anatomy-gallery/tools/verify_gallery.mjs --case layer-lessons` with the browser settings above to exercise the six right-arm, salivary and pelvic tasks. It checks landmark marking, camera retention, exact-byte rejection, retry and usable answers with WebGL unavailable. Hydrate the [right-arm plates](../../lessons/right-arm-parts/plates/), [salivary plates](../../lessons/salivary-practice/plates/) and [pelvic plates](app/src/content/gallery/part-images/) before assembly.
+Stop preview users before moving builds. Follow [scratch retirement](../../docs/WORKFLOW.md#scratch-workspaces).
+The Survey's eye, trabecular-spacing and heart-applicability disagreements remain open.

@@ -28,33 +28,23 @@ In fetal template coordinates, the recipe converts rest glTF vertices to RAS mil
 
 The packed mesh has zero triangle intersections with the fetal skin, lungs, spine or trachea. The donor fit reduces overlap with the modeled diaphragm. The separate authored left-atrial stand-in extends up to 0.03 mm beyond the fitted exterior at the lung junction. The diaphragm and vessel overlaps are recorded as relationships between independent schematic surfaces. [Matched clay and exact saved cut](../../experiments/ultrasound-sweep/development/asset-reviews/pregnancy-mid-heart-atlas/heart-matched.webp) · [Geometry and replay receipt](heart-fit.json)
 
-## Cervical canal context
+## Standalone display recipes
 
-The `r03` [replay and source ledger](recipes/shared-context-r03/README.md) identifies the retained canal used at the mid-placenta frame-12 stop. Locate it in the lower uterine contour using the sagittal or oblique scene and full saved section. The frame-48 section misses the canal. The scene supports static orientation. Cervical length, patency, clinical measurements and diagnosis require separate evidence.
+These ports support static orientation. The saved acquisitions and Worked
+routes retain their original inputs. Use the linked recipes for replay.
 
-## Abdomen and hands
-
-The `r04` [replay and source ledger](recipes/abdomen-limbs-r04/README.md) retains six exact meshes already delivered in the named standalone sweeps. The acquisition recipe, probe poses, rasters and Worked routes retain their existing inputs.
-
-## Shared cord exterior
-
-The `r05` [display recipe](recipes/cord-r05/README.md) locates the fetal abdominal insertion and the posterior placental approach in their two frame-48 standalone sweeps. The current display runs to 6,952 triangles. The saved acquisitions and Worked sweeps retain the original 0.9 mm geometry. The coarser surface changes locally by up to 1.179 mm near the disc. Fine attachment shape, vessel tracing and clinical measurements require separate evidence.
-
-## Maternal wall, cavity and bladder
-
-The `r06` [display recipe](recipes/containers-r06/README.md) retains three exact reduced 20-week maternal context surfaces for standalone orientation. The uterus and cavity share native registration across the five mid-trimester sweeps. The placenta frame-12 view places the maternal bladder anterior to the lower uterine wall. The saved acquisitions and Worked playback retain their original context geometry.
-
-## Neuro and face orientation
-
-The [neuro and face recipe](recipes/neuro-face-r01/README.md) and [paired thalami recipe](recipes/thalami-r01/README.md) supply eleven static display ports for the 20-week standalone Mid Brain sweep. The thalami are paired in the magnified frame-20 section and oblique 3D view. Axial 3D superimposes them.
+| Package | How to inspect it | Limits |
+| --- | --- | --- |
+| [Cervical canal r03](recipes/shared-context-r03/README.md) | Placenta frame 12, sagittal or oblique scene and full section. | Frame 48 misses the canal. Length, patency and diagnosis require separate evidence. |
+| [Abdomen and hands r04](recipes/abdomen-limbs-r04/README.md) | Use the six meshes at the stops above. | The display reuses the delivered meshes. |
+| [Cord r05](recipes/cord-r05/README.md) | Frame 48 in each sweep shows the fetal insertion or placental approach. | The 6,952-triangle display differs from the 0.9 mm original by up to 1.179 mm near the disc. Avoid fine attachment, vessel tracing or measurement claims. |
+| [Maternal context r06](recipes/containers-r06/README.md) | Placenta frame 12 shows the bladder anterior to the lower uterine wall. | Uterus and cavity share native registration across five sweeps. |
+| [Brain and face](recipes/neuro-face-r01/README.md) and [thalami](recipes/thalami-r01/README.md) | Brain frame 20, magnified section and oblique 3D for paired thalami. | Axial 3D superimposes them. |
+| [Bladder](recipes/fetal-tail-r01/README.md) and [feet](recipes/feet-q12-r01/README.md) | Abdomen frame 36 for the bladder between the arteries. Spine and Limbs frame 48 for both feet. | Authored landmarks only. |
 
 ## Fetal heart and thorax
 
 The [cardiac display recipe](recipes/cardiac-landmarks-r01/README.md) supplies ten static orientation ports. At Heart frame 8 use sagittal 3D and the magnified section for the small left atrium. Use the oblique scene at the same frame to locate the diaphragm below the heart and lungs. The saved section misses the sheet.
-
-## Fetal bladder and foot landmarks
-
-The [fetal-bladder recipe](recipes/fetal-tail-r01/README.md) preserves the bladder between the umbilical arteries at Abdomen frame 36. The [feet recipe](recipes/feet-q12-r01/README.md) preserves both patterned foot landmarks at Spine and Limbs frame 48. These ports support static orientation in the authored fetus.
 
 ## Replay and verification
 

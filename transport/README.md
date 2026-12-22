@@ -2,21 +2,13 @@
 
 ## Storage policy
 
-| Owner | Role |
-| --- | --- |
-| Git | Package records, recipes, identifiers, required evidence and provenance. |
-| Git LFS | Frequently edited sources and working exports. |
-| [Object Library](#artifact-backups) | Approved public cold archives, source playback inputs and independent Gallery release recovery (`r2-object-library.landy123007.chatgpt.site`). |
-| [Gallery Site R2](#public-r2-downloads) | Immutable hash-addressed serving bucket for the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`). |
-| [Independent offline verification](../docs/BACKUP_CHECK.md) | Check a separately retained local tree or ZIP against an exact Git commit. |
+Choose [what needs to survive review](../docs/WORKFLOW.md#retention) first.
+See the [glossary](../GLOSSARY.md) for storage terms.
 
-Choose [what needs to survive review](../docs/WORKFLOW.md#retention) before selecting a store. See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
-
-### When to update what to where
-
-| Change or artifact | Destination | Auth / credential | Procedure |
+| Material | Destination | Authority | Procedure |
 | --- | --- | --- | --- |
-| Frequently edited sources & reviewed working exports (`<= 15 MiB` or exempted) | **Git / Git LFS** | GitHub push | [Git LFS lifecycle governance](#git-lfs-lifecycle-governance) |
+| Package records, recipes, identifiers, evidence and provenance | Git | GitHub push | [Independent tree or ZIP verification](../docs/BACKUP_CHECK.md) |
+| Frequently edited sources & reviewed working exports (`< 15 MiB` or exempted) | **Git / Git LFS** | GitHub push | [Git LFS lifecycle governance](#git-lfs-lifecycle-governance) |
 | On-demand editable sources, cold bulk inputs & playback ZIPs (`collection-archives.json`) | **Object Library** | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Artifact backups](#artifact-backups) |
 | New or updated Gallery release packs (`assets/sha256/<pack-sha256>`) | **Gallery Site R2** | Authorized Gallery staging allowlist | [Gallery release recovery](#gallery-release-recovery) |
 | Public-index `/assets/<sha256>/<name>` writes (`delivery-index.json`) | **Gallery Site R2** | Gallery owner session or upload token | [Upload acceptance](#upload-acceptance) |
@@ -33,10 +25,7 @@ Choose [what needs to survive review](../docs/WORKFLOW.md#retention) before sele
 
 ### Git LFS lifecycle governance
 
-Use Git LFS for frequently edited sources and reviewed working exports. Use a
-pinned collection for approved playback ZIPs and cold inputs needed for replay.
-Keep disposable build ZIPs in scratch. Review consumers, recovery and rights
-before moving a payload.
+Review consumers, recovery and rights before moving a payload. Keep disposable build ZIPs in scratch.
 
 `uv run python tools/verify.py offline` enforces
 [the LFS policy](lfs-policy.json), including the ZIP restriction, 15 MiB cap
@@ -47,11 +36,10 @@ fresh GitHub download against its size and SHA-256 before merge.
 
 ### Editable Blender sources
 
-A clean checkout can run metadata checks without these four original scenes.
-For editing or replay, restore the needed collection to the repository root.
-For a full Gallery source build restore all four and the [on-demand models](#on-demand-gallery-revisions).
-A matching local file is reused. The restore refuses a different file or linked path.
-Save edits in a new revision so that the original remains recoverable.
+Restore only the scenes needed for editing or replay. A full Gallery build needs
+all four and the [on-demand models](#on-demand-gallery-revisions). Save edits in
+a new revision. [Collection restore](#restore-an-archived-collection) reuses matching
+files and refuses conflicting bytes or linked paths.
 
 | Collection | Original file | Use |
 | --- | --- | --- |
@@ -66,7 +54,6 @@ for suffix in 01 02 03 04; do
 done
 ```
 
-For offline replay add `--from-zip PATH` to each restore with the corresponding verified ZIP.
 For loose baked textures, hydrate the donor GLBs and run `uv run python tools/restore_textures.py workshop`
 or `uv run python tools/restore_textures.py cardiac`. Restore keeps the original relative paths and
 the [original import identities](../docs/WORKFLOW.md#import-and-source-integrity).
@@ -110,7 +97,6 @@ for suffix in 01 02 03 04 05; do
 done
 ```
 
-For offline restore, supply the corresponding verified ZIP with `--from-zip`.
 [Workbench](../sites/workbench/README.md) uses the two separate review collections
 in its local review cache. The offline metadata gate checks pinned member
 manifests without fetching or installing these payloads.
@@ -161,8 +147,9 @@ When a selected ultrasound review image matches its package's committed
 the `ultrasound-review` role in the plan and catalog. Workbench uses that
 role to locate images named by current reviews. An archive member alone never creates a Workbench route. General recovery files remain in
 separate chunks when a plan selects both.
-AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction. A resumable failure leaves the
-tracked sources in place. Reuse the same reviewed plan after the reported
+AssetKit verifies historical source recovery against exact member identities. The legacy teaching-media collection pins the [Body Systems member checksum list](../lessons/body-systems/backup-sha256.txt) and names public recovery sources in `recoveryMemberBytes`. Its `mediaBytes` entries retain the local-only Gallery film restriction.
+
+A resumable failure leaves the tracked sources in place. Reuse the same reviewed plan after the reported
 provider wait or after resolving the failure. Retirement is a separate change
 that also verifies any migrated readers.
 
@@ -221,29 +208,22 @@ and the [worked exam packs](../experiments/ultrasound-sweep/gallery-worked/READM
 
 ### Gallery release recovery
 
-Use [gallery_release.mjs](tools/gallery_release.mjs) with the release directory
-and its pinned manifest SHA-256. The verified inventory lists exact Site
-storage keys and independent recovery inputs. The Object Library backup
-stores the exact manifest and pack files in one multipart archive below
-`library/med-assets/gallery/`, including the built HTML needed by the offline preview.
-Keep the server-assigned archive key, byte count and SHA-256 with the release
-receipt. The manifest retains the framework and seed pins.
+Use [gallery_release.mjs](tools/gallery_release.mjs) with the built release and its
+manifest SHA-256. Keep the independent Object Library backup (manifest, packs and
+offline HTML) under `library/med-assets/gallery/`. Record the server-assigned key,
+size and hash with the release receipt.
 
 ```sh
 node transport/tools/gallery_release.mjs inventory "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
 node transport/tools/gallery_release.mjs stage-plan "$RELEASE" --manifest-sha256 "$RELEASE_SHA256"
-node transport/tools/gallery_release.mjs restore "$FRESH_RELEASE" --manifest-sha256 "$RELEASE_SHA256" --from "$VERIFIED_BACKUP"
 ```
 
-`stage-plan` emits the verified transfer list and matching staging targets.
-Use a newly authorized staging allowlist for these keys. Probe the required
-objects first, reject conflicts in size or digest metadata, and transfer only
-missing objects. The public-index uploader below retains its own write
-admission. Use the independent backup inventory for Object Library. Keep the
-completion receipt and matching integrity metadata for a clean upload. Verify a
-fresh readback and offline playback after an interrupted upload or when the
-release qualification calls for an independent restore. The earlier playback ZIPs
-remain source-rebuild inputs.
+Use a newly authorized Gallery staging allowlist for those exact targets.
+Probe first, reject size or digest conflicts and transfer only missing objects.
+[Public index uploads](#upload-acceptance) have separate admission.
+Keep the receipt and integrity metadata. Verify fresh readback and offline
+playback after interruption or when required for qualification. Retain the
+original playback ZIPs for source rebuilds.
 
 Use the archive key and both hashes in the release receipt. Check the archive
 hash before extracting into a fresh directory.
@@ -281,8 +261,14 @@ JS
 node transport/tools/gallery_release.mjs verify "$VERIFIED_BACKUP" --manifest-sha256 "$RELEASE_SHA256"
 ```
 
-Preview the verified release directly or use `restore --from` to install missing
-or damaged packs atomically. [Run the loopback preview](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player).
+[Preview or export](../sites/anatomy-gallery/README.md#recover-a-release-or-export-the-player)
+the verified release directly. To install a fresh copy or atomically repair
+missing or corrupt packs, run the following command. It verifies the manifest
+and each member slice and can resume after interruption.
+
+```sh
+node transport/tools/gallery_release.mjs restore "$RELEASE" --manifest-sha256 "$RELEASE_SHA256" --from "$VERIFIED_BACKUP"
+```
 
 ## Public R2 downloads
 

@@ -38,8 +38,6 @@ const suites = {
 };
 const { values } = parseArgs({ options: {
   all: { type: 'boolean' },
-  authoring: { type: 'boolean' },
-  ovary: { type: 'boolean' },
   suite: { type: 'string', multiple: true },
   case: { type: 'string', multiple: true },
   list: { type: 'boolean' },
@@ -57,8 +55,6 @@ if (values.list) {
   const selected = new Set([
     ...groups,
     ...(values.case || []),
-    ...(values.authoring ? ['authoring'] : []),
-    ...(values.ovary ? ['ovary'] : []),
     ...(values.all ? Object.keys(cases) : []),
   ]);
   if (!selected.size) {

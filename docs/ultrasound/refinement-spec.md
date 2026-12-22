@@ -4,7 +4,7 @@
 
 The campaign aims to improve anatomy where it changes what a learner can see, identify or measure in a specific sweep or exam chapter. AssetKit owns reusable 3D exports, provenance and coordinate frames. The lesson owns acquisition, display, placement, saved poses and teaching claims. The ultrasound workbench owns the evidence for its task ratings. Gallery presents accepted work through its own maintained surfaces.
 
-At the 2026-11-29 closeout, the disposable pretrial and Wave 0–3A staging, delivery and capture trees were pruned. Filesystem free space increased by 24.6 GB. The [Wave 0 audit](../../records/campaigns/ultrasound-refinement/wave-0/README.md#reproduce-and-inspect), downloaded breast atlas and CT source caches passed before-and-after hash checks. Historical scratch paths in the receipts identify the original runs. Rebuild those trees from the recorded revisions and inputs for replay.
+At the 2026-11-29 closeout, the disposable pretrial and Wave 0–3A staging, delivery and capture trees were pruned. Filesystem free space increased by 24.6 GB. The [Wave 0 audit](../../records/campaigns/ultrasound-refinement/wave-0/README.md#historical-replay), downloaded breast atlas and CT source caches passed before-and-after hash checks. Historical scratch paths in the receipts identify the original runs. Rebuild those trees from the recorded revisions and inputs for replay.
 
 ## Local liver pretrial
 

@@ -29,13 +29,18 @@ The asset maintainer explicitly selects which revision carries **Recommended** f
 
 ## Making a release selection
 
-The [collection maintenance guide](../guides/collection-maintenance.md#revisions-and-editable-masters) defines the default maintained model revision, reasons to keep older revisions and the recovery requirement for on-demand editable masters.
+Use the [revision rules](../guides/collection-maintenance.md#revisions-and-editable-masters)
+and [release policy](../WORKFLOW.md#asset-releases). A sole maintained revision
+is the default recommendation. For multiple maintained revisions, record the
+[editorial choice](../../sites/anatomy-gallery/app/src/content/gallery/library-recommendations.json).
+Keep [issued revision links](../../sites/anatomy-gallery/app/src/content/gallery/library-editions.json)
+working when selecting a new export. Refresh [Library admission](../../sites/anatomy-gallery/README.md#candidate-library-admission)
+after package, recommendation or route changes.
 
-Follow the [asset release policy](../WORKFLOW.md#asset-releases) for versioning and recoverable releases. The current 3D Library declares package membership and stable revision routes in its [package declarations](../../sites/anatomy-gallery/app/src/content/gallery/library-packages.json). A newly selected teaching export in an existing asset lineage can supply its named route through the accepted assessment. The [retained asset revision routes](../../sites/anatomy-gallery/app/src/content/gallery/library-editions.json) preserve current bookmarks for accepted assessments that predate named routes. A Library entry with one maintained revision uses that revision as its candidate recommendation. The [Library recommendations](../../sites/anatomy-gallery/app/src/content/gallery/library-recommendations.json) record editorial choices where several maintained revisions are available. The [maintained selections](maintained-selections.json) bind each export and task to its accepted assessment. They generate the [Teaching register](maintained-models.md).
-
-When the package, recommendation or route changes, [refresh the candidate Library admission](../../sites/anatomy-gallery/README.md#candidate-library-admission). Repository-side preparation binds each governed export to its package and each maintained task to its accepted assessment. The compiler uses those bindings to check the Library routes. AssetKit can trace an export to each Library route where learners can find it.
-
-Assembly binds each revision’s downloads, attribution, evidence and per-export assessments. The ultrasound candidate adds package-owned packed meshes from the [assembled sweep catalog](../../experiments/ultrasound-sweep/gallery-discovery/README.md). Each exact standalone export links to the sweeps that load it. The Wave 4 selection also exposes package-owned meshes from [worked exams](../../experiments/ultrasound-sweep/gallery-worked/README.md), with links to the relevant chapters and their exact-task evidence. A multi-file Library link uses the file digest to open its assessment, with the export path as a second identifier when two filenames share the same bytes.
+Each revision links its exact downloads, attribution, reviews and consuming
+lessons, including [sweeps](../../experiments/ultrasound-sweep/gallery-discovery/README.md)
+and [Worked chapters](../../experiments/ultrasound-sweep/gallery-worked/README.md).
+Open file-specific assessments by digest and disambiguate identical files by path.
 
 ## Review coverage
 
@@ -57,8 +62,8 @@ The adrenal atlas pair has two glands in its export. A regional teaching view ca
 
 A new revision with no assessment displays **Unrated** and offers the rubric. A partially scored revision labels each missing axis **Unrated**. Looking at r04’s review while browsing r05 keeps both version labels visible. A named teaching total carries its task and points to the corresponding review.
 
-[Gallery product requirements](README.md) · [Existing Model Survey](../../sites/anatomy-gallery/README.md)
+Use the [teaching target](../guides/asset-quality.md#resolve-the-teaching-target)
+for component and assembly reviews. Each export keeps its own assessment and
+teaching view. The collection records whether its learner actions worked.
 
-The [discovery audit and pilot](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/AG-GAL-018-reconcile-library-revisions.md) account for public exports and replay inputs. The [teaching asset review](../../records/campaigns/teaching-asset-review.md) covers the current starting files. The [second cohort](../../records/work-items/items/AG-GAL-025-assess-next-teaching-cohort.md) adds the skin envelope, right rotator cuff and illustrative thyroid.
-
-For local teaching, promote the exact file that supports the maintained task. In a multi-export package, the isolated component and the contextual assembly each retain their own assessment. A file-specific link selects its own ratings and teaching view. A collection records whether its required learner actions worked in their reviewed settings. See the [teaching target](../guides/asset-quality.md#resolve-the-teaching-target).
+[Gallery requirements](README.md) · [Build and verify](../../sites/anatomy-gallery/README.md)

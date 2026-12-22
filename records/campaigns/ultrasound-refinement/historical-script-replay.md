@@ -8,7 +8,7 @@ cd .artifacts/ultrasound-historical-replay
 export PYTHONPATH="$PWD/src:$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
-This checkout also contains the browser scripts linked from the wave records, including the Wave 3A placenta and breast checks. The [Wave 0 audit](wave-0/README.md#reproduce-and-inspect) remains with its summary ledger.
+This checkout also contains the browser scripts linked from the wave records, including the Wave 3A placenta and breast checks. The [Wave 0 audit](wave-0/README.md#historical-replay) remains with its summary ledger.
 
 Run the commands from the root of that checkout and keep their scratch outputs there or give them explicit absolute paths. Stage independent input files where the linked packet expects them. Hydrate the exact LFS inputs listed by the packet. Use the archived scripts together because some resolve their sibling modules, data and output paths from their own location.
 
