@@ -71,6 +71,30 @@ or `uv run python tools/restore_textures.py cardiac`. Restore keeps the original
 the [original import identities](../docs/WORKFLOW.md#import-and-source-integrity).
 Gallery continues to serve the same hash-addressed downloads.
 
+### UV layouts
+
+The 17 Workshop diagrams and one static Cardiac Atlas diagram are optional
+drawings of existing polygon UVs. Editing and rendering use the UVs in the
+meshes directly. The cardiac texture plate and model ZIP need the cardiac PNG.
+
+Use Blender 5.2.3 with its Python 3.13 ABI. Install Pillow in scratch once.
+Run the command for the desired package from the repository root. The Workshop
+uses its hydrated compact scene. The cardiac replay uses the [restored static atlas](#editable-blender-sources).
+
+```sh
+uv pip install --target .artifacts/uv-pillow --python-version 3.13 --only-binary :all: Pillow==12.2.0
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  --python tools/restore_uv_layouts.py -- workshop .artifacts/uv-pillow
+
+uv run python transport/tools/restore_collection.py imported-blender-sources-03
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  --python tools/restore_uv_layouts.py -- cardiac .artifacts/uv-pillow
+```
+
+[Replay](../tools/restore_uv_layouts.py) checks every PNG against the original
+import checksum before installing any of that package's layouts under `textures/`.
+It refuses conflicting files. No unwrap or texture bake is needed.
+
 ### On-demand Gallery revisions
 
 The [Gallery admission ledger](../sites/anatomy-gallery/library-admission.json)

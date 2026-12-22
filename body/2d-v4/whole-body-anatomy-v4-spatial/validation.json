@@ -17,88 +17,13 @@
   "all_parts_have_visible_pixels": true,
   "all_part_geometry_preserved": true,
   "all_part_crops_have_nonzero_dimensions_and_clearance": true,
-  "fresh_raster_contact_sheets": "contact-sheets/primary-01.png through primary-09.png",
   "visual_review": {
     "status": "passed",
     "date": "2026-10-21",
     "primary_parts_reviewed": 54,
     "variants_reviewed": 15,
     "regions_reviewed": 21,
-    "method": "Inspected fresh primary renders on nine large contact sheets, all 15 named variants on three sheets, and all 21 regions on six sheets. Re-inspected the revised abdomen, isolated tissue contexts and pelvic bony locator after the final export-only refinements.",
-    "reviewed_contact_sheets": [
-      {
-        "file": "contact-sheets/primary-01.png",
-        "sha256": "79be30376a75882526467a763b2643692c3358d7046e899678cb98334d3a860d"
-      },
-      {
-        "file": "contact-sheets/primary-02.png",
-        "sha256": "e92dd63aa767d857064b9fa87905b4e00262573ad2273ab2a7477132e19080d6"
-      },
-      {
-        "file": "contact-sheets/primary-03.png",
-        "sha256": "23abaf31576f955f3ba5f764bdd593f82106cd2702a914b8aa8b62565e9be862"
-      },
-      {
-        "file": "contact-sheets/primary-04.png",
-        "sha256": "584769d3b69909f8a0a47054b329ced06434e7131bd8a4f6b4ebae21ff9deef3"
-      },
-      {
-        "file": "contact-sheets/primary-05.png",
-        "sha256": "e09571942db0c41d8b28b98c88cea40b7c58a080dd7ee16aeaf4e24eb03e6a6f"
-      },
-      {
-        "file": "contact-sheets/primary-06.png",
-        "sha256": "75497509a0945f2a34f118c0d58783bb608c132e2de5d491193846f610ffa454"
-      },
-      {
-        "file": "contact-sheets/primary-07.png",
-        "sha256": "cab5b6007858681d9d5b7e4da64c0702457c9929cfe2155b55fd312b484c6f57"
-      },
-      {
-        "file": "contact-sheets/primary-08.png",
-        "sha256": "85e1f548e3c1b841f55385209f029411fd430b957aa0e41b7748cca74ca5b5fb"
-      },
-      {
-        "file": "contact-sheets/primary-09.png",
-        "sha256": "18a629e66b0d7bdde78b474d12ed608dedce89245d10d653ba65d75c9044ebae"
-      },
-      {
-        "file": "contact-sheets/regions-01.png",
-        "sha256": "3a18a1e876f5dc2ffe10ab6018b5bffd627311488ca935c27945c2c608cc4e4b"
-      },
-      {
-        "file": "contact-sheets/regions-02.png",
-        "sha256": "bf08b08d90f89487c8380e888872df6de1ded1332a506934eff5cd20d1e282e2"
-      },
-      {
-        "file": "contact-sheets/regions-03.png",
-        "sha256": "c087d3f8b472dcf9c6546710465bad1c5822bc54eecae90b708022a22bffdc1e"
-      },
-      {
-        "file": "contact-sheets/regions-04.png",
-        "sha256": "df9a8b83e1f91390bbb3665ae9f08527583178b589d617d8e2cf4d7dc313bfaf"
-      },
-      {
-        "file": "contact-sheets/regions-05.png",
-        "sha256": "1910517cad0b2d6ae57d417378c7acf2aedf5af3aa17d552f890a4bd7a326e56"
-      },
-      {
-        "file": "contact-sheets/regions-06.png",
-        "sha256": "2040f3a9ed65e549366ff04a295885bb26219e94d548838876566e0356a802e4"
-      },
-      {
-        "file": "contact-sheets/variants-01.png",
-        "sha256": "21f955f2aec351154707e29cbf79b282fcc30b63d3c4db0acad4477fa5ebbe75"
-      },
-      {
-        "file": "contact-sheets/variants-02.png",
-        "sha256": "84c322d0323e0f908a086eb5c3b13106484644cc07e6da262e4c3f8c60107e31"
-      },
-      {
-        "file": "contact-sheets/variants-03.png",
-        "sha256": "a67cc61b8378a4caaf19dbb91b0dc55c89f00f2a06fa2394f0ad4d10c78f2bc7"
-      }
-    ],
+    "method": "Inspected all primary, variant and regional renders. Re-inspected the revised abdomen, isolated tissue contexts and pelvic bony locator after the final export-only refinements.",
     "findings": [
       "Every primary contains one presentation view; paired structures or a distributed network within a single view are intentional. No distant overview or inset duplicates remain in primary crops.",
       "All primary and named-variant silhouettes have visible pixels, positive crop dimensions and padding. No accidental anatomy clipping was observed.",

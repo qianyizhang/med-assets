@@ -42,7 +42,7 @@
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "5a52373f78a34b4a79d161c67fb5978e8dd73dfc785a63bee31de4b98a34efd5"
+              "sha256": "fd71fa53fa35132145a65c7aeeb9db3415ba050a4a048d9508fb1b38bf8214bf"
             },
             {
               "path": "body-3d-assets/author_clean_sections.py",
@@ -67,7 +67,7 @@
                 "asset": "anatomy:heart:cardiac-atlas-static",
                 "member": "docs/README.md"
               },
-              "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
+              "sha256": "d7158c4cee91ce408e0ac81c2a63ce9032c9d5bd37acc5c82a0fced2e1dd7311"
             },
             {
               "path": {
@@ -100,7 +100,7 @@
                 "asset": "anatomy:heart:cardiac-atlas-static",
                 "member": "docs/README.md"
               },
-              "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
+              "sha256": "d7158c4cee91ce408e0ac81c2a63ce9032c9d5bd37acc5c82a0fced2e1dd7311"
             },
             {
               "path": {

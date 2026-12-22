@@ -269,7 +269,10 @@ Object Library downloads. A second sync reused every object. This removes 145 MB
 a hydrated checkout. Original import records and Gallery download identities stay fixed.
 
 Of the remaining 96 imports (108.6 MB), 36 already ship through Gallery.
-Keep all 96 in LFS for now. The most promising retirement is the dated contact sheets.
+After retiring the historical sheets and reproducing every UV diagram, 60 imports
+(102.3 MB) remain in LFS. The [original import](https://github.com/qianyizhang/med-assets/tree/82bc1c6bb32aae9da3392c995df212b7edb098fc/body/2d-v4/whole-body-anatomy-v4-spatial)
+preserves the complete validation report and checksum list. A fresh GitHub LFS
+fetch verified all 18 sheets against the import ledger.
 
 | Files | MB | Use and decision |
 | ---: | ---: | --- |
@@ -277,6 +280,6 @@ Keep all 96 in LFS for now. The most promising retirement is the dated contact s
 | 10 | 7.41 | Cardiac Atlas RAS-mm STLs. Retain issued downloads. |
 | 4 | 0.99 | Two breathing end phases and two synthetic heart views. Retain issued downloads. |
 | 18 | 2.90 | Workshop and heart roughness maps. Keep for baked materials. |
-| 18 | 2.25 | UV layouts. Prove exact regeneration before removing. |
-| 18 | 4.00 | [Spatial contact sheets](../../body/2d-v4/whole-body-anatomy-v4-spatial/contact-sheets/). Retire with their validation references if the original review revision suffices. |
+| 18 | 2.25 | [UV diagrams](../../transport/README.md#uv-layouts). Regenerate on demand from the frozen meshes. All 18 matched the original PNG hashes. |
+| 18 | 4.00 | [Spatial review](../../body/2d-v4/whole-body-anatomy-v4-spatial/README.md#review-and-historical-identities). Retired the sheets and file inventory. Kept the dated findings and geometry checks. |
 | 6 | 4.20 | [Synthetic heart imaging](../../heart/synthetic-imaging/beating-heart/imaging/README.md). Keep the NPZ for volume replay and five teaching comparison PNGs. |

@@ -7,9 +7,11 @@ from geometry_inputs import ensure_geometry_exports, GEOMETRY
 parser = argparse.ArgumentParser()
 parser.add_argument("--model-only", action="store_true", help="package the model without requiring rendered media")
 model_only = parser.parse_args().model_only
-ensure_geometry_exports()
-ensure_wall_textures()
 R=Path(__file__).resolve().parent
+if not (R / 'Cardiac_Atlas.blend').is_file():
+    parser.error("Restore imported-blender-sources-03 before packaging the static atlas.")
+ensure_wall_textures(layout=True)
+ensure_geometry_exports()
 scripts=['build_heart.py','heart_geometry.py','finalize_and_render.py','bake_tissue_atlas.py','post_bake_finalize.py','export_details.py','export_meshes.py','prepare_portable_exports.py','fix_continuous_controls.py','render_animation.py','compose_animation.py','render_remaining.py','create_teaching_plates.py','render_normal_diagnostic.py','verify_final_model.py','package_deliverables.py','texture_inputs.py','geometry_inputs.py']
 files=[R/'Cardiac_Atlas.blend',*[R/x for x in scripts],R/'geometry_spec.json',R/'vessel_geometry.json',R/'anatomy_manifest.json']
 files+=list((R/'docs').glob('*'))+list((R/'exports').rglob('*'))

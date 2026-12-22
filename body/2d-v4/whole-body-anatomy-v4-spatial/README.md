@@ -50,10 +50,11 @@ No reference-image directory is bundled.
 
 ## Review and historical identities
 
-`validation.json` and its 18 hash-bound `contact-sheets/` images retain the
-2026-10-21 review of primary, variant and regional drawings. They are historical
-evidence, not a fresh review of later edits. `SHA256SUMS.txt` and the manifest's
-`sourceInputSHA256` retain that original snapshot. Current import exceptions are
+`validation.json` summarizes the 2026-10-21 review of primary, variant and regional
+drawings. Its findings apply only to the original artwork. The
+[import revision](https://github.com/qianyizhang/med-assets/tree/82bc1c6bb32aae9da3392c995df212b7edb098fc/body/2d-v4/whole-body-anatomy-v4-spatial) preserves the full review, its 18 sheets
+and the original `SHA256SUMS.txt`. For replay, use Git LFS in a separate checkout
+of `82bc1c6b`. The manifest retains `sourceInputSHA256`. Current import exceptions are
 recorded in [current-import-overrides.json](../../../sources/imports/current-import-overrides.json).
 The current manifest binds edited head, abdomen and urinary SVGs to their current
 bytes; their original derivation and review identities remain unchanged.

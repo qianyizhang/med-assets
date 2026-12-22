@@ -35,7 +35,7 @@ To add a card, place a `gallery-card.json` beside its workbench `reviews.json`, 
 
 ### Files in the imported atlas packages
 
-The Static Cardiac Atlas entry attaches the ten RAS-mm STL exports and editable Blender file to its [static ED delivery](../../docs/gallery/routes-and-api.md#page-links). The original **All indexed files** disclosure is available on the family overview. For the original texture study, use the [retained UV layout and texture maps](../../heart/Cardiac_Atlas/textures/), [normal-map measurements](../../heart/Cardiac_Atlas/textures/Normal_QA.json) and [diagnostic render recipe](../../heart/Cardiac_Atlas/render_normal_diagnostic.py). The imported guide’s render paths refer to its original distribution.
+The Static Cardiac Atlas entry attaches the ten RAS-mm STL exports and editable Blender file to its [static ED delivery](../../docs/gallery/routes-and-api.md#page-links). The original **All indexed files** disclosure is available on the family overview. For the original texture study, use the [UV layout replay](../../transport/README.md#uv-layouts), [texture maps](../../heart/Cardiac_Atlas/textures/), [normal-map measurements](../../heart/Cardiac_Atlas/textures/Normal_QA.json) and [diagnostic render recipe](../../heart/Cardiac_Atlas/render_normal_diagnostic.py). The imported guide’s render paths refer to its original distribution.
 
 The Breathing collection includes the editable assembly and the authored diaphragm clip. The [replay recipe](../../body/breathing/README.md#replay-and-verify) regenerates the ten organ clips from Workshop meshes and checks them against the [animation manifest](../../body/breathing/animation-manifest.json). Keep the [attribution](../../body/breathing/NOTICE.md) with the clips.
 
