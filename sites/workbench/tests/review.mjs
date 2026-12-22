@@ -241,13 +241,16 @@ try {
     const revision = approved.binding.split('@')[1].split(':')[0];
     const revisionNode = page.locator('#asset-revisions > details > summary').filter({hasText: revision + ' · '});
     if (!await revisionNode.evaluate(summary => summary.parentElement.open)) await revisionNode.click();
-    await page.locator('#asset-revisions .export-uses summary').filter({hasText: /^torso · /}).click();
-    const exportRow = page.locator('#asset-revisions .export-uses').filter({has: page.locator('summary').filter({hasText: /^torso · /})});
+    const exportRow = revisionNode.locator('..').locator('.export-uses').filter({
+      has: page.locator('summary').filter({hasText: /^torso · /}),
+    });
+    await exportRow.locator('summary').click();
+    const use = exportRow.locator('li').filter({has: page.getByRole('link', {name: approved.title, exact: true})});
     const recipe = await exportRow.getByRole('link', {name: 'Open recipe'}).getAttribute('href');
     assert.ok((await page.request.get(new URL(recipe, page.url()).href)).ok());
-    const acquisition = new URL(await exportRow.getByRole('link', {name: approved.title}).getAttribute('href'));
+    const acquisition = new URL(await use.getByRole('link', {name: approved.title, exact: true}).getAttribute('href'));
     assert.equal(acquisition.searchParams.get('frame'), String(approved.frames[0]));
-    const comparison = await exportRow.getByRole('link', {name: 'Open comparison'}).getAttribute('href');
+    const comparison = await use.getByRole('link', {name: 'Open comparison'}).getAttribute('href');
     assert.equal(new URL(comparison, page.url()).hash, '#' + keys[0]);
     assert.equal(await page.locator('#build-freshness').isVisible(), false);
     if (process.env.WORKBENCH_SCREENSHOT_DIR) {

@@ -827,7 +827,10 @@ async function main() {
   const meshes = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([name, path]) =>
     [name, await meshBytes(page.request, path)])));
   const hashes = Object.fromEntries(Object.entries(meshes).map(([name, bytes]) => [name, sha(bytes)]));
-  assert.notEqual(hashes.thyroid, hashes.carotid);
+  assert.equal(hashes.thyroid, hashes.carotid);
+  for (const id of ['thyroid-right', 'thyroid-left', 'carotid-right', 'carotid-left']) {
+    assert.equal(manifest.sweepHashes[id].torso, hashes.thyroid);
+  }
   assert.equal(hashes.gallbladder, manifest.sweepHashes.gallbladder.gallbladder);
   assert.equal(hashes.liverGallbladder, manifest.sweepHashes.liver.gallbladder);
   const neck = await page.evaluate(async () => {
@@ -845,7 +848,8 @@ async function main() {
   assert.equal(carotid.meshDigest, shapeDigest(meshes.carotid, 1.5));
   assert.equal(right.variantId, left.variantId);
   assert.equal(carotid.variantId, otherCarotid.variantId);
-  assert.notEqual(right.variantId, carotid.variantId);
+  assert.equal(right.variantId, carotid.variantId);
+  assert.notEqual(right.key, carotid.key);
   await page.locator('#region').selectOption(right.region);
   const all = page.locator('#all-tours');
   const sweeps = page.getByRole('checkbox', { name: 'Select all in Standalone sweeps', exact: true });
@@ -895,11 +899,14 @@ async function main() {
   await ready(page, right.key);
   await reveal(third);
   await third.check();
-  assert.equal(await page.locator('#asset-parts a[data-variant]').count(), 2,
-    'A separately fitted carotid exterior must remain its own variant.');
-  await openVariant(page, carotid.key);
+  assert.equal(await page.locator('#asset-parts a[data-variant]').count(), 1,
+    'Thyroid and carotid sweeps share one exterior with distinct acquisitions.');
+  const carotidUse = page.locator('#part-uses a[href=' + JSON.stringify('#' + carotid.key) + ']');
+  await reveal(carotidUse);
+  await carotidUse.click();
+  await ready(page, carotid.key);
   assert.equal(await page.locator('#mesh-file').getAttribute('href'),new URL(files.carotid,study).href);
-  await capture(page, 'asset-fitted-variants');
+  await capture(page, 'asset-shared-exterior');
   await all.check();
   assert.equal(await all.isChecked(), true);
   assert.ok(await sweeps.isChecked());

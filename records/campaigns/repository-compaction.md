@@ -158,8 +158,9 @@ filename search must leave exact evidence, recipe inputs and downloads intact.
 
 - **Checkout** · A fresh GitHub LFS fetch matched 24 original GLBs (146,711,872
   bytes). [On-demand hydration](../../transport/README.md#on-demand-gallery-revisions)
-  restored all 24. The final local checkout uses their original pointers. This
-  preserves remote storage and public URLs.
+  restored all 24. That checkpoint retained the original pointers. The
+  [next change](#tracked-assets-and-comparison-retirement--2026-12-22) replaced
+  them with verified Object Library recovery.
 - **Rollback** · Replaced the source adapter with the [frozen v10 rehearsal](../../sites/anatomy-gallery/README.md#replay-frozen-v10).
   The restored app passed Worker and Chrome checks on both test origins. All
   1,246 indexed assets resolved locally. The archive depends on the delivery
@@ -172,3 +173,33 @@ filename search must leave exact evidence, recipe inputs and downloads intact.
   `c48c13cf9753c581f08259f873505f9396a52393b010ef1ba2bde4029d711835`.
   Replay with the [candidate builder and browser checks](../../sites/anatomy-gallery/README.md#restore-and-build-locally).
   No deployment or new teaching acceptance.
+
+### Tracked assets and comparison retirement · 2026-12-22
+
+Compared with `df449728`, `3feeb801` and the import update `0469ab43` remove
+398 tracked files net and about 203 MB from a hydrated checkout. Git history
+and remote LFS storage remain intact. No deployment or teaching decision changed.
+
+- **Recover** · Seven [Object Library collections](../../transport/collection-archives.json)
+  under `gallery-replay-and-wave5a` passed anonymous readback and restoration
+  of 24 GLBs and 313 images. Plan SHA-256
+  `8b1f3c14ef60e99efa81a224d2a61b93d7de9e0e9aab3650a8148fe54ce2e4c6`.
+  [Model replay](../../transport/README.md#on-demand-gallery-revisions)
+  reproduced the accepted liver GLB. [Heart export](../../heart/synthetic-imaging/beating-heart/imaging/README.md#files-and-reproducibility)
+  matched all nine import hashes and the registration check.
+- **Retire** · The [comparison audit](ultrasound-refinement/wave-5a/README.md#comparison-retirement)
+  separates current tasks and recorded failures from 29 superseded comparisons.
+  Workbench staged 268 Wave 5A images and omitted all 80 retired images. Keep
+  the historical commits for the old Survey tools and [Worked migrations](../../experiments/ultrasound-sweep/gallery-worked/README.md#rebuild-the-canonical-local-packs).
+  Use PR artifacts for supporting inspection media tied to a tested revision.
+  A review link alone does not justify a runtime reader.
+- **Verify** · Payload integrity and AssetKit passed, including the optional
+  geometry test after restore. Two offline [Gallery builds](../../sites/anatomy-gallery/README.md#restore-and-build-locally)
+  matched on HTML and manifest
+  `d080664e0b010613ffeb7a7770f35cef4e6a9cf8dae81eecddcbfeb569578414`.
+  Local Chrome covered Library downloads, teaching views, Worked exams,
+  recovery and the frozen v10 rehearsal.
+  Workbench Review, Playback and Assets passed with the comparison selector scoped
+  to the approved revision and acquisition. Check the shared s1127 torso as
+  one shape with distinct acquisition links. Expecting separate carotid and
+  thyroid geometry would reinstate the retired fits.
