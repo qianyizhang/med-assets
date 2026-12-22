@@ -11,7 +11,9 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-TOOLS = runpy.run_path(str(HERE.parent / "refinement-economy/trial.py"))
+sys.path[:0] = [str(HERE.parent), str(ROOT / "src")]
+from cameras import camera_views, open_model
+from med_assets.glb_selection import identity
 SELECT = runpy.run_path(str(HERE.parent / "refinement-form/render-selections.py"))
 CONFIG = json.loads((HERE.parent / "target-form/economy-settings.json").read_text())
 ROWS = {x["name"]: x for x in CONFIG}
@@ -29,7 +31,7 @@ def record_part(obj, out):
 
 def scene_and_views(key, binding, folder, side):
     row = ROWS.get(key, {})
-    scene, meshes = TOOLS["VIEWS"]["open_model"](binding)
+    scene, meshes = open_model(binding)
     if key == "anatomy-workshop-r1":
         scene, meshes = SELECT["snapshot_visible_meshes"](meshes)
     objects = {obj.name: obj for obj in meshes}
@@ -58,7 +60,7 @@ def scene_and_views(key, binding, folder, side):
             ]
         }
     if key == "lymph":
-        colors = runpy.run_path(str(HERE.parent / "refinement-risk/render.py"))[
+        colors = runpy.run_path(str(HERE.parent / "target-risk/risk_scene.py"))[
             "COLORS"
         ]
         for name, obj in objects.items():
@@ -109,7 +111,7 @@ def main():
             if side == "edition":
                 binding = {**binding, "path": str((build / binding["path"]).resolve())}
             row, scene, objects = scene_and_views(key, binding, folder, side)
-            matches = TOOLS["camera_views"](row, scene, objects, folder, side, matches)
+            matches = camera_views(row, scene, objects, folder, side, matches)
             stats = {}
             for name, obj in objects.items():
                 obj.data.calc_loop_triangles()
@@ -124,7 +126,7 @@ def main():
                 f"Clean imports disagree on triangles or object identity: {key}"
             )
         result[key]["sectionInputs"] = {
-            p.name: TOOLS["identity"](p.read_bytes())
+            p.name: identity(p.read_bytes())
             for p in sorted(folder.glob("*.npz"))
         }
         (output / "render.json").write_text(json.dumps(result, indent=2) + "\n")

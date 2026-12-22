@@ -15,7 +15,7 @@ from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-CAMERAS = HERE.parent / "2026-11-22-body-cardiovascular-digestive-endocrine/render.py"
+CAMERAS = HERE.parent / "cameras.py"
 MODELS = {
     "lymph": (
         "models/lymph-collecting-routes/source-context-r01/selected-source-routes.glb",

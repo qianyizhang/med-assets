@@ -2,12 +2,14 @@
 import argparse
 import json
 from pathlib import Path
-import runpy
 import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PREVIOUS = HERE.parent / "refinement-economy"
+sys.path[:0] = [str(HERE.parent), str(ROOT / "src")]
+from cameras import camera_views
+from med_assets.mesh_contraction import contract
 
 
 def main():
@@ -35,7 +37,6 @@ def main():
     if not out.is_relative_to(ROOT / ".artifacts"):
         parser.error("Choose a fresh directory under .artifacts")
     out.mkdir(exist_ok=False, parents=True)
-    run_trial = runpy.run_path(str(PREVIOUS / "trial.py"))["run"]
     results = []
     for name, settings in plans.items():
         if name not in selected:
@@ -45,7 +46,7 @@ def main():
         folder.mkdir()
         print(f"START {name}", flush=True)
         try:
-            results.append(run_trial(row, folder, render=True))
+            results.append(contract(row, folder, camera_views))
         except (OSError, ValueError) as error:
             results.append({"name": name, "error": str(error)})
             print(f"FAILED {name}: {error}", flush=True)

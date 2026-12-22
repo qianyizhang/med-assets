@@ -16,7 +16,7 @@
           "evidence": [
             {
               "path": "r02/README.md",
-              "sha256": "02be46c97f1bdf69a64c1f4010925ddeea90e90be07ff81be232643d8490a08d"
+              "sha256": "7d0ad50ec2f791de3aeb90037f71e37624d36d40d05324dcdfd216c771c16b09"
             },
             {
               "path": "r02/inputs.json",
@@ -154,7 +154,7 @@
           "status": "retained",
           "recipeEvidence": {
             "path": "adrenal-study-r03/README.md",
-            "sha256": "eb462fcfa2912262385a5ef43e7031421155bc3cdb351a3b27ae38f6119beaae"
+            "sha256": "ba5074a8fc2026ae78fb4b657a01bc51486fbcbaf18ba2eb1bd4208b455a7839"
           },
           "sourceIds": [
             "source:totalsegmentator:s1233-adrenal-case-reference"
@@ -252,7 +252,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "adrenal-study-r05/README.md",
-            "sha256": "6ee76782f558ac3f3bbffe211e816fe5f7860c56f298bd67c2d9ed4d59c3ea97"
+            "sha256": "3ac815a66da759031740f9dd661e68b86ee98e01bd1b6f2c32e2d6944ba0d947"
           },
           "sourceIds": [
             "source:totalsegmentator:s1233-adrenal-case-reference",

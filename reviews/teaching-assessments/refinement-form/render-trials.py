@@ -1,7 +1,6 @@
 """Clean-import exact candidate GLBs and compare in matched neutral cameras."""
 
 import argparse
-from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import sys
@@ -11,16 +10,11 @@ from mathutils import Quaternion, Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-CAMERAS = HERE.parent / "2026-11-22-body-cardiovascular-digestive-endocrine" / "render.py"
+sys.path.insert(0, str(HERE.parent))
+import cameras as camera_tools
+
 AIRWAY = ROOT / "reviews/bronchial_tree/2026-11-21-distal-simplification-trial/views.json"
 THYROID = ROOT / "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/raster-bindings.json"
-
-
-def load_camera_tools():
-    spec = spec_from_file_location("campaign_cameras", CAMERAS)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def cameras(key):
@@ -42,10 +36,10 @@ def cameras(key):
     return rows + [("rear-band", list(pos), list(q), .041)]
 
 
-def capture(key, kind, inputs, output, tools):
+def capture(key, kind, inputs, output):
     identity = inputs["control"] if kind == "original" else inputs["trial"]
     path = input_dir / identity["file"] if kind == "trial" else ROOT / identity["path"]
-    if tools.identity(path) != {k: identity[k] for k in ("sha256", "bytes")}:
+    if camera_tools.identity(path) != {k: identity[k] for k in ("sha256", "bytes")}:
         raise ValueError(f"Wrong input bytes: {path}")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path), merge_vertices=False)
@@ -55,7 +49,7 @@ def capture(key, kind, inputs, output, tools):
         raise ValueError("Expected one mesh on clean reimport")
     obj = meshes[0]
     obj.data.calc_loop_triangles()
-    camera = tools.configure(scene)
+    camera = camera_tools.configure(scene)
     if key == "bronchial_tree":
         scene.render.resolution_y = 544
     camera.data.clip_start = .001
@@ -67,7 +61,7 @@ def capture(key, kind, inputs, output, tools):
         camera.rotation_quaternion = Quaternion(rotation)
         camera.data.ortho_scale = scale
         name = f"{key}-{kind}-{label}.png"
-        view = tools.shot(scene, camera, meshes, [0, 0, 0], output / name, False, fixed=True)
+        view = camera_tools.shot(scene, camera, meshes, [0, 0, 0], output / name, False, fixed=True)
         del view["direction"]
         view["rotation"] = list(rotation)
         views.append(view)
@@ -81,13 +75,12 @@ def main():
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    tools = load_camera_tools()
     input_dir = args.input
     inputs = json.loads((input_dir / "trial-build.json").read_text())
     args.output.mkdir(exist_ok=False, parents=True)
     record = {"blender": bpy.app.version_string, "build": bpy.app.build_hash.decode(), "assets": {}}
     for key, row in inputs.items():
-        record["assets"][key] = {kind: capture(key, kind, row, args.output, tools)
+        record["assets"][key] = {kind: capture(key, kind, row, args.output)
                                  for kind in ("original", "trial")}
     (args.output / "trial-render.json").write_text(json.dumps(record, indent=2) + "\n")
 

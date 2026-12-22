@@ -1,20 +1,13 @@
-"""Render paired whole-model checks of the TAQ-005 exact exports."""
+"""Shared clean import and orthographic framing for matched teaching views."""
 
 import hashlib
-import json
+import re
 from pathlib import Path
-import sys
 
 import bpy
 from mathutils import Vector
 
 ROOT = Path.cwd()
-INPUT = Path(sys.argv[sys.argv.index("--") + 1])
-OUTPUT = Path(sys.argv[sys.argv.index("--") + 2])
-
-# Most native GLBs are upright on Blender Z. Posterior is essential for
-# adrenals, pulmonary vein, and parathyroid rather than an anterior default.
-POSTERIOR = {"09", "18", "19", "22"}
 NEUTRAL = (0.51, 0.43, 0.38)
 SIZE = 640
 
@@ -86,8 +79,7 @@ def frame_camera(camera, framed, direction):
 
 def shot(scene, camera, meshes, direction, path, palette, visible=None, fixed=False):
     if not fixed:
-        framed = visible if path.name == "01-heart-lung.png" else meshes
-        frame_camera(camera, framed, direction)
+        frame_camera(camera, meshes, direction)
     shown = meshes if visible is None else visible
     for obj in meshes:
         obj.hide_render = obj not in shown
@@ -107,68 +99,37 @@ def shot(scene, camera, meshes, direction, path, palette, visible=None, fixed=Fa
     }
 
 
-def set_motion_sample(scene, row, index):
-    if row["id"] != "06":
-        return
-    scene.frame_set(1 if index == 0 else 11)
-    for obj in scene.objects:
-        if obj.type == "MESH":
-            obj.data.update()
-
-
-def capture(row):
-    scene, meshes = open_model(row)
+def camera_views(row, scene, objects, folder, side, bindings):
     camera = configure(scene)
-    stats = []
-    for obj in meshes:
-        obj.data.calc_loop_triangles()
-        stats.append({
-            "name": obj.name,
-            "triangles": len(obj.data.loop_triangles),
-            "materials": len(obj.material_slots),
-        })
-        for material in obj.data.materials:
-            if material and material.node_tree:
-                shader = next((node for node in material.node_tree.nodes
-                               if node.type == "BSDF_PRINCIPLED"), None)
-                if shader and not shader.inputs["Base Color"].is_linked:
-                    material.diffuse_color = shader.inputs["Base Color"].default_value
-    side = 1 if row["id"] in POSTERIOR else -1
-    main = (.23, side, .12)
-    reverse = (-.59, -side, .33)
-    number = row["id"]
-    set_motion_sample(scene, row, 0)
-    views = [shot(scene, camera, meshes, main, OUTPUT / f"{number}-main.png", True)]
-    motion = None
-    if number == "06":
-        set_motion_sample(scene, row, 1)
-        motion = shot(scene, camera, meshes, main, OUTPUT / "06-frame11.png", True, fixed=True)
-        set_motion_sample(scene, row, 0)
-    views.append(shot(scene, camera, meshes, reverse, OUTPUT / f"{number}-reverse.png", False))
-    if motion:
-        views.append(motion)
-    if row["id"] in {"12", "17"}:
-        source = [obj for obj in meshes if obj.name.endswith("| source surface")]
-        if len(source) != 1:
-            raise ValueError(f"Expected one source surface in {row['path']}")
-        section = [obj for obj in meshes if obj not in source]
-        groups = (("all", meshes), ("source", source), ("section", section))
-        for name, visible in groups:
-            views.append(shot(scene, camera, meshes, main, OUTPUT / f"{row['id']}-{name}.png", False, visible))
-    if row["id"] == "01":
-        visible = [obj for obj in meshes if obj.name == "Heart | source surface" or "Lung " in obj.name]
-        views.append(shot(scene, camera, meshes, main, OUTPUT / "01-heart-lung.png", False, visible))
-    return {**row, "views": views, "objects": stats, "blendFrame": scene.frame_current}
-
-
-def main():
-    OUTPUT.mkdir(exist_ok=False, parents=True)
-    report = {"blender": bpy.app.version_string, "build": bpy.app.build_hash.decode(), "rows": []}
-    for entry in json.loads(INPUT.read_text())["rows"]:
-        row = {key: entry[key] for key in ("id", "family", "path", "sha256", "bytes")}
-        report["rows"].append(capture(row))
-        (OUTPUT / "render.json").write_text(json.dumps(report, indent=2) + "\n")
-
-
-if __name__ == "__main__":
-    main()
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.film_transparent = True
+    result = []
+    for index, view in enumerate(row["views"]):
+        visible = [o for n, o in objects.items()
+                   if not view.get("visible") or re.search(view["visible"], n, re.I)]
+        framed = [o for n, o in objects.items()
+                  if re.search(view["focus"], n, re.I)] if view.get("focus") else visible
+        if not framed:
+            raise ValueError(f"No matched focus for {row['name']} {view}")
+        direction = view["direction"]
+        if bindings is None:
+            frame_camera(camera, framed, direction)
+            camera.data.ortho_scale *= view.get("zoom", 1.)
+            if "offset" in view:
+                camera.location += Vector(view["offset"])
+        else:
+            binding = bindings[index]
+            camera.location = binding["location"]
+            camera.rotation_mode = "QUATERNION"
+            camera.rotation_quaternion = binding["rotation"]
+            camera.data.clip_start = binding["clip"][0]
+            camera.data.clip_end = binding["clip"][1]
+            camera.data.ortho_scale = binding["ortho"]
+        output = folder / f"{side}-{index}.png"
+        info = shot(scene, camera, list(objects.values()), direction, output,
+                             view.get("palette", True), visible, fixed=True)
+        result.append({"file": output.name, "sha256": info["sha256"], "camera": direction,
+                       "location": list(camera.location), "rotation": list(camera.rotation_quaternion),
+                       "clip": [camera.data.clip_start, camera.data.clip_end],
+                       "ortho": camera.data.ortho_scale})
+    return result

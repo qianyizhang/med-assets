@@ -12,7 +12,7 @@ from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-VIEWS = HERE.parent / "2026-11-22-body-cardiovascular-digestive-endocrine" / "render.py"
+VIEWS = HERE.parent / "cameras.py"
 OVARY = ROOT / "reviews/ovaries/2026-11-21-form-assessment-r01/views.json"
 AIRWAY = HERE.parent / "refinement-form/trial-render.json"
 
@@ -184,7 +184,6 @@ def compare(kind, base, edited, check_contacts):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("unused")
     parser.add_argument("output", type=Path)
     parser.add_argument("--bronchial", type=Path)
     parser.add_argument("--ovary", type=Path)

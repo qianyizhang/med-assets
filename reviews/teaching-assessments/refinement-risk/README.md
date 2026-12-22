@@ -17,26 +17,8 @@ This follow-up covers the ten exports below 3 for fidelity or teaching readabili
 | [Stomach exterior and rugae](views/stomach-exterior-and-section.jpg) | The points identify the authored mucosal detail and section edge in the same matched-source replay. All eleven folds belong to the section visibility set. The [section provenance](../2026-11-22-body-cardiovascular-digestive-endocrine/README.md) distinguishes the independent alternatives. |
 | [Parathyroid targets and companion](views/parathyroids-targets-and-companion.jpg) | The two panels identify their respective files. The [companion review](../../parathyroids/2026-10-25-localization-r01/README.md) records same-source thyroid context. Clean import matched every gland vertex between the two display frames within 0.0001 mm. The target-only export cannot supply the missing thyroid landmark. |
 
-## Replay the plates
+## Historical plate replay
 
-Run from the repository root with hydrated inputs. Use Blender 5.2.3 LTS Release Candidate and Pillow 11.3.0 for this replay. Restore the [original UFF review PNGs](../../../sites/anatomy-gallery/README.md#restore-original-review-pngs) before composing the plate. Every command writes a new output directory.
-
-```sh
-risk=reviews/teaching-assessments/refinement-risk
-digestive=reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine
-urinary=reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary
-out=.artifacts/taq-010-replay
-mkdir "$out"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$risk/render.py" -- "$out/focused"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python models/eye_anterior_segment/recipes/detail_review.py -- --output "$out/eye"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$digestive/render.py" -- "$digestive/render-receipt.json" "$out/digestive"
-blender --background --factory-startup --disable-autoexec --threads 3 --python-exit-code 1 \
-  --python "$urinary/bladder-view.py" -- "$out/bladder"
-uv run --with Pillow==11.3.0 python "$risk/plates.py" --render "$out/focused" --eye "$out/eye" --digestive "$out/digestive" \
-  --bladder "$out/bladder" --output "$out/plates"
-```
+The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/refinement-risk) are preserved at `470bbfe4`.
 
 The [render receipt](render-receipt.json) records exact model identities, selection sets and camera settings. The [plate receipt](plate-receipt.json) pins the inspected output files. Platform and encoder differences can change replay bytes. The learner images are small JPEGs derived from identified source render and overlay records. Retain them with their recipes while they are active Library or lesson evidence.

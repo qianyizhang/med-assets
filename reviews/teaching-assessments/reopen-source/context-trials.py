@@ -1,5 +1,6 @@
 """Render actual clean imports with fixed fields and test native-frame spatial context."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -14,8 +15,7 @@ from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = Path(sys.argv[sys.argv.index("--") + 2]).resolve()
-BASE = runpy.run_path(str(HERE.parent / "2026-11-22-body-cardiovascular-digestive-endocrine/render.py"))
+BASE = runpy.run_path(str(HERE.parent / "cameras.py"))
 OVARY = ROOT / "models/ovaries/exports/hra-ovary-tubal-r01/ovary-tubal-context.glb"
 BRAIN = ROOT / "models/brain/exports/bodyparts3d-4.0-atlas-r2/brain-source-frame.glb"
 HYPO = ROOT / "models/hypothalamus/exports/source-candidate-01/hypothalamus_source_frame.glb"
@@ -393,6 +393,11 @@ def material_views():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("scratch", type=Path)
+    parser.add_argument("--materials", action="store_true")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    OUT = args.scratch.resolve()
     results = {}
     for k, func in (
         ("ovary", ovary),
@@ -403,5 +408,5 @@ if __name__ == "__main__":
     ):
         results[k] = func()
         (OUT / "context-trials.json").write_text(json.dumps(results, indent=2) + "\n")
-    if "--materials" in sys.argv:
+    if args.materials:
         material_views()

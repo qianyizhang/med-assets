@@ -26,16 +26,10 @@ Blender 5.2.3 LTS Release Candidate `fab76e95306d` loaded each hydrated GLB in a
 
 The [motion sample](motion.json) comes from the exact delivered .blend. It records evaluated Blender world-space bounds, with +Z superior and the coordinates in metres. It compares frames 1, 49 and 121 rather than assuming identical endpoints. The [candidate view receipt](motion-compare.json) binds the rendered frames to the same assembly. The candidate is reviewed as a supplement alongside the [existing phase renders](../../../body/breathing/README.md#files-and-attribution). The review captures and assembly trajectory checks establish scoped local evidence without a specialist or browser-motion acceptance.
 
-Replay the eight raw motion frames from the repository root with the exact assembly hydrated and an unused output directory.
-
-```sh
-blender --background --factory-startup --disable-autoexec --threads 6 --python-exit-code 1 \
-  --python reviews/teaching-assessments/2026-11-22-respiratory/compare-motion.py \
-  -- .artifacts/respiratory-motion-replay
-```
+The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-22-respiratory) are preserved at `470bbfe4`.
 
 The retained JPEGs use 500 × 500 Lanczos-resized tiles with phase and view labels above each panel. Their encoded hashes are in the candidate receipt. The raw capture script records the same camera and pose bindings independently of the labeled composition.
 
 The replay reproduced the camera and selection receipts exactly. Across eight raw captures, the maximum difference was one 8-bit RGB code value and the mean absolute difference was under 0.00004 code values per channel.
 
-Run `blender --background --factory-startup --disable-autoexec --threads 6 --python-exit-code 1 --python reviews/teaching-assessments/2026-11-22-respiratory/neutral-motion.py -- .artifacts/respiratory-neutral-replay` for the [neutral phase pair and exact assembly inventory](neutral-motion.json). The mesh inventory counts loop triangles by material slot and connected pieces after welding identical local-coordinate vertices in each mesh. Action channels are F-curves associated with each object's or shape key's assigned action slot.
+See the [neutral phase pair and exact assembly inventory](neutral-motion.json). The mesh inventory counts loop triangles by material slot and connected pieces after welding identical local-coordinate vertices in each mesh. Action channels are F-curves associated with each object's or shape key's assigned action slot.

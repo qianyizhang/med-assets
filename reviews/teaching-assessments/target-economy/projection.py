@@ -3,21 +3,22 @@
 import argparse
 import json
 from pathlib import Path
-import runpy
 import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PREVIOUS = HERE.parent / "refinement-economy"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(HERE.parent), str(ROOT / "src")]
+from cameras import camera_views
+from med_assets.blender_scene import scene_import
+from med_assets.glb_selection import identity
 from med_assets.glb import decode
 from med_assets.glb_projection import count_triangles, project, verify
 
-def run(task, options, folder, helpers):
+def run(task, options, folder):
     control = ROOT / task["path"]
     data = control.read_bytes()
-    identity = helpers["identity"]
     if identity(data) != {key: task[key] for key in ("sha256", "bytes")}:
         raise ValueError(f"Wrong or unhydrated control {control}")
     source, original_binary = decode(data)
@@ -27,7 +28,6 @@ def run(task, options, folder, helpers):
         raise ValueError("Projection did not save bytes")
     candidate = folder / "candidate.glb"
     candidate.write_bytes(edition)
-    scene_import, camera_views = (helpers[key] for key in ("scene_import", "camera_views"))
     scene, objects, stats = scene_import(control)
     bindings = camera_views(task, scene, objects, folder, "control", None)
     scene, objects, after = scene_import(candidate)
@@ -57,7 +57,6 @@ def main():
     out.mkdir(exist_ok=False, parents=True)
     options = json.loads((HERE / "projections.json").read_text())
     controls = json.loads((PREVIOUS / "trials.json").read_text())
-    helpers = runpy.run_path(str(PREVIOUS / "trial.py"))
     results = []
     for task in controls:
         name = task["name"]
@@ -66,7 +65,7 @@ def main():
         folder = out / name
         folder.mkdir()
         plan = options[name]
-        results.append(run({**task, "views": plan.get("views", task["views"])}, plan, folder, helpers))
+        results.append(run({**task, "views": plan.get("views", task["views"])}, plan, folder))
         (out / "index.json").write_text(json.dumps(results, indent=2) + "\n")
 
 

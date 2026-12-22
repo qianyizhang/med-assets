@@ -8,11 +8,11 @@ The five selectable objects retain the s1233 frame, names, anatomy IDs, laterali
 
 The two glands are reconstructed from the same-case [r02 label-derived surfaces](../r02/README.md) on a 0.6 mm work grid. The acquisition label spacing was 1.5 mm. The kidneys and all three pancreatic shells retain the [r04 exterior geometry](../adrenal-study-r04/README.md). Credit Jakob Wasserthal, TotalSegmentator contributors and University Hospital Basel under the [s1233 source terms](../../../body/anatomy-workshop-r1/docs/licenses/NOTICE.md).
 
-The field smooths the main gland face more strongly across axial steps and narrows its kernel at the two ends. A finer local field preserves the right inferior cleft present in consecutive traced sections. The lowest traced slices guide a small upward turn at the outside of each terminal plate. That rounding and the one closed tunnel per gland are editorial. Three earlier pancreatic tunnel closures remain. The left distal tip, right superior apex, right inferior plate and cleft can be checked in the [case sections](../../../reviews/endocrine-locator/adrenal-study-r05/case-sections.png). For an external comparison of the major planes and finish, see Mikael Häggström’s [gross specimen photograph](https://commons.wikimedia.org/wiki/File:Adrenal_glands.jpg).
+The field smooths the main gland face more strongly across axial steps and narrows its kernel at the two ends. A finer local field preserves the right inferior cleft present in consecutive traced sections. The lowest traced slices guide a small upward turn at the outside of each terminal plate. That rounding and the one closed tunnel per gland are editorial. Three earlier pancreatic tunnel closures remain. The left distal tip, right superior apex, right inferior plate and cleft can be checked in the [case sections](../../../reviews/endocrine-locator/adrenal-study-r05/display/case-sections.webp). For an external comparison of the major planes and finish, see Mikael Häggström’s [gross specimen photograph](https://commons.wikimedia.org/wiki/File:Adrenal_glands.jpg).
 
 ## Replay
 
-Use Blender 5.2.3 and Python 3.12 from the repository root. Hydrate the r04 GLB and restore the SHA-pinned r02 GLB from the [r02 recipe](../r02/README.md) or the [teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media). Use fresh output directories. On this Mac obtain command-specific approval for the first headless Blender invocation.
+Use Blender 5.2.3 and Python 3.12 from the repository root. Hydrate the r04 GLB and rebuild the SHA-pinned r02 GLB using the [r02 recipe](../r02/README.md). Use fresh output directories. On this Mac obtain command-specific approval for the first headless Blender invocation.
 
 ```sh
 python3.12 -m venv .artifacts/adrenal-r05-python
@@ -21,7 +21,7 @@ python3.12 -m venv .artifacts/adrenal-r05-python
 
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   -P assemblies/endocrine-locator/adrenal-study-r05/build.py -- \
-  --case .artifacts/body-systems-refinement-2026-11-19/endocrine/s1233-adrenals.glb \
+  --case .artifacts/endocrine-replay/s1233-adrenals.glb \
   --science-python .artifacts/adrenal-r05-python/bin/python \
   --output .artifacts/gallery-surface-r05/adrenal-replay
 ```

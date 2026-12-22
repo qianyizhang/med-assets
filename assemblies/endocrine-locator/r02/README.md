@@ -36,7 +36,7 @@ retain the source components. [Exact inputs](inputs.json) ·
 [Part and render review](../../../reviews/endocrine-locator/r02/README.md).
 
 Restore the r01 locator GLB with the
-[teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+[teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 Set `S1233_MASK_DIR` to the retained s1233 NIfTI segmentations. Use the
 [Workshop Python stack](../../workshop-s1233/README.md#source-and-build) and
 Blender 5.2.3. On macOS get command-specific approval before the first

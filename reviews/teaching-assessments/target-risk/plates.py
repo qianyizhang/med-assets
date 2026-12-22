@@ -3,13 +3,81 @@
 import argparse
 import json
 from pathlib import Path
-import runpy
+from hashlib import sha256
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-HERE = Path(__file__).resolve().parent
-SHARED = runpy.run_path(str(HERE.parent / "refinement-risk/plates.py"))
-Plate = SHARED["Plate"]
+FONT = "sources/fonts/dejavu/DejaVuSans.ttf"
+PAPER = "#f6f4ef"
+INK = "#23282d"
+BACKGROUND = "#303437"
+WHITE = "#fff7e7"
+GOLD = "#ffcf76"
+
+
+def identity(path):
+    data = path.read_bytes()
+    return {"sha256": sha256(data).hexdigest(), "bytes": len(data)}
+
+
+def load_image(path, expected=None):
+    if expected and identity(path) != {key: expected[key] for key in ("sha256", "bytes")}:
+        raise ValueError(f"Wrong image bytes: {path}")
+    with Image.open(path) as image:
+        return image.convert("RGBA")
+
+
+def text(draw, at, content, size, color=INK):
+    draw.text(at, content, font=ImageFont.truetype(FONT, size), fill=color)
+
+
+def dash(draw, left, right, y, color):
+    for x in range(left, right, 18):
+        draw.line((x, y, min(x + 10, right), y), fill=color, width=2)
+
+
+def outline(image, mask, color):
+    border = mask.getchannel("A").point(lambda value: 255 if value > 96 else 0)
+    border = border.filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))
+    edge = Image.new("RGBA", image.size, color)
+    edge.putalpha(border)
+    return Image.alpha_composite(image, edge)
+
+
+class Plate:
+    def __init__(self, width, height, title, subtitle):
+        self.image = Image.new("RGB", (width, height), PAPER)
+        self.draw = ImageDraw.Draw(self.image)
+        text(self.draw, (20, 12), title, 32)
+        text(self.draw, (20, 57), subtitle, 22)
+
+    def panel(self, image, rect, title, crop=None):
+        x, y, width, height = rect
+        text(self.draw, (x, y), title, 23)
+        y += 32
+        source = image if crop is None else image.crop(crop)
+        source = source.resize((width, height), Image.Resampling.LANCZOS)
+        self.draw.rectangle((x, y, x + width - 1, y + height - 1), fill=BACKGROUND)
+        self.image.paste(source, (x, y), source)
+        return x, y
+
+    def pin(self, panel, text_pos, tip, label, color=WHITE):
+        x, y = panel
+        px, py = x + text_pos[0], y + text_pos[1]
+        tx, ty = x + tip[0], y + tip[1]
+        font = ImageFont.truetype(FONT, 22)
+        width = self.draw.textlength(label, font=font)
+        # Connect at the nearest edge of the label so the leader never crosses letters.
+        stem = px if tx < px else min(tx, px + width)
+        self.draw.line((stem, py + 13, tx, ty), fill=color, width=2)
+        self.draw.ellipse((tx - 4, ty - 4, tx + 4, ty + 4), fill=color, outline=INK, width=1)
+        self.draw.text((px, py), label, fill=color, font=font, stroke_fill=INK, stroke_width=2)
+
+    def foot(self, y, *lines):
+        for i, line in enumerate(lines):
+            if self.draw.textlength(line, font=ImageFont.truetype(FONT, 21)) > self.image.width - 40:
+                raise ValueError(f"Caption exceeds plate width: {line}")
+            text(self.draw, (20, y + i * 30), line, 21)
 
 
 def frames(folder, receipt="receipt.json"):
@@ -18,7 +86,7 @@ def frames(folder, receipt="receipt.json"):
 
     def load(stem):
         file = stem + ".png"
-        return SHARED["load"](folder / file, views[file])
+        return load_image(folder / file, views[file])
 
     return load, views
 
@@ -48,8 +116,8 @@ def parathyroid(folder, output):
                     upper = name.startswith("Superior")
                     label = ("L" if left else "R") + (" upper" if upper else " lower")
                     plate.pin(pane, (14 if left else 262, 17 if upper else 228), tip, label)
-    SHARED["text"](plate.draw, (20, 100), "Original · isolated gland component", 21)
-    SHARED["text"](plate.draw, (20, 439), "Updated · same-source thyroid and the original four glands", 21)
+    text(plate.draw, (20, 100), "Original · isolated gland component", 21)
+    text(plate.draw, (20, 439), "Updated · same-source thyroid and the original four glands", 21)
     plate.foot(775, "In the posterior view the left and right sides retain their atlas positions in both rows.",
                "One atlas example. The thyroid’s central projection has an unassigned identity.")
     save(plate, output, "parathyroid")
@@ -74,7 +142,7 @@ def breathing(folder, output):
         crest = alpha.getbbox()[1]
         guide = raw("candidate-1-isolated").getchannel("A").getbbox()[1]
         h = lambda v: round((v - crop[1]) * height / (crop[3] - crop[1]))
-        SHARED["dash"](plate.draw, pane[0] + 25, pane[0] + target - 25, pane[1] + h(guide), SHARED["GOLD"])
+        dash(plate.draw, pane[0] + 25, pane[0] + target - 25, pane[1] + h(guide), GOLD)
         crest_x = next(x for x in range(640) if alpha.getpixel((x, crest)) > 0)
         plate.pin(pane, (215, 160), (round(crest_x * target / 640), h(crest)), "Dome crest")
     for i, (frame, title) in enumerate(((1, "Original · frame 1"), (49, "Original · frame 49"))):
@@ -98,7 +166,7 @@ def cardiac(folder, output):
         x = 20 + i * 270
         panel = raw(f"{side}-{phase}-phase")
         if side == "candidate" and phase:
-            panel = SHARED["outline"](panel, raw("candidate-0-phase"), "#ddd6b4")
+            panel = outline(panel, raw("candidate-0-phase"), "#ddd6b4")
         plate.panel(panel, (x, 108, 250, 364), label, crop)
     plate.foot(539, "Brown aorta · fixed reference. Gold ventricular wall · 5.05 mm maximum sampled displacement.",
                "The largest 24 fps sample falls at 0.333 s. The pale outline shows the reference silhouette.",
@@ -199,7 +267,7 @@ def lymph(folder, output):
             x, y = 20 + col * 388, 106 + row * 288
             image = raw(f"{side}-{angle}-{mode}")
             if mode == "interior":
-                image = SHARED["outline"](image, raw(f"{side}-{angle}-capsule"), "#e6e6df")
+                image = outline(image, raw(f"{side}-{angle}-capsule"), "#e6e6df")
             plate.panel(image, (x, y, 368, 251), title, crop)
     plate.foot(690, "Ochre follicles, purple paracortex, blue medulla. The outline is the projected capsule edge.",
                "The capsule aperture and medullary clefts remain in the source. Their exact identities are unassigned.")

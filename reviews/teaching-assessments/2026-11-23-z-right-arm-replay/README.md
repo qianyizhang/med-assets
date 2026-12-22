@@ -53,31 +53,9 @@ that destination succeeded with four exact active deliveries. The check used
 base revision `3db3f60` plus the shared-replay changes represented by the exact
 asset identities in the [assessments](campaign-assessments.json).
 
-## Reproduce the three current teaching plates
+## Historical plate replay
 
-Run from the repository root with the assessed GLBs hydrated. The
-[renderer](render.py) reads their identities from the assessment and renders the
-six crops. It uses the original joint camera contract and the retained ulnar
-view targets with [shared scene setup](../../../lessons/right-arm-parts/arm_scene.py).
-The [plate script](plates.py) owns the bilingual titles, legend
-and projected label positions. Verification checks each produced WebP against
-its recorded byte count and SHA-256.
-
-```sh
-right_arm_plate_replay="$(mktemp -d)"
-blender --background --factory-startup --disable-autoexec --threads 6 --python-exit-code 1 \
-  --python reviews/teaching-assessments/2026-11-23-z-right-arm-replay/render.py -- \
-  --out "$right_arm_plate_replay/renders"
-python3 reviews/teaching-assessments/2026-11-23-z-right-arm-replay/plates.py \
-  --input "$right_arm_plate_replay/renders" --out "$right_arm_plate_replay/plates" --verify
-```
-
-Verified byte for byte on macOS with Blender 4.3.2 using Cycles CPU and
-Python 3.9.6 with Pillow 11.3.0, FreeType 2.13.3 and libwebp 1.5.0.
-The default fonts are macOS Arial
-(`/System/Library/Fonts/Supplemental/Arial.ttf`) and STHeiti Medium
-(`/System/Library/Fonts/STHeiti Medium.ttc`). Use the same font files for
-exact replay through `--latin-font` and `--chinese-font` on other installs.
+The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-23-z-right-arm-replay) are preserved at `470bbfe4`.
 
 Z-Anatomy / BodyParts3D geometry and rendered evidence use CC BY-SA 4.0, with
 historical BodyParts3D / DBCLS CC BY-SA 2.1 Japan credit.

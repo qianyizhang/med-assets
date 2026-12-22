@@ -31,7 +31,7 @@ pack=reviews/teaching-assessments/refinement-form
 scratch=.artifacts/taq-011-replay
 python3.12 "$pack/surface-trials.py" "$scratch/models"
 blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/render-selections.py" -- "$scratch/selection" "$scratch/selection"
+  --python "$pack/render-selections.py" -- "$scratch/selection"
 blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
   --python "$pack/render-trials.py" -- "$scratch/models" "$scratch/trials"
 python3.12 "$pack/compose-plates.py" "$scratch/selection" "$scratch/plates" --trials "$scratch/trials"

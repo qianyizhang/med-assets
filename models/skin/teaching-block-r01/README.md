@@ -1,6 +1,6 @@
 # Skin section and nail unit
 
-Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../sites/body-systems-survey/README.md#restore-the-media).
+Restore the local Blender scene and GLB files from the [body-systems teaching backup](../../../lessons/body-systems/README.md#restore-the-media).
 
 Use the [BP3D envelope](../exports/bp3d-envelope-r01/README.md) for whole-body orientation, then open [the cut sections](skin-block.glb). At the skin cut face, the thin superficial epidermis dips into the deeper dermis. The dark hair passes through its cut follicular sheath. The teal eccrine coil drains through a separate duct and open pore. The lobules belong to the subcutaneous tissue. The second section shows the nail plate over the pink bed and the mauve matrix under its proximal root. Each structure has a named mesh in the GLB and [editable Blender scene](skin-block.blend). Select a named object and use Local View to isolate it.
 

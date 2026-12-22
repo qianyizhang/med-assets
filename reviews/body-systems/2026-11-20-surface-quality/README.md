@@ -12,16 +12,13 @@ The terminal cutaway now shows where air can pass. The s1233 adrenal group keeps
 
 ![Matched pairs showing the original capped airspace connector, terraced kidney and squared nail tip alongside their revised surfaces.](comparison.jpg)
 
+The [original full-size views](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/body-systems/2026-11-20-surface-quality/views) include the seated and lifted nail, the paired airspace renders and both adrenal projections.
+
 The views are fresh Blender renders from clean GLB imports. Each pair shares camera, orthographic scale, lighting and exposure. The airspace and nail originals use native materials. The earlier gallery used brighter display colors and showed the nail lifted. The main nail comparison uses the seated pose on both sides. Each row above uses the same crop for both models.
 
 ## Terminal airspaces
 
 Follow air through the bronchiole into a shared duct and its recesses.
-
-| View | Original | Updated |
-| --- | --- | --- |
-| Isometric | ![Original terminal airspaces, isometric](views/airspaces/original-iso.png) | ![Updated terminal airspaces, isometric](views/airspaces/updated-iso.png) |
-| Orthographic | ![Original terminal airspaces, orthographic](views/airspaces/original-ortho.png) | ![Updated terminal airspaces, orthographic](views/airspaces/updated-ortho.png) |
 
 | Axis | Original → updated | Reason |
 | --- | ---: | --- |
@@ -36,11 +33,6 @@ Follow air through the bronchiole into a shared duct and its recesses.
 
 Locate both adrenal glands relative to their respective kidneys and the intervening pancreas.
 
-| View | Original | Updated |
-| --- | --- | --- |
-| Isometric | ![Original adrenals in their scan frame, isometric](views/adrenal/original-iso.png) | ![Updated adrenals in their scan frame, isometric](views/adrenal/updated-iso.png) |
-| Orthographic | ![Original adrenals in their scan frame, orthographic](views/adrenal/original-ortho.png) | ![Updated adrenals in their scan frame, orthographic](views/adrenal/updated-ortho.png) |
-
 | Axis | Original → updated | Reason |
 | --- | ---: | --- |
 | Fidelity | 3 → 3 | All five label identities and seven surface components survive, including both small pancreatic shells. The largest sampled two-way deviation was 1.189 mm against the r02 surface on a 1.5 mm grid. Direct agreement with the raw scan was outside this comparison. |
@@ -54,11 +46,6 @@ Locate both adrenal glands relative to their respective kidneys and the interven
 
 Trace the nail from the root under the fold, across the supporting bed and out to the unsupported free edge.
 
-| View | Original | Updated |
-| --- | --- | --- |
-| Isometric | ![Original seated nail unit, isometric](views/nail/original-iso.png) | ![Updated seated nail unit, isometric](views/nail/updated-iso.png) |
-| Orthographic | ![Original seated nail unit, orthographic](views/nail/original-ortho.png) | ![Updated seated nail unit, orthographic](views/nail/updated-ortho.png) |
-
 | Axis | Original → updated | Reason |
 | --- | ---: | --- |
 | Fidelity | 3 → 4 | The original already passed two sampled plate-contact checks, which earns it credit here. The revised plate crowns in both axes and retains five named parts. Twenty samples across the fold, matrix and bed met the 0.0025 mm contact tolerance. The distal sample has 0.262 mm clearance in the illustrative frame. |
@@ -66,7 +53,7 @@ Trace the nail from the root under the fold, across the supporting bed and out t
 | Teaching readability | 2 → 3 | The straight view shows the darker proximal matrix, the bed beneath the plate and the gap at the tip. They remain identifiable in grayscale. The far-side margin is foreshortened in the oblique view. The optional lifted view exposes the bed. |
 | Mesh economy | 2 → 3 | 2,416 → 4,076 triangles across the same five parts. Most of the increase goes to the digit contour and crowned plate. One extra material primitive distinguishes the free edge within the same shell. The full original GLB also carries a skin block, so whole-file byte savings would misstate the comparison. |
 
-[Updated GLB](../../../models/skin/nail-study-r02/nail.glb) · [Sources and replay](../../../models/skin/nail-study-r02/README.md) · [Per-part measurements](views/nail/metrics.json) · [Views and model hashes](views/nail/renders.json) · [Lifted original](views/nail/original-lifted-iso.png) · [Lifted update](views/nail/updated-lifted-iso.png)
+[Updated GLB](../../../models/skin/nail-study-r02/nail.glb) · [Sources and replay](../../../models/skin/nail-study-r02/README.md) · [Per-part measurements](views/nail/metrics.json) · [Views and model hashes](views/nail/renders.json)
 
 ## Selection
 

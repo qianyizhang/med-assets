@@ -24,7 +24,7 @@ command-specific approval before the first headless Blender command.
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   -P assemblies/endocrine-locator/adrenal-study-r03/build.py -- \
-  --source .artifacts/body-systems-refinement-2026-11-19/endocrine/s1233-adrenals.glb \
+  --source .artifacts/endocrine-replay/s1233-adrenals.glb \
   --output .artifacts/gallery-quality-2026-11-20/adrenal-replay
 ```
 

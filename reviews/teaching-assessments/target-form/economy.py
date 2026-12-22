@@ -10,53 +10,57 @@ import bpy
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE = HERE.parent / "refinement-form"
-TRIAL = HERE.parent / "refinement-economy/trial.py"
+sys.path[:0] = [str(HERE.parent), str(ROOT / "src")]
+from cameras import camera_views, open_model
+from med_assets.glb import decode
+from med_assets.glb_selection import identity
+from med_assets.blender_scene import scene_import
+from med_assets.mesh_contraction import contract, geometry_replacements, lossless_budget, replace_accessors, verify_streams
 PACKED = HERE / "economy-settings.json"
 
 
-def run_economy(row, folder, tools):
-    run = tools["run"]
+def run_economy(row, folder):
     if row["name"] != "heart":
-        return run(row, folder, True)
+        return contract(row, folder, camera_views)
     # The shared static gate excludes texture/motion by default. The exact
     # heart has PBR images and one transform-only clip, independent of mesh
     # indices. Use the same checked accessor operations and verify untouched
     # image and animation data before running the clean import comparison.
     data = (ROOT / row["path"]).read_bytes()
-    if tools["identity"](data) != {key: row[key] for key in ("sha256", "bytes")}:
+    if identity(data) != {key: row[key] for key in ("sha256", "bytes")}:
         raise ValueError("Heart control identity changed")
-    source, binary = tools["decode"](data)
+    source, binary = decode(data)
     if (source.get("skins") or len(source.get("animations", [])) != 1
             or [c["target"]["path"] for c in source["animations"][0]["channels"]] != ["translation"]):
         raise ValueError("Expected the one pinned transform-only clip")
-    edited, relocated, sparse, parts, count, reduced = tools["geometry_replacements"](
+    edited, relocated, sparse, parts, count, reduced = geometry_replacements(
         row, source, binary, row["worldSpan"])
-    result = {"name": row["name"], "control": {"path": row["path"], **tools["identity"](data), "triangles": count},
+    result = {"name": row["name"], "control": {"path": row["path"], **identity(data), "triangles": count},
               "parts": parts, "candidate": None, "bindings": {},
-              "losslessBudget": tools["lossless_budget"](*tools["decode"](data)),
+              "losslessBudget": lossless_budget(*decode(data)),
               "rejectedPreview": any(part.get("rejectedPreview") for part in parts)}
-    scene, meshes, inventory = tools["scene_import"](ROOT / row["path"])
-    result["bindings"]["control"] = tools["camera_views"](row, scene, meshes, folder, "control", None)
+    scene, meshes, inventory = scene_import(ROOT / row["path"])
+    result["bindings"]["control"] = camera_views(row, scene, meshes, folder, "control", None)
     if edited:
-        candidate = tools["replace_accessors"](source, binary, edited, relocated, sparse)
-        tools["verify_streams"](data, candidate, edited, relocated)
+        candidate = replace_accessors(source, binary, edited, relocated, sparse)
+        verify_streams(data, candidate, edited, relocated)
         output = folder / ("rejected-preview.glb" if result["rejectedPreview"] else "candidate.glb")
         output.write_bytes(candidate)
-        scene, meshes, after = tools["scene_import"](output)
+        scene, meshes, after = scene_import(output)
         if inventory.keys() != after.keys() or any(
             left[key] != after[name][key]
             for name, left in inventory.items() for key in left if key != "triangles"
         ):
             raise ValueError("Heart scene, transforms or materials changed after reimport")
-        result["candidate"] = {"path": str(output.relative_to(ROOT)), **tools["identity"](candidate),
+        result["candidate"] = {"path": str(output.relative_to(ROOT)), **identity(candidate),
                                "triangles": reduced}
-        result["bindings"]["candidate"] = tools["camera_views"](
+        result["bindings"]["candidate"] = camera_views(
             row, scene, meshes, folder, "candidate", result["bindings"]["control"])
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
 
-def vagina(control, candidate, folder, tools):
+def vagina(control, candidate, folder):
     render_tools = runpy.run_path(str(HERE / "render.py"))
     row = {"views": [
         {"direction": (1, -.21, .16), "palette": False},
@@ -70,23 +74,22 @@ def vagina(control, candidate, folder, tools):
     names = "|".join(keep)
     row["views"][1].update(visible=names)
     row["views"][2].update(visible=names, focus=names)
-    original = tools["camera_views"](row, before_scene, registry, folder, "control", None)
+    original = camera_views(row, before_scene, registry, folder, "control", None)
     scene, objects = render_tools["import_meshes"](candidate)
     after = render_tools["packed"](objects)
     exact = render_tools["compare"]("ovary", before, after, False)
     row["views"][1].pop("visible")
     row["views"][2].pop("visible")
     row["views"][2].pop("focus")
-    updated = tools["camera_views"](row, scene, objects, folder, "candidate", original)
-    result = {"control": tools["identity"](control.read_bytes()), "candidate": tools["identity"](candidate.read_bytes()),
+    updated = camera_views(row, scene, objects, folder, "candidate", original)
+    result = {"control": identity(control.read_bytes()), "candidate": identity(candidate.read_bytes()),
               "bindings": {"control": original, "candidate": updated}, "exactRetained": exact}
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
-def workshop(control, folder, tools):
+def workshop(control, folder):
     selectors = runpy.run_path(str(BASE / "render-selections.py"))
-    campaign = tools["VIEWS"]
-    source, meshes = campaign["open_model"]({
+    source, meshes = open_model({
         "path": str(control), "sha256": "c773480a49471e697e12ca1a710a4c93314217a8683e6ab224b3fa83d9a12fbc",
         "bytes": 17571351,
     })
@@ -96,7 +99,7 @@ def workshop(control, folder, tools):
     chosen = rows[1][3]
     row = {"views": [{"direction": shot[1], "focus": "|".join(chosen),
                        "visible": "|".join(shot[3] or ()), "palette": False} for shot in rows]}
-    base = tools["camera_views"](row, scene, inventory, folder, "control", None)
+    base = camera_views(row, scene, inventory, folder, "control", None)
     for obj in meshes:
         obj.data.calc_loop_triangles()
     before = {obj.name: len(obj.data.loop_triangles) for obj in meshes}
@@ -115,8 +118,8 @@ def workshop(control, folder, tools):
         mesh = obj.evaluated_get(depsgraph).data
         mesh.calc_loop_triangles()
         after[obj.name] = len(mesh.loop_triangles)
-    trial = tools["camera_views"](row, scene, inventory, folder, "trial", base)
-    result = {"control": tools["identity"](control.read_bytes()), "before": before, "after": after,
+    trial = camera_views(row, scene, inventory, folder, "trial", base)
+    result = {"control": identity(control.read_bytes()), "before": before, "after": after,
               "bindings": {"control": base, "trial": trial}, "frozenSnapshot": True}
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
 
@@ -130,7 +133,6 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
-    tools = runpy.run_path(str(TRIAL))
     controls = json.loads((BASE / "controls.json").read_text())
     for row in json.loads(args.settings.read_text()):
         name = row["name"]
@@ -139,11 +141,11 @@ def main():
         folder = args.output / name
         folder.mkdir()
         if name == "vagina_hra":
-            vagina(ROOT / controls[name]["path"], args.candidate, folder, tools)
+            vagina(ROOT / controls[name]["path"], args.candidate, folder)
         elif name == "anatomy-workshop-r1":
-            workshop(ROOT / controls[name]["path"], folder, tools)
+            workshop(ROOT / controls[name]["path"], folder)
         else:
-            run_economy({**controls[name], **row}, folder, tools)
+            run_economy({**controls[name], **row}, folder)
 
 
 if __name__ == "__main__":

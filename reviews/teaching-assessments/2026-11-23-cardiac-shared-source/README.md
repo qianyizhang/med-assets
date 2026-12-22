@@ -21,14 +21,6 @@ The original static scene, full clinical/cutaway and texture studies remain impo
 
 ## Replay the review
 
-Build with `--full-model` as documented in the [export package](../../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/README.md). Then run these commands from the repository root with Blender 5.2.3 and Python with Pillow 11.3.
-
-```sh
-blender -b --factory-startup --python-exit-code 1 \
-  --python reviews/teaching-assessments/2026-11-23-cardiac-shared-source/review.py \
-  -- .artifacts/cardiac-replay .artifacts/cardiac-review
-python3.12 reviews/teaching-assessments/2026-11-23-cardiac-shared-source/plates.py \
-  .artifacts/cardiac-review .artifacts/cardiac-plates
-```
+The [export package](../../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/README.md) owns current rebuilds. The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-23-cardiac-shared-source) are preserved at `470bbfe4`.
 
 The [technical receipt](checks.json) binds exact imports, original and updated exports, clean reimports, the disposable edit and matched renders. The [plate receipt](views/plates.json) binds the derived matched plates and browser posters. The [campaign assessments](campaign-assessments.json) score each exact teaching export. The source checkout before these local changes was `41b7186a9e7a90ef3fcdba723cdf6457585aaf5b`. The original exports and maintained source carry the historical provenance. The generated full-atlas QA GLB, disposable copy, raw renders and build logs remain scratch outputs.

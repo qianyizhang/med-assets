@@ -26,11 +26,8 @@ Extract only `Z-Anatomy/Startup.blend` from the [pinned source archive](../../..
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
   --python models/salivary_glands/recipes/native-region/build.py \
   -- --source "$atlas_member" --out "$replay/build"
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-  --python reviews/teaching-assessments/2026-11-23-salivary-shared-source/review.py \
-  -- --source "$atlas_member" --build "$replay/build" --out "$replay/checks"
 ```
 
-The build emits all three files under their delivery names. Replay the [bound views](render.py) with Blender and `-- --out "$replay/renders"`, then run [the plate compositor](plates.py) with `--renders "$replay/renders" --out "$replay/plates"`.
+The build emits all three files under their delivery names. The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-23-salivary-shared-source) are preserved at `470bbfe4`.
 
 [Technical receipt](checks.json) · [Exact four-axis assessments](campaign-assessments.json) · [Z-Anatomy source and historical BodyParts3D credits](../../../sources/datasets/z-anatomy/salivary-region/License.txt)

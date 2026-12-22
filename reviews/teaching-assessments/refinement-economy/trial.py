@@ -2,69 +2,13 @@
 import argparse
 import json
 from pathlib import Path
-import re
-import runpy
 import sys
-
-from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
-from med_assets.blender_scene import scene_import
-from med_assets.glb import decode
-from med_assets.glb_selection import identity
-from med_assets.mesh_contraction import (
-    contract,
-    geometry_replacements,
-    lossless_budget,
-    replace_accessors,
-    simplify,
-    verify_streams,
-)
-from med_assets.triangle_geometry import oriented
-
-VIEWS = runpy.run_path(str(HERE.parent / "2026-11-22-body-cardiovascular-digestive-endocrine/render.py"))
-
-
-def camera_views(row, scene, objects, folder, side, bindings):
-    camera = VIEWS["configure"](scene)
-    scene.render.image_settings.color_mode = "RGBA"
-    scene.render.film_transparent = True
-    result = []
-    for index, view in enumerate(row["views"]):
-        visible = [o for n, o in objects.items()
-                   if not view.get("visible") or re.search(view["visible"], n, re.I)]
-        framed = [o for n, o in objects.items()
-                  if re.search(view["focus"], n, re.I)] if view.get("focus") else visible
-        if not framed:
-            raise ValueError(f"No matched focus for {row['name']} {view}")
-        direction = view["direction"]
-        if bindings is None:
-            VIEWS["frame_camera"](camera, framed, direction)
-            camera.data.ortho_scale *= view.get("zoom", 1.)
-            if "offset" in view:
-                camera.location += Vector(view["offset"])
-        else:
-            binding = bindings[index]
-            camera.location = binding["location"]
-            camera.rotation_mode = "QUATERNION"
-            camera.rotation_quaternion = binding["rotation"]
-            camera.data.clip_start = binding["clip"][0]
-            camera.data.clip_end = binding["clip"][1]
-            camera.data.ortho_scale = binding["ortho"]
-        output = folder / f"{side}-{index}.png"
-        info = VIEWS["shot"](scene, camera, list(objects.values()), direction, output,
-                             view.get("palette", True), visible, fixed=True)
-        result.append({"file": output.name, "sha256": info["sha256"], "camera": direction,
-                       "location": list(camera.location), "rotation": list(camera.rotation_quaternion),
-                       "clip": [camera.data.clip_start, camera.data.clip_end],
-                       "ortho": camera.data.ortho_scale})
-    return result
-
-
-def run(row, folder, render):
-    return contract(row, folder, camera_views if render else None)
+sys.path[:0] = [str(HERE.parent), str(ROOT / "src")]
+from cameras import camera_views
+from med_assets.mesh_contraction import contract
 
 
 def main():
@@ -103,7 +47,7 @@ def main():
         folder.mkdir()
         print(f"START {row['name']}", flush=True)
         try:
-            result = run(row, folder, not args.no_render)
+            result = contract(row, folder, None if args.no_render else camera_views)
             index.append(result)
             print(f"DONE {row['name']}", flush=True)
         except (OSError, ValueError) as error:

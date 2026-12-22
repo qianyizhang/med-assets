@@ -19,14 +19,7 @@ The plates are a directly usable teaching improvement. The scored readability re
 
 The paired plates are newly captured from the hydrated starting files. Blender 5.2.3 LTS Release Candidate `fab76e95306d` opened the native Workshop and factory-reset before every GLB import. Workbench renders use flat material swatches where the import exposes a solid base color and a broad studio highlight for neutral views. Workbench displays geometric form without evaluating tissue texture, transparency, or vertex-color shaders. The main and alternate camera directions are recorded in [the render receipt](render-receipt.json). The Workshop thorax crop illustrates relative placement. Native control driving and instanced render visibility need a separate check. Animation frame numbers in the cardiac motion strip refer to frames in the imported Blender scene.
 
-From the repository root, use Blender with the hydrated inputs. Run the local command-specific headless approval procedure where applicable. With Python and Pillow available, compose fresh plates in a new output directory.
-
-```sh
-review=reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$review/render.py" -- "$review/render-receipt.json" .artifacts/taq-005-replay
-python3.12 "$review/plates.py" .artifacts/taq-005-replay .artifacts/taq-005-replay/plates
-```
+The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-22-body-cardiovascular-digestive-endocrine) are preserved at `470bbfe4`.
 
 The render receipt records input SHA-256, cameras, visibility requests, base-triangle counts, material slots and raw-image hashes. The assessment records bind the exact delivered WebP bytes. The assessment explicitly scopes earlier owner screenshots to what they depict. In particular, parathyroid thyroid context comes from the separate [context asset](../../../models/parathyroids/exports/z-localization-r01/parathyroids_thyroid_context.glb). Separate authored whole-heart, body-shell, and static-exterior decisions also remain exact-version specific.
 

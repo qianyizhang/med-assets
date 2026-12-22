@@ -18,14 +18,6 @@ Retain the exact V7 model for the current lesson and its verified download. The 
 
 ## Replay and credit
 
-Use Blender 5.2.3 with the hydrated V7 GLB and a fresh render directory. Assemble the verified PNGs with Python 3.12 and Pillow 11.3.
-
-```sh
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
-  -P reviews/teaching-assessments/2026-11-23-trachea-cutaway/review.py -- \
-  models/trachea/exports/open-airway-r06/trachea-cutaway.glb .artifacts/trachea-v7-review
-python3.12 reviews/teaching-assessments/2026-11-23-trachea-cutaway/plates.py \
-  .artifacts/trachea-v7-review .artifacts/trachea-v7-plates
-```
+The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-23-trachea-cutaway) are preserved at `470bbfe4`.
 
 The [render receipt](render.json) pins camera, selected objects and raw image identities. The [plate receipt](views/plates.json) pins the public-facing evidence and its matched pixel differences. The [assessment](campaign-assessments.json) binds the exact V7 file. The cast-derived host retains TotalSegmentator s1233 attribution, CC BY 4.0, and the original label-source notice. [Attribution and anatomy references](../../../models/trachea/exports/open-airway-r06/ATTRIBUTION.md)

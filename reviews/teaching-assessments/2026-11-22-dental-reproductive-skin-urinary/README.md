@@ -6,13 +6,7 @@ Blender 5.2.3 LTS Release Candidate `fab76e95306d` imported each source into a f
 
 ## Bladder focused plate replay
 
-Use Blender 5.2.3 from the repository root with the exact r03 GLB hydrated and a fresh output directory.
-
-```sh
-blender --background --factory-startup --disable-autoexec --threads 5 --python-exit-code 1 \
-  --python reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary/bladder-view.py \
-  -- .artifacts/taq-007-bladder-replay
-```
+The [original review scripts and instructions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments/2026-11-22-dental-reproductive-skin-urinary) are preserved at `470bbfe4`.
 
 Take the rear and front oblique pairs from the output. In each row place the all-parts capture at left and focused base at right. The retained labeled JPEG uses 500 × 500 Lanczos-resized panels. The [candidate receipt](bladder-view.json) binds the output plate to encoded bytes, raw images, exact GLB, matched cameras and visible selections. The target was regional orientation in a source-preserved illustrative atlas. The comparison does not establish lumen, patency or clinical measurements.
 

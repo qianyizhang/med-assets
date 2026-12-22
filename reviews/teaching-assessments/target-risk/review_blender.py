@@ -16,6 +16,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from med_assets.glb import decode
+from med_assets.blender_scene import evaluated_positions, scene_import
+from med_assets.mesh_contraction import geometry_replacements, replace_accessors, simplify as simplify_mesh, verify_streams
+from med_assets.triangle_geometry import oriented
+sys.path.insert(0, str(HERE))
+import risk_scene
 sys.path.insert(0, str(ROOT / 'assemblies/hra-female-pelvis'))
 from build import read_bladder_selection
 
@@ -93,7 +98,7 @@ def make_breathing(source, output):
     return identity(output)
 
 
-def capture(helper, scene, camera, meshes, frame, label, shown, binding):
+def capture(folder, scene, camera, meshes, frame, label, shown, binding):
     scene.frame_set(frame)
     for name, mesh in meshes.items():
         if name not in shown:
@@ -105,13 +110,13 @@ def capture(helper, scene, camera, meshes, frame, label, shown, binding):
         elif name.startswith("Lung "):
             mesh.color = (.64, .67, .69, 1)
     target, direction, scale = binding
-    return helper["take"](scene, camera, meshes, label, shown, target, direction, scale)
+    return risk_scene.take(folder, scene, camera, meshes, label, shown, target, direction, scale)
 
 
-def motion(helper, folder, family):
+def motion(folder, family):
     control = check_source(family)
     candidate = make_breathing(control, folder / "breathing-dome.blend") if family == "breath" else identity(Path(CANDIDATE[family]))
-    scene, camera, meshes = helper["opening"](control)
+    scene, camera, meshes = risk_scene.opening(control)
     previous_sizes = mesh_inventory(meshes)
     scene_range = scene.frame_start, scene.frame_end
     fps = scene.render.fps / scene.render.fps_base
@@ -126,22 +131,22 @@ def motion(helper, folder, family):
     else:
         names = [LV, AORTA]
         frames = range(round(.8 * fps) + 1)
-        reference = poses(scene, meshes, names, frames, helper["evaluated_positions"])
+        reference = poses(scene, meshes, names, frames, evaluated_positions)
         displacement = {f: {name: max((a - b).length for a, b in zip(reference[0][name], values, strict=True)) * 1000
                             for name, values in vectors.items()} for f, vectors in reference.items()}
         peak = max(displacement, key=lambda f: displacement[f][LV])
         anchors = (0, peak, frames[-1])
         direction = (.72, .67, .15)
-        target, scale = helper["frame_points"]([v for points in reference[0].values() for v in points], direction)
+        target, scale = risk_scene.frame_points([v for points in reference[0].values() for v in points], direction)
         binding = (target, direction, scale)
         visibility = {"phase": names}
     frames = range(1, 122) if family == "breath" else frames
-    control_poses = poses(scene, meshes, names, frames, helper["evaluated_positions"])
+    control_poses = poses(scene, meshes, names, frames, evaluated_positions)
     views = []
     for frame in anchors[:2]:
         for label, shown in visibility.items():
-            views.append(capture(helper, scene, camera, meshes, frame, f"control-{frame}-{label}", shown, binding))
-    scene, camera, meshes = helper["opening"](candidate)
+            views.append(capture(folder, scene, camera, meshes, frame, f"control-{frame}-{label}", shown, binding))
+    scene, camera, meshes = risk_scene.opening(candidate)
     if set(meshes) != set(names):
         raise ValueError("Wrong retained motion inventory")
     if (scene.frame_start, scene.frame_end) != scene_range and family == "breath":
@@ -151,11 +156,11 @@ def motion(helper, folder, family):
     after_sizes = mesh_inventory(meshes)
     if any(previous_sizes[n] != after_sizes[n] for n in meshes):
         raise ValueError("Retained triangle count drift")
-    candidate_poses = poses(scene, meshes, names, frames, helper["evaluated_positions"])
+    candidate_poses = poses(scene, meshes, names, frames, evaluated_positions)
     errors = exact_poses(control_poses, candidate_poses)
     for frame in anchors[:2]:
         for label, shown in visibility.items():
-            views.append(capture(helper, scene, camera, meshes, frame, f"candidate-{frame}-{label}", shown, binding))
+            views.append(capture(folder, scene, camera, meshes, frame, f"candidate-{frame}-{label}", shown, binding))
     report = {"control": control, "candidate": candidate, "controlTriangles": sum(previous_sizes.values()),
               "candidateTriangles": sum(after_sizes.values()), "retainedTriangles": after_sizes,
               "fps": fps, "samples": len(frames), "comparedFrames": anchors,
@@ -173,7 +178,7 @@ def motion(helper, folder, family):
     receipt(folder, report)
 
 
-def parathyroid(helper, folder):
+def parathyroid(folder):
     control = check_source("parathyroid")
     candidate = identity(Path(CANDIDATE["parathyroid"]))
     record = json.loads((ROOT / "reviews/parathyroids/2026-10-25-localization-r01/record.json").read_text())
@@ -181,15 +186,15 @@ def parathyroid(helper, folder):
         raise ValueError("Companion differs from the exact source selection")
     views, positions, bindings, centroids = [], {}, {}, {}
     for side, asset in (("candidate", candidate), ("control", control)):
-        scene, camera, meshes = helper["opening"](asset)
-        points = {n: helper["evaluated_positions"](o) for n, o in meshes.items()}
+        scene, camera, meshes = risk_scene.opening(asset)
+        points = {n: evaluated_positions(o) for n, o in meshes.items()}
         for name, mesh in meshes.items():
             mesh.color = TARGET if "parathyroid" in name.lower() else NEUTRAL
         if side == "candidate":
             positions = {n: cloud for n, cloud in points.items() if "parathyroid" in n.lower()}
             for label, direction in (("posterior", (0, 1, 0)), ("patient-right", (-.98, .21, .08)),
                                      ("patient-left", (.98, .21, .08))):
-                target, scale = helper["frame_points"]([p for part in points.values() for p in part], direction)
+                target, scale = risk_scene.frame_points([p for part in points.values() for p in part], direction)
                 bindings[label] = (target, direction, scale)
             for n, part in points.items():
                 center = sum(part, Vector()) / len(part)
@@ -197,7 +202,7 @@ def parathyroid(helper, folder):
         else:
             errors = exact_poses({0: positions}, {0: points})
         for label, binding in bindings.items():
-            views.append(capture(helper, scene, camera, meshes, 1, f"{side}-{label}", set(meshes), binding))
+            views.append(capture(folder, scene, camera, meshes, 1, f"{side}-{label}", set(meshes), binding))
             bpy.context.view_layer.update()
             views[-1]["targetProjection"] = {
                 n: list(world_to_camera_view(scene, camera, sum(cloud, Vector()) / len(cloud)))[:2]
@@ -207,7 +212,7 @@ def parathyroid(helper, folder):
                      "maxGlandVertexDriftMm": max(errors[0].values()), "views": views})
 
 
-def bladder(helper, folder):
+def bladder(folder):
     selection = read_bladder_selection()
     control = identity(Path(selection["source"]))
     if control["sha256"] != selection["sha256"]:
@@ -219,12 +224,12 @@ def bladder(helper, folder):
     no_dome = {n for n in retained if "_dome" not in n}
     views, reference, bindings = [], {}, {}
     for side, asset in (("control", control), ("candidate", candidate)):
-        scene, camera, meshes = helper["opening"](asset)
-        points = {n: helper["evaluated_positions"](meshes[n]) for n in retained}
+        scene, camera, meshes = risk_scene.opening(asset)
+        points = {n: evaluated_positions(meshes[n]) for n in retained}
         if side == "control":
             reference = points
             for label, direction in (("rear", (0, 1, .85)), ("reverse", (.4, -1, .85))):
-                target, scale = helper["frame_points"]([p for n in focus for p in points[n]], direction)
+                target, scale = risk_scene.frame_points([p for n in focus for p in points[n]], direction)
                 bindings[label] = (target, direction, scale * 1.18)
         else:
             errors = exact_poses({0: reference}, {0: points})
@@ -234,32 +239,32 @@ def bladder(helper, folder):
             item.color = TARGET if "orifice" in n else (.78, .56, .55, 1) if n in focus else NEUTRAL
         for label, binding in bindings.items():
             for mode, names in (("context", set(meshes)), ("base", focus), ("ureters", no_dome)):
-                views.append(capture(helper, scene, camera, meshes, 1, f"{side}-{label}-{mode}", names, binding))
+                views.append(capture(folder, scene, camera, meshes, 1, f"{side}-{label}-{mode}", names, binding))
     receipt(folder, {"control": control, "candidate": candidate,
                      "maxVertexDriftMm": max(errors[0].values()), "views": views})
 
 
-def digestive(helper, folder, family, candidate=None):
+def digestive(folder, family, candidate=None):
     control = check_source(family)
-    scene, _, meshes = helper["opening"](control)
+    scene, _, meshes = risk_scene.opening(control)
     source_name = next(n for n in meshes if n.endswith("| source surface"))
     section = set(meshes) - {source_name}
     modes = {"all": set(meshes), "exterior": {source_name}, "section": section}
     bindings = {}
     for label, direction in (("front", (.23, -1, .12)), ("oblique", (-.65, -1, .36))):
-        target, scale = helper["frame_points"](
-            [p for item in meshes.values() for p in helper["evaluated_positions"](item)], direction)
+        target, scale = risk_scene.frame_points(
+            [p for item in meshes.values() for p in evaluated_positions(item)], direction)
         bindings[label] = (target, direction, scale)
     views = []
     for side, asset in (("control", control), *([("candidate", candidate)] if candidate else [])):
-        scene, camera, meshes = helper["opening"](asset)
+        scene, camera, meshes = risk_scene.opening(asset)
         for n, mesh in meshes.items():
             mesh.color = NEUTRAL if n == source_name or "section" in n else TARGET
         for label, binding in bindings.items():
             for mode, names in modes.items():
                 if mode == "all" and (label != "front" or side != "control"):
                     continue
-                views.append(capture(helper, scene, camera, meshes, 1, f"{side}-{label}-{mode}", names, binding))
+                views.append(capture(folder, scene, camera, meshes, 1, f"{side}-{label}-{mode}", names, binding))
     receipt(folder, {"control": control, "candidate": candidate, "views": views})
 
 
@@ -283,7 +288,6 @@ def lock_duplicate_faces(simplify, oriented):
 
 
 def simplify(family, folder, fine=False):
-    trial = runpy.run_path(str(HERE.parent / "refinement-economy/trial.py"))
     control = check_source(family)
     raw = Path(control["path"]).read_bytes()
     doc, binary = decode(raw)
@@ -297,20 +301,20 @@ def simplify(family, folder, fine=False):
                   "minTriangles": 10000, "featureZoom": 2, "maxPx": .8}]
         span = .021
     row = {"rules": rules}
-    contraction = trial["simplify"]
+    contraction = simplify_mesh
     if family == "lymph":
-        contraction = lock_duplicate_faces(contraction, trial["oriented"])
-    replacements, rebindings, sparse, parts, before, after = trial["geometry_replacements"](
+        contraction = lock_duplicate_faces(contraction, oriented)
+    replacements, rebindings, sparse, parts, before, after = geometry_replacements(
         row, doc, binary, span, contract_faces=contraction)
     candidate = None
     if replacements:
-        data = trial["replace_accessors"](doc, binary, replacements, rebindings, sparse)
-        trial["verify_streams"](raw, data, replacements, rebindings)
+        data = replace_accessors(doc, binary, replacements, rebindings, sparse)
+        verify_streams(raw, data, replacements, rebindings)
         output = folder / "candidate.glb"
         output.write_bytes(data)
         candidate = identity(output)
-        _, _, before_scene = trial["scene_import"](Path(control["path"]))
-        _, _, after_scene = trial["scene_import"](output)
+        _, _, before_scene = scene_import(Path(control["path"]))
+        _, _, after_scene = scene_import(output)
         if before_scene.keys() != after_scene.keys() or any(
                 {k: v for k, v in props.items() if k != "triangles"} !=
                 {k: v for k, v in after_scene[n].items() if k != "triangles"} for n, props in before_scene.items()):
@@ -321,24 +325,24 @@ def simplify(family, folder, fine=False):
     return candidate
 
 
-def lymph(helper, folder, candidate):
+def lymph(folder, candidate):
     control = check_source("lymph")
-    scene, camera, meshes = helper["opening"](control)
+    scene, camera, meshes = risk_scene.opening(control)
     capsule = next(n for n in meshes if "capsule" in n)
     medulla = next(n for n in meshes if "medulla" in n)
     directions = {"front": (.25, -.9, .2), "oblique": (-.62, -.55, -.41)}
     bindings = {}
     for label, direction in directions.items():
-        target, scale = helper["frame_points"](helper["evaluated_positions"](meshes[capsule]), direction)
+        target, scale = risk_scene.frame_points(evaluated_positions(meshes[capsule]), direction)
         bindings[label] = (target, direction, scale)
     views = []
     for side, asset in (("control", control), *([("candidate", candidate)] if candidate else [])):
-        scene, camera, meshes = helper["opening"](asset)
+        scene, camera, meshes = risk_scene.opening(asset)
         for label, binding in bindings.items():
             for mode, visible in (("interior", set(meshes) - {capsule}), ("medulla", {medulla}), ("capsule", {capsule})):
                 for name, mesh in meshes.items():
-                    mesh.color = NEUTRAL if mode != "interior" else helper["COLORS"].get(name, NEUTRAL)
-                views.append(capture(helper, scene, camera, meshes, 1, f"{side}-{label}-{mode}", visible, binding))
+                    mesh.color = NEUTRAL if mode != "interior" else risk_scene.COLORS.get(name, NEUTRAL)
+                views.append(capture(folder, scene, camera, meshes, 1, f"{side}-{label}-{mode}", visible, binding))
     receipt(folder, {"control": control, "candidate": candidate, "views": views})
 
 
@@ -350,22 +354,19 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     folder = args.output
     folder.mkdir()
-    helper = runpy.run_path(str(HERE.parent / "refinement-risk/render.py"))
-    helper["take"].__globals__["OUTPUT"] = folder
-    helper["opening"].__globals__["SIZE"] = 640
     family = args.family
     if family in ("heart", "breath"):
-        motion(helper, folder, family)
+        motion(folder, family)
     elif family == "parathyroid":
-        parathyroid(helper, folder)
+        parathyroid(folder)
     elif family == "bladder":
-        bladder(helper, folder)
+        bladder(folder)
     elif family in ("lymph", "stomach"):
         candidate = simplify(family, folder, args.fine)
-        (lymph if family == "lymph" else digestive)(helper, folder, *(
+        (lymph if family == "lymph" else digestive)(folder, *(
             [candidate] if family == "lymph" else [family, candidate]))
     else:
-        digestive(helper, folder, family)
+        digestive(folder, family)
 
 
 if __name__ == "__main__":

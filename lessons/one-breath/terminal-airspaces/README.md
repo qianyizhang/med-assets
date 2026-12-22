@@ -12,7 +12,7 @@ The conducting-to-respiratory sequence, airway openings and common airspace foll
 
 ## Replay
 
-For the paired comparison, [restore the teaching-media collection](../../../sites/body-systems-survey/README.md#restore-the-media) so `lessons/one-breath/airway-r01/airway-route.glb` is available at its issued path. The cutaway build itself uses procedural geometry.
+For the paired comparison, [restore the teaching-media collection](../../../lessons/body-systems/README.md#restore-the-media) so `lessons/one-breath/airway-r01/airway-route.glb` is available at its issued path. The cutaway build itself uses procedural geometry.
 
 Use Blender 5.2.3 from the repository root. Supply a fresh output directory. The build exports the GLB, editable scene and airspace check targets. The comparison produces both clean-import pairs, the render receipt and mesh metrics. On the Mac, run Blender outside the agent command sandbox with the required approval.
 

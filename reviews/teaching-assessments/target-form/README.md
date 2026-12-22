@@ -27,7 +27,7 @@ python3.12 models/bronchial_tree/recipes/first-fork-fairing-r15/build.py "$scrat
 python3.12 models/vagina_hra/recipes/teaching-context-r03/build.py "$scratch/vagina.glb"
 python3.12 "$pack/ovary-matte-trial.py" "$scratch/ovary-matte.glb"
 blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \
-  --python "$pack/render.py" -- . "$scratch/matched" \
+  --python "$pack/render.py" -- "$scratch/matched" \
   --bronchial "$scratch/airway/bronchial-first-fork.glb" --ovary "$scratch/ovary-matte.glb" \
   --check-contacts
 blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 \

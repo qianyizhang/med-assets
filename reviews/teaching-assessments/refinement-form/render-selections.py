@@ -2,7 +2,6 @@
 
 import argparse
 import hashlib
-from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import sys
@@ -11,7 +10,9 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 CONTROL = HERE / "controls.json"
-CAMERAS = HERE.parent / "2026-11-22-body-cardiovascular-digestive-endocrine" / "render.py"
+sys.path.insert(0, str(HERE.parent))
+import cameras as camera_tools
+
 HEART_SOURCE = Path("body/anatomy-workshop-r1/body-3d-source/tb3/presentation/task-explorer/anatomy/heart.json")
 HEART_SOURCE_SHA = "545f45eb67d47965c6e86aa6bd9442069e603a600adaf278db2b90c11cc5f61d"
 
@@ -22,14 +23,6 @@ GOLD = (.88, .62, .26, 1)
 BONE = (.59, .54, .50, 1)
 DUSK = (.29, .37, .48, 1)
 IVORY = (.93, .85, .69, 1)
-
-
-def load_camera_tools():
-    # The previous wave's module reads two CLI slots at import.
-    spec = spec_from_file_location("campaign_cameras", CAMERAS)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def snapshot_visible_meshes(meshes):
@@ -61,23 +54,23 @@ def choose(names, keys):
     return [names[name] for name in keys]
 
 
-def record_shots(row, output, views, tools, scene, meshes, camera):
+def record_shots(row, output, views, scene, meshes, camera):
     names = {o.name: o for o in meshes}
     shots = []
     for name, direction, framing, show, palette in views:
         framed = choose(names, framing) if framing else meshes
         visible = choose(names, show) if show else meshes
-        tools.frame_camera(camera, framed, direction)
+        camera_tools.frame_camera(camera, framed, direction)
         for obj in meshes:
             obj.hide_render = obj not in visible
             obj.hide_set(obj not in visible)
         shading = scene.display.shading
         shading.color_type = "OBJECT" if palette else "SINGLE"
-        shading.single_color = tools.NEUTRAL
+        shading.single_color = camera_tools.NEUTRAL
         path = output / f"{row}-{name}.png"
         scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
-        shots.append({"file": path.name, **tools.identity(path), "direction": direction,
+        shots.append({"file": path.name, **camera_tools.identity(path), "direction": direction,
                       "camera": list(camera.location), "orthoScale": camera.data.ortho_scale,
                       "palette": palette, "visible": sorted(obj.name for obj in visible)})
     return shots
@@ -216,24 +209,21 @@ SELECTIONS = {"swirendo_fdi31": dental, "penis": penis, "vagina_hra": vagina,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    # Compatibility position for the previous camera module's CLI initializer.
-    parser.add_argument("camera_output", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--asset", choices=SELECTIONS, action="append")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    tools = load_camera_tools()
     controls = json.loads(CONTROL.read_text())
     args.output.mkdir(exist_ok=False, parents=True)
     result = {"blender": bpy.app.version_string, "build": bpy.app.build_hash.decode(), "assets": {}}
     for key in args.asset or SELECTIONS:
         row = controls[key]
-        scene, meshes = tools.open_model(row)
+        scene, meshes = camera_tools.open_model(row)
         frame = scene.frame_current
         if key == "anatomy-workshop-r1":
             scene, meshes = snapshot_visible_meshes(meshes)
         if key == "heart":
             meshes.append(raw_heart(scene))
             bpy.context.view_layer.update()
-        camera = tools.configure(scene)
+        camera = camera_tools.configure(scene)
         for obj in meshes:
             for material in obj.data.materials:
                 if material and material.node_tree:
@@ -244,7 +234,7 @@ def main():
         result["assets"][key] = {
             "export": {k: row[k] for k in ("path", "sha256", "bytes")},
             "frame": frame,
-            "views": record_shots(key, args.output, views, tools, scene, meshes, camera),
+            "views": record_shots(key, args.output, views, scene, meshes, camera),
         }
         if key == "heart":
             result["assets"][key]["source"] = {"path": str(HEART_SOURCE), "sha256": HEART_SOURCE_SHA}

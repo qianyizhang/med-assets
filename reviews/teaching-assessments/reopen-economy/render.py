@@ -10,6 +10,9 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path[:0] = [str(HERE.parent), str(ROOT / "src")]
+from cameras import camera_views
+from med_assets.blender_scene import scene_import
 ADDITIONAL = {
     "brain": {"direction": [.74, 1, -.4], "visible": "cerebellum|medulla oblongata|pons",
               "focus": "cerebellum", "palette": False},
@@ -29,7 +32,6 @@ def main():
         parser.error("Choose a fresh directory under .artifacts")
     folder.mkdir(parents=True, exist_ok=False)
     records = json.loads((args.build / "measurements.json").read_text())
-    renderer = runpy.run_path(str(HERE.parent / "refinement-economy/trial.py"))
     rows = {r["name"]: r for r in json.loads((HERE.parent / "refinement-economy/trials.json").read_text())}
     for name, spec in records.items():
         output = folder / name
@@ -40,10 +42,7 @@ def main():
                 raise ValueError(f"Unexpected export digest for {path}")
         if name == "stomach":
             digestive = runpy.run_path(str(HERE.parent / "target-risk/review_blender.py"))
-            helper = runpy.run_path(str(HERE.parent / "refinement-risk/render.py"))
-            helper["take"].__globals__["OUTPUT"] = output
-            helper["opening"].__globals__["SIZE"] = 640
-            digestive["digestive"](helper, output, name, digestive["identity"](candidate))
+            digestive["digestive"](output, name, digestive["identity"](candidate))
             continue
         row = dict(rows[name])
         row["views"] = row["views"] + ([ADDITIONAL[name]] if name in ADDITIONAL else [])
@@ -52,12 +51,12 @@ def main():
                                  for sign in (-1, 1)])
         frames = {}
         for side, path in (("original", ROOT / spec["control"]["path"]), ("updated", candidate.resolve())):
-            scene, objects, inventory = renderer["scene_import"](path)
+            scene, objects, inventory = scene_import(path)
             if side == "original":
                 source_inventory = inventory
             elif inventory != source_inventory:
                 raise ValueError(f"Clean-import mesh names/counts/transforms/materials/shape keys changed in {name}")
-            frames[side] = renderer["camera_views"](row, scene, objects, output, side, frames.get("original"))
+            frames[side] = camera_views(row, scene, objects, output, side, frames.get("original"))
         result = {"frames": frames, "views": row["views"], "cleanImportMeshes": len(inventory),
                   "blender": bpy.app.version_string, "build": bpy.app.build_hash.decode()}
         (output / "frames.json").write_text(json.dumps(result, indent=2) + "\n")

@@ -33,18 +33,17 @@ footer{display:flex;gap:1.5em;flex-wrap:wrap;margin-top:1.4em}
 <p><strong>r04 · 12/16 &nbsp; → &nbsp; r05 · 16/16</strong> for locating both glands and inspecting their exterior.</p>
 <dl class="scores"><div><dt>Fidelity</dt><dd>3 → 4</dd></div><div><dt>Form and surface</dt><dd>3 → 4</dd></div><div><dt>Teaching readability</dt><dd>3 → 4</dd></div><div><dt>Mesh economy</dt><dd>3 → 4</dd></div></dl>
 <p>The new right gland recovers a fold visible in consecutive case slices. In one matched section, the largest local contour error falls from 5.97 to 0.64 mm. A warmer finish and a softer highlight make that fold readable. The surface is still cleaner than a dissected specimen. The full assessment gives the case measurements, grayscale placement check and lighter-mesh trial.</p>
-<details><summary>Open full-resolution figures</summary><ul><li>Right gland, tissue finish · <a href="original-tissue-ortho.png">r04</a> / <a href="updated-tissue-ortho.png">r05</a></li><li>Both glands · <a href="original-detail-ortho.png">r04</a> / <a href="updated-detail-ortho.png">r05</a></li><li>Right gland · <a href="original-fold-ortho.png">r04</a> / <a href="updated-fold-ortho.png">r05</a></li><li>Reverse · <a href="original-reverse-ortho.png">r04</a> / <a href="updated-reverse-ortho.png">r05</a></li><li>Regional · <a href="original-ortho.png">r04</a> / <a href="updated-ortho.png">r05</a></li></ul></details>
+<details><summary>Open full-resolution figures</summary><ul><li id="tissue">Right gland, tissue finish · <a href="display/original-tissue-ortho.webp">r04</a> / <a href="display/updated-tissue-ortho.webp">r05</a></li><li id="detail">Both glands · <a href="original-detail-ortho.png">r04</a> / <a href="updated-detail-ortho.png">r05</a></li><li id="right">Right gland · <a href="display/original-fold-ortho.webp">r04</a> / <a href="display/updated-fold-ortho.webp">r05</a></li><li id="reverse">Reverse · <a href="original-reverse-ortho.png">r04</a> / <a href="updated-reverse-ortho.png">r05</a></li><li id="region">Regional · <a href="original-ortho.png">r04</a> / <a href="updated-ortho.png">r05</a></li></ul></details>
 </details>
 <footer><a href="README.md">Full assessment and measurements</a><a href="renders.json">Camera and export identities</a><a href="../../../docs/guides/asset-quality.md">Scoring rubric</a></footer>
 </main><script>
 const order = (crypto.getRandomValues(new Uint8Array(1))[0] % 2) ? ['original','updated'] : ['updated','original'];
 const version = {original:'r04',updated:'r05'};
-const poses = {tissue:'-tissue-ortho',detail:'-detail-ortho',right:'-fold-ortho',reverse:'-reverse-ortho',region:'-ortho'};
 const names = {tissue:'The fold along the lower edge of the right gland, seen from the front and side',detail:'Both isolated glands',right:'The isolated right gland under neutral material',reverse:'Reverse view of both glands under neutral material',region:'Both glands in their kidney and pancreas context'};
 function show(pose) {
  ['a','b'].forEach((id,i)=>{
    const image=document.getElementById(id);
-   image.src=order[i]+poses[pose]+'.png';
+   image.src=document.getElementById(pose).querySelectorAll('a')[order[i]==='original' ? 0 : 1].href;
    image.alt=names[pose]+', surface '+id.toUpperCase();
  });
 }

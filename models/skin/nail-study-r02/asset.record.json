@@ -15,14 +15,14 @@
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "594ced0943a3c8988aadbd3738332a9a3f095fe06977cd59efbb574340de710a"
+              "sha256": "c31ef5ab3edfa582d31fa82fb6965a280a638556f60509f39f2ba40f716d0e07"
             },
             {
               "path": {
                 "asset": "anatomy:bp3d:skin",
                 "member": "teaching-block-r01/README.md"
               },
-              "sha256": "fe51b97f5b60c27a7b2d480ce2a3ed065bda384579cbbb99345e606bc8f185a8"
+              "sha256": "1e4a568ed0f8abead7654bed89dd23d87a0e03712717db859d1d20350af665fd"
             },
             {
               "path": {
@@ -36,7 +36,7 @@
                 "owner": "reviews/body-systems/2026-11-20-surface-quality",
                 "member": "README.md"
               },
-              "sha256": "08d7128e11d5751bc017d6b4b7969a965c34eb185912b28cd64767e0a7638aff"
+              "sha256": "cddc6af96665a12af7c3ea4d2233d65b8a739b96d97bbb7ad23a742e50e4d558"
             }
           ],
           "unresolved": "The owning package has no separately declared redistribution licence for this authored geometry.",
@@ -95,7 +95,7 @@
           "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
-            "sha256": "594ced0943a3c8988aadbd3738332a9a3f095fe06977cd59efbb574340de710a"
+            "sha256": "c31ef5ab3edfa582d31fa82fb6965a280a638556f60509f39f2ba40f716d0e07"
           },
           "sourceIds": [
             "source:skin-nail-study-r02:nail-study-r02"

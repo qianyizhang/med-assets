@@ -41,7 +41,7 @@ The two secondary pancreatic pieces survive unchanged. Across all seven shells t
 
 | Inspect full resolution | Previous | Updated |
 | --- | --- | --- |
-| Posterior assembly | [View](original-ortho.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-ortho.png) |
+| Posterior assembly | [View](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/endocrine-locator/adrenal-study-r04/original-ortho.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-ortho.png) |
 | Isolated glands, posterior | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/original-detail-ortho.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-detail-ortho.png) |
 | Isolated glands, oblique, neutral material | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/original-neutral-detail-iso.png) | [View](https://github.com/qianyizhang/med-assets/blob/99f68a799a0cd9ed74561baecffbe65513c33d12/reviews/endocrine-locator/adrenal-study-r04/updated-neutral-detail-iso.png) |
 
@@ -56,6 +56,8 @@ The posterior locator marks two sections through the actual exported triangles. 
 The geometry-only replay reproduced the delivered GLB byte for byte. Clean import preserved five named objects and seven shells. The recipe rejected an incorrect parent model. The report loader rejected a modified poster. All eight view records bind the identified GLBs and 16 images.
 
 The local gallery browser check decoded all 334 images across 11 systems and opened all 45 offered 3D scenes in WebGL, including the updated adrenal comparison. The missing-asset retry and keyboard orbit checks passed. The repository’s offline and hydrated payload-integrity gates passed. Anatomical review here covers gross placement and the interpreted surface for teaching. Case-specific tissue boundaries, material mechanics and specialist acceptance remain open.
+
+The [original oblique view](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/endocrine-locator/adrenal-study-r04/original-iso.png) and posterior assembly above remain at the original revision.
 
 ## Restore archived figures
 

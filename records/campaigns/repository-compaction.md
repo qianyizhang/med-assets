@@ -244,3 +244,21 @@ and seven former skin fits. The shared [neck](../../models/skin/recipes/s1127-sh
 and [abdomen](../../models/skin/recipes/s1233-shared-r01/README.md) recipes own current replay.
 The neck reduction reproduced the accepted mesh and all six contact measurements.
 Removing 33 local forwarding pages left the other 98 generated tour files unchanged.
+
+## Assessment replay and inspection images · 2026-12-22
+
+The [November review snapshot](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/teaching-assessments)
+holds the original batch scripts. The accepted plates, measurements and decisions
+stay with their owners. Active recipes share [camera framing](../../reviews/teaching-assessments/cameras.py)
+and use the existing mesh operations directly.
+
+The [Body Systems](../../reviews/body-systems/2026-11-20-surface-quality/README.md)
+and [adrenal r04](../../reviews/endocrine-locator/adrenal-study-r04/README.md)
+inspection views came from direct commits. Their original Git revision preserves
+17 superseded views. The [r05 review](../../reviews/endocrine-locator/adrenal-study-r05/README.md)
+uses the five pixel-identical lossless WebPs. Keep the original masters for lossy portraits.
+
+The Workshop, Breathing and two Cardiac Atlas source BLENDs remain protected
+by the [immutable import ledger](../../sources/imports/SHA256SUMS).
+The collection planner rejects those paths. Current Library and teaching readers
+also use the sources. No archive was issued.
