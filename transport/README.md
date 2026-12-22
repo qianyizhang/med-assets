@@ -4,13 +4,13 @@
 
 | Owner | Role |
 | --- | --- |
-| Git | Package records, recipes, identifiers, evidence and provenance. |
+| Git | Package records, recipes, identifiers, required evidence and provenance. |
 | Git LFS | Frequently edited sources and working exports. |
 | [Object Library](#artifact-backups) | Approved public cold archives, source playback inputs and independent Gallery release recovery (`r2-object-library.landy123007.chatgpt.site`). |
 | [Gallery Site R2](#public-r2-downloads) | Immutable hash-addressed serving bucket for the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`). |
 | [Independent offline verification](../docs/BACKUP_CHECK.md) | Check a separately retained local tree or ZIP against an exact Git commit. |
 
-See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
+Choose [what needs to survive review](../docs/WORKFLOW.md#retention) before selecting a store. See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
 
 ### When to update what to where
 
@@ -33,9 +33,10 @@ See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
 
 ### Git LFS lifecycle governance
 
-Use Git LFS for frequently edited sources and reviewed working exports. Keep generated
-ZIPs and cold bulk media in a pinned collection. Review consumers, recovery
-and rights before moving a payload. [Retained asset check](../docs/WORKFLOW.md#retention)
+Use Git LFS for frequently edited sources and reviewed working exports. Use a
+pinned collection for approved playback ZIPs and cold inputs needed for replay.
+Keep disposable build ZIPs in scratch. Review consumers, recovery and rights
+before moving a payload.
 
 `uv run python tools/verify.py offline` enforces
 [the LFS policy](lfs-policy.json), including the ZIP restriction, 15 MiB cap
@@ -139,9 +140,10 @@ files against Git HEAD and the index. It rejects restricted and local-only conte
 A direct backup may include an imported LFS source only if its hydrated bytes match
 the immutable import checksum and the public Gallery declaration at the original path.
 The import ledger and delivery controls must match HEAD. Imported files cannot enter
-the deferred backup stage. Complete public approval, upload, fresh recovery and
-reader migration before untracking any original. Bind the source and export to the
-verified collection member in the owning package.
+the deferred backup stage. For a collection move, complete public approval,
+upload, fresh recovery and reader migration before untracking the original.
+Pin the byte count, SHA-256 and verified collection member in the owning
+package's source and export records.
 
 Review `.artifacts/r2-backup-plans/<collection>/plan.md` with its matching
 `plan.json`. The plan records source and rights identities, retained readers

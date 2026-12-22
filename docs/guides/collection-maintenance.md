@@ -16,6 +16,6 @@ For example, the [Body Systems pelvic exercise](../gallery/use-cases/body-system
 
 ## Idle experiments
 
-When a public experiment has no ongoing teaching, review or named user need, its owner may retire the public page after following the repository’s route and retention checks. Leave a short note in Git at the experiment’s owning package. Record the question, result and limits, why the page retired, and the local artifact’s recovery location, SHA-256 and byte count. Verify the local artifact by restoring or opening the retained copy. Preserve any evidence or rollback needed by an active reader.
+When a public experiment has no ongoing teaching, review or named user need, follow the [retention and route checks](../WORKFLOW.md#retention). Record the question, result, limits and reason for retirement in the owning package. Link the original revision for a closed trial. Preserve evidence and rollback needed by active readers. When a local archive serves that need, record its location, SHA-256 and byte count and verify a restore.
 
-The Git note supports discovery of the result. The verified local archive supports recovery. A public page or download requires its own admission under the [storage and delivery policy](../../transport/README.md#storage-policy). Keep restricted and local-only material in the approved local or private storage described there.
+A public page or download requires its own admission under the [storage and delivery policy](../../transport/README.md#storage-policy). Keep restricted and local-only material in the approved local or private storage described there.

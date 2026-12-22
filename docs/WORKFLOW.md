@@ -136,12 +136,15 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 ## Import and source integrity
 
-The original path and checksum describe what was imported. Storage can change
-without a content override. Keep the original ledger, attribution and recipe paths
-intact. For an on-demand source, pin its byte count, SHA-256 and recovery locator
-in the owning package. Follow [direct backup and restore](../transport/README.md#artifact-backups)
-before removing the tracked payload. [Editable Blender sources](../transport/README.md#editable-blender-sources)
-use this contract.
+Keep the original import path, checksum, attribution and coordinates. A change
+in storage leaves the import identity intact. Record a content override only
+when the retained file changes. Refresh dependent evidence pins and record
+the commit that contains the new bytes.
+
+For files that leave the checkout, follow [retention](#retention). The [editable Blender sources](../transport/README.md#editable-blender-sources)
+use verified collections. The [UV layouts](../transport/README.md#uv-layouts)
+rebuild from frozen scenes. The [spatial review](../body/2d-v4/whole-body-anatomy-v4-spatial/README.md#review-and-historical-identities)
+preserves its findings and points to the original revision.
 
 | Record | Contract |
 | --- | --- |
@@ -191,13 +194,26 @@ Use the [teaching-asset rubric](guides/asset-quality.md) for fidelity, form and 
 
 ## Retention
 
-The repository is in beta. Prefer a small, verified iteration that migrates current readers and removes the superseded implementation in the same change. Backward compatibility is a low priority. Git history is the archive for retired beta trials, host harnesses and superseded snapshots. Current UI and checks should use maintained records and stable paths. Retire historical-only gates from the verifier and local recovery refs once their active readers have moved. Keep independently recoverable copies of unique private inputs. Keep an older file, route, shim or manifest entry only for a named consumer, required rebuild or recovery, attribution, import integrity, or evidence supporting an active teaching claim. A link or listing maintained solely for that retired artifact can be removed with it.
+Before adding an asset or review output, name the lesson, open defect, replay,
+delivery or recovery task that needs it after review. Revisit that use when
+replacing a revision. A Gallery listing, Workbench card, test or import record
+alone does not establish a continuing need for a checkout copy.
 
-- **Keep** · Canonical editable inputs and current exports, licenses, source identities, replay, current decisions and exact evidence for active claims or defects. Keep unique recovery material independently of Git history. [Cold collection archives](../transport/README.md#restore-an-archived-collection) retain infrequently replayed inputs outside the normal checkout. Follow the [artifact backup policy](../transport/README.md#artifact-backups).
-- **Derived files** · Keep the canonical input and a reproducible recipe. Generate display and delivery variants during assembly. Track a derivative when it supplies unique review evidence or a named consumer or recovery need requires the file. Follow the [Lean Hybrid storage policy](../transport/README.md#storage-policy): keep Git LFS for active canonical working sources and place derived `.zip` playback packs and cold bulk archives in [R2 Object Library](../transport/README.md#restore-an-archived-collection) rather than Git LFS. When a consumer requires exact bytes, verify them on replay or migrate the consumer to its reviewed replacement. Check live delivery before retiring an address used outside the repository.
+| Continuing use | What to keep and how to check it |
+| --- | --- |
+| Current teaching, qualification or unresolved defect | Keep decisive evidence in a tracked record or verified archive. Bind it to the exact [review](#review-records), export or acquisition. Preserve holds and contrary findings. Verify the surviving task and run `uv run assetkit review check` for affected teaching records. |
+| Supporting comparisons | Start in [scratch](#scratch-workspaces). For authorized sharing, prefer a PR artifact on the originating PR at the tested revision. Follow the [shared delivery guide](#contribution-and-delivery). Keep restricted media private. |
+| Reproducible derivative | Keep the input and recipe. Verify a fresh build against the owner's byte, geometry, motion or pixel contract before dropping the tracked output. Check the package that consumes it. |
+| Editable master, replay input or issued download | Follow [storage policy](../transport/README.md#storage-policy). For a collection move, verify recovery and bind the exact member to its owner. Check metadata without local bytes, then restore and exercise the consuming recipe or download. |
+| Closed trial | Keep the dated result and limits. Link the original revision if useful. For historical LFS recovery, verify a fresh fetch against the recorded digests. Preserve unique private inputs and required rollback copies independently. |
+
+Beta compatibility is a low priority. After checking readers below, retire the
+superseded asset together with its dedicated viewer, aliases, validation lists,
+tests and policy exemptions. Keep shared checks and stable paths used by active
+readers. Check live delivery before retiring an externally used address.
+
 - **Audit dumps** · Keep a deterministic audit generator, a compact decision/summary ledger (counts, denominators, dispositions and open gaps), and the SHA-256 and byte count of the full report in Git. Do not commit multi-megabyte deterministically reproducible JSON or scene-occurrence dumps to plain Git (roughly >0.5 MB) unless a named offline consumer requires those raw bytes without replay; keep the raw dump under ignored `.artifacts/<outcome>/` (or an archived/LFS bundle when independent retention is required).
-- **Scratch** · Follow [scratch workspaces](#scratch-workspaces) for local builds, comparisons and working renders. Bind decisive evidence for an active claim or defect to a tracked record or verified archive.
-- **Retire** · Use the [Wave 5 review workspace and packed checks](ultrasound/wave-5-plan.md) for isolated ultrasound replays. Check imports, discovery, packaging, links, public URLs and symlink targets. Repair readers and narrow claims that lose evidence. Retire spent output after recording its outcome.
+- **Ultrasound** · Use the [Wave 5 review workspace and packed checks](ultrasound/wave-5-plan.md) for isolated replays.
 
 Run `uv run python tools/verify.py retained PATH [PATH ...]` from the repository root
 to trace exact repository-relative paths. The report includes AssetKit's indexed
@@ -205,7 +221,9 @@ to trace exact repository-relative paths. The report includes AssetKit's indexed
 delivery declarations, the known recipe graph, licenses,
 open work items and recovery records. It reads the current checkout.
 External consumers, deployed routes, dynamic lookups and current archive
-availability need separate evidence before retirement.
+availability need separate evidence before retirement. Check package globs,
+discovery, links and symlink targets. Repair surviving readers and narrow any
+claims that lose their evidence. Stage removals before the [verification gates](#verification).
 
 ### Scratch workspaces
 
@@ -232,4 +250,4 @@ Fold completed items into their campaign once their IDs, decisions and evidence 
 | Accepted delivery | Meet the applicable gates and obtain any required merge or publication authorization. Verify publication through the affected entry points and apply the transport acceptance for asset uploads. Close issues on accepted outcomes or explicit retirement. |
 | Paused or blocked | Recoverable branch/commit, missing input or decision and next action. Preserve unrelated and paused work. |
 
-[Shared GitHub delivery guide](https://github.com/qianyizhang/repo-kit/blob/main/user/practices/github.md)
+[Shared GitHub delivery guide](https://github.com/qianyizhang/repo-kit/blob/main/user/practices/github.md) · [Shared artifact practices](https://github.com/qianyizhang/repo-kit/blob/main/user/practices/artifacts.md)
