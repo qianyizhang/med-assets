@@ -127,5 +127,10 @@
     "carotid-left": "604bf89c80967130748ef3a4d63e22b7cbdee915e936e3c8dcdc871b2e6f9d46"
   },
   "maximumThyroidCenterMm": 0.5,
-  "maximumCarotidApertureMm": 0.8
+  "maximumCarotidApertureMm": 0.8,
+  "reduction": {
+    "passes": 12,
+    "maximumCollapseEdgeMm": 6.0,
+    "maxFaceTurnDeg": 25
+  }
 }

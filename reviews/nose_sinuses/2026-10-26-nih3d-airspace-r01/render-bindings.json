@@ -17,23 +17,6 @@
     "png_sha256": "db43595efbba2b861aa62d3f5cd7145a5f40e0e9809bd7e454e7d3659467e1f1"
   },
   {
-    "file": "candidate-minusY.png",
-    "input_sha256": "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be",
-    "camera": [
-      -1.4901161193847656e-08,
-      -3.0,
-      0.0
-    ],
-    "target": [
-      -1.4901161193847656e-08,
-      2.9802322387695312e-08,
-      0.0
-    ],
-    "ortho_scale": 1.1799999475479126,
-    "scope": "source-coordinate view; independent display fit; no anatomical axis or physical scale claim",
-    "png_sha256": "1c41625daa5864f42fc3e0c54bfe257c574c741db59c655a29d84a78c6170b59"
-  },
-  {
     "file": "candidate-plusY.png",
     "input_sha256": "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be",
     "camera": [
@@ -49,23 +32,6 @@
     "ortho_scale": 1.1799999475479126,
     "scope": "source-coordinate view; independent display fit; no anatomical axis or physical scale claim",
     "png_sha256": "4c60b70b77ecc7c9a3fd4f9221404cf5a685c9e8e6b5e302235c81b24d0526b9"
-  },
-  {
-    "file": "candidate-plusX.png",
-    "input_sha256": "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be",
-    "camera": [
-      3.0,
-      2.9802322387695312e-08,
-      0.0
-    ],
-    "target": [
-      -1.4901161193847656e-08,
-      2.9802322387695312e-08,
-      0.0
-    ],
-    "ortho_scale": 1.1799999475479126,
-    "scope": "source-coordinate view; independent display fit; no anatomical axis or physical scale claim",
-    "png_sha256": "ba70508f6b609f8b285eab55741152365a06ffc2bd022efb061a48385e43d2f6"
   },
   {
     "file": "candidate-oblique.png",

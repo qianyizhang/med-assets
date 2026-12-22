@@ -13,7 +13,7 @@ The [ten surveyed scenarios](../../../docs/gallery/use-cases/ultrasound-anatomy.
 
 ## Replay and review
 
-Run the [usual tour assembly](../README.md#replay) with the desired regional sweeps and hydrated echo and case-comparison media. It writes each visit under `tours/<family>/` and its worked reading page under `cases/`. The shared timeline runs across the visit’s acquisitions. A report link seeks to its saved frame, and **Open standalone sweep** opens that acquisition at the displayed frame. The former `exams/` addresses forward saved bookmarks. Direct case links and the reading sequence also work with JavaScript disabled. A partial assembly includes the case pages and only offers locally available sweep comparisons.
+Run the [usual tour assembly](../README.md#replay) with the desired regional sweeps and hydrated echo and case-comparison media. It writes each visit under `tours/<family>/` and its worked reading page under `cases/`. The shared timeline runs across the visit’s acquisitions. A report link seeks to its saved frame, and **Open standalone sweep** opens that acquisition at the displayed frame. Direct case links and the reading sequence also work with JavaScript disabled. A partial assembly includes the case pages and only offers locally available sweep comparisons.
 
 From the repository root, run:
 
@@ -29,7 +29,7 @@ node experiments/ultrasound-sweep/cases/verify-browser.mjs http://127.0.0.1:8874
 
 Set `STUDY_DELIVERY` to the complete assembled study directory. The geometry check inspects scan axes, crop registration and sampled external probe contacts against the delivered meshes. The cardiac package supplies its own chest-contact check. Use the same Python environment and Playwright configuration as the sweep package. The replay check covers the case records and diagrams. The browser check opens every case from the assembled family index, decodes its illustrations and checks the study entry points and laptop layout. Its optional capture directory receives the catalogue, selected worked cases and plate contact sheets.
 
-The AAA check exercises the composed tours, their standalone sweeps, finding links and legacy bookmarks. The case tour browser check advances every sampled frame on the shared timeline. It follows saved evidence into the standalone sweeps, verifies that changing sections preserves orbit and overlay settings, and exercises older exam bookmarks. The package records document geometry, calibration and known fidelity limits. [Acquired finding sources and original-media replay](acquired/README.md)
+The AAA check exercises the composed tours, their standalone sweeps and finding links. The case tour browser check advances every sampled frame on the shared timeline. It follows saved evidence into the standalone sweeps and verifies that changing sections preserves orbit and overlay settings. The package records document geometry, calibration and known fidelity limits. [Acquired finding sources and original-media replay](acquired/README.md)
 
 ## Editable anatomy and B-mode assets
 

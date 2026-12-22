@@ -20,7 +20,6 @@ from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
 from assetkit.ultrasound.gallery import REVIEW_ROOT
 
-AUDIT = 'records/campaigns/ultrasound-refinement/wave-0/audit-summary.json'
 WORKED_PACKAGE = 'experiments/ultrasound-sweep/gallery-worked'
 MIN_QUALIFIED_SCORE = 3
 
@@ -171,7 +170,6 @@ def prepare_ultrasound_progress(repo, destination):
                 for pin in consumer.runtime_pins
                 if (digest := native_exports.get((pin.asset_id, pin.revision_id, pin.export_id)))
                 and pin.sha256 in (None, digest)}
-    population = read_json(repo_file(repo, AUDIT))['summary']['population']
     rubric_hash = sha256(repo_file(repo, RUBRIC_PATH).read_bytes()).hexdigest()
     worked = load_catalog(repo / WORKED_PACKAGE)
 
@@ -195,6 +193,6 @@ def prepare_ultrasound_progress(repo, destination):
                 triangles_saved += previous['triangles'] - current['triangles']
                 bytes_saved += previous['bytes'] - current['bytes']
     write_json(destination / 'index.json', dict(cards=sorted(cards), campaign=dict(
-        chapters=population['chapters'], governedChapters=len(governed),
+        chapters=sum(visit['chapters'] for visit in worked['visits']), governedChapters=len(governed),
         reviewed=len(cards), adopted=adopted, qualified=qualified,
         trianglesSaved=triangles_saved, bytesSaved=bytes_saved)))

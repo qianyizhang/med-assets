@@ -20,7 +20,7 @@ Source identities previously independently verified and retained unchanged:
 | `hypothalamus_source_frame.glb` | 75,720 | `b6d73d6b5a33006391a743c650ccc06b65b9b9afaaaebbcf1d05102d4399274c` |
 | `pituitary_source_frame.glb` | 22,296 | `8eae4c6d05b0c9de5128ae6f574a97265cb392a44567fcac5ea0b9b7f1dbca68` |
 
-Exact visual evidence, relative to this directory:
+Original inspection hashes are recorded below. The [baseline images](https://github.com/qianyizhang/med-assets/pull/154/artifacts/1) are on the PR. Updated views remain in `renders/`.
 
 | PNG | Bytes | SHA256 |
 | --- | ---: | --- |

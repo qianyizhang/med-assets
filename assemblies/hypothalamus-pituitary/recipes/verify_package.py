@@ -46,21 +46,18 @@ def main():
         for source in build['sources'].values():
             verify(ROOT / source['file'], source['bytes'], source['sha256'])
     bindings = json.loads((REVIEW / 'renders/raster-bindings.json').read_text())
-    expected_names = {f'{version}-{view}.png' for version in ('original', 'updated')
-                      for view in ('whole', 'junction', 'junction-side')}
-    if len(bindings) != 6 or {b['file'] for b in bindings} != expected_names:
-        raise ValueError('Incomplete matched evidence')
-    source_shas = {s['sha256'] for s in build['sources'].values()}
+    expected_names = {f'updated-{view}.png' for view in ('whole', 'junction', 'junction-side')}
+    if len(bindings) != len(expected_names) or {b['file'] for b in bindings} != expected_names:
+        raise ValueError('Incomplete teaching evidence')
     for binding in bindings:
         verify(REVIEW / 'renders' / binding['file'], binding['bytes'], binding['sha256'])
-        expected = {EXPECTED} if binding['file'].startswith('updated-') else source_shas
-        if {a['sha256'] for a in binding['artifacts']} != expected:
+        if [a['sha256'] for a in binding['artifacts']] != [EXPECTED]:
             raise ValueError('Image bound to unexpected model')
     export = json.loads((REVIEW / 'export-check.json').read_text())
     if export['artifact_sha256'] != EXPECTED or any(export[k] for k in
             ('edge_incidence_not_two', 'zero_area_faces', 'nonadjacent_self_contacts')):
         raise ValueError('Export receipt is not passing for this candidate')
-    print('PASS: exact candidate, two retained inputs and six bound PNGs; export receipt matches. No runtime claim.')
+    print('PASS: exact candidate, two retained inputs and three bound PNGs; export receipt matches. No runtime claim.')
 
 
 if __name__ == '__main__':

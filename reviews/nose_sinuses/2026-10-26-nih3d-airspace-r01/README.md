@@ -13,6 +13,8 @@
 - **Comparison / 对比:** Different models, each independently framed; not matched physical scale or patient registration. Before/after comparison is source substitution, not repaired baseline geometry. 两个不同模型分别取景，没有物理尺度匹配或患者配准；对比体现来源替换，不表示原模型几何被修复。
 
 ## Evidence / 证据
+
+The oblique and +Y views remain here. The [original inspection](https://github.com/qianyizhang/med-assets/pull/71/artifacts/1) holds the −Y and +X views.
 - Native candidate views come from freshly imported exact exported GLB. Lossless WebP pixels equal retained PNG hashes; composite panels are resized and annotated separately.
 - 导出后的精确 GLB 经重新导入生成原生视图。无损 WebP 与记录的 PNG 像素相同；拼图另作缩放和说明。
 - Independent inverse-transform check:98996 uniquely mapped vertices; oriented triangle topology preserved. Maximum inverse coordinate error1.09569e−5 source units (9.386e−8 of full extent). All4 detected intersection pairs persist.

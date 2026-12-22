@@ -414,8 +414,6 @@ try {
   });
   await page.getByRole('link', { name: 'AAA screening tours' }).click({ force: true });
   assert.equal(new URL(page.url()).pathname, aaaIndex.pathname);
-  await page.goto(target('exams/index.html#aaa').href);
-  await page.waitForURL(aaaIndex.href);
 
   const sharedProbe = ['lens', 'housing', 'relief'].map((part) => target('scenes/' + part + '.mesh').href);
   const probeResponses = new Set();
@@ -446,10 +444,7 @@ try {
     }
     const tourPath = 'tours/aaa/' + id + '.html';
     const direct = (chapter, frame) => target(tourPath + '?chapter=' + chapter + '&frame=' + frame + '#exam');
-    const old = target('exams/' + id + '.html?chapter=' + chapters[1] + '&frame=9#exam');
-    await page.goto(old.href);
-    await page.waitForURL((url) => url.pathname === direct(chapters[1], 9).pathname);
-    assert.deepEqual(locationKey(new URL(page.url())), locationKey(direct(chapters[1], 9)), 'Legacy route lost the acquired frame');
+    await page.goto(direct(chapters[1], 9).href);
     let child = await embedded(page, id, chapters[1]);
     await waitForTourFrame(page, absoluteFrame(segments, chapters[1], 9));
     await expectFrame(child, 9);
@@ -555,7 +550,7 @@ try {
   assert.deepEqual(errors, []);
   assert.equal(totalFrames, 580);
   await checkUnavailableAssets();
-  console.log('AAA Tours navigation, legacy routes, evidence, retry, WebGL/scan parity, playback and degradation passed.');
+  console.log('AAA Tours navigation, evidence, retry, WebGL/scan parity, playback and degradation passed.');
 } finally {
   await browser.close();
 }

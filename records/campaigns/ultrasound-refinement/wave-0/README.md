@@ -1,6 +1,6 @@
 # Ultrasound refinement · Wave 0 audit
 
-The local audit traces **28 standalone sweeps and all 410 chapters across 32 worked cases**. The s1233 liver is the only directly pinned native export in the standalone playback catalogue. The 410 chapter readers have **zero direct AssetKit export pins**. They use recipe-backed geometry, fitted context, packed AAA scene data and independent reference panels. The liver remains on `r01` under the pretrial decision. [Summary ledger](audit-summary.json) · [Assembly receipt](assembly.json) · [Liver pretrial](../pretrial/README.md)
+The Wave 0 audit traced **28 standalone sweeps and all 410 chapters across 32 worked cases**. The s1233 liver is the only directly pinned native export in the standalone playback catalogue. The 410 chapter readers have **zero direct AssetKit export pins**. They use recipe-backed geometry, fitted context, packed AAA scene data and independent reference panels. The liver remains on `r01` under the pretrial decision. [Summary ledger](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/audit-summary.json) · [Assembly receipt](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/assembly.json) · [Liver pretrial](../pretrial/README.md)
 
 Wave 0 closed before Wave 1 authorization. The [Wave 1 record](../wave-1/README.md) contains the local trial and proposed disposition.
 
@@ -10,7 +10,7 @@ Wave 0 closed before Wave 1 authorization. The [Wave 1 record](../wave-1/README.
 | First complete assembly | 28 | 410 | 26 / 71 | 14 |
 | Complete assembly with bilateral carotid survey | 28 | 410 | 71 / 71 | 15 |
 
-The eleven pregnancy inputs restore the pregnancy family fingerprint in the first complete assembly. The rebuilt bilateral carotid survey supplies context meshes included in the organ and vascular family fingerprints. It has its own reader outside the 28 standalone sweeps and 32 worked case tours. Both additions restore earlier review bindings without changing the case chapter count. [Regional audit](../pretrial/audit.json) · [Assembly receipt](assembly.json) · [Recipe fingerprint implementation](../../../../src/med_assets/ultrasound/review.py)
+The eleven pregnancy inputs restore the pregnancy family fingerprint in the first complete assembly. The rebuilt bilateral carotid survey supplies context meshes included in the organ and vascular family fingerprints. It has its own reader outside the 28 standalone sweeps and 32 worked case tours. Both additions restore earlier review bindings without changing the case chapter count. [Regional audit](../pretrial/audit.json) · [Assembly receipt](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/assembly.json) · [Recipe fingerprint implementation](../../../../src/med_assets/ultrasound/review.py)
 
 Of the 71 retained review rows, 59 have observations for all four axes. Eleven organ reviews lack readability observations. The pregnancy Fluid pocket boundary lacks a fidelity observation. All 12 stay incomplete at their matching identities. The 80 additional uses remain on their authored assessments. Case-level bindings carry their own scope in the ledger. A case-level result is distinct from an assessment of the saved chapter. The 15 top scores apply to their stated tasks and evidence. [Review records](../../../../experiments/ultrasound-sweep/development/asset-reviews/) · [Rubric](../../../../docs/guides/asset-quality.md)
 
@@ -40,22 +40,14 @@ In the ledger, an instantiated mesh is present in the scene assembly at the save
 | `aaa-positive / sac-maximum`, frame 14 | The wall, lumen and vein are authored meshes placed in the s1233 acquisition frame. The torso and vertebrae use the exact packed screening context. Mural thrombus has a scan representation and an open selectable-surface gap. Scene data, packed geometry and frame images are checked against the specific AAA acquisition receipt. |
 | `echo-aortic-stenosis / psax-av-section` | The reader samples authored leaflet patches in the registered chest model. The current cusp 1 review covers an inspectable open sheet at the saved frame and closure, with a modeled anatomy limit. |
 
-## Reproduce and inspect
+## Historical replay
 
-To regenerate the audit, rebuild the stage and compact study from the source revision and inputs in the [assembly receipt](assembly.json). The four local Wave 0 stage and delivery trees were pruned at Wave 3B closeout. Under [retention](../../../../docs/WORKFLOW.md#retention), the full 3,633,862-byte per-occurrence report (`SHA-256 f85458d3c67fd0f16b40f2c0285fb221df3de95b5038b8882ef43a529e925a8e`) stays in ignored `.artifacts/us-wave0/audit.json`, while the compact [summary ledger](audit-summary.json) and generator stay in Git.
+The [generator](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/audit.mjs), [assembly receipt](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/assembly.json) and [summary ledger](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/audit-summary.json) are pinned together in Git. The [original replay instructions](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/README.md#reproduce-and-inspect) reference the Wave 0 inputs. The local stage and delivery trees were retired at Wave 3B closeout.
 
-```sh
-node records/campaigns/ultrasound-refinement/wave-0/audit.mjs \
-  "$REBUILT_DELIVERY" "$REBUILT_STAGE" \
-  /tmp/ultrasound-wave-0-audit.json /tmp/ultrasound-wave-0-summary.json
-shasum -a 256 /tmp/ultrasound-wave-0-audit.json
-cmp records/campaigns/ultrasound-refinement/wave-0/audit-summary.json /tmp/ultrasound-wave-0-summary.json
-```
-
-The audit invokes the delivered scene adapters, walks their selectable meshes at the saved chapter frame and checks packed identities, authored review images and the AAA acquisition seal. The runtime mesh fingerprints describe vertex and index buffers and the scene transform at that frame. They are local audit witnesses. The owning workbench recipe hashes continue to bind the assessments. The [assembly receipt](assembly.json) records the full delivery replay and family-specific geometry checks. The ledger records local coverage, provenance and task evidence. Anatomical and clinical qualification remain limited to individual reviewed claims. [Runtime scene checks](../../../../experiments/ultrasound-sweep/tours/verify-case-geometry.mjs) · [Assembly receipt](assembly.json)
+The full report was 3,633,862 bytes with SHA-256 `f85458d3c67fd0f16b40f2c0285fb221df3de95b5038b8882ef43a529e925a8e`. Gallery now counts chapters from the Worked catalog.
 
 ## Local verification
 
 The final delivery passed the repository browser checks on loopback in Chrome for Testing 158. The standalone player exercised all 28 sweep routes. The exam tour harness covered 390 non-AAA chapters and the AAA harness covered the other 20. The worked-case browser opened all 32 case routes, decoded 239 distinct images and checked the study entry points, including the separate carotid survey. These checks establish playback and routing. The kidney comparison still needs a task-specific witness after Wave 1 authorization.
 
-The assembly replay reproduced all 6,068 files. Its validator rejected 46 independent invalid-input cases. The audit regenerated byte for byte and all 962 delivery-file identities referenced by the ledger were independently checked. The repository offline and hydrated payload gates, AssetKit lint, type checks, 81 tests and maintained teaching-register validation passed locally. [Assembly receipt](assembly.json)
+The assembly replay reproduced all 6,068 files. Its validator rejected 46 independent invalid-input cases. The audit regenerated byte for byte and all 962 delivery-file identities referenced by the ledger were independently checked. The repository offline and hydrated payload gates, AssetKit lint, type checks, 81 tests and maintained teaching-register validation passed locally. [Assembly receipt](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/records/campaigns/ultrasound-refinement/wave-0/assembly.json)

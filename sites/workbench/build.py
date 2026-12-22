@@ -39,7 +39,6 @@ from sites.workbench.serve import BUILD_NAME, OUTPUT, staging_server
 from sites.workbench.ultrasound.snapshot import (
     SnapshotRelease,
     project_snapshot,
-    project_worked_overlay,
 )
 
 SITE = Path(__file__).resolve().parent
@@ -309,7 +308,7 @@ def prepare_player(release, digest, stage, cache):
     return assemble(player, release, digest)
 
 
-def refresh(release, digest, output, *, worked_overlay=None):
+def refresh(release, digest, output):
     output.mkdir(parents=True, exist_ok=True)
     current = output / "current"
     if current.exists() and not current.is_symlink():
@@ -323,10 +322,7 @@ def refresh(release, digest, output, *, worked_overlay=None):
         not cache_path.exists() or cache_path.is_dir()
     ) else None
     try:
-        overlay = project_worked_overlay(worked_overlay, digest) if worked_overlay is not None else None
         manifest = prepare_player(release, digest, stage, cache)
-        if overlay is not None:
-            manifest["workedOverlay"] = overlay
         # configure() reconstructs chapter declarations. Confirm every served Worked byte
         # still belongs to this release before replacing the link used by the server.
         routes = json.loads((release / "manifest.json").read_text())["routes"]
@@ -382,7 +378,6 @@ if __name__ == "__main__":
     parser.add_argument("release", nargs="?", type=Path, help="Packed Gallery release directory")
     parser.add_argument("--manifest-sha256", help="Expected packed manifest identity")
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--worked-overlay", type=Path, help="Opt-in Worked overlay receipt for Coverage")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "refresh.lock").open("a") as lock:
@@ -394,10 +389,8 @@ if __name__ == "__main__":
                     "First refresh needs RELEASE and --manifest-sha256 from its verified receipt"
                 )
             saved = json.loads(receipt.read_text())
-            refresh(Path(saved["release"]), saved["manifestSha256"], args.output.resolve(),
-                    worked_overlay=args.worked_overlay)
+            refresh(Path(saved["release"]), saved["manifestSha256"], args.output.resolve())
         elif args.release and args.manifest_sha256:
-            refresh(args.release.resolve(), args.manifest_sha256, args.output.resolve(),
-                    worked_overlay=args.worked_overlay)
+            refresh(args.release.resolve(), args.manifest_sha256, args.output.resolve())
         else:
             parser.error("Supply both RELEASE and --manifest-sha256 to select a new player")

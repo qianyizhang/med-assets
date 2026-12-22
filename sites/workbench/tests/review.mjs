@@ -169,43 +169,6 @@ try {
       } else assert.equal(await link.count(), 0);
     }
   }
-  const optIn = page.locator('#worked-overlay-coverage');
-  if (manifest.workedOverlay) {
-    await optIn.waitFor();
-    const {visits, receiptUrl, status, verificationUrl, wave = '5B'} = manifest.workedOverlay;
-    await optIn.getByRole('heading', {name: `Opt-in Wave ${wave}`, exact: true}).waitFor();
-    assert.match(await optIn.innerText(), new RegExp(status));
-    assert.equal(await optIn.getByRole('link', {name: 'Assembly receipt'}).getAttribute('href'), receiptUrl);
-    if (verificationUrl) {
-      assert.equal(await optIn.getByRole('link', {name: 'Verification and timing'}).getAttribute('href'), verificationUrl);
-    }
-    if (manifest.workedOverlay.duplex) {
-      const {stations, url, evidence} = manifest.workedOverlay.duplex;
-      assert.equal(await optIn.getByRole('link', {name: `Bilateral carotid duplex (${stations} stations)`})
-        .getAttribute('href'), url);
-      assert.equal(await optIn.getByRole('link', {name: 'Duplex verification'}).getAttribute('href'), evidence);
-    }
-    if (manifest.workedOverlay.cardiac) {
-      const {views, url, evidence} = manifest.workedOverlay.cardiac;
-      assert.equal(await optIn.getByRole('link', {name: `Standalone cardiac (${views} views)`})
-        .getAttribute('href'), url);
-      assert.equal(await optIn.getByRole('link', {name: 'Cardiac verification'}).getAttribute('href'), evidence);
-    }
-    for (const visit of visits) {
-      const entry = optIn.locator('details').filter({has: page.locator('summary').filter({hasText: visit.title})});
-      if (!await entry.evaluate(node => node.open)) await entry.locator('summary').click();
-      for (const chapter of visit.chapters) {
-        assert.equal(await entry.getByRole('link', {name: chapter.title, exact: true}).getAttribute('href'), chapter.url);
-      }
-      const links = await entry.getByRole('link').evaluateAll(items => items.map(item => item.href));
-      for (const evidence of Object.values(visit.evidence)) assert.ok(links.includes(evidence), evidence);
-    }
-    if (process.env.WORKBENCH_SCREENSHOT_DIR) {
-      await optIn.screenshot({path: process.env.WORKBENCH_SCREENSHOT_DIR + '/worked-overlay-coverage.png'});
-    }
-  } else {
-    assert.equal(await optIn.count(), 0);
-  }
   if (manifest.coverage) {
     const { bands, scopes } = manifest.coverage;
     const sweepSection = page.locator('#route-coverage');

@@ -1,6 +1,6 @@
 # Diaphragm static source study — bounded handoff
 
-2 unchanged GLBs and 8 metadata-free PNGs. Accepted only for gross static shape/regional localization; baseline stays needs-revision. See reviews/diaphragm/2026-10-24-z-static-study/LIMITS.md. Package awaits final scoped review; no publication authorization inferred.
+Two unchanged GLBs and two metadata-free PNGs remain in the package. The [original PR inspection](https://github.com/qianyizhang/med-assets/pull/31/artifacts/1) holds the six additional views. Accepted only for gross static shape/regional localization; baseline stays needs-revision. See reviews/diaphragm/2026-10-24-z-static-study/LIMITS.md. The later package approval is recorded in [the study record](record.json).
 
 No scene, source archive or cached OBJ copied; original build scripts depend on local workspace inputs and are deliberately excluded. This is a verified payload handoff, not a portable rebuild kit. Existing source archive pin is reused from retained Achilles provenance without a fresh fetch. Public primary reference is linked in LIMITS.md, no textbook image copied.
 

@@ -105,8 +105,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1233-liver-fit-r01/inputs.json",
-              "sha256": "dc950909e16bfa9233a770ef846edffe1ceebde4884860f62e14512c0e0bba4e"
+              "path": "recipes/s1233-shared-r01/inputs.json",
+              "sha256": "faeb5e79e6097f723bbbce81a7cfb8b7c6d64f458628ef2c6843503fb2b775c3",
+              "bytes": 2872
+            },
+            {
+              "path": "recipes/s1233-shared-r01/rebuild.py",
+              "sha256": "88105c7c23513c216ca147bd4531fe09225f0cf54832a59e8bebc1ecf7232d83",
+              "bytes": 8317
+            },
+            {
+              "path": "recipes/s1233-shared-r01/reduce.py",
+              "sha256": "5fcd7843df036e053ec72bf70378195f5ea40b91b891a71cab4376c4e1cff925",
+              "bytes": 2875
             },
             {
               "path": {
@@ -132,29 +143,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1233-anterior-fits-r01/inputs.json",
-              "sha256": "317602e8cd8910f8da7c219c2f944102bf8113ec43f4dc92cae54d66933b49ba",
-              "bytes": 36104
+              "path": "recipes/s1233-shared-r01/inputs.json",
+              "sha256": "faeb5e79e6097f723bbbce81a7cfb8b7c6d64f458628ef2c6843503fb2b775c3",
+              "bytes": 2872
             },
             {
-              "path": "recipes/s1233-anterior-fits-r01/rebuild.py",
-              "sha256": "91f518467459f78c89a1484427408dbdc4d989b21cbaf3dcf9b30ec045d6edc7",
-              "bytes": 6167
+              "path": "recipes/s1233-shared-r01/rebuild.py",
+              "sha256": "88105c7c23513c216ca147bd4531fe09225f0cf54832a59e8bebc1ecf7232d83",
+              "bytes": 8317
             },
             {
-              "path": "recipes/s1233-anterior-fits-r01/reduce.py",
-              "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
-              "bytes": 1129
-            },
-            {
-              "path": "recipes/s1233-liver-fit-r01/rebuild.py",
-              "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
-              "bytes": 4859
-            },
-            {
-              "path": "recipes/s1233-liver-fit-r01/reduce.py",
-              "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
-              "bytes": 2963
+              "path": "recipes/s1233-shared-r01/reduce.py",
+              "sha256": "5fcd7843df036e053ec72bf70378195f5ea40b91b891a71cab4376c4e1cff925",
+              "bytes": 2875
             },
             {
               "path": {
@@ -188,29 +189,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1233-flank-fits-r01/inputs.json",
-              "sha256": "8e8a8123a994eeae1c0674a0b339606cc205e07d973f079e258d1e5f19d1a473",
-              "bytes": 37107
+              "path": "recipes/s1233-shared-r01/inputs.json",
+              "sha256": "faeb5e79e6097f723bbbce81a7cfb8b7c6d64f458628ef2c6843503fb2b775c3",
+              "bytes": 2872
             },
             {
-              "path": "recipes/s1233-flank-fits-r01/rebuild.py",
-              "sha256": "0f585f73ddc614fc260b4ec43e840b00b359a58f801305afc0f2aa5d2002a8a0",
-              "bytes": 6823
+              "path": "recipes/s1233-shared-r01/rebuild.py",
+              "sha256": "88105c7c23513c216ca147bd4531fe09225f0cf54832a59e8bebc1ecf7232d83",
+              "bytes": 8317
             },
             {
-              "path": "recipes/s1233-flank-fits-r01/reduce.py",
-              "sha256": "8910b16967dd62995f58c163232da80c3f0d07d2e679e668098a86e5025c588f",
-              "bytes": 1128
-            },
-            {
-              "path": "recipes/s1233-liver-fit-r01/rebuild.py",
-              "sha256": "a4ec2284edd61ed2d31473e36221bf8c64a42dfd94c8f4042e00379d051254e4",
-              "bytes": 4859
-            },
-            {
-              "path": "recipes/s1233-liver-fit-r01/reduce.py",
-              "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
-              "bytes": 2963
+              "path": "recipes/s1233-shared-r01/reduce.py",
+              "sha256": "5fcd7843df036e053ec72bf70378195f5ea40b91b891a71cab4376c4e1cff925",
+              "bytes": 2875
             },
             {
               "path": {
@@ -244,24 +235,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1233-ivc-screening-fits-r01/inputs.json",
-              "sha256": "6b8fe5258d78271af44e06b415ad29483c879a1652d36df94cfacce3736f44a5",
-              "bytes": 26875
+              "path": "recipes/s1233-shared-r01/inputs.json",
+              "sha256": "faeb5e79e6097f723bbbce81a7cfb8b7c6d64f458628ef2c6843503fb2b775c3",
+              "bytes": 2872
             },
             {
-              "path": "recipes/s1233-ivc-screening-fits-r01/rebuild.py",
-              "sha256": "c9a6e81328e7bc3a3198d906227b0e57efca7111473cfac94d62fe91df13513e",
-              "bytes": 7007
+              "path": "recipes/s1233-shared-r01/rebuild.py",
+              "sha256": "88105c7c23513c216ca147bd4531fe09225f0cf54832a59e8bebc1ecf7232d83",
+              "bytes": 8317
             },
             {
-              "path": "recipes/s1233-ivc-screening-fits-r01/reduce.py",
-              "sha256": "49df0b6317a17948805afe9250c7cce0c03700b6a722f6879c1e1838f7afcc0e",
-              "bytes": 1129
-            },
-            {
-              "path": "recipes/s1233-liver-fit-r01/reduce.py",
-              "sha256": "c03f971fbcdd74b7746b3eddba364ff19b74a409b18b862b931c505e7f29655e",
-              "bytes": 2963
+              "path": "recipes/s1233-shared-r01/reduce.py",
+              "sha256": "5fcd7843df036e053ec72bf70378195f5ea40b91b891a71cab4376c4e1cff925",
+              "bytes": 2875
             }
           ]
         },
@@ -273,19 +259,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1233-gallbladder-fit-r01/inputs.json",
-              "sha256": "6327e2543129cc934fa4ace05a945a707c7a81cc13808dbfa7ced587ce1d0804",
-              "bytes": 14740
+              "path": "recipes/s1233-shared-r01/inputs.json",
+              "sha256": "faeb5e79e6097f723bbbce81a7cfb8b7c6d64f458628ef2c6843503fb2b775c3",
+              "bytes": 2872
             },
             {
-              "path": "recipes/s1233-gallbladder-fit-r01/rebuild.py",
-              "sha256": "5da2d411659c9c8c1d3979c2ff559916f1d39f9f733aca5e6ebc481167ed9e51",
-              "bytes": 5985
+              "path": "recipes/s1233-shared-r01/rebuild.py",
+              "sha256": "88105c7c23513c216ca147bd4531fe09225f0cf54832a59e8bebc1ecf7232d83",
+              "bytes": 8317
             },
             {
-              "path": "recipes/s1233-gallbladder-fit-r01/reduce.py",
-              "sha256": "d1f02a4add75081dc4bb103fd413d665ca8935791a3119fee3e4fd3ff667f52d",
-              "bytes": 1080
+              "path": "recipes/s1233-shared-r01/reduce.py",
+              "sha256": "5fcd7843df036e053ec72bf70378195f5ea40b91b891a71cab4376c4e1cff925",
+              "bytes": 2875
             },
             {
               "path": {
@@ -312,19 +298,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0. Retain the Workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1127-thyroid-bilateral-fit-r01/inputs.json",
-              "sha256": "ae432004e506fd4d329fbf47fbf395bc55d4083bf865b42343f134a341a7b6de",
-              "bytes": 7187
+              "path": "recipes/s1127-shared-r01/inputs.json",
+              "sha256": "1364f40c548a42e029d5ec74dab8207fc81a459aa7850158125d7f76bdfb23dc",
+              "bytes": 4189
             },
             {
-              "path": "recipes/s1127-thyroid-bilateral-fit-r01/rebuild.py",
-              "sha256": "a59131fe7bbd70c4416eac195e68369d84d80066d1645486226cdacd4c23061e",
-              "bytes": 8745
+              "path": "recipes/s1127-shared-r01/rebuild.py",
+              "sha256": "4ecab3d935cdb55b956a733872b611a0ee00339c9cee1b329d8ce4e3b0de58a0",
+              "bytes": 8527
             },
             {
-              "path": "recipes/s1127-thyroid-bilateral-fit-r01/reduce.py",
-              "sha256": "8b5558289795fb355ef24e49076f1807ada9eeaa965c16533ab42e6350e0a765",
-              "bytes": 5178
+              "path": "recipes/s1127-shared-r01/reduce.py",
+              "sha256": "a6e6b7e3f8fb3e8d6e1bf784fa6d9c3c064e62ba0aee0fbe635caf0fe1c30ca1",
+              "bytes": 5103
             },
             {
               "path": {
@@ -358,24 +344,19 @@
           "license": "TotalSegmentator v2.0.1, CC BY 4.0; retain workshop source notices.",
           "evidence": [
             {
-              "path": "recipes/s1127-carotid-fit-r01/inputs.json",
-              "sha256": "dbd4b6f9c3baacbe97fdd360958ceac511f4a9eced121920333a76d6019c8503",
-              "bytes": 8744
+              "path": "recipes/s1127-shared-r01/inputs.json",
+              "sha256": "1364f40c548a42e029d5ec74dab8207fc81a459aa7850158125d7f76bdfb23dc",
+              "bytes": 4189
             },
             {
-              "path": "recipes/s1127-carotid-fit-r01/rebuild.py",
-              "sha256": "352814be6d61b5240342a96ee7d2b02e1424e404f95d6e2319d1085a8ec7a31d",
-              "bytes": 5586
+              "path": "recipes/s1127-shared-r01/rebuild.py",
+              "sha256": "4ecab3d935cdb55b956a733872b611a0ee00339c9cee1b329d8ce4e3b0de58a0",
+              "bytes": 8527
             },
             {
-              "path": "recipes/s1127-carotid-fit-r01/reduce.py",
-              "sha256": "4a301596ff698e8e4d8535f677435a925990b0438ba612c6b841b06eda1f0f48",
-              "bytes": 1904
-            },
-            {
-              "path": "recipes/s1127-carotid-fit-r01/protect.py",
-              "sha256": "d54195167e538c217ea10547207b95b32d2d25373576b06324b5b80488c51bd0",
-              "bytes": 4339
+              "path": "recipes/s1127-shared-r01/reduce.py",
+              "sha256": "a6e6b7e3f8fb3e8d6e1bf784fa6d9c3c064e62ba0aee0fbe635caf0fe1c30ca1",
+              "bytes": 5103
             }
           ]
         }
@@ -577,8 +558,8 @@
           "recipe": "recipes/s1127-shared-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/s1127-shared-r01/inputs.json",
-            "sha256": "024c2dc05178132b24eab43165e2ca32e87bde13dd14229f460fb1bff7ae3127",
-            "bytes": 4090
+            "sha256": "1364f40c548a42e029d5ec74dab8207fc81a459aa7850158125d7f76bdfb23dc",
+            "bytes": 4189
           },
           "sourceIds": [
             "source:bp3d-4-0:fj2810",

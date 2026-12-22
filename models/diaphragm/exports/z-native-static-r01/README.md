@@ -10,7 +10,9 @@ Reviewer-inspected acceptance is limited to **gross static shape and regional lo
 Smooth source surfaces do not differentiate central tendon or muscle fibres. Unnamed openings and unexplained narrow projections remain; four source boundary edges are retained. Partial ribs/sternum/spine context omits cartilage and much of the thorax. Free rib ends do not prove attachments. Native Z-Anatomy coordinates are not registered to other atlas or patient data.
 
 ## Evidence and source boundary
-See `reviews/diaphragm/2026-10-24-z-static-study/record.json` and `LIMITS.md` (repository-relative). Eight PNGs come from the source-preserving Blender scene, **not** GLB reimport or browser screenshots. Ancillary PNG metadata was removed with decoded pixels unchanged; original hash mapping is retained. Contact and baseline comparison contain separately bound artifacts and different framing, not a registered before/after anatomy test.
+
+For local verification, [restore](../../../../transport/README.md#on-demand-gallery-revisions) `gallery-replay-and-wave5a-04`, then run `uv run --with pillow python models/diaphragm/recipes/verify_payload.py`.
+See `reviews/diaphragm/2026-10-24-z-static-study/record.json` and `LIMITS.md` (repository-relative). The front and context PNGs come from the source-preserving Blender scene. The [historical inspection](https://github.com/qianyizhang/med-assets/pull/31/artifacts/1) includes six additional images. The comparison uses different framing. The source mesh, defects and limits remain unchanged.
 
 The original package decision file preserves its historical awaiting-package-review wording; the additive current record documents subsequent package approval without broadening acceptance. Recorded export-repeatability/geometry-roundtrip evidence is retained, but this bounded package does not contain a portable complete source-to-export recipe or editable scene. No fresh full reconstruction or deterministic pixel replay is claimed.
 

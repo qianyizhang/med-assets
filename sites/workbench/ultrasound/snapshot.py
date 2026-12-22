@@ -13,7 +13,6 @@ from med_assets.artifacts import repo_file
 from med_assets.ultrasound import AXES
 from med_assets.ultrasound.player import PLAYER_PREFIX
 from assetkit.ultrasound.chapter_survey import WAVES, fully_pinned_worked_chapters, scene_path
-from assetkit.ultrasound.schema import ACCURACY_FILES
 
 from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry
@@ -25,9 +24,6 @@ TORSO_STAGES = {
     "Mid-trimester": "20 weeks",
     "Third trimester": "32 weeks",
 }
-WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8875"
-ADDITIVE_WORKED_OVERLAY_ORIGIN = "http://127.0.0.1:8877"
-ADDITIVE_ACCURACY_FILES = (("authoredAccuracy", "authored-accuracy.json"),)
 
 
 @dataclass(frozen=True)
@@ -172,115 +168,6 @@ def _worked_coverage(rows):
         }
         for visit, chapters in visits.items()
     }
-
-
-def project_worked_overlay(path, manifest_sha256):
-    raw = path.read_bytes()
-    receipt = json.loads(raw)
-    if receipt["version"] != 1 or receipt["baselineManifestSha256"] != manifest_sha256:
-        raise ValueError("Worked overlay receipt belongs to a different Gallery release")
-    routes = (path.parent / "routes.json").read_bytes()
-    if sha256(routes).hexdigest() != receipt["routesSha256"]:
-        raise ValueError("Worked overlay route index differs from its receipt")
-    receipt_sha256 = sha256(raw).hexdigest()
-    verification = path.parent / "verification/verification.json"
-    proof = json.loads(verification.read_bytes()) if verification.is_file() else None
-    if proof is not None and (proof["status"] != "passed" or proof["overlayReceiptSha256"] != receipt_sha256):
-        raise ValueError("Worked overlay verification belongs to a different receipt")
-
-    namespace = receipt.get("routeNamespace", "")
-    if namespace and (not re.fullmatch(r"wave5[c-e]-", namespace) or proof is None):
-        raise ValueError("Additive Worked overlays require a verified wave namespace")
-    origin = ADDITIVE_WORKED_OVERLAY_ORIGIN if namespace else WORKED_OVERLAY_ORIGIN
-    receipt_routes = receipt["addedRoutes"] if namespace else receipt["replacedRoutes"]
-    index = json.loads(routes) if namespace else None
-    duplex = None
-    if "duplex" in receipt:
-        route = receipt["duplex"]["route"]
-        report = "verification/duplex-verification.json"
-        if (
-            proof is None
-            or index is None
-            or route != "/ultrasound-player/wave5c/carotid-survey/"
-            or route not in receipt_routes
-            or route not in index
-        ):
-            raise ValueError("Invalid opt-in bilateral duplex route")
-        checked = proof["duplex"]
-        if (checked["route"] != route or checked["stations"] != len(set(receipt["duplex"]["stations"]))
-                or sha256((path.parent / report).read_bytes()).hexdigest() != checked["reportSha256"]):
-            raise ValueError("Opt-in duplex verification differs from the overlay receipt")
-        duplex = dict(url=origin + route, stations=checked["stations"], evidence=f"{origin}/{report}")
-
-    cardiac = None
-    if "cardiac" in receipt:
-        route = receipt["cardiac"]["route"]
-        report = "verification/cardiac-verification.json"
-        if (
-            proof is None
-            or index is None
-            or namespace != "wave5e-"
-            or route != "/ultrasound-player/wave5e/cardiac/"
-            or route not in receipt_routes
-            or route not in index
-        ):
-            raise ValueError("Invalid opt-in standalone cardiac route")
-        checked = proof["cardiac"]
-        views = receipt["cardiac"]["views"]
-        if (
-            checked["route"] != route
-            or len(views) != 17
-            or len(set(views)) != 17
-            or checked["views"] != 17
-            or sha256((path.parent / report).read_bytes()).hexdigest() != checked["reportSha256"]
-        ):
-            raise ValueError("Opt-in cardiac verification differs from the overlay receipt")
-        cardiac = dict(url=origin + route, views=checked["views"], evidence=f"{origin}/{report}")
-
-    visits = []
-    for visit in receipt["visits"]:
-        route = visit["route"]
-        key = visit["id"]
-        visit_namespace = visit.get("routeNamespace", namespace)
-        if not (
-            re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)
-            and re.fullmatch(r"/ultrasound-player/worked/tours/[a-z0-9-]+/[a-z0-9-]+\.html", route)
-            and (visit_namespace == namespace or re.fullmatch(r"wave5[c-e]-", visit_namespace)
-                 and visit_namespace < namespace)
-            and route.endswith(f"/{visit_namespace}{key}.html")
-            and route in receipt_routes
-            and (index is None or route in index)
-        ):
-            raise ValueError("Invalid opt-in Worked route")
-        links = {}
-        if proof:
-            evidence = proof["visits"][key]
-            for name, file in ACCURACY_FILES + ADDITIVE_ACCURACY_FILES:
-                if name not in evidence:
-                    continue
-                relative = f"verification/{key}/{file}"
-                if sha256((path.parent / relative).read_bytes()).hexdigest() != evidence[name]:
-                    raise ValueError(f"Worked overlay accuracy receipt changed: {key}/{file}")
-                links[name] = f"{origin}/{relative}"
-            if not links:
-                raise ValueError(f"Missing Worked overlay accuracy receipt: {key}")
-        chapters = [dict(chapter, url=(f"{origin}{route}?" + urlencode({
-            "chapter": chapter["id"], "frame": chapter["frame"],
-        }) + "#exam")) for chapter in visit["chapters"]]
-        held = visit.get("heldChapters", {})
-        visits.append(dict(id=key, title=visit["title"], chapters=chapters, evidence=links,
-                           heldChapters=held))
-    return dict(
-        status="Verified" if proof else "Assembled",
-        wave=namespace[4:6].upper() if namespace else "5B",
-        controlChapters=proof["controls"] if proof else None,
-        receiptSha256=receipt_sha256,
-        receiptUrl=f"{origin}/overlay-receipt.json",
-        verificationUrl=f"{origin}/verification/verification.json" if proof else None,
-        visits=visits,
-        duplex=duplex,
-        cardiac=cardiac,
-    )
 
 
 def _project_worked_acquisitions(cases, catalog, routes):

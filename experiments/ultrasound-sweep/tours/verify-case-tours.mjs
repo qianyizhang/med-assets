@@ -358,7 +358,6 @@ try {
     links.map((link) => new URL(link.href).pathname));
   const canonical = [...expected.values()].map(({ record }) => url(tourPath(record)).pathname);
   assert.deepEqual(listed.filter((path) => canonical.includes(path)).sort(), canonical.sort());
-  assert.ok(listed.every((path) => !path.includes('/exams/')), 'Tours still lists a legacy exam URL');
 
   let chaptersChecked = 0;
   let framesChecked = 0;
@@ -367,11 +366,9 @@ try {
     const { record, chapters } = expected.get(id);
     const segments = chapters.map(({ id, frames }) => [id, id, 0, frames - 1]);
     const sample = chapters.at(-1);
-    const legacy = linkedFrame('exams/' + id + '.html', sample.id, sample.evidenceFrame, '#exam');
     const destination = linkedFrame(tourPath(record), sample.id, sample.evidenceFrame, '#exam');
     try {
-      await page.goto(legacy.href);
-      await page.waitForURL(destination.href);
+      await page.goto(destination.href);
       const child = page.frameLocator('#player iframe');
       await waitForTourFrame(page, absoluteFrame(segments, sample.id, sample.evidenceFrame));
       await expectSource(child, sample.evidenceFrame);
@@ -469,20 +466,18 @@ try {
   await real.setViewportSize({ width: 1024, height: 768 });
   const echo = expected.get('echo-normal').record;
   const echoChapters = expected.get(echo.id).chapters;
-  const oldView = new URL('exams/' + echo.id + '.html', base);
-  oldView.searchParams.set('view', echoChapters.at(-1).viewImage);
-  oldView.hash = '#exam';
-  const oldChapter = echoChapters.find(({ viewImage }) => viewImage === oldView.searchParams.get('view'));
+  const echoView = url(tourPath(echo));
+  echoView.searchParams.set('view', echoChapters.at(-1).viewImage);
+  echoView.hash = '#exam';
+  const echoChapter = echoChapters.find(({ viewImage }) => viewImage === echoView.searchParams.get('view'));
   const echoSegments = echoChapters.map(({ id, frames }) => [id, id, 0, frames - 1]);
-  await real.goto(oldView.href);
-  await real.waitForURL((current) => current.pathname === url(tourPath(echo)).pathname);
+  await real.goto(echoView.href);
   const echoPlayer = real.frameLocator('#player iframe');
-  await waitForTourFrame(real, absoluteFrame(echoSegments, oldChapter.id, oldChapter.evidenceFrame));
-  await expectSource(echoPlayer, oldChapter.evidenceFrame);
-  oldView.searchParams.set('frame', '0');
-  await real.goto(oldView.href);
-  await real.waitForURL((current) => current.pathname === url(tourPath(echo)).pathname);
-  await waitForTourFrame(real, absoluteFrame(echoSegments, oldChapter.id, 0));
+  await waitForTourFrame(real, absoluteFrame(echoSegments, echoChapter.id, echoChapter.evidenceFrame));
+  await expectSource(echoPlayer, echoChapter.evidenceFrame);
+  echoView.searchParams.set('frame', '0');
+  await real.goto(echoView.href);
+  await waitForTourFrame(real, absoluteFrame(echoSegments, echoChapter.id, 0));
   await expectSource(echoPlayer, 0);
 
   await seekTour(real, 0);

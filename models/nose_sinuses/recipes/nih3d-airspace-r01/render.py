@@ -15,7 +15,7 @@ for phase,F in [('baseline',S),('candidate',C)]:
  for di,power in [((-.6,-.7,.8),14),((.5,-.3,.1),7),((0,.5,.5),10)]:
   bpy.ops.object.light_add(type='AREA',location=t+Vector(di)*f);q=bpy.context.object;q.data.energy=power*f*f;q.data.shape='DISK';q.data.size=.4*f;q.rotation_euler=(t-q.location).to_track_quat('-Z','Y').to_euler()
  bpy.ops.object.camera_add();cam=bpy.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=s*1.18;cam.data.clip_end=s*100;sc.camera=cam
- views=[('oblique',(.7,-1,.3))] if phase=='baseline' else [('minusY',(0,-1,0)),('plusY',(0,1,0)),('plusX',(1,0,0)),('oblique',(.7,-1,.3))]
+ views=[('oblique',(.7,-1,.3))] if phase=='baseline' else [('plusY',(0,1,0)),('oblique',(.7,-1,.3))]
  for name,d in views:
   cam.location=t+Vector(d).normalized()*s*3;cam.rotation_euler=(t-cam.location).to_track_quat('-Z','Y').to_euler();fn=f'{phase}-{name}.png';sc.render.filepath=str(O/fn);bpy.ops.render.render(write_still=True);rows.append({'file':fn,'input_sha256':hashlib.sha256(F.read_bytes()).hexdigest(),'camera':list(cam.location),'target':list(t),'ortho_scale':cam.data.ortho_scale,'scope':'source-coordinate view; independent display fit; no anatomical axis or physical scale claim','png_sha256':hashlib.sha256((O/fn).read_bytes()).hexdigest()})
 (O/'bindings.json').write_text(json.dumps(rows,indent=2))

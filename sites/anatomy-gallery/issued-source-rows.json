@@ -83,7 +83,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window": {
-    "sha256": "6f184cf738a3d565c8628b4837d3dff429471118e05cb5a7ca7bf7c75125ddd9",
+    "sha256": "e9cc00fc745484969b8380cde09633082387485d78bb0bfe49dc4b116a745c01",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1233:gallbladder-root-window",
       "title": "s1233 CT and right ribs 6–10 for the gallbladder root contact fit",
@@ -118,7 +118,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:liver-window": {
-    "sha256": "9a78c26fe76aee20a0e391267ce3b1dc64d009a3a785f569a43c4cc2cb47c1a5",
+    "sha256": "2937ce03205829ba1e465f63ec043ed7b444b0eda2e38b44363d086b0b188300",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1233:liver-window",
       "title": "s1233 CT and right ribs 6–10 contact registration inputs",
@@ -142,7 +142,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows": {
-    "sha256": "71e2094dd88fccb200cffff0789ed6dffd6ebfe80e56fe61d0b253d92ea864c5",
+    "sha256": "855d028d7214c59880b94fa01e7423b1e96ced56b64faa12acd0966041b98c7f",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1233:anterior-fit-windows",
       "title": "s1233 CT and right ribs 6–10 for the portal vein, pancreas and aorta contact fits",
@@ -211,7 +211,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:flank-fit-windows": {
-    "sha256": "8c5cbeac5f1694b754a61c2af11fac6ea2ea2d98654e1162bae1f6d7e28d244a",
+    "sha256": "47bbdafe080075b03b1aeaa919fba56f4edd1d50482b6d310e22beceb85839c0",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1233:flank-fit-windows",
       "title": "s1233 CT and right ribs 6–10 for the spleen and both kidney flank contact fits",
@@ -273,7 +273,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows": {
-    "sha256": "018731bfbedf22152f990a479441dbd8e26dba6928f60ddc38d3b6b1a5beda99",
+    "sha256": "a576e7f1becb712cf279f25f8456f8bacbb95eff6a38fa9ac3731e7179738295",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1233:ivc-screening-fit-windows",
       "title": "s1233 CT and registration labels for IVC and aortic-screening contact fits",
@@ -305,7 +305,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window": {
-    "sha256": "325a68850aaaafddcac7071d24dfce0e5d61111649a571fd7eeb16a002fdd9b2",
+    "sha256": "2014ea52ac579c9b1c3727ca1d50c491db8c2bb658e3bbca78b3b724bf1249be",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1127:thyroid-contact-window",
       "title": "s1127 CT and C7–T4 and first/second rib labels for the bilateral thyroid contact fit",
@@ -370,7 +370,7 @@
     }
   },
   "anatomy:bp3d:skin/source:totalsegmentator-v2.0.1:s1127:carotid-contact-window": {
-    "sha256": "9416fef6902c27798116f2c936c5d05baec71e53f0bcfdc33a4460b9d1660824",
+    "sha256": "30314c3097ae558abe28d215f347e39c961829da25abcace3a51d5eb52fc7415",
     "issued": {
       "sourceId": "source:totalsegmentator-v2.0.1:s1127:carotid-contact-window",
       "title": "Native s1127 bilateral carotid fitted exterior replay",

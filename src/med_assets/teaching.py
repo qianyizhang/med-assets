@@ -83,7 +83,7 @@ def locked_store(repo, *, exclusive=False):
 
 def check_promotion_journal(repo):
     journal = repo_file(repo, PROMOTION_JOURNAL, exists=False)
-    require(not journal.exists(), "Interrupted teaching promotion. Run tools/maintained_teaching.py recover.")
+    require(not journal.exists(), "Interrupted teaching promotion. Run uv run assetkit review recover.")
 
 
 def valid_id(identifier):
@@ -460,8 +460,7 @@ def render_scorecard(current):
         "The total counts distinct register IDs under the existing `families` key across collections. Coverage and target counts apply to selected export–task pairs. See the [counting rules](../../../docs/gallery/asset-library.md#review-coverage) for the scope of both counts.", "",
         "Use the [rubric](../../../docs/guides/asset-quality.md) for the anchors and the "
         "[exemption recheck](../teaching-exemption-recheck.md) for the current before/after decisions and owned follow-ups.", "",
-        "Run `uv run python tools/teaching_review_coverage.py --audit --baseline a6f4b3c` for every identity, "
-        "historical alternate, evidence gap and register change.", "",
+        "Run `uv run assetkit review check` to validate accepted assessments, the register and this scorecard.", "",
     ]
     count_columns = ("At target", "Exemption", "Open", *STATES, "Export–task pairs")
     lines += table(("Collection", "Register IDs", *count_columns), (

@@ -1,5 +1,4 @@
 """Assemble the playable visit pages and their adjacent worked material."""
-import json
 from html import escape
 from pathlib import Path
 import shutil
@@ -67,24 +66,7 @@ def exam_page(record, family_title, chapters):
 '''
 
 
-def legacy_handoff(target, *, index=False):
-    # The old address can identify a specific measurement by chapter, frame and fragment.
-    dest = json.dumps(target)
-    resolve = f"new URL({dest}, location.href)"
-    if index:
-        resolve = f"location.hash === '#aaa' ? new URL('../tours/aaa/index.html', location.href) : {resolve}"
-    keep_hash = "if (location.hash !== '#aaa') " if index else ""
-    return f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Ultrasound tours</title>
-<script>const target = {resolve};
-target.search = location.search;
-{keep_hash}target.hash = location.hash;
-location.replace(target.href);</script>
-<p><a href="{escape(target)}">Open the ultrasound tour</a></p></html>'''
-
-
 def write_exam_tours(destination, root, grouped, families, catalog, evidence, shared_aaa=False):
-    exams = destination / 'exams'
-    exams.mkdir(exist_ok=True)
     tours = destination / 'tours'
     tours.mkdir(exist_ok=True)
     for filename in ('case-sweep.js', 'case-sweep.css'):
@@ -105,8 +87,4 @@ def write_exam_tours(destination, root, grouped, families, catalog, evidence, sh
                 key = record['id']
                 (family_dir / (key + '.html')).write_text(exam_page(record, name, evidence[key]))
                 (family_dir / (key + '-sweep.html')).write_text(sweep_page(record, owner, name))
-        for record in records:
-            old = exams / (record['id'] + '.html')
-            old.write_text(legacy_handoff('../' + tour_path(record)))
     (tours / 'index.html').write_text(catalog)
-    (exams / 'index.html').write_text(legacy_handoff('../tours/index.html', index=True))

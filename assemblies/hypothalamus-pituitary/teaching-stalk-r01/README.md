@@ -5,12 +5,12 @@ retained [hypothalamus](../../../models/hypothalamus/README.md) and
 [pituitary](../../../models/pituitary/README.md) source exports. The originals and
 their source coordinates remain unchanged. Related: [issue #146](https://github.com/qianyizhang/med-assets/issues/146).
 
-| Original | Updated |
-| --- | --- |
-| ![Original whole: two overlapping source envelopes](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/original-whole.png) | ![Updated whole: one continuous exterior](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-whole.png) |
-| ![Original stalk: intersecting colored surfaces](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/original-junction.png) | ![Updated stalk: inferred blended join](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-junction.png) |
+[Original overlapping envelopes](https://github.com/qianyizhang/med-assets/pull/154/artifacts/1)
 
-Matched offline Cycles renders of freshly imported GLBs, not browser screenshots.
+![Updated whole: one continuous exterior](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-whole.png)
+![Updated stalk: inferred blended join](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-junction.png)
+
+These offline Cycles views show freshly imported GLBs.
 Coral = hypothalamic envelope; amber = inferred join; teal = pituitary envelope.
 Colors are teaching cues, not tissue segmentation.
 
@@ -61,13 +61,13 @@ unchanged source frame. Continuous vertex colors avoid implying serrated tissue
 borders. The band and smoothing are authored presentation choices, not inferred
 histology or a fitted clinical measurement.
 
-Optional matched rerender (not needed to inspect retained evidence):
+To render the teaching derivative again, run
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 \
   --python assemblies/hypothalamus-pituitary/recipes/render.py -- \
-  --root . --candidate /tmp/pituitary-stalk-new/hypothalamus-pituitary-teaching.glb \
-  --out /tmp/pituitary-stalk-new/renders --baseline
+  --candidate /tmp/pituitary-stalk-new/hypothalamus-pituitary-teaching.glb \
+  --out /tmp/pituitary-stalk-new/renders
 ```
 
 See the [review receipts](../../../reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/README.md)

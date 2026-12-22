@@ -228,3 +228,19 @@ The [earlier tree](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadd
 preserves the retired Wave 5C–5E inventory scripts, FDI31 viewer subset, kidney prototype
 and Body Systems comparison definitions. [Worked playback](ultrasound-refinement/wave-5-closeout.md)
 retains its current verification and holds. Only current Workbench part IDs resolve.
+
+## Retiring batch review tools and per-sweep fits · 2026-12-22
+
+GitHub accepted 11 historical inspection views (6.4 MB) on their original PR heads.
+The [diaphragm study](https://github.com/qianyizhang/med-assets/pull/31/artifacts/1)
+holds six, the [nasal cast](https://github.com/qianyizhang/med-assets/pull/71/artifacts/1)
+holds two and the [pituitary baseline](https://github.com/qianyizhang/med-assets/pull/154/artifacts/1)
+holds three. Current teaching views, source attribution and defect records remain in Git.
+
+Use `uv run assetkit review check` for current teaching and `tours/` for local visit links.
+The [earlier tree](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a)
+retains the campaign comparison tools, Wave 0 replay, optional Workbench batch viewer
+and seven former skin fits. The shared [neck](../../models/skin/recipes/s1127-shared-r01/README.md)
+and [abdomen](../../models/skin/recipes/s1233-shared-r01/README.md) recipes own current replay.
+The neck reduction reproduced the accepted mesh and all six contact measurements.
+Removing 33 local forwarding pages left the other 98 generated tour files unchanged.

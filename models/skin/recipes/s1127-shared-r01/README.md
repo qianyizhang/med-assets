@@ -4,7 +4,7 @@ Both thyroid and carotid sweeps and the three registered thyroid Worked visits u
 
 The packed body has 139,216 triangles and 2,526,632 bytes. Both thyroid center-ray maxima are 0.065 mm against a 0.5 mm limit. On the 35 × 15 deformed aperture across 49 frames per side, the carotid maxima are 0.621 mm on the right and 0.734 mm on the left against a 0.8 mm limit. The two Worked retries remain inside 0.463 mm over all 25 saved frames. The older independent assessments describe the exact thyroid-only or carotid-only meshes at their historical revisions.
 
-The shared reducer reads the [carotid contraction settings](../s1127-carotid-fit-r01/inputs.json) and calls the [thyroid contraction implementation](../s1127-thyroid-bilateral-fit-r01/reduce.py), which loads its sibling `inputs.json`. Keep all three files when pruning old exports. The shared revision’s source records pin them by SHA-256.
+The [shared reducer](reduce.py) uses the contraction settings in [inputs.json](inputs.json). It protects the probe contacts and checks face orientation in native coordinates.
 
 Run from the repository root in the s1127 scientific environment using the [pinned case files, donors and Blender build](inputs.json).
 

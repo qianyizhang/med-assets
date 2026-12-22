@@ -230,7 +230,7 @@ class WorkbenchBuildTests(unittest.TestCase):
         (directory / "source.json").write_text("{}")
         return directory
 
-    def refresh(self, *, fail=False, snapshot_error=None, digest="seal", worked_overlay=None):
+    def refresh(self, *, fail=False, snapshot_error=None, digest="seal"):
         manifest = {"reviews": [], "preview": {"revision": "fixture", "modifiedInputs": [], "checkpoint": {}}}
         original_run = build.subprocess.run
 
@@ -264,7 +264,7 @@ class WorkbenchBuildTests(unittest.TestCase):
             patch.object(build, "staging_server", return_value=nullcontext("http://test/")),
             patch.object(build, "capture_motion"),
         ):
-            build.refresh(self.release, digest, self.output, worked_overlay=worked_overlay)
+            build.refresh(self.release, digest, self.output)
 
     def test_verified_refresh_keeps_previous_and_linked_builds(self):
         unowned = self.output / "build-unowned"
@@ -328,56 +328,3 @@ class WorkbenchBuildTests(unittest.TestCase):
         self.refresh(digest="next seal")
         self.assertEqual(self.commands[-1], "export")
         self.assertEqual((cache / "manifest-sha256").read_text().strip(), "next seal")
-
-    def test_overlay_is_explicit_and_rejects_foreign_receipts(self):
-        overlay = self.output.parent / "overlay"
-        overlay.mkdir()
-        routes = b"{}"
-        (overlay / "routes.json").write_bytes(routes)
-        receipt = overlay / "overlay-receipt.json"
-        route = "/ultrasound-player/worked/tours/thyroid/thyroid-normal.html"
-        receipt.write_text(json.dumps({
-            "version": 1, "baselineManifestSha256": "seal", "routesSha256": sha256(routes).hexdigest(),
-            "replacedRoutes": [route], "visits": [{
-                "id": "thyroid-normal", "title": "Thyroid", "route": route, "chapters": [{
-                    "id": "saved", "title": "Saved view", "frame": 12, "mode": "ct-raster", "exceptions": [],
-                }],
-            }],
-        }))
-        inventory = self.current / "development/asset-inventory.json"
-        self.refresh()
-        self.assertNotIn("workedOverlay", json.loads(inventory.read_bytes()))
-        self.refresh(worked_overlay=receipt)
-        coverage = json.loads(inventory.read_bytes())["workedOverlay"]
-        self.assertEqual(coverage["status"], "Assembled")
-        self.assertEqual(coverage["visits"][0]["chapters"][0]["url"],
-                         f"http://127.0.0.1:8875{route}?chapter=saved&frame=12#exam")
-        before = self.current.readlink()
-        commands = list(self.commands)
-        with self.assertRaisesRegex(ValueError, "different Gallery release"):
-            self.refresh(digest="other", worked_overlay=receipt)
-        self.assertEqual(self.current.readlink(), before)
-        self.assertEqual(self.commands, commands)
-
-        proof_dir = overlay / "verification/thyroid-normal"
-        proof_dir.mkdir(parents=True)
-        ct_bytes = b'{"pass":true}'
-        (proof_dir / "ct-accuracy.json").write_bytes(ct_bytes)
-        (overlay / "verification/verification.json").write_text(json.dumps({
-            "version": 1, "status": "passed",
-            "overlayReceiptSha256": sha256(receipt.read_bytes()).hexdigest(),
-            "controls": 80,
-            "visits": {"thyroid-normal": {"ctAccuracy": sha256(ct_bytes).hexdigest(), "timings": []}},
-        }))
-        self.refresh(worked_overlay=receipt)
-        verified = json.loads(inventory.read_bytes())["workedOverlay"]
-        self.assertEqual(verified["status"], "Verified")
-        self.assertEqual(list(verified["visits"][0]["evidence"]), ["ctAccuracy"])
-        (overlay / "verification/verification.json").write_text(json.dumps({
-            "version": 1, "status": "passed",
-            "overlayReceiptSha256": sha256(receipt.read_bytes()).hexdigest(),
-            "controls": 80,
-            "visits": {"thyroid-normal": {"timings": []}},
-        }))
-        with self.assertRaisesRegex(ValueError, "Missing Worked overlay accuracy receipt"):
-            self.refresh(worked_overlay=receipt)

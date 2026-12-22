@@ -176,7 +176,7 @@ def check_recipe_dependencies(root):
 
 
 def check_teaching(root):
-    subprocess.run([sys.executable, 'tools/maintained_teaching.py', '--check'], cwd=root, check=True)
+    subprocess.run([sys.executable, '-m', 'assetkit', 'review', 'check'], cwd=root, check=True)
 
 
 def check_backup_stage(root, *, blobs):
