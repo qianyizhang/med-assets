@@ -97,3 +97,5 @@ cmp models/pregnancy_mid_ultrasound/heart-fit.json .artifacts/mid-heart-receipt.
 The [trunk and thigh assembly](trunk-fit.md) has separate provisional surfaces for a 20-week Workbench comparison. Use the corrected fetal envelope and valve planes for further inspection. The existing teaching selections stay unchanged.
 
 [Upper chest and pelvic fits](registered-fits.md) use the corrected assembly. The extended junction keeps the original vessel roots.
+
+[Selectable heart parts](cardiac-parts.md) divide the registered wall and blood space into closed, independently inspectable draft parts for the local guided case.

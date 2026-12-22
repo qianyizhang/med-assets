@@ -603,7 +603,10 @@
         {"sourceId": "anatomy:authored:pregnancy-mid@fetal-tail-r01:fetal-bladder", "title": "fetal-tail-r01 fetal-bladder", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "3b28bc06f6bc87b435f1e8147450129611d07eed37f53d9b47da845ecf071c59", "bytes": 36032, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "fetal-tail-r01", "export": "fetal-bladder"}},
         {"sourceId": "anatomy:authored:pregnancy-mid-wall@r01:native-cord", "title": "r01 native-cord", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "8478548ac5871c49b3ce91ee34fc85961c967b65dddf69a9fc084b0737b9919f", "bytes": 162032, "ref": {"asset": "anatomy:authored:pregnancy-mid-wall", "revision": "r01", "export": "native-cord"}},
         {"sourceId": "anatomy:authored:pregnancy-mid@r04:umbilical-arteries", "title": "r04 umbilical-arteries", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "47a6106885df2966509d8fc8e38e84882c5385e98867aa71ad5d1e1a64202c59", "bytes": 217280, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "r04", "export": "umbilical-arteries"}},
-        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:umbilical-vein", "title": "trunk-fit-r01 umbilical-vein", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "2bce3072ccf5b3f9df7ff6e486b718abe1465d158d7ab78de17d3e682b6f719f", "bytes": 232016, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "umbilical-vein"}}
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:umbilical-vein", "title": "trunk-fit-r01 umbilical-vein", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "2bce3072ccf5b3f9df7ff6e486b718abe1465d158d7ab78de17d3e682b6f719f", "bytes": 232016, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "umbilical-vein"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@arch-fit-r02:fetal-heart-wall", "title": "arch-fit-r02 fetal-heart-wall", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "7498cc622b2d6c3b79ee2c47afe88d495c68390e6a520419c7fabd2bde4cf319", "bytes": 1278860, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "arch-fit-r02", "export": "fetal-heart-wall"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@arch-fit-r02:cardiac-blood-space", "title": "arch-fit-r02 cardiac-blood-space", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "c64ba1f41a165682be7bede0a9b74f78ea801e8716475cfc2fd23362f6671440", "bytes": 518300, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "arch-fit-r02", "export": "cardiac-blood-space"}},
+        {"sourceId": "anatomy:authored:pregnancy-mid@trunk-fit-r01:ventricular-septum", "title": "trunk-fit-r01 ventricular-septum", "sourceType": "governed exact export", "subject": "authored-pregnancy-20-weeks", "license": "Project-authored teaching geometry. No separate public reuse license is declared.", "sha256": "d62c7f614f67e01169e5443fdfe8f019c73b3edd7a858b1476800d60dd1bc91e", "bytes": 94532, "ref": {"asset": "anatomy:authored:pregnancy-mid", "revision": "trunk-fit-r01", "export": "ventricular-septum"}}
       ],
       "parts": [
         {
@@ -823,7 +826,12 @@
         {"partId": "fetal-airway-lumen", "label": "Fetal airway lumen", "registration": "synthetic"},
         {"partId": "fetal-liver", "label": "Fetal liver", "registration": "synthetic"},
         {"partId": "thymus", "label": "Fetal thymus", "registration": "synthetic"},
-        {"partId": "iliac-wings", "label": "Paired fetal iliac wings", "registration": "synthetic"}
+        {"partId": "iliac-wings", "label": "Paired fetal iliac wings", "registration": "synthetic"},
+        {"partId": "left-pulmonary-branch", "label": "Left pulmonary branch", "registration": "synthetic"},
+        {"partId": "right-pulmonary-branch", "label": "Right pulmonary branch", "registration": "synthetic"},
+        {"partId": "ductus-arteriosus", "label": "Ductus arteriosus", "registration": "synthetic"},
+        {"partId": "great-vessel-wall", "label": "Great vessel walls", "registration": "synthetic"},
+        {"partId": "moderator-band", "label": "Right ventricular moderator band", "registration": "synthetic"}
       ],
       "revisions": [
         {
@@ -2023,6 +2031,76 @@
             ],
             "teachingGap": "The short distal arch makes the common descending segment hard to track. Refit both upper channels together while preserving the original roots and the airway, vena cava, lungs and thymus from arch-fit-r01."
           }
+        },
+        {
+          "revisionId": "cardiac-parts-r01",
+          "status": "draft",
+          "recipe": "recipes/cardiac_parts.py",
+          "recipeEvidence": {
+            "path": "recipes/cardiac_parts.py",
+            "sha256": "4b87da8849a151ad02abad27f480be5aee12c9091812b91c49466bd6ebdeb2d8",
+            "bytes": 8116
+          },
+          "sourceIds": [
+            "anatomy:authored:pregnancy-mid@arch-fit-r02:fetal-heart-wall",
+            "anatomy:authored:pregnancy-mid@arch-fit-r02:cardiac-blood-space",
+            "anatomy:authored:pregnancy-mid@trunk-fit-r01:ventricular-septum"
+          ],
+          "frame": {
+            "convention": "packed-mesh-mm",
+            "units": "mm",
+            "axes": [
+              "right-handed",
+              "+X right",
+              "+Y anterior",
+              "+Z superior"
+            ],
+            "evidence": "README.md"
+          },
+          "partIds": [
+            "aortic-outflow",
+            "ductus-arteriosus",
+            "fetal-heart-wall",
+            "great-vessel-wall",
+            "left-atrium",
+            "left-pulmonary-branch",
+            "left-ventricle",
+            "moderator-band",
+            "pulmonary-outflow",
+            "right-atrium",
+            "right-pulmonary-branch",
+            "right-ventricle",
+            "superior-vena-cava",
+            "ventricular-septum"
+          ],
+          "exports": [
+            {"id": "aortic-outflow", "format": "mesh", "partIds": ["aortic-outflow"], "triangles": 9218, "sha256": "84ba97bdfeba51a8a926fadb65c5be6cee4d179b6378bf13ce6689a4b66f2114", "bytes": 165956, "localPath": "exports/cardiac-parts-r01/aortic-outflow.mesh"},
+            {"id": "ductus-arteriosus", "format": "mesh", "partIds": ["ductus-arteriosus"], "triangles": 3712, "sha256": "e8b3a9888be7a317e8c592c307bcdfef90dfd4ac78aa9e40c3c72a7395d4d54e", "bytes": 66848, "localPath": "exports/cardiac-parts-r01/ductus-arteriosus.mesh"},
+            {"id": "fetal-heart-wall", "format": "mesh", "partIds": ["fetal-heart-wall"], "triangles": 31298, "sha256": "f25dc0f273332ae7b82c16c1c3e0e4abf7e9bccc38244f658847e5e2b4d4171d", "bytes": 563372, "localPath": "exports/cardiac-parts-r01/fetal-heart-wall.mesh"},
+            {"id": "great-vessel-wall", "format": "mesh", "partIds": ["great-vessel-wall"], "triangles": 41994, "sha256": "d8f020191bb68846380ba1038d6da0adf067142e387e67081e91445b55e04ff6", "bytes": 755924, "localPath": "exports/cardiac-parts-r01/great-vessel-wall.mesh"},
+            {"id": "left-atrium", "format": "mesh", "partIds": ["left-atrium"], "triangles": 2058, "sha256": "358d222c43f0ec0aca20d1bf475bef9a95759c15dc01f51b19b4bdbb805b1f50", "bytes": 37076, "localPath": "exports/cardiac-parts-r01/left-atrium.mesh"},
+            {"id": "left-pulmonary-branch", "format": "mesh", "partIds": ["left-pulmonary-branch"], "triangles": 840, "sha256": "8c6c644b25bfad631833dfbb882245f3484ad4f1c5a08ba79b5322206fcbe60c", "bytes": 15152, "localPath": "exports/cardiac-parts-r01/left-pulmonary-branch.mesh"},
+            {"id": "left-ventricle", "format": "mesh", "partIds": ["left-ventricle"], "triangles": 2916, "sha256": "277f325c012b7f921874967983da490d3080ac325f24c96604c57e1a10d57a98", "bytes": 52520, "localPath": "exports/cardiac-parts-r01/left-ventricle.mesh"},
+            {"id": "moderator-band", "format": "mesh", "partIds": ["moderator-band"], "triangles": 184, "sha256": "d034a3e2ec53b3e5e751106fcb61035f05cbd746f9cb3fd1cdbeeaaecbb53c70", "bytes": 3344, "localPath": "exports/cardiac-parts-r01/moderator-band.mesh"},
+            {"id": "pulmonary-outflow", "format": "mesh", "partIds": ["pulmonary-outflow"], "triangles": 2436, "sha256": "a3967c3567b5c6be1cf0064cf57eebbeca4a93382bd3ea8820c16ee61646b0e2", "bytes": 43880, "localPath": "exports/cardiac-parts-r01/pulmonary-outflow.mesh"},
+            {"id": "right-atrium", "format": "mesh", "partIds": ["right-atrium"], "triangles": 3320, "sha256": "8a326b204a4dde750cb8c1f630e7afc1c1737aa4f6ecbb1b417e523a8ff79194", "bytes": 59792, "localPath": "exports/cardiac-parts-r01/right-atrium.mesh"},
+            {"id": "right-pulmonary-branch", "format": "mesh", "partIds": ["right-pulmonary-branch"], "triangles": 1372, "sha256": "815d2c2d165bd245865395fec9a7851aff8e29fdfe5012f8c522dd05e5c96af3", "bytes": 24728, "localPath": "exports/cardiac-parts-r01/right-pulmonary-branch.mesh"},
+            {"id": "right-ventricle", "format": "mesh", "partIds": ["right-ventricle"], "triangles": 3042, "sha256": "7f77891350922c7a4c86d45da2446caecad66e3ee0adf46cc869cd53953b8238", "bytes": 54764, "localPath": "exports/cardiac-parts-r01/right-ventricle.mesh"},
+            {"id": "superior-vena-cava", "format": "mesh", "partIds": ["superior-vena-cava"], "triangles": 3948, "sha256": "00333fc3769f9f89d5c8a8ea0205095f24bf586156233502e346ae0318c0d430", "bytes": 71096, "localPath": "exports/cardiac-parts-r01/superior-vena-cava.mesh"},
+            {"id": "ventricular-septum", "format": "mesh", "partIds": ["ventricular-septum"], "triangles": 5250, "sha256": "da6e93d07bb5d889a2abdc34cb51b4fc779948eac27fb57e7d99abdeec0adcc9", "bytes": 94532, "localPath": "exports/cardiac-parts-r01/ventricular-septum.mesh"}
+          ],
+          "qualifications": [],
+          "geometryVariant": {
+            "ref": {
+              "asset": "anatomy:authored:pregnancy-mid",
+              "revision": "arch-fit-r02",
+              "export": "cardiac-blood-space"
+            },
+            "affectedParts": [
+              "cardiac-blood-space"
+            ],
+            "teachingGap": "A single lumen prevents independent selection and isolation of the four chambers, arch limbs and pulmonary branches. Sculpt the ventricular contour and septal course, add a moderator band and separate the fitted solids in their native frame."
+          }
         }
       ],
       "artifacts": [],
@@ -2277,7 +2355,21 @@
         {"sha256": "7498cc622b2d6c3b79ee2c47afe88d495c68390e6a520419c7fabd2bde4cf319", "bytes": 1278860, "localPath": "exports/arch-fit-r02/fetal-heart-wall.mesh"},
         {"sha256": "c64ba1f41a165682be7bede0a9b74f78ea801e8716475cfc2fd23362f6671440", "bytes": 518300, "localPath": "exports/arch-fit-r02/cardiac-blood-space.mesh"},
         {"sha256": "7b3f72ef7a4eb45db0d628d79ffba7de3c531f16dced950e254aae7ad4360d80", "bytes": 188348, "localPath": "exports/arch-fit-r02/aortic-outflow.mesh"},
-        {"sha256": "53940ff2b233a70a08afd63e2402f50ab372f126c0113d89c8306c4c0762d853", "bytes": 356180, "localPath": "exports/arch-fit-r02/pulmonary-outflow.mesh"}
+        {"sha256": "53940ff2b233a70a08afd63e2402f50ab372f126c0113d89c8306c4c0762d853", "bytes": 356180, "localPath": "exports/arch-fit-r02/pulmonary-outflow.mesh"},
+        {"sha256": "84ba97bdfeba51a8a926fadb65c5be6cee4d179b6378bf13ce6689a4b66f2114", "bytes": 165956, "localPath": "exports/cardiac-parts-r01/aortic-outflow.mesh"},
+        {"sha256": "e8b3a9888be7a317e8c592c307bcdfef90dfd4ac78aa9e40c3c72a7395d4d54e", "bytes": 66848, "localPath": "exports/cardiac-parts-r01/ductus-arteriosus.mesh"},
+        {"sha256": "f25dc0f273332ae7b82c16c1c3e0e4abf7e9bccc38244f658847e5e2b4d4171d", "bytes": 563372, "localPath": "exports/cardiac-parts-r01/fetal-heart-wall.mesh"},
+        {"sha256": "d8f020191bb68846380ba1038d6da0adf067142e387e67081e91445b55e04ff6", "bytes": 755924, "localPath": "exports/cardiac-parts-r01/great-vessel-wall.mesh"},
+        {"sha256": "358d222c43f0ec0aca20d1bf475bef9a95759c15dc01f51b19b4bdbb805b1f50", "bytes": 37076, "localPath": "exports/cardiac-parts-r01/left-atrium.mesh"},
+        {"sha256": "8c6c644b25bfad631833dfbb882245f3484ad4f1c5a08ba79b5322206fcbe60c", "bytes": 15152, "localPath": "exports/cardiac-parts-r01/left-pulmonary-branch.mesh"},
+        {"sha256": "277f325c012b7f921874967983da490d3080ac325f24c96604c57e1a10d57a98", "bytes": 52520, "localPath": "exports/cardiac-parts-r01/left-ventricle.mesh"},
+        {"sha256": "d034a3e2ec53b3e5e751106fcb61035f05cbd746f9cb3fd1cdbeeaaecbb53c70", "bytes": 3344, "localPath": "exports/cardiac-parts-r01/moderator-band.mesh"},
+        {"sha256": "a3967c3567b5c6be1cf0064cf57eebbeca4a93382bd3ea8820c16ee61646b0e2", "bytes": 43880, "localPath": "exports/cardiac-parts-r01/pulmonary-outflow.mesh"},
+        {"sha256": "8a326b204a4dde750cb8c1f630e7afc1c1737aa4f6ecbb1b417e523a8ff79194", "bytes": 59792, "localPath": "exports/cardiac-parts-r01/right-atrium.mesh"},
+        {"sha256": "815d2c2d165bd245865395fec9a7851aff8e29fdfe5012f8c522dd05e5c96af3", "bytes": 24728, "localPath": "exports/cardiac-parts-r01/right-pulmonary-branch.mesh"},
+        {"sha256": "7f77891350922c7a4c86d45da2446caecad66e3ee0adf46cc869cd53953b8238", "bytes": 54764, "localPath": "exports/cardiac-parts-r01/right-ventricle.mesh"},
+        {"sha256": "00333fc3769f9f89d5c8a8ea0205095f24bf586156233502e346ae0318c0d430", "bytes": 71096, "localPath": "exports/cardiac-parts-r01/superior-vena-cava.mesh"},
+        {"sha256": "da6e93d07bb5d889a2abdc34cb51b4fc779948eac27fb57e7d99abdeec0adcc9", "bytes": 94532, "localPath": "exports/cardiac-parts-r01/ventricular-septum.mesh"}
       ],
       "uses": [],
       "retirement": null,

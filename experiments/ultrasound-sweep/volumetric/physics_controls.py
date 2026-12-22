@@ -47,9 +47,13 @@ def file_sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def registered(root):
+def registered(root, *, cardiac=False):
     volume = RegionalBundle(root)
-    pin = read(HERE.parents[2] / "sites/workbench/app/src/consolidated.json")["bundle"]
+    pin = read(
+        HERE.parents[2]
+        / "sites/workbench/app/src"
+        / ("cardiac.json" if cardiac else "consolidated.json")
+    )["bundle"]
     if volume.digest != pin:
         raise ValueError("Expected the registered sealed volume")
     return volume

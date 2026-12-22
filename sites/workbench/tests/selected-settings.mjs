@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile, readdir} from 'node:fs/promises';
+import cardiac from '../app/src/cardiac.json' with {type:'json'};
 import registered from '../app/src/consolidated.json' with {type:'json'};
 
-const [baseline, candidate] = process.argv.slice(2).map(value => new URL(value));
+const [baseline, candidate] = process.argv.slice(2,4).map(value => new URL(value));
 const hash = data => createHash('sha256').update(data).digest('hex');
 async function read(url, path) {
   assert.equal(url.protocol, 'http:');
@@ -25,7 +26,7 @@ async function volume(url) {
 
 const issued = await volume(baseline);
 const {manifest, session} = await volume(candidate);
-assert.equal(session.volumetric, registered.bundle, 'Mount the registered combined volume');
+assert.equal(session.volumetric, (process.argv[4] === '--cardiac' ? cardiac : registered).bundle, 'Mount the registered combined volume');
 const report = JSON.parse(await read(baseline, '/api/qualification'));
 assert.equal(report.reviewWritable, false);
 assert.equal(report.bundle, issued.session.volumetric);

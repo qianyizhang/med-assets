@@ -44,7 +44,7 @@ def pretty(doc):
     return (json.dumps(doc, indent=2, allow_nan=False) + "\n").encode()
 
 
-def seal(bundle, scans, output):
+def seal(bundle, scans, output, *, cardiac=False):
     if (
         output.exists()
         or output.is_symlink()
@@ -52,17 +52,22 @@ def seal(bundle, scans, output):
     ):
         raise ValueError("Use a separate new output directory")
     revision = clean_revision()
+    registration = read(
+        (
+            ROOT / "sites/workbench/app/src" / ("cardiac.json" if cardiac else "consolidated.json")
+        ).read_bytes()
+    )
     source = RegionalBundle(bundle)
     manifest = source.manifest
     receipt = read(repo_file(scans, "browser.json").read_bytes())
     if (
-        source.digest != UNSEALED
+        source.digest != (registration["preCapture"] if cardiac else UNSEALED)
         or receipt["bundle"] != source.digest
         or receipt["renderer"] != manifest["renderer"]
         or set(receipt["captures"]) != set(source.presets)
     ):
         raise ValueError("Capture the full cohort against the registered pre-capture volume")
-    expected = read((ROOT / "sites/workbench/app/src/consolidated.json").read_bytes())["bundle"]
+    expected = registration["bundle"]
     results = []
     directory = output.parent
     directory.mkdir(parents=True, exist_ok=True)
@@ -111,5 +116,6 @@ if __name__ == "__main__":
     parser.add_argument("bundle", type=Path)
     parser.add_argument("scans", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--cardiac", action="store_true")
     args = parser.parse_args()
-    seal(args.bundle, args.scans, args.output)
+    seal(args.bundle, args.scans, args.output, cardiac=args.cardiac)

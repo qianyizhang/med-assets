@@ -11,7 +11,7 @@ Review is read-only. The [ultrasound teaching contract](../../docs/gallery/use-c
 
 ## Open a prepared Workbench on macOS
 
-After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. Only the registered combined study enables the paired comparisons and guided sweeps. Earlier studies open as unregistered previews without these controls. Stop the server with Control–C.
+After building the viewer, double-click [launch.command](launch.command) for the adopted v0.2 qualification report or [launch-v03.command](launch-v03.command) for the combined v0.3 scanner. The scanner opens the four-chamber full sector. **Closer inspection** zooms in on the same plane. Both sessions are read-only. The registered combined study and the separate [articulated fetal heart study](../../experiments/ultrasound-sweep/volumetric/README.md#rebuild-the-articulated-fetal-heart) enable paired comparisons and guided sweeps. The launcher keeps the frozen combined study. Earlier studies open as unregistered previews without these controls. Stop the server with Control–C.
 
 The launchers use this checkout’s `.artifacts` directory. To use another prepared directory, pass `--data /absolute/path/to/.artifacts` or set `WORKBENCH_DATA`. Keep the installation at `ultrasound-workbench/0.2.0-candidate.1` and the study at `ultrasound-regional-volumes/v03-consolidation/0.3.0-candidate.2`. Prepare the two input directories described below as `inputs/baseline` and `inputs/review` beside the study.
 

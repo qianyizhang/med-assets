@@ -1,8 +1,10 @@
 import type {VolumetricPreset, VolumetricSettings} from '@med-assets/contracts';
-import {ProbeSweep, registeredPath} from './probe-sweep';
+import cardiac from './cardiac.json';
+import {ProbeSweep, registeredPath, isGuidedStudy} from './probe-sweep';
 import consolidated from './consolidated.json';
 
 export function previewName(bundle?: string) {
+  if (bundle === cardiac.bundle) return 'Fetal heart · Development study';
   if (bundle === consolidated.bundle) return 'v0.3 · Candidate 2 · Combined';
   return 'v0.3 · Unregistered preview';
 }
@@ -11,7 +13,7 @@ type Comparison = {windowMm: number[]; limit: string};
 const views: Record<string, Comparison> = consolidated.fullSectorOpenings;
 
 function comparison(bundle: string | undefined, id: string) {
-  return bundle === consolidated.bundle && Object.hasOwn(views, id) ? views[id] : undefined;
+  return isGuidedStudy(bundle) && Object.hasOwn(views, id) ? views[id] : undefined;
 }
 
 const options = [

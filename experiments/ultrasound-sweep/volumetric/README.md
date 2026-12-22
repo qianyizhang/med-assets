@@ -112,3 +112,36 @@ uv run --offline --no-sync --with numpy==2.5.5 --with scipy==1.18.1 \
 The [report command](verify_regional_physics.py) runs both sets of checks, verifies the renal and thyroid variants, and measures the carotid lumen, cranial structures, aortic shadow and superficial neck interfaces. It reads the aortic image directly from the verified study. It prints one JSON report on success. Keep the output local. No teaching decisions or installation files change.
 
 The [selected-settings replay](../../../sites/workbench/README.md#read-only-qualification) is a separate check. A saved preset can differ from the settings chosen for an accepted scan.
+
+## Rebuild the articulated fetal heart
+
+This separate draft uses the [owner recipe](../../../models/pregnancy_mid_ultrasound/cardiac-parts.md)
+and [cardiac study registration](../../../sites/workbench/app/src/cardiac.json).
+Keep the frozen combined study as the comparison and use fresh directories.
+With the scientific environment above, set `FROZEN` to the registered sealed
+Candidate 2 directory. The cardiac builder checks its digest and the new
+mesh bytes. It reuses the unchanged background and detail grids, rasterizes
+the revised heart at 0.20 mm and checks the final sampled connections.
+The manifest retains the base generator lineage. Use the new digest to
+identify the candidate. No images or rulings transfer from the frozen study.
+
+```sh
+STUDY=$(mktemp -d "$PWD/.artifacts/cardiac.XXXXXXXX")
+run_volume_check "$V/cardiac_candidate.py" "$FROZEN" "$STUDY/volume"
+```
+
+Use [the Workbench capture procedure](#reproduce-the-registered-scans)
+against this new volume, from a clean checkout. Use the same 116 presets.
+Append `--cardiac` to the seal command. To inspect the sealed study, serve
+it with `qualification serve --inputs "$LESSONS" --volume "$STUDY/sealed"`.
+Open `#/volumetric?view=pregnancy-mid-normal--four-chamber` for the chamber
+comparison or `#/volumetric?view=pregnancy-mid-normal--3vt` for the guided
+sweep. The new study has its own saved image and sweep expectations.
+
+Use the [paired controls](#check-the-sealed-scanner-controls) and
+[complete physics report](#recompute-the-complete-physics-report) against
+the new sealed study. Append `--cardiac` to `physics-controls.mjs` and
+`verify_regional_physics.py`. The complete report includes the paired checks.
+Use the same flag after the existing arguments for the Workbench
+`fidelity.mjs`, `probe-sweep.mjs` and `selected-settings.mjs` checks.
+The unflagged comparison commands keep their original pins.

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import cardiac from '../app/src/cardiac.json' with {type:'json'};
 import consolidated from '../app/src/consolidated.json' with {type:'json'};
+const heartStudy = process.argv.includes('--cardiac');
 const {chromium}=await import(process.env.MODEL_SURVEY_PLAYWRIGHT_MODULE || 'playwright');
 const [url,out]=process.argv.slice(2);
 assert.equal(new URL(url).hostname,'127.0.0.1');
@@ -11,7 +13,7 @@ const manifest=await (await fetch(new URL('/api/volumetric',url))).json();
 const session=await (await fetch(new URL('/api/session',url))).json();
 assert.equal(manifest.fidelity,3);
 assert.equal(session.writable,false);
-assert.equal(session.volumetric,consolidated.bundle,'Mount the registered combined study');
+assert.equal(session.volumetric,heartStudy ? cardiac.bundle : consolidated.bundle,'Mount the registered combined study');
 assert.equal(session.player,manifest.renderer);
 await mkdir(out);
 const browser=await chromium.launch({executablePath:process.env.MODEL_SURVEY_BROWSER,chromiumSandbox:true,args:['--use-angle=metal']});
@@ -41,7 +43,7 @@ try {
     const select=page.getByRole('combobox',{name:'Scan comparison',exact:true});
     if(i<2){
       assert.ok(Object.hasOwn(consolidated.fullSectorOpenings,id),id);
-      const expected=consolidated.fullSectorOpenings[id].images;
+      const expected=heartStudy && i===0 ? cardiac.fourChamber : consolidated.fullSectorOpenings[id].images;
       assert.deepEqual(await select.locator('option').evaluateAll(items=>items.map(item=>item.value)),
         ['saved','crop','sector','detail']);
       const check=async mode=>{

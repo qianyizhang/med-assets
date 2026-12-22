@@ -251,6 +251,16 @@ def checked_display(candidate, issued, region, normal, raster, groups):
     ref = deepcopy(source)
     build = mid_pregnancy.rebuild if age == MID else gestation.rebuild
     updates = build(issued, ref, raster)
+    if age == MID:
+        from cardiac_candidate import PINS, revise_region
+
+        if candidate.digest == PINS["bundle"]:
+            updated = revise_region(ref, updates.__getitem__)
+            active = {item["path"] for item in ref["displayMeshes"]}
+            updates = {
+                n: raw for n, raw in updates.items() if not n.endswith(".mesh") or n in active
+            }
+            updates.update(updated)
     if ref["displayMeshes"] != region["displayMeshes"] or ref.get("details") != region.get(
         "details"
     ):

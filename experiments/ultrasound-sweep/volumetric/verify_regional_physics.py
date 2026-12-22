@@ -209,8 +209,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--inputs", type=Path, required=True, help="Regional recipe and source meshes"
     )
+    parser.add_argument("--cardiac", action="store_true")
     args = parser.parse_args()
     result = verify(
-        registered(args.study), RegionalBundle(args.bundle), args.pairs, args.controls, args.inputs
+        registered(args.study, cardiac=args.cardiac),
+        RegionalBundle(args.bundle),
+        args.pairs,
+        args.controls,
+        args.inputs,
     )
     print(json.dumps(result, indent=2, allow_nan=False))

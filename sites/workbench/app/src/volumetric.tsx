@@ -15,7 +15,7 @@ import {workspaceUrl} from './routes';
 import {contactLimit, regionalManifest, regionalURL} from './volumetric-data';
 import {FidelityControls, openingConsole, previewName} from './fidelity-controls';
 import consolidated from './consolidated.json';
-import {landmarkGroup, sweepOpening} from './probe-sweep';
+import {isGuidedStudy, landmarkGroup, sweepOpening} from './probe-sweep';
 import {FidelityEngine} from '../../../../packages/ultrasound-runtime/volumetric/fidelity/engine.js';
 import {regionalAssets} from './volumetric-assets';
 import './volumetric.css';
@@ -292,7 +292,7 @@ function Scanner({region, preset, saved, selection, files, fidelity}: {
 
   const canSave = !fidelity && reviewSession?.writable && selection && preset.disposition !== 'exploratory';
   const questions: Record<string, string> = consolidated.questions;
-  const question = fidelity && reviewSession?.volumetric === consolidated.bundle
+  const question = fidelity && isGuidedStudy(reviewSession?.volumetric)
     ? questions[preset.id] : undefined;
   const scanLabel = fidelity && settings.console.mode === 0 && settings.console.elevation !== preset.console.elevation
     ? 'Comparison B-mode' : LABELS[settings.console.mode];

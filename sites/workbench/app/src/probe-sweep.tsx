@@ -1,5 +1,6 @@
 import {useEffect, useId, useState} from 'react';
 import type {VolumetricPreset, VolumetricSettings} from '@med-assets/contracts';
+import cardiac from './cardiac.json';
 import paths from './probe-paths.json';
 import consolidated from './consolidated.json';
 
@@ -11,18 +12,28 @@ const openings: Record<string, string> = consolidated.sweepOpenings;
 type Landmarks = {label: string; materials: Record<string, number>};
 const chest: Landmarks = {label: 'Arch channels and airway',
   materials: {'cardiac-blood-space': 68, 'thorax-trachea': 77}};
+const articulated: Landmarks = {label: 'Fetal heart and airway', materials: {
+  'left-ventricle':100, 'right-ventricle':101, 'left-atrium':102, 'right-atrium':103,
+  'aortic-outflow':73, 'pulmonary-outflow':74, 'superior-vena-cava':75, 'ductus-arteriosus':105,
+  'left-pulmonary-branch':106, 'right-pulmonary-branch':107, 'moderator-band':104,
+  'ventricular-septum':69, 'thorax-trachea':77,
+}};
+export function isGuidedStudy(bundle: string | undefined) {
+  return bundle === consolidated.bundle || bundle === cardiac.bundle;
+}
 const pelvis: Landmarks = {label: 'Bladder, vessels and ilia',
   materials: {'wall-fetal-bladder': 90, 'wall-umbilical-arteries': 91, 'iliac-wings': 93}};
 
 export function landmarkGroup(bundle: string | undefined, id: string) {
   if (!registeredPath(bundle, id)) return undefined;
-  return id.endsWith('--3vt') ? chest : pelvis;
+  if (!id.endsWith('--3vt')) return pelvis;
+  return bundle === cardiac.bundle ? articulated : chest;
 }
 
 export function registeredPath(bundle: string | undefined, id: string) {
   const path = pathsByView[id];
   const opening = openings[id];
-  if (bundle !== consolidated.bundle || !path || !opening) return;
+  if (!isGuidedStudy(bundle) || !path || !opening) return;
   return {...path, opening};
 }
 

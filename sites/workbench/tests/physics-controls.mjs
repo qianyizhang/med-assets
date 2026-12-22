@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import cardiac from '../app/src/cardiac.json' with {type:'json'};
 import registered from '../app/src/consolidated.json' with {type:'json'};
 
 const [url, out] = process.argv.slice(2);
@@ -17,7 +18,7 @@ async function get(path) {
 const session = JSON.parse(await get('/api/session'));
 const manifest = await get('/api/volumetric');
 assert.equal(session.writable,false);
-assert.equal(session.volumetric,registered.bundle);
+assert.equal(session.volumetric,(process.argv[4] === '--cardiac' ? cardiac : registered).bundle);
 assert.equal(hash(manifest),session.volumetric);
 const volume = JSON.parse(manifest);
 assert.equal(volume.renderer,session.player);
