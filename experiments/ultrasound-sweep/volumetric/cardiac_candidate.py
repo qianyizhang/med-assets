@@ -293,13 +293,16 @@ def filling_control(baseline, output):
     with TemporaryDirectory(dir=output.parent) as tmp:
         target = Path(tmp) / "control"
         target.mkdir()
-        for item in [chest, *valves]:
+
+        def companion(item):
             raw = files[item["path"]]
             name = Path(item["path"]).name
             (target / name).write_bytes(raw)
-            item["path"] = name
-            item["fileSha256"] = digest(raw)
-        registration = encode(dict(chest=chest, valves=valves))
+            return {**item, "path": name, "fileSha256": digest(raw)}
+
+        registration = encode(
+            dict(chest=companion(chest), valves=[companion(valve) for valve in valves])
+        )
         if digest(registration) != PINS["filling"]:
             raise ValueError("Unregistered filling control")
         (target / "filling.json").write_bytes(registration)
