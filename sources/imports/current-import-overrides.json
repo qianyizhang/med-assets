@@ -127,15 +127,15 @@
   },
   "heart/synthetic-imaging/beating-heart/imaging/README.md": {
     "importSha256": "ba1564fa1242e9289d0f41e5df8b8b0e6fe61523d2026e7080bba13fe8eeadb7",
-    "currentSha256": "f3b10db590ae036c160a7ea0845db31488771828ca6b4eb5f4861c28216aa7da",
-    "changeCommit": "fcb63fd93cec29ffa5a678ccd454bbbbbd27063f",
-    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging."
+    "currentSha256": "ffb769996e3424134034199e3b6d9c4b9d0d0e9b58fc79a62847c763126b8579",
+    "changeCommit": "3feeb801a108582e1894d31b7a809b5759ef434f",
+    "reason": "Export the nine synthetic heart volume formats on demand from the original NPZ and verify their imported identities."
   },
   "heart/synthetic-imaging/beating-heart/imaging/generate_samples.py": {
     "importSha256": "b82deb04769d0223309a18cedca0c8a6f4827c5fbea41d6ecf4fdf68ee92ca6b",
-    "currentSha256": "d537fdc16c3376403e10b3265adfce1ff2354d6e7a73f5e091d9ea0993eddf14",
-    "changeCommit": "fcb63fd93cec29ffa5a678ccd454bbbbbd27063f",
-    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging."
+    "currentSha256": "791e2accd8da29cc6411de78dc58e3d91d096c16f860da14f3f3730b2fd2c11b",
+    "changeCommit": "3feeb801a108582e1894d31b7a809b5759ef434f",
+    "reason": "Export the nine synthetic heart volume formats on demand from the original NPZ and verify their imported identities."
   },
   "heart/synthetic-imaging/beating-heart/imaging/occupancy.py": {
     "importSha256": "4cfe3f952a484762061c00f7ac9395161758372effdfa4deddbb0216e659e8e5",
@@ -145,8 +145,14 @@
   },
   "heart/synthetic-imaging/beating-heart/imaging/validate_samples.py": {
     "importSha256": "615018f95188c56b424fb115b7e7f3da3a6015f374161dbd88992547f5356d08",
-    "currentSha256": "6209323660f1dea0dfb80d781153ccde9b773b24904bed86bb3ce78a5d65a6b8",
-    "changeCommit": "fcb63fd93cec29ffa5a678ccd454bbbbbd27063f",
-    "reason": "Restore the original Cardiac geometry bytes on demand and resolve shared Atlas inputs for synthetic imaging."
+    "currentSha256": "66d4757cf90397aab6053ebf028d6df7c0aa2f93d3acdd0bc06345069aa5a4e0",
+    "changeCommit": "3feeb801a108582e1894d31b7a809b5759ef434f",
+    "reason": "Export the nine synthetic heart volume formats on demand from the original NPZ and verify their imported identities."
+  },
+  "heart/synthetic-imaging/beating-heart/imaging/volume_io.py": {
+    "importSha256": "a1851a92db97464d35f4e73d1710d721b3a248dee5a92d6a4295bf1ef1c9f952",
+    "currentSha256": "06c623498a9661d85ab0cd2e8dc8441ac545d83b312c652f8bd979d2c6a1d69d",
+    "changeCommit": "3feeb801a108582e1894d31b7a809b5759ef434f",
+    "reason": "Export the nine synthetic heart volume formats on demand from the original NPZ and verify their imported identities."
   }
 }
