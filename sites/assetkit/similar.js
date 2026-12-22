@@ -442,18 +442,27 @@ export async function render(ui) {
       fmt(report.scanned) +
       ' exports screened'
     const box = $('#candidates')
+    // Different export pairs can share both asset titles.
+    const titles = (p) => JSON.stringify([all.get(p.left).a.title, all.get(p.right).a.title])
+    const counts = new Map()
+    for (const p of filtered) {
+      const label = titles(p)
+      counts.set(label, (counts.get(label) ?? 0) + 1)
+    }
     box.innerHTML =
       filtered
         .slice(0, limit)
         .map((p) => {
           const url = href(link, p)
+          const sameAsset = all.get(p.left).a === all.get(p.right).a
+          const showKeys = !sameAsset && counts.get(titles(p)) > 1
           return (
             '<a class="pair-row" href="' +
             url +
             '" ' +
             (pinned === url ? 'aria-current="true"' : '') +
             '>' +
-            (all.get(p.left).a === all.get(p.right).a
+            (sameAsset
               ? '<strong>' + esc(all.get(p.left).a.title) + '</strong>'
               : '') +
             [p.left, p.right]
@@ -462,10 +471,9 @@ export async function render(ui) {
                   '<span title="' +
                   esc(name(all.get(k))) +
                   '">' +
-                  esc(
-                    all.get(p.left).a === all.get(p.right).a ? keys(all.get(k).e) : all.get(k).a.title,
-                  ) +
-                  '</span>',
+                  esc(sameAsset ? keys(all.get(k).e) : all.get(k).a.title) +
+                  '</span>' +
+                  (showKeys ? '<code>' + esc(keys(all.get(k).e)) + '</code>' : ''),
               )
               .join('') +
             '<small>' +
