@@ -5,7 +5,6 @@
       "assetId": "anatomy:workshop:bronchial-first-fork",
       "title": "Authored bronchial first-fork exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -44,7 +43,7 @@
       "revisions": [
         {
           "revisionId": "first-fork-fairing-r15",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:workshop:bronchial-distal-r14"
           ],
@@ -83,7 +82,8 @@
       "uses": [],
       "unresolved": [
         "Source-frame surface fairing supports the first-fork silhouette. Terminal caps and lumen anatomy remain schematic."
-      ]
+      ],
+      "defaultRevision": "first-fork-fairing-r15"
     }
   ]
 }

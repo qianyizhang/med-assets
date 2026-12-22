@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:eye-exterior-courses",
       "title": "Z-Anatomy globe and extraocular courses",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -101,7 +100,7 @@
       "revisions": [
         {
           "revisionId": "z-native-courses-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:z-anatomy:eye-courses-archive"
           ],
@@ -151,7 +150,8 @@
       "uses": [],
       "unresolved": [
         "The respective scene selector retains each side's original location. Apparent optic-segment meeting does not establish pathway continuity."
-      ]
+      ],
+      "defaultRevision": "z-native-courses-r01"
     }
   ]
 }

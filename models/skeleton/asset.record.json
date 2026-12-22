@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:skeleton",
       "title": "BodyParts3D skeletal atlas",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -121,7 +120,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-03",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/source-candidate-03/README.md",
             "sha256": "c543f3d1656163e9cdae3932194aadbc58423dce02459f90ca354da82401f431"
@@ -172,11 +171,12 @@
               }
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild body-systems:skeletal:assembly:skeleton-assembly:replay"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
@@ -231,7 +231,8 @@
       "unresolved": [
         "The source-candidate-03 GLB preserves upstream member provenance. Its historical OBJ-to-GLB replay is unverified.",
         "Direct placement into s1233 is unverified. The ultrasound sweep uses the five right rib landmarks to bound its local display fit."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

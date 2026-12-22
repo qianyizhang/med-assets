@@ -13,7 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote
 
-from assetkit.delivery import DeliveryGraph
+from assetkit.readers import read_consumers
 from assetkit.registry import AssetRegistry, ExportRef
 from assetkit.sweep_loads import SweepLoadBudgets
 from assetkit.ultrasound import check_sweep_mesh_fit, check_variant_sources, standalone_mesh_slots
@@ -307,7 +307,7 @@ def inventory(repo, player, *, registry=None, worked_package=None):
     standalone = standalone_sweeps(repo, player)
     scenes = worked_scenes(repo, player, worked_package or (repo / STUDY_PATH) / "gallery-worked")
     if registry is None:
-        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+        registry = AssetRegistry.load(repo)
     references = {
         f"{asset.id}@{revision.id}:{export.id}": export
         for asset, revision, export in registry.iter_exports()
@@ -1117,7 +1117,7 @@ def metadata_gate(
         ):
             raise ValueError("The declared worked-exam inputs changed outside Wave 5A")
     check_membership("Standalone playback packs", lock["sweeps"], discovery_receipt["packs"])
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     references = {
         f"{asset.id}@{rev.id}:{exp.id}": (asset, rev, exp)
         for asset, rev, exp in registry.iter_exports()
@@ -1141,7 +1141,7 @@ def metadata_gate(
             approved_standalone_routes(repo, worked, combined)
         else:
             raise ValueError(f"Unsupported canonical Worked closeout decision: {decision}")
-    graph = DeliveryGraph.load(repo, include_legacy_adapters=False, registry=registry)
+    graph = read_consumers(repo, registry=registry)
     if load_budgets is not None:
         load_budgets.validate_consumers(graph.consumers)
     sweeps = (consumer for consumer in graph.consumers if consumer.kind == "ultrasound-sweep")

@@ -1,4 +1,4 @@
-"""Legacy discovery keeps unported paths visible beside canonical package exports."""
+"""Only explicit package exports enter the registry."""
 
 import hashlib
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 from assetkit import ShowAssetResult, UnknownTargetResult, Workspace
 
 
-def test_legacy_projection_excludes_exact_native_exports_and_keeps_other_paths(tmp_path: Path):
+def test_directory_files_cannot_become_assets(tmp_path: Path):
     parent = "models/study"
     child = f"{parent}/child"
     owned = f"{parent}/owned.glb"
@@ -22,12 +22,10 @@ def test_legacy_projection_excludes_exact_native_exports_and_keeps_other_paths(t
     for owner, name, payload in ((parent, "parent", owned), (child, "child", nested_owned)):
         record = {
             "assetId": f"anatomy:fixture:{name}",
-            "status": "provisional",
             "sources": [{"sourceId": "base", "title": "fixture"}],
             "revisions": [
                 {
                     "revisionId": "r01",
-                    "status": "provisional",
                     "sourceIds": ["base"],
                     "exports": [
                         {
@@ -45,43 +43,25 @@ def test_legacy_projection_excludes_exact_native_exports_and_keeps_other_paths(t
         )
 
     workspace = Workspace.load(tmp_path)
-    legacy_view = workspace.show(legacy)
-    assert isinstance(legacy_view, ShowAssetResult)
-    assert legacy_view.asset.status == "legacy-candidate"
-    assert legacy_view.asset.source_manifest is None
-    assert {export.path for revision in legacy_view.revisions for export in revision.exports} == {
-        legacy
-    }
+    assert isinstance(workspace.show(legacy), UnknownTargetResult)
+    files = workspace.find("study").undeclared_files
+    assert [row["path"] for row in files] == [legacy]
+    assert files[0]["availability"] == "Local"
+    assert not workspace.find("unrelated").undeclared_files
     parent_view = workspace.show(parent)
     assert isinstance(parent_view, ShowAssetResult)
     assert parent_view.asset.id == "anatomy:fixture:parent"
     assert workspace.impact(owned).matched_assets == ("anatomy:fixture:parent",)
     assert workspace.impact(nested_owned).matched_assets == ("anatomy:fixture:child",)
     assert isinstance(workspace.show(f"{parent}/linked.glb"), UnknownTargetResult)
-    assert workspace.impact(parent).matched_assets == ("anatomy:fixture:parent", "study")
-    assert {item.status for item in workspace.find("study").assets} == {
-        "provisional",
-        "legacy-candidate",
-    }
-
-    native_workspace = Workspace.load(tmp_path, include_legacy_adapters=False)
-    assert isinstance(native_workspace.show(legacy), UnknownTargetResult)
-    assert native_workspace.impact(nested_owned).matched_assets == ("anatomy:fixture:child",)
+    assert workspace.impact(parent).matched_assets == ("anatomy:fixture:parent",)
+    assert {item.status for item in workspace.find("study").assets} == {"draft"}
 
 
-def test_retained_anatomy_paths_remain_discoverable_alongside_native_owners():
-    root = Path(__file__).resolve().parents[3]
-    workspace = Workspace.load(root)
-    retained = {
-        "models/liver/exports/metadata-cleanup-r01/liver.glb",
-        "models/liver/exports/hra-female-v1.10-r02/liver.glb",
-    }
-    for path in retained:
-        view = workspace.show(path)
-        assert isinstance(view, ShowAssetResult)
-        assert view.asset.status == "legacy-candidate"
-        assert workspace.impact(path).matched_export_paths == (path,)
-
+def test_retained_anatomy_paths_do_not_become_packages():
+    workspace = Workspace.load(Path(__file__).resolve().parents[3])
+    path = "models/liver/exports/metadata-cleanup-r01/liver.glb"
+    assert isinstance(workspace.show(path), UnknownTargetResult)
     original_skeleton = "models/skeleton/exports/source-candidate-03/skeleton_source_frame.glb"
     skeleton_view = workspace.show(original_skeleton)
     assert isinstance(skeleton_view, ShowAssetResult)

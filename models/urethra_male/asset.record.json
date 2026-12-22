@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:male-urethral-context",
       "title": "Male urethral context",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -86,7 +85,7 @@
       "revisions": [
         {
           "revisionId": "z-native-context-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/z-native-context-r01/README.md",
             "sha256": "1bdb069466b43dedfba405eb784557abea7fca09247d1a1ed6187d1a91b8c46e"
@@ -135,7 +134,8 @@
       "uses": [],
       "unresolved": [
         "The source surfaces support named exterior relationships. They do not establish a validated lumen or functional study."
-      ]
+      ],
+      "defaultRevision": "z-native-context-r01"
     }
   ]
 }

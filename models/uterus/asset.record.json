@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:uterus",
       "title": "HRA female uterus exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -95,7 +94,7 @@
       "revisions": [
         {
           "revisionId": "hra-v1-1-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "5fec48c7d8ff2029d250811fcd78a9fda3eac207f548223e47b7cbf9dfc5609c"
@@ -148,7 +147,8 @@
       "uses": [],
       "unresolved": [
         "The preserved native exterior labels have no authored cavity. Same-atlas context and other pelvic lessons remain separately bound."
-      ]
+      ],
+      "defaultRevision": "hra-v1-1-r02"
     }
   ]
 }

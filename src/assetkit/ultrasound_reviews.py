@@ -7,9 +7,7 @@ from collections import defaultdict
 from collections.abc import Iterable
 from hashlib import sha256
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Literal
-
-from pydantic import Field
+from typing import TYPE_CHECKING, Any
 
 from med_assets.artifacts import repo_file, unique_keys
 from med_assets.ultrasound import (
@@ -24,7 +22,8 @@ from med_assets.ultrasound.review_archives import ReviewArchives
 
 from .blobs import HEX64, safe_path, verify
 from .errors import AssetKitError
-from .models import AssetModel
+from .evidence import ReviewImage
+from .evidence import UltrasoundReview as UltrasoundReview
 from .registry import RecordExportRef
 from .ultrasound import SweepSceneAssetRef
 
@@ -38,42 +37,6 @@ ECHO_CASES = f"{SWEEP_ROOT}/cases/echo/cases.json"
 LIVER_REVIEW_ASSET = "anatomy:s1233:liver-window"
 LIVER_REVIEW_ID = "ultrasound:sweep:liver:liver"
 ECHO_REVIEW_ID = "ultrasound:case:echo-aortic-stenosis:psax-av-section:aortic-valve-cusp-1"
-
-
-class ReviewImage(AssetModel):
-    path: str
-    sha256: str
-
-
-class UltrasoundReview(AssetModel):
-    """A reviewed learner task on a packed mesh or a worked-case recipe."""
-
-    id: str
-    kind: Literal["mesh", "recipe"]
-    binding_status: Literal["recorded", "verified"]
-    owner_path: str
-    binding_owner: str
-    case: str
-    chapter: str | None = None
-    part: str
-    task: str
-    reviewer: str
-    reviewed_on: str
-    reviewed_revision: str
-    rubric: str
-    rubric_sha256: str
-    scores: dict[str, int | None] = Field(default_factory=dict)
-    score_evidence: dict[str, str] = Field(default_factory=dict)
-    score_total: int | None = None
-    score_maximum: int | None = None
-    scope: str
-    limits: tuple[str, ...]
-    images: tuple[ReviewImage, ...]
-    export_ref: RecordExportRef | None = None
-    export_path: str | None = None
-    mesh_sha256: str | None = None
-    chapter_sha256: str | None = None
-    recipe_sha256: str | None = None
 
 
 def _read_json(path: Path) -> Any:
@@ -274,7 +237,7 @@ def load_ultrasound_reviews(
             owner = asset.source_manifest
             if (
                 owner
-                and Path(owner).name in {"asset.record.json", "assets.json"}
+                and Path(owner).name == "asset.record.json"
                 and export.format == "mesh"
                 and export.sha256
             ):

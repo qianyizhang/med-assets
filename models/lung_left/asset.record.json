@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:left-lung-display",
       "title": "s1233 left lung lobes",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -93,7 +92,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:recipe:teaching-economy-r01"
@@ -138,7 +137,8 @@
       "uses": [],
       "unresolved": [
         "Source-derived display contours retain the Workshop frame. Authored breathing is illustrative."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

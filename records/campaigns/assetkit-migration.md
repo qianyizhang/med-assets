@@ -86,7 +86,7 @@ Local receipts are under `.artifacts/assetkit-gallery-original-final/`, `.artifa
 
 ## Compatibility retirement
 
-The [directory package projection](../../src/assetkit/registry.py) is the remaining legacy adapter. Default `find`, `show`, and `impact` still discover unowned historical siblings as `legacy-candidate`. Before retiring the scan, account for each remaining path through native ownership, another maintained discovery interface or an explicit lookup retirement. [Path coverage tests](../../src/assetkit/tests/test_legacy_package_coverage.py) · [Retained payload inventory](assetkit-dispositions.md)
+[Search](../../src/assetkit/README.md#quickstart) lists undeclared paths separately in the same response. Only explicit packages enter the registry. [Coverage tests](../../src/assetkit/tests/test_package_coverage.py) · [Historical inventory](assetkit-dispositions.md)
 
 The native Workshop record now owns Workshop discovery. The current teaching register supplies reviews and selections in both discovery modes. A checkout without the assessment register contributes no register reviews or selections. When a lookup needs the register, its selections file must also be present.
 

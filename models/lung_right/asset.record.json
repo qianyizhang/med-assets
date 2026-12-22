@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:right-lung-display",
       "title": "s1233 right lung lobes",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -88,7 +87,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:workshop:right-lung-breathing-r1"
           ],
@@ -134,7 +133,8 @@
       "uses": [],
       "unresolved": [
         "The stored Workshop frame is preserved. Recognizing the lobes does not validate the authored breathing motion."
-      ]
+      ],
+      "defaultRevision": "metadata-cleanup-r01"
     }
   ]
 }

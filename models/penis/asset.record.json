@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:penile-components",
       "title": "Gross penile internal components",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -62,7 +61,7 @@
       "revisions": [
         {
           "revisionId": "z-native-components-r04",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/z-native-components-r04/README.md",
             "sha256": "5aec885c57b90cb4881c90320d2b6b91236d6e78e52122cb97c68196543a00bc"
@@ -105,7 +104,8 @@
       "uses": [],
       "unresolved": [
         "Scope covers three named source surfaces. The distal discontinuity and urethral lumen remain outside qualification."
-      ]
+      ],
+      "defaultRevision": "z-native-components-r04"
     }
   ]
 }

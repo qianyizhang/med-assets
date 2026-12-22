@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:liver-window",
       "title": "s1233 liver surface",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -40,7 +39,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -103,11 +102,12 @@
               "localPath": "exports/r01/liver.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/anatomy-s1233-liver-window/r01"
         },
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "frame": {
             "convention": "voxel-index",
             "units": "voxel",
@@ -177,7 +177,7 @@
         },
         {
           "revisionId": "right-renal-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/right-renal-r01/fit.py",
           "frame": {
             "convention": "voxel-index",
@@ -241,7 +241,8 @@
               "localPath": "exports/right-renal-r01/liver.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:abdomen-tracks:kidney-right"
         }
       ],
       "artifacts": [
@@ -292,7 +293,8 @@
       "retirement": null,
       "unresolved": [
         "Teaching qualification remains open. The pilot verifies delivery identity and the source grid."
-      ]
+      ],
+      "defaultRevision": "r02"
     }
   ]
 }

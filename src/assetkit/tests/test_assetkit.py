@@ -45,7 +45,9 @@ from assetkit import (
 )
 from assetkit.blobs import read_verified
 from assetkit.cli import app
-from assetkit.registry import AUTHORED_SWEEP_AXES, ExportRef, VoxelGrid
+from assetkit.entities import AUTHORED_SWEEP_AXES
+from assetkit.readers import read_consumers
+from assetkit.registry import ExportRef, VoxelGrid
 
 
 def _make_minimal_glb(node_name: str = "LiverMesh", triangles: int = 2) -> bytes:
@@ -128,7 +130,7 @@ def test_hybrid_registry_delivery_bundle_and_resolution() -> None:
         revisions=(
             Revision(
                 id="r03",
-                status="active",
+                status="maintained",
                 provenance=Provenance(
                     source="TotalSegmentator",
                     subject="s1233",
@@ -263,7 +265,7 @@ def test_delivery_economy_detects_bloat_and_low_utilization() -> None:
         revisions=(
             Revision(
                 id="r01",
-                status="active",
+                status="maintained",
                 exports=(
                     Export(
                         id="everything",
@@ -315,31 +317,36 @@ def test_delivery_economy_detects_bloat_and_low_utilization() -> None:
 def test_build_runner_and_sync_manifest_end_to_end(tmp_path: Path) -> None:
     (tmp_path / "models/liver/recipes").mkdir(parents=True)
     (tmp_path / "models/liver/recipes/build.py").write_text("import bpy\n", encoding="utf-8")
-    (tmp_path / "models/liver/assets.json").write_text(
+    glb_bytes = _make_minimal_glb("Liver_Outer", triangles=16)
+    record = "models/liver/asset.record.json"
+    (tmp_path / record).write_text(
         json.dumps(
             {
-                "schemaVersion": 1,
+                "schemaVersion": 2,
                 "assets": [
                     {
-                        "id": "liver",
-                        "title": "Liver",
-                        "kind": "model",
+                        "assetId": "anatomy:fixture:liver",
                         "revisions": [
                             {
-                                "id": "r03",
-                                "status": "provisional",
+                                "revisionId": "r03",
                                 "recipe": "recipes/build.py",
-                                "exports": [{"id": "mesh", "path": "exports/r03/liver.glb"}],
+                                "exports": [
+                                    {
+                                        "id": "mesh",
+                                        "localPath": "exports/r03/liver.glb",
+                                        "bytes": len(glb_bytes),
+                                        "sha256": hashlib.sha256(glb_bytes).hexdigest(),
+                                    }
+                                ],
                             }
                         ],
                     }
                 ],
             }
-        ),
-        encoding="utf-8",
+        )
     )
-    ws = Workspace.load(tmp_path, include_legacy_adapters=False)
-    spec = plan_build(tmp_path, ws.registry, "liver", "r03")
+    ws = Workspace.load(tmp_path)
+    spec = plan_build(tmp_path, ws.registry, "anatomy:fixture:liver", "r03")
     assert spec.command[0] == "blender"
 
     dry = run_build(tmp_path, spec, apply=False)
@@ -359,11 +366,7 @@ def test_build_runner_and_sync_manifest_end_to_end(tmp_path: Path) -> None:
     assert incomplete.status == "failed"
     assert incomplete.verified_outputs[0].status == "missing"
 
-    diff = sync_manifest(tmp_path, "models/liver/assets.json", apply=True)
-    assert diff.applied is True
-    assert len(diff.updated_exports) == 1
-
-    reloaded = Workspace.load(tmp_path, include_legacy_adapters=False)
+    reloaded = Workspace.load(tmp_path, inspect_glbs=True)
     exp = reloaded.registry.assets[0].revisions[0].exports[0]
     assert exp.sha256 == hashlib.sha256(glb_bytes).hexdigest()
     assert exp.triangles == 16
@@ -396,7 +399,7 @@ def test_blobs_lfs_glb_and_curation_projections(tmp_path: Path) -> None:
                 revisions=(
                     Revision(
                         id="r02",
-                        status="active",
+                        status="maintained",
                         exports=(
                             Export(
                                 id="mesh",
@@ -499,7 +502,7 @@ def test_cardiac_atlas_parity_and_unknown_target() -> None:
         "native-r01",
     }
     rev = next(revision for revision in shown.revisions if revision.id == "shared-source-r01")
-    assert rev.status == "provisional"
+    assert rev.status == "maintained"
     # Unset None fields are omitted from serialized dicts (no null noise).
     assert "recipe" not in rev.to_dict()
     assert "spatial" not in rev.provenance.to_dict()
@@ -554,16 +557,12 @@ def test_cardiac_atlas_parity_and_unknown_target() -> None:
 
     gallery = ws.compile_gallery()
     cardiac_entries = [a for a in gallery.assets if a.owner_dir == "heart/Cardiac_Atlas_Animated"]
-    canonical_entries = [entry for entry in cardiac_entries if entry.status == "provisional"]
-    assert [entry.id for entry in canonical_entries] == ["anatomy:heart:cardiac-atlas"]
-    assert all(
-        entry.status == "legacy-candidate"
-        for entry in cardiac_entries
-        if entry not in canonical_entries
-    )
+    assert [(a.id, a.status) for a in cardiac_entries] == [
+        ("anatomy:heart:cardiac-atlas", "maintained")
+    ]
     gallery_exports = next(
         revision.exports
-        for revision in canonical_entries[0].revisions
+        for revision in cardiac_entries[0].revisions
         if revision.id == "shared-source-r01"
     )
     assert {e.path for e in gallery_exports} == export_paths
@@ -591,21 +590,21 @@ def test_cardiac_atlas_parity_and_unknown_target() -> None:
 def test_typer_cli_pilot_validate_and_error_exit() -> None:
     pilot = Path(__file__).resolve().parents[1] / "pilot"
     runner = CliRunner()
-    res = runner.invoke(app, ["--repo", str(pilot), "--native-only", "validate"])
+    res = runner.invoke(app, ["--repo", str(pilot), "validate"])
     assert res.exit_code == 0, res.output
     payload = json.loads(res.output)
     assert payload["status"] == "ok"
     assert payload["counts"]["assets"] == 2
 
-    shown = runner.invoke(app, ["--repo", str(pilot), "--native-only", "show", "liver-s1233"])
+    shown = runner.invoke(app, ["--repo", str(pilot), "show", "anatomy:fixture:liver-s1233"])
     assert shown.exit_code == 0, shown.output
     assert json.loads(shown.output)["found"] is True
 
-    found = runner.invoke(app, ["--repo", str(pilot), "--native-only", "find", "liver"])
+    found = runner.invoke(app, ["--repo", str(pilot), "find", "liver"])
     assert found.exit_code == 0, found.output
     assert len(json.loads(found.output)["assets"]) >= 1
 
-    bad = runner.invoke(app, ["--repo", str(pilot), "--native-only", "bundle", "nonexistent"])
+    bad = runner.invoke(app, ["--repo", str(pilot), "bundle", "nonexistent"])
     assert bad.exit_code == 2
 
 
@@ -659,9 +658,7 @@ def test_qualification_is_bound_to_digest_owner_and_use() -> None:
 
 
 def test_economy_and_bundle_agree_on_repeated_export() -> None:
-    ws = Workspace.load(
-        Path(__file__).resolve().parents[1] / "pilot", include_legacy_adapters=False
-    )
+    ws = Workspace.load(Path(__file__).resolve().parents[1] / "pilot")
     sweep = next(c for c in ws.delivery.consumers if c.kind == "ultrasound-sweep")
     vessels = sweep.pins[1]
     graph = DeliveryGraph(
@@ -687,26 +684,30 @@ def test_economy_and_bundle_agree_on_repeated_export() -> None:
 
 def test_build_cli_returns_failure_receipt(tmp_path: Path) -> None:
     manifest = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "assets": [
             {
-                "id": "demo",
+                "assetId": "anatomy:fixture:demo",
                 "revisions": [
                     {
-                        "id": "r1",
+                        "revisionId": "r1",
                         "recipe": "build.py",
-                        "exports": [{"id": "mesh", "path": "mesh.glb"}],
+                        "exports": [
+                            {"id": "mesh", "localPath": "mesh.glb", "sha256": "0" * 64, "bytes": 10}
+                        ],
                     }
                 ],
             }
         ],
     }
-    (tmp_path / "assets.json").write_text(json.dumps(manifest))
+    (tmp_path / "asset.record.json").write_text(json.dumps(manifest))
     recipe = tmp_path / "build.py"
     runner = CliRunner()
     for code in (0, 3):
         recipe.write_text(f"raise SystemExit({code})")
-        result = runner.invoke(app, ["--repo", str(tmp_path), "build", "demo", "r1", "--apply"])
+        result = runner.invoke(
+            app, ["--repo", str(tmp_path), "build", "anatomy:fixture:demo", "r1", "--apply"]
+        )
         assert result.exit_code == 1
         receipt = json.loads(result.output)
         assert receipt["status"] == "failed"
@@ -738,7 +739,7 @@ def test_liver_sweep_indexes_the_governed_export_and_checks_its_grid() -> None:
     }
     assert not impact.adoptions
 
-    native_ws = Workspace.load(repo, include_legacy_adapters=False)
+    native_ws = Workspace.load(repo)
     native_impact = native_ws.impact(f"{ref.asset}@{ref.revision}:{ref.export}")
     assert native_impact.consumers == impact.consumers
     renal = native_ws.impact("anatomy:s1233:liver-window@right-renal-r01:liver")
@@ -779,7 +780,7 @@ def test_liver_sweep_indexes_the_governed_export_and_checks_its_grid() -> None:
         )
 
     assert ws.registry.get("lungLeft") is None
-    with pytest.raises(AssetKitError, match="Expected an AssetKit assets.json"):
+    with pytest.raises(AssetKitError, match="Expected an asset.record.json"):
         sync_manifest(repo, "lessons/one-breath/assets.json")
 
 
@@ -913,7 +914,7 @@ def test_native_sweep_ports_are_indexed(
     target = tmp_path / study / manifest
     target.parent.mkdir(parents=True)
     target.write_text(json.dumps(doc))
-    graph = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    graph = read_consumers(tmp_path)
     consumer = graph.get(f"ultrasound:sweep:{target.stem}:{sweep_id}")
     assert consumer is not None
     consumer.validate_invariants()
@@ -1012,14 +1013,10 @@ def test_authored_sweep_reads_only_the_pinned_mesh_in_its_native_frame(
         module.scene_assets(track)
 
 
-def test_standalone_sweeps_have_the_same_native_pins_in_both_modes() -> None:
+def test_standalone_sweep_pins() -> None:
     repo = Path(__file__).resolve().parents[3]
-    graphs = [DeliveryGraph.load(repo, include_legacy_adapters=legacy) for legacy in (False, True)]
-    native, default = (
-        {c.id: c for c in graph.consumers if c.kind == "ultrasound-sweep"} for graph in graphs
-    )
+    native = {c.id: c for c in read_consumers(repo).consumers if c.kind == "ultrasound-sweep"}
     assert len(native) == 28
-    assert native == default
     assert all(c.pins and all(p.registration == "native" for p in c.pins) for c in native.values())
 
 
@@ -1088,7 +1085,7 @@ def test_authored_torso_pin_uses_its_native_scene_frame(
         manifest.write_text(
             json.dumps(dict(stages={"mid": defaults}, tracks=[local | {"pregnancyStage": "mid"}]))
         )
-        return DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+        return read_consumers(tmp_path)
 
     consumer = graph(track).get(f"ultrasound:sweep:gestational-tracks:{sweep}")
     assert consumer is not None
@@ -1112,7 +1109,7 @@ def test_authored_torso_pin_uses_its_native_scene_frame(
         with pytest.raises(ValueError, match=error):
             module.scene_assets(config)
 
-    resolved = AssetRegistry.load(tmp_path, include_legacy_adapters=False).resolve_export(
+    resolved = AssetRegistry.load(tmp_path).resolve_export(
         pin["asset"], pin["revision"], pin["export"]
     )
     assert resolved is not None and resolved[2].parts[0].selectors == ()
@@ -1196,7 +1193,7 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
         revisions=[
             dict(
                 revisionId=identity["revision"],
-                status="provisional",
+                status="draft",
                 frame=frame,
                 exports=[export],
             )
@@ -1214,14 +1211,14 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
     )
     manifest = tmp_path / study / "fixture-tracks.json"
     manifest.write_text(json.dumps({"sweeps": [track]}))
-    graph = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    graph = read_consumers(tmp_path)
     consumer = graph.get("ultrasound:sweep:fixture-tracks:liver")
     assert consumer is not None
     assert [requirement.id for requirement in consumer.requirements] == ["part:torso", "part:liver"]
     assert consumer.pins[0].requirement_id == "part:torso"
     assert module.scene_assets(track) == {"torso": raw}
 
-    registry = AssetRegistry.load(tmp_path, include_legacy_adapters=False)
+    registry = AssetRegistry.load(tmp_path)
     fitted_ref = ExportRef(
         asset=identity["asset"], revision=identity["revision"], export=identity["export"]
     )
@@ -1234,7 +1231,7 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
     wrong_route = track | {"id": "kidney-right"}
     manifest.write_text(json.dumps({"sweeps": [wrong_route]}))
     with pytest.raises(AssetKitError, match="scoped to that sweep"):
-        DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+        read_consumers(tmp_path)
     with pytest.raises(AssetKitError, match="scoped to that sweep"):
         module.scene_assets(wrong_route)
     with pytest.raises(AssetKitError, match="Duplicate implicit torso"):
@@ -1254,7 +1251,7 @@ def test_fitted_torso_pin_uses_its_exact_standalone_route_and_grid(
         with pytest.raises(AssetKitError, match=reason):
             module.scene_assets(mislabeled)
         with pytest.raises(AssetKitError, match=reason):
-            DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+            read_consumers(tmp_path)
 
     staged = tmp_path / "staged"
     staged.mkdir()
@@ -1287,8 +1284,7 @@ def test_legacy_sweeps_and_reviewed_stops_are_not_projected(tmp_path: Path) -> N
     stops.write_text(
         json.dumps({"stops": [{"system": "demo", "detail": "stop", "action": "Inspect"}]})
     )
-    for legacy in (False, True):
-        assert not Workspace.load(tmp_path, include_legacy_adapters=legacy).delivery.consumers
+    assert not Workspace.load(tmp_path).delivery.consumers
 
 
 def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
@@ -1349,9 +1345,7 @@ def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
     track_path = tmp_path / study / "fixture-tracks.json"
     track_path.write_text(json.dumps(dict(sweeps=[track])))
     assert module.scene_assets(track) == content
-    assert DeliveryGraph.load(tmp_path, include_legacy_adapters=False).get(
-        "ultrasound:sweep:fixture-tracks:aortic-screening"
-    )
+    assert read_consumers(tmp_path).get("ultrasound:sweep:fixture-tracks:aortic-screening")
     a, b = slots
     swapped = track | {"sceneAssets": {a: refs[b], b: refs[a]}}
     track_path.write_text(json.dumps(dict(sweeps=[swapped])))
@@ -1360,7 +1354,7 @@ def test_voxel_port_can_require_an_exact_slot_in_the_same_sweep(
             f"version https://git-lfs.github.com/spec/v1\noid sha256:{port['sha256']}\nsize {port['bytes']}\n"
         )
     with pytest.raises(AssetKitError, match="requires the exact slot 'iliac_artery_right'"):
-        DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+        read_consumers(tmp_path)
     with pytest.raises(AssetKitError, match="requires the exact slot 'iliac_artery_right'"):
         module.scene_assets(swapped)
     for slot, port in zip(slots, ports, strict=True):

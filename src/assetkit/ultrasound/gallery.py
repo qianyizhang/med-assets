@@ -6,8 +6,8 @@ from pathlib import Path
 from med_assets.artifacts import repo_file, verify_bytes
 from med_assets.ultrasound import RUBRIC_PATH, load_catalog, validate_reviews
 
-from ..delivery import ultrasound_sweep_consumers
 from ..package_records import record_assets
+from ..readers import ultrasound_sweep_consumers
 from ..registry import ExportRef, RecordExportRef
 from .receipts import STUDY, discovery_inputs, read
 

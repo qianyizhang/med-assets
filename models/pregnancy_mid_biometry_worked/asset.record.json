@@ -5,7 +5,7 @@
       "assetId": "anatomy:authored:pregnancy-mid-biometry-worked",
       "title": "Twenty-week worked biometry and side-isolated limb landmarks",
       "kind": "model",
-      "status": "provisional",
+      "defaultRevision": "r01",
       "concepts": [],
       "sources": [
         {
@@ -479,7 +479,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "sourceIds": [
             "anatomy:authored:pregnancy-mid@neuro-face-r01:cavum",
@@ -1010,7 +1010,7 @@
         },
         {
           "revisionId": "thigh-fit-r01",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "thigh-fit-r01.json",
           "recipeEvidence": {
             "path": "thigh-fit-r01.json",
@@ -1060,7 +1060,7 @@
         },
         {
           "revisionId": "thigh-fit-r02",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "thigh-fit-r02.json",
           "recipeEvidence": {
             "path": "thigh-fit-r02.json",

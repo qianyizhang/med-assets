@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:small-intestine",
       "title": "BodyParts3D small bowel surface",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -51,7 +50,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-v4",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/source-candidate-v4/README.md",
             "sha256": "b34b53d242e4a7aabdfc313a47f5be88e888eaae980d0780b0000d7d6d989b95"
@@ -84,11 +83,12 @@
           "qualifications": [],
           "partIds": [
             "small-intestine-bodyparts3d-surface"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/small-intestine/source-candidate-v4"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
             "sha256": "1e278ba8dc9e164c9c41cb1a61e0b18df80382d74f4ed338fa594055e2cff65d"
@@ -128,7 +128,8 @@
       "uses": [],
       "unresolved": [
         "The original bowel-context plate uses the source edition. The compact Library edition preserves the gross exterior task."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

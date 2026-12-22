@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:breast-worked-fat",
       "title": "Closed HRA breast fat for worked ultrasound views",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -33,7 +32,7 @@
       "revisions": [
         {
           "revisionId": "worked-fat-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/worked-fat-r02/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/worked-fat-r02/geometry.json",
@@ -104,7 +103,8 @@
       "uses": [],
       "unresolved": [
         "Use is restricted to the tested worked teaching stations. HRA atlas geometry does not establish lesion detection, tissue classification, duct orientation or clinical coverage."
-      ]
+      ],
+      "defaultRevision": "worked-fat-r02"
     }
   ]
 }

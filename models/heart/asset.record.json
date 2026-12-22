@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:heart-body-shell",
       "title": "s1233 source heart body shell",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -78,7 +77,7 @@
       "revisions": [
         {
           "revisionId": "texture-pack-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/texture-pack-r02.json",
           "sourceIds": [
             "source:recipe:texture-pack-r02"
@@ -121,7 +120,8 @@
       "uses": [],
       "unresolved": [
         "The one-part surface and authored translation stay in Workshop coordinates. No vessel openings or cardiac contraction claim."
-      ]
+      ],
+      "defaultRevision": "texture-pack-r02"
     }
   ]
 }

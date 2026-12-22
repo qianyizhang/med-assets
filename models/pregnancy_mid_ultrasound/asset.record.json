@@ -5,7 +5,7 @@
       "assetId": "anatomy:authored:pregnancy-mid",
       "title": "Modeled 20-week ultrasound anatomy",
       "kind": "model",
-      "status": "provisional",
+      "defaultRevision": "r01",
       "concepts": [],
       "sources": [
         {
@@ -828,7 +828,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "authored-sweep",
@@ -914,7 +914,8 @@
         },
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:case:pregnancy-mid-normal:four-chamber",
           "recipe": "rebuild_heart.py",
           "frame": {
             "convention": "authored-sweep",
@@ -958,7 +959,8 @@
         },
         {
           "revisionId": "r03",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-placenta",
           "recipe": "recipes/shared-context-r03/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/shared-context-r03/inputs.json",
@@ -1002,7 +1004,8 @@
         },
         {
           "revisionId": "r04",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-abdomen",
           "recipe": "recipes/abdomen-limbs-r04/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/abdomen-limbs-r04/inputs.json",
@@ -1106,7 +1109,8 @@
         },
         {
           "revisionId": "r05",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-abdomen",
           "recipe": "recipes/cord-r05/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/cord-r05/inputs.json",
@@ -1150,7 +1154,8 @@
         },
         {
           "revisionId": "torso-fit-r01",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-brain",
           "recipe": "recipes/torso-fit-r01/reduce.py",
           "recipeEvidence": {
             "path": "recipes/torso-fit-r01/frozen-plan.json",
@@ -1193,7 +1198,8 @@
         },
         {
           "revisionId": "r06",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-brain",
           "recipe": "recipes/containers-r06/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/containers-r06/inputs.json",
@@ -1261,7 +1267,8 @@
         },
         {
           "revisionId": "neuro-face-r01",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-brain",
           "recipe": "recipes/neuro-face-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/neuro-face-r01/inputs.json",
@@ -1413,7 +1420,8 @@
         },
         {
           "revisionId": "thalami-r01",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-brain",
           "recipe": "recipes/thalami-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/thalami-r01/inputs.json",
@@ -1457,7 +1465,8 @@
         },
         {
           "revisionId": "cardiac-landmarks-r01",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-heart",
           "recipe": "recipes/cardiac-landmarks-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/cardiac-landmarks-r01/inputs.json",
@@ -1609,7 +1618,8 @@
         },
         {
           "revisionId": "fetal-tail-r01",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-abdomen",
           "recipe": "recipes/fetal-tail-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-tail-r01/inputs.json",
@@ -1654,7 +1664,8 @@
         },
         {
           "revisionId": "feet-q12-r01",
-          "status": "provisional",
+          "status": "maintained",
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-mid-spine-limbs",
           "recipe": "recipes/feet-q12-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/feet-q12-r01/inputs.json",
@@ -1699,7 +1710,7 @@
         },
         {
           "revisionId": "trunk-fit-r01",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "trunk-fit-r01.json",
           "recipeEvidence": {
             "path": "trunk-fit-r01.json",
@@ -1801,7 +1812,7 @@
         },
         {
           "revisionId": "trunk-fit-r02",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "trunk-fit-r02.json",
           "recipeEvidence": {
             "path": "trunk-fit-r02.json",
@@ -1838,7 +1849,7 @@
         },
         {
           "revisionId": "arch-fit-r01",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "arch-fit-r01.json",
           "recipeEvidence": {
             "path": "arch-fit-r01.json",
@@ -1909,7 +1920,7 @@
         },
         {
           "revisionId": "pelvis-fit-r01",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "pelvis-fit-r01.json",
           "recipeEvidence": {
             "path": "pelvis-fit-r01.json",
@@ -1960,7 +1971,7 @@
         },
         {
           "revisionId": "arch-fit-r02",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "arch-fit-r02.json",
           "recipeEvidence": {
             "path": "arch-fit-r02.json",

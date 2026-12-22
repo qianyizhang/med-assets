@@ -32,7 +32,7 @@ def test_body_systems_freezes_the_plate_sources_and_indexes_only_exact_readers(
         return original_open(path, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", no_local_survey)
-    ws = Workspace.load(REPO, include_legacy_adapters=False)
+    ws = Workspace.load(REPO)
     bindings, _ = systems.read_body_systems(REPO, ws.registry)
     assert len(bindings.plates) == 70
     assert sum(len(scene.views) for scene in bindings.scenes.values()) == 66

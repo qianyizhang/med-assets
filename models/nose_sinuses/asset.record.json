@@ -5,7 +5,6 @@
       "assetId": "anatomy:nih3d:nasal-airspace",
       "title": "NIH 3D nasal airspace cast",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -79,7 +78,7 @@
       "revisions": [
         {
           "revisionId": "nih3d-airspace-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "recipes/nih3d-airspace-r01/README.md",
             "sha256": "465f7dd51889651bddf717f875f0b1f1da95b67eb97a347d0cafeab19e08d693"
@@ -108,11 +107,12 @@
           "qualifications": [],
           "partIds": [
             "nih3d-3dpx-002305-airspace-cast"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/nose_sinuses/index-pack-r02"
         },
         {
           "revisionId": "index-pack-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/index-pack-r02/README.md",
             "sha256": "9dcdf24cfdecec95551af61bfaa64f08b49353835241be8a26c43151b66981bb"
@@ -149,7 +149,8 @@
       "unresolved": [
         "The cast has no registered patient frame or side mapping.",
         "Labels and planar cuts support visible space comparison within this cast. Specimen relief and inferior cutoff remain."
-      ]
+      ],
+      "defaultRevision": "index-pack-r02"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:heart:cardiac-atlas-static",
       "title": "Original Cardiac Atlas static suite",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -179,7 +178,7 @@
       "revisions": [
         {
           "revisionId": "static-ed-r01",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:cardiac-atlas:original-static-ed"
           ],
@@ -266,11 +265,12 @@
             "pulmonary-annulus",
             "baked-wall-study"
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-atlas/great-vessels-ed-r01"
         },
         {
           "revisionId": "native-r01",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:cardiac-atlas:geometry-construction"
           ],
@@ -310,11 +310,12 @@
             }
           ],
           "partIds": [],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-atlas/great-vessels-ed-r01"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:cardiac-atlas:clinical-full-ed"
@@ -370,7 +371,8 @@
             "tricuspid-annulus",
             "pulmonary-annulus"
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-static/teaching-economy-r01"
         }
       ],
       "uses": [],

@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-late-normal-worked",
       "title": "Normal 32-week worked biometry surfaces",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -260,7 +259,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "sourceIds": [
             "anatomy:authored:pregnancy-late@r05:cavum",
@@ -515,7 +514,8 @@
       "retirement": null,
       "unresolved": [
         "Local fitted outlines and sampled dimensions support the worked synthetic case. Clinical biometry and whole-organ fidelity remain outside the export scope."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

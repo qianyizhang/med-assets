@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:z-anatomy-carotid-plaque",
       "title": "Z-Anatomy proximal right ICA eccentric plaque and residual lumen",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -77,7 +76,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -143,7 +142,8 @@
           "bytes": 2351,
           "sha256": "e6d570f410c3bbb6eae2214c51b4e4064736c0bd483a90cd75b0a1db01cf2b32"
         }
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

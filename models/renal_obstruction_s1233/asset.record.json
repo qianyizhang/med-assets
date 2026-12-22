@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:s1233-renal-obstruction",
       "title": "Right renal collecting-system dilatation and bladder filling",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -65,7 +64,7 @@
       "revisions": [
         {
           "revisionId": "renal-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "sculpt_blender.py",
@@ -136,7 +135,7 @@
         },
         {
           "revisionId": "bladder-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "sculpt_blender.py",
@@ -186,7 +185,8 @@
               "localPath": "exports/bladder-r01/bladder-postvoid.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:case:abdomen-renal-obstruction:renal-bladder"
         }
       ],
       "artifacts": [],
@@ -216,7 +216,8 @@
         "The collecting-system silhouette is authored teaching pathology in the governed normal s1233 right kidney exterior. It depicts a dilated pelvis and calyceal branches for orientation. The model cannot identify a cause or level of obstruction, measure cortical thickness or trace a patent ureter.",
         "The atlas-adapted bladder shapes are authored teaching fill states in a separate subject frame. The original HRA fill state is unknown. The pair supports a qualitative change in distension. Residual volume, wall layers, patient registration and ureteral patency remain outside scope.",
         "Bladder and renal geometry depict different source subjects. The package provides no cross-subject registration or ultrasound acquisition, diagnosis and caliper validation."
-      ]
+      ],
+      "defaultRevision": "renal-r01"
     }
   ]
 }

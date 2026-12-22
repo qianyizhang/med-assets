@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:gallbladder",
       "title": "s1233 gallbladder",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -27,7 +26,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -105,7 +104,8 @@
       "retirement": null,
       "unresolved": [
         "Adopted for fundus, body and neck-taper exterior orientation at survey frame 12. Teaching qualification (4/4/4/4) and internal wall or lumen claims remain open."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

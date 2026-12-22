@@ -71,7 +71,7 @@ assert assetkit.RecoveryLocator is not None
 
 
 def test_git_free_discovery_walks_once_and_skips_exclusions(tmp_path, monkeypatch):
-    for path in declarations(REPO, RECORD, "assets.json"):
+    for path in declarations(REPO, RECORD):
         target = tmp_path / path.relative_to(REPO)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
@@ -110,7 +110,7 @@ def test_git_free_discovery_walks_once_and_skips_exclusions(tmp_path, monkeypatc
     monkeypatch.setattr(Path, "walk", count_walk)
     assert AssetRegistry.discover(tmp_path).to_dict() == original.to_dict()
     assert walked == [tmp_path.resolve()]
-    assert AssetRegistry.discover(REPO / "src/assetkit/pilot").get("liver-hra")
+    assert AssetRegistry.discover(REPO / "src/assetkit/pilot").get("anatomy:fixture:liver-hra")
 
 
 def test_thyroid_resolution_without_gallery_or_payloads(tmp_path):

@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:prostate",
       "title": "HRA male v1.1 prostate",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -209,7 +208,7 @@
       "revisions": [
         {
           "revisionId": "hra-v1-1",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "d24e1e4d25dc9fa4dd02c128fba86747262fd54c82e4e16eda996bd62e90a687"
@@ -276,11 +275,12 @@
             "vh-m-transition-zone-of-prostate-r",
             "vh-m-vas-deferens-l",
             "vh-m-vas-deferens-r"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/prostate/hra-v1.1"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
             "sha256": "36828320b38b59b35383b4cdd2fb94cb3a0415d9c97da1f697737dcb0f4457ce"
@@ -354,7 +354,8 @@
       "uses": [],
       "unresolved": [
         "Source and compact editions retain native atlas coordinates. Adjacent-organ registration has separate evidence."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

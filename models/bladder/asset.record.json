@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:bladder",
       "title": "Female HRA bladder and pelvic landmarks",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -184,7 +183,7 @@
       "revisions": [
         {
           "revisionId": "pelvic-base-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": {
               "owner": "assemblies/hra-female-pelvis",
@@ -241,7 +240,7 @@
         },
         {
           "revisionId": "hra-female-context-r03",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": {
               "owner": "assemblies/bladder-pancreas/recipes/recipe",
@@ -302,13 +301,15 @@
               "localPath": "exports/hra-female-context-r03/bladder_hra_female_context_r03.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/bladder/hra-female-context-r03"
         }
       ],
       "uses": [],
       "unresolved": [
         "Fill state and patient registration remain unknown. The donor serves static exterior landmark reference."
-      ]
+      ],
+      "defaultRevision": "pelvic-base-r01"
     }
   ]
 }

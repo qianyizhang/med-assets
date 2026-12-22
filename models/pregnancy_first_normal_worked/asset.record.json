@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-first-normal-worked",
       "title": "Twelve-week worked normal pregnancy surfaces",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -226,7 +225,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "sourceIds": [
             "source:authored:pregnancy-first-native-fetus",
@@ -440,7 +439,7 @@
         },
         {
           "revisionId": "spinal-fit-r01",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "spinal_echoes.py",
           "sourceIds": [
             "spinal-fit-r01-spinal-echoes"
@@ -580,7 +579,8 @@
       "retirement": null,
       "unresolved": [
         "The internal moving region and separate nuchal surfaces depict the authored worked case. No physiologic motion or clinical grading is part of the static export."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:vagina",
       "title": "Female HRA cervicovaginal exterior context",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -172,7 +171,7 @@
       "revisions": [
         {
           "revisionId": "context-r02",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": {
               "owner": "reviews/vagina_hra/2026-10-24-thyroid-vagina-bounded-migration",
@@ -227,11 +226,12 @@
               "localPath": "exports/context-r02/vagina_hra_same_atlas_context_r02.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild ultrasound:recipe:gallery-reference-assets"
         },
         {
           "revisionId": "teaching-context-r03",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-context-r03/build.py",
           "recipeEvidence": {
             "path": {
@@ -289,7 +289,8 @@
       "unresolved": [
         "Portable reconstruction of the 23-mesh r02 from the external HRA source remains unverified.",
         "The native frame supports these exterior relationships. Cross-atlas registration, lumen continuity and mucosal detail remain unverified."
-      ]
+      ],
+      "defaultRevision": "teaching-context-r03"
     }
   ]
 }

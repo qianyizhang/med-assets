@@ -147,7 +147,7 @@ def freeze_playback(repo, assembled, standalone, destination, metadata, *, decis
     if decision is not None and historical_package is not None:
         raise ValueError('Legacy replay requires the exact Wave 5B package.')
     if historical is None:
-        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+        registry = AssetRegistry.load(repo)
         native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
     else:
         # Later AssetKit exports must not change the archive layout of the old seal.

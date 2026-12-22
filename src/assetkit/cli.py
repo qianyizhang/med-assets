@@ -31,7 +31,7 @@ from .ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID
 
 app = typer.Typer(
     name="assetkit",
-    help="DDD medical teaching asset management CLI.",
+    help="Inspect and maintain teaching assets.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -44,15 +44,13 @@ app.add_typer(review_app, name="review")
 @dataclass
 class _State:
     repo: Path
-    native_only: bool
     inspect_glb: bool
 
     def load(self, *, review_target: str | None = None) -> Workspace:
         return Workspace.load(
             self.repo,
-            include_legacy_adapters=not self.native_only,
             inspect_glbs=self.inspect_glb,
-            review_target=review_target if self.native_only else None,
+            review_target=review_target,
         )
 
 
@@ -82,16 +80,12 @@ def _run(fn) -> None:
 def configure(
     ctx: typer.Context,
     repo: Annotated[Path, typer.Option("--repo", help="Repository root path")] = Path("."),
-    native_only: Annotated[
-        bool,
-        typer.Option("--native-only", help="Read explicit manifests and skip legacy discovery"),
-    ] = False,
     inspect_glb: Annotated[
         bool, typer.Option("--inspect-glb", help="Inspect hydrated GLB headers for mesh stats")
     ] = False,
 ) -> None:
     """Configure shared workspace options."""
-    ctx.obj = _State(repo=repo, native_only=native_only, inspect_glb=inspect_glb)
+    ctx.obj = _State(repo=repo, inspect_glb=inspect_glb)
 
 
 def _run_review(fn: Callable[[], str]) -> None:
@@ -184,12 +178,22 @@ def scan(ctx: typer.Context) -> None:
 
 
 @app.command()
-def validate(ctx: typer.Context) -> None:
+def validate(
+    ctx: typer.Context,
+    strict: Annotated[
+        bool,
+        typer.Option("--strict", help="Require exact package exports and resolved consumer pins"),
+    ] = False,
+) -> None:
     """Validate invariants across all bounded contexts."""
 
     def _op() -> dict[str, Any]:
-        ws = _state(ctx).load()
-        return {"status": "ok", "counts": ws.counts(), "warnings": ws.validate()}
+        if strict:
+            ws, warnings = Workspace.check_contracts(_state(ctx).repo)
+        else:
+            ws = _state(ctx).load()
+            warnings = ws.validate()
+        return {"status": "ok", "counts": ws.counts(), "warnings": warnings}
 
     _run(_op)
 
@@ -387,6 +391,10 @@ def check_port_command(
     allow_lfs_pointer: Annotated[
         bool, typer.Option("--allow-lfs-pointer", help="Permit offline identity-only verification")
     ] = False,
+    closed_slicer: Annotated[
+        bool,
+        typer.Option("--closed-slicer", help="Check closed topology on a hydrated packed mesh"),
+    ] = False,
 ) -> None:
     """Require native ownership, exact registered identity, and a verified payload."""
 
@@ -404,7 +412,12 @@ def check_port_command(
             triangles=triangles,
             selectors=tuple(selector or ()),
         )
-        return check_port(_state(ctx).repo, expected, allow_lfs_pointer=allow_lfs_pointer)
+        return check_port(
+            _state(ctx).repo,
+            expected,
+            allow_lfs_pointer=allow_lfs_pointer,
+            closed_slicer=closed_slicer,
+        )
 
     _run(_op)
 

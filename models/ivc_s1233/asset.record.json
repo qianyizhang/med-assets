@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:ivc",
       "title": "s1233 inferior vena cava exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -40,7 +39,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -156,7 +155,7 @@
         },
         {
           "revisionId": "screening-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -225,7 +224,8 @@
               "localPath": "exports/screening-r01/screening.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:aortic-screening-track:aortic-screening"
         }
       ],
       "artifacts": [],
@@ -250,7 +250,8 @@
       "retirement": null,
       "unresolved": [
         "The CT label supports the case-specific outer course and taper. Separate hepatic tributaries and a verified hepatic junction are absent from the source."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

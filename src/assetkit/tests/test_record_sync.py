@@ -53,7 +53,6 @@ def package(tmp_path: Path) -> tuple[Path, dict, bytes]:
     (tmp_path / PAYLOAD).write_bytes(raw)
     record = {
         "assetId": ASSET,
-        "status": "provisional",
         "sources": [
             {"sourceId": "source:example", "license": "CC0", "url": "https://example.com/source"}
         ],
@@ -61,7 +60,7 @@ def package(tmp_path: Path) -> tuple[Path, dict, bytes]:
         "revisions": [
             {
                 "revisionId": "r01",
-                "status": "provisional",
+                "status": "draft",
                 "frame": FRAME,
                 "recipe": "recipe.py",
                 "sourceIds": ["source:example"],
@@ -92,6 +91,84 @@ def _pin(tmp: Path, record: dict, raw: bytes) -> PortExpectation:
     )
 
 
+def test_strict_validate_blocks_unrecoverable_exports_and_retired_reader_pins(package) -> None:
+    repo, record, raw = package
+    expected = _pin(repo, record, raw)
+    args = ["--repo", str(repo), "validate", "--strict"]
+    runner = CliRunner()
+    payload = repo / PAYLOAD
+    assert runner.invoke(app, args).exit_code == 0
+
+    payload.unlink()
+    missing = runner.invoke(app, args)
+    assert missing.exit_code == 2
+    assert f"Export {TARGET} at {PAYLOAD}: missing" in missing.output
+    payload.write_bytes(b"wrong")
+    mismatch = runner.invoke(app, args)
+    assert mismatch.exit_code == 2
+    assert f"Expected SHA-256 {expected.sha256}, {expected.bytes} bytes" in mismatch.output
+    pointer = (
+        "version https://git-lfs.github.com/spec/v1\n"
+        f"oid sha256:{expected.sha256}\nsize {expected.bytes}\n"
+    )
+    payload.write_text(pointer.replace("size", "bad"))
+    assert "invalid-pointer" in runner.invoke(app, args).output
+    payload.write_text(pointer)
+    assert runner.invoke(app, args).exit_code == 0
+
+    reader_pin = REF.to_dict() | {"revision": "retired"}
+    consumer = {"consumers": [{"id": "reader", "pins": [reader_pin]}]}
+    (repo / "consumer.json").write_text(json.dumps(consumer))
+    broken = runner.invoke(app, args)
+    assert broken.exit_code == 2
+    assert (
+        f"Consumer 'reader' (consumer.json) pin references unknown export {ASSET}@retired:teaching"
+        in broken.output
+    )
+    reader_pin.update(revision="r01", parts=["unknown"])
+    (repo / "consumer.json").write_text(json.dumps(consumer))
+    broken_part = runner.invoke(app, args)
+    assert broken_part.exit_code == 2
+    assert "pin requests unknown parts ['unknown']" in broken_part.output
+
+
+def test_strict_validate_checks_governed_release_and_geometry_variant(package) -> None:
+    repo, record, raw = package
+    _pin(repo, record, raw)
+    base = record["revisions"][0]
+    record["defaultRevision"] = "r01"
+    base.update(status="maintained", releaseVersion="1.0.0")
+    candidate = {
+        **base,
+        "revisionId": "r02",
+        "releaseVersion": "2.0.0",
+        "geometryVariant": {
+            "ref": REF.to_dict(),
+            "affectedParts": ["capsule"],
+            "teachingGap": "The task requires a different capsule shape.",
+        },
+    }
+    record["revisions"].append(candidate)
+
+    def validate():
+        (repo / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
+        return CliRunner().invoke(app, ["--repo", str(repo), "validate", "--strict"])
+
+    assert "require a retention reason" in validate().output
+    candidate["retentionReason"] = "A separate lesson pins this revision."
+    assert validate().exit_code == 0
+    candidate["status"] = "activ"
+    assert "Invalid revision status" in validate().output
+    candidate["status"] = "maintained"
+    candidate["releaseVersion"] = "02.0.0"
+    assert "release_version" in validate().output
+    candidate["releaseVersion"] = "1.0.0"
+    assert "Duplicate release 1.0.0" in validate().output
+    candidate["releaseVersion"] = "2.0.0"
+    candidate["geometryVariant"]["affectedParts"] = ["unknown"]
+    assert "Unknown affected parts" in validate().output
+
+
 def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> None:
     tmp, record, glb = package
     record["parts"][0]["partId"] = "skin"
@@ -119,7 +196,7 @@ def test_scoped_packed_whole_part_keeps_its_glb_selector_contract(package) -> No
     record["revisions"].append(
         dict(
             revisionId="liver-fit-r01",
-            status="provisional",
+            status="draft",
             frame=dict(convention="voxel-index", units="voxel", sweep="liver"),
             recipe="recipe.py",
             sourceIds=["source:example"],
@@ -177,6 +254,8 @@ def test_native_millimetre_mesh_has_explicit_frame_and_whole_part(package) -> No
     assert checked.mesh is not None and checked.mesh.triangles == 1
     assert checked.export.parts[0].selectors == ()
     assert checked.export.frame is not None and checked.export.frame.axes == tuple(frame["axes"])
+    with pytest.raises(ValueError, match="Open or nonmanifold slicer edge"):
+        check_port(repo, pin, closed_slicer=True)
 
     revision["frame"] = frame | {"units": "m"}
     manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
@@ -188,6 +267,64 @@ def test_native_millimetre_mesh_has_explicit_frame_and_whole_part(package) -> No
     manifest.write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
     with pytest.raises(AssetKitError, match="exactly one whole part"):
         check_port(repo, pin)
+
+
+@pytest.mark.parametrize(
+    "variant,problem",
+    [
+        ("tetrahedron", None),
+        ("touching", "Disconnected slicer vertex fan"),
+        ("unused", "Unreferenced slicer vertex"),
+        ("split", "Split slicer vertex"),
+    ],
+)
+def test_closed_slicer_requires_one_fan_at_each_stored_and_welded_vertex(
+    package, variant, problem
+) -> None:
+    repo, record, _ = package
+    path = f"{OWNER}/lumen.mesh"
+    positions = (0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    faces = (0, 2, 1, 0, 1, 3, 1, 2, 3, 2, 0, 3)
+    if variant == "touching":
+        positions += tuple(-value for value in positions)
+        faces += tuple(index + 4 for index in faces)
+    elif variant == "unused":
+        positions += (2, 3, 4)
+    elif variant == "split":
+        positions += positions[:3]
+        faces = (4, *faces[1:])
+    raw = struct.pack(
+        f"<2I{len(positions)}f{len(faces)}I",
+        len(positions) // 3,
+        len(faces) // 3,
+        *positions,
+        *faces,
+    )
+    (repo / path).write_bytes(raw)
+    digest = hashlib.sha256(raw).hexdigest()
+    identity = dict(localPath=Path(path).name, sha256=digest, bytes=len(raw))
+    revision = record["revisions"][0]
+    revision["frame"] = {
+        "convention": "packed-mesh-mm",
+        "units": "mm",
+        "axes": ["left-handed", "+X patient left", "+Y apex to base", "+Z posterior"],
+        "evidence": FRAME["evidence"],
+    }
+    revision["exports"] = [dict(id="teaching", partIds=["capsule"], **identity)]
+    record["exports"] = [identity]
+    (repo / RECORD).write_text(json.dumps({"schemaVersion": 2, "assets": [record]}))
+    pin = PortExpectation(ref=REF, record=RECORD, path=path, sha256=digest, bytes=len(raw))
+    if problem:
+        assert check_port(repo, pin).closed_slicer_mesh is None
+        with pytest.raises(ValueError, match=problem):
+            check_port(repo, pin, closed_slicer=True)
+    else:
+        assert check_port(repo, pin, closed_slicer=True).closed_slicer_mesh
+        (repo / path).write_text(
+            f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {len(raw)}\n"
+        )
+        with pytest.raises(AssetKitError, match="requires hydrated packed mesh bytes"):
+            check_port(repo, pin, allow_lfs_pointer=True, closed_slicer=True)
 
 
 def test_sync_applies_reviewed_token_once_even_with_concurrent_writers(package) -> None:

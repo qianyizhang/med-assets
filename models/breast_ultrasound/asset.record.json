@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:breast-ultrasound",
       "title": "Right breast ultrasound teaching surfaces",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -630,7 +629,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "authored-sweep",
@@ -684,7 +683,7 @@
         },
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_papilla.py",
           "frame": {
             "convention": "authored-sweep",
@@ -721,11 +720,12 @@
               "localPath": "exports/r02/nipple.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:case:breast-retroareolar-cyst:breast-cyst-radial"
         },
         {
           "revisionId": "fat-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/fat-envelope/rebuild_shared.py",
           "recipeEvidence": {
             "path": "recipes/fat-envelope/shared-inputs.json",
@@ -770,11 +770,12 @@
               }
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "areola-focused-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/areola-adaptive/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/areola-adaptive/inputs.json",
@@ -820,11 +821,12 @@
               }
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "lobes-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/lobes-protected-r01/rebuild_shared.py",
           "recipeEvidence": {
             "path": "recipes/lobes-protected-r01/shared-inputs.json",
@@ -870,11 +872,12 @@
               }
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "posterior-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_posterior.py",
           "recipeEvidence": {
             "path": "posterior_reference.json",
@@ -914,11 +917,12 @@
               "triangles": 5184,
               "localPath": "exports/posterior-r01/chest-wall.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "pectoralis-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_pectoralis.py",
           "recipeEvidence": {
             "path": "pectoralis_reference.json",
@@ -958,11 +962,12 @@
               "triangles": 21160,
               "localPath": "exports/pectoralis-r01/pectoralis.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "nipple-survey-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "recipes/nipple-survey-r01/inputs.json",
             "sha256": "93242585482664db40e6d9c6ce431eaa07b0e038ba170976e7037bf7a739706d",
@@ -1004,11 +1009,12 @@
             ],
             "evidence": "recipes/nipple-survey-r01/inputs.json",
             "sweep": "breast"
-          }
+          },
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "ducts-survey-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
           "recipeEvidence": {
             "path": "recipes/ducts-protected-r01/inputs.json",
@@ -1051,11 +1057,12 @@
               "localPath": "exports/ducts-survey-r01/lactiferous-ducts.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast"
         },
         {
           "revisionId": "ducts-focused-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/ducts-protected-r01/build_ducts.py",
           "recipeEvidence": {
             "path": "recipes/ducts-protected-r01/inputs.json",
@@ -1097,11 +1104,12 @@
               "localPath": "exports/ducts-focused-r01/lactiferous-ducts.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:breast-track:breast-subareolar"
         },
         {
           "revisionId": "torso-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:hra:female-skin-v1-3"
           ],
@@ -1154,7 +1162,8 @@
             ],
             "evidence": "recipes/torso-shared-r01/rebuild.py"
           },
-          "recipe": "recipes/torso-shared-r01/rebuild.py"
+          "recipe": "recipes/torso-shared-r01/rebuild.py",
+          "retentionReason": "Used by ultrasound:sweep:axilla-track:axilla"
         }
       ],
       "artifacts": [],
@@ -1227,7 +1236,8 @@
         "The standalone survey is a separate atlas-derived subject. It does not support lesion detection, contour measurement, or clinical assessment of tissue density in the worked exercise.",
         "The Wave 3A 8,000-face duct trials remain held. Wave 5A accepts the separately reviewed 12,000-face survey and focused duct displays for their named static tasks. The 24 frozen directions pass the strict subpixel outline criterion. The independent off-grid maximum reaches 4.93 px; arbitrary rotation, lumen continuity, patency, compression response and clinical claims remain outside the assessment.",
         "The focused papilla port supports the radial orientation landmark. A modeled closure joins the left atlas rims. Duct and lesion claims have separate evidence requirements."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

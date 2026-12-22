@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:gallbladder-display",
       "title": "s1233 gallbladder and illustrative motion",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -92,7 +91,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:workshop:gallbladder-breathing-r1"
           ],
@@ -138,7 +137,8 @@
       "uses": [],
       "unresolved": [
         "The stored Workshop frame is unchanged. The four-second translation clip and exposed wall and duct are illustrative."
-      ]
+      ],
+      "defaultRevision": "metadata-cleanup-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:testicular-region",
       "title": "Testis and epididymis regions",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -73,7 +72,7 @@
       "revisions": [
         {
           "revisionId": "z-native-epididymis-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/z-native-epididymis-r01/README.md",
             "sha256": "c412eb17d34cd3ce8c0fe16bbdbc80708d20261877ce5171bb51f07de340d92d"
@@ -118,7 +117,8 @@
       "uses": [],
       "unresolved": [
         "Four native exterior groups support relative landmark orientation. Internal anatomy and flow are outside the teaching evidence."
-      ]
+      ],
+      "defaultRevision": "z-native-epididymis-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:liver",
       "title": "Female HRA liver exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -104,7 +103,7 @@
       "revisions": [
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r02.json",
           "recipeEvidence": {
             "path": {
@@ -172,7 +171,8 @@
       "retirement": null,
       "unresolved": [
         "The original HRA source frame is preserved. Placement transforms into s1233 or the current body atlas are unverified."
-      ]
+      ],
+      "defaultRevision": "r02"
     }
   ]
 }

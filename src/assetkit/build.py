@@ -13,12 +13,12 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any, Literal, Protocol
 
-from .blobs import BlobRef, BlobStatus, MeshStats, inspect_mesh, normalize_path, safe_path, verify
+from .blobs import BlobRef, BlobStatus, MeshStats, inspect_mesh, safe_path, verify
 from .delivery import ImpactResult
 from .errors import AssetKitError
 from .models import AssetModel
 from .records import AssetRecord, export_mesh, load_record
-from .registry import MANIFEST_VERSION, AssetRegistry
+from .registry import AssetRegistry
 from .workspace import Workspace
 
 
@@ -114,11 +114,7 @@ def plan_build(
     if not rev.recipe:
         raise AssetKitError(f"Revision {asset_id}@{revision_id} declares no recipe")
 
-    recipe_rel = (
-        rev.recipe
-        if asset.package_schema == 2 or (repo / rev.recipe).exists()
-        else normalize_path(f"{asset.owner_dir}/{rev.recipe}")
-    )
+    recipe_rel = rev.recipe
     recipe_file = safe_path(repo, recipe_rel)
     if not recipe_file.is_file():
         raise AssetKitError(f"Recipe not found: {recipe_rel}")
@@ -305,82 +301,13 @@ def sync_manifest(
     apply: bool = False,
     expect_plan: str | None = None,
 ) -> SyncDiff:
-    """Sync a canonical package record or the supported assets.json metadata fixture."""
-    if Path(manifest_rel_path).name == "asset.record.json":
-        if expect_plan is not None:
-            if not apply:
-                raise AssetKitError("A sync plan token requires --apply")
-            return apply_record_sync(repo, manifest_rel_path, expect_plan)
-        plan = plan_record_sync(repo, manifest_rel_path)
-        if apply:
-            assert plan.plan_token is not None
-            return apply_record_sync(repo, manifest_rel_path, plan.plan_token)
-        return plan
+    """Plan or apply the reviewed change to one owned record."""
+    if Path(manifest_rel_path).name != "asset.record.json":
+        raise AssetKitError("Expected an asset.record.json package")
     if expect_plan is not None:
-        raise AssetKitError("Sync plan tokens are available for asset.record.json")
-    return _sync_legacy_manifest(repo, manifest_rel_path, apply=apply)
-
-
-def _sync_legacy_manifest(repo: Path, manifest_rel_path: str, *, apply: bool) -> SyncDiff:
-    """Refresh the historic metadata fixture's hashes and GLB stats."""
-    norm = normalize_path(manifest_rel_path)
-    manifest = safe_path(repo, norm)
-    if not manifest.is_file():
-        raise AssetKitError(f"Manifest not found: {norm}")
-    doc = json.loads(manifest.read_text(encoding="utf-8"))
-    if (
-        not isinstance(doc, dict)
-        or doc.get("schemaVersion") != MANIFEST_VERSION
-        or not isinstance(doc.get("assets"), list)
-    ):
-        raise AssetKitError(f"Expected an AssetKit assets.json manifest: {norm}")
-    owner_dir = manifest.parent.resolve().relative_to(repo.resolve()).as_posix()
-
-    updates: list[SyncExportChange] = []
-    for asset in doc["assets"]:
-        for rev in asset.get("revisions", []):
-            for exp in rev.get("exports", []):
-                raw_path = exp["path"]
-                full_rel = (
-                    raw_path
-                    if (repo / raw_path).exists()
-                    else normalize_path(f"{owner_dir}/{raw_path}")
-                )
-                chk = verify(repo, full_rel)
-                if chk.status not in {"hydrated", "verified", "pointer", "pointer-match"}:
-                    continue
-                stats = (
-                    inspect_mesh(repo, full_rel)
-                    if full_rel.endswith(".glb") and chk.status in {"hydrated", "verified"}
-                    else None
-                )
-                changes: dict[str, dict[str, Any]] = {}
-                if chk.sha256 and exp.get("sha256") != chk.sha256:
-                    changes["sha256"] = {"before": exp.get("sha256"), "after": chk.sha256}
-                    exp["sha256"] = chk.sha256
-                if chk.bytes is not None and exp.get("bytes") != chk.bytes:
-                    changes["bytes"] = {"before": exp.get("bytes"), "after": chk.bytes}
-                    exp["bytes"] = chk.bytes
-                if stats is not None and exp.get("triangles") != stats.triangles:
-                    changes["triangles"] = {
-                        "before": exp.get("triangles"),
-                        "after": stats.triangles,
-                    }
-                    exp["triangles"] = stats.triangles
-                if changes:
-                    updates.append(
-                        SyncExportChange(
-                            asset_id=asset.get("id"),
-                            revision_id=rev.get("id"),
-                            export_id=exp.get("id"),
-                            path=full_rel,
-                            changes=changes,
-                        )
-                    )
-
-    if apply and updates:
-        manifest.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    return SyncDiff(
-        manifest_path=norm, updated_exports=tuple(updates), applied=apply and bool(updates)
-    )
+        if not apply:
+            raise AssetKitError("A sync plan token requires --apply")
+        return apply_record_sync(repo, manifest_rel_path, expect_plan)
+    if apply:
+        raise AssetKitError("Applying changes requires a reviewed plan token")
+    return plan_record_sync(repo, manifest_rel_path)

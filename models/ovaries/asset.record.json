@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:ovaries",
       "title": "Female HRA ovaries and tubal ends",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -221,7 +220,7 @@
       "revisions": [
         {
           "revisionId": "hra-ovary-tubal-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "recipes/tubal-context/build.py",
           "recipeEvidence": {
             "path": "exports/hra-ovary-tubal-r01/ovary-tubal-context.build.json",
@@ -280,11 +279,12 @@
               "localPath": "exports/hra-ovary-tubal-r01/ovary-tubal-context.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild ultrasound:recipe:gallery-reference-assets"
         },
         {
           "revisionId": "teaching-ovoid-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-ovoid-r02/build.py",
           "recipeEvidence": {
             "path": "exports/teaching-ovoid-r02/README.md",
@@ -347,7 +347,8 @@
       "unresolved": [
         "The four pinned upstream GLBs are external to this checkout. Replaying the combined native edition requires those original bytes.",
         "L/R are source labels. Patient orientation, tissue attachment and lumen continuity remain unverified. The r02 ovarian exteriors are interpreted."
-      ]
+      ],
+      "defaultRevision": "teaching-ovoid-r02"
     }
   ]
 }

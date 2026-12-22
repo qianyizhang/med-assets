@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:right-femur-exterior",
       "title": "BodyParts3D right femur exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -51,7 +50,7 @@
       "revisions": [
         {
           "revisionId": "comparison-2026-10-23",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "2026-10-23/README.md",
             "sha256": "9448fd0e4ee4e144bb82f516f48c5e5584ab21fd50cd6c5e11f3797b58aea90c"
@@ -90,7 +89,8 @@
               "localPath": "2026-10-23/bp3d-right-femur-exterior.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/marrow-assembly/comparison-20261023"
         }
       ],
       "uses": [],
@@ -102,7 +102,6 @@
       "assetId": "assembly:bp3d:marrow-container",
       "title": "Illustrative proximal femur container",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -164,7 +163,7 @@
       "revisions": [
         {
           "revisionId": "illustrative-r03",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "2026-10-23/README.md",
             "sha256": "9448fd0e4ee4e144bb82f516f48c5e5584ab21fd50cd6c5e11f3797b58aea90c"
@@ -213,13 +212,13 @@
       "uses": [],
       "unresolved": [
         "The wall and rim are authored at an illustrative thickness. The cavity carries no trabecular, red-marrow or yellow-marrow measurement."
-      ]
+      ],
+      "defaultRevision": "illustrative-r03"
     },
     {
       "assetId": "anatomy:kuczynski:trabecular-reference",
       "title": "Independent trabecular micro-CT reference",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -273,7 +272,7 @@
       "revisions": [
         {
           "revisionId": "comparison-2026-10-23",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "2026-10-23/README.md",
             "sha256": "9448fd0e4ee4e144bb82f516f48c5e5584ab21fd50cd6c5e11f3797b58aea90c"
@@ -309,7 +308,8 @@
               "localPath": "2026-10-23/independent-measured-trabecular-reference.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/marrow-assembly/comparison-20261023"
         }
       ],
       "uses": [],

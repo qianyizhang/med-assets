@@ -382,7 +382,7 @@ def prepare_library_inputs(repo, index, teaching, *, planning=False):
     from med_assets.ultrasound.catalog import encode
 
     teaching.mkdir()
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     bindings = prepare_library_bindings(repo, registry=registry, planning=planning)
     packages = json.loads(
         (repo / 'sites/anatomy-gallery/app/src/content/gallery/library-packages.json').read_bytes(),

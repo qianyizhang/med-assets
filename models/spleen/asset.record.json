@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:spleen",
       "title": "HRA female v1.10 spleen",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -78,7 +77,7 @@
       "revisions": [
         {
           "revisionId": "hra-female-v1-10-r03",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "4d609cae4c0e2b7338b6a54f4f5b07c662de7566eb3ce0c5348435662069d574"
@@ -125,7 +124,8 @@
       "uses": [],
       "unresolved": [
         "The exterior regions retain their exact HRA frame. The older s1233 surface is an independent lineage."
-      ]
+      ],
+      "defaultRevision": "hra-female-v1-10-r03"
     }
   ]
 }

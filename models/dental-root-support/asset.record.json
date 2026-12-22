@@ -5,7 +5,6 @@
       "assetId": "anatomy:synthetic:molar-root-support",
       "title": "Synthetic mandibular root and support study",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -75,7 +74,7 @@
       "revisions": [
         {
           "revisionId": "v3",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:mendeley:synthetic-human-jaw-v1"
           ],
@@ -116,7 +115,7 @@
         },
         {
           "revisionId": "v3-pdl",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:mendeley:synthetic-human-jaw-v1"
           ],
@@ -153,13 +152,15 @@
               "localPath": "v3/synthetic-pdl-v3.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/dental-root-support/v3"
         }
       ],
       "uses": [],
       "unresolved": [
         "Original synthetic dataset alignment is retained. Nominal ligament thickness, cropped planes and solid inner bone are illustrative."
-      ]
+      ],
+      "defaultRevision": "v3"
     }
   ]
 }

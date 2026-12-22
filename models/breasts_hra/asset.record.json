@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:breasts",
       "title": "Female HRA mammary pair",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -168,7 +167,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "recipeEvidence": {
             "path": "exports/source-candidate-02/README.md",
@@ -240,7 +239,8 @@
       "unresolved": [
         "The historical source-candidate-02 pipeline depends on external inputs and has no portable replay claim.",
         "Higher-zoom isolated sublayers and cross-source registration remain unverified."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

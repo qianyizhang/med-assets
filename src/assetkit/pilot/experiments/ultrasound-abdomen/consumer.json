@@ -11,7 +11,7 @@
       "pins": [
         {
           "requirement": "liver-exterior",
-          "asset": "liver-s1233",
+          "asset": "anatomy:fixture:liver-s1233",
           "revision": "r03",
           "export": "surface",
           "parts": ["liver-outer"],
@@ -37,7 +37,7 @@
       "pins": [
         {
           "requirement": "parenchyma",
-          "asset": "liver-s1233",
+          "asset": "anatomy:fixture:liver-s1233",
           "revision": "r03",
           "export": "surface",
           "parts": ["liver-outer"],
@@ -45,7 +45,7 @@
         },
         {
           "requirement": "vessels",
-          "asset": "liver-s1233",
+          "asset": "anatomy:fixture:liver-s1233",
           "revision": "r03",
           "export": "vessels",
           "parts": ["portal-vein", "hepatic-vein"],
@@ -65,7 +65,7 @@
       "pins": [
         {
           "requirement": "parenchyma",
-          "asset": "liver-s1233",
+          "asset": "anatomy:fixture:liver-s1233",
           "revision": "r03",
           "export": "surface",
           "parts": ["liver-outer"],
@@ -73,7 +73,7 @@
         },
         {
           "requirement": "vessels",
-          "asset": "liver-s1233",
+          "asset": "anatomy:fixture:liver-s1233",
           "revision": "r03",
           "export": "vessels",
           "parts": ["portal-vein", "hepatic-vein"],
@@ -81,7 +81,7 @@
         },
         {
           "requirement": "lesion",
-          "asset": "liver-s1233",
+          "asset": "anatomy:fixture:liver-s1233",
           "revision": "r03",
           "export": "focal-lesion",
           "parts": ["focal-lesion-01"],

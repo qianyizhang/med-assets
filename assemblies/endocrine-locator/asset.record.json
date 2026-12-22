@@ -5,7 +5,6 @@
       "assetId": "assembly:s1233:adrenal-locator",
       "title": "s1233 adrenal locator",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -152,7 +151,7 @@
       "revisions": [
         {
           "revisionId": "r03",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "adrenal-study-r03/README.md",
             "sha256": "eb462fcfa2912262385a5ef43e7031421155bc3cdb351a3b27ae38f6119beaae"
@@ -196,11 +195,12 @@
               "localPath": "adrenal-study-r03/s1233-adrenals-teaching.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/s1233-adrenal/r03"
         },
         {
           "revisionId": "r04",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "adrenal-study-r04/README.md",
             "sha256": "629f4740da049626fa450521ef722a71afff4c85a2e1875edf70c85e51dea604"
@@ -244,11 +244,12 @@
               "localPath": "adrenal-study-r04/s1233-adrenals-illustrative.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/s1233-adrenal/r04"
         },
         {
           "revisionId": "r05",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "adrenal-study-r05/README.md",
             "sha256": "6ee76782f558ac3f3bbffe211e816fe5f7860c56f298bd67c2d9ed4d59c3ea97"
@@ -300,7 +301,8 @@
       "unresolved": [
         "Viewer lessons cover the named regional location. Mask-derived shapes, illustrative surface closures and case-specific placement have their own limits.",
         "The dated Body Systems whole endocrine locator uses an archived r01 scene from the survey backup. It is a separate replay dependency from these regional Library exports."
-      ]
+      ],
+      "defaultRevision": "r05"
     }
   ]
 }

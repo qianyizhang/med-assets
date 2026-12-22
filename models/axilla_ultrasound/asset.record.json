@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:axilla-ultrasound",
       "title": "Right axilla ultrasound teaching node and hilum",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -434,7 +433,7 @@
       "revisions": [
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_atlas.py",
           "recipeEvidence": {
             "path": "rebuild_atlas.py",
@@ -492,7 +491,7 @@
         },
         {
           "revisionId": "vessels-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_vessels.py",
           "recipeEvidence": {
             "path": "rebuild_vessels.py",
@@ -545,11 +544,12 @@
               "localPath": "exports/vessels-r01/axillary-vein.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:axilla-track:axilla"
         },
         {
           "revisionId": "muscle-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_muscle.py",
           "recipeEvidence": {
             "path": "muscle_reference.json",
@@ -589,7 +589,8 @@
               "triangles": 3968,
               "localPath": "exports/muscle-r01/axillary-muscle.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:axilla-track:axilla"
         }
       ],
       "artifacts": [
@@ -648,7 +649,8 @@
         "The HRA node is an independent atlas donor. Its placement, scale and capsule acoustic closure are teaching adaptations.",
         "The fatty hilar echo envelope is authored. Its geometry does not establish a patient-specific fatty hilum, histological identity, pathology or clinical measurement.",
         "The original r01 schematic pack remains recoverable for the frozen prior study."
-      ]
+      ],
+      "defaultRevision": "r02"
     }
   ]
 }

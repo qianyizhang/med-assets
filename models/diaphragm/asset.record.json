@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:diaphragm",
       "title": "Z-Anatomy static diaphragm",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -55,7 +54,7 @@
       "revisions": [
         {
           "revisionId": "normal-pack-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/normal-pack-r02.json",
           "recipeEvidence": {
             "path": "exports/normal-pack-r02/README.md",
@@ -96,7 +95,8 @@
       "unresolved": [
         "The source archive-to-static GLB rebuild environment is external. The normal-pack recipe replays from the retained exact GLB.",
         "Patient or cross-atlas registration, breathing motion and detailed opening assignments remain unverified."
-      ]
+      ],
+      "defaultRevision": "normal-pack-r02"
     }
   ]
 }

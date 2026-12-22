@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:teeth-gums",
       "title": "BodyParts3D adult teeth and gingiva",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -118,7 +117,7 @@
       "revisions": [
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/r02/README.md",
             "sha256": "1f0a4dca9c9f1df7e64962021aa986a7045bb034db509280e0fc06494c73db62"
@@ -175,7 +174,8 @@
       "uses": [],
       "unresolved": [
         "The named surfaces support atlas orientation. Internal tooth anatomy and clinical qualification have separate evidence."
-      ]
+      ],
+      "defaultRevision": "r02"
     }
   ]
 }

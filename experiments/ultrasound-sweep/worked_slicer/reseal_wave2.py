@@ -371,7 +371,7 @@ def reseal(
             "standaloneRoutes",
         )
     }
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     discovery_package = sweep / "gallery-discovery"
     discovery_receipt = read(discovery_package / "receipt.json")
     discovery = read(

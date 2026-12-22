@@ -100,7 +100,7 @@ def test_economy_scoped_cap_and_explicit_policy(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     write_economy_fixture(tmp_path, ROLES)
-    command = ["--repo", str(tmp_path), "--native-only", "economy"]
+    command = ["--repo", str(tmp_path), "economy"]
     run = CliRunner().invoke
     original = run(app, command)
     assert original.exit_code == 0, original.output
@@ -150,7 +150,7 @@ def test_economy_rejects_expanded_or_unbound_scope(
             tmp_path / "consumer.json", {"consumers": [{"id": CID, "kind": "ultrasound-sweep"}]}
         )
     authorize(tmp_path, record, monkeypatch)
-    result = CliRunner().invoke(app, ["--repo", str(tmp_path), "--native-only", "economy"])
+    result = CliRunner().invoke(app, ["--repo", str(tmp_path), "economy"])
     assert result.exit_code == exit_code, result.output
     assert expected in result.output
 
@@ -163,7 +163,7 @@ def test_campaign_economy_requires_the_exact_approved_record(
     expected = budget(ROLES)
     authorize(tmp_path, expected, monkeypatch)
     cli = CliRunner()
-    args = ["--repo", str(tmp_path), "--native-only", "economy"]
+    args = ["--repo", str(tmp_path), "economy"]
     assert cli.invoke(app, args).exit_code == 0
     wrong = deepcopy(expected)
     wrong["routes"][CID][TORSO_SLOT] += 500

@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:eye-anterior-segment",
       "title": "HRA right anterior-segment studies",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -121,7 +120,7 @@
       "revisions": [
         {
           "revisionId": "eye-order-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:hra:eye-anterior-diagnostic-r01"
           ],
@@ -162,7 +161,7 @@
         },
         {
           "revisionId": "hra-v1-3-r01",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:hra:eye-male-right-v1-3"
           ],
@@ -203,7 +202,8 @@
               "localPath": "exports/hra-v1.3-r01/anterior_segment.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/eye_anterior_segment/eye-order-r01"
         }
       ],
       "uses": [],
@@ -211,7 +211,8 @@
         "The selected three-structure export supports broad anterior order. Attachment teaching from the ciliary or zonular surfaces is not qualified.",
         "Provider prose and exact inventory mismatch for some broader structures. Optics and anatomy completeness remain unverified.",
         "The original provider GLB is external to this checkout. The selected order view can replay from the retained exact diagnostic GLB."
-      ]
+      ],
+      "defaultRevision": "eye-order-r01"
     }
   ]
 }

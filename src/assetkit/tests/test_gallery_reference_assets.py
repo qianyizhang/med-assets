@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from assetkit import AssetRegistry, CurationStore, DeliveryGraph
+from assetkit import AssetRegistry, CurationStore
+from assetkit.readers import read_consumers
 from assetkit.ultrasound import GALLERY_REFERENCE_CONFIG, read_gallery_references
 
 REPO = Path(__file__).resolve().parents[3]
@@ -37,7 +38,7 @@ def test_reference_donors_are_recipe_reads_and_mammary_has_both_readers(tmp_path
         path.write_bytes((REPO / relative).read_bytes())
 
     registry = AssetRegistry.load_records(tmp_path, records)
-    graph = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    graph = read_consumers(tmp_path)
     curation = CurationStore()
     assert graph.validate(registry) == []
     for donor in config.donors:

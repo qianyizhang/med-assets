@@ -162,7 +162,7 @@ def export_native_catalog(
 ) -> NativeExportCatalog:
     """Stage compiler identities. Keep unverified paths visible without supplying their bytes."""
     if registry is None:
-        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+        registry = AssetRegistry.load(repo)
     native = _native_exports(registry)
     aliases = (
         {row.ref.key: path for path, row in admission.paths.items() if row.ref} if admission else {}
@@ -205,7 +205,7 @@ def read_library_admission(
     """Check exact package references before projecting the catalog dependencies."""
     admission = LibraryAdmission.model_validate(_document(repo, ADMISSION))
     if registry is None:
-        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+        registry = AssetRegistry.load(repo)
     _bind_admission(registry, admission, verify_storage=verify_storage)
     return admission
 
@@ -412,7 +412,7 @@ def _check_compiled_selections(
 
 def check_compiled_library(repo: Path, compiled: CompiledLibrary) -> None:
     """Validate the real compiler's observations before writing the candidate read models."""
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     admission = read_library_admission(repo, registry, verify_storage=True)
     _check_compiled_files(admission, compiled)
     _check_dispositions(repo, admission)
@@ -424,7 +424,7 @@ def prepare_library_bindings(
 ) -> dict[str, Any]:
     """Resolve Gallery admissions and maintained tasks for the isolated compiler."""
     if registry is None:
-        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+        registry = AssetRegistry.load(repo)
     if planning:
         admission = LibraryAdmission.model_validate(_document(repo, ADMISSION))
         checkout_paths = {}
@@ -463,7 +463,7 @@ def plan_library_admission(repo: Path, compiled: CompiledLibrary) -> LibraryAdmi
         raise AssetKitError(
             f"Remove retired Gallery dispositions before refreshing: {', '.join(sorted(stale))}"
         )
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     native = _native_exports(registry)
     proposed: dict[str, Admission] = {}
     for path, matches in sorted(observed.items()):

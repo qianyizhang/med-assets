@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:s1233-aaa-thrombus",
       "title": "s1233 authored infrarenal aneurysm and mural thrombus",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -43,7 +42,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -240,7 +239,8 @@
       "unresolved": [
         "Authored teaching pathology. The sac, layered wall, anterior residual lumen and posterior mural thrombus are teaching forms shaped on a normal s1233 arterial contour. They represent no s1233 lesion.",
         "The model crops the proximal and distal trunk at editorial planes and depicts no branch involvement, acquired wall dimensions, thrombus histology or flow. Use the worked acquisition for its separately modeled calipers and Doppler observations."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

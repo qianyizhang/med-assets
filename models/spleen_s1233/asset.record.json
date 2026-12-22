@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:spleen",
       "title": "s1233 spleen surfaces",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -72,7 +71,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": {
               "owner": "reviews/spleen/2026-10-23-metadata-cleanup-r01",
@@ -111,11 +110,12 @@
           "qualifications": [],
           "partIds": [
             "spleen-source-surface"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/spleen/hra-female-v1.10-r03"
         },
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -185,7 +185,8 @@
       "unresolved": [
         "Historical Library revision retains the earlier case-derived geometry. The original byte pin differs from the current Workshop path. The HRA spleen has its own frame.",
         "Hilar vessels, measurements and diagnostic claims remain open. The standalone spleen r01 review distinguishes the convex diaphragmatic face from the recessed medial surface at frame 12. Frame 48 checks depth and projection (4/3/3/4, experiments/ultrasound-sweep/development/asset-reviews/spleen-gallbladder-primary-wave-5a/reviews.json)."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

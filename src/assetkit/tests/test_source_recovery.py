@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from assetkit import AssetKitError, AssetRegistry, ShowAssetResult, UnknownTargetResult, Workspace
+from assetkit import AssetKitError, AssetRegistry, UnknownTargetResult, Workspace
 from assetkit.cli import app
 from assetkit.curation import CurationStore, Selection
 from assetkit.gallery import ADMISSION, DELIVERY_INDEX
@@ -311,12 +311,11 @@ def test_delivery_only_legacy_path_stays_visible_and_out_of_upload_plans(tmp_pat
     }
     write_json(tmp_path, ADMISSION, admission)
     workspace = Workspace.load(tmp_path)
-    view = workspace.show(SOURCE)
-    assert isinstance(view, ShowAssetResult)
-    assert view.asset.status == "legacy-candidate"
-    assert workspace.impact(SOURCE).matched_export_paths == (SOURCE,)
-    (item,) = view.revisions[0].exports
-    assert (item.sha256, item.bytes, item.storage_status) == (DIGEST, len(PAYLOAD), "delivery-only")
+    from assetkit.gallery import retained_delivery_glbs
+
+    assert isinstance(workspace.show(SOURCE), UnknownTargetResult)
+    assert retained_delivery_glbs(tmp_path)[SOURCE] == (DIGEST, len(PAYLOAD))
+    assert not workspace.impact(SOURCE).found
     selection = Selection(
         id="history",
         kind="gallery-selection",
@@ -327,7 +326,7 @@ def test_delivery_only_legacy_path_stays_visible_and_out_of_upload_plans(tmp_pat
     assert not CurationStore(selections=(selection,)).plan_r2_sync(
         workspace.registry, workspace.delivery
     )
-    native = Workspace.load(tmp_path, include_legacy_adapters=False)
+    native = Workspace.load(tmp_path)
     assert isinstance(native.show(SOURCE), UnknownTargetResult)
     disposition["kind"] = "historical"
     write_json(tmp_path, ADMISSION, admission)
@@ -336,7 +335,7 @@ def test_delivery_only_legacy_path_stays_visible_and_out_of_upload_plans(tmp_pat
     write_json(tmp_path, ADMISSION, admission)
     public_index(tmp_path, delivery_only=True, size=1)
     with pytest.raises(AssetKitError, match="differs from the public identity"):
-        Workspace.load(tmp_path)
+        retained_delivery_glbs(tmp_path)
 
 
 def test_v2_teaching_archive_source_needs_exact_member_size(tmp_path):

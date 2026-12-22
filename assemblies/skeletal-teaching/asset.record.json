@@ -5,7 +5,6 @@
       "assetId": "assembly:bp3d:l3-l4-disc",
       "title": "L3–L4 disc with vertebral context",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -69,7 +68,7 @@
       "revisions": [
         {
           "revisionId": "l3-l4-disc-2026-10-23",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "3bb24c670c13efac3b8d8b2083676c5bca2928990653b3ef7eecf9c3feb023b6"
@@ -115,13 +114,13 @@
       "uses": [],
       "unresolved": [
         "The review covers static regional teaching readability. Mechanics, histology and the archived knee motion replay have separate evidence."
-      ]
+      ],
+      "defaultRevision": "l3-l4-disc-2026-10-23"
     },
     {
       "assetId": "assembly:bp3d:second-costal",
       "title": "Second costal cartilage with thoracic context",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -198,7 +197,7 @@
       "revisions": [
         {
           "revisionId": "second-costal-2026-10-23",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "3bb24c670c13efac3b8d8b2083676c5bca2928990653b3ef7eecf9c3feb023b6"
@@ -246,7 +245,8 @@
       "uses": [],
       "unresolved": [
         "The review covers static regional teaching readability. Mechanics, histology and the archived knee motion replay have separate evidence."
-      ]
+      ],
+      "defaultRevision": "second-costal-2026-10-23"
     }
   ]
 }

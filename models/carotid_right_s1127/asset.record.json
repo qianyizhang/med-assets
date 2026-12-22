@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1127:carotid-right",
       "title": "s1127 right common carotid",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -38,7 +37,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -152,7 +151,8 @@
       "uses": [],
       "unresolved": [
         "The scan reaches its upper boundary while the vessel continues. Artificial crop caps delimit the displayed exterior. Plaque, wall thickness, lumen patency, Doppler and clinical calipers require their own evidence."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

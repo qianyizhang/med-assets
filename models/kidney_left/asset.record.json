@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:kidney-left",
       "title": "Female HRA left kidney",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -85,7 +84,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
@@ -132,7 +131,8 @@
       "uses": [],
       "unresolved": [
         "Placement in the body or across cases is unverified. The edition supports only native-frame exterior and hilar reference."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:thymus",
       "title": "BodyParts3D thymus",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -54,7 +53,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "86f4a367960225add67d7e97ca0878c5e6a7893250d3e124efc4396c50c80441"
@@ -95,7 +94,8 @@
       "uses": [],
       "unresolved": [
         "Two external envelopes retain their native atlas relationship. Tissue structure and demographic variation are outside scope."
-      ]
+      ],
+      "defaultRevision": "source-candidate-01"
     }
   ]
 }

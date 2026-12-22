@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-import json
-from collections.abc import Iterable
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, Protocol
 
 from pydantic import Field, computed_field
 
@@ -18,23 +15,19 @@ from .curation import (
     Qualification,
     Selection,
 )
-from .discovery import manifests
 from .errors import AssetKitError
+from .evidence import SweepLoadProjection
 from .models import AssetModel
-from .registry import REGISTRATION_STATES, AssetRegistry, Part, RecordExportRef
-from .sweep_loads import SweepLoadBudgets, SweepLoadProjection
-from .ultrasound import (
-    EXTERIOR_ATLAS_CONFIG,
-    GALLERY_REFERENCE_CONFIG,
-    TORSO_SLOT,
-    SweepSceneAssetRef,
-    check_sweep_mesh_fit,
-    read_exterior_atlas,
-    read_gallery_references,
-    standalone_mesh_slots,
-)
-from .ultrasound_reviews import load_ultrasound_reviews
+from .registry import REGISTRATION_STATES, AssetRegistry, Part
 from .vocab import ConceptGraph
+
+
+class LoadBudgets(Protocol):
+    @property
+    def routes(self) -> dict[str, dict[str, int]]: ...
+    def validate_consumers(self, consumers: tuple[Consumer, ...]) -> None: ...
+    def project(self, consumer: Consumer, registry: AssetRegistry) -> SweepLoadProjection: ...
+
 
 CONSUMER_KINDS = frozenset(
     {
@@ -291,58 +284,10 @@ class DeliveryGraph:
 
     consumers: tuple[Consumer, ...] = ()
 
-    @classmethod
-    def load(
-        cls,
-        repo: Path,
-        *,
-        include_legacy_adapters: bool = True,
-        registry: AssetRegistry | None = None,
-    ) -> DeliveryGraph:
-        """Load native consumers. The legacy flag is retained for existing callers."""
-        from .body_systems import DISPLAY_INDEX, REPLAY_BINDINGS
-        from .gallery import ADMISSION, CANDIDATE_READER
-
-        root = repo.resolve()
-        consumers = _native_and_sweep_consumers(root, registry)
-        if (root / EXTERIOR_ATLAS_CONFIG).is_file():
-            atlas = read_exterior_atlas(root)
-            consumers.append(
-                _recipe_consumer(
-                    "ultrasound:recipe:exterior-atlas",
-                    "BodyParts3D exterior recipe inputs",
-                    EXTERIOR_ATLAS_CONFIG,
-                    atlas.inputs(),
-                )
-            )
-        if (root / GALLERY_REFERENCE_CONFIG).is_file():
-            references = read_gallery_references(root)
-            consumers.extend(
-                (
-                    _recipe_consumer(
-                        "ultrasound:recipe:gallery-reference-assets",
-                        "Ultrasound workbench Gallery reference recipe",
-                        GALLERY_REFERENCE_CONFIG,
-                        (donor.ref for donor in references.donors),
-                    ),
-                    _recipe_consumer(
-                        "ultrasound:recipe:breast-acquisition",
-                        "Breast and nipple sweep acquisition recipe",
-                        GALLERY_REFERENCE_CONFIG,
-                        (references.mammary().ref,),
-                    ),
-                )
-            )
-        if (root / DISPLAY_INDEX).is_file() or (root / REPLAY_BINDINGS).is_file():
-            consumers.extend(_body_systems_consumers(root, registry))
-        if (root / ADMISSION).is_file() or (root / CANDIDATE_READER).is_file():
-            consumers.extend(_gallery_consumers(root, registry))
-        return cls(consumers=tuple(consumers))
-
     def get(self, consumer_id: str) -> Consumer | None:
         return next((c for c in self.consumers if c.id == consumer_id), None)
 
-    def validate(self, registry: AssetRegistry) -> list[str]:
+    def validate(self, registry: AssetRegistry, *, strict_pins: bool = False) -> list[str]:
         warnings: list[str] = []
         seen: set[str] = set()
         for consumer in self.consumers:
@@ -353,12 +298,19 @@ class DeliveryGraph:
             for pin in consumer.pins:
                 resolved = registry.resolve_export(pin.asset_id, pin.revision_id, pin.export_id)
                 if resolved is None:
-                    warnings.append(
-                        f"Consumer '{consumer.id}' pin references unknown export "
+                    message = (
+                        f"Consumer '{consumer.id}' ({consumer.owner_path}) pin references unknown export "
                         f"{pin.asset_id}@{pin.revision_id}:{pin.export_id}"
                     )
+                    if strict_pins:
+                        raise AssetKitError(message)
+                    warnings.append(message)
                     continue
-                asset, _, exp = resolved
+                asset, revision, exp = resolved
+                if strict_pins and revision.status == "retired" and pin.stage != "catalog":
+                    raise AssetKitError(
+                        f"Consumer {consumer.id} still depends on retired revision {asset.id}@{revision.id}"
+                    )
                 if pin.record and asset.source_manifest != normalize_path(pin.record):
                     raise AssetKitError(
                         f"Pin on {consumer.id} names the wrong package record: {pin.record}"
@@ -371,13 +323,15 @@ class DeliveryGraph:
                     )
                 if pin.parts:
                     known = {p.id for p in exp.parts}
-                    if known:
-                        missing = [p for p in pin.parts if p not in known]
-                        if missing:
-                            warnings.append(
-                                f"Consumer '{consumer.id}' pin requests unknown parts "
-                                f"{missing} on {pin.asset_id}@{pin.revision_id}:{pin.export_id}"
-                            )
+                    missing = [p for p in pin.parts if p not in known]
+                    if missing and (known or strict_pins):
+                        message = (
+                            f"Consumer '{consumer.id}' ({consumer.owner_path}) pin requests unknown "
+                            f"parts {missing} on {pin.asset_id}@{pin.revision_id}:{pin.export_id}"
+                        )
+                        if strict_pins:
+                            raise AssetKitError(message)
+                        warnings.append(message)
         return warnings
 
     def bundle_for(self, consumer_id: str, registry: AssetRegistry) -> RuntimeBundle:
@@ -471,7 +425,7 @@ class DeliveryGraph:
         registry: AssetRegistry,
         policy: BudgetPolicy | None = None,
         *,
-        sweep_load_budgets: SweepLoadBudgets | None = None,
+        sweep_load_budgets: LoadBudgets | None = None,
     ) -> EconomyReport:
         policy = policy or BudgetPolicy()
         if sweep_load_budgets is not None:
@@ -690,7 +644,7 @@ class DeliveryGraph:
         registry: AssetRegistry,
         curation: CurationStore,
         *,
-        repo: Path | None = None,
+        extra_reviews: tuple[ExportReview, ...] = (),
     ) -> ImpactResult:
         matched_assets, matched_paths = registry.match_target(target)
         if not matched_assets and not matched_paths:
@@ -722,9 +676,6 @@ class DeliveryGraph:
                     )
                 )
         reviews = curation.reviews_for_exports(exports)
-        ultrasound = (
-            load_ultrasound_reviews(repo, registry, exports=exports) if repo is not None else ()
-        )
         return ImpactResult(
             target=target,
             found=True,
@@ -733,7 +684,7 @@ class DeliveryGraph:
             matched_export_paths=tuple(sorted(matched_paths)),
             consumers=tuple(affected_consumers),
             adoptions=curation.adoptions_for(matched_paths, whole_assets),
-            reviews=(*reviews, *ultrasound),
+            reviews=(*reviews, *extra_reviews),
             qualifications=curation.qualifications_for(matched_paths, whole_assets),
             selections=curation.selections_for(matched_paths, whole_assets, reviews=reviews),
         )
@@ -924,258 +875,3 @@ class DeliveryGraph:
 
     def to_dict(self) -> list[dict[str, Any]]:
         return [c.to_dict() for c in self.consumers]
-
-
-def _recipe_consumer(
-    consumer_id: str, title: str, owner: str, refs: Iterable[RecordExportRef]
-) -> Consumer:
-    return Consumer(
-        id=consumer_id,
-        title=title,
-        kind="other",
-        owner_path=owner,
-        pins=tuple(
-            Pin(
-                asset_id=ref.asset,
-                revision_id=ref.revision,
-                export_id=ref.export,
-                stage="recipe",
-                record=ref.record,
-            )
-            for ref in refs
-        ),
-    )
-
-
-def _body_systems_consumers(repo: Path, registry: AssetRegistry | None) -> Iterable[Consumer]:
-    from .body_systems import PELVIC_EXPORTS, REPLAY_BINDINGS, read_body_systems
-
-    replay, actions = read_body_systems(repo, registry)
-    sources = {source.path: source for source in replay.inputs}
-    for plate in replay.plates:
-        pins = []
-        for item in replay.scenes[plate.scene].inputs:
-            ref = sources[item.path].ref
-            if ref is not None:
-                pins.append(
-                    Pin(
-                        asset_id=ref.asset,
-                        revision_id=ref.revision,
-                        export_id=ref.export,
-                        sha256=item.sha256,
-                        stage="recipe",
-                        record=ref.record,
-                    )
-                )
-        if pins:
-            yield Consumer(
-                id=f"{plate.consumer_id}:replay",
-                title=f"Body Systems · {plate.id} render inputs",
-                kind="lesson-stop",
-                owner_path=REPLAY_BINDINGS,
-                pins=tuple(pins),
-            )
-    for action in actions:
-        yield Consumer(
-            id=action.consumer_id,
-            title=f"Body Systems · {action.id} 3D layers",
-            kind="lesson-stop",
-            owner_path=PELVIC_EXPORTS,
-            pins=(
-                Pin(
-                    asset_id=action.ref.asset,
-                    revision_id=action.ref.revision,
-                    export_id=action.ref.export,
-                    sha256=action.sha256,
-                    parts=action.parts,
-                    registration="native",
-                    record=action.ref.record,
-                ),
-            ),
-        )
-
-
-def _gallery_consumers(repo: Path, registry: AssetRegistry | None) -> Iterable[Consumer]:
-    from .gallery import ADMISSION, read_library_admission
-
-    if registry is None:
-        registry = AssetRegistry.load(repo, include_legacy_adapters=False)
-    pins_by_route: dict[str, list[Pin]] = {}
-    for row in read_library_admission(repo, registry).paths.values():
-        if row.ref is None:
-            continue
-        asset = registry.get(row.ref.asset)
-        assert asset is not None  # The admission already resolved this exact ref.
-        pin = Pin(
-            asset_id=row.ref.asset,
-            revision_id=row.ref.revision,
-            export_id=row.ref.export,
-            sha256=row.sha256,
-            stage="catalog",
-            record=asset.source_manifest,
-        )
-        for route in sorted({reader.route for reader in row.readers}):
-            pins_by_route.setdefault(route, []).append(pin)
-    for route, pins in sorted(pins_by_route.items()):
-        yield Consumer(
-            id=f"gallery:candidate:{route}",
-            title=f"Anatomy Gallery · {route}",
-            kind="site",
-            owner_path=ADMISSION,
-            pins=tuple(pins),
-        )
-
-
-def _read_json(path: Path) -> Any:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise AssetKitError(f"Invalid JSON in {path}: {exc}") from exc
-
-
-def _load_native_consumers(repo: Path) -> list[Consumer]:
-    consumers: list[Consumer] = []
-    for manifest in manifests(repo, "consumer.json"):
-        owner_path = manifest.resolve().relative_to(repo).as_posix()
-        doc = _read_json(manifest)
-        for row in doc.get("consumers", []):
-            reqs = tuple(
-                Requirement(
-                    id=r["id"],
-                    description=r.get("description", r["id"]),
-                    status=r.get("status", "open-gap"),
-                    concepts=tuple(r.get("concepts", (r["concept"],) if r.get("concept") else ())),
-                    parts=tuple(r.get("parts", ())),
-                    variant=r.get("variant"),
-                    subject=r.get("subject"),
-                    capabilities=tuple(r.get("capabilities", ())),
-                )
-                for r in row.get("requirements", [])
-            )
-            pins = tuple(
-                Pin(
-                    asset_id=p["asset"],
-                    revision_id=p["revision"],
-                    export_id=p["export"],
-                    requirement_id=p.get("requirement"),
-                    parts=tuple(p.get("parts", ())),
-                    sha256=p.get("sha256"),
-                    registration=p.get("registration", "unknown"),
-                    transform=tuple(float(v) for v in p["transform"])
-                    if p.get("transform") is not None
-                    else None,
-                    limits=tuple(p.get("limits", ())),
-                )
-                for p in row.get("pins", [])
-            )
-            consumers.append(
-                Consumer(
-                    id=row["id"],
-                    title=row.get("title", row["id"]),
-                    kind=row.get("kind", "other"),
-                    owner_path=owner_path,
-                    requirements=reqs,
-                    pins=pins,
-                    local_files=tuple(row.get("localFiles", ())),
-                )
-            )
-    return consumers
-
-
-def _native_and_sweep_consumers(repo: Path, registry: AssetRegistry | None) -> list[Consumer]:
-    consumers = _load_native_consumers(repo)
-    consumers.extend(_load_ultrasound_sweep_consumers(repo, {c.id for c in consumers}, registry))
-    return consumers
-
-
-def ultrasound_sweep_consumers(repo: Path, registry: AssetRegistry) -> list[Consumer]:
-    """Read the sweep declarations independently of the Gallery admission they help compile."""
-    return [c for c in _native_and_sweep_consumers(repo, registry) if c.kind == "ultrasound-sweep"]
-
-
-def _load_ultrasound_sweep_consumers(
-    repo: Path, existing_ids: set[str], registry: AssetRegistry | None
-) -> list[Consumer]:
-    consumers: list[Consumer] = []
-    us_dir = repo / "experiments/ultrasound-sweep"
-    if not us_dir.is_dir():
-        return consumers
-    for track_file in sorted(us_dir.glob("*-track*.json")):
-        doc = _read_json(track_file)
-        common = doc.get("common", doc.get("shared", {}))
-        stages = doc.get("stages", {})
-        owner = track_file.resolve().relative_to(repo).as_posix()
-        sweeps = doc.get("sweeps", doc.get("tracks", [doc]))
-        for sweep in sweeps:
-            if not isinstance(sweep, dict) or not sweep.get("id"):
-                continue
-            defaults = common | stages.get(sweep.get("pregnancyStage"), {})
-            scene_assets = sweep.get("sceneAssets", defaults.get("sceneAssets", {}))
-            if not scene_assets:
-                continue
-            cid = f"ultrasound:sweep:{track_file.stem}:{sweep['id']}"
-            if cid in existing_ids:
-                continue
-            existing_ids.add(cid)
-            case = sweep.get("case", defaults.get("case"))
-            parts = standalone_mesh_slots(
-                (
-                    *sweep.get("parts", defaults.get("parts", [])),
-                    *sweep.get("extraParts", []),
-                )
-            )
-            reqs = tuple(
-                Requirement(
-                    id=f"part:{p}",
-                    description=f"Ultrasound sweep anatomy part '{p}'",
-                    status="provisional",
-                    parts=(p,),
-                    subject=case,
-                )
-                for p in parts
-            )
-            exact_refs = {
-                part: SweepSceneAssetRef.model_validate(raw) for part, raw in scene_assets.items()
-            }
-            if registry is None:
-                registry = AssetRegistry.load(repo, include_legacy_adapters=False)
-            for slot, ref in exact_refs.items():
-                resolved = registry.resolve_export(ref.asset, ref.revision, ref.export)
-                if resolved is None:
-                    if slot == TORSO_SLOT:
-                        raise AssetKitError(f"{sweep['id']}: missing AssetKit torso export")
-                    continue
-                asset, _, export = resolved
-                check_sweep_mesh_fit(
-                    repo,
-                    asset,
-                    export,
-                    slot=slot,
-                    case=case,
-                    sweep=sweep["id"],
-                    registration=ref.registration,
-                    exterior=sweep.get("exterior", defaults.get("exterior")),
-                    scene_mm_per_unit=sweep.get("voxelMm", defaults.get("voxelMm")),
-                )
-            pins = tuple(
-                Pin(
-                    asset_id=ref.asset,
-                    revision_id=ref.revision,
-                    export_id=ref.export,
-                    requirement_id=f"part:{part}",
-                    registration=ref.registration,
-                    pose=ref.pose,
-                )
-                for part, ref in exact_refs.items()
-            )
-            consumers.append(
-                Consumer(
-                    id=cid,
-                    title=sweep.get("title", sweep["id"]),
-                    kind="ultrasound-sweep",
-                    owner_path=owner,
-                    requirements=reqs,
-                    pins=pins,
-                )
-            )
-    return consumers

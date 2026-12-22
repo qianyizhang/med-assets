@@ -14,6 +14,7 @@ from med_assets.ultrasound import (
     validate_reviews,
 )
 
+from assetkit.readers import read_consumers
 from assetkit.delivery import DeliveryGraph
 from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
@@ -162,8 +163,8 @@ def prepare_ultrasound_progress(repo, destination):
         slugs.add(slug)
         manifests.append((path, card, RecordExportRef.model_validate(card['exportRef'])))
 
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
-    delivery = DeliveryGraph.load(repo, include_legacy_adapters=False, registry=registry)
+    registry = AssetRegistry.load(repo)
+    delivery = read_consumers(repo, registry=registry)
     native_exports = {(asset.id, rev.id, exp.id): exp.sha256
                       for asset, rev, exp in registry.iter_exports()}
     governed = {consumer.id.removesuffix(':pathology') for consumer in delivery.consumers if consumer.kind == 'ultrasound-case'

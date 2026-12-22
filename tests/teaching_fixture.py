@@ -25,9 +25,11 @@ def install_assessments(repo, rows, *, selected_task):
         records.append(record)
     selected = next(row for row in records if row["taskId"] == selected_task)
     write_fixture(repo, ASSESSMENTS, {"schemaVersion": 1, "attributions": {}, "assessments": records})
+    claim = next(row["export"] for task_id, row in rows if task_id == selected_task)
     write_fixture(repo, SELECTIONS, {
         "schemaVersion": 1, "families": {"fixture-family": {"label": "Fixture family"}},
         "collections": [{"id": "fixture", "label": "Fixture", "families": [{"id": "fixture-family", "exports": [
-            {"path": selected["path"], "taskId": selected_task, "assessmentSha256": selected["sha256"]},
+            {"ref": {"asset":"anatomy:fixture:review","revision":"r01","export":"main"},
+             "sha256":claim["sha256"], "bytes":claim["bytes"], "taskId": selected_task, "assessmentSha256": selected["sha256"]},
         ]}]}],
     })

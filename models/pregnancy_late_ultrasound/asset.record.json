@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-late",
       "title": "Late-pregnancy ultrasound reference anatomy",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -389,7 +388,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -470,7 +469,7 @@
         },
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_calvarium.py",
           "recipeEvidence": {
             "path": "rebuild_calvarium.py",
@@ -511,11 +510,12 @@
               "localPath": "exports/r02/calvarium.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:case:pregnancy-late-normal:biometry-head"
         },
         {
           "revisionId": "r03",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_fetus.py",
           "recipeEvidence": {
             "path": "rebuild_fetus.py",
@@ -558,11 +558,12 @@
               "localPath": "exports/r03/fetus.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:case:pregnancy-late-normal:presentation"
         },
         {
           "revisionId": "r04",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild_placenta.py",
           "recipeEvidence": {
             "path": "rebuild_placenta.py",
@@ -605,11 +606,12 @@
               "localPath": "exports/r04/placenta.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:case:pregnancy-late-normal:late-placenta"
         },
         {
           "revisionId": "r05",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/late-context-r05/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/late-context-r05/inputs.json",
@@ -723,11 +725,12 @@
               "localPath": "exports/r05/maternal-bladder.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-late-presentation"
         },
         {
           "revisionId": "r06",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/authored-torso-r06/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r06/inputs.json",
@@ -768,11 +771,12 @@
               "triangles": 48000,
               "localPath": "exports/r06/torso.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-late-presentation"
         },
         {
           "revisionId": "maternal-context-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/maternal-context-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/maternal-context-r01/inputs.json",
@@ -812,11 +816,12 @@
               "triangles": 9950,
               "localPath": "exports/maternal-context-r01/uterus.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-late-presentation"
         },
         {
           "revisionId": "fetal-tail-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/fetal-tail-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-tail-r01/inputs.json",
@@ -871,11 +876,12 @@
               "localPath": "exports/fetal-tail-r01/femur.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:gestational-tracks:pregnancy-late-biometry"
         },
         {
           "revisionId": "bladder-fit-r01",
-          "status": "provisional",
+          "status": "draft",
           "recipe": "maternal_bladder.py",
           "sourceIds": [
             "bladder-fit-r01-maternal-bladder",
@@ -1037,7 +1043,8 @@
       "unresolved": [
         "The ports show gross exterior orientation and authored landmarks. Clinical biometry, Doppler, fluid quantification and pathology remain outside this scope.",
         "Fetal exterior r03 is the active adopted export for all three late sweeps and the cephalic presentation companion. Fetal exterior r01 is retained as a held trial. Its turning silhouette reached 1.52 pixels at a limit of 1.0 near the flexed hands. The subsequent measured retry reached 1.12 pixels and 1.64 mm in 3D and also remains held."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

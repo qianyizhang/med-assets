@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:s1233-gallbladder-calculus",
       "title": "s1233 gallbladder with a mobile teaching calculus",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -52,7 +51,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -285,7 +284,8 @@
         "The governed s1233 donor resolves the external gallbladder. Wall thickness, lumen and the two regional stone placements are authored teaching pathology or internal anatomy.",
         "The organ remains fixed in both teaching states. Regional seats show the worked displacement without predicting stone dynamics, patient motion or an acoustic shadow.",
         "The window, illustrative wall thickness and small display clearances are editorial choices. The model has no cystic duct and supports no caliper or diagnostic claim."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

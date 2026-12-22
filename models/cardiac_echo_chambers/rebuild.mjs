@@ -75,13 +75,12 @@ export function build(destination) {
     assetId: 'anatomy:authored:cardiac-echo-chambers',
     title: 'Registered echo chamber walls, lumens and major vessels',
     kind: 'model',
-    status: 'provisional',
     concepts: [],
     sources,
     parts: [...parts.keys()].map((partId) => ({partId, label: partId.replaceAll('-', ' '), registration: 'native'})),
     revisions: [{
       revisionId: 'r01',
-      status: 'provisional',
+      status: 'maintained',
       recipe: 'rebuild.mjs',
       recipeEvidence,
       sourceIds: sources.map(({sourceId}) => sourceId),
@@ -102,6 +101,7 @@ export function build(destination) {
     unresolved: [
       'Echo-normal subcostal-4c frame 27 holds the pericardial assertion on ordinary playback. No two apposed pericardial layers exist in the source anatomy.',
     ],
+    defaultRevision: 'r01',
   };
   writeFileSync(join(destination, 'asset.record.json'), JSON.stringify({schemaVersion: 2, assets: [record]}, null, 2) + '\n');
 }

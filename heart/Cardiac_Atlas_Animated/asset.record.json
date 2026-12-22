@@ -5,7 +5,6 @@
       "assetId": "anatomy:heart:cardiac-atlas",
       "title": "Cardiac Atlas — portable heartbeat edition",
       "kind": "heart-package",
-      "status": "provisional",
       "concepts": [
         {
           "conceptId": "anatomy:aorta",
@@ -229,7 +228,7 @@
       "revisions": [
         {
           "revisionId": "shared-source-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:cardiac-atlas:procedural-r01"
           ],
@@ -374,8 +373,9 @@
             "mitral-annulus",
             "tricuspid-annulus"
           ],
-          "status": "provisional",
-          "qualifications": []
+          "status": "retained",
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-animated/repository-source"
         },
         {
           "revisionId": "wall-motion-r01",
@@ -418,8 +418,9 @@
             "aorta",
             "left-ventricular-wall"
           ],
-          "status": "provisional",
-          "qualifications": []
+          "status": "retained",
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-animated/wall-motion-r01"
         },
         {
           "revisionId": "native-r01",
@@ -465,8 +466,9 @@
             }
           ],
           "partIds": [],
-          "status": "provisional",
-          "qualifications": []
+          "status": "retained",
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-animated/repository-source"
         }
       ],
       "artifacts": [
@@ -557,7 +559,8 @@
         "Concept identifiers are provisional local IDs; canonical ontology mapping remains pending.",
         "The unrelated unavailable fitted animation remains unbound. Original portable exports, the earlier exact wall selection, and the editable rig have separate revisions.",
         "No task-specific qualification has been approved; both adopted teaching uses remain provisional."
-      ]
+      ],
+      "defaultRevision": "shared-source-r01"
     }
   ]
 }

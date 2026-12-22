@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-early-context",
       "title": "Static seven-week ultrasound context exteriors",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -81,7 +80,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "inputs.json",
@@ -124,7 +123,7 @@
         },
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "inputs.json",
@@ -163,9 +162,11 @@
               "triangles": 14548,
               "localPath": "exports/r02/maternal-bladder.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:early-pregnancy-track:pregnancy-early"
         }
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

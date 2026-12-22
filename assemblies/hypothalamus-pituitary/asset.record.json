@@ -5,7 +5,6 @@
       "assetId": "assembly:bp3d:hypothalamus-pituitary",
       "title": "Hypothalamus, stalk and pituitary teaching assembly",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -90,7 +89,7 @@
       "revisions": [
         {
           "revisionId": "teaching-stalk-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "teaching-stalk-r01/README.md",
             "sha256": "d93b50d89b2666377813e57419b92c1029c48726fc05de03f216017221fb0e24"
@@ -136,7 +135,8 @@
       "uses": [],
       "unresolved": [
         "The joined stalk is an editorial exterior. Internal divisions, tissue boundaries and measured joins remain outside its evidence."
-      ]
+      ],
+      "defaultRevision": "teaching-stalk-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:esophageal-wall",
       "title": "Illustrative esophageal wall cutaway",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -87,7 +86,7 @@
       "revisions": [
         {
           "revisionId": "authored-cutaway-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:authored:esophagus-wall-parameters"
           ],
@@ -134,7 +133,8 @@
       "uses": [],
       "unresolved": [
         "The four-tunic model uses illustrative thickness, folded surface and wedge. It is independent of the whole-organ respiratory animation."
-      ]
+      ],
+      "defaultRevision": "authored-cutaway-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:nail-unit",
       "title": "Nail unit longitudinal half-section",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -93,7 +92,7 @@
       "revisions": [
         {
           "revisionId": "nail-study-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "594ced0943a3c8988aadbd3738332a9a3f095fe06977cd59efbb574340de710a"
@@ -141,7 +140,8 @@
       "unresolved": [
         "The owning package has no separately declared redistribution licence for this authored geometry.",
         "The local frame supports gross teaching relationships. The whole skin block and native BodyParts3D envelope are distinct studies."
-      ]
+      ],
+      "defaultRevision": "nail-study-r02"
     }
   ]
 }

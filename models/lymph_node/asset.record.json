@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:lymph-node",
       "title": "Single HRA lymph node",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -89,7 +88,7 @@
       "revisions": [
         {
           "revisionId": "tissue-color-pack-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/tissue-color-pack-r02.json",
           "sourceIds": [
             "source:hra:lymph-node-four-tissue-selection"
@@ -130,7 +129,7 @@
         },
         {
           "revisionId": "hra-tissue-layers-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "recipes/tissue_layers_r01/build.py",
           "recipeEvidence": {
             "path": {
@@ -174,14 +173,16 @@
               "localPath": "exports/hra-tissue-layers-r01/lymph-node-tissue-layers.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/lymph_node/hra-tissue-layers-r01"
         }
       ],
       "uses": [],
       "unresolved": [
         "Generic tissue regions have no case-specific registration for cervical or axillary placement.",
         "Medullary relief, capsule aperture, histological identity and physiological flow remain unverified. The conflicting vessel label in the complete HRA source remains unresolved."
-      ]
+      ],
+      "defaultRevision": "tissue-color-pack-r02"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:spinal-roots",
       "title": "Authored spinal cord and root relationships",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -131,7 +130,7 @@
       "revisions": [
         {
           "revisionId": "authored-relationships-r03",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/authored-relationships-r03/README.md",
             "sha256": "9b7a8b2cd13a4a29d4540f0760b4b54883758332715c1a7c5fd69b3551909887"
@@ -174,11 +173,12 @@
             "representative-mixed-nerve-upper-1-side1",
             "representative-ventral-root-upper-1-side-1",
             "representative-ventral-root-upper-1-side1"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/spinal_cord/authored-relationships-r03"
         },
         {
           "revisionId": "authored-roots-r04",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/authored-roots-r04/README.md",
             "sha256": "724667aec234620984655b3deb35e249ad5dd38b7a27774307d67000c566fd93"
@@ -221,11 +221,12 @@
             "representative-mixed-nerve-upper-1-side1",
             "representative-ventral-root-upper-1-side-1",
             "representative-ventral-root-upper-1-side1"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/spinal_cord/authored-roots-r04"
         },
         {
           "revisionId": "teaching-economy-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r02/README.md",
             "sha256": "70cab7e31bb7f9dfdacbd2fe7057fc9990c04ebd55c4d9d4aacfbe0f66c03154"
@@ -277,7 +278,8 @@
         "The owning package has no separately declared redistribution licence for this authored geometry.",
         "The authored display has no measured patient or atlas registration.",
         "Root topology and the filum are instructional geometry. Branches, cord segments and connections are representative."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r02"
     }
   ]
 }

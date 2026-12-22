@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-first-abnormal",
       "title": "First-trimester worked pregnancy · increased nuchal translucency",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -298,7 +297,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -584,7 +583,8 @@
       "retirement": null,
       "unresolved": [
         "Modeled case anatomy, signal and NT geometry are scoped to the first-trimester abnormal worked acquisition. The linked amnion donor remains a display-window surface."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:pulmonary-vein",
       "title": "s1233 pulmonary vein component",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -56,7 +55,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": {
               "owner": "reviews/pulmonary_vein/2026-10-23-metadata-cleanup-r01",
@@ -101,7 +100,8 @@
       "uses": [],
       "unresolved": [
         "The surface has an independent component reader. The joined heart relationship is shown in its separate lesson."
-      ]
+      ],
+      "defaultRevision": "metadata-cleanup-r01"
     }
   ]
 }

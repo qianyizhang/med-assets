@@ -23,7 +23,7 @@ def scene_assets(track, scene_directory=None):
     )
 
     repo = HERE.parents[1]
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     case = track.get('case', 's1233')
     grid = None
     if case == 's1127':

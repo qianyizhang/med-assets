@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra-hybrid:tongue",
       "title": "HRA-derived and authored tongue exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -91,7 +90,7 @@
       "revisions": [
         {
           "revisionId": "authored-p11",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "2dd4219b0a355d9bf4ae28f682a52ba6a0cb9863e1c34c82abc3928eb8b6e600"
@@ -130,11 +129,12 @@
             "authored-seam-transitions-and-small-closure-patches",
             "hra-derived-external-dorsal-surface-original-triangles",
             "hra-derived-papilla-surface-patches-original-triangles"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/tongue_authored_study/authored-p11"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
             "sha256": "9d8af372c6b919690c1ba0b46d0e686003313d39e5f05c851c53550ca234535d"
@@ -180,7 +180,8 @@
       "uses": [],
       "unresolved": [
         "Authentic dorsal patches and authored closures remain separately named. The optional source extraction has its own toolchain and external inputs."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

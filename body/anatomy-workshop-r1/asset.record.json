@@ -5,7 +5,6 @@
       "assetId": "anatomy:workshop:s1233-body",
       "title": "Anatomy Workshop s1233",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -961,7 +960,7 @@
       "revisions": [
         {
           "revisionId": "r1",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:workshop:s1233-surfaces",
             "source:workshop:authored-details",
@@ -1320,11 +1319,12 @@
               "localPath": "meshes/heart_detailed.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild body-systems:respiratory:assembly:thorax-assembly:replay"
         },
         {
           "revisionId": "native-r1",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:workshop:s1233-surfaces",
             "source:workshop:authored-details",
@@ -1359,11 +1359,12 @@
               "localPath": "Anatomy_Workshop.blend"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/body-atlas/anatomy-workshop-r1"
         },
         {
           "revisionId": "compact-r1",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/compact.json",
           "sourceIds": [
             "source:workshop:editable-r1"
@@ -1403,7 +1404,8 @@
       "unresolved": [
         "Static source surfaces use the s1233 RAS-to-Workshop conversion in the delivery manifest. Schematic additions and the detailed heart have pedagogic placement.",
         "The selected Blender edition retains editable states. Its source recipe and scoped evaluation own the Blender object and control checks."
-      ]
+      ],
+      "defaultRevision": "compact-r1"
     }
   ]
 }

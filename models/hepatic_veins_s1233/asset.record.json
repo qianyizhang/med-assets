@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:s1233-hepatic-veins",
       "title": "s1233 authored hepatic-vein confluence",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -47,7 +46,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -138,7 +137,8 @@
       "unresolved": [
         "Authored teaching internal anatomy. The right, middle and left hepatic venous courses, segmental branches and caval ostia represent a common anatomical variant and were not segmented from the s1233 CT.",
         "The IVC surface has local cut boundaries. The mesh represents external form for 3D orientation. Venous calibres, luminal patency, case-specific variants and Doppler flow are outside the model scope."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

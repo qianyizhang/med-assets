@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:kidney-right",
       "title": "s1233 right kidney",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -27,7 +26,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -105,7 +104,8 @@
       "retirement": null,
       "unresolved": [
         "Adopted for pole and medial-recess orientation at survey frame 12. The exterior span crosses the recess. A continuous-tissue length acquisition remains unresolved."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

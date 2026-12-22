@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "title": "Liver · HRA Female v1.10",
+      "kind": "model",
+      "families": [
+        "digestive"
+      ],
+      "concepts": [
+        {
+          "conceptId": "liver"
+        }
+      ],
+      "revisions": [
+        {
+          "status": "draft",
+          "provenance": {
+            "source": "Human Reference Atlas v1.10",
+            "subject": "hra-female-v1.10",
+            "license": "CC-BY-4.0",
+            "units": "m",
+            "laterality": "right",
+            "registration": "native"
+          },
+          "capabilities": [
+            "isolate-parts"
+          ],
+          "exports": [
+            {
+              "id": "mesh",
+              "role": "teaching-mesh",
+              "variant": "normal",
+              "format": "glb",
+              "sha256": "5978654a1e5b8ac608735dde82434e3fe67c1e1883930c4fa1b60d53fe85dd7d",
+              "bytes": 595352,
+              "triangles": 41470,
+              "localPath": "exports/teaching-economy-r02/liver.glb",
+              "partIds": [
+                "liver-capsule",
+                "falciform-ligament"
+              ]
+            }
+          ],
+          "revisionId": "teaching-economy-r02"
+        }
+      ],
+      "assetId": "anatomy:fixture:liver-hra",
+      "parts": [
+        {
+          "partId": "liver-capsule",
+          "selectors": [
+            "VH_F_capsule_of_the_liver"
+          ],
+          "conceptIds": [
+            "liver"
+          ]
+        },
+        {
+          "partId": "falciform-ligament",
+          "selectors": [
+            "VH_F_falciform_ligament"
+          ],
+          "conceptIds": [
+            "liver"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Liver · s1233 (Modular Ultrasound Lineage)",
+      "kind": "model",
+      "families": [
+        "digestive",
+        "ultrasound-abdomen"
+      ],
+      "concepts": [
+        {
+          "conceptId": "liver"
+        }
+      ],
+      "revisions": [
+        {
+          "status": "draft",
+          "provenance": {
+            "source": "TotalSegmentator",
+            "subject": "s1233",
+            "license": "CC-BY-4.0",
+            "units": "m",
+            "laterality": "right",
+            "registration": "native"
+          },
+          "capabilities": [
+            "isolate-parts",
+            "bmode-slice"
+          ],
+          "exports": [
+            {
+              "id": "surface",
+              "role": "teaching-mesh",
+              "variant": "normal",
+              "format": "glb",
+              "bytes": 320000,
+              "triangles": 14000,
+              "localPath": "exports/r03/liver-surface.glb",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "partIds": [
+                "liver-outer"
+              ]
+            },
+            {
+              "id": "vessels",
+              "role": "detail-overlay",
+              "variant": "normal",
+              "format": "glb",
+              "bytes": 680000,
+              "triangles": 28000,
+              "localPath": "exports/r03/liver-vessels.glb",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "partIds": [
+                "portal-vein",
+                "hepatic-vein"
+              ]
+            },
+            {
+              "id": "focal-lesion",
+              "role": "pathology-overlay",
+              "variant": "focal-lesion",
+              "format": "glb",
+              "bytes": 75000,
+              "triangles": 2400,
+              "localPath": "exports/r03/liver-focal-lesion.glb",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "partIds": [
+                "focal-lesion-01"
+              ]
+            }
+          ],
+          "revisionId": "r03"
+        }
+      ],
+      "assetId": "anatomy:fixture:liver-s1233",
+      "parts": [
+        {
+          "bytes": 320000,
+          "partId": "liver-outer",
+          "selectors": [
+            "Liver_Outer"
+          ],
+          "conceptIds": [
+            "liver"
+          ]
+        },
+        {
+          "bytes": 360000,
+          "partId": "portal-vein",
+          "selectors": [
+            "PortalVein"
+          ],
+          "conceptIds": [
+            "portal-vein"
+          ]
+        },
+        {
+          "bytes": 320000,
+          "partId": "hepatic-vein",
+          "selectors": [
+            "HepaticVein"
+          ],
+          "conceptIds": [
+            "hepatic-vein"
+          ]
+        },
+        {
+          "bytes": 75000,
+          "provenance": {
+            "source": "authored-pathology-v1",
+            "subject": "synthetic",
+            "registration": "illustrative",
+            "limits": [
+              "Authored teaching lesion fitted to s1233 right lobe"
+            ]
+          },
+          "partId": "focal-lesion-01",
+          "selectors": [
+            "FocalLesion_01"
+          ],
+          "conceptIds": [
+            "hepatic-focal-lesion"
+          ]
+        }
+      ]
+    }
+  ]
+}

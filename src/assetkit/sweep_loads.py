@@ -14,6 +14,7 @@ from pydantic import Field
 from med_assets.artifacts import repo_file, unique_keys
 
 from .errors import AssetKitError
+from .evidence import SweepLoadProjection
 from .models import AssetModel
 from .ultrasound import TORSO_SLOT, standalone_mesh_slots
 
@@ -53,15 +54,6 @@ class PackedSweep(TypedDict):
     meshPaths: dict[str, str]
     meshSha256: dict[str, str]
     sceneAssets: dict[str, object]
-
-
-class SweepLoadProjection(AssetModel):
-    """Economy projection against a prior packed runtime load."""
-
-    hard_loads: int
-    projected_mesh_bytes: int
-    baseline_mesh_bytes: int
-    baseline_manifest_sha256: str
 
 
 class SweepLoadBudgets(AssetModel):

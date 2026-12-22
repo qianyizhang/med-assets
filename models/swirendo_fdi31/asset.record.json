@@ -5,7 +5,6 @@
       "assetId": "anatomy:swirendo:fdi31",
       "title": "FDI31 prepared specimen Balanced edition",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -98,7 +97,7 @@
       "revisions": [
         {
           "revisionId": "balanced-20261028",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/balanced-20261028/README.md",
             "sha256": "9eedb260c30456f5ab15fc7d8b2fc251b50de32e388b069984440ec158e80b27"
@@ -141,7 +140,8 @@
         "The displayed tissues share the specimen frame. An anatomical patient-axis mapping remains unspecified.",
         "Source segmentation islands, boundary truncation and open interfaces remain. The detailed and master editions belong to the external delivery and source receipts."
       ],
-      "artifacts": []
+      "artifacts": [],
+      "defaultRevision": "balanced-20261028"
     }
   ]
 }

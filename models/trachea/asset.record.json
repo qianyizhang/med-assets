@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:trachea",
       "title": "s1233 tracheal study and authored airway teaching variants",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -291,7 +290,7 @@
       "revisions": [
         {
           "revisionId": "host-conforming-cbands-r05",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/host-conforming-cbands-r05/README.md",
             "sha256": "e0807bab024f6ceb914fa2ff0b248dcaed09462bc0b57e84ed72bfa5671a9ef3"
@@ -360,11 +359,13 @@
             "authored-illustrative-c-band-8",
             "authored-illustrative-c-band-9",
             "trachea-source-surface"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/trachea/host-conforming-cbands-r05"
         },
         {
           "revisionId": "open-airway-r06",
-          "status": "provisional",
+          "retentionReason": "Keeps the trachea-y-airway-cutaway-wall task in One Breath. The compact open shell supports the separate trachea-y-airway-outlet-trace task.",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/open-airway-r06/README.md",
             "sha256": "6e2f7b926fac5a6686d440029b22f8a397d749ca64e68cc9f87c821d0e6446b4"
@@ -467,7 +468,7 @@
         },
         {
           "revisionId": "teaching-economy-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r02/README.md",
             "sha256": "c879caa8d8fd3fd9f88340f1122e76c2d6d0f6f03af218b920fdb25a00790801"
@@ -543,7 +544,8 @@
       "uses": [],
       "unresolved": [
         "The source credit applies to the scan-derived host. The authored bands, inferred wall and cut are instructional. Separate rights for authored code and geometry are unspecified in the owner’s attribution."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r02"
     }
   ]
 }

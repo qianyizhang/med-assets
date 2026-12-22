@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:stomach",
       "title": "s1233 stomach exterior and teaching section",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -179,7 +178,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": {
               "owner": "reviews/stomach/2026-10-23-metadata-cleanup-r01",
@@ -242,11 +241,12 @@
             "gastric-mucosal-fold-9",
             "stomach-authored-closed-back-teaching-section",
             "stomach-source-surface"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/stomach/metadata-cleanup-r01"
         },
         {
           "revisionId": "teaching-economy-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r02/README.md",
             "sha256": "09658f9b955c865b609b69204f64aa12b2f3f6a444bef3ca10b6defe632d1e00"
@@ -310,7 +310,8 @@
       "uses": [],
       "unresolved": [
         "The surface and authored closed-back section have different evidence boundaries. Fold structures are illustrative. The historical metadata-patch input differs from the current Workshop path."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r02"
     }
   ]
 }

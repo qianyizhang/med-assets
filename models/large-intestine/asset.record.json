@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:large-bowel",
       "title": "BodyParts3D large bowel exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -67,7 +66,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:recipe:teaching-economy-r01"
@@ -107,7 +106,8 @@
       "uses": [],
       "unresolved": [
         "Disconnected exterior components and ribbon-like taenia surfaces do not demonstrate a complete patent lumen."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

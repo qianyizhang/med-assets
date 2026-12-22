@@ -51,6 +51,7 @@ class InventoryExportEntry(AssetModel):
     source: str | None = None
     subject: str | None = None
     consumer_count: int = 0
+    stages: tuple[str, ...] = ()
 
 
 class ExactDuplicateGroup(AssetModel):
@@ -108,6 +109,9 @@ class InventorySummary(AssetModel):
     near_duplicate_clusters: int
     near_duplicate_total_bytes: int
     multi_revision_assets: int
+    by_usage: dict[str, int]
+    by_lifecycle: dict[str, int]
+    by_storage: dict[str, int]
 
 
 class InventoryReport(AssetModel):
@@ -196,6 +200,14 @@ def build_inventory(
     repo: Path | None = None,
 ) -> InventoryReport:
     """Analyze registry exports for footprint, exact duplicates, and near-duplicate clusters."""
+    from collections import Counter
+
+    stages: dict[str, set[str]] = defaultdict(set)
+    for c in delivery.consumers:
+        for pin in c.pins:
+            stages[f"{pin.asset_id}@{pin.revision_id}:{pin.export_id}"].add(pin.stage or "runtime")
+    lifecycle: Counter[str] = Counter()
+    storage: Counter[str] = Counter()
     needle = (query or "").strip().lower()
     by_export_consumers, by_asset_consumers = _consumer_counts(delivery)
 
@@ -225,7 +237,9 @@ def build_inventory(
                 size = size or 0
                 frame = exp.frame or rev.frame
                 pin_key = f"{asset.id}@{rev.id}:{exp.id}"
+                storage[exp.storage_status] += 1
                 entry = InventoryExportEntry(
+                    stages=tuple(sorted(stages[pin_key])),
                     asset_id=asset.id,
                     revision_id=rev.id,
                     export_id=exp.id,
@@ -250,6 +264,7 @@ def build_inventory(
                     by_cluster[ckey].append(entry)
 
         if asset_entries:
+            lifecycle.update(r.status for r in asset.revisions if r.id in asset_revs)
             matched_revisions += len(asset_revs)
             unique_hashes = len({e.sha256 for e in asset_entries if e.sha256})
             asset_footprints.append(
@@ -307,7 +322,7 @@ def build_inventory(
                 key=ckey,
                 export_count=len(ordered),
                 unique_hashes=len(unique_hashes),
-                active_exports=sum(1 for e in ordered if e.consumer_count > 0),
+                active_exports=sum(1 for e in ordered if "runtime" in e.stages),
                 asset_count=len(asset_ids),
                 total_bytes=total,
                 min_bytes=min(sizes),
@@ -326,6 +341,9 @@ def build_inventory(
 
     summary = InventorySummary(
         assets=len(asset_footprints),
+        by_usage=dict(Counter(stage for e in entries for stage in e.stages)),
+        by_lifecycle=dict(lifecycle),
+        by_storage=dict(storage),
         revisions=matched_revisions,
         exports=len(entries),
         unique_hashes=len({e.sha256 for e in entries if e.sha256}),
@@ -402,6 +420,9 @@ def format_inventory_report(
     out: list[str] = [
         title,
         "=" * len(title),
+        f"Revision lifecycle: {s.by_lifecycle}",
+        f"Export uses (overlap): {s.by_usage}",
+        f"Local storage: {s.by_storage}",
         (
             f"Assets: {s.assets}  Revisions: {s.revisions}  Exports: {s.exports}  "
             f"Unique hashes: {s.unique_hashes}  Total: {_fmt_bytes(s.total_bytes)}"
@@ -458,7 +479,16 @@ def format_inventory_report(
         ]
         out.extend(
             _fmt_table(
-                ("Cluster", "Exports", "Hashes", "Active", "Assets", "Total", "Frames", "Packages"),
+                (
+                    "Cluster",
+                    "Exports",
+                    "Hashes",
+                    "Runtime",
+                    "Assets",
+                    "Total",
+                    "Frames",
+                    "Packages",
+                ),
                 rows,
                 {1, 2, 3, 4, 5},
             )

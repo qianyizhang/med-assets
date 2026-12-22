@@ -8,6 +8,9 @@ import json
 import os
 import re
 import struct
+from collections.abc import Generator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path, PurePosixPath
 from typing import BinaryIO, Literal
 
@@ -82,6 +85,22 @@ def read_verified(repo: Path, rel_path: str, expected_sha256: str, expected_byte
     return data
 
 
+# Scope memoization to one local read-only session. CI and delivery always
+# observe fresh bytes. The media endpoint independently rechecks served bytes.
+type FileStamp = tuple[int, int, int, int, int]
+type DigestCache = dict[Path, tuple[FileStamp, str]]
+_cache: ContextVar[DigestCache | None] = ContextVar("assetkit_index", default=None)
+
+
+@contextmanager
+def indexing(cache: DigestCache) -> Generator[None]:
+    token = _cache.set(cache)
+    try:
+        yield
+    finally:
+        _cache.reset(token)
+
+
 def verify(
     repo: Path,
     rel_path: str,
@@ -114,8 +133,17 @@ def verify(
             return BlobRef(path=norm, status="pointer", sha256=digest, bytes=size)
 
         stream.seek(0)
-        size = os.fstat(stream.fileno()).st_size
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        st = os.fstat(stream.fileno())
+        size = st.st_size
+        stamp = (st.st_dev, st.st_ino, st.st_ctime_ns, st.st_mtime_ns, size)
+        cache = _cache.get()
+        prior = cache.get(target) if cache is not None else None
+        if prior and prior[0] == stamp:
+            digest = prior[1]
+        else:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            if cache is not None:
+                cache[target] = (stamp, digest)
         if expected_sha256 is not None or expected_bytes is not None:
             ok = (expected_sha256 is None or digest == expected_sha256) and (
                 expected_bytes is None or size == expected_bytes

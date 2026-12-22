@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:aortic-tree",
       "title": "Z-Anatomy aorta and selected branches",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -96,7 +95,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:recipe:teaching-economy-r01"
@@ -142,7 +141,8 @@
       "uses": [],
       "unresolved": [
         "Native atlas frame. Open rims and branch intersections remain."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

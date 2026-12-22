@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:terminal-airspaces",
       "title": "Terminal airspace cutaway",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -121,7 +120,7 @@
       "revisions": [
         {
           "revisionId": "terminal-study-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "build.py",
             "sha256": "d00556c0cf3b6725459fb849efca05ba6858f8436bd5cb02582b0b3b7177652a"
@@ -168,7 +167,8 @@
       "unresolved": [
         "The authored cutaway has no separately declared redistribution licence in its owner material.",
         "The four tissue regions have an illustrative shared lumen in a local display frame. Physical scale and patient placement are uncalibrated."
-      ]
+      ],
+      "defaultRevision": "terminal-study-r02"
     }
   ]
 }

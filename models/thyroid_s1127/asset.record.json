@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1127:thyroid",
       "title": "s1127 bilateral thyroid",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -27,7 +26,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -87,11 +86,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "retentionReason": "Preserve the package source comparison for the current teaching surface."
         },
         {
           "revisionId": "r03",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -151,11 +151,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "retentionReason": "Preserve the package source comparison for the current teaching surface."
         },
         {
           "revisionId": "r04",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -220,7 +221,8 @@
       ],
       "unresolved": [
         "The static s1127 exterior supports bilateral lobe and isthmus orientation. Nodules, parenchymal echotexture, Doppler flow and clinical volume calipers require separate evidence."
-      ]
+      ],
+      "defaultRevision": "r04"
     }
   ]
 }

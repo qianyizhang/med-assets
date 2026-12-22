@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-early-normal-worked",
       "title": "Seven-week worked normal pregnancy surfaces",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -75,7 +74,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "sourceIds": [
             "anatomy:authored:pregnancy-early@r01:embryo",
@@ -182,7 +181,8 @@
       "unresolved": [
         "The static cardiac interface locates the procedural M-line. The model contains no physiological motion.",
         "The worked ovarian volumes and follicles are schematic. They provide no modeled tubal anatomy or patient-specific diagnostic coverage."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

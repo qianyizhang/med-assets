@@ -17,7 +17,7 @@ import pytest
 from assetkit import AssetKitError, Review, Workspace
 from assetkit import gallery as gate
 from assetkit.ultrasound import gallery as library
-from med_assets.teaching import CurrentTeaching
+from med_assets.teaching import ASSESSMENTS, SELECTIONS, CurrentTeaching, assessment_digest
 
 REPO = Path(__file__).resolve().parents[3]
 SITE = REPO / "sites/anatomy-gallery"
@@ -51,7 +51,7 @@ def test_delivery_only_admission_requires_the_exact_public_entry(monkeypatch: py
 
 
 def test_gallery_admission_indexes_exact_catalog_routes_without_runtime_weight() -> None:
-    workspace = Workspace.load(REPO, include_legacy_adapters=False)
+    workspace = Workspace.load(REPO)
     admission = gate.read_library_admission(REPO, workspace.registry)
     current = CurrentTeaching(REPO)
     assert all(admission.paths[selection.path].ref for selection, _ in current.selected())
@@ -118,58 +118,165 @@ def test_gallery_admission_indexes_exact_catalog_routes_without_runtime_weight()
     ],
 )
 def test_gallery_compiler_gate_rejects_false_claims(
-    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
     mutation: str,
     message: str,
 ) -> None:
-    path = REPO / gate.ADMISSION
-    document = _read(path)
-    paths = document["paths"]
-    files = [
+    def write(name: str, raw: bytes) -> dict:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        return {"path": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+    def document(name: str, value: dict) -> None:
+        write(name, json.dumps(value).encode())
+
+    def pin(claim: dict) -> dict:
+        return {key: claim[key] for key in ("bytes", "sha256")}
+
+    package = "models/demo"
+    record = f"{package}/asset.record.json"
+    asset = "anatomy:fixture:demo"
+    revision = "r01"
+    export = write(f"{package}/model.glb", b"reviewed export")
+    sibling = write(f"{package}/sibling.glb", b"other export")
+    source = write(f"{package}/source.glb", b"replay input")
+    view = write("reviews/capture.jpg", b"reviewed view")
+    unavailable = f"{package}/retired.glb"
+    document(
+        record,
         {
-            "path": item,
-            "reader": reader,
-            "sha256": row["sha256"],
-            "bytes": row["bytes"],
-            "unavailable": row.get("unavailable"),
-        }
-        for item, row in paths.items()
-        for reader in row["readers"]
-    ]
-    selections = [
-        {
-            **assessment.row["export"],
-            "taskId": selection.task_id,
-            "familyId": selection.family_id,
-            "collection": selection.collection,
-        }
-        for selection, assessment in CurrentTeaching(REPO).selected()
-    ]
-    if mutation == "remove":
-        del paths[LIVER]
-    elif mutation == "ref":
-        paths[LIVER]["ref"] = paths.pop(TERMINAL)["ref"]
-    elif mutation == "historical":
-        paths[LIVER]["disposition"] = paths[LIVER_SOURCE]["disposition"]
-        paths[LIVER]["entryId"] = "incorrect-retained-liver"
-        del paths[LIVER]["ref"]
-    elif mutation == "replay":
-        paths[LIVER_SOURCE]["disposition"]["evidence"] = "models/diaphragm/asset.record.json"
-    elif mutation == "unavailable":
-        next(file for file in files if file["path"] == FITTED_HEART)["unavailable"] = None
-    elif mutation == "selection":
-        next(row for row in selections if row["path"] == LIVER)["taskId"] = (
-            "terminal-airspace-study"
-        )
-    original = gate._document
-    monkeypatch.setattr(
-        gate,
-        "_document",
-        lambda repo, name: document if name == gate.ADMISSION else original(repo, name),
+            "schemaVersion": 2,
+            "assets": [
+                {
+                    "assetId": asset,
+                    "sources": [{"sourceId": "original", "path": "source.glb", **pin(source)}],
+                    "revisions": [
+                        {
+                            "revisionId": revision,
+                            "sourceIds": ["original"],
+                            "exports": [
+                                {"id": name, "localPath": Path(item["path"]).name, **pin(item)}
+                                for name, item in (("model", export), ("sibling", sibling))
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
     )
-    compiled = gate.CompiledLibrary.model_validate({"files": files, "selections": selections})
+    assessment = {
+        "export": export,
+        "task": "Trace the visible branch.",
+        "views": [view],
+        "sources": [{"path": view["path"]}],
+        "axes": [{"score": 3, "observation": "The branch is visible."}] * 4,
+    }
+    task = "trace-branch"
+    owner = "reviews/fixture.json"
+    attribution = {"date": "2026-11-22", "evaluator": "Reviewer", "rubric": {"revision": "fixture"}}
+    digest = assessment_digest(
+        {"owner": owner, "attribution": attribution, "assessment": assessment, "taskId": task}
+    )
+    document(owner, {"schemaVersion": 1, **attribution, "assessments": [assessment]})
+    document(
+        ASSESSMENTS,
+        {
+            "schemaVersion": 1,
+            "attributions": {},
+            "assessments": [
+                {
+                    "path": export["path"],
+                    "taskId": task,
+                    "sha256": digest,
+                    "base": {"path": owner, "sha256": assessment_digest(assessment)},
+                }
+            ],
+        },
+    )
+    document(
+        SELECTIONS,
+        {
+            "schemaVersion": 1,
+            "families": {"demo": {"label": "Demo"}},
+            "collections": [
+                {
+                    "id": "demo",
+                    "label": "Demo",
+                    "families": [
+                        {
+                            "id": "demo",
+                            "exports": [
+                                {
+                                    "ref": {
+                                        "asset": asset,
+                                        "revision": revision,
+                                        "export": "model",
+                                    },
+                                    **pin(export),
+                                    "taskId": task,
+                                    "assessmentSha256": digest,
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+    )
+    document(gate.DELIVERY_INDEX, {"assets": []})
+    reader = {"family": "demo", "route": "library/demo", "role": "family-media"}
+    replay = {"kind": "replay-only", "evidence": record, "reason": "Required for rebuild"}
+    paths = {
+        export["path"]: {
+            **pin(export),
+            "readers": [reader],
+            "ref": {"asset": asset, "revision": revision, "export": "model"},
+        },
+        source["path"]: {
+            **pin(source),
+            "readers": [reader],
+            "entryId": "replay",
+            "disposition": replay,
+        },
+        unavailable: {
+            **pin(sibling),
+            "readers": [reader],
+            "entryId": "retired",
+            "unavailable": "Retired",
+            "disposition": {"kind": "unavailable", "evidence": owner, "reason": "Retired"},
+        },
+    }
+    files = {
+        name: {"path": name, "reader": reader, **pin(row), "unavailable": row.get("unavailable")}
+        for name, row in paths.items()
+    }
+    selection = {**export, "familyId": "demo", "collection": "Demo", "taskId": task}
+
+    def check() -> None:
+        document(gate.ADMISSION, {"schemaVersion": 2, "paths": paths})
+        compiled = gate.CompiledLibrary.model_validate(
+            {"files": list(files.values()), "selections": [selection]}
+        )
+        gate.check_compiled_library(tmp_path, compiled)
+
+    check()
+    if mutation == "remove":
+        del paths[export["path"]]
+    elif mutation == "ref":
+        paths[export["path"]]["ref"] = {"asset": asset, "revision": revision, "export": "sibling"}
+    elif mutation == "historical":
+        row = paths[export["path"]]
+        del row["ref"]
+        row.update(entryId="historical", disposition={**replay, "kind": "historical"})
+    elif mutation == "replay":
+        paths[source["path"]]["sha256"] = files[source["path"]]["sha256"] = "0" * 64
+    elif mutation == "unavailable":
+        files[unavailable]["unavailable"] = None
+    elif mutation == "selection":
+        selection["taskId"] = "different-task"
     with pytest.raises(AssetKitError, match=message):
-        gate.check_compiled_library(REPO, compiled)
+        check()
 
 
 @pytest.mark.parametrize("broken", ["missing", "invalid-pointer", "mismatch"])
@@ -484,7 +591,7 @@ def test_real_compiler_requires_fresh_admission_and_plans_new_revision_route(
 
 def test_worked_library_checks_native_exports_and_rejects_stale_chapter_reviews(monkeypatch):
     selections = _read(SITE / "app/src/content/gallery/library-packages.json")["workedAnatomy"]
-    registry = Workspace.load(REPO, include_legacy_adapters=False).registry
+    registry = Workspace.load(REPO).registry
     study = REPO / "experiments/ultrasound-sweep"
     models = library.worked_library(REPO, registry, study, selections)
     admitted = gate.read_library_admission(REPO, registry).paths

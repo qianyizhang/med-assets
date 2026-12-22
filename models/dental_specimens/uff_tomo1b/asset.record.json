@@ -5,7 +5,6 @@
       "assetId": "anatomy:uff:tomo1b",
       "title": "UFF Tomo1B micro-CT research display",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -59,7 +58,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:uff:ds-uct-002-tomo1b"
           ],
@@ -101,7 +100,8 @@
       "unresolved": [
         "Stored X/Y/Z follow source column/row/slice in metres. Specimen orientation, tooth number and anatomical registration remain unknown.",
         "The space proxy has an exterior connection and an algorithmic closure. Complete root-canal anatomy remains unverified."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

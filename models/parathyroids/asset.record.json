@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:parathyroids",
       "title": "Parathyroid gland locators",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -75,7 +74,7 @@
       "revisions": [
         {
           "revisionId": "z-localization-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/z-localization-r01/README.md",
             "sha256": "8c42c8cbc8dfbe091851697e3931d4b6843b7be095a4f50f8fda7111f242c642"
@@ -136,7 +135,8 @@
       "uses": [],
       "unresolved": [
         "The four source forms are simplified and mirrored. Their positions provide a single atlas example."
-      ]
+      ],
+      "defaultRevision": "z-localization-r01"
     }
   ]
 }

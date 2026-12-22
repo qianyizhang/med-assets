@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:portal-splenic-vein",
       "title": "s1233 portal and splenic vein",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -27,7 +26,7 @@
       "revisions": [
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -110,7 +109,8 @@
       "retirement": null,
       "unresolved": [
         "The combined portal and splenic vein exterior supports 3D venous course and confluence orientation. Separate branch taxonomy, Doppler flow, wall thickness and lumen patency require separate evidence."
-      ]
+      ],
+      "defaultRevision": "r02"
     }
   ]
 }

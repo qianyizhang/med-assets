@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:pharynx-larynx",
       "title": "BodyParts3D pharynx and larynx",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -241,7 +240,7 @@
       "revisions": [
         {
           "revisionId": "r03",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/r03/README.md",
             "sha256": "bfe33a5912b5fd07bd8d21e315fad2779e971214aa0c954393a9aa6bbff9330f"
@@ -316,11 +315,12 @@
             "fj2807-thyro-epiglottic-ligament",
             "fj2808-thyroid-cartilage",
             "fj2809-transverse-arytenoid"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/pharynx_larynx/r03"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
             "sha256": "09887f58780a5a48f1d406d4fb46a1ed65ff044ed1a10fa7d5b1ed62e7870353"
@@ -402,7 +402,8 @@
       "uses": [],
       "unresolved": [
         "The scoped review supports the selected surface landmarks. Airway and swallowing mechanics have separate evidence."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

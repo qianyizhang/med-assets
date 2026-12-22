@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:kidney-left",
       "title": "s1233 left kidney",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -27,7 +26,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -105,7 +104,8 @@
       "retirement": null,
       "unresolved": [
         "Renal length, other caliper measurements, collecting-system and other internal anatomy, and diagnostic claims remain open. The standalone left kidney r01 review locates both poles and the medial hilar recess at frame 12. Frame 48 confirms the transverse section through the renal body (4/3/3/4, experiments/ultrasound-sweep/development/asset-reviews/left-kidney-standalone-wave-5a/reviews.json)."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

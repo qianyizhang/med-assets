@@ -5,7 +5,6 @@
       "assetId": "assembly:workshop:breathing",
       "title": "Workshop respiratory motion",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -271,7 +270,7 @@
       "revisions": [
         {
           "revisionId": "r1",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:workshop:s1233-static-motion-inputs"
           ],
@@ -444,11 +443,12 @@
               "localPath": "diaphragm_breathing.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild body-systems:respiratory:assembly:thorax-assembly:replay"
         },
         {
           "revisionId": "native-r1",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:workshop:s1233-static-motion-inputs"
           ],
@@ -483,11 +483,12 @@
               "localPath": "Breathing_Assembly.blend"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/breathing/breathing-assembly"
         },
         {
           "revisionId": "dome-motion-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:workshop:breathing-full-assembly"
           ],
@@ -529,7 +530,8 @@
       "unresolved": [
         "The shared Workshop frame does not make deformation or diaphragm attachments patient-specific.",
         "The dome Blender selection has its own seven-object and 121-frame recipe receipt. GLB selectors apply only to the component exports."
-      ]
+      ],
+      "defaultRevision": "dome-motion-r01"
     }
   ]
 }

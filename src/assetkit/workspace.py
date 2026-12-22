@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
+from assetkit.readers import read_consumers
+
 from .curation import (
     CurationStore,
     ExportReview,
@@ -28,6 +30,7 @@ from .delivery import (
 from .errors import AssetKitError
 from .inventory import InventoryReport, build_inventory
 from .models import AssetModel
+from .recovery import RecoveryLocator
 from .registry import AssetRegistry, CoordinateFrame, Part, Provenance, VoxelGrid
 from .sweep_loads import SweepLoadBudgets
 from .ultrasound_reviews import (
@@ -67,6 +70,7 @@ class ConsumerSummary(AssetModel):
 
 
 class FindResult(AssetModel):
+    undeclared_files: tuple[dict[str, str], ...] = ()
     query: str
     assets: tuple[AssetSummary, ...] = ()
     parts: tuple[PartSummary, ...] = ()
@@ -74,6 +78,7 @@ class FindResult(AssetModel):
 
 
 class AssetHeader(AssetModel):
+    default_revision: str | None = None
     id: str
     title: str
     kind: str
@@ -86,6 +91,7 @@ class AssetHeader(AssetModel):
 
 
 class ShowExportView(AssetModel):
+    recovery: RecoveryLocator | None = None
     id: str
     path: str
     format: str
@@ -102,6 +108,8 @@ class ShowExportView(AssetModel):
 
 
 class ShowRevisionView(AssetModel):
+    retention_reason: str | None = None
+    release_version: str | None = None
     id: str
     status: str
     recipe: str | None = None
@@ -178,44 +186,62 @@ class Workspace:
         cls,
         repo: Path,
         *,
-        include_legacy_adapters: bool = True,
         inspect_glbs: bool = False,
         review_target: str | None = None,
         pending_record: tuple[str, dict[str, Any]] | None = None,
+        strict_exports: bool = False,
     ) -> Workspace:
         root = repo.resolve()
         registry = AssetRegistry.load(
             root,
-            include_legacy_adapters=include_legacy_adapters,
             inspect_glbs=inspect_glbs,
             pending_record=pending_record,
+            strict_exports=strict_exports,
         )
         review_paths = (
-            registry.match_target(review_target)[1]
-            if review_target is not None and not include_legacy_adapters
-            else None
+            registry.match_target(review_target)[1] if review_target is not None else None
         )
         return cls(
             repository=root,
             vocab=ConceptGraph.load(root),
             registry=registry,
-            delivery=DeliveryGraph.load(
-                root, include_legacy_adapters=include_legacy_adapters, registry=registry
-            ),
+            delivery=read_consumers(root, registry=registry),
             curation=CurationStore.load(
                 root,
-                include_legacy_adapters=include_legacy_adapters,
                 registry=registry,
                 review_paths=review_paths,
             ),
         )
 
-    def validate(self) -> list[str]:
+    def validate(self, *, strict_pins: bool = False) -> list[str]:
         self.vocab.validate()
         warnings = self.registry.validate(self.vocab)
-        warnings.extend(self.delivery.validate(self.registry))
+        warnings.extend(self.delivery.validate(self.registry, strict_pins=strict_pins))
         self.curation.validate()
         return warnings
+
+    @classmethod
+    def check_contracts(cls, repo: Path) -> tuple[Workspace, list[str]]:
+        """Validate package bytes or pointer identities and resolve governed readers."""
+        workspace = cls.load(repo, strict_exports=True)
+        from med_assets.teaching import ASSESSMENTS, CurrentTeaching
+
+        from .registry import BytePin, ExportRef
+
+        if (repo / ASSESSMENTS).is_file():
+            for item, _ in CurrentTeaching(repo).selected():
+                if item.pin is None:
+                    raise AssetKitError("Missing selection pin")
+                ref = ExportRef.from_json(item.ref, context=item.task_id)
+                export = workspace.registry.require_export(ref, expected=BytePin(*item.pin))
+                if export.local_path != repo.resolve() / (item.checkout_path or item.path):
+                    raise AssetKitError(
+                        f"Selection does not resolve the assessed export: {ref.key}"
+                    )
+        workspace.registry.validate_maintenance(
+            {selection.export_path for selection in workspace.curation.selections}
+        )
+        return workspace, workspace.validate(strict_pins=True)
 
     def counts(self) -> dict[str, int]:
         return {
@@ -235,7 +261,17 @@ class Workspace:
         )
 
     def impact(self, target: str) -> ImpactResult:
-        return self.delivery.impact(target, self.registry, self.curation, repo=self.repository)
+        matched = [
+            (a, r, e)
+            for a, r, e in self.registry.iter_exports()
+            if target in {a.id, a.owner_dir, e.path, f"{a.id}@{r.id}:{e.id}"}
+        ]
+        extra = (
+            load_ultrasound_reviews(self.repository, self.registry, exports=matched)
+            if matched
+            else ()
+        )
+        return self.delivery.impact(target, self.registry, self.curation, extra_reviews=extra)
 
     def bundle(self, consumer_id: str) -> RuntimeBundle:
         return self.delivery.bundle_for(consumer_id, self.registry)
@@ -265,6 +301,13 @@ class Workspace:
 
     def plan_r2_sync(self) -> list[R2SyncItem]:
         return self.curation.plan_r2_sync(self.registry, self.delivery)
+
+    def undeclared_files(self) -> list[dict[str, str]]:
+        from .other_files import unregistered
+
+        owned = {str(a.source_manifest) for a in self.registry.assets}
+        owned.update(e.path for _, _, e in self.registry.iter_exports())
+        return unregistered(self.repository, owned)
 
     def find(self, query: str) -> FindResult:
         """Discover assets, parts, or consumers matching a case-insensitive query."""
@@ -325,6 +368,9 @@ class Workspace:
         return FindResult(
             query=query,
             assets=tuple(assets_hit),
+            undeclared_files=tuple(
+                row for row in self.undeclared_files() if needle in row["path"].lower()
+            ),
             parts=tuple(parts_hit),
             consumers=tuple(consumers_hit),
         )
@@ -385,6 +431,7 @@ class Workspace:
                         )
                         exports_out.append(
                             ShowExportView(
+                                recovery=exp.recovery,
                                 id=exp.id,
                                 path=exp.path,
                                 format=exp.format,
@@ -404,6 +451,8 @@ class Workspace:
                         continue
                     revisions_out.append(
                         ShowRevisionView(
+                            retention_reason=rev.retention_reason,
+                            release_version=rev.release_version,
                             id=rev.id,
                             status=rev.status,
                             recipe=rev.recipe,
@@ -447,6 +496,7 @@ class Workspace:
                 return ShowAssetResult(
                     target=target,
                     asset=AssetHeader(
+                        default_revision=asset.default_revision,
                         id=asset.id,
                         title=asset.title,
                         kind=asset.kind,

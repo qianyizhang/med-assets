@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:parotid-pair",
       "title": "Parotid outer envelopes",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -84,7 +83,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-02",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/source-candidate-02/README.md",
             "sha256": "01abdf61f64e6389519fc77ef8460ae47531e915d54a23646b7f920017115698"
@@ -119,11 +118,12 @@
           "partIds": [
             "parotid-gland-l-parotid-gland-l",
             "parotid-gland-r-parotid-gland-r"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/parotid_glands/source-candidate-02"
         },
         {
           "revisionId": "source-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/source-shared-r01/README.md",
             "sha256": "03056a0042703c52690549a1c2c3d265f51125eaba09d73db92377ba0c137eeb"
@@ -164,7 +164,8 @@
       "uses": [],
       "unresolved": [
         "Named source frame. Deep lobes and ducts have separate teaching context."
-      ]
+      ],
+      "defaultRevision": "source-shared-r01"
     }
   ]
 }

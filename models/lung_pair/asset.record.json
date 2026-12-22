@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:female-lung-pair",
       "title": "HRA female paired lung segments",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -117,7 +116,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:recipe:teaching-economy-r01"
@@ -163,7 +162,8 @@
       "uses": [],
       "unresolved": [
         "Native source scope includes open annotation boundaries and supplied intrapulmonary context. No whole-body registration, breathing or clinical validation."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:hypothalamus",
       "title": "BodyParts3D hypothalamus envelope pair",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -48,7 +47,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:bp3d:hypothalamus-members"
           ],
@@ -87,7 +86,8 @@
       "uses": [],
       "unresolved": [
         "The third ventricle and pituitary are relative view context. No nucleus labels, tissue subdivision or exact portable source rebuild."
-      ]
+      ],
+      "defaultRevision": "source-candidate-01"
     }
   ]
 }

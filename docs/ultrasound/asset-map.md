@@ -117,7 +117,7 @@ The [independent follow-up](../../records/campaigns/ultrasound-refinement/wave-4
 
 ## Key readers & verification entry points
 
-- **AssetKit registry & impact:** `uv run assetkit validate`, `uv run assetkit --native-only find <term>`, `uv run assetkit --native-only impact <export-ref>`
+- **AssetKit registry & impact:** `uv run assetkit validate`, `uv run assetkit find <term>`, `uv run assetkit impact <export-ref>`
 - **Workbench & review packages:** `experiments/ultrasound-sweep/development/asset-reviews/*/reviews.json` (plus the [Workbench frontend](../../sites/workbench/ultrasound/frontend/) for chapter requirements and open gaps)
 - **Gallery discovery & admission:** `sites/anatomy-gallery/library-admission.json`, `sites/anatomy-gallery/tools/ultrasound_discovery.py`, `sites/anatomy-gallery/tools/ultrasound_progress.py`
 - **Repository gates:** `uv run python tools/verify.py offline` and `uv run python tools/verify.py payload-integrity`

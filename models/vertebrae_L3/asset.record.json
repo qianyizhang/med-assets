@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:l3-vertebra",
       "title": "s1233 L3 vertebra",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -50,7 +49,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "bfc44b01c6f1d5be167595aa54d5d2a999f5511a739df77c4fb28d91ad372487"
@@ -89,7 +88,8 @@
       "uses": [],
       "unresolved": [
         "The study covers the named s1233 surface. It stays separate from the BodyParts3D L3–L4 teaching assembly."
-      ]
+      ],
+      "defaultRevision": "metadata-cleanup-r01"
     }
   ]
 }

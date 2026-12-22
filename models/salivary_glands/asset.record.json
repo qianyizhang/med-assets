@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:major-salivary-glands",
       "title": "Major salivary gland pairs and regional context",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -188,7 +187,7 @@
       "revisions": [
         {
           "revisionId": "z-native-scoped-r02",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/z-native-scoped-r02/README.md",
             "sha256": "c5162686cefedbc95b61ded538342ebceb6eba9b7e1817ef1b21adafa930514e"
@@ -267,11 +266,12 @@
             "submandibular-gland-r-source-display",
             "superficial-part-of-masseter-l-source-display",
             "superficial-part-of-masseter-r-source-display"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/salivary_glands/z-native-scoped-r02"
         },
         {
           "revisionId": "z-native-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/z-native-shared-r01/README.md",
             "sha256": "08f7568752cc086dfb9dc9553af226a369a159a434a0c690af3fb0c69ed7398d"
@@ -356,7 +356,8 @@
       "uses": [],
       "unresolved": [
         "The parent gland/duct pair and added context use the same native atlas frame. Duct lumen continuity remains outside scope."
-      ]
+      ],
+      "defaultRevision": "z-native-shared-r01"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:blood-cell-forms",
       "title": "Authored blood-cell forms",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -82,7 +81,7 @@
       "revisions": [
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:recipe:teaching-economy-r01"
@@ -120,7 +119,7 @@
         },
         {
           "revisionId": "native-r05",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:authored:blood-cells-baked"
           ],
@@ -144,14 +143,16 @@
               "localPath": "source/blood-cell-authored-study-r05-public.blend"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/blood_cell_study/authored-r05"
         }
       ],
       "uses": [],
       "unresolved": [
         "The baked source replay is separate from the earlier procedural rebuild whose exact geometry could not be repeated.",
         "The authored proportions use arbitrary display units. Anatomical scale and placement are unverified."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

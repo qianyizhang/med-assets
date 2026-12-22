@@ -57,19 +57,19 @@ uv run assetkit compile --target gallery
 uv run assetkit compile --target r2
 ```
 
-A bundle preserves one item per use, including its transform. Totals count each pinned export once. Check each item’s storage status and digest before runtime use. Both default and native-only R2 projections include demand from exact maintained selections. The transport owner controls upload admission.
+A bundle preserves one item per use, including its transform. Totals count each pinned export once. Check each item’s storage status and digest before runtime use. R2 projections include demand from exact maintained selections. The transport owner controls upload admission.
 
 Gallery Library entries and recipe inputs appear in `impact`. A candidate Library route can list several downloads without loading any of them. The [Gallery release guide](../../docs/gallery/asset-library.md#making-a-release-selection) describes how to update those bindings.
 
-Default queries include directory-discovered files with status `legacy-candidate`. An exact governed export path resolves through its owner record. Use `--native-only` for acceptance of a governed dependency.
+Search with `assetkit find liver` to see declared models, parts, consumers and matching `undeclared_files` in one response. File results show the path, role and availability. Only package declarations supply revision IDs and export pins. Use `assetkit validate --strict` before adopting a dependency.
 
 ## Inspect a teaching review
 
 Use the export key to see the task, scores and evidence attached to the exact file.
 
 ```sh
-uv run assetkit --native-only show anatomy:hra:liver@r02:teaching-economy
-uv run assetkit --native-only show anatomy:s1233:liver-window@r01:liver
+uv run assetkit show anatomy:hra:liver@r02:teaching-economy
+uv run assetkit show anatomy:s1233:liver-window@r01:liver
 uv run assetkit show ultrasound:case:echo-aortic-stenosis:psax-av-section:aortic-valve-cusp-1
 ```
 
@@ -87,6 +87,8 @@ Run `uv run assetkit review check` to validate the maintained teaching register 
 4. Follow the package's replay instructions and reader acceptance. The generic `build` command runs Python entry points, including those that require Blender. An owner-defined JSON recipe uses the package's documented command, as in the [HRA liver rebuild](../../models/liver/exports/teaching-economy-r02/README.md#rebuild). AssetKit verifies the maintained portable recipe's declared source and output pins against the record and local artifacts.
 
 ### Package format
+
+[Revision status](../../docs/adr/0007-assetkit-lifecycle.md) belongs on each revision. Choose one `defaultRevision` for a maintained lineage. Preserve the reason for retaining older revisions.
 
 Every active `asset.record.json` requires integer `schemaVersion: 2` and a nonempty `assets` array. Export `localPath` and recipe paths are relative to their package. A governed input uses the asset, revision and export IDs. For another governed package’s ancillary file, use `{"asset":"<assetId>","member":"<path-in-package>"}`. The [cutover record](../../docs/architecture/location-independent-packages-spec.md#repository-wide-migration) identifies the historical conversion tool and the verified batch revisions.
 

@@ -448,6 +448,15 @@ class TeachingPromotionTests(unittest.TestCase):
         output = self.repo / path
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(raw)
+        if path.endswith(".glb"):
+            record = output.parent / "asset.record.json"
+            data = json.loads(record.read_bytes()) if record.exists() else {"schemaVersion":2, "assets":[{
+                "assetId":"anatomy:fixture:review","revisions":[{"revisionId":"r01","exports":[]}]}]}
+            exports=data["assets"][0]["revisions"][0]["exports"]
+            exports[:]=[e for e in exports if e["localPath"]!=output.name]
+            exports.append({"id":"main" if output.name=="control.glb" else output.stem,
+                            "localPath":output.name,"bytes":len(raw),"sha256":sha256(raw).hexdigest()})
+            record.write_text(json.dumps(data))
         return {"path": path, "sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
 
     def update_views(self):

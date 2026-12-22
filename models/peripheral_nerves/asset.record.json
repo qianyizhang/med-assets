@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:median-wrist",
       "title": "Right median nerve at the wrist",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -78,7 +77,7 @@
       "revisions": [
         {
           "revisionId": "median-wrist-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/median-wrist-r01/README.md",
             "sha256": "b0383350e33405a54de9acc467c724b2827022d9e1ad7c94977e989fecc2ae47"
@@ -125,13 +124,13 @@
       "uses": [],
       "unresolved": [
         "The selected native surfaces support regional skeletal localization. Nerve continuity, passage clearance and clinical use remain outside scope."
-      ]
+      ],
+      "defaultRevision": "median-wrist-r01"
     },
     {
       "assetId": "anatomy:z-anatomy:sciatic-hip",
       "title": "Right sciatic nerve at the hip",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -196,7 +195,7 @@
       "revisions": [
         {
           "revisionId": "sciatic-hip-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/sciatic-hip-r01/README.md",
             "sha256": "4f662338687c04943e87cc995eef81253ef9e75c55e3b292a91a3de75a009f0e"
@@ -241,13 +240,13 @@
       "uses": [],
       "unresolved": [
         "The selected native surfaces support regional skeletal localization. Nerve continuity, passage clearance and clinical use remain outside scope."
-      ]
+      ],
+      "defaultRevision": "sciatic-hip-r01"
     },
     {
       "assetId": "anatomy:z-anatomy:ulnar-elbow",
       "title": "Right ulnar nerve at the elbow",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -336,7 +335,7 @@
       "revisions": [
         {
           "revisionId": "ulnar-elbow-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "exports/ulnar-elbow-r01/README.md",
             "sha256": "c3671698c628fdabb568953d8874cf9859d3d482144ab95b63b99565f7cbab6c"
@@ -375,11 +374,12 @@
             "radius-r",
             "ulna-r",
             "ulnar-nerve-r"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/peripheral_nerves/ulnar-elbow-r01"
         },
         {
           "revisionId": "ulnar-elbow-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/ulnar-elbow-r02/README.md",
             "sha256": "c8d4cae47a6814fb14b491892171f0af91218c181c172ab8c96ad24d63f7e54b"
@@ -424,7 +424,8 @@
       "uses": [],
       "unresolved": [
         "The selected native surfaces support regional skeletal localization. Nerve continuity, passage clearance and clinical use remain outside scope."
-      ]
+      ],
+      "defaultRevision": "ulnar-elbow-r02"
     }
   ]
 }

@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:pituitary",
       "title": "BodyParts3D pituitary exterior",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -46,7 +45,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "README.md",
             "sha256": "6a67dd210e793cf13b1fcc6aab68ac8a0228d0e336ab9abf0ba5fc7331d00f0b"
@@ -85,7 +84,8 @@
       "uses": [],
       "unresolved": [
         "The native exterior supplies an orientation landmark and input to the independent joined stalk assembly."
-      ]
+      ],
+      "defaultRevision": "source-candidate-01"
     }
   ]
 }

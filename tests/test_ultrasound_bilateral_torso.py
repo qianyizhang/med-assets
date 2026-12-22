@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from assetkit.readers import read_consumers
 from assetkit.delivery import DeliveryGraph
 from assetkit.errors import AssetKitError
 from assetkit.registry import AssetRegistry, CoordinateFrame, VoxelGrid
@@ -39,8 +40,8 @@ class BilateralThyroidTorsoTests(unittest.TestCase):
                 CoordinateFrame.model_validate(frame | invalid)
 
     def test_only_the_qualified_standalone_neck_routes_share_this_export(self):
-        registry = AssetRegistry.load(ROOT, include_legacy_adapters=False)
-        graph = DeliveryGraph.load(ROOT, registry=registry, include_legacy_adapters=False)
+        registry = AssetRegistry.load(ROOT)
+        graph = read_consumers(ROOT, registry=registry)
         routes = ("thyroid-left", "thyroid-right", "carotid-left", "carotid-right")
         expected = ("anatomy:bp3d:skin", "s1127-shared-r01", "torso")
         resolved = registry.resolve_export(*expected)

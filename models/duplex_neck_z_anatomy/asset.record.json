@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:duplex-neck",
       "title": "Bilateral Duplex cervical context and skin",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -312,7 +311,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -698,7 +697,8 @@
         }
       ],
       "uses": [],
-      "unresolved": []
+      "unresolved": [],
+      "defaultRevision": "r01"
     }
   ]
 }

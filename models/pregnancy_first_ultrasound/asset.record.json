@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:pregnancy-first",
       "title": "First-trimester ultrasound reference anatomy",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -308,7 +307,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "recipeEvidence": {
             "path": "rebuild.py",
@@ -388,7 +387,7 @@
         },
         {
           "revisionId": "r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/shared-context-r02/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/shared-context-r02/inputs.json",
@@ -429,11 +428,12 @@
               "localPath": "exports/r02/umbilical-cord.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "r03",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/authored-torso-r03/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r03/inputs.json",
@@ -473,11 +473,12 @@
               "triangles": 48000,
               "localPath": "exports/r03/torso.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "maternal-context-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/maternal-context-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/maternal-context-r01/inputs.json",
@@ -517,11 +518,12 @@
               "triangles": 9950,
               "localPath": "exports/maternal-context-r01/maternal-bladder.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "calvarium-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/calvarium-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/calvarium-r01/inputs.json",
@@ -562,11 +564,12 @@
               "localPath": "exports/calvarium-r01/calvarium.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "fetal-landmarks-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/fetal-landmarks-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-landmarks-r01/inputs.json",
@@ -607,11 +610,12 @@
               "localPath": "exports/fetal-landmarks-r01/fetal-bladder.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "fetal-detail-surfaces-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/fetal-detail-surfaces-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/fetal-detail-surfaces-r01/inputs.json",
@@ -688,11 +692,12 @@
               "localPath": "exports/fetal-detail-surfaces-r01/spinal-echoes.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "choroid-plexus-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/choroid-plexus-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/choroid-plexus-r01/inputs.json",
@@ -733,11 +738,12 @@
               "localPath": "exports/choroid-plexus-r01/choroid-plexus.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:sweep:pregnancy-tracks:pregnancy-placenta"
         },
         {
           "revisionId": "early-torso-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/authored-torso-r03/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/authored-torso-r03/inputs.json",
@@ -777,7 +783,8 @@
               "triangles": 48000,
               "localPath": "exports/r03/torso.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:early-pregnancy-track:pregnancy-early"
         }
       ],
       "artifacts": [
@@ -870,7 +877,8 @@
       "retirement": null,
       "unresolved": [
         "These ports support exterior orientation and modeled landmark placement. Clinical dating, nuchal translucency, measurements and diagnosis require separate evidence."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

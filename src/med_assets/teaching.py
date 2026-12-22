@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import os
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 from .artifacts import HEX64, claim_identity, declared_identity, repo_file, source_path, unique_keys
 from .derivatives import AssessmentIdentities
@@ -35,6 +35,8 @@ class Selection(NamedTuple):
     label: str
     shared_owner: str | None
     checkout_path: str | None = None
+    ref: dict | None = None
+    pin: tuple[str, int] | None = None
 
 
 class AcceptedAssessment(NamedTuple):
@@ -123,12 +125,16 @@ def retained_assessment_files(repo, catalog):
     return paths
 
 
-def selections(repo, register=None):
+def selections(repo, register=None, catalog=None):
     repo = repo.resolve()
     if register is None:
         with locked_store(repo):
             check_promotion_journal(repo)
             register = document(repo_file(repo, SELECTIONS))
+    if catalog is None:
+        catalog = document(repo_file(repo, ASSESSMENTS))
+    # An immutable assessment preserves its issued spelling across a package move.
+    issued = {r["sha256"]: r["path"] for r in catalog["assessments"]}
     families = register["families"]
     for identifier, family in families.items():
         valid_id(identifier)
@@ -164,12 +170,16 @@ def selections(repo, register=None):
             require(row_label not in member_labels, f"Ambiguous family label: {label} in {name}")
             member_labels.add(row_label)
             for entry in member["exports"]:
-                path = exact_export(entry["path"])
+                ref = entry["ref"]
+                require("path" not in entry and isinstance(ref, dict) and set(ref) == {"asset", "revision", "export"}
+                        and all(isinstance(v, str) and v.strip() for v in ref.values()), "Invalid maintained export reference")
+                require(entry["assessmentSha256"] in issued, "Stale maintained assessment pin")
+                path = exact_export(issued[entry["assessmentSha256"]])
                 require(path not in chosen, f"Duplicate maintained selection: {path}")
                 digest = entry["assessmentSha256"]
                 require(HEX64.fullmatch(digest or ""), f"Invalid selected assessment pin: {path}")
                 chosen[path] = Selection(path, valid_id(entry["taskId"]), digest, name, identifier,
-                                         family_id, family["label"], label, owner)
+                                         family_id, family["label"], label, owner, ref=ref, pin=claim_identity(entry))
     require(chosen and used_families == families.keys(), "Maintained register is empty or contains unused families")
     return chosen
 
@@ -222,25 +232,33 @@ def validate_assessment(repo, identities, row):
 
 
 class CurrentTeaching:
-    def __init__(self, repo, *, register=None, catalog=None):
+    def __init__(
+        self,
+        repo: Path,
+        *,
+        register: dict[str, Any] | None = None,
+        catalog: dict[str, Any] | None = None,
+    ) -> None:
         self.repo = repo.resolve()
         if register is None and catalog is None:
             with locked_store(self.repo):
                 check_promotion_journal(self.repo)
                 register = document(repo_file(self.repo, SELECTIONS))
                 catalog = document(repo_file(self.repo, ASSESSMENTS))
+        if register is None or catalog is None:
+            raise ValueError("Supply both the teaching register and assessment catalog")
         self.retained_file_claims = catalog.get("retainedFiles", {})
         self.retained_files = retained_assessment_files(self.repo, catalog)
         self.selections = {
             path: selection._replace(checkout_path=self.retained_files.get(path))
-            for path, selection in selections(self.repo, register).items()
+            for path, selection in selections(self.repo, register, catalog).items()
         }
         self.memberships = {(collection["id"], family["id"])
                             for collection in register["collections"] for family in collection["families"]}
         self.attributions = catalog["attributions"]
-        self.entries = {}
+        self.entries: dict[tuple[str, str], dict[str, Any]] = {}
         self.base = {}
-        self.resolved = {}
+        self.resolved: dict[tuple[str, str], AcceptedAssessment] = {}
         self.identities = AssessmentIdentities(self.repo, checkout_paths=self.retained_files)
         self.tasks = {}
         for entry in catalog["assessments"]:
@@ -251,11 +269,12 @@ class CurrentTeaching:
                         f"Unknown accepted teaching family for {path} and task {task_id}")
             self.entries[path, task_id] = entry
 
-    def resolve(self, path, task_id):
+    def resolve(self, path: str, task_id: str) -> AcceptedAssessment:
         if (path, task_id) in self.resolved:
             return self.resolved[path, task_id]
         entry = self.entries.get((path, task_id))
-        require(entry is not None, f"Accepted assessment missing for {path} and task {task_id}")
+        if entry is None:
+            raise ValueError(f"Accepted assessment missing for {path} and task {task_id}")
         base_pin = entry["base"]
         base = repo_file(self.repo, base_pin["path"])
         require(base.is_relative_to(self.repo / "reviews"),
@@ -306,6 +325,7 @@ class CurrentTeaching:
                 continue
             assessment = self.resolve(path, selection.task_id)
             require(assessment.sha256 == selection.assessment_sha256, f"Stale maintained assessment pin: {path}")
+            require(claim_identity(assessment.row["export"]) == selection.pin, f"Changed selection identity: {path}")
             require(assessment.row.get("target", {}).get("status") != "blocked",
                     f"A blocked learner outcome cannot be maintained: {path}")
             entry = self.entries[path, selection.task_id]

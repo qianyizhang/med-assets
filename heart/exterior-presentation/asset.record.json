@@ -5,7 +5,6 @@
       "assetId": "anatomy:heart:opaque-exterior",
       "title": "Opaque cardiac exterior presentations",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -155,7 +154,7 @@
       "revisions": [
         {
           "revisionId": "static-r01",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:cardiac-presentation:workshop-fitted-static"
           ],
@@ -208,11 +207,12 @@
             "left-ventricular-wall",
             "right-ventricular-wall"
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-exterior/static-opaque-exterior"
         },
         {
           "revisionId": "animated-source-r01",
-          "status": "provisional",
+          "status": "retained",
           "sourceIds": [
             "source:cardiac-presentation:repository-original-animation"
           ],
@@ -265,11 +265,12 @@
             "left-ventricular-wall",
             "right-ventricular-wall"
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/cardiac-exterior/animated-source-opaque-exterior"
         },
         {
           "revisionId": "static-r02",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:cardiac-presentation:opaque-static-r01"
           ],
@@ -331,7 +332,8 @@
         "The historical fitted animation remains unavailable at its exact documented identity and unbound.",
         "The static export supports exterior orientation within its reviewed scope. Internal containment, anatomy, clinical approval and live runtime remain unverified.",
         "A separate public reuse license remains unresolved."
-      ]
+      ],
+      "defaultRevision": "static-r02"
     }
   ]
 }

@@ -14,6 +14,7 @@ from typing import Any
 from pydantic import Field, ValidationError
 
 from med_assets.artifacts import claim_identity, source_path, unique_keys
+from med_assets.ultrasound.slicer_topology import validate_closed_slicer_mesh
 
 from .blobs import HEX64, BlobRef, MeshStats, inspect_mesh_bytes, read_verified, safe_path, verify
 from .delivery import ImpactResult
@@ -22,6 +23,7 @@ from .models import AssetModel
 from .package_records import ASSET_ID, RECORD, PackagePaths, record_assets
 from .recovery import observe_export_recovery, parse_recovery, record_recoveries
 from .registry import (
+    REVISION_STATUSES,
     AssetRegistry,
     CoordinateFrame,
     ExportRef,
@@ -85,6 +87,7 @@ class PortCheck(AssetModel):
     export: ShowExportView
     identity: BlobRef
     mesh: MeshStats | None = None
+    closed_slicer_mesh: bool | None = None
     impact: ImpactResult
     inputs: tuple[BlobRef, ...]
 
@@ -123,7 +126,11 @@ def _observe(
     digest, size = _identity_claim(row, path)
     observed = verify(repo, path, digest, size)
     if observed.status == "mismatch":
-        raise AssetKitError(f"Conflicting SHA-256 or byte count for {path}")
+        raise AssetKitError(
+            f"Conflicting SHA-256 or byte count for {path}: "
+            f"expected {digest or 'unpinned'} ({size if size is not None else 'unpinned'} bytes), "
+            f"observed {observed.sha256} ({observed.bytes} bytes)"
+        )
     if observed.status in {"missing", "invalid-pointer"}:
         raise AssetKitError(f"Cannot verify {path}: {observed.status}")
     if observed.status in {"pointer", "pointer-match"} and (digest is None or size is None):
@@ -364,8 +371,8 @@ def _read_asset(
     strict: bool,
 ) -> tuple[list[RecordExport], list[BlobRef], list[BlobRef]]:
     asset_id = doc["assetId"]
-    if strict and doc.get("status") != "provisional":
-        raise AssetKitError(f"Expected the canonical owner and provisional status in {path}")
+    if "status" in doc:
+        raise AssetKitError(f"Lifecycle belongs on revisions in {path}")
     path_for = paths.member
     path_key = "localPath"
 
@@ -415,8 +422,8 @@ def _read_asset(
 
     for revision_id, rev in all_revisions.items():
         context = f"{asset_id}@{revision_id}"
-        if strict and rev.get("status") != "provisional":
-            raise AssetKitError(f"Expected provisional revision {context}")
+        if rev.get("status", "draft") not in REVISION_STATUSES:
+            raise AssetKitError(f"Invalid revision status in {context}")
         if strict and not (rev.get("recipe") or rev.get("recipeEvidence")):
             raise AssetKitError(f"Missing recipe or replay evidence for {context}")
         if "recipeEvidence" in rev:
@@ -548,7 +555,9 @@ def _read_asset(
     return exports, inputs, verified_recipes
 
 
-def export_mesh(repo: Path, observed: BlobRef, *, packed_mesh: bool = False) -> MeshStats | None:
+def export_mesh(
+    repo: Path, observed: BlobRef, *, packed_mesh: bool = False, closed_slicer: bool = False
+) -> MeshStats | None:
     """Check declared statistics against the same hydrated bytes as the verified identity."""
     if observed.status not in {"hydrated", "verified"} or not (
         observed.path.lower().endswith(".glb") or packed_mesh
@@ -556,6 +565,8 @@ def export_mesh(repo: Path, observed: BlobRef, *, packed_mesh: bool = False) -> 
         return None
     assert observed.sha256 is not None and observed.bytes is not None
     raw = read_verified(repo, observed.path, observed.sha256, observed.bytes)
+    if closed_slicer:
+        validate_closed_slicer_mesh(raw, observed.path)
     if packed_mesh and observed.path.endswith(".mesh") and len(raw) >= 8:
         vertices, faces = struct.unpack_from("<2I", raw)
         if vertices and faces and len(raw) == 8 + 12 * (vertices + faces):
@@ -571,13 +582,17 @@ def export_mesh(repo: Path, observed: BlobRef, *, packed_mesh: bool = False) -> 
 
 
 def check_port(
-    repo: Path, expected: PortExpectation, *, allow_lfs_pointer: bool = False
+    repo: Path,
+    expected: PortExpectation,
+    *,
+    allow_lfs_pointer: bool = False,
+    closed_slicer: bool = False,
 ) -> PortCheck:
     """Require exact native ownership, pinned bytes, and the new registration contract."""
     record = load_record(repo, expected.record, strict=True)
     ref = expected.ref
     key = f"{ref.asset}@{ref.revision}:{ref.export}"
-    ws = Workspace.load(repo, include_legacy_adapters=False, review_target=expected.path)
+    ws = Workspace.load(repo, review_target=expected.path)
     shown = ws.show(key)
     if (
         not isinstance(shown, ShowAssetResult)
@@ -625,12 +640,18 @@ def check_port(
         raise AssetKitError(f"Declared triangle count differs from the independent pin for {key}")
 
     observed = _observe(repo, selected.path, selected.row)
+    if closed_slicer and (not selected.is_packed_mesh or observed.status == "pointer-match"):
+        raise AssetKitError(
+            f"Closed slicer verification requires hydrated packed mesh bytes for {key}"
+        )
     mesh = None
     if observed.status == "pointer-match":
         if not allow_lfs_pointer:
             raise AssetKitError(f"Hydrated bytes required for {key}")
     else:
-        mesh = export_mesh(repo, observed, packed_mesh=selected.is_packed_mesh)
+        mesh = export_mesh(
+            repo, observed, packed_mesh=selected.is_packed_mesh, closed_slicer=closed_slicer
+        )
         if (selected.selectors or declared_triangles is not None) and mesh is None:
             raise AssetKitError(f"Cannot verify claimed mesh statistics or selectors for {key}")
         if mesh is not None:
@@ -654,6 +675,7 @@ def check_port(
         export=shown_export,
         identity=observed,
         mesh=mesh,
+        closed_slicer_mesh=True if closed_slicer else None,
         impact=ws.impact(key),
         inputs=record.inputs,
     )

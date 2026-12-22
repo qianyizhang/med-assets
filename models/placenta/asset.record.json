@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:placenta",
       "title": "Full-term HRA placenta",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -125,7 +124,7 @@
       "revisions": [
         {
           "revisionId": "hra-v1-1-r02",
-          "status": "provisional",
+          "status": "retained",
           "recipe": "recipes/rebuild_material_variant.py",
           "recipeEvidence": {
             "path": {
@@ -177,11 +176,12 @@
               "localPath": "exports/hra-v1.1-r02/placenta_full_term.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild ultrasound:recipe:gallery-reference-assets"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/teaching-economy-r01.json",
           "sourceIds": [
             "source:hra:placenta-material-variant"
@@ -227,7 +227,8 @@
       "unresolved": [
         "The exact upstream full-term GLB is an external replay input. A numeric gestational week and case-specific placement remain unspecified.",
         "The retained layers support gross orientation. Tissue appearance, flow and exchange remain unverified."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

@@ -13,9 +13,9 @@ from pydantic import Field
 from .blobs import HEX64
 from .discovery import manifests
 from .errors import AssetKitError
+from .evidence import UltrasoundReview
 from .models import AssetModel
 from .package_records import PackagePaths, record_assets
-from .ultrasound_reviews import UltrasoundReview
 
 if TYPE_CHECKING:
     from .delivery import DeliveryGraph
@@ -218,7 +218,6 @@ class CurationStore:
         cls,
         repo: Path,
         *,
-        include_legacy_adapters: bool = True,
         registry: AssetRegistry | None = None,
         review_paths: set[str] | None = None,
     ) -> CurationStore:
@@ -229,20 +228,18 @@ class CurationStore:
         selections: list[Selection] = []
         qualifications, adoptions = _load_record_curation(root)
         if (root / ASSESSMENTS).is_file():
-            native_exports = None
-            if not include_legacy_adapters:
-                if registry is None:
-                    from .registry import AssetRegistry
+            if registry is None:
+                from .registry import AssetRegistry
 
-                    registry = AssetRegistry.load(root, include_legacy_adapters=False)
-                native_exports = {
-                    (export.path, export.sha256, export.bytes)
-                    for _, _, export in registry.iter_exports()
-                    if export.sha256
-                    and export.bytes
-                    and export.storage_status not in {"mismatch", "invalid-pointer"}
-                    and (review_paths is None or export.path in review_paths)
-                }
+                registry = AssetRegistry.load(root)
+            native_exports = {
+                (export.path, export.sha256, export.bytes)
+                for _, _, export in registry.iter_exports()
+                if export.sha256
+                and export.bytes
+                and export.storage_status not in {"mismatch", "invalid-pointer"}
+                and (review_paths is None or export.path in review_paths)
+            }
             reviews, selections = _load_current_teaching(root, native_exports=native_exports)
         return cls(
             reviews=tuple(reviews),

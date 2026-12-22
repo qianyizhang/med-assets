@@ -5,7 +5,6 @@
       "assetId": "anatomy:bp3d:skin",
       "title": "BodyParts3D outer body envelope",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -394,7 +393,7 @@
       "revisions": [
         {
           "revisionId": "bp3d-envelope-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": {
               "owner": "reviews/skin/2026-10-24-bp3d-envelope-r01-bounded-migration",
@@ -436,11 +435,12 @@
               "localPath": "exports/bp3d-envelope-r01/skin_source_frame.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild ultrasound:recipe:exterior-atlas"
         },
         {
           "revisionId": "teaching-economy-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/teaching-economy-r01/README.md",
             "sha256": "54deb8919bdeb473ac7c75c0d63f3796acae808398bc86832b5cd00eda1635c4"
@@ -483,7 +483,7 @@
         },
         {
           "revisionId": "s1233-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/s1233-shared-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/s1233-shared-r01/inputs.json",
@@ -568,11 +568,12 @@
               "triangles": 146762,
               "localPath": "exports/s1233-shared-r01/torso.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:abdomen-tracks:gallbladder"
         },
         {
           "revisionId": "s1127-shared-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "recipes/s1127-shared-r01/rebuild.py",
           "recipeEvidence": {
             "path": "recipes/s1127-shared-r01/inputs.json",
@@ -649,7 +650,8 @@
               "triangles": 139216,
               "localPath": "exports/s1127-shared-r01/torso.mesh"
             }
-          ]
+          ],
+          "retentionReason": "Used by ultrasound:sweep:carotid-tracks:carotid-right"
         }
       ],
       "uses": [],
@@ -657,7 +659,8 @@
         "The FJ2810 OBJ-to-GLB build environment is external and its replay is unverified. The bounded record preserves the source association and exact GLB.",
         "Direct placement into s1233 is unverified. The ultrasound sweep applies its local fit to the contact window.",
         "The Library teaching edition and the original ultrasound source are distinct exact payloads. The compact edition’s scope is whole-body navigation."
-      ]
+      ],
+      "defaultRevision": "teaching-economy-r01"
     }
   ]
 }

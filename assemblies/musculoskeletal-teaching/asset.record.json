@@ -5,7 +5,6 @@
       "assetId": "assembly:z-anatomy:achilles-context",
       "title": "Right calf, Achilles and heel context",
       "kind": "assembly",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -111,7 +110,7 @@
       "revisions": [
         {
           "revisionId": "context-20261023",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "2026-10-23/README.md",
             "sha256": "51246514975db809884dbcc1c253bc76141c7221436b736e08d58d40757a4c99"
@@ -164,7 +163,8 @@
       "uses": [],
       "unresolved": [
         "The distal tendon seam is unvalidated. This static context is separate from the archived plantarflexion motion scene used by the Body Systems review."
-      ]
+      ],
+      "defaultRevision": "context-20261023"
     }
   ]
 }

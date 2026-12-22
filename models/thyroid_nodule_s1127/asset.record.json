@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:s1127-thyroid-nodule",
       "title": "s1127 thyroid with an authored right mid-lobe nodule",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -47,7 +46,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -165,7 +164,7 @@
         },
         {
           "revisionId": "worked-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "worked_nodule.py",
           "frame": {
             "convention": "voxel-index",
@@ -233,7 +232,8 @@
             "path": "worked_nodule.py",
             "sha256": "c67a5ae55b8d383f020118694a1b3ad3a43990bc1a5bd22a08f61ccf37ce2622",
             "bytes": 3045
-          }
+          },
+          "retentionReason": "Used by ultrasound:case:thyroid-nodule:thyroid-nodule-trans"
         }
       ],
       "artifacts": [],
@@ -260,7 +260,8 @@
         "Irregular nodule and punctate foci are authored teaching pathology inside the CT-derived s1127 r04 bilateral thyroid. The scan does not establish a nodule or calcifications.",
         "The default smooth nodule follows the worked exercise. The optional comparison depicts an irregular margin and punctate foci in the same right lobe.",
         "The model supports location, shape and placement of punctate foci only. Echogenicity and clinical measurements belong to the worked ultrasound. The companion supplies no diagnostic score, biopsy or malignancy assessment."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

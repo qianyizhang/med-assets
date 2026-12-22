@@ -5,7 +5,6 @@
       "assetId": "anatomy:s0189:thyroid",
       "title": "s0189 thyroid source and illustrative exteriors",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -107,7 +106,7 @@
       "revisions": [
         {
           "revisionId": "source-candidate-02",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "provenance/source-candidate-02/migration-2026-10-24/README.md",
             "sha256": "bd67799a6485999307a2074645a4135a735e4666fd407de2f5c22fa41be4ef5d"
@@ -140,11 +139,12 @@
           "qualifications": [],
           "partIds": [
             "thyroid-gland-native-ras-m-thyroid-gland-label"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/thyroid_ct_s0189/illustrative-exterior-r02"
         },
         {
           "revisionId": "illustrative-exterior-r01",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": "illustrative-exterior-r01/README.md",
             "sha256": "10fa32e28403dab237eef27f0ca000bfb1b40bba61616478c4d0a31091e80970"
@@ -177,11 +177,12 @@
           "qualifications": [],
           "partIds": [
             "s0189-thyroid-illustrative-ridge-reduction"
-          ]
+          ],
+          "retentionReason": "Preserve issued Library binding gallery:candidate:library/thyroid_ct_s0189/illustrative-exterior-r01"
         },
         {
           "revisionId": "illustrative-exterior-r02",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/illustrative-exterior-r02/README.md",
             "sha256": "e270dc35504256d671dd8b97e7f31cb2e41d9832b3dbdc765dc7799f1131ecea"
@@ -221,7 +222,8 @@
       "uses": [],
       "unresolved": [
         "Source and presentation derivatives have separate identities. The retained label's metre conversion follows the published 1.5 mm convention. This study is distinct from the s1127 scan sweep."
-      ]
+      ],
+      "defaultRevision": "illustrative-exterior-r02"
     }
   ]
 }

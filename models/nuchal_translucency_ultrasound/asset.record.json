@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:nuchal-translucency",
       "title": "Modeled posterior fetal neck fluid and amnion",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -64,7 +63,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "authored-sweep",
@@ -145,7 +144,8 @@
         "Authored subcutaneous posterior neck fluid and a localized amnion display window on the modeled 12-week fetus.",
         "The exact fetal exterior supplies the skin boundary. Amnion thickness and fluid shape are illustrative editorial choices.",
         "The worked acquisition supplies the diagnostic plane and any measurement. No clinical caliper, diagnostic or risk claim attaches to this geometry."
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }

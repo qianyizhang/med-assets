@@ -54,7 +54,7 @@ The lead owns the campaign ledger under `records/campaigns/ultrasound-refinement
 | Review currency | Current, earlier identity, missing evidence or unrated. Record task, rubric, identity, observations, witnesses and any additional uses. |
 | Decision and owner | Keep, refine, reuse with evidenced placement, source/rebuild, or hold. Give the blocker, owner and the observation that would resolve it. |
 
-Before authoring, query `uv run assetkit --native-only find <structure>`, inspect `uv run assetkit gaps --prefix ultrasound:`, and check the owning workbench and actual scene. An empty gap query can coexist with declared workbench gaps. Use the delivered slot inventory for structural gaps and scoped exception decisions. [AssetKit migration and reader dispositions](../../records/campaigns/assetkit-migration.md)
+Before authoring, query `uv run assetkit find <structure>`, inspect `uv run assetkit gaps --prefix ultrasound:`, and check the owning workbench and actual scene. An empty gap query can coexist with declared workbench gaps. Use the delivered slot inventory for structural gaps and scoped exception decisions. [AssetKit migration and reader dispositions](../../records/campaigns/assetkit-migration.md)
 
 ### Wave 5 mesh preflight
 
@@ -93,7 +93,7 @@ Choose shaping and mesh operations based on the expected anatomy and the defect 
 
 ### Modeled, schematic and atlas-adapted assets
 
-- **Leverage established repository assets first.** Before authoring or repackaging procedural ultrasound geometry, run `uv run assetkit --native-only find <structure>` and inspect canonical packages under `models/` (for example `models/breasts_hra`, `models/lymph_node`, `models/placenta`, `models/heart`, `models/uterus`). Prefer adapting, scaling, placing or sculpting an established anatomical mesh — declaring its upstream `sourceIds` and placement evidence — over decimation-only repackaging of schematic ellipsoids or blobs. Retain a schematic shape only when no stage-appropriate anatomical source exists (for example, early embryonic stages), and label it as schematic.
+- **Leverage established repository assets first.** Before authoring or repackaging procedural ultrasound geometry, run `uv run assetkit find <structure>` and inspect canonical packages under `models/` (for example `models/breasts_hra`, `models/lymph_node`, `models/placenta`, `models/heart`, `models/uterus`). Prefer adapting, scaling, placing or sculpting an established anatomical mesh — declaring its upstream `sourceIds` and placement evidence — over decimation-only repackaging of schematic ellipsoids or blobs. Retain a schematic shape only when no stage-appropriate anatomical source exists (for example, early embryonic stages), and label it as schematic.
 - **Separate governance packaging from anatomical upgrades.** Locking to `≤ 1.5 mm` of an existing procedural field with byte-identical scan rasters is appropriate *only* for governance migration or payload cleanup of an already-acceptable mesh. Do **not** treat a placeholder ellipsoid (such as a smooth oval lymph node, egg-shaped heart or pancake placenta) as anatomical ground truth: when upgrading a placeholder to established anatomy, evaluate against the anatomical reference and intentionally regenerate matched B-mode and overlay frames if the imaged section changes.
 - **Avoid metric Goodharting and brittle micro-patches.** Do not introduce ad-hoc per-vertex coordinate-patch tables (moving a handful of vertices by `< 0.5 mm`) or spend repeated retry loops chasing `≤ 1.0 px` 2D turning-mask margins on complex multi-branch overlapping trees (such as multi-shell breast ducts) when the difference is invisible at teaching zoom. Either sculpt/simplify cleanly for the actual learner view or hold cleanly and move to higher-value anatomical work. [Visual quality target](../guides/visual-quality-target.md#examples-of-surface-form)
 
@@ -193,8 +193,8 @@ uv run assetkit check-port <asset-id>@<rev>:<export> \
   --record <package>/asset.record.json --path <payload> \
   --sha256 <replay-sha> --bytes <replay-bytes> --triangles <replay-triangles>
 uv run assetkit validate
-uv run assetkit --native-only show <asset-id>@<rev>:<export>
-uv run assetkit --native-only impact <asset-id>@<rev>:<export>
+uv run assetkit show <asset-id>@<rev>:<export>
+uv run assetkit impact <asset-id>@<rev>:<export>
 uv run assetkit economy
 uv run assetkit bundle <consumer>
 ```

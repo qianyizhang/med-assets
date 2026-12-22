@@ -82,10 +82,10 @@ def change_selection(member, current, promotion, pin):
                 "This task is maintained. Promote a replacement to change its disposition.")
         return
 
-    replacement = {"path": promotion.export, "taskId": promotion.task_id, "assessmentSha256": pin}
+    replacement = {**teaching_export(current.repo, promotion.export), "taskId": promotion.task_id, "assessmentSha256": pin}
     exports = member["exports"]
     prior_path = promotion.replaces or promotion.export
-    prior = next((index for index, item in enumerate(exports) if item["path"] == prior_path), None)
+    prior = next((index for index, item in enumerate(exports) if prior_path in current.selections and item["ref"] == current.selections[prior_path].ref), None)
     if prior is None:
         if promotion.replaces:
             require(any(item == replacement for item in exports)
@@ -101,7 +101,8 @@ def change_selection(member, current, promotion, pin):
 
 def promotion_member(register, promotion):
     collection = next((item for item in register["collections"] if item["id"] == promotion.collection_id), None)
-    require(collection is not None, f"Unknown teaching collection: {promotion.collection_id}")
+    if collection is None:
+        raise ValueError(f"Unknown teaching collection: {promotion.collection_id}")
     families = register["families"]
     family = families.get(promotion.family_id)
     member = next((item for item in collection["families"] if item["id"] == promotion.family_id), None)
@@ -255,3 +256,26 @@ def recover(repo):
                 and render_scorecard(proposed) == after[SCORECARD], "Promotion journal has incompatible views.")
         apply_journal(repo, journal, before, after)
         return True
+
+
+def teaching_export(repo: Path, path: str) -> dict:
+    """Bind a new teaching selection to the exact package export."""
+    from .package_declarations import package_assets
+    target = repo_file(repo, path)
+    for owner in target.parents:
+        if not owner.is_relative_to(repo):
+            break
+        record = owner / "asset.record.json"
+        if not record.is_file():
+            continue
+        _, assets = package_assets(json.loads(record.read_bytes(), object_pairs_hook=unique_keys), record)
+        rows = [
+            {"ref": {"asset": a["assetId"], "revision": r["revisionId"], "export": e["id"]},
+             "sha256": e["sha256"], "bytes": e["bytes"]}
+            for a in assets for r in a["revisions"] for e in r["exports"]
+            if e.get("localPath") == target.relative_to(owner).as_posix()
+        ]
+        if len(rows) == 1:
+            return rows[0]
+        break
+    raise ValueError(f"Expected one governed teaching export for {path}")

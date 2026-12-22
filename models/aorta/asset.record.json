@@ -5,7 +5,6 @@
       "assetId": "anatomy:s1233:aorta",
       "title": "s1233 aortic surface",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -81,7 +80,7 @@
       "revisions": [
         {
           "revisionId": "metadata-cleanup-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:workshop:s1233-aorta"
           ],
@@ -121,7 +120,7 @@
         },
         {
           "revisionId": "ultrasound-r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "voxel-index",
@@ -229,14 +228,16 @@
               "localPath": "exports/ultrasound-r01/aorta-screening.mesh"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Used by ultrasound:case:abdomen-survey:aorta-long"
         }
       ],
       "uses": [],
       "unresolved": [
         "Workshop placement is retained. The derivative does not establish lumen, flow or clinical measurement.",
         "The ultrasound exterior supports course and orientation. The source label does not resolve aortic wall thickness, flow, pathology or clinical outer-wall calipers."
-      ]
+      ],
+      "defaultRevision": "metadata-cleanup-r01"
     }
   ]
 }

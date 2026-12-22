@@ -4,6 +4,10 @@ Use **Use Cases → Ultrasound Anatomy → Worked exams** in the local Gallery c
 
 [Catalog](catalog.json) lists the visits and pins the chapter-specific Library review identities. Its registered acquisitions record saved frames, approved chapter-scoped exceptions and original-playback holds. A chapter can pair its primary acquisition with a separate anatomy companion. The catalog pins the compact `catalog-objects-*.json` and `catalog-standalone-routes-*.json` files, which declare the media backings and standalone route claims. The [receipt](receipt.json) pins the assembly inputs, catalog and playback archives. `exams.zip` holds the Worked presentation and unique acquisition inputs. `aaa-acquisitions.zip` holds the registered AAA acquisitions. `standalone-additions.zip` holds the duplex and cardiac namespaces and their supporting resources. The Gallery reader restores those files before resolving the Worked aliases that reuse them.
 
+## AssetKit lifecycle migration
+
+The registry migration refreshed seven input hashes in `receipt.json` for three cardiac records and four reader or reseal scripts. The catalog and playback pack identities are unchanged. For a byte comparison of the original Wave 2 receipt, use the pre-migration package at `e7b96bf6`.
+
 ## Restore the playback packs
 
 The Wave 2 HRA seal uses the exact Batch 1 Gallery and Worked predecessors.

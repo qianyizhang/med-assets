@@ -5,7 +5,6 @@
       "assetId": "anatomy:z-anatomy:right-elbow",
       "title": "Right elbow capsule and ligaments",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -79,7 +78,7 @@
       "revisions": [
         {
           "revisionId": "z-elbow-r02",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:z-anatomy:elbow-study"
           ],
@@ -125,13 +124,13 @@
       "uses": [],
       "unresolved": [
         "Static source pose; tendons, muscles, bursae and separate articular cartilage are outside scope."
-      ]
+      ],
+      "defaultRevision": "z-elbow-r02"
     },
     {
       "assetId": "anatomy:z-anatomy:right-knee",
       "title": "Right knee static regional structures",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -220,7 +219,7 @@
       "revisions": [
         {
           "revisionId": "z-knee-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:z-anatomy:knee-study"
           ],
@@ -271,13 +270,13 @@
       "uses": [],
       "unresolved": [
         "Open capsule and source ACL topology warnings remain. No independent cartilage, attachment or motion validation. Fresh exact source replay remains unverified."
-      ]
+      ],
+      "defaultRevision": "z-knee-r01"
     },
     {
       "assetId": "anatomy:z-anatomy:right-rotator-cuff",
       "title": "Right rotator cuff muscle localization",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -337,7 +336,7 @@
       "revisions": [
         {
           "revisionId": "z-rotator-cuff-r01",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:z-anatomy:rotator-cuff-study"
           ],
@@ -380,13 +379,13 @@
       "uses": [],
       "unresolved": [
         "Muscle surfaces preserve their source positioning. Tendon continuity, actions and patient placement are unverified."
-      ]
+      ],
+      "defaultRevision": "z-rotator-cuff-r01"
     },
     {
       "assetId": "anatomy:z-anatomy:right-shoulder",
       "title": "Right shoulder capsule and labrum",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -473,7 +472,7 @@
       "revisions": [
         {
           "revisionId": "z-shoulder-r02",
-          "status": "provisional",
+          "status": "maintained",
           "sourceIds": [
             "source:z-anatomy:shoulder-study"
           ],
@@ -521,7 +520,8 @@
       "uses": [],
       "unresolved": [
         "Native source pose and schematic materials. Two source tessellation faces have zero area."
-      ]
+      ],
+      "defaultRevision": "z-shoulder-r02"
     }
   ]
 }

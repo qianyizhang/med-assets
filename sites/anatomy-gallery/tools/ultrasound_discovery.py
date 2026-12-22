@@ -88,7 +88,7 @@ def refresh_retained_geometry(repo, study, tours, inventory):
     catalog = read(catalog_path)
     sweep_ids = {tour['id'] for tour in tours}
     current = {digest for slug in sweep_ids for digest in inventory['sweepHashes'][slug].values()}
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     native = [exp for _, _, exp in registry.iter_exports() if exp.format == 'mesh']
     backing = retained_worked_geometry(
         repo, catalog, receipt['packs'], current, native=native, refreshing=True,
@@ -106,7 +106,7 @@ def freeze_into(repo, assembled, destination):
     refs = read_player_declaration(assembled / 'references.js', 'abdomenReferences')
     inventory = read(assembled / 'development/asset-inventory.json')
     retained, previous_packs = refresh_retained_geometry(repo, study, tours, inventory)
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     native = {exp.sha256: exp.path for _, _, exp in registry.iter_exports() if exp.format == 'mesh'}
     packs, context = {}, set()
     for tour in tours:
@@ -268,7 +268,7 @@ def prepare_discovery(repo, viewer, public, route_index):
     verify_bytes(catalog_path.read_bytes(), dict(path='catalog.json', **receipt['catalog']))
     catalog = read(catalog_path)
     tours, refs = catalog['tours'], catalog['references']
-    registry = AssetRegistry.load(repo, include_legacy_adapters=False)
+    registry = AssetRegistry.load(repo)
     public.mkdir(parents=True)
     (public / 'geometry').mkdir()
     prepare_pose_exports(repo, registry, public, tours)

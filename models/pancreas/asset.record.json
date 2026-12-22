@@ -5,7 +5,6 @@
       "assetId": "anatomy:hra:pancreas",
       "title": "Female HRA pancreas and context",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -163,7 +162,7 @@
       "revisions": [
         {
           "revisionId": "hra-female-context-r04",
-          "status": "provisional",
+          "status": "retained",
           "recipeEvidence": {
             "path": {
               "owner": "assemblies/bladder-pancreas/recipes/recipe",
@@ -214,11 +213,12 @@
               "localPath": "exports/hra-female-context-r04/pancreas_hra_female_context_r04.glb"
             }
           ],
-          "qualifications": []
+          "qualifications": [],
+          "retentionReason": "Rebuild ultrasound:recipe:gallery-reference-assets"
         },
         {
           "revisionId": "gross-locator-r05",
-          "status": "provisional",
+          "status": "maintained",
           "recipeEvidence": {
             "path": "exports/gross-locator-r05/README.md",
             "sha256": "3ffcf456695364c3f1b9725ed66b5f2e1c514aaa18548a9165993944355fcab4"
@@ -264,7 +264,8 @@
       "uses": [],
       "unresolved": [
         "Cross-atlas placement, duct patency and flow are unverified. R05 supports gross localization in the r04 atlas space."
-      ]
+      ],
+      "defaultRevision": "gross-locator-r05"
     }
   ]
 }

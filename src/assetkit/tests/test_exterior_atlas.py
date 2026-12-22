@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from assetkit import AssetKitError, AssetRegistry, CurationStore, DeliveryGraph
+from assetkit import AssetKitError, AssetRegistry, CurationStore
+from assetkit.readers import read_consumers
 from assetkit.ultrasound import EXTERIOR_ATLAS_CONFIG, read_exterior_atlas
 from med_assets.delivery_catalog import DELIVERY_INDEX
 
@@ -43,7 +44,7 @@ def test_exterior_pins_are_exact_recipe_readers_without_runtime_cost(tmp_path: P
         path.write_bytes((REPO / relative).read_bytes())
 
     registry = AssetRegistry.load_records(tmp_path, (ref.record for ref in atlas.inputs()))
-    graph = DeliveryGraph.load(tmp_path, include_legacy_adapters=False)
+    graph = read_consumers(tmp_path)
     curation = CurationStore()
     assert graph.validate(registry) == []
     for ref in atlas.inputs():

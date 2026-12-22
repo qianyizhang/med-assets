@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -69,13 +70,13 @@ def _check_port(repo: Path, key: str = KEY, *, allow_pointer: bool = True) -> Re
 
 
 def test_native_owner_exact_export_and_source_replay_pin() -> None:
-    result = CliRunner().invoke(app, ["--repo", str(REPO), "--native-only", "show", KEY])
+    result = CliRunner().invoke(app, ["--repo", str(REPO), "show", KEY])
     assert result.exit_code == 0, result.output
     shown = json.loads(result.output)
     assert shown["found"] is True
     assert shown["asset"]["id"] == ASSET
     assert shown["asset"]["sourceManifest"] == RECORD
-    assert shown["asset"]["status"] == "provisional"
+    assert shown["asset"]["status"] == "maintained"
     assert not shown["tasks"]
     assert not shown["qualifications"]
     (review,) = shown["reviews"]
@@ -101,7 +102,7 @@ def test_native_owner_exact_export_and_source_replay_pin() -> None:
     )
     (revision,) = shown["revisions"]
     assert revision["id"] == "r02"
-    assert revision["status"] == "provisional"
+    assert revision["status"] == "maintained"
     assert revision["provenance"]["source"] == SOURCE
     assert revision["provenance"]["subject"] == "HRA female v1.10 reference atlas"
     assert revision["provenance"]["license"] == "CC-BY-4.0"
@@ -185,7 +186,7 @@ def test_owned_selection_round_trip_and_s1233_placement_rejection() -> None:
     assert isinstance(review, Review)
     assert review.id == assessment.sha256
     assert review.sha256 == DIGEST
-    native = Workspace.load(REPO, include_legacy_adapters=False)
+    native = Workspace.load(REPO)
     native_impact = native.impact(KEY)
     assert native_impact.reviews == impact.reviews
     assert native_impact.selections == impact.selections
@@ -225,7 +226,7 @@ def test_owned_selection_round_trip_and_s1233_placement_rejection() -> None:
 
 
 def test_native_show_can_find_recipe_bound_echo_review_by_key() -> None:
-    result = CliRunner().invoke(app, ["--repo", str(REPO), "--native-only", "show", ECHO_REVIEW_ID])
+    result = CliRunner().invoke(app, ["--repo", str(REPO), "show", ECHO_REVIEW_ID])
     assert result.exit_code == 0, result.output
     shown = json.loads(result.output)
     assert shown["kind"] == "review" and shown["found"]
@@ -273,11 +274,13 @@ def test_owned_register_rejects_wrong_assessment_pin(replacement: dict[str, str]
         for collection in register["collections"]
         for family in collection["families"]
         for row in family["exports"]
-        if row["path"] == EXPORT
+        if row["ref"]["asset"] == "anatomy:hra:liver"
     )
     selected.update(replacement)
-    current = CurrentTeaching(REPO, register=register, catalog=catalog)
-    with pytest.raises(ValueError, match="Stale maintained assessment pin"):
+    with pytest.raises(
+        ValueError, match="Invalid maintained export reference|Stale maintained assessment pin"
+    ):
+        current = CurrentTeaching(REPO, register=register, catalog=catalog)
         list(current.selected())
 
 
@@ -354,3 +357,6 @@ def test_check_port_rejects_drift(hra_copy: Path, change: str, message: str) -> 
     result = _check_port(hra_copy, key)
     assert result.exit_code == 2, result.output
     assert message in result.output
+    if change == "changed-payload":
+        assert DIGEST in result.output
+        assert hashlib.sha256(export.read_bytes()).hexdigest() in result.output

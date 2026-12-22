@@ -1,6 +1,6 @@
 # Registered echo chamber walls and lumens
 
-The 35 provisional r01 ports come from the authored echo heart and vessel lofts pinned in [the asset record](asset.record.json). They include all four chamber walls and endocardial lumens, both ventricular outflows, the ascending, arch and descending aortic regions, the three arch branches, the main and right pulmonary arteries, both venae cavae and three papillary muscles. The left-handed echo millimetre frame has +X toward patient left, +Y from apex to base and +Z posterior.
+The 35 maintained r01 ports come from the authored echo heart and vessel lofts pinned in [the asset record](asset.record.json). They include all four chamber walls and endocardial lumens, both ventricular outflows, the ascending, arch and descending aortic regions, the three arch branches, the main and right pulmonary arteries, both venae cavae and three papillary muscles. The left-handed echo millimetre frame has +X toward patient left, +Y from apex to base and +Z posterior.
 
 ## Motion and sectioning
 

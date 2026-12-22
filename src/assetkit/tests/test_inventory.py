@@ -58,7 +58,7 @@ def _sample_registry_and_delivery() -> tuple[AssetRegistry, DeliveryGraph]:
         revisions=(
             Revision(
                 id="torso-survey-r01",
-                status="active",
+                status="maintained",
                 provenance=Provenance(source="HRA female skin v1.3", subject="hra-female"),
                 frame=_authored_frame("hra-breast", "breast"),
                 exports=(
@@ -81,7 +81,7 @@ def _sample_registry_and_delivery() -> tuple[AssetRegistry, DeliveryGraph]:
             ),
             Revision(
                 id="torso-focused-r01",
-                status="active",
+                status="maintained",
                 provenance=Provenance(source="HRA female skin v1.3", subject="hra-female"),
                 frame=_authored_frame("hra-breast", "breast-subareolar"),
                 exports=(
@@ -104,7 +104,7 @@ def _sample_registry_and_delivery() -> tuple[AssetRegistry, DeliveryGraph]:
             ),
             Revision(
                 id="ovary-copy-r01",
-                status="active",
+                status="maintained",
                 exports=(
                     Export(
                         id="donor-shell",
@@ -126,7 +126,7 @@ def _sample_registry_and_delivery() -> tuple[AssetRegistry, DeliveryGraph]:
         revisions=(
             Revision(
                 id="torso-r01",
-                status="active",
+                status="maintained",
                 provenance=Provenance(source="HRA female skin v1.3", subject="hra-female"),
                 frame=_authored_frame("hra-axilla", "axilla"),
                 exports=(
@@ -158,7 +158,7 @@ def _sample_registry_and_delivery() -> tuple[AssetRegistry, DeliveryGraph]:
         revisions=(
             Revision(
                 id="r01",
-                status="provisional",
+                status="draft",
                 exports=(
                     Export(
                         id="envelope",
@@ -172,7 +172,7 @@ def _sample_registry_and_delivery() -> tuple[AssetRegistry, DeliveryGraph]:
             ),
             Revision(
                 id="r02",
-                status="active",
+                status="maintained",
                 exports=(
                     Export(
                         id="envelope",
@@ -328,19 +328,10 @@ def test_format_inventory_report_modes() -> None:
     assert "torso-focused-r01:torso" in dupes_only
 
 
-def test_cli_inventory_live_repo_text_and_json() -> None:
-    runner = CliRunner()
-
-    text_result = runner.invoke(
-        app, ["--repo", str(REPO), "inventory", "--dupes", "-f", "breast", "-n", "5"]
+def test_cli_inventory_live_repo_json() -> None:
+    json_result = CliRunner().invoke(
+        app, ["--repo", str(REPO), "inventory", "--cross-asset", "--json"]
     )
-    assert text_result.exit_code == 0, text_result.output
-    assert "AssetKit Inventory (filter: 'breast')" in text_result.output
-    assert "lactiferous-ducts" in text_result.output
-    assert "torso-survey-r01:torso" not in text_result.output
-    assert "torso-focused-r01:torso" not in text_result.output
-
-    json_result = runner.invoke(app, ["--repo", str(REPO), "inventory", "--cross-asset", "--json"])
     assert json_result.exit_code == 0, json_result.output
     payload = json.loads(json_result.output)
     assert payload["summary"]["assets"] > 0

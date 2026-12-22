@@ -5,7 +5,6 @@
       "assetId": "anatomy:authored:hra-left-retroareolar-cyst",
       "title": "Authored left retroareolar simple cyst",
       "kind": "model",
-      "status": "provisional",
       "concepts": [],
       "sources": [
         {
@@ -15,7 +14,7 @@
           "sourceType": "governed export",
           "sha256": "cc5312ccdaee5bae3b8a78e271b7562eeeaa2e1a8f49f33a04eaa105188d8bce",
           "bytes": 2699348,
-          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -30,7 +29,7 @@
           "sourceType": "governed export",
           "sha256": "516c73cfe90589957692457e268f88837600838dc1c1e26061d1a1497343d697",
           "bytes": 144056,
-          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -45,7 +44,7 @@
           "sourceType": "governed export",
           "sha256": "8463294683db6ebb1bef582406be7aded0de12d3523e72564d6fb0ee4a23ea4f",
           "bytes": 2923556,
-          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -60,7 +59,7 @@
           "sourceType": "governed export",
           "sha256": "ad16c399f033a773921ef1a4372c6b57f4adc370c81abbd9a6f55105e00e20c9",
           "bytes": 1759880,
-          "license": "CC BY 4.0 \u00b7 Human Reference Atlas female breast and skin sources",
+          "license": "CC BY 4.0 · Human Reference Atlas female breast and skin sources",
           "url": "https://humanatlas.io/",
           "ref": {
             "asset": "anatomy:authored:breast-ultrasound",
@@ -79,7 +78,7 @@
       "revisions": [
         {
           "revisionId": "r01",
-          "status": "provisional",
+          "status": "maintained",
           "recipe": "rebuild.py",
           "frame": {
             "convention": "authored-sweep",
@@ -124,7 +123,8 @@
             }
           ]
         }
-      ]
+      ],
+      "defaultRevision": "r01"
     }
   ]
 }
