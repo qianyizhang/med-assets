@@ -113,8 +113,8 @@ teaching-media backup uses its exact checksum list and a recorded member size.
 For Gallery use `{"kind":"gallery","route":"/assets/<sha256>/<name>"}`.
 The public delivery index must bind the exact route, byte count and digest.
 Validation succeeds offline with matching local bytes, a matching LFS
-pointer, or an absent historical file and its verified recovery metadata. Use
-the [transport restore procedure](../../transport/README.md#restore-an-archived-collection) to recover payload bytes for an old recipe.
+pointer, or an absent source or export with verified recovery metadata. Use
+the [transport restore procedure](../../transport/README.md#restore-an-archived-collection) to recover payload bytes before replay. [On-demand Blender sources](../../transport/README.md#editable-blender-sources) keep their original package paths.
 
 Use the [package change safeguards](DESIGN.md#safeguards-for-package-changes) for evidence, qualification, and retirement. For hydration and archived recovery, use the [transport workflow](../../transport/README.md).
 

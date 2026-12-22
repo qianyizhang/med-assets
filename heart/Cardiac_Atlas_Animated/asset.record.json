@@ -51,7 +51,7 @@
           "evidence": [
             {
               "path": "exports/shared-source-r01/README.md",
-              "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+              "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
             },
             {
               "path": "README.md",
@@ -75,7 +75,12 @@
             "Native coordinate values are Blender units with a scene scale of 0.025 metres per unit."
           ],
           "license": "Project-authored analytic Cardiac Atlas. No separate public reuse license is declared.",
-          "subject": "Procedural Cardiac Atlas animated rig"
+          "subject": "Procedural Cardiac Atlas animated rig",
+          "recovery": {
+            "kind": "collection",
+            "collection": "imported-blender-sources-04",
+            "member": "heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend"
+          }
         },
         {
           "sourceId": "source:cardiac-atlas:original-clinical-motion",
@@ -118,7 +123,7 @@
           "registration": "Shared source/export coordinate relationship documented; not patient-registered.",
           "registrationEvidence": {
             "path": "exports/shared-source-r01/README.md",
-            "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+            "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
           }
         },
         {
@@ -137,7 +142,7 @@
           "registration": "Shared source/export coordinate relationship documented; not patient-registered.",
           "registrationEvidence": {
             "path": "exports/shared-source-r01/README.md",
-            "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+            "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
           }
         },
         {
@@ -156,7 +161,7 @@
           "registration": "Shared source/export coordinate relationship documented; not patient-registered.",
           "registrationEvidence": {
             "path": "exports/shared-source-r01/README.md",
-            "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+            "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
           }
         },
         {
@@ -175,7 +180,7 @@
           "registration": "Shared source/export coordinate relationship documented; not patient-registered.",
           "registrationEvidence": {
             "path": "exports/shared-source-r01/README.md",
-            "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+            "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
           }
         },
         {
@@ -194,7 +199,7 @@
           "registration": "Shared source/export coordinate relationship documented; not patient-registered.",
           "registrationEvidence": {
             "path": "exports/shared-source-r01/README.md",
-            "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+            "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
           }
         },
         {
@@ -270,7 +275,7 @@
           "qualifications": [],
           "recipeEvidence": {
             "path": "exports/shared-source-r01/README.md",
-            "sha256": "85a34d5215d8a8224c3ff2b256494a9d94a8ddde1c7ebc77a2b8acf69bf7f0fb"
+            "sha256": "fa6c3a903c479f6ec018a5cd491f07173205fa3c12d1296f224d1ff02db7ef31"
           },
           "frame": {
             "convention": "glb-y-up-m",
@@ -462,7 +467,12 @@
               "format": "blend",
               "role": "editable-master",
               "partIds": [],
-              "localPath": "Cardiac_Atlas_Animated_Source.blend"
+              "localPath": "Cardiac_Atlas_Animated_Source.blend",
+              "recovery": {
+                "kind": "collection",
+                "collection": "imported-blender-sources-04",
+                "member": "heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend"
+              }
             }
           ],
           "partIds": [],

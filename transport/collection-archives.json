@@ -225,5 +225,57 @@
       "sha256": "6a4fbac844cd7fb2cf5fed474b3c69c5f40aaff6c2848c9da5c77ce9628c9a7f",
       "bytes": 20581
     }
+  },
+  "imported-blender-sources-01": {
+    "file": "imported-blender-sources-01.zip",
+    "bytes": 17572447,
+    "sha256": "fa248cb1f4a827fc2183b94cb35ca73c77d185dab0de7ba8223769c0f0611dd2",
+    "payloads": 1,
+    "payloadBytes": 17571351,
+    "key": "library/med-assets/collections/fa248cb1f4a827fc2183b94cb35ca73c77d185dab0de7ba8223769c0f0611dd2--imported-blender-sources-01.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/imported-blender-sources-01.json",
+      "sha256": "be9ec4bd73be5c99a4729f3019ce586b37d3768ee18003df820098bdb11927f8",
+      "bytes": 804
+    }
+  },
+  "imported-blender-sources-02": {
+    "file": "imported-blender-sources-02.zip",
+    "bytes": 24889361,
+    "sha256": "fe3e9ef378bd2606c26b05b59fc86dfe9f44d7630b863309c1cce69af80de82b",
+    "payloads": 1,
+    "payloadBytes": 42497262,
+    "key": "library/med-assets/collections/fe3e9ef378bd2606c26b05b59fc86dfe9f44d7630b863309c1cce69af80de82b--imported-blender-sources-02.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/imported-blender-sources-02.json",
+      "sha256": "063d8d6cc2afef1e02d80f519997c4ea731409845ed8bb24d4414d77baaef8a3",
+      "bytes": 796
+    }
+  },
+  "imported-blender-sources-03": {
+    "file": "imported-blender-sources-03.zip",
+    "bytes": 17799850,
+    "sha256": "caee535273d23ba8f6f0b872bf7046e511419affb8302a85c78ca00901ca417f",
+    "payloads": 1,
+    "payloadBytes": 42381432,
+    "key": "library/med-assets/collections/caee535273d23ba8f6f0b872bf7046e511419affb8302a85c78ca00901ca417f--imported-blender-sources-03.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/imported-blender-sources-03.json",
+      "sha256": "b228b1f4cc8c24777758e3a4fffb0758a591d51b464f72caae3d4537cbcfd984",
+      "bytes": 796
+    }
+  },
+  "imported-blender-sources-04": {
+    "file": "imported-blender-sources-04.zip",
+    "bytes": 17803137,
+    "sha256": "62d16f55285f429c501320e8cea54f96575b44cf4ce2dd9e42295dafd8837565",
+    "payloads": 1,
+    "payloadBytes": 42393708,
+    "key": "library/med-assets/collections/62d16f55285f429c501320e8cea54f96575b44cf4ce2dd9e42295dafd8837565--imported-blender-sources-04.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/imported-blender-sources-04.json",
+      "sha256": "91fb172c1f1410cd0f2127e40bbb876d1b5d2e2032117aadceeb11f3bffed2b2",
+      "bytes": 821
+    }
   }
 }

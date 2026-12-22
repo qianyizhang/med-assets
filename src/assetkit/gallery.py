@@ -21,7 +21,7 @@ from .blobs import verify
 from .errors import AssetKitError
 from .models import AssetModel
 from .package_records import PackagePaths, record_assets
-from .recovery import GalleryRecovery, observe_export_recovery
+from .recovery import observe_export_recovery
 from .registry import AssetRegistry, BytePin, Export, ExportRef
 
 CANDIDATE_READER = "sites/anatomy-gallery/app/src/content/gallery/library-compiler.js"
@@ -127,7 +127,7 @@ def _available_native_export(registry: AssetRegistry, path: str, export: Export)
         return True
     if (
         export.storage_status == "missing"
-        and isinstance(export.recovery, GalleryRecovery)
+        and export.recovery is not None
         and export.sha256
         and export.bytes
     ):

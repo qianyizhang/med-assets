@@ -5,7 +5,7 @@
 | Owner | Role |
 | --- | --- |
 | Git | Package records, recipes, identifiers, evidence and provenance. |
-| Git LFS | Active rebuild inputs and canonical working exports. |
+| Git LFS | Frequently edited sources and working exports. |
 | [Object Library](#artifact-backups) | Approved public cold archives, source playback inputs and independent Gallery release recovery (`r2-object-library.landy123007.chatgpt.site`). |
 | [Gallery Site R2](#public-r2-downloads) | Immutable hash-addressed serving bucket for the live Anatomy Gallery Worker (`med-assets-model-survey.landy123007.chatgpt.site`). |
 | [Independent offline verification](../docs/BACKUP_CHECK.md) | Check a separately retained local tree or ZIP against an exact Git commit. |
@@ -16,8 +16,8 @@ See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
 
 | Change or artifact | Destination | Auth / credential | Procedure |
 | --- | --- | --- | --- |
-| Canonical editable sources & reviewed working exports (`<= 15 MiB` or exempted) | **Git / Git LFS** | GitHub push | [Git LFS lifecycle governance](#git-lfs-lifecycle-governance) |
-| Cold bulk source inputs & playback ZIPs (`collection-archives.json`) | **Object Library** | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Artifact backups](#artifact-backups) |
+| Frequently edited sources & reviewed working exports (`<= 15 MiB` or exempted) | **Git / Git LFS** | GitHub push | [Git LFS lifecycle governance](#git-lfs-lifecycle-governance) |
+| On-demand editable sources, cold bulk inputs & playback ZIPs (`collection-archives.json`) | **Object Library** | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Artifact backups](#artifact-backups) |
 | New or updated Gallery release packs (`assets/sha256/<pack-sha256>`) | **Gallery Site R2** | Authorized Gallery staging allowlist | [Gallery release recovery](#gallery-release-recovery) |
 | Public-index `/assets/<sha256>/<name>` writes (`delivery-index.json`) | **Gallery Site R2** | Gallery owner session or upload token | [Upload acceptance](#upload-acceptance) |
 | Independent offline snapshot of a Gallery release (manifest + packs + offline HTML) | **Object Library** (`library/med-assets/gallery/`) | `OBJECT_LIBRARY_UPLOAD_PASSWORD` | [Gallery release recovery](#gallery-release-recovery) |
@@ -33,7 +33,7 @@ See [GLOSSARY.md](../GLOSSARY.md) for canonical storage and release terms.
 
 ### Git LFS lifecycle governance
 
-Use Git LFS for active working sources and reviewed exports. Keep generated
+Use Git LFS for frequently edited sources and reviewed working exports. Keep generated
 ZIPs and cold bulk media in a pinned collection. Review consumers, recovery
 and rights before moving a payload. [Retained asset check](../docs/WORKFLOW.md#retention)
 
@@ -43,6 +43,33 @@ with path-specific exemptions, and stale-exemption checks. Verify hydrated
 objects with `uv run python tools/verify.py payload-integrity`.
 For authorized pointer delivery, push only the reviewed OID and verify a
 fresh GitHub download against its size and SHA-256 before merge.
+
+### Editable Blender sources
+
+A clean checkout can run metadata checks without these four original scenes.
+For editing or replay, restore the needed collection to the repository root.
+For a full Gallery source build restore all four and the [on-demand models](#on-demand-gallery-revisions).
+A matching local file is reused. The restore refuses a different file or linked path.
+Save edits in a new revision so that the original remains recoverable.
+
+| Collection | Original file | Use |
+| --- | --- | --- |
+| `imported-blender-sources-01` | `body/anatomy-workshop-r1/Anatomy_Workshop.blend` | Workshop editing and compact recipe |
+| `imported-blender-sources-02` | `body/breathing/Breathing_Assembly.blend` | Breathing source and dome motion replay |
+| `imported-blender-sources-03` | `heart/Cardiac_Atlas/Cardiac_Atlas.blend` | Static atlas and great vessels |
+| `imported-blender-sources-04` | `heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend` | Editable cardiac rig and shared-source exports |
+
+```sh
+for suffix in 01 02 03 04; do
+  uv run python transport/tools/restore_collection.py "imported-blender-sources-$suffix" || break
+done
+```
+
+For offline replay add `--from-zip PATH` to each restore with the corresponding verified ZIP.
+For loose baked textures, hydrate the donor GLBs and run `uv run python tools/restore_textures.py workshop`
+or `uv run python tools/restore_textures.py cardiac`. Restore keeps the original relative paths and
+the [original import identities](../docs/WORKFLOW.md#import-and-source-integrity).
+Gallery continues to serve the same hash-addressed downloads.
 
 ### On-demand Gallery revisions
 
@@ -84,8 +111,13 @@ uv run python transport/tools/archive_collection.py plan --collection "$COLLECTI
 Use a JSON path array, one repository-relative path per line, or repeated
 `--path` arguments. A rights record can be a repository-relative file or
 a short public attestation supplied with `note:`. The plan checks the selected
-files against Git HEAD and the index. It rejects the immutable import ledger's
-paths and documented restricted content.
+files against Git HEAD and the index. It rejects restricted and local-only content.
+A direct backup may include an imported LFS source only if its hydrated bytes match
+the immutable import checksum and the public Gallery declaration at the original path.
+The import ledger and delivery controls must match HEAD. Imported files cannot enter
+the deferred backup stage. Complete public approval, upload, fresh recovery and
+reader migration before untracking any original. Bind the source and export to the
+verified collection member in the owning package.
 
 Review `.artifacts/r2-backup-plans/<collection>/plan.md` with its matching
 `plan.json`. The plan records source and rights identities, retained readers

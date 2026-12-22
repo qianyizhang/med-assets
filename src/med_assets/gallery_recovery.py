@@ -1,4 +1,4 @@
-"""Resolve a package's declared immutable Gallery model from the delivery cache."""
+"""Resolve pinned model inputs from a package or Gallery admission."""
 
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ from .collection_members import collection_members
 from .delivery_catalog import ADMISSION, DELIVERY_CACHE, DELIVERY_INDEX, verify_gallery_route
 
 
-def gallery_claim(repo: Path, name: str) -> dict | None:
-    """Read and cross-check an owner's Gallery export claim without opening its bytes."""
+def _package_claim(repo: Path, name: str) -> dict | None:
+    """Check the package export against its declared delivery or archive identity."""
     relative = PurePosixPath(source_path(name))
     for owner in relative.parents:
         record_path = repo_file(repo, str(owner / "asset.record.json"), exists=False)
@@ -36,18 +36,28 @@ def gallery_claim(repo: Path, name: str) -> dict | None:
         for revision in asset.get("revisions", [])
         for export in revision["exports"]
         if export.get("localPath") == relative.relative_to(owner).as_posix()
-        and export.get("recovery", {}).get("kind") == "gallery"
+        and "recovery" in export
     ]
     if not rows:
         return None
     if len(rows) != 1:
-        raise ValueError(f"Ambiguous Gallery recovery for {name}")
+        raise ValueError(f"Ambiguous package recovery for {name}")
     (export,) = rows
     claim = {"path": name, "sha256": export["sha256"], "bytes": export["bytes"]}
-    route = export["recovery"]["route"]
+    locator = export["recovery"]
+    if locator["kind"] == "collection":
+        return _collection_claim(repo, name, claim, locator["collection"], locator["member"])
+    if locator["kind"] != "gallery":
+        raise ValueError(f"Unsupported recovery for {name}")
+    route = locator["route"]
     index = json.loads(repo_file(repo, DELIVERY_INDEX).read_bytes(), object_pairs_hook=unique_keys)
     verify_gallery_route(index, route, name, claim_identity(claim))
     return {**claim, "route": route}
+
+
+def gallery_claim(repo: Path, name: str) -> dict | None:
+    claim = _package_claim(repo, name)
+    return claim if claim and "route" in claim else None
 
 
 def archived_model(repo: Path, name: str, row: dict | None = None) -> dict | None:
@@ -65,18 +75,22 @@ def archived_model(repo: Path, name: str, row: dict | None = None) -> dict | Non
         return None
     if disposition["kind"] not in {"replay-only", "historical"}:
         raise ValueError(f"Invalid archived model disposition: {name}")
+    return _collection_claim(repo, name, row, collection, name)
+
+
+def _collection_claim(repo: Path, name: str, row: dict, collection: str, member_path: str) -> dict:
     catalog = repo_file(repo, "transport/collection-archives.json")
     entry = json.loads(catalog.read_bytes(), object_pairs_hook=unique_keys).get(collection)
     if entry is None:
         raise ValueError(f"Unknown model archive: {collection}")
-    member = collection_members(repo, collection, entry).get(name)
+    member = collection_members(repo, collection, entry).get(source_path(member_path))
     if member is None or claim_identity(member | {"path": name}) != claim_identity(row | {"path": name}):
-        raise ValueError(f"Archive differs from the admitted model: {name}")
+        raise ValueError(f"Archive differs from the declared model: {name}")
     return {"path": name, "collection": collection, "sha256": member["sha256"], "bytes": member["bytes"]}
 
 
 def replay_claim(repo: Path, name: str) -> dict | None:
-    return gallery_claim(repo, name) or archived_model(repo, name)
+    return _package_claim(repo, name) or archived_model(repo, name)
 
 
 def replay_input(repo: Path, pin: dict) -> Path:

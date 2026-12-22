@@ -1,6 +1,6 @@
 # Cardiac Atlas shared teaching source
 
-Open the [editable Cardiac Atlas](../../Cardiac_Atlas_Animated_Source.blend) to edit the aorta, chamber walls and other structures in one native scene. These two Gallery lessons share the same aorta and full left ventricular wall in the atlas coordinates.
+[Restore the animated source](../../../../transport/README.md#editable-blender-sources) (`imported-blender-sources-04`). Open `Cardiac_Atlas_Animated_Source.blend` to edit the aorta, chamber walls and other structures in one native scene. These two Gallery lessons share the same aorta and full left ventricular wall in the atlas coordinates.
 
 | Learner task | Export | Contents |
 | --- | --- | --- |

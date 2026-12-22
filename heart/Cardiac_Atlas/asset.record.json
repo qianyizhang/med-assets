@@ -19,7 +19,7 @@
           "evidence": [
             {
               "path": "docs/README.md",
-              "sha256": "6fd10b99941ac566542ae66a4e5d875ccfa5b7a17aa27bb840e53922865d74e0"
+              "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
             },
             {
               "path": "exports/EXPORT_CONTRACT.json",
@@ -29,7 +29,12 @@
           "limitations": [
             "Native coordinate values are Blender units. Scene scale is 0.025 metres per Blender unit.",
             "The origin belongs to the procedural model."
-          ]
+          ],
+          "recovery": {
+            "kind": "collection",
+            "collection": "imported-blender-sources-03",
+            "member": "heart/Cardiac_Atlas/Cardiac_Atlas.blend"
+          }
         },
         {
           "sourceId": "source:cardiac-atlas:geometry-construction",
@@ -47,7 +52,7 @@
             },
             {
               "path": "docs/README.md",
-              "sha256": "6fd10b99941ac566542ae66a4e5d875ccfa5b7a17aa27bb840e53922865d74e0"
+              "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
             }
           ],
           "limitations": []
@@ -196,7 +201,7 @@
           },
           "recipeEvidence": {
             "path": "docs/README.md",
-            "sha256": "6fd10b99941ac566542ae66a4e5d875ccfa5b7a17aa27bb840e53922865d74e0"
+            "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
           },
           "exports": [
             {
@@ -296,7 +301,7 @@
           },
           "recipeEvidence": {
             "path": "docs/README.md",
-            "sha256": "6fd10b99941ac566542ae66a4e5d875ccfa5b7a17aa27bb840e53922865d74e0"
+            "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
           },
           "exports": [
             {
@@ -306,7 +311,12 @@
               "format": "blend",
               "role": "editable-master",
               "partIds": [],
-              "localPath": "Cardiac_Atlas.blend"
+              "localPath": "Cardiac_Atlas.blend",
+              "recovery": {
+                "kind": "collection",
+                "collection": "imported-blender-sources-03",
+                "member": "heart/Cardiac_Atlas/Cardiac_Atlas.blend"
+              }
             }
           ],
           "partIds": [],

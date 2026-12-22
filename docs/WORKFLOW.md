@@ -136,6 +136,13 @@ The default setup includes the MCP server and Blender add-on. The tested pair is
 
 ## Import and source integrity
 
+The original path and checksum describe what was imported. Storage can change
+without a content override. Keep the original ledger, attribution and recipe paths
+intact. For an on-demand source, pin its byte count, SHA-256 and recovery locator
+in the owning package. Follow [direct backup and restore](../transport/README.md#artifact-backups)
+before removing the tracked payload. [Editable Blender sources](../transport/README.md#editable-blender-sources)
+use this contract.
+
 | Record | Contract |
 | --- | --- |
 | [Original checksums](../sources/imports/SHA256SUMS), [import manifest](../sources/imports/asset-manifest.json) | Immutable 2026-10-22 import, 591 extracted members. Earlier records retain original archive identities. |

@@ -162,7 +162,7 @@ def verify_graph(root, entries):
         path = repo_file(root, owner, exists=False)
         checked.add(owner)
         if not path.exists():
-            if path.suffix != ".glb" or replay_claim(root, owner) is None:
+            if path.suffix not in {".glb", ".blend"} or replay_claim(root, owner) is None:
                 raise ValueError(f"Missing maintained recipe input: {owner}")
             continue
         if path.suffix == ".py":

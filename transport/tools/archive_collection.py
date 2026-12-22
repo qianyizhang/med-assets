@@ -343,20 +343,29 @@ def stream_member(root: Path, name: str, size: int, *, destination=None, git_blo
     return content.hexdigest()
 
 
-def imported_paths(root: Path, revision: str) -> set[str]:
+def imported_paths(root: Path, revision: str) -> dict[str, str]:
     raw_ledger = repo_file(root, IMPORTS.as_posix()).read_bytes()
     if raw_ledger != committed_control(root, revision, IMPORTS):
         raise ValueError("The immutable import ledger differs from HEAD")
     return parse_import_paths(raw_ledger)
 
 
-def parse_import_paths(raw: bytes) -> set[str]:
-    return {line.split("  ", 1)[1] for line in raw.decode().splitlines() if line}
+def parse_import_paths(raw: bytes) -> dict[str, str]:
+    result = {}
+    for line in raw.decode().splitlines():
+        if not line:
+            continue
+        sha, name = line.split("  ", 1)
+        if name in result:
+            raise ValueError(f"Duplicate immutable import ledger path: {name}")
+        result[name] = sha
+    return result
 
 
-def check_source_names(names: list[str], imported: set[str], restricted: set[str]) -> None:
+def check_source_names(names: list[str], imported: dict[str, str], restricted: set[str], *,
+                       delivery: dict | None = None) -> None:
     for name in names:
-        if name in imported:
+        if name in imported and (delivery is None or name not in delivery):
             raise ValueError(f"Source is protected by the immutable import ledger: {name}")
         if name in restricted or private_name(name):
             raise ValueError(f"Restricted, private or localOnly archive source: {name}")
@@ -377,9 +386,11 @@ def tree_pointer(root: Path, oid: str, size: int) -> tuple[str, int] | None:
     return None
 
 
-def collect_members(root: Path, revision: str, names: list[str], restrictions) -> list[dict]:
+def collect_members(root: Path, revision: str, names: list[str], restrictions, *,
+                    delivery: dict | None = None) -> list[dict]:
     restricted, restricted_digests = restrictions
-    check_source_names(names, imported_paths(root, revision), restricted)
+    imported = imported_paths(root, revision)
+    check_source_names(names, imported, restricted, delivery=delivery)
     tree = named_tree_entries(root, revision, names)
     index = indexed_files(root, names)
     lfs = lfs_paths(root, names)
@@ -390,6 +401,12 @@ def collect_members(root: Path, revision: str, names: list[str], restrictions) -
         if mode not in (b"100644", b"100755") or index.get(name) != (mode, oid, b"0"):
             raise ValueError(f"Archive source must be a regular tracked file in HEAD and index: {name}")
         pointer, size = tree_pointer(root, oid, size) or (None, size)
+        if name in imported:
+            # Staging permits deletion before upload, so only direct backups get a delivery index.
+            public = (delivery or {}).get(name, {})
+            if (name not in lfs or pointer != imported[name] or
+                    (public.get("sha256"), public.get("bytes")) != (pointer, size)):
+                raise ValueError(f"Import must match the immutable import ledger, LFS and public delivery: {name}")
         if name in lfs and pointer is None:
             raise ValueError(f"Git LFS source lacks a canonical pointer: {name}")
         git_blob = hash_new(object_format, f"blob {size}\0".encode()) if pointer is None else None
@@ -652,7 +669,8 @@ def plan_body(root: Path, collection: str, names: list[str], rights: dict, max_m
     restrictions = documented_restrictions(root, revision, catalog, controls)
     if ledger is None:
         names = check_names(names)
-        members = collect_members(root, revision, names, restrictions)
+        members = collect_members(root, revision, names, restrictions,
+                                  delivery=assets_by_path(controls[PUBLIC_DELIVERY]))
         source = {}
     else:
         members = collect_staged_members(root, revision, ledger, restrictions)
@@ -733,8 +751,8 @@ def plan_markdown(plan: dict, path: Path) -> str:
         f"{totals['lfsFiles']} LFS files ({totals['lfsBytes']:,} bytes) and "
         f"{totals['plainGitFiles']} plain-Git files ({totals['plainGitBytes']:,} bytes).", "",
         f"Public rights evidence · {markdown_text(plan['rightsEvidence'])}", "",
-        "Immutable import paths, documented restricted and local-only content, linked paths, "
-        "and unhydrated LFS pointers were excluded.", "",
+        "Imported sources require matching original, LFS and public Gallery identities. "
+        "Restricted and local-only content, linked paths and unhydrated pointers were excluded.", "",
         "| Chunk | Role | ZIP bytes | Payload files | ZIP SHA-256 |",
         "| --- | --- | ---: | ---: | --- |",
     ]

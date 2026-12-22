@@ -15,12 +15,12 @@ Each clip is four seconds long, with peak inspiration at 1.6 seconds and matchin
 ## Files and attribution
 
 - Reuse the [Workshop meshes](../anatomy-workshop-r1/meshes/) for the resting anatomy. The [animation manifest](animation-manifest.json) pins inputs and clip outputs. The ten derived organ clips were retired from the checkout and Gallery catalog after exact replay. Generate them in scratch for motion, metadata patches or reimport. Only the [authored diaphragm](diaphragm_breathing.glb) is a standalone clip in this package. The [thorax plate](../../lessons/body-systems/display/replay-bindings.json) uses it alongside static Workshop anatomy. Keep the [Breathing attribution](NOTICE.md), [CC BY 4.0](CC-BY-4.0.txt) and [Workshop source notices and licenses](../anatomy-workshop-r1/docs/licenses/) with source-derived assets.
-- [Breathing_Assembly.blend](Breathing_Assembly.blend) is the delivered editable assembly with lung and diaphragm shape keys and neighbor translations at 30 fps, frames 1–121.
+- `Breathing_Assembly.blend` is the delivered editable assembly with lung and diaphragm shape keys and neighbor translations at 30 fps, frames 1–121.
 - [Expiration](expiration.webp) and [inspiration](inspiration.webp) are retained Blender renders. The earlier Site packaged the GLBs as a ZIP and used [a historical component check](test_motion.mjs) with [recorded results](component-qa.json). That JS check expects the original Site's viewer tree and dependencies. Its renderer and image-decoding doubles limited the recorded result to DOM behavior, GLB loading and CPU deformation.
 
 ## Replay and verify
 
-Hydrate the Workshop meshes, diaphragm and editable assembly with Git LFS. Run from the repository root with the project environment and Blender 5.2.3 Release Candidate. Use `--source` on the generator only to select another directory containing the exact static inputs. The assembly command requires the generated clip directory.
+Hydrate the Workshop meshes and diaphragm with Git LFS. [Restore the editable assembly](../../transport/README.md#editable-blender-sources) (`imported-blender-sources-02`) to inspect the original or replay the dome motion. Run from the repository root with the project environment and Blender 5.2.3 Release Candidate. Use `--source` on the generator only to select another directory containing the exact static inputs. The assembly command requires the generated clip directory.
 
 ```sh
 replay_dir="$(mktemp -d)"

@@ -4,7 +4,7 @@
 This is a procedural, anatomically informed educational model. It is not patient-derived, clinically validated, a surgical planning model, a biomechanical simulation, or a diagnostic imaging phantom. Its scale, wall thicknesses, chamber volumes, leaflet motion and timing are illustrative. Do not infer normal ranges, ejection fraction, disease or treatment decisions from it.
 
 ### Open and use
-1. Open `Cardiac_Atlas.blend` in Blender 4.3 or later.
+1. [Restore the static atlas](../../../transport/README.md#editable-blender-sources) (`imported-blender-sources-03`). Open `Cardiac_Atlas.blend` in Blender 4.3 or later.
 2. Select **HEART CONTROL • material + cutaway + pulse**, in **00 CONTROLS**.
 3. In Object Properties → Custom Properties, change:
    - **material_set**: 0 tissue-style; 1 clinical circulation colors; 2 transparent educational shells

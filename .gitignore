@@ -66,6 +66,10 @@ node_modules/
 !/reviews/bronchial_tree/2026-10-25-authored-junction-repair-r07/evidence/display/export-lobar-close.webp
 
 # On-demand files from transport/collection-archives.json
+/body/anatomy-workshop-r1/Anatomy_Workshop.blend
+/body/breathing/Breathing_Assembly.blend
+/heart/Cardiac_Atlas/Cardiac_Atlas.blend
+/heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend
 /experiments/ultrasound-sweep/gallery-discovery/*.zip
 /experiments/ultrasound-sweep/gallery-worked/*.zip
 /reviews/bronchial_tree/2026-11-21-distal-simplification-trial/evidence/left-lobar-close.webp

@@ -258,7 +258,25 @@ inspection views came from direct commits. Their original Git revision preserves
 17 superseded views. The [r05 review](../../reviews/endocrine-locator/adrenal-study-r05/README.md)
 uses the five pixel-identical lossless WebPs. Keep the original masters for lossy portraits.
 
-The Workshop, Breathing and two Cardiac Atlas source BLENDs remain protected
-by the [immutable import ledger](../../sources/imports/SHA256SUMS).
-The collection planner rejects those paths. Current Library and teaching readers
-also use the sources. No archive was issued.
+## Imported originals · 2026-12-22
+
+At `354559ad`, 100 LFS files matched the [original import hashes](../../sources/imports/SHA256SUMS).
+The owner approved public backup plan `f8f9cf96820263fe9ebecf4045745b54943d4953f49354f305be8a14e9000658`
+for the four unchanged [Blender sources](../../transport/README.md#editable-blender-sources).
+The scope includes the animated atlas and grants no additional reuse rights.
+Four independent ZIPs (78 MB) restored all four original paths and hashes from anonymous
+Object Library downloads. A second sync reused every object. This removes 145 MB from
+a hydrated checkout. Original import records and Gallery download identities stay fixed.
+
+Of the remaining 96 imports (108.6 MB), 36 already ship through Gallery.
+Keep all 96 in LFS for now. The most promising retirement is the dated contact sheets.
+
+| Files | MB | Use and decision |
+| ---: | ---: | --- |
+| 22 | 86.86 | Workshop, diaphragm and atlas meshes. Keep active Gallery and replay inputs. |
+| 10 | 7.41 | Cardiac Atlas RAS-mm STLs. Retain issued downloads. |
+| 4 | 0.99 | Two breathing end phases and two synthetic heart views. Retain issued downloads. |
+| 18 | 2.90 | Workshop and heart roughness maps. Keep for baked materials. |
+| 18 | 2.25 | UV layouts. Prove exact regeneration before removing. |
+| 18 | 4.00 | [Spatial contact sheets](../../body/2d-v4/whole-body-anatomy-v4-spatial/contact-sheets/). Retire with their validation references if the original review revision suffices. |
+| 6 | 4.20 | [Synthetic heart imaging](../../heart/synthetic-imaging/beating-heart/imaging/README.md). Keep the NPZ for volume replay and five teaching comparison PNGs. |

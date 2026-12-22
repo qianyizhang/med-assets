@@ -25,7 +25,7 @@
                 "asset": "anatomy:workshop:s1233-body",
                 "member": "README.md"
               },
-              "sha256": "94ca7cbd3a8e3d330e5344bcdda3447d96c3e5458858b3976b130aa1278bef90"
+              "sha256": "5a52373f78a34b4a79d161c67fb5978e8dd73dfc785a63bee31de4b98a34efd5"
             },
             {
               "path": "build.py",

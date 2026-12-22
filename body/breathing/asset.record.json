@@ -60,7 +60,12 @@
               "sha256": "4ae48c46235ffeb7bd28f2e900354d78fcb44ef75711604e3e7fec2905198176"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "imported-blender-sources-02",
+            "member": "body/breathing/Breathing_Assembly.blend"
+          }
         }
       ],
       "parts": [
@@ -142,7 +147,7 @@
           },
           "recipeEvidence": {
             "path": "README.md",
-            "sha256": "3c4d14f86ef5c01adcfd9083d72e663d8025339dabae4793f192d1c87962f739"
+            "sha256": "cfd87060184c7abea3b6278c16d651203e0499700ddfc45dfeff865d8964ce0b"
           },
           "partIds": [],
           "exports": [
@@ -153,7 +158,12 @@
               "format": "blend",
               "role": "editable-master",
               "partIds": [],
-              "localPath": "Breathing_Assembly.blend"
+              "localPath": "Breathing_Assembly.blend",
+              "recovery": {
+                "kind": "collection",
+                "collection": "imported-blender-sources-02",
+                "member": "body/breathing/Breathing_Assembly.blend"
+              }
             }
           ],
           "qualifications": [],

@@ -1,6 +1,6 @@
 # Shared Cardiac Atlas teaching review
 
-The current static great-vessel and ventricular-motion lessons are produced from one [editable atlas](../../../heart/Cardiac_Atlas_Animated/Cardiac_Atlas_Animated_Source.blend). The task-specific GLBs are in the [shared export package](../../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/README.md). Reviewers can inspect the original and updated outputs side by side at the same angle, scale, lighting and phase.
+The current static great-vessel and ventricular-motion lessons are produced from one [editable atlas](../../../transport/README.md#editable-blender-sources) (`imported-blender-sources-04`). The task-specific GLBs are in the [shared export package](../../../heart/Cardiac_Atlas_Animated/exports/shared-source-r01/README.md). Reviewers can inspect the original and updated outputs side by side at the same angle, scale, lighting and phase.
 
 | Task | Matched evidence | Original → updated |
 | --- | --- | --- |

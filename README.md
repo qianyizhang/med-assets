@@ -33,7 +33,7 @@ uv run pytest src/assetkit/tests
 ```
 
 - **Payloads** · [Public downloads and Git/LFS recovery](transport/README.md).
-- **Blender** · [Choose live iteration or headless replay and set up Blender MCP](docs/WORKFLOW.md#blender-workflow).
+- **Blender** · [Restore original editable scenes](transport/README.md#editable-blender-sources) before source replay. [Choose live iteration or headless replay and set up Blender MCP](docs/WORKFLOW.md#blender-workflow).
 - **Backup coverage** · [Exact-tree planning and local byte checks](docs/BACKUP_CHECK.md).
 - **Original import** · [Source identities and current exceptions](docs/WORKFLOW.md#import-and-source-integrity).
 

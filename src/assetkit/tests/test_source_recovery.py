@@ -450,3 +450,34 @@ def test_archived_library_model_requires_its_exact_member_and_restore(tmp_path: 
         AssessmentIdentities(tmp_path).check(claim)
     write(tmp_path, SOURCE, PAYLOAD)
     assert replay_input(tmp_path, claim).read_bytes() == PAYLOAD
+
+
+def test_editable_package_replay_requires_a_bound_collection(tmp_path: Path) -> None:
+    from med_assets.derivatives import AssessmentIdentities
+    from med_assets.gallery_recovery import gallery_claim, replay_input
+    from med_assets.recipe_dependencies import verify_graph
+
+    name = f"{OWNER}/studio.blend"
+    pin = dict(CLAIM, path=name)
+    locator = dict(COLLECTION, member=name)
+    collection(tmp_path, member=name)
+    doc = record(tmp_path, locator)
+    doc["sources"][0]["path"] = "studio.blend"
+    write_json(tmp_path, RECORD, {"schemaVersion": 2, "assets": [doc]})
+    with pytest.raises(ValueError, match="Missing maintained recipe input"):
+        verify_graph(tmp_path, [name])
+    export = dict(CLAIM, localPath="studio.blend", id="rig", recovery=locator)
+    doc["revisions"][0]["exports"].append(export)
+    write_json(tmp_path, RECORD, {"schemaVersion": 2, "assets": [doc]})
+    check_asset_recoveries(tmp_path)
+    assert gallery_claim(tmp_path, name) is None
+    assert name in verify_graph(tmp_path, [name])
+    assert AssessmentIdentities(tmp_path).check(pin) == (DIGEST, SIZE)
+    with pytest.raises(ValueError, match="Restore example"):
+        replay_input(tmp_path, pin)
+    collection(tmp_path, member="models/unrelated.blend")
+    with pytest.raises(ValueError, match="Archive differs"):
+        verify_graph(tmp_path, [name])
+    collection(tmp_path, member=name)
+    write(tmp_path, name, PAYLOAD)
+    assert replay_input(tmp_path, pin).read_bytes() == PAYLOAD

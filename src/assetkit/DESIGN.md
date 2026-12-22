@@ -60,7 +60,7 @@ The real pilot uses one package-owned `asset.record.json` for the revision and e
 
 ### Retain exact outputs for a named use
 
-Track canonical editable inputs, recipes, source and rights records, and the exports needed by maintained readers. Generate routine scan frames, overlays, previews, and delivery inventories in the owning build output. A published lesson, active review, or recovery obligation can require exact bytes. Keep those bytes through the existing delivery, evidence, or archive process and verify the identity on replay or restore.
+Track recipes, source identities and rights records. Keep canonical editable inputs and exports needed by maintained readers in Git LFS or a verified recovery collection. Generate routine scan frames, overlays, previews, and delivery inventories in the owning build output. A published lesson, active review, or recovery obligation can require exact bytes. Keep those bytes through the existing delivery, evidence, or archive process and verify the identity on replay or restore.
 
 Runtime transfer, hydrated checkout size, and retained object size answer different questions. Measure each against a named workload or inventory. Keeping every generated version would simplify exact replay and compound storage. Keeping only recipes would lose outputs whose exact bytes cannot be reproduced.
 

@@ -42,7 +42,7 @@
           "evidence": [
             {
               "path": "README.md",
-              "sha256": "94ca7cbd3a8e3d330e5344bcdda3447d96c3e5458858b3976b130aa1278bef90"
+              "sha256": "5a52373f78a34b4a79d161c67fb5978e8dd73dfc785a63bee31de4b98a34efd5"
             },
             {
               "path": "body-3d-assets/author_clean_sections.py",
@@ -67,7 +67,7 @@
                 "asset": "anatomy:heart:cardiac-atlas-static",
                 "member": "docs/README.md"
               },
-              "sha256": "6fd10b99941ac566542ae66a4e5d875ccfa5b7a17aa27bb840e53922865d74e0"
+              "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
             },
             {
               "path": {
@@ -100,7 +100,7 @@
                 "asset": "anatomy:heart:cardiac-atlas-static",
                 "member": "docs/README.md"
               },
-              "sha256": "6fd10b99941ac566542ae66a4e5d875ccfa5b7a17aa27bb840e53922865d74e0"
+              "sha256": "208e4fd135feeb8113d47702aa1d0712719c87648699e1d989886e4521a7fa1d"
             },
             {
               "path": {
@@ -138,7 +138,12 @@
               "sha256": "87372df39878e0c73903675edc21875fa712a90b22f497ffb55d50a29f210a94"
             }
           ],
-          "limitations": []
+          "limitations": [],
+          "recovery": {
+            "kind": "collection",
+            "collection": "imported-blender-sources-01",
+            "member": "body/anatomy-workshop-r1/Anatomy_Workshop.blend"
+          }
         }
       ],
       "parts": [
@@ -948,7 +953,7 @@
           },
           "recipeEvidence": {
             "path": "REBUILD.md",
-            "sha256": "844bcb2130c5b7931d33b8f117bd2360434cb44b89486bf245dc0da58e2dfcac"
+            "sha256": "9db304472820a4d97fbcc8529c29a4631257fc1d5ebcda10a9b691cbed20a86e"
           },
           "partIds": [
             "liver-surface",
@@ -1273,7 +1278,7 @@
           },
           "recipeEvidence": {
             "path": "REBUILD.md",
-            "sha256": "844bcb2130c5b7931d33b8f117bd2360434cb44b89486bf245dc0da58e2dfcac"
+            "sha256": "9db304472820a4d97fbcc8529c29a4631257fc1d5ebcda10a9b691cbed20a86e"
           },
           "partIds": [],
           "exports": [
@@ -1284,7 +1289,12 @@
               "format": "blend",
               "role": "editable-master",
               "partIds": [],
-              "localPath": "Anatomy_Workshop.blend"
+              "localPath": "Anatomy_Workshop.blend",
+              "recovery": {
+                "kind": "collection",
+                "collection": "imported-blender-sources-01",
+                "member": "body/anatomy-workshop-r1/Anatomy_Workshop.blend"
+              }
             }
           ],
           "qualifications": [],

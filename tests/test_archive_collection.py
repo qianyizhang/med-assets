@@ -24,6 +24,19 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+class ImportedSourceTests(unittest.TestCase):
+    def test_editable_originals_replay_from_the_imported_identity(self):
+        from med_assets.gallery_recovery import replay_claim
+
+        originals = archive.parse_import_paths((ROOT / archive.IMPORTS).read_bytes())
+        for name, digest in originals.items():
+            if name.endswith(".blend"):
+                with self.subTest(path=name):
+                    claim = replay_claim(ROOT, name)
+                    self.assertIn("collection", claim)
+                    self.assertEqual(claim["sha256"], digest)
+
+
 class Reply(io.BytesIO):
     def __init__(self, data, status=200):
         super().__init__(data)
@@ -228,6 +241,31 @@ class ArchiveCollectionTests(unittest.TestCase):
             self.plan(names=["sources/incompressible.txt"], size=1)
         self.assertFalse(self.output.exists())
         self.opener.assert_not_called()
+
+    def test_public_import_requires_original_identity_and_direct_verified_backup(self):
+        name, data = "sources/second.lfs", b"native bytes"
+        original = sha(data)
+        row = {"path": name, "sha256": original, "bytes": len(data)}
+        self.put(str(archive.IMPORTS), f"{original}  {name}\n".encode())
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "immutable import ledger"):
+            self.plan(names=[name])
+        for changed in ({"sha256": sha(b"another")}, {"bytes": len(data) + 1}, {}):
+            self.put(str(archive.PUBLIC_DELIVERY), json.dumps({"assets": [row | changed]}).encode())
+            pin = original if changed else sha(b"original import was different")
+            self.put(str(archive.IMPORTS), f"{pin}  {name}\n".encode())
+            self.commit()
+            with self.assertRaisesRegex(ValueError, "immutable import ledger"):
+                self.plan(names=[name])
+        self.put(str(archive.IMPORTS), f"{original}  {name}\n".encode())
+        self.commit()
+        self.put(str(archive.backup_stage.LEDGER), b'{"schemaVersion":1,"entries":[]}\n')
+        with self.assertRaisesRegex(ValueError, "immutable import ledger"):
+            archive.add_to_stage(self.repo, [name], "batch", "source", "note:Public fixture")
+        plan = self.plan(names=[name])
+        self.assertEqual(plan["members"][0]["sha256"], original)
+        self.apply(plan)
+        self.assertEqual(len(self.fake.posts), 1)
 
     def test_rejects_imports_private_localonly_and_unhydrated_lfs(self):
         self.put("sources/private/source.txt", b"private")
