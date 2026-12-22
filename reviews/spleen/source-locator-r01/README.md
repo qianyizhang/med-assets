@@ -40,6 +40,6 @@ Wrong source SHA, source labels/ontology or camera hash fail before output creat
 - Visual/usefulness: independent actual-pixel review of matched overview, exact detail and complementary views; marker numbers remain interpretable without color-coded anatomy.
 - Anatomy/clinical: unreviewed. Source labels are not ground truth verification.
 - Live runtime: not tested; this is an offline static locator, not a WebGL improvement.
-- Delivery: draft package contains 6 final PNGs plus recipe/checks/compact records. Embedded-raster SVGs are replay intermediates retained privately, not duplicate public payloads. Public transport, Site and merge outcomes remain separate; no successful publication is claimed here.
+- Delivery · [PR #202](https://github.com/qianyizhang/med-assets/pull/202/artifacts/1) holds all six bilingual PNG panels. The [original review tree](https://github.com/qianyizhang/med-assets/tree/e1694f9af9acf74a3390f66da7f955a021acaf86/reviews/spleen/source-locator-r01) preserves the six PNGs with the hashes in [the independent review](independent-review.json). The README changed after that review, so its historical hash applies only to the reviewed draft. The intermediate SVGs remain private.
 
 `render-receipt.json` binds reused V1 neutral renders. V2 changes captions, honest derived-view metadata, input guards and exact detail/locator layout only. Failed harsh-lighting and overflow-layout drafts remain separately retained.

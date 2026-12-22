@@ -6,10 +6,8 @@ This bounded revision gives availability priority in the mechanics and airway
 stages, in English and Chinese. The exchange diagram retains its independent
 gas selector and directional cue.
 
-Related: [#140](https://github.com/qianyizhang/med-assets/issues/140), which remains
-open for full 3D acceptance. Baseline: `45bcb953518783337918845aa826a9d16725fe1c`.
-The open-PR scan on 2026-10-30 found no overlapping fix; the only earlier One Breath
-PR was merged #141.
+[Issue #140](https://github.com/qianyizhang/med-assets/issues/140) is closed.
+The comparison used baseline `45bcb953518783337918845aa826a9d16725fe1c`.
 
 ## Original / Updated behavior
 
@@ -78,60 +76,21 @@ Reviewed production-file SHA-256 values (unchanged after independent review):
 | `app.mjs` | `69795997258972045989b7f02dd49182b8f69e12321687de494e6c2d3bf35eb2` |
 | `state.mjs` | `bd00ae21ef290cbce909fb9b747ae5f1bba2f220056c1cb6c197d7d138df76be` |
 
-## Browser evidence gap and next check
+## Browser evidence
 
-The retained actual missing-model screenshot and desktop/narrow browser findings
-are described in [#140](https://github.com/qianyizhang/med-assets/issues/140).
-Those screenshot bytes are not in this checkout. The earlier offline storyboard
-remains historical model evidence and does not show this UI change.
+[PR #170 screenshots](https://github.com/qianyizhang/med-assets/pull/170/artifacts/1)
+show the updated mechanics screen in English on desktop and Chinese at 485 px.
+The [Chrome check](https://github.com/qianyizhang/med-assets/pull/170#issuecomment-6518769802)
+used `7655a8a59af469d2e0a4b73918f700a4d1928ebc` on October 30, 2026.
+It confirmed the unavailable labels and disabled breath control, then checked
+stage 3, CO₂ selection, language and reset. Matched baseline screenshots, live
+WebGL, camera motion, preview loading and Retry recovery remained outside this
+evidence.
 
-Current matched Original/Updated desktop/narrow captures and real browser
-interaction remain **blocked by unavailable supported runtime**, not passed:
-
-```text
-cloud-agent-desktop --help
-Orbit desktop is unavailable
-
-cloud-agent-browser-runtime show
-Browser runtime failed: The Orbit OS browser launcher requires ORBIT_OS=true and BROWSER_HEADLESS=false
-```
-
-These were availability diagnostics only. No browser was launched, no runtime
-variables were spoofed and the earlier failed Chromium sandbox experiment was
-not repeated. The loopback server, CSP, model identity checks, loader, pinned
-dependencies and protected CI-only runtime probes are unchanged. No model,
-anatomical content, CSS/layout, other task artifact or earlier receipt changed.
-
-Next: use the supported managed preview to compare baseline/current at matching
-desktop and 500 px narrow viewports. Exercise missing/corrupt model → retry →
-recovery; switch EN/中文, stages and reset; inspect preview-present/missing states
-and both exchange directions. Keep this PR draft until the current visible
-status behavior is inspected. Full 3D, smaller-phone, animation/camera and
-clinical acceptance remain separate; no merge or Site publication is included.
-
-## Recovered current browser evidence · published 2026-11-01
-
-The [2026-10-30 supported cloud Chrome receipt](https://github.com/qianyizhang/med-assets/pull/170#issuecomment-6518769802)
-supersedes the blocked-current-UI status above. These are **Updated/current views**
-of reviewed head `7655a8a59af469d2e0a4b73918f700a4d1928ebc`, not matched
-baseline screenshots. App/state code remains unchanged by evidence delivery.
-
-![Updated desktop EN: 3D and motion unavailable](unavailable-en.jpg)
-![Updated narrow Chinese: 485 px content width, unavailable state](narrow-unavailable-zh.jpg)
-
-The actual browser showed unavailable labels and disabled breath control; stage 3,
-CO₂ selection, language and reset were checked in the receipt. These captures
-show the mechanics state only. No live WebGL, animation/camera pass, preview-image
-load/error or current browser missing/corrupt-asset Retry pass is claimed.
-Issue #140 remains open for broader acceptance.
-
-Retention: these are the two canonical recovered current UI screenshots consumed
-by this record and PR #170. Original handoff filenames ended in `.png`, but the
-unchanged bytes are JPEG and are published as `.jpg`:
+[Original JPEGs](https://github.com/qianyizhang/med-assets/tree/626b54dc019d032471cc126a6c0714797b57f25e/lessons/one-breath/review)
+remain available at the evidence commit.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `unavailable-en.jpg` | 47787 | `a8e89e6493318c5845a945febdcd53f44c51815e4776c334626c39624f151466` |
 | `narrow-unavailable-zh.jpg` | 36253 | `92be2f1b6d7afab0c63ada0ddc252045a74bb8a9d153cc3e78ddd973e933bd1f` |
-
-No duplicate captures, model rebuilds or clinical approval are part of delivery.

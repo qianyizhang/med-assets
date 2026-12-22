@@ -20,24 +20,23 @@ Existing review gates are unchanged.
 
 [The scope record](record.json) and [frame summary](frame-summary.json)
 retain all 14 capture states, sampled times, image identities and comparison
-results. The retained original canvas PNGs and display crops are under
-`images/`. Identical captures share one image. Separate provenance and
-independent recheck files bind the exact sources, browser and render results.
+results. [PR #13](https://github.com/qianyizhang/med-assets/pull/13/artifacts/1)
+holds all eight distinct canvas and display pairs. The `images/` paths in the
+records refer to the [original capture directory](https://github.com/qianyizhang/med-assets/tree/755ec0030f9a06ccb34483a8bfb961203f4f7d4b/reviews/runtime/2026-10-23-software-ci-heart-lymph/images).
+Keep the [attribution](ATTRIBUTION.md) with the images.
 
-The [manifest](MANIFEST.json) pins the original `frame-results.json` with the
-full visibility lists and all 2,552 morph evaluations. Restore it into a fresh
-directory with the collection command. Resolve its relative image entries
-against this review directory.
+## Recover the original run
+
+Restore the frame results into a fresh directory. Place the 16 PNGs from
+the pinned revision in `images/` beside the recovered `frame-results.json`.
+The [manifest](MANIFEST.json) lists their original names, sizes and SHA-256
+values under `captureArtifact`. Identical captures share the same bytes.
 
 ```sh
 uv run python transport/tools/restore_collection.py rgc004-heart-lymph-frame-results \
   --output .artifacts/heart-lymph-frame-results
 ```
 
-Pass `--from-zip` with a verified local copy of the collection ZIP to restore
-offline. Full browser screenshots, logs, profiles and temporary paths were
-excluded from the public handoff. The original CI ZIP was recorded as local at
-closeout. The named collection recovers only the handoff frame evidence.
-
-This supplemental evidence remains bound to the exact sources and recorded test
-conditions. The manifest records the local files and recovered raw evidence.
+Pass `--from-zip` with a verified collection ZIP to restore the frame results
+offline. The collection contains only `frame-results.json`. Full browser
+screenshots, profiles and logs remain outside this public handoff.

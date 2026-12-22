@@ -17,9 +17,9 @@ applicability to v2, and reported PASS_WITH_LIMITATIONS after the held-frame
 preference-change correction. Shared state and DOM-harness checks separately
 passed 33 tests; the offline gate passed 248. Actual browser interactions, phone
 layout, preview decoding/error, model Retry and live WebGL/motion/camera remain
-unrun. Broader [#140](https://github.com/qianyizhang/med-assets/issues/140) stays
-open; [draft #183](https://github.com/qianyizhang/med-assets/pull/183) covers the
-bounded illustration control. No clinical acceptance is implied.
+unrun in this check. [PR #183](https://github.com/qianyizhang/med-assets/pull/183)
+merged the illustration control. [Issue #140](https://github.com/qianyizhang/med-assets/issues/140)
+is closed. No clinical acceptance is implied.
 
 Retention: one unchanged, independently reviewed contact sheet is the canonical
 public view for this record and PR #183. No rerender or extra public copies.
