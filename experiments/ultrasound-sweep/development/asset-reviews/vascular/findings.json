@@ -1,0 +1,520 @@
+{
+  "scope": "Historical findings from PR #263. The current player uses different recipes. Scores apply only to the recorded tasks.",
+  "source": "https://github.com/qianyizhang/med-assets/blob/dbe2f21adcc8d349142141fa3312b4ad4d71382f/experiments/ultrasound-sweep/development/asset-reviews/vascular/reviews.json",
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "recipeHash": "ea9f8b85b729df62a86399606821ca961cec3190ee475411738575097bb9fb8f",
+  "records": [
+    {
+      "source": "case",
+      "case": "carotid-normal",
+      "part": "Right VA",
+      "baseline": "0d943e4",
+      "revision": "06a84a9eeb49b7dc76bba51ef9d7b57534b0411d062f77167e797745af3c47dd",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Locate the cut rim of the Right VA wall and trace its open blood channel in two views.",
+      "scores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.006 mm at z=6.2 mm. An independent axial ray passed the distal rim.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray end detail exposes the opening. The oblique and reverse views confirm that the rim bounds the wall rather than a solid plug.",
+        "economy": "14,156 → 320 triangles; position, normal and index buffers 254,856 → 9,600 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.023 mm."
+      },
+      "beforeScores": {
+        "fidelity": 1,
+        "form": 2,
+        "readability": 1,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "An axial ray struck the flat disk sealing the cut, although the authored blood channel is patent.",
+        "form": "Neutral close-up shows a disk over the exposed end; the rim cannot be followed.",
+        "readability": "The grayscale end view obscures the path into the vessel wall.",
+        "economy": "The baseline spends 14,156 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/afcdc86dcf8896.webp",
+        "candidate": "asset-reviews/vascular/47469d82e94c02.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/63c78369095189.webp",
+            "candidate": "asset-reviews/vascular/4e2c36ee46bf53.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/c38ba4546e9ad7.webp",
+            "candidate": "asset-reviews/vascular/6cbd7f2d83250f.webp"
+          }
+        ]
+      },
+      "additionalUses": [
+        {
+          "case": "carotid-plaque"
+        },
+        {
+          "case": "carotid-limited"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "carotid-normal",
+      "part": "Right VA lumen",
+      "baseline": "0d943e4",
+      "revision": "722d1c331d799c1db87381d4b2ec2cc76dcda4fa5d1b6d27bc2266ea14f32853",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Identify the course and caliber of the Right VA blood pool at the case window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.005 mm at z=7.4 mm.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray body remains traceable in both orientations; identifying its anatomical territory also requires its named case context.",
+        "economy": "14,156 → 156 triangles; position, normal and index buffers 254,856 → 4,776 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.018 mm."
+      },
+      "beforeScores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.005 mm at z=7.4 mm.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray body remains traceable in both orientations; identifying its anatomical territory also requires its named case context.",
+        "economy": "The baseline spends 14,156 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/73d14f3f896bec.webp",
+        "candidate": "asset-reviews/vascular/1a322cd93a1990.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/ada73a9facfd75.webp",
+            "candidate": "asset-reviews/vascular/510aaa913e6ffb.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/c4b5be2f939e16.webp",
+            "candidate": "asset-reviews/vascular/09f45e1934a91d.webp"
+          }
+        ]
+      },
+      "additionalUses": [
+        {
+          "case": "carotid-plaque"
+        },
+        {
+          "case": "carotid-limited"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "carotid-normal",
+      "part": "Left IJV",
+      "baseline": "0d943e4",
+      "revision": "e23dcccfa2e292bf92b6ffa82a0df9397155e83cd80d98b4c7aa2a6242ae7e90",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Locate the cut rim of the Left IJV wall and trace its open blood channel in two views.",
+      "scores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.013 mm at z=5.2 mm. An independent axial ray passed the distal rim.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray end detail exposes the opening. The oblique and reverse views confirm that the rim bounds the wall rather than a solid plug.",
+        "economy": "10,156 → 320 triangles; position, normal and index buffers 182,856 → 9,600 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.050 mm."
+      },
+      "beforeScores": {
+        "fidelity": 1,
+        "form": 2,
+        "readability": 1,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "An axial ray struck the flat disk sealing the cut, although the authored blood channel is patent.",
+        "form": "Neutral close-up shows a disk over the exposed end; the rim cannot be followed.",
+        "readability": "The grayscale end view obscures the path into the vessel wall.",
+        "economy": "The baseline spends 10,156 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/24e708dfecf32a.webp",
+        "candidate": "asset-reviews/vascular/e17edf710e00df.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/f74d71232142fe.webp",
+            "candidate": "asset-reviews/vascular/e35807b586b96c.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/b704f576dff06b.webp",
+            "candidate": "asset-reviews/vascular/8d768c80626a31.webp"
+          }
+        ]
+      },
+      "additionalUses": [
+        {
+          "case": "carotid-plaque"
+        },
+        {
+          "case": "carotid-limited"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "carotid-normal",
+      "part": "Left IJV lumen",
+      "baseline": "0d943e4",
+      "revision": "2e9d3f1a6ec74cd599acfa28a2942f924a45794e6c32ca6b3f0561cd7f1609b7",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Identify the course and caliber of the Left IJV blood pool at the case window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.011 mm at z=2.6 mm.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray body remains traceable in both orientations; identifying its anatomical territory also requires its named case context.",
+        "economy": "10,156 → 156 triangles; position, normal and index buffers 182,856 → 4,776 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.045 mm."
+      },
+      "beforeScores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.011 mm at z=2.6 mm.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray body remains traceable in both orientations; identifying its anatomical territory also requires its named case context.",
+        "economy": "The baseline spends 10,156 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/2fdf0101651598.webp",
+        "candidate": "asset-reviews/vascular/6c2e49d16d4922.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/bf816ae53081a8.webp",
+            "candidate": "asset-reviews/vascular/9a14ef1136bca2.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/a2678fda538afc.webp",
+            "candidate": "asset-reviews/vascular/1406d08c422669.webp"
+          }
+        ]
+      },
+      "additionalUses": [
+        {
+          "case": "carotid-plaque"
+        },
+        {
+          "case": "carotid-limited"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "carotid-normal",
+      "part": "Left VA",
+      "baseline": "0d943e4",
+      "revision": "dcf2a230c942e3b28b3ac3c2c11a205310e2e6981da79a2549b89f6564bf2f5e",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Locate the cut rim of the Left VA wall and trace its open blood channel in two views.",
+      "scores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.006 mm at z=6.2 mm. An independent axial ray passed the distal rim.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray end detail exposes the opening. The oblique and reverse views confirm that the rim bounds the wall rather than a solid plug.",
+        "economy": "14,156 → 320 triangles; position, normal and index buffers 254,856 → 9,600 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.023 mm."
+      },
+      "beforeScores": {
+        "fidelity": 1,
+        "form": 2,
+        "readability": 1,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "An axial ray struck the flat disk sealing the cut, although the authored blood channel is patent.",
+        "form": "Neutral close-up shows a disk over the exposed end; the rim cannot be followed.",
+        "readability": "The grayscale end view obscures the path into the vessel wall.",
+        "economy": "The baseline spends 14,156 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/afcdc86dcf8896.webp",
+        "candidate": "asset-reviews/vascular/47469d82e94c02.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/63c78369095189.webp",
+            "candidate": "asset-reviews/vascular/4e2c36ee46bf53.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/c38ba4546e9ad7.webp",
+            "candidate": "asset-reviews/vascular/6cbd7f2d83250f.webp"
+          }
+        ]
+      },
+      "additionalUses": [
+        {
+          "case": "carotid-plaque"
+        },
+        {
+          "case": "carotid-limited"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "carotid-normal",
+      "part": "Left VA lumen",
+      "baseline": "0d943e4",
+      "revision": "8da3b934bca1585c465bb287e37fb24eeb12290ff2e0134027f7b2efe91c086a",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Identify the course and caliber of the Left VA blood pool at the case window.",
+      "scores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.005 mm at z=7.4 mm.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray body remains traceable in both orientations; identifying its anatomical territory also requires its named case context.",
+        "economy": "14,156 → 156 triangles; position, normal and index buffers 254,856 → 4,776 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.018 mm."
+      },
+      "beforeScores": {
+        "fidelity": 4,
+        "form": 2,
+        "readability": 3,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.005 mm at z=7.4 mm.",
+        "form": "The observed outline is a straight tube at this scale. Its transverse dimensions model the case but the longitudinal contour lacks anatomical variation.",
+        "readability": "The gray body remains traceable in both orientations; identifying its anatomical territory also requires its named case context.",
+        "economy": "The baseline spends 14,156 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/73d14f3f896bec.webp",
+        "candidate": "asset-reviews/vascular/1a322cd93a1990.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/ada73a9facfd75.webp",
+            "candidate": "asset-reviews/vascular/510aaa913e6ffb.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/c4b5be2f939e16.webp",
+            "candidate": "asset-reviews/vascular/09f45e1934a91d.webp"
+          }
+        ]
+      },
+      "additionalUses": [
+        {
+          "case": "carotid-plaque"
+        },
+        {
+          "case": "carotid-limited"
+        }
+      ]
+    },
+    {
+      "source": "case",
+      "case": "carotid-plaque",
+      "part": "Right CCA",
+      "baseline": "0d943e4",
+      "revision": "ad9adf7767ee1a66a80a569c886c67c7dbe3ceb5d8042cb4e84183a90175e8e9",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Locate the cut rim of the Right CCA wall and trace its open blood channel in two views.",
+      "scores": {
+        "fidelity": 4,
+        "form": 3,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Case-space contours were sampled every 0.2 mm, including edge midpoints. Worst discrepancy from the authored section was 0.037 mm at z=58.8 mm. An independent axial ray passed the distal rim.",
+        "form": "The neutral oblique and reverse views show the caliber and the cut face. The separate acquired-case sweep has a more irregular course.",
+        "readability": "The gray end detail exposes the opening. The oblique and reverse views confirm that the rim bounds the wall rather than a solid plug.",
+        "economy": "6,476 → 1,760 triangles; position, normal and index buffers 116,616 → 35,520 bytes. At the widest affected ring a 20-side contour would move the 40-side midpoint inward by 0.059 mm."
+      },
+      "beforeScores": {
+        "fidelity": 1,
+        "form": 2,
+        "readability": 1,
+        "economy": 2
+      },
+      "beforeEvidence": {
+        "fidelity": "An axial ray struck the flat disk sealing the cut, although the authored blood channel is patent.",
+        "form": "Neutral close-up shows a disk over the exposed end; the rim cannot be followed.",
+        "readability": "The grayscale end view obscures the path into the vessel wall.",
+        "economy": "The baseline spends 6,476 triangles on uniformly spaced stations, including straight runs."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane. The original sweep is another subject, independently framed.",
+      "exemplar": true,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/26f74a882023aa.webp",
+        "candidate": "asset-reviews/vascular/5acd036d97de45.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/d9be8cdbc177cf.webp",
+            "candidate": "asset-reviews/vascular/c7fe7f725c1e38.webp",
+            "original": "asset-reviews/vascular/77f797c9457f4e.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/7af95335bff4c5.webp",
+            "candidate": "asset-reviews/vascular/9be47923839338.webp"
+          }
+        ]
+      }
+    },
+    {
+      "source": "case",
+      "case": "carotid-plaque",
+      "part": "Carotid plaque",
+      "baseline": "0d943e4",
+      "revision": "b70c7c34b3ed1aab7cf454413726e7f52a0381c6a37be069d726c34f94872fd9",
+      "reviewer": "Codex · agent assessment",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md @ 964ad706",
+      "task": "Isolate the eccentric plaque and distinguish its inner boundary from the residual blood pool.",
+      "scores": {
+        "fidelity": 3,
+        "form": 2,
+        "readability": 2,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "Plaque surfaces use the case wall and eccentric lumen contours. Independent 3D deviation analysis of the plaque tips is pending.",
+        "form": "The residual-channel face is visible. The isolated patch appears sleeve-like at overview and its thin edges are difficult to trace.",
+        "readability": "The adjacent wall and residual lumen are needed to interpret the isolated shell.",
+        "economy": "The 40-side inner plaque contour preserves the eccentric lumen. A 20-side angular trial deviates by up to 0.089 mm at a chord midpoint. The delivered plaque occupies 101,760 geometry bytes."
+      },
+      "beforeScores": {
+        "fidelity": 3,
+        "form": 2,
+        "readability": 2,
+        "economy": 3
+      },
+      "beforeEvidence": {
+        "fidelity": "Plaque surfaces use the case wall and eccentric lumen contours. Independent 3D deviation analysis of the plaque tips is pending.",
+        "form": "The residual-channel face is visible. The isolated patch appears sleeve-like at overview and its thin edges are difficult to trace.",
+        "readability": "The adjacent wall and residual lumen are needed to interpret the isolated shell.",
+        "economy": "5,440 triangles. The current lighter angular trial documents the vulnerable inner contour."
+      },
+      "note": "Authored case geometry. A cut end is an editorial section plane.",
+      "exemplar": false,
+      "comparison": {
+        "baseline": "asset-reviews/vascular/f64d4b74b9d0ff.webp",
+        "candidate": "asset-reviews/vascular/cf534d42cf7fd2.webp",
+        "views": [
+          {
+            "label": "Whole segment · matched oblique view",
+            "baseline": "asset-reviews/vascular/5bcb5052e3f579.webp",
+            "candidate": "asset-reviews/vascular/b092664f5b64e1.webp"
+          },
+          {
+            "label": "Reverse · neutral light",
+            "baseline": "asset-reviews/vascular/629409b0e50357.webp",
+            "candidate": "asset-reviews/vascular/9ca23971617964.webp"
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceSha256": {
+    "09f45e1934a91d.webp": "09f45e1934a91d77c1a245a435c74825b8eb4f694a31683de94305912708714a",
+    "1406d08c422669.webp": "1406d08c42266994f1481149e1f5ee81bc313e67775b00f39966faf0b32dd1b5",
+    "1a322cd93a1990.webp": "1a322cd93a199093050258f1d5639d5045308168483d95276f78ce0df2b7e2c2",
+    "24e708dfecf32a.webp": "24e708dfecf32a6b4e5be26b894e38c88585efe6ba3181de09cae72bcb6917f6",
+    "26f74a882023aa.webp": "26f74a882023aa8845d577edc96ffc58361e388ac994903e952c987794f24b98",
+    "2fdf0101651598.webp": "2fdf01016515983d3e9d9dc93c46c2a14ab5923533b8c55ee303de36a3b757de",
+    "47469d82e94c02.webp": "47469d82e94c029c3666a0c47655a930697925bd05f458e3a3163881b26fb44d",
+    "4e2c36ee46bf53.webp": "4e2c36ee46bf53c9e1e6576e20eea27344e55a45bcffa96215fd4ffd634923bc",
+    "510aaa913e6ffb.webp": "510aaa913e6ffb78450ed16cfe80fd6bd47152773bbef7ce170c7deb7e4f3bf1",
+    "5acd036d97de45.webp": "5acd036d97de45e887b9069a832d2910b3d6bfb28150efaf20ed318e6d942166",
+    "5bcb5052e3f579.webp": "5bcb5052e3f5794dd59753ec85e30b42e79264633988b07f01cf54a8ea0463ca",
+    "629409b0e50357.webp": "629409b0e50357b127a55f5b37a677586d67cb14863a1b12bbe2cb088c1411d8",
+    "63c78369095189.webp": "63c783690951899833da2cc344ce3632b871ebea99a56a00ed42fc4725debe40",
+    "6c2e49d16d4922.webp": "6c2e49d16d49228d42862e1e9452456c3ebffe0b1e7795a96fd54e1d7e5f8058",
+    "6cbd7f2d83250f.webp": "6cbd7f2d83250fbaf322cd01b183f8d255b2fe64cfae939d4e7f0e93beed6cec",
+    "73d14f3f896bec.webp": "73d14f3f896becaa8c78246ac2bb30fe83d0643125c8f8e2ee93809f23b3dd38",
+    "77f797c9457f4e.webp": "77f797c9457f4e25ba52189ef99556ab250e6d0a0f969e550c16ea5e3cf2ccfd",
+    "7af95335bff4c5.webp": "7af95335bff4c5efea62f29c5f788906490e972c4bd9ba944eb418ab6ecc8c34",
+    "8d768c80626a31.webp": "8d768c80626a31d7d1c3f281d5aacea0377d6694262c6c48f1da7a25a176cc1a",
+    "9a14ef1136bca2.webp": "9a14ef1136bca294af32647e6bf8fb5ac6cfafb2d0fc5bf7a64b0075617d26bd",
+    "9be47923839338.webp": "9be4792383933828634dafe8048245f6131f6284b6b67393c55ae5c1b6e9878d",
+    "9ca23971617964.webp": "9ca23971617964842bc2d546f9b120b6d78d4922b01b101b4e31ed9e414c4075",
+    "a2678fda538afc.webp": "a2678fda538afc3817f31cd0fc090fe85c3e39cdcd4dc2872e7a603d74823642",
+    "ada73a9facfd75.webp": "ada73a9facfd7515a3feef33d7a019630f364ce288233412bd6a5c07fcee8be9",
+    "afcdc86dcf8896.webp": "afcdc86dcf8896657504bceb67ae2a2fc7ba42ec78c810b4c5cbb49af389ffff",
+    "b092664f5b64e1.webp": "b092664f5b64e1ac2a96eea56d6a5402caca467f45ffe3cc5cd3aede9e5db1e9",
+    "b704f576dff06b.webp": "b704f576dff06b18eb52e58b699493e71154bf6bae29f8372a1e79cd0caacf85",
+    "bf816ae53081a8.webp": "bf816ae53081a8866d532ec67fd24478eb249c8547420d068ba09d903b7afb96",
+    "c38ba4546e9ad7.webp": "c38ba4546e9ad78d30cc08c7c1add95a0d0ad502ae6975933247ebcc72e04884",
+    "c4b5be2f939e16.webp": "c4b5be2f939e16b13aa244c68a55b00acceed64a1c140a3fce127f2961f07de2",
+    "c7fe7f725c1e38.webp": "c7fe7f725c1e38e4d0ca96ad72cbc3e7d978fef04e1d3cc0a88812f478966cfb",
+    "cf534d42cf7fd2.webp": "cf534d42cf7fd2e49465d42f8b0260c76a0686cc8e69c5cb1c0e525a1a927178",
+    "d9be8cdbc177cf.webp": "d9be8cdbc177cf6a051267c1c33708b009558d359faeca5d112f0a8f6310121e",
+    "e17edf710e00df.webp": "e17edf710e00dfcab819d40204fcc25e361b959d98a42ec9773b6f8252152173",
+    "e35807b586b96c.webp": "e35807b586b96c87a2739efa3d738b18a394870bd4f9b8a168d77cb476729f4b",
+    "f64d4b74b9d0ff.webp": "f64d4b74b9d0ff5d07eb3bf6c2c2fecd43113567ab9928d8073eff61a5a67fc7",
+    "f74d71232142fe.webp": "f74d71232142feb2e23be6cb207727236a0e1ebaf948d688e77d751975f2b7af"
+  }
+}

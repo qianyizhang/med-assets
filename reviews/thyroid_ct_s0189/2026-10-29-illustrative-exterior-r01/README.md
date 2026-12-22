@@ -1,5 +1,7 @@
 # Thyroid: reduced surface corrugation
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/155/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 ![Original and updated oblique overview and ridge detail](comparison.png)
 
 *Matched offline Cycles exports, original left / updated right. Native pixels;
@@ -74,11 +76,11 @@ pair. View names refer to the comparison setup, not independently verified axes.
 
 | View | Original | Updated |
 | --- | --- | --- |
-| Whole | [PNG](renders/original-whole.png) | [PNG](renders/updated-whole.png) |
-| Oblique | [PNG](renders/original-oblique.png) | [PNG](renders/updated-oblique.png) |
-| Ridge detail | [PNG](renders/original-ridge-detail.png) | [PNG](renders/updated-ridge-detail.png) |
-| Reverse | [PNG](renders/original-reverse.png) | [PNG](renders/updated-reverse.png) |
-| Side | [PNG](renders/original-side.png) | [PNG](renders/updated-side.png) |
+| Whole | [PNG](https://github.com/user-attachments/assets/71a144a2-b3c4-4218-8eb5-30e1b4d02e77) | [PNG](https://github.com/user-attachments/assets/b62ce690-a007-4026-b290-6156a7add032) |
+| Oblique | [PNG](https://github.com/user-attachments/assets/84f75746-a0ec-450b-b2f7-9630a4df5b52) | [PNG](renders/updated-oblique.png) |
+| Ridge detail | [PNG](https://github.com/user-attachments/assets/3e752e99-5bed-4cec-bddd-69b323d3d0ef) | [PNG](https://github.com/user-attachments/assets/db18e9f7-fdc1-4c55-8fc6-fe8e0b50c0b7) |
+| Reverse | [PNG](https://github.com/user-attachments/assets/589c8a7f-ae7b-4b29-89ff-af71238b84c1) | [PNG](renders/updated-reverse.png) |
+| Side | [PNG](https://github.com/user-attachments/assets/e62883d0-25d4-4c0e-b507-3c7c93c18aa6) | [PNG](https://github.com/user-attachments/assets/dfc25a69-015b-4dad-b61e-ca60f23f7ff7) |
 
 The earlier retained oblique camera settings were unavailable. These new matched
 views expose the same class of repeated ridge artifact on the exact retained

@@ -78,12 +78,12 @@ Use the export key to see the task, scores and evidence attached to the exact fi
 ```sh
 uv run assetkit show anatomy:hra:liver@r02:teaching-economy
 uv run assetkit show anatomy:s1233:liver-window@r02:liver
-uv run assetkit show ultrasound:case:echo-aortic-stenosis:psax-av-section:aortic-valve-cusp-1
+uv run assetkit show ultrasound:sweep:liver:liver
 ```
 
 The HRA review asks the learner to locate the posterior bare area. The s1233 liver sweep asks the learner to orient the oblique portal view at frame 12 and relate the liver section at frame 48 to the deeper inferior vena cava. Each assessment applies to its own geometry, task and rubric. The Gallery starting file is an editorial selection. Asset qualifications require an explicit decision.
 
-AssetKit discovers mesh-bound workbench reviews by the SHA-256 of a native packed export. Inspect the export with `show` or `impact` to see the scores, rubric, image identities and any chapter fingerprint. A held candidate can have a verified export and a review with no active consumer. The modeled echo cusp remains a recipe-bound review. The CLI shows its recorded case, chapter, part and recipe fingerprint. In Python, `workspace.show(review_id, delivery=compact_directory)` checks that fingerprint against an assembled delivery. The [workbench](../../experiments/ultrasound-sweep/README.md) owns the review collection.
+AssetKit discovers mesh-bound workbench reviews by the SHA-256 of a native packed export. Inspect the export with `show` or `impact` to see the scores, rubric, image identities and any chapter fingerprint. A held candidate can have a verified export and a review with no active consumer. The [workbench](../../experiments/ultrasound-sweep/README.md) owns the review collection.
 
 Run `uv run assetkit review check` to validate the maintained teaching register and scorecard. The [promotion guide](../../docs/guides/teaching-assessments.md) covers preview, apply and recovery.
 

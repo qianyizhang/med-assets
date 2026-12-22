@@ -46,7 +46,7 @@ uv run python lessons/body-systems/export_gallery.py --check-replay-bindings
 
 The lesson renderer accepts `--compare-regions --baseline "$renders" --output "$replay/region-comparison"` with the [active regional render definitions](regional-views.json). For the Workshop comparison pass `--workshop "$WORKSHOP" --compare-workshop "$refined/assemblies" --baseline "$renders" --output "$replay/workshop-comparison"`.
 
-The lesson retains seven [historical comparison definitions](refinements/) and their original evidence paths. The November 19 report and viewer can be recovered at Git revision `6f85d143`. The [published historical runner](https://github.com/qianyizhang/med-assets/tree/234652280d69b56e7e8f54cb0f982f980d21ccde/sites/body-systems-survey) is also available from the previous public checkpoint.
+The [seven retired comparison definitions](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/lessons/body-systems/refinements) remain with the earlier lesson revision. The November 19 report and viewer can be recovered at Git revision `6f85d143`. The [published historical runner](https://github.com/qianyizhang/med-assets/tree/234652280d69b56e7e8f54cb0f982f980d21ccde/sites/body-systems-survey) is also available from the previous public checkpoint.
 
 These recipe-evidence READMEs retain their exact reviewed text and original survey links. Use the restore command above for their media.
 

@@ -1,9 +1,11 @@
 # Native opaque-exterior visibility — local v2 review
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/158/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 | Original | Updated |
 |---|---|
-| ![Original static whole exterior](images/original-static-whole-front.png) | ![Updated static whole exterior](images/updated-static-whole-front.png) |
-| ![Original static seam detail](images/original-static-seam-front.png) | ![Updated static seam detail](images/updated-static-seam-front.png) |
+| [Original static whole exterior](https://github.com/user-attachments/assets/a91ca3cf-6202-4b65-b421-df23ebb0a7a4) | ![Updated static whole exterior](images/updated-static-whole-front.png) |
+| [Original static seam detail](https://github.com/user-attachments/assets/375fdcef-1548-4160-b82b-4a60342f5e3d) | [Updated static seam detail](https://github.com/user-attachments/assets/922cb807-2004-4154-93b5-e860374ce260) |
 
 Actual clean GLB reimports in Blender 4.3.2 Cycles, same camera, scale, lighting and frame. Updated removes the source-hidden internal cord/leaflet presentation. The gaps and surrounding exterior geometry remain.
 
@@ -17,8 +19,8 @@ Actual clean GLB reimports in Blender 4.3.2 Cycles, same camera, scale, lighting
 
 | Original animated source, t=0 | Updated animated source, t=0 |
 |---|---|
-| ![Original animated source whole](images/original-animated-source-whole-front.png) | ![Updated animated source whole](images/updated-animated-source-whole-front.png) |
-| ![Original animated source seam](images/original-animated-source-seam-front.png) | ![Updated animated source seam](images/updated-animated-source-seam-front.png) |
+| [Original animated source whole](https://github.com/user-attachments/assets/36d58f91-139c-4047-a999-1cde6cdaf1ce) | [Updated animated source whole](https://github.com/user-attachments/assets/08376674-c18c-4bc7-9966-c2f305963da6) |
+| [Original animated source seam](https://github.com/user-attachments/assets/062c336e-6d03-4dd4-9b34-a6e2aa1330b1) | [Updated animated source seam](https://github.com/user-attachments/assets/4cc8da06-ca70-4d26-b92e-9bec37651a03) |
 
 The animated pair uses exact repository source `6912d439271c3525230a90fe403d586000e6a66ab37f82bf0419604181e52263`. It does not claim to render the fitted canonical artifact `17b26d1459c0fbbbc71d051452c4074d1237683ffe02c1a8021d7ac83583857a`.
 

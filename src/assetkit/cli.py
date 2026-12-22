@@ -27,7 +27,7 @@ from .inventory import format_inventory_report
 from .records import PortExpectation, check_port
 from .recovery import check_asset_recoveries
 from .registry import ExportRef
-from .ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID
+from .ultrasound_reviews import LIVER_REVIEW_ID
 
 app = typer.Typer(
     name="assetkit",
@@ -215,7 +215,7 @@ def show(
         typer.Argument(
             help=(
                 "Asset ID, exact export key or path, consumer ID, "
-                f"or a supported review ID ({LIVER_REVIEW_ID} or {ECHO_REVIEW_ID})"
+                f"or a supported review ID ({LIVER_REVIEW_ID})"
             )
         ),
     ],

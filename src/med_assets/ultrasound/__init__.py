@@ -10,7 +10,6 @@ from .review import (
     recipe_hashes,
     review_images,
     validate_reviews,
-    worked_breast_recipe_hashes,
 )
 
 __all__ = [
@@ -24,6 +23,5 @@ __all__ = [
     "recipe_hashes",
     "review_images",
     "validate_reviews",
-    "worked_breast_recipe_hashes",
     "write_catalog",
 ]

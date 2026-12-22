@@ -11,7 +11,6 @@ from med_assets.ultrasound import (
     chapter_mesh_bindings,
     recipe_hashes,
     validate_reviews,
-    worked_breast_recipe_hashes,
 )
 from med_assets.ultrasound.review_archives import ReviewArchives
 from med_assets.ultrasound.sweep import validate_mesh
@@ -172,7 +171,4 @@ def write_asset_inventory(repo: Path, destination, grouped, families, evidence, 
     chapter_meshes = chapter_mesh_bindings(destination, evidence, validate_mesh=validate_mesh)
     if chapter_meshes:
         manifest["chapterMeshBindings"] = chapter_meshes
-    worked_recipes = worked_breast_recipe_hashes(destination, records, tours)
-    if worked_recipes:
-        manifest["workedRecipeHashes"] = worked_recipes
     (target / "asset-inventory.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n")

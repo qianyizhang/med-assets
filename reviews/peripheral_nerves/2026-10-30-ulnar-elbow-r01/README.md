@@ -1,5 +1,7 @@
 # Right ulnar nerve at the elbow — regional supplement
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/161/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 ![Source study v1 / v2, matched whole and detail views](https://med-assets-model-survey.landy123007.chatgpt.site/assets/e857ed3bc9664496eb6af2666e317f6171e4ec9502b58367a787e6f96ff9ed26/comparison.png)
 
 ![Source-bound teaching views](evidence/teaching.png)
@@ -18,7 +20,7 @@ explicit limits. V2 darkens illustrative materials and adds a bilingual teaching
 sheet with three bound locators, a detail-region box and source-extent markers.
 The GLB's binary geometry, mesh definitions and transforms are unchanged from v1.
 
-The current v1/v2 comparison captures use the same cameras, lighting, scale, exposure,
+The historical v1/v2 comparison captures used the same cameras, lighting, scale, exposure,
 background and 128-sample settings in `v1/matched-128` and `v2/raw-128`.
 Both are fresh clean reimports of the exact exports. The first v2 label
 layout had extent leaders crossing their text; final composition ends the

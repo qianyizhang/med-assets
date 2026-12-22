@@ -1,5 +1,7 @@
 # Source-native eye exterior courses
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/163/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 The useful change is a distinct source-authored course around each globe, with a
 visible trochlear turn and bounded optic segment. Parent review of the actual old
 schematic and native witnesses selected this scope. The schematic already has
@@ -12,9 +14,9 @@ baseline pixels and does not claim to have inspected them.
 - GLB SHA256 `39fd2cc18b2352b2ac73b46e76f486aa7eb7a8c0cc301a77a9b178a1cb8f70b9`;
   674,580 bytes, 20 surfaces, 35,884 triangles, two source-side scenes.
 - [Teaching SVG](presentation/teaching.svg) / [PNG](presentation/teaching.png)
-  and [grayscale](presentation/teaching-grayscale.png).
-- Matched source/evaluated-export reimport views: [source R oblique](presentation/matched-source-R-oblique.png),
-  [source L oblique](presentation/matched-source-L-oblique.png),
+  and [grayscale](https://github.com/user-attachments/assets/c4937808-7282-4d9b-9756-f544d6c4c011).
+- Matched source/evaluated-export reimport views: [source R oblique](https://github.com/user-attachments/assets/f16535b1-b32e-424e-a285-1b0ce9c0cb91),
+  [source L oblique](https://github.com/user-attachments/assets/42c99971-5421-4865-9c35-f88932b3d205),
   [source R posterior detail](presentation/matched-source-R-posterior.png).
   These compare the native source with its export, not the old schematic.
 
@@ -72,6 +74,8 @@ Use Blender 4.3.2 with auto-execution disabled, Python/Pillow and Noto Sans CJK.
 All output directories must be new. Supply the pinned original `Startup.blend`
 from the source manifest; no source scripts or add-ons are needed or executed.
 
+For a historical rerender, put the three source views from [PR #163](https://github.com/qianyizhang/med-assets/pull/163/artifacts/1) in a fresh `$SOURCE_IMAGES` directory using the original filenames and hashes from [cameras.json](../../../models/eye_exterior/recipes/cameras.json). The package verifier runs independently of those captures.
+
 ```sh
 blender -b --factory-startup --disable-autoexec -t 4 \
   -P models/eye_exterior/recipes/build_blender.py -- \
@@ -83,7 +87,7 @@ blender -b --factory-startup --disable-autoexec -t 4 \
   --candidate /tmp/eye-build-new/eye-exterior-courses.glb \
   --bindings /tmp/eye-build-new/bindings.json \
   --cameras models/eye_exterior/recipes/cameras.json \
-  --source-images reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders \
+  --source-images "$SOURCE_IMAGES" \
   --output /tmp/eye-render-new
 python3 models/eye_exterior/recipes/compose.py \
   --renders /tmp/eye-render-new --output /tmp/eye-presentation-new

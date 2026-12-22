@@ -15,7 +15,7 @@ The public Site opens on the Anatomy Gallery landing page. Asset Library opens i
 
 Use Cases also opens the bilingual oral-spaces cutaways and four regional locators. The local preview serves their owner-held WebPs and retained PNG fallback through the asset index. Each regional stop links the exact source GLB, and the oral lesson links the original vectors. See [Head & Neck](../../docs/gallery/use-cases/head-and-neck.md) and [Regional locators](../../docs/gallery/use-cases/regional-locators.md).
 
-The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the dental film and shot studies. The [kidney trial](../../lessons/kidney-location/README.md) remains a local experiment. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
+The Gallery also opens the three bilingual pathway diagrams and the interactive dental arch. Experiments & Archive contains the dental film and shot studies. The kidney outline trial closed without adoption. Its [review record](../../reviews/kidney_left/2026-10-30-location-prototype/README.md) preserves the controls. The [collection ledger](../../records/work-items/items/AG-GAL-013-reconcile-gallery-coverage.md#collection-ledger) records the collection destinations and the public Head & Neck and Airway handoffs.
 
 ### Ultrasound Anatomy
 
@@ -74,7 +74,7 @@ SHA-256 before saving. The card also links to the GitHub export.
 
 The former standalone focus review was handed off to Gallery in public version 7 on
 2026-11-19. Its archived deployment was `appgdep_6afea201fdb4819185df77820acaa74a`
-at source `75c28214f68cec33cf7a83abcab7bcdcee2d543a`. The portable review and
+at source `75c28214f68cec33cf7a83abcab7bcdcee2d543a`. The original review and
 its evidence remain in [the specimen package](../../reviews/swirendo_fdi31/2026-10-28-balanced-focus/README.md).
 The [November 19 publication and recovery pins](snapshot-reference.json) bind
 the release that passed Chrome readback for the index, Balanced GLB and framework ZIP.

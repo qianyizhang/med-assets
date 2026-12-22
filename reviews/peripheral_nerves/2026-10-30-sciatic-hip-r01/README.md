@@ -1,5 +1,7 @@
 # Sciatic nerve: posterior hip skeletal locator
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/167/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 ![New regional study: whole locator, posterior hip and oblique detail](v2/teaching.png)
 
 **Locate the retained sciatic course using posterior hip landmarks.** This separate

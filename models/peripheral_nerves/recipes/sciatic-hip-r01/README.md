@@ -31,10 +31,8 @@ python3 tools/verify.py offline
 ```
 
 The five scoped tests are separate from ordinary offline CI. They inspect the
-actual GLB and evidence bytes, source/output guards and deterministic composition.
+actual GLB and teaching sheet, source/output guards and visible label bindings.
 The Blender check compares all stored source surfaces; it separately allows only
 the exact documented importer omission. Read its result, not process status alone.
 
-Compactness: one canonical GLB, one source binding, one raw capture set reused by
-V2, one source-check summary. No full per-vertex dump or duplicate GLB. Preflight
-images retain the rejected soft-tissue lesson and its native comparison.
+[PR #167](https://github.com/qianyizhang/med-assets/pull/167/artifacts/1) preserves the raw comparisons and rejected soft-tissue views. The teaching sheet, source checks and label bindings remain in the package.

@@ -41,10 +41,9 @@ for kind,source,prefix in [
     for name in before:
         for field in ['camera','rotation','target','orthoScale']:
             assert before[name][field]==after[name][field]
-    for binding in [original,updated]:
-        for view in binding['views']:
-            image=(REVIEW/view['file']).resolve()
-            assert image.is_relative_to(REVIEW.resolve())
-            assert hashlib.sha256(image.read_bytes()).hexdigest()==view['sha256']
+    if kind == 'static':
+        poster = 'images/updated-static-whole-front.png'
+        pin = next(v['sha256'] for v in updated['views'] if v['file'] == poster)
+        assert hashlib.sha256((REVIEW / poster).read_bytes()).hexdigest() == pin
     results[kind]={'artifact':result['candidate_sha256'],'matched_views':len(before),'exterior_meshes':result['visible_mesh_nodes']}
-print(json.dumps({'passed':results,'scope':'Local hydrated provenance/payload/image and matching-condition checks; no new pixel-review, anatomy, runtime or publication approval'},indent=2))
+print(json.dumps({'passed':results,'scope':'Local hydrated provenance, payload, poster and camera metadata checks; no new pixel-review, anatomy, runtime or publication approval'},indent=2))

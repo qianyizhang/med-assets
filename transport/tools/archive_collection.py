@@ -70,7 +70,7 @@ ACQUIRED_REFERENCES = Path("experiments/ultrasound-sweep/cases/acquired/referenc
 CARDIAC_REFERENCES = Path("experiments/ultrasound-sweep/cardiac/reference/sources.json")
 CAROTID_REFERENCES = Path("experiments/ultrasound-sweep/carotid-survey/sources.json")
 DEVELOPMENT = Path("experiments/ultrasound-sweep/development")
-ORGANS_REVIEW = DEVELOPMENT / "asset-reviews/organs/reviews.json"
+ORGANS_REVIEW = DEVELOPMENT / "asset-reviews/organs/findings.json"
 RESEARCH = Path("experiments/ultrasound-sweep/research")
 RESEARCH_REFERENCES = tuple(RESEARCH / f"{name}.json" for name in (
     "aortic-screening", "axilla", "breast", "carotid", "early-pregnancy", "gallbladder",

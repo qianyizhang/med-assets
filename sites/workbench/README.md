@@ -121,6 +121,9 @@ sites/workbench/workbench check-assets
 
 For a dashboard-only refresh, run `sites/workbench/workbench build` to reuse the verified release receipt. Later wave checkpoints require the matching release and digest. The header identifies the served source revision, player manifest and Wave 5 checkpoint. The working-tree marker covers the build code, shared player package, lesson visit inputs, study illustrations and specific asset records and recipes used by the builder. The build's `source.json` lists those modified input paths. A newer committed campaign checkpoint is visible after reload.
 
+Use current case, chapter and part IDs for Assets bookmarks. Old display names no longer redirect.
+The [earlier case findings](../../records/campaigns/repository-compaction.md#historical-review-retirement) belong to the original recipes. Their scores do not apply to the current player.
+
 Study assembly and Workbench refresh stage only images named by retained reviews.
 Restore the [two Wave 5A collections](../../transport/collection-archives.json)
 to the local review cache before rebuilding.

@@ -29,10 +29,6 @@
       "maxBytes": 250000,
       "maxLines": 7188
     },
-    "experiments/ultrasound-sweep/development/asset-reviews/organs/reviews.json": {
-      "maxBytes": 265213,
-      "maxLines": 4528
-    },
     "experiments/ultrasound-sweep/development/asset-reviews/trachea-wave-2b/measurements.json": {
       "maxBytes": 250000,
       "maxLines": 4575
@@ -75,7 +71,7 @@
     },
     "records/campaigns/ultrasound-refinement/wave-5-metadata.json": {
       "maxBytes": 250000,
-      "maxLines": 3292
+      "maxLines": 3288
     },
     "reviews/endocrine-locator/adrenal-study-r05/geometry.json": {
       "maxBytes": 250000,
@@ -139,7 +135,7 @@
     },
     "sites/anatomy-gallery/app/src/content/gallery/library-packages.json": {
       "maxBytes": 250000,
-      "maxLines": 3295
+      "maxLines": 3278
     },
     "sources/datasets/bp3d-4.0-body-studies/external-source-map.json": {
       "maxBytes": 250000,
@@ -215,26 +211,8 @@
     "reviews/endocrine-locator/adrenal-study-r05/updated-ortho.png": 208209,
     "reviews/endocrine-locator/adrenal-study-r05/updated-reverse-ortho.png": 186676,
     "reviews/endocrine-locator/adrenal-study-r05/updated-tissue-ortho.png": 260296,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/matched-source-L-oblique.png": 743315,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/matched-source-R-oblique.png": 748404,
     "reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/matched-source-R-posterior.png": 814462,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching-grayscale.png": 617773,
     "reviews/eye_exterior/2026-10-30-z-native-courses-r01/presentation/teaching.png": 1522008,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders/export-source-L-oblique.png": 850461,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders/export-source-R-oblique.png": 853869,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders/export-source-R-posterior.png": 905232,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders/source-L-oblique.png": 850579,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders/source-R-oblique.png": 853971,
-    "reviews/eye_exterior/2026-10-30-z-native-courses-r01/renders/source-R-posterior.png": 905144,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/original-animated-source-seam-front.png": 1714282,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/original-animated-source-whole-front.png": 1238620,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/original-static-seam-front.png": 1727921,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/original-static-seam-neutral.png": 1312816,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/original-static-whole-front.png": 1244586,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/updated-animated-source-seam-front.png": 1700513,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/updated-animated-source-whole-front.png": 1236285,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/updated-static-seam-front.png": 1713202,
-    "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/updated-static-seam-neutral.png": 1306423,
     "reviews/heart_exterior/2026-10-30-native-visibility-r01/images/updated-static-whole-front.png": 1242115,
     "reviews/heart_exterior/2026-11-01-fitted-applicability/images/updated-seam-front.png": 1700528,
     "reviews/heart_exterior/2026-11-01-fitted-applicability/images/updated-whole-front.png": 1236540,
@@ -244,14 +222,7 @@
     "reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-junction-side.png": 1221962,
     "reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-junction.png": 1196276,
     "reviews/hypothalamus_pituitary/2026-10-29-teaching-stalk-r01/renders/updated-whole.png": 727651,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/export/anterior.png": 614963,
     "reviews/joints/2026-10-30-rotator-cuff-r01/export/lateral.png": 639651,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/export/overview.png": 509983,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/export/posterior.png": 634307,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/source/anterior.png": 614886,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/source/lateral.png": 639619,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/source/overview.png": 509956,
-    "reviews/joints/2026-10-30-rotator-cuff-r01/source/posterior.png": 634310,
     "reviews/joints/2026-10-30-rotator-cuff-r01/v2/grayscale.png": 271757,
     "reviews/joints/2026-10-30-rotator-cuff-r01/v2/source-export.png": 513254,
     "reviews/joints/2026-10-30-rotator-cuff-r01/v2/teaching.png": 604105,
@@ -261,30 +232,9 @@
     "reviews/ovaries/2026-10-30-hra-ovary-tubal-r01/screenshots/export-detail-R.png": 719800,
     "reviews/ovaries/2026-10-30-hra-ovary-tubal-r01/screenshots/export-overview.png": 798948,
     "reviews/ovaries/2026-10-30-hra-ovary-tubal-r01/screenshots/teaching-grayscale.png": 511026,
-    "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures/hand-palmar.png": 646219,
-    "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures/whole-source.png": 513540,
-    "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures/wrist-oblique.png": 699760,
-    "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2/teaching-grayscale.png": 295252,
     "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2/teaching.png": 647557,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/preflight/hip-oblique.png": 727439,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/preflight/hip-posterior.png": 767977,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/preflight/hip-soft-oblique.png": 750994,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/preflight/hip-soft-posterior.png": 793802,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/preflight/whole-posterior.png": 557064,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/v1/hip-oblique.png": 727218,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/v1/hip-posterior.png": 767919,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/v1/whole-posterior.png": 556972,
-    "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/v2/teaching-grayscale.png": 298952,
     "reviews/peripheral_nerves/2026-10-30-sciatic-hip-r01/v2/teaching.png": 678982,
     "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/evidence/teaching.png": 455829,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v1/matched-128/elbow-medial.png": 510428,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v1/matched-128/elbow-posterior.png": 523178,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v1/matched-128/elbow-posteromedial.png": 498853,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v1/matched-128/whole-posterior.png": 424289,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v2/raw-128/elbow-medial.png": 512788,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v2/raw-128/elbow-posterior.png": 527332,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v2/raw-128/elbow-posteromedial.png": 499774,
-    "reviews/peripheral_nerves/2026-10-30-ulnar-elbow-r01/v2/raw-128/whole-posterior.png": 425813,
     "reviews/pharynx_larynx/2026-10-30-visibility/v2/cartilage-cartilage-after-fit.png": 604730,
     "reviews/pituitary/2026-10-23-v10-exterior-review/draft_pituitary/screenshots/contact.png": 478031,
     "reviews/readonly-audits/heart-stomach-readonly-audit-20261023/heart/contact.png": 830471,
@@ -299,16 +249,8 @@
     "reviews/testes/2026-10-30-native-epididymis/evidence/v2-posterior-close.png": 681610,
     "reviews/testes/2026-10-30-native-epididymis/evidence/v2-side-close.png": 721981,
     "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/comparison.png": 2338425,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/original-oblique.png": 765590,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/original-reverse.png": 706941,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/original-ridge-detail.png": 877990,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/original-side.png": 640985,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/original-whole.png": 721525,
     "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/updated-oblique.png": 758624,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/updated-reverse.png": 699531,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/updated-ridge-detail.png": 871859,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/updated-side.png": 636357,
-    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/updated-whole.png": 716789
+    "reviews/thyroid_ct_s0189/2026-10-29-illustrative-exterior-r01/renders/updated-reverse.png": 699531
   },
   "legacyJpeg": {}
 }

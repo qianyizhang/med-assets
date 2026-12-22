@@ -34,7 +34,6 @@ from .recovery import RecoveryLocator
 from .registry import AssetRegistry, CoordinateFrame, Part, Provenance, VoxelGrid
 from .sweep_loads import SweepLoadBudgets
 from .ultrasound_reviews import (
-    ECHO_REVIEW_ID,
     LIVER_REVIEW_ID,
     UltrasoundReview,
     load_ultrasound_reviews,
@@ -377,12 +376,10 @@ class Workspace:
             consumers=tuple(consumers_hit),
         )
 
-    def show(self, target: str, *, delivery: Path | None = None) -> ShowResult:
+    def show(self, target: str) -> ShowResult:
         """Inspect a maintained asset (or consumer) with its exports, assessments, and decisions."""
-        if target in {LIVER_REVIEW_ID, ECHO_REVIEW_ID}:
-            reviews = load_ultrasound_reviews(
-                self.repository, self.registry, target=target, delivery=delivery
-            )
+        if target == LIVER_REVIEW_ID:
+            reviews = load_ultrasound_reviews(self.repository, self.registry, target=target)
             if reviews:
                 return ShowReviewResult(target=target, review=reviews[0])
             return UnknownTargetResult(target=target)

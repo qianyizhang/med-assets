@@ -85,7 +85,7 @@ Chrome verified all 28 FDI labels, both crown views, patient side, all arrows an
 
 | Local route | Evidence and remaining decisions |
 | --- | --- |
-| `/#/archive/kidney-outline-trial` | The [2026-10-30 kidney trial](../../../lessons/kidney-location/README.md) keeps the exterior, isolated shapes and equal-scale paired control. The original verified contact WebP and projected silhouette supply the crops and optional outline. The owner records a provisional visual observation. Independent review and learning-outcome evidence remain open. |
+| `/#/archive/kidney-outline-trial` | Retired without adoption. The [review](../../../reviews/kidney_left/2026-10-30-location-prototype/README.md) records the original controls and limits. |
 | `/#/archive/dental-video-treatments` | This route originally played three 48-second treatments and the synchronized comparison. The 2026-12-02 candidate retired the experiment. Its [local reuse note](../../../experiments/dental-video-treatments/README.md) identifies the exact films, soundtrack, storyboard and production sources. |
 | `/#/archive/dental-image26` | The [2026-11-06 experiment](../../../experiments/dental-image26/README.md) plays five stories and the combined film by their exact [backup member hashes](../../../lessons/body-systems/backup-sha256.txt). The preview reads restored results only on loopback. The experiment owns its scripts, GIFs, frozen narration and recovery. The [Gallery delivery owner](../../../sites/anatomy-gallery/README.md#archive-media) owns the future decision about an addressable public route and rights scope. |
 

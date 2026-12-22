@@ -88,10 +88,8 @@ def payloads(root=ROOT):
         require(node['extras']['source_object'] == node['name'], 'Unbound source node')
         require(node['extras']['source_sha256'] == inventory['sourceSha256'], 'Wrong node source')
     require_hash(root/inventory['license']['file'], inventory['license']['sha256'])
-    for group, folder in [('sourceViews', 'source'), ('exportViews', 'export')]:
-        for view in checks[group]:
-            png = require_hash(root/REVIEW/folder/view['file'], view['sha256'])
-            require(png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack_from('>II', png, 16) == (900, 900), 'Wrong raw image dimensions')
+    lateral = next(v for v in checks['exportViews'] if v['file'] == 'lateral.png')
+    require_hash(root/REVIEW/'export/lateral.png', lateral['sha256'])
     composition = json.loads((root/REVIEW/'v2/composition.json').read_text())
     validate_composition(composition, artifact['sha256'])
     for name, digest in composition['outputs'].items():
@@ -103,4 +101,4 @@ def payloads(root=ROOT):
 
 
 if __name__ == '__main__':
-    print('PASS: six-surface payload, native identities, eight captures and seven visible labels:', payloads())
+    print('PASS: six-surface payload, native identities, retained teaching images and seven visible labels:', payloads())

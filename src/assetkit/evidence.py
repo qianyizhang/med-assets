@@ -14,10 +14,10 @@ class ReviewImage(AssetModel):
 
 
 class UltrasoundReview(AssetModel):
-    """A reviewed learner task on a packed mesh or a worked-case recipe."""
+    """A reviewed learner task on an exact ultrasound mesh."""
 
     id: str
-    kind: Literal["mesh", "recipe"]
+    kind: Literal["mesh"]
     binding_status: Literal["recorded", "verified"]
     owner_path: str
     binding_owner: str
@@ -37,11 +37,10 @@ class UltrasoundReview(AssetModel):
     scope: str
     limits: tuple[str, ...]
     images: tuple[ReviewImage, ...]
-    export_ref: RecordExportRef | None = None
-    export_path: str | None = None
-    mesh_sha256: str | None = None
+    export_ref: RecordExportRef
+    export_path: str
+    mesh_sha256: str
     chapter_sha256: str | None = None
-    recipe_sha256: str | None = None
 
 
 class SweepLoadProjection(AssetModel):

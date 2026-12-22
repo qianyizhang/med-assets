@@ -7,29 +7,9 @@
       "sha256": "6094265d2263f3b501f4e487ff7f859b83205bde99bca9312d48c26f29680c50"
     },
     {
-      "path": "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2/teaching-grayscale.png",
-      "bytes": 295252,
-      "sha256": "5d6dcf16336313cf84e3bd871bcfc3c175957e4448a2fb773fb00ea6825eafd3"
-    },
-    {
       "path": "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2/teaching.png",
       "bytes": 647557,
       "sha256": "e737c552a2f3a2cb7a9af3af1d886502f13299a48eafc60d82a4c9537b0111d4"
-    },
-    {
-      "path": "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures/hand-palmar.png",
-      "bytes": 646219,
-      "sha256": "abfec8ea5db2c2f881fe5313ae1192e3c8367bec74079acfac75172a20cde863"
-    },
-    {
-      "path": "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures/whole-source.png",
-      "bytes": 513540,
-      "sha256": "55522b1f662d3084e79ceb060e661ce52fa26e5ded1ef6643a22b0765579c5a3"
-    },
-    {
-      "path": "reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures/wrist-oblique.png",
-      "bytes": 699760,
-      "sha256": "bc7349b5a81d34fbf9214e7d371efd0df7fb60e35646acf47fb368ae6c780545"
     }
   ]
 }

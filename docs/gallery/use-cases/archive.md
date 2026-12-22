@@ -9,6 +9,5 @@ The Image 2.6 collection plays its separately authored stories in a native playe
 Use [AssetKit](../../../src/assetkit/README.md#quickstart) for current inventory,
 similarity and gap checks. The dated Model Survey remains available in the
 [frozen v10 rehearsal](../../../sites/anatomy-gallery/README.md#replay-frozen-v10).
-The [kidney outline experiment](../../../lessons/kidney-location/README.md)
-retains its original controls and provisional result for local review. Neither
-experiment requires its own page in the current Gallery.
+The [kidney outline review](../../../reviews/kidney_left/2026-10-30-location-prototype/README.md)
+records the closed trial. The Gallery and local prototype no longer offer it.

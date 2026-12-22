@@ -1,0 +1,219 @@
+{
+  "scope": "Historical findings from PR #263. The current player uses different recipes. Scores apply only to the recorded tasks.",
+  "source": "https://github.com/qianyizhang/med-assets/blob/dbe2f21adcc8d349142141fa3312b4ad4d71382f/experiments/ultrasound-sweep/development/asset-reviews/pregnancy/reviews.json",
+  "rubricHash": "a38e552869511cd5bceacaa5ea4456f4d0530e58e7dce2bc6855587a98b0e684",
+  "recipeHash": "3fa1dab5dc0076db1ee3e854f8f3f710c3ea0c1ccadde9ce2bc98032d8e073d7",
+  "records": [
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "baseline": "0d943e4",
+      "revision": "0d943e4 with pregnancy surface refinements; exact source hashes in expanded-measurements.json",
+      "reviewer": "Codex agent review",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md",
+      "chapter": "mid-overview",
+      "part": "Fetal surface",
+      "exemplar": true,
+      "task": "Trace the head and all four distal limb regions in the isolated mid-trimester exterior and confirm the depth relationships from behind.",
+      "scores": {
+        "fidelity": 4,
+        "form": 4,
+        "readability": 4,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "One closed component keeps the original stage triangle connectivity. Four 3 mm hand and foot patches have zero matched displacement. The calibrated head and abdomen bands shift the sampled native exterior locally (5.36 mm maximum sampled comparison).",
+        "form": "The original stage surface restores the scalp and trunk finish, facial landmarks, and recognizable distal shapes under neutral and reverse lighting.",
+        "readability": "The head, trunk, and all four limbs can be located in the oblique view. Reverse confirms near and far limb separation. Grayscale retains the same outline and depth cues.",
+        "economy": "A 12,492-triangle trial saved 82% of GPU attribute bytes but introduced 129 open and 174 nonmanifold edges. Retained the closed 71,152-triangle stage mesh already shared with the original sweep."
+      },
+      "note": "This is an interpreted stage-matched case exterior. Scale changes blend around the calibrated head and abdomen. It keeps the source outline, facial features, and closed native topology. The definition of the B-mode sample and calipers stays with the case model.",
+      "comparison": {
+        "label": "Matched neutral oblique",
+        "baseline": "asset-reviews/pregnancy/fetus-before-oblique.webp",
+        "candidate": "asset-reviews/pregnancy/fetus-after-oblique.webp",
+        "original": "asset-reviews/pregnancy/fetus-original-oblique.webp",
+        "views": [
+          {
+            "label": "Reverse view, changed light",
+            "baseline": "asset-reviews/pregnancy/fetus-before-reverse.webp",
+            "candidate": "asset-reviews/pregnancy/fetus-after-reverse.webp",
+            "original": "asset-reviews/pregnancy/fetus-original-reverse.webp"
+          },
+          {
+            "label": "Grayscale",
+            "baseline": "asset-reviews/pregnancy/fetus-before-gray.webp",
+            "candidate": "asset-reviews/pregnancy/fetus-after-gray.webp",
+            "original": "asset-reviews/pregnancy/fetus-original-gray.webp"
+          },
+          {
+            "label": "Lighter trial (rejected)",
+            "baseline": "asset-reviews/pregnancy/fetus-after-oblique.webp",
+            "candidate": "asset-reviews/pregnancy/fetus-light-oblique.webp"
+          },
+          {
+            "label": "Live fluid chapter, evidence frame 8",
+            "baseline": "asset-reviews/pregnancy/live-fluid-before.webp",
+            "candidate": "asset-reviews/pregnancy/live-fluid-after.webp",
+            "original": "asset-reviews/pregnancy/native-stage.webp"
+          }
+        ]
+      },
+      "beforeScores": {
+        "form": 2,
+        "readability": 3
+      },
+      "beforeEvidence": {
+        "form": "Neutral and reverse close-ups show stepped scalp and torso ridges. The frozen mesh has six components and 26 nonmanifold edges.",
+        "readability": "Head, trunk and limb outlines remain recognizable in the matched grayscale view, with sampled texture competing with small features."
+      }
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-mid-abnormal",
+      "chapter": "insertion",
+      "part": "Fetal surface",
+      "baseline": "0d943e4",
+      "revision": "0d943e4 with pregnancy surface refinements; exact source hashes in expanded-measurements.json",
+      "reviewer": "Codex agent review",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Locate the ventral defect on the fetal exterior and distinguish the surrounding wall from the protruding sac.",
+      "scores": {
+        "fidelity": 3,
+        "form": 2,
+        "readability": 3,
+        "economy": 4
+      },
+      "scoreEvidence": {
+        "fidelity": "The fairing excludes the defect and follows the case tissue envelope where the original unaffected stage cannot substitute.",
+        "form": "The protected ventral patch keeps visible sampling ridges. Full-surface remodeling would require a registered abnormal reference.",
+        "readability": "The separate membrane and cord guide the teaching action in the paired scan and 3D view.",
+        "economy": "The lighter trial uses 11,114 triangles, with 112 open and 128 nonmanifold edges. Matched close-up changes reach 2.0 pixels. Keep the qualified 26,160-triangle surface."
+      },
+      "note": "The native stage comparison is the unaffected model and supplies context for the altered case.",
+      "comparison": {
+        "label": "Oblique",
+        "baseline": "asset-reviews/pregnancy/mid-wall-fetus-before-oblique.webp",
+        "candidate": "asset-reviews/pregnancy/mid-wall-fetus-after-oblique.webp",
+        "original": "asset-reviews/pregnancy/mid-wall-fetus-original-oblique.webp",
+        "views": [
+          {
+            "label": "Reverse",
+            "baseline": "asset-reviews/pregnancy/mid-wall-fetus-before-reverse.webp",
+            "candidate": "asset-reviews/pregnancy/mid-wall-fetus-after-reverse.webp",
+            "original": "asset-reviews/pregnancy/mid-wall-fetus-original-reverse.webp"
+          },
+          {
+            "label": "Gray",
+            "baseline": "asset-reviews/pregnancy/mid-wall-fetus-before-gray.webp",
+            "candidate": "asset-reviews/pregnancy/mid-wall-fetus-after-gray.webp",
+            "original": "asset-reviews/pregnancy/mid-wall-fetus-original-gray.webp"
+          },
+          {
+            "label": "Lighter trial, rejected",
+            "baseline": "asset-reviews/pregnancy/mid-wall-fetus-after-oblique.webp",
+            "candidate": "asset-reviews/pregnancy/mid-wall-fetus-light-oblique.webp"
+          },
+          {
+            "label": "Matched live case",
+            "baseline": "asset-reviews/pregnancy/mid-wall-fetus-live-before.webp",
+            "candidate": "asset-reviews/pregnancy/mid-wall-fetus-live-after.webp"
+          }
+        ]
+      },
+      "beforeScores": {
+        "form": 2
+      },
+      "beforeEvidence": {
+        "form": "Ridges remain on the sampled torso near the case-specific wall defect in the matched close-up."
+      }
+    },
+    {
+      "source": "case",
+      "case": "pregnancy-mid-normal",
+      "chapter": "fluid",
+      "part": "Fluid pocket boundary",
+      "baseline": "0d943e4",
+      "revision": "0d943e4 with pregnancy surface refinements; exact source hashes in expanded-measurements.json",
+      "reviewer": "Codex agent review",
+      "reviewedOn": "2026-11-26",
+      "rubric": "docs/guides/asset-quality.md",
+      "task": "Inspect the thin modeled tissue interface around the fluid and compare its continuity in the isolated views.",
+      "scores": {
+        "form": 2,
+        "readability": 3,
+        "economy": 3
+      },
+      "scoreEvidence": {
+        "form": "The denser sampled boundary still has perforated regions and nonmanifold contacts. Its continuity is unsuitable for an anatomically definitive isolated rendering.",
+        "readability": "The exact live section supplies the relevant sheet boundaries. The isolated mesh remains context for the fluid volume.",
+        "economy": "The 1,363-triangle trial introduces additional open interfaces and obscures the modeled rim. The original enclosure remains explicitly provisional."
+      },
+      "note": "The modeled case source governs this part. An independent same-finding anatomical reference was unavailable. Keep this low-form context with the linked section. Reopen close-up qualification when a registered joint surface can preserve the existing source boundary and adjacent labels.",
+      "comparison": {
+        "label": "Oblique",
+        "baseline": "asset-reviews/pregnancy/fluid-boundary-before-oblique.webp",
+        "candidate": "asset-reviews/pregnancy/fluid-boundary-after-oblique.webp",
+        "views": [
+          {
+            "label": "Reverse",
+            "baseline": "asset-reviews/pregnancy/fluid-boundary-before-reverse.webp",
+            "candidate": "asset-reviews/pregnancy/fluid-boundary-after-reverse.webp"
+          },
+          {
+            "label": "Gray",
+            "baseline": "asset-reviews/pregnancy/fluid-boundary-before-gray.webp",
+            "candidate": "asset-reviews/pregnancy/fluid-boundary-after-gray.webp"
+          },
+          {
+            "label": "Lighter trial, rejected",
+            "baseline": "asset-reviews/pregnancy/fluid-boundary-after-oblique.webp",
+            "candidate": "asset-reviews/pregnancy/fluid-boundary-light-oblique.webp"
+          }
+        ]
+      },
+      "beforeScores": {
+        "form": 1
+      },
+      "beforeEvidence": {
+        "form": "Coarse perforations dominate the isolated interface and leave its enclosure difficult to follow."
+      }
+    }
+  ],
+  "evidenceSha256": {
+    "fetus-after-gray.webp": "9fd9653f6c61d059cb46068ef29b2f64f8aa4342744337ac63444d2ef7ee92df",
+    "fetus-after-oblique.webp": "d05b85b6703e873802372095036ef147b6d469e4b8b3de725adbea5b63d8cc24",
+    "fetus-after-reverse.webp": "d4f9c7844f8947347dbcba16c1a2ec024e1e1ad808644d09aff329e7f530a26b",
+    "fetus-before-gray.webp": "d0611198e1705cac199a9ccdbe537ff9af0c9dc215b734f024407e6497711c01",
+    "fetus-before-oblique.webp": "f52cd05c983d1e63993390009a26f57f9f412365fec70d0cdfc1e23b7afc4d18",
+    "fetus-before-reverse.webp": "c7ec26086b08782d3d19ea0a50c0c61d12ee9720deb10beb980fd4338795ecca",
+    "fetus-light-oblique.webp": "53a767a5e7d7c0b4db71ac4b7eaca4bbbc656dc7c0bb49e1d9c9f13f07aa22ec",
+    "fetus-original-gray.webp": "9e3daaf42dc437dd2424a2194a8b5242bf79cdd6039ea5eb036b2f763ce12158",
+    "fetus-original-oblique.webp": "22e4b10c5cf4d4f58a370038645f3ced2573629588a62afd6a9664bf73f63333",
+    "fetus-original-reverse.webp": "334817fdf8e9a68661398234ea3ef131d3945e4de41dd81a07fe490e5746e400",
+    "fluid-boundary-after-gray.webp": "0957b2d8666e644ff2a5c7caf50607234c3ac5cab5b88b52ad4de99fbcf147d4",
+    "fluid-boundary-after-oblique.webp": "a71b05462fb4557654057f91c7b971cee094eea77394873158ba6873694ce261",
+    "fluid-boundary-after-reverse.webp": "53e26b31604c9065d4e86c3827e38adca50d87433ce537ba764aaf47574ce643",
+    "fluid-boundary-before-gray.webp": "7c4e7a7c5cb97de9eaa36da3fd23d419534c85a5874ec5deec0f54a2b4e8da6f",
+    "fluid-boundary-before-oblique.webp": "d4564144e045a059f58d02abac4ad85edee34906dde9690f170c717387266fff",
+    "fluid-boundary-before-reverse.webp": "fec5a9be2616bd0967ca977df6c3386df9034349cce2fb2f7432f52cbd29ec80",
+    "fluid-boundary-light-oblique.webp": "c50f213d0bc461353a39cf7ba4e8a81db26e89367a3c313e1706ece5b268ad2b",
+    "live-fluid-after.webp": "c69f67356232b9640a7e2222d89190015045a3843af44c62cdc513dd48ffa2dc",
+    "live-fluid-before.webp": "e7759f474005f79f5680cdadd72350b552e1ea925eb0832dcf7d777909f173fe",
+    "mid-wall-fetus-after-gray.webp": "3529dbafe9fe218c9aa21836db17d3e8a3e5736d1657c69de6146f13e0b3deeb",
+    "mid-wall-fetus-after-oblique.webp": "ce42f5f383df9cc9a8a8238cdaaf1998f898154751e478dd2bcc1de39a5876bb",
+    "mid-wall-fetus-after-reverse.webp": "03e1915405b3101b38251f9158deb341a73228fc6c9943c58da5ed8cb2e5f2f3",
+    "mid-wall-fetus-before-gray.webp": "8ef87fda4081fcabf773048944873660cdde9949a221ec441eb873ee4c76fd34",
+    "mid-wall-fetus-before-oblique.webp": "f6dd3f1c4a9b427f9f6bb3252874c0e92a052bd9af3e8894aa3769ca79be81e6",
+    "mid-wall-fetus-before-reverse.webp": "9d9d0edb8f874cdc72aeec38162eb0b0fd2cff0b8351dcdc673a530d42094840",
+    "mid-wall-fetus-light-oblique.webp": "e8408016155ac3a79019f705d05202d37ed43fbf1918530d19795054e60056aa",
+    "mid-wall-fetus-live-after.webp": "b293d150415854eb703e50dc841c0419c2fbc230c47466c3bad142553cd5572a",
+    "mid-wall-fetus-live-before.webp": "3f371ecaf70c9e977f7130b468a54e4993db939e15ce140bb4daa535e82f9895",
+    "mid-wall-fetus-original-gray.webp": "585ecaaa0857741b94a367e4679e1d0d208797dc0cf7904ca00bb07d12aeedbc",
+    "mid-wall-fetus-original-oblique.webp": "41917f23278d8c1dee1f10e00e7b6c5ca1f10227a4f61e0bb109d7e53da110f3",
+    "mid-wall-fetus-original-reverse.webp": "e330b24c263b003a0877f73f74bbf146516eaa917dbf6c57fa8f140c0c75232c",
+    "native-stage.webp": "e594e2a2288a4aab3d5007391b40c682aad41d69acec2b4b1da39852dd918d9e"
+  }
+}

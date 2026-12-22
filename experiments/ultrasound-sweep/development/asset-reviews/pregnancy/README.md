@@ -1,6 +1,8 @@
 # Pregnancy surface review
 
-Use the [18 review records](reviews.json) for the early, first-, mid-, and late-stage assets. Each record identifies a case, chapter, selected part, teaching task, and frozen `0d943e4` control. The [expanded measurements](expanded-measurements.json) preserve mesh counts, source comparisons, protected measurements, and the verified equivalent instances. The [asset rubric](../../../../../docs/guides/asset-quality.md) governs the grades.
+Historical assessment only. The player recipe has changed. See the [original record](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/experiments/ultrasound-sweep/development/asset-reviews/pregnancy/reviews.json) and [PR evidence](https://github.com/qianyizhang/med-assets/pull/263/artifacts).
+
+The original 18 assessments covered early through late pregnancy. [Retained findings](findings.json) preserve the exemplar and below-target observations.
 
 ## What changed
 

@@ -3,12 +3,10 @@
 Public comparison evidence for [PR #177](https://github.com/qianyizhang/med-assets/pull/177),
 published on 2026-10-31 from the original 2026-10-30 Chromium captures of
 `158f919e8305a656870f98d24d0eb97d5e47ec21`. These PNGs are copied byte-for-byte;
-no recapture, re-encoding or new render was performed. The seven reviewed
-prototype files remain unchanged.
+no recapture, re-encoding or new render was performed. The [original prototype](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/lessons/kidney-location) and [checks](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/models/kidney_left/recipes/location) are retired. The outline was not adopted.
 
 All three images use Chromium 154.0.8037.57, a 1100 × 1000 viewport, device scale
-1 and the same retained source tiles. The existing
-[browser recipe](../../../models/kidney_left/recipes/location/browser_check.py) records
+1 and the same retained source tiles. The [original browser recipe](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/models/kidney_left/recipes/location/browser_check.py) records
 the controls used to reach each captured state.
 
 | Capture | Meaning | Bytes | SHA-256 |
@@ -22,13 +20,11 @@ boundary, measured depth or a cutaway. The historical contact compositor is
 unavailable; alignment was corroborated, not fully replayed. Source-labeled tip
 surfaces are not a complete collecting system. PR #7's rejected columns+medulla
 mode remains excluded. See the unchanged
-[source proof, checks and scope](../../../lessons/kidney-location/README.md).
+[source proof, checks and scope](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/lessons/kidney-location/README.md).
 
 Retain these three PNGs (461,811 bytes total) as immutable PR evidence. The updated capture is tracked. [Restore the other two](#restore-archived-figures) from the review archive. Original local and Space review evidence
 remains preserved; no extra crop, alternate encoding, source image or GLB copy is
-added here. Existing source/crop, keyboard, language, narrow-layout and failure
-recovery results remain applicable because the prototype and source bytes are
-unchanged. Publication pointer/offline checks and remote readback are recorded
+added here. Original browser results apply only to the reviewed revision. Publication pointer/offline checks and remote readback are recorded
 in PR #177, separately from the original browser checks.
 
 Source credit: Kristen Browne and Heidi Schlehlein (2024), HRA / HuBMAP female left

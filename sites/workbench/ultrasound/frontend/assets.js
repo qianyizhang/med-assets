@@ -16,11 +16,6 @@ const make = (tag, text, className) => {
 };
 const entries = new Map();
 const inventory = new Map();
-const retiredUses = new Map();
-const galleryAssetAliases = new Map([['atlas:skeleton', 'library/skeleton']]);
-const retiredAssets = new Set([
-  'case:hepatic-model', 'case:renal-model', 'case:biliary-model', 'case:pancreas-model', 'case:abdominal-context',
-]);
 const uses = new Map();
 const assets = new Map();
 const reviews = new Map();
@@ -95,32 +90,18 @@ function matchesAssessment(record, rating) {
 }
 function linked(row) {
   if (requirementLabel(row) || independentReference(row)) return undefined;
-  const caseScope = { ...row, chapter: '' };
-  const unique = counts.get(frameKey(row)) === 1;
-  const review = reviews.get(rowID(row)) ?? (unique ? uniqueReviews.get(frameKey(row)) : undefined) ??
-    reviews.get(rowID(caseScope)) ?? (unique ? uniqueReviews.get(frameKey(caseScope)) : undefined);
-  if (review?.workedMeshSha256 && (row.referenceKind !== 'retained' || row.meshDigest !== review.workedMeshSha256)) {
-    return { ...review, prior: true };
-  }
-  return review;
+  return reviews.get(rowID(row)) ?? (counts.get(frameKey(row)) === 1 ? uniqueReviews.get(frameKey(row)) : undefined);
 }
 function recordRows(rows) {
   for (const row of rows) {
     const key = rowID(row);
     if (inventory.has(key)) continue;
     inventory.set(key, row);
-    for (const part of row.legacyParts ?? []) {
-      const priorKey = rowID({ ...row, source: 'case', part });
-      retiredUses.set(priorKey, key);
-    }
     row.binding ??= [row.source, row.case, row.part, row.mesh, row.scale].join('/');
     const binding = bindingOf(row);
     if (!uses.has(binding)) uses.set(binding, []);
     uses.get(binding).push(row);
     const asset = assetOf(row);
-    if (row.donor?.source === 'gallery' && row.assetRevision && !asset.endsWith('/' + row.assetRevision)) {
-      galleryAssetAliases.set(asset + '/' + row.assetRevision, asset);
-    }
     if (!assets.has(asset)) assets.set(asset, []);
     assets.get(asset).push(row);
     const identity = frameKey(row);
@@ -1046,19 +1027,18 @@ function clearPart() {
 
 function refresh() {
   panelView();
-  const hash = location.hash.slice(1);
-  const deep = retiredUses.get(hash) ?? hash;
+  const deep = location.hash.slice(1);
   renderScope();
-  if (hash === 'coverage' || hash === 'coverage-bindings') {
-    const panel = $(hash);
-    if (activeCoverage !== hash) panel.open = true;
+  if (deep === 'coverage' || deep === 'coverage-bindings') {
+    const panel = $(deep);
+    if (activeCoverage !== deep) panel.open = true;
     openAsset = undefined;
     if (selection) clearPart();
     rowsView();
-    if (activeCoverage !== hash) {
-      activeCoverage = hash;
+    if (activeCoverage !== deep) {
+      activeCoverage = deep;
       requestAnimationFrame(() => {
-        if (location.hash === '#' + hash) panel.scrollIntoView({ block: 'start' });
+        if (location.hash === '#' + deep) panel.scrollIntoView({ block: 'start' });
       });
     }
     return;
@@ -1067,8 +1047,7 @@ function refresh() {
   if (deep.startsWith('asset/')) {
     if (selection) clearPart();
     try {
-      const asset = decodeURIComponent(deep.slice(6));
-      openAsset = galleryAssetAliases.get(asset) ?? asset;
+      openAsset = decodeURIComponent(deep.slice(6));
     } catch {
       openAsset = undefined;
     }
@@ -1082,13 +1061,8 @@ function refresh() {
     openAsset = undefined;
     clearPart();
     rowsView();
-    const original = hash.split('/');
-    const retired = original[0] === 'case' && [...inventory.values()].some((row) =>
-      row.case === original[1] && (row.donor || requirementLabel(row)));
-    $('selection').textContent = retired ? 'Retired geometry' : 'Part unavailable';
-    $('selection-context').textContent = retired
-      ? 'This bookmark points to geometry retired from this tour. Choose an available source asset or tour requirement from the shelf.'
-      : 'This link does not resolve to a part in the current inventory.';
+    $('selection').textContent = 'Part unavailable';
+    $('selection-context').textContent = 'This link does not resolve to a part in the current inventory.';
     return;
   }
   rowsView();
@@ -1810,9 +1784,9 @@ function assembledView(candidates) {
         : 'Geometry is unavailable for these tour requirements.';
       const illustrated = gaps.find((row) => row.status === 'rebuild' && illustrationFor(row));
       if (illustrated && showIllustration(illustrated)) $('mesh-status').textContent = '';
-    } else if (!remaining && !pendingAAA && retiredUses.size && retiredAssets.has(openAsset) && !assets.has(openAsset)) {
-      $('selection').textContent = 'Retired geometry';
-      $('selection-context').textContent = 'This bookmark points to a retired abdominal model. Choose an available source asset or tour requirement from the shelf.';
+    } else if (!remaining && !pendingAAA && openAsset && !assets.has(openAsset)) {
+      $('selection').textContent = 'Asset unavailable';
+      $('selection-context').textContent = 'This link does not resolve to an asset in the current inventory.';
     }
     return;
   }
@@ -2189,24 +2163,18 @@ async function start() {
   const chapterMeshHashes = new Map();
   const loadedReviews = await Promise.all((manifest.reviews ?? []).map(async (path) => {
     try {
-      const { records, recipeHash, rubricHash } = await read(path);
+      const { records, rubricHash } = await read(path);
       for (const [packagePosition, record] of records.entries()) {
-        const owner = entries.get(record.case)?.owner ?? (record.source === 'aaa' ? 'vascular' : undefined);
-        const emittedMesh = manifest.sweepHashes?.[record.case]?.[record.part];
         let prior = Boolean(record.prior || !rubricHash || manifest.rubricHash !== rubricHash);
-        if (!prior) {
-          if (record.workedRecipeSha256) {
-            prior = manifest.workedRecipeHashes?.[record.case] !== record.workedRecipeSha256;
-          } else if (record.source !== 'sweep' && ('meshSha256' in record || 'chapterSha256' in record)) {
-            prior = await chapterMeshReviewPrior(manifest, record, rubricHash, chapterMeshHashes);
-          } else {
-            const pin = record.source === 'sweep' && abdomenTours.find(t => t.id === record.case)?.sceneAssets?.[record.part];
-            const wrongExport = pin && record.revision?.includes('@') &&
-              record.revision !== pin.asset + '@' + pin.revision + ':' + pin.export;
-            prior = record.source === 'sweep'
-              ? wrongExport || pin?.pose !== record.pose || !emittedMesh || emittedMesh !== record.meshSha256
-              : !owner || !recipeHash || manifest.recipeHashes?.[owner] !== recipeHash;
-          }
+        if (!prior && record.source === 'sweep') {
+          const pin = abdomenTours.find(t => t.id === record.case)?.sceneAssets?.[record.part];
+          const emittedMesh = manifest.sweepHashes?.[record.case]?.[record.part];
+          const wrongExport = pin && record.revision?.includes('@') &&
+            record.revision !== pin.asset + '@' + pin.revision + ':' + pin.export;
+          prior = wrongExport || pin?.pose !== record.pose || !emittedMesh || emittedMesh !== record.meshSha256;
+        } else if (!prior) {
+          prior = record.source !== 'case' || !record.chapterSha256 ||
+            await chapterMeshReviewPrior(manifest, record, rubricHash, chapterMeshHashes);
         }
         const index = record.occurrence ? reviews : uniqueReviews;
         const key = record.occurrence ? rowID(record) : frameKey({ ...record, chapter: record.chapter ?? '' });

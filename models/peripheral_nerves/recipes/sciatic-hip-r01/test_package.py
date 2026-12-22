@@ -1,4 +1,4 @@
-"""Guard source identity, inspect the actual export, and replay the lesson."""
+"""Guard source identity, inspect the actual export, and verify the teaching sheet."""
 import hashlib
 import importlib.util
 import json
@@ -22,7 +22,7 @@ def load(name):
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-build, compose = load('build'), load('compose')
+build = load('build')
 
 class RegionalStudy(unittest.TestCase):
     def test_wrong_source_creates_nothing(self):
@@ -69,26 +69,16 @@ class RegionalStudy(unittest.TestCase):
                             for r in source['objects']))
         self.assertEqual(sum(r['storedGLBTriangles'] for r in source['objects']), 24154)
         self.assertEqual(sum(r['reimportTriangles'] for r in source['objects']), 24153)
-        for folder in ('preflight', 'v1'):
-            bindings = json.loads((REVIEW / folder / 'bindings.json').read_text())
-            for view in bindings['views']:
-                self.assertEqual(sha(REVIEW / folder / view['file']), view['sha256'])
+        bindings = json.loads((REVIEW / 'v1/bindings.json').read_text())
         self.assertEqual(bindings['artifactSha256'], EXPECTED)
         self.assertEqual(len(bindings['visibleLabelChecks']), 6)
         self.assertTrue(all(r['passed'] and
                             r['firstVisibleSourceObject'] == bindings['anchors'][r['anchor']]['sourceObject']
                             for r in bindings['visibleLabelChecks']))
 
-    def test_actual_composition_replay(self):
-        expected = json.loads((REVIEW / 'v2/composition.json').read_text())
-        with tempfile.TemporaryDirectory() as temporary:
-            output = Path(temporary) / 'teaching'
-            self.assertEqual(compose.compose(REVIEW / 'v1', output), expected)
-            for name, identity in expected['outputs'].items():
-                self.assertEqual(sha(output / name), identity)
-                self.assertEqual((output / name).read_bytes(), (REVIEW / 'v2' / name).read_bytes())
-            with self.assertRaises(FileExistsError):
-                compose.compose(REVIEW / 'v1', output)
+    def test_retained_teaching_sheet(self):
+        outputs = json.loads((REVIEW / 'v2/composition.json').read_text())['outputs']
+        self.assertEqual(sha(REVIEW / 'v2/teaching.png'), outputs['teaching.png'])
 
 if __name__ == '__main__':
     unittest.main()

@@ -27,7 +27,7 @@
             },
             {
               "path": "recipes/median-wrist-r01/README.md",
-              "sha256": "10f95ebf731557d11bb9de2c2e9d98b90da250401fcc9cd95eaea02e27f60315"
+              "sha256": "b26a663c540c8c9661425b1ef4cdc8323e29cc9ca42638ed94a78c14be89d888"
             }
           ]
         }
@@ -153,7 +153,7 @@
             },
             {
               "path": "recipes/sciatic-hip-r01/README.md",
-              "sha256": "88eddc43bb48d1bdf25d7e77ced229e3c9172368eddcb89cee9c3373c21865a9"
+              "sha256": "04ed6bfdaf5db0acd5ba98f1262766b9579e55514a067a298ec329651676b946"
             }
           ]
         }
@@ -269,7 +269,7 @@
             },
             {
               "path": "recipes/ulnar-elbow-r01/README.md",
-              "sha256": "e6cfe20228d3d59ccd1b6a0013ad2420ed4a77b270effa9f6d5be8652bd4d865"
+              "sha256": "45ce991702e58e7fe1c61dc24c87a9bcc52f399f9f14d2846e49cfca25695fb5"
             }
           ]
         },
@@ -293,7 +293,7 @@
             },
             {
               "path": "recipes/ulnar-elbow-r01/README.md",
-              "sha256": "e6cfe20228d3d59ccd1b6a0013ad2420ed4a77b270effa9f6d5be8652bd4d865"
+              "sha256": "45ce991702e58e7fe1c61dc24c87a9bcc52f399f9f14d2846e49cfca25695fb5"
             }
           ]
         }

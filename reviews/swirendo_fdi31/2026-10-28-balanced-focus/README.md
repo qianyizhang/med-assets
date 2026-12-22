@@ -1,6 +1,6 @@
 # FDI 31 Balanced educational LOD and focus viewer
 
-Related: [#120](https://github.com/qianyizhang/med-assets/issues/120). This is a bounded review record, not clinical acceptance or canonical promotion. [Public review preview](https://dental-fdi31-focus-review-oct28.landy123007.chatgpt.site/fdi31/) is Site v3, source `b6d5ed873aacd1f39e65e1f0645d4e78108b1faf`; this repository does not deploy or replace it.
+Related: [#120](https://github.com/qianyizhang/med-assets/issues/120). This is a bounded review record, not clinical acceptance or canonical promotion. The [Gallery specimen](../../../sites/anatomy-gallery/README.md#fdi31-prepared-specimen) superseded the standalone viewer.
 
 ## Artifact and visual disposition
 
@@ -29,7 +29,7 @@ Requires compatible NumPy, trimesh and PyMeshLab; exact build versions were not 
 
 ## Viewer source and verification
 
-`viewer-source/` retains the exact v3 FDI31 page, styles, controller, model contract, manifest and focused tests. It is a source subset, **not a standalone deployment**: the existing Site supplies its Three.js vendor modules, review images and exact model files at the root-relative paths in the page and manifest. Do not silently replace those assets; identities are checked by the controller. A host must supply the declared dependencies before running it. Quality selection loads only the selected file; selection and camera are intended to persist across quality changes, while restore resets context and view.
+The [v3 source subset and tests](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a/reviews/swirendo_fdi31/2026-10-28-balanced-focus/viewer-source) belong to the historical deployment. The Gallery owns the current download and review.
 
 At exact Site source `b6d5ed873aacd1f39e65e1f0645d4e78108b1faf`, `node --experimental-vm-modules --test tests/fdi31-quality/*.test.mjs` passed 14 scoped tests under Node 24.22.1 with the actual Site dependencies and model bytes. These include actual GLTFLoader parsing, hash and node binding, and synthetic controller/renderer checks for lazy selection, races, failure/retry, reset and context lifecycle; they are not live 3D tests. Signed-out browser checks observed default selection, idle quality/language changes and the detailed-attributed fallback image. No 3D-open action was made in that v3 check. The retained fallback is **Detailed**, not Balanced.
 

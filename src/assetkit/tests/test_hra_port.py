@@ -17,7 +17,7 @@ from assetkit.cli import app
 from assetkit.curation import Review
 from assetkit.records import load_record
 from assetkit.registry import ExportRef, VoxelGrid
-from assetkit.ultrasound_reviews import ECHO_REVIEW_ID, LIVER_REVIEW_ID, UltrasoundReview
+from assetkit.ultrasound_reviews import LIVER_REVIEW_ID, UltrasoundReview
 from med_assets.teaching import ASSESSMENTS, SELECTIONS, CurrentTeaching
 
 REPO = Path(__file__).resolve().parents[3]
@@ -230,16 +230,13 @@ def test_owned_selection_round_trip_and_s1233_placement_rejection() -> None:
         )
 
 
-def test_native_show_can_find_recipe_bound_echo_review_by_key() -> None:
-    result = CliRunner().invoke(app, ["--repo", str(REPO), "show", ECHO_REVIEW_ID])
+def test_native_show_finds_current_sweep_by_review_id() -> None:
+    result = CliRunner().invoke(app, ["--repo", str(REPO), "show", LIVER_REVIEW_ID])
     assert result.exit_code == 0, result.output
     shown = json.loads(result.output)
     assert shown["kind"] == "review" and shown["found"]
-    review = shown["review"]
-    assert review["id"] == ECHO_REVIEW_ID
-    assert review["kind"] == "recipe" and review["bindingStatus"] == "recorded"
-    assert review["case"] == "echo-aortic-stenosis" and review["chapter"] == "psax-av-section"
-    assert "exportRef" not in review and "exportPath" not in review
+    assert shown["review"]["id"] == LIVER_REVIEW_ID
+    assert shown["review"]["exportRef"]["revision"] == "r02"
 
 
 def test_hydrated_replay_matches_exact_export(tmp_path: Path) -> None:

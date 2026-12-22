@@ -203,3 +203,28 @@ and remote LFS storage remain intact. No deployment or teaching decision changed
   to the approved revision and acquisition. Check the shared s1127 torso as
   one shape with distinct acquisition links. Expecting separate carotid and
   thyroid geometry would reinstate the retired fits.
+
+### Historical review retirement
+
+On 2026-12-22 the [PR #263 review](https://github.com/qianyizhang/med-assets/pull/263/artifacts)
+took over 236 comparison images for 81 historical tasks. The current player no longer matches
+the recorded recipes. The four findings files preserve 39 records and 167 images for defects,
+incomplete ratings, exemplars, licensing and the earlier echo observation. They carry no
+current qualification. Workbench now loads only mesh-bound reviews. The earlier pancreas
+and thyroid cards left Gallery Development while the survey still checks their failures.
+
+| Historical evidence | Verified PR artifacts |
+| --- | --- |
+| Vascular | [1](https://github.com/qianyizhang/med-assets/pull/263/artifacts/3) · [2](https://github.com/qianyizhang/med-assets/pull/263/artifacts/2) · [3](https://github.com/qianyizhang/med-assets/pull/263/artifacts/4) · [4](https://github.com/qianyizhang/med-assets/pull/263/artifacts/6) · [5](https://github.com/qianyizhang/med-assets/pull/263/artifacts/1) |
+| Pregnancy | [1](https://github.com/qianyizhang/med-assets/pull/263/artifacts/5) · [2](https://github.com/qianyizhang/med-assets/pull/263/artifacts/7) · [3](https://github.com/qianyizhang/med-assets/pull/263/artifacts/9) · [4](https://github.com/qianyizhang/med-assets/pull/263/artifacts/8) · [5](https://github.com/qianyizhang/med-assets/pull/263/artifacts/10) · [6](https://github.com/qianyizhang/med-assets/pull/263/artifacts/12) · [7](https://github.com/qianyizhang/med-assets/pull/263/artifacts/11) · [8](https://github.com/qianyizhang/med-assets/pull/263/artifacts/13) · [9](https://github.com/qianyizhang/med-assets/pull/263/artifacts/15) · [10](https://github.com/qianyizhang/med-assets/pull/263/artifacts/14) |
+| Organs | [1](https://github.com/qianyizhang/med-assets/pull/263/artifacts/16) |
+| Inspection sheets | [#155](https://github.com/qianyizhang/med-assets/pull/155/artifacts/1) · [#158](https://github.com/qianyizhang/med-assets/pull/158/artifacts/1) · [#161](https://github.com/qianyizhang/med-assets/pull/161/artifacts/1) · [#163](https://github.com/qianyizhang/med-assets/pull/163/artifacts/1) · [#165](https://github.com/qianyizhang/med-assets/pull/165/artifacts/1) · [#167](https://github.com/qianyizhang/med-assets/pull/167/artifacts/1) · [#172](https://github.com/qianyizhang/med-assets/pull/172/artifacts/1) |
+
+The seven inspection PRs hold 54 render files. The saved reports matched their source
+PR heads and all 290 downloads matched the local SHA-256 digests before removal.
+The packages retain teaching sheets, attribution and geometry checks.
+
+The [earlier tree](https://github.com/qianyizhang/med-assets/tree/470bbfe4c5cadde2954a7f9d920600e84323c57a)
+preserves the retired Wave 5C–5E inventory scripts, FDI31 viewer subset, kidney prototype
+and Body Systems comparison definitions. [Worked playback](ultrasound-refinement/wave-5-closeout.md)
+retains its current verification and holds. Only current Workbench part IDs resolve.

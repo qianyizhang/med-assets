@@ -3074,23 +3074,6 @@
       "revisions": []
     },
     {
-      "id": "lesson-kidney-location",
-      "label": "Kidney location prototype",
-      "system": "Urinary",
-      "purpose": "2D & lessons",
-      "state": "Independent review pending",
-      "use": "EN/中文 bounded teaching product",
-      "limit": "2D outline around retained tiles; no measured learning benefit",
-      "evidence": {
-        "path": "lessons/kidney-location/README.md"
-      },
-      "product": true,
-      "image": "/assets/3a42fff8405d0b5e0ab02d068c479d61337292f720e80ed0a3befce5ac506d0c/preview.webp",
-      "detailImage": "/assets/a8cc02a985d00fdc30862b9cae10eb8440a0b8edfac65847f14fc731cd4c58d5/preview.webp",
-      "media": [],
-      "revisions": []
-    },
-    {
       "id": "lesson-one-breath",
       "label": "One breath",
       "system": "Respiratory",

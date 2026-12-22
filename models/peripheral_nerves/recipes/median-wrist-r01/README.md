@@ -25,7 +25,7 @@ Expected GLB: **834,404 bytes**, SHA-256
 `6094265d2263f3b501f4e487ff7f859b83205bde99bca9312d48c26f29680c50`.
 V2 is a teaching-composition change; final GLB bytes are identical to V1.
 The six scoped tests are **separate from ordinary offline CI**. They check
-actual payload/evidence bindings and deterministic composition as well as guards.
+the actual GLB, six visible targets, teaching image and source/output guards.
 The source check compares all 33 evaluated vertex clouds, surface triangles and
 effective world matrices. Its `1e-6` tolerance is for float32 export precision,
 not anatomy. Read the receipt's result; Blender's default Python-exception exit
@@ -36,14 +36,7 @@ with the same startup/exit flags. It captures full subset, palmar hand and obliq
 wrist views from an exact clean GLB reimport. Camera, lights, sampling and hashes
 are recorded. Current source uses the corrected visible scaphoid point.
 
-Current raw captures and corrected annotation bindings are retained once under
-`v2-captures/`. Compose directly from those inputs:
-
-```sh
-python3 models/peripheral_nerves/recipes/median-wrist-r01/compose.py \
-  --renders reviews/peripheral_nerves/2026-10-30-median-wrist-r01/v2-captures \
-  --out /tmp/median-teaching-new
-```
+Use the fresh capture directory as `--renders` for `compose.py` and a new `--out` directory. The [historical camera views](https://github.com/qianyizhang/med-assets/pull/165/artifacts/1) are kept with the review.
 
 The current `render.py` already uses the corrected scaphoid point. The one-off
 V1 rebinding script and duplicate original captures are retired; source and

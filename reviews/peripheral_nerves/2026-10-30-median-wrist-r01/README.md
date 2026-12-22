@@ -1,5 +1,7 @@
 # Median nerve: native wrist and hand skeletal localization
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/165/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 ![New regional study: whole locator, palmar hand and oblique wrist detail](v2/teaching.png)
 
 **The selected median nerve groups become traceable against wrist and hand
@@ -11,7 +13,7 @@ The original schematic and merged ulnar/elbow PR161 are preserved.
   Median trunk, common/proper palmar digital groups, native humerus/radius/ulna,
   eight carpals, five metacarpals and fourteen phalanges.
 - **V2:** bilingual group/landmark labels, full-subset locator and source-end notes.
-  The current GLB and retained raw captures are reused; geometry and materials are unchanged.
+  V2 reused the original GLB and captures without changing geometry or materials.
 - **Scope:** skeletal localization. Soft tissues and the disputed flexor/nerve
   relationships are excluded; no complete branch, skin-territory, tunnel, clinical,
   physical-scale, motion or live-runtime claim.

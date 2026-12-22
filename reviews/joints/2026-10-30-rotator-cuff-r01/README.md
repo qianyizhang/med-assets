@@ -1,5 +1,7 @@
 # Native cuff-muscle localization — bounded static review
 
+[Historical inspection images](https://github.com/qianyizhang/med-assets/pull/172/artifacts/1) · The PR preserves the original render comparisons. The current package keeps the teaching views and source bindings.
+
 ![Six selected native surfaces with whole-subset and close views](v2/teaching.png)
 
 The [accepted shoulder baseline](../2026-10-24-shoulder-bounded-migration/display/f9b8fb7db5fe35ef8e09d6f4e093af6852feaea15ddf2d6268ced5d87fafdcc2.webp)
@@ -33,7 +35,7 @@ match as position-bound multisets; maximum world-coordinate error is
 That tolerance is not an anatomical accuracy estimate. Reimport merges 25 duplicate
 scapula vertices while preserving triangle surfaces and multiplicity.
 
-Four matched raw source/export view pairs are retained and consumed by
+Four matched raw source/export view pairs informed
 [composition.json](v2/composition.json). Mean absolute RGB differences are
 0.000018–0.000170 on a 0–255 scale; maximum individual channel difference is 14.
 No visible shape/relationship difference was found. Different overview/detail
@@ -60,19 +62,9 @@ this follow-up records delivery only and reuses those unchanged checks and artif
 
 The [shared right-arm recipe](../../../models/joints/recipes/z-right-arm/README.md)
 reproduces the exact cuff GLB from the pinned member in Blender 4.3.2.
-Recompose the teaching evidence from the retained, exact source and export
-captures with Python 3.11+, Pillow and Noto Sans CJK Regular.
-
-```sh
-python3 models/joints/recipes/rotator-cuff/compose.py \
-  --run reviews/joints/2026-10-30-rotator-cuff-r01 --out /tmp/cuff-presentation
-python3 models/joints/recipes/rotator-cuff/verify.py
-uv run python tools/verify.py offline
-```
-
-`compose.py --version 1` reconstructs the first V1 caption. The retained captures
-used Cycles CPU, 64 samples, 900 × 900 pixels, AgX, exposure 0 and gamma 1.
-Composition draws the labels and layout around the anatomy pixels.
+Check the current GLB, retained images and labels with
+`uv run python models/joints/recipes/rotator-cuff/verify.py`.
+The [original composition recipe](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/models/joints/recipes/rotator-cuff/compose.py) and the [inspection images](https://github.com/qianyizhang/med-assets/pull/172/artifacts/1) record the historical layouts and matched views.
 
 Resolved preparation failures: factory-empty scenes need an explicit World;
 this Blender build lacks OpenImageDenoise, so denoising is disabled; Blender's

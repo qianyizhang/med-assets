@@ -403,14 +403,17 @@ async function verifyAbdominalWorkspace(context, entries) {
   await ready(page, standalone.key);
   assert.equal(await page.locator('#mesh').getAttribute('data-context-ready'), null);
 
-  await page.goto(useURL('case/abdomen-biliary-stone/biliary-stone-supine/Mobile%20calculus/1'));
+  await page.goto(useURL('case/unknown/missing/part/1'));
   await indexed(page);
+  await page.getByText('Part unavailable', { exact: true }).waitFor();
   const authored = available.find(row => row.chapter === 'biliary-stone-supine' && row.part === 'calculus-supine');
-  assert.ok(authored, 'The superseded calculus bookmark has no exact authored replacement.');
+  assert.ok(authored);
+  await page.goto(useURL(authored.key));
+  await indexed(page);
   await ready(page, authored.key);
   await page.locator('#binding-provenance > summary').click();
   assert.match(await page.locator('#binding-provenance').innerText(), /Governed base.*s1233:gallbladder/);
-  await capture(page, 'biliary-old-bookmark-1239');
+  await capture(page, 'biliary-calculus-1239');
 
   await page.locator('#region').selectOption('abdomen');
   await reveal(page.locator('#all-tours'));
@@ -664,19 +667,13 @@ async function verifyAssessments(browser, manifest) {
   };
   const allThrees = { fidelity: 3, form: 3, readability: 3, economy: 3 };
   const allFours = { fidelity: 4, form: 4, readability: 4, economy: 4 };
-  const workedReview = { ...review, source: 'aaa', case: 'aaa-negative', chapter: 'proximal-aorta', part: 'wall',
-    scores: allThrees };
-  // This fixture exercises the recipe review path, independently of the mesh-bound review above.
-  delete workedReview.meshSha256;
-  let currentRecipe = 'fixture-recipe';
   const candidate = { ...review, case: 'gallbladder', part: 'gallbladder', meshSha256: gallbladderHash,
     scores: allFours };
   await fixture.route('**/asset-inventory.json', (route) => route.fulfill({
-    json: { ...manifest, cases: [], reviews: [fixturePath],
-      recipeHashes: { ...manifest.recipeHashes, vascular: currentRecipe } },
+    json: { ...manifest, cases: [], reviews: [fixturePath] },
   }));
-  await fixture.route('**/browser-fixture.json', (route) => route.fulfill({
-    json: { version: 1, recipeHash: 'fixture-recipe', rubricHash: manifest.rubricHash, records: [review, workedReview, candidate] },
+  await fixture.route('**/asset-reviews/browser-fixture.json', (route) => route.fulfill({
+    json: { version: 1, rubricHash: manifest.rubricHash, records: [review, candidate] },
   }));
   await fixture.route('**/browser-fixture-broken.webp', (route) => route.fulfill({ status: 404 }));
   await fixture.goto(useURL(right));
@@ -690,7 +687,6 @@ async function verifyAssessments(browser, manifest) {
   await fixture.locator('#evidence').getByText('Unrated', { exact: true }).first().waitFor();
   assert.equal(await fixture.locator('#evidence').getByText('Below target · 12/16', { exact: true }).count(), 0);
 
-  const priorReview = 'aaa/aaa-negative/proximal-aorta/wall/1';
   const evidence = fixture.locator('#evidence');
   const rating = (label) => evidence.getByText(label, { exact: true }).first().waitFor();
   const filter = fixture.getByRole('combobox', { name: /^Assessment\b/ });
@@ -701,14 +697,6 @@ async function verifyAssessments(browser, manifest) {
     else await fixture.locator('#rows a[data-asset]').first().waitFor();
     assert.equal(await fixture.locator('#rows a[data-asset]').count(), count);
   };
-  await fixture.goto(useURL(priorReview));
-  await ready(fixture, priorReview);
-  await rating('Qualified · 12/16');
-  currentRecipe = 'stale-recipe-fixture';
-  await fixture.reload();
-  await rating('Unrated · prior review');
-  assert.equal(await evidence.locator('.comparison, .scores').count(), 0);
-
   await fixture.goto(useURL(gallbladder));
   await ready(fixture, gallbladder);
   await rating('Exemplar · 16/16');

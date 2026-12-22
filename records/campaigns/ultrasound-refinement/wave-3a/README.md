@@ -25,7 +25,7 @@ The mid-trimester placenta already shows the curved posterior edge and its relat
 
 ## Worked breast review refresh
 
-The 14 chapters flagged by the Wave 0 audit now have complete readability observations. The original replay and the current worked scenes agree across 56 uses of the 11 historical review rows, including positions, normals, indices, transforms, cut and measurement data. The workbench applies the refreshed observations to the exact worked recipe and rendered part. Browser tests changed the recipe, geometry and rubric hashes one at a time and confirmed that each change withheld the current score. [Worked review records](../../../../experiments/ultrasound-sweep/development/asset-reviews/organs/reviews.json)
+The 14 chapters flagged by the Wave 0 audit now have complete readability observations. The original replay and the current worked scenes agree across 56 uses of the 11 historical review rows, including positions, normals, indices, transforms, cut and measurement data. The workbench applies the refreshed observations to the exact worked recipe and rendered part. Browser tests changed the recipe, geometry and rubric hashes one at a time and confirmed that each change withheld the current score. [Worked review records](https://github.com/qianyizhang/med-assets/blob/470bbfe4c5cadde2954a7f9d920600e84323c57a/experiments/ultrasound-sweep/development/asset-reviews/organs/reviews.json)
 
 ## Held trials and coverage
 

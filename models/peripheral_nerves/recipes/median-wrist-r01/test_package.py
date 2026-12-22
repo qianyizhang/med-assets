@@ -1,4 +1,4 @@
-"""Scoped guards, real artifact bindings and deterministic teaching replay."""
+"""Scoped guards, real artifact bindings and the retained teaching sheet."""
 import hashlib, importlib.util, json, struct, tempfile, unittest
 from pathlib import Path
 
@@ -49,20 +49,12 @@ class RegionalPackage(unittest.TestCase):
     def test_capture_reuse_and_visible_targets(self):
         captures=json.loads((R/'v2-captures/bindings.json').read_text())
         self.assertEqual(captures['artifactSha256'],EXPECTED)
-        for view in captures['views']:
-            self.assertEqual(sha(R/'v2-captures'/view['file']),view['sha256'])
         loc=json.loads((R/'v2/locator-check.json').read_text())
         self.assertTrue(loc['passed']);self.assertEqual(len(loc['checks']),6)
         self.assertTrue(all(x['passed'] and x['boundSourceObject']==x['firstVisibleSourceObject'] for x in loc['checks']))
 
-    def test_actual_composition_replay_and_refusal(self):
-        compose=load('compose')
-        expected=json.loads((R/'v2/composition-bindings.json').read_text())
-        with tempfile.TemporaryDirectory() as t:
-            out=Path(t)/'teaching';actual=compose.compose(R/'v2-captures',out)
-            self.assertEqual(actual,expected)
-            for name,h in expected['outputs'].items():
-                self.assertEqual(sha(out/name),h);self.assertEqual((out/name).read_bytes(),(R/'v2'/name).read_bytes())
-            with self.assertRaises(FileExistsError):compose.compose(R/'v2-captures',out)
+    def test_retained_teaching_sheet(self):
+        outputs=json.loads((R/'v2/composition-bindings.json').read_text())['outputs']
+        self.assertEqual(sha(R/'v2/teaching.png'),outputs['teaching.png'])
 
 if __name__=='__main__':unittest.main()

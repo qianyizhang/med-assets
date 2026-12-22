@@ -331,7 +331,7 @@ function referenceRow(entry, chapter, reference, part) {
     url: usedInExemplar && workedConfigs ? workedURL('index.html?sweep=' + part.case) : part.url, label: part.title ?? part.label, sourceSpace, assetId: part.assetId, assetRevision: part.assetRevision,
     sourceNode: part.sourceNode, sourceSha256: part.sourceSha256, meshDigest: part.meshDigest,
   };
-  return { ...part, ...rowBase('case', entry, chapter), donor, sourceSpace, legacyParts: reference.legacyParts,
+  return { ...part, ...rowBase('case', entry, chapter), donor, sourceSpace,
     referenceScope: reference.referenceScope,
     sourceNotice: usedInExemplar ? `Delivered in the registered ${sourceSpace} chapter, a teaching exemplar from a separate subject.` :
       entry.family === 'abdomen' ? abdomenReferenceNotice :
@@ -362,16 +362,10 @@ async function pathologyRows(entry, chapter) {
       }
       const state = states.find(({ parts }) => parts.includes(part)).id;
       const variantId = [ref.asset, part, meshDigest].join('/');
-      const legacyParts = {
-        'gallbladder-wall': ['Gallbladder wall'],
-        'gallbladder-lumen': ['Gallbladder lumen'],
-        'hepatic-veins-caval-junction': ['Hepatic vein', 'Hepatic vein wall'],
-        'dilated-collecting-system': ['Dilated renal pelvis', 'Upper calyx', 'Lower calyx'],
-      }[part] ?? (part.startsWith('calculus-') && state === scene.initialState ? ['Mobile calculus'] : []);
       return { ...rowBase('case', entry, chapter), occurrence: 1, part, partId: part, partLabel: label, label,
         assetId: ref.asset, assetLabel: ref.asset.split(':').at(-1).replaceAll('-', ' '), assetRevision: ref.revision,
         sourceSpace: 'authored:' + scene.sceneSha256 + '/' + state, sourceNotice: scene.observation,
-        referenceKind: 'pathology', sourceIds: scene.sourceIds[part], legacyParts,
+        referenceKind: 'pathology', sourceIds: scene.sourceIds[part],
         mesh, meshSha256, scale, rasMmFromMesh, meshDigest, variantId, binding: variantId, color, opacity };
     }));
 }

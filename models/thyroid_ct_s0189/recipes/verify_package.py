@@ -43,20 +43,13 @@ def verify(root):
     for key, value in source['nodes'][0]['extras'].items():
         require(extras[key] == value, f'Lost source metadata: {key}')
     bindings = json.loads((review / 'renders/raster-bindings.json').read_text())
-    require(len(bindings) == 10 and len({b['file'] for b in bindings}) == 10,
-            'Expected ten distinct images')
-    for entry in bindings:
-        data = check_file(root, dict(entry, file=f'{REVIEW}/renders/{entry["file"]}'))
+    by_name = {b['file']: b for b in bindings}
+    for name in ('updated-oblique.png', 'updated-reverse.png'):
+        entry = by_name[name]
+        data = check_file(root, dict(entry, file=f'{REVIEW}/renders/{name}'))
         require(data[:8] == b'\x89PNG\r\n\x1a\n', 'Expected actual PNG')
         require(struct.unpack_from('>II', data, 16) == tuple(entry['pixels']), 'PNG dimensions')
-        original = entry['file'].startswith('original-')
-        require(entry['artifact_sha256'] == record['source' if original else 'artifact']['sha256'],
-                'Image bound to wrong model')
-    by_name = {b['file']: b for b in bindings}
-    for view in ['whole', 'oblique', 'ridge-detail', 'reverse', 'side']:
-        a, b = [by_name[f'{label}-{view}.png'] for label in ['original', 'updated']]
-        for key in ['camera', 'target', 'orthoscale', 'pixels', 'samples', 'material']:
-            require(a[key] == b[key], f'Mismatched comparison: {view}/{key}')
+        require(entry['artifact_sha256'] == record['artifact']['sha256'], 'Image bound to wrong model')
     plate = json.loads((review / 'comparison-binding.json').read_text())
     check_file(root, dict(plate, file=f'{REVIEW}/{plate["file"]}'))
     require(len(plate['source_images']) == 4, 'Expected four source images in comparison')
@@ -71,7 +64,7 @@ def verify(root):
     require(record['gates']['runtime']['status'] == 'unverified', 'Runtime gate promoted')
     require(record['gates']['tracheal_relationship']['status'] == 'unverified',
             'Tracheal gate promoted')
-    print('PASS: source + derivative + 10 PNGs + comparison, matched views, source extras/material, receipt bindings')
+    print('PASS: source + derivative + two teaching views + comparison, source extras/material, receipt bindings')
 
 
 if __name__ == '__main__':

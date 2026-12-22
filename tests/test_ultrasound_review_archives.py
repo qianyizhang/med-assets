@@ -43,6 +43,7 @@ class ReviewArchivesTests(unittest.TestCase):
         self.document = {
             "version": 1,
             "records": [{
+                "meshSha256": "a" * 64, "source": "sweep",
                 "case": "example", "part": "example", "task": "Example review",
                 "revision": "example", "rubric": "example", "reviewer": "reviewer",
                 "reviewedOn": "2026-12-02", "comparison": {"candidate": "asset-reviews/fixture/witness.webp"},
