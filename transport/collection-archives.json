@@ -277,5 +277,31 @@
       "sha256": "91fb172c1f1410cd0f2127e40bbb876d1b5d2e2032117aadceeb11f3bffed2b2",
       "bytes": 821
     }
+  },
+  "body-systems-replay-controls-01": {
+    "file": "body-systems-replay-controls-01.zip",
+    "bytes": 30518171,
+    "sha256": "b791e8173ed16a00d7fc4f6f237f4cecb491e86d80e129de12b0a6c5c711efbd",
+    "payloads": 1,
+    "payloadBytes": 30517312,
+    "key": "library/med-assets/collections/b791e8173ed16a00d7fc4f6f237f4cecb491e86d80e129de12b0a6c5c711efbd--body-systems-replay-controls-01.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/body-systems-replay-controls-01.json",
+      "sha256": "23740591bbb52a508748e1c9667c757865ecb9f688ec8b167dcb6965acad1d74",
+      "bytes": 539
+    }
+  },
+  "body-systems-replay-controls-02": {
+    "file": "body-systems-replay-controls-02.zip",
+    "bytes": 12706226,
+    "sha256": "5db451cf2e2673b15aad64df618e269ee347e0819b33a8e4e436a25995ca8af4",
+    "payloads": 1,
+    "payloadBytes": 12705356,
+    "key": "library/med-assets/collections/5db451cf2e2673b15aad64df618e269ee347e0819b33a8e4e436a25995ca8af4--body-systems-replay-controls-02.zip",
+    "membersManifest": {
+      "path": "transport/collection-members/body-systems-replay-controls-02.json",
+      "sha256": "303e1b2a664945c2d82922504a5fc41245a22f40c4323b21a2ca4130e589194b",
+      "bytes": 534
+    }
   }
 }

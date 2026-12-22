@@ -20,10 +20,6 @@ The [six form investigations](../campaigns/teaching-exemption-recheck.md#approve
 rg -n '^work_status: (ready|wip|blocked)$' records/work-items/items
 ```
 
-## Pending backup decision
-
-The [Wave 2 backup decision](../campaigns/asset-reconciliation-wave-2.md#slice-2d--consolidated-recovery-preparation) covers only the muscle and skeleton replay inputs. Keep the [staged copies](../../transport/backup-stage.json) until independent review, exact plan approval and verified recovery.
-
 ## Deferred
 
 [AG-ATL-001 · Re-home imported atlases](items/AG-ATL-001-rehome-imported-atlases.md) retains the acceptance criteria for moving identity-bearing packages.

@@ -1,7 +1,4 @@
 {
-  "entries": [
-    {"batch":"wave2-b1-glb-lane-b","bytes":30517312,"inDeliveryIndex":true,"path":"models/muscle/exports/z-anatomy-r02/muscle_z_native_frame.glb","reason":"Retain the original native Body Systems and muscle economy replay identity through its immutable Gallery recovery route and independent local backup stage.","rights":{"kind":"note","note":"Exact issued public Gallery GLB 7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7. d656454e:models/muscle/exports/z-anatomy-r02/ATTRIBUTION.md states Z-Anatomy derivative CC BY-SA 4.0 and retained BodyParts3D CC BY-SA 2.1 Japan attribution. The selection excludes kidney and inner-ear noncommercial assets."},"sha256":"7081144bdbca0d2d871311a3568a0aedb1c8e125f7709ae8e7d55345a54bdfb7","sourceCommit":"d656454e167d8dc0b77ef024e220d4d9ec46c016"},
-    {"batch":"wave2-b1-glb-lane-b","bytes":12705356,"inDeliveryIndex":true,"path":"models/skeleton/exports/source-candidate-03/skeleton_source_frame.glb","reason":"Retain the original native Body Systems and skeleton economy replay identity through its immutable Gallery recovery route and independent local backup stage.","rights":{"kind":"note","note":"Exact issued public Gallery GLB d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e. d656454e:models/skeleton/exports/source-candidate-03/ATTRIBUTION.md states BodyParts3D copyright The Database Center for Life Science (DBCLS), CC BY 4.0, with historical OBJ CC BY-SA 2.1 Japan notices retained."},"sha256":"d224985628cc62d0c9c4284019b73505c9ebf14d78d30a040d74a7b33c68620e","sourceCommit":"d656454e167d8dc0b77ef024e220d4d9ec46c016"}
-  ],
+  "entries": [],
   "schemaVersion": 1
 }

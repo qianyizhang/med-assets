@@ -8,11 +8,11 @@ document_class: coordination
 
 # Asset reconciliation wave 2 · Low-risk cleanup, ultrasound consolidation & staged backup
 
-**Both batches are integrated on `main`.** The [backup decision](#slice-2d--consolidated-recovery-preparation) retains two native Body Systems controls for independent recovery. The rollback baseline is `c23d9e03`, which includes the Slice 1.1 replay repairs.
+**Both batches are integrated on `main` and the backup stage is closed.** Object Library holds two verified Body Systems replay inputs. The rollback baseline is `c23d9e03`, which includes the Slice 1.1 replay repairs.
 
 ## Destination and baseline
 
-The two batches reduced maintained asset paths and checkout bytes while preserving teaching views, rebuild inputs and recovery. See the [first batch](#batch-1-local-closeout), [second batch](#batch-2-local-execution) and [pending backup decision](#slice-2d--consolidated-recovery-preparation).
+The two batches reduced maintained asset paths and checkout bytes while preserving teaching views, rebuild inputs and recovery. See the [first batch](#batch-1-local-closeout), [second batch](#batch-2-local-execution) and [backup closeout](#slice-2d--consolidated-recovery-preparation).
 
 | Inventory at `c23d9e03` | Value |
 | --- | ---: |
@@ -50,7 +50,7 @@ The branch retired **20 LFS paths** and reduced its unique LFS footprint by **46
 
 Every retired path matches its historical LFS pointer and a verified local blob. At Batch 1 closeout the [backup-stage ledger](https://github.com/qianyizhang/med-assets/blob/846d30c86fb0e7da1c5dcde2dc74db5d4152ccd2/transport/backup-stage.json) held **20 original paths, 18 distinct blobs and 47,931,496 unique staged bytes**. Its SHA-256 is `87f01350689079a8f7e46eaa4a29f2b3fe5a1eb6ab846c563deeda5b98521d75`. Three paths were in the Gallery delivery index when staged (**46,081,204 B**). The other 17 account for **1,850,292 B**. The eight mesh digests staged in Slice 1.2 remain reachable through the canonical owners.
 
-The bytes remain in the checkout's ignored `.local/recovery/backup-stage/blobs/` cache. Batch 1 ran **zero production Object Library uploads, Gallery Site writes or Gallery Site deletions**. The fixture used a fake Object Library. Public Gallery checks were anonymous reads. The second batch followed this checkpoint. The consolidated upload remains governed by the exact-plan approval in Slice 2D.
+Batch 1 kept the bytes in the ignored `.local/recovery/backup-stage/blobs/` cache. It ran **zero production Object Library uploads, Gallery Site writes or Gallery Site deletions**. The fixture used a fake Object Library. Public Gallery checks were anonymous reads. Slice 2D records the later upload.
 
 ### Verification
 
@@ -65,7 +65,7 @@ The local verification logs and exact LFS accounting are under `.artifacts/wave2
 
 ### Post-closeout review for Batch 2
 
-At `9f9b9666`, the 20 retired paths matched the difference between the baseline and closeout LFS trees. Each ledger entry matched its historical pointer, and all 18 staged blobs passed verification. An offline dry run reconstructed 20 archive members in two ZIP chunks. Slice 2D will generate a new plan after the Batch 2 retirements.
+At `9f9b9666`, the 20 retired paths matched the difference between the baseline and closeout LFS trees. Each ledger entry matched its historical pointer, and all 18 staged blobs passed verification. An offline dry run reconstructed 20 archive members in two ZIP chunks. The Slice 2D plan superseded this dry run.
 
 The review fixed two recovery cases. Staged planning and apply now require the complete ledger from the closeout commit and index. Gallery recovery resolves the issued filename and digest even after a package move, with the public-status and size checks in force. Regression tests cover an omitted ledger row, a stale index, a moved path and an ambiguous route.
 
@@ -169,11 +169,12 @@ The original Wave 5B authoring release was rebuilt from `7f6ccef1` using the loc
 
 ### Slice 2D · Consolidated recovery preparation
 
-The [current stage](../../transport/backup-stage.json) retains only the original
-[muscle](../../models/muscle/README.md) and [skeleton](../../models/skeleton/README.md)
-GLBs. Both are inputs to [Body Systems replay](../../lessons/body-systems/README.md#rebuild-and-verify-the-display)
-and the compact teaching exports. Both downloaded into a fresh Gallery cache
-at their pinned hashes and their teaching editions rebuilt exactly.
+The [stage ledger](../../transport/backup-stage.json) closed empty. Gallery remains
+the primary source for [Body Systems replay](../../lessons/body-systems/README.md#rebuild-and-verify-the-display).
+For independent recovery, [restore](../../transport/README.md#restore-an-archived-collection)
+[`body-systems-replay-controls-01`](../../transport/collection-members/body-systems-replay-controls-01.json)
+for muscle or [`body-systems-replay-controls-02`](../../transport/collection-members/body-systems-replay-controls-02.json)
+for skeleton.
 
 At `1193b31a`, a fresh GitHub LFS fetch recovered all 37 paths in the
 [original ledger](https://github.com/qianyizhang/med-assets/blob/1193b31af814cce5f55aa7a655588157f565d704/transport/backup-stage.json).
@@ -185,18 +186,20 @@ path, digest, rights and reason for each retirement.
 | 7 | Retire aliases with identical tracked mesh bytes. |
 | 11 | Retire exact rebuilds of both heart presentations, spleen and trachea metadata editions, mid-heart schematic and six early-pregnancy paths. |
 | 17 | Retire six superseded ultrasound meshes, seven HRA shells and four first-trimester placements. The shared donors preserve the placed faces and winding. |
-| 2 | Keep 43,222,668 bytes for independent backup. The current Gallery routes remain the primary replay source. |
+| 2 | Back up the original muscle and skeleton GLBs (43,222,668 bytes). |
 
 All seven pregnancy placements preserved face order with a maximum vertex
 difference below 0.000003 mm after applying each visit's translation.
 This audit reduced the proposed backup by 34,874,520 unique bytes. It left
 historical LFS objects, local recovery blobs and issued routes intact.
 
-Use [the stage planner](../../transport/README.md#stage-retired-git-lfs-payloads-for-a-later-collection)
-with collection `body-systems-replay-controls`. The earlier plans are obsolete.
-Obtain independent Astra review and approval of the exact v2 plan hash before
-upload. Confirm fresh anonymous recovery of both inputs and an empty ledger
-before closing the backup.
+Independent review and owner approval covered v2 plan
+`80f1083083deb898a0c5f9aa9c60e9efff7d036bb4e3a1b6eb317d5aaf615501`
+at `04f20b98`. Both ZIPs passed anonymous readback and fresh restore.
+The recovered originals reproduced both reviewed teaching exports exactly.
+A second anonymous check reused both objects without uploading. The
+[catalog](../../transport/collection-archives.json) pins both ZIPs and their
+member manifests. Existing credits and reuse terms apply.
 
 #### Historical preflight at `5fa45cad`
 
