@@ -2,8 +2,8 @@
 
 | Original: fitted artifact, all source meshes | Updated: native opaque-exterior rule in memory |
 | --- | --- |
-| ![Original whole view](images/original-whole-front.png) | ![Updated whole view](images/updated-whole-front.png) |
-| ![Original seam detail](images/original-seam-front.png) | ![Updated seam detail](images/updated-seam-front.png) |
+| ![Original whole view](https://media.githubusercontent.com/media/qianyizhang/med-assets/89f907efd91692ad91fca4ab2dd5126484747b5b/reviews/heart_exterior/2026-11-01-fitted-applicability/images/original-whole-front.png) | ![Updated whole view](images/updated-whole-front.png) |
+| ![Original seam detail](https://media.githubusercontent.com/media/qianyizhang/med-assets/89f907efd91692ad91fca4ab2dd5126484747b5b/reviews/heart_exterior/2026-11-01-fitted-applicability/images/original-seam-front.png) | ![Updated seam detail](images/updated-seam-front.png) |
 
 Same exact fitted input, frame 0, camera, scale and lighting per pair. These are
 reviewed Blender 4.3.2 renders, reused without rerendering. Updated hides the
@@ -31,11 +31,9 @@ source-defined internal members in memory; no fitted GLB derivative was exported
   pedagogical, not anatomically registered. Anatomical fit, underlying RV
   inlet/apparatus geometry, clinical validity and live WebGL remain unverified.
   Fixed-view t=0 appearance evidence does not establish all-time visual quality.
-- **Delivery and retention:** four distinct overview/detail comparison images are
-  the only binary additions. Original models, prior derivatives and private
-  investigation history remain intact. This evidence package changes no Site,
-  consumer, model or existing source rule. Related #158 remains completed; the
-  separate segmented-source-heart work in #179 is outside this scope.
+- **Retention** · [PR #182](https://github.com/qianyizhang/med-assets/pull/182/artifacts/1)
+  holds both original views. Resolve their paths at the [evidence revision](https://github.com/qianyizhang/med-assets/tree/89f907efd91692ad91fca4ab2dd5126484747b5b/reviews/heart_exterior/2026-11-01-fitted-applicability/images).
+  The Gallery still uses both updated views.
 
 [Exact identities, render bindings, animation results and review](applicability.json)
 retain the bounded evidence. [Earlier source applicability boundary](../2026-10-30-native-visibility-r01/provenance-and-applicability.md)

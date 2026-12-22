@@ -6,6 +6,10 @@
 | [Metadata equivalence](metadata-equivalence.json) | 16 derivatives with commit-pinned paths and verified LFS pointers. Visual status inherits only the linked scope supported by unchanged BIN and non-metadata JSON. No fresh derivative-pixel or pixel-identity claim. |
 | Independent scope | The separate 35 scoped studies do not change original-baseline counts. Historical reviews retain their own dates, evidence and limits. Anatomy, clinical use and intended-consumer runtime require separate review. |
 
+[PR #21](https://github.com/qianyizhang/med-assets/pull/21/artifacts/1) holds 20 historical inspection sheets.
+Resolve the ledger’s original image paths against the [reviewed tree](https://github.com/qianyizhang/med-assets/tree/6be0e293c881372b522ee471844c3dfe234a92f0/reviews)
+and check each SHA-256 before reuse. The 12 images still in the checkout support Gallery views, replay or other reviews.
+
 ## Metadata-only replay
 
 The Workshop aorta, pulmonary vein and L3 use their corrected GLBs everywhere in the working library. The three original patch inputs remain as digest-pinned Gallery recovery sources in the corresponding model records. Use a fresh directory for replay. This example selects L3. For the other two use `aorta` or `pulmonary_vein`.

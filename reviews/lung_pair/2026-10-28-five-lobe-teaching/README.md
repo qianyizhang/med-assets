@@ -7,9 +7,9 @@ to matched offline plates. The source geometry, normals, transforms, hierarchy,
 other materials and original reference remain intact. Labels are in the plates;
 GLB extras alone do not display labels in a viewer.
 
-![Matched baseline and current five-lobe context](matched-context.jpg)
-
-![Matched reverse and right-lobe junction detail](matched-reverse-detail.jpg)
+[PR #123](https://github.com/qianyizhang/med-assets/pull/123/artifacts/1) holds the matched context and reverse/detail plates.
+The [reviewed directory](https://github.com/qianyizhang/med-assets/tree/ac5e1cd1e05060f3c9929ffa3004c5226508e1b3/reviews/lung_pair/2026-10-28-five-lobe-teaching)
+preserves the filenames and bytes pinned by the receipt.
 
 These are Blender offline renders of actual GLBs, not browser screenshots.
 Panels use matched cameras, scale, exposure, lights and all 56 source meshes.
@@ -84,7 +84,7 @@ material inputs rather than mistake an unused default for effective color.
 [Evidence receipt](evidence.json) binds the exact models, nine rendered frames,
 matched cameras, anchor witnesses and comparison hashes. Native PNGs, GLBs,
 full import signatures, grayscale plate and v1 stay in the external local draft
-directory; they are not Git/LFS payloads. Two small color comparisons are included.
+directory; they are not Git/LFS payloads. The PR preserves both color comparisons.
 
 Technical checks and author visual review do not establish anatomical approval.
 **Live WebGL and intended-consumer label/material behavior are unrun.** The offline

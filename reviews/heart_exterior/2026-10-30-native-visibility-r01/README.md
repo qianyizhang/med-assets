@@ -32,7 +32,7 @@ Animated-source updated SHA256: `aec9c13d3b9a0fa919bdc362ed17c582f895f77fc44f5e2
 
 The four `*-bindings.json` files bind each image to its exact GLB, render frame, camera, lighting and scale. The static original uses only nodes tagged as exterior surfaces; cutaway duplicates are hidden. The original-to-updated comparisons are exact-source pairs. Neutral views are retained as a material-independent readability check, not anatomy certification.
 
-[Recipe and license scope](../../../heart/exterior-presentation-r01/README.md) · [Independent v2 review](independent-review.md) · [Independent checks](checks/independent-v2-checks.json) · [15 regression checks](checks/regression.json) · [Animated reimport motion](checks/animated-source-reimport-motion.json) · [Static reimport](checks/static-reimport.json).
+[Recipe and license scope](../../../heart/exterior-presentation/README.md) · [Independent v2 review](independent-review.md) · [Independent checks](checks/independent-v2-checks.json) · [15 regression checks](checks/regression.json) · [Animated reimport motion](checks/animated-source-reimport-motion.json) · [Static reimport](checks/static-reimport.json).
 
 `checks/native-visibility-contract.json` and `checks/animated-native-visibility-contract.json` retain the independent exact-native source membership, driver and evaluated-state evidence. The initial diagnosis correctly identified RV chordae and tricuspid leaflets; its initial rejection of hiding was superseded when the original native visibility rule was found. This correction restores that authored presentation, and is explicitly not a repair of the internal geometry.
 
