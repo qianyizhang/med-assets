@@ -1,22 +1,5 @@
 [
   {
-    "file": "baseline-oblique.png",
-    "input_sha256": "5f7be3713d4c45f137d972615d3b475f0c7c7256db157971458f104ed923a947",
-    "camera": [
-      0.1698158234357834,
-      -0.2944166958332062,
-      0.46227824687957764
-    ],
-    "target": [
-      0.0,
-      -0.05182266607880592,
-      0.3895000219345093
-    ],
-    "ortho_scale": 0.11994148790836334,
-    "scope": "source-coordinate view; independent display fit; no anatomical axis or physical scale claim",
-    "png_sha256": "db43595efbba2b861aa62d3f5cd7145a5f40e0e9809bd7e454e7d3659467e1f1"
-  },
-  {
     "file": "candidate-plusY.png",
     "input_sha256": "3d8c4d56e09d72ae369c697d2bb9435cc3792f9dbe225e7d456ff58174a577be",
     "camera": [

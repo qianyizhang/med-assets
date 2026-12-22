@@ -1,16 +1,41 @@
-from PIL import Image,ImageDraw,ImageFont
+"""Encode the two reviewed views as lossless WebPs."""
+
+import argparse
+import hashlib
+import json
 from pathlib import Path
-import argparse,json,hashlib
-p=argparse.ArgumentParser();p.add_argument('--renders',required=True);p.add_argument('--out',required=True);a=p.parse_args();R=Path(a.renders);O=Path(a.out)
-rows=json.loads((R/'bindings.json').read_text())
-for r in rows:
- if hashlib.sha256((R/r['file']).read_bytes()).hexdigest()!=r['png_sha256']:raise ValueError('Render hash mismatch')
-if O.exists():raise ValueError('Output must be new')
-O.mkdir(parents=True);im=Image.new('RGB',(1600,950),'#171d20');d=ImageDraw.Draw(im);font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';f=ImageFont.truetype(font,24);s=ImageFont.truetype(font,20)
-for i,(fn,title) in enumerate([('baseline-oblique.png','Existing authored schematic (still Needs revision)'),('candidate-oblique.png','NIH3D CT airspace cast — separate source candidate')]):
- q=Image.open(R/fn).convert('RGB');q.thumbnail((760,760));im.paste(q,(20+i*800,65));d.text((20+i*800,22),title,font=f,fill='#eeeeee')
-for y,text,color in [(842,'Different models / independent fit scales. No anatomical registration or tissue equivalence.','#d5dbe0'),(875,'Cast = filled AIRSPACE, not mucosa/conchae. Disclosed cyst indentation; detected intersections retained.','#e3bd7e'),(908,'NIH3D 3DPX-002305 · nevitdilmen · CC BY4.0. Physical units and anatomical axes undocumented.','#b9c3ca')]:d.text((25,y),text,font=s,fill=color)
-im.save(O/'baseline-source-comparison.png');bindings=[]
-for fn in ['candidate-plusY.png','candidate-oblique.png']:
- q=Image.open(R/fn);dest=O/(Path(fn).stem+'.webp');q.save(dest,lossless=True);assert list(q.convert('RGBA').getdata())==list(Image.open(dest).convert('RGBA').getdata());bindings.append({'file':dest.name,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'decoded_pixels_exact_to_png_sha256':hashlib.sha256((R/fn).read_bytes()).hexdigest()})
-(O/'media-bindings.json').write_text(json.dumps({'native':bindings,'comparison':'Side-by-side resized panels from exact baseline/candidate GLB renders; annotations are not anatomy labels.','comparison_sha256':hashlib.sha256((O/'baseline-source-comparison.png').read_bytes()).hexdigest()},indent=2))
+
+from PIL import Image
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--renders", type=Path, required=True)
+parser.add_argument("--out", type=Path, required=True)
+args = parser.parse_args()
+rows = json.loads((args.renders / "bindings.json").read_bytes())
+views = {"candidate-plusY.png", "candidate-oblique.png"}
+if len(rows) != len(views) or {row["file"] for row in rows} != views:
+    raise ValueError("Expected both retained views of the nasal cast")
+for row in rows:
+    if hashlib.sha256((args.renders / row["file"]).read_bytes()).hexdigest() != row["png_sha256"]:
+        raise ValueError("Render hash mismatch")
+
+args.out.mkdir(parents=True)
+bindings = []
+for row in rows:
+    target = args.out / Path(row["file"]).with_suffix(".webp")
+    with Image.open(args.renders / row["file"]) as source:
+        source.save(target, lossless=True)
+        with Image.open(target) as result:
+            if (
+                result.size != source.size
+                or result.convert("RGBA").tobytes() != source.convert("RGBA").tobytes()
+            ):
+                raise ValueError(f"WebP pixels differ for {target.name}")
+    bindings.append(
+        dict(
+            file=target.name,
+            sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
+            decoded_pixels_exact_to_png_sha256=row["png_sha256"],
+        )
+    )
+(args.out / "media-bindings.json").write_text(json.dumps({"native": bindings}, indent=2) + "\n")

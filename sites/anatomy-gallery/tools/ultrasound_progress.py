@@ -15,7 +15,6 @@ from med_assets.ultrasound import (
 )
 
 from assetkit.readers import read_consumers
-from assetkit.delivery import DeliveryGraph
 from assetkit.package_records import record_assets
 from assetkit.registry import AssetRegistry, RecordExportRef
 from assetkit.ultrasound.gallery import REVIEW_ROOT
