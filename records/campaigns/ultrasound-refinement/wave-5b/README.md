@@ -27,7 +27,7 @@ Batch 2 registered the [atlas-local bladder states](../../../../models/renal_obs
 
 ## Batch gates
 
-Use the [Sol handoff](sol-handoff.md) to dispatch the current batch, verify its cumulative overlay and resume after a lead decision.
+The three cumulative checks below preceded the [combined Wave 5 closeout](../wave-5-closeout.md).
 
 | Gate | Cumulative opt-in chapters | Control replay |
 | --- | ---: | --- |

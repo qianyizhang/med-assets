@@ -53,18 +53,10 @@ When a move exposes a deprecated shim, duplicate viewer or superseded build, rec
 
 ## Repository compaction and governance
 
-The [repository compaction campaign](../campaigns/repository-compaction.md) addresses tracked file-count, JSON/script LOC, governance format, local scratch cloning, and Git LFS growth beyond `AG-GAL-034`/`035`.
+The [completed compaction campaign](../campaigns/repository-compaction.md#local-slice-results) records RGC-002 through RGC-006 and RGC-008 through RGC-009. [RGC-001](items/RGC-001-repo-bloat-guardrails.md) covers repository hygiene.
 
-- [RGC-001 · Repository bloat and hygiene guardrails](items/RGC-001-repo-bloat-guardrails.md) — automated text/JSON/PNG/script caps in `tools/verify.py offline`, `.gitattributes` JPEG hygiene, and APFS `--portable` cloning by default.
-- [RGC-002 · Compact visit and governance formats](items/RGC-002-compact-visit-and-governance-formats.md) — chapter-default + compact-row `visit.json`, compact ledger serialization, and single-source-of-truth ledger contract.
-- [RGC-003 · Archive ultrasound development witnesses](items/RGC-003-archive-ultrasound-development-witnesses.md) — retain the evidence for named findings, verify cold recovery where needed and retire approved obsolete trials.
-- [RGC-004 · Compact review stills and legacy JSON audit dumps](items/RGC-004-compact-review-stills-and-audit-dumps.md) — classify closed stills and raw JSON dumps by use and transcode active review PNGs to lossless WebP.
-- [RGC-005 · Unchain and prune superseded model GLBs in LFS](items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) — allow R2/Gallery recovery locators for historical `asset.record.json` sources, archive superseded GLB revisions, and deduplicate duplicate LFS OIDs.
-- [RGC-006 · Consolidate per-asset recipe and campaign scripts](items/RGC-006-consolidate-recipe-and-campaign-scripts.md) — move maintained scripts to their owners and retire obsolete scripts so `records/` contains no Python, prune archived-revision scripts, and extract bounded shared runners under `src/med_assets/` and `tools/`.
 - [RGC-007 · Shared canonical body exteriors and runtime posture transforms](items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) — integrated on local `main`. Three shared torso exports cover the HRA and CT migrations. Wave 2 qualified further HRA breast-part reuse.
 - [Asset reconciliation wave 2](../campaigns/asset-reconciliation-wave-2.md) — both batches' asset changes are integrated on local `main`. The [consolidated backup](../campaigns/asset-reconciliation-wave-2.md#slice-2d--consolidated-recovery-preparation) awaits approval of the plan for 34 staged LFS paths.
-- [RGC-008 · Consolidate `src/` library root and shared ultrasound contracts](items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md) — Phase A relocation of `lib/med_assets` → `src/med_assets` without shims, Worked receipt re-seal, and `src/med_assets/ultrasound/` bottom-layer contracts.
-- [RGC-009 · Reusable R2 Object Library backup scaffold (dry-run & apply)](items/RGC-009-r2-collection-backup-scaffold.md) — Phase B.0 CLI (`transport/tools/archive_collection.py`) producing dual-format JSON + Markdown dry-run plans for human review before hash-pinned Object Library upload and fresh-restore verification.
 
 ## Outside the Anatomy Gallery campaign
 

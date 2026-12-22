@@ -1,12 +1,14 @@
 # Replay the closed ultrasound trials
 
-The original Wave 1, 1B, 2A, 2B and 4 comparison commands run together in the detached repository tree below. This revision preserves the script bodies, input layout and linked evidence. Use the pinned Python and Blender versions from each packet.
+The original Wave 1, 1B, 2A, 2B, 3A and 4 comparison commands run together in the detached repository tree below. This revision preserves the script bodies, input layout and linked evidence. Use the pinned Python and Blender versions from each packet.
 
 ```sh
 git worktree add --detach .artifacts/ultrasound-historical-replay 15a6c428fe28c9d97d4dad0ead7e2494f35f9269
 cd .artifacts/ultrasound-historical-replay
 export PYTHONPATH="$PWD/src:$PWD/experiments/ultrasound-sweep${PYTHONPATH:+:$PYTHONPATH}"
 ```
+
+This checkout also contains the browser scripts linked from the wave records, including the Wave 3A placenta and breast checks. The [Wave 0 audit](wave-0/README.md#reproduce-and-inspect) remains with its summary ledger.
 
 Run the commands from the root of that checkout and keep their scratch outputs there or give them explicit absolute paths. Stage independent input files where the linked packet expects them. Hydrate the exact LFS inputs listed by the packet. Use the archived scripts together because some resolve their sibling modules, data and output paths from their own location.
 

@@ -32,6 +32,6 @@ for name in aorta aorta-abdomen aorta-screening; do
 done
 ```
 
-The [Chrome capture](player.mjs) starts a loopback server and a disposable Chrome profile, verifies the prior and candidate frame-12 mesh and image response hashes, and captures both oblique and axial views. It swaps the one candidate mesh on each baseline sweep for the matched comparison. The lead verifies the assembled chapter and sweep routes separately. The `render_clay.py` and `witnesses.py` use the frozen reference and the decoded prior and candidate mesh coordinates.
+The [Chrome capture](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/campaigns/ultrasound-refinement/wave-2b/aorta/player.mjs) starts a loopback server and a disposable Chrome profile, verifies the prior and candidate frame-12 mesh and image response hashes, and captures both oblique and axial views. It swaps the one candidate mesh on each baseline sweep for the matched comparison. The lead verifies the assembled chapter and sweep routes separately. The `render_clay.py` and `witnesses.py` use the frozen reference and the decoded prior and candidate mesh coordinates.
 
 Baseline source revision `abe213c44df81a1510558b5595b2d14ffed74d78`. Retain the pinned exports, four witnesses and measurement receipt.

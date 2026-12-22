@@ -25,7 +25,7 @@ Execute this consolidation first in **Phase A** on `refactor/repository-compacti
 - Make `src/` the single canonical Python library root with **two top-level packages**: `src/med_assets/` and `src/assetkit/`. Retire `lib/` completely without compatibility shims.
 - Group the narrow bottom-layer shared ultrasound contract modules (`ultrasound_worked_catalog`, `ultrasound_publication`, `ultrasound_review`) into a dedicated subpackage **`src/med_assets/ultrasound/`** strictly below both `assetkit` and `experiments/ultrasound-sweep/` (`src/med_assets/` has zero `assetkit` or `pydantic` imports).
 - Re-seal the canonical Worked receipt in place after relocating path-keyed `lib/med_assets/*` inputs, proving bit-identical delivered routes and playback member hashes against `main@23465228` (retaining `main@23465228` and Wave 5 commit `bc7685d4` as the rollback anchors).
-- **Defer splitting `med_assets` further** and leave shared mesh/render runner design to [RGC-006](RGC-006-consolidate-recipe-and-campaign-scripts.md).
+- **Defer splitting `med_assets` further** and leave shared mesh/render runner design to [RGC-006](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md).
 
 ## Scope
 
@@ -41,7 +41,7 @@ Execute this consolidation first in **Phase A** on `refactor/repository-compacti
 4. **Explicitly deferred:**
    - Splitting `med_assets` into multiple top-level packages.
    - Moving case-specific ultrasound assembly, replay, or Wave 5 orchestration out of `experiments/ultrasound-sweep/`.
-   - Designing shared mesh/render recipe runners (owned by [RGC-006](RGC-006-consolidate-recipe-and-campaign-scripts.md)).
+   - Designing shared mesh/render recipe runners (owned by [RGC-006](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md)).
 
 ## Acceptance
 

@@ -1,15 +1,15 @@
 ---
 description: Upgrade runtime B-mode ultrasound rendering through a reusable core simulation framework, protocol-standard reference keyframes, a 0–4 clinical rubric, an interactive Workbench vibe-test board, and iterative resolution of the 22 Wave 5 playback holds.
 scope: multi-session B-mode realism, core simulation framework, and Wave 5 hold resolution
-status: ready
+status: historical
 last_update: 2026-12-04
 document_class: coordination
 ---
 
 # Ultrasound B-mode optimization & Wave 5 holds campaign
 
-**Target branch** · Create `codex/ultrasound-bmode-campaign` from the verified local `main` that includes the AssetKit v2 cutover and Wave 2 asset changes.
-**Target tracked records** · `records/campaigns/ultrasound-bmode-realism.md` · `docs/guides/bmode-keyframe-rubric.md` · `records/campaigns/ultrasound-bmode-realism/board.json`
+This December 4 plan records the original proposals and decisions. For current qualification, scanner controls and private inputs, use the [Workbench guide](../../sites/workbench/README.md). The [combined closeout](ultrasound-refinement/wave-5-closeout.md) records the original playback holds. The proposed board paths and execution sequence below are historical.
+
 **Policies** · [ADR 0002 · Runtime modules](../../docs/adr/0002-promote-runtime-code-into-deep-modules.md) · [ADR 0003 · Universal atlas reuse](../../docs/adr/0003-universal-atlas-base-and-reuse.md) · [Asset quality rubric](../../docs/guides/asset-quality.md) · [Ultrasound refinement spec](../../docs/ultrasound/refinement-spec.md)
 
 ---

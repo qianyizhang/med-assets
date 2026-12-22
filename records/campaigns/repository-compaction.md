@@ -8,17 +8,11 @@ document_class: coordination
 
 # Repository compaction and governance campaign
 
-**Active branch** · `refactor/repository-compaction` (branched from `main@23465228`) · **Orchestrator handoff** · [repository-compaction-handoff.md](repository-compaction-handoff.md)
-
-## Destination
-
-Keep Git for compact, human-reviewable intent, canonical governance contracts, shared tooling under `src/`, and active working assets. Use pinned [Object Library](../../transport/README.md#artifact-backups) collections or verified Gallery recovery for cold material with a named use.
-
-This campaign extends the Lean Hybrid storage policy established in [AG-GAL-034](../work-items/items/AG-GAL-034-compact-lfs-and-repo-hygiene.md) and [AG-GAL-035](../work-items/items/AG-GAL-035-retire-cold-masters-from-gallery-lfs.md) from binary guardrails to repository-wide library layout, file count, LOC, governance format, script reuse, and repeatable dry-run R2 archival.
+Phases A–C closed on `refactor/repository-compaction`. See the [slice results](#local-slice-results) and [final review](#final-human-review). [RGC-007](../work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) records the subsequent shared exterior work.
 
 ## Execution authorization
 
-On 2026-12-02 the lead opened Phase B and moved human review to campaign closeout. The orchestrator can advance through the approved slices after independent verification, apply independently approved exact Object Library plans, and retire independently approved tracked paths under the retention policy. Record each decision and present the evidence together at closeout. Escalate unresolved rights, source, recovery, tolerance or scope conflicts. Git pushes, merges, Gallery Site writes, remote object deletion and history rewrites remain outside this authorization.
+The December 2 authorization covered only the completed campaign. Follow the [current storage and approval rules](../../transport/README.md#artifact-backups) for new work.
 
 ## Baseline (`main@23465228`, 2026-12-02)
 
@@ -36,15 +30,7 @@ Refreshed on `refactor/repository-compaction` at `23465228` after Wave 5 landed 
 | Python scripts in `records/` | 38 files | `37` Wave 1–2B and Wave 4 ultrasound scripts + `1` teaching coverage command at baseline |
 | Shared Python library roots | 2 roots | `src/assetkit/` + `lib/med_assets/` (22 modules, 0 `assetkit`/`pydantic` imports) |
 
-## Settled decisions (2026-12-02)
-
-1. **Behavior-preserving scope on `refactor/repository-compaction`:** Execute Phases A–C (`RGC-008`, `RGC-002`, `RGC-009`, `RGC-003`, `RGC-004`, `RGC-005`, `RGC-006`). Defer [RGC-007](../work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) (runtime canonical body exteriors and posture deformation) to its own dedicated follow-up branch/campaign.
-2. **Canonical `src/` root without shims (`RGC-008`):** Relocate `lib/med_assets/` → `src/med_assets/`, retire `lib/` with no shims, and group the three narrow ultrasound contracts under `src/med_assets/ultrasound/` (two top-level packages: `med_assets` and `assetkit`).
-3. **Wave 5B `v1` → `v2` & Worked receipt re-seal (`RGC-008`, `RGC-002`):** Convert all 11 Wave 5B `visit.json` files to `v2` and re-seal the canonical Worked receipt in place, proving bit-identical delivered routes and playback member hashes against `main@23465228` (retaining `main@23465228` and Wave 5 commit `bc7685d4` as rollback anchors).
-4. **Sorted 1-entry-per-line valid `.json` (`RGC-002`):** Standardize `delivery-index.json`, `current-assessments.json`, and `library-admission.json` on valid sorted 1-entry-per-line `.json` (no `.jsonl`, no filename/parser churn).
-5. **Dual-format dry-run gated R2 archival (`RGC-009` + Phase B):** Build `transport/tools/archive_collection.py` (`plan` read-only JSON + Markdown dry-run → `astra-high` audit → hash-pinned `apply` upload, anonymous readback, and fresh `restore_collection.py` restore). The campaign authorization above covers independently approved plans. Human review follows at closeout.
-6. **Immutable import ledger & lossless active review plates (`RGC-004`):** Preserve every path in `sources/imports/SHA256SUMS` in place (591 at baseline, including 10 legacy text exemptions). Transcode active retained review `.png` plates to lossless `.webp`. Classify closed plain-Git `.jpg` files by retention need and LFS-migrate remaining active `.jpg` files so `legacyJpeg` drops to `0`.
-7. **Bounded `models/` script consolidation (`RGC-006`):** Drive `records/` `.py` to `0`, prune `r01..rN-1` recipe scripts whose exports were archived in `RGC-005`, extract up to 3 shared parameterized runners under `src/med_assets/` + `tools/` proven on 2–3 representative active packages, and leave frozen working legacy recipes untouched.
+The [hygiene checks](../work-items/items/RGC-001-repo-bloat-guardrails.md) preceded this campaign. The [original decisions](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/campaigns/repository-compaction.md#settled-decisions-2026-12-02) record the scope and rationale for each slice.
 
 ## Retention decisions
 
@@ -58,37 +44,27 @@ Apply the [repository retention policy](../../docs/WORKFLOW.md#retention) to eac
 
 Phase B savings are forecasts. Report tracked paths removed, the net reduction in unique LFS bytes needed by a fresh checkout (count each OID once per revision), and why each retained group is needed. Phase B can pass below forecast once every eligible group is accounted for and the functional and recovery checks pass.
 
-## Execution sequence
-
-Run independent verification and commit each approved slice locally. For Phase B archive batches, record a pre-upload Go bound to the exact dry-run `plan.md` and `planSha256`.
-
-| Phase | Slice order | Status | Target payoff & gate |
-| --- | --- | --- | --- |
-| **Prerequisite** | [RGC-001 · Repository bloat and hygiene guardrails](../work-items/items/RGC-001-repo-bloat-guardrails.md) | `done` | Automated hygiene policy (`transport/repo-hygiene.json`) & APFS clone cache live on `main@23465228` |
-| **Phase A · Code & format foundation** *(zero uploads)* | 1. [RGC-008 · Consolidate `src/` library root and shared ultrasound contracts](../work-items/items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md)<br>2. [RGC-002 · Compact visit and governance formats](../work-items/items/RGC-002-compact-visit-and-governance-formats.md) | `done` | Retire `lib/`, establish `src/med_assets/ultrasound/`, convert 11 Wave 5B visits to `v2`, compact 3 governance ledgers, re-seal Worked receipt against `23465228`. **Lead Go recorded.** |
-| **Phase B · Dry-run gated R2 archival & LFS compaction** | B.0 [RGC-009 · Reusable R2 Object Library backup scaffold](../work-items/items/RGC-009-r2-collection-backup-scaffold.md)<br>B.1 [RGC-003 · Archive ultrasound development witnesses](../work-items/items/RGC-003-archive-ultrasound-development-witnesses.md)<br>B.2 [RGC-004 · Compact review stills and legacy JSON audit dumps](../work-items/items/RGC-004-compact-review-stills-and-audit-dumps.md)<br>B.3 [RGC-005 · Unchain and prune superseded model GLBs in LFS](../work-items/items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md) | `done` | Repeatable `archive_collection.py` (`plan` JSON+MD → independent audit → `apply`), forecast of 1,150 fewer LFS paths and 300 MiB saved, `legacyJpeg` → `0`, schema-validated external AssetKit recovery pins. **Independent Go per backup batch and slice.** |
-| **Phase C · Script retirement & shared runners** | [RGC-006 · Consolidate per-asset recipe and campaign scripts](../work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md) | `done` | Zero `.py` under `records/` (`legacyRecordsPython` → `0`), prune `RGC-005`-archived revision scripts, extract <= 3 shared runners under `src/med_assets/` + `tools/` proven on 2–3 active packages. **Independent Go and final human review.** |
-| **Separate branch** | [RGC-007 · Shared canonical body exteriors and runtime posture transforms](../work-items/items/RGC-007-canonical-body-exteriors-and-posture-transforms.md) | `complete locally` | Completed on `codex/assetkit-v2-finish`. See the work item for the qualified meshes, reader migrations and rollback points. |
+The [original sequence](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/campaigns/repository-compaction.md#execution-sequence) records the phase boundaries and acceptance criteria.
 
 ## Local slice results
 
 - **RGC-008 · Go.** `src/med_assets/` now owns the shared toolkit and its ultrasound contracts. The current Worked receipt changed only input identities. A fresh replay verified all baseline routes and archive members. The separate FDI31 workflow retirement at `4a49a0c5` left three required runtime checks for this slice. [Slice results](../work-items/items/RGC-008-consolidate-src-libraries-and-ultrasound-contracts.md#local-delivery)
 
-- **RGC-002 · Go.** The 11 Wave 5B visits use `v2`. Expanded inputs, served acquisition payloads and all canonical Worked route and archive identities matched `23465228`. The three compact ledgers preserve parsed content and array order. The formatter and maintained writers enforce the same format. [Slice results](../work-items/items/RGC-002-compact-visit-and-governance-formats.md#local-delivery)
+- **RGC-002 · Go.** The 11 Wave 5B visits use `v2`. Expanded inputs, served acquisition payloads and all canonical Worked route and archive identities matched `23465228`. The three compact ledgers preserve parsed content and array order. The formatter and maintained writers enforce the same format. [Slice results](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-002-compact-visit-and-governance-formats.md#local-delivery)
 
 - **RGC-009 · Go.** The Object Library scaffold emits deterministic, hash-pinned plans and verifies anonymous readback and fresh recovery before recording a collection. Checked with real repository dry runs and mocked uploads. [Slice results](../work-items/items/RGC-009-r2-collection-backup-scaffold.md#local-delivery)
 
-- **RGC-003 · Go.** Verified anonymous recovery for seven Development trial renders and retired eleven obsolete witnesses. The shared review assembly, Gallery and Workbench preserved the surviving payloads and addresses. The full inventory accounts for the remaining named, restricted and unresolved witnesses. [Slice results](../work-items/items/RGC-003-archive-ultrasound-development-witnesses.md#local-delivery)
+- **RGC-003 · Go.** Verified anonymous recovery for seven Development trial renders and retired eleven obsolete witnesses. The shared review assembly, Gallery and Workbench preserved the surviving payloads and addresses. The full inventory accounts for the remaining named, restricted and unresolved witnesses. [Slice results](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-003-archive-ultrasound-development-witnesses.md#local-delivery)
 
-- **RGC-004 · Go.** Replaced 64 PNG masters with pixel-identical WebPs, moved 83 JPEGs and four SVGs to same-byte LFS, and archived the original heart and lymph frame ledger after verified anonymous recovery. All published routes and protected imports retained their identities. The net reduction is about 8.4 MiB of unique LFS checkout bytes. [Slice results](../work-items/items/RGC-004-compact-review-stills-and-audit-dumps.md#local-delivery)
+- **RGC-004 · Go.** Replaced 64 PNG masters with pixel-identical WebPs, moved 83 JPEGs and four SVGs to same-byte LFS, and archived the original heart and lymph frame ledger after verified anonymous recovery. All published routes and protected imports retained their identities. The net reduction is about 8.4 MiB of unique LFS checkout bytes. [Slice results](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-004-compact-review-stills-and-audit-dumps.md#local-delivery)
 
 - **RGC-005 · Go.** Seven historical GLBs now use exact Gallery recovery, two redundant pregnancy witness paths share verified bytes, and AssetKit validates source-only archive and Gallery locators. The slice saved about 14.5 MiB of unique LFS checkout bytes. [Slice results](../work-items/items/RGC-005-unchain-and-prune-superseded-lfs-glbs.md#local-delivery)
 
-- **RGC-006 · Go.** Moved or consolidated 12 maintained script inputs, retired 26 historical scripts and cleared all 38 Python exemptions. Both owner recipes reproduced exact maternal meshes through the shared runner. The final Gallery candidate retained all 11,718 current route identities. [Slice results](../work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md#local-delivery)
+- **RGC-006 · Go.** Moved or consolidated 12 maintained script inputs, retired 26 historical scripts and cleared all 38 Python exemptions. Both owner recipes reproduced exact maternal meshes through the shared runner. The final Gallery candidate retained all 11,718 current route identities. [Slice results](https://github.com/qianyizhang/med-assets/blob/be45a4cb0c4635b818898196f8f45e5054edd6df/records/work-items/items/RGC-006-consolidate-recipe-and-campaign-scripts.md#local-delivery)
 
 ### Phase A · Lead Go recorded
 
-Both slices passed independent review and the repository gates. The lead approved the boundary at `eaec3a53`. Phase B starts with RGC-009.
+Both slices passed independent review and the repository gates. The lead approved the boundary at `eaec3a53`. Phase B started with RGC-009.
 
 | Measure | Baseline `23465228` | After Phase A |
 | --- | ---: | ---: |
@@ -100,11 +76,7 @@ Both slices passed independent review and the repository gates. The lead approve
 
 Phase A retained the delivered playback bytes and all import-ledger paths. Archive and script decisions remain in their own phases. [Phase A metrics and commit identities](../../.artifacts/repository-compaction/phase-a-metrics.json)
 
-## Boundaries and authorization
-
-- **No published Git history rewrite** (`main` and `codex/ultrasound-anatomy-wave-5` remain untouched; pruning removes paths from `HEAD` on `refactor/repository-compaction`).
-- Preserve the [Wave 5B seal and rollback evidence](ultrasound-refinement/wave-5b/README.md), immutable [import provenance](../../docs/WORKFLOW.md#import-and-source-integrity) (`sources/imports/SHA256SUMS`), published Gallery URLs, and AssetKit and teaching review contracts.
-- **Object Library checks:** Every backup requires `archive_collection.py plan` (`plan.json` + `plan.md`), independent pre-upload Go on `planSha256`, verified anonymous readback, and fresh `restore_collection.py` restore before tracked path retirement. `git push`, Gallery Site R2 writes, and merge to `main` always require separate human authorization.
+The campaign preserved the [Wave 5B seal and rollback evidence](ultrasound-refinement/wave-5b/README.md), import records and published routes. The [retention policy](../../docs/WORKFLOW.md#retention) governs new retirements.
 
 ## Final human review
 
