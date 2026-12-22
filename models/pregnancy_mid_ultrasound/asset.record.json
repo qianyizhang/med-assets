@@ -2141,23 +2141,7 @@
             "sha256": "66ef5ab9bfbf6334f3b7e9f60e2e58d607400d793c12e0a80811b71256da65e7",
             "bytes": 9911
           },
-          "sourceIds": [
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:aortic-outflow",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:ductus-arteriosus",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:fetal-heart-wall",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:great-vessel-wall",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:left-atrium",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:left-pulmonary-branch",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:left-ventricle",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:moderator-band",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:pulmonary-outflow",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:right-atrium",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:right-pulmonary-branch",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:right-ventricle",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:superior-vena-cava",
-            "anatomy:authored:pregnancy-mid@cardiac-parts-r01:ventricular-septum",
-            "anatomy:authored:pregnancy-mid@arch-fit-r01:lungs"
-          ],
+          "sourceIds": ["anatomy:authored:pregnancy-mid@cardiac-parts-r01:aortic-outflow", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:ductus-arteriosus", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:fetal-heart-wall", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:great-vessel-wall", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:left-atrium", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:left-pulmonary-branch", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:left-ventricle", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:moderator-band", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:pulmonary-outflow", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:right-atrium", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:right-pulmonary-branch", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:right-ventricle", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:superior-vena-cava", "anatomy:authored:pregnancy-mid@cardiac-parts-r01:ventricular-septum", "anatomy:authored:pregnancy-mid@arch-fit-r01:lungs"],
           "frame": {
             "convention": "packed-mesh-mm",
             "units": "mm",
@@ -2169,357 +2153,37 @@
             ],
             "evidence": "README.md"
           },
-          "partIds": [
-            "aortic-outflow",
-            "aortic-valve-closed",
-            "aortic-valve-open",
-            "ductus-arteriosus",
-            "fetal-heart-wall",
-            "great-vessel-wall",
-            "left-atrium",
-            "left-inferior-pulmonary-vein",
-            "left-papillary-relief",
-            "left-pulmonary-branch",
-            "left-superior-pulmonary-vein",
-            "left-ventricle",
-            "mitral-valve-closed",
-            "mitral-valve-open",
-            "moderator-band",
-            "pulmonary-outflow",
-            "pulmonary-valve-closed",
-            "pulmonary-valve-open",
-            "pulmonary-vein-walls",
-            "right-atrium",
-            "right-inferior-pulmonary-vein",
-            "right-papillary-relief",
-            "right-pulmonary-branch",
-            "right-superior-pulmonary-vein",
-            "right-ventricle",
-            "superior-vena-cava",
-            "tricuspid-valve-closed",
-            "tricuspid-valve-open",
-            "ventricular-septum"
-          ],
+          "partIds": ["aortic-outflow", "aortic-valve-closed", "aortic-valve-open", "ductus-arteriosus", "fetal-heart-wall", "great-vessel-wall", "left-atrium", "left-inferior-pulmonary-vein", "left-papillary-relief", "left-pulmonary-branch", "left-superior-pulmonary-vein", "left-ventricle", "mitral-valve-closed", "mitral-valve-open", "moderator-band", "pulmonary-outflow", "pulmonary-valve-closed", "pulmonary-valve-open", "pulmonary-vein-walls", "right-atrium", "right-inferior-pulmonary-vein", "right-papillary-relief", "right-pulmonary-branch", "right-superior-pulmonary-vein", "right-ventricle", "superior-vena-cava", "tricuspid-valve-closed", "tricuspid-valve-open", "ventricular-septum"],
           "exports": [
-            {
-              "id": "aortic-outflow",
-              "format": "mesh",
-              "partIds": [
-                "aortic-outflow"
-              ],
-              "triangles": 9218,
-              "sha256": "39b9ee7520472ed9419dff531d74bcc825fc3f236ff43ee20e71c29b383a8c73",
-              "bytes": 165956,
-              "localPath": "exports/cardiac-parts-r02/aortic-outflow.mesh"
-            },
-            {
-              "id": "aortic-valve-closed",
-              "format": "mesh",
-              "partIds": [
-                "aortic-valve-closed"
-              ],
-              "triangles": 7296,
-              "sha256": "4f88b9d54062e68f150bfa24d6b65c2de5561af472611c14a12a4bf2e2c7b14c",
-              "bytes": 131360,
-              "localPath": "exports/cardiac-parts-r02/aortic-valve-closed.mesh"
-            },
-            {
-              "id": "aortic-valve-open",
-              "format": "mesh",
-              "partIds": [
-                "aortic-valve-open"
-              ],
-              "triangles": 7296,
-              "sha256": "8f4b40e7bd852de264e64c5ac48212f5af3fa46e2eca75c40c83e6209ceb01d1",
-              "bytes": 131336,
-              "localPath": "exports/cardiac-parts-r02/aortic-valve-open.mesh"
-            },
-            {
-              "id": "ductus-arteriosus",
-              "format": "mesh",
-              "partIds": [
-                "ductus-arteriosus"
-              ],
-              "triangles": 3712,
-              "sha256": "1b718c8d067176ff89281a082c3055819350cc101c9a1ee9ba2f43755c29939f",
-              "bytes": 66848,
-              "localPath": "exports/cardiac-parts-r02/ductus-arteriosus.mesh"
-            },
-            {
-              "id": "fetal-heart-wall",
-              "format": "mesh",
-              "partIds": [
-                "fetal-heart-wall"
-              ],
-              "triangles": 32834,
-              "sha256": "29a31632441a81d6b0599a1f9c49bcb4320e2b17c47301b9143689d72a743ebe",
-              "bytes": 590900,
-              "localPath": "exports/cardiac-parts-r02/fetal-heart-wall.mesh"
-            },
-            {
-              "id": "great-vessel-wall",
-              "format": "mesh",
-              "partIds": [
-                "great-vessel-wall"
-              ],
-              "triangles": 41994,
-              "sha256": "d0df779035ac8e35de06e9f729f35b385f929066adc51d97313cec7f79e9601b",
-              "bytes": 755924,
-              "localPath": "exports/cardiac-parts-r02/great-vessel-wall.mesh"
-            },
-            {
-              "id": "left-atrium",
-              "format": "mesh",
-              "partIds": [
-                "left-atrium"
-              ],
-              "triangles": 2058,
-              "sha256": "bd04f0a535bfc35613c8aacde9d7ceb059efde210a1948fa7d9b7aad85443213",
-              "bytes": 37076,
-              "localPath": "exports/cardiac-parts-r02/left-atrium.mesh"
-            },
-            {
-              "id": "left-inferior-pulmonary-vein",
-              "format": "mesh",
-              "partIds": [
-                "left-inferior-pulmonary-vein"
-              ],
-              "triangles": 322,
-              "sha256": "969767bd35f81e19cd6379d0cdf569033119731276cd9bee0e3d392dd8e5e105",
-              "bytes": 5828,
-              "localPath": "exports/cardiac-parts-r02/left-inferior-pulmonary-vein.mesh"
-            },
-            {
-              "id": "left-papillary-relief",
-              "format": "mesh",
-              "partIds": [
-                "left-papillary-relief"
-              ],
-              "triangles": 1268,
-              "sha256": "62b8a9deaacfebf1f0e9ac08d9c1de9c1a3a6df1b4aa4a07fdb9d700ebd90b71",
-              "bytes": 22904,
-              "localPath": "exports/cardiac-parts-r02/left-papillary-relief.mesh"
-            },
-            {
-              "id": "left-pulmonary-branch",
-              "format": "mesh",
-              "partIds": [
-                "left-pulmonary-branch"
-              ],
-              "triangles": 840,
-              "sha256": "b253df647654a7750bfbbc7d5ae83340e9bec1ed006d2cd549866fa077dffa87",
-              "bytes": 15152,
-              "localPath": "exports/cardiac-parts-r02/left-pulmonary-branch.mesh"
-            },
-            {
-              "id": "left-superior-pulmonary-vein",
-              "format": "mesh",
-              "partIds": [
-                "left-superior-pulmonary-vein"
-              ],
-              "triangles": 342,
-              "sha256": "8816c96f2c9275f396d19c091d8cfeb7bc756459783a49f4a04849bbf4fb6f14",
-              "bytes": 6188,
-              "localPath": "exports/cardiac-parts-r02/left-superior-pulmonary-vein.mesh"
-            },
-            {
-              "id": "left-ventricle",
-              "format": "mesh",
-              "partIds": [
-                "left-ventricle"
-              ],
-              "triangles": 4132,
-              "sha256": "17777152fd8e413dfa9f8f64446e9f2e8ecb01e68cc2f58e8948d3688977eea9",
-              "bytes": 74408,
-              "localPath": "exports/cardiac-parts-r02/left-ventricle.mesh"
-            },
-            {
-              "id": "mitral-valve-closed",
-              "format": "mesh",
-              "partIds": [
-                "mitral-valve-closed"
-              ],
-              "triangles": 8180,
-              "sha256": "95fdd55015139e42af753576413efe43aeeff687623aa47392584e9732c616a6",
-              "bytes": 147224,
-              "localPath": "exports/cardiac-parts-r02/mitral-valve-closed.mesh"
-            },
-            {
-              "id": "mitral-valve-open",
-              "format": "mesh",
-              "partIds": [
-                "mitral-valve-open"
-              ],
-              "triangles": 8188,
-              "sha256": "e3cbb37ec88bc86254166fca6166ec590d7253a56accb46bd552b9fa62eb0154",
-              "bytes": 147344,
-              "localPath": "exports/cardiac-parts-r02/mitral-valve-open.mesh"
-            },
-            {
-              "id": "moderator-band",
-              "format": "mesh",
-              "partIds": [
-                "moderator-band"
-              ],
-              "triangles": 184,
-              "sha256": "2792fed0bc999c792d9a2bed5aaa7343fcec1521cbc9290cd361bf526b9cd98a",
-              "bytes": 3344,
-              "localPath": "exports/cardiac-parts-r02/moderator-band.mesh"
-            },
-            {
-              "id": "pulmonary-outflow",
-              "format": "mesh",
-              "partIds": [
-                "pulmonary-outflow"
-              ],
-              "triangles": 2436,
-              "sha256": "2f07251c8cc246b529d63c09635a8bf6ceabca194ef9d5c0053680eb524a3d44",
-              "bytes": 43880,
-              "localPath": "exports/cardiac-parts-r02/pulmonary-outflow.mesh"
-            },
-            {
-              "id": "pulmonary-valve-closed",
-              "format": "mesh",
-              "partIds": [
-                "pulmonary-valve-closed"
-              ],
-              "triangles": 7296,
-              "sha256": "00ebffba210c05a322c77d4bc4b5bdd4a304d228697588f8c83dc8cea60e72f0",
-              "bytes": 131360,
-              "localPath": "exports/cardiac-parts-r02/pulmonary-valve-closed.mesh"
-            },
-            {
-              "id": "pulmonary-valve-open",
-              "format": "mesh",
-              "partIds": [
-                "pulmonary-valve-open"
-              ],
-              "triangles": 7296,
-              "sha256": "b049455b57a33302e13d72eae0396fa2b385202d2ca5d55e44ee7ea276592ec3",
-              "bytes": 131336,
-              "localPath": "exports/cardiac-parts-r02/pulmonary-valve-open.mesh"
-            },
-            {
-              "id": "pulmonary-vein-walls",
-              "format": "mesh",
-              "partIds": [
-                "pulmonary-vein-walls"
-              ],
-              "triangles": 3200,
-              "sha256": "c1a579c10a195eefefa198189bf9cbe2c0fabb195d4ea138ecb9bc9ba45972d2",
-              "bytes": 57608,
-              "localPath": "exports/cardiac-parts-r02/pulmonary-vein-walls.mesh"
-            },
-            {
-              "id": "right-atrium",
-              "format": "mesh",
-              "partIds": [
-                "right-atrium"
-              ],
-              "triangles": 3320,
-              "sha256": "8aa1bd4e6cf0819f8b9daa59891497cfcf68b04ed2d6b03c76d2bb9f31ae6635",
-              "bytes": 59792,
-              "localPath": "exports/cardiac-parts-r02/right-atrium.mesh"
-            },
-            {
-              "id": "right-inferior-pulmonary-vein",
-              "format": "mesh",
-              "partIds": [
-                "right-inferior-pulmonary-vein"
-              ],
-              "triangles": 436,
-              "sha256": "28cf9846c93078b749ba345b2eac227ee3e71f4a3cdc32a104c0bc0f35c3591f",
-              "bytes": 7880,
-              "localPath": "exports/cardiac-parts-r02/right-inferior-pulmonary-vein.mesh"
-            },
-            {
-              "id": "right-papillary-relief",
-              "format": "mesh",
-              "partIds": [
-                "right-papillary-relief"
-              ],
-              "triangles": 1016,
-              "sha256": "2d79cb638ebe024ab023c3da71ff6ffe1318102f2a985ce23b002c47e8e8e826",
-              "bytes": 18368,
-              "localPath": "exports/cardiac-parts-r02/right-papillary-relief.mesh"
-            },
-            {
-              "id": "right-pulmonary-branch",
-              "format": "mesh",
-              "partIds": [
-                "right-pulmonary-branch"
-              ],
-              "triangles": 1372,
-              "sha256": "b5447607e4350b9831a238157c73e6b5ac14360943e079fe13379666c1cf5d14",
-              "bytes": 24728,
-              "localPath": "exports/cardiac-parts-r02/right-pulmonary-branch.mesh"
-            },
-            {
-              "id": "right-superior-pulmonary-vein",
-              "format": "mesh",
-              "partIds": [
-                "right-superior-pulmonary-vein"
-              ],
-              "triangles": 426,
-              "sha256": "c59b1261880cca416823994f5e0937177898fd190f4d15a6d40cb8d9e5e799a6",
-              "bytes": 7700,
-              "localPath": "exports/cardiac-parts-r02/right-superior-pulmonary-vein.mesh"
-            },
-            {
-              "id": "right-ventricle",
-              "format": "mesh",
-              "partIds": [
-                "right-ventricle"
-              ],
-              "triangles": 3942,
-              "sha256": "2b438e3868ade35c07a465a70164ce56184a00e297945d1f03b789a642b86466",
-              "bytes": 70964,
-              "localPath": "exports/cardiac-parts-r02/right-ventricle.mesh"
-            },
-            {
-              "id": "superior-vena-cava",
-              "format": "mesh",
-              "partIds": [
-                "superior-vena-cava"
-              ],
-              "triangles": 3948,
-              "sha256": "e42df9ecf05e8a667c66f20956a05f4bfefd0e3182d486e2f7d4695d4603e861",
-              "bytes": 71096,
-              "localPath": "exports/cardiac-parts-r02/superior-vena-cava.mesh"
-            },
-            {
-              "id": "tricuspid-valve-closed",
-              "format": "mesh",
-              "partIds": [
-                "tricuspid-valve-closed"
-              ],
-              "triangles": 8290,
-              "sha256": "5d64d450d9e8341228d8d8a52a036cd017e0b16d05ec87ea52a620ffa1e0d8e2",
-              "bytes": 149204,
-              "localPath": "exports/cardiac-parts-r02/tricuspid-valve-closed.mesh"
-            },
-            {
-              "id": "tricuspid-valve-open",
-              "format": "mesh",
-              "partIds": [
-                "tricuspid-valve-open"
-              ],
-              "triangles": 8078,
-              "sha256": "1ebfc68da81879f4639f4458398594dedb6a91ae8e98e8f748d7b0c0b9d7ca40",
-              "bytes": 145364,
-              "localPath": "exports/cardiac-parts-r02/tricuspid-valve-open.mesh"
-            },
-            {
-              "id": "ventricular-septum",
-              "format": "mesh",
-              "partIds": [
-                "ventricular-septum"
-              ],
-              "triangles": 5250,
-              "sha256": "da6e93d07bb5d889a2abdc34cb51b4fc779948eac27fb57e7d99abdeec0adcc9",
-              "bytes": 94532,
-              "localPath": "exports/cardiac-parts-r02/ventricular-septum.mesh"
-            }
+            {"id": "aortic-outflow", "format": "mesh", "partIds": ["aortic-outflow"], "triangles": 9218, "sha256": "39b9ee7520472ed9419dff531d74bcc825fc3f236ff43ee20e71c29b383a8c73", "bytes": 165956, "localPath": "exports/cardiac-parts-r02/aortic-outflow.mesh"},
+            {"id": "aortic-valve-closed", "format": "mesh", "partIds": ["aortic-valve-closed"], "triangles": 7296, "sha256": "4f88b9d54062e68f150bfa24d6b65c2de5561af472611c14a12a4bf2e2c7b14c", "bytes": 131360, "localPath": "exports/cardiac-parts-r02/aortic-valve-closed.mesh"},
+            {"id": "aortic-valve-open", "format": "mesh", "partIds": ["aortic-valve-open"], "triangles": 7296, "sha256": "8f4b40e7bd852de264e64c5ac48212f5af3fa46e2eca75c40c83e6209ceb01d1", "bytes": 131336, "localPath": "exports/cardiac-parts-r02/aortic-valve-open.mesh"},
+            {"id": "ductus-arteriosus", "format": "mesh", "partIds": ["ductus-arteriosus"], "triangles": 3712, "sha256": "1b718c8d067176ff89281a082c3055819350cc101c9a1ee9ba2f43755c29939f", "bytes": 66848, "localPath": "exports/cardiac-parts-r02/ductus-arteriosus.mesh"},
+            {"id": "fetal-heart-wall", "format": "mesh", "partIds": ["fetal-heart-wall"], "triangles": 32834, "sha256": "29a31632441a81d6b0599a1f9c49bcb4320e2b17c47301b9143689d72a743ebe", "bytes": 590900, "localPath": "exports/cardiac-parts-r02/fetal-heart-wall.mesh"},
+            {"id": "great-vessel-wall", "format": "mesh", "partIds": ["great-vessel-wall"], "triangles": 41994, "sha256": "d0df779035ac8e35de06e9f729f35b385f929066adc51d97313cec7f79e9601b", "bytes": 755924, "localPath": "exports/cardiac-parts-r02/great-vessel-wall.mesh"},
+            {"id": "left-atrium", "format": "mesh", "partIds": ["left-atrium"], "triangles": 2058, "sha256": "bd04f0a535bfc35613c8aacde9d7ceb059efde210a1948fa7d9b7aad85443213", "bytes": 37076, "localPath": "exports/cardiac-parts-r02/left-atrium.mesh"},
+            {"id": "left-inferior-pulmonary-vein", "format": "mesh", "partIds": ["left-inferior-pulmonary-vein"], "triangles": 322, "sha256": "969767bd35f81e19cd6379d0cdf569033119731276cd9bee0e3d392dd8e5e105", "bytes": 5828, "localPath": "exports/cardiac-parts-r02/left-inferior-pulmonary-vein.mesh"},
+            {"id": "left-papillary-relief", "format": "mesh", "partIds": ["left-papillary-relief"], "triangles": 1268, "sha256": "62b8a9deaacfebf1f0e9ac08d9c1de9c1a3a6df1b4aa4a07fdb9d700ebd90b71", "bytes": 22904, "localPath": "exports/cardiac-parts-r02/left-papillary-relief.mesh"},
+            {"id": "left-pulmonary-branch", "format": "mesh", "partIds": ["left-pulmonary-branch"], "triangles": 840, "sha256": "b253df647654a7750bfbbc7d5ae83340e9bec1ed006d2cd549866fa077dffa87", "bytes": 15152, "localPath": "exports/cardiac-parts-r02/left-pulmonary-branch.mesh"},
+            {"id": "left-superior-pulmonary-vein", "format": "mesh", "partIds": ["left-superior-pulmonary-vein"], "triangles": 342, "sha256": "8816c96f2c9275f396d19c091d8cfeb7bc756459783a49f4a04849bbf4fb6f14", "bytes": 6188, "localPath": "exports/cardiac-parts-r02/left-superior-pulmonary-vein.mesh"},
+            {"id": "left-ventricle", "format": "mesh", "partIds": ["left-ventricle"], "triangles": 4132, "sha256": "17777152fd8e413dfa9f8f64446e9f2e8ecb01e68cc2f58e8948d3688977eea9", "bytes": 74408, "localPath": "exports/cardiac-parts-r02/left-ventricle.mesh"},
+            {"id": "mitral-valve-closed", "format": "mesh", "partIds": ["mitral-valve-closed"], "triangles": 8180, "sha256": "95fdd55015139e42af753576413efe43aeeff687623aa47392584e9732c616a6", "bytes": 147224, "localPath": "exports/cardiac-parts-r02/mitral-valve-closed.mesh"},
+            {"id": "mitral-valve-open", "format": "mesh", "partIds": ["mitral-valve-open"], "triangles": 8188, "sha256": "e3cbb37ec88bc86254166fca6166ec590d7253a56accb46bd552b9fa62eb0154", "bytes": 147344, "localPath": "exports/cardiac-parts-r02/mitral-valve-open.mesh"},
+            {"id": "moderator-band", "format": "mesh", "partIds": ["moderator-band"], "triangles": 184, "sha256": "2792fed0bc999c792d9a2bed5aaa7343fcec1521cbc9290cd361bf526b9cd98a", "bytes": 3344, "localPath": "exports/cardiac-parts-r02/moderator-band.mesh"},
+            {"id": "pulmonary-outflow", "format": "mesh", "partIds": ["pulmonary-outflow"], "triangles": 2436, "sha256": "2f07251c8cc246b529d63c09635a8bf6ceabca194ef9d5c0053680eb524a3d44", "bytes": 43880, "localPath": "exports/cardiac-parts-r02/pulmonary-outflow.mesh"},
+            {"id": "pulmonary-valve-closed", "format": "mesh", "partIds": ["pulmonary-valve-closed"], "triangles": 7296, "sha256": "00ebffba210c05a322c77d4bc4b5bdd4a304d228697588f8c83dc8cea60e72f0", "bytes": 131360, "localPath": "exports/cardiac-parts-r02/pulmonary-valve-closed.mesh"},
+            {"id": "pulmonary-valve-open", "format": "mesh", "partIds": ["pulmonary-valve-open"], "triangles": 7296, "sha256": "b049455b57a33302e13d72eae0396fa2b385202d2ca5d55e44ee7ea276592ec3", "bytes": 131336, "localPath": "exports/cardiac-parts-r02/pulmonary-valve-open.mesh"},
+            {"id": "pulmonary-vein-walls", "format": "mesh", "partIds": ["pulmonary-vein-walls"], "triangles": 3200, "sha256": "c1a579c10a195eefefa198189bf9cbe2c0fabb195d4ea138ecb9bc9ba45972d2", "bytes": 57608, "localPath": "exports/cardiac-parts-r02/pulmonary-vein-walls.mesh"},
+            {"id": "right-atrium", "format": "mesh", "partIds": ["right-atrium"], "triangles": 3320, "sha256": "8aa1bd4e6cf0819f8b9daa59891497cfcf68b04ed2d6b03c76d2bb9f31ae6635", "bytes": 59792, "localPath": "exports/cardiac-parts-r02/right-atrium.mesh"},
+            {"id": "right-inferior-pulmonary-vein", "format": "mesh", "partIds": ["right-inferior-pulmonary-vein"], "triangles": 436, "sha256": "28cf9846c93078b749ba345b2eac227ee3e71f4a3cdc32a104c0bc0f35c3591f", "bytes": 7880, "localPath": "exports/cardiac-parts-r02/right-inferior-pulmonary-vein.mesh"},
+            {"id": "right-papillary-relief", "format": "mesh", "partIds": ["right-papillary-relief"], "triangles": 1016, "sha256": "2d79cb638ebe024ab023c3da71ff6ffe1318102f2a985ce23b002c47e8e8e826", "bytes": 18368, "localPath": "exports/cardiac-parts-r02/right-papillary-relief.mesh"},
+            {"id": "right-pulmonary-branch", "format": "mesh", "partIds": ["right-pulmonary-branch"], "triangles": 1372, "sha256": "b5447607e4350b9831a238157c73e6b5ac14360943e079fe13379666c1cf5d14", "bytes": 24728, "localPath": "exports/cardiac-parts-r02/right-pulmonary-branch.mesh"},
+            {"id": "right-superior-pulmonary-vein", "format": "mesh", "partIds": ["right-superior-pulmonary-vein"], "triangles": 426, "sha256": "c59b1261880cca416823994f5e0937177898fd190f4d15a6d40cb8d9e5e799a6", "bytes": 7700, "localPath": "exports/cardiac-parts-r02/right-superior-pulmonary-vein.mesh"},
+            {"id": "right-ventricle", "format": "mesh", "partIds": ["right-ventricle"], "triangles": 3942, "sha256": "2b438e3868ade35c07a465a70164ce56184a00e297945d1f03b789a642b86466", "bytes": 70964, "localPath": "exports/cardiac-parts-r02/right-ventricle.mesh"},
+            {"id": "superior-vena-cava", "format": "mesh", "partIds": ["superior-vena-cava"], "triangles": 3948, "sha256": "e42df9ecf05e8a667c66f20956a05f4bfefd0e3182d486e2f7d4695d4603e861", "bytes": 71096, "localPath": "exports/cardiac-parts-r02/superior-vena-cava.mesh"},
+            {"id": "tricuspid-valve-closed", "format": "mesh", "partIds": ["tricuspid-valve-closed"], "triangles": 8290, "sha256": "5d64d450d9e8341228d8d8a52a036cd017e0b16d05ec87ea52a620ffa1e0d8e2", "bytes": 149204, "localPath": "exports/cardiac-parts-r02/tricuspid-valve-closed.mesh"},
+            {"id": "tricuspid-valve-open", "format": "mesh", "partIds": ["tricuspid-valve-open"], "triangles": 8078, "sha256": "1ebfc68da81879f4639f4458398594dedb6a91ae8e98e8f748d7b0c0b9d7ca40", "bytes": 145364, "localPath": "exports/cardiac-parts-r02/tricuspid-valve-open.mesh"},
+            {"id": "ventricular-septum", "format": "mesh", "partIds": ["ventricular-septum"], "triangles": 5250, "sha256": "da6e93d07bb5d889a2abdc34cb51b4fc779948eac27fb57e7d99abdeec0adcc9", "bytes": 94532, "localPath": "exports/cardiac-parts-r02/ventricular-septum.mesh"}
           ],
           "qualifications": []
         }
