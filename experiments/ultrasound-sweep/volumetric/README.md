@@ -120,7 +120,8 @@ and [cardiac study registration](../../../sites/workbench/app/src/cardiac.json).
 Keep the frozen combined study as the comparison and use fresh directories.
 With the scientific environment above, set `FROZEN` to the registered sealed
 Candidate 2 directory. The cardiac builder checks its digest and the new
-mesh bytes. It reuses the unchanged background and detail grids, rasterizes
+mesh bytes. The sealed study uses ejection valve positions. The optional
+filling control contains the alternate chest field and four matching meshes. It reuses the unchanged background and detail grids, rasterizes
 the revised heart at 0.20 mm and checks the final sampled connections.
 The manifest retains the base generator lineage. Use the new digest to
 identify the candidate. No images or rulings transfer from the frozen study.
@@ -128,10 +129,18 @@ identify the candidate. No images or rulings transfer from the frozen study.
 ```sh
 STUDY=$(mktemp -d "$PWD/.artifacts/cardiac.XXXXXXXX")
 run_volume_check "$V/cardiac_candidate.py" "$FROZEN" "$STUDY/volume"
+run_volume_check "$V/cardiac_candidate.py" "$FROZEN" "$STUDY/filling" --filling-control
 ```
 
 Use [the Workbench capture procedure](#reproduce-the-registered-scans)
-against this new volume, from a clean checkout. Use the same 116 presets.
+against this new volume, from a clean checkout. Capture all 116 preset IDs. Only the two outflow presets use revised
+acquisition settings. Both pivot at the original left outflow skin contact.
+The left plane follows the ventricular apex, root and ascending aorta.
+The right plane follows the pulmonary trunk toward its junction. The
+supplemental branches plane cuts both pulmonary branches in the prototype.
+It has no independent saved assessment. The original registration records
+retain the source poses and landmarks for comparison. Use the active
+preset pose, zoom window and console to reproduce the new images.
 Append `--cardiac` to the seal command. To inspect the sealed study, serve
 it with `qualification serve --inputs "$LESSONS" --volume "$STUDY/sealed"`.
 Open `#/volumetric?view=pregnancy-mid-normal--four-chamber` for the chamber

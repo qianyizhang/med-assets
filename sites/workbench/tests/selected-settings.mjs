@@ -41,8 +41,16 @@ const trials = [];
 for (const item of manifest.presets) {
   const prior = old.get(item.id);
   assert.ok(prior, item.id);
+  const expected = {...prior};
+  if (session.volumetric === cardiac.bundle && /^pregnancy-mid-normal--(lvot|rvot)$/.test(item.id)) {
+    const {displayZoomWindowMm, ...axes} = cardiac.outflows[item.id.split('--')[1]];
+    assert.deepEqual(axes.contact, old.get('pregnancy-mid-normal--lvot').pose.contact);
+    expected.pose = {...prior.pose, ...axes};
+    expected.console = {...prior.console, ...cardiac.outflowConsole};
+    assert.deepEqual(item.displayZoomWindowMm, displayZoomWindowMm);
+  }
   for (const key of ['regionId','pose','console','windowMm','seed','variantId','patchId','phase']) {
-    assert.deepEqual(item[key], prior[key], item.id + ' ' + key);
+    assert.deepEqual(item[key], expected[key], item.id + ' ' + key);
   }
   assert.deepEqual(item.prior, prior.capture, item.id);
   if (item.capture.sha256 !== prior.capture.sha256) {

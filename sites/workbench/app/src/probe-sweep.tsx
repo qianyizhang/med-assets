@@ -18,8 +18,16 @@ const articulated: Landmarks = {label: 'Fetal heart and airway', materials: {
   'left-pulmonary-branch':106, 'right-pulmonary-branch':107, 'moderator-band':104,
   'ventricular-septum':69, 'thorax-trachea':77,
 }};
+const returnStudy: Landmarks = {label: articulated.label, materials: {
+  ...articulated.materials,
+  'left-superior-pulmonary-vein':108, 'left-inferior-pulmonary-vein':109,
+  'right-superior-pulmonary-vein':110, 'right-inferior-pulmonary-vein':111,
+  'mitral-valve-closed':70, 'tricuspid-valve-closed':71,
+  'aortic-valve-open':115, 'pulmonary-valve-open':116,
+  'left-papillary-relief':113, 'right-papillary-relief':114,
+}};
 export function isGuidedStudy(bundle: string | undefined) {
-  return bundle === consolidated.bundle || bundle === cardiac.bundle;
+  return bundle === consolidated.bundle || bundle === cardiac.bundle || bundle === cardiac.previousBundle;
 }
 const pelvis: Landmarks = {label: 'Bladder, vessels and ilia',
   materials: {'wall-fetal-bladder': 90, 'wall-umbilical-arteries': 91, 'iliac-wings': 93}};
@@ -27,7 +35,8 @@ const pelvis: Landmarks = {label: 'Bladder, vessels and ilia',
 export function landmarkGroup(bundle: string | undefined, id: string) {
   if (!registeredPath(bundle, id)) return undefined;
   if (!id.endsWith('--3vt')) return pelvis;
-  return bundle === cardiac.bundle ? articulated : chest;
+  if (bundle === cardiac.previousBundle) return articulated;
+  return bundle === cardiac.bundle ? returnStudy : chest;
 }
 
 export function registeredPath(bundle: string | undefined, id: string) {

@@ -98,4 +98,4 @@ The [trunk and thigh assembly](trunk-fit.md) has separate provisional surfaces f
 
 [Upper chest and pelvic fits](registered-fits.md) use the corrected assembly. The extended junction keeps the original vessel roots.
 
-[Selectable heart parts](cardiac-parts.md) divide the registered wall and blood space into closed, independently inspectable draft parts for the local guided case.
+[Selectable heart parts](cardiac-parts.md) include the four chambers, vessel branches, four pulmonary venous inlets, ventricular relief and two valve configurations for the local guided case.

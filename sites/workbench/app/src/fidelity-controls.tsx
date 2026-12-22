@@ -4,6 +4,7 @@ import {ProbeSweep, registeredPath, isGuidedStudy} from './probe-sweep';
 import consolidated from './consolidated.json';
 
 export function previewName(bundle?: string) {
+  if (bundle === cardiac.previousBundle) return 'Fetal heart · First study';
   if (bundle === cardiac.bundle) return 'Fetal heart · Development study';
   if (bundle === consolidated.bundle) return 'v0.3 · Candidate 2 · Combined';
   return 'v0.3 · Unregistered preview';
